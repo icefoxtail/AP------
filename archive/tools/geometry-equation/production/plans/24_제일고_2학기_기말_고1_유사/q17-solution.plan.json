@@ -1,0 +1,25 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $f(x)=\\dfrac{x+20}{x+2}$의 그래프가 직선 $y=ax+b$ $(a\\gt0)$에 대하여 대칭이고",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[-8,5,-7,9],
+    "curves":[
+      {"id":"f","kind":"RATIONAL","numerator":["20","1"],"denominator":["2","1"],"domain":["-8","5"],"color":"BLUE","label":"f(x)"},
+      {"id":"line","kind":"LINE","coefficients":["3","1"],"domain":["-8","5"],"color":"WARM","label":"y=x+3"}
+    ],
+    "axisTickValues":{"x":["-2","3"],"y":["1"]},
+    "overlays":{
+      "points":[{"id":"O","x":"-2","y":"1","unnamed":true},{"id":"A","x":"-2-3*sqrt(2)","y":"1-3*sqrt(2)"},{"id":"B","x":"-2+3*sqrt(2)","y":"1+3*sqrt(2)"}],
+      "segments":[{"id":"AB","from":"A","to":"B"}]
+    }
+  },
+  "caption":"유리함수의 중심은 (−2,1)이고 양의 기울기 대칭축은 y=x+3이다. 교점 A, B는 중심에서 각각 (±3√2, ±3√2) 떨어져 선분 AB의 길이는 12다.",
+  "accessibilityDescription":"유리함수의 두 가지와 오른쪽 위로 기울어진 대칭 직선이 두 교점 A, B를 만든다. 중심 (−2,1)과 A B 사이의 선분이 표시되어 대칭성과 거리를 함께 읽을 수 있다.",
+  "sourceConditions":[
+    {"id":"j17s1","condition":"f(x)=(x+20)/(x+2)=1+18/(x+2), 중심 (−2,1)","mappedTo":["graphPlan.curves.0","graphPlan.overlays.points.0","graphPlan.axisTickValues.x","graphPlan.axisTickValues.y"]},
+    {"id":"j17s2","condition":"기울기 양수 대칭축 y=x+3과 두 교점 (−2±3√2,1±3√2)","mappedTo":["graphPlan.curves.1","graphPlan.overlays.points.1","graphPlan.overlays.points.2"]},
+    {"id":"j17s3","condition":"두 교점 거리 AB=12는 각각 x·y 차 6√2에서 계산","mappedTo":["graphPlan.overlays.segments.0"]}
+  ],
+  "newVisualInformation":["실제 두 교점과 대칭축, 유리함수의 두 가지를 같은 축에 표시하여 기울기 양수 조건의 의미를 보인다.","선분 AB와 중심을 구체적 좌표 점·선 시각 필드로 제시해 길이 12의 대칭 도형 관계를 설명한다."]
+}
