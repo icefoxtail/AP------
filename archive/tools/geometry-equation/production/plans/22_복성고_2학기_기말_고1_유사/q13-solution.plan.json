@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "그림에서 무리함수 그래프의 시작점은 $(-3, 3)$이고 $x$축과 만나는 점은 $(-2, 0)$이다. 시작점의 $x$좌표가 $-3$이므로 $-3b + 3 = 0",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      3,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "root",
+        "kind": "SQRT",
+        "radicand": [
+          "3",
+          "1"
+        ],
+        "amplitude": "-3",
+        "offset": "3",
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "h",
+        "kind": "RATIONAL",
+        "numerator": [
+          "1",
+          "-3"
+        ],
+        "denominator": [
+          "3",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "color": "WARM",
+        "label": "h(x)",
+        "domainStates": [
+          "CLOSED",
+          "CLOSED"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "-2",
+        "-1",
+        "1"
+      ],
+      "y": [
+        "-1/2",
+        "2",
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "3"
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "M",
+          "x": "-1",
+          "y": "2"
+        },
+        {
+          "id": "m",
+          "x": "1",
+          "y": "-1/2"
+        }
+      ]
+    }
+  },
+  "caption": "해설의 원함수 y=−3√(x+3)+3은 (-3,3)에서 시작해 (-2,0)을 지나며, h(x)=(-3x+1)/(x+3)는 [-1,1]에서 2에서 −1/2까지 감소한다.",
+  "accessibilityDescription": "제곱근의 두 원본 특징점과 제한 구간의 유리함수 양 끝의 최댓값·최솟값을 한 좌표평면의 실제 곡선과 네 점으로 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "b13s0",
+      "condition": "누락된 원본 그림 대신 해설이 밝힌 (-3,3),(-2,0)과 a=-3,b=1,c=3",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    },
+    {
+      "id": "b13s1",
+      "condition": "그 계수로 얻은 유리함수 h와 제한된 정의역",
+      "mappedTo": [
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "b13s2",
+      "condition": "M=h(-1)=2,m=h(1)=-1/2",
+      "mappedTo": [
+        "graphPlan.overlays.points.2",
+        "graphPlan.overlays.points.3"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 그림 없이 문제용 곡선을 재구성하지 않고 해설이 확정한 두 특징점과 유리함수 극값의 관계를 시각화한다."
+  ]
+}

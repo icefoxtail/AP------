@@ -1,0 +1,137 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "$y = \\sqrt{-2x + 6}$에서 $y \\ge 0$이고 $y^2 = -2x + 6 \\implies x = \\dfrac{6 - y^2}{2}$이다. 이를 $",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "-2"
+        ],
+        "amplitude": "1",
+        "offset": "0",
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "k3",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "k=3"
+      },
+      {
+        "id": "k35",
+        "kind": "LINE",
+        "coefficients": [
+          "7/2",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "VIOLET",
+        "label": "k=3.5",
+        "style": "DASHED"
+      },
+      {
+        "id": "k4",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "k=4",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "5/2",
+        "3"
+      ],
+      "y": [
+        "1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "T",
+          "x": "5/2",
+          "y": "1"
+        }
+      ]
+    }
+  },
+  "caption": "k=3에서는 (1,2),(3,0) 두 교점, k=7/2에서는 (5/2,1) 접점 하나이고 k=4에서는 만나지 않는다.",
+  "accessibilityDescription": "제곱근 곡선과 평행한 세 직선이 각각 두 점에서 교차, 한 점에서 접함, 만나지 않음의 차이를 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "b20s0",
+      "condition": "원문의 y=√(6−2x)와 제곱근 정의역",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "b20s1",
+      "condition": "비교하는 세 y=-x+k 직선",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.2",
+        "graphPlan.curves.3"
+      ]
+    },
+    {
+      "id": "b20s2",
+      "condition": "k=3의 두 교점과 k=7/2의 접점",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교집합 원소 수 2,1,0을 실제 그래프 교점 개수로 대응한다."
+  ]
+}

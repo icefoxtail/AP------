@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "정의역은 $3x - a \\ge 0 \\implies x \\ge \\dfrac{a}{3}$이므로 $\\dfrac{a}{3} = 2 \\implies a = 6$이다. 그래",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      9,
+      -2,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "-6",
+          "3"
+        ],
+        "amplitude": "-1",
+        "offset": "5",
+        "domain": [
+          "2",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "5"
+      ],
+      "y": [
+        "2",
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "5"
+        },
+        {
+          "id": "P",
+          "x": "5",
+          "y": "2"
+        }
+      ]
+    }
+  },
+  "caption": "정의역의 왼쪽 끝 (2,5)이 치역의 최댓값 5이며 그래프는 오른쪽으로 감소해 (5,2)를 지난다.",
+  "accessibilityDescription": "제곱근 곡선이 (2,5)에서 출발해 오른쪽 아래로 진행하고 (5,2)를 통과한다.",
+  "sourceConditions": [
+    {
+      "id": "m03s0",
+      "condition": "a=6, b=5로 결정된 y=5−√(3x−6)",
+      "mappedTo": [
+        "graphPlan.curves.0.radicand",
+        "graphPlan.curves.0.offset"
+      ]
+    },
+    {
+      "id": "m03s1",
+      "condition": "정의역의 경계와 주어진 통과점",
+      "mappedTo": [
+        "graphPlan.curves.0.domain",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "(2,5)가 시작점이자 최댓값이며 치역이 아래쪽으로 이어짐을 곡선과 점으로 보여 준다."
+  ]
+}

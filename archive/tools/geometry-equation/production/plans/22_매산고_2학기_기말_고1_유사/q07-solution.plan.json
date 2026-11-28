@@ -1,0 +1,137 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "함수 $y = 4 - \\sqrt{9 - x}$의 그래프에서 제$1$사분면에 속하는 부분은 $0 < x \\le 9$이다. ($x = 0$일 때 $y = 4 - 3 ",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      10,
+      -2,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "9",
+          "-1"
+        ],
+        "amplitude": "-1",
+        "offset": "4",
+        "domain": [
+          "-1",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "low",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "k=1",
+        "style": "DASHED"
+      },
+      {
+        "id": "middle",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "10"
+        ],
+        "color": "WARM",
+        "label": "k=7"
+      },
+      {
+        "id": "high",
+        "kind": "LINE",
+        "coefficients": [
+          "13",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "VIOLET",
+        "label": "k=13",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5",
+        "9"
+      ],
+      "y": [
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "0",
+          "y": "1"
+        },
+        {
+          "id": "I",
+          "x": "5",
+          "y": "2"
+        },
+        {
+          "id": "H",
+          "x": "9",
+          "y": "4"
+        }
+      ]
+    }
+  },
+  "caption": "제1사분면 교점의 시작 경계 k=1은 x=0이라 제외되며, k=7에서는 (5,2), 상한 k=13에서는 (9,4)에서 만난다.",
+  "accessibilityDescription": "감소 제곱근 곡선과 기울기 음수인 세 직선이 표시되어 있고 경계점 (0,1), 내부 점 (5,2), 상한점 (9,4)이 구분된다.",
+  "sourceConditions": [
+    {
+      "id": "m07s0",
+      "condition": "제곱근함수의 주어진 식과 정의역",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "m07s1",
+      "condition": "k의 양 끝 경계와 내부 사례를 나타내는 직선 세 개",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.2",
+        "graphPlan.curves.3"
+      ]
+    },
+    {
+      "id": "m07s2",
+      "condition": "x=0 경계, 내부 교점, x=9 끝점",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경계 직선의 교점이 축 위에 있고 상한의 교점은 제1사분면 안에 포함됨을 실제 점과 곡선으로 비교한다."
+  ]
+}

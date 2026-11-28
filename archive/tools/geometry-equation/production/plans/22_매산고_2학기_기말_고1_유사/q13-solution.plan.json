@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "유리식 조각은 $\\dfrac{-2x + 1}{x - 3} = -2 - \\dfrac{5}{x - 3}$이므로 $x = 3$에서 정의되지 않는다. 함수 $f$가 실수",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      11,
+      -15,
+      5
+    ],
+    "curves": [
+      {
+        "id": "root",
+        "kind": "SQRT",
+        "radicand": [
+          "3",
+          "-1"
+        ],
+        "amplitude": "1",
+        "offset": "-2",
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "f(x)",
+        "domainStates": [
+          "NONE",
+          "CLOSED"
+        ]
+      },
+      {
+        "id": "rational",
+        "kind": "RATIONAL",
+        "numerator": [
+          "1",
+          "-2"
+        ],
+        "denominator": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "3",
+          "11"
+        ],
+        "color": "WARM",
+        "label": "g(x)",
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": [
+        "-2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "E",
+          "x": "3",
+          "y": "-2"
+        }
+      ]
+    }
+  },
+  "caption": "p<0, q=-3p, r=-2의 한 대표 p=-1을 사용하면 x≤3의 근호곡선은 (3,-2)를 포함하고 x>3의 유리곡선은 y=-2 아래에서 이어진다.",
+  "accessibilityDescription": "경계 x=3에서 왼쪽 제곱근 조각은 닫힌 점 (3,-2)로 끝나고, 오른쪽 유리 조각은 x=3에서 아래로 발산하며 두 치역이 겹치지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "m13s0",
+      "condition": "대표 p=-1,q=3,r=-2의 근호 조각 x≤3",
+      "mappedTo": [
+        "graphPlan.curves.0.radicand",
+        "graphPlan.curves.0.domain",
+        "graphPlan.curves.0.domainStates"
+      ]
+    },
+    {
+      "id": "m13s1",
+      "condition": "x>3에서 원래 유리식(-2x+1)/(x-3)",
+      "mappedTo": [
+        "graphPlan.curves.1.numerator",
+        "graphPlan.curves.1.denominator",
+        "graphPlan.curves.1.domainStates"
+      ]
+    },
+    {
+      "id": "m13s2",
+      "condition": "경계점 (3,-2)의 포함 및 전체 치역 연결",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.axisTickValues.y"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "치역 (-∞,-2)와 [-2,∞)가 빈틈없이 결합되는 상황을 열린·닫힌 영역과 구체적인 곡선으로 표현한다."
+  ]
+}
