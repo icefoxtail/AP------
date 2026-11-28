@@ -140,8 +140,30 @@ GEOMETRY_BROWSER_EXECUTABLE=/usr/bin/chromium node archive/tools/geometry-equati
 
 ## Git/PR 병합 증거 및 다음 사이클 인수인계
 
-- 원격 최신 이동·열린 PR 전체 changed paths는 **병합 직전 다시 조회**하고 두 stem 직접 충돌을 재판정한다. main 직접 커밋 없이 전용 브랜치 정상 PR 병합만 허용한다.
-- 병합 PR: **후속 기록 필요**. 병합 SHA: **후속 기록 필요**. 최종 `origin/main` SHA: **후속 기록 필요**. 고유 변경 파일 **10개 예정**(9 JSON + 본 감사 문서); 각 파일의 로컬 `git hash-object`와 병합 후 원격 main 경로별 Git blob SHA **직접 전수 비교 예정**.
-- 위 값은 병합 후 확정되는 사실이므로 정상 병합 뒤 **동일 사이클의 보완 PR**을 통해 본 문서의 실제 수치로 대체한다. 비교 불일치나 merge 실패가 있으면 완료처럼 기록하지 않는다.
+- 병합 직전 최신 main은 `eb49d0753a4c064a1a13ffa6bd44de842040e799`; 열린 PR **89건·실제 경로 3,589건** 전수 재조사, 누락0. 두 대상 stem/본 문서에 해당하는 것은 **자체 제작 PR #3541의 정확한 10개 파일뿐**, 다른 PR 충돌0.
+- 제작 PR **[#3541](https://github.com/icefoxtail/AP------/pull/3541)**을 정상 squash 병합했다. 원격 병합 SHA **`8f549cd22ab5652392c7008507d1fa6c1f989c76`**, 병합 직후 `origin/main`도 동일했다. protected main 직접 커밋 없음.
+- 작성 브랜치 로컬 HEAD tree SHA `b8de7f50f0b4c204913eb7c0e2d012b4a8dba3d5`는 GitHub API에 10 blob으로 구성한 PR tree SHA와 정확히 같았다. GitHub 병합 뒤 별도 `git fetch origin main`을 실행, 각 파일마다 `git rev-parse origin/main:<path>`와 `git cat-file blob origin/main:<path> | git hash-object --stdin`을 독립 수행해 본래 로컬 Git blob SHA와 대조했다.
+
+| 고유 경로(`archive/tools/geometry-equation/production/plans/` 기준, 9건) | 원격 main Git blob SHA = 로컬 SHA |
+|---|---|
+| `22_매산중_1학기_기말_중3_유사/q14-solution.plan.json` | `ba867bb2d719f909941af481616f2d872106e128` |
+| `22_매산중_1학기_기말_중3_유사/q22-problem.plan.json` | `90f987215dd2c2165db0c82703973e55c6034da5` |
+| `22_매산중_1학기_기말_중3_유사/q24-problem.plan.json` | `678725fd501f739647d6be2f75daad9034920dcc` |
+| `22_매산중_1학기_기말_중3_유사/q24-solution.plan.json` | `bee487bd722fca7bc55a428d16b95289770a75f2` |
+| `22_신흥중_1학기_기말_중3_유사/q18-solution.plan.json` | `e67e66a980177448c2686537658085f25f5034ff` |
+| `22_신흥중_1학기_기말_중3_유사/q19-solution.plan.json` | `1eb2a7b8a927e887077fabef549b5d5887a150ee` |
+| `22_신흥중_1학기_기말_중3_유사/q20-solution.plan.json` | `b9451fa3d1cb19d426b3d89b4eb8b430f994c381` |
+| `22_신흥중_1학기_기말_중3_유사/q21-solution.plan.json` | `52baefb7cc04c59f8feddcb771e214fbff14d5cf` |
+| `22_신흥중_1학기_기말_중3_유사/q23-solution.plan.json` | `f0a49ce5bef13b9c958fff90804f5468a5cc5d52` |
+| `docs/operations/m3-sim-1final-22-maesan-22-sinheung-visual-audit-20261129.md` (초판) | `d992674bdcc2c068c008be6b5f58e02efc2cb48f` |
+
+- 제작 PR **고유 변경 파일 10 / 원격 경로별 readback 10 / 일치 10 / 불일치 0**. 마지막 문서 경로는 본 보완 PR로 다시 수정되는 자기 참조 파일이므로 ‘초판 SHA’를 보존한다. **최종 문서 blob의 별도 readback 및 보완 PR 병합 SHA는 보완 PR 병합 뒤 최종 보고에 기재**한다(문서 안에 자기 자신의 최종 SHA를 적어 무한 갱신하지 않는다).
 - Windows 큐는 **미접근 / 상태 미확인 / 체크·변경 없음**.
-- **그다음 두 시험지**는 현재 두 시험지의 병합 및 원격 readback 후 최신 tree/열린 PR 전체 파일 경로를 다시 확인해 선정한다. **다음 사이클은 선정만 하고 제작하지 않는다.**
+- 다음 후보 재선정 시 원격 main에서 두 JS 및 공식 plan 디렉터리를 별도 직접 조회했다. 병합 후 열린 PR **89건·실제 changed paths 3,597건**을 누락0으로 전수 재조회한 결과 아래 두 stem 관련 JS·SVG·legacy·production plan·감사 문서 변경 경로 충돌은 각각 **0건**이다. 다음 두 시험지는 **선정만 하고 아무 계획도 제작하지 않았다**.
+
+| 다음 사이클 선정(정확히 2건) | 원격 JS 문항 수 | 현 공식 plan 수 | 열린 PR 직접 충돌 |
+|---|---:|---:|---:|
+| `archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사.js` | 25 | 0 | 0 |
+| `archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사.js` | 21 | 0 | 0 |
+
+다음 작업은 반드시 새로운 호출·새 사이클로 시작한다. 당시 46문항·92 P/S축은 **선정 시점 예상치**이고, 착수 시 최신 JS로 다시 계산한다. 루트/아카이브 AGENTS와 `docs/agents/common.md`, `visual-svg.md`, `typebank-figure-plan-execution.md`, `git-evidence.md`, `outcome-method-review.md` 및 공식 `AUTHOR_GUIDE.md`를 다시 읽는다. 선정 시점의 증거를 최신으로 오인하지 않는다.
