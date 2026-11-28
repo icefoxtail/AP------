@@ -175,9 +175,41 @@ node archive/tools/geometry-equation/production/render-plan.mjs \
 
 - **병합 직전 재조회 1차 결과:** 원격 `main`은 시작 시 `f401c0478d031d765cfc8a39b5d2021dc4595219`에서 **`50582128ffc8bfbd9b10bd83cbee7c5b00239cd7`**로 이동했다. `git fetch origin main` 후 `git diff --name-only`로 확인한 이동 경로는 **고1 유사시험지 공식 계획 7파일**뿐이며 두 중3 대상 경로·본 감사 문서와 교집합 **0개**. 작업 브랜치를 최신 `origin/main`으로 정상 rebase했다.
 - 병합 직전 열린 PR 재전수: **87개 PR의 실제 변경 경로 3,573개(고유 3,432개)**, 각 PR 파일 경로 조회 누락·실패 **0개**, 삼산·왕운 두 stem 및 감사 문서와 직접 충돌 **0건**. 최초 전수와 숫자는 같지만 **새로 87개를 다시 독립 조회**한 결과다. 원격 main에서 두 공식 plan 폴더 파일 여전히 각 **0개** 확인.
-- 정상 제작 PR 생성 후 실제 main 병합 바로 전에도 원격 main 이동 여부와 최신 PR 경로를 다시 확인한다. 보호 규칙 우회·main 직접 커밋 금지.
-- **이 단락의 PR 번호·병합 SHA·개별 원격 SHA readback은 GitHub가 실제 병합한 이후에만 확정**한다. 추측해서 기입하지 않는다. 최초 제작 PR 병합 후 원격 main의 26개 고유 변경 파일(25개 실행형 plan+본 감사 문서)을 하나씩 가져와 로컬 `git hash-object <file>` SHA와 대조하고, 결과 및 보완 PR 증거를 정상 문서 보완 PR로 남긴다. 첫 PR과 보완 PR의 파일 SHA를 최종 원격 main에서 개별 재검산한다.
-- 최종 증거 보완 표: **병합 이후 채움**. 이 문서를 작성하는 시점에서는 PR 번호·병합 SHA·최종 파일별 readback 일치 수를 아직 확정할 수 없다.
+- **병합 직전 재조회 2차 결과:** PR 생성 도중 `main`은 다시 **`8a139cf3f36368069e727e7e30e3ce4fb71ba0bc`**로 이동했다. `50582128...`에서 이동한 변경 파일 **24개는 전부 고2 대수 관련 공식 계획/감사**였고 본 두 중3 stem과의 일치 **0건**. 원격 공식 plan 각 0개 재확인. 열린 PR은 자체 제작 #3522 포함 **88개**였고, 자체 PR을 제외한 **87개의 실제 변경 경로 3,573개(고유 3,432개)를 또 전수 조회**했다. 실패 0개, 직접 충돌 0건. #3522는 GitHub에서 정상 병합 가능 상태로 확인; 보호 규칙 우회 및 main 직접 커밋 없음.
+- **제작 PR [#3522](https://github.com/icefoxtail/AP------/pull/3522): 정상 main squash 병합 완료.** 병합 SHA **`152253f0e7bc8e8fb508d6c7d9269a9d8db26e9b`**. 첫 병합 직후 원격 main SHA 동일. 변경 고유 파일 **26개**(plan 25 + 본 감사문서 1).
+- **원격 파일별 독립 readback:** GitHub `fetch_file(ref=main,path=<각 26개 실제 경로>)`를 **26회** 호출하고 각 결과의 원격 Git blob SHA와 로컬 작성본 `git ls-tree HEAD`의 blob SHA를 파일별로 대조했다. **26/26 일치, 0 불일치, 조회 실패 0건**. 표는 첫 PR 직후의 개별 값이다. 이 문서의 blob은 뒤이은 *문서 보완 PR*에서 새로 바뀌므로, 보완 병합 후 **26개 전부를 최종 main에서 다시 readback**해야 한다.
+- 보완 PR은 이 표와 차기 2건의 선정 근거를 기록하는 **동일 사이클의 문서 단독 수정**이다. 보완 PR 번호·병합 SHA·최종 main SHA 및 최종 파일별 일치/불일치 수는 실제 보완 병합 뒤 확정하여 최종 보고한다. 병합 전 완료 체크 없음.
+
+### #3522 병합 직후 원격 main의 고유 26파일 개별 Git blob SHA readback
+
+| 실제 파일 경로 | 로컬 작성본 Git blob SHA | 원격 main 파일별 Git blob SHA | 결과 |
+|---|---|---|---|
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q15-problem.plan.json` | `08093520491321760421efc66157beeda7d21892` | `08093520491321760421efc66157beeda7d21892` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q15-solution.plan.json` | `614ba73a757fd7462c782d7b1d98710d13359a6e` | `614ba73a757fd7462c782d7b1d98710d13359a6e` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q17-problem.plan.json` | `a09963554ba1ac4c2d99edd4480b1bc0ebd6830e` | `a09963554ba1ac4c2d99edd4480b1bc0ebd6830e` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q17-solution.plan.json` | `d23c4ec9c8ef5eeae4719ef78655c167ffea0e4e` | `d23c4ec9c8ef5eeae4719ef78655c167ffea0e4e` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q19-problem.plan.json` | `0b618f80e5a08e074d501d59a068304dc3bd2e12` | `0b618f80e5a08e074d501d59a068304dc3bd2e12` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q19-solution.plan.json` | `1a49843d0260751504b5aef8e685e0fc0176e610` | `1a49843d0260751504b5aef8e685e0fc0176e610` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q20-problem.plan.json` | `0bbdef62502f9f60a95d9b36728478f4a325032c` | `0bbdef62502f9f60a95d9b36728478f4a325032c` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q20-solution.plan.json` | `22808ed36cb4fb308159cfbaf470785fe6e63065` | `22808ed36cb4fb308159cfbaf470785fe6e63065` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q22-problem.plan.json` | `9ed5977ab091dab675f7b09993057c8dbbbd231b` | `9ed5977ab091dab675f7b09993057c8dbbbd231b` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q22-solution.plan.json` | `21e297c226b55b8e4b0d35a3c9b198de8a8cf8b5` | `21e297c226b55b8e4b0d35a3c9b198de8a8cf8b5` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q23-problem.plan.json` | `951615cb6dd39546a2f62c64730a8475b97c9f8b` | `951615cb6dd39546a2f62c64730a8475b97c9f8b` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q23-solution.plan.json` | `ec4e3e12716d17707847f12fbe9cd29e56c54ad5` | `ec4e3e12716d17707847f12fbe9cd29e56c54ad5` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q14-problem.plan.json` | `0028a3471b24127958802586ccd99c0b0a69a784` | `0028a3471b24127958802586ccd99c0b0a69a784` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q14-solution.plan.json` | `ed9ed65069d5dfeb3c0a7bee217bab8eabcc0234` | `ed9ed65069d5dfeb3c0a7bee217bab8eabcc0234` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q15-problem.plan.json` | `a7ce15846c527d7dce40793ca6f34438755f6793` | `a7ce15846c527d7dce40793ca6f34438755f6793` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q15-solution.plan.json` | `9aaa012338d0b3fbe15f800ca5f36a1ece888c70` | `9aaa012338d0b3fbe15f800ca5f36a1ece888c70` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q16-problem.plan.json` | `759fb224ccd916b564e3f68af7c92054ede05164` | `759fb224ccd916b564e3f68af7c92054ede05164` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q16-solution.plan.json` | `575c17ca882d3c57552f743c30323afe63c9e7c0` | `575c17ca882d3c57552f743c30323afe63c9e7c0` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q18-problem.plan.json` | `4d8323bcd02f0b5950eba4e0701b9d618142b939` | `4d8323bcd02f0b5950eba4e0701b9d618142b939` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q18-solution.plan.json` | `06d07d080d6eb3288e13541c17f9c5c7f8ab9fd5` | `06d07d080d6eb3288e13541c17f9c5c7f8ab9fd5` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q20-problem.plan.json` | `81494872b7422062901086bd1089c985e0cb35fe` | `81494872b7422062901086bd1089c985e0cb35fe` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q20-solution.plan.json` | `d7b00e22a6e0318c2a5361b0b430271a5310e2da` | `d7b00e22a6e0318c2a5361b0b430271a5310e2da` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q22-solution.plan.json` | `8d3b4a4d1dc59e265d84b018a22672b02a5d203f` | `8d3b4a4d1dc59e265d84b018a22672b02a5d203f` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q23-problem.plan.json` | `13dabedebfcd488be992dfea642cd7a42c73e406` | `13dabedebfcd488be992dfea642cd7a42c73e406` | 일치 |
+| `archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q23-solution.plan.json` | `3f1ebf7ce8d9a2d78fa17c45b9e91e08438643a3` | `3f1ebf7ce8d9a2d78fa17c45b9e91e08438643a3` | 일치 |
+| `docs/operations/m3-sim-1final-26-samsan-26-wangun-visual-audit-20261129.md` | `99f50b9926c287ced4a64cc13be07067f875b2a9` | `99f50b9926c287ced4a64cc13be07067f875b2a9` | 일치 |
 
 ## 8. 다음 사이클 두 건은 선정만 수행(제작 없음)
 
@@ -194,7 +226,7 @@ node archive/tools/geometry-equation/production/render-plan.mjs \
 1. `archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사.js` — 후보 확인 시 24문항.
 2. `archive/exams/similar/middle/m3/1final/23_매산중_1학기_기말_중3_유사.js` — 후보 확인 시 27문항.
 
-예상 51문항·102개 P/S축이다. 작업 시작 시 **최신 원격 JS를 다시 조회**해 수량을 확정하고 정확히 두 시험지 한 사이클만 수행한다. 두 후보는 이 인수인계의 선정 시점에 원격 main 파일 존재, 공식 `production/plans/<stem>/` 각 0개, 당시 열린 PR 87건의 실제 변경 경로 3,573건 대조에서 직접 일치 0건이었다. 이 수치는 과거 증거이므로 반드시 새 fetch 및 열린 PR 파일 전수 재조회로 검증한다. 이미 완료됐거나 충돌하면 중3 유사시험지 중 공식 계획이 없는 안전한 두 건으로 대체하고 이유를 기록한다. 이전 제작 PR #3514/#3515, #3506/#3505, #3502 및 #3499, #3494, #3491, #3489, #3487, #3486, #3480, #3476, #3473, #3469, #3467, #3464, #3460, #3450, #3447, #3442, #3441, #3436 대상과 중복하지 않는다. 이번 26_삼산중·26_왕운중도 이미 처리했으므로 다음 사이클에 다시 건드리지 않는다.
+예상 51문항·102개 P/S축이다. 작업 시작 시 **최신 원격 JS를 다시 조회**해 수량을 확정하고 정확히 두 시험지 한 사이클만 수행한다. 두 후보는 이 인수인계의 선정 시점에 원격 main 파일 존재, 공식 `production/plans/<stem>/` 각 0개, 당시 열린 PR 87건의 실제 변경 경로 3,573건 대조에서 직접 일치 0건이었다. 이 수치는 과거 증거이므로 반드시 새 fetch 및 열린 PR 파일 전수 재조회로 검증한다. 이미 완료됐거나 충돌하면 중3 유사시험지 중 공식 계획이 없는 안전한 두 건으로 대체하고 이유를 기록한다. 이전 제작 PR **#3522**(본 사이클), #3514/#3515, #3506/#3505, #3502 및 #3499, #3494, #3491, #3489, #3487, #3486, #3480, #3476, #3473, #3469, #3467, #3464, #3460, #3450, #3447, #3442, #3441, #3436 대상과 중복하지 않는다. 이번 26_삼산중·26_왕운중도 이미 처리했으므로 다음 사이클에 다시 건드리지 않는다.
 
 필수 순서:
 
