@@ -1,0 +1,65 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1/2",
+          "-2",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-5/2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "원본처럼 꼭짓점이 y축 오른쪽·x축 아래에 있는 위로 열린 포물선의 개형.",
+  "accessibilityDescription": "원점 O를 지나는 좌표축과, 꼭짓점이 오른쪽 아래에 있는 위로 열린 포물선이다.",
+  "newVisualInformation": [
+    "원본 상대 위치와 부호만 보존하는 대표식 y=(1/2)x²−2x−1/2로 작도한다.",
+    "문제용 그림에 a,b,c의 부호나 정답 ①은 문자로 제시하지 않는다."
+  ],
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 다음 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "poly",
+      "condition": "a>0, 꼭짓점 x>0, y절편 c<0인 원본 개형의 대표곡선",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "v",
+      "condition": "오른쪽 아래 꼭짓점의 정적 위치",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ]
+}

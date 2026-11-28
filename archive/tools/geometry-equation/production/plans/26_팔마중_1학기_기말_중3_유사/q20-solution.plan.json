@@ -1,0 +1,142 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "9",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "5"
+      ],
+      "y": [
+        "5",
+        "9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        },
+        {
+          "id": "CH",
+          "from": "C",
+          "to": "H",
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABC",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "A(-1,0), B(5,0), C(2,9)과 수선 CH에서 밑변 6, 높이 9, 넓이 27을 구한다.",
+  "accessibilityDescription": "포물선의 두 근과 꼭짓점의 좌표를 표시하고 꼭짓점에서 x축으로 높이 9의 점선을 내린 해설 그림이다.",
+  "newVisualInformation": [
+    "원본에 없던 수선 CH와 수선의 발 H 및 풀이 좌표를 해설축에만 추가한다."
+  ],
+  "sourceQuote": "이차함수 $y = -x^2 + ax + b$의 그래프가 다음 그림과 같고",
+  "sourceConditions": [
+    {
+      "id": "poly",
+      "condition": "y=-x²+4x+5",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "a",
+      "condition": "근 A(-1,0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "b",
+      "condition": "근 B(5,0)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c",
+      "condition": "꼭짓점 C(2,9)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "ch",
+      "condition": "높이 9의 수선 CH",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    },
+    {
+      "id": "t",
+      "condition": "삼각형 ABC",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}

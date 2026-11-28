@@ -1,0 +1,333 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "DA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "EF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "FG",
+      "refs": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "GH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "HE",
+      "refs": [
+        "H",
+        "E"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "xside",
+        "from": "A",
+        "to": "B",
+        "label": "x",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "yside",
+        "from": "E",
+        "to": "F",
+        "label": "y",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "sum",
+        "at": [
+          5,
+          7
+        ],
+        "text": "x+y=14",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "delta",
+        "at": [
+          5,
+          4
+        ],
+        "text": "x-y=6",
+        "labelKind": "MATH",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "caption": "4(x+y)=56, x²−y²=84에서 x+y=14, x−y=6인 두 정사각형.",
+  "accessibilityDescription": "변 x와 y인 정사각형 안에 연립식의 합과 차를 표시한 풀이 그림이다.",
+  "newVisualInformation": [
+    "원본 정사각형과 변 라벨을 유지하면서 x+y=14, x-y=6만 해설축에 추가.",
+    "실제 해 x=10,y=4를 SOURCE_POINT의 좌표 차이로 검산."
+  ],
+  "sourceQuote": "오른쪽 그림과 같이 한 변의 길이가 각각 $x, y",
+  "sourceConditions": [
+    {
+      "id": "big",
+      "condition": "큰 정사각형 네 변, 큰 변 x",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "small",
+      "condition": "작은 정사각형 네 변, 작은 변 y",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "x",
+      "condition": "큰 정사각형의 변 길이 x",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "y",
+      "condition": "작은 정사각형의 변 길이 y",
+      "mappedTo": "planeMarks.dimensions[1]"
+    },
+    {
+      "id": "sum",
+      "condition": "둘레 합에서 x+y=14",
+      "mappedTo": "planeMarks.textLabels[0]"
+    },
+    {
+      "id": "diff",
+      "condition": "넓이 차에서 x-y=6",
+      "mappedTo": "planeMarks.textLabels[1]"
+    }
+  ]
+}

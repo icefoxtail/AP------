@@ -1,0 +1,207 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "AH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "base",
+        "from": "B",
+        "to": "C",
+        "label": "2x-4",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "height",
+        "from": "H",
+        "to": "A",
+        "label": "x+5",
+        "side": "RIGHT",
+        "style": "ARROW",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "area",
+        "at": [
+          3,
+          3
+        ],
+        "text": "x²+3x−10",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "밑변 2x−4와 넓이 x²+3x−10에서 높이 x+5를 얻는 해설도.",
+  "accessibilityDescription": "삼각형 꼭짓점에서 밑변으로 수선을 내리고 높이 x+5를 표시한다.",
+  "newVisualInformation": [
+    "원본에 없는 높이 AH와 수선의 발 H를 해설용으로 의도적 추가.",
+    "2(x²+3x−10)/(2x−4)=x+5를 x>2에서 검산."
+  ],
+  "sourceQuote": "오른쪽 그림과 같이 밑변의 길이가 $2x-4$인 삼각형",
+  "sourceConditions": [
+    {
+      "id": "triangle",
+      "condition": "원본 삼각형의 3변",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "base",
+      "condition": "밑변 2x-4",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "area",
+      "condition": "넓이 x²+3x-10",
+      "mappedTo": "planeMarks.textLabels[0]"
+    },
+    {
+      "id": "alt",
+      "condition": "높이를 나타내는 새 수선 AH",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "altDim",
+      "condition": "도출한 높이 x+5",
+      "mappedTo": "planeMarks.dimensions[1]"
+    }
+  ]
+}

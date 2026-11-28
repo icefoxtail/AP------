@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "steep",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "label": "y=4x^2"
+      },
+      {
+        "id": "middle",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=ax^2"
+      },
+      {
+        "id": "wide",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2/3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=(2/3)x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "계수의 크기가 4, a, 2/3 순서이므로 2/3<a<4인 세 포물선의 폭 비교.",
+  "accessibilityDescription": "좁은 4x², 중간의 미지 ax², 넓은 2/3x² 순서의 포물선을 보며 1/2이 범위에서 제외됨을 설명한다.",
+  "newVisualInformation": [
+    "폭의 순서로 2/3<a<4를 확인한다.",
+    "미지 포물선의 내부 대표계수 2는 정확한 원문 a의 값으로 주장하지 않는다."
+  ],
+  "sourceQuote": "세 이차함수 $y = ax^2$",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "주어진 y=4x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "a",
+      "condition": "2/3<a<4를 만족하는 대표 미지 그래프",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "주어진 y=(2/3)x²",
+      "mappedTo": "graphPlan.curves[2].coefficients"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "steep",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "label": "y=4x^2"
+      },
+      {
+        "id": "middle",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=ax^2"
+      },
+      {
+        "id": "wide",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2/3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=(2/3)x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "공통 원점 O를 지나는 세 포물선의 상대적인 폭을 비교하는 학생용 개형.",
+  "accessibilityDescription": "세 포물선은 같은 원점을 지나고 모두 위쪽으로 열리며 폭이 서로 다르다. 미지의 계수는 표시하지 않는다.",
+  "newVisualInformation": [
+    "원본의 세 곡선을 모두 실제 curves 필드에서 구현한다.",
+    "가운데 미지 곡선은 보기와 부등식의 상대 위치를 나타내는 대표 개형이며 계수 2는 그림에 표시하지 않는다."
+  ],
+  "sourceQuote": "세 이차함수 $y = ax^2$",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "주어진 좁은 곡선 y=4x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "a",
+      "condition": "2/3<a<4인 미지 곡선의 상대적 위치; 내부 대표값 2는 정답 확정값이 아님",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "주어진 넓은 곡선 y=(2/3)x²",
+      "mappedTo": "graphPlan.curves[2].coefficients"
+    },
+    {
+      "id": "o",
+      "condition": "공통 원점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}
