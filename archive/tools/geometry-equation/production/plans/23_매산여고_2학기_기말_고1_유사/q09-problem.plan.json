@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"두 함수 $f(x) = \\sqrt{x + 2}$, $g(x) = -\\dfrac{3x}{x + 2}$",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,8,-4,5],"curves":[{"id":"f","kind":"SQRT","radicand":["2","1"],"domain":["0","7"],"color":"BLUE","label":"f(x)"},{"id":"g","kind":"RATIONAL","numerator":["0","-3"],"denominator":["2","1"],"domain":["0","7"],"color":"WARM","label":"g(x)"}],"regions":[{"id":"S","between":["f","g"],"from":"0","to":"7","fill":"LIGHT"}],"axisTickValues":{"x":["7"],"y":["-2","2","3"]},"overlays":{"lines":[{"id":"left","x":"0","style":"DASHED","label":"x=0"},{"id":"right","x":"7","style":"DASHED","label":"x=7"}]}}
+  ,"caption":"두 함수 f(x)=√(x+2), g(x)=−3x/(x+2)와 세로 경계 x=0, x=7 사이의 닫힌 영역을 연하게 구분했다. 포함되는 정수 격자점과 개수는 표시하지 않는다.",
+  "accessibilityDescription":"0≤x≤7에서 위쪽 무리함수·아래쪽 유리함수와 양 끝 세로선으로 둘러싸인 영역만 음영으로 보여 준다.",
+  "sourceConditions":[{"id":"m09p1","condition":"위 경계 f=√(x+2), 아래 경계 g=−3x/(x+2)","mappedTo":["graphPlan.curves.0","graphPlan.curves.1"]},{"id":"m09p2","condition":"x=0,7 사이의 두 곡선으로 닫힌 영역, 정수격자점은 공개하지 않음","mappedTo":["graphPlan.regions.0","graphPlan.overlays.lines.0","graphPlan.overlays.lines.1"]}],
+  "newVisualInformation":["두 곡선이 실제 경계인 면적을 음영으로 표현해 '내부 또는 경계'의 의미를 전달한다."]
+}
