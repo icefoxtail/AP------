@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "무리함수 $f(x) = \\sqrt{2x - 4} + 2$에 대하여 $y = f(x)$의 그래프와 그 역함수 $y = f^{",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      8,
+      -0.5,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "-4",
+          "2"
+        ],
+        "offset": "2",
+        "domain": [
+          "2",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "inv",
+        "color": "WARM",
+        "label": "g(x)",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-2",
+          "1/2"
+        ],
+        "domain": [
+          "2",
+          "5"
+        ]
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "2",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "2"
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P",
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "원함수와 역함수는 직선 y=x에 대해 대칭이고, 교점 A(2,2)와 P(4,4) 사이 거리는 2√2이다.",
+  "accessibilityDescription": "오른쪽으로 증가하는 제곱근 곡선과 그 역곡선이 y=x 위 점 (2,2),(4,4)에서 만나고 두 점이 한 선분으로 연결된다.",
+  "sourceConditions": [
+    {
+      "id": "s11s1",
+      "condition": "해설의 f(x)=√(2x−4)+2와 x≥2",
+      "mappedTo": [
+        "graphPlan.curves.0.radicand",
+        "graphPlan.curves.0.offset",
+        "graphPlan.curves.0.domain"
+      ]
+    },
+    {
+      "id": "s11s2",
+      "condition": "역함수와 y=x 대칭",
+      "mappedTo": [
+        "graphPlan.curves.1.coefficients",
+        "graphPlan.curves.2"
+      ]
+    },
+    {
+      "id": "s11s3",
+      "condition": "교점 (2,2),(4,4)과 사이 거리",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.segments.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "단조 제곱근 그래프와 역함수의 두 교점이 y=x 위에 있다는 사실을 실제 곡선과 두 점으로 보인다."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "서술형 2. 함수 $f(x) = \\sqrt{3x + a} - 6$의 그래프가 원점을 지날 때, $a$의 값과 $f(x)$의",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -12,
+      6,
+      -13,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "36",
+          "3"
+        ],
+        "offset": "-6",
+        "domain": [
+          "-12",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "inv",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "4",
+          "1/3"
+        ],
+        "domain": [
+          "-6",
+          "1"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-12",
+          "6"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-12",
+        "-6"
+      ],
+      "y": [
+        "-12",
+        "-6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-12",
+          "y": "-6"
+        },
+        {
+          "id": "B",
+          "x": "-6",
+          "y": "-12"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "a=36에서 원곡선 f(x)=√(3x+36)−6의 시작점 (−12,−6), 역곡선 f⁻¹(x)=x²/3+4x의 시작점 (−6,−12), 두 곡선의 원점이 y=x 대칭임을 표시한다.",
+  "accessibilityDescription": "원점에서 만나는 증가 무리함수와 역포물선의 두 시작점 (−12,−6),(−6,−12)가 대각선에 대해 서로 교환되며 역함수는 x가 −6 이상이다.",
+  "sourceConditions": [
+    {
+      "id": "s22s1",
+      "condition": "원점 통과에서 a=36, f(x)=√(3x+36)−6",
+      "mappedTo": [
+        "graphPlan.curves.0.radicand",
+        "graphPlan.curves.0.offset",
+        "graphPlan.overlays.points.2"
+      ]
+    },
+    {
+      "id": "s22s2",
+      "condition": "역함수 x²/3+4x, x≥−6",
+      "mappedTo": [
+        "graphPlan.curves.1.coefficients",
+        "graphPlan.curves.1.domain"
+      ]
+    },
+    {
+      "id": "s22s3",
+      "condition": "서로 교환되는 정의역·치역 시작점",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.curves.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정의역 시작점이 역함수에서 좌표 순서를 바꿔 시작하고 원점을 유지하는 구조를 보여 준다."
+  ]
+}

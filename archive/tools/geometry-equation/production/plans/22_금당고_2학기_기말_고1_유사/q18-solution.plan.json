@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "단답형 1. 두 집합 $A = \\left\\{(x, y) ;\\middle|; y = \\dfrac{x^2 + n}{8},; x",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      10,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "0",
+          "1/8"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "inv",
+        "inverseOf": "f",
+        "color": "WARM",
+        "label": "g(x)"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "2",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "4",
+          "y": "4"
+        }
+      ]
+    }
+  },
+  "caption": "n=16인 해설의 두 곡선 y=(x²+16)/8 (x≥0), y=√(8x−16)은 대각선 y=x에서 단 하나의 접점 T(4,4)를 공유한다.",
+  "accessibilityDescription": "위로 열린 오른쪽 반포물선과 그 좌우가 뒤바뀐 제곱근 곡선이 대각선 위 점 (4,4)에 접한다.",
+  "sourceConditions": [
+    {
+      "id": "d18s0",
+      "condition": "n=16을 대입한 A의 오른쪽 반포물선",
+      "mappedTo": [
+        "graphPlan.curves.0.coefficients",
+        "graphPlan.curves.0.domain"
+      ]
+    },
+    {
+      "id": "d18s1",
+      "condition": "B는 A의 역함수로 x≥2",
+      "mappedTo": [
+        "graphPlan.curves.1.inverseOf"
+      ]
+    },
+    {
+      "id": "d18s2",
+      "condition": "유일한 교점은 T(4,4)",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.curves.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선과 그 역함수가 y=x 위의 중근에서 접하고 다른 교점이 없는 구조를 표시한다."
+  ]
+}
