@@ -1,0 +1,55 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "3",
+      "2",
+      "2"
+    ],
+    "phasePi": "-1/3",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "1/6",
+        "7/6"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0.5,
+      3.7
+    ],
+    "viewport": [
+      -0.4,
+      4.1,
+      -2,
+      6
+    ],
+    "axisTickPi": true,
+    "axisTickPiStep": "1/6",
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "5",
+        "-1"
+      ]
+    }
+  },
+  "caption": "최댓값 5, 최솟값 -1, 연속한 두 극대 x=π/6와 7π/6에서 코사인 함수의 진폭 3과 주기 π를 확인한다.",
+  "accessibilityDescription": "연속하는 최고점 두 곳과 그 사이 최저점이 나타난 코사인 그래프를 통해 진폭과 주기를 확인한다.",
+  "newVisualInformation": [
+    "최고·최저 높이, 극대의 거리 및 그로부터 얻는 코사인 곡선 한 주기"
+  ],
+  "sourceConditions": [
+    {
+      "id": "g29s",
+      "condition": "y=a cos b(x-c)+d, a>0,b>0,0<c<π, 최댓값 5·최솟값 -1, 연속 극대 x=π/6·7π/6",
+      "mappedTo": "graph"
+    }
+  ]
+}

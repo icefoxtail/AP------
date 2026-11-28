@@ -1,0 +1,65 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "ratePi": "1/6",
+    "coefficients": [
+      "18/5",
+      "4"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "24"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      0,
+      24
+    ],
+    "viewport": [
+      -1,
+      25,
+      0,
+      9
+    ],
+    "referenceLines": [
+      {
+        "id": "dock",
+        "y": "29/5",
+        "intersectionCount": 4
+      }
+    ],
+    "keyPoints": true,
+    "axisTickValues": {
+      "x": [
+        "6",
+        "12",
+        "18",
+        "24"
+      ],
+      "y": [
+        "29/5"
+      ]
+    }
+  },
+  "caption": "0≤x<24에서 해수면 높이 4+(18/5)sin(πx/6)과 접안 기준 높이 29/5를 비교한다.",
+  "accessibilityDescription": "하루 두 주기의 해수면 곡선에 접안 기준 수평선이 그려져 한 주기마다 접안 가능 구간이 한 번씩 나타난다.",
+  "sourceConditions": [
+    {
+      "id": "g21s",
+      "condition": "0≤x<24, h(x)=4+3.6 sin(πx/6), 접안 임계 높이 5.8m",
+      "mappedTo": "두 주기의 사인곡선과 y=29/5 기준 수평선"
+    }
+  ],
+  "newVisualInformation": [
+    "주기 12시간과 두 주기의 기준 높이 이상인 구간"
+  ]
+}
