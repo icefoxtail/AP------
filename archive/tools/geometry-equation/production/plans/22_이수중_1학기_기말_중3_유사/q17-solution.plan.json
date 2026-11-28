@@ -1,0 +1,64 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-16",
+          "8",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "4",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=−(x−4)²은 아래로 열린 포물선이며 꼭짓점은 (4,0)이다.",
+  "accessibilityDescription": "y=−(x−4)²은 아래로 열린 포물선이며 꼭짓점은 (4,0)이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "다음 중 이차함수 $y = -(x-4)^2$의 그래프를 바르게 설명한 것은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (4,0)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "V=(4, 0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

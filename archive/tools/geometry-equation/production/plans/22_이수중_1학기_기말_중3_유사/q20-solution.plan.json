@@ -1,0 +1,155 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1/1000"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-200",
+          "y": "40",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "200",
+          "y": "40",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "100",
+          "y": "10",
+          "coordinates": true
+        },
+        {
+          "id": "Foot",
+          "x": "100",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "TowerL0",
+          "x": "-200",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "TowerR0",
+          "x": "200",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "dropCable",
+          "from": "H",
+          "to": "Foot"
+        },
+        {
+          "id": "leftTower",
+          "from": "L",
+          "to": "TowerL0"
+        },
+        {
+          "id": "rightTower",
+          "from": "R",
+          "to": "TowerR0"
+        },
+        {
+          "id": "bridge",
+          "from": "TowerL0",
+          "to": "TowerR0"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "주탑 사이 400m, 높이 40m이므로 케이블은 y=x²/1000이며 중심에서 100m의 높이는 10m이다.",
+  "accessibilityDescription": "주탑 사이 400m, 높이 40m이므로 케이블은 y=x²/1000이며 중심에서 100m의 높이는 10m이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "어느 대교에서 주탑과 주탑 사이의 거리는 $400\\text{ m}$이고, 다리 위에서 주탑 꼭대기까지의 높이는 $40\\text{ m}$이다. 주탑과 주탑을 잇는 케이블이 다리의 한가운데 지점을 꼭짓점으로 하는 포물선 모양일 때, 한쪽 주탑에서 $100",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (0,0)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "L=(-200, 40)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "R=(200, 40)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "point2",
+      "condition": "C=(0, 0)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "point3",
+      "condition": "H=(100, 10)",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "towers",
+      "condition": "양 주탑 좌표 (±200,40)와 수평 거리 400m",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "visibleSegments",
+      "condition": "원본의 실제 연결 선분을 오버레이의 소비 필드에 대응",
+      "mappedTo": [
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.overlays.segments[2]",
+        "graphPlan.overlays.segments[3]"
+      ]
+    }
+  ]
+}
