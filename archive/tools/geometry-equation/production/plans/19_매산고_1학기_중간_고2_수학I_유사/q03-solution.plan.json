@@ -1,0 +1,22 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "3",
+    "shiftX": "1",
+    "coefficients": ["5", "1", "-4"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-2, 2.2],
+    "viewport": [-3, 3, -5, 18],
+    "axisTickValues": {"x": ["1"], "y": ["-4"]},
+    "overlays": {"lines": [{"id": "h", "slope": "0", "intercept": "-4"}], "points": [{"id": "P", "curveX": "1", "coordinates": true}]}
+  },
+  "caption": "y=5·3^(x−1)−4는 왼쪽으로 갈수록 수평점근선 y=−4에 가까워지며, 대표점 P(1,1)을 지난다.",
+  "accessibilityDescription": "증가하는 지수함수 곡선이 점 P(1,1)을 지나고, 곡선 아래에는 수평 점선 y=−4가 점근선으로 있다.",
+  "sourceConditions": [
+    {"id": "function", "condition": "y=5*3^(x-1)-4", "mappedTo": "graphPlan.coefficients"},
+    {"id": "asymptote", "condition": "x→−∞에서 y→−4", "mappedTo": "graphPlan.overlays.lines[0]"},
+    {"id": "reference", "condition": "x=1일 때 y=1", "mappedTo": "graphPlan.overlays.points[0]"}
+  ],
+  "newVisualInformation": ["−4가 x가 아닌 y의 점근선임을 수평 점선과 지수곡선의 접근 모양으로 보여 준다."]
+}
