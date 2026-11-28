@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "$f_1(3) = f_2(3) = 3$인 두 일차함수는 기울기를 각각 $a_1, a_2$ ($a_1 \\ne 0, a_2 \\ne 0$)라 하면 $f_1(x) = a",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      10,
+      -4,
+      10
+    ],
+    "curves": [
+      {
+        "id": "identity",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "BLUE",
+        "label": "f1(x)"
+      },
+      {
+        "id": "reflect",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "color": "WARM",
+        "label": "f2(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "8"
+      ],
+      "y": [
+        "-2",
+        "3",
+        "8"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "F",
+          "x": "3",
+          "y": "3"
+        },
+        {
+          "id": "A",
+          "x": "8",
+          "y": "8"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "-2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "values",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "공통 고정점 (3,3)을 지나는 가능한 두 직선 y=x와 y=−x+6을 비교하면 x=8에서 함수값 8과 −2를 확인한다.",
+  "accessibilityDescription": "공통점 (3,3)에서 교차하는 두 직선과 x=8에서 서로 다른 높이를 갖는 점 (8,8), (8,-2)가 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "m20s0",
+      "condition": "f1=x와 가능성 f2=-x+6의 두 직선",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "m20s1",
+      "condition": "공통 고정점 (3,3)과 x=8의 값 두 개",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2",
+        "graphPlan.overlays.segments.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "합성 조건에서 선택된 두 기울기가 고정점을 축으로 다르고 x=8 결과가 갈라짐을 실제 선과 점으로 나타낸다."
+  ]
+}
