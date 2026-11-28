@@ -1,0 +1,27 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "원점 O를 중심으로 하는 반지름 5의 원과 주어진 점 T(3,4)를 표시한다.",
+  "accessibilityDescription": "좌표평면에 원 x²+y²=25와 원 위의 점 T(3,4)를 표시한 발문 조건도. 접선은 표시하지 않았다.",
+  "sourceQuote": "원 $x^2+y^2=25$ 위의 점 $(3,4)$에서의 접선",
+  "sourceConditions": [
+    { "id": "c1", "condition": "x²+y²=25, 중심 O(0,0), 반지름 5", "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[3]", "displayCircles"] },
+    { "id": "c2", "condition": "원 위의 주어진 점 T(3,4)", "mappedTo": ["mathPlan.nodes[2]", "coordinateLabels"] }
+  ],
+  "newVisualInformation": [
+    "원과 주어진 점의 위치 관계를 좌표평면에 제시한다. 접선·수선·기울기·접선 방정식은 발문에 주어지지 않았으므로 표시하지 않는다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "X", "op": "NORMALIZATION_AXIS", "inputs": [], "args": { "length": { "kind": "integer", "value": "1" } }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "T", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "4" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "c", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": { "kind": "integer", "value": "5" } }, "outputType": "CIRCLE", "factRole": "GIVEN" }
+    ]
+  },
+  "displayPoints": ["O", "T"],
+  "displayCircles": ["c"],
+  "coordinateLabels": ["T"],
+  "coordinateCanvas": { "width": 680, "height": 540 }
+}
