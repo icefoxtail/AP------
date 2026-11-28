@@ -1,0 +1,135 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "triangleABO",
+          "points": [
+            "A",
+            "B",
+            "O"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "해설 삼각형 A(2,3),B(0,7),O(0,0)의 높이와 밑변을 그린다.",
+  "accessibilityDescription": "해설 삼각형 A(2,3),B(0,7),O(0,0)의 높이와 밑변을 그린다.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "[서술형 4] 이차함수 $y=x^2-4x+7$의 그래프의 꼭짓점을 $\\text{A}$, 그래프와 $y$축의 교점을 $\\text{B}$, 원점을 $\\te",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원문 다항식 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "field2",
+      "condition": "도형 points A",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "field3",
+      "condition": "도형 points B",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "field4",
+      "condition": "도형 points O",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "field5",
+      "condition": "도형 segments AB",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "field6",
+      "condition": "도형 segments BO",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "field7",
+      "condition": "도형 segments OA",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    },
+    {
+      "id": "field8",
+      "condition": "도형 polygons triangleABO",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "6",
+          "-4",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "-1",
+        "y": "8",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "6",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "8",
+          "coordinates": true
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "vertex"
+      ]
+    }
+  },
+  "caption": "두 근 (-3,0),(1,0), y절편 (0,6)으로 a=-2, 꼭짓점 (-1,8) 확인.",
+  "accessibilityDescription": "두 근 (-3,0),(1,0), y절편 (0,6)으로 a=-2, 꼭짓점 (-1,8) 확인.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "다음 이차함수의 그래프가 $x$축과 두 점 $(-3, 0)$, $(1, 0)$에서 만나고 $y$축과 점 $(0, 6)$에서 만날 때, 꼭짓점의 좌표를 ",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원문 다항식 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "field2",
+      "condition": "도형 points L",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "field3",
+      "condition": "도형 points R",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "field4",
+      "condition": "도형 points Y",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "field5",
+      "condition": "도형 points V",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-12",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vf",
+        "x": "0",
+        "y": "-12",
+        "marker": "NONE"
+      },
+      {
+        "id": "vleft",
+        "x": "-2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "vright",
+        "x": "2",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "corner",
+        "x": "0",
+        "y": "12",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "12",
+              "12",
+              "3"
+            ]
+          },
+          {
+            "coefficients": [
+              "12",
+              "-12",
+              "3"
+            ]
+          }
+        ],
+        "breakpoints": [
+          {
+            "x": "0",
+            "y": "12"
+          }
+        ],
+        "sourceDomain": {
+          "kind": "ALL_REALS"
+        },
+        "intersectionX": [
+          "-2",
+          "2"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "left",
+        "upper": "g",
+        "lower": "f",
+        "from": "-2",
+        "to": "0",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "right",
+        "upper": "g",
+        "lower": "f",
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "12",
+          "coordinates": true
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "vf",
+        "vleft",
+        "vright",
+        "corner"
+      ]
+    }
+  },
+  "caption": "세 포물선과 두 색칠 영역, 좌우 대칭 높이24로 도형 넓이 48을 설명.",
+  "accessibilityDescription": "세 포물선과 두 색칠 영역, 좌우 대칭 높이24로 도형 넓이 48을 설명.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "다음 그래프는 $y=3x^2$을 평행이동한 세 이차함수 $y=3(x-2)(x+2)$, $y=3(x-2)^2$, $y=3(x+2)^2$의 그래프이다. 세",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원문 다항식 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "field2",
+      "condition": "다른 곡선 g",
+      "mappedTo": "graphPlan.referenceCurves[0]"
+    },
+    {
+      "id": "field3",
+      "condition": "색칠 영역 left",
+      "mappedTo": "graphPlan.regions[0]"
+    },
+    {
+      "id": "field4",
+      "condition": "색칠 영역 right",
+      "mappedTo": "graphPlan.regions[1]"
+    },
+    {
+      "id": "field5",
+      "condition": "도형 points A",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "field6",
+      "condition": "도형 points B",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "field7",
+      "condition": "도형 points C",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "field8",
+      "condition": "도형 points D",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    }
+  ]
+}
