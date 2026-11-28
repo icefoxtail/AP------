@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-3, 5, -2, 5],
+    "curves": [
+      {"id": "f", "kind": "LOGARITHMIC", "base": "1/2", "coefficients": ["1", "1", "0", "0"], "domain": ["1/24", "4"], "color": "BLUE"},
+      {"id": "g", "kind": "EXPONENTIAL", "base": "1/2", "coefficients": ["1", "1", "0"], "domain": ["-9/4", "4"], "color": "WARM"}
+    ],
+    "axisTickValues": {"x": ["-2"], "y": []},
+    "overlays": {
+      "points": [{"id": "P", "x": "1/16", "y": "4", "coordinates": false}, {"id": "Q", "x": "-2", "y": "4", "coordinates": false}],
+      "lines": [{"id": "h", "slope": "0", "intercept": "4", "label": "y=b", "style": "DASHED"}]
+    }
+  },
+  "caption": "밑이 1/2인 로그함수와 그 역함수 곡선 위의 점 P(a,b), Q(−2,b)를 같은 수평선 위에 표시한다.",
+  "accessibilityDescription": "감소하는 로그 곡선 위의 P와 감소하는 역지수 곡선 위의 Q가 같은 높이의 점선 위에 있다. 가로축에는 주어진 Q의 x좌표 −2만 표기한다.",
+  "sourceConditions": [
+    {"id": "f", "condition": "P(a,b)는 y=log_(1/2) x 위", "mappedTo": ["graphPlan.curves[0]", "graphPlan.overlays.points[0]"]},
+    {"id": "inverse", "condition": "Q(-2,b)는 주어진 로그함수의 역함수 위", "mappedTo": ["graphPlan.curves[1]", "graphPlan.overlays.points[1]"]},
+    {"id": "height", "condition": "두 점은 y좌표 b가 같다", "mappedTo": "graphPlan.overlays.lines"}
+  ],
+  "newVisualInformation": ["문제에서 지정한 두 감소 곡선, Q의 x좌표 −2 및 P·Q의 공통 수평높이를 실제 표시한다."]
+}
