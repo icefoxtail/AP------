@@ -1,0 +1,24 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": ["3", "1/2", "2"],
+    "phasePi": "-3/4",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "5"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [0, 15.8],
+    "viewport": [-1, 17, -2, 7],
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {"x": ["1/2", "3/2", "7/2", "9/2"], "y": ["-1", "2", "5"]},
+    "referenceLines": [{"id": "mid", "y": "2", "intersectionCount": 3}]
+  },
+  "caption": "진폭 a=3, 중심선 d=2, 주기 4π에서 b=1/2, 상향 통과 조건에서 c=3/4를 얻어 f(x)=3cos(x/2−3π/4)+2이다.",
+  "accessibilityDescription": "코사인 곡선의 중심선 y=2와 상향 통과점 π/2, 9π/2, 극댓점 3π/2, 극솟점 7π/2가 눈금으로 표시되어 주기와 위상을 확인할 수 있다.",
+  "sourceConditions": [
+    {"id": "amplitude", "condition": "a=(5-(-1))/2=3, d=(5+(-1))/2=2", "mappedTo": "graphPlan.coefficients"},
+    {"id": "period", "condition": "T=9π/2−π/2=4π → b=1/2", "mappedTo": "graphPlan.axisTickValues.x"},
+    {"id": "phase", "condition": "π/2에서 위쪽으로 중심선을 건너므로 c=3/4", "mappedTo": "graphPlan.phasePi"}
+  ],
+  "newVisualInformation": ["실제 상향 통과와 극댓·극솟의 π 단위 위치가 구한 a,b,c,d와 일치함을 확인한다."]
+}
