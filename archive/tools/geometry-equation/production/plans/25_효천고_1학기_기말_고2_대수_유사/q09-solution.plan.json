@@ -1,0 +1,221 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "119",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "120",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "13"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "P"
+        ],
+        "value": 22.61986494804042,
+        "label": "θ",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAP",
+        "ownerSegment": "sAP",
+        "text": "24"
+      },
+      {
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "26"
+      },
+      {
+        "id": "lBP",
+        "ownerSegment": "sPB",
+        "text": "10",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 460,
+    "height": 360
+  },
+  "caption": "해설: 지름에 대한 원주각 APB가 직각이고, 피타고라스 정리로 BP=10을 얻는다.",
+  "accessibilityDescription": "해설: 지름에 대한 원주각 APB가 직각이고, 피타고라스 정리로 BP=10을 얻는다.",
+  "newVisualInformation": [
+    "직각 APB, 반지름 OP=OB, 해설에서 계산한 현 PB"
+  ],
+  "sourceConditions": [
+    {
+      "id": "g09",
+      "condition": "AB=26인 지름, OP=OA=OB=13, AP=24, ∠PAB=θ",
+      "mappedTo": [
+        "circ",
+        "sAB",
+        "sAP",
+        "aA",
+        "lAP",
+        "lAB"
+      ]
+    }
+  ],
+  "sourceQuote": "$\\overline{AB}$가 원 $O$의 지름이므로 $\\angle APB = 90^\\circ$이다. 피타고라스 정리에 의해  \n$$\\overline{BP} = \\sqrt{26^2 - 24^2} = \\sqrt{676 - 576} = 10$$  \n호 $PB$에 대한 원주각이 $\\angle PAB = \\theta$이므로 중심각은 $\\angle POB = 2\\theta$이고, $\\overline{OP} = \\overline{OB} = 13$이다.  \n삼각형 $POB$에서 코사인법칙을 적용하면  \n$$\\cos 2\\theta = \\frac{13^2 + 13^2 - 10^2}{2 \\times 13 \\times 13} = \\frac{169 + 169 - 100}{338} = \\frac{238}{338} = \\frac{119}{169}$$",
+  "rightAngles": [
+    {
+      "id": "raP",
+      "refs": [
+        "A",
+        "P",
+        "B"
+      ]
+    }
+  ]
+}

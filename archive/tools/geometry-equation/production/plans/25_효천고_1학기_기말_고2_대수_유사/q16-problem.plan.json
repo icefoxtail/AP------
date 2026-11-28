@@ -1,0 +1,239 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "axisX",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "axisY",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 430
+  },
+  "caption": "좌표축 위 다섯 점 A,B,C,D,E의 세 연속 수직 조건을 만족하는 대표 도식.",
+  "accessibilityDescription": "좌표축 위 다섯 점 A,B,C,D,E의 세 연속 수직 조건을 만족하는 대표 도식. 도형의 점·선과 주어진 조건을 시각적으로 나타낸다.",
+  "sourceQuote": "좌표축 위의 다섯 개의 점 $A(-a, 0)$, $B(0, b)$, $C(c, 0)$, $D(0, -d)$, $E(-e, 0)$ ($a, b, c, d, e > 0$, $a < b$, $e > a$)에 대하여 $\\overline{AB} \\perp \\overline{BC}$, $\\overline{BC} \\perp \\overline{CD}$, $\\overline{CD} \\perp \\overline{DE}$가 성립한다. 세 선분 $\\overline{AO}$, $2\\overline{OC}$, $\\overline{EA}$의 길이가 이 순서대로 등차수열을 이룰 때, 직선 $BC$의 기울기는? (단, $O$는 원점이다.) [4.7점]",
+  "sourceConditions": [
+    {
+      "id": "src16problem",
+      "condition": "A(-a,0), B(0,b), C(c,0), D(0,-d), E(-e,0) 및 AB⊥BC⊥CD⊥DE와 AO,2OC,EA의 등차 관계",
+      "mappedTo": [
+        "O",
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "sAB",
+        "sBC",
+        "sCD",
+        "sDE",
+        "axisX",
+        "axisY"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=1/2,b=1,c=2,d=4,e=8인 검산된 동형 대표 좌표로 조건만 표시, 수치/기울기는 숨김"
+  ],
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "rC",
+      "refs": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "C",
+        "D",
+        "E"
+      ]
+    }
+  ]
+}
