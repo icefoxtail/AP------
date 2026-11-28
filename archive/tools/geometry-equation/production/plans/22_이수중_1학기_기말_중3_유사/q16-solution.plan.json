@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "11",
+          "0",
+          "-1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "0",
+        "y": "11",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-4",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "0",
+          "y": "11",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "평행이동한 그래프 y=−x²/2+q가 (−4,3)을 지나므로 q=11이다.",
+  "accessibilityDescription": "평행이동한 그래프 y=−x²/2+q가 (−4,3)을 지나므로 q=11이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "이차함수 $y = -\\dfrac{1}{2}x^2$의 그래프를 $y$축의 방향으로 $q$만큼 평행이동하면 점 $(-4, 3)$을 지난다. 이때 $q$의 값은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (0,11)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "P=(-4, 3)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "V=(0, 11)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

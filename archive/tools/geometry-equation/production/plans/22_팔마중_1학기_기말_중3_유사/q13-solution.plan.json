@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -19,
+      19
+    ],
+    "curves": [
+      {
+        "id": "original",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=4x^2"
+      },
+      {
+        "id": "reflected",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-4x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "-16",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "y=4x²을 x축에 대칭시켜 y=−4x²; 점 (2,k)에서 k=−16이다.",
+  "accessibilityDescription": "y=4x²을 x축에 대칭시켜 y=−4x²; 점 (2,k)에서 k=−16이다.",
+  "newVisualInformation": [
+    "두 실제 함수의 계수·평행이동과 교점 또는 기준점을 엔진의 독립 곡선·점 데이터로 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y=4x^2$의 그래프와 $x$축에 대칭인 그래프가 점 $(2, k)$를 지날 때, $k$의 값은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "원포물선 y=4x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "reflect",
+      "condition": "x축 대칭인 y=−4x²",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "point",
+      "condition": "(2,−16)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

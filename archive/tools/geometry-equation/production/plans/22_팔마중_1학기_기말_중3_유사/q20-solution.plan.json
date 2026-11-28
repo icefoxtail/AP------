@@ -1,0 +1,86 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5/2",
+          "2",
+          "-1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "2",
+        "y": "9/2",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "9/2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "축 x=2와 x절편 간격 6에서 두 근 −1,5; a=1,b=5/2이므로 ab=5/2이다.",
+  "accessibilityDescription": "축 x=2와 x절편 간격 6에서 두 근 −1,5; a=1,b=5/2이므로 ab=5/2이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "이차함수 $y=-\\dfrac{1}{2}x^2+2ax+b$의 그래프의 축의 방정식은 $x=2$이고, 그래프가 $x$축과 만나는 두 점 사이의 거리가 $6$일 때, $ab$의 값은? (단, $a, b$는 수이다.) [5점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (2,9/2)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "A=(-1, 0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "B=(5, 0)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "point2",
+      "condition": "V=(2, 9/2)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

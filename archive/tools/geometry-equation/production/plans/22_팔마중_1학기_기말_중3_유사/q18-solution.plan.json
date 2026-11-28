@@ -1,0 +1,86 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "8",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "-4",
+        "y": "-9",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-4",
+          "y": "-9",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "-7",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=(x+4)²−9은 꼭짓점 (−4,−9), x절편 −7과 −1이므로 옳은 설명은 ④·⑤이다.",
+  "accessibilityDescription": "y=(x+4)²−9은 꼭짓점 (−4,−9), x절편 −7과 −1이므로 옳은 설명은 ④·⑤이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "이차함수 $y=x^2+8x+7$의 그래프에 대한 설명으로 옳은 것을 모두 고르면? (정답 2개) [4점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (-4,-9)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "V=(-4, -9)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "A=(-7, 0)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "point2",
+      "condition": "B=(-1, 0)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "40",
+          "-5"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "4",
+        "y": "80",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T1",
+          "x": "3",
+          "y": "75",
+          "coordinates": true
+        },
+        {
+          "id": "T2",
+          "x": "5",
+          "y": "75",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "4",
+          "y": "80",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "h(t)=40t−5t²에서 높이 75m가 되는 시각은 3초와 5초이며 최고점은 (4,80)이다.",
+  "accessibilityDescription": "h(t)=40t−5t²에서 높이 75m가 되는 시각은 3초와 5초이며 최고점은 (4,80)이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "지면에서 초속 $40\\text{ m}$로 똑바로 위로 던져 올린 물체의 $x$초 후의 높이는 $(40x - 5x^2)\\text{ m}$라고 한다. 이 물체의 높이가 $75\\text{ m}$가 되는 것은 던져 올린 지 몇 초 후인가? [5점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (4,80)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "T1=(3, 75)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "T2=(5, 75)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "point2",
+      "condition": "V=(4, 80)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

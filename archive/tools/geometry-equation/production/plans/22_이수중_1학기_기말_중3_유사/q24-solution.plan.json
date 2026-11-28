@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      6,
+      -46,
+      5
+    ],
+    "curves": [
+      {
+        "id": "original",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-2x^2"
+      },
+      {
+        "id": "translated",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-29",
+          "16",
+          "-2"
+        ],
+        "domain": [
+          "2",
+          "6"
+        ],
+        "label": "y=-2(x-4)^2+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "3",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "y=−2x²을 오른쪽 4, 위쪽 3 이동하면 y=−2(x−4)²+3=−2x²+16x−29, a+b+c=−15.",
+  "accessibilityDescription": "y=−2x²을 오른쪽 4, 위쪽 3 이동하면 y=−2(x−4)²+3=−2x²+16x−29, a+b+c=−15.",
+  "newVisualInformation": [
+    "두 실제 함수의 계수·평행이동과 교점 또는 기준점을 엔진의 독립 곡선·점 데이터로 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y = -2x^2$의 그래프를 $x$축의 방향으로 $4$만큼, $y$축의 방향으로 $3$만큼 평행이동하였더니 이차함수 $y = ax^2 + bx + c$의 그래프와 일치하였다. 이때, $a + b + c$의 값을 구하여라. (단, $a$, ",
+  "sourceConditions": [
+    {
+      "id": "base",
+      "condition": "원함수 y=−2x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "shift",
+      "condition": "오른쪽 4, 위쪽 3의 전개계수",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "평행이동 꼭짓점(4,3)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}
