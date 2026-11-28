@@ -1,0 +1,14 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric", "function": "COS", "coefficients": ["3", "2", "1"], "phasePi": "-1/2",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "2"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [0, 6.3], "viewport": [-0.4, 6.8, -3, 5], "axisTickPi": true,
+    "axisTickPiStep": "1/4",
+    "axisTickValues": {"x": [], "y": ["4", "-2", "1"]}
+  },
+  "caption": "y=3cos(2x−π/2)+1의 최고점과 기준선 y=1을 보며 보기의 점이 곡선 위에 있는지 비교한다.",
+  "accessibilityDescription": "가운데 높이 1을 오가는 코사인 곡선은 x=π/4에서 높이 4에 이른다.",
+  "sourceConditions": [{"id": "source", "condition": "y=3cos(2x−π/2)+1의 그래프 성질 중 참인 보기", "mappedTo": "TRIGONOMETRIC_GRAPH"}],
+  "newVisualInformation": ["평행이동된 중심선과 진폭 3", "x=π/4에서의 최댓값"]
+}

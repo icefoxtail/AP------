@@ -1,0 +1,15 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [38, 42, 37, 45],
+    "curves": [
+      {"id": "f", "kind": "EXPONENTIAL", "base": "41", "shiftX": "41", "coefficients": ["1", "1", "39"], "domain": ["38", "42"], "label": "y=41^(x-41)+39"},
+      {"id": "diagonal", "kind": "LINE", "coefficients": ["0", "1"], "domain": ["38", "42"], "style": "DASHED", "label": "y=x"}
+    ],
+    "axisTickValues": {"x": ["39", "41"], "y": ["39", "41"]}
+  },
+  "caption": "a=41에서 증가하는 지수곡선과 직선 y=x가 서로 다른 두 점에서 만남을 확인하는 해설 도식이다.",
+  "accessibilityDescription": "y=41의 x-41제곱에 39를 더한 곡선과 대각선 y=x가 두 곳에서 교차한다.",
+  "sourceConditions": [{"id": "source", "condition": "f(x)=a^(x-a)-a+80과 역함수의 교점 개수, 최소 자연수 a", "mappedTo": "A_EQUALS_41_SOLUTION_CASE"}],
+  "newVisualInformation": ["해설의 첫 가능 사례 a=41의 두 고정점"]
+}
