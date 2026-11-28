@@ -1,0 +1,40 @@
+{
+  "capability":"construction-spike-v1",
+  "sourceQuote":"정삼각형의 세 변의 중점을 차례로 이어 정삼각형을 합동인 $4$개의 작은 삼각형으로 나눈다.",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"V1","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"V2","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"V3","op":"POLAR_POINT","inputs":["V1","V2"],"args":{"length":{"kind":"integer","value":"6"},"angleDeg":{"kind":"integer","value":"60"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"M12","op":"MIDPOINT","inputs":["V1","V2"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"M23","op":"MIDPOINT","inputs":["V2","V3"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"M31","op":"MIDPOINT","inputs":["V3","V1"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints":["V1","V2","V3","M12","M23","M31"],
+  "hiddenPointNames":["V1","V2","V3","M12","M23","M31"],
+  "hiddenPointStyle":"NONE",
+  "displaySegments":[
+    {"id":"edge1","refs":["V1","M12"]},{"id":"edge2","refs":["M12","V2"]},
+    {"id":"edge3","refs":["V2","M23"]},{"id":"edge4","refs":["M23","V3"]},
+    {"id":"edge5","refs":["V3","M31"]},{"id":"edge6","refs":["M31","V1"]},
+    {"id":"inner1","refs":["M12","M23"]},{"id":"inner2","refs":["M23","M31"]},{"id":"inner3","refs":["M31","M12"]}
+  ],
+  "coordinateCanvas":{"width":650,"height":500},
+  "planeMarks":{"textLabels":[
+    {"id":"regionA","at":[3,1.732],"text":"A"},
+    {"id":"regionB","at":[1.5,0.86],"text":"B"},
+    {"id":"regionC","at":[4.5,0.86],"text":"C"},
+    {"id":"regionD","at":[3,3.46],"text":"D"},
+    {"id":"regionE","at":[3,-0.9],"text":"E"}
+  ]},
+  "caption":"변의 중점을 연결해 나눈 정삼각형 내부의 가운데 영역 A와 세 모서리 영역 B·C·D, 바깥 영역 E를 나타낸 문제 배치다. 색 배정과 경우의 수는 밝히지 않는다.",
+  "accessibilityDescription":"큰 정삼각형의 세 변 중점을 연결하여 작은 정삼각형 넷으로 분할했다. 가운데는 A, 바깥쪽의 세 칸은 B·C·D이고 큰 삼각형 아래 바깥 공간에 E가 있다.",
+  "sourceConditions":[
+    {"id":"j07p1","condition":"큰 정삼각형과 세 변 중점을 이은 네 합동 정삼각형은 설명용 한 변 6의 정확한 닮음 도식","mappedTo":["mathPlan.nodes.0","mathPlan.nodes.1","mathPlan.nodes.2","mathPlan.nodes.3","mathPlan.nodes.4","mathPlan.nodes.5","displaySegments"]},
+    {"id":"j07p2","condition":"중앙 A, 꼭짓점 쪽 B·C·D, 바깥 E는 다섯 영역 이름이며 색이 아니다","mappedTo":["planeMarks.textLabels.0","planeMarks.textLabels.1","planeMarks.textLabels.2","planeMarks.textLabels.3","planeMarks.textLabels.4"]}
+  ],
+  "newVisualInformation":["원문이 말한 변 중점·분할선을 실제 엔진 SOURCE_POINT·MIDPOINT·POLAR_POINT·displaySegments로 표현한다.","A는 B,C,D와 변을 공유하고 E도 B,C,D와 접하지만 A와 E는 접하지 않는 인접 구조를 정답 노출 없이 실제 영역 이름 라벨로 보여 준다."]
+}
