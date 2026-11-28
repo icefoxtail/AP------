@@ -1,0 +1,252 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "20"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "BE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "EC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    }
+  ],
+  "hiddenPointNames": [],
+  "coordinateCanvas": {
+    "width": 530,
+    "height": 450
+  },
+  "caption": "AB²+AC²=BC²에서 q+(p/2)²=(x+p/2)², x=(−p+√(p²+4q))/2.",
+  "accessibilityDescription": "AB²+AC²=BC²에서 q+(p/2)²=(x+p/2)², x=(−p+√(p²+4q))/2.",
+  "newVisualInformation": [
+    "문제축과 동일 도형에 풀이용 길이·식 표식을 추가",
+    "원본 직각삼각형의 AB:AC=3:4 비율을 정수 좌표 배율5로 일치시킨 대표 모형"
+  ],
+  "sourceQuote": "다음은 데카르트가 $x^2 + px = q$ (단, $p > 0, q > 0$) 꼴의 이차방정식의 양수인 해를 도형을 이용하여 찾는 방법을 설명하는 과정이다. (가)에 알맞은 등식을 쓰고, (나)를 구하는 과정을 서술하시오.",
+  "rightAngles": [
+    {
+      "id": "rightA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "rootq",
+        "ownerSegment": "AB",
+        "text": "√q"
+      },
+      {
+        "id": "halfP",
+        "ownerSegment": "AC",
+        "text": "p/2"
+      },
+      {
+        "id": "rootx",
+        "ownerSegment": "BE",
+        "text": "x"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A의 정확한 작도 원시 연산",
+      "mappedTo": "mathPlan.nodes[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "B의 정확한 작도 원시 연산",
+      "mappedTo": "mathPlan.nodes[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "C의 정확한 작도 원시 연산",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "c4",
+      "condition": "E의 정확한 작도 원시 연산",
+      "mappedTo": "mathPlan.nodes[3]"
+    },
+    {
+      "id": "c5",
+      "condition": "circ의 정확한 작도 원시 연산",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "c6",
+      "condition": "선분 AB 실제 작도",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "c7",
+      "condition": "선분 AC 실제 작도",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "c8",
+      "condition": "선분 BE 실제 작도",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "c9",
+      "condition": "선분 EC 실제 작도",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "c10",
+      "condition": "원 circ 실제 작도",
+      "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "c11",
+      "condition": "rootq의 실제 그리기 표식",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "c12",
+      "condition": "halfP의 실제 그리기 표식",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "c13",
+      "condition": "rootx의 실제 그리기 표식",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "8",
+          "0",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "8",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "8"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "8",
+          "coordinates": false
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "원본의 x절편 -2,2와 y절편 8인 아래로 열린 포물선; 함수 계수는 표시하지 않음.",
+  "accessibilityDescription": "원본의 x절편 -2,2와 y절편 8인 아래로 열린 포물선; 함수 계수는 표시하지 않음.",
+  "newVisualInformation": [
+    "원본 SVG·본문 기하 조건을 실제 엔진 점·선·곡선 필드로 재구성; 미지 정답 라벨 없음"
+  ],
+  "sourceQuote": "그림과 같은 그래프를 나타내는 이차함수의 식을 구하고, 그 과정을 서술하시오. [4점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "points A의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "points B의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c5",
+      "condition": "points Y의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "3",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "3",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "-4",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AO",
+          "from": "A",
+          "to": "O"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D"
+        },
+        {
+          "id": "DC",
+          "from": "D",
+          "to": "C"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "O"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "lines": [
+        {
+          "id": "L1",
+          "x": "1",
+          "style": "DASHED",
+          "label": "l"
+        },
+        {
+          "id": "L4",
+          "slope": "0",
+          "intercept": "-4",
+          "style": "DASHED",
+          "label": "h"
+        }
+      ]
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "-4"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "두 이차함수의 원본 포물선과 A,B,C,D,O, △ABO, BD:CD의 실제 선분; 계수 a,b 숨김.",
+  "accessibilityDescription": "두 이차함수의 원본 포물선과 A,B,C,D,O, △ABO, BD:CD의 실제 선분; 계수 a,b 숨김.",
+  "newVisualInformation": [
+    "원본 SVG·본문 기하 조건을 실제 엔진 점·선·곡선 필드로 재구성; 미지 정답 라벨 없음",
+    "원본 SVG의 두 보조 직선 x=1 및 y=-4를 DASHED 실제 라인으로 추가; P축은 y=-4 숫자 라벨을 h로 대체"
+  ],
+  "sourceQuote": "다음 그림은 이차함수 $y = ax^2$, $y = bx^2$의 그래프이다. $y = ax^2$의 그래프 위의 두 점을 $\\mathrm{A, B}$라 하고, $y = bx^2$의 그래프 위의 점을 $\\mathrm{C}$라 하",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "제2곡선 g의 함수식과 대응 교점",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    },
+    {
+      "id": "c4",
+      "condition": "points O의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c5",
+      "condition": "points A의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c6",
+      "condition": "points B의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "c7",
+      "condition": "points C의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "c8",
+      "condition": "points D의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[4]"
+    },
+    {
+      "id": "c9",
+      "condition": "segments AB의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "c10",
+      "condition": "segments AO의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "c11",
+      "condition": "segments BO의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    },
+    {
+      "id": "c12",
+      "condition": "segments BD의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    },
+    {
+      "id": "c13",
+      "condition": "segments DC의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[4]"
+    },
+    {
+      "id": "c14",
+      "condition": "polygons T의 기하 사실",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    },
+    {
+      "id": "xGuide",
+      "condition": "원본 B,C,D를 지나는 x=1 점선 보조직선",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "yGuide",
+      "condition": "원본 C를 지나는 수평 y=-4 점선(학생용은 보조선 h로 무수치 표기)",
+      "mappedTo": "graphPlan.overlays.lines[1]"
+    }
+  ]
+}
