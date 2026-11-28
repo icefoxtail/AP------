@@ -208,11 +208,35 @@ node archive/tools/geometry-equation/production/render-plan.mjs --item .tmp/rend
 
 ## 6. 병합 전후 Git blob 증거
 
-- 제작용 별도 브랜치의 정상 PR 경유 예정. **main 직접 커밋 금지**.
+- 제작용 별도 브랜치와 정상 PR 경유, **main 직접 커밋 없음**.
 - 병합 직전 `origin/main` SHA `3e8eaa48fa9b96f33c8c91a585537a245e532452`; PR **88/88**, 실제 파일 경로 **3,579** 전수 재수집, target 직접 충돌0; 시작 SHA와 달라진 새 main에서도 배정 두 공식 plan 0개를 Git tree에서 재확인.
-- 제작 PR 번호/머지 SHA: [병합 후 정상 보완 PR로 확정].
-- Git 증거 보완 PR 번호/머지 SHA: [있으면 병합 후 확정].
-- 최종 원격 main SHA 및 모든 고유 변경 파일별 `git hash-object` 로컬 SHA 대 `origin/main:<경로>` 원격 Git blob SHA readback: [병합 후 확정].
+- 제작 **PR #3538**, 정상 squash 병합 SHA **`4424c0195c46cf41752dfa4b7e15850e6a326d28`**. 이 PR의 실제 변경 파일 조회 **21건**과 로컬 고유 파일 목록 **21건** 일치.
+- 제작 병합 직후 원격 `origin/main=4424c0195c46cf41752dfa4b7e15850e6a326d28` fetch. 아래 21개 모든 파일마다 `git hash-object <로컬 작성본>`, `git rev-parse origin/main:<경로>`, `git show origin/main:<경로> | git hash-object --stdin`에 상당하는 **실제 바이트별 원격 readback**을 각각 독립 실행. **21/21 일치, 불일치0**. 원격 Git blob SHA 하나만 읽은 것이 아니라 해당 경로 본문을 재읽고 다시 해시함.
+- Git 증거 보완 PR은 정상 작업 브랜치/PR로 이 문서 자체를 추가 수정하고, 그 보완 PR의 병합 SHA 및 최종 readback은 동일 사이클 최종 보고에 명시한다. 최종 원격 main SHA는 보완 PR 병합 후 확정한다.
+
+| 고유 변경 파일 경로 | 로컬 작성본 Git blob SHA | 제작 병합 후 원격 main blob SHA | 검증 |
+|---|---|---|---|
++| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q16-solution.plan.json` | `35ddb252f58c55aa788a24dc2147f73afa39c211` | `35ddb252f58c55aa788a24dc2147f73afa39c211` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q17-problem.plan.json` | `42db979cba43452c67694430805330d8d49c4bf9` | `42db979cba43452c67694430805330d8d49c4bf9` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q17-solution.plan.json` | `f310828d088629570e6046eadbb25989d04d0f88` | `f310828d088629570e6046eadbb25989d04d0f88` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q19-solution.plan.json` | `598cbbfb9314f22b128a02b0bcdafd4c98332e06` | `598cbbfb9314f22b128a02b0bcdafd4c98332e06` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q20-problem.plan.json` | `e1c7272738e32a0e135ccf40a73913e712a4cbed` | `e1c7272738e32a0e135ccf40a73913e712a4cbed` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q20-solution.plan.json` | `f59917273e8db1dc83b51b858c2e813adf43d778` | `f59917273e8db1dc83b51b858c2e813adf43d778` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q22-problem.plan.json` | `1adae79cfb63b75dd30c5caa7734832d791977f5` | `1adae79cfb63b75dd30c5caa7734832d791977f5` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q22-solution.plan.json` | `dc1480ff61ad649abc7887531989762719409bd9` | `dc1480ff61ad649abc7887531989762719409bd9` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q23-solution.plan.json` | `53be24edd6241756378d31a2b229e2fea4c1ca29` | `53be24edd6241756378d31a2b229e2fea4c1ca29` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q24-solution.plan.json` | `a589691b52fb2d35f93dd53bc8a5d21ca53fe272` | `a589691b52fb2d35f93dd53bc8a5d21ca53fe272` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q13-problem.plan.json` | `10356c97e7596b8c56f3ff9dad469fa9277ad97b` | `10356c97e7596b8c56f3ff9dad469fa9277ad97b` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q13-solution.plan.json` | `13941cd51f20217f79d74685341dacc03d08f9df` | `13941cd51f20217f79d74685341dacc03d08f9df` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q14-solution.plan.json` | `83ea4177127eab461368cfbd5e3b90c315eaae71` | `83ea4177127eab461368cfbd5e3b90c315eaae71` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q15-problem.plan.json` | `38d29333a5ab27f8ad1da17899bbdd27b640d608` | `38d29333a5ab27f8ad1da17899bbdd27b640d608` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q15-solution.plan.json` | `d68b1a578eef2cdd3b0d53d6ed2d8449b8a9e54e` | `d68b1a578eef2cdd3b0d53d6ed2d8449b8a9e54e` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q18-problem.plan.json` | `daf54f24f95db5951eb4697af209c6db7a12acbe` | `daf54f24f95db5951eb4697af209c6db7a12acbe` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q18-solution.plan.json` | `d4f9711935aa65933021e9f5788f620185e84ce4` | `d4f9711935aa65933021e9f5788f620185e84ce4` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q19-problem.plan.json` | `9221fd1fd8af39572a8b820f7eb19fbf846b13f8` | `9221fd1fd8af39572a8b820f7eb19fbf846b13f8` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q19-solution.plan.json` | `442f6a12878ffd0c831a469b1746e4c3cbbdd7e5` | `442f6a12878ffd0c831a469b1746e4c3cbbdd7e5` | 일치 |
+| `archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q20-solution.plan.json` | `f285fffe481dd0b90ea1042126543aa61bce363a` | `f285fffe481dd0b90ea1042126543aa61bce363a` | 일치 |
+| `docs/operations/m3-sim-1final-23-yeonhyang-23-pungdeok-visual-audit-20261129.md` | `af8717d2fd4baf4ac926c53d4a157df22f61d871` | `af8717d2fd4baf4ac926c53d4a157df22f61d871` | 일치 |
 - 완료 게이트: 원본 BLOCKED 3축 및 렌더·학생/A4 NOT_RUN이 남아 시험지 전체 **미완료**, Windows 큐 **미접근 / 상태 미확인 / 체크·변경 없음**.
 
 ## 7. 선정만 한 그다음 두 중3 유사시험지
