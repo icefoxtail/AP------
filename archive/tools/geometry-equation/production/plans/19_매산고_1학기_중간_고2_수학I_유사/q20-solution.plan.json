@@ -1,0 +1,44 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"O","op":"NORMALIZATION_ORIGIN","inputs":[],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"U","op":"NORMALIZATION_AXIS","inputs":[],"args":{"length":{"kind":"integer","value":"1"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"expression","op":"div","args":[{"kind":"integer","value":"3"},{"kind":"integer","value":"5"}]},{"kind":"expression","op":"div","args":[{"kind":"integer","value":"-4"},{"kind":"integer","value":"5"}]}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"R","op":"TRANSLATE_POINT","inputs":["A"],"args":{"dx":{"kind":"integer","value":"0"},"dy":{"kind":"integer","value":"-1"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"ray","op":"LINE_THROUGH","inputs":["O","P"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"vertical","op":"LINE_THROUGH","inputs":["A","R"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"xaxis","op":"LINE_THROUGH","inputs":["O","A"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"B","op":"LINE_INTERSECTION","inputs":["ray","vertical"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"C","op":"PERPENDICULAR_FOOT","inputs":["A","ray"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"D","op":"PERPENDICULAR_FOOT","inputs":["C","xaxis"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"circle","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"1"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "displayCircles": ["circle"],
+  "displaySegments": [
+    {"id":"sOC","refs":["O","C"]},{"id":"sCP","refs":["C","P"]},{"id":"sPB","refs":["P","B"]},
+    {"id":"sOD","refs":["O","D"]},{"id":"sDA","refs":["D","A"]},
+    {"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sCD","refs":["C","D"]},
+    {"id":"sBC","refs":["B","C"]}
+  ],
+  "displayPoints": ["O","A","P","B","C","D"],
+  "rightAngles": [{"id":"rC","refs":["A","C","O"]},{"id":"rD","refs":["C","D","O"]}],
+  "planeMarks": {"regions": [
+    {"id":"s1","fill":"BLUE","shapes":[{"polygon":["O","C","D"]}]},
+    {"id":"s2","fill":"WARM","shapes":[{"polygon":["A","B","C"]}]}
+  ]},
+  "axisTickValues": {"x": ["1"], "y": []},
+  "coordinateCanvas": {"width": 640, "height": 480},
+  "caption": "대표 배치에서 파란 직각삼각형 OCD와 주황 직각삼각형 ABC를 분리해 밑변·높이의 비를 비교한다.",
+  "accessibilityDescription": "단위원의 제4사분면에서 두 수선을 그린 후 삼각형 OCD와 ABC의 서로 다른 넓이를 두 색으로 표시한다.",
+  "sourceConditions": [
+    {"id":"representative","condition":"P=(3/5,-4/5)는 제4사분면의 정확한 대표값이며 일반 θ의 결론을 대신하지 않는다","mappedTo":"mathPlan.nodes.P"},
+    {"id":"right","condition":"AC는 OP에 수직, CD는 x축에 수직","mappedTo":"mathPlan.nodes.C,D;rightAngles.rC,rD"},
+    {"id":"area","condition":"S1=삼각형 OCD 넓이, S2=삼각형 ABC 넓이","mappedTo":"planeMarks.regions.s1,s2"}
+  ],
+  "newVisualInformation": ["풀이에 쓰는 두 수선과 직각", "넓이 S1,S2가 어느 두 삼각형인지 구분"]
+}

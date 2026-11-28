@@ -1,0 +1,17 @@
+{
+  "capability": "solid-figure-v1",
+  "net": {
+    "kind": "CONE",
+    "radius": 3,
+    "slant": 24,
+    "dims": [{"part": "radius"}, {"part": "arc"}, {"part": "angle"}, {"part": "slant"}]
+  },
+  "caption": "밑면 반지름 3, 모선 24인 원뿔의 전개도: 부채꼴의 중심각은 π/4이고 호 길이는 6π이다.",
+  "accessibilityDescription": "원뿔 전개도의 부채꼴 반지름은 모선 24이고 호는 밑면 둘레 6π와 같다.",
+  "sourceConditions": [
+    {"id": "radius", "condition": "원뿔 밑면 반지름 3", "mappedTo": "net.radius"},
+    {"id": "angle", "condition": "옆면 부채꼴의 중심각 π/4", "mappedTo": "net.dims.angle"},
+    {"id": "arc", "condition": "호 길이는 밑면 원주 2π×3=6π", "mappedTo": "net.dims.arc"}
+  ],
+  "newVisualInformation": ["부채꼴 호와 원뿔 밑면 둘레의 대응", "모선과 전개도 반지름의 대응"]
+}

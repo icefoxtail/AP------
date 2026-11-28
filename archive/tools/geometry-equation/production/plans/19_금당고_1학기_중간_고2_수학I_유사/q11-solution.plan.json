@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-3, 5, -2, 5],
+    "curves": [
+      {"id": "log", "kind": "LOGARITHMIC", "base": "1/2", "coefficients": ["1", "1", "0", "0"], "domain": ["1/24", "4"], "color": "BLUE"},
+      {"id": "inv", "kind": "EXPONENTIAL", "base": "1/2", "coefficients": ["1", "1", "0"], "domain": ["-9/4", "4"], "color": "WARM", "label": "y=f(x)"},
+      {"id": "sym", "kind": "LINE", "coefficients": ["0", "1"], "domain": ["-2", "5"], "style": "DASHED", "label": "y=x"}
+    ],
+    "axisTickValues": {"x": ["-2"], "y": ["4"]},
+    "overlays": {
+      "points": [{"id": "P", "x": "1/16", "y": "4", "coordinates": true}, {"id": "Q", "x": "-2", "y": "4", "coordinates": true}],
+      "lines": [{"id": "sameY", "slope": "0", "intercept": "4", "style": "DASHED", "label": "y=4"}]
+    }
+  },
+  "caption": "Q(-2,4)에서 b=4를 구하고 로그곡선 위의 P(1/16,4)를 확인하는 해설 그래프.",
+  "accessibilityDescription": "지수함수 위 Q의 높이 4에서 수평으로 이동해 로그곡선 위 P의 x좌표 1/16을 읽는다.",
+  "sourceConditions": [
+    {"id": "inverse", "condition": "f(x)=(1/2)^x, 따라서 f(-2)=4", "mappedTo": "graphPlan.curves.inv;overlays.points.Q"},
+    {"id": "log", "condition": "log_(1/2)(1/16)=4", "mappedTo": "graphPlan.curves.log;overlays.points.P"}
+  ],
+  "newVisualInformation": ["두 점의 정확한 좌표", "높이 4인 수평 안내선", "역함수 대칭선"]
+}
