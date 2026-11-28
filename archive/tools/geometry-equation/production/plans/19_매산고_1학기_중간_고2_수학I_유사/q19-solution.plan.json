@@ -1,0 +1,21 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-4, 4, -4, 10],
+    "curves": [
+      {"id": "f", "kind": "EXPONENTIAL", "base": "3", "shiftX": "1", "coefficients": ["1", "1", "-3"], "domain": ["-16/5", "33/10"], "color": "BLUE", "label": "y=f(x)"},
+      {"id": "g", "kind": "LOGARITHMIC", "base": "3", "coefficients": ["1", "1", "3", "1"], "domain": ["-29/10", "4"], "color": "WARM", "label": "y=g(x)"},
+      {"id": "d", "kind": "LINE", "coefficients": ["0", "1"], "domain": ["-4", "4"], "style": "DASHED", "label": "y=x"}
+    ],
+    "axisTickValues": {"x": ["-2", "2", "3"], "y": []}
+  },
+  "caption": "y=f(x)=3^(x−1)−3과 역함수 y=g(x)=log_3(x+3)+1은 점선 y=x에 대칭이다. 정수 −2부터 2까지는 f(x)<g(x)인 구간 안에 있다.",
+  "accessibilityDescription": "증가하는 지수함수 f와 그 역로그함수 g, 두 함수의 대칭선 y=x가 함께 표시되어 f가 g보다 낮은 정수 구간과 오른쪽에서 다시 역전되는 모양을 비교할 수 있다.",
+  "sourceConditions": [
+    {"id": "f", "condition": "f(x)=3^(x-1)-3", "mappedTo": "graphPlan.curves[0]"},
+    {"id": "g", "condition": "g(x)=f^(-1)(x)=log_3(x+3)+1", "mappedTo": "graphPlan.curves[1]"},
+    {"id": "compare", "condition": "(1/3)^f(x)>3^(-g(x)) ↔ f(x)<g(x), 정수 해 −2..2", "mappedTo": ["graphPlan.curves", "graphPlan.axisTickValues"]}
+  ],
+  "newVisualInformation": ["역함수 대칭선과 두 곡선의 위아래 위치를 함께 비교하여 정수해가 놓이는 구간을 설명한다."]
+}
