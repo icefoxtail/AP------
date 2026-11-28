@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-3, 5, -2, 5],
+    "curves": [
+      {"id": "log", "kind": "LOGARITHMIC", "base": "1/2", "coefficients": ["1", "1", "0", "0"], "domain": ["1/24", "4"], "color": "BLUE"},
+      {"id": "inv", "kind": "EXPONENTIAL", "base": "1/2", "coefficients": ["1", "1", "0"], "domain": ["-9/4", "4"], "color": "WARM", "label": "y=f(x)"},
+      {"id": "sym", "kind": "LINE", "coefficients": ["0", "1"], "domain": ["-2", "5"], "style": "DASHED", "label": "y=x"}
+    ],
+    "axisTickValues": {"x": ["-2"], "y": []},
+    "overlays": {
+      "points": [{"id": "P", "x": "1/16", "y": "4", "coordinates": false}, {"id": "Q", "x": "-2", "y": "4", "coordinates": false}],
+      "lines": [{"id": "sameY", "slope": "0", "intercept": "4", "label": "y=b"}]
+    }
+  },
+  "caption": "밑이 1/2인 로그함수와 역함수 위의 점 P(a,b), Q(-2,b)가 같은 높이에 놓인 그래프.",
+  "accessibilityDescription": "서로 y=x에 대칭인 감소하는 로그·지수곡선에 P와 Q가 표시되며 둘은 수평으로 놓인다.",
+  "sourceConditions": [
+    {"id": "curves", "condition": "y=log_(1/2)x 및 그 역함수 y=f(x)", "mappedTo": "graphPlan.curves.log,inv"},
+    {"id": "points", "condition": "P(a,b), Q(-2,b)는 각각 대응 곡선 위에 있다", "mappedTo": "graphPlan.overlays.points.P,Q;lines.sameY"}
+  ],
+  "newVisualInformation": ["로그함수와 역함수의 y=x 대칭", "두 점 P,Q가 동일한 y좌표를 공유한다는 표시"]
+}

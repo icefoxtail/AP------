@@ -1,0 +1,17 @@
+{
+  "capability": "solid-figure-v1",
+  "net": {
+    "kind": "CONE",
+    "radius": 3,
+    "slant": 24,
+    "dims": [{"part": "radius"}, {"part": "angle"}]
+  },
+  "caption": "밑면 반지름이 3인 원뿔과 중심각이 π/4인 옆면 전개도를 연결한 조건 도식. 전개도 반지름은 구할 미지수로 둔다.",
+  "accessibilityDescription": "원뿔 밑면의 반지름 3과 전개된 부채꼴의 중심각 π/4만 읽도록 표시한 그림이다.",
+  "sourceConditions": [
+    {"id": "radius", "condition": "원뿔의 밑면 반지름은 3", "mappedTo": "net.radius;net.dims.radius"},
+    {"id": "angle", "condition": "옆면 전개도 부채꼴 중심각은 π/4", "mappedTo": "net.dims.angle"},
+    {"id": "unknown", "condition": "모선의 길이를 구하는 문제이므로 전개도 모선 수치의 치수 표시는 생략", "mappedTo": "net.dims"}
+  ],
+  "newVisualInformation": ["원뿔 옆면과 부채꼴의 위상적 대응", "밑면과 전개도를 별도로 구별하는 시각 배치"]
+}

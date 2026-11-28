@@ -1,0 +1,23 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": ["3", "1/2", "2"],
+    "phasePi": "-3/4",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["-1", "6"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [-3.2, 19],
+    "viewport": [-4, 20, -5, 6],
+    "referenceLines": [{"id": "mid", "y": "2", "intersectionCount": 3}],
+    "axisTickPi": true,
+    "axisTickValues": {"x": ["1/2", "9/2"], "y": ["5", "-1", "2"]},
+    "displaySize": "full"
+  },
+  "caption": "최댓값 5, 최솟값 -1인 코사인곡선이 x=π/2, 9π/2에서 수평선 y=2를 아래에서 위로 통과하는 모습.",
+  "accessibilityDescription": "위아래로 반복되는 코사인곡선과 수평선 y=2가 있으며 문제에 주어진 두 통과 위치가 x축에 표시된다.",
+  "sourceConditions": [
+    {"id": "range", "condition": "최댓값 5, 최솟값 -1", "mappedTo": "graphPlan.coefficients;axisTickValues.y"},
+    {"id": "cross", "condition": "π/2와 9π/2에서 연속으로 y=2를 아래에서 위로 통과", "mappedTo": "graphPlan.referenceLines.mid;axisTickValues.x"}
+  ],
+  "newVisualInformation": ["곡선과 문제에 주어진 두 통과 위치의 대응", "최댓값·최솟값을 나타내는 축 눈금"]
+}
