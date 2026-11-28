@@ -1,0 +1,32 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-5"}, {"kind": "integer", "value": "12"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "H", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-5"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "X", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "3"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Y", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "14"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O", "P", "H", "X", "Y"],
+  "displaySegments": [{"id": "sOP", "refs": ["O", "P"]}, {"id": "sOH", "refs": ["O", "H"]}, {"id": "sPH", "refs": ["P", "H"], "dashed": true}, {"id": "sOX", "refs": ["O", "X"], "arrow": "END"}, {"id": "sOY", "refs": ["O", "Y"], "arrow": "END"}],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {"width": 610, "height": 540},
+  "rightAngles": [{"id": "rH", "refs": ["O", "H", "P"]}],
+  "planeMarks": {
+    "angles": [{"id": "t", "refs": ["X", "O", "P"], "value": 112.619864948, "label": "θ", "labelKind": "MATH", "style": "ARC", "factRole": "GIVEN"}],
+    "expressionLabels": [{"id": "hyp", "ownerSegment": "sOP", "text": "13"}, {"id": "dx", "ownerSegment": "sOH", "text": "5"}, {"id": "dy", "ownerSegment": "sPH", "text": "12"}]
+  },
+  "caption": "점 P(−5,12)를 제2사분면에 놓으면 직각삼각형의 변 길이는 5,12,13이고 cosθ는 음수, sinθ는 양수이다.",
+  "accessibilityDescription": "원점 O에서 제2사분면의 P(−5,12)로 반직선을 그었고, P에서 가로축으로 내린 수선과 직각 표시가 있다. 빗변은 13, 두 직각변은 5와 12이다.",
+  "sourceConditions": [
+    {"id": "point", "condition": "O=(0,0), P=(-5,12)", "mappedTo": "mathPlan.nodes"},
+    {"id": "pythagoras", "condition": "OP=√(25+144)=13, OH=5, PH=12", "mappedTo": "planeMarks.expressionLabels"},
+    {"id": "right", "condition": "PH⊥OH", "mappedTo": "rightAngles"}
+  ],
+  "newVisualInformation": ["제2사분면에 있는 동경과 5-12-13 직각삼각형으로 삼각함수 부호와 값을 확인한다."]
+}
