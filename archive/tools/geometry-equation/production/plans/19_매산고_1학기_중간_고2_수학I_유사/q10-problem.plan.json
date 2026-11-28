@@ -1,0 +1,23 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": ["3", "1/2", "2"],
+    "phasePi": "-3/4",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "5"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [0, 15.8],
+    "viewport": [-1, 17, -2, 7],
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {"x": ["1/2", "9/2"], "y": ["-1", "2", "5"]},
+    "referenceLines": [{"id": "mid", "y": "2", "intersectionCount": 3}]
+  },
+  "caption": "최댓값 5와 최솟값 −1인 코사인 곡선이 중심선 y=2를 π/2와 9π/2에서 연속으로 아래에서 위로 지나며 같은 패턴을 반복한다.",
+  "accessibilityDescription": "코사인 곡선이 y=5와 y=−1 사이에서 진동한다. x축의 π/2와 9π/2에 눈금이 있고, 수평선 y=2를 아래에서 위로 통과하는 점이 반복된다.",
+  "sourceConditions": [
+    {"id": "extrema", "condition": "최댓값 5, 최솟값 −1", "mappedTo": ["graphPlan.coefficients", "graphPlan.axisTickValues.y"]},
+    {"id": "rise", "condition": "x=π/2 및 9π/2에서 연속으로 중심선 y=2를 아래에서 위로 지난다", "mappedTo": ["graphPlan.keyPoints", "graphPlan.axisTickValues.x", "graphPlan.referenceLines"]}
+  ],
+  "newVisualInformation": ["주어진 두 상향 중심선 교차 위치와 최댓값·최솟값을 실제 눈금·곡선·수평선으로 표시한다."]
+}
