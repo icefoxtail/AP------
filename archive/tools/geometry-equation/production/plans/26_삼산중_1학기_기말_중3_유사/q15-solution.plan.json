@@ -1,0 +1,149 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "-9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "-9",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-8",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "A(-2,0), B(1,-9), C(4,0), 밑변6 높이9로 삼각형 넓이27.",
+  "accessibilityDescription": "A(-2,0), B(1,-9), C(4,0), 밑변6 높이9로 삼각형 넓이27.",
+  "newVisualInformation": [
+    "문제축 작도 위에 독립 풀이의 중간 좌표·관계 표시"
+  ],
+  "sourceQuote": "다음 그림은 이차함수 $y = x^2 + ax + b$의 그래프이고, 점 $\\mathrm{B}$는 꼭짓점이다. $\\mathrm{A}(-2, 0)$, $\\mathrm{C}(4, 0)$이고 $y$축과의 교점이 $(0, -8)$일",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "points A의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "points B의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c5",
+      "condition": "points C의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "c6",
+      "condition": "points Y의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "c7",
+      "condition": "segments AB의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "c8",
+      "condition": "segments BC의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "c9",
+      "condition": "segments AC의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    },
+    {
+      "id": "c10",
+      "condition": "polygons T의 기하 사실",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}

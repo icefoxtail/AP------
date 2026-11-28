@@ -1,0 +1,184 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "1",
+          "coordinates": false
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "-sqrt(2)",
+          "y": "2",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "-sqrt(2)",
+          "y": "1/2",
+          "coordinates": false
+        },
+        {
+          "id": "E",
+          "x": "-sqrt(2)",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BH",
+          "from": "B",
+          "to": "H"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DE",
+          "from": "D",
+          "to": "E"
+        }
+      ]
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "AB=3BH에서 a=1/4, ED=u²/4=1/2에서 u²=2, CE=2.",
+  "accessibilityDescription": "AB=3BH에서 a=1/4, ED=u²/4=1/2에서 u²=2, CE=2.",
+  "newVisualInformation": [
+    "문제축 작도 위에 독립 풀이의 중간 좌표·관계 표시",
+    "원본은 C,D,E가 y축 왼쪽(-√2), A,B,H는 오른쪽(x=2)인 배치임을 역변환으로 확인"
+  ],
+  "sourceQuote": "그림과 같이 두 이차함수 $y = x^2$과 $y = ax^2$의 그래프 위에 $x$좌표가 같은 점 $\\mathrm{A, B}$가 있고, 점 $\\mathrm{B}$에서 $x$축에 내린 수선의 발을 $\\mathrm{H}$라고 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "제2곡선 g의 함수식과 대응 교점",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    },
+    {
+      "id": "c4",
+      "condition": "points A의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c5",
+      "condition": "points B의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c6",
+      "condition": "points H의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "c7",
+      "condition": "points C의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "c8",
+      "condition": "points D의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[4]"
+    },
+    {
+      "id": "c9",
+      "condition": "points E의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[5]"
+    },
+    {
+      "id": "c10",
+      "condition": "segments AB의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "c11",
+      "condition": "segments BH의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "c12",
+      "condition": "segments CD의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    },
+    {
+      "id": "c13",
+      "condition": "segments DE의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    }
+  ]
+}
