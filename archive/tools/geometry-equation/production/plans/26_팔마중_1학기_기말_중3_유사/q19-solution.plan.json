@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "-12",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=2(x-3)^2-9"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=-3x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "3"
+      ],
+      "y": [
+        "-1",
+        "-9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "3",
+          "y": "-9",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "점 (1,-1)을 지나고 꼭짓점 (3,-9)이 y=-3x 위에 놓인 이차함수의 해설 그래프.",
+  "accessibilityDescription": "꼭짓점 (3,-9)이 직선 y=-3x 위에 놓이고 포물선이 점 (1,-1)을 지나는 장면이다.",
+  "newVisualInformation": [
+    "2(1-p)²-3p=-1에서 p=3, q=-9를 독립 계산한 뒤 실제 두 함수곡선을 그린다."
+  ],
+  "sourceQuote": "이차함수 $y = 2(x-p)^2 + q$의 그래프는 점 $(1, -1)$",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "p=3, q=-9 해설 이차곡선",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "line",
+      "condition": "원문 꼭짓점 직선 y=-3x",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "point",
+      "condition": "지나는 점 (1,-1)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (3,-9)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

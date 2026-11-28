@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "original",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "1"
+        ],
+        "label": "y=-2x^2"
+      },
+      {
+        "id": "moved",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-29",
+          "16",
+          "-2"
+        ],
+        "domain": [
+          "3",
+          "5"
+        ],
+        "label": "y=-2(x-4)^2+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4"
+      ],
+      "y": [
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "4",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점을 (0,0)에서 (4,3)으로 옮기는 평행이동: m=4, n=3.",
+  "accessibilityDescription": "원래 포물선과 4만큼 오른쪽·3만큼 위쪽으로 이동한 포물선의 꼭짓점이 각각 표시되어 있다.",
+  "newVisualInformation": [
+    "같은 계수 -2를 유지하며 실제 두 함수곡선과 두 꼭짓점 차이를 필드로 표시."
+  ],
+  "sourceQuote": "이차함수 $y = -2x^2$의 그래프를 $x$축의 방향으로",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "원래 y=-2x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "옮긴 y=-2(x-4)²+3",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "v",
+      "condition": "새 꼭짓점 (4,3)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

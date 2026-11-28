@@ -1,0 +1,58 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-12",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=3(x-2)^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-3x^2+2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 포물선은 이차항 계수 절댓값이 모두 3이어서 폭이 같다.",
+  "accessibilityDescription": "위로 열리는 3(x-2)²와 아래로 열리는 -3x²+2는 꼭짓점과 축은 달라도 폭은 같다.",
+  "newVisualInformation": [
+    "두 개의 서로 다른 꼭짓점과 볼록 방향을 수치 계수에 실제 결속."
+  ],
+  "sourceQuote": "다음 중 두 이차함수 $y = 3(x-2)^2$, $y = -3x^2 + 2$",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "첫째 포물선 a=3",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "b",
+      "condition": "둘째 포물선 a=-3",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "9",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "9",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABC",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "원본처럼 x절편 A,B와 꼭짓점 C를 이은 삼각형 및 주어진 (5,0), y절편 5.",
+  "accessibilityDescription": "아래로 열린 포물선, A와 B는 두 x절편, C는 꼭짓점이다. 주어진 B의 좌표와 y절편 5만 나타나며 넓이는 숨긴다.",
+  "newVisualInformation": [
+    "점 A, C의 숨겨진 좌표와 삼각형 넓이 27은 학생용 어떤 텍스트에도 적지 않는다.",
+    "원본 세 변과 포물선 실제 수학 좌표를 그리기 필드에 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y = -x^2 + ax + b$의 그래프가 다음 그림과 같고",
+  "sourceConditions": [
+    {
+      "id": "poly",
+      "condition": "y절편 5와 x절편 5로 결정된 포물선, 계수는 내부 좌표만 사용",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "a",
+      "condition": "좌측 x절편 A",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "b",
+      "condition": "원본 B 좌표 (5,0)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c",
+      "condition": "꼭짓점 C",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "ab",
+      "condition": "원본 삼각형 변 AB",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "bc",
+      "condition": "원본 삼각형 변 BC",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "ca",
+      "condition": "원본 삼각형 변 CA",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    },
+    {
+      "id": "area",
+      "condition": "원본 삼각형 ABC 채색/윤곽",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}
