@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $y = f^{-1}(x)$의 그래프와 $x$축 및 $y$축으로 둘러싸인 부분의 넓이는?",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,6,-1,4],"curves":[{"id":"inv","kind":"LINE","coefficients":["2","-1/2"],"domain":["-1","6"],"color":"BLUE","label":"f^-1(x)"}],"axisTickValues":{"x":["4"],"y":["2"]},"overlays":{"points":[{"id":"O","x":"0","y":"0","unnamed":true},{"id":"X","x":"4","y":"0"},{"id":"Y","x":"0","y":"2"}],"segments":[{"id":"OX","from":"O","to":"X"},{"id":"OY","from":"O","to":"Y"},{"id":"XY","from":"X","to":"Y"}]}},
+  "caption":"a=0을 구하면 역함수는 y=−x/2+2이다. 두 절편 (4,0), (0,2)를 이은 직각삼각형의 넓이는 4이다.",
+  "accessibilityDescription":"감소 직선이 양의 x축과 y축을 각각 X(4,0), Y(0,2)에서 만나고 원점과 두 절편을 잇는 세 선분이 직각삼각형을 이룬다.",
+  "sourceConditions":[{"id":"d13s1","condition":"f^-1(x)=−x/2+2","mappedTo":["graphPlan.curves.0"]},{"id":"d13s2","condition":"x절편 4,y절편 2,원점과의 삼각형 넓이 4","mappedTo":["graphPlan.overlays.points.0","graphPlan.overlays.points.1","graphPlan.overlays.points.2","graphPlan.overlays.segments.0","graphPlan.overlays.segments.1","graphPlan.overlays.segments.2"]}],
+  "newVisualInformation":["역함수의 두 절편을 실제 직선·좌표축 위 점으로 나타내고 면적 계산의 밑변·높이에 해당하는 두 축 선분을 명시한다."]
+}

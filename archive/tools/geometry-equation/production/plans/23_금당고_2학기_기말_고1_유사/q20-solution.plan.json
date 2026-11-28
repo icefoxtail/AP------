@@ -1,0 +1,14 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"두 함수 $y = \\sqrt{x + 4}$, $y = x + k$",
+  "graphPlan":{"family":"multi-curve","viewport":[-5,4,-1,7],"curves":[
+    {"id":"root","kind":"SQRT","radicand":["4","1"],"domain":["-4","4"],"color":"BLUE","label":"f(x)"},
+    {"id":"k3","kind":"LINE","coefficients":["3","1"],"domain":["-5","3"],"color":"GREEN","label":"y=x+3"},
+    {"id":"k4","kind":"LINE","coefficients":["4","1"],"domain":["-5","3"],"color":"WARM","label":"y=x+4"},
+    {"id":"k5","kind":"LINE","coefficients":["5","1"],"domain":["-5","2"],"color":"ROSE","label":"y=x+5"}
+  ],"axisTickValues":{"x":["-4","-3"],"y":["1","2"]},"overlays":{"points":[{"id":"A","x":"-4","y":"0"},{"id":"B","x":"-3","y":"1"}]}},
+  "caption":"y=√(x+4)와 기울기가 모두 1인 세 직선 k=3,4,5의 교점 개수는 차례로 1,2,0이다. k=4의 두 교점은 A(−4,0), B(−3,1)이다.",
+  "accessibilityDescription":"왼쪽 시작점이 (−4,0)인 제곱근 곡선과 기울기 1인 평행 직선 세 개를 비교한다. 가운데 직선은 두 점에서 곡선과 만나며 위쪽 직선은 만나지 않는다.",
+  "sourceConditions":[{"id":"d20s1","condition":"주어진 제곱근 곡선 y=sqrt(x+4), x≥−4","mappedTo":["graphPlan.curves.0"]},{"id":"d20s2","condition":"k=3,4,5에서 y=x+k인 세 직선","mappedTo":["graphPlan.curves.1","graphPlan.curves.2","graphPlan.curves.3"]},{"id":"d20s3","condition":"k=4에서 두 교점은 (−4,0),(−3,1)","mappedTo":["graphPlan.overlays.points.0","graphPlan.overlays.points.1"]}],
+  "newVisualInformation":["같은 기울기의 세 평행선을 한 제곱근 곡선 위에 겹쳐 놓아 교점 개수 1·2·0의 차이를 공간적으로 비교한다."]
+}

@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"두 함수 $f(x) = \\dfrac{12}{x}$ $(x > 0)$, $g(x) = \\dfrac{12}{x - 3}$ $(x > 3)$",
+  "graphPlan":{"family":"multi-curve","viewport":[0,12,0,9],"curves":[{"id":"f","kind":"RATIONAL","numerator":["12","0"],"denominator":["0","1"],"domain":["1","12"],"color":"BLUE","label":"f(x)"},{"id":"g","kind":"RATIONAL","numerator":["12","0"],"denominator":["-3","1"],"domain":["31/10","12"],"color":"WARM","label":"g(x)"}],"axisTickValues":{"x":["3","6","9"],"y":["2","4"]},"overlays":{"points":[{"id":"A","x":"3","y":"4"},{"id":"B","x":"6","y":"4"},{"id":"C","x":"6","y":"2"},{"id":"D","x":"9","y":"2"}],"segments":[{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CD","from":"C","to":"D"}]}},
+  "caption":"해설의 t=4에서 A(3,4), B(6,4), C(6,2), D(9,2)이다. 두 곡선은 수평으로 3만큼 평행이동한 관계이며 위아래 높이는 2여서 둘러싸인 넓이가 6이다.",
+  "accessibilityDescription":"오른쪽으로 세 칸 평행이동한 두 유리곡선과 위쪽 수평 선분 AB, 아래쪽 수평 선분 CD, 수직 보조선 BC, 네 교점을 표시한다.",
+  "sourceConditions":[{"id":"g20s1","condition":"g(x)=f(x−3), 두 곡선의 수평 거리 3","mappedTo":["graphPlan.curves.0","graphPlan.curves.1"]},{"id":"g20s2","condition":"t=4에서 A(3,4), B(6,4), C(6,2), D(9,2)","mappedTo":["graphPlan.overlays.points.0","graphPlan.overlays.points.1","graphPlan.overlays.points.2","graphPlan.overlays.points.3"]},{"id":"g20s3","condition":"AB와 CD가 각각 y=4와 y=2에 놓여 가로 폭 3, 높이 2","mappedTo":["graphPlan.overlays.segments.0","graphPlan.overlays.segments.1","graphPlan.overlays.segments.2"]}],
+  "newVisualInformation":["주어진 두 유리곡선의 3만큼 수평이동한 위치 관계를 정확한 시각 곡선으로 보여 준다.","넓이 6을 만드는 수평 경계 AB, CD와 대응 교점 및 수직 거리 BC를 그려 계산이 가리키는 영역을 확인시킨다."]
+}

@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"$f(x) = -\\sqrt{3x - 6} + 4$",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,10,-4,7],"curves":[{"id":"f","kind":"SQRT","radicand":["-6","3"],"amplitude":"-1","offset":"4","domain":["2","10"],"color":"BLUE","label":"f(x)"}],"axisTickValues":{"x":["2"],"y":["4"]},"overlays":{"points":[{"id":"A","x":"2","y":"4"}]}},
+  "caption":"무리함수는 (2,4)에서 시작하여 오른쪽으로 진행할수록 감소하므로 x≥2, y≤4이고 제2사분면에는 나타나지 않는다.",
+  "accessibilityDescription":"시작점 A(2,4)에서 오른쪽 아래로 휘어지는 음의 제곱근 곡선이다. x가 2보다 작은 영역에는 그래프가 없다.",
+  "sourceConditions":[{"id":"g06s1","condition":"f(x)=−sqrt(3x−6)+4, 정의역 x≥2","mappedTo":["graphPlan.curves.0.radicand","graphPlan.curves.0.amplitude","graphPlan.curves.0.offset","graphPlan.curves.0.domain"]},{"id":"g06s2","condition":"정의역 시작점 (2,4), 치역 y≤4, 제2사분면 통과하지 않음","mappedTo":["graphPlan.overlays.points.0","graphPlan.viewport"]}],
+  "newVisualInformation":["오른쪽 이동 2와 위쪽 이동 4가 실제 시작점 위치에 반영된다.","시작점 이후 감소하는 가지가 왼쪽 반평면에 없는 사실을 보여 준다."]
+}

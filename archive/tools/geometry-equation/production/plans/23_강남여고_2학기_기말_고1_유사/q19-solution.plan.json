@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $f(x) = 2\\sqrt{a(x + a)}$",
+  "graphPlan":{"family":"multi-curve","viewport":[-3,3,-1,9],"curves":[{"id":"f","kind":"SQRT","radicand":["4","2"],"amplitude":"2","offset":"0","domain":["-2","3"],"color":"BLUE","label":"f(x)"},{"id":"t","kind":"LINE","coefficients":["5","2"],"domain":["-3","2"],"color":"WARM","label":"y=2x+5"}],"axisTickValues":{"x":["-2"],"y":["4"]},"overlays":{"points":[{"id":"A","x":"-2","y":"0"},{"id":"B","x":"0","y":"4"},{"id":"C","x":"-3/2","y":"2"}],"segments":[{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CA","from":"C","to":"A"}]}},
+  "caption":"해설의 넓이 조건에서 a=2, 접선 조건에서 b=5이다. A(−2,0), B(0,4), 접점 C(−3/2,2)를 이은 삼각형 ABC의 넓이는 1이다.",
+  "accessibilityDescription":"제곱근 곡선은 A에서 시작해 B를 지나며 직선 y=2x+5에 C에서 접한다. 세 점 A B C를 연결한 삼각형이 보인다.",
+  "sourceConditions":[{"id":"g19s1","condition":"a=2에서 f=2sqrt(2x+4), A=(−2,0), B=(0,4)","mappedTo":["graphPlan.curves.0","graphPlan.overlays.points.0","graphPlan.overlays.points.1"]},{"id":"g19s2","condition":"b=5 접선 y=2x+5의 접점 C=(−3/2,2)","mappedTo":["graphPlan.curves.1","graphPlan.overlays.points.2"]},{"id":"g19s3","condition":"삼각형 ABC의 넓이 1","mappedTo":["graphPlan.overlays.segments.0","graphPlan.overlays.segments.1","graphPlan.overlays.segments.2"]}],
+  "newVisualInformation":["계산으로 확정한 접점 C를 실제 곡선과 접선의 공통 접점으로 표시한다.","세 변을 실제 선분으로 연결하여 삼각형 ABC와 좌표축 교점의 관계를 보여 준다."]
+}
