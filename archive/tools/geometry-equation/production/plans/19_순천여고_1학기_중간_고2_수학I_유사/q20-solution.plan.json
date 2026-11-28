@@ -1,0 +1,62 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "4",
+      "3",
+      "0"
+    ],
+    "phasePi": "1/6",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-1/6",
+        "1/2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+      "1/6"
+      ],
+      "y": [
+        -4,
+        4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "curveX": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "displaySize": "full"
+  },
+  "caption": "최댓값 4, 최솟값 −4, 주기 2π/3이며 (0,2√3)을 지나는 f(x)=4cos(3x+π/6)의 한 주기.",
+  "accessibilityDescription": "높이 -4에서 4 사이를 진동하는 코사인 곡선 한 주기와 x=0에서의 점 2√3을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "진폭 4·주기 2π/3",
+      "mappedTo": "graphPlan.coefficients/sourceDomain"
+    },
+    {
+      "id": "s2",
+      "condition": "(0,2√3)을 지남",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "극값·주기와 x=0에서의 높이 2√3의 관계"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "F"
+  ],
+  "hiddenPointNames": [
+    "F"
+  ],
+  "unmarkedPointNames": [
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sPF",
+      "refs": [
+        "P",
+        "F"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sFO",
+      "refs": [
+        "F",
+        "O"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rf",
+      "refs": [
+        "P",
+        "F",
+        "O"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "d5",
+        "from": "O",
+        "to": "F",
+        "label": "5",
+        "side": "ABOVE"
+      },
+      {
+        "id": "d12",
+        "from": "F",
+        "to": "P",
+        "label": "12",
+        "side": "RIGHT"
+      },
+      {
+        "id": "d13",
+        "from": "O",
+        "to": "P",
+        "label": "13",
+        "side": "LEFT"
+      }
+    ]
+  },
+  "caption": "P(5,−12)에 대한 직각삼각형의 세 변 5,12,13으로 sinθ=−12/13과 cosθ=5/13을 확인한다.",
+  "accessibilityDescription": "원점 O와 제4사분면 점 P가 연결되고 x축에서 내린 수선과 세 변의 길이 5, 12, 13이 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "P(5,−12)",
+      "mappedTo": "mathPlan.nodes[P]"
+    },
+    {
+      "id": "s2",
+      "condition": "OP=13, OF=5, PF=12와 F의 직각",
+      "mappedTo": "planeMarks.dimensions/rightAngles"
+    }
+  ],
+  "newVisualInformation": [
+    "해설에 사용한 5–12–13 직각삼각형의 길이와 수선"
+  ]
+}
