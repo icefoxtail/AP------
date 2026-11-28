@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"두 점근선이 $x = 3$, $y = 2$",
+  "graphPlan":{"family":"multi-curve","viewport":[-5,9,-8,10],"curves":[{"id":"f","kind":"RATIONAL","numerator":["0","2"],"denominator":["-3","1"],"domain":["-5","9"],"color":"BLUE","label":"f(x)"}],"axisTickValues":{"x":["3"],"y":["2"]},"overlays":{"points":[{"id":"O","x":"0","y":"0","unnamed":true}]}},
+  "caption":"문제에 제시된 원점 통과와 수직점근선 x=3, 수평점근선 y=2를 갖는 곡선의 위치 관계이다. 아직 구하지 않은 계수 a,b,c나 무리함수의 극값은 쓰지 않는다.",
+  "accessibilityDescription":"원점을 지나는 유리함수의 두 가지가 x=3과 y=2에 가까워진다. 알려진 두 점근선의 수치만 축 눈금에 표시한다.",
+  "sourceConditions":[{"id":"g22p1","condition":"주어진 유리함수의 그래프는 원점 (0,0)을 통과","mappedTo":["graphPlan.curves.0","graphPlan.overlays.points.0"]},{"id":"g22p2","condition":"원문의 두 점근선 x=3, y=2만 수치로 표시","mappedTo":["graphPlan.curves.0.denominator","graphPlan.axisTickValues.x","graphPlan.axisTickValues.y"]}],
+  "newVisualInformation":["원점 통과와 두 수직·수평 점근선 사이의 공간적 관계를 실제 유리곡선 및 좌표 눈금으로 나타낸다.","미지 계수와 이후 풀이 결과를 그림의 문자나 점 이름으로 표시하지 않는다."]
+}

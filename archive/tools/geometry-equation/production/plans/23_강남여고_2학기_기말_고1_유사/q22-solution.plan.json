@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"$2 \\le x \\le 8$에서 무리함수 $y = \\sqrt{ax + b} + c$",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,10,-4,4],"curves":[{"id":"g","kind":"SQRT","radicand":["0","2"],"offset":"-3","domain":["0","10"],"color":"BLUE","label":"g(x)"}],"axisTickValues":{"x":["2","8"],"y":["-1","1"]},"overlays":{"points":[{"id":"L","x":"2","y":"-1"},{"id":"U","x":"8","y":"1"}]}},
+  "caption":"점근선과 원점 통과 조건으로 구한 a=2, b=0, c=−3을 대입한 y=√(2x)−3의 증가 그래프이다. 구간 [2,8] 양 끝의 최솟값 −1과 최댓값 1을 실제 곡선 위 점 L,U로 표시한다.",
+  "accessibilityDescription":"오른쪽으로 갈수록 증가하는 제곱근 곡선에 정의된 구간의 왼쪽 끝점 L(2,−1)과 오른쪽 끝점 U(8,1)이 표시되어 있다.",
+  "sourceConditions":[{"id":"g22s1","condition":"a=2,b=0,c=−3이므로 g(x)=sqrt(2x)−3","mappedTo":["graphPlan.curves.0.radicand","graphPlan.curves.0.offset"]},{"id":"g22s2","condition":"구간 [2,8]에서 증가하여 양 끝값 −1,1","mappedTo":["graphPlan.axisTickValues.x","graphPlan.overlays.points.0","graphPlan.overlays.points.1"]}],
+  "newVisualInformation":["증가하는 실제 무리곡선과 원문 구간의 두 끝점이 정해 주는 극값의 위치를 대조한다."]
+}

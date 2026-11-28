@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $f(x) = \\dfrac{1}{2}x^2 - x + \\dfrac{3}{2}$",
+  "graphPlan":{"family":"multi-curve","viewport":[0,6,0,6],"curves":[{"id":"f","kind":"Y_OF_X","coefficients":["3/2","-1","1/2"],"domain":["1","4"],"color":"BLUE","label":"f(x)"},{"id":"g","inverseOf":"f","color":"WARM","label":"g(x)"},{"id":"diagonal","kind":"LINE","coefficients":["0","1"],"domain":["0","6"],"style":"DASHED","label":"y=x"}],"axisTickValues":{"x":["1","3"],"y":["1","3"]},"overlays":{"points":[{"id":"P","x":"1","y":"1"},{"id":"Q","x":"3","y":"3"}],"segments":[{"id":"PQ","from":"P","to":"Q","length":true}]}},
+  "caption":"정의역 x≥1의 증가 포물선 f와 역함수 g는 y=x에 대칭이다. 두 교점 P(1,1), Q(3,3) 사이의 거리는 2√2이다.",
+  "accessibilityDescription":"반쪽 포물선 f와 y=x에 대해 대칭인 역함수 g, 대각선 위의 두 교점 P와 Q 및 그 연결 선분이 있다.",
+  "sourceConditions":[{"id":"d08s1","condition":"f(x)=(x−1)²/2+1, x≥1이며 g는 역함수","mappedTo":["graphPlan.curves.0","graphPlan.curves.1"]},{"id":"d08s2","condition":"교점은 P=(1,1),Q=(3,3), y=x 위에 있음","mappedTo":["graphPlan.curves.2","graphPlan.overlays.points.0","graphPlan.overlays.points.1"]},{"id":"d08s3","condition":"선분 PQ의 길이 2sqrt(2)","mappedTo":["graphPlan.overlays.segments.0"]}],
+  "newVisualInformation":["함수·역함수의 y=x 대칭과 두 고정 교점을 실제 곡선과 선분으로 동시에 보여 준다."]
+}
