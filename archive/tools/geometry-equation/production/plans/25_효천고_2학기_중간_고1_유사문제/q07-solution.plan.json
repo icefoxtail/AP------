@@ -1,0 +1,29 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "평행한 두 직선 $3x+4y-2=0$, $3x+4y+k=0$ 사이의 거리가 $2$가 되도록 하는",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "L1", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "3"}, "b": {"kind": "integer", "value": "4"}, "c": {"kind": "integer", "value": "-2"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "L2", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "3"}, "b": {"kind": "integer", "value": "4"}, "c": {"kind": "integer", "value": "8"}}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-4"}, {"kind": "integer", "value": "1"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "H", "op": "PERPENDICULAR_FOOT", "inputs": ["B", "L1"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "coordinateCanvas": {"width": 650, "height": 460},
+  "displayPoints": ["B", "H"],
+  "displayLines": ["L1", "L2"],
+  "displaySegments": [{"id": "BH", "refs": ["B", "H"]}],
+  "lineLabels": [{"nodeId": "L1", "form": "GENERAL"}, {"nodeId": "L2", "form": "GENERAL"}],
+  "planeMarks": {"expressionLabels": [{"id": "dist2", "ownerSegment": "BH", "text": "2"}], "parallels": [{"id": "pa1", "count": 1, "lines": ["L1", "L2"]}]},
+  "caption": "예: k=8이면 두 직선은 평행하고, B에서 첫 직선에 내린 수선 BH의 길이는 2이다. k=-12도 같은 거리 조건을 만족한다.",
+  "accessibilityDescription": "서로 평행한 두 직선 3x+4y-2=0과 3x+4y+8=0 사이에 길이 2인 수선 BH를 표시해 평행선 사이 거리를 보여 준다.",
+  "sourceConditions": [
+    {"id": "line1", "condition": "첫째 직선 3x+4y-2=0", "mappedTo": ["mathPlan.nodes[0].args", "displayLines[0]"]},
+    {"id": "line2", "condition": "|k+2|=10의 한 해 k=8로 그린 둘째 직선 3x+4y+8=0", "mappedTo": ["mathPlan.nodes[1].args", "displayLines[1]"]},
+    {"id": "distance", "condition": "두 직선 사이 거리 |8+2|/5=2", "mappedTo": ["mathPlan.nodes[3]", "displaySegments[0]", "planeMarks.expressionLabels[0].text"]},
+    {"id": "parallel", "condition": "두 직선의 법선벡터가 (3,4)로 동일", "mappedTo": ["planeMarks.parallels[0].lines"]}
+  ],
+  "newVisualInformation": ["수직으로 내린 최단거리 2를 실제 길이 라벨로 표시하고 두 직선의 평행 표식으로 거리 공식을 연결한다."]
+}
