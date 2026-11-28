@@ -165,11 +165,63 @@ GEOMETRY_BROWSER_EXECUTABLE=/usr/bin/chromium node archive/tools/geometry-equati
 
 ## PR·원격 readback 및 다음 사이클 증거 (병합 후 기록)
 
-- 병합 직전 원격 main SHA: `537eefefb4d6a2b7c5005d5267bb152e27f52a63` (최종 재확인 대상).
-- 병합 직전 열린 PR 전수·실제 변경 경로·신규 직접 충돌: **89 PR / 3,594 경로 / 누락 0 / 대상 충돌 0** (병합 직전 최종 재확인 대상).
-- 제작 PR 및 병합 SHA: **후속 기입**.
-- 문서 증거 보완 PR 및 병합 SHA: **후속 기입**.
-- 최종 원격 main: **후속 기입**.
+- 병합 직전 최종 원격 main SHA: `99ec2e8c498cf9d954000ad2f1db78d9e8f89c98`. 제작 브랜치 시작 SHA는 `537eefefb4d6a2b7c5005d5267bb152e27f52a63`이고 중간 main 이동의 신규 변경 경로 15개는 타 고등학교 시험지이므로 직접 충돌 0건.
+- 제작 PR 병합 직전 마지막 열린 PR 전수: **89 PR / 실제 변경 파일 3,595경로 / 파일목록 누락 0 / 다른 PR의 이번 stem·자산·감사 문서 직접 충돌 0** (본 제작 PR #3546의 16개 경로만 자기 변경).
+- 제작 PR: [#3546](https://github.com/icefoxtail/AP------/pull/3546), 정상 squash 병합 SHA `a7db547fa18b7be0ede193b852417ede1b510c42`.
+- 제작 병합 후 원격 main `a7db547fa18b7be0ede193b852417ede1b510c42` 직접 fetch·개별 blob readback 완료: 고유 파일 16, 직접 재읽기 16, SHA 일치 **16**, 불일치 **0**.
+- 문서 증거 보완 PR 및 최종 원격 main SHA: 이 절을 보완하는 후속 정상 PR의 최종 결과는 별도 최종 실행 보고에도 기록.
 - 고유 변경 파일: 공식 plan 15개 + 감사 문서 1개 = **16개**(다른 파일 변경 금지).
-- 로컬 Git blob SHA와 원격 main의 **경로별** Git blob 읽기 비교: **병합 후 수행 예정**.
-- 다음 두 시험지 선정: 최종 원격 main·열린 PR 변경 경로를 다시 확인한 후 근거와 독립 인수인계 프롬프트를 **후속 기입**. 다음 두 시험지는 선정만 하고 계획 작성 금지.
+- 아래 표는 제작 로컬 commit `17632aa440bb1e558229eb969368f6ed092f71b7`의 `git rev-parse HEAD:<path>`와 제작 병합 직후 원격 `origin/main:<path>`의 Git blob을 **한 파일씩 `git cat-file blob ... | git hash-object --stdin`으로 다시 읽어** 비교한 결과이다.
+
+| 고유 변경 파일 경로 | 로컬 blob SHA | 원격 readback blob SHA | 결과 |
+| --- | --- | --- | --- |
+| `archive/tools/geometry-equation/production/plans/22_동산중_1학기_기말_중3_유사/q18-problem.plan.json` | `07d14feac943624b2786607735751c2f709d4de3` | `07d14feac943624b2786607735751c2f709d4de3` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_동산중_1학기_기말_중3_유사/q18-solution.plan.json` | `7c2f6ddc3b23731cf10dd1b6aa646553d7161acc` | `7c2f6ddc3b23731cf10dd1b6aa646553d7161acc` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_동산중_1학기_기말_중3_유사/q21-solution.plan.json` | `b2a2d2a6b627e1a1a4129859674b04a76fd276b5` | `b2a2d2a6b627e1a1a4129859674b04a76fd276b5` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_동산중_1학기_기말_중3_유사/q22-problem.plan.json` | `684967224ed2632d92887ea963c865eaaca689bd` | `684967224ed2632d92887ea963c865eaaca689bd` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_동산중_1학기_기말_중3_유사/q22-solution.plan.json` | `3a7284e27c9cfbf9f7febd5070a6dba3db7da060` | `3a7284e27c9cfbf9f7febd5070a6dba3db7da060` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_동산중_1학기_기말_중3_유사/q25-solution.plan.json` | `0492bb39ab229793bc78a4f5c29754b47908e158` | `0492bb39ab229793bc78a4f5c29754b47908e158` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q11-solution.plan.json` | `1422a1eea2c2f62988290963b343fb74384fe729` | `1422a1eea2c2f62988290963b343fb74384fe729` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q12-solution.plan.json` | `79c132e124f0743ab005201fc66734cca87d5752` | `79c132e124f0743ab005201fc66734cca87d5752` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q13-solution.plan.json` | `fb93ecba92d9470d0f92a98a85f2ff2f54cecfd3` | `fb93ecba92d9470d0f92a98a85f2ff2f54cecfd3` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q14-solution.plan.json` | `d2f5f17400bf64e51f8d593f1dbcea9c8757f6b7` | `d2f5f17400bf64e51f8d593f1dbcea9c8757f6b7` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q17-solution.plan.json` | `dcd7453d43e330995790ea3a0fd9cdd46a2e6fc8` | `dcd7453d43e330995790ea3a0fd9cdd46a2e6fc8` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q18-solution.plan.json` | `06ff59c861a5c32bd140186e4d5c77f54591a6f1` | `06ff59c861a5c32bd140186e4d5c77f54591a6f1` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q19-solution.plan.json` | `fa2a9547ea7cf7d8ec11c340017f0886f3373c88` | `fa2a9547ea7cf7d8ec11c340017f0886f3373c88` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q20-solution.plan.json` | `56854c761b435f9db984c21112f4ca3e01fde23e` | `56854c761b435f9db984c21112f4ca3e01fde23e` | 일치 |
+| `archive/tools/geometry-equation/production/plans/22_연향중_1학기_기말_중3_유사/q21-solution.plan.json` | `16065f14fa4f2e378ea2c7904e6f516dc8103dcc` | `16065f14fa4f2e378ea2c7904e6f516dc8103dcc` | 일치 |
+| `docs/operations/m3-sim-1final-22-dongsan-22-yeonhyang-visual-audit-20261129.md` | `817fd07f0811c2cd23908d70fa334fefdd7a7f31` | `817fd07f0811c2cd23908d70fa334fefdd7a7f31` | 일치 |
+
+## 그다음 1사이클 선정 (선정만; 제작 0개)
+
+제작 병합 후 main `a7db547fa18b7be0ede193b852417ede1b510c42`의 Git tree를 확인하고, 열린 PR **88건**의 실제 changed-file 경로 **3,579건**을 각 PR별 전수 수집했다(누락·에러 **0**).
+
+1. `archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사.js` — 원격 원본 존재, JS id **24문항·48축**, 공식 `production/plans/22_이수중_1학기_기말_중3_유사/` **0개**, 원본·자산·레거시·공식 계획·감사 문서 관련 열린 PR 직접 충돌 **0**.
+2. `archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사.js` — 원격 원본 존재, JS id **25문항·50축**, 공식 `production/plans/22_팔마중_1학기_기말_중3_유사/` **0개**, 같은 충돌 검사 **0**.
+
+두 후보는 이전 제작과 정확한 파일 경로가 다르며 중학교 3학년의 `similar/middle/m3/1final` 시험지다. **예상 49문항·98축**이지만 다음 호출 착수 시 최신 JS에서 반드시 다시 계산한다. 이 두 후보에 이번 사이클에서 생성한 계획은 **0개**다.
+
+### 다음 호출용 완전한 독립 실행 인수인계 프롬프트
+
+> 저장소: `icefoxtail/AP------`. **한 호출 = 정확히 한 사이클**, 반드시 아래 두 중3 1학기 기말 유사시험지만 실행한다:
+>
+> 1. `archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사.js` — 선정 당시 24문항·48축.
+> 2. `archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사.js` — 선정 당시 25문항·50축.
+>
+> 예상 **49문항·98 P/S축**. 선정 당시 원격 main은 `a7db547fa18b7be0ede193b852417ede1b510c42`이고 두 공식 `production/plans/<stem>/` 각 plan 0, 열린 PR 88건·실제 changed paths 3,579건 전수에서 두 stem·원본·SVG·레거시·감사 문서 직접 충돌 0이었다. 이 근거는 과거 시점이므로 **착수 시 최신 원격으로 반드시 모두 다시 확인**한다.
+>
+> 직전 처리: 22 동산중 25문항/22 연향중 21문항의 **46문항·92축**, REQUIRED 1 / BENEFICIAL 14 / EXEMPT 77 / BLOCKED 0. 공식 JSON plan 15개, shallow PASS15/FAIL0/SKIP0, full PASS0/FAIL15/SKIP0(`NotoSansKR.ttf` 의존성 부재), 실제 그리기 필드91개, `sourceQuote` 15/15, `sourceConditions[].mappedTo` 66/66, 원본 SVG 4개·곡선 픽셀 1,655/1,655 수학 검산, 46문항 독립 재풀이. 공식 렌더는 `stage=measure`, `ARCHIVE_PREFLIGHT_FAIL`, 종료1, 브라우저 본체 없어 RENDER_NOT_RUN; 새 SVG·학생 화면·A4 NOT_RUN. 전체 완료·큐 체크 보류, Windows 큐 미접근/상태 미확인/변경 없음. 제작 PR #3546 병합 SHA `a7db547fa18b7be0ede193b852417ede1b510c42`; 증거 보완 PR 및 최신 main은 Git과 최종 보고 대조. 이전 처리된 22 동산·연향·매산·신흥, 23 연향·풍덕, 26 팔마·삼산·왕운, 23 매산, 24 연향·신흥·왕운, 25 풍덕·연향·왕운 및 기 제작 PR의 원본 파일 경로를 **중복하지 않는다**.
+>
+> **1. 원격·규칙·격리:** `git fetch origin main`. 루트 `AGENTS.md`, `archive/AGENTS.md`, `docs/agents/common.md`, `docs/agents/visual-svg.md`, `docs/agents/typebank-figure-plan-execution.md`, `docs/agents/git-evidence.md`, 관련 공통 품질 게이트, `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md` 직접 읽기. 기존 main 체크아웃 깨끗이 보존하고 별도 브랜치·worktree 사용. 열린 PR **전부**의 실제 changed-file 경로 **모든 페이지** 조회(제목 검색/샘플링 금지). 두 원본 JS, 모든 연결 SVG·이미지, 레거시 `<stem>_plans/`, 공식 `production/plans/<stem>/`, 관련 감사 문서 충돌 검사. 최신 remote tree에 공식 plan0과 JS 존재·문항 수 재계산. 이미 완료/충돌 시 같은 조건을 만족하는 다른 중3 유사 1학기 기말 시험지 **정확히 두 건**을 직접 재선정·증거 기록.
+>
+> **2. 독립 감사:** 각 문항의 P축·S축을 **별도로** REQUIRED / BENEFICIAL / EXEMPT / BLOCKED 판정하고 모든 EXEMPT 축에 해당 문항 고유의 구체적 수학·교육적 이유 기재. 원문 수학 오류·조건 부족/모순·필수 그림·표·선택지 누락·정답·해설 불일치·복수 정답 또는 정답 부재·학생용 SVG의 제목·설명·접근성 텍스트·라벨·그림 자체의 정답 선노출은 BLOCKED로 분리해 직접 계산·독립 증명·실제 반례 작성. 원본을 임의 보정하거나 선택지를 만들지 않기. **전 문항 수학 독립 재풀이**.
+>
+> **3. 공식 제작:** 생성은 `archive/tools/geometry-equation/production/plans/22_이수중_1학기_기말_중3_유사/`와 `archive/tools/geometry-equation/production/plans/22_팔마중_1학기_기말_중3_유사/` 두 디렉터리로 한정(정식 재선정 때만 대체). 필요한 그림만 geometry-equation 공식 **JSON 실행형** plan으로 제작. 실제 원문 조건을 `mathPlan.nodes`, `displayPoints/Segments/Lines/Circles`, `planeMarks`, `graphPlan.pieces/requiredPoints/overlays/regions`, `chart.points/regions` 및 공식 수직선 엔진 소비 필드에 결속. `caption`/`accessibilityDescription`/`sourceConditions`만으로 도형 작성 판정 금지. 설명용 상태 JSON·손 SVG·임의 SVG 생성기·엔진 우회·레거시 EXEMPT 계획 수 집계 금지. P축에 답·숨은 좌표/길이/각/통계값 선노출 금지; 풀이값·보조작도는 S에.
+>
+> **4. parity·검산:** 전 문항 최신 JS와 실제 원본 SVG 대조. 모든 `sourceQuote` 원문 정확한 부분문자열, 모든 `sourceConditions[].mappedTo` 실재 JSON 필드 여부와 결속 수학값 독립 확인, DRAWN_FEATURE_PARITY, 점·좌표·선·원·호·각·영역·통계 마커/개수/순서·원본 식별자/라벨·학생 답 비노출 확인. 원본 SVG 픽셀 좌표 역변환으로 함수 곡선·점 실제 식 검산. 원본에 없는 보조점·선·치수·라벨 의도적 추가 개별 기록. 원본 SVG 부재나 비교 미실행을 parity PASS로 표시하지 않기.
+>
+> **5. 공식 검사와 렌더:** `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs`를 작성된 모든 `*.plan.json`의 **실제 파일 경로**를 인자로 주어 `--shallow`/full 각각 전수 실행. 계획 수, PASS/FAIL/SKIP 합과 오류·수정 후 재실행 대조. 의존 글꼴/엔진 실패는 FAIL/환경 BLOCKED로 정직하게 표시, 정적 lint PASS를 SVG 렌더 PASS로 바꾸지 않기. `node archive/tools/geometry-equation/production/render-plan.mjs --item <실제 item JSON> --plan <실제 plan JSON> --out <출력 경로>`를 실제 계획 1개 이상 직접 실행해 정확한 명령·stage·코드·명령 종료코드·Chrome/Chromium 본체·결과 SVG·진단 JSON/로그 존재 여부 기록. 본체 없어 실행 불가면 RENDER_NOT_RUN, 실제 SVG·학생 화면·A4 미검증은 각각 NOT_RUN.
+>
+> **6. 문서·PR·readback:** 이번 두 시험지만의 `docs/operations/` 감사 문서 새로 작성: 착수/병합 직전 main SHA, 열린 PR 전체·changed paths·누락/충돌, 전 문항×P/S 개별 판정·EXEMPT 축 이유·BLOCKED 반례, 공식 plan 전경로·실제 그리기 필드 수와 mappedTo, sourceQuote, 원본 SVG 점/곡선/영역/라벨 및 의도적 차이, 독립 수학 재풀이, shallow/full 결과, 렌더 명령·로그·오류, 학생 화면·A4·완료 보류, 정상 PR 및 Git blob 증거. 병합 직전 최신 main 이동과 열린 PR **전체 파일 경로 재검사**. 별도 브랜치 정상 PR을 보호 규칙에 따라 병합, main 직접 커밋·제한 우회 금지. 병합 후 모든 고유 변경 파일 각각의 로컬 Git blob SHA와 원격 main에서 **실제 파일별 readback**한 SHA 독립 비교, 일치·불일치 수·모든 PR 번호/병합 SHA/최종 main 기록. 병합 뒤 나온 증거는 같은 사이클 정상 문서 보완 PR로 남겨도 됨.
+>
+> **7. 완료 게이트·다음 선정:** 원문 BLOCKED 또는 실제 렌더·학생 화면·A4 미검증 하나라도 남으면 시험지 전체 완료·큐 체크 **보류**. Windows 큐 **미접근 / 상태 미확인 / 체크·변경 없음**. 기출, 고1·고2·고3, 배정 외 시험지, 원본 JS·SVG·이미지, 레거시 plan, Windows 큐 무단 변경 금지. 최종 보고에 49문항 예상 대비 최신 확인 수·92/98축 아님 실제 P/S축 수, 네 판정 수, 공식 plan, shallow/full PASS/FAIL/SKIP, 실제 그리기 필드, 원문/SVG 대응·독립 검산 건수, 렌더 상태·코드, 모든 PR·병합 SHA·최종 main·파일별 remote readback 일치/불일치 기록. 마지막에 최신 원격 Git tree와 열린 PR 전수 실제 변경 경로에서 **다음 중3 유사 1학기 기말 두 시험지의 공식 plan 0·직접 충돌 0**을 확인해 선정하고 완전한 독립 인수인계 프롬프트 작성. **그다음 두 시험지는 선정만, 제작하지 않는다.**
