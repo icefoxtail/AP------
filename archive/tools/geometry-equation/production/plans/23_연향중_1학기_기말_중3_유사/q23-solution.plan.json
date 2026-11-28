@@ -1,0 +1,87 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "7",
+          "-12",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "2",
+        "y": "-5",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-5",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "7",
+          "coordinates": true
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "vertex"
+      ]
+    }
+  },
+  "caption": "정답 해설에서만 y=3(x−2)^2−5의 꼭짓점, y절편, 대칭점을 작도한다.",
+  "accessibilityDescription": "정답 해설에서만 y=3(x−2)^2−5의 꼭짓점, y절편, 대칭점을 작도한다.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "[서술형 3] 이차함수 $y=3x^2-12x+7$을 $y=a(x-p)^2+q$의 꼴로 나타내어 꼭짓점과 축의 방정식을 구하고, 꼭짓점의 좌표, $y$절",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원문 다항식 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "field2",
+      "condition": "도형 points V",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "field3",
+      "condition": "도형 points Y",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "field4",
+      "condition": "도형 points R",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

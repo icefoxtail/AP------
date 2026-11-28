@@ -1,0 +1,584 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "40"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "48333333",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8333333",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8333333",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8333333",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8333333",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "31666667",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "40000000",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8333333",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "16666666",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8333333",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Et",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8333333",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "6666667",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ft",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "31666667",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "6666667",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Gt",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "40000000",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ht",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "16666666",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "Et",
+    "Ft",
+    "Gt",
+    "Ht"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFG",
+      "refs": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "sGH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "sHE",
+      "refs": [
+        "H",
+        "E"
+      ]
+    },
+    {
+      "id": "sEEt",
+      "refs": [
+        "E",
+        "Et"
+      ]
+    },
+    {
+      "id": "sHHt",
+      "refs": [
+        "H",
+        "Ht"
+      ]
+    },
+    {
+      "id": "sFFt",
+      "refs": [
+        "F",
+        "Ft"
+      ]
+    },
+    {
+      "id": "sGGt",
+      "refs": [
+        "G",
+        "Gt"
+      ]
+    },
+    {
+      "id": "sEtHt",
+      "refs": [
+        "Et",
+        "Ht"
+      ]
+    },
+    {
+      "id": "sFtGt",
+      "refs": [
+        "Ft",
+        "Gt"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "Et",
+    "Ft",
+    "Gt",
+    "Ht"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "d40",
+        "from": "A",
+        "to": "B",
+        "label": "40 cm",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dx",
+        "from": "A",
+        "to": "E",
+        "label": "x",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "base",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "원본 3차원 투영의 14개 모서리와 바닥 색칠, 너비40 및 접힌 길이 x. 그림은 비례 모식도로서 미지수 정답을 선노출하지 않는다.",
+  "accessibilityDescription": "양쪽을 접은 ㄷ자형 철판의 입체 투영. 바닥 EFGH를 음영 처리하고 원래 너비 40 cm와 미지수 x를 표시한다.",
+  "newVisualInformation": [
+    "원본의 비례 투영을 사용하며 미지수의 해답 숫자는 문자로 쓰지 않는다.",
+    "원본 14개 모서리, 12개 점, 바닥 네 변·영역 및 40·x 지시선을 별도 엔진 필드에 결속한다."
+  ],
+  "sourceQuote": "[서술형 2] 그림과 같이 너비가 $40\\text{ cm}$인 철판의 양쪽을 같은 길이만큼 수직으로 접어 올렸다. 바닥의 가로의 길이는 세로의 길이보다",
+  "sourceConditions": [
+    {
+      "id": "vertex0",
+      "condition": "원본 투영점 A",
+      "mappedTo": "mathPlan.nodes[0].args.coordinates"
+    },
+    {
+      "id": "vertex1",
+      "condition": "원본 투영점 B",
+      "mappedTo": "mathPlan.nodes[1].args.coordinates"
+    },
+    {
+      "id": "vertex2",
+      "condition": "원본 투영점 C",
+      "mappedTo": "mathPlan.nodes[2].args.coordinates"
+    },
+    {
+      "id": "vertex3",
+      "condition": "원본 투영점 D",
+      "mappedTo": "mathPlan.nodes[3].args.coordinates"
+    },
+    {
+      "id": "vertex4",
+      "condition": "원본 투영점 E",
+      "mappedTo": "mathPlan.nodes[4].args.coordinates"
+    },
+    {
+      "id": "vertex5",
+      "condition": "원본 투영점 F",
+      "mappedTo": "mathPlan.nodes[5].args.coordinates"
+    },
+    {
+      "id": "vertex6",
+      "condition": "원본 투영점 G",
+      "mappedTo": "mathPlan.nodes[6].args.coordinates"
+    },
+    {
+      "id": "vertex7",
+      "condition": "원본 투영점 H",
+      "mappedTo": "mathPlan.nodes[7].args.coordinates"
+    },
+    {
+      "id": "vertex8",
+      "condition": "원본 투영점 Et",
+      "mappedTo": "mathPlan.nodes[8].args.coordinates"
+    },
+    {
+      "id": "vertex9",
+      "condition": "원본 투영점 Ft",
+      "mappedTo": "mathPlan.nodes[9].args.coordinates"
+    },
+    {
+      "id": "vertex10",
+      "condition": "원본 투영점 Gt",
+      "mappedTo": "mathPlan.nodes[10].args.coordinates"
+    },
+    {
+      "id": "vertex11",
+      "condition": "원본 투영점 Ht",
+      "mappedTo": "mathPlan.nodes[11].args.coordinates"
+    },
+    {
+      "id": "edge0",
+      "condition": "원본 선분 sAB",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "edge1",
+      "condition": "원본 선분 sBC",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "edge2",
+      "condition": "원본 선분 sCD",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "edge3",
+      "condition": "원본 선분 sDA",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "edge4",
+      "condition": "원본 선분 sEF",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "edge5",
+      "condition": "원본 선분 sFG",
+      "mappedTo": "displaySegments[5]"
+    },
+    {
+      "id": "edge6",
+      "condition": "원본 선분 sGH",
+      "mappedTo": "displaySegments[6]"
+    },
+    {
+      "id": "edge7",
+      "condition": "원본 선분 sHE",
+      "mappedTo": "displaySegments[7]"
+    },
+    {
+      "id": "edge8",
+      "condition": "원본 선분 sEEt",
+      "mappedTo": "displaySegments[8]"
+    },
+    {
+      "id": "edge9",
+      "condition": "원본 선분 sHHt",
+      "mappedTo": "displaySegments[9]"
+    },
+    {
+      "id": "edge10",
+      "condition": "원본 선분 sFFt",
+      "mappedTo": "displaySegments[10]"
+    },
+    {
+      "id": "edge11",
+      "condition": "원본 선분 sGGt",
+      "mappedTo": "displaySegments[11]"
+    },
+    {
+      "id": "edge12",
+      "condition": "원본 선분 sEtHt",
+      "mappedTo": "displaySegments[12]"
+    },
+    {
+      "id": "edge13",
+      "condition": "원본 선분 sFtGt",
+      "mappedTo": "displaySegments[13]"
+    },
+    {
+      "id": "width",
+      "condition": "전체 판 너비 40",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "fold",
+      "condition": "양쪽 접힌 길이 x",
+      "mappedTo": "planeMarks.dimensions[1]"
+    },
+    {
+      "id": "floor",
+      "condition": "바닥 EFGH 색칠",
+      "mappedTo": "planeMarks.regions[0]"
+    }
+  ]
+}

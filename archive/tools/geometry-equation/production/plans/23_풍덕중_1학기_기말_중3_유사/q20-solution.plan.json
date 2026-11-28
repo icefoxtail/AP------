@@ -1,0 +1,159 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertexA",
+        "x": "0",
+        "y": "-3",
+        "marker": "NONE"
+      },
+      {
+        "id": "Vg",
+        "x": "3",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "-24",
+          "18",
+          "-3"
+        ],
+        "intersectionX": []
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABC",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "vertexA",
+        "Vg"
+      ]
+    }
+  },
+  "caption": "두 포물선 꼭짓점 A(0,-3), B(3,3)와 C(0,3)으로 삼각형 넓이 9를 해설 작도.",
+  "accessibilityDescription": "두 포물선 꼭짓점 A(0,-3), B(3,3)와 C(0,3)으로 삼각형 넓이 9를 해설 작도.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "두 이차함수 $y=3(x+1)(x-1)$, $y=-3(x-2)(x-4)$의 꼭짓점을 각각 $\\text{A}$, $\\text{B}$라고 하고, 직선 $y",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원문 다항식 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "field2",
+      "condition": "다른 곡선 g",
+      "mappedTo": "graphPlan.referenceCurves[0]"
+    },
+    {
+      "id": "field3",
+      "condition": "도형 points A",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "field4",
+      "condition": "도형 points B",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "field5",
+      "condition": "도형 points C",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "field6",
+      "condition": "도형 segments AB",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "field7",
+      "condition": "도형 segments BC",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "field8",
+      "condition": "도형 segments CA",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    },
+    {
+      "id": "field9",
+      "condition": "도형 polygons ABC",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}

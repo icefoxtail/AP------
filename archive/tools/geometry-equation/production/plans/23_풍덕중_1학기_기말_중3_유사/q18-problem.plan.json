@@ -1,0 +1,335 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "0",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2752763840942",
+              "denominator": "1000000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-2618033988750",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "850650808352",
+              "denominator": "1000000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1618033988750",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-2227032728823",
+              "denominator": "1000000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1618033988750",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-2227032728823",
+              "denominator": "1000000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2618033988750",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "850650808352",
+              "denominator": "1000000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-618033988750",
+              "denominator": "1000000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "850650808352",
+              "denominator": "1000000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "DE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "EA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "PC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "BP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "PE",
+      "refs": [
+        "P",
+        "E"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dimAP",
+        "from": "A",
+        "to": "P",
+        "label": "2",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dimCP",
+        "from": "P",
+        "to": "C",
+        "label": "x",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "정오각형 ABCDE에서 대각선 AC와 BE의 교점 P, 주어진 AP=2와 미지수 CP=x. AP=2인 길이 단위로 정규화한 정오각형.",
+  "accessibilityDescription": "정오각형 ABCDE에서 대각선 AC와 BE의 교점 P, 주어진 AP=2와 미지수 CP=x. 비례 정규화 모식도.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "주어진 정오각형 $\\text{ABCDE}$의 대각선 $\\text{AC}$와 $\\text{BE}$의 교점 $\\text{P}$에 대하여 선분 $\\text{",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원본 점 A",
+      "mappedTo": "mathPlan.nodes[0].args.coordinates"
+    },
+    {
+      "id": "field2",
+      "condition": "원본 점 B",
+      "mappedTo": "mathPlan.nodes[1].args.coordinates"
+    },
+    {
+      "id": "field3",
+      "condition": "원본 점 C",
+      "mappedTo": "mathPlan.nodes[2].args.coordinates"
+    },
+    {
+      "id": "field4",
+      "condition": "원본 점 D",
+      "mappedTo": "mathPlan.nodes[3].args.coordinates"
+    },
+    {
+      "id": "field5",
+      "condition": "원본 점 E",
+      "mappedTo": "mathPlan.nodes[4].args.coordinates"
+    },
+    {
+      "id": "field6",
+      "condition": "원본 점 P",
+      "mappedTo": "mathPlan.nodes[5].args.coordinates"
+    },
+    {
+      "id": "field7",
+      "condition": "원본 선분 AB",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "field8",
+      "condition": "원본 선분 BC",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "field9",
+      "condition": "원본 선분 CD",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "field10",
+      "condition": "원본 선분 DE",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "field11",
+      "condition": "원본 선분 EA",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "field12",
+      "condition": "원본 선분 AP",
+      "mappedTo": "displaySegments[5]"
+    },
+    {
+      "id": "field13",
+      "condition": "원본 선분 PC",
+      "mappedTo": "displaySegments[6]"
+    },
+    {
+      "id": "field14",
+      "condition": "원본 선분 BP",
+      "mappedTo": "displaySegments[7]"
+    },
+    {
+      "id": "field15",
+      "condition": "원본 선분 PE",
+      "mappedTo": "displaySegments[8]"
+    },
+    {
+      "id": "field16",
+      "condition": "원본 주어진 표기 2",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "field17",
+      "condition": "원본 주어진 표기 x",
+      "mappedTo": "planeMarks.dimensions[1]"
+    }
+  ]
+}

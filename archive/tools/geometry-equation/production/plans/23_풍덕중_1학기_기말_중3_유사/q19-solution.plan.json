@@ -1,0 +1,232 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L1",
+    "R1",
+    "L2",
+    "R2",
+    "I",
+    "Y",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "L1R1",
+      "refs": [
+        "L1",
+        "R1"
+      ]
+    },
+    {
+      "id": "L2R2",
+      "refs": [
+        "L2",
+        "R2"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "caption": "해설에서 직선 y=ax+c의 음의 기울기 및 양의 절편, 수평선 y=b<0를 비교한다.",
+  "accessibilityDescription": "해설에서 직선 y=ax+c의 음의 기울기 및 양의 절편, 수평선 y=b<0를 비교한다.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "두 직선 $y=b$, $y=ax+c$의 그래프가 아래 그림과 같을 때, 이차함수 $y=ax^2+bx+c$의 그래프의 개형으로 적절한 설명을 고르시오. ",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원본 점 L1",
+      "mappedTo": "mathPlan.nodes[0].args.coordinates"
+    },
+    {
+      "id": "field2",
+      "condition": "원본 점 R1",
+      "mappedTo": "mathPlan.nodes[1].args.coordinates"
+    },
+    {
+      "id": "field3",
+      "condition": "원본 점 L2",
+      "mappedTo": "mathPlan.nodes[2].args.coordinates"
+    },
+    {
+      "id": "field4",
+      "condition": "원본 점 R2",
+      "mappedTo": "mathPlan.nodes[3].args.coordinates"
+    },
+    {
+      "id": "field5",
+      "condition": "원본 점 I",
+      "mappedTo": "mathPlan.nodes[4].args.coordinates"
+    },
+    {
+      "id": "field6",
+      "condition": "원본 점 Y",
+      "mappedTo": "mathPlan.nodes[5].args.coordinates"
+    },
+    {
+      "id": "field7",
+      "condition": "원본 점 H",
+      "mappedTo": "mathPlan.nodes[6].args.coordinates"
+    },
+    {
+      "id": "field8",
+      "condition": "원본 선분 L1R1",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "field9",
+      "condition": "원본 선분 L2R2",
+      "mappedTo": "displaySegments[1]"
+    }
+  ]
+}

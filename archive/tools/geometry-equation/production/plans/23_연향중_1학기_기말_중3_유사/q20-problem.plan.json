@@ -1,0 +1,182 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "13/2",
+          "3",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "v",
+        "x": "-3",
+        "y": "2",
+        "marker": "NONE"
+      },
+      {
+        "id": "vg",
+        "x": "3",
+        "y": "2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "13/2",
+          "-3",
+          "1/2"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "13/2",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-3",
+          "y": "2",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "2",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "13/2",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABCD",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "v",
+        "vg"
+      ]
+    }
+  },
+  "caption": "원본의 두 평행이동 포물선과 A,B,C,D 평행사변형. 구해야 할 넓이는 표시하지 않는다.",
+  "accessibilityDescription": "원본의 두 평행이동 포물선과 A,B,C,D 평행사변형. 구해야 할 넓이는 표시하지 않는다.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "다음 그림과 같이 이차함수 $y=\\dfrac{1}{2}(x+3)^2+2$의 그래프를 $x$축의 방향으로 평행이동하여 얻은 그래프가 원래 그래프와 $y$",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원문 다항식 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "field2",
+      "condition": "다른 곡선 g",
+      "mappedTo": "graphPlan.referenceCurves[0]"
+    },
+    {
+      "id": "field3",
+      "condition": "도형 points A",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "field4",
+      "condition": "도형 points B",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "field5",
+      "condition": "도형 points C",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "field6",
+      "condition": "도형 points D",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "field7",
+      "condition": "도형 segments AB",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "field8",
+      "condition": "도형 segments BC",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "field9",
+      "condition": "도형 segments CD",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    },
+    {
+      "id": "field10",
+      "condition": "도형 segments DA",
+      "mappedTo": "graphPlan.overlays.segments[3]"
+    },
+    {
+      "id": "field11",
+      "condition": "도형 polygons ABCD",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}
