@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "24",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "6",
+        "y": "72",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "5",
+          "y": "70",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "7",
+          "y": "70",
+          "coordinates": true
+        },
+        {
+          "id": "Vx",
+          "x": "6",
+          "y": "72",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "철망 24m의 두 변 x와 남은 변 24−2x가 만드는 넓이 70m²의 교점은 x=5, 7이다.",
+  "accessibilityDescription": "아래로 볼록한 넓이 함수 y=24x−2x²가 같은 높이 70의 점 (5,70)과 (7,70)을 지나며 꼭짓점은 (6,72)이다.",
+  "newVisualInformation": [
+    "철망이 담장과 수직인 두 변 x 및 나머지 한 변 24−2x로 소모된다는 실제 도형 관계를 넓이 함수의 계수에 결속한다.",
+    "넓이 조건 70을 같은 높이의 두 풀이점에 대응한다."
+  ],
+  "sourceQuote": "그림과 같이 한쪽 담장을 이용하여 길이가 $24\\text{ m}$인 철망으로 넓이가 $70\\text{ m}^2$인 직사각형 모양의 강아지",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이차함수의 원문 수학조건과 실제 곡선 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "sourceNet",
+      "condition": "세 변 철망 총 24m는 y=x(24−2x)의 일차항24와 이차항−2를 정한다",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "area70",
+      "condition": "넓이70을 두 풀이점 (5,70),(7,70)에 대응",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ]
+}

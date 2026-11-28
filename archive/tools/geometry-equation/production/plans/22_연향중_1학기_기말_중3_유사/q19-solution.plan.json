@@ -1,0 +1,312 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sBQ",
+      "refs": [
+        "B",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQC",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "AD",
+        "from": "D",
+        "to": "A",
+        "label": "24",
+        "unit": "cm",
+        "side": "ABOVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "CD",
+        "from": "C",
+        "to": "D",
+        "label": "14",
+        "unit": "cm",
+        "side": "RIGHT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "PB",
+        "from": "P",
+        "to": "B",
+        "label": "8",
+        "unit": "cm",
+        "side": "LEFT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BQ",
+        "from": "B",
+        "to": "Q",
+        "label": "12",
+        "unit": "cm",
+        "side": "BELOW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "regions": [
+      {
+        "id": "trianglePBQ",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "P",
+              "B",
+              "Q"
+            ]
+          }
+        ]
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "area",
+        "at": [
+          3,
+          3
+        ],
+        "text": "48cm²",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ],
+    "angles": [
+      {
+        "id": "rightB",
+        "refs": [
+          "P",
+          "B",
+          "Q"
+        ],
+        "value": 90,
+        "label": "90",
+        "arcs": 1,
+        "side": "INNER",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "최초 넓이 48cm²가 되는 6초 후 PB=8cm, BQ=12cm이므로 직각삼각형 PBQ의 넓이는 1/2×8×12=48cm²이다.",
+  "accessibilityDescription": "직사각형 ABCD의 왼쪽 변에 P, 아래쪽 변에 Q가 있고, B에서 직각으로 만나는 삼각형 PBQ가 색칠되어 면적 48과 두 변 8,12가 보인다.",
+  "newVisualInformation": [
+    "출발 후 6초를 대표 풀이 시점으로 삼아 P의 이동거리 6, Q의 이동거리 12를 실제 배치에 반영한다.",
+    "원문의 AD24·CD14와 해설 삼각형 넓이 48을 선분·영역·직각 표식으로 연결한다."
+  ],
+  "sourceQuote": "$\\overline{AD}=24\\text{ cm}$, $\\overline{CD}=14\\text{ cm}$인 직사각형 $ABCD$에서 점 ",
+  "sourceConditions": [
+    {
+      "id": "rectangle",
+      "condition": "직사각형 AD=24, CD=14",
+      "mappedTo": [
+        "mathPlan.nodes[2].args.coordinates",
+        "mathPlan.nodes[3].args.coordinates",
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "motion",
+      "condition": "t=6초, AP=6, BQ=12, PB=14−6=8",
+      "mappedTo": [
+        "mathPlan.nodes[4].args.coordinates",
+        "mathPlan.nodes[5].args.coordinates",
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "삼각형 PBQ의 넓이 (8×12)/2=48, B의 직각",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.textLabels[0]",
+        "planeMarks.angles[0]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "6",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "4",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "YInt",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true
+        },
+        {
+          "id": "Vertex",
+          "x": "3",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Other",
+          "x": "6",
+          "y": "-5",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "y=−(x−3)²+4의 실제 y절편은 (0,−5)이지 보기 ⑤의 (0,4)가 아니다.",
+  "accessibilityDescription": "위로 볼록한 포물선의 꼭짓점 (3,4), y축 교점 (0,−5), 대칭점 (6,−5)이 표시된다.",
+  "newVisualInformation": [
+    "⑤의 반례인 실제 y절편 −5를 그래프의 y축과 교점으로 드러낸다."
+  ],
+  "sourceQuote": "다음 중 이차함수 $y=-x^2+6x-5$의 그래프에 대한 설명으로 옳지 않은 것은? [5점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이차함수의 원문 수학조건과 실제 곡선 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "yInt",
+      "condition": "x=0에서 y=−5인 원문의 정답 판별",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

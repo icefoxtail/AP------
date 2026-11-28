@@ -1,0 +1,61 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.5,
+      3.5,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "unknown",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=ax^2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "Given",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "꼭짓점이 원점인 이차함수 y=ax²의 곡선과 주어진 점 (2,4)를 보인다. 계수 a와 k의 수치는 학생용 그림에 적지 않는다.",
+  "accessibilityDescription": "원점 꼭짓점의 포물선에 미지계수 표시 y=ax²와 주어진 점 (2,4)만 보인다. 구하는 점 (−3,k)의 답 높이는 보이지 않는다.",
+  "newVisualInformation": [
+    "원문 '그림과 같이'에 대응하는 꼭짓점 원점과 실제 주어진 점 (2,4)의 곡선 소속을 도식화한다.",
+    "내부 곡선 계수는 주어진 점에서 결정되지만 학생에 표시하는 곡선 이름은 y=ax²로 유지한다."
+  ],
+  "sourceQuote": "그림과 같이 원점을 꼭짓점으로 하는 이차함수의 그래프가 점 $(2, 4)$를 지나고 있다. 이 그래프가 점 $(-3, k)$를 지날 때,",
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "원점 꼭짓점 이차함수 y=ax²의 내부 곡선은 주어진 점 (2,4)를 만족하되 화면 식에서는 a를 미지수로 유지한다",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "given",
+      "condition": "문제에 주어진 곡선 위 점 (2,4)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}
