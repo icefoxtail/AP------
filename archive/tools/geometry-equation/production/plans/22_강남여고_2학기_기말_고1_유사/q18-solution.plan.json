@@ -1,0 +1,149 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "다음 그림과 같이 두 함수 $y = \\sqrt{x + 1}$, $y = \\sqrt{x}$의 그래프가 $y$축에 평행한 직선",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      19,
+      0,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "1",
+          "1"
+        ],
+        "offset": "0",
+        "domain": [
+          "0",
+          "19"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "offset": "0",
+        "domain": [
+          "0",
+          "19"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "17"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "v1",
+          "x": "1"
+        },
+        {
+          "id": "v2",
+          "x": "2"
+        },
+        {
+          "id": "v17",
+          "x": "17"
+        }
+      ],
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "sqrt(2)"
+        },
+        {
+          "id": "Q1",
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "id": "P2",
+          "x": "2",
+          "y": "sqrt(3)"
+        },
+        {
+          "id": "Q2",
+          "x": "2",
+          "y": "sqrt(2)"
+        },
+        {
+          "id": "P17",
+          "x": "17",
+          "y": "3*sqrt(2)"
+        },
+        {
+          "id": "Q17",
+          "x": "17",
+          "y": "sqrt(17)"
+        }
+      ],
+      "segments": [
+        {
+          "id": "d1",
+          "from": "P1",
+          "to": "Q1"
+        },
+        {
+          "id": "d2",
+          "from": "P2",
+          "to": "Q2"
+        },
+        {
+          "id": "d17",
+          "from": "P17",
+          "to": "Q17"
+        }
+      ]
+    }
+  },
+  "caption": "수직 거리 PkQk는 √(k+1)−√k이다. 첫째·둘째·마지막 간격을 한 그래프에 표시해 연속항 상쇄를 설명하며 전체 합은 √18−1이다.",
+  "accessibilityDescription": "제곱근 곡선 두 개 사이 x=1,2,17에서 수직 길이를 세 선분으로 표시해 k가 커질수록 길이가 감소하는 모습을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "s18s1",
+      "condition": "해설의 Pk=(k,√(k+1)),Qk=(k,√k)",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    },
+    {
+      "id": "s18s2",
+      "condition": "k=1,2,17 수직 거리 √(k+1)−√k",
+      "mappedTo": [
+        "graphPlan.overlays.segments.0",
+        "graphPlan.overlays.segments.1",
+        "graphPlan.overlays.segments.2",
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.lines.1",
+        "graphPlan.overlays.lines.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 세로 구간이 두 곡선의 높이 차라는 사실을 실제 그려진 선분에서 파악할 수 있다."
+  ]
+}

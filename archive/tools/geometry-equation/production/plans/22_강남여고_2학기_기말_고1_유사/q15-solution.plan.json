@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "함수 $y = \\dfrac{2x - 3}{x - 1}$의 그래프에 대한 보기의 설명 중에서 옳은 것을 모두 고르면? [4.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      7,
+      -3,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-3",
+          "2"
+        ],
+        "denominator": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "sym1",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=x+1"
+      },
+      {
+        "id": "sym2",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "y=-x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "vx",
+          "x": "1",
+          "label": "x=1"
+        },
+        {
+          "id": "hy",
+          "slope": "0",
+          "intercept": "2",
+          "label": "y=2"
+        }
+      ],
+      "points": [
+        {
+          "id": "O",
+          "x": "1",
+          "y": "2"
+        }
+      ]
+    }
+  },
+  "caption": "유리곡선 y=2−1/(x−1)의 점근선 x=1,y=2와 두 대칭축 y=x+1,y=−x+3을 실제 직선으로 표시했다. 보기의 y=x+2는 대칭축이 아니다.",
+  "accessibilityDescription": "분수함수 곡선의 점근선이 (1,2)에서 만나고 해당 점을 지나는 기울기 1과 −1의 두 직선이 곡선의 대칭축이다.",
+  "sourceConditions": [
+    {
+      "id": "s15s1",
+      "condition": "분수식은 (2x−3)/(x−1)",
+      "mappedTo": [
+        "graphPlan.curves.0.numerator",
+        "graphPlan.curves.0.denominator"
+      ]
+    },
+    {
+      "id": "s15s2",
+      "condition": "점근선의 교점 (1,2)",
+      "mappedTo": [
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.lines.1",
+        "graphPlan.overlays.points.0"
+      ]
+    },
+    {
+      "id": "s15s3",
+      "condition": "두 실제 대칭축 y=x+1,y=−x+3",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "참인 점근선과 잘못 제시된 대칭축의 차이를 두 실제 대칭선으로 구별한다."
+  ]
+}
