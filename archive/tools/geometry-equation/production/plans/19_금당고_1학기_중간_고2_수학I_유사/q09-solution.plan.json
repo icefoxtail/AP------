@@ -1,0 +1,31 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "24"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "B", "op": "POLAR_POINT", "inputs": ["O", "A"], "args": {"length": {"kind": "integer", "value": "24"}, "angleDeg": {"kind": "integer", "value": "45"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "K", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "24"}}, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O", "A", "B"],
+  "displaySegments": [{"id": "sOA", "refs": ["O", "A"]}, {"id": "sOB", "refs": ["O", "B"]}],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {"width": 640, "height": 460},
+  "planeMarks": {
+    "angles": [{"id": "ang", "refs": ["A", "O", "B"], "value": 45, "label": "pi/4", "labelKind": "MATH", "style": "ARC", "factRole": "GIVEN"}],
+    "arcs": [{"id": "arc", "circle": "K", "center": "O", "from": "A", "to": "B", "side": "CCW", "label": "6pi", "labelKind": "MATH", "factRole": "DERIVED_INTERMEDIATE"}],
+    "expressionLabels": [{"id": "slant", "ownerSegment": "sOA", "text": "24", "factRole": "CONCLUSION"}]
+  },
+  "caption": "원뿔의 옆면 전개도에서 중심각 π/4와 밑면 둘레인 호의 길이 6π를 나타내면 부채꼴 반지름인 모선은 24이다.",
+  "accessibilityDescription": "반지름 24인 부채꼴의 두 반지름이 45도 각을 이루며, 그 사이 원호에는 원뿔 밑면 둘레와 같은 6π가 표시되어 있다.",
+  "sourceConditions": [
+    {"id": "base", "condition": "밑면 원 반지름 3 → 둘레 6π", "mappedTo": "planeMarks.arcs"},
+    {"id": "angle", "condition": "옆면 부채꼴 중심각 π/4", "mappedTo": "planeMarks.angles"},
+    {"id": "slant", "condition": "모선 l*(π/4)=6π → l=24", "mappedTo": "planeMarks.expressionLabels"}
+  ],
+  "newVisualInformation": ["밑면 원 둘레가 옆면 전개도 원호와 같고 모선이 전개도의 반지름임을 보여 준다."]
+}
