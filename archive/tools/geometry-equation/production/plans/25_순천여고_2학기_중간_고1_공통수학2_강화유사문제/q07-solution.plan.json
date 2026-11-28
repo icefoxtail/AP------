@@ -1,0 +1,34 @@
+{
+  "capability":"construction-spike-v1",
+  "sourceQuote":"두 점 $(0,-5)$, $(5,5)$를 지나는 직선의 기울기는 $2$이므로",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"SOURCE_COORDINATE_AXES_v1","unit":"source-coordinate","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"-5"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"5"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"mirror","op":"SOURCE_LINE","inputs":[],"args":{"a":{"kind":"integer","value":"1"},"b":{"kind":"integer","value":"-1"},"c":{"kind":"integer","value":"0"}},"outputType":"LINE","factRole":"GIVEN"},
+    {"id":"L","op":"LINE_THROUGH","inputs":["A","B"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"Ar","op":"LINE_REFLECTION","inputs":["A","mirror"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"Lr","op":"LINE_THROUGH","inputs":["Ar","B"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"-2"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"H","op":"PERPENDICULAR_FOOT","inputs":["C","Lr"],"args":{},"outputType":"POINT","factRole":"CONCLUSION"},
+    {"id":"circle","op":"CIRCLE_CENTER_RADIUS","inputs":["C"],"args":{"radius":{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"3"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"5"}]}]}},"outputType":"CIRCLE","factRole":"CONCLUSION"},
+    {"id":"radius","op":"SEGMENT_LENGTH","inputs":["C","H"],"args":{},"outputType":"SCALAR","factRole":"CONCLUSION"}
+  ]},
+  "coordinateCanvas":{"width":720,"height":560},
+  "displayPoints":["A","B","Ar","C","H"],
+  "pointNames":{"Ar":"A′"},
+  "displayLines":["mirror","L","Lr"],
+  "lineLabels":[{"nodeId":"mirror","form":"SLOPE_INTERCEPT"}],
+  "displayCircles":["circle"],
+  "displaySegments":[{"id":"CH","refs":["C","H"]},{"id":"ArB","refs":["Ar","B"]}],
+  "scalarLabels":[{"nodeId":"radius","ownerSegment":"CH","prefix":"k=","value":"3*sqrt(5)"}],
+  "rightAngles":[{"id":"Rt","refs":["C","H","B"],"factRole":"DERIVED_INTERMEDIATE"}],
+  "coordinateLabels":["A","B","C","H"],
+  "caption":"직선 l을 y=x에 대칭이동한 직선은 x−2y+5=0이다. 중심 C(6,−2)에서 내린 수선의 발 H(3,4)가 접점이므로 반지름 k=CH=3√5이다.",
+  "accessibilityDescription":"직선 y=x에 대하여 A가 A′로 반사되고 B는 대칭축 위에 그대로 남으며, 이 두 점을 지나는 직선과 원의 접점 H, 반지름 CH와 직각을 표시한다.",
+  "sourceConditions":[
+    {"id":"SC07A","condition":"원문에서 원래 직선 l은 (0,−5),(5,5)를 지나고 대칭축은 y=x이다.","mappedTo":["mathPlan.nodes.0","mathPlan.nodes.1","mathPlan.nodes.2","mathPlan.nodes.3","displayLines"]},
+    {"id":"SC07B","condition":"반사된 직선은 x−2y+5=0으로 A′와 대칭축 위의 B(=B′)를 지난다.","mappedTo":["mathPlan.nodes.4","mathPlan.nodes.5","displaySegments.1"]},
+    {"id":"SC07C","condition":"해설에서 원의 중심 C=(6,−2)과 접점 H=(3,4) 사이 거리는 3√5이다.","mappedTo":["mathPlan.nodes.6","mathPlan.nodes.7","mathPlan.nodes.8","mathPlan.nodes.9","displayCircles.0","displaySegments.0","scalarLabels.0","rightAngles.0"]}
+  ],
+  "newVisualInformation":["좌표의 교환이 직선의 위치를 어떻게 바꾸는지 원래 점과 반사점을 한 좌표계에 비교한다.","중심에서 반사 직선으로 내린 수선이 접점 반지름임을 원과 직각 표식으로 확인한다."]
+}
