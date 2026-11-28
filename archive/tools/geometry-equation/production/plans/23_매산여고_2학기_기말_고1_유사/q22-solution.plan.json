@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $g(x) = \\sqrt{ax + b} + c$",
+  "graphPlan":{"family":"multi-curve","viewport":[-4,5,-5,6],"curves":[{"id":"g","kind":"SQRT","radicand":["1","-2"],"offset":"1","domain":["-4","1/2"],"color":"BLUE","label":"g(x)"},{"id":"inv","inverseOf":"g","color":"WARM","label":"g^-1(x)"},{"id":"diag","kind":"LINE","coefficients":["0","1"],"domain":["-4","5"],"style":"DASHED","label":"y=x"}],"axisTickValues":{"x":["1/2","1"],"y":["1/2","1"]},"overlays":{"points":[{"id":"P","x":"1/2","y":"1"},{"id":"Q","x":"1","y":"1/2"}]}}
+  ,"caption":"점근선과 절편 조건으로 a=−2, b=1, c=1이다. g(x)=√(1−2x)+1의 정의역은 x≤1/2, 치역은 y≥1이고 역함수는 x≥1에서 y=(1−(x−1)²)/2이다.",
+  "accessibilityDescription":"왼쪽으로 뻗는 무리함수와 y=x 대칭인 역함수 가지, 시작점 (1/2,1)과 대응점 (1,1/2)을 나타낸다.",
+  "sourceConditions":[{"id":"m22s1","condition":"a=−2,b=1,c=1, g=√(1−2x)+1, x≤1/2","mappedTo":["graphPlan.curves.0","graphPlan.overlays.points.0"]},{"id":"m22s2","condition":"역함수 y=(1−(x−1)²)/2, x≥1, y=x 대칭","mappedTo":["graphPlan.curves.1","graphPlan.curves.2","graphPlan.overlays.points.1"]}],
+  "newVisualInformation":["무리함수와 역함수의 시작점·정의역 방향이 y=x 반사에 따라 바뀌는 모습을 보여 준다."]
+}
