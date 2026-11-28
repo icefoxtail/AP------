@@ -1,0 +1,13 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric", "function": "COS", "coefficients": ["3", "3", "0"], "phasePi": "1",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "4/3"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [0, 4.2], "viewport": [-0.4, 4.6, -4, 4],
+    "axisTickPi": true, "axisTickPiStep": "1/3", "axisTickValues": {"x": [], "y": ["3", "-3"]}
+  },
+  "caption": "진폭 3, 주기 2π/3, 위상 이동 π인 y=3cos(3x+π)를 표시한다.",
+  "accessibilityDescription": "두 최고점 사이의 거리가 2π/3이고 x=0에서 최저점 -3인 코사인 곡선이다.",
+  "sourceConditions": [{"id": "source", "condition": "최고점 x=π/3, π; 최솟값 -3은 x=0; y=a cos(bx+c)", "mappedTo": "SOLVED_AMPLITUDE_PERIOD_PHASE"}],
+  "newVisualInformation": ["최고점 사이 주기 2π/3", "진폭과 위상 관계"]
+}
