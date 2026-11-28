@@ -1,0 +1,49 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "3",
+      "2"
+    ],
+    "phasePi": "-1/2",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-1/6",
+        "1/6"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        2
+      ]
+    },
+    "displaySize": "full"
+  },
+  "caption": "f(x)=tan(3x−π/2)+2의 한 주기에서 x=0의 수직점근선을 보이고, 주기는 π/3이다.",
+  "accessibilityDescription": "탄젠트 곡선의 한 주기가 x=0의 수직점근선에서 양쪽 가지로 나뉘는 해설 그래프.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "f(x)=tan(3x−π/2)+2",
+      "mappedTo": "graphPlan.function/coefficients/phasePi"
+    },
+    {
+      "id": "s2",
+      "condition": "점근선 x=nπ/3",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "주기가 π/3인 탄젠트의 가지와 수직점근선"
+  ]
+}

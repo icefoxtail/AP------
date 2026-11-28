@@ -1,0 +1,59 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "-1/2",
+        "intersectionCount": 2
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "2/3",
+        "4/3"
+      ],
+      "y": [
+        "-1/2"
+      ]
+    },
+    "displaySize": "full"
+  },
+  "caption": "cos x≤−1/2의 해는 2π/3≤x≤4π/3이며 두 끝값의 합은 2π이다.",
+  "accessibilityDescription": "코사인 곡선의 y=−1/2 아래 부분이 2π/3과 4π/3 사이에 있는 해설 그래프.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "2sin²x+3cos(2π−x)≤0 ⇔ cos x≤−1/2",
+      "mappedTo": "graphPlan.referenceLines"
+    },
+    {
+      "id": "s2",
+      "condition": "0≤x<2π",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "두 경계교점과 코사인값이 그 사이에서 기준 높이 이하임을 보인다."
+  ]
+}

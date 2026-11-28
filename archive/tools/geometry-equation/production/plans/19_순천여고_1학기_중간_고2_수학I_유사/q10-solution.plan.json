@@ -1,0 +1,42 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "p",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "10",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "hideSetLabel": true
+      }
+    ]
+  },
+  "caption": "p<10과 p>3을 동시에 만족하는 정수는 4,5,6,7,8,9의 6개다.",
+  "accessibilityDescription": "3과 10 사이가 열린 구간으로 표시되고 그 사이의 정수 여섯 개가 강조된 수직선.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "로그 진수 10−p>0이므로 p<10",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi"
+    },
+    {
+      "id": "s2",
+      "condition": "|t−p|=3의 서로 다른 양수해 둘: p>3",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo"
+    }
+  ],
+  "newVisualInformation": [
+    "두 부등식의 공통 범위와 사이에 있는 정수"
+  ]
+}

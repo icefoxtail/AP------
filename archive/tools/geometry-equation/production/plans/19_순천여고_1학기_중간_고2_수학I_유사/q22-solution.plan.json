@@ -1,0 +1,64 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "y=4의 교점 x좌표",
+        "points": [
+          {
+            "id": "A",
+            "value": "1"
+          },
+          {
+            "id": "M",
+            "value": "33/2"
+          },
+          {
+            "id": "B",
+            "value": "32"
+          }
+        ],
+        "spans": [
+          {
+            "from": "A",
+            "to": "M",
+          "label": "같은길이",
+            "style": "BRACE",
+            "side": "ABOVE"
+          },
+          {
+            "from": "M",
+            "to": "B",
+          "label": "같은길이",
+            "style": "BRACE",
+            "side": "ABOVE"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "직선 y=4 위의 두 교점 A(1,4)와 B(32,4) 사이의 중점 M은 x=33/2에 있으며 AM=MB=31/2이다.",
+  "accessibilityDescription": "수직선 위에 1, 33/2, 32가 같은 두 간격으로 나란히 있고 각각 A, M, B로 표시되었다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "f와 y=4의 교점 A(1,4)",
+      "mappedTo": "numberLine.rows[0].points[A]"
+    },
+    {
+      "id": "s2",
+      "condition": "중점 x=33/2이므로 B의 x=32",
+      "mappedTo": "numberLine.rows[0].points[M,B]"
+    },
+    {
+      "id": "s3",
+      "condition": "AM=MB=31/2",
+      "mappedTo": "numberLine.rows[0].spans"
+    }
+  ],
+  "newVisualInformation": [
+    "풀이로 확인한 두 교점의 x좌표와 중점의 등거리 관계를 수직선 투영으로 표시하며 실제 두 함수의 그래프라고 주장하지 않는다."
+  ]
+}
