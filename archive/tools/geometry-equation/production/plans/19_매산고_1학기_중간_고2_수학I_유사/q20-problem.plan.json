@@ -1,0 +1,378 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-3",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-3",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "16",
+              "denominator": "25"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-12",
+              "denominator": "25"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "16",
+              "denominator": "25"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "P",
+    "B",
+    "C",
+    "D",
+    "X"
+  ],
+  "displaySegments": [
+    {
+      "id": "OA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "OB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "AC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "OC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "OD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "AD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "OX",
+      "refs": [
+        "O",
+        "X"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "K"
+  ],
+  "hiddenPointNames": [
+    "X"
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 600
+  },
+  "rightAngles": [
+    {
+      "id": "rightC",
+      "refs": [
+        "A",
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "rightD",
+      "refs": [
+        "C",
+        "D",
+        "O"
+      ]
+    },
+    {
+      "id": "rightA",
+      "refs": [
+        "O",
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "theta",
+        "refs": [
+          "X",
+          "O",
+          "P"
+        ],
+        "side": "OUTER",
+        "value": 323.130102354,
+        "label": "θ",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "rS1",
+        "fill": "BLUE",
+        "label": "S_1",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "C",
+              "D"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rS2",
+        "fill": "WARM",
+        "label": "S_2",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "unit",
+      "condition": "O=(0,0), A=(1,0), P는 중심 O의 반지름 1인 원 위의 제4사분면 점",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles"
+      ]
+    },
+    {
+      "id": "ray",
+      "condition": "B=동경 OP∩{x=1}; A와 B는 x=1 위에 있다",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "feet",
+      "condition": "AC⊥OP, CD⊥x축",
+      "mappedTo": "rightAngles"
+    },
+    {
+      "id": "areas",
+      "condition": "S1=triangle OCD, S2=triangle ABC",
+      "mappedTo": "planeMarks.regions"
+    },
+    {
+      "id": "representative",
+      "condition": "제4사분면을 설명하기 위한 정확한 대표 좌표 배치이다. 특정 수치나 그에 따른 결과는 문제에 추가된 조건이 아니다.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "caption": "제4사분면의 단위원 위 점 P, 동경 OP와 직선 x=1의 교점 B, 수선발 C,D를 나타낸 대표 도식. 색칠한 두 삼각형은 각각 S₁,S₂이다.",
+  "accessibilityDescription": "원점 O를 중심으로 단위원과 제4사분면의 동경 OP를 그렸다. A=(1,0)에서 내린 AC가 OP에 수직이고, C에서 내린 CD가 x축에 수직이다. 색칠된 삼각형 OCD와 ABC가 서로 다른 넓이 영역이다.",
+  "newVisualInformation": [
+    "제4사분면과 수선·두 개의 서로 다른 삼각형 넓이의 위치를 보여 주는 대표 도식이다. 수치나 넓이비 결과는 표시하지 않는다."
+  ]
+}
