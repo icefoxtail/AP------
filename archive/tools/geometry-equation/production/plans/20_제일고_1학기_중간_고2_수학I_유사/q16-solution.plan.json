@@ -1,0 +1,153 @@
+{
+  "sourceQuote": "$\\pi < \\theta < \\frac{3}{2}\\pi$에서 $\\frac{1+\\cos\\theta}{\\sin\\theta}+\\frac{\\sin\\theta}{1+\\cos\\theta}=-\\frac{13}{6}$",
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "outputType": "POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "-12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "inputs": []
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "inputs": []
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "F"
+  ],
+  "hiddenPointNames": [
+    "F"
+  ],
+  "unmarkedPointNames": [
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "FP",
+      "refs": [
+        "F",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "FO",
+      "refs": [
+        "F",
+        "O"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "r",
+      "refs": [
+        "O",
+        "F",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "xh",
+        "from": "F",
+        "to": "O",
+        "label": "5",
+        "side": "ABOVE"
+      },
+      {
+        "id": "yh",
+        "from": "F",
+        "to": "P",
+        "label": "12",
+        "side": "LEFT"
+      },
+      {
+        "id": "rh",
+        "from": "O",
+        "to": "P",
+        "label": "13",
+        "side": "RIGHT"
+      }
+    ]
+  },
+  "caption": "제3사분면 5-12-13 직각삼각형으로 sinθ=-12/13일 때 cosθ=-5/13을 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "j16s",
+      "condition": "π<θ<3π/2, 삼각비 합식=-13/6에서 sinθ=-12/13",
+      "mappedTo": "제3사분면의 5-12-13 수선·직각·길이"
+    }
+  ],
+  "newVisualInformation": [
+    "제3사분면에서 음수인 가로·세로 좌표의 관계와 직각 삼각형"
+  ]
+}
