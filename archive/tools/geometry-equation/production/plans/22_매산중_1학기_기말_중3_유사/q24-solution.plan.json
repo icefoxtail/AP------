@@ -1,0 +1,39 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"24"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"24"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D"],
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sBC","refs":["B","C"]},
+    {"id":"sCD","refs":["C","D"]},
+    {"id":"sDA","refs":["D","A"]}
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": ["A","B","C","D"],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {"width": 650, "height": 450},
+  "planeMarks": {
+    "dimensions": [
+      {"id":"width","from":"A","to":"B","label":"24","unit":"cm","side":"BELOW","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"height","from":"B","to":"C","label":"15","unit":"cm","side":"RIGHT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "caption": "카드의 짧은 변 6cm, 긴 변 9cm를 얻으므로 판은 가로 24cm, 세로 15cm이고 둘레는 78cm이다.",
+  "accessibilityDescription": "직사각형 판의 가로 24cm와 세로 15cm를 치수선으로 나타내고 둘레 계산을 설명한다.",
+  "newVisualInformation": ["문제 그림에 표시하지 않았던 판의 최종 가로·세로 길이를 풀이 후에만 드러내어 둘레 계산과 연결한다."],
+  "sourceQuote": "판의 가로의 길이는 $4\\times 6 = 24\\text{cm}$",
+  "sourceConditions": [
+    {"id":"short","condition":"독립 계산한 카드 짧은 변 s=6이므로 전체 판 너비 4s=24","mappedTo":["mathPlan.nodes[1].args.coordinates","planeMarks.dimensions[0]"]},
+    {"id":"long","condition":"카드 긴 변 l=9이고 판 세로 s+l=15","mappedTo":["mathPlan.nodes[2].args.coordinates","planeMarks.dimensions[1]"]}
+  ]
+}

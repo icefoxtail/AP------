@@ -1,0 +1,33 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["5", "4", "-1"]}],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "requiredPoints": [{"id": "V", "x": "2", "y": "9", "marker": "NONE"}],
+    "axisTickValues": {"x": ["-1", "2", "5"], "y": ["5", "9"]},
+    "overlays": {
+      "points": [
+        {"id": "A", "x": "-1", "y": "0", "coordinates": true},
+        {"id": "B", "x": "0", "y": "5", "coordinates": true},
+        {"id": "C", "x": "1", "y": "8", "coordinates": false},
+        {"id": "D", "x": "2", "y": "9", "coordinates": true},
+        {"id": "E", "x": "3", "y": "8", "coordinates": false},
+        {"id": "F", "x": "4", "y": "5", "coordinates": false},
+        {"id": "G", "x": "5", "y": "0", "coordinates": true}
+      ]
+    },
+    "coordinateBand": {"hide": ["V"]}
+  },
+  "caption": "해설에서 표의 일곱 점을 포물선 y=−x²+4x+5에 표시하고 대칭축 x=2와 꼭짓점 (2, 9)을 확인한다.",
+  "accessibilityDescription": "위로 볼록한 포물선에 x=-1부터 5까지의 표 값이 일곱 점으로 나타나고 x절편 두 개와 꼭짓점이 표시된다.",
+  "newVisualInformation": ["표의 대칭 순서 0,5,8,9,8,5,0과 일곱 표본점의 위치를 포물선에 연결한다."],
+  "sourceQuote": "이차함수 $y=-x^2+4x+5$",
+  "sourceConditions": [
+    {"id": "quadratic", "condition": "해설의 함수식 y=-x²+4x+5", "mappedTo": "graphPlan.pieces[0].coefficients"},
+    {"id": "tableX", "condition": "표에 주어진 일곱 x값 -1부터 5까지", "mappedTo": "graphPlan.overlays.points"},
+    {"id": "vertex", "condition": "해설의 꼭짓점 (2,9)", "mappedTo": "graphPlan.requiredPoints[0]"},
+    {"id": "xIntercepts", "condition": "해설의 두 x절편", "mappedTo": ["graphPlan.overlays.points[0]", "graphPlan.overlays.points[6]"]}
+  ]
+}

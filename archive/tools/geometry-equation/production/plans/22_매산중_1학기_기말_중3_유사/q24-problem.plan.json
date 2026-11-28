@@ -1,0 +1,62 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"24"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"24"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"24"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"18"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"18"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"M","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"9"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"N","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"9"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"18"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","P"],
+  "displaySegments": [
+    {"id":"borderAB","refs":["A","B"]},
+    {"id":"borderBC","refs":["B","C"]},
+    {"id":"borderCD","refs":["C","D"]},
+    {"id":"borderDA","refs":["D","A"]},
+    {"id":"rowEF","refs":["E","F"]},
+    {"id":"upper1","refs":["G","H"]},
+    {"id":"upper2","refs":["I","J"]},
+    {"id":"upper3","refs":["K","L"]},
+    {"id":"lower1","refs":["M","N"]},
+    {"id":"lower2","refs":["P","K"]}
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","P"],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {"width": 720, "height": 540},
+  "planeMarks": {
+    "dimensions": [
+      {"id":"gap","from":"P","to":"B","label":"6","unit":"cm","side":"BELOW","factRole":"GIVEN"}
+    ],
+    "regions": [{"id":"vacant","fill":"LIGHT","shapes":[{"polygon":["P","B","F","K"]}]}],
+    "textLabels": [
+      {"id":"topCount","at":[3,11],"text":"윗줄 4장","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"bottomCount","at":[4,3],"text":"아랫줄 2장","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"gapName","at":[21,3],"text":"빈 곳","labelKind":"TEXT","factRole":"GIVEN"}
+    ]
+  },
+  "caption": "수준별 4-②의 윗줄에는 세로로 긴 동일 카드 4장, 아랫줄에는 가로로 긴 카드 2장과 오른쪽 빈 공간 6cm가 있다.",
+  "accessibilityDescription": "가로로 긴 판의 윗줄에는 나란히 세운 카드 네 칸, 아랫줄에는 가로로 누인 카드 두 칸과 오른쪽 폭 6cm의 빈 공간이 있다.",
+  "newVisualInformation": ["기존 문제 SVG에 누락된 수준별 4-②의 4장·2장 배치와 오른쪽 6cm 빈 부분을 추가한다.", "최종 카드 길이와 판의 둘레 정답은 문제 그림에 표시하지 않는다."],
+  "sourceQuote": "카드 $6$장을 넓이가 $360\\text{cm}^2$인 직사각형",
+  "sourceConditions": [
+    {"id":"rows","condition":"윗줄 네 장과 아랫줄 두 장","mappedTo":["displaySegments[4]","displaySegments[5]","displaySegments[6]","displaySegments[7]","displaySegments[8]","displaySegments[9]"]},
+    {"id":"gap","condition":"아랫줄 오른쪽 빈 부분 너비 6cm","mappedTo":["planeMarks.dimensions[0]","planeMarks.regions[0]"]},
+    {"id":"area","condition":"전체 직사각형 판 넓이 360cm²는 24×15인 내부 기하 치수에 결속하지만 학생 그림에는 치수 정답을 표시하지 않는다","mappedTo":["mathPlan.nodes[1].args.coordinates","mathPlan.nodes[2].args.coordinates"]}
+  ]
+}
