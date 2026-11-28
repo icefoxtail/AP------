@@ -1,0 +1,21 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["12", "-6", "1"],
+    "sourceDomain": {"kind": "INTERVAL", "range": ["1", "9"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [0, 10],
+    "viewport": [0, 10, 0, 42],
+    "axisTitles": {"x": "t", "y": "y"},
+    "axisTickValues": {"x": ["1", "3", "9"], "y": ["3", "39"]},
+    "requiredPoints": [{"id": "V", "x": 3, "y": 3}, {"id": "R", "x": 9, "y": 39}]
+  },
+  "caption": "해설의 치환 t=3의 -x제곱에서 y=(t-3)²+3을 그린다. 1≤t≤9에서 꼭짓점 V는 최솟값 3, 오른쪽 끝 R은 최댓값 39이다.",
+  "accessibilityDescription": "닫힌 구간 1부터 9까지 위로 열린 포물선의 꼭짓점 V(3,3)와 오른쪽 끝 R(9,39)을 표시하여 최소와 최대 위치를 구별한다.",
+  "sourceConditions": [
+    {"id": "substitution", "condition": "t=3^(-x), -2≤x≤0에서 1≤t≤9", "mappedTo": "graphPlan.sourceDomain"},
+    {"id": "function", "condition": "a=12에서 y=9^(-x)-2*3^(1-x)+a=t²-6t+12", "mappedTo": "graphPlan.coefficients"},
+    {"id": "extrema", "condition": "t=3에서 3, t=9에서 39", "mappedTo": "graphPlan.requiredPoints"}
+  ],
+  "newVisualInformation": ["이차식의 꼭짓점과 제한된 치환 구간의 오른쪽 끝을 그래프에서 비교한다."]
+}
