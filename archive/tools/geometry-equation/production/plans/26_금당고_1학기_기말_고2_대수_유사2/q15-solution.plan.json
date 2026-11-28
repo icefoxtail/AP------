@@ -1,0 +1,193 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angleA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 60,
+        "label": "60",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "ab",
+        "ownerSegment": "sAB",
+        "text": "8",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ac",
+        "ownerSegment": "sCA",
+        "text": "8",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eq",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCA"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 580,
+    "height": 480
+  },
+  "caption": "AB·AC=64의 제곱합이 최소가 되는 AB=AC=8인 경우",
+  "accessibilityDescription": "두 변 AB와 AC가 8로 같은 삼각형에서 A가 60도이다.",
+  "sourceQuote": "두 변을 $u=AB>0$, $v=AC>0$라 두자. 넓이 공식에서 $\\dfrac12uv\\sin60^\\circ=16\\sqrt3$이다. $\\dfrac{\\sqrt3}{4}uv=16\\sqrt3$이므로 $uv=64$이다. 제곱의 차는 음수가 될 수 없으므로 $(u-v)^2\\ge0$, 따라서 $u^2+v^2\\ge2uv=128$이다. 등호는 $u=v=8$일 때 얻어지고 주어진 넓이 조건을 만족한다. 최솟값은 $128$이며 정답은 ③이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "끼인각 60°",
+      "mappedTo": [
+        "angleA"
+      ]
+    },
+    {
+      "id": "s2",
+      "condition": "넓이 16√3에서 AB·AC=64",
+      "mappedTo": [
+        "sAB",
+        "sCA"
+      ]
+    },
+    {
+      "id": "s3",
+      "condition": "등호 성립 조건 AB=AC=8",
+      "mappedTo": [
+        "ab",
+        "ac",
+        "eq"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최솟값을 만드는 실제 등변·등각 조건과 두 길이"
+  ]
+}
