@@ -220,7 +220,39 @@ node archive/tools/geometry-equation/production/render-plan.mjs \
 
 **병합 직전 재검사 완료:** `git fetch origin main` 후 `origin/main`은 시작 SHA `c0fd2ff0fc87d28e5673700bb3c55ab8c073cd56`에서 **`1a829e6aa75a54d63873d2d81684e5fa1c21049c`로 이동**. 두 커밋 사이 실제 변경 경로에서 본 두 stem 및 전용 감사 문서 일치 **0건**. 새 원격 main에 해당 공식 계획 폴더도 기존 **0개**. 열린 PR 전체를 새로 검색한 결과 **87개**, 전 PR의 paginated 실제 파일 경로를 다시 **87/87개 성공, 누락 0, 3,573 엔트리 / 3,432 고유 경로**로 전수 재수집했고 두 stem·전용 감사 문서 관련 경로 일치 각각 **0건**. 새 main 이동을 확인했으므로 PR은 새 main 위에 올리되, 원래 worktree의 수정본과 Git blob 동일성을 유지한다.
 
-<!-- MERGE_EVIDENCE_INSERT -->
+### 제작 PR #3530 및 병합 직후 원격 readback
+
+- 정상 제작 PR: **[#3530](https://github.com/icefoxtail/AP------/pull/3530)**, head `work/m3-sim-26palma-23maesan-20261129`, merge method squash. GitHub 실제 정상 병합 결과 `merged=true`.
+- 제작 PR 병합 SHA: **`c29cd18f66a7c7148ece5caae753fad5e1f998d0`**.
+- 병합 직후 `git fetch origin main`으로 새 원격 main SHA를 재확인한 결과 `c29cd18f66a7c7148ece5caae753fad5e1f998d0`.
+- 고유 변경 파일 **22개**(실행형 plan 21 + 감사 문서 1). 각각 **`git hash-object -- <local-path>`**와 **`git rev-parse origin/main:<path>`**로 독립 1:1 SHA 비교한 결과 **22/22 일치, 0 불일치**. PR 병합 성공 메시지만으로 대체하지 않음.
+
+| 변경 파일 경로 | 로컬 Git blob SHA | 병합 후 원격 main blob SHA | 결과 |
+|---|---|---|---|
++| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q06-problem.plan.json` | `64cfed7a3f765ebf04d5089f8536b396f89322bd` | `64cfed7a3f765ebf04d5089f8536b396f89322bd` | PASS |
+| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q06-solution.plan.json` | `dd8f834b688888329239c79ea8a9ddb30b34acf2` | `dd8f834b688888329239c79ea8a9ddb30b34acf2` | PASS |
+| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q21-problem.plan.json` | `833e7b8ed6b813e0c7b8ca38df1ac51de7aea961` | `833e7b8ed6b813e0c7b8ca38df1ac51de7aea961` | PASS |
+| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q21-solution.plan.json` | `2328415175418ab926fb0552a9cfd90435a393bb` | `2328415175418ab926fb0552a9cfd90435a393bb` | PASS |
+| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q22-problem.plan.json` | `a801ba9198a4f50d6f505accc0427fa38bd95f93` | `a801ba9198a4f50d6f505accc0427fa38bd95f93` | PASS |
+| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q22-solution.plan.json` | `7d86eb73dfaa692975a090c46dfcb2e1783413a0` | `7d86eb73dfaa692975a090c46dfcb2e1783413a0` | PASS |
+| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q26-solution.plan.json` | `dbadb7011bb31816c8d954675ec3fa6c9680767a` | `dbadb7011bb31816c8d954675ec3fa6c9680767a` | PASS |
+| `archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q27-solution.plan.json` | `9186e09dc45991c323c8e3a5332b346f674bf1ab` | `9186e09dc45991c323c8e3a5332b346f674bf1ab` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q11-problem.plan.json` | `49de66d9ede6197e0df0dbd3c92a1a0e6bf9ae56` | `49de66d9ede6197e0df0dbd3c92a1a0e6bf9ae56` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q11-solution.plan.json` | `61db36bbd20b22db3b1bf33696a379b2a76a67b7` | `61db36bbd20b22db3b1bf33696a379b2a76a67b7` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q13-solution.plan.json` | `61b2a26c1fa355ee91a2deafd18866e8fdc2e83e` | `61b2a26c1fa355ee91a2deafd18866e8fdc2e83e` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q14-solution.plan.json` | `22e18a0154397579ff9c75ce2cc9508abf3dbdc3` | `22e18a0154397579ff9c75ce2cc9508abf3dbdc3` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q15-solution.plan.json` | `0be77d463eb8b57b9d275d295d8045a5c85e50ad` | `0be77d463eb8b57b9d275d295d8045a5c85e50ad` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q16-problem.plan.json` | `bc9fc1fdc9c06ae6c04fdfcbcd1211b36d81e4ff` | `bc9fc1fdc9c06ae6c04fdfcbcd1211b36d81e4ff` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q16-solution.plan.json` | `eed9f5d315e9d36382044254211e58b7ab8c0f80` | `eed9f5d315e9d36382044254211e58b7ab8c0f80` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q17-problem.plan.json` | `e32b41dd1ccfdacbe69fa606147d181032c545e9` | `e32b41dd1ccfdacbe69fa606147d181032c545e9` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q17-solution.plan.json` | `6c6c4f7afdbd062c4a75a431c48d3896742ede9f` | `6c6c4f7afdbd062c4a75a431c48d3896742ede9f` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q19-solution.plan.json` | `7ecd6004f3905e083f21055bfe7564d7729c3831` | `7ecd6004f3905e083f21055bfe7564d7729c3831` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q20-problem.plan.json` | `f30cd777cd480e53afeb786746094fc3319a3bf7` | `f30cd777cd480e53afeb786746094fc3319a3bf7` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q20-solution.plan.json` | `7efc520d5ccf8e9225878de48d8ffd2083b0fc7d` | `7efc520d5ccf8e9225878de48d8ffd2083b0fc7d` | PASS |
+| `archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q23-solution.plan.json` | `2411175ec7e3ae7a7d94ef6a238fbf63f1db7fcb` | `2411175ec7e3ae7a7d94ef6a238fbf63f1db7fcb` | PASS |
+| `docs/operations/m3-sim-1final-26-palma-23-maesan-visual-audit-20261129.md` | `5fe77fb5a5af8fa3ded22613d2527224cf0a230a` | `5fe77fb5a5af8fa3ded22613d2527224cf0a230a` | PASS |
+
+위 감사 문서는 증거 보완으로 다시 수정하므로 **문서 자체의 최종 Git blob SHA는 위 제작 PR 시점 SHA와 달라질 예정**이다. 따라서 증거 보완 PR 병합 뒤 원격 main에서 *다시* 전체 22개 파일을 개별 조회해야 한다. 보완 PR 자체 번호·병합 SHA 및 최종 readback 결과는 같은 사이클 최종 보고에도 명시하며 보호된 main 직접 커밋을 하지 않는다.
 
 ## 9. 다음 한 사이클 후보 선정 — 선정만, 제작 금지
 
