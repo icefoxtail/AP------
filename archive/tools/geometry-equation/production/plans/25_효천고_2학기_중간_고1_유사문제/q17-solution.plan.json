@@ -1,0 +1,106 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "[키포인트] 모든 기울기의 이동된 직선이 공통으로 지나는 점을 찾으면, 그 점이 원의 중심이어야 한다.",
+  "caption": "옮겨진 직선군 y=k(x+3)+7은 모두 (−3,7)을 지나고, 원의 중심이 이 점일 때 모든 직선이 원 넓이를 이등분한다.",
+  "accessibilityDescription": "중심 (−3,7), 반지름 제곱 58인 원 위로 기울기가 서로 다른 세 직선이 모두 중심을 지나며 원을 양분하는 모습이다.",
+  "sourceConditions": [
+    {
+      "id": "center",
+      "condition": "평행이동 후 직선군은 모두 (−3,7)을 지난다",
+      "mappedTo": [
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.lines.1",
+        "graphPlan.overlays.lines.2",
+        "graphPlan.overlays.points.0"
+      ]
+    },
+    {
+      "id": "circle",
+      "condition": "원의 중심은 (−3,7)이고 반지름 제곱은 58",
+      "mappedTo": [
+        "graphPlan.overlays.circles.0"
+      ]
+    },
+    {
+      "id": "bisect",
+      "condition": "중심을 지난 직선은 원 넓이를 반씩 나눈다",
+      "mappedTo": [
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.circles.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기울기가 −1·0·1인 대표 세 직선이 원의 중심을 함께 지나며 각각 지름을 포함하는 모습을 그린다.",
+    "원의 실제 반지름 제곱 58과 중심 (−3,7)이 원/점 시각 필드에 존재한다."
+  ],
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -13,
+      7
+    ],
+    "viewport": [
+      -13,
+      7,
+      -4,
+      17
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3"
+      ],
+      "y": [
+        "7"
+      ]
+    },
+    "overlays": {
+      "circles": [
+        {
+          "id": "circle",
+          "center": [
+            "-3",
+            "7"
+          ],
+          "radiusSquared": "58"
+        }
+      ],
+      "points": [
+        {
+          "id": "C",
+          "x": "-3",
+          "y": "7",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "l0",
+          "slope": "0",
+          "intercept": "7"
+        },
+        {
+          "id": "lp",
+          "slope": "1",
+          "intercept": "10"
+        },
+        {
+          "id": "lm",
+          "slope": "-1",
+          "intercept": "4"
+        }
+      ]
+    }
+  }
+}
