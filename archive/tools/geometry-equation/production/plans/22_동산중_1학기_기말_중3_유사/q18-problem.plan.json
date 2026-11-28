@@ -1,0 +1,244 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "wall",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "rightFence",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "bottomFence",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "leftFence",
+      "refs": [
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "leftx",
+        "from": "D",
+        "to": "A",
+        "label": "x",
+        "unit": "m",
+        "side": "LEFT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "rightx",
+        "from": "C",
+        "to": "B",
+        "label": "x",
+        "unit": "m",
+        "side": "RIGHT",
+        "factRole": "GIVEN"
+      }
+    ],
+    "pathLabels": [
+      {
+        "id": "net24",
+        "points": [
+          "A",
+          "D",
+          "C",
+          "B"
+        ],
+        "label": "24",
+        "unit": "m",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "playArea",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ]
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "wallName",
+        "at": [
+          7,
+          6
+        ],
+        "text": "담장",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "areaValue",
+        "at": [
+          7,
+          2.5
+        ],
+        "text": "넓이 70m²",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "담장 한쪽을 제외한 세 변에 철망 24m를 쓰며, 담장에 수직인 두 변이 각각 x이고 내부 넓이가 70m²인 직사각형 놀이터다.",
+  "accessibilityDescription": "위쪽 점선 담장, 양옆 x의 철망, 아래쪽 철망 총 24m, 내부 넓이 70m²를 표시한다. 구하는 x의 값은 보이지 않는다.",
+  "newVisualInformation": [
+    "원문의 '그림과 같이'를 위한 담장 점선, 세 변 철망 총 길이와 넓이 70의 실제 영역 도식을 보강한다.",
+    "문제 P축에는 풀이로 결정되는 미지 길이를 치수선이나 설명에 추가하지 않는다."
+  ],
+  "sourceQuote": "그림과 같이 한쪽 담장을 이용하여 길이가 $24\\text{ m}$인 철망으로 넓이가 $70\\text{ m}^2$인 직사각형 모양의 강아지",
+  "sourceConditions": [
+    {
+      "id": "fence",
+      "condition": "담장과 닿지 않는 세 변의 철망 총 길이 24m, 왼쪽과 오른쪽 두 변 x",
+      "mappedTo": [
+        "displaySegments[1]",
+        "displaySegments[2]",
+        "displaySegments[3]",
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.pathLabels[0]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "놀이터 넓이 70m²를 내부 기하 좌표의 가로×세로와 실제 영역에 결속하되 좌표 치수를 학생에게 표시하지 않는다",
+      "mappedTo": [
+        "mathPlan.nodes[1].args.coordinates",
+        "mathPlan.nodes[2].args.coordinates",
+        "planeMarks.regions[0]",
+        "planeMarks.textLabels[1]"
+      ]
+    }
+  ]
+}

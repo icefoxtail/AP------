@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -14,
+      14
+    ],
+    "curves": [
+      {
+        "id": "given",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-4/3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-4/3x^2"
+      },
+      {
+        "id": "mirror",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4/3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=4/3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Given",
+          "x": "3",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "Reflected",
+          "x": "3",
+          "y": "12",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "x축 대칭으로 계수가 −4/3에서 4/3으로 바뀐다. x=3에서 b=12이므로 ab=16이다.",
+  "accessibilityDescription": "서로 x축 대칭인 위아래 포물선과 점 (3,−12), (3,12)가 표시된다.",
+  "newVisualInformation": [
+    "x축 대칭 관계를 양 부호의 실제 곡선 계수와 점대칭에 결속한다."
+  ],
+  "sourceQuote": "[서답형 3] 이차함수 $y=ax^2$의 그래프가 점 $(3, b)$를 지나고, 이차함수 $y=-\\dfrac{4}{3}x^2$의 그래프와",
+  "sourceConditions": [
+    {
+      "id": "parabolas",
+      "condition": "원문의 −4/3x²와 x축 반사식 +4/3x²",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[1].coefficients"
+      ]
+    },
+    {
+      "id": "b",
+      "condition": "x=3인 반사곡선 위에서 b=12",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}
