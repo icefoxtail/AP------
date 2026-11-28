@@ -1,0 +1,25 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-3, 5, -2, 5],
+    "curves": [
+      {"id": "f", "kind": "LOGARITHMIC", "base": "1/2", "coefficients": ["1", "1", "0", "0"], "domain": ["1/24", "4"], "color": "BLUE"},
+      {"id": "g", "kind": "EXPONENTIAL", "base": "1/2", "coefficients": ["1", "1", "0"], "domain": ["-9/4", "4"], "color": "WARM"},
+      {"id": "d", "kind": "LINE", "coefficients": ["0", "1"], "domain": ["-3", "5"], "style": "DASHED", "label": "y=x"}
+    ],
+    "axisTickValues": {"x": ["-2"], "y": ["4"]},
+    "overlays": {
+      "points": [{"id": "P", "x": "1/16", "y": "4", "coordinates": true}, {"id": "Q", "x": "-2", "y": "4", "coordinates": true}],
+      "lines": [{"id": "h", "slope": "0", "intercept": "4", "label": "y=4", "style": "DASHED"}]
+    }
+  },
+  "caption": "Q(−2,4)에서 b=4를 얻고 로그곡선 위의 P(1/16,4)에서 a=1/16을 얻는다. 역함수의 대칭선 y=x도 표시한다.",
+  "accessibilityDescription": "로그함수와 역지수함수, 대칭 점선 y=x, 높이 4인 수평선과 두 점 P(1/16,4), Q(−2,4)이 한 좌표평면에 있다.",
+  "sourceConditions": [
+    {"id": "inverse", "condition": "g(x)=(1/2)^x, g(-2)=4", "mappedTo": ["graphPlan.curves[1]", "graphPlan.overlays.points[1]"]},
+    {"id": "log", "condition": "log_(1/2)(1/16)=4", "mappedTo": ["graphPlan.curves[0]", "graphPlan.overlays.points[0]"]},
+    {"id": "symmetry", "condition": "로그함수와 역함수는 y=x에 대칭", "mappedTo": "graphPlan.curves[2]"}
+  ],
+  "newVisualInformation": ["계산으로 얻은 b=4와 a=1/16이 두 곡선과 공통 수평선에 실제 일치함을 점 좌표로 확인한다."]
+}
