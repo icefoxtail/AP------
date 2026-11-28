@@ -1,0 +1,22 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "주어진 범위",
+        "color": "BLUE",
+        "pieces": [{"lo": {"value": "-5", "state": "OPEN"}, "hi": {"value": "-2", "state": "OPEN"}}]
+      }
+    ]
+  },
+  "numberLineCaption": {"text": "두 근 사이의 열린 구간"},
+  "caption": "-5와 -2 사이 열린 구간에서 x+5는 양수이고 x+2는 음수이다.",
+  "accessibilityDescription": "수직선의 -5와 -2에 빈 원이 있고 그 사이 범위가 굵게 표시되어 절댓값의 부호를 비교한다.",
+  "newVisualInformation": ["서로 다른 두 완전제곱근을 절댓값으로 바꿀 때 부호가 달라지는 구간을 나타낸다."],
+  "sourceConditions": [
+    {"id": "rangeLeft", "condition": "원문 -5<x<-2의 열린 왼쪽 끝", "mappedTo": "numberLine.rows[0].pieces[0].lo"},
+    {"id": "rangeRight", "condition": "원문 -5<x<-2의 열린 오른쪽 끝", "mappedTo": "numberLine.rows[0].pieces[0].hi"}
+  ]
+}

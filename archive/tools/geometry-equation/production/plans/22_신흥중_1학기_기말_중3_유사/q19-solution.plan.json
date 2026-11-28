@@ -1,0 +1,40 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D"],
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sBC","refs":["B","C"]},
+    {"id":"sCD","refs":["C","D"]},
+    {"id":"sDA","refs":["D","A"]}
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": ["A","B","C","D"],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {"width": 600, "height": 400},
+  "planeMarks": {
+    "dimensions": [
+      {"id":"width","from":"A","to":"B","label":"x","side":"BELOW","style":"BAR","factRole":"GIVEN"},
+      {"id":"height","from":"B","to":"C","label":"6-x","side":"RIGHT","style":"BAR","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "caption": "둘레가 12m인 직사각형 꽃밭의 가로는 x, 세로는 6−x이므로 넓이는 x(6−x)이다.",
+  "accessibilityDescription": "빈 직사각형의 가로 치수선에는 x, 세로 치수선에는 6-x가 적혀 둘레 조건을 두 길이에 연결한다.",
+  "newVisualInformation": ["둘레 2(x+세로)=12에서 세로가 6-x임을 두 치수선의 관계로 나타낸다."],
+  "sourceQuote": "꽃밭의 둘레의 길이는 $12\\text{ m}$일 때",
+  "sourceConditions": [
+    {"id":"perimeter","condition":"원문 둘레 12m로부터 가로와 세로 길이의 합은 6m","mappedTo":"planeMarks.dimensions"},
+    {"id":"width","condition":"원문 가로 길이 x","mappedTo":"planeMarks.dimensions[0]"},
+    {"id":"height","condition":"둘레에서 계산한 세로 길이 6-x","mappedTo":"planeMarks.dimensions[1]"}
+  ]
+}
