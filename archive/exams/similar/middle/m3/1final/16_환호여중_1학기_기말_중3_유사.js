@@ -983,7 +983,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "image": "assets/images/16_환호여중_1학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "문제 풀이에 필요한 그림",
+    "imageSize": "full"
   },
   {
     "id": 22,
