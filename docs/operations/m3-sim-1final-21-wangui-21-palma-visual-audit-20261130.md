@@ -221,4 +221,34 @@ Full 실패 공통 실제 경로: .tmp/apmath-visual-engine/dependencies/NotoSan
 - 착수 origin/main: 62ba752690800da717934a6188f230c1be42362d.
 - 정상 PR 직전 origin/main 재fetch SHA: **5e2e89d91d58819535d87b7d114b793dc90aa14f**. 시작 SHA 이후 20개 파일 이동 중 두 대상 관련 직접 경로 변경 0.
 - 열린 PR 전수 재검사: **126/126건**, 실제 changed-file **4,587경로(고유 4,385)**, 누락 **0**. 그중 GitHub PR#956의 diff API는 422로 응답하므로 PR의 실제 base 053329c40948e8d18a4c0121bf4c7d9be6ef7c3b와 head 2464f200c8dedba00918f254206b876df9c7d07c 간 Git diff **133경로**를 읽어 API가 밝힌 changed_files=133과 일치시켰다. 두 대상 원본 JS·SVG·이미지·레거시·공식 plan·감사 문서 직접 충돌 **각 0**.
-- 제작 PR 번호·병합 SHA 및 최종 원격 blob SHA 개별 readback은 **병합 후 별도 DOC_ONLY 정상 보완 PR**에서 기록.
+- 제작 PR **#3766 정상 MERGED**, 병합 SHA **a9512318fe4bbb17a4b4eb398fc2671ea2b904eb**. 정상 보호 규칙을 따른 GitHub PR 병합이며 main 직접 커밋·강제 반영·규칙 우회 없음.
+- 병합 직후 remote main **a9512318fe4bbb17a4b4eb398fc2671ea2b904eb** fetch. 이번 사이클 고유 변경 파일 **23개**(공식 plan 22, 감사1). 원격 main에서 전체 경로 **23개를 개별 fetch_file로 본문까지 재조회**, 각 로컬 git hash-object Git blob SHA와 GitHub content blob SHA를 대조: **23/23 SHA·본문 일치, 불일치0, 누락0**.
+- 아래 내용은 병합 시점의 Git blob 파일별 증거다. 이 DOC_ONLY 증거 반영으로 감사 문서 자체 blob은 변경되므로 최종 보완 PR 병합 후 다시 **23개 전수 개별 readback**하고 결과를 최종 보고에 별도 기록한다.
+
+### 제작 PR #3766 병합 원격 파일별 Git blob readback (SHA 40자리)
+
+| 파일 전체 경로 | 로컬 Git blob SHA | 원격 main 실제 Git blob SHA | 판정 |
+| --- | --- | --- | --- |
++| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q11-solution.plan.json | 34219a3a18e490e1d10bb71a8260178c60fe0eba | 34219a3a18e490e1d10bb71a8260178c60fe0eba | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q14-solution.plan.json | 9316ea85b976bd8275bd271d1905d6f31dcadcbc | 9316ea85b976bd8275bd271d1905d6f31dcadcbc | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q15-solution.plan.json | 09b4b8745ddb8d5b2225d06322221b8bc9f9ea26 | 09b4b8745ddb8d5b2225d06322221b8bc9f9ea26 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q16-solution.plan.json | 5b07792544b2ae08f2de35af1ba0a54299044bd9 | 5b07792544b2ae08f2de35af1ba0a54299044bd9 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q17-solution.plan.json | ef8156a3abf6ce91c96107aac161c4d45ea745f1 | ef8156a3abf6ce91c96107aac161c4d45ea745f1 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q18-solution.plan.json | 9f3709c6e189cd02da6c21bfbc53a8ad8980d475 | 9f3709c6e189cd02da6c21bfbc53a8ad8980d475 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q19-solution.plan.json | 2a013ed09bb2fd0d18af9d9ce9fcaebd2247850a | 2a013ed09bb2fd0d18af9d9ce9fcaebd2247850a | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q20-problem.plan.json | 90067b7b7cbb8290891e4294422d530cfade07f8 | 90067b7b7cbb8290891e4294422d530cfade07f8 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q20-solution.plan.json | ffc2d866ca1fa135e37fc050552d5ee89b36fbe5 | ffc2d866ca1fa135e37fc050552d5ee89b36fbe5 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q23-problem.plan.json | 2278ca8a4872ecb8866ab1bf023a82d20267cc7b | 2278ca8a4872ecb8866ab1bf023a82d20267cc7b | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q23-solution.plan.json | 3725d4e13e96b563e6cefc12f84ca77194d6415c | 3725d4e13e96b563e6cefc12f84ca77194d6415c | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q24-solution.plan.json | 0d74855b95e0a9ef19f12aad8f1df166c576774e | 0d74855b95e0a9ef19f12aad8f1df166c576774e | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q12-solution.plan.json | d709708ae9de1bd86382993d23b0521557a0b9c1 | d709708ae9de1bd86382993d23b0521557a0b9c1 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q14-solution.plan.json | 15d6d0dd796a5165b92000914dec5eb33045352d | 15d6d0dd796a5165b92000914dec5eb33045352d | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q17-solution.plan.json | 39656b3dfaaef15fec8f87e30fbb867fad56ed7b | 39656b3dfaaef15fec8f87e30fbb867fad56ed7b | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q18-solution.plan.json | 1f1b4950e83c747f273e01ee09db725ab80e83ed | 1f1b4950e83c747f273e01ee09db725ab80e83ed | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-problem.plan.json | 11121dba2371f45c7590ff7691bc635202f0db4a | 11121dba2371f45c7590ff7691bc635202f0db4a | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-solution.plan.json | ab3b40423f0f75a72a1017d195e9e891855fd170 | ab3b40423f0f75a72a1017d195e9e891855fd170 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q21-solution.plan.json | e354b908e1f8706e97fc4c2e4b04feb076e15915 | e354b908e1f8706e97fc4c2e4b04feb076e15915 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q23-problem.plan.json | 4bcff125d973dd2c172cb392f80f64eeb06b7197 | 4bcff125d973dd2c172cb392f80f64eeb06b7197 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q23-solution.plan.json | a4832da227b50e87963ae9f5ae0836b70a69e663 | a4832da227b50e87963ae9f5ae0836b70a69e663 | SHA·본문 일치 |
+| archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q25-solution.plan.json | da4ab1690c62eea938698abce4131b9c6079827b | da4ab1690c62eea938698abce4131b9c6079827b | SHA·본문 일치 |
+| docs/operations/m3-sim-1final-21-wangui-21-palma-visual-audit-20261130.md | 4a0113318da93d9298ef0a00c6442e4abc2c5846 | 4a0113318da93d9298ef0a00c6442e4abc2c5846 | SHA·본문 일치 |
