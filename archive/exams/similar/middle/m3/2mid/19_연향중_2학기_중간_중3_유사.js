@@ -354,7 +354,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 8번 해설 그림. 8회 점수의 평균선과 편차를 표시한 점도표",
+    "solutionImageCaption": "8회 점수의 평균선과 편차를 표시한 점도표",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -399,7 +403,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 9번 해설 그림. 96-64=32로 구한 BC 위 정사각형의 넓이",
+    "solutionImageCaption": "96-64=32로 구한 BC 위 정사각형의 넓이",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -445,7 +453,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 10번 해설 그림. B에서 직각, A에서 30도, 변 AB가 8인 삼각형: 핵심 보조선과 풀이 관계",
+    "solutionImageCaption": "B에서 직각, A에서 30도, 변 AB가 8인 삼각형: 핵심 보조선과 풀이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -491,7 +503,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 11번 해설 그림. BC 위의 D, BD=9, DC=6, AD=10인 직각삼각형: 핵심 보조선과 풀이 관계",
+    "solutionImageCaption": "BC 위의 D, BD=9, DC=6, AD=10인 직각삼각형: 핵심 보조선과 풀이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -581,7 +597,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 13번 해설 그림. 한 변 13인 안쪽 정사각형과 각 바깥쪽 조각 길이 5인 큰 정사각형: 핵심 보조선과 풀이 관계",
+    "solutionImageCaption": "한 변 13인 안쪽 정사각형과 각 바깥쪽 조각 길이 5인 큰 정사각형: 핵심 보조선과 풀이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -626,7 +646,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 14번 해설 그림. 중심에서 여섯 꼭짓점으로 연결한 정삼각형 여섯 개",
+    "solutionImageCaption": "중심에서 여섯 꼭짓점으로 연결한 정삼각형 여섯 개",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -672,7 +696,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 15번 해설 그림. 반지름 6인 사분원에서 B를 O에 겹치도록 접은 색칠 영역: 핵심 보조선과 풀이 관계",
+    "solutionImageCaption": "반지름 6인 사분원에서 B를 O에 겹치도록 접은 색칠 영역: 핵심 보조선과 풀이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -718,7 +746,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 16번 해설 그림. 윗변 4, 아랫변 10, 두 밑각 60도와 45도인 사다리꼴: 핵심 보조선과 풀이 관계",
+    "solutionImageCaption": "윗변 4, 아랫변 10, 두 밑각 60도와 45도인 사다리꼴: 핵심 보조선과 풀이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -854,7 +886,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 19번 해설 그림. CD를 기준으로 윗면과 옆면을 펼친 5×7 직사각형",
+    "solutionImageCaption": "CD를 기준으로 윗면과 옆면을 펼친 5×7 직사각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -900,7 +936,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 20번 해설 그림. 밑변과 옆모서리가 8인 정사각뿔의 높이: 핵심 보조선과 풀이 관계",
+    "solutionImageCaption": "밑변과 옆모서리가 8인 정사각뿔의 높이: 핵심 보조선과 풀이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1016,6 +1056,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 19년 연향중 23번 해설 그림. 가로 세로 12와 16인 직사각형과 대각선 AC 접기: 핵심 보조선과 풀이 관계",
+    "solutionImageCaption": "가로 세로 12와 16인 직사각형과 대각선 AC 접기: 핵심 보조선과 풀이 관계",
+    "solutionImageSize": "full"
   }
 ];

@@ -585,7 +585,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선 y=x²−3x+5와 직선 y=2x−1이 교점 A(2,3), B(3,5)에서 만난다.",
+    "solutionImageCaption": "교점 x=2,3에서 x²+(m−2)x+(5−n)=(x−2)(x−3)이므로 m=−3,n=−1이다. 교점 A(2,3), B(3,5)가 두 그래프에 동시에 놓인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -630,7 +634,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직으로 6만큼 내린 정규화 그래프 g는 왼쪽 끝 L(1,4), 꼭짓점 V(3,0), 오른쪽 끝 R(4,1)을 보여 준다. 원래 함수 f는 모두 6만큼 높다.",
+    "solutionImageCaption": "f(x)=(x−3)²+6을 아래로 6만큼 옮긴 g=f−6=(x−3)²의 그림이다. 구간 1≤x≤4에서 L(1,4)이 높으므로 원래 f의 최댓값은 4+6=10이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -676,7 +684,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선과 아래로 열린 포물선이 같은 높이 1에서 좌우 두 점 P,Q로 교차한다. 두 x좌표는 2−√3과 2+√3이다.",
+    "solutionImageCaption": "해설의 a=4,b=0에서 f(x)=x²−4x+2, g(x)=−x²+4x이며 교점 P,Q의 x좌표는 2±√3, 두 점의 높이는 모두 1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -857,7 +869,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-009",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선 h가 x축의 T(2,0)에 접하고 C(3,−4), R(−1,−36)을 지난다.",
+    "solutionImageCaption": "h(x)=f(x)−g(x)는 x=2를 중근으로 하고 h(3)=−4이므로 h(x)=−4(x−2)²이다. 접점 T(2,0)에서 x축을 접하고 h(−1)=−36이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -902,7 +918,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 계약량 구간의 교집합에서 자연수 205, 206, 207, 208이 선택된다.",
+    "solutionImageCaption": "하루 6대 생산이면 204<N≤210, 하루 8대 생산이면 200<N≤208이다. 공통 자연수 205~208은 모두 하루 10대씩 21일에 생산된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -942,7 +962,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선과 직선이 A(1,−4), B(7,44)에서 만나며 포물선의 꼭짓점 V(2,−6)이 두 교점 사이의 최저점이다.",
+    "solutionImageCaption": "f(x)=2(x−2)²−6이고 직선 y=8x−12와 A(1,−4), B(7,44)에서 만난다. 닫힌 구간 [1,7]에서 최솟값은 꼭짓점 V(2,−6)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

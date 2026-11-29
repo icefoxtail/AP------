@@ -2167,34 +2167,6 @@ function getCumulativeRecordKey(record) {
     return [record.exam_year || '', record.semester || '', record.exam_type || '', record.subject || ''].join('|');
 }
 
-function getRecentSchoolExamColumns(records, limit = 4) {
-    const seen = new Set();
-    const columns = [];
-
-    [...records]
-        .filter(r => String(r.is_deleted || 0) !== '1')
-        .sort((a, b) => {
-            const yd = Number(b.exam_year || 0) - Number(a.exam_year || 0);
-            if (yd !== 0) return yd;
-            return String(b.created_at || '').localeCompare(String(a.created_at || ''));
-        })
-        .forEach(r => {
-            const key = getCumulativeRecordKey(r);
-            if (seen.has(key)) return;
-
-            seen.add(key);
-            columns.push({
-                key,
-                examYear: r.exam_year,
-                semester: r.semester || '',
-                examType: r.exam_type || '',
-                subject: r.subject || ''
-            });
-        });
-
-    return columns.slice(0, limit);
-}
-
 function getSchoolExamRecordForCell(records, studentId, column) {
     return records.find(r => String(r.student_id) === String(studentId) && getCumulativeRecordKey(r) === column.key);
 }

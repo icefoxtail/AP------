@@ -197,11 +197,11 @@ window.questionBank = [
     "wide": false,
     "content": "한 변의 길이가 1인 정육각형 $\\mathrm{ABCDEF}$에서 $\\vec{\\mathrm{BA}}=\\vec{a}, \\vec{\\mathrm{BC}}=\\vec{b}$라 할 때, $|3\\vec{a}+4\\vec{b}|$의 값은?\n[그림: 한 변의 길이가 1인 정육각형 ABCDEF에서 꼭짓점 B에서 뻗어나가는 두 변 BA와 BC의 벡터를 각각 a와 b로 표시]",
     "choices": [
-      "\\sqrt{10}",
-      "\\sqrt{11}",
-      "2\\sqrt{3}",
-      "\\sqrt{13}",
-      "\\sqrt{14}"
+      "$\\sqrt{10}$",
+      "$\\sqrt{11}$",
+      "$2\\sqrt{3}$",
+      "$\\sqrt{13}$",
+      "$\\sqrt{14}$"
     ],
     "answer": "④",
     "solution": "1단계: 정육각형의 성질로부터 두 벡터의 크기와 이루는 각의 크기를 구한다.\n한 변의 길이가 1이므로 $|\\vec{a}| = |\\vec{\\mathrm{BA}}| = 1, |\\vec{b}| = |\\vec{\\mathrm{BC}}| = 1$이다.\n정육각형의 한 내각의 크기는 $\\frac{(6-2) \\times 180^\\circ}{6} = 120^\\circ$이므로 두 벡터 $\\vec{a}, \\vec{b}$가 이루는 각의 크기는 $120^\\circ$이다.\n2단계: 내적의 정의를 이용하여 $\\vec{a}\\cdot\\vec{b}$를 구한다.\n$\\vec{a}\\cdot\\vec{b} = |\\vec{a}||\\vec{b}|\\cos 120^\\circ = 1 \\times 1 \\times \\left(-\\frac{1}{2}\\right) = -\\frac{1}{2}$\n3단계: 구하고자 하는 식의 크기의 제곱 $|3\\vec{a}+4\\vec{b}|^2$을 전개한다.\n$|3\\vec{a}+4\\vec{b}|^2 = 9|\\vec{a}|^2 + 24(\\vec{a}\\cdot\\vec{b}) + 16|\\vec{b}|^2$\n4단계: 값들을 대입하여 계산한다.\n$= 9 \\times 1^2 + 24 \\times \\left(-\\frac{1}{2}\\right) + 16 \\times 1^2 = 9 - 12 + 16 = 13$\n5단계: 크기는 양수이므로 양의 제곱근을 취한다.\n$|3\\vec{a}+4\\vec{b}| = \\sqrt{13}$\n주의: 정육각형의 한 내각은 $120^\\circ$로 둔각이므로 내적의 값 부호에 주의한다 ($\\cos 120^\\circ = -\\frac{1}{2} < 0$).\n따라서 정답은 ④이다.",

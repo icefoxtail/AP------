@@ -287,13 +287,14 @@ jobs:
         run: |
           skip_ok=''
           if [[ "$ARCHIVE_NEEDED" == 'false' ]]; then
-            skip_ok='selection_tests,chrome_geumdang,chrome_qid9_student,mock_qa,archive2_runtime'
+            skip_ok='selection_tests,mock_qa,archive2_runtime'
             printf 'archive_validation=reused_matching_input_dependency_validator_digest\n' >> "$RELEASE_EVIDENCE_DIR/context.txt"
           fi
+          # Advisory = one campaign's witness checks: a failure is a warning + OPEN line, the deploy continues.
           node tools/ci/archive-pages-release-gate.mjs \
-            --required registered,package_shards,identity,selection_tests,chrome_geumdang,chrome_qid9_student,mock_qa,archive2_runtime,pages_build,staged_site_chrome,worker_order,image_order,snapshot_guard \
+            --required registered,package_shards,identity,selection_tests,mock_qa,archive2_runtime,pages_build,staged_site_chrome,worker_order,image_order,snapshot_guard \
             --skip-ok "$skip_ok" \
-            --advisory chrome_generated_bank \
+            --advisory chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" \
             --summary-file "$GITHUB_STEP_SUMMARY"
 

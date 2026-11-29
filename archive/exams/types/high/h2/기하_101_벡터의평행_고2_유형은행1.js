@@ -110,9 +110,9 @@ window.questionBank = [
     "content": "영벡터가 아닌 두 벡터 $\\vec{a}, \\vec{b}$에 대하여 $\\vec{p}=\\vec{a}-\\vec{b}$, $\\vec{q}=k\\vec{a}+2\\vec{b}$, $\\vec{r}=-\\vec{a}-5\\vec{b}$이고 $\\vec{p}+\\vec{q}$와 $\\vec{p}-\\vec{r}$가 서로 평행할 때, 실수 $k$의 값은? (단, 두 벡터 $\\vec{a}, \\vec{b}$는 서로 평행하지 않다.)",
     "choices": [
       "-1",
-      "-\\frac{1}{2}",
+      "$-\\frac{1}{2}$",
       "0",
-      "\\frac{1}{2}",
+      "$\\frac{1}{2}$",
       "1"
     ],
     "answer": "②",

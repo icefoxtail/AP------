@@ -623,6 +623,8 @@
   }
 
   function getExamYear(record) {
+    // 유형은행·교재 문항은 시험 연도가 없다(색인의 2000 같은 자리 값은 연도가 아니다): 파일 이름이 연도로 시작할 때만 그 연도.
+    if (/^(types|textbooks)\//.test(normalizePath(record && (record.sourceFile || record._sourceFile)))) return getYearFromSourceFile(record);
     const explicit = normalizeExamYear(record && (record.examYear ?? record.exam_year ?? record.year));
     return explicit || getYearFromSourceFile(record);
   }
@@ -1912,6 +1914,139 @@
       .sort((a, b) => b.count - a.count || compareText(a.label, b.label) || compareText(a.key, b.key));
   }
 
+  // ---- 출처 등급(기출 → 유사 → 유형은행 → 문제집 → 교과서) ----
+  // 기본 풀은 학교 기출(original)이다. 그 밖의 등급은 unit.supplementRecords에 따로 두고, 화면이 options.pool을 넘길 때만 쓴다.
+  //   pool = { mode: 'fill' | 'mix', tiers: ['similar', 'types', 'workbook', 'textbook'] 중 켠 것, fillTo: 숫자 }
+  //   fill: 기출을 먼저 다 쓰고 모자란 만큼만 다음 등급에서 차례로 채운다(칸마다 N문항이면 칸마다, 있는 만큼 전부면 문제지 fillTo문항까지).
+  //   mix:  켠 등급을 기출과 한 풀로 섞어 고른다.
+  const SOURCE_TIERS = Object.freeze(['original', 'similar', 'types', 'workbook', 'textbook']);
+  const SUPPLEMENT_TIERS = Object.freeze(SOURCE_TIERS.slice(1));
+  const SOURCE_TIER_LABELS = Object.freeze({ original: '기출', similar: '유사', types: '유형', workbook: '문제집', textbook: '교과서' });
+  const WORKBOOK_PREFIXES = Object.freeze(['textbooks/백발백중']);
+  const POOL_FILL_TO_DEFAULT = 20;
+  function getSourceTier(record) {
+    const file = normalizePath(record && (record.sourceFile || record._sourceFile));
+    if (file.startsWith('original/')) return 'original';
+    if (file.startsWith('similar/')) return 'similar';
+    if (file.startsWith('types/')) return 'types';
+    if (file.startsWith('textbooks/')) return WORKBOOK_PREFIXES.some(prefix => file.startsWith(prefix)) ? 'workbook' : 'textbook';
+    return '';
+  }
+  // 교재 폴더(textbooks/<출판사>_<과목>)의 과목 이름 -> 쓰는 학년. 모르는 과목은 어느 학년에도 넣지 않는다(받지 않는다).
+  const TEXTBOOK_SUBJECT_GRADES = Object.freeze([
+    [/공통수학/, ['고1']],
+    [/대수|미적분|확률과\s*통계|기하|수학\s*(I|Ⅰ|II|Ⅱ)/, ['고2', '고3']],
+    [/중\s*1|중학\s*수학\s*1/, ['중1']], [/중\s*2|중학\s*수학\s*2/, ['중2']], [/중\s*3|중학\s*수학\s*3/, ['중3']]
+  ]);
+  function profileGrades(profile) { return isHighSemanticProfile(profile) ? ['고2', '고3'] : [profile.grade]; }
+  function textbookGrades(path) {
+    const folder = String(path.split('/')[1] || '');
+    const subject = folder.slice(folder.indexOf('_') + 1);
+    const hit = TEXTBOOK_SUBJECT_GRADES.find(([pattern]) => pattern.test(subject));
+    return hit ? hit[1] : [];
+  }
+  // 그 학년 단원표에 보충으로 들어갈 파일인가(파일 이름만 보고: 샤드를 고를 때도 쓴다). 유사·유형은행은 기출과 같은 학년 폴더,
+  // 교재는 폴더의 과목 이름으로 학년을 정한다(다른 학년 교재 샤드를 받지 않게).
+  function isSupplementFileInScope(file, profileOrId) {
+    const profile = getProfile(profileOrId);
+    const path = normalizePath(file);
+    const tier = getSourceTier({ sourceFile: path });
+    if (!tier || tier === 'original') return false;
+    if (tier === 'workbook' || tier === 'textbook') return textbookGrades(path).some(grade => profileGrades(profile).includes(grade));
+    const prefixes = profile.scope.sourcePrefixes || [profile.scope.sourcePrefix];
+    return prefixes.some(prefix => path.startsWith(String(prefix).replace(/^original\//, `${tier}/`)));
+  }
+  function isSupplementInScope(record, profileOrId) {
+    const profile = getProfile(profileOrId);
+    const file = record && (record.sourceFile || record._sourceFile);
+    if (!isSupplementFileInScope(file, profile)) return false;
+    const tier = getSourceTier(record);
+    if (tier !== 'workbook' && tier !== 'textbook') return true;
+    const grade = String(record.grade || '').trim();
+    return grade === profile.grade || (isHighSemanticProfile(profile) && (grade === '고2' || grade === '고3'));
+  }
+  // 원본–유사 짝: 같은 시험 같은 번호. 유사 파일 이름 끝의 _유사(_유사2 …)를 떼면 원본 파일과 같다.
+  // 같은 시험이 "…_기하.js"와 "…_기하_기출.js" 두 파일로 들어온 경우도 끝의 _기출을 떼어 같은 짝으로 본다(같은 문항이 두 번 나오지 않게).
+  function getPairKey(record) {
+    const file = normalizePath(record && (record.sourceFile || record._sourceFile));
+    const tier = getSourceTier({ sourceFile: file });
+    if (tier !== 'original' && tier !== 'similar') return '';
+    const no = getQuestionNo(record);
+    if (!no) return '';
+    return `${file.replace(/^(original|similar)\//, '').replace(/_유사\d*(?=\.js$)/, '').replace(/_기출(?=\.js$)/, '')}#${no}`;
+  }
+  // 겹치지 않게 할 유형 키: TPL, 없으면 PT. 둘 다 없으면 ''(뒤로 보낸다).
+  function getVarietyTypeKey(record) {
+    const tpl = getTemplateKey(record);
+    if (tpl) return `tpl:${tpl}`;
+    const pt = getProblemTypeKey(record);
+    return pt ? `pt:${pt}` : '';
+  }
+  function normalizePoolOptions(input) {
+    if (!input || typeof input !== 'object') return null;
+    const tiers = SUPPLEMENT_TIERS.filter(tier => (Array.isArray(input.tiers) ? input.tiers : input.tiers instanceof Set ? [...input.tiers] : []).includes(tier));
+    if (!tiers.length) return null;
+    const fillTo = Math.floor(Number(input.fillTo));
+    return { mode: input.mode === 'mix' ? 'mix' : 'fill', tiers, fillTo: Number.isFinite(fillTo) && fillTo >= 1 ? fillTo : POOL_FILL_TO_DEFAULT };
+  }
+  // 문제지 한 권의 다양화 상태: 이미 넣은 유형·연도·짝.
+  function createVarietyState() { return { types: new Map(), years: new Map(), pairs: new Set() }; }
+  function noteVariety(state, record) {
+    const type = getVarietyTypeKey(record);
+    if (type) state.types.set(type, (state.types.get(type) || 0) + 1);
+    const year = getExamYear(record) || 0;
+    state.years.set(year, (state.years.get(year) || 0) + 1);
+    const pair = getPairKey(record);
+    if (pair) state.pairs.add(pair);
+  }
+  // 고를 순서(앞에서부터 뽑는다): 원본–유사 짝이 이미 들어간 문항은 뺀다. 그다음 ① 유형이 있는 문항 먼저 ② 덜 쓴 유형
+  // ③ 덜 쓴 연도(연도를 고르게 돌려 뽑기: 한 바퀴 안에서는 최신 연도부터) ④ seed 순으로 고르고, 같은 유형 안에서는 덜 쓴 연도 → 최신 연도 → seed.
+  // isLast(record): 뒤로 보낼 문항(이미 준 문항). 앞쪽 limit개만 꼼꼼히 고르고 나머지는 같은 기준의 정렬로 붙인다.
+  function orderForVariety(records, options = {}) {
+    const base = options.state || createVarietyState();
+    const state = { types: new Map(base.types), years: new Map(base.years), pairs: new Set(base.pairs) };
+    const seed = options.seed || DEFAULT_SELECTION_SEED;
+    const isLast = typeof options.isLast === 'function' ? options.isLast : null;
+    const limit = Number.isFinite(options.limit) ? Math.max(0, options.limit) : Infinity;
+    let rows = (Array.isArray(records) ? records : []).map(record => ({
+      record, type: getVarietyTypeKey(record), year: getExamYear(record) || 0, pair: getPairKey(record),
+      last: isLast && isLast(record) ? 1 : 0, recency: recencyRankOf(record), approved: isMetadataApproved(record) ? 0 : 1, score: stableSelectionScore(record, seed)
+    }));
+    const out = [];
+    const better = (a, b, typeUseA, typeUseB) =>
+      a.last - b.last || (a.type ? 0 : 1) - (b.type ? 0 : 1) || typeUseA - typeUseB ||
+      (state.years.get(a.year) || 0) - (state.years.get(b.year) || 0) || a.recency - b.recency || a.approved - b.approved || compareText(a.score, b.score);
+    while (rows.length && out.length < limit) {
+      rows = rows.filter(row => !row.pair || !state.pairs.has(row.pair));
+      if (!rows.length) break;
+      let best = rows[0];
+      for (const row of rows) if (better(row, best, state.types.get(row.type) || 0, state.types.get(best.type) || 0) < 0) best = row;
+      if (best.type) {
+        for (const row of rows) {
+          if (row.type !== best.type || row.last !== best.last) continue;
+          const diff = (state.years.get(row.year) || 0) - (state.years.get(best.year) || 0) || row.recency - best.recency || row.approved - best.approved || compareText(row.score, best.score);
+          if (diff < 0) best = row;
+        }
+      }
+      out.push(best.record);
+      noteVariety(state, best.record);
+      rows = rows.filter(row => row !== best);
+    }
+    if (rows.length) {
+      rows.sort((a, b) => a.last - b.last || (a.type ? 0 : 1) - (b.type ? 0 : 1) || a.recency - b.recency || a.approved - b.approved || compareText(a.score, b.score));
+      out.push(...rows.map(row => row.record));
+    }
+    return out;
+  }
+  // 한 칸의 등급별 후보: { original: [...], similar: [...], ... } (켠 등급만).
+  function poolTiersOf(unit, pool, keep) {
+    const out = { original: (Array.isArray(unit && unit.selectableRecords) ? unit.selectableRecords : []).filter(keep) };
+    if (!pool) return out;
+    const extra = Array.isArray(unit && unit.supplementRecords) ? unit.supplementRecords : [];
+    for (const tier of pool.tiers) out[tier] = extra.filter(record => record.sourceTier === tier && keep(record));
+    return out;
+  }
+
   // Cell counts per unit: { [unitKey]: { 1..5, none, total, children?: { [childKey]: { 1..5, none, total } } } }. Computed per
   // grade by the screen (never inside a render), from the units' automatically selectable records.
   // options.childOf(record, unit) -> childKey ('' = no child): adds the per-중단원/소단원 rows (Archive2UnitTree).
@@ -1922,22 +2057,29 @@
     const typeKeep = createTypeFilter(options.excludedTypeKeys);
     const sourceKeep = options.sourceFilter && options.sourceFilter.active ? options.sourceFilter.keep : null;
     const keep = typeKeep && sourceKeep ? record => typeKeep(record) && sourceKeep(record) : typeKeep || sourceKeep;
-    const blank = () => ({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, [STEP_NONE]: 0, total: 0 });
+    // options.pool(normalizePoolOptions)이 있으면 켠 등급의 보충 문항도 센다: 칸 숫자(1..5, none, total)는 쓸 수 있는 전부,
+    // extra는 그중 기출이 아닌 수, bySource는 등급별 수(단원 줄 표시용). pool이 없으면 extra·bySource 없이 이전과 같다.
+    const pool = normalizePoolOptions(options.pool);
+    const blank = () => ({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, [STEP_NONE]: 0, total: 0, ...(pool ? { extra: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, [STEP_NONE]: 0, total: 0 }, bySource: {} } : {}) });
     const grid = {};
+    const add = (row, token, tier) => {
+      row[token] += 1;
+      row.total += 1;
+      if (!pool) return;
+      row.bySource[tier] = (row.bySource[tier] || 0) + 1;
+      if (tier !== 'original') { row.extra[token] += 1; row.extra.total += 1; }
+    };
     for (const unit of Array.isArray(units) ? units : []) {
       const row = blank();
       const children = childOf ? {} : null;
-      for (const record of Array.isArray(unit && unit.selectableRecords) ? unit.selectableRecords : []) {
-        if (keep && !keep(record)) continue;
-        const token = getStepToken(record);
-        row[token] += 1;
-        row.total += 1;
-        if (children) {
-          const childKey = childOf(record, unit);
-          if (childKey) {
-            const child = children[childKey] || (children[childKey] = blank());
-            child[token] += 1;
-            child.total += 1;
+      const tiers = poolTiersOf(unit, pool, record => !keep || keep(record));
+      for (const [tier, records] of Object.entries(tiers)) {
+        for (const record of records) {
+          const token = getStepToken(record);
+          add(row, token, tier);
+          if (children) {
+            const childKey = childOf(record, unit);
+            if (childKey) add(children[childKey] || (children[childKey] = blank()), token, tier);
           }
         }
       }
@@ -2057,7 +2199,9 @@
     const givenSet = options.givenUids instanceof Set && options.givenUids.size ? options.givenUids : null;
     const isGiven = givenSet ? record => { const uid = getQuestionUid(record); return Boolean(uid) && givenSet.has(uid); } : null;
     const newFirst = isGiven ? list => [...list.filter(record => !isGiven(record)), ...list.filter(isGiven)] : list => list;
-    let taken, picked, unitIndexOf, scopeOfRecord, cellReports, givenSeen;
+    // 출처 등급(normalizePoolOptions). 학교별로 한 권씩 묶을 때는 학교 기출만 쓴다(보충 문항에는 그 학교 시험이 없다).
+    const pool = groupBySchool ? null : normalizePoolOptions(options.pool);
+    let taken, picked, unitIndexOf, scopeOfRecord, cellReports, givenSeen, variety;
     const runPicking = dropGiven => {
       taken = new Set();
       picked = [];
@@ -2065,24 +2209,60 @@
       scopeOfRecord = new Map();
       cellReports = [];
       givenSeen = new Set(); // 고른 칸 후보 중 이미 준 문항(칸이 겹쳐도 한 번만 센다)
+      variety = createVarietyState(); // 문제지 전체에서 이미 넣은 유형·연도·원본–유사 짝
+      const take = (record, cell, scopeKey) => {
+        if (dropGiven && isGiven(record)) return false;
+        const identity = getRecordIdentity(record);
+        if (taken.has(identity)) return false;
+        const pair = pool ? getPairKey(record) : '';
+        if (pair && variety.pairs.has(pair)) return false;
+        taken.add(identity);
+        picked.push(record);
+        noteVariety(variety, record);
+        unitIndexOf.set(record, cell.unitIndex);
+        scopeOfRecord.set(record, scopeKey);
+        return true;
+      };
+      const reserves = []; // 있는 만큼 전부 + fill: 기출 다음에 채울 칸별 보충 순서
       for (const cell of cells) {
         const unit = unitByKey.get(cell.unitKey).unit;
         const scopeKey = scopeKeyOf(cell.unitKey, cell.childKey);
-        const pool = (Array.isArray(unit.selectableRecords) ? unit.selectableRecords : []).filter(record =>
+        const tiers = poolTiersOf(unit, pool, record =>
           getStepToken(record) === cell.step &&
           (!cell.childKey || childOf(record, unit) === cell.childKey) &&
           (!poolKeep || poolKeep(record)));
-        if (isGiven) for (const record of pool) if (isGiven(record)) givenSeen.add(getRecordIdentity(record));
+        const pool0 = tiers.original;
+        const extras = pool ? pool.tiers.map(tier => tiers[tier] || []) : [];
+        const available = pool0.length + extras.reduce((sum, list) => sum + list.length, 0);
+        const candidates = pool ? [...pool0, ...extras.flat()] : pool0;
+        if (isGiven) for (const record of candidates) if (isGiven(record)) givenSeen.add(getRecordIdentity(record));
+        const cellSeed = `${seed}|${scopeKey}|${cell.step}`;
+        const vary = (list, limit) => orderForVariety(list, { state: variety, seed: cellSeed, isLast: isGiven || undefined, limit });
         // 학교별로 한 권씩이면 "칸마다 N문항"은 학교마다 N문항이다(한 학교가 칸을 차지하지 않게).
         let ordered;
         let wanted = perCell;
         if (perCell && groupBySchool) {
           const bySchool = new Map();
-          for (const record of pool) { const school = schoolOf(record); if (!bySchool.has(school)) bySchool.set(school, []); bySchool.get(school).push(record); }
+          for (const record of pool0) { const school = schoolOf(record); if (!bySchool.has(school)) bySchool.set(school, []); bySchool.get(school).push(record); }
           ordered = [...bySchool.entries()].sort((a, b) => compareText(getSchoolLabel(a[1][0]), getSchoolLabel(b[1][0])) || compareText(a[0], b[0]))
-            .flatMap(([school, items]) => newFirst(sortForSelection(items, `${seed}|${scopeKey}|${cell.step}|${school}`)));
+            .flatMap(([school, items]) => newFirst(sortForSelection(items, `${cellSeed}|${school}`)));
           wanted = perCell * bySchool.size;
-        } else ordered = perCell ? newFirst(sortForSelection(pool, `${seed}|${scopeKey}|${cell.step}`)) : pool;
+        } else if (perCell) {
+          // 칸마다 N문항: 기출에서 다른 유형·연도부터 고르고(fill), 모자라면 켠 등급 차례로 채운다. mix는 한 풀로 섞는다.
+          // mix: 기출과 기출 밖을 번갈아 넣어 기출이 적어도 절반은 들어가게 한다(유형 값이 없는 기출이 유형은행에 밀려 빠지지 않게).
+          if (pool && pool.mode === 'mix') {
+            const own = vary(pool0, perCell + 8);
+            const other = vary(extras.flat(), perCell + 8);
+            ordered = [];
+            for (let i = 0; i < Math.max(own.length, other.length); i += 1) {
+              if (i < own.length) ordered.push(own[i]);
+              if (i < other.length) ordered.push(other[i]);
+            }
+          } else ordered = [pool0, ...extras].flatMap(list => vary(list, perCell + 8));
+        } else {
+          ordered = pool && pool.mode === 'mix' ? candidates : pool0;
+          if (pool && pool.mode === 'fill') reserves.push({ cell, scopeKey, lists: extras });
+        }
         let got = 0;
         const gotBySchool = new Map();
         for (const record of ordered) {
@@ -2090,17 +2270,36 @@
             if (groupBySchool) { if ((gotBySchool.get(schoolOf(record)) || 0) >= perCell) continue; }
             else if (got >= perCell) break;
           }
-          if (dropGiven && isGiven(record)) continue;
-          const identity = getRecordIdentity(record);
-          if (taken.has(identity)) continue;
-          taken.add(identity);
-          picked.push(record);
-          unitIndexOf.set(record, cell.unitIndex);
-          scopeOfRecord.set(record, scopeKey);
+          if (!take(record, cell, scopeKey)) continue;
           got += 1;
           if (groupBySchool) gotBySchool.set(schoolOf(record), (gotBySchool.get(schoolOf(record)) || 0) + 1);
         }
-        cellReports.push({ unitKey: cell.unitKey, childKey: cell.childKey, scopeKey, step: cell.step, available: pool.length, wanted, got });
+        cellReports.push({ unitKey: cell.unitKey, childKey: cell.childKey, scopeKey, step: cell.step, available, wanted, got });
+      }
+      // 있는 만큼 전부인데 기출이 문제지 한 권(fillTo)에 못 미치면, 고른 칸을 돌아가며 보충 등급에서 모자란 만큼만 채운다.
+      if (reserves.length && picked.length < pool.fillTo) {
+        for (const tierIndex of pool.tiers.keys()) {
+          const queues = reserves.map(item => ({ item, list: [...(item.lists[tierIndex] || [])] }));
+          let progress = true;
+          while (picked.length < pool.fillTo && progress) {
+            progress = false;
+            for (const queue of queues) {
+              if (picked.length >= pool.fillTo) break;
+              const { cell, scopeKey } = queue.item;
+              while (queue.list.length) {
+                const [best] = orderForVariety(queue.list, { state: variety, seed: `${seed}|${scopeKey}|${cell.step}`, isLast: isGiven || undefined, limit: 1 });
+                if (!best) { queue.list = []; break; }
+                queue.list = queue.list.filter(record => record !== best);
+                if (take(best, cell, scopeKey)) {
+                  const report = cellReports.find(item => item.scopeKey === scopeKey && item.step === cell.step);
+                  if (report) report.got += 1;
+                  progress = true;
+                  break;
+                }
+              }
+            }
+          }
+        }
       }
     };
     runPicking(Boolean(isGiven) && !perCell);
@@ -2112,6 +2311,12 @@
       : [];
 
     const base = { order, perCell, cells: cellReports, shortages, total: picked.length, papers: [], unitKeys: [], seed, excludedTypeKeys, scopes: [], groupBy: 'mixed', sourceKey: '', sourceLabel: '', schools: [] };
+    if (pool) {
+      // 어디서 왔는지: 등급별 문항 수(화면 요약·권 줄에 쓴다).
+      base.pool = pool;
+      base.bySource = {};
+      for (const record of picked) { const tier = record.sourceTier || getSourceTier(record); base.bySource[tier] = (base.bySource[tier] || 0) + 1; }
+    }
     if (givenSet) {
       // excluded = 고른 칸 후보 중 이미 준 문항인데 결과에서 빠진 수, overlap = 모자라서 이미 준 문항으로 채운 수.
       const overlap = picked.filter(isGiven).length;
@@ -2224,6 +2429,7 @@
         title: book.bookTotal === 1 ? fullTitle : `${fullTitle} · ${book.bookIndex}권/${book.bookTotal}권`,
         count: records.length,
         ...(givenSet ? { givenCount: records.filter(isGiven).length } : {}),
+        ...(pool ? { bySource: records.reduce((acc, record) => { const tier = record.sourceTier || getSourceTier(record); acc[tier] = (acc[tier] || 0) + 1; return acc; }, {}) } : {}),
         sourceCount: new Set(records.map(record => record.sourceFile)).size,
         records,
         stepGrouped: true,
@@ -2304,9 +2510,27 @@
       else review.push({ ...record, classificationReason: result.reason });
     }
 
+    // 보충 등급(유사·유형은행·문제집·교과서): 같은 분류 규칙으로 단원에 넣되 기출 수·문제지에는 섞지 않고 따로 둔다.
+    // 화면이 pool 옵션을 넘길 때만 countGrid·buildSelectionPapers가 쓴다. options.supplements === false면 만들지 않는다.
+    const supplementByUnit = Object.fromEntries(profile.units.map(unit => [unit.key, []]));
+    if (options.supplements !== false) {
+      for (const record of Array.isArray(records) ? records : []) {
+        if (!isSupplementInScope(record, profile)) continue;
+        const result = classifyRecord(record, profile, { fillUnits: options.fillUnits !== false });
+        if (result.status !== 'classified' || !supplementByUnit[result.unitKey]) continue;
+        const placed = normalizeClassifiedRecord(record, unitByKey[result.unitKey], profile);
+        if (!isAutomaticSelectable(placed)) continue;
+        placed.sourceTier = getSourceTier(record);
+        supplementByUnit[result.unitKey].push(placed);
+      }
+    }
+
     const units = profile.units.map(unit => {
       const unitRecords = byUnit[unit.key].sort(compareRecords);
       const selectableRecords = unitRecords.filter(isAutomaticSelectable);
+      const supplementRecords = supplementByUnit[unit.key].sort(compareRecords);
+      const tierCounts = { original: selectableRecords.length };
+      for (const record of supplementRecords) tierCounts[record.sourceTier] = (tierCounts[record.sourceTier] || 0) + 1;
       const papers = buildStepPapers(unit, selectableRecords, scope, options);
       return {
         ...unit,
@@ -2317,6 +2541,8 @@
         records: unitRecords,
         // Shared with the paper rebuild for a chosen difficulty-step subset (buildUnitPapers).
         selectableRecords,
+        supplementRecords,
+        tierCounts,
         paperScope: scope,
         stepSummary: summarizeSteps(selectableRecords),
         papers
@@ -2399,6 +2625,17 @@
     createSourceFilter,
     getSourceSchoolOptions,
     countGrid,
+    SOURCE_TIERS,
+    SUPPLEMENT_TIERS,
+    SOURCE_TIER_LABELS,
+    getSourceTier,
+    isSupplementFileInScope,
+    getProfileGrades: profileGrades,
+    isSupplementInScope,
+    getPairKey,
+    getVarietyTypeKey,
+    normalizePoolOptions,
+    orderForVariety,
     buildSelectionSections,
     selectionStepLabel,
     buildSelectionPapers,

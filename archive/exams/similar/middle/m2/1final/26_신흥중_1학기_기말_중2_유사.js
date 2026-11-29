@@ -416,7 +416,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q09-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 기울기 3/2인 평행한 두 직선, 위쪽 직선 위에 (-1,2)와 (3,8)을 표시.",
+    "solutionImageCaption": "두 점 (-1,2), (3,8)을 잇는 직선의 기울기도 3/2이므로 주어진 y=3x/2-4와 평행하다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -462,7 +466,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_1학기_기말_중2_유사/q10-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 증가하는 직선과 감소하는 직선이 점 (3,-3)에서 교차하는 좌표평면.",
+    "solutionImageCaption": "y=x-6과 y=-2x+3은 (3,-3)에서 만나므로 a+b=3+(-3)=0이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,

@@ -283,7 +283,11 @@ window.questionBank = [
     "templateKey": "TPL_CALCULUS_SERIES_GEOMETRIC_APPLICATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/미적분II_065_등비급수의활용-선분의길이의합_고2_유형은행1/q7-problem.svg",
+    "imageAlt": "세 높이에 놓인 수평선분이 단계마다 절반으로 짧아지며 해당 시작·끝 좌표를 적었다.",
+    "imageCaption": "첫 구간 [0,24], 가운데 [6,18], 다음 [9,15]를 길이24·12·6의 세 줄로 정렬 표시한다.",
+    "imageSize": "full"
   },
   {
     "id": 8,
@@ -404,6 +408,10 @@ window.questionBank = [
       "CC_AUXILIARY_ALTITUDE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_065_등비급수의활용-선분의길이의합_고2_유형은행1/q10-problem.svg",
+    "imageAlt": "큰 부채꼴 내부에 반지름이 절반인 두 호가 있으며 사선 끝에서 수평 반지름으로 수선을 내린다.",
+    "imageCaption": "중심각60°의 세 부채꼴 반지름9,9/2,9/4와 연속 직각 발.",
+    "imageSize": "full"
   }
 ];

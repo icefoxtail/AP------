@@ -116,11 +116,11 @@ window.questionBank = [
     "wide": false,
     "content": "중심이 $\\text{O}$이고 반지름의 길이가 1인 원 위의 세 점 $\\text{A, B, C}$가 다음 조건을 모두 만족시킨다. $\\vec{\\text{OA}}=\\vec{a}$, $\\vec{\\text{OB}}=\\vec{b}$, $\\vec{\\text{OC}}=\\vec{c}$일 때, $\\vec{c}$를 $\\vec{a}, \\vec{b}$로 나타내면?\n(가) $\\angle\\text{AOB} = 60^\\circ$\n(나) $\\vec{\\text{OC}}$는 $\\angle\\text{AOB}$의 이등분선이다.\n[그림: 중심이 $\\text{O}$이고 반지름의 길이가 1인 원 위에 두 점 $\\text{A, B}$가 있으며 $\\angle\\text{AOB}=60^\\circ$이다. 점 $\\text{C}$는 호 $\\text{AB}$ 위에 있고 선분 $\\text{OC}$는 $\\angle\\text{AOB}$를 이등분한다.]",
     "choices": [
-      "\\frac{1}{3}(\\vec{a}+\\vec{b})",
-      "\\frac{1}{2}(\\vec{a}+\\vec{b})",
-      "\\frac{\\sqrt{3}}{3}(\\vec{a}+\\vec{b})",
-      "\\frac{\\sqrt{2}}{2}(\\vec{a}+\\vec{b})",
-      "\\frac{\\sqrt{3}}{2}(\\vec{a}+\\vec{b})"
+      "$\\frac{1}{3}(\\vec{a}+\\vec{b})$",
+      "$\\frac{1}{2}(\\vec{a}+\\vec{b})$",
+      "$\\frac{\\sqrt{3}}{3}(\\vec{a}+\\vec{b})$",
+      "$\\frac{\\sqrt{2}}{2}(\\vec{a}+\\vec{b})$",
+      "$\\frac{\\sqrt{3}}{2}(\\vec{a}+\\vec{b})$"
     ],
     "answer": "③",
     "solution": "삼각형의 기하적 성질 파악: $|\\vec{a}| = 1, |\\vec{b}| = 1$이고 $\\angle\\text{AOB} = 60^\\circ$이므로 삼각형 $\\text{OAB}$는 한 변의 길이가 1인 정삼각형이다.\n선분 $\\text{AB}$의 중점 벡터 구하기: 선분 $\\text{AB}$의 중점을 $\\text{M}$이라 하면 $\\vec{\\text{OM}} = \\frac{\\vec{a} + \\vec{b}}{2}$이다.\n선분 $\\text{OM}$의 길이 계산: 정삼각형의 높이 공식에 의해 $\\text{OM} = 1 \\times \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3}}{2}$이다.\n각의 이등분선의 방향 파악: 조건 (나)에 의해 $\\vec{\\text{OC}}$는 $\\angle\\text{AOB}$를 이등분하므로 $\\vec{\\text{OC}}$와 $\\vec{\\text{OM}}$은 방향이 같은 유향선분이다.\n단위벡터의 실수배로 $\\vec{c}$ 구하기: 점 $\\text{C}$는 원 위의 점이므로 $|\\vec{c}| = 1$이고, $\\vec{c} = \\frac{|\\vec{\\text{OC}}|}{|\\vec{\\text{OM}}|}\\vec{\\text{OM}} = \\frac{1}{\\frac{\\sqrt{3}}{2}}\\vec{\\text{OM}} = \\frac{2}{\\sqrt{3}}\\left(\\frac{\\vec{a}+\\vec{b}}{2}\\right) = \\frac{\\sqrt{3}}{3}(\\vec{a}+\\vec{b})$이다.\n주의: $\\vec{a}+\\vec{b}$는 이등분선 방향의 벡터이지만 그 크기가 $\\sqrt{3}$이므로, 반드시 크기로 나누어 단위벡터를 만들어야 한다.\n따라서 정답은 ③이다.",
@@ -165,10 +165,10 @@ window.questionBank = [
     "wide": false,
     "content": "반지름의 길이가 1, 중심각의 크기가 $\\frac{\\pi}{2}$인 부채꼴 $\\text{OAB}$에서 $\\vec{\\text{OA}}=\\vec{a}$, $\\vec{\\text{OB}}=\\vec{b}$라 하자. $\\angle\\text{AOC}=45^\\circ$인 부채꼴의 호 위의 점 $\\text{C}$에 대하여 $\\vec{\\text{OC}}=m\\vec{a}+n\\vec{b}$라 할 때, $mn$의 값은? (단, $m, n$은 실수이다.)\n[그림: 중심이 $\\text{O}$이고 반지름이 1인 사분원 부채꼴 $\\text{OAB}$에서 $\\vec{\\text{OA}}=\\vec{a}$는 가로 방향, $\\vec{\\text{OB}}=\\vec{b}$는 세로 방향이며 수직이다. 호 $\\text{AB}$ 위의 점 $\\text{C}$는 선분 $\\text{OA}$와 이루는 각의 크기가 $45^\\circ$이다.]",
     "choices": [
-      "\\frac{1}{4}",
-      "\\frac{1}{2}",
-      "\\frac{\\sqrt{2}}{2}",
-      "\\frac{\\sqrt{3}}{2}",
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{2}}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$",
       "1"
     ],
     "answer": "②",
@@ -214,11 +214,11 @@ window.questionBank = [
     "wide": false,
     "content": "$\\text{AD} \\parallel \\text{BC}$, $\\text{AD}:\\text{BC}=3:4$인 사다리꼴 $\\text{ABCD}$가 있다. 두 벡터 $\\vec{\\text{AB}}=\\vec{a}$, $\\vec{\\text{AD}}=\\vec{b}$에 대하여 $\\vec{\\text{DC}}=m\\vec{a}+n\\vec{b}$일 때, 두 상수 $m, n$에 대하여 $m+n$의 값은?\n[그림: 윗변 $\\text{AD}$와 아랫변 $\\text{BC}$가 평행한 사다리꼴 $\\text{ABCD}$에서 $\\text{AD}:\\text{BC}=3:4$이다. 벡터 $\\vec{\\text{AB}}=\\vec{a}$, $\\vec{\\text{AD}}=\\vec{b}$가 주어져 있고, 점 $\\text{D}$에서 점 $\\text{C}$로 향하는 벡터 $\\vec{\\text{DC}}$가 표시되어 있다.]",
     "choices": [
-      "\\frac{4}{3}",
-      "\\frac{3}{2}",
-      "\\frac{5}{3}",
+      "$\\frac{4}{3}$",
+      "$\\frac{3}{2}$",
+      "$\\frac{5}{3}$",
       "2",
-      "\\frac{7}{3}"
+      "$\\frac{7}{3}$"
     ],
     "answer": "①",
     "solution": "평행과 길이의 비를 이용한 $\\vec{\\text{BC}}$ 표현: $\\text{AD} \\parallel \\text{BC}$이고 $\\text{AD}:\\text{BC}=3:4$이므로 $\\vec{\\text{BC}} = \\frac{4}{3}\\vec{\\text{AD}} = \\frac{4}{3}\\vec{b}$이다.\n벡터의 덧셈으로 $\\vec{\\text{AC}}$ 구하기: $\\vec{\\text{AC}} = \\vec{\\text{AB}} + \\vec{\\text{BC}} = \\vec{a} + \\frac{4}{3}\\vec{b}$이다.\n벡터의 뺄셈으로 $\\vec{\\text{DC}}$ 표현하기: $\\vec{\\text{DC}} = \\vec{\\text{AC}} - \\vec{\\text{AD}} = \\left(\\vec{a} + \\frac{4}{3}\\vec{b}\\right) - \\vec{b} = \\vec{a} + \\left(\\frac{4}{3} - 1\\right)\\vec{b} = \\vec{a} + \\frac{1}{3}\\vec{b}$이다.\n상수 $m, n$ 결정: $\\vec{\\text{DC}} = m\\vec{a} + n\\vec{b}$에서 $m = 1, n = \\frac{1}{3}$이다.\n$m+n$의 값 계산하기: $m + n = 1 + \\frac{1}{3} = \\frac{4}{3}$이다.\n다른 풀이(둘레 경로 이용): $\\vec{\\text{DC}} = \\vec{\\text{DA}} + \\vec{\\text{AB}} + \\vec{\\text{BC}} = -\\vec{b} + \\vec{a} + \\frac{4}{3}\\vec{b} = \\vec{a} + \\frac{1}{3}\\vec{b}$로 직접 계산해도 $m+n = \\frac{4}{3}$을 얻는다.\n따라서 정답은 ①이다.",
@@ -258,11 +258,11 @@ window.questionBank = [
     "wide": false,
     "content": "사각형 $\\text{ABCD}$에서 선분 $\\text{AB}$ 위의 점 $\\text{M}$과 선분 $\\text{DC}$ 위의 점 $\\text{N}$에 대하여 $\\text{AM}:\\text{MB}=1:2$, $\\text{DN}:\\text{NC}=1:2$이다. $\\vec{\\text{AD}}=\\vec{a}$, $\\vec{\\text{BC}}=\\vec{b}$라 할 때, 벡터 $\\vec{\\text{MN}}$을 $\\vec{a}, \\vec{b}$로 나타내면?\n[그림: 사각형 $\\text{ABCD}$에서 변 $\\text{AB}$ 위의 점 $\\text{M}$은 $\\text{AM}:\\text{MB}=1:2$이고, 변 $\\text{DC}$ 위의 점 $\\text{N}$은 $\\text{DN}:\\text{NC}=1:2$이다. 점 $\\text{M}$에서 점 $\\text{N}$으로 향하는 벡터 $\\vec{\\text{MN}}$이 그어져 있고 $\\vec{\\text{AD}}=\\vec{a}$, $\\vec{\\text{BC}}=\\vec{b}$이다.]",
     "choices": [
-      "\\frac{\\vec{a}+\\vec{b}}{3}",
-      "\\frac{\\vec{a}+2\\vec{b}}{3}",
-      "\\frac{2\\vec{a}+\\vec{b}}{3}",
-      "\\frac{\\vec{a}+3\\vec{b}}{4}",
-      "\\frac{3\\vec{a}+\\vec{b}}{4}"
+      "$\\frac{\\vec{a}+\\vec{b}}{3}$",
+      "$\\frac{\\vec{a}+2\\vec{b}}{3}$",
+      "$\\frac{2\\vec{a}+\\vec{b}}{3}$",
+      "$\\frac{\\vec{a}+3\\vec{b}}{4}$",
+      "$\\frac{3\\vec{a}+\\vec{b}}{4}$"
     ],
     "answer": "③",
     "solution": "경로를 이용한 벡터 합 식 작성:\n(i) 점 $\\text{A, D}$를 거치는 경로: $\\vec{\\text{MN}} = \\vec{\\text{MA}} + \\vec{\\text{AD}} + \\vec{\\text{DN}} = \\vec{\\text{MA}} + \\vec{a} + \\vec{\\text{DN}}$\n(ii) 점 $\\text{B, C}$를 거치는 경로: $\\vec{\\text{MN}} = \\vec{\\text{MB}} + \\vec{\\text{BC}} + \\vec{\\text{CN}} = \\vec{\\text{MB}} + \\vec{b} + \\vec{\\text{CN}}$\n내분 조건에 따른 역벡터 관계 파악: $\\text{AM}:\\text{MB} = 1:2$이므로 $\\vec{\\text{MB}} = -2\\vec{\\text{MA}} \\implies 2\\vec{\\text{MA}} + \\vec{\\text{MB}} = \\vec{0}$이고, $\\text{DN}:\\text{NC} = 1:2$이므로 $\\vec{\\text{CN}} = -2\\vec{\\text{DN}} \\implies 2\\vec{\\text{DN}} + \\vec{\\text{CN}} = \\vec{0}$이다.\n가중합 연립하기: 식 (i)의 양변에 2를 곱하면 $2\\vec{\\text{MN}} = 2\\vec{\\text{MA}} + 2\\vec{a} + 2\\vec{\\text{DN}}$이다.\n두 식 더하기: $2\\vec{\\text{MN}} + \\vec{\\text{MN}} = (2\\vec{\\text{MA}} + \\vec{\\text{MB}}) + (2\\vec{a} + \\vec{b}) + (2\\vec{\\text{DN}} + \\vec{\\text{CN}})$이다.\n영벡터 대입 및 정리: $3\\vec{\\text{MN}} = \\vec{0} + (2\\vec{a} + \\vec{b}) + \\vec{0} = 2\\vec{a} + \\vec{b}$이다.\n$\\vec{\\text{MN}}$ 정리: 양변을 3으로 나누면 $\\vec{\\text{MN}} = \\frac{2\\vec{a}+\\vec{b}}{3}$이다.\n따라서 정답은 ③이다.",

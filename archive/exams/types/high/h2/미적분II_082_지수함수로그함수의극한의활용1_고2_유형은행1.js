@@ -149,7 +149,11 @@ window.questionBank = [
     "templateKey": "TPL_LIMIT_EXP_LOG_STANDARD",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_082_지수함수로그함수의극한의활용1_고2_유형은행1/q4-problem.svg",
+    "imageAlt": "지수곡선 두 개가 (2,1)에서 만나며 x=1 수직선 위에 A=(1,1/9)가 아래, B=(1,1/3)가 위에 놓인다.",
+    "imageCaption": "(2,1)에서 만나는 지수곡선 y=9^(x-2), y=3^(x-2)과 대표 t=1의 교점 A·B.",
+    "imageSize": "full"
   },
   {
     "id": 5,
