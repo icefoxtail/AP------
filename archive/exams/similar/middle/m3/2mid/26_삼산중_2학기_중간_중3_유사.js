@@ -526,7 +526,7 @@ window.questionBank = [
       "$7\\text{ cm}$"
     ],
     "answer": "①",
-    "solution": "삼각형 $ABC$의 넓이 공식을 적용하면\n$[\\triangle ABC] = \\dfrac{1}{2} \\times AB \\times AC \\times \\sin 60^\\circ = 6\\sqrt{3}$\n$\\dfrac{1}{2} \\times 6 \\times AC \\times \\dfrac{\\sqrt{3}}{2} = 6\\sqrt{3} \\implies \\dfrac{3\\sqrt{3}}{2} AC = 6\\sqrt{3} \\implies AC = 4\\text{ cm}$이다.\n이제 점 $C$에서 변 $AB$에 내린 수선의 발을 $H$라 하자.\n직각삼각형 $ACH$에서\n$AH = AC \\cos 60^\\circ = 4 \\times \\dfrac{1}{2} = 2\\text{ cm}$\n$CH = AC \\sin 60^\\circ = 4 \\times \\dfrac{\\sqrt{3}}{2} = 2\\sqrt{3}\\text{ cm}$이다.\n$AB = 6\\text{ cm}$이므로\n$HB = AB - AH = 6 - 2 = 4\\text{ cm}$이다.\n직각삼각형 $BCH$에서 피타고라스 정리에 의해\n$BC = \\sqrt{CH^2 + HB^2} = \\sqrt{(2\\sqrt{3})^2 + 4^2} = \\sqrt{12 + 16} = \\sqrt{28} = 2\\sqrt{7}\\text{ cm}$이다.\n따라서 정답은 ①이다.",
+    "solution": "삼각형 $ABC$의 넓이 공식을 적용하면\n$[\\triangle ABC] = \\dfrac{1}{2} \\times AB \\times AC \\times \\sin 60^\\circ = 6\\sqrt{3}$\n$\\dfrac{1}{2} \\times 6 \\times AC \\times \\dfrac{\\sqrt{3}}{2} = 6\\sqrt{3} \\implies \\dfrac{3\\sqrt{3}}{2} AC = 6\\sqrt{3} \\implies AC = 4\\text{ cm}$이다.\n이제 점 $C$에서 변 $AB$에 내린 수선의 발을 $H$라 하자.\n직각삼각형 $ACH$에서\n$AH = AC \\cos 60^\\circ = 4 \\times \\dfrac{1}{2} = 2\\text{ cm}$\n$CH = AC \\sin 60^\\circ = 4 \\times \\dfrac{\\sqrt{3}}{2} = 2\\sqrt{3}\\text{ cm}$이다.\n$AB = 6\\text{ cm}$이므로\n$HB = AB - AH = 6 - 2 = 4\\text{ cm}$이다.\n직각삼각형 $BCH$에서 피타고라스 정리에 의해\n$BC = \\sqrt{CH^2 + HB^2} = \\sqrt{(2\\sqrt{3})^2 + 4^2} = \\sqrt{12 + 16} = \\sqrt{28}$\n$BC = 2\\sqrt{7}\\text{ cm}$이다.\n따라서 정답은 ①이다.",
     "image": "assets/images/26_삼산중_2학기_중간_중3_유사/q11-readable-v3.svg",
     "points": 4.0,
     "problemTypeKey": "PT_TRIG_RATIO_APPLICATION",
@@ -544,7 +544,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AB는 6cm, 각 A는 60도이다. AC는 4cm, BC는 2√7cm로 표시되어 있다.",
+    "solutionImageCaption": "넓이로 AC=4cm를 구하고 BC의 길이를 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
