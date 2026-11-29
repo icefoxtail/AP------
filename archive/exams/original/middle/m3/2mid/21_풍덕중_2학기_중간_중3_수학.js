@@ -862,7 +862,11 @@ window.examData = {
       "solutionImage": "assets/images/21_풍덕중_2학기_중간_중3_수학/q22-solution.svg",
       "solutionImageAlt": "해설 그림: B-D-C가 한 직선에 있고 ∠ABD=15°, ∠ADC=30°, ∠ACD=90°이다. AD=BD=2, AC=1, DC=√3을 표시했다.",
       "solutionImageCaption": "BC=BD+DC=2+√3이고 AC=1이므로 tan15°=1/(2+√3)=2−√3이다.",
-      "solutionImageSize": "full"
+      "solutionImageSize": "full",
+      "image": "assets/images/21_풍덕중_2학기_중간_중3_수학/q22-problem.svg",
+      "imageAlt": "서술형 15° 삼각비 그림: BD=2, D의 30°, C의 직각을 유지한다",
+      "imageCaption": "서술형 15° 삼각비 그림: BD=2, D의 30°, C의 직각을 유지한다",
+      "imageSize": "full"
     ,
     "standardCourse": "중3 수학",
     "standardUnitKey": "M3-05",

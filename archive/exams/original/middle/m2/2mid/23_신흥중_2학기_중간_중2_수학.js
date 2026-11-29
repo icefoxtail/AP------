@@ -279,7 +279,11 @@ window.questionBank = [
       "l4": "밑각"
     },
     "primaryMethod": "연속한 세 이등변삼각형의 각 전달",
-    "decisiveStep": "같은변 쌍과 일직선을 따라 각20,40,60을 차례로 전달해 목표 외각을 얻는다."
+    "decisiveStep": "같은변 쌍과 일직선을 따라 각20,40,60을 차례로 전달해 목표 외각을 얻는다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q05-solution.svg",
+    "solutionImageAlt": "AB BC CD DE의 길이에 같은 눈금이 붙어 있고 A의 20도에서 시작하여 B40도 C100도 D60도와 목표 D80도를 각 호로 읽을 수 있다.",
+    "solutionImageCaption": "AB BC CD DE의 길이에 같은 눈금이 붙어 있고 A의 20도에서 시작하여 B40도 C100도 D60도와 목표 D80도를 각 호로 읽을 수 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -381,7 +385,11 @@ window.questionBank = [
       "l4": "RHS"
     },
     "primaryMethod": "공통빗변과 같은변 RHS 뒤 각 반분",
-    "decisiveStep": "EBC와 EDC가 RHS로 합동이므로 C각44도를 반분한 뒤 직각삼각형의 남은각을 구한다."
+    "decisiveStep": "EBC와 EDC가 RHS로 합동이므로 C각44도를 반분한 뒤 직각삼각형의 남은각을 구한다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q07-solution.svg",
+    "solutionImageAlt": "원래 삼각형의 ED 수선과 BC=DC 눈금, 그리고 분리한 △EBC·△EDC의 두 대응변과 공통변을 서로 같은 방향으로 보여 준다.",
+    "solutionImageCaption": "원래 삼각형의 ED 수선과 BC=DC 눈금, 그리고 분리한 △EBC·△EDC의 두 대응변과 공통변을 서로 같은 방향으로 보여 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -438,7 +446,11 @@ window.questionBank = [
       "l4": "수직이등분선과 외심"
     },
     "primaryMethod": "외심의 등거리와 현의 수직이등분",
-    "decisiveStep": "세 반지름이 같음을 쓰고 ON의 수직 조건에서 두 직각삼각형의 합동을 확인한다."
+    "decisiveStep": "세 반지름이 같음을 쓰고 ON의 수직 조건에서 두 직각삼각형의 합동을 확인한다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q08-solution.svg",
+    "solutionImageAlt": "삼각형의 AB AC BC 중점 M L N에서 중심 O까지 점선 수직이 그어져 있으며 3개 직각 표식, OA OB OC의 같은 반지름과 중점 눈금이 있다.",
+    "solutionImageCaption": "삼각형의 AB AC BC 중점 M L N에서 중심 O까지 점선 수직이 그어져 있으며 3개 직각 표식, OA OB OC의 같은 반지름과 중점 눈금이 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -550,7 +562,11 @@ window.questionBank = [
       "l4": "각의 이등분선과 내심"
     },
     "primaryMethod": "내심의 반각에서 전체 내각",
-    "decisiveStep": "두 반각36,24를 각각 두배하여 내각합에서 뺀다."
+    "decisiveStep": "두 반각36,24를 각각 두배하여 내각합에서 뺀다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q10-solution.svg",
+    "solutionImageAlt": "B와 C의 각 이등분 호가 각각 하나와 두 개 호눈금으로 구별되며 36도·24도·A의 60도가 정확한 꼭짓점에 놓인다.",
+    "solutionImageCaption": "B와 C의 각 이등분 호가 각각 하나와 두 개 호눈금으로 구별되며 36도·24도·A의 60도가 정확한 꼭짓점에 놓인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -608,7 +624,11 @@ window.questionBank = [
       "l4": "반지름·각 계산"
     },
     "primaryMethod": "빗변 중점의 반지름과30도 맞은편변",
-    "decisiveStep": "중점으로 두 변5를 구하고30도 맞은편도5임을 사용해 둘레를 합한다."
+    "decisiveStep": "중점으로 두 변5를 구하고30도 맞은편도5임을 사용해 둘레를 합한다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q11-solution.svg",
+    "solutionImageAlt": "A의 직각, B의 30도 호, BC=10, 빗변 중점에 두 동일 눈금, AM=BM=MC=5와 AC=5 길이를 읽는다.",
+    "solutionImageCaption": "A의 직각, B의 30도 호, BC=10, 빗변 중점에 두 동일 눈금, AM=BM=MC=5와 AC=5 길이를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -666,7 +686,11 @@ window.questionBank = [
       "l4": "각의 이등분선과 내심"
     },
     "primaryMethod": "내심 이등분선의 두 내각합 식",
-    "decisiveStep": "A+B/2=100과 A/2+B=110을 세워 A+B를 복원한다."
+    "decisiveStep": "A+B/2=100과 A/2+B=110을 세워 A+B를 복원한다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q12-solution.svg",
+    "solutionImageAlt": "A에서 D로 내려간 각 이등분선과 B에서 E로 그은 각 이등분선이 I에서 만난다. A의 30도 두 호, B의 40도 두 호, E80도 D70도와 C40도가 부착되어 있다.",
+    "solutionImageCaption": "A에서 D로 내려간 각 이등분선과 B에서 E로 그은 각 이등분선이 I에서 만난다. A의 30도 두 호, B의 40도 두 호, E80도 D70도와 C40도가 부착되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -836,7 +860,11 @@ window.questionBank = [
       "l4": "등변사다리꼴"
     },
     "primaryMethod": "등변사다리꼴 양끝 수평 길이",
-    "decisiveStep": "60도 밑각의 직각삼각형에서30도 맞은편3을 양쪽에 붙여 긴밑변을 복원한다."
+    "decisiveStep": "60도 밑각의 직각삼각형에서30도 맞은편3을 양쪽에 붙여 긴밑변을 복원한다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q15-solution.svg",
+    "solutionImageAlt": "상·하 밑변의 평행표시와 같은 길이 다리 눈금, A의 120도 B의 60도, 두 수선의 직각과 밑변의 3·9·3 구간을 표시한다.",
+    "solutionImageCaption": "상·하 밑변의 평행표시와 같은 길이 다리 눈금, A의 120도 B의 60도, 두 수선의 직각과 밑변의 3·9·3 구간을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -997,7 +1025,11 @@ window.questionBank = [
       "l4": "SAS 합동"
     },
     "primaryMethod": "정사각형 대각선상 점의 SAS 각 전달",
-    "decisiveStep": "대각선45도로 ABE와 ADE의 SAS를 세워 계산한20도를 옮긴다."
+    "decisiveStep": "대각선45도로 ABE와 ADE의 SAS를 세워 계산한20도를 옮긴다.",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_수학/q18-solution.svg",
+    "solutionImageAlt": "정사각형과 E를 지난 대각선 AC, B-E와 D-E 보조선, ∠BEC65° 및 45°·70°·20° 각 호, 동일 변 눈금으로 합동을 읽는다.",
+    "solutionImageCaption": "정사각형과 E를 지난 대각선 AC, B-E와 D-E 보조선, ∠BEC65° 및 45°·70°·20° 각 호, 동일 변 눈금으로 합동을 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

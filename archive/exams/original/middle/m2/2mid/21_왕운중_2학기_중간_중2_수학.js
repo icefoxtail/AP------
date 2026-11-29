@@ -449,7 +449,11 @@ window.examData = {
     "difficultyBoundaryFlag": "B12",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "외심의 등거리에서 각도 복원",
-    "decisiveStep": "OA=OB=OC에서 꼭지각50도를 복원하고 중심각100도와 밑각40도를 합한다."
+    "decisiveStep": "OA=OB=OC에서 꼭지각50도를 복원하고 중심각100도와 밑각40도를 합한다.",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중2_수학/q10-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 내부의 외심 O를 세 꼭짓점에 연결하여 OA=OB=OC 눈금과 B,C 및 중심 O의 각 호를 표시했다.",
+    "solutionImageCaption": "삼각형 ABC 내부의 외심 O를 세 꼭짓점에 연결하여 OA=OB=OC 눈금과 B,C 및 중심 O의 각 호를 표시했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,

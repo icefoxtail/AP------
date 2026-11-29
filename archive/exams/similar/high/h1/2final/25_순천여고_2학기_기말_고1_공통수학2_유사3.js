@@ -558,7 +558,11 @@ window.questionBank = [
     "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION_REFLECTION",
     "rpmPrimaryRecordId": "H1-RPM-260",
     "sourceQid": 13,
-    "variationType": "STRICT_VARIANT"
+    "variationType": "STRICT_VARIANT",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사3/q13-solution.svg",
+    "solutionImageAlt": "유리함수 f와 그 x축 대칭 그래프 r, 조건에 맞는 두 후보 ㄱ과 ㄴ의 네 곡선을 한 좌표평면에서 비교한다. r, g, h는 반비례 계수가 같고 점근선 위치만 다르다.",
+    "solutionImageCaption": "유리함수 f와 그 x축 대칭 그래프 r, 조건에 맞는 두 후보 ㄱ과 ㄴ의 네 곡선을 한 좌표평면에서 비교한다. r, g, h는 반비례 계수가 같고 점근선 위치만 다르다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

@@ -369,7 +369,11 @@ window.questionBank = [
     "content": "다음 함수가 연속인 구간을 구하시오.\n⑴ $f(x)=5x^2-2x+1$\n⑵ $f(x)=1+\\frac{2}{x-3}$",
     "choices": [],
     "answer": "⑴ 실수 전체의 구간 $(-\\infty,\\ \\infty)$\n⑵ $(-\\infty,\\ 3),\\ (3,\\ \\infty)$",
-    "solution": "⑴ 다항함수는 모든 실수에서 연속이므로 연속인 구간은 $(-\\infty,\\ \\infty)$이다.\n⑵ 분모가 $0$이 되는 $x=3$에서는 정의되지 않으므로 불연속이고, 그 밖에서는 연속이다. 연속인 구간은 $(-\\infty,\\ 3)$과 $(3,\\ \\infty)$이다."
+    "solution": "⑴ 다항함수는 모든 실수에서 연속이므로 연속인 구간은 $(-\\infty,\\ \\infty)$이다.\n⑵ 분모가 $0$이 되는 $x=3$에서는 정의되지 않으므로 불연속이고, 그 밖에서는 연속이다. 연속인 구간은 $(-\\infty,\\ 3)$과 $(3,\\ \\infty)$이다.",
+    "solutionImage": "assets/images/비상_미적분1_함수의극한과연속_익힘책_고2/q13-solution.svg",
+    "solutionImageAlt": "수직 점근선 x=3과 수평 점근선 y=1을 가진 유리함수의 두 가지가 x=3에서 끊어진 그래프.",
+    "solutionImageCaption": "수직 점근선 x=3과 수평 점근선 y=1을 가진 유리함수의 두 가지가 x=3에서 끊어진 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -453,7 +457,11 @@ window.questionBank = [
     "content": "실수 $a$에 대하여 원 $x^2+y^2=4$와 직선 $y=x+a$의 교점의 개수를 $f(a)$라고 하자. 함수 $f(a)$가 불연속인 모든 $a$의 값의 곱을 구하시오.",
     "choices": [],
     "answer": "$-8$",
-    "solution": "원 $x^2+y^2=4$ (중심 $(0,\\ 0)$, 반지름 $2$)와 직선 $x-y+a=0$ 사이의 거리는 $\\frac{|a|}{\\sqrt{2}}$이다.\n$\\frac{|a|}{\\sqrt{2}}<2$, 즉 $|a|<2\\sqrt{2}$이면 교점이 $2$개이므로 $f(a)=2$\n$|a|=2\\sqrt{2}$이면 접하여 교점이 $1$개이므로 $f(a)=1$\n$|a|>2\\sqrt{2}$이면 교점이 없으므로 $f(a)=0$\n따라서 $f(a)$는 $a=-2\\sqrt{2}$와 $a=2\\sqrt{2}$에서 불연속이고, 모든 $a$의 값의 곱은 $(-2\\sqrt{2})\\times 2\\sqrt{2}=-8$"
+    "solution": "원 $x^2+y^2=4$ (중심 $(0,\\ 0)$, 반지름 $2$)와 직선 $x-y+a=0$ 사이의 거리는 $\\frac{|a|}{\\sqrt{2}}$이다.\n$\\frac{|a|}{\\sqrt{2}}<2$, 즉 $|a|<2\\sqrt{2}$이면 교점이 $2$개이므로 $f(a)=2$\n$|a|=2\\sqrt{2}$이면 접하여 교점이 $1$개이므로 $f(a)=1$\n$|a|>2\\sqrt{2}$이면 교점이 없으므로 $f(a)=0$\n따라서 $f(a)$는 $a=-2\\sqrt{2}$와 $a=2\\sqrt{2}$에서 불연속이고, 모든 $a$의 값의 곱은 $(-2\\sqrt{2})\\times 2\\sqrt{2}=-8$",
+    "solutionImage": "assets/images/비상_미적분1_함수의극한과연속_익힘책_고2/q16-solution.svg",
+    "solutionImageAlt": "가로축 a의 -2√2와 2√2에서 함수값 1인 점을 찍고 그 사이 높이 2, 바깥 높이 0으로 그린 불연속 계단 그래프.",
+    "solutionImageCaption": "가로축 a의 -2√2와 2√2에서 함수값 1인 점을 찍고 그 사이 높이 2, 바깥 높이 0으로 그린 불연속 계단 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -509,7 +517,11 @@ window.questionBank = [
     "content": "함수 $f(x)=\\begin{cases} \\frac{x^3+ax-b}{(x+1)^2} & (x \\ne -1) \\\\ c & (x=-1) \\end{cases}$가 모든 실수 $x$에서 연속일 때, 실수 $a, b, c$의 값을 구하시오.",
     "choices": [],
     "answer": "$a=-3,\\ b=2,\\ c=-3$",
-    "solution": "$f(x)$가 $x=-1$에서 연속이려면 $\\lim_{x\\to-1}\\frac{x^3+ax-b}{(x+1)^2}=c$이어야 한다. 분모가 $0$으로 가고 극한값이 존재하므로 분자 $x^3+ax-b$가 $(x+1)^2$을 인수로 가져야 한다.\n$$x^3+ax-b=(x+1)^2(x+m)=x^3+(m+2)x^2+(2m+1)x+m$$\n$x^2$의 계수: $m+2=0$이므로 $m=-2$\n$x$의 계수: $a=2m+1=-3$\n상수항: $-b=m=-2$이므로 $b=2$\n이때 $x\\ne -1$에서 $f(x)=x-2$이므로 $c=\\lim_{x\\to-1}(x-2)=-3$"
+    "solution": "$f(x)$가 $x=-1$에서 연속이려면 $\\lim_{x\\to-1}\\frac{x^3+ax-b}{(x+1)^2}=c$이어야 한다. 분모가 $0$으로 가고 극한값이 존재하므로 분자 $x^3+ax-b$가 $(x+1)^2$을 인수로 가져야 한다.\n$$x^3+ax-b=(x+1)^2(x+m)=x^3+(m+2)x^2+(2m+1)x+m$$\n$x^2$의 계수: $m+2=0$이므로 $m=-2$\n$x$의 계수: $a=2m+1=-3$\n상수항: $-b=m=-2$이므로 $b=2$\n이때 $x\\ne -1$에서 $f(x)=x-2$이므로 $c=\\lim_{x\\to-1}(x-2)=-3$",
+    "solutionImage": "assets/images/비상_미적분1_함수의극한과연속_익힘책_고2/q18-solution.svg",
+    "solutionImageAlt": "직선 y=x-2 위에 x=-1에서 함수값 -3인 찬 점이 있어 그래프가 끊기지 않는다.",
+    "solutionImageCaption": "직선 y=x-2 위에 x=-1에서 함수값 -3인 찬 점이 있어 그래프가 끊기지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -537,7 +549,11 @@ window.questionBank = [
     "content": "닫힌구간 $[-2, 5]$에서 정의된 함수 $f(x)$가\n$f(x)=\\lim_{t \\to -\\infty} \\frac{1+tx}{1+t}(x-4)$\n일 때, 함수 $f(x)$의 최댓값과 최솟값을 구하시오.",
     "choices": [],
     "answer": "최댓값 $12$, 최솟값 $-4$",
-    "solution": "$t\\to-\\infty$일 때 $\\frac{1+tx}{1+t}=\\frac{\\frac{1}{t}+x}{\\frac{1}{t}+1}\\to x$이므로\n$$f(x)=x(x-4)=x^2-4x=(x-2)^2-4$$\n$[-2,\\ 5]$에서 꼭짓점의 $x$좌표 $2$가 포함되므로 $x=2$일 때 최솟값 $-4$이다.\n양 끝에서 $f(-2)=4+8=12$, $f(5)=25-20=5$이므로 최댓값은 $12$이다."
+    "solution": "$t\\to-\\infty$일 때 $\\frac{1+tx}{1+t}=\\frac{\\frac{1}{t}+x}{\\frac{1}{t}+1}\\to x$이므로\n$$f(x)=x(x-4)=x^2-4x=(x-2)^2-4$$\n$[-2,\\ 5]$에서 꼭짓점의 $x$좌표 $2$가 포함되므로 $x=2$일 때 최솟값 $-4$이다.\n양 끝에서 $f(-2)=4+8=12$, $f(5)=25-20=5$이므로 최댓값은 $12$이다.",
+    "solutionImage": "assets/images/비상_미적분1_함수의극한과연속_익힘책_고2/q19-solution.svg",
+    "solutionImageAlt": "닫힌구간 -2부터 5까지 위로 열린 포물선에서 끝점 (-2,12), 꼭짓점 (2,-4), 끝점 (5,5)를 비교한 그래프.",
+    "solutionImageCaption": "닫힌구간 -2부터 5까지 위로 열린 포물선에서 끝점 (-2,12), 꼭짓점 (2,-4), 끝점 (5,5)를 비교한 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

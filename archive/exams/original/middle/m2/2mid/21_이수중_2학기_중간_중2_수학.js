@@ -277,7 +277,11 @@ window.examData = {
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "각이등분선으로 연속 이등변 판정",
-    "decisiveStep": "72°의절반36°와내각합에서DBC와ABD가연속이등변임을보여AD=BC로옮긴다."
+    "decisiveStep": "72°의절반36°와내각합에서DBC와ABD가연속이등변임을보여AD=BC로옮긴다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q06-solution.svg",
+    "solutionImageAlt": "A,B,C 삼각형의 AC 위 D를 B와 잇고 B의 두 작은 각에 호, C에 72도, BC에 3cm 표시.",
+    "solutionImageCaption": "A,B,C 삼각형의 AC 위 D를 B와 잇고 B의 두 작은 각에 호, C에 72도, BC에 3cm 표시.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -315,7 +319,11 @@ window.examData = {
     "image": "assets/images/21_이수중_2학기_중간_중2_수학/q7-problem-visual-v2.svg",
     "images": ["assets/images/21_이수중_2학기_중간_중2_수학/q7-problem-visual-v2.svg"],
     "answer": "⑤",
-    "solution": "$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 밑변 $\\mathrm{BC}$의 중점이 $\\mathrm{M}$이고 $\\angle\\mathrm{BAM}=25^\\circ$일 때, 밑각 $\\angle x$($\\angle\\mathrm{B}$)의 크기를 구한다.\n\n이등변삼각형의 꼭짓점에서 밑변의 중점을 연결한 선분 $\\overline{\\mathrm{AM}}$은 꼭지각의 이등분선이자 밑변의 수직이등분선이다.\n따라서 $\\overline{\\mathrm{AM}} \\perp \\overline{\\mathrm{BC}}$, 즉 $\\angle\\mathrm{AMB} = 90^\\circ$이다.\n\n1단계: 선분 $\\overline{\\mathrm{AM}}$의 기하학적 성질\n$\\triangle\\mathrm{ABM}$과 $\\triangle\\mathrm{ACM}$에서:\n$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$, $\\overline{\\mathrm{BM}} = \\overline{\\mathrm{CM}}$, $\\overline{\\mathrm{AM}}$ 공통이므로 $\\triangle\\mathrm{ABM} \\equiv \\triangle\\mathrm{ACM}$ (SSS 합동)이다.\n따라서 $\\angle\\mathrm{AMB} = \\angle\\mathrm{AMC} = 180^\\circ / 2 = 90^\\circ$이다.\n\n2단계: 직각삼각형 $\\mathrm{ABM}$에서 $\\angle x$ 구하기\n$\\triangle\\mathrm{ABM}$은 $\\angle\\mathrm{AMB}=90^\\circ$인 직각삼각형이다.\n직각삼각형의 두 예각의 합은 $90^\\circ$이므로:\n$\\angle x + \\angle\\mathrm{BAM} = 90^\\circ$\n$\\angle x + 25^\\circ = 90^\\circ$\n$\\angle x = 90^\\circ - 25^\\circ = 65^\\circ$\n\n각 선지를 확인하면 다음과 같다.\n① $45^\\circ$: 오답\n② $50^\\circ$: 오답\n③ $55^\\circ$: 오답\n④ $60^\\circ$: 오답\n⑤ $65^\\circ$: 구한 각도와 정확히 일치한다.\n\n따라서 $\\angle x$의 크기는 ⑤ $65^\\circ$이다."
+    "solution": "$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$인 이등변삼각형 $\\mathrm{ABC}$에서 밑변 $\\mathrm{BC}$의 중점이 $\\mathrm{M}$이고 $\\angle\\mathrm{BAM}=25^\\circ$일 때, 밑각 $\\angle x$($\\angle\\mathrm{B}$)의 크기를 구한다.\n\n이등변삼각형의 꼭짓점에서 밑변의 중점을 연결한 선분 $\\overline{\\mathrm{AM}}$은 꼭지각의 이등분선이자 밑변의 수직이등분선이다.\n따라서 $\\overline{\\mathrm{AM}} \\perp \\overline{\\mathrm{BC}}$, 즉 $\\angle\\mathrm{AMB} = 90^\\circ$이다.\n\n1단계: 선분 $\\overline{\\mathrm{AM}}$의 기하학적 성질\n$\\triangle\\mathrm{ABM}$과 $\\triangle\\mathrm{ACM}$에서:\n$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$, $\\overline{\\mathrm{BM}} = \\overline{\\mathrm{CM}}$, $\\overline{\\mathrm{AM}}$ 공통이므로 $\\triangle\\mathrm{ABM} \\equiv \\triangle\\mathrm{ACM}$ (SSS 합동)이다.\n따라서 $\\angle\\mathrm{AMB} = \\angle\\mathrm{AMC} = 180^\\circ / 2 = 90^\\circ$이다.\n\n2단계: 직각삼각형 $\\mathrm{ABM}$에서 $\\angle x$ 구하기\n$\\triangle\\mathrm{ABM}$은 $\\angle\\mathrm{AMB}=90^\\circ$인 직각삼각형이다.\n직각삼각형의 두 예각의 합은 $90^\\circ$이므로:\n$\\angle x + \\angle\\mathrm{BAM} = 90^\\circ$\n$\\angle x + 25^\\circ = 90^\\circ$\n$\\angle x = 90^\\circ - 25^\\circ = 65^\\circ$\n\n각 선지를 확인하면 다음과 같다.\n① $45^\\circ$: 오답\n② $50^\\circ$: 오답\n③ $55^\\circ$: 오답\n④ $60^\\circ$: 오답\n⑤ $65^\\circ$: 구한 각도와 정확히 일치한다.\n\n따라서 $\\angle x$의 크기는 ⑤ $65^\\circ$이다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q07-solution.svg",
+    "solutionImageAlt": "AB와 AC의 같은 변 눈금, 밑변의 같은 두 절반, A에서 M으로 내려온 보조선을 보인다.",
+    "solutionImageCaption": "AB와 AC의 같은 변 눈금, 밑변의 같은 두 절반, A에서 M으로 내려온 보조선을 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -525,7 +533,11 @@ window.examData = {
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "외심의 세 등변삼각형 밑각합",
-    "decisiveStep": "세쌍의같은밑각으로전체내각합을2(25+30+x)로나타낸다."
+    "decisiveStep": "세쌍의같은밑각으로전체내각합을2(25+30+x)로나타낸다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q11-solution.svg",
+    "solutionImageAlt": "ABC의 외심 O와 세 꼭짓점을 모두 연결하고, BAO=25°, OBC=30°, OAC=x를 각 위치에 붙인다.",
+    "solutionImageCaption": "ABC의 외심 O와 세 꼭짓점을 모두 연결하고, BAO=25°, OBC=30°, OAC=x를 각 위치에 붙인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -573,7 +585,11 @@ window.examData = {
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "외심각과 내심 이등분각의 차",
-    "decisiveStep": "전체밑각70°의반과외심의중심각80°의밑각을각각구해뺀다."
+    "decisiveStep": "전체밑각70°의반과외심의중심각80°의밑각을각각구해뺀다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q12-solution.svg",
+    "solutionImageAlt": "중앙 세로선에 외심 O와 내심 I를 분리해 적고, 각각 B,C와 이은 선분으로 B에서의 두 중심 사이 각을 표시한다.",
+    "solutionImageCaption": "중앙 세로선에 외심 O와 내심 I를 분리해 적고, 각각 B,C와 이은 선분으로 B에서의 두 중심 사이 각을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -677,7 +693,11 @@ window.examData = {
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
     "primaryMethod": "내심각에서 반꼭지각 직접 복원",
-    "decisiveStep": "BIC=90°+A/2에서 A/2=22°이고그값이x이다."
+    "decisiveStep": "BIC=90°+A/2에서 A/2=22°이고그값이x이다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q14-solution.svg",
+    "solutionImageAlt": "내심과 세 꼭짓점을 연결하고 BIC=112°, BAI=x의 두 호를 정확한 점에 묶는다.",
+    "solutionImageCaption": "내심과 세 꼭짓점을 연결하고 BIC=112°, BAI=x의 두 호를 정확한 점에 묶는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -725,7 +745,11 @@ window.examData = {
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "평행사변형 대각과 부분삼각형 내각합",
-    "decisiveStep": "대각으로x=110을읽고ABD의내각합에서y를구한다."
+    "decisiveStep": "대각으로x=110을읽고ABD의내각합에서y를구한다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q15-solution.svg",
+    "solutionImageAlt": "A에서 110도, D에서 AD와 DB 사이 25도, C에 x, B에서 BA와 BD 사이 y를 표시한다.",
+    "solutionImageCaption": "A에서 110도, D에서 AD와 DB 사이 25도, C에 x, B에서 BA와 BD 사이 y를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -879,7 +903,11 @@ window.examData = {
     "difficultyBoundaryFlag": "B34",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "평행사변형의 이등변 구성과 같은 높이 넓이",
-    "decisiveStep": "각이등분선으로ED=BF=5를정해내부평행사변형을보이고같은높이의밑변비5:18을넓이에쓴다."
+    "decisiveStep": "각이등분선으로ED=BF=5를정해내부평행사변형을보이고같은높이의밑변비5:18을넓이에쓴다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q18-solution.svg",
+    "solutionImageAlt": "BC=18cm, CD=13cm를 치수선으로 그리고 B-E 및 D-F의 교차 없이 생긴 사각형 E-B-F-D에만 의도된 회색 음영.",
+    "solutionImageCaption": "BC=18cm, CD=13cm를 치수선으로 그리고 B-E 및 D-F의 교차 없이 생긴 사각형 E-B-F-D에만 의도된 회색 음영.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -975,7 +1003,11 @@ window.examData = {
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "마름모 대각선의 각이등분과 직각 보각",
-    "decisiveStep": "B의두배각을D로옮겨수선의직각삼각형에서90°를뺀다."
+    "decisiveStep": "B의두배각을D로옮겨수선의직각삼각형에서90°를뺀다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q20-solution.svg",
+    "solutionImageAlt": "A와 H를 잇는 수선에 직각표식, B의 BD·BC 사이 24도, A의 AH·AD 사이 x를 표시한다.",
+    "solutionImageCaption": "A와 H를 잇는 수선에 직각표식, B의 BD·BC 사이 24도, A의 AH·AD 사이 x를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1025,7 +1057,11 @@ window.examData = {
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "정사각형 대각선 양쪽 SAS와 외각",
-    "decisiveStep": "같은두변·45°·공통변으로ABE와ADE를합동시켜10°를옮기고외각을구한다."
+    "decisiveStep": "같은두변·45°·공통변으로ABE와ADE를합동시켜10°를옮기고외각을구한다.",
+    "solutionImage": "assets/images/21_이수중_2학기_중간_중2_수학/q21-solution.svg",
+    "solutionImageAlt": "정사각형 ABCD의 AC 위 E에 B,E와 D,E를 잇고 B의 ABE=10도, E의 DEC=x를 원본처럼 표시한다.",
+    "solutionImageCaption": "정사각형 ABCD의 AC 위 E에 B,E와 D,E를 잇고 B의 ABE=10도, E의 DEC=x를 원본처럼 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

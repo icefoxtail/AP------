@@ -803,7 +803,11 @@ window.questionBank = [
     "content": "오른쪽 그림과 같이 제$2$사분면에서 함수 $y=4^{-x}$의 그래프 위의 점 $\\mathrm{A}$를 지나고 $x$축과 평행한 선분을 그어 함수 $y=2^{-x}$의 그래프와 만나는 점을 $\\mathrm{B}$라고 하자. 점 $\\mathrm{B}$를 지나고 $y$축과 평행한 선분을 그어 함수 $y=4^{-x}$의 그래프와 만나는 점을 $\\mathrm{C}$, 점 $\\mathrm{C}$를 지나고 $x$축과 평행한 선분을 그어 함수 $y=2^{-x}$의 그래프와 만나는 점을 $\\mathrm{D}$라고 할 때, $\\frac{\\overline{\\mathrm{CD}}}{\\overline{\\mathrm{AB}}}$의 값을 구하시오.\n<img src=\"q28.png\" />",
     "choices": [],
     "answer": "$2$",
-    "solution": "[풀이 전략]\n점 $\\mathrm{A}$의 $x$좌표를 $-s$ ($s>0$)로 놓고 $\\mathrm{B}$, $\\mathrm{C}$, $\\mathrm{D}$의 좌표를 차례로 구한다.\n[단계별 풀이]\n$\\mathrm{A}(-s,4^s)$라 하자. 점 $\\mathrm{B}$는 $y=2^{-x}$ 위에서 $y$좌표가 $4^s=2^{2s}$이므로 $x=-2s$이다. $\\mathrm{B}(-2s,4^s)$이고 $\\overline{\\mathrm{AB}}=-s-(-2s)=s$이다.\n점 $\\mathrm{C}$는 $x=-2s$에서 $y=4^{-x}$ 위의 점이므로 $\\mathrm{C}(-2s,4^{2s})=(-2s,2^{4s})$이다.\n점 $\\mathrm{D}$는 $y=2^{-x}$ 위에서 $y$좌표가 $2^{4s}$이므로 $x=-4s$이다. $\\mathrm{D}(-4s,2^{4s})$이고 $\\overline{\\mathrm{CD}}=-2s-(-4s)=2s$이다.\n$\\frac{\\overline{\\mathrm{CD}}}{\\overline{\\mathrm{AB}}}=\\frac{2s}{s}=2$이다.\n[결론]\n$2$"
+    "solution": "[풀이 전략]\n점 $\\mathrm{A}$의 $x$좌표를 $-s$ ($s>0$)로 놓고 $\\mathrm{B}$, $\\mathrm{C}$, $\\mathrm{D}$의 좌표를 차례로 구한다.\n[단계별 풀이]\n$\\mathrm{A}(-s,4^s)$라 하자. 점 $\\mathrm{B}$는 $y=2^{-x}$ 위에서 $y$좌표가 $4^s=2^{2s}$이므로 $x=-2s$이다. $\\mathrm{B}(-2s,4^s)$이고 $\\overline{\\mathrm{AB}}=-s-(-2s)=s$이다.\n점 $\\mathrm{C}$는 $x=-2s$에서 $y=4^{-x}$ 위의 점이므로 $\\mathrm{C}(-2s,4^{2s})=(-2s,2^{4s})$이다.\n점 $\\mathrm{D}$는 $y=2^{-x}$ 위에서 $y$좌표가 $2^{4s}$이므로 $x=-4s$이다. $\\mathrm{D}(-4s,2^{4s})$이고 $\\overline{\\mathrm{CD}}=-2s-(-4s)=2s$이다.\n$\\frac{\\overline{\\mathrm{CD}}}{\\overline{\\mathrm{AB}}}=\\frac{2s}{s}=2$이다.\n[결론]\n$2$",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_익힘책_고2/q28-solution.svg",
+    "solutionImageAlt": "제2사분면에서 서로 다른 두 감소 지수곡선 y=4^{-x}, y=2^{-x}와 A-B 수평 구간, B-C 수직 구간, C-D 수평 구간을 실제 선분으로 보인다. AB 위 길이 1, CD 위 길이 2가 표시된다. 대표값 s=1에 대한 그림이며 내부 면을 칠하지 않는다.",
+    "solutionImageCaption": "제2사분면에서 서로 다른 두 감소 지수곡선 y=4^{-x}, y=2^{-x}와 A-B 수평 구간, B-C 수직 구간, C-D 수평 구간을 실제 선분으로 보인다. AB 위 길이 1, CD 위 길이 2가 표시된다. 대표값 s=1에 대한 그림이며 내부 면을 칠하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 29,

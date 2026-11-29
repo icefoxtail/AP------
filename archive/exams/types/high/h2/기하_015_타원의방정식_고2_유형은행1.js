@@ -184,7 +184,11 @@ window.questionBank = [
       "CC_PARABOLA"
     ],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/기하_015_타원의방정식_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "위로 열린 포물선 수로에서 높이 6의 위쪽 수면 AB는 폭 12미터이고 높이 2의 아래쪽 수면 CD는 폭을 구해야 하는 짧은 현이다.",
+    "imageCaption": "위로 열린 포물선 수로에서 높이 6의 위쪽 수면 AB는 폭 12미터이고 높이 2의 아래쪽 수면 CD는 폭을 구해야 하는 짧은 현이다.",
+    "imageSize": "full"
   },
   {
     "id": 5,
