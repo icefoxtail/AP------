@@ -427,31 +427,7 @@
       const contextChanged = String(prevStudentId || '') !== String(next?.student_id || '') ||
         String(prevStudentToken || '') !== String(next?.student_token || '');
       session = next;
-      if (contextChanged) {
-        studentRequestGeneration += 1;
-        studentHistoryReady = false;
-        materialShowAll = false;
-        omrDraft = null;
-        disposeClinicLearningView();
-        homeData = null;
-        homeIndex = null;
-        omrData = null;
-        omrIndex = null;
-        omrLoadedAssignmentId = null;
-        omrListFilter = 'all';
-        materialWrongData = null;
-        materialWrongDraft = null;
-        materialWrongTargetId = '';
-        omrResultAssignmentId = '';
-        wrongClinicData = null;
-        wrongClinicLoadError = '';
-        wrongClinicView = 'recent';
-        wrongClinicStatusFilter = 'all';
-        wrongClinicFilterStudentId = `${String(next?.student_id || '')}|${String(next?.student_token || '')}`;
-        latestWrongClinicRefresh = null;
-        pendingWrongClinicOpen = null;
-        wrongClinicDraft = null;
-      }
+      if (contextChanged) resetStudentState(`${String(next?.student_id || '')}|${String(next?.student_token || '')}`);
       localStorage.setItem(SESSION_KEY, JSON.stringify(next));
 
       if (next?.student_id && next?.pin) {
@@ -506,38 +482,44 @@
       selfStudyAggregate = null;
       selfStudyAggregatePromise = null;
       selfStudyAggregateTriedAt = 0;
-      studentRequestGeneration += 1;
       window.StudentPortalNavigation?.clearContext();
-      disposeClinicLearningView();
       localStorage.removeItem(SESSION_KEY);
       localStorage.removeItem('PLANNER_SID');
       localStorage.removeItem('PLANNER_PIN');
       sessionStorage.removeItem('PLANNER_SID');
       sessionStorage.removeItem('PLANNER_PIN');
       session = null;
+      resetStudentState('');
+      isLoading = false;
+      isLoadingViewGeneration = null;
+    }
+    // 학생이 바뀔 때(다른 학생으로 로그인 saveSession, 로그아웃 clearSession) 비우는 학생별 상태는 여기 한 곳에만 적는다.
+    // 이유: 두 함수에 목록이 따로 있어 새 상태를 한쪽에만 넣으면 앞 학생의 화면 상태가 다음 학생에게 남는다(2026-11-29).
+    // 새 학생별 상태를 만들면 이 목록에 넣는다. wrongClinicKey: 오답 클리닉 필터가 기억하는 학생(로그아웃이면 '').
+    function resetStudentState(wrongClinicKey) {
+      studentRequestGeneration += 1;
+      disposeClinicLearningView();
       studentHistoryReady = false;
       materialShowAll = false;
-      omrDraft = null;
-      materialWrongDraft = null;
-      materialWrongTargetId = '';
-      omrResultAssignmentId = '';
-      materialWrongData = null;
       homeData = null;
       homeIndex = null;
       omrData = null;
       omrIndex = null;
       omrLoadedAssignmentId = null;
+      omrDraft = null;
       omrListFilter = 'all';
+      omrResultAssignmentId = '';
+      materialWrongData = null;
+      materialWrongDraft = null;
+      materialWrongTargetId = '';
       wrongClinicData = null;
       wrongClinicLoadError = '';
       wrongClinicView = 'recent';
       wrongClinicStatusFilter = 'all';
-      wrongClinicFilterStudentId = '';
+      wrongClinicFilterStudentId = wrongClinicKey;
       latestWrongClinicRefresh = null;
       pendingWrongClinicOpen = null;
       wrongClinicDraft = null;
-      isLoading = false;
-      isLoadingViewGeneration = null;
     }
     // 서버 호출 한 길(2026-11-29): 시간 제한은 student-fetch.js(StudentFetch.send, 15초). 통신이 끊김·시간 초과·5xx는
     // error.transient === true(잠깐 뒤 다시 하면 될 수 있음), 서버가 답한 거절은 error.status(401/403/404 = 로그인이 안 맞음).
