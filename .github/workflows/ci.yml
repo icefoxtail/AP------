@@ -58,6 +58,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      # Read the previous main run's test-open-list artifact (report only).
+      actions: read
     steps:
       - name: Checkout the fixed aggregator
         uses: actions/checkout@v4
@@ -78,6 +80,51 @@ jobs:
         env:
           SHARDS_RESULT: ${{ needs.test-shards.result }}
         run: node tools/ci/aggregate-test-shards.mjs --dir "$RUNNER_TEMP/test-shard-results" --shards-result "$SHARDS_RESULT"
+      # Report only (never changes the verdict above): which failures are new, still open or resolved compared with
+      # the latest finished main run's open list. Without that list this run's failures are listed without comparison.
+      - name: Fetch the latest main test open list
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          dest="$RUNNER_TEMP/test-open-list-baseline"
+          mkdir -p "$dest"
+          ids="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push --status completed --limit 10 --json databaseId --jq '.[].databaseId' 2>/dev/null || true)"
+          for id in $ids; do
+            [[ "$id" == "$RUN_ID" ]] && continue
+            rm -rf "$dest" && mkdir -p "$dest"
+            if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name test-open-list --dir "$dest" >/dev/null 2>&1 && [[ -f "$dest/open-list.json" ]]; then
+              echo "Baseline: main CI run $id"
+              exit 0
+            fi
+          done
+          echo "No previous main test open list was found; reporting this run without comparison."
+      - name: Report the test open list (never blocks)
+        if: always()
+        continue-on-error: true
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REPORT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          warn=""
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then warn="--warn-new"; fi
+          node tools/ci/test-open-list.mjs --dir "$RUNNER_TEMP/test-shard-results" \
+            --baseline "$RUNNER_TEMP/test-open-list-baseline/open-list.json" --sha "$REPORT_SHA" \
+            --out "$RUNNER_TEMP/test-open-list/open-list.json" --markdown "$RUNNER_TEMP/test-open-list/open-list.md" $warn || true
+      - name: Upload the test open list
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-open-list
+          path: ${{ runner.temp }}/test-open-list/
+          if-no-files-found: warn
+          retention-days: 30
+          overwrite: true
 
   test-shards:
     needs: plan
