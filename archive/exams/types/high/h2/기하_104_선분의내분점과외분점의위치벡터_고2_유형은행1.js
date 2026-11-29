@@ -40,7 +40,12 @@ window.questionBank = [
     "templateKey": "TPL_GEO_PLANE_VECTOR_POSITION",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_104_선분의내분점과외분점의위치벡터_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "삼각형 ABC의 BC 3:2 내분점 P와 C 너머 3:2 외분점 Q, AB=a·AC=b",
+    "imageCaption": "삼각형 ABC의 BC 3:2 내분점 P와 C 너머 3:2 외분점 Q, AB=a·AC=b",
+    "imageSize": "full",
+    "imageScale": 90
   },
   {
     "id": 2,
@@ -169,7 +174,12 @@ window.questionBank = [
     "templateKey": "TPL_GEO_PLANE_VECTOR_POSITION",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_104_선분의내분점과외분점의위치벡터_고2_유형은행1/q4-problem.svg",
+    "imageAlt": "OA·OB가 각각 a·b인 삼각형 OAB에서 M은 OA를 2대1, N은 AB를 1대3으로 나누며 M에서 N을 향하는 화살표가 있다.",
+    "imageCaption": "삼각형 OAB의 내분점 M·N과 방향을 가진 벡터 MN",
+    "imageSize": "full",
+    "imageScale": 90
   },
   {
     "id": 5,
@@ -212,7 +222,12 @@ window.questionBank = [
       "CC_RECTANGLE_PROPERTIES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_104_선분의내분점과외분점의위치벡터_고2_유형은행1/q5-problem.svg",
+    "imageAlt": "O에서 오른쪽으로 A, 위쪽으로 C가 놓인 직사각형 OABC의 AB에는 M, BC에는 N이 각각 지정된 비로 배치된다.",
+    "imageCaption": "직사각형 OABC와 두 변의 내분점 M·N",
+    "imageSize": "full",
+    "imageScale": 90
   },
   {
     "id": 6,
@@ -349,6 +364,11 @@ window.questionBank = [
       "CC_LINE_INTERSECTION"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_104_선분의내분점과외분점의위치벡터_고2_유형은행1/q8-problem.svg",
+    "imageAlt": "삼각형 ABC의 내분점 D·E·F와 선분 BF·DE의 교점 P",
+    "imageCaption": "삼각형 ABC의 내분점 D·E·F와 선분 BF·DE의 교점 P",
+    "imageSize": "full",
+    "imageScale": 90
   }
 ];
