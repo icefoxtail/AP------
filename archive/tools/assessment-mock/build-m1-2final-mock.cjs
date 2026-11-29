@@ -165,7 +165,9 @@ function readExistingPacks() {
 function buildAllPacks(options = {}) {
   const base = buildPacks();
   const refreshPacks = options.refresh ? readExistingPacks() : null;
-  const scoped = require('./build-scoped-mock.cjs').buildScopedPacks({ KEEP_FIELDS, stripSubjectivePrefix, CATEGORY }, { refreshPacks });
+  const scoped = require('./build-scoped-mock.cjs').buildScopedPacks({ KEEP_FIELDS, stripSubjectivePrefix, CATEGORY }, {
+    refreshPacks, existingOnly: options.existingOnly === true
+  });
   const packs = base.packs.concat(scoped.packs);
   const summary = {
     packCount: packs.length,
