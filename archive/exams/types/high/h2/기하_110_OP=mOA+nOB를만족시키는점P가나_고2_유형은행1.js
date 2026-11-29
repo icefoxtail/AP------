@@ -115,11 +115,11 @@ window.questionBank = [
     "wide": false,
     "content": "좌표평면 위의 세 점 $\\mathrm{O, A, B}$에 대하여 $|\\vec{\\mathrm{OA}}|=6, |\\vec{\\mathrm{OB}}|=4, \\angle\\mathrm{AOB}=120^\\circ$일 때, $\\vec{\\mathrm{OP}}=m\\vec{\\mathrm{OA}}+n\\vec{\\mathrm{OB}}, 0 \\le m \\le 1, 0 \\le n \\le 1$을 만족하는 점 $\\mathrm{P}$가 나타내는 도형의 넓이는?",
     "choices": [
-      "12\\sqrt{3}",
-      "14\\sqrt{3}",
-      "16\\sqrt{3}",
-      "18\\sqrt{3}",
-      "20\\sqrt{3}"
+      "$12\\sqrt{3}$",
+      "$14\\sqrt{3}$",
+      "$16\\sqrt{3}$",
+      "$18\\sqrt{3}$",
+      "$20\\sqrt{3}$"
     ],
     "answer": "①",
     "solution": "조건 $0 \\le m \\le 1, 0 \\le n \\le 1$에서 점 $\\mathrm{P}$가 나타내는 영역의 성질을 확인한다:\n점 $\\mathrm{P}$가 나타내는 도형은 선분 $\\mathrm{OA}$와 선분 $\\mathrm{OB}$를 이웃하는 두 변으로 하는 평행사변형의 경계 및 내부이다.\n두 변의 길이와 끼인각이 주어졌을 때 평행사변형의 넓이 공식을 세운다:\n$S = |\\vec{\\mathrm{OA}}||\\vec{\\mathrm{OB}}|\\sin(\\angle\\mathrm{AOB})$\n주어진 수치 $|\\vec{\\mathrm{OA}}|=6, |\\vec{\\mathrm{OB}}|=4, \\angle\\mathrm{AOB}=120^\\circ$를 대입한다:\n$S = 6 \\times 4 \\times \\sin 120^\\circ$\n삼각비 성질 $\\sin 120^\\circ = \\sin(180^\\circ - 60^\\circ) = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$를 대입하여 계산한다:\n$S = 24 \\times \\frac{\\sqrt{3}}{2} = 12\\sqrt{3}$\n주의: 평행사변형의 넓이는 삼각형 넓이의 2배이므로 앞에 $\\frac{1}{2}$을 곱하지 않도록 주의한다.\n따라서 정답은 ①이다.",
@@ -161,11 +161,11 @@ window.questionBank = [
     "wide": false,
     "content": "한 변의 길이가 $2\\sqrt{3}$인 정삼각형 $\\mathrm{AOB}$에 대하여 $\\vec{\\mathrm{OP}}=m\\vec{\\mathrm{OA}}+n\\vec{\\mathrm{OB}}, 0 \\le m \\le 1, 0 \\le n \\le 1$을 만족하는 점 $\\mathrm{P}$가 나타내는 도형의 넓이는? [그림: 점 $\\mathrm{O}$에서 시작하는 두 변 $\\mathrm{OA, OB}$의 길이가 모두 $2\\sqrt{3}$이고 끼인각이 $60^\\circ$인 정삼각형 $\\mathrm{AOB}$]",
     "choices": [
-      "4\\sqrt{3}",
-      "5\\sqrt{3}",
-      "6\\sqrt{3}",
-      "7\\sqrt{3}",
-      "8\\sqrt{3}"
+      "$4\\sqrt{3}$",
+      "$5\\sqrt{3}$",
+      "$6\\sqrt{3}$",
+      "$7\\sqrt{3}$",
+      "$8\\sqrt{3}$"
     ],
     "answer": "③",
     "solution": "한 변의 길이가 $a$인 정삼각형의 넓이 공식을 세운다:\n$S_{\\triangle} = \\frac{\\sqrt{3}}{4}a^2$\n한 변의 길이 $a = 2\\sqrt{3}$을 대입하여 삼각형 $\\mathrm{AOB}$의 넓이를 구한다:\n$S_{\\triangle\\mathrm{AOB}} = \\frac{\\sqrt{3}}{4} \\times (2\\sqrt{3})^2 = \\frac{\\sqrt{3}}{4} \\times 12 = 3\\sqrt{3}$\n점 $\\mathrm{P}$가 나타내는 영역의 기하학적 의미를 파악한다:\n$\\vec{\\mathrm{OP}}=m\\vec{\\mathrm{OA}}+n\\vec{\\mathrm{OB}}$ ($0 \\le m \\le 1, 0 \\le n \\le 1$)을 만족하는 점 $\\mathrm{P}$는 선분 $\\mathrm{OA}$와 선분 $\\mathrm{OB}$를 이웃하는 두 변으로 하는 평행사변형의 경계와 내부 전체이다.\n평행사변형의 넓이는 삼각형 $\\mathrm{AOB}$ 넓이의 2배이므로:\n$S = 2 \\times S_{\\triangle\\mathrm{AOB}} = 2 \\times 3\\sqrt{3} = 6\\sqrt{3}$\n역산 검증: $|\\vec{\\mathrm{OA}}||\\vec{\\mathrm{OB}}|\\sin 60^\\circ = 2\\sqrt{3} \\times 2\\sqrt{3} \\times \\frac{\\sqrt{3}}{2} = 6\\sqrt{3}$으로 동일하다.\n따라서 정답은 ③이다.",

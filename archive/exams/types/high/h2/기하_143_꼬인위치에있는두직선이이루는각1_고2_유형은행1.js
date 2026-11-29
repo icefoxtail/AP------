@@ -167,11 +167,11 @@ window.questionBank = [
     "wide": false,
     "content": "오른쪽 그림과 같은 직육면체 $ABCD-EFGH$에서 $AB=2$, $AD=3$, $AE=6$이다. 직선 $AG$와 직선 $EH$가 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 가로 $AB=2$, 세로 $AD=3$, 높이 $AE=6$인 직육면체 $ABCD-EFGH$]",
     "choices": [
-      "\\frac{1}{7}",
-      "\\frac{\\sqrt{2}}{7}",
-      "\\frac{\\sqrt{3}}{7}",
-      "\\frac{2}{7}",
-      "\\frac{3}{7}"
+      "$\\frac{1}{7}$",
+      "$\\frac{\\sqrt{2}}{7}$",
+      "$\\frac{\\sqrt{3}}{7}$",
+      "$\\frac{2}{7}$",
+      "$\\frac{3}{7}$"
     ],
     "answer": "⑤",
     "solution": "직선 $EH$와 직선 $AD$는 평행하므로 두 직선 $AG$와 $EH$가 이루는 각의 크기 $\\theta$는 두 직선 $AG$와 $AD$가 이루는 각의 크기와 같다.\n직육면체에서 대각선 $AG$의 길이는\n$AG = \\sqrt{AB^2 + AD^2 + AE^2} = \\sqrt{2^2 + 3^2 + 6^2} = \\sqrt{4 + 9 + 36} = \\sqrt{49} = 7$\n이다.\n한편 모서리 $AD$는 옆면인 평면 $CDHG$와 수직이므로 평면 $CDHG$ 위의 선분 $DG$와 수직이다. 즉, $\\angle ADG = 90^\\circ$이다.\n따라서 $\\triangle ADG$는 $\\angle ADG = 90^\\circ$인 직각삼각형이므로\n$\\cos\\theta = \\frac{AD}{AG} = \\frac{3}{7}$\n이다.\n따라서 정답은 ⑤이다.",
@@ -215,11 +215,11 @@ window.questionBank = [
     "wide": false,
     "content": "오른쪽 그림과 같이 $EF = FG = 2$, $CG = 2$인 직육면체에서 선분 $AC$의 중점을 $M$이라 하자. 직선 $MF$와 직선 $CG$가 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 밑면 $EFGH$가 한 변의 길이 $2$인 정사각형이고 높이 $CG=2$인 직육면체 $ABCD-EFGH$에서 위 밑면의 대각선 $AC$의 중점 $M$과 아래 밑면의 꼭짓점 $F$를 잇는 선분 $MF$]",
     "choices": [
-      "\\frac{1}{3}",
-      "\\frac{\\sqrt{2}}{3}",
-      "\\frac{\\sqrt{3}}{3}",
-      "\\frac{\\sqrt{6}}{3}",
-      "\\frac{2\\sqrt{2}}{3}"
+      "$\\frac{1}{3}$",
+      "$\\frac{\\sqrt{2}}{3}$",
+      "$\\frac{\\sqrt{3}}{3}$",
+      "$\\frac{\\sqrt{6}}{3}$",
+      "$\\frac{2\\sqrt{2}}{3}$"
     ],
     "answer": "④",
     "solution": "선분 $EG$의 중점을 $M'$이라 하면 선분 $MM'$은 밑면 $EFGH$에 수직이고 $MM' \\parallel CG$이며 $MM' = CG = 2$이다.\n따라서 직선 $MF$와 직선 $CG$가 이루는 각의 크기 $\\theta$는 두 직선 $MF$와 $MM'$이 이루는 각의 크기와 같다.\n점 $M'$은 한 변의 길이가 $2$인 정사각형 $EFGH$의 두 대각선의 교점이므로\n$M'F = \\frac{1}{2}HF = \\frac{1}{2}\\sqrt{2^2 + 2^2} = \\frac{1}{2}\\times 2\\sqrt{2} = \\sqrt{2}$\n이다.\n$MM' \\perp$ (평면 $EFGH$)이므로 $\\triangle MM'F$는 $\\angle MM'F = 90^\\circ$인 직각삼각형이다.\n피타고라스 정리에 의하여\n$MF = \\sqrt{MM'^2 + M'F^2} = \\sqrt{2^2 + (\\sqrt{2})^2} = \\sqrt{4 + 2} = \\sqrt{6}$\n이다.\n따라서 직각삼각형 $MM'F$에서\n$\\cos\\theta = \\frac{MM'}{MF} = \\frac{2}{\\sqrt{6}} = \\frac{\\sqrt{6}}{3}$\n이다.\n따라서 정답은 ④이다.",
@@ -264,11 +264,11 @@ window.questionBank = [
     "wide": false,
     "content": "밑면이 정삼각형이고 옆면이 모두 정사각형인 삼각기둥 $ABC-DEF$가 있다. 직선 $AB$와 직선 $EF$가 이루는 예각의 크기를 $\\alpha$라 하고, 직선 $AD$와 직선 $CE$가 이루는 예각의 크기를 $\\beta$라 할 때, $\\cos^2\\alpha + \\cos^2\\beta$의 값은? [그림: 밑면이 정삼각형이고 옆면이 모두 정사각형인 삼각기둥 $ABC-DEF$]",
     "choices": [
-      "\\frac{1}{4}",
-      "\\frac{\\sqrt{2}}{4}",
-      "\\frac{\\sqrt{3}}{4}",
-      "\\frac{1}{2}",
-      "\\frac{3}{4}"
+      "$\\frac{1}{4}$",
+      "$\\frac{\\sqrt{2}}{4}$",
+      "$\\frac{\\sqrt{3}}{4}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{4}$"
     ],
     "answer": "⑤",
     "solution": "(1) 옆면 $BCFE$는 정사각형이므로 $EF \\parallel BC$이다. 따라서 두 직선 $AB$와 $EF$가 이루는 예각의 크기 $\\alpha$는 두 직선 $AB$와 $BC$가 이루는 예각의 크기와 같다. 밑면 $\\triangle ABC$는 정삼각형이므로 $\\alpha = 60^\\circ$이다.\n따라서 $\\cos\\alpha = \\cos 60^\\circ = \\frac{1}{2}$이므로 $\\cos^2\\alpha = \\frac{1}{4}$이다.\n(2) 옆모서리 $AD$와 $CF$는 서로 평행하므로 두 직선 $AD$와 $CE$가 이루는 예각의 크기 $\\beta$는 두 직선 $CF$와 $CE$가 이루는 예각의 크기와 같다. 정사각형 $BCFE$에서 대각선 $CE$와 변 $CF$가 이루는 각의 크기는 $45^\\circ$이므로 $\\beta = 45^\\circ$이다.\n따라서 $\\cos\\beta = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$이므로 $\\cos^2\\beta = \\frac{2}{4} = \\frac{1}{2}$이다.\n따라서 $\\cos^2\\alpha + \\cos^2\\beta = \\frac{1}{4} + \\frac{2}{4} = \\frac{3}{4}$이다.\n따라서 정답은 ⑤이다.",
@@ -313,11 +313,11 @@ window.questionBank = [
     "wide": false,
     "content": "밑면이 한 변의 길이가 $\\sqrt{2}$인 정삼각형이고 높이가 $1$인 삼각기둥 $ABC-DEF$에서 직선 $AE$와 직선 $CF$가 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 밑면 $\\triangle ABC, \\triangle DEF$는 한 변의 길이가 $\\sqrt{2}$인 정삼각형이고 높이 $AD=BE=CF=1$인 삼각기둥 $ABC-DEF$]",
     "choices": [
-      "\\frac{1}{3}",
-      "\\frac{1}{2}",
-      "\\frac{\\sqrt{3}}{3}",
-      "\\frac{\\sqrt{2}}{2}",
-      "\\frac{\\sqrt{3}}{2}"
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{3}}{3}$",
+      "$\\frac{\\sqrt{2}}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$"
     ],
     "answer": "③",
     "solution": "삼각기둥의 옆모서리는 서로 평행하므로 $CF \\parallel BE$이다.\n따라서 두 직선 $AE$와 $CF$가 이루는 각의 크기 $\\theta$는 두 직선 $AE$와 $BE$가 이루는 각의 크기와 같다.\n직각삼각기둥의 옆면 $ABED$는 직사각형이므로 $\\angle ABE = 90^\\circ$이다.\n직각삼각형 $ABE$에서 $AB = \\sqrt{2}$, $BE = 1$이므로 피타고라스 정리에 의하여\n$AE = \\sqrt{AB^2 + BE^2} = \\sqrt{(\\sqrt{2})^2 + 1^2} = \\sqrt{2 + 1} = \\sqrt{3}$\n이다.\n따라서 직각삼각형 $ABE$에서\n$\\cos\\theta = \\frac{BE}{AE} = \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$\n이다.\n따라서 정답은 ③이다.",
@@ -409,11 +409,11 @@ window.questionBank = [
     "wide": false,
     "content": "한 모서리의 길이가 $4$인 정사면체 $ABCD$에서 모서리 $CD$의 중점을 $M$이라 하자. 두 직선 $AC$와 $BM$이 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 한 모서리의 길이가 $4$인 정사면체 $ABCD$에서 모서리 $CD$의 중점 $M$]",
     "choices": [
-      "\\frac{\\sqrt{3}}{6}",
-      "\\frac{\\sqrt{2}}{3}",
-      "\\frac{\\sqrt{3}}{3}",
-      "\\frac{\\sqrt{2}}{2}",
-      "\\frac{\\sqrt{3}}{2}"
+      "$\\frac{\\sqrt{3}}{6}$",
+      "$\\frac{\\sqrt{2}}{3}$",
+      "$\\frac{\\sqrt{3}}{3}$",
+      "$\\frac{\\sqrt{2}}{2}$",
+      "$\\frac{\\sqrt{3}}{2}$"
     ],
     "answer": "①",
     "solution": "모서리 $AD$의 중점을 $N$이라 하자.\n$\\triangle ACD$에서 중점연결정리에 의하여 $MN \\parallel AC$이고 $MN = \\frac{1}{2}AC = \\frac{1}{2}\\times 4 = 2$이다.\n따라서 두 직선 $AC$와 $BM$이 이루는 각의 크기 $\\theta$는 두 직선 $MN$과 $BM$이 이루는 각의 크기와 같으므로 $\\angle BMN = \\theta$이다.\n한 모서리의 길이가 $4$인 정사면체에서 각 면은 한 변의 길이가 $4$인 정삼각형이다.\n선분 $BM$은 정삼각형 $BCD$의 중선이므로\n$BM = \\frac{\\sqrt{3}}{2}\\times 4 = 2\\sqrt{3}$\n선분 $BN$은 정삼각형 $ABD$의 중선이므로\n$BN = \\frac{\\sqrt{3}}{2}\\times 4 = 2\\sqrt{3}$\n이다.\n따라서 $\\triangle BMN$에서 코사인법칙에 의하여\n$\\cos\\theta = \\frac{MN^2 + BM^2 - BN^2}{2\\cdot MN\\cdot BM} = \\frac{2^2 + (2\\sqrt{3})^2 - (2\\sqrt{3})^2}{2\\cdot 2\\cdot 2\\sqrt{3}} = \\frac{4}{8\\sqrt{3}} = \\frac{1}{2\\sqrt{3}} = \\frac{\\sqrt{3}}{6}$\n이다.\n따라서 정답은 ①이다.",
@@ -458,11 +458,11 @@ window.questionBank = [
     "wide": false,
     "content": "전개도로 정육면체를 만들었을 때, 서로 다른 두 면의 대각선을 포함하는 두 직선 $l, m$이 정육면체에서 각각 면의 대각선 $BD$와 $CF$에 대응한다고 하자. 이 두 직선 $l$과 $m$이 이루는 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 정육면체 $ABCD-EFGH$의 전개도를 접어 만든 정육면체에서 서로 꼬인 위치에 있는 두 면의 대각선 $BD$와 $CF$]",
     "choices": [
-      "\\frac{1}{2}",
-      "\\frac{\\sqrt{3}}{3}",
-      "\\frac{\\sqrt{2}}{2}",
-      "\\frac{\\sqrt{6}}{3}",
-      "\\frac{\\sqrt{3}}{2}"
+      "$\\frac{1}{2}$",
+      "$\\frac{\\sqrt{3}}{3}$",
+      "$\\frac{\\sqrt{2}}{2}$",
+      "$\\frac{\\sqrt{6}}{3}$",
+      "$\\frac{\\sqrt{3}}{2}$"
     ],
     "answer": "①",
     "solution": "정육면체 $ABCD-EFGH$에서 두 직선 $BD$와 $CF$의 위치 관계를 생각하자.\n사각형 $CDEF$는 평행사변형이므로 $CF \\parallel DE$이다.\n따라서 두 직선 $BD$와 $CF$가 이루는 각의 크기 $\\theta$는 두 직선 $BD$와 $DE$가 이루는 각의 크기와 같다.\n정육면체의 한 모서리의 길이를 $a$라 하면 선분 $BD, DE, EB$는 모두 한 변의 길이가 $a$인 정사각형의 대각선이므로\n$BD = DE = EB = \\sqrt{2}a$\n이다.\n따라서 $\\triangle BDE$는 세 변의 길이가 모두 같은 정삼각형이므로 $\\angle BDE = 60^\\circ$, 즉 $\\theta = 60^\\circ$이다.\n따라서 $\\cos\\theta = \\cos 60^\\circ = \\frac{1}{2}$이다.\n따라서 정답은 ①이다.",
