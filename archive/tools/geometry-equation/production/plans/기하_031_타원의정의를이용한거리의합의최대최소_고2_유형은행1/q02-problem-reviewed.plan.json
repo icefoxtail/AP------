@@ -1,0 +1,110 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "e",
+      "kind": "ELLIPSE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "25",
+      "bSquared": "16",
+      "major": "X"
+    },
+    {
+      "id": "cl",
+      "kind": "CIRCLE",
+      "center": [
+        "-3",
+        "0"
+      ],
+      "rSquared": "1"
+    },
+    {
+      "id": "cr",
+      "kind": "CIRCLE",
+      "center": [
+        "3",
+        "0"
+      ],
+      "rSquared": "1"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "e",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "curve": "e",
+      "x": "4",
+      "branch": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_CONIC",
+      "curve": "cl",
+      "x": "-3",
+      "branch": "POS"
+    },
+    {
+      "id": "R",
+      "kind": "ON_CONIC",
+      "curve": "cr",
+      "x": "3",
+      "branch": "NEG"
+    }
+  ],
+  "segments": [
+    {
+      "id": "pq",
+      "from": "P",
+      "to": "Q"
+    },
+    {
+      "id": "pr",
+      "from": "P",
+      "to": "R"
+    }
+  ],
+  "caption": "타원 위의 P와 두 원 위의 Q, R을 잇는 선분",
+  "accessibilityDescription": "타원의 두 초점을 각각 중심으로 하는 두 원이 타원 내부에 있고, 타원 위의 P를 원 위의 Q, R과 각각 잇는다.",
+  "sourceConditions": [
+    {
+      "id": "ellipse",
+      "condition": "타원 x²/25+y²/16=1과 초점을 중심으로 반지름이 1인 두 원",
+      "mappedTo": [
+        "e",
+        "cl",
+        "cr",
+        "F",
+        "F'"
+      ]
+    },
+    {
+      "id": "locations",
+      "condition": "P는 타원 위, Q와 R은 각각 두 원 위에 있으며 PQ와 PR을 표시한다.",
+      "mappedTo": [
+        "P",
+        "Q",
+        "R",
+        "pq",
+        "pr"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "타원 위의 점과 두 원 위의 점을 예로 표시한다."
+  ]
+}

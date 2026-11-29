@@ -119,7 +119,7 @@ window.questionBank = [
       "이차곡선 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 두 초점 \\mathrm{F}, \\mathrm{F}'이 일치하는 두 쌍곡선 \\frac{x^2}{9} - \\frac{y^2}{16} = 1, \\frac{x^2}{16} - \\frac{y^2}{9} = 1에 대하여 원점을 중심으로 하고 두 초점 \\mathrm{F}, \\mathrm{F}'을 지름의 양 끝점으로 하는 원이 두 쌍곡선과 제1사분면에서 만나는 점을 각각 \\mathrm{P}, \\mathrm{Q}라 하자. 두 삼각형 \\mathrm{PF}'\\mathrm{F}, \\mathrm{QF}'\\mathrm{F}의 넓이를 각각 S_1, S_2라 할 때, S_1 + S_2의 값은? [그림: 좌표평면에 동일한 초점 F, F'을 공유하는 두 쌍곡선과 선분 F'F를 지름으로 하는 원이 그려져 있고, 원과 두 쌍곡선이 제1사분면에서 만나는 점 P, Q에 대하여 각각 삼각형 PF'F와 QF'F가 그려져 있다.]",
+    "content": "그림과 같이 두 초점 $\\mathrm{F}, \\mathrm{F}'$이 일치하는 두 쌍곡선 $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$, $\\frac{x^2}{16} - \\frac{y^2}{9} = 1$에 대하여 원점을 중심으로 하고 두 초점 $\\mathrm{F}, \\mathrm{F}'$을 지름의 양 끝점으로 하는 원이 두 쌍곡선과 제1사분면에서 만나는 점을 각각 $\\mathrm{P}, \\mathrm{Q}$라 하자. 두 삼각형 $\\mathrm{PF}'\\mathrm{F}, \\mathrm{QF}'\\mathrm{F}$의 넓이를 각각 $S_1, S_2$라 할 때, $S_1 + S_2$의 값은? [그림: 좌표평면에 동일한 초점 F, F'을 공유하는 두 쌍곡선과 선분 F'F를 지름으로 하는 원이 그려져 있고, 원과 두 쌍곡선이 제1사분면에서 만나는 점 P, Q에 대하여 각각 삼각형 PF'F와 QF'F가 그려져 있다.]",
     "choices": [
       "25",
       "27",
@@ -128,7 +128,12 @@ window.questionBank = [
       "33"
     ],
     "answer": "①",
-    "solution": "첫 번째 쌍곡선에서 c_1^2 = 9 + 16 = 25이고, 두 번째 쌍곡선에서 c_2^2 = 16 + 9 = 25이므로 두 초점은 \\mathrm{F}(5, 0), \\mathrm{F}'(-5, 0)으로 일치한다.\n선분 \\mathrm{F}'\\mathrm{F}가 원의 지름이므로 원주각의 성질에 의하여 \\angle \\mathrm{F}'\\mathrm{PF} = 90^\\circ, \\angle \\mathrm{F}'\\mathrm{QF} = 90^\\circ이다.\n직각삼각형 \\mathrm{PF}'\\mathrm{F}에서 피타고라스 정리에 의해 \\overline{\\mathrm{PF}'}^2 + \\overline{\\mathrm{PF}}^2 = \\overline{\\mathrm{F}'\\mathrm{F}}^2 = 10^2 = 100이다.\n첫 번째 쌍곡선의 정의에 의해 |\\overline{\\mathrm{PF}'} - \\overline{\\.PF}| = 2a_1 = 6이므로 6^2 = 100 - 4S_1에서 4S_1 = 64, 즉 S_1 = 16이다.\n두 번째 쌍곡선의 정의에 의해 |\\overline{\\mathrm{QF}'} - \\overline{\\mathrm{QF}}| = 2a_2 = 8이므로 직각삼각형 \\mathrm{QF}'\\mathrm{F}에서 8^2 = 100 - 4S_2에서 4S_2 = 36, 즉 S_2 = 9이다.\n각 직각삼각형의 넓이는 각 쌍곡선의 b^2과 같으므로 S_1 = 16, S_2 = 9이다.\n따라서 S_1 + S_2 = 16 + 9 = 25이다.\n따라서 정답은 ①이다.",
+    "solution": "첫 번째 쌍곡선에서 $c_1^2 = 9 + 16 = 25$이고, 두 번째 쌍곡선에서 $c_2^2 = 16 + 9 = 25$이므로 두 초점은 $\\mathrm{F}(5, 0), \\mathrm{F}'(-5, 0)$으로 일치한다.\n선분 $\\mathrm{F}'\\mathrm{F}$가 원의 지름이므로 원주각의 성질에 의하여 $\\angle \\mathrm{F}'\\mathrm{PF} = 90^\\circ, \\angle \\mathrm{F}'\\mathrm{QF} = 90^\\circ$이다.\n직각삼각형 $\\mathrm{PF}'\\mathrm{F}$에서 피타고라스 정리에 의해 $\\overline{\\mathrm{PF}'}^2 + \\overline{\\mathrm{PF}}^2 = \\overline{\\mathrm{F}'\\mathrm{F}}^2 = 10^2 = 100$이다.\n첫 번째 쌍곡선의 정의에 의해 $|\\overline{\\mathrm{PF}'} - \\overline{\\mathrm{PF}}| = 2a_1 = 6$이므로 $6^2 = 100 - 4S_1$에서 $4S_1 = 64$, 즉 $S_1 = 16$이다.\n두 번째 쌍곡선의 정의에 의해 $|\\overline{\\mathrm{QF}'} - \\overline{\\mathrm{QF}}| = 2a_2 = 8$이므로 직각삼각형 $\\mathrm{QF}'\\mathrm{F}$에서 $8^2 = 100 - 4S_2$에서 $4S_2 = 36$, 즉 $S_2 = 9$이다.\n각 직각삼각형의 넓이는 각 쌍곡선의 $b^2$과 같으므로 $S_1 = 16, S_2 = 9$이다.\n따라서 $S_1 + S_2 = 16 + 9 = 25$이다.\n따라서 정답은 ①이다.",
+    "image": "assets/images/기하_051_쌍곡선의정의의활용-쌍곡선과원이만나는삼_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "같은 두 초점을 갖는 두 쌍곡선과 그 초점을 지름의 양 끝으로 하는 원이 있고 제1사분면 교점 P, Q와 두 삼각형이 표시되어 있다.",
+    "imageCaption": "두 쌍곡선과 공통 초점을 지름의 양 끝으로 하는 원",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_051_쌍곡선의정의의활용-쌍곡선과원이만나는삼_고2_유형은행1/q03-problem-reviewed.plan.json",
     "difficultyBucket": 4,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B34",

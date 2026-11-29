@@ -1,0 +1,132 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "h",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "9",
+      "bSquared": "7",
+      "transverse": "X"
+    },
+    {
+      "id": "c1",
+      "kind": "CIRCLE",
+      "center": [
+        "-4",
+        "0"
+      ],
+      "rSquared": "25"
+    },
+    {
+      "id": "c2",
+      "kind": "CIRCLE",
+      "center": [
+        "4",
+        "0"
+      ],
+      "rSquared": "9"
+    }
+  ],
+  "points": [
+    {
+      "id": "F1",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": -1
+    },
+    {
+      "id": "F2",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": 1
+    },
+    {
+      "id": "P",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "h",
+        "c1"
+      ],
+      "which": 2
+    },
+    {
+      "id": "Q",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "h",
+        "c2"
+      ],
+      "which": 2
+    }
+  ],
+  "segments": [
+    {
+      "id": "base",
+      "from": "F1",
+      "to": "F2"
+    },
+    {
+      "id": "p1",
+      "from": "P",
+      "to": "F1",
+      "label": "5"
+    },
+    {
+      "id": "p2",
+      "from": "P",
+      "to": "F2"
+    },
+    {
+      "id": "q1",
+      "from": "Q",
+      "to": "F1"
+    },
+    {
+      "id": "q2",
+      "from": "Q",
+      "to": "F2",
+      "label": "3"
+    }
+  ],
+  "caption": "서로 외접하는 두 원과 쌍곡선 위 점 P, Q",
+  "accessibilityDescription": "서로 외접하는 두 원의 중심 F₁, F₂가 쌍곡선의 두 초점이다. P는 첫 번째 원과 왼쪽 가지의 교점이고 Q는 두 번째 원과 오른쪽 가지의 교점이며, 두 점과 두 초점을 이어 각각 삼각형을 그린다.",
+  "sourceConditions": [
+    {
+      "id": "foci",
+      "condition": "두 초점을 중심으로 반지름이 각각 5, 3인 두 원이 외접한다.",
+      "mappedTo": [
+        "h",
+        "c1",
+        "c2",
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "id": "intersections",
+      "condition": "P는 첫 원과 F1에 가까운 쌍곡선 가지의 교점, Q는 둘째 원과 F2에 가까운 가지의 교점이다.",
+      "mappedTo": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "triangles",
+      "condition": "삼각형 PF1F2와 QF1F2가 있다.",
+      "mappedTo": [
+        "base",
+        "p1",
+        "p2",
+        "q1",
+        "q2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 원과 양쪽 쌍곡선 가지의 위치 관계를 나타낸다."
+  ]
+}
