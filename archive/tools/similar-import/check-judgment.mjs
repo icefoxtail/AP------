@@ -50,7 +50,9 @@ function splitSentences(text) {
   return String(text ?? '').split(/[\n.!?。]+/).map(s => stripWs(s)).filter(s => s.length >= 15);
 }
 
-export function checkJudgments({ jsPath, judgmentDir, candidatesDir = null, only = null, repoRoot = DEFAULT_REPO_ROOT }) {
+// figureLater: 그림이 필요한데 아직 image 가 없는 문항을 보류하지 않고 경고(FIGURE_LATER)로 남긴다. 그림은 나중에 빈 자리 채우기로 넣는다(사용자 결정 2026-11-24).
+export function checkJudgments({ jsPath, judgmentDir, candidatesDir = null, only = null, repoRoot = DEFAULT_REPO_ROOT, figureLater = false }) {
+  const figureLaterQids = [];
   const { bank, text: jsText } = readBank(jsPath);
   const candDir = candidatesDir || path.join(path.dirname(judgmentDir), 'candidates');
   const dictionary = loadTermDictionary(repoRoot);
@@ -119,7 +121,8 @@ export function checkJudgments({ jsPath, judgmentDir, candidatesDir = null, only
     else if (j.figureNeed !== 'NONE') {
       if (!nonEmpty(j.figureEvidence)) add('FIELD_EMPTY', 'figureEvidence(발문 인용)가 비었습니다');
       else if (!isQuote(j.figureEvidence, ['stem', 'choices'])) add('QUOTE_NOT_SUBSTRING', 'figureEvidence 가 발문·보기에 그대로 있지 않거나 4자 미만입니다');
-      if (j.figureNeed === 'NEEDS_FIGURE' && !itemHasImage(it)) add('FIGURE_MISSING', `그림이 필요한 문항인데 image 가 없습니다${it.problemPlanRef ? ' (plan 은 있으나 아직 그림 파일 없음)' : ''}`);
+      if (j.figureNeed === 'NEEDS_FIGURE' && !itemHasImage(it) && figureLater) figureLaterQids.push(it.id);
+      else if (j.figureNeed === 'NEEDS_FIGURE' && !itemHasImage(it)) add('FIGURE_MISSING', `그림이 필요한 문항인데 image 가 없습니다${it.problemPlanRef ? ' (plan 은 있으나 아직 그림 파일 없음)' : ''}`);
     }
 
     // 3b. 해설 그림 (NEEDS_FIGURE 여도 보류하지 않는다 — 해설 그림은 나중에 그림 줄에서 만든다)
@@ -248,6 +251,7 @@ export function checkJudgments({ jsPath, judgmentDir, candidatesDir = null, only
 
   // 보기 크기순·정답 번호 분포·생김새 누설 (기준과 이유: docs/agents/similar-choices.md). 새 반입 시험지에만 적용된다.
   const warnings = [];
+  for (const qid of figureLaterQids) warnings.push({ qid, code: 'FIGURE_LATER' });
   for (const it of bank) {
     const row = items.find(x => x.qid === it.id);
     const a = analyzeChoiceOrder(it);
@@ -299,14 +303,14 @@ export function printReport(r, out = console.log) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { pos, opt, has } = parseCli(process.argv.slice(2), ['--no-status']);
+  const { pos, opt, has } = parseCli(process.argv.slice(2), ['--no-status', '--figure-later']);
   if (pos.length < 2) {
-    console.error('Usage: node check-judgment.mjs <stem.js> <judgmentDir> [--candidates <dir>] [--only 1,3,5] [--json <out.json>] [--status-file <STATUS.tsv>] [--no-status]');
+    console.error('Usage: node check-judgment.mjs <stem.js> <judgmentDir> [--candidates <dir>] [--only 1,3,5] [--json <out.json>] [--status-file <STATUS.tsv>] [--no-status] [--figure-later]');
     process.exit(1);
   }
   const only = opt('--only') ? opt('--only').split(',').map(Number) : null;
   const jsPath = path.resolve(pos[0]);
-  const r = checkJudgments({ jsPath, judgmentDir: path.resolve(pos[1]), candidatesDir: opt('--candidates') ? path.resolve(opt('--candidates')) : null, only });
+  const r = checkJudgments({ jsPath, judgmentDir: path.resolve(pos[1]), candidatesDir: opt('--candidates') ? path.resolve(opt('--candidates')) : null, only, figureLater: has('--figure-later') });
   printReport(r);
   if (opt('--json')) writeJson(path.resolve(opt('--json')), { items: r.items, examCodes: r.examCodes, summary: r.summary, releasable: r.releasable });
   // 전 문항을 검사했을 때만 단계 표시를 남긴다.
