@@ -73,13 +73,17 @@ test('배열이 없는 파일은 실패 메시지를 내고 다시 시도할 수
   assert.equal(loader.requested.length, 2);
 });
 
-test('실제 원본 22_연향중 2학기 중간 중3은 examData 형식이며 21문항을 읽는다', async () => {
+test('실제 원본 22_연향중 2학기 중간 중3은 examData 형식이며 파일의 문항을 모두 읽는다', async () => {
   const sourceFile = 'original/middle/m3/2mid/22_연향중_2학기_중간_중3_수학.js';
   const real = fs.readFileSync(path.join(archiveRoot, 'exams', sourceFile), 'utf8');
   assert.doesNotMatch(real, /questionBank/, '이 원본에는 questionBank 별칭 줄이 없다');
   const loader = createLoader({ [sourceFile]: real });
   const data = await loader.load(sourceFile);
-  assert.equal(data.length, 21);
+  // The file's own question count, not a pinned number (questions may be fixed, split or added).
+  const direct = { window: {} };
+  vm.runInNewContext(real, direct);
+  assert.ok(data.length > 0);
+  assert.equal(data.length, direct.window.examData.questions.length, '공용 읽기가 파일의 문항을 하나도 빠뜨리지 않는다');
   assert.ok(data.every(question => Number.isFinite(Number(question.id)) && question.question), '문항 번호와 본문(question)이 있다');
 });
 
