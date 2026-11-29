@@ -6,7 +6,7 @@ window.examData = {
   {
     "id": 1,
     "score": 4,
-    "question": "1. 다음 그림에서 $\\overline{BC} // \\overline{DE}$ 일 때, $x$의 값은? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q1-problem-visual-v2.svg\" alt=\"A에서 뻗은 두 사선이 서로 평행한 BC와 DE에서 잘린다. 왼쪽 위와 아래 길이는 x와 8 cm, 오른쪽은 6 cm와 12 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "1. 다음 그림에서 $\\overline{BC} // \\overline{DE}$ 일 때, $x$의 값은? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q01.png\" alt=\"도형\">",
     "choices": [
       "$2.5$",
       "$3$",
@@ -16,7 +16,7 @@ window.examData = {
     ],
     "answer": "④",
     "solution": "$\\overline{BC}//\\overline{DE}$이므로 삼각형 $ADE$에서\n$\\overline{AB}:\\overline{BD}=\\overline{AC}:\\overline{CE}$이다.\n$x:8=6:12$\n$12x=48$\n$x=4$이다.\n정답은 ④이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q1-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q1-solution.svg",
     "solutionImageAlt": "평행선의 위쪽 AB와 AC는 청록, 아래쪽 BD와 CE는 주황이다. 위쪽에는 x와 6 cm, 아래쪽에는 8 cm와 12 cm의 치수를 각각 같은 색으로 붙였다.",
     "solutionImageCaption": "평행선이 두 사선을 같은 비로 나누므로 x:8=6:12이다. 따라서 x=4이고 정답은 ④이다.",
     "solutionImageSize": "full",
@@ -45,7 +45,7 @@ window.examData = {
   {
     "id": 2,
     "score": 4,
-    "question": "2. 다음 사다리꼴 ABCD에서 $\\overline{AD} // \\overline{EF} // \\overline{BC}$일 때, $\\overline{BC}$의 길이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q2-problem-visual-v2.svg\" alt=\"윗변 AD는 8 cm, 중간 EF는 10 cm, 아랫변은 BC이다. 왼쪽 AE는 4 cm, EB는 6 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "2. 다음 사다리꼴 ABCD에서 $\\overline{AD} // \\overline{EF} // \\overline{BC}$일 때, $\\overline{BC}$의 길이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q02.png\" alt=\"도형\">",
     "choices": [
       "$12\\text{ cm}$",
       "$13\\text{ cm}$",
@@ -55,7 +55,7 @@ window.examData = {
     ],
     "answer": "②",
     "solution": "점 $D$를 지나고 $\\overline{AB}$에 평행한 선분을 그어 $\\overline{EF}$, $\\overline{BC}$와 만나는 점을 각각 $G$, $H$라 하자.\n사각형 $ABHD$와 사각형 $AEGD$는 두 쌍의 대변이 평행하므로 평행사변형이다.\n따라서 $\\overline{BH}=\\overline{AD}=8\\text{ cm}$, $\\overline{EG}=\\overline{AD}=8\\text{ cm}$, $\\overline{DG}=\\overline{AE}=4\\text{ cm}$, $\\overline{DH}=\\overline{AB}=4+6=10\\text{ cm}$이다.\n$\\overline{GF}=\\overline{EF}-\\overline{EG}=10-8=2\\text{ cm}$이다.\n\n삼각형 $DHC$에서 $\\overline{GF}//\\overline{HC}$이므로\n$\\overline{DG}:\\overline{DH}=\\overline{GF}:\\overline{HC}$\n$4:10=2:\\overline{HC}$\n$\\overline{HC}=5\\text{ cm}$이다.\n\n따라서 $\\overline{BC}=\\overline{BH}+\\overline{HC}=8+5=13\\text{ cm}$이다.\n정답은 ②이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q2-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q2-solution.svg",
     "solutionImageAlt": "D에서 AB와 같은 방향으로 내려간 선이 EF에서 G, BC에서 H를 만든다. 길이가 같은 AD, EG, BH는 청록으로 표시하고 닮음을 쓰는 오른쪽 DHC만 은은하게 칠했다.",
     "solutionImageCaption": "AD=EG=BH=8 cm이므로 GF=10−8=2 cm이다. △DGF∼△DHC에 4:10=2:HC를 적용하면 HC=5 cm이다. 따라서 BC=8+5=13 cm이고 정답은 ②이다.",
     "solutionImageSize": "full",
@@ -86,7 +86,7 @@ window.examData = {
   {
     "id": 3,
     "score": 4,
-    "question": "3. 오른쪽 삼각형 ABC에서 세 변 AB, BC, AC의 중점을 각각 D, E, F라고 할 때, 삼각형 DEF의 넓이가 $12\\text{ cm}^2$일 때, 다음 중 옳지 않은 것은? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q3-problem-visual-v2.svg\" alt=\"AB의 중점 D, BC의 중점 E, AC의 중점 F를 연결했다. 각 변의 두 반쪽은 같은 눈금과 색으로 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "3. 오른쪽 삼각형 ABC에서 세 변 AB, BC, AC의 중점을 각각 D, E, F라고 할 때, 삼각형 DEF의 넓이가 $12\\text{ cm}^2$일 때, 다음 중 옳지 않은 것은? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q03.png\" alt=\"도형\">",
     "choices": [
       "$\\overline{DF} // \\overline{BC}$",
       "$\\overline{EF} = \\overline{BD}$",
@@ -96,7 +96,7 @@ window.examData = {
     ],
     "answer": "④",
     "solution": "세 점 $D, E, F$는 각 변의 중점이므로 삼각형의 중점연결정리에 의해\n$\\overline{DF}//\\overline{BC}$, $\\overline{EF}//\\overline{AB}$, $\\overline{DE}//\\overline{AC}$이고\n$\\overline{DF}=\\dfrac12\\overline{BC}$, $\\overline{EF}=\\dfrac12\\overline{AB}$, $\\overline{DE}=\\dfrac12\\overline{AC}$이다.\n\n① $\\overline{DF}//\\overline{BC}$이므로 옳다.\n② $\\overline{EF}=\\dfrac12\\overline{AB}=\\overline{BD}$이므로 옳다.\n③ $\\overline{DF}//\\overline{BC}$이므로 동위각이 같아 $\\angle AFD=\\angle ACB$이다. 옳다.\n④ 삼각형 $ADF$, $DBE$, $FEC$, $DEF$는 세 변의 길이가 각각 같으므로 서로 합동이다. 따라서 삼각형 $ABC$의 넓이는 삼각형 $DEF$의 $4$배인 $4\\times12=48\\text{ cm}^2$이다. $36\\text{ cm}^2$가 아니므로 옳지 않다.\n⑤ 삼각형 $DEF$의 세 변은 삼각형 $ABC$의 각 변의 $\\dfrac12$이므로 삼각형 $ABC$의 둘레는 삼각형 $DEF$의 2배이다. 옳다.\n따라서 옳지 않은 것은 ④이다.\n정답은 ④이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q3-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q3-solution.svg",
     "solutionImageAlt": "중점 연결선이 삼각형 ABC를 네 합동 삼각형으로 나눈다. 문제에서 넓이를 준 가운데 DEF를 청록으로 칠하고 나머지 세 영역에도 같은 넓이 표기 12를 붙였다.",
     "solutionImageCaption": "중점연결선이 나눈 네 삼각형은 합동이다. 전체 넓이는 4×12=48 cm²이므로 36 cm²라고 한 ④가 옳지 않다.",
     "solutionImageSize": "full",
@@ -127,7 +127,7 @@ window.examData = {
   {
     "id": 4,
     "score": 4,
-    "question": "4. 오른쪽 평행사변형 ABCD에서 두 변 BC, CD의 중점을 각각 E, F라 하고 대각선 BD가 세 선분 AE, AC, AF와 만나는 점을 각각 P, O, Q이고 $\\overline{\\text{BP}}=12\\text{ cm}$일 때, $\\overline{\\text{EF}}$의 길이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q4-problem-visual-v2.svg\" alt=\"BC의 중점 E와 CD의 중점 F를 표시했다. 대각선 BD가 AE, AC, AF와 차례로 P, O, Q에서 만나고 BP는 12 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "4. 오른쪽 평행사변형 ABCD에서 두 변 BC, CD의 중점을 각각 E, F라 하고 대각선 BD가 세 선분 AE, AC, AF와 만나는 점을 각각 P, O, Q이고 $\\overline{\\text{BP}}=12\\text{ cm}$일 때, $\\overline{\\text{EF}}$의 길이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q04.png\" alt=\"도형\">",
     "choices": [
       "$16\\text{ cm}$",
       "$17\\text{ cm}$",
@@ -137,7 +137,7 @@ window.examData = {
     ],
     "answer": "③",
     "solution": "대각선 $AC$와 $BD$의 교점이 $O$이고 평행사변형의 두 대각선은 서로를 이등분하므로 $O$는 $\\overline{AC}$, $\\overline{BD}$의 중점이다.\n삼각형 $ABC$에서 $\\overline{AE}$와 $\\overline{BO}$는 각각 $\\overline{BC}$, $\\overline{AC}$의 중점을 지나는 중선이므로 점 $P$는 삼각형 $ABC$의 무게중심이다.\n따라서 $\\overline{BP}:\\overline{PO}=2:1$이고 $\\overline{BP}=12\\text{ cm}$이므로 $\\overline{BO}=\\dfrac32\\times12=18\\text{ cm}$이다.\n$\\overline{BD}=2\\overline{BO}=36\\text{ cm}$이다.\n\n삼각형 $CBD$에서 $E$, $F$가 각각 $\\overline{BC}$, $\\overline{CD}$의 중점이므로 중점연결정리에 의해\n$\\overline{EF}=\\dfrac12\\overline{BD}=18\\text{ cm}$이다.\n정답은 ③이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q4-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q4-solution.svg",
     "solutionImageAlt": "삼각형 CBD 안의 중점연결선 EF와 나란한 BD를 보라색으로 표시했다. 무게중심 P가 BO를 2 대 1로 나누는 BP와 PO에는 각 몫을 붙였다.",
     "solutionImageCaption": "P는 △ABC의 무게중심이므로 BP:PO=2:1이다. BP=12 cm에서 BO=18 cm, BD=36 cm를 얻고, EF는 △CBD의 중점연결선이므로 EF=18 cm이다. 정답은 ③이다.",
     "solutionImageSize": "full",
@@ -169,7 +169,7 @@ window.examData = {
   {
     "id": 5,
     "score": 4,
-    "question": "5. 구 모양인 축구공과 농구공은 닮음비가 $3:4$인 닮은 도형이다. 농구공의 부피가 $128\\text{ cm}^3$일 때, 축구공의 부피는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q5-problem-visual-v2.svg\" alt=\"왼쪽은 오각형 무늬가 있는 축구공, 오른쪽은 굽은 선이 있는 농구공이다. 지름의 비 3:4를 실제 그림 크기로 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "5. 구 모양인 축구공과 농구공은 닮음비가 $3:4$인 닮은 도형이다. 농구공의 부피가 $128\\text{ cm}^3$일 때, 축구공의 부피는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q05.png\" alt=\"도형\">",
     "choices": [
       "$50\\text{ cm}^3$",
       "$52\\text{ cm}^3$",
@@ -204,7 +204,7 @@ window.examData = {
   {
     "id": 6,
     "score": 3,
-    "question": "6. 오른쪽 그림과 같이 가로의 길이가 $80\\text{ cm}$, 세로의 길이가 $60\\text{ cm}$인 직사각형 모양의 대형 모니터 화면이 있다. 이 대형 모니터 화면의 대각선의 길이는? (3점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q6-problem-visual-v2.svg\" alt=\"직사각형 화면의 가로는 80 cm, 세로는 60 cm이다. 왼쪽 아래에서 오른쪽 위로 이어지는 청록색 선이 대각선이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "6. 오른쪽 그림과 같이 가로의 길이가 $80\\text{ cm}$, 세로의 길이가 $60\\text{ cm}$인 직사각형 모양의 대형 모니터 화면이 있다. 이 대형 모니터 화면의 대각선의 길이는? (3점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q06.png\" alt=\"도형\">",
     "choices": [
       "$95\\text{ cm}$",
       "$100\\text{ cm}$",
@@ -280,7 +280,7 @@ window.examData = {
   {
     "id": 8,
     "score": 4,
-    "question": "8. 오른쪽 정사각형 ABCD에서 $a^2 + b^2 = 49$일 때, 사각형 EFGH에 대한 설명으로 옳지 않은 것은? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q8-problem-visual-v2.svg\" alt=\"정사각형 ABCD의 각 변을 a와 b 두 길이로 나눈다. 안쪽의 E, F, G, H를 서로 이었다. 길이 a는 검정, b는 청록으로 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "8. 오른쪽 정사각형 ABCD에서 $a^2 + b^2 = 49$일 때, 사각형 EFGH에 대한 설명으로 옳지 않은 것은? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q08.png\" alt=\"도형\">",
     "choices": [
       "정사각형이다.",
       "둘레의 길이는 $28$이다.",
@@ -290,7 +290,7 @@ window.examData = {
     ],
     "answer": "④",
     "solution": "정사각형 $ABCD$의 네 귀퉁이의 직각삼각형 $AEH$, $BFE$, $CGF$, $DHG$는 직각을 낀 두 변의 길이가 $a$, $b$로 서로 합동이므로 사각형 $EFGH$의 네 변의 길이는 모두 같다. 그 한 변의 길이를 $c$라 하면 피타고라스 정리에 의해 $c^2=a^2+b^2=49$이므로 $c=7$이다.\n또 합동이므로 $\\angle BEF=\\angle AHE$이고, 삼각형 $AEH$에서 $\\angle AEH+\\angle AHE=90^\\circ$이므로 $\\angle AEH+\\angle BEF=90^\\circ$이다. 따라서 $\\angle FEH=180^\\circ-90^\\circ=90^\\circ$이다. 네 변의 길이가 같고 한 각이 직각이므로 사각형 $EFGH$는 정사각형이다. (①, ⑤ 옳다.)\n둘레의 길이는 $4\\times7=28$이다. (② 옳다.)\n넓이는 $7\\times7=49$이다. (③ 옳다.)\n④ 대각선 $\\overline{EG}$는 직각삼각형 $EFG$의 빗변이므로 $\\overline{EG}^2=7^2+7^2=98$이다. $49^2=2401$이므로 $\\overline{EG}=49$가 아니다. ($\\overline{EG}^2=98$이므로 $\\overline{EG}$는 $9$보다 크고 $10$보다 작다.) 옳지 않다.\n정답은 ④이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q8-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q8-solution.svg",
     "solutionImageAlt": "EFGH에서 EF와 FG는 모두 7이고 서로 직각이다. 옅게 칠한 직각삼각형 EFG의 빗변이 비교하는 대각선 EG다.",
     "solutionImageCaption": "안쪽 정사각형의 한 변은 √49=7이다. △EFG에서 EG²=7²+7²=98이므로 대각선 EG는 49가 아니다. 옳지 않은 것은 ④이다.",
     "solutionImageSize": "full",
@@ -322,7 +322,7 @@ window.examData = {
   {
     "id": 9,
     "score": 4,
-    "question": "9. 오른쪽 그림에서 삼각형 $\\triangle\\text{ABE} \\equiv \\triangle\\text{ECD}$이고 세 점 B, E, C는 한 직선 위에 있다. $\\overline{\\text{AB}}=12\\text{ cm}$, $\\overline{\\text{CD}}=16\\text{ cm}$일 때, 삼각형 AED의 넓이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q9-problem-visual-v2.svg\" alt=\"B, E, C가 한 수평선에 있고 B와 C에서 수직으로 올린 길이는 각각 12 cm와 16 cm이다. 꼭짓점 A, E, D를 서로 이었다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "9. 오른쪽 그림에서 삼각형 $\\triangle\\text{ABE} \\equiv \\triangle\\text{ECD}$이고 세 점 B, E, C는 한 직선 위에 있다. $\\overline{\\text{AB}}=12\\text{ cm}$, $\\overline{\\text{CD}}=16\\text{ cm}$일 때, 삼각형 AED의 넓이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q09.png\" alt=\"도형\">",
     "choices": [
       "$50\\text{ cm}^2$",
       "$100\\text{ cm}^2$",
@@ -332,7 +332,7 @@ window.examData = {
     ],
     "answer": "③",
     "solution": "$\\triangle ABE\\equiv\\triangle ECD$이므로 $\\overline{AE}=\\overline{ED}$, $\\overline{BE}=\\overline{CD}=16\\text{ cm}$이고 $\\angle AEB=\\angle EDC$이다.\n직각삼각형 $ECD$에서 $\\angle EDC+\\angle DEC=90^\\circ$이므로\n$\\angle AEB+\\angle DEC=\\angle EDC+\\angle DEC=90^\\circ$이다.\n따라서 $\\angle AED=180^\\circ-90^\\circ=90^\\circ$이다.\n\n직각삼각형 $ABE$에서 $\\overline{AE}^2=12^2+16^2=400=20^2$이므로 $\\overline{AE}=20\\text{ cm}$이고 $\\overline{ED}=20\\text{ cm}$이다.\n삼각형 $AED$는 $\\angle AED=90^\\circ$인 직각이등변삼각형이므로\n넓이는 $\\dfrac12\\times20\\times20=200\\text{ cm}^2$이다.\n정답은 ③이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q9-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q9-solution.svg",
     "solutionImageAlt": "합동인 두 직각삼각형의 빗변 AE와 ED는 같은 길이이고 E에서 직각을 이룬다. 이 두 빗변으로 둘러싼 삼각형 AED만 옅게 칠했다.",
     "solutionImageCaption": "AE와 ED는 각각 √(12²+16²)=20 cm이고 ∠AED=90°이다. 따라서 AED의 넓이는 20×20÷2=200 cm²이고 정답은 ③이다.",
     "solutionImageSize": "full",
@@ -364,7 +364,7 @@ window.examData = {
   {
     "id": 10,
     "score": 4,
-    "question": "10. 오른쪽 그림과 같이 $\\angle\\text{C} = \\angle\\text{D} = 90^\\circ$인 사다리꼴 ABCD에서 $\\overline{\\text{AD}}=5\\text{ cm}$, $\\overline{\\text{BC}}=8\\text{ cm}$일 때, 사다리꼴 ABCD의 둘레의 길이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q10-problem-visual-v2.svg\" alt=\"윗변 AD는 5 cm, 아랫변 BC는 8 cm이며 높이 CD는 4 cm이다. C와 D에서 각각 직각 표시가 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "10. 오른쪽 그림과 같이 $\\angle\\text{C} = \\angle\\text{D} = 90^\\circ$인 사다리꼴 ABCD에서 $\\overline{\\text{AD}}=5\\text{ cm}$, $\\overline{\\text{BC}}=8\\text{ cm}$일 때, 사다리꼴 ABCD의 둘레의 길이는? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q10.png\" alt=\"도형\">",
     "choices": [
       "$22\\text{ cm}$",
       "$23\\text{ cm}$",
@@ -374,7 +374,7 @@ window.examData = {
     ],
     "answer": "①",
     "solution": "꼭짓점 $A$에서 $\\overline{BC}$에 내린 수선의 발을 $H$라 하면 사각형 $AHCD$는 직사각형이다.\n$\\overline{AH}=\\overline{DC}=4\\text{ cm}$, $\\overline{HC}=\\overline{AD}=5\\text{ cm}$이므로\n$\\overline{BH}=8-5=3\\text{ cm}$이다.\n직각삼각형 $ABH$에서 $\\overline{AB}^2=3^2+4^2=25=5^2$이므로 $\\overline{AB}=5\\text{ cm}$이다.\n따라서 둘레의 길이는 $5+8+4+5=22\\text{ cm}$이다.\n정답은 ①이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q10-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q10-solution.svg",
     "solutionImageAlt": "A에서 아랫변으로 내린 수선은 H에서 만난다. 옅게 칠한 직각삼각형 ABH의 다리는 3 cm와 4 cm이고 사다리꼴의 다른 부분은 흰색이다.",
     "solutionImageCaption": "AH=CD=4 cm이고 BH=8−5=3 cm이다. 피타고라스 정리로 AB=5 cm이므로 둘레는 22 cm이고 정답은 ①이다.",
     "solutionImageSize": "full",
@@ -405,7 +405,7 @@ window.examData = {
   {
     "id": 11,
     "score": 4,
-    "question": "11. 오른쪽 그림과 같이 $\\angle\\text{A} = 90^\\circ$, $\\overline{\\text{BC}}=18\\text{ cm}$인 직각삼각형 ABC의 각 변을 지름으로 하는 세 반원 $P, Q, R$의 넓이의 합을 구하면? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q11-problem-visual-v2.svg\" alt=\"직각삼각형 ABC의 세 변을 지름으로 하는 반원은 AB 바깥쪽 P, AC 바깥쪽 Q, BC 아래쪽 R이다. BC는 18 cm이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "11. 오른쪽 그림과 같이 $\\angle\\text{A} = 90^\\circ$, $\\overline{\\text{BC}}=18\\text{ cm}$인 직각삼각형 ABC의 각 변을 지름으로 하는 세 반원 $P, Q, R$의 넓이의 합을 구하면? (4점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q11.png\" alt=\"도형\">",
     "choices": [
       "$18\\pi\\text{ cm}^2$",
       "$36\\pi\\text{ cm}^2$",
@@ -444,7 +444,7 @@ window.examData = {
   {
     "id": 12,
     "score": 5,
-    "question": "12. 오른쪽 그림과 같이 가로, 세로의 길이가 각각 $13\\text{ cm}, 12\\text{ cm}$인 직사각형 모양의 종이를 접어서 점 D가 선분 BC와 만나는 점을 P라고 할 때, 삼각형 APQ의 넓이는? (5점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q12-problem-visual-v2.svg\" alt=\"13 cm와 12 cm인 직사각형 종이에서 D가 밑변 위 점 P로 옮겨진다. 오른쪽 변 위 Q와 A를 접는 선으로 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+    "question": "12. 오른쪽 그림과 같이 가로, 세로의 길이가 각각 $13\\text{ cm}, 12\\text{ cm}$인 직사각형 모양의 종이를 접어서 점 D가 선분 BC와 만나는 점을 P라고 할 때, 삼각형 APQ의 넓이는? (5점)<br><br><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q12.png\" alt=\"도형\">",
     "choices": [
       "$\\dfrac{169}{3}\\text{ cm}^2$",
       "$\\dfrac{178}{3}\\text{ cm}^2$",
@@ -454,7 +454,7 @@ window.examData = {
     ],
     "answer": "①",
     "solution": "종이를 접으면 $\\overline{AP}=\\overline{AD}=13\\text{ cm}$이고 $\\overline{AB}=12\\text{ cm}$이다.\n직각삼각형 $ABP$에서 $\\overline{BP}^2=13^2-12^2=25$이므로 $\\overline{BP}=5\\text{ cm}$이고\n$\\overline{PC}=13-5=8\\text{ cm}$이다.\n\n$\\overline{CQ}=y\\text{ cm}$라 하면 $\\overline{PQ}=\\overline{DQ}=12-y$이다.\n직각삼각형 $PCQ$에서 $8^2+y^2=(12-y)^2$\n$64+y^2=144-24y+y^2$\n$24y=80$, $y=\\dfrac{10}{3}$이다.\n따라서 $\\overline{PQ}=12-\\dfrac{10}{3}=\\dfrac{26}{3}\\text{ cm}$이다.\n\n접은 도형이므로 $\\angle APQ=\\angle ADQ=90^\\circ$이다. 삼각형 $APQ$의 넓이는\n$\\dfrac12\\times\\overline{AP}\\times\\overline{PQ}=\\dfrac12\\times13\\times\\dfrac{26}{3}=\\dfrac{169}{3}\\text{ cm}^2$이다.\n정답은 ①이다.",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q12-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q12-solution.svg",
     "solutionImageAlt": "D가 P로 옮겨지면서 AD와 AP가 같고 DQ와 PQ가 같다. 색칠한 APQ는 P에서 직각이다. 원래 접기 전 둘레의 일부는 점선으로 표시했다.",
     "solutionImageCaption": "AP=AD=13 cm에서 BP=5 cm, PC=8 cm이다. CQ=y이면 PQ=12−y이고 8²+y²=(12−y)²라서 y=10/3이다. 따라서 △APQ의 넓이는 169/3 cm²이며 정답은 ①이다.",
     "solutionImageSize": "full",
@@ -778,11 +778,11 @@ window.examData = {
   {
     "id": 21,
     "score": 9,
-    "question": "<p>【서답형 1】【서술형】</p><p>【수준별 1-①】 아래 그림에서 점 G는 삼각형 ABC의 무게중심이다. 삼각형 ABC의 넓이가 $60\\text{ cm}^2$일 때, 삼각형 GDC의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q21-problem-visual-v2.svg\" alt=\"삼각형 ABC의 중선 AD, BE, CF가 G에서 만난다. D는 아래쪽 밑변의 중점이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>【수준별 1-②】 아래 그림의 $\\angle\\text{A} = 90^\\circ$인 직각삼각형 ABC에서 점 G는 삼각형 ABC의 무게중심, 점 E는 삼각형 ABD의 무게중심, 점 F는 삼각형 ADC의 무게중심이다. $\\overline{\\text{AB}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 삼각형 AEF의 넓이를 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q21-stem-2-problem-visual-v2.svg\" alt=\"A에서 직각을 이루는 AB와 AC는 각각 15 cm와 8 cm이다. 아래쪽 D의 좌우와 중앙의 세 삼각형 무게중심 E, G, F가 같은 가로선 위에 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>【서답형 1】【서술형】</p><p>【수준별 1-①】 아래 그림에서 점 G는 삼각형 ABC의 무게중심이다. 삼각형 ABC의 넓이가 $60\\text{ cm}^2$일 때, 삼각형 GDC의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s01_1.png\" alt=\"도형\"></p><p>【수준별 1-②】 아래 그림의 $\\angle\\text{A} = 90^\\circ$인 직각삼각형 ABC에서 점 G는 삼각형 ABC의 무게중심, 점 E는 삼각형 ABD의 무게중심, 점 F는 삼각형 ADC의 무게중심이다. $\\overline{\\text{AB}}=15\\text{ cm}$, $\\overline{\\text{AC}}=8\\text{ cm}$일 때, 삼각형 AEF의 넓이를 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s01_2.png\" alt=\"도형\"></p>",
     "choices": [],
     "answer": "수준별 1-① $10\\text{ cm}^2$, 1-② $\\dfrac{40}{3}\\text{ cm}^2$",
     "solution": "[수준별 1-①]\n$\\overline{AD}$는 삼각형 $ABC$의 중선이므로 삼각형 $ADC$의 넓이는 $\\dfrac12\\times60=30\\text{ cm}^2$이다.\n무게중심 $G$는 중선 $AD$를 $2:1$로 나누므로 $\\overline{AG}:\\overline{GD}=2:1$이다.\n삼각형 $ADC$와 삼각형 $GDC$는 높이가 같으므로 넓이의 비는 밑변의 비와 같아 $\\triangle GDC=\\dfrac13\\triangle ADC$이다.\n따라서 $\\triangle GDC=\\dfrac13\\times30=10\\text{ cm}^2$이다.\n답: $10\\text{ cm}^2$\n\n[수준별 1-②]\n삼각형 $ABC$의 넓이는 $\\dfrac12\\times15\\times8=60\\text{ cm}^2$이다.\n$\\overline{BD}$, $\\overline{DC}$의 중점을 각각 $M$, $N$이라 하면 $E$는 삼각형 $ABD$의 중선 $AM$을, $F$는 삼각형 $ADC$의 중선 $AN$을 꼭짓점 $A$에서 $2:1$로 나누는 점이다.\n$\\overline{AE}:\\overline{AM}=\\overline{AF}:\\overline{AN}=2:3$이므로 $\\overline{EF}//\\overline{MN}$이고 삼각형 $AEF$와 삼각형 $AMN$은 닮음비가 $2:3$인 닮은 도형이다.\n$\\overline{MN}=\\overline{MD}+\\overline{DN}=\\dfrac12\\overline{BD}+\\dfrac12\\overline{DC}=\\dfrac12\\overline{BC}$이므로 $\\triangle AMN=\\dfrac12\\triangle ABC=30\\text{ cm}^2$이다.\n닮은 도형의 넓이의 비는 닮음비의 제곱이므로 $\\triangle AEF:\\triangle AMN=2^2:3^2=4:9$이다.\n따라서 $\\triangle AEF=30\\times\\dfrac49=\\dfrac{40}{3}\\text{ cm}^2$이다.\n답: $\\dfrac{40}{3}\\text{ cm}^2$",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q21-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q21-solution.svg",
     "solutionImageAlt": "윗그림에서 GDC와 ADC가 공통으로 가지는 높이는 C에서 직선 AD까지의 거리다. 아래에서는 무게중심 E, F를 이은 작은 삼각형 AEF와 밑변 MN을 포함하는 큰 삼각형 AMN을 비교한다.",
     "solutionImageCaption": "1-① △GDC의 넓이는 △ADC의 1/3이므로 10 cm²이다. 1-② △AEF와 △AMN의 닮음비는 2:3, 넓이비는 4:9이므로 △AEF의 넓이는 40/3 cm²이다.",
     "solutionImageSize": "full",
@@ -810,11 +810,11 @@ window.examData = {
   {
     "id": 22,
     "score": 9,
-    "question": "<p>【서답형 2】【서술형】</p><p>【수준별 2-①】 아래 그림과 같이 직각삼각형 ABC의 세 변을 각각 한 변으로 하고 사각형 BCGF의 넓이가 $169\\text{ cm}^2$, 사각형 AIHC의 넓이가 $25\\text{ cm}^2$인 두 정사각형이 있을 때, 색칠한 부분의 정사각형 ABED의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q22-problem-visual-v2.svg\" alt=\"빗변 BC에 붙인 정사각형의 넓이는 169 cm², AC에 붙인 것은 25 cm²이다. AB에 붙인 정사각형 ABED만 옅게 색칠했다.\" style=\"display:block;width:min(100%,320px);height:auto;margin:0 auto;\"></p><p>【수준별 2-②】 아래 그림과 같은 $\\overline{\\text{OA}}=1$이고 나머지 한 변의 길이가 $1$인 직각이등변삼각형을 기준으로 하여 테오도로스 나선을 그렸을 때 $\\overline{\\text{OB}}^2$의 값을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q22-stem-2-problem-visual-v2.svg\" alt=\"OA에 길이 1인 선분을 수직으로 잇는 것부터 시작한다. 다섯 번 이어서 끝점 B를 표시했다. 바깥쪽 다섯 변의 길이는 모두 1이다.\" style=\"display:block;width:min(100%,320px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>【서답형 2】【서술형】</p><p>【수준별 2-①】 아래 그림과 같이 직각삼각형 ABC의 세 변을 각각 한 변으로 하고 사각형 BCGF의 넓이가 $169\\text{ cm}^2$, 사각형 AIHC의 넓이가 $25\\text{ cm}^2$인 두 정사각형이 있을 때, 색칠한 부분의 정사각형 ABED의 넓이를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s02_1.png\" alt=\"도형\"></p><p>【수준별 2-②】 아래 그림과 같은 $\\overline{\\text{OA}}=1$이고 나머지 한 변의 길이가 $1$인 직각이등변삼각형을 기준으로 하여 테오도로스 나선을 그렸을 때 $\\overline{\\text{OB}}^2$의 값을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s02_2.png\" alt=\"도형\"></p>",
     "choices": [],
     "answer": "수준별 2-① $144\\text{ cm}^2$, 2-② $6$",
     "solution": "[수준별 2-①]\n정사각형 $BCGF$의 넓이가 $169\\text{ cm}^2$이므로 $\\overline{BC}^2=169$이다.\n정사각형 $AIHC$의 넓이가 $25\\text{ cm}^2$이므로 $\\overline{AC}^2=25$이다.\n직각삼각형 $ABC$에서 피타고라스 정리에 의해 $\\overline{AB}^2=\\overline{BC}^2-\\overline{AC}^2=169-25=144$이다.\n색칠한 정사각형 $ABED$의 넓이는 $\\overline{AB}^2=144\\text{ cm}^2$이다.\n답: $144\\text{ cm}^2$\n\n[수준별 2-②]\n$\\overline{OA}=1$이고 이웃한 변이 $1$인 첫 직각삼각형에서 빗변의 제곱은 $1^2+1^2=2$이다.\n다음 직각삼각형에서는 $2+1^2=3$, 그다음은 $3+1^2=4$, $4+1^2=5$로 한 단계마다 $1$씩 커진다.\n그림에는 길이가 $1$인 바깥쪽 변이 $5$개이므로 직각삼각형은 $5$개이고, 마지막 빗변이 $\\overline{OB}$이다.\n따라서 $\\overline{OB}^2=1+5=6$이다.\n답: $6$",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q22-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q22-solution.svg",
     "solutionImageAlt": "윗그림은 직각삼각형 세 변에 붙인 세 정사각형이다. 아래 그림에서는 각 단계에 길이 1인 새 직각변을 잇고 빗변이 다음 직각삼각형의 변이 되는 모습을 보인다.",
     "solutionImageCaption": "2-① 피타고라스 정리로 AB²=169−25=144 cm²이다. 2-② 각 단계에서 빗변 길이의 제곱이 1씩 커진다. OA²=1에서 다섯 번 늘어나므로 OB²=6이다.",
     "solutionImageSize": "full",
@@ -839,7 +839,7 @@ window.examData = {
   {
     "id": 23,
     "score": 9,
-    "question": "<p>【서답형 3】【서술형】</p><p>【수준별 3-①】 현지는 500원짜리 동전 5개, 100원짜리 동전 10개가 있다. 이 동전으로 2500원짜리 공책 한 권을 사려고 할 때, 공책값을 지불하는 경우의 수를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p>【수준별 3-②】 좌표평면 위를 움직이는 점 P가 있다. 주사위를 던져서 나오는 눈의 수 $a$가 홀수이면 $x$축의 양의 방향으로 $a$만큼 나아가고, $a$가 짝수이면 $y$축의 양의 방향으로 $a$만큼 나아간다고 한다. 이러한 시행을 몇 번 반복하여 원점에서 출발한 점 P가 점 $(3, 2)$에 도달하게 되는 경우의 수를 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q23-problem-visual-v2.svg\" alt=\"가로축과 세로축의 1, 2, 3이 표시된 빈 모눈이다. 점 P가 이동할 경로는 그려져 있지 않다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>【서답형 3】【서술형】</p><p>【수준별 3-①】 현지는 500원짜리 동전 5개, 100원짜리 동전 10개가 있다. 이 동전으로 2500원짜리 공책 한 권을 사려고 할 때, 공책값을 지불하는 경우의 수를 구하는 풀이과정과 답을 쓰시오. (4점)</p><p>【수준별 3-②】 좌표평면 위를 움직이는 점 P가 있다. 주사위를 던져서 나오는 눈의 수 $a$가 홀수이면 $x$축의 양의 방향으로 $a$만큼 나아가고, $a$가 짝수이면 $y$축의 양의 방향으로 $a$만큼 나아간다고 한다. 이러한 시행을 몇 번 반복하여 원점에서 출발한 점 P가 점 $(3, 2)$에 도달하게 되는 경우의 수를 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s03_2.png\" alt=\"도형\"></p>",
     "choices": [],
     "answer": "수준별 3-① $3$가지, 3-② $6$가지",
     "solution": "[수준별 3-①]\n$500$원짜리 $a$개, $100$원짜리 $b$개로 $2500$원을 내면 $500a+100b=2500$, 즉 $5a+b=25$이다. 단 $0\\le a\\le5$, $0\\le b\\le10$이다.\n$a=5$이면 $b=0$, $a=4$이면 $b=5$, $a=3$이면 $b=10$이다.\n$a=2$이면 $b=15$로 $10$개를 넘으므로 불가능하다.\n따라서 $(a,b)=(5,0),(4,5),(3,10)$의 $3$가지이다.\n답: $3$가지\n\n[수준별 3-②]\n점 $(3,2)$에 도달하려면 $x$축 방향으로 합이 $3$, $y$축 방향으로 합이 $2$가 되어야 한다.\n$y$축 방향은 짝수의 눈만 쓰고 합이 $2$이므로 $2$가 한 번 나온다.\n$x$축 방향은 홀수의 눈만 쓰고 합이 $3$이므로 $3$이 한 번 나오거나 $1$이 세 번 나온다.\n(i) $3$과 $2$가 나오는 경우: 순서가 $(3,2)$, $(2,3)$의 $2$가지\n(ii) $1,1,1,2$가 나오는 경우: $2$가 나오는 차례를 정하는 $4$가지 $(1,1,1,2),(1,1,2,1),(1,2,1,1),(2,1,1,1)$\n따라서 $2+4=6$가지이다.\n답: $6$가지",
@@ -873,11 +873,11 @@ window.examData = {
   {
     "id": 24,
     "score": 9,
-    "question": "<p>【서답형 4】【서술형】</p><p>【수준별 4-①】 태양계 행성과 그 표면 온도가 하나씩 적힌 8장의 카드가 있다. 이 중에서 임의로 한 장의 카드를 뽑을 때, 표면온도가 영상인 행성의 카드가 뽑힐 확률을 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q24-problem-visual-v2.svg\" alt=\"수성 +179°C, 금성 +467°C, 지구 +17°C, 화성 −80°C, 목성 −148°C, 토성 −176°C, 천왕성 −215°C, 해왕성 −214°C를 각각 원문 카드 순서로 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>【수준별 4-②】 아래 그림과 같이 한 변의 길이가 1인 정육각형의 꼭짓점 A에 점 P가 있다. 점 P는 주사위를 던질 때 나오는 눈의 수만큼의 길이를 정육각형의 변을 따라 시곗바늘이 도는 반대 방향으로 움직인다. 한 개의 주사위를 두 번 던질 때, 점 P가 꼭짓점 D에 놓일 확률을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/q24-stem-2-problem-visual-v2.svg\" alt=\"정육각형 A, B, C, D, E, F의 각 변은 길이 1이다. 점 P는 위쪽 A에서 출발해서 반시계 방향인 B 쪽으로 움직인다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>【서답형 4】【서술형】</p><p>【수준별 4-①】 태양계 행성과 그 표면 온도가 하나씩 적힌 8장의 카드가 있다. 이 중에서 임의로 한 장의 카드를 뽑을 때, 표면온도가 영상인 행성의 카드가 뽑힐 확률을 구하는 풀이과정과 답을 쓰시오. (4점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s04_1.png\" alt=\"도형\"></p><p>【수준별 4-②】 아래 그림과 같이 한 변의 길이가 1인 정육각형의 꼭짓점 A에 점 P가 있다. 점 P는 주사위를 던질 때 나오는 눈의 수만큼의 길이를 정육각형의 변을 따라 시곗바늘이 도는 반대 방향으로 움직인다. 한 개의 주사위를 두 번 던질 때, 점 P가 꼭짓점 D에 놓일 확률을 구하는 풀이과정과 답을 쓰시오. (5점)</p><p><img src=\"assets/images/21_매산중_2학기_기말_중2_수학/s04_2.png\" alt=\"도형\"></p>",
     "choices": [],
     "answer": "수준별 4-① $\\dfrac38$, 4-② $\\dfrac16$",
     "solution": "[수준별 4-①]\n카드는 모두 $8$장이다. 표면온도가 영상($0^\\circ\\text{C}$보다 높음)인 행성은 수성($+179^\\circ\\text{C}$), 금성($+467^\\circ\\text{C}$), 지구($+17^\\circ\\text{C}$)의 $3$장이다.\n따라서 확률은 $\\dfrac38$이다.\n답: $\\dfrac38$\n\n[수준별 4-②]\n정육각형의 둘레는 $6$이고, 꼭짓점 $A$에서 $D$까지는 $3$만큼 움직여야 한다.\n두 번 던져 나온 눈의 합이 $3$ 또는 $9$이면 $D$에 놓인다. (합이 $15$ 이상은 불가능하다.)\n합이 $3$인 경우: $(1,2),(2,1)$의 $2$가지\n합이 $9$인 경우: $(3,6),(4,5),(5,4),(6,3)$의 $4$가지\n전체 경우의 수는 $6\\times6=36$가지이므로 확률은 $\\dfrac{2+4}{36}=\\dfrac16$이다.\n답: $\\dfrac16$",
-    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q24-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중2_수학/q24-solution.svg",
     "solutionImageAlt": "정육각형의 A에서 B, C, D로 가는 세 구간에 검정 화살표가 있다. D에서 E, F, A로 이어지는 나머지 반 바퀴는 옅은 회색 선이다.",
     "solutionImageCaption": "4-① 여덟 카드 중 영상은 수성·금성·지구 세 장이므로 확률은 3/8이다. 4-② 두 눈의 합이 3 또는 9이면 D에 놓인다. 각각 2가지와 4가지여서 확률은 6/36=1/6이다.",
     "solutionImageSize": "full",

@@ -111,7 +111,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q04-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 정수해 x가 0,1,2의 세 개가 되게 하는 정수 a는 0과 1이다.",
+    "solutionImageCaption": "정수해 x가 0,1,2의 세 개가 되게 하는 정수 a는 0과 1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -139,7 +143,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: m=2(a−2)²+7의 꼭짓점 (2,7)에서 최소 7",
+    "solutionImageCaption": "m=2(a−2)²+7의 꼭짓점 (2,7)에서 최소 7",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -167,7 +175,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q06-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: |x-a|<2x-4의 최소 정수해가 5가 되는 매개변수는 a=0,8,9,10이다.",
+    "solutionImageCaption": "|x-a|<2x-4의 최소 정수해가 5가 되는 매개변수는 a=0,8,9,10이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -223,7 +235,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q08-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: -2≤(x-1)/2≤4를 풀면 -3≤x≤9가 된다.",
+    "solutionImageCaption": "-2≤(x-1)/2≤4를 풀면 -3≤x≤9가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -251,7 +267,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q09-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 꼭짓점 (3,-4)와 두 근 1, 5로부터 y=x²-6x+5이고 y절편은 5이다.",
+    "solutionImageCaption": "꼭짓점 (3,-4)와 두 근 1, 5로부터 y=x²-6x+5이고 y절편은 5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -279,7 +299,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q10-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 중심이 (2,0), 반지름이 2인 원을 직선 2x+y=8이 서로 다른 두 점에서 가로지른다.",
+    "solutionImageCaption": "중심이 (2,0), 반지름이 2인 원을 직선 2x+y=8이 서로 다른 두 점에서 가로지른다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -307,7 +331,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-07-CORE",
     "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q11-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 두 경유지를 모두 거치는 18x=72이므로 x=4이고 전체 경우의 수는 72+17=89이다.",
+    "solutionImageCaption": "두 경유지를 모두 거치는 18x=72이므로 x=4이고 전체 경우의 수는 72+17=89이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -363,7 +391,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: a=−2인 구간 [−2,0]과 a=2인 구간 [2,4]에서 f의 양끝 값 합이 각각 8이다.",
+    "solutionImageCaption": "a=−2인 구간 [−2,0]과 a=2인 구간 [2,4]에서 f의 양끝 값 합이 각각 8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -475,7 +507,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q17-solution-graph.svg",
+    "solutionImageAlt": "해설 그림: k=1인 절댓값 합의 세 조각 그래프와 y=8의 교점 x=−2,6",
+    "solutionImageCaption": "k=1인 절댓값 합의 세 조각 그래프와 y=8의 교점 x=−2,6",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -503,7 +539,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q18-solution-case2.svg",
+    "solutionImageAlt": "해설 그림: 포물선 y=x²−6x와 직선의 교점 A·B, 같은 높이의 점 C·D와 두 수평선의 실제 길이를 표시한다. B의 x좌표 4인 경우다.",
+    "solutionImageCaption": "B의 x좌표가 4일 때 선분 AC=4, BD=2이고 m+n=−5다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -531,7 +571,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: a=5 또는 6에서 정수해가 각각 네 개",
+    "solutionImageCaption": "a=5 또는 6에서 정수해가 각각 네 개",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -559,7 +603,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-FUNCTION_BASIC",
     "subUnit": "함수의 뜻과 그래프",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: t=2에서 PQ=4, OAP 삼각형의 넓이는 8로 최대다.",
+    "solutionImageCaption": "t=2에서 PQ=4, OAP 삼각형의 넓이는 8로 최대다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -607,7 +655,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: k=−6이면 −5,−4,−3 / k=9이면 6,7,8",
+    "solutionImageCaption": "k=−6이면 −5,−4,−3 / k=9이면 6,7,8",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

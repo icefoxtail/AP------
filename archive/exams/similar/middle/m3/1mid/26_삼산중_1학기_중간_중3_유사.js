@@ -171,7 +171,11 @@ window.questionBank = [
       "⑤ $4\\sqrt{2} + 2\\sqrt{5}$"
     ],
     "score": 4.1,
-    "image": "assets/images/26_삼산중_1학기_중간_중3_기출/q05.png"
+    "image": "assets/images/26_삼산중_1학기_중간_중3_기출/q05.png",
+    "solutionImage": "assets/images/26_삼산중_1학기_중간_중3_유사/q05-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: BD=2√2, BE=2√5로 두 원호 교점은 P=2√2, Q=2√5가 된다.",
+    "solutionImageCaption": "BD=2√2, BE=2√5로 두 원호 교점은 P=2√2, Q=2√5가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,

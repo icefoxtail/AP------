@@ -94,6 +94,8 @@ function loadClinicPrint(stateDb = {}) {
     toast: (message, kind) => toasts.push([message, kind]),
   };
   vm.createContext(context);
+  // 출제 계산 공용 모듈을 같은 context에 먼저 싣는다(브라우저에서 index.html이 먼저 부르는 것과 같다).
+  vm.runInContext(require('fs').readFileSync(require('path').join(__dirname, '../shared/clinic/clinic-issue-core.js'), 'utf8'), context);
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../apmath/js/clinic-print.js'), 'utf8'), context);
   context.__toasts = toasts;
   return context;

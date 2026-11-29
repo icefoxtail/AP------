@@ -227,7 +227,11 @@ window.questionBank = [
     "subUnitKey": "H15-SA-13-QUADRATIC_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_팔마고_1학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선과 기울기 7, 절편 1인 직선이 서로 다른 두 점에서 만나는 그래프이다.",
+    "solutionImageCaption": "포물선 y=2x²−5x−3과 직선 y=7x+1의 교점 두 개의 x좌표 합은 방정식 x²−6x−2=0의 근의 합 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -587,7 +591,11 @@ window.questionBank = [
     "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
     "subUnit": "이차함수의 활용",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_팔마고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 시간 0부터 4까지 높이 포물선과 수평선 h=25가 t=1과 3에서 만나고 정점은 (2,30)이다.",
+    "solutionImageCaption": "h(t)=−5(t−2)²+30의 꼭짓점 (2,30)이 최고 높이이며 기준선 h=25와의 교점 t=1,3 사이가 25m 이상인 2초 구간이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

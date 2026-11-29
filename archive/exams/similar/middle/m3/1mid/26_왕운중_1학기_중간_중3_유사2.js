@@ -619,7 +619,11 @@ window.questionBank = [
     "sourceQid": 13,
     "variationType": "EXAM_FOLLOWUP",
     "followupKind": "CONFIRMATION",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/1mid/26_왕운중_1학기_중간_중3_유사2_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/middle/m3/1mid/26_왕운중_1학기_중간_중3_유사2_plans/q13-solution.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_중간_중3_유사2/q13-solution.svg",
+    "solutionImageAlt": "두 경계 직선이 만나는 점은 x=7/√2이고, y축 오른쪽 및 x=1,2,3,4열에서 양의 정수 y를 센다.",
+    "solutionImageCaption": "두 경계 직선이 만나는 점은 x=7/√2이고, y축 오른쪽 및 x=1,2,3,4열에서 양의 정수 y를 센다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

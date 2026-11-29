@@ -53,7 +53,11 @@ window.questionBank = [
     "rpmPrimaryL4": "변·각의 성질",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 1번: 원본 그림처럼 두 중점을 B-M, D-N 보조선으로 잇고 둘레36 및 AB:BC=1:2를 실측 닮음비로 유지. 해설: 2(a+2a)=36에서 a=6, BC=12.",
+    "solutionImageCaption": "팔마중 1번: 원본 그림처럼 두 중점을 B-M, D-N 보조선으로 잇고 둘레36 및 AB:BC=1:2를 실측 닮음비로 유지. 해설: 2(a+2a)=36에서 a=6, BC=12.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -106,7 +110,11 @@ window.questionBank = [
     "rpmPrimaryL4": "변·각 조건",
     "rpmPrimaryRecordId": "M2-RPM-192",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q02-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: AB=CD이고 밑각 B와 C가 같지만 평행사변형이 아닌 이등변사다리꼴 반례.",
+    "solutionImageCaption": "AB=CD이고 밑각 B와 C가 같지만 평행사변형이 아닌 이등변사다리꼴 반례.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -158,7 +166,11 @@ window.questionBank = [
     "rpmPrimaryL4": "분할도형",
     "rpmPrimaryRecordId": "M2-RPM-195",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q03-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 맞은편 삼각형의 넓이 관계를 이용하여 △BPC=27임을 확인한다.",
+    "solutionImageCaption": "맞은편 삼각형의 넓이 관계를 이용하여 △BPC=27임을 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -263,7 +275,11 @@ window.questionBank = [
     "rpmPrimaryL4": "특수 사각형의 대각선 성질",
     "rpmPrimaryRecordId": "M2-RPM-197",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q05-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 직사각형의 두 대각선의 길이와 각을 이용해 x=62°, y=7을 확인한다.",
+    "solutionImageCaption": "직사각형의 두 대각선의 길이와 각을 이용해 x=62°, y=7을 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -316,7 +332,11 @@ window.questionBank = [
     "rpmPrimaryL4": "각 사각형의 성질",
     "rpmPrimaryRecordId": "M2-RPM-196",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q06-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 접기 대칭으로 ∠AEF=∠FEC=63°이고 AD∥BC이므로 ∠EFD=117°이다.",
+    "solutionImageCaption": "접기 대칭으로 ∠AEF=∠FEC=63°이고 AD∥BC이므로 ∠EFD=117°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -369,7 +389,11 @@ window.questionBank = [
     "rpmPrimaryL4": "특수 사각형의 대각선 성질",
     "rpmPrimaryRecordId": "M2-RPM-197",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q07-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 두 대각선의 길이로 마름모 넓이를 구하고 BC의 중점 P를 통해 △ABP 넓이 10을 확인한다.",
+    "solutionImageCaption": "두 대각선의 길이로 마름모 넓이를 구하고 BC의 중점 P를 통해 △ABP 넓이 10을 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -527,7 +551,11 @@ window.questionBank = [
     "rpmPrimaryL4": "밑각과 꼭짓각",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q10-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: AD는 밑변 BC의 수직이등분선이므로 BC=9cm이고 AC=9cm이다.",
+    "solutionImageCaption": "AD는 밑변 BC의 수직이등분선이므로 BC=9cm이고 AC=9cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -579,7 +607,11 @@ window.questionBank = [
     "rpmPrimaryL4": "밑각과 꼭짓각",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q11-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: △BCD와 △CDE가 각각 이등변이므로 밑각들이 72°이고 ∠DCE=36°이다.",
+    "solutionImageCaption": "△BCD와 △CDE가 각각 이등변이므로 밑각들이 72°이고 ∠DCE=36°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -632,7 +664,11 @@ window.questionBank = [
     "rpmPrimaryL4": "밑각과 꼭짓각",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 12번: 원본의 세 꼭짓각 호와 문자식 12y°, 3x+5y°, 9x−3y°를 유지한 이등변삼각형 ABC; AB=AC 등변 눈금 추가. 해설: 밑각이 같으므로 3x+5y=9x−3y, 내각합을 이용해 y=6, x=8, x+y=14.",
+    "solutionImageCaption": "팔마중 12번: 원본의 세 꼭짓각 호와 문자식 12y°, 3x+5y°, 9x−3y°를 유지한 이등변삼각형 ABC; AB=AC 등변 눈금 추가. 해설: 밑각이 같으므로 3x+5y=9x−3y, 내각합을 이용해 y=6, x=8, x+y=14.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -685,7 +721,11 @@ window.questionBank = [
     "rpmPrimaryL4": "이등변삼각형 판정",
     "rpmPrimaryRecordId": "M2-RPM-179",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 13번: 직각이등변삼각형 ABC에서 D∈AB, E∈BC, AD=AC, DE⊥AB, CE=8 cm; 대응하는 두 직각·등변 표식. 해설: BD=DE=8 cm인 직각이등변 관계를 이용해 △BDE 넓이=32 cm².",
+    "solutionImageCaption": "팔마중 13번: 직각이등변삼각형 ABC에서 D∈AB, E∈BC, AD=AC, DE⊥AB, CE=8 cm; 대응하는 두 직각·등변 표식. 해설: BD=DE=8 cm인 직각이등변 관계를 이용해 △BDE 넓이=32 cm².",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -737,7 +777,11 @@ window.questionBank = [
     "rpmPrimaryL4": "RHA",
     "rpmPrimaryRecordId": "M2-RPM-181",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 14번: A,B,C 공선, AE⊥AC, CD⊥AC, BE⊥BD, BE=BD=13 cm, AE+CD=17 cm의 원본 배치를 반영. 해설: AE=12, CD=5, AB=5이므로 삼각형 ABE의 넓이는 30 cm².",
+    "solutionImageCaption": "팔마중 14번: A,B,C 공선, AE⊥AC, CD⊥AC, BE⊥BD, BE=BD=13 cm, AE+CD=17 cm의 원본 배치를 반영. 해설: AE=12, CD=5, AB=5이므로 삼각형 ABE의 넓이는 30 cm².",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -789,7 +833,11 @@ window.questionBank = [
     "rpmPrimaryL4": "외심의 위치·각",
     "rpmPrimaryRecordId": "M2-RPM-185",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 15번: 예각삼각형의 외심 O와 반지름 OA/OB/OC, ∠A=62°, ∠OBA=34°를 표시. 해설: 중심각 BOC=124°, 이등변삼각형 OBC의 밑각 OCB=28°.",
+    "solutionImageCaption": "팔마중 15번: 예각삼각형의 외심 O와 반지름 OA/OB/OC, ∠A=62°, ∠OBA=34°를 표시. 해설: 중심각 BOC=124°, 이등변삼각형 OBC의 밑각 OCB=28°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -842,7 +890,11 @@ window.questionBank = [
     "rpmPrimaryL4": "각의 이등분선과 내심",
     "rpmPrimaryRecordId": "M2-RPM-186",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 16번: AB=AC 이등변삼각형의 내심 I와 세 각의 이등분선 AI,BI,CI, ∠IAC=22°. 해설: 꼭짓각 A=44°, 밑각 B=C=68°이므로 AIB=124°.",
+    "solutionImageCaption": "팔마중 16번: AB=AC 이등변삼각형의 내심 I와 세 각의 이등분선 AI,BI,CI, ∠IAC=22°. 해설: 꼭짓각 A=44°, 밑각 B=C=68°이므로 AIB=124°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -895,7 +947,11 @@ window.questionBank = [
     "rpmPrimaryL4": "외심·내심을 이용한 복합도형",
     "rpmPrimaryRecordId": "M2-RPM-189",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 17번: 예각삼각형 ABC의 외심 O, 삼각형 OBC 내심 I, B/C에서 I로 잇는 이등분선과 ∠A=24°. 해설: 중심각 BOC=48°이고 삼각형 OBC의 내심각 BIC=114°.",
+    "solutionImageCaption": "팔마중 17번: 예각삼각형 ABC의 외심 O, 삼각형 OBC 내심 I, B/C에서 I로 잇는 이등분선과 ∠A=24°. 해설: 중심각 BOC=48°이고 삼각형 OBC의 내심각 BIC=114°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -947,7 +1003,11 @@ window.questionBank = [
     "rpmPrimaryL4": "외심의 위치·각",
     "rpmPrimaryRecordId": "M2-RPM-185",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 18번: ∠A=90°인 ABC 외심 D는 BC의 중점, 삼각형 ACD의 외심 E와 반지름 EA/EC/ED. 해설: 중심각 AEC=104°, 이등변삼각형 AEC의 ACE=38°.",
+    "solutionImageCaption": "팔마중 18번: ∠A=90°인 ABC 외심 D는 BC의 중점, 삼각형 ACD의 외심 E와 반지름 EA/EC/ED. 해설: 중심각 AEC=104°, 이등변삼각형 AEC의 ACE=38°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -999,7 +1059,11 @@ window.questionBank = [
     "rpmPrimaryL4": "대응변·대응각",
     "rpmPrimaryRecordId": "M2-RPM-203",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 19번: 서로 닮은 두 직각사다리꼴 ABCD/EFGH, 대응 AD∥BC, AB⊥BC, AB6 CD12 EF4, ∠BCD30°. 해설: 닮음비3:2로 HG=8 cm, 대응 각 EHG=150°이며 x+y=158.",
+    "solutionImageCaption": "팔마중 19번: 서로 닮은 두 직각사다리꼴 ABCD/EFGH, 대응 AD∥BC, AB⊥BC, AB6 CD12 EF4, ∠BCD30°. 해설: 닮음비3:2로 HG=8 cm, 대응 각 EHG=150°이며 x+y=158.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1052,7 +1116,11 @@ window.questionBank = [
     "rpmPrimaryL4": "넓이·부피 비",
     "rpmPrimaryRecordId": "M2-RPM-208",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 20번: 모선 TB에서 TD=4 cm, DB=2 cm인 원뿔 그릇. 밑면부터 높이 1/3 지점 수면을 타원과 뒤쪽 점선으로 표시하고 아래쪽 물 부분만 음영 처리한다. 해설: 위 빈 원뿔과 전체 원뿔의 닮음비가 2:3, 부피비 8:27이므로 빈 부분:물 부분=8:19.",
+    "solutionImageCaption": "팔마중 20번: 모선 TB에서 TD=4 cm, DB=2 cm인 원뿔 그릇. 밑면부터 높이 1/3 지점 수면을 타원과 뒤쪽 점선으로 표시하고 아래쪽 물 부분만 음영 처리한다. 해설: 위 빈 원뿔과 전체 원뿔의 닮음비가 2:3, 부피비 8:27이므로 빈 부분:물 부분=8:19.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1098,7 +1166,11 @@ window.questionBank = [
     "rpmPrimaryL4": "RHA",
     "rpmPrimaryRecordId": "M2-RPM-181",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 21번: 분리된 세 직각삼각형 ABC,DEF,PQR의 직각 B/E/Q, 세 빗변 8, EF5, ∠C32°, ∠P58°. 해설: ∠R=32°이므로 ABC≡PQR (RHA).",
+    "solutionImageCaption": "팔마중 21번: 분리된 세 직각삼각형 ABC,DEF,PQR의 직각 B/E/Q, 세 빗변 8, EF5, ∠C32°, ∠P58°. 해설: ∠R=32°이므로 ABC≡PQR (RHA).",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1145,7 +1217,11 @@ window.questionBank = [
     "rpmPrimaryL4": "외심·내심을 이용한 복합도형",
     "rpmPrimaryRecordId": "M2-RPM-189",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 22번: 외심이자 내심 O인 정삼각형 ABC, 세 변 같은 길이와 세 반지름, AO/BO/CO 보조선을 표시. 해설: ABC는 정삼각형, ∠C=60°, ∠OAB=30°, 합90°.",
+    "solutionImageCaption": "팔마중 22번: 외심이자 내심 O인 정삼각형 ABC, 세 변 같은 길이와 세 반지름, AO/BO/CO 보조선을 표시. 해설: ABC는 정삼각형, ∠C=60°, ∠OAB=30°, 합90°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1192,7 +1268,11 @@ window.questionBank = [
     "rpmPrimaryL4": "대각선 조건",
     "rpmPrimaryRecordId": "M2-RPM-193",
     "sourceQid": 23,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 23번: 평행사변형 ABCD의 두 대각선 교점 O, BD 위 E·F의 BE=DF<BO, AE·EC·CF·FA 연결선, 중점 눈금. 해설: OA=OC 및 OE=OF이므로 AECF 두 대각선 AC/EF는 서로 이등분, 따라서 평행사변형.",
+    "solutionImageCaption": "팔마중 23번: 평행사변형 ABCD의 두 대각선 교점 O, BD 위 E·F의 BE=DF<BO, AE·EC·CF·FA 연결선, 중점 눈금. 해설: OA=OC 및 OE=OF이므로 AECF 두 대각선 AC/EF는 서로 이등분, 따라서 평행사변형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

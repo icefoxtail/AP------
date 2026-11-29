@@ -1,0 +1,138 @@
+/* AP Help 공용 스타일. 모든 이름은 aph- 접두사, 호스트 화면의 변수·클래스에 기대지 않는다. */
+.aph-fab, .aph-panel, .aph-bubble, .aph-ring {
+  --aph-ink: #14171f;
+  --aph-paper: #ffffff;
+  --aph-line: #d9dde5;
+  --aph-accent: #1d4ed8;
+  --aph-soft: #eef3ff;
+  --aph-muted: #4b5565;
+  box-sizing: border-box;
+  font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+.aph-fab *, .aph-panel *, .aph-bubble * { box-sizing: border-box; }
+
+/* "?" 단추: 오른쪽 아래에 떠 있고 본 화면을 거의 가리지 않는다. 터치 목표 44px. */
+.aph-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 10040;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--aph-paper);
+  border-radius: 50%;
+  background: var(--aph-ink);
+  color: var(--aph-paper);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .28);
+}
+.aph-fab[hidden] { display: none; }
+.aph-fab:hover { background: #2a2f3b; }
+.aph-fab:focus-visible, .aph-panel button:focus-visible, .aph-bubble button:focus-visible, .aph-footer-link:focus-visible {
+  outline: 3px solid var(--aph-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  /* 기본 자리. 실제 자리는 ap-help.js 가 다른 단추와 겹치지 않게 다시 잡는다. */
+  .aph-fab { right: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+/* 패널 바깥 막: 좁은 화면에서만. 누르면 패널이 닫히고, 그 아래 단추는 눌리지 않는다. */
+.aph-backdrop { display: none; }
+@media (max-width: 600px) {
+  .aph-backdrop { display: block; position: fixed; inset: 0; z-index: 10045; background: rgba(15, 18, 26, .28); }
+}
+
+/* 도움말 패널 */
+.aph-panel {
+  position: fixed;
+  right: 16px;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  z-index: 10050;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  max-height: min(70vh, 560px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--aph-line);
+  border-radius: 14px;
+  background: var(--aph-paper);
+  color: var(--aph-ink);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .24);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.aph-panel-head { display: flex; align-items: center; gap: 8px; padding: 12px 12px 10px 16px; border-bottom: 1px solid var(--aph-line); }
+.aph-panel-title { flex: 1; margin: 0; font-size: 16px; font-weight: 800; line-height: 1.35; }
+.aph-close {
+  min-height: 36px; padding: 0 12px; border: 1px solid var(--aph-line); border-radius: 999px;
+  background: var(--aph-paper); color: var(--aph-ink); font: inherit; font-size: 14px; cursor: pointer;
+}
+.aph-panel-body { overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.aph-tour-again {
+  align-self: flex-start; min-height: 36px; padding: 0 14px; border: 1px solid var(--aph-accent); border-radius: 999px;
+  background: var(--aph-soft); color: var(--aph-accent); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.aph-card { padding: 12px 14px; border: 1px solid var(--aph-line); border-radius: 12px; background: #fafbfd; }
+.aph-card-title { margin: 0 0 6px; font-size: 15px; font-weight: 800; line-height: 1.4; }
+.aph-card-figure { margin: 0 0 8px; }
+.aph-card-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--aph-line); border-radius: 8px; }
+.aph-lines { margin: 0; padding-left: 18px; color: var(--aph-ink); font-size: 14px; }
+.aph-lines li { margin: 2px 0; }
+.aph-do {
+  margin-top: 10px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px;
+  background: var(--aph-accent); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.aph-do:hover { background: #1a43b4; }
+.aph-footer-link { align-self: flex-start; color: var(--aph-accent); font-size: 14px; font-weight: 700; }
+
+/* 따라 하기·짚어 주기: 테두리는 클릭을 막지 않는다. */
+.aph-ring {
+  position: fixed;
+  z-index: 10055;
+  pointer-events: none;
+  border: 3px solid var(--aph-accent);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px rgba(29, 78, 216, .35);
+  transition: left .15s, top .15s, width .15s, height .15s;
+}
+.aph-bubble {
+  position: fixed;
+  z-index: 10060;
+  width: 340px;
+  max-width: calc(100vw - 16px);
+  padding: 12px 14px;
+  border: 1px solid var(--aph-line);
+  border-radius: 12px;
+  background: var(--aph-paper);
+  color: var(--aph-ink);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.aph-bubble-count { margin: 0 0 2px; color: var(--aph-muted); font-size: 12px; font-weight: 700; }
+.aph-bubble-text { margin: 0; }
+.aph-bubble-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+.aph-bubble-actions button {
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--aph-line); border-radius: 999px;
+  background: var(--aph-paper); color: var(--aph-ink); font: inherit; font-size: 14px; cursor: pointer;
+}
+.aph-bubble-actions .aph-next { border-color: var(--aph-accent); background: var(--aph-accent); color: #fff; font-weight: 700; }
+.aph-bubble-actions .aph-skip { margin-right: auto; border-color: transparent; color: var(--aph-muted); }
+
+@media (max-width: 600px) {
+  .aph-panel {
+    left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: 68vh;
+    border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .aph-bubble { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .aph-ring { transition: none; } }
+@media (prefers-color-scheme: dark) { .aph-fab { border-color: #2a2f3b; } }
+@media print { .aph-fab, .aph-panel, .aph-bubble, .aph-ring, .aph-backdrop { display: none !important; } }
+.aph-fab { transition: opacity .15s, transform .15s; }
+.aph-fab.aph-fab-away { opacity: 0; transform: scale(.8); pointer-events: none; }

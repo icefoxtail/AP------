@@ -8,9 +8,9 @@
 
 // ── 필수 유틸리티 (중복 선언 방어) ──────────────────────────────────
 if (typeof apEscapeHtml !== 'function') {
+    // core.js 판과 같은 동작(숫자 0은 '0', 작은따옴표도 escape). 앱에서는 core.js가 먼저 로드되어 쓰이지 않는다.
     window.apEscapeHtml = function(str) {
-        if (!str) return '';
-        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     };
 }
 
@@ -3504,28 +3504,6 @@ async function removeClassProgressCourse(groupKey) {
 
     renderClassProgressTextbookPanelInPlace(false);
     rerenderClassProgressTextbookDetail();
-}
-
-function addClassProgressCourseFromSelect() {
-    syncClassProgressUnitDraftsFromDom();
-    const select = document.getElementById('record-progress-course-select');
-    const root = document.getElementById('record-progress-course-panels');
-    if (!select || !root || !state.ui?.classProgressModalGroups) return;
-    const key = String(select.value || '');
-    const group = state.ui.classProgressModalGroups.find(item => item.key === key);
-    if (!group) return;
-    if (Array.from(root.querySelectorAll('[data-progress-group]')).some(node => node.getAttribute('data-progress-group') === key)) return;
-    root.querySelector('.ap-class-progress-course-empty')?.remove();
-    root.insertAdjacentHTML('beforeend', renderClassProgressCoursePanel(group, getClassProgressSelectedPathDraft()));
-    const modalState = getClassProgressModalState();
-    if (!Array.isArray(modalState.activeGroupKeys)) modalState.activeGroupKeys = [];
-    if (!modalState.activeGroupKeys.includes(key)) modalState.activeGroupKeys.push(key);
-    const option = Array.from(select.options).find(item => item.value === key);
-    if (option) option.disabled = true;
-    select.value = '';
-    modalState.courseAddOpen = false;
-    const addControl = document.getElementById('record-progress-course-add');
-    if (addControl) addControl.outerHTML = renderClassProgressCourseAddControl();
 }
 
 // options.mode: 'manage'면 교재 관리 모드로 연다. options.classScope: 'all'이면 반 탭에 모든 반을 올린다(서랍 "교재관리").

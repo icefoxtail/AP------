@@ -176,7 +176,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름이 5인 원에 내접하는 삼각형의 변 BC가 4이다.",
+    "solutionImageCaption": "둘레 10π로 구한 반지름 5와 사인법칙으로 얻은 BC=4",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -220,7 +224,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q05-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 위로 2, 아래로 -4까지 움직이는 사인 곡선과 중심선 높이 -1, 한 주기의 반복을 나타낸다.",
+    "solutionImageCaption": "진폭 3, 중심선 y=-1, 주기 π인 사인 그래프에서 최대 2와 최소 -4를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -264,7 +272,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: AB가 4이고 BC가 6인 삼각형에서 B의 코사인은 √7/4이다.",
+    "solutionImageCaption": "AB=4, BC=6, cosB=√7/4를 동시에 만족하는 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -396,7 +408,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q09-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 꼭짓점 A에서 B와 C로 내려오는 두 변 b와 c에 동일한 눈금을 표시한 삼각형 ABC이다.",
+    "solutionImageCaption": "넓이식과 코사인법칙을 결합하면 b=c가 되고, 대응 변 CA와 AB에 같은 길이 눈금을 붙인 이등변삼각형이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -484,7 +500,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q11-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 끼인각 60도인 삼각형에서 AB 6, AC 16, BC 14의 세 길이가 각각의 변 옆에 쓰여 있다.",
+    "solutionImageCaption": "A=60°, AB=6, AC=16, BC=14. 외접원 넓이로 BC=14를 구한 뒤 비 3:8에서 나머지 변을 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -528,7 +548,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q12-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 두 수직 점근선 x=0, x=π/2 사이에서 증가하는 탄젠트 곡선과 중앙의 높이 3을 보인다.",
+    "solutionImageCaption": "y=tan(2x-π/2)+3의 한 가지: x=0 및 x=π/2는 점근선이고 (π/4,3)을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -660,7 +684,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 15,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q15-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: y=2와 만나는 네 교점의 x눈금을 읽고, 삼각형 BOC의 밑변 BC와 선분 AD를 비교한다.",
+    "solutionImageCaption": "A,B,C,D의 x좌표는 2/3, 10/3, 26/3, 34/3이다. BC=16/3, AD=32/3, BOC 넓이=16/3.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

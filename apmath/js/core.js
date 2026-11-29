@@ -407,84 +407,6 @@ function ensureTimetableConflictFoundationState() {
     return state.ui.timetableConflictFoundation;
 }
 
-async function loadTimetableConflictFoundation(options = {}) {
-    const store = ensureTimetableConflictFoundationState();
-    const force = !!options.force;
-    const maxAgeMs = Number.isFinite(Number(options.maxAgeMs)) ? Number(options.maxAgeMs) : 5 * 60 * 1000;
-
-    if (!force && store.loadedAt && (Date.now() - store.loadedAt) < maxAgeMs) {
-        return {
-            timetable_conflict_logs: Array.isArray(state.db.timetable_conflict_logs) ? state.db.timetable_conflict_logs : [],
-            timetable_conflict_overrides: Array.isArray(state.db.timetable_conflict_overrides) ? state.db.timetable_conflict_overrides : []
-        };
-    }
-
-    if (store.inFlight) return store.inFlight;
-
-    store.loading = true;
-    store.error = '';
-
-    const promise = Promise.allSettled([
-        api.get('timetable-conflicts?limit=500'),
-        api.get('timetable-conflict-overrides')
-    ])
-        .then(results => {
-            const currentLogs = Array.isArray(state.db.timetable_conflict_logs) ? state.db.timetable_conflict_logs : [];
-            const currentOverrides = Array.isArray(state.db.timetable_conflict_overrides) ? state.db.timetable_conflict_overrides : [];
-            const errors = [];
-
-            const conflictRes = results[0];
-            const hasConflictRows = conflictRes.status === 'fulfilled' && (
-                Array.isArray(conflictRes.value?.conflicts) ||
-                Array.isArray(conflictRes.value?.timetable_conflict_logs)
-            );
-            if (hasConflictRows && !conflictRes.value?.error && conflictRes.value?.success !== false) {
-                state.db.timetable_conflict_logs = readApiArray(conflictRes.value, ['conflicts', 'timetable_conflict_logs']);
-            } else {
-                errors.push('timetable_conflict_logs');
-                state.db.timetable_conflict_logs = currentLogs;
-            }
-
-            const overrideRes = results[1];
-            const hasOverrideRows = overrideRes.status === 'fulfilled' && (
-                Array.isArray(overrideRes.value?.overrides) ||
-                Array.isArray(overrideRes.value?.timetable_conflict_overrides)
-            );
-            if (hasOverrideRows && !overrideRes.value?.error && overrideRes.value?.success !== false) {
-                state.db.timetable_conflict_overrides = readApiArray(overrideRes.value, ['overrides', 'timetable_conflict_overrides']);
-            } else {
-                errors.push('timetable_conflict_overrides');
-                state.db.timetable_conflict_overrides = currentOverrides;
-            }
-
-            store.loading = false;
-            store.loadedAt = Date.now();
-            store.error = errors.join(',');
-
-            return {
-                timetable_conflict_logs: state.db.timetable_conflict_logs,
-                timetable_conflict_overrides: state.db.timetable_conflict_overrides
-            };
-        })
-        .catch(err => {
-            state.db.timetable_conflict_logs = Array.isArray(state.db.timetable_conflict_logs) ? state.db.timetable_conflict_logs : [];
-            state.db.timetable_conflict_overrides = Array.isArray(state.db.timetable_conflict_overrides) ? state.db.timetable_conflict_overrides : [];
-            store.loading = false;
-            store.loadedAt = store.loadedAt || 0;
-            store.error = String(err?.message || err || 'timetable conflict foundation load failed');
-            return {
-                timetable_conflict_logs: state.db.timetable_conflict_logs,
-                timetable_conflict_overrides: state.db.timetable_conflict_overrides
-            };
-        })
-        .finally(() => {
-            store.inFlight = null;
-        });
-
-    store.inFlight = promise;
-    return promise;
-}
-
 const RISK_LOOKBACK_DAYS = 14;
 const RISK_ABSENCE_THRESHOLD = 2;
 const RISK_HOMEWORK_THRESHOLD = 3;
@@ -2468,10 +2390,4 @@ async function processSyncQueue() {
         toast(authFailure ? '로그인 또는 권한을 확인해 주세요. 미전송 데이터는 보존했습니다.' : '동기화 실패: 대기열을 보존했습니다.', 'warn');
     }
     return { synced: syncedCount, failed: failedCount, pending: syncQueue.length, authFailure };
-}
-
-async function goHome() { 
-    if (!getSession()) return; 
-    state.ui.currentClassId = null; 
-    await loadData(); 
 }
