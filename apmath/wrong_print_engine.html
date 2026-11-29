@@ -1014,6 +1014,9 @@ function wrapLatex(text) {
     let s = String(text);
     s = s.replace(/\\\([\s\S]+?\\\)/g, m => '$' + m.slice(2, -2) + '$');
     s = s.replace(/\\\[[\s\S]+?\\\]/g, m => '$$' + m.slice(2, -2) + '$$');
+    // 수식 안의 실제 개행은 TeX 공백이다. 아래의 <br> 변환보다 먼저 처리하지 않으면
+    // $...$가 잘려서 일부 명령(\angle, \dfrac 등)이 일반 글자로 출력된다.
+    s = s.replace(/(\$\$[\s\S]*?\$\$|\$[^$]*?\$)/g, math => math.replace(/\r\n|\r|\n/g, ' '));
     const combRepl = T => (m, a1, a2, b1, b2) => `$_{${a1||a2}}${T}_{${b1||b2}}$`;
     const combPat = prefix => new RegExp(`(?<!\\$)(?:\\{\\}|\\[\\])_(?:\\{([^}]+)\\}|([a-zA-Z0-9+\\-]+))${prefix}_(?:\\{([^}]+)\\}|([a-zA-Z0-9+\\-]+))`, 'g');
     const htmlTags = [];

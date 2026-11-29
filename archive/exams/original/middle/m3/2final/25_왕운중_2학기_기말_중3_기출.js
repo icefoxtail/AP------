@@ -485,7 +485,7 @@ window.questionBank = [
       "$\\dfrac{5\\pi r}{3}$"
     ],
     "answer": "④",
-    "solution": "그림의 $60^\\circ$와 이웃한 각은\n$180^\\circ-60^\\circ=120^\\circ$이다.\n\n원 안에서 두 현이 만날 때 생기는 각의 크기는\n그 각과 맞꼭지각이 보는 두 호의 크기 합의 절반이다.\n따라서 호 $AD$와 호 $BC$의 중심각 크기 합은\n$2\\cdot120^\\circ=240^\\circ$이다.\n\n그러므로 두 호의 길이의 합은\n$2\\pi r\\cdot\\dfrac{240}{360}\n=\\dfrac{4\\pi r}{3}$이다.\n\n정답은 ④이다.",
+    "solution": "그림의 $60^\\circ$와 이웃한 각은\n$180^\\circ-60^\\circ=120^\\circ$이다.\n\n원 안에서 두 현이 만날 때 생기는 각의 크기는\n그 각과 맞꼭지각이 보는 두 호의 크기 합의 절반이다.\n따라서 호 $AD$와 호 $BC$의 중심각 크기 합은\n$2\\cdot120^\\circ=240^\\circ$이다.\n\n그러므로 두 호의 길이의 합은\n$2\\pi r\\cdot\\dfrac{240}{360}$\n$=\\dfrac{4\\pi r}{3}$이다.\n\n정답은 ④이다.",
     "image": "assets/images/25_왕운중_2학기_기말_중3_기출/q10.png",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
@@ -1079,7 +1079,7 @@ window.questionBank = [
     "content": "[서술형 3] 다음 그림과 같이 $\\triangle ABC$의 외접원 $O$의 $\\overline{AB}$의 연장선과 $C$에서 원에 그은 접선이 만나는 점을 $D$, $\\angle ADC$의 이등분선이 $\\overline{AC}$와 만나는 점을 $E$라 하자. $\\angle ACB=56^\\circ$일 때, $\\angle AED$의 크기를 구하는 과정을 서술하시오. [총 5점]",
     "choices": [],
     "answer": "$118^\\circ$",
-    "solution": "$\\angle BAC=\\alpha$, $\\angle ABC=\\beta$라 하자.\n$\\angle ACB=56^\\circ$이므로\n$\\alpha+\\beta=124^\\circ$이다.\n\n접선과 현의 성질에 의해\n$\\angle BCD=\\angle BAC=\\alpha$이다.\n또 $A,B,D$가 한 직선 위에 있으므로\n$\\angle CBD=180^\\circ-\\beta$이다.\n\n삼각형 $BCD$에서\n$\\angle ADC=\\beta-\\alpha$이다.\n$DE$는 $\\angle ADC$의 이등분선이므로\n$\\angle ADE=\\dfrac{\\beta-\\alpha}{2}$이다.\n\n$E$는 $AC$ 위에 있으므로 $\\angle EAD=\\alpha$이다.\n따라서 삼각형 $AED$에서\n\n$\\angle AED\n=180^\\circ-\\alpha-\\dfrac{\\beta-\\alpha}{2}\n=180^\\circ-\\dfrac{\\alpha+\\beta}{2}\n=180^\\circ-62^\\circ\n=118^\\circ$이다.",
+    "solution": "$\\angle BAC=\\alpha$, $\\angle ABC=\\beta$라 하자.\n$\\angle ACB=56^\\circ$이므로\n$\\alpha+\\beta=124^\\circ$이다.\n\n접선과 현의 성질에 의해\n$\\angle BCD=\\angle BAC=\\alpha$이다.\n또 $A,B,D$가 한 직선 위에 있으므로\n$\\angle CBD=180^\\circ-\\beta$이다.\n\n삼각형 $BCD$에서\n$\\angle ADC=\\beta-\\alpha$이다.\n$DE$는 $\\angle ADC$의 이등분선이므로\n$\\angle ADE=\\dfrac{\\beta-\\alpha}{2}$이다.\n\n$E$는 $AC$ 위에 있으므로 $\\angle EAD=\\alpha$이다.\n따라서 삼각형 $AED$에서\n\n$\\angle AED=180^\\circ-\\alpha-\\dfrac{\\beta-\\alpha}{2}$\n$=180^\\circ-\\dfrac{\\alpha+\\beta}{2}$\n$=180^\\circ-62^\\circ$\n$=118^\\circ$이다.",
     "image": "assets/images/25_왕운중_2학기_기말_중3_기출/q23.png",
     "subUnitKey": "M3-06-CIRCLE_INSCRIBED_ANGLE",
     "subUnit": "원주각",
