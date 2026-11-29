@@ -30,24 +30,25 @@
     const explicit = String(row?.grade || row?.grade_label || row?.class_grade || "").replace(/\s/g, "");
     return GRADES.includes(explicit) ? explicit : (String(row?.name || row?.class_name || "").match(/(?:중|고)[123]/)?.[0] || "");
   };
-  const request = (route, method = "GET") => {
+  const request = (route, method = "GET", options = {}) => {
     if (!window.Archive2Api?.request) return Promise.reject(Object.assign(new Error("api missing"), { requestNotSent: false }));
-    return window.Archive2Api.request(route, null, method);
+    return window.Archive2Api.request(route, null, method, options);
   };
 
   // ---- 주소 ----
   function readUrl() {
     const p = new URLSearchParams(location.search);
     // 주소에 반이 없다는 것은 "반을 아직 안 골랐다"다(뒤로 가기로 처음 화면에 돌아온 경우 포함).
-    S.classId = p.get("class") || "";
-    S.studentId = S.classId ? p.get("student") || "" : "";
+    // 주소 인자 이름은 clinic_class/clinic_student다. class는 출제 내역(workspace readUrl)이 반 필터로 읽으므로 쓰지 않는다.
+    S.classId = p.get("clinic_class") || "";
+    S.studentId = S.classId ? p.get("clinic_student") || "" : "";
     S.by = p.get("by") === "set" ? "set" : "student";
     S.showOld = p.get("old") === "1";
   }
   function routeParams() {
     const out = {};
-    if (S.classId) out.class = S.classId;
-    if (S.classId && S.studentId) out.student = S.studentId;
+    if (S.classId) out.clinic_class = S.classId;
+    if (S.classId && S.studentId) out.clinic_student = S.studentId;
     if (S.by === "set") out.by = "set";
     if (S.showOld) out.old = "1";
     return out;
@@ -246,7 +247,7 @@
     S.message = "";
     draw();
     try {
-      await request(`/wrong-clinics/packet/${encodeURIComponent(key)}`, "DELETE");
+      await request(`/wrong-clinics/packet/${encodeURIComponent(key)}`, "DELETE", { timeoutMs: 15000 });
       const entry = S.data.get(S.classId);
       if (entry) entry.rows = entry.rows.filter((row) => row.packetKey !== key);
     } catch (error) {

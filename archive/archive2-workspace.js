@@ -209,6 +209,8 @@
     document.body.dataset.archiveView = state.view;
     window.Archive2Navigation?.sync?.(state.view);
     document.querySelectorAll("[data-view]").forEach((button) => {
+      // 메뉴 칸(data-nav-key)은 Archive2Navigation.sync가 이미 맞췄다(폰 하단 메뉴의 출제내역은 클리닉 화면에서도 켜진다). 여기서 다시 덮어쓰지 않는다.
+      if (button.dataset.navKey) return;
       button.classList.toggle("active", navViewActive(button));
       button.setAttribute("aria-current", navViewActive(button) ? "page" : "false");
     });
