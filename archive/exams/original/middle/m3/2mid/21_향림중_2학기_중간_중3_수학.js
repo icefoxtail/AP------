@@ -828,7 +828,12 @@ window.examData = {
     "legacyLevelCompatibility": "NORMAL",
     "curriculum": "2015",
     "primaryMethod": "완전제곱식의 꼭짓점x1을 직선에 넣어 높이8을 얻고 직선x절편(5,0)을 공통점으로 대입해a,b를 결정한다.",
-    "decisiveStep": "완전제곱식의 꼭짓점x1을 직선에 넣어 높이8을 얻고 직선x절편(5,0)을 공통점으로 대입해a,b를 결정한다."
+    "decisiveStep": "완전제곱식의 꼭짓점x1을 직선에 넣어 높이8을 얻고 직선x절편(5,0)을 공통점으로 대입해a,b를 결정한다.",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중3_수학/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_수학/q21-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(1,8)과 x축 교점 X(5,0)가 한 직선 위에도 놓이는 두 함수",
+    "solutionImageCaption": "꼭짓점 V(1,8)과 x축 교점 X(5,0)가 한 직선 위에도 놓이는 두 함수",
+    "solutionImageSize": "full"
   },
     {
       "id": 22,
