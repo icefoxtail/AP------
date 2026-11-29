@@ -1,39 +1,47 @@
 {
-  "figureType": "coordinate_parabola",
-  "axes": {
-    "xRange": [
-      -5,
-      2
-    ],
-    "yRange": [
-      -4,
-      4
-    ]
-  },
-  "parabola": {
-    "expr": "0.5*(x+2)^2 - 3",
-    "vertex": [
-      -2,
-      -3
-    ]
-  },
-  "markers": [
-    [
-      -2,
-      -3
-    ],
-    [
-      -1,
-      -2.5
-    ],
-    [
-      1,
-      1.5
-    ]
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -6,
+   2,
+   -6,
+   5
   ],
-  "labels": [
-    "-2",
-    "-1",
-    "1"
-  ]
+  "curves": [
+   {
+    "id": "f",
+    "kind": "Y_OF_X",
+    "coefficients": [
+     "-1",
+     "4",
+     "1"
+    ],
+    "domain": [
+     "-5",
+     "1"
+    ],
+    "label": {
+     "hidden": true,
+     "reason": "ANSWER",
+     "name": "f"
+    }
+   }
+  ],
+  "axisTickValues": {
+   "x": [
+    "-2"
+   ],
+   "y": [
+    "-1"
+   ]
+  },
+  "overlays": {}
+ },
+ "caption": "아래로 볼록한 포물선의 꼭짓점의 x좌표와 y절편이 눈금으로 표시되어 있다.",
+ "accessibilityDescription": "포물선이 아래로 볼록하고, 꼭짓점은 x좌표 -2에 있으며, y축과 만나는 점은 x축 아래의 -1이다.",
+ "newVisualInformation": [
+  "꼭짓점의 x좌표 -2",
+  "y절편 -1"
+ ]
 }
