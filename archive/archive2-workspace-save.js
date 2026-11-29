@@ -768,7 +768,7 @@
     await ensureShardFiles(data.paper?.snapshot?.questions);
     applySavedPaperRevision(data.paper);
     state.editSavedPaperId = "";
-    history.replaceState(null, "", `workspace.html?view=compose${state.assignLegacy ? "&assign=legacy" : ""}`);
+    history.replaceState(null, "", "workspace.html?view=compose");
   }
   function openOriginalIssue(exam, step = "review") {
     state.originalExam = exam;
@@ -807,7 +807,7 @@
   }
   window.Archive2WorkspaceSavedPaperIssue = openSavedPaperAssign;
   // 저장본 출제(보관함 줄·상세·문제지 만들기 저장 뒤)는 화면 안 패널(archive2-assign.js)로 연다. 옛 iframe 모달은
-  // 주소에 assign=legacy가 있을 때(되돌릴 길)와 학교 기출·단원별 출제에서 그대로 쓴다.
+  // 패널 스크립트가 없을 때만 쓴다. 옛 되돌림 스위치(?assign=legacy)는 2026-11-29 폐지했다.
   function assignRequest(route, opt = {}) {
     // 로그인이 없으면 요청을 보내지 않고 401로 알려 패널이 로그인 안내를 그린다(headers()의 일반 Error가 '응답 없음'으로 읽히지 않게).
     if (!teacherSessionOk()) {
@@ -821,7 +821,7 @@
     const paperId = String(id || "").trim();
     if (!paperId) throw new Error("출제할 저장한 시험지를 확인할 수 없습니다. 목록으로 돌아가 다시 선택해 주세요.");
     const Assign = window.Archive2Assign;
-    if (!Assign?.open || state.assignLegacy || Assign.useLegacy(location.search)) return openSavedPaperIssue(paperId);
+    if (!Assign?.open) return openSavedPaperIssue(paperId);
     if (Assign.isOpen()) return undefined;
     state.originalReceipts = [];
     let papers = Array.isArray(options.papers) ? options.papers : [];
@@ -845,7 +845,7 @@
     return undefined;
   }
   // 학교 기출·유사문제 줄·홈의 `출제`(source-issue)도 같은 패널로 낸다(2026-11-11). 옛 iframe(openOriginalIssue)은
-  // 주소에 assign=legacy가 있거나 패널 스크립트가 없을 때만 쓴다. 본문 만들기·재전송·이력은 archive2-assign.js(원본 항목).
+  // 패널 스크립트가 없을 때만 쓴다(?assign=legacy 스위치는 2026-11-29 폐지). 본문 만들기·재전송·이력은 archive2-assign.js(원본 항목).
   // 원본 문항은 옛 iframe이 부모에게서 받던 것과 같은 방법(Source.load(file, sourceHash))으로 받고, 해시는 그대로 검증된다.
   // 사이트가 새로 배포되면 서버의 기준 버전(index_version)이 이 화면이 읽은 것과 달라져 출제가 409로 거절된다.
   // 패널이 그 거절을 받았을 때 현재 배포된 기준 버전만 가볍게 다시 읽는다: 목록 전체를 다시 만들지 않고, 로더(loadInputBundle)와 같은
@@ -878,7 +878,7 @@
   }
   function openOriginalAssign(exam) {
     const Assign = window.Archive2Assign;
-    if (!Assign?.open || state.assignLegacy || Assign.useLegacy(location.search)) return openOriginalIssue(exam, "targets");
+    if (!Assign?.open) return openOriginalIssue(exam, "targets");
     if (Assign.isOpen()) return undefined;
     const item = originalAssignItem(exam);
     if (!item) {
@@ -900,7 +900,7 @@
     const Assign = window.Archive2Assign;
     const list = (Array.isArray(exams) ? exams : []).filter((exam) => exam?.file);
     if (!list.length) return undefined;
-    if (!Assign?.open || state.assignLegacy || Assign.useLegacy(location.search)) {
+    if (!Assign?.open) {
       status("여러 시험지를 한꺼번에 내려면 새 출제 화면이 필요합니다. 한 장씩 출제해 주세요.", true);
       return undefined;
     }
