@@ -4,21 +4,6 @@ import { headers } from '../helpers/response.js';
 
 const HOMEWORK_PHOTO_RETENTION_HOURS = 24 * 7;
 
-async function verifyAuth(request, env) {
-  const auth = request.headers.get('Authorization') || '';
-  if (!auth.startsWith('Basic ')) return null;
-  try {
-    const [loginId, password] = atob(auth.slice(6)).split(':');
-    const hash = await sha256hex(password);
-    const authTeacher = await env.DB.prepare(
-      'SELECT id, name, role FROM teachers WHERE login_id = ? AND password_hash = ?'
-    ).bind(loginId, hash).first();
-    return authTeacher || null;
-  } catch (e) {
-    return null;
-  }
-}
-
 function makeHomeworkPhotoId(prefix) {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -235,7 +220,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   if (resource !== 'homework-photo') return null;
 
   if (method === 'POST' && id === 'assignments') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const d = await request.json();
@@ -289,7 +274,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
 
   const deleteAssignmentId = getHomeworkPhotoDeleteAssignmentId(method, id, path);
   if (deleteAssignmentId) {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const assignmentId = deleteAssignmentId;
@@ -321,7 +306,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   }
 
   if (method === 'PATCH' && id === 'submissions' && path[3] && path[4] === 'reopen') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const submission = await env.DB.prepare(`
@@ -383,7 +368,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   }
 
   if (method === 'PATCH' && id && id !== 'assignments' && id !== 'overview' && id !== 'student-links' && id !== 'assignment' && id !== 'auth' && id !== 'submit' && id !== 'cancel' && id !== 'submissions' && path[3] !== 'close') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const assignmentId = String(id || '').trim();
@@ -418,7 +403,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   }
 
   if (method === 'GET' && id === 'assignments') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const classId = String(url.searchParams.get('class_id') || '').trim();
@@ -441,7 +426,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   }
 
   if (method === 'GET' && id === 'overview') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const assignmentId = String(url.searchParams.get('assignment_id') || '').trim();
@@ -480,7 +465,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   }
 
   if (method === 'GET' && id === 'files') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const submissionId = String(url.searchParams.get('submission_id') || '').trim();
@@ -580,7 +565,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   }
 
   if (method === 'GET' && id === 'student-links') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
 
     const assignmentId = String(url.searchParams.get('assignment_id') || '').trim();
@@ -832,7 +817,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
     if (!assignment) return responseJson({ success: false, error: 'Not found' }, 404);
 
     let authorized = false;
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (currentTeacher) {
       authorized = await canAccessClass(currentTeacher, assignment.class_id, env);
     }
@@ -877,7 +862,7 @@ export async function handleHomeworkPhoto(request, env, teacher, path, url) {
   }
 
   if (method === 'PATCH' && path[3] === 'close') {
-    const currentTeacher = teacher || await verifyAuth(request, env);
+    const currentTeacher = teacher;
     if (!currentTeacher) return responseJson({ error: 'Unauthorized' }, 401);
     const assignmentId = String(id || '').trim();
     const assignment = await getHomeworkPhotoAssignment(env, assignmentId);

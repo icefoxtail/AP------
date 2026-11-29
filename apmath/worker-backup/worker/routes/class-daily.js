@@ -6,23 +6,8 @@ import {
   CLASS_PROGRESS_TAXONOMY_VERSION
 } from '../helpers/class-progress-taxonomy.js';
 
-async function verifyAuth(request, env) {
-  const auth = request.headers.get('Authorization') || '';
-  if (!auth.startsWith('Basic ')) return null;
-  try {
-    const [loginId, password] = atob(auth.slice(6)).split(':');
-    const hash = await sha256hex(password);
-    const teacher = await env.DB.prepare(
-      'SELECT id, name, role FROM teachers WHERE login_id = ? AND password_hash = ?'
-    ).bind(loginId, hash).first();
-    return teacher || null;
-  } catch (e) {
-    return null;
-  }
-}
-
 async function requireTeacher(request, env, teacher) {
-  return teacher || await verifyAuth(request, env);
+  return teacher;
 }
 
 function todayKstDateString() {
