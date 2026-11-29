@@ -4423,7 +4423,8 @@ function clinicPrintGetGradeSessionsForExamGroup(classId, examGroupKey) { return
 
 function clinicPrintGetWrongIdsBySession(sessionId, gradeClassId) { return clinicPrintCore().getWrongIdsBySession(clinicPrintCoreContext(), sessionId, gradeClassId); }
 
-function clinicPrintDedupeWrongItemsBySource(items) { return clinicPrintCore().dedupeWrongItemsBySource(items); }
+// 유형 클리닉도 출제(학생별·반·학년)와 같은 기준(문항 UID)으로 세도록 ctx를 넘긴다.
+function clinicPrintDedupeWrongItemsBySource(items) { return clinicPrintCore().dedupeWrongItemsBySource(items, clinicPrintCoreContext()); }
 
 function clinicPrintBuildStudentWrongItems(classId, selectedExamKeys, selectedStudentIds, options) { return clinicPrintCore().buildStudentWrongItems(clinicPrintCoreContext(), classId, selectedExamKeys, selectedStudentIds, options); }
 
@@ -4431,16 +4432,15 @@ function clinicPrintBuildExamCohortCounts(classId, selectedExamKeys, selectedStu
 
 function clinicPrintBuildGradeWrongSource(classId, selectedExamKeys) { return clinicPrintCore().buildGradeWrongSource(clinicPrintCoreContext(), classId, selectedExamKeys); }
 
-function clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts) { return clinicPrintCore().buildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts); }
+function clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts) { return clinicPrintCore().buildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts, clinicPrintCoreContext()); }
 
 function clinicPrintBuildPayload(classId, config) { return clinicPrintCore().buildPayload(clinicPrintCoreContext(), classId, config); }
 
 function clinicPrintOpenEngineUrl(url) {
     const absoluteUrl = new URL(url, window.location.href).toString();
-    const win = window.open(absoluteUrl, '_blank', 'noopener');
-    if (!win) {
-        toast('팝업 차단을 해제하세요', 'warn');
-    }
+    // 'noopener'로 열면 창이 열려도 null이 돌아온다. 그 값으로 팝업 차단을 판단하면 성공할 때마다 거짓 안내가 뜬다.
+    // 창이 막혔더라도 출제는 이미 저장됐고, 낸 클리닉은 목록의 문제·해설 단추로 다시 열 수 있다.
+    window.open(absoluteUrl, '_blank', 'noopener');
 }
 
 function clinicPrintBuildWrongClinicTargets(classId, payload, selectedStudentIds) { return clinicPrintCore().buildWrongClinicTargets(clinicPrintCoreContext(), classId, payload, selectedStudentIds); }

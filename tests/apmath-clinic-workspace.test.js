@@ -130,6 +130,7 @@ check('출제 저장이 실패하면 임시 출력 창을 열지 않고 안내�
     assert.equal(/window\.open|clinicPrintOpenEngine|sessionStorage|localStorage/.test(notify), false, '실패 때 인쇄 창을 열거나 이 브라우저에 출력물을 남긴다');
     assert.equal(/AP_CLINIC_PRINT_PAYLOAD/.test(clinicPrint), false, '출력 센터가 이 브라우저용 임시 출력물을 남긴다');
     assert.match(functionBody(clinicPrint, 'async function clinicPrintSaveAndOpen('), /clinicPrintOpenEngineUrl\(engineUrl\)/);
+    assert.equal(/toast\(/.test(functionBody(clinicPrint, 'function clinicPrintOpenEngineUrl(')), false, "noopener 창은 열려도 null이라, 그 값으로 안내를 띄우면 성공할 때마다 거짓 안내가 뜬다");
     const submit = functionBody(clinicPrint, 'async function clinicPrintSubmit(');
     assert.match(submit, /clinicPrintSaveOrNotify\(/, '출제는 저장 길로 간다');
     assert.equal(/clinicPrintOpenStoredOrFallback/.test(submit), false, '실패 때 임시 출력으로 넘어가는 옛 길이 남아 있다');
