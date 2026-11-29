@@ -1,0 +1,65 @@
+{
+  "capability": "composite-panels-v1",
+  "sourceQuote": "가능한 $bc$의 값은 $44,48,55$이다.",
+  "panels": [
+    {
+      "caption": { "text": "최솟값: b=4, c=11, bc=44" },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [{ "id": "A" }, { "id": "B" }],
+          "disjoint": [["A", "B"]],
+          "elements": [
+            { "text": "4", "in": ["A"] },
+            { "text": "3", "in": ["B"] }
+          ]
+        }
+      }
+    },
+    {
+      "caption": { "text": "최댓값: b=5, c=11, bc=55" },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [{ "id": "A" }, { "id": "B" }],
+          "subset": ["B", "A"],
+          "elements": [
+            { "text": "3", "in": ["A", "B"] },
+            { "text": "5", "in": ["A"] }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "합집합의 원소가 2개인 실제 경우를 비교한다. 서로소인 A={4}, B={3}에서 bc=44로 최소이고, B={3}이 A={3,5}에 포함될 때 bc=55로 최대이다. 중간 경우 A={4}, B={2,4}, bc=48은 본문 해설에서 확인한다.",
+  "accessibilityDescription": "왼쪽은 집합 A에 4, 집합 B에 3만 있는 서로소인 경우이고, 오른쪽은 A에 3과 5가 있으며 B에는 공통 원소 3만 있는 포함 관계를 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "nonempty-two-union",
+      "condition": "A와 B는 공집합이 아니고 n(A∪B)=2",
+      "mappedTo": ["panels[0].plan.diagram.elements", "panels[1].plan.diagram.elements"]
+    },
+    {
+      "id": "minimum-b-c",
+      "condition": "b=4, c=11일 때 A={4}, B={3}, bc=44",
+      "mappedTo": ["panels[0].caption.text", "panels[0].plan.diagram.disjoint", "panels[0].plan.diagram.elements"]
+    },
+    {
+      "id": "maximum-b-c",
+      "condition": "b=5, c=11일 때 A={3,5}, B={3}, bc=55",
+      "mappedTo": ["panels[1].caption.text", "panels[1].plan.diagram.subset", "panels[1].plan.diagram.elements"]
+    },
+    {
+      "id": "other-valid-case",
+      "condition": "중간 경우 b=4, c=12에서 A={4}, B={2,4}, bc=48은 원문 해설에 남겨 두고 그림에서 중복하지 않음",
+      "mappedTo": ["caption", "newVisualInformation"]
+    }
+  ],
+  "newVisualInformation": [
+    "실제로 n(A∪B)=2를 만족하는 두 극값의 원소 소속을 서로 다른 패널로 비교한다.",
+    "최솟값에서는 A={4}와 B={3}이 서로소, 최댓값에서는 B={3}이 A={3,5}에 포함됨을 원 내부의 숫자와 배치로 직접 보여 준다.",
+    "기존 해설 SVG의 b=6, c=13 예시는 n(A∪B)=4여서 발문의 핵심 조건과 불일치한다. 이 plan은 해당 오해를 피한다."
+  ]
+}
