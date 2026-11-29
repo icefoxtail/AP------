@@ -72,11 +72,10 @@ if (process.env.AP_EXTENDED_ONLY) {
                             localStorage.setItem('mixedQuestions_' + key, JSON.stringify(questions));
                             localStorage.setItem('mixedMeta_' + key, JSON.stringify(meta));
                         } else {
-                            const code = await (await fetch('/apmath/js/core.js')).text();
-                            const fn = code.slice(code.indexOf('function saveClinicMixedPayload'), code.indexOf('async function openClinicWorksheet'));
-                            const api = new Function('getJsArchiveBaseUrl', fn + '; return { saveClinicMixedPayload, buildMixedEngineClinicUrl };')(() => location.origin + '/archive/');
-                            api.saveClinicMixedPayload(key, questions, { title: 'Clinic Mixed 통합 검수', source: 'apmath_clinic', qpp: 4 });
-                            window.__fixtureClinicUrl = api.buildMixedEngineClinicUrl(key, 4);
+                            // APMS의 "클리닉지 출력"(saveClinicMixedPayload·buildMixedEngineClinicUrl)은 학생에게 가지 않아 없어졌다(2026-11-29).
+                            // 믹서 엔진이 읽는 옛 보관 키(mixedQuestions_/mixedMeta_)는 단원별 기출과 같이 이 검사가 직접 채운다.
+                            localStorage.setItem('mixedQuestions_' + key, JSON.stringify(questions));
+                            localStorage.setItem('mixedMeta_' + key, JSON.stringify({ title: 'Clinic Mixed 통합 검수', source: 'apmath_clinic', qpp: 4 }));
                         }
                         const url = new URL(window.__fixtureClinicUrl || '/archive/mixed_engine.html', location.origin);
                         url.searchParams.set('key', key); url.searchParams.set('mode', mode); url.searchParams.set('qpp', '4'); url.searchParams.set('fit', 'screen');
