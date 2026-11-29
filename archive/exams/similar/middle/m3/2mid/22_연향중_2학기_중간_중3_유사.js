@@ -229,7 +229,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
+    "image": "assets/images/22_연향중_2학기_중간_중3_유사/q05-problem.svg",
+    "imageAlt": "문제 풀이에 필요한 그림",
+    "imageSize": "full"
   },
   {
     "id": 6,
