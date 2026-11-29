@@ -1,0 +1,108 @@
+{
+  "capability": "ellipse-figure-v1",
+  "newVisualInformation": [],
+  "conics": [
+    {
+      "id": "h1",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "9",
+      "bSquared": "16",
+      "transverse": "X"
+    },
+    {
+      "id": "h2",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "16",
+      "bSquared": "9",
+      "transverse": "X"
+    },
+    {
+      "id": "c",
+      "kind": "CIRCLE",
+      "center": [
+        "0",
+        "0"
+      ],
+      "rSquared": "25"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "h1",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "h1",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "h1",
+        "c"
+      ],
+      "which": 4
+    },
+    {
+      "id": "Q",
+      "kind": "CONIC_CONIC",
+      "curves": [
+        "h2",
+        "c"
+      ],
+      "which": 4
+    }
+  ],
+  "segments": [
+    {
+      "id": "pf",
+      "from": "P",
+      "to": "F"
+    },
+    {
+      "id": "pfp",
+      "from": "P",
+      "to": "F'"
+    },
+    {
+      "id": "qf",
+      "from": "Q",
+      "to": "F"
+    },
+    {
+      "id": "qfp",
+      "from": "Q",
+      "to": "F'"
+    }
+  ],
+  "caption": "두 쌍곡선과 공통 초점을 지름의 양 끝으로 하는 원",
+  "accessibilityDescription": "같은 두 초점을 갖는 두 쌍곡선과 그 초점을 지름의 양 끝으로 하는 원이 있고 제1사분면 교점 P, Q와 두 삼각형이 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 쌍곡선은 초점을 공유하고 원은 두 초점을 지름의 양 끝점으로 한다. P와 Q는 원과 각 쌍곡선이 제1사분면에서 만나는 점이다.",
+      "mappedTo": [
+        "h1",
+        "h2",
+        "c",
+        "F",
+        "F'",
+        "P",
+        "Q"
+      ]
+    }
+  ]
+}

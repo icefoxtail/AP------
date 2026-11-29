@@ -1,0 +1,85 @@
+{
+  "capability": "ellipse-figure-v1",
+  "newVisualInformation": [],
+  "conics": [
+    {
+      "id": "h",
+      "kind": "HYPERBOLA",
+      "center": [
+        "0",
+        "0"
+      ],
+      "aSquared": "9",
+      "bSquared": "16",
+      "transverse": "X"
+    },
+    {
+      "id": "c1",
+      "kind": "CIRCLE",
+      "center": [
+        "5",
+        "0"
+      ],
+      "rSquared": "9",
+      "label": "C_1"
+    },
+    {
+      "id": "c2",
+      "kind": "CIRCLE",
+      "center": [
+        "-5",
+        "0"
+      ],
+      "rSquared": "81",
+      "label": "C_2"
+    },
+    {
+      "id": "c",
+      "kind": "CIRCLE",
+      "center": [
+        "6",
+        "4*sqrt(3)"
+      ],
+      "rSquared": "16",
+      "label": "C"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "h",
+      "side": -1
+    },
+    {
+      "id": "P",
+      "kind": "ON_CONIC",
+      "curve": "h",
+      "x": "6",
+      "sign": "POS"
+    }
+  ],
+  "caption": "쌍곡선 위 한 점을 중심으로 한 원과 두 초점 중심 원",
+  "accessibilityDescription": "쌍곡선 위 점 P를 중심으로 한 원이 두 초점 F, F′를 중심으로 한 원에 각각 외접한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "쌍곡선 위의 점 P를 중심으로 한 원은 두 초점을 중심으로 하는 원에 각각 외접한다.",
+      "mappedTo": [
+        "h",
+        "c1",
+        "c2",
+        "c",
+        "F",
+        "F'",
+        "P"
+      ]
+    }
+  ]
+}
