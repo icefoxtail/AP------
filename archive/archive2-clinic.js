@@ -353,7 +353,7 @@
       }
       const catalog = canonical.resolveCatalog({ versionBundle: bundle });
       if (!Array.isArray(catalog?.records) || !catalog.records.length) throw new Error("Archive 2.0 추천 후보 목록이 비어 있습니다.");
-      recommendationCatalog = { catalog, records: catalog.records };
+      recommendationCatalog = { catalog, records: catalog.records, projectionVersion: bundle.projectionVersion };
       return recommendationCatalog;
     })().catch((error) => { recommendationCatalogPromise = null; throw error; });
     return recommendationCatalogPromise;
@@ -547,7 +547,7 @@
           candidates.forEach((candidate, index) => {
             const record = records[index];
             const key = recommendationKey(studentId, candidate.sourceQuestionUid);
-            verifiedByKey[key] = { status: "VERIFIED", record };
+            verifiedByKey[key] = { status: "VERIFIED", record, projectionVersion: candidateCatalog.projectionVersion };
             if (!itemsByStudent[studentId]) itemsByStudent[studentId] = [];
             itemsByStudent[studentId].push(candidate);
           });
