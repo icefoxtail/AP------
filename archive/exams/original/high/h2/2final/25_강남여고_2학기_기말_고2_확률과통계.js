@@ -123,7 +123,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 표준정규분포 곡선에서 -1에서 0까지와 0에서 1까지 두 구간을 칠하고, 대칭이므로 각 넓이가 0.3413으로 같음을 표시한 그림",
     "solutionImageCaption": "P(-1≤Z≤0)=P(0≤Z≤1)=0.3413이므로 P(-1≤Z≤1)=0.3413+0.3413=0.6826이고 정답은 ②이다.",
     "solutionImageSize": "medium",
-    "solutionStatus": "solution_prefix_normalized_pending_math_review",
+    "solutionStatus": "solution_math_verified_hold5",
     "reviewStatus": "final_ready_pending_batch_validation",
     "tags": [
       "기출",
@@ -172,7 +172,7 @@ window.questionBank = [
     "answer": "⑤",
     "answerStatus": "answer_filled_from_answer_pdf_visual_table",
     "solution": "$X\\sim N(10,2^2)$이므로 평균은 $10$, 표준편차는 $2$이다.\n$Z=\\dfrac{X-10}{2}$\n$X=14$를 표준화하면\n$Z=\\dfrac{14-10}{2}=2$이다.\n따라서 $P(X\\le14)=P(Z\\le2)$이고 $a=2$이다.\n따라서 정답은 ⑤이다.",
-    "solutionStatus": "solution_prefix_normalized_pending_math_review",
+    "solutionStatus": "solution_math_verified_hold5",
     "reviewStatus": "final_ready_pending_batch_validation",
     "tags": [
       "기출"
@@ -272,7 +272,7 @@ window.questionBank = [
     "answer": "③",
     "answerStatus": "answer_filled_from_answer_pdf_visual_table",
     "solution": "$Y=2X+5$이므로 평균과 분산을 각각 구한다.\n$E(Y)=2E(X)+5$\n$=2\\times10+5=25$\n상수항 $5$는 분산을 바꾸지 않으므로\n$V(Y)=2^2V(X)$\n$=4\\times4=16$\n따라서\n$E(Y)-V(Y)=25-16=9$\n따라서 정답은 ③이다.",
-    "solutionStatus": "solution_prefix_normalized_pending_math_review",
+    "solutionStatus": "solution_math_verified_hold5",
     "reviewStatus": "final_ready_pending_batch_validation",
     "tags": [
       "기출"
@@ -324,7 +324,7 @@ window.questionBank = [
     "solutionImageAlt": "해설 그림: 평균 m을 중심으로 대칭인 정규분포 곡선에서 48 이하의 왼쪽 꼬리와 52 이상의 오른쪽 꼬리를 같은 넓이 p로 칠했다. 48과 52는 m에서 같은 거리에 있다.",
     "solutionImageCaption": "P(X≥48)=P(X≤52)에서 양쪽의 공통 부분 48≤X≤52를 빼면 P(X≤48)=P(X≥52)이므로 두 꼬리는 대칭이다. 따라서 m-48=52-m이고 2m=100이다. 정답은 ③ 50이다.",
     "solutionImageSize": "medium",
-    "solutionStatus": "solution_prefix_normalized_pending_math_review",
+    "solutionStatus": "solution_math_verified_hold5",
     "reviewStatus": "final_ready_pending_batch_validation",
     "tags": [
       "기출"
@@ -626,7 +626,7 @@ window.questionBank = [
     "answer": "⑤",
     "answerStatus": "answer_filled_from_answer_pdf_visual_table",
     "solution": "같은 모집단, 같은 신뢰도이므로 신뢰상수 $z$와 모집단 표준편차 $\\sigma$는 같다.\n신뢰구간의 길이는 $L=\\dfrac{2z\\sigma}{\\sqrt n}$이다.\n\n표본 크기 $100$에서 길이가 $12$이므로\n$12=\\dfrac{2z\\sigma}{\\sqrt{100}}$\n$12=\\dfrac{2z\\sigma}{10}$\n$2z\\sigma=120$이다.\n\n표본 크기 $n$에서 길이가 $6$이므로\n$6=\\dfrac{120}{\\sqrt n}$\n$\\sqrt n=20$\n$n=400$\n따라서 정답은 ⑤이다.",
-    "solutionStatus": "solution_prefix_normalized_pending_math_review",
+    "solutionStatus": "solution_math_verified_hold5",
     "reviewStatus": "final_ready_pending_batch_validation",
     "tags": [
       "기출"
