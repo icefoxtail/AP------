@@ -207,19 +207,19 @@
     "reviewedExam_m2s2-e021-q8-current-native-20261116": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-e021-q8-current-native-20261116.json"
   },
   "counts": {
-    "records": 1587,
+    "records": 1594,
     "finalL3": 921,
     "finalL4": 901,
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1096,
+    "defaultSelectable": 1103,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1004,
-    "catalogUidDirectJoin": 1587,
+    "automaticEligibleExpected": 1011,
+    "catalogUidDirectJoin": 1594,
     "catalogSourceIdentityRepairJoin": 0,
-    "taxonomyRows": 155
+    "taxonomyRows": 159
   },
   "ownedScopes": [
     {
@@ -387,6 +387,12 @@
     {
       "curriculumKey": "2022",
       "courseKey": "M2-2",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질"
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
       "L1": "삼각형의 성질",
       "L2": "삼각형의 성질"
     }
@@ -2406,6 +2412,58 @@
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
       "supportingItemCount": 5
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "직각삼각형의 합동",
+      "L4": "빗변과 한 예각이 같은 직각삼각형의 합동",
+      "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
+      "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_ANGLE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 2
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "직각삼각형의 합동",
+      "L4": "빗변과 한 변이 같은 직각삼각형의 합동",
+      "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
+      "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_SIDE",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 2
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "삼각형의 외심·내심",
+      "L4": "외심과 내심의 관계",
+      "problemTypeKey": "PT_TRIANGLE_CENTERS",
+      "templateKey": "TPL_TRIANGLE_CENTERS_COMBINED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 1
+    },
+    {
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "삼각형의 외심·내심",
+      "L4": "삼각형의 외심",
+      "problemTypeKey": "PT_TRIANGLE_CENTERS",
+      "templateKey": "TPL_TRIANGLE_CIRCUMCENTER",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "supportingItemCount": 2
     }
   ],
   "records": [
@@ -9529,6 +9587,108 @@
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
     },
     {
+      "questionUid": "qid_v1_11a1cdae264cc0feec49a5783418726bd9478e0cae8573b83fa5f4b59371ef4c",
+      "sourceArchiveFile": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "sourceFingerprint": "ce87bc1e8b981f3bd55c947803ddc6c3e0834d6ad90136bd89559124de07ce95",
+      "contentFingerprint": "29394934880392cb93f8dd0125c1d70508d3f9255c19514277b17ff75ba18fc4",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+      "subUnit": "삼각형의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
+      "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_SIDE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-11a1cdae264cc0fe-134b9e09f7eb4f847bba333f",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5bb0a8d1b867-694901b5",
+        "judge": "dots",
+        "rationale": "BM=CM과 MD=ME로 직각삼각형MDB와MEC가 RHS합동이어서 B=C=32도,A=116도이다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "a0be5cf88d79803b393fa17ac61ff029bb4753a888039c6bbe626f5a207ba605",
+        "judgedContentFingerprint": "29394934880392cb93f8dd0125c1d70508d3f9255c19514277b17ff75ba18fc4",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "8aa539f4040244e4b53e548c682313d4bcc5f36d745a4197dccb6df2bfd7fd58",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5bb0a8d1b867-694901b5.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "level": "중",
+      "primaryMethod": "RHS 합동으로 꼭짓각 연결",
+      "decisiveStep": "중점에서 얻은 같은 빗변과 같은 수선 길이로 두 직각삼각형의 대응각을 정한다.",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "직각삼각형의 합동",
+      "L4": "빗변과 한 변이 같은 직각삼각형의 합동",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-11a1cdae264cc0fe-134b9e09f7eb4f847bba333f.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js#22",
+      "approvedSourceFingerprint": "ce87bc1e8b981f3bd55c947803ddc6c3e0834d6ad90136bd89559124de07ce95",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_11fb97d733aa6cdda5e45ade3ab95c5f25a563021562e75e0c1a252e03ae0cd1",
       "sourceArchiveFile": "original/middle/m2/2mid/23_향림중_2학기_중간_중2_수학.js",
       "sourceOrdinal": 13,
@@ -13339,7 +13499,7 @@
       "sourceOrdinal": 11,
       "sourceQuestionNo": "11",
       "sourceFingerprint": "55884b71e2003c998e31aada08837e7bdfd6938ae966e9ba377cde5df8b142ff",
-      "contentFingerprint": "39d976179d26db45d699ee7a1b5fb0f859475ccf88286a4e7c5a49cd017e0ccf",
+      "contentFingerprint": "662c80283b11677312d7b83024b116ed61ca803de4e5c4c164aa4f2093072b79",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-05",
       "standardUnit": "도형의 성질",
@@ -13367,7 +13527,7 @@
         "condition": "approved_final_qa",
         "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.6:exam-final_qa-v2:m2s2-binding68-20261115-E004",
+      "metadataRevision": "archive-main-merge-meta-v1:main-1a8ec1b864d11315-8ef83b2a0498759b06877a05",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-binding68-20261115-E004.json"
@@ -13391,12 +13551,18 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-1a8ec1b864d11315-8ef83b2a0498759b06877a05.json"
+      ],
       "sourceIdentity": "original/middle/m2/2mid/26_팔마중_2학기_중간_중2_기출.js#11",
       "approvedSourceFingerprint": "55884b71e2003c998e31aada08837e7bdfd6938ae966e9ba377cde5df8b142ff",
       "legacyLevel": "상",
@@ -34281,6 +34447,108 @@
       "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
     },
     {
+      "questionUid": "qid_v1_473e805328911eff8d6a4e9b0922c5422b2f8ffefb2ddeb844ebb3094aae30b8",
+      "sourceArchiveFile": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "sourceFingerprint": "adff5fd540b9fd4a708c859d2322ba66c4e01a3ffb8aff5f6d97cdde09d12104",
+      "contentFingerprint": "cb9954c265030b11a8cf908868dd2d19fe414e29bfb1c0aa2e9cfc47ad08a722",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+      "subUnit": "삼각형의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
+      "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_ANGLE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-473e805328911eff-812ceb66a9a00349cdbd7335",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5bb0a8d1b867-694901b5",
+        "judge": "dots",
+        "rationale": "공통빗변AD와 이등분각으로 ADE와 ADC가 RHA합동이어서 AE=6,DE=DC를 얻고 각이등분선비로 DC=3이므로 BDE넓이6이다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "6a42561e8c184c33097e57c8781462f55b2b468366b574cbec840f8d5a3bf5e0",
+        "judgedContentFingerprint": "cb9954c265030b11a8cf908868dd2d19fe414e29bfb1c0aa2e9cfc47ad08a722",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "209e01e9c2bd0b69645ff06f49174c0878d51588c138f3c239eb94514564f0c8",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5bb0a8d1b867-694901b5.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "level": "중",
+      "primaryMethod": "각의 이등분선의 대변 분할비",
+      "decisiveStep": "RHA 합동으로 높이를 대응시키고 각 이등분선의 변 분할비로 그 높이를 수치화한다.",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "직각삼각형의 합동",
+      "L4": "빗변과 한 예각이 같은 직각삼각형의 합동",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-473e805328911eff-812ceb66a9a00349cdbd7335.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js#4",
+      "approvedSourceFingerprint": "adff5fd540b9fd4a708c859d2322ba66c4e01a3ffb8aff5f6d97cdde09d12104",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_47b8ca04958c8c34a48674307107ec39c67ae6cc678578f5500481e13e84c499",
       "sourceArchiveFile": "original/middle/m3/2mid/22_연향중_2학기_중간_중3_수학.js",
       "sourceOrdinal": 2,
@@ -34542,6 +34810,113 @@
       "defaultSelectable": true,
       "sourceIdentity": "original/middle/m2/2mid/26_신흥중_2학기_중간_중2_기출.js#12",
       "approvedSourceFingerprint": "9daf103eeaed547d0029f53618ef5b8a5cbac54d68d0910aef57f4b5ef6bbabe",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    },
+    {
+      "questionUid": "qid_v1_4828ff112fccff971e2c01da41848a59aa52b71af3f98e3127c112b44ba05d9f",
+      "sourceArchiveFile": "original/middle/m2/2mid/26_팔마중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "sourceFingerprint": "cbbb42637c294f8ca8516407d51010dc4e0ea6aa65f335027a6f179c04808719",
+      "contentFingerprint": "77321a633afab26fa0b46e481f371ba45c0d64026e09126112f060fcde81df1a",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+      "subUnit": "삼각형의 성질",
+      "conceptClusterKey": "TRIANGLE_PROPERTIES",
+      "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
+      "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_SIDE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-4828ff112fccff97-f8b3d25f20ad4282060bf3e1",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-56b091245b7d-3737e74c",
+        "judge": "dots",
+        "rationale": "직각삼각형 ADE와 ACE는 공통빗변AE와 AD=AC로 RHS합동이므로 DE=CE=6이다. BDE는45도 직각이등변삼각형이라 BD=6,넓이18이다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "40c47a7a64b4c3961ef73f86ce19868e2e53ce4340d2d830a530756eb003f41c",
+        "judgedContentFingerprint": "77321a633afab26fa0b46e481f371ba45c0d64026e09126112f060fcde81df1a",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "e189db2cfeee8614779fe22aa30944867f47509e707ad1e2fa6e5f393b736371",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-56b091245b7d-3737e74c.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_ISOSCELES_TRIANGLE",
+          "templateKey": "TPL_ISOSCELES_CONVERSE",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "level": "상",
+      "primaryMethod": "각 연쇄로 마지막 이등변삼각형 판정",
+      "decisiveStep": "직각이등변과 AD=AC의 밑각을 이어 CDE의 두 각이 같음을 찾아 DE=CE로 목표 넓이의 길이를 정한다.",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "직각삼각형의 합동",
+      "L4": "빗변과 한 변이 같은 직각삼각형의 합동",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-4828ff112fccff97-f8b3d25f20ad4282060bf3e1.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2mid/26_팔마중_2학기_중간_중2_기출.js#13",
+      "approvedSourceFingerprint": "cbbb42637c294f8ca8516407d51010dc4e0ea6aa65f335027a6f179c04808719",
       "legacyLevel": "상",
       "runtimeSelectable": true
     },
@@ -54831,7 +55206,7 @@
       "sourceOrdinal": 20,
       "sourceQuestionNo": "20",
       "sourceFingerprint": "cc0b27a4fed46b34eb60c06b91a6a4c89d57e3e34543f9403d4dcc13695e0122",
-      "contentFingerprint": "bf3d976adf6a9ae9b3c8a0a5cc52878e26d36b46e246c80cfa9412638d287076",
+      "contentFingerprint": "e3ad3fe1b7cbb113b2e3aeb0c9c35bb605eddc00c3254943d321f32af14038a4",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-05",
       "standardUnit": "도형의 성질",
@@ -54861,7 +55236,7 @@
         "condition": "approved_final_qa",
         "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.6:exam-final_qa-v2:m2s2-binding68-20261115-E001",
+      "metadataRevision": "archive-main-merge-meta-v1:main-6f25a0dbdc503c31-57286eb6fc0576ec23c13f34",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-binding68-20261115-E001.json"
@@ -54885,12 +55260,18 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-6f25a0dbdc503c31-57286eb6fc0576ec23c13f34.json"
+      ],
       "sourceIdentity": "original/middle/m2/2mid/26_신흥중_2학기_중간_중2_기출.js#20",
       "approvedSourceFingerprint": "cc0b27a4fed46b34eb60c06b91a6a4c89d57e3e34543f9403d4dcc13695e0122",
       "legacyLevel": "상",
@@ -67003,6 +67384,108 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_83b21eb59b645d3b3bff1cad9459a86bc21a404886522d315ec5d5b02ec35445",
+      "sourceArchiveFile": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "sourceFingerprint": "9af0bcfe51eb499a9dbf01bea85a384df03b6bfe1d845f0116f17ae6ef4c9876",
+      "contentFingerprint": "6ec212d03b5665de972d101f294c238eb3826fdbbb336980d8c04c039df1638f",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+      "subUnit": "삼각형의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_TRIANGLE_CENTERS",
+      "templateKey": "TPL_TRIANGLE_CIRCUMCENTER",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-83b21eb59b645d3b-392362ef05d7e277e74752f9",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 4,
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5bb0a8d1b867-694901b5",
+        "judge": "dots",
+        "rationale": "중심각AOB=128도에서 밑각26도씩을 얻어 ADB+BEA=308-(A+B)=308-116=192도이다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "78343259cb4245536139990c5bb7d83a5a84755969b6879f26dc56be67b27eba",
+        "judgedContentFingerprint": "6ec212d03b5665de972d101f294c238eb3826fdbbb336980d8c04c039df1638f",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "505e1b484fc24e6cdc3772d0020d6ce7b8749d7e7b9dc4606209f5622d6147c3",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5bb0a8d1b867-694901b5.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "level": "상",
+      "primaryMethod": "외심 중심각과 보조삼각형 내각합",
+      "decisiveStep": "외심의 중심각으로 밑각을 정한 뒤 두 삼각형의 내각 합을 더해 미지의 원래 두 각을 소거한다.",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "삼각형의 외심·내심",
+      "L4": "삼각형의 외심",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-83b21eb59b645d3b-392362ef05d7e277e74752f9.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js#6",
+      "approvedSourceFingerprint": "9af0bcfe51eb499a9dbf01bea85a384df03b6bfe1d845f0116f17ae6ef4c9876",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_83c868a00a7bd02d053c30f0b88f53c78509312725dd82848b7d3652a917371a",
       "sourceArchiveFile": "original/middle/m3/2final/21_동산중_2학기_기말_중3_수학.js",
       "sourceOrdinal": 14,
@@ -73220,7 +73703,7 @@
       "sourceOrdinal": 23,
       "sourceQuestionNo": "23",
       "sourceFingerprint": "e9d848c8d9b541ff34ceefbfc9386467f75f0a432cd0037eacf3fbc2a96a6c93",
-      "contentFingerprint": "c4e1634a0b3be3dee97492f29faf18579fe861d7cdfa95589f498b2f045bb3b6",
+      "contentFingerprint": "d927e7940fc2f8345bdbc0b6b95fced2d8e1e586dd15ede5ce08ee646a5ab5e0",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-05",
       "standardUnit": "도형의 성질",
@@ -73248,7 +73731,7 @@
         "condition": "approved_final_qa",
         "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.6:exam-final_qa-v2:m2s2-binding68-20261115-E001",
+      "metadataRevision": "archive-main-merge-meta-v1:main-901eef0e0ae24570-09e35515a8703c88e22724c4",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-binding68-20261115-E001.json"
@@ -73272,12 +73755,18 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-901eef0e0ae24570-09e35515a8703c88e22724c4.json"
+      ],
       "sourceIdentity": "original/middle/m2/2mid/26_신흥중_2학기_중간_중2_기출.js#23",
       "approvedSourceFingerprint": "e9d848c8d9b541ff34ceefbfc9386467f75f0a432cd0037eacf3fbc2a96a6c93",
       "legacyLevel": "상",
@@ -85829,7 +86318,7 @@
       "sourceOrdinal": 20,
       "sourceQuestionNo": "20",
       "sourceFingerprint": "0a051d05da8fd548711d234b0435245439b673cc34f80ff3fb21eff0aa58e1b6",
-      "contentFingerprint": "bf465320c693205ab29159244dd278e80c7fcd98e95c35da1a762541c52d9674",
+      "contentFingerprint": "25a1478c2369717be76a6638577c882911378956f1c1ef1f8332c1a1d32b024d",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-06",
       "standardUnit": "도형의 닮음",
@@ -85857,7 +86346,7 @@
         "condition": "approved_final_qa",
         "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.6:exam-final_qa-v2:m2s2-binding68-20261115-E002",
+      "metadataRevision": "archive-main-merge-meta-v1:main-a623d41ef207a4d3-b9cf8188fd28622b590613ef",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-binding68-20261115-E002.json"
@@ -85887,12 +86376,18 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-a623d41ef207a4d3-b9cf8188fd28622b590613ef.json"
+      ],
       "sourceIdentity": "original/middle/m2/2mid/26_왕운중_2학기_중간_중2_기출.js#20",
       "approvedSourceFingerprint": "0a051d05da8fd548711d234b0435245439b673cc34f80ff3fb21eff0aa58e1b6",
       "legacyLevel": "하",
@@ -100646,6 +101141,108 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_c29bbeac51e96ead7a8c7100c7494e31e31b64692549a17962c8f5be109cf6a8",
+      "sourceArchiveFile": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 24,
+      "sourceQuestionNo": "24",
+      "sourceFingerprint": "9cb982ee4e961490e74e7c51e40eb17261fb9c13c86db7f4cfe3532a6588cb64",
+      "contentFingerprint": "fe5192b1998976a87b140bc3828f0f47d9d2d14bf7292dd628bbbf3ff9e0faf8",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+      "subUnit": "삼각형의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
+      "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_ANGLE",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "NONE",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-c29bbeac51e96ead-79447487e5be80c027770c48",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-5bb0a8d1b867-694901b5",
+        "judge": "dots",
+        "rationale": "마름모의 같은 빗변AB=AD와 예각64도로 ABP와 ADQ가 RHA합동이어서 AP=AQ,PAQ=64도의 이등변삼각형 밑각x=58도이다.",
+        "scope": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "479bc85c534ea2b2c0b93c333b01e35f2c2cfedae5615572a23eea3d72626cdc",
+        "judgedContentFingerprint": "fe5192b1998976a87b140bc3828f0f47d9d2d14bf7292dd628bbbf3ff9e0faf8",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "38746fd1e963de87869ad12cfea8fb3bf0f7611b8f6ffff67dfbc9d1b8b326cb",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2mid.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-5bb0a8d1b867-694901b5.json",
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
+      "level": "중",
+      "primaryMethod": "RHA 합동으로 이등변삼각형 구성",
+      "decisiveStep": "마름모에서 같은 빗변·예각을 얻어 수선 삼각형을 RHA 합동으로 만들고 두 수선의 같은 길이를 이용한다.",
+      "curriculum": "2022",
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "직각삼각형의 합동",
+      "L4": "빗변과 한 예각이 같은 직각삼각형의 합동",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-c29bbeac51e96ead-79447487e5be80c027770c48.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2mid/26_왕의중_2학기_중간_중2_기출.js#24",
+      "approvedSourceFingerprint": "9cb982ee4e961490e74e7c51e40eb17261fb9c13c86db7f4cfe3532a6588cb64",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_c2f698969ecc2c3a25f4a02f14dedfdac862634ee41cfc129fc818430ad3fb9c",
       "sourceArchiveFile": "original/middle/m3/2final/25_연향중_2학기_기말_중3_기출.js",
       "sourceOrdinal": 4,
@@ -105506,6 +106103,81 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_cd21d3215b4816bee2c8d2e60126d13112bb2118d6c6b0fa049a284c5930cca1",
+      "sourceArchiveFile": "original/middle/m2/2mid/26_왕운중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "sourceFingerprint": "a7b3aa835748d6c5d640efea3d050b0cef0abb5cb439dfa0831c436b137a94d2",
+      "contentFingerprint": "9f2d369889c19c7730eb42e7054c33129e93766a61030b9b0889d3da020b7645",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+      "subUnit": "삼각형의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_TRIANGLE_CENTERS",
+      "templateKey": "TPL_TRIANGLE_CENTERS_COMBINED",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "INTERDEPENDENT",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-cd21d3215b4816be-17d036471acd0f0aec6cc286",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "curriculum": "2022",
+      "level": "중",
+      "primaryMethod": "내심각에서 꼭짓각을 복원하고 외심각과 비교",
+      "decisiveStep": "A=36, 밑각72를 구한 뒤 OBC54와 IBC36의 차를 취한다.",
+      "rpmPrimaryPath": {
+        "majorUnit": "삼각형의 성질",
+        "midUnit": "삼각형의 외심과 내심",
+        "l3": "외접원·내접원 활용",
+        "l4": "외심·내심을 이용한 복합도형"
+      },
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "삼각형의 외심·내심",
+      "L4": "외심과 내심의 관계",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-cd21d3215b4816be-17d036471acd0f0aec6cc286.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2mid/26_왕운중_2학기_중간_중2_기출.js#8",
+      "approvedSourceFingerprint": "a7b3aa835748d6c5d640efea3d050b0cef0abb5cb439dfa0831c436b137a94d2",
+      "legacyLevel": "중",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_cd253142b9b146b73dad00fade31e4c3529bc3aa65e7c235deb347f29ec452e2",
       "sourceArchiveFile": "original/middle/m3/2mid/24_연향중_2학기_중간_중3_수학.js",
       "sourceOrdinal": 11,
@@ -106439,7 +107111,7 @@
       "sourceOrdinal": 19,
       "sourceQuestionNo": "19",
       "sourceFingerprint": "3e197df03e615cee448367c30c6999555bad52b74f3c09ce8b5cf2f6857356a3",
-      "contentFingerprint": "21613bd93b04d1b897d9fccb2e64ef8d1c6fbc754e3ba3f4a5c5b11612d7c9e1",
+      "contentFingerprint": "2343cb175eb7859af82513a8692de97de26387b8e80e307f0d30c2b431128b16",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-06",
       "standardUnit": "도형의 닮음",
@@ -106469,7 +107141,7 @@
         "condition": "approved_final_qa",
         "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.6:exam-final_qa-v2:m2s2-binding68-20261115-E001",
+      "metadataRevision": "archive-main-merge-meta-v1:main-ceb8b9def9b97d91-2b68c0ced391d7997aaa9fa6",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-binding68-20261115-E001.json"
@@ -106493,12 +107165,18 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-ceb8b9def9b97d91-2b68c0ced391d7997aaa9fa6.json"
+      ],
       "sourceIdentity": "original/middle/m2/2mid/26_신흥중_2학기_중간_중2_기출.js#19",
       "approvedSourceFingerprint": "3e197df03e615cee448367c30c6999555bad52b74f3c09ce8b5cf2f6857356a3",
       "legacyLevel": "상",
@@ -114567,7 +115245,7 @@
       "sourceOrdinal": 11,
       "sourceQuestionNo": "11",
       "sourceFingerprint": "26ad7a104c818ba762999754cdc49b81a88498984373eacebd8d21095e860e0d",
-      "contentFingerprint": "1b8ed71a41bb69427a5aaf3d2685bde7ed985061919f873d68a05172432871e9",
+      "contentFingerprint": "516eecd218f8fbc74ebcd5a125b0dad8df31593527445e9870a92e13fa744c2c",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-06",
       "standardUnit": "도형의 닮음",
@@ -114595,7 +115273,7 @@
         "condition": "approved_final_qa",
         "integrationPattern": "approved_final_qa"
       },
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.6:exam-final_qa-v2:m2s2-binding68-20261115-E001",
+      "metadataRevision": "archive-main-merge-meta-v1:main-e16f274a3d8274b0-0a61100e4a0c2bd8bcdcce0f",
       "approvalEvidence": [
         "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs",
         "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/m2s2-binding68-20261115-E001.json"
@@ -114619,12 +115297,18 @@
       "projectionStatus": "REUSE",
       "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.6",
+      "metaFoundationPackVersion": "1.0.16",
       "metaFoundationHoldReason": null,
       "l3Disposition": "ASSIGNED",
       "l4Disposition": "ASSIGNED",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-e16f274a3d8274b0-0a61100e4a0c2bd8bcdcce0f.json"
+      ],
       "sourceIdentity": "original/middle/m2/2mid/26_신흥중_2학기_중간_중2_기출.js#11",
       "approvedSourceFingerprint": "26ad7a104c818ba762999754cdc49b81a88498984373eacebd8d21095e860e0d",
       "legacyLevel": "하",
@@ -125625,6 +126309,81 @@
       "runtimeSelectable": true
     },
     {
+      "questionUid": "qid_v1_f62bc9fc8c204af9a2d208988d8fccd0507b021a63f3029251960943d1768889",
+      "sourceArchiveFile": "original/middle/m2/2mid/26_왕운중_2학기_중간_중2_기출.js",
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "sourceFingerprint": "ed10db1ea8d9439d6d63f726fa149b4dece69c4c0e89a0b7724dcfba957dcd05",
+      "contentFingerprint": "78a6b47d5ccf48474ee0b8154cc03a3a7f08e3b23cf6c87f45981459638ed53c",
+      "standardCourse": "중2 수학",
+      "standardUnitKey": "M2-05",
+      "standardUnit": "도형의 성질",
+      "subUnitKey": "M2-05-TRIANGLE_PROPERTIES",
+      "subUnit": "삼각형의 성질",
+      "conceptClusterKey": "",
+      "problemTypeKey": "PT_TRIANGLE_CENTERS",
+      "templateKey": "TPL_TRIANGLE_CIRCUMCENTER",
+      "crossConceptKeys": [],
+      "secondaryConceptKeys": [],
+      "conditionKeys": [],
+      "integrationPattern": "REINTERPRETATION",
+      "tagConfidence": "review_required",
+      "tagStatus": "review_required",
+      "reviewStatus": "review_required",
+      "metadataStatus": "registration_pending_semantic_review",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "manual_review_pending",
+        "problemType": "manual_review_pending",
+        "template": "manual_review_pending",
+        "difficulty": "source_unreviewed"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-f62bc9fc8c204af9-5c213864d00e535b63207f4f",
+      "approvalEvidence": [
+        "archive/tools/intelligence/sync-pending-question-metadata-v1.mjs"
+      ],
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "curriculum": "2022",
+      "level": "하",
+      "primaryMethod": "접은 선을 수직이등분선으로 해석해 외심 판정",
+      "decisiveStep": "두 수직이등분선의 교점을 외심으로 확인하고 중심각·등거리 진술을 검토한다.",
+      "rpmPrimaryPath": {
+        "majorUnit": "삼각형의 성질",
+        "midUnit": "삼각형의 외심과 내심",
+        "l3": "외심",
+        "l4": "수직이등분선과 외심"
+      },
+      "curriculumKey": "2022",
+      "courseKey": "중2 수학",
+      "L1": "삼각형의 성질",
+      "L2": "삼각형의 성질",
+      "L3": "삼각형의 외심·내심",
+      "L4": "삼각형의 외심",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
+      "metaFoundationPackId": "MIDDLE_GEOMETRY",
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-f62bc9fc8c204af9-5c213864d00e535b63207f4f.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2mid/26_왕운중_2학기_중간_중2_기출.js#9",
+      "approvedSourceFingerprint": "ed10db1ea8d9439d6d63f726fa149b4dece69c4c0e89a0b7724dcfba957dcd05",
+      "legacyLevel": "하",
+      "runtimeSelectable": true
+    },
+    {
       "questionUid": "qid_v1_f6ba276aa54d160612353a780681f341dec48a239c8bacaefc57df78aef71add",
       "sourceArchiveFile": "original/middle/m3/2mid/26_왕운중_2학기_중간_중3_기출.js",
       "sourceOrdinal": 10,
@@ -131222,7 +131981,7 @@
   },
   "usage": {
     "schemaVersion": "archive-reviewed-runtime-usage-v1",
-    "records": 1587,
+    "records": 1594,
     "problemTypes": [
       {
         "key": "PT_CIRCLE_ANGLE_RELATIONS",
@@ -132199,9 +132958,10 @@
       },
       {
         "key": "PT_RIGHT_TRIANGLE_CONGRUENCE",
-        "count": 31,
+        "count": 35,
         "questionUids": [
           "qid_v1_010d977d0827aa4d3e791212a20950580803d68b8f456496cdc5e3bd1ea14415",
+          "qid_v1_11a1cdae264cc0feec49a5783418726bd9478e0cae8573b83fa5f4b59371ef4c",
           "qid_v1_1ebbad7ce98e6ba9e27dfc3ec5893095633653ab3fcc94c198a8df3f9fa73950",
           "qid_v1_21c7eb29cbe6be44f3123d723245b692cd113ac1cf381bc4266a259d34e3a8f8",
           "qid_v1_2617c93580d88efbf74f9b780f119735d761afb3fbb1f32c9cbdff6ba552574e",
@@ -132212,6 +132972,8 @@
           "qid_v1_3f70e51fcbb651f7504dcf0e38089c9f103e4a361cb99d3b8ec9d3c0e9547bc9",
           "qid_v1_3fcc44938912568f8136ed7e3467ec33b6937bf93587acc4af6ad7f5c69369fb",
           "qid_v1_4484ddf0d81ff0a2bae5a88e95a9972eddb46b205f57ca8d56d907ff7b3b369f",
+          "qid_v1_473e805328911eff8d6a4e9b0922c5422b2f8ffefb2ddeb844ebb3094aae30b8",
+          "qid_v1_4828ff112fccff971e2c01da41848a59aa52b71af3f98e3127c112b44ba05d9f",
           "qid_v1_678a6ce0df51fd0073757798ba501fd278f3f89c562d8f88bc7b7ad7eb6eb09d",
           "qid_v1_690290ce536c25bf0faaf7fc85faf8b79473bd4791ba7a06b2dbfb0a35a1ae65",
           "qid_v1_69881034f7dde819ed1a2eaf0d4de808efbf9c724d6c402bbcfcd9ac4235d250",
@@ -132227,6 +132989,7 @@
           "qid_v1_bb041a51a6cb613d8a6d33bb2ef938a5d31aea93e4005a3dbf2055c2c64018fb",
           "qid_v1_bef22d99e615a1ba54cb64cf019e10db9523686aa57ccae67984c3442b185f1e",
           "qid_v1_bfacf66f0d31dc54d139693878dcd757f0e3643f8fd80fd79b2202331e0f7af5",
+          "qid_v1_c29bbeac51e96ead7a8c7100c7494e31e31b64692549a17962c8f5be109cf6a8",
           "qid_v1_c32da9ac829d6a224ef8fe613a3170fba405e9d0d57379e6b9cb4e6c141593bf",
           "qid_v1_c5b07c11f914f9d6addd00cf47bf1b6449d1f21d5ae5d98bbd23dafe2d41d6d4",
           "qid_v1_c8c011841066ee28a93fce7a86c89f102c9f371de4d2fe011803006b57751f63",
@@ -132306,7 +133069,7 @@
       },
       {
         "key": "PT_TRIANGLE_CENTERS",
-        "count": 103,
+        "count": 106,
         "questionUids": [
           "qid_v1_01b63ab1f20fee132af096170dcf8e8f4d99023cfa56b2e8b94c225f8240c748",
           "qid_v1_029e922c45313570290b440c270cb1a0a2b5f53544b6db7a6e0f1fd326df983c",
@@ -132357,6 +133120,7 @@
           "qid_v1_77d55d70ddb1e6a4618172db7a8504ebbb7e216d79e4e35e7809c6bf9a6968dd",
           "qid_v1_8198263fbeeaf9c2750683b42669fb1902881ab1b4becee81688f24eebbaa755",
           "qid_v1_82dc683c910fada2ae58952c36b18b9beb80ced6f715643551607a7b493e20cc",
+          "qid_v1_83b21eb59b645d3b3bff1cad9459a86bc21a404886522d315ec5d5b02ec35445",
           "qid_v1_8990c9c9fa76871210a4690b9e27e1f43bab743072b3235f224d0b2d20d5da58",
           "qid_v1_8c4d512391fa87f2de53eb61fde93ce1dbcb9e8c52262e6ed1298fe139f893dd",
           "qid_v1_8cc219e82cc1a8dd6da9dc8c010a4cea0462aebb2cad2a3d90eb45a1ec3c9946",
@@ -132388,6 +133152,7 @@
           "qid_v1_bcaffd2248f2b961017c8f134b1652fe281e413c6394453bc1d9e4982d7e036f",
           "qid_v1_bda210e82412d550c6aca259a8001852baec3b8448d61fdaabee05436336630e",
           "qid_v1_c5524a8bff9d8bad7279da2327a470ceef7ef562f69759fc5d3b0000d9e08cef",
+          "qid_v1_cd21d3215b4816bee2c8d2e60126d13112bb2118d6c6b0fa049a284c5930cca1",
           "qid_v1_d260452eb4b9eeab948cf46d6861aba3e37da755dc333f670f589ca34c912220",
           "qid_v1_d263b796e661da93d9dc42c1519a0f064c1fe87d40f95c80a12e45d1e0cd7ffe",
           "qid_v1_d43950eb8a22074e6518dd8ac547397f263c1e451417a369ee03b5a0cc940f6d",
@@ -132409,6 +133174,7 @@
           "qid_v1_f1473c191ceaaa86984612468f6b15562fe8f25280f97fa5b40cec7693124d9c",
           "qid_v1_f17d85178c629c93d5f0976c87b55dc1dc34058bb59d1f1d06c55deca7ba1e78",
           "qid_v1_f356d5785592a178a18e294edf78033fbe4b3bba0124ad8a4846b8d44d909788",
+          "qid_v1_f62bc9fc8c204af9a2d208988d8fccd0507b021a63f3029251960943d1768889",
           "qid_v1_f867386595af4f85ce29e7ce9d88ded95c6ad8c288eceb582812d0b4b8d171f7",
           "qid_v1_ff1dc767a640fdee74cdbea30d2f09c870192cb4eb392792f9ad0d7544ad82a7"
         ]
@@ -134021,7 +134787,7 @@
       },
       {
         "key": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_ANGLE",
-        "count": 18,
+        "count": 20,
         "questionUids": [
           "qid_v1_010d977d0827aa4d3e791212a20950580803d68b8f456496cdc5e3bd1ea14415",
           "qid_v1_21c7eb29cbe6be44f3123d723245b692cd113ac1cf381bc4266a259d34e3a8f8",
@@ -134030,6 +134796,7 @@
           "qid_v1_3583e434442f9a996975a0a188ce969409c6fd8804bba6c0768378b443975a0e",
           "qid_v1_3e3632da90a08a2aea2595516ff497d8f10ece7b3f3774c1a985bd816eb6f69b",
           "qid_v1_3fcc44938912568f8136ed7e3467ec33b6937bf93587acc4af6ad7f5c69369fb",
+          "qid_v1_473e805328911eff8d6a4e9b0922c5422b2f8ffefb2ddeb844ebb3094aae30b8",
           "qid_v1_678a6ce0df51fd0073757798ba501fd278f3f89c562d8f88bc7b7ad7eb6eb09d",
           "qid_v1_690290ce536c25bf0faaf7fc85faf8b79473bd4791ba7a06b2dbfb0a35a1ae65",
           "qid_v1_69881034f7dde819ed1a2eaf0d4de808efbf9c724d6c402bbcfcd9ac4235d250",
@@ -134039,18 +134806,21 @@
           "qid_v1_a30434db189c2256d5a5cea2f8f358b1743ce68f2d33ac5059106c33b3c2d0fa",
           "qid_v1_b7af638d46df7d67148898afcbc38f2e027bf8b553feeb77470402199dce2b65",
           "qid_v1_bef22d99e615a1ba54cb64cf019e10db9523686aa57ccae67984c3442b185f1e",
+          "qid_v1_c29bbeac51e96ead7a8c7100c7494e31e31b64692549a17962c8f5be109cf6a8",
           "qid_v1_c8c011841066ee28a93fce7a86c89f102c9f371de4d2fe011803006b57751f63",
           "qid_v1_e008cc68f69707730a000c9063558b24f6d943a0d3701d34f05dbdfc8f088e8a"
         ]
       },
       {
         "key": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_SIDE",
-        "count": 10,
+        "count": 12,
         "questionUids": [
+          "qid_v1_11a1cdae264cc0feec49a5783418726bd9478e0cae8573b83fa5f4b59371ef4c",
           "qid_v1_1ebbad7ce98e6ba9e27dfc3ec5893095633653ab3fcc94c198a8df3f9fa73950",
           "qid_v1_2617c93580d88efbf74f9b780f119735d761afb3fbb1f32c9cbdff6ba552574e",
           "qid_v1_3f70e51fcbb651f7504dcf0e38089c9f103e4a361cb99d3b8ec9d3c0e9547bc9",
           "qid_v1_4484ddf0d81ff0a2bae5a88e95a9972eddb46b205f57ca8d56d907ff7b3b369f",
+          "qid_v1_4828ff112fccff971e2c01da41848a59aa52b71af3f98e3127c112b44ba05d9f",
           "qid_v1_8d5adb66553e5a1bd552ef118800a9e9daa315723365055741bff1a87eafa26d",
           "qid_v1_a3047d2a6e253922761d082f7b146c7cb570c1c909441a6f3421c595e67c51fa",
           "qid_v1_b37b517aae3d99c5a2cc5f5adf764888c7c377e99785918cceacd7290dc5c49c",
@@ -134203,7 +134973,7 @@
       },
       {
         "key": "TPL_TRIANGLE_CENTERS_COMBINED",
-        "count": 22,
+        "count": 23,
         "questionUids": [
           "qid_v1_25fe097323a6a80cf63624ebbb0a10a4b617882031ac800b18e45ec6ac0a0b31",
           "qid_v1_39e681e8b65b3283f5dfd0124025172f724a2c49209e67f85a941745c863f365",
@@ -134223,6 +134993,7 @@
           "qid_v1_a8f6074dd81823cca2bee7bad4f3a7c9dcc2d64f3e0e19eb4ec69956089139f6",
           "qid_v1_bcaffd2248f2b961017c8f134b1652fe281e413c6394453bc1d9e4982d7e036f",
           "qid_v1_c5524a8bff9d8bad7279da2327a470ceef7ef562f69759fc5d3b0000d9e08cef",
+          "qid_v1_cd21d3215b4816bee2c8d2e60126d13112bb2118d6c6b0fa049a284c5930cca1",
           "qid_v1_d51fcaa9d38ad85c26bcccf8e01fa07e14299e7aca2728d32c5b129fd2bb9c4e",
           "qid_v1_e2b72faac9c9014cbe224d70a4fa9e4779bc00ad402cdcdbd49cd2cbd455507c",
           "qid_v1_ef57fb008902f90036c78058ab67d85be4d5ba1ee70cf47afd29cdf2d6db76a9",
@@ -134248,7 +135019,7 @@
       },
       {
         "key": "TPL_TRIANGLE_CIRCUMCENTER",
-        "count": 33,
+        "count": 35,
         "questionUids": [
           "qid_v1_05daec14579c8b0ad326ad3ba39d161c8ff6564afc7d2ba08840126422e57601",
           "qid_v1_0aef5c619ecaca39ef3db1c007a6fcc085d4b7dfa4a6bedd7a8750bb3233a00a",
@@ -134266,6 +135037,7 @@
           "qid_v1_60bbe428780c7a29cbb9d7eadaca8c51c14947e59328186e74c10641f7bf8ea5",
           "qid_v1_6f27c6580bf6c0e70e73ee3a115c0089c2c31c370824eaa37ea0cfbfe2766cfe",
           "qid_v1_75c2233a428ba22bc5357cce7eabd999b2eb9a5a51c54ffa71a07e64ee43f3e1",
+          "qid_v1_83b21eb59b645d3b3bff1cad9459a86bc21a404886522d315ec5d5b02ec35445",
           "qid_v1_8f01c7918a339e4600d1a572b93e0b43e4fb0efc1306cf8bc6641f7983e803d2",
           "qid_v1_9ea18a37f6c8ed3bd5fe2def19abf6d549cc71a78c4f8af15f927c9e540ac895",
           "qid_v1_aa3817a7415824131cc15cfba245b0cae4ce9f0df2cbd2e4f6428047c83754c6",
@@ -134282,6 +135054,7 @@
           "qid_v1_e7bf3dae338a52636f3a4a8a1060b4f8b3fcc5c389a251c4b1e0b7e2f226ed5b",
           "qid_v1_ef2f75003ed913b20f7bb4d1482589a1566675e22862440bf9c035c2da9b8490",
           "qid_v1_f17d85178c629c93d5f0976c87b55dc1dc34058bb59d1f1d06c55deca7ba1e78",
+          "qid_v1_f62bc9fc8c204af9a2d208988d8fccd0507b021a63f3029251960943d1768889",
           "qid_v1_f867386595af4f85ce29e7ce9d88ded95c6ad8c288eceb582812d0b4b8d171f7"
         ]
       },
