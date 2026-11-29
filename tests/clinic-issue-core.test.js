@@ -295,3 +295,40 @@ test('두 반이 같은 시험을 따로 배정받은 옛 방식 자료도 반·
   assert.deepEqual(st.students.map(s => [s.studentId, s.wrongItems.map(item => item.questionNo)]).sort(), [['s1', [2]], ['s2', [2, 3]]]);
   assert.ok(st.students.every(s => s.wrongItems.every(item => item.sourceQuestionUid === '')), '블루프린트 UID는 집계에만 쓰고 출처 기록으로 올리지 않는다');
 });
+
+// 문항별 결과 기록(result_items)은 있는데 UID·배정 문항이 없는 응시: 응시마다 갈리지 않고 같은 파일+번호로 하나로 센다.
+test('result_items만 있고 UID·배정 문항이 없는 응시도 반·학년 공통에서 같은 문항은 한 번', () => {
+  const Core = require(CORE_PATH);
+  const session = (id, classId, studentId) => ({ id, assignment_id: classId === 'c1' ? 'a1' : 'b1', class_id: classId, student_id: studentId, exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 });
+  const ri = (sessionId, no) => ({ session_id: sessionId, order_no: no, question_no: no, metadata_revision: `rev-${sessionId}`, metadata_hash: `hash-${sessionId}-${no}` });
+  const sessions = [session('r11', 'c1', 's1'), session('r12', 'c1', 's2'), session('r51', 'c2', 's5')];
+  const db = {
+    classes: [{ id: 'c1', name: '중2A', grade: '중2', is_active: 1 }, { id: 'c2', name: '중2B', grade: '중2', is_active: 1 }],
+    students: [{ id: 's1', name: '김하늘', status: '재원' }, { id: 's2', name: '이도윤', status: '재원' }, { id: 's5', name: '정다른반', status: '재원' }],
+    class_students: [{ class_id: 'c1', student_id: 's1' }, { class_id: 'c1', student_id: 's2' }, { class_id: 'c2', student_id: 's5' }],
+    class_exam_assignments: [
+      { id: 'a1', class_id: 'c1', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 },
+      { id: 'b1', class_id: 'c2', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 }
+    ],
+    class_exam_assignment_exclusions: [],
+    exam_sessions: sessions,
+    wrong_answers: [
+      { session_id: 'r11', question_id: 2 }, { session_id: 'r11', question_id: 3 }, { session_id: 'r12', question_id: 2 },
+      { session_id: 'r12', question_id: 5 }, { session_id: 'r51', question_id: 2 }, { session_id: 'r51', question_id: 5 }
+    ],
+    exam_blueprints: [],
+    // 응시마다 결과 행(메타 판·해시도 응시마다 다름)은 있지만 UID·출처 확정 상태가 없다.
+    assessment_result_items: sessions.flatMap(s => [1, 2, 3, 4, 5].map(no => ri(s.id, no))),
+    class_exam_assignment_questions: []
+  };
+  const ctx = { db, now: () => new Date(NOW) };
+  const keys = Core.getClassExamGroups(ctx, 'c1').map(g => g.examKey);
+  const ids = items => items.map(item => `${item.archiveFile}#${item.questionNo}`);
+  const grade = Core.buildPayload(ctx, 'c1', { mode: 'grade', selectedExamKeys: keys, selectedStudentIds: ['s1', 's5'] });
+  assert.equal(new Set(ids(grade.gradeWrongItems)).size, grade.gradeWrongItems.length, '학년 공통 중복 없음');
+  assert.deepEqual(ids(grade.gradeWrongItems).sort(), [`${A1}#2`, `${A1}#3`, `${A1}#5`].map(id => id.replace(/^(?!exams\/)/, 'exams/')).sort());
+  assert.equal(grade.gradeWrongItems.find(item => item.questionNo === 2).wrongCount, 3);
+  const cls = Core.buildPayload(ctx, 'c1', { mode: 'class', selectedExamKeys: keys, selectedStudentIds: ['s1', 's2'] });
+  assert.equal(new Set(ids(cls.classWrongItems)).size, cls.classWrongItems.length, '반 공통 중복 없음');
+  assert.equal(cls.classWrongItems.find(item => item.questionNo === 2).wrongCount, 2);
+});
