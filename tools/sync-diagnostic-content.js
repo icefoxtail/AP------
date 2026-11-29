@@ -3,7 +3,7 @@
  * sync-diagnostic-content.js
  * 1학기 평가 팩(진단평가·단원·소단원·학기 팩 모두)의 문항 구성(어떤 문제를 몇 번에 쓸지)과 난이도 표시(level)·tags는 그대로 두고,
  * 원본 시험지에서 발문/보기/정답/해설/그림 칸만 다시 읽어 맞춘다. 원본을 고친 뒤 이 도구를 돌리면 팩도 따라온다.
- *   node tools/sync-diagnostic-content.js            -> 자료 파일 쓰기
+ *   node tools/sync-diagnostic-content.js            -> 자료 파일 쓰기(못 찾은 원본 문항은 경고만, 커밋을 막지 않도록 종료 코드 0)
  *   node tools/sync-diagnostic-content.js --check    -> 쓰지 않고, 원본과 다른 문항이 있으면 실패(종료 코드 1)
  * 출처 경로 정리: 옛 팩 일부의 _sourceFile·_qKey가 "original/original/..."로 접두가 두 번 붙어 있었다(그런 폴더 없음).
  * 이 때문에 예전에는 진단평가(DIAG_) 팩만 동기화했다. 지금은 접두를 하나로 고치고, 개명된 시험지는 RENAMED_SOURCES로 새 이름을 쓴다.
@@ -98,7 +98,16 @@ function render(raw, data) {
 }
 
 function main() {
+  // 기본(쓰기) 모드는 커밋 훅에서도 돌므로 커밋을 막지 않는다: 원본에서 못 찾은 문항은 그대로 두고 경고만 하며,
+  // 팩 파일이나 원본 폴더가 없는 부분 체크아웃에서는 아무것도 쓰지 않고 끝낸다(종료 코드 0). 차이·누락을 실패로 알리는 것은 --check뿐이다.
+  // 팩 파일이 있는데 형식이 깨져 읽지 못하면 실제 결함이므로 실패한다.
   const args = process.argv.slice(2);
+  const check = args.includes('--check');
+  if (!fs.existsSync(PACKS_FILE)) {
+    if (check) { console.error(`평가 팩 파일이 없습니다: ${PACKS_FILE}`); process.exit(1); }
+    console.log(`평가 팩 파일이 없어 동기화를 건너뜁니다: ${path.relative(ROOT, PACKS_FILE)}`);
+    return;
+  }
   const raw = fs.readFileSync(PACKS_FILE, 'utf8');
   const w = {};
   new Function('window', raw)(w);
@@ -109,13 +118,22 @@ function main() {
   }
   const stats = syncPacks(data);
   const text = render(raw, data);
-  if (stats.missing.length) {
-    console.error(`원본에서 찾지 못한 문항 ${stats.missing.length}개:\n  ${stats.missing.join('\n  ')}`);
-    process.exit(1);
-  }
-  if (args.includes('--check')) {
-    if (text !== raw) { console.error(`평가 팩 문항 ${stats.updated}개가 원본과 다릅니다. node tools/sync-diagnostic-content.js 로 맞추세요.`); process.exit(1); }
+  const sourcesRead = [...fileCache.values()].filter(Boolean).length;
+  const missingNote = stats.missing.length ? `원본에서 찾지 못한 문항 ${stats.missing.length}개(팩 값 그대로 둠):\n  ${stats.missing.join('\n  ')}` : '';
+  if (check) {
+    if (missingNote) console.error(missingNote);
+    if (text !== raw) console.error(`평가 팩 문항 ${stats.updated}개가 원본과 다릅니다. node tools/sync-diagnostic-content.js 로 맞추세요.`);
+    if (missingNote || text !== raw) process.exit(1);
     console.log('평가 팩 문항이 원본과 같습니다.');
+    return;
+  }
+  if (missingNote) console.warn(`경고: ${missingNote}`);
+  if (sourcesRead === 0) {
+    console.log('원본 시험지를 하나도 읽지 못해(부분 체크아웃) 팩 파일을 쓰지 않습니다.');
+    return;
+  }
+  if (text === raw) {
+    console.log('평가 팩 문항이 이미 원본과 같습니다(쓰지 않음).');
     return;
   }
   fs.writeFileSync(PACKS_FILE, text, 'utf8');
