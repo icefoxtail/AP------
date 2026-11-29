@@ -870,7 +870,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "layoutTag": "grid",
     "wide": false,
-    "reviewStatus": "HOLD"
+    "reviewStatus": "CREATE_DONE"
   ,
     "curriculum": "2015"
   },
