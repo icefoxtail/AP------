@@ -1,11 +1,8 @@
 'use strict';
 
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),mixed=fs.readFileSync(path.join(root,'archive/mixed_engine.html'),'utf8');
-const begin=mixed.indexOf('function makeSolutionHtmlChunks(html) {');
-const close=mixed.indexOf('\n}\n\nfunction makeLongSolutionShell',begin);
-assert.ok(begin>=0&&close>begin,'solution chunker source exists');
-const chunkerSource=mixed.slice(begin,close+2);
+const renderText=require('../archive/render-text.js');
 
 function closingTag(source,start,tag){
  let depth=1,cursor=start;
@@ -45,11 +42,14 @@ const document={createElement(tag){
  };
  return node;
 }};
-const chunkContext=vm.createContext({document,Node:{TEXT_NODE:3,ELEMENT_NODE:1}});
-const makeSolutionHtmlChunks=vm.runInContext(`(${chunkerSource})`,chunkContext,{timeout:2000});
+const fragmentOps = {
+  parse(source) { const host = document.createElement('div'); host.innerHTML = source; return host.childNodes; },
+  wrapText(text) { const span = document.createElement('span'); span.textContent = text; return span.outerHTML; }
+};
+const makeSolutionHtmlChunks=html=>renderText.makeSolutionHtmlChunks(html,fragmentOps,{isolateMath:true});
 // wrapLatex 본문은 engine.html·mixed_engine.html이 같이 쓰는 archive/render-text.js에 있고, mixed의 wrapLatexPreserveBlocks는 그 위임이다.
 assert.match(mixed,/function wrapLatexPreserveBlocks\(text\) \{ return APRenderText\.wrapLatex\(text\); \}/);
-const wrapLatexPreserveBlocks=require('../archive/render-text.js').wrapLatex;
+const wrapLatexPreserveBlocks=renderText.wrapLatex;
 
 test('source newline inside inline TeX stays one complete formula before prose wrapping',()=>{
  const formula="$G'=\\left(\\dfrac{4+2}{3},\\dfrac{6+\\frac{9}{k+1}}{3}\\right)\n=\\left(2,2+\\dfrac{3}{k+1}\\right)$";
@@ -101,11 +101,7 @@ test('long plain solutions still page and the strict unrendered-math detector re
 });
 
 
-const original = fs.readFileSync(path.join(root, 'archive/engine.html'), 'utf8');
-const originalBegin = original.indexOf('function makeSolutionHtmlChunks(html) {');
-const originalEnd = original.indexOf('\n}\n\nfunction makeLongSolutionShell', originalBegin);
-assert.ok(originalBegin >= 0 && originalEnd > originalBegin, 'original engine chunker source exists');
-const originalChunker = vm.runInContext(`(${original.slice(originalBegin, originalEnd + 2)})`, chunkContext, {timeout: 2000});
+const originalChunker = html => renderText.makeSolutionHtmlChunks(html, fragmentOps);
 
 for (const [open, close] of [['$', '$'], ['$$', '$$'], ['\\(', '\\)'], ['\\[', '\\]']]) {
  test(`original engine keeps long ${open} math atomic across pagination chunks`, () => {
