@@ -95,7 +95,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 20_연향중_2학기_기말_중3_유사 2번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+    "solutionImageCaption": "20_연향중_2학기_기말_중3_유사 2번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -191,7 +195,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 20_연향중_2학기_기말_중3_유사 4번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+    "solutionImageCaption": "20_연향중_2학기_기말_중3_유사 4번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -287,7 +295,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 20_연향중_2학기_기말_중3_유사 6번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+    "solutionImageCaption": "20_연향중_2학기_기말_중3_유사 6번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -335,7 +347,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 20_연향중_2학기_기말_중3_유사 7번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+    "solutionImageCaption": "20_연향중_2학기_기말_중3_유사 7번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -383,7 +399,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 20_연향중_2학기_기말_중3_유사 8번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+    "solutionImageCaption": "20_연향중_2학기_기말_중3_유사 8번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -432,7 +452,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 원에 내접한 사각형 ABCD에서 BCD가 110도, ABD가 40도로 주어졌다. 접선과 두 현 AD, AB가 이루는 각은 각각 40도와 70도이다.",
+    "solutionImageCaption": "접현각 DAT는 40도, BAT'는 70도인 원에 내접한 사각형의 풀이 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -848,7 +872,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 원본 악력 순서쌍 20개를 그렸다. 오른손 악력이 왼손보다 큰 경우인 기준선 위쪽의 점 7개를 강조한다.",
+    "solutionImageCaption": "기준선 y=x의 위쪽에 있는 학생 7명을 구분하여 악력 비율 풀이를 돕는 산점도",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -890,7 +918,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 20_연향중_2학기_기말_중3_유사 19번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+    "solutionImageCaption": "20_연향중_2학기_기말_중3_유사 19번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -932,7 +964,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 20,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 20_연향중_2학기_기말_중3_유사 20번 풀이로 도출한 기하 관계을 보여 주는 공식 엔진 그림",
+    "solutionImageCaption": "20_연향중_2학기_기말_중3_유사 20번 해설에서 보조선·도출 각 또는 계산된 길이를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

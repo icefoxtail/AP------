@@ -48,7 +48,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 1번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 01번 해설: 중심각 140°와 같은 호에 대한 원주각 70°의 대응",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -96,7 +100,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 2번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 02번 해설: 작은 호 중심각 130°와 큰 호 원주각 115°",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -144,7 +152,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 3번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 03번 해설: 작은 호 AD 90°와 큰 호 ABD 270°를 구별",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -192,7 +204,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 4,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 4번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 04번 해설: 지름 PB의 연장선이 만드는 외각과 원주각의 반각 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -289,7 +305,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 6번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 06번 해설: 같은 쪽에 놓인 두 원주각과 내접사각형의 대각",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -338,7 +358,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 7번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 07번 해설: 내접원 접선 삼각형에서 중심각과 외부각의 대응",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -386,7 +410,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 8,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 8번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 08번 해설: 접선의 양 방향과 평행한 현이 만드는 두 같은 각",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -434,7 +462,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 9,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 9번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 09번 해설: 접현각 CAD와 원주각 CBA가 바라보는 같은 호",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -620,7 +652,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 13번 해설에 사용하는 원문 자료의 도수·좌표·상관관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 13번 해설: 주어진 만족도 도수 4·3·2·1의 점도표",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -1000,7 +1036,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 21,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 21번 해설에 사용하는 원문 자료의 도수·좌표·상관관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 21번 해설: 오른쪽 아래로 좁게 모이는 산점도와 음의 상관 경향",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1048,7 +1088,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 22번 해설에 사용하는 원문 자료의 도수·좌표·상관관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 22번 해설: 원문에 제시된 정확한 열 개의 국어·영어 성적 순서쌍",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1090,7 +1134,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_금당중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 금당중 23번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "금당중 중3 2학기 기말 23번 해설: 원에 내접한 정오각형과 별 모양 대각선의 중심각·원주각",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

@@ -354,7 +354,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 8번 해설 그림. 빗변 9, 직각변 √56와 x",
+    "solutionImageCaption": "빗변 9, 직각변 √56와 x",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -444,7 +448,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 10번 해설 그림. 두 대각선 AC와 BD가 점 O에서 만나고 서로 수직인 사각형 ABCD를 나타낸 그림이다.",
+    "solutionImageCaption": "두 대각선 AC와 BD가 점 O에서 만나고 서로 수직인 사각형 ABCD를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -490,7 +498,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 11번 해설 그림. 각 A가 직각인 직각삼각형 ABC에서 꼭짓점 A에서 빗변 BC에 내린 수선의 발이 H이고, 변 AC의 길이가 10 cm, 변 CH의 길이가 5 cm로 주어진 그림이다.",
+    "solutionImageCaption": "각 A가 직각인 직각삼각형 ABC에서 꼭짓점 A에서 빗변 BC에 내린 수선의 발이 H이고, 변 AC의 길이가 10 cm, 변 CH의 길이가 5 cm로 주어진 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -536,7 +548,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 12번 해설 그림. 한 변의 길이가 b인 정삼각형 ABC에서 꼭짓점 A에서 변 BC에 내린 수선의 발을 D라 하고 높이 AD를 h로 나타낸 그림이다.",
+    "solutionImageCaption": "한 변의 길이가 b인 정삼각형 ABC에서 꼭짓점 A에서 변 BC에 내린 수선의 발을 D라 하고 높이 AD를 h로 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -581,7 +597,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 13번 해설 그림. 좌표평면 위의 두 점 P(-4, -2), Q(1, 10)와 두 점을 잇는 선분을 나타낸 그림이다.",
+    "solutionImageCaption": "좌표평면 위의 두 점 P(-4, -2), Q(1, 10)와 두 점을 잇는 선분을 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -626,7 +646,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 14번 해설 그림. 빗변 12, 예각 60°와 두 미지 직각변",
+    "solutionImageCaption": "빗변 12, 예각 60°와 두 미지 직각변",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -672,7 +696,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 15번 해설 그림. 도로 반사점 B′와 직선 경로 AB′=15",
+    "solutionImageCaption": "도로 반사점 B′와 직선 경로 AB′=15",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -718,7 +746,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 16번 해설 그림. 모눈 한 칸의 길이가 1인 모눈종이 위에 세 꼭짓점 A(1, 4), B(2, 0), C(4, 2)인 삼각형을 나타내었다.",
+    "solutionImageCaption": "모눈 한 칸의 길이가 1인 모눈종이 위에 세 꼭짓점 A(1, 4), B(2, 0), C(4, 2)인 삼각형을 나타내었다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -764,7 +796,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 17번 해설 그림. 직각삼각형 ABC의 세 변을 각각 지름으로 하는 반원을 그리고, 두 작은 반원과 큰 반원 사이에 생기는 초승달 모양 두 곳을 색칠한 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC의 세 변을 각각 지름으로 하는 반원을 그리고, 두 작은 반원과 큰 반원 사이에 생기는 초승달 모양 두 곳을 색칠한 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -856,7 +892,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 19번 해설 그림. 밑면의 한 변의 길이가 6 cm이고 옆면의 모서리의 길이가 9 cm인 정사각뿔이 보인다.",
+    "solutionImageCaption": "밑면의 한 변의 길이가 6 cm이고 옆면의 모서리의 길이가 9 cm인 정사각뿔이 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -894,7 +934,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 15켤레 운동화 치수의 점도표와 250 mm 최빈 빈도 5",
+    "solutionImageCaption": "15켤레 운동화 치수의 점도표와 250 mm 최빈 빈도 5",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -972,7 +1016,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 22번 해설 그림. 직각삼각형의 세 변에 정사각형을 계속 이어 붙인 피타고라스 나무 그림이다. 큰 정사각형 P와 그 아래 Q, R, 그리고 Q와 R 위에 이어진 작은 정사각형들이 있다.",
+    "solutionImageCaption": "직각삼각형의 세 변에 정사각형을 계속 이어 붙인 피타고라스 나무 그림이다. 큰 정사각형 P와 그 아래 Q, R, 그리고 Q와 R 위에 이어진 작은 정사각형들이 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1012,6 +1060,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 23번 해설 그림. 원뿔의 축 단면, 반지름 4·모선 12·높이 8√2",
+    "solutionImageCaption": "원뿔의 축 단면, 반지름 4·모선 12·높이 8√2",
+    "solutionImageSize": "full"
   }
 ];

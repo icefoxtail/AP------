@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-013",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: A를 꼭대기로 둔 이등변삼각형 ABC에서 밑변 BC는 a, 양옆 변 CA와 AB는 각각 b, c로 표시되고 b=c이다.",
+    "solutionImageCaption": "주어진 항등식을 (b−c)[a²+(b+c)a+b²+bc+c²]=0으로 인수분해하면 b=c이다. 그림의 좌표는 이등변 관계의 예시이며 실제 변 길이는 주어지지 않았다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -495,7 +499,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 y=x²−3x+8과 경계 직선 y=−x+7이 T(1,6)에서 접한다. 따라서 k=7은 항상 위쪽인 경우가 아니다.",
+    "solutionImageCaption": "두 함수의 차는 (x−1)²+7−k이다. 경계 k=7에서 직선 y=−x+7은 포물선에 T(1,6)에서 접하므로 엄격히 항상 위쪽이려면 k<7, 자연수 최댓값은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -631,7 +639,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 가로축은 직사각형 가로 x(길이), 세로축은 넓이 S이다. 열린 정의역 0<x<16의 아래로 열린 포물선이 x=8에서 높이 40을 찍는다.",
+    "solutionImageCaption": "닮음비 y/(16−x)=5/8에서 넓이는 S(x)=−(5/8)x²+10x, 0<x<16이다. 꼭짓점 (8,40)에서 최대이며 높이 y=5여서 둘레는 26이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -721,7 +733,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선과 직선의 교점 A(−2,−5), B(1,−2)가 표시되어 있으며 포물선 꼭짓점은 (−3/4,−65/8)이다.",
+    "solutionImageCaption": "교점의 x좌표가 −2, 1이어서 2(x+2)(x−1)=2x²+2x−4와 비교하면 m=3,n=−3이다. y=2x²+3x−7과 y=x−3은 해당 두 점에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -766,7 +782,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 닫힌 구간 x=−1부터 4 사이의 포물선에서 왼쪽 끝점 (−1,17), 최솟점 (3,1), 오른쪽 끝점 (4,2)가 표시된다.",
+    "solutionImageCaption": "최솟값 1과 꼭짓점 x=3으로 a=10이다. −1≤x≤4에서 꼭짓점 (3,1)이 최솟점이고 두 끝점의 함수값은 17과 2라 최댓값은 17이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -962,6 +982,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산여고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 가로축은 물받이 높이 x(cm), 세로축은 단면 넓이 S(cm²)이며 열린 구간 0<x<8의 포물선이 (4,32)에서 최고다.",
+    "solutionImageCaption": "높이 x에서 폭은 16−2x이고 면적 S=x(16−2x)=−2(x−4)²+32이다. 0<x<8에서 x=4cm일 때 최대 32cm²이다.",
+    "solutionImageSize": "full"
   }
 ];

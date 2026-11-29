@@ -228,7 +228,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-021",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_동산중_1학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_동산중_1학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_1학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 인수분해 (3a−2)(2a+3)에서 직사각형 세로 2a+3을 확인한 풀이 그림.",
+    "solutionImageCaption": "인수분해 (3a−2)(2a+3)에서 직사각형 세로 2a+3을 확인한 풀이 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -848,7 +852,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_동산중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 공의 높이 h(t)=−5t²+30t+2와 27m에 도달하는 두 시각 1초·5초.",
+    "solutionImageCaption": "공의 높이 h(t)=−5t²+30t+2와 27m에 도달하는 두 시각 1초·5초.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -938,7 +946,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_동산중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 계수 절댓값 1/4가 3보다 작아 y=−x²/4가 더 넓은 포물선이다.",
+    "solutionImageCaption": "계수 절댓값 1/4가 3보다 작아 y=−x²/4가 더 넓은 포물선이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -982,7 +994,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_동산중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 곡선 y=2x²에서 (2,8), (3,18)을 점검하고 ab=36을 계산한다.",
+    "solutionImageCaption": "곡선 y=2x²에서 (2,8), (3,18)을 점검하고 ab=36을 계산한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1102,6 +1118,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_동산중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_동산중_1학기_기말_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 직선 y=−x+14에서 면적 45인 두 직사각형: P=(5,0) 및 P=(9,0).",
+    "solutionImageCaption": "직선 y=−x+14에서 면적 45인 두 직사각형: P=(5,0) 및 P=(9,0).",
+    "solutionImageSize": "full"
   }
 ];

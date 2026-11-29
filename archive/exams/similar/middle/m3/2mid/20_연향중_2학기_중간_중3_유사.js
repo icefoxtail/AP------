@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: AC:BC=1:√5, AB=√6를 이용하여 sinA=cosB",
+    "solutionImageCaption": "해설 관계: AC:BC=1:√5, AB=√6를 이용하여 sinA=cosB",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 닮음과 피타고라스에서 AB25·AD9·AC15를 얻는 두 직각삼각형",
+    "solutionImageCaption": "해설 관계: 닮음과 피타고라스에서 AB25·AD9·AC15를 얻는 두 직각삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -273,7 +281,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: DE=BD=6, DC=3√3에서 tan15°=3/(6+3√3)",
+    "solutionImageCaption": "해설 관계: DE=BD=6, DC=3√3에서 tan15°=3/(6+3√3)",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -319,7 +331,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 높이 PH≈sin36°≈0.59, 밑변 OH≈cos36°≈0.81인 단위원",
+    "solutionImageCaption": "해설 관계: 높이 PH≈sin36°≈0.59, 밑변 OH≈cos36°≈0.81인 단위원",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -365,7 +381,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 빗변15에 대한 수선 높이 AC=15sin52°≈11.82m",
+    "solutionImageCaption": "해설 관계: 빗변15에 대한 수선 높이 AC=15sin52°≈11.82m",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -411,7 +431,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: △ABD의 넓이 AD×BC/2=2와 AB·BD·sin∠ABD/2의 등식",
+    "solutionImageCaption": "해설 관계: △ABD의 넓이 AD×BC/2=2와 AB·BD·sin∠ABD/2의 등식",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -503,7 +527,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 마름모 한 변 s와 120° 사인 넓이 s²sin120°=12√3",
+    "solutionImageCaption": "해설 관계: 마름모 한 변 s와 120° 사인 넓이 s²sin120°=12√3",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -549,7 +577,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: A에서 BC로 내린 높이 AD=3√3, DC=7로 AC=2√19",
+    "solutionImageCaption": "해설 관계: A에서 BC로 내린 높이 AD=3√3, DC=7로 AC=2√19",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -595,7 +627,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 접선에 수직인 반지름에서 5²+12²=13², 두 직각삼각형 RHS 합동",
+    "solutionImageCaption": "해설 관계: 접선에 수직인 반지름에서 5²+12²=13², 두 직각삼각형 RHS 합동",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -641,7 +677,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 한 점 접선 길이 DT=DA=9, CT=CB=4 및 직각삼각형 DHC에서 AB=12",
+    "solutionImageCaption": "해설 관계: 한 점 접선 길이 DT=DA=9, CT=CB=4 및 직각삼각형 DHC에서 AB=12",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -687,7 +727,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 직각삼각형 OMB의 r²=(r−4)²+8²에서 r=10",
+    "solutionImageCaption": "해설 관계: 직각삼각형 OMB의 r²=(r−4)²+8²에서 r=10",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -733,7 +777,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 접점의 두 직각과 ∠P70°로 ∠AOB110°, 이등변삼각형 ∠OAB35°",
+    "solutionImageCaption": "해설 관계: 접점의 두 직각과 ∠P70°로 ∠AOB110°, 이등변삼각형 ∠OAB35°",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -777,7 +825,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 반지름5와3인 서로 다른 원에 길이4의 현이 있어도 중심 거리는 √21과 √5로 다름",
+    "solutionImageCaption": "해설 관계: 반지름5와3인 서로 다른 원에 길이4의 현이 있어도 중심 거리는 √21과 √5로 다름",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -823,7 +875,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: CF=CD=5, AF=AE=12에서 BE=AE−AB=3",
+    "solutionImageCaption": "해설 관계: CF=CD=5, AF=AE=12에서 BE=AE−AB=3",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -862,7 +918,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 5·12·13 직각삼각형에서 B의 세 삼각비 및 C=90°의 tan 미정의를 확인",
+    "solutionImageCaption": "해설 관계: 5·12·13 직각삼각형에서 B의 세 삼각비 및 C=90°의 tan 미정의를 확인",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -902,7 +962,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 넓이로 AD3√3, 이어 AB6·BD3·DC4·AC√43의 수선을 이용",
+    "solutionImageCaption": "해설 관계: 넓이로 AD3√3, 이어 AB6·BD3·DC4·AC√43의 수선을 이용",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -942,6 +1006,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/20_연향중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 직각삼각형의 접선 길이에서 r3 및 OB3√5·OC3√10의 둘레 관계",
+    "solutionImageCaption": "해설 관계: 직각삼각형의 접선 길이에서 r3 및 OB3√5·OC3√10의 둘레 관계",
+    "solutionImageSize": "full"
   }
 ];
