@@ -761,7 +761,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_신흥중_2학기_기말_중2_유사/q17-problem.svg",
+    "imageAlt": "정오각형 ABCDE의 꼭짓점 A에 점 P가 있다.",
+    "imageCaption": "정오각형 ABCDE의 꼭짓점 A에 점 P가 있다.",
+    "imageSize": "full"
   },
   {
     "id": 18,

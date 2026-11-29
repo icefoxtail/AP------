@@ -119,11 +119,11 @@ window.questionBank = [
     "wide": false,
     "content": "그림과 같이 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BC}}=5$인 이등변삼각형 $\\mathrm{ABC}$에 대하여 $\\vec{\\mathrm{AB}} \\cdot \\vec{\\mathrm{AC}} = 18$이다. $\\angle \\mathrm{BAC} = \\theta$ ($0^\\circ < \\theta < 90^\\circ$)라 할 때, $\\cos\\theta$의 값은?\n[그림: $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BC}}=5$인 이등변삼각형 $\\mathrm{ABC}$, 밑각 $\\angle \\mathrm{BAC}=\\theta$]",
     "choices": [
-      "\\frac{1}{5}",
-      "\\frac{3}{10}",
-      "\\frac{2}{5}",
-      "\\frac{1}{2}",
-      "\\frac{3}{5}"
+      "$\\frac{1}{5}$",
+      "$\\frac{3}{10}$",
+      "$\\frac{2}{5}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{5}$"
     ],
     "answer": "⑤",
     "solution": "$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BC}}=5$이므로 삼각형 $\\mathrm{ABC}$는 밑각의 크기가 같은 이등변삼각형이며 $\\angle \\mathrm{BCA} = \\angle \\mathrm{BAC} = \\theta$이다.\n점 $\\mathrm{B}$에서 밑변 $\\mathrm{AC}$에 내린 수선의 발을 $\\mathrm{M}$이라 하면 $\\overline{\\mathrm{AM}} = \\overline{\\mathrm{AB}}\\cos\\theta = 5\\cos\\theta$이다.\n점 $\\mathrm{M}$은 선분 $\\mathrm{AC}$의 중점이므로 $\\overline{\\mathrm{AC}} = 2\\overline{\\mathrm{AM}} = 10\\cos\\theta$이다.\n내적의 정의에 의해 $\\vec{\\mathrm{AB}} \\cdot \\vec{\\mathrm{AC}} = |\\vec{\\mathrm{AB}}||\\vec{\\mathrm{AC}}|\\cos\\theta = 5 \\times (10\\cos\\theta) \\times \\cos\\theta = 50\\cos^2\\theta$이다.\n조건에서 $\\vec{\\mathrm{AB}} \\cdot \\vec{\\mathrm{AC}} = 18$이므로 $50\\cos^2\\theta = 18$이다.\n양변을 $50$으로 나누면 $\\cos^2\\theta = \\frac{18}{50} = \\frac{9}{25}$이다.\n$0^\\circ < \\theta < 90^\\circ$에서 $\\cos\\theta > 0$이므로 $\\cos\\theta = \\sqrt{\\frac{9}{25}} = \\frac{3}{5}$이다.\n따라서 정답은 ⑤이다.",

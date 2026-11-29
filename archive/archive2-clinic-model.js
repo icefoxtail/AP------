@@ -164,8 +164,192 @@
     return "failed";
   }
 
+  // ---- 출제 단계(아카이브 안에서 출제) ----
+  // 출제 계산(오답 모으기·payload·요청 본문)은 shared/clinic/clinic-issue-core.js(ClinicIssueCore) 한 벌이다.
+  // 아래 함수는 서버 응답을 그 모듈이 읽는 db 모양으로 옮기고, 모듈 결과를 화면용 요약으로 줄이기만 한다(본문을 다시 만들지 않는다).
+
+  // exam-sessions/by-class 응답(+ qr-classes 반 목록)을 ClinicIssueCore ctx.db로 옮긴다.
+  // 응답의 students는 서버가 그 반 재원생만 준다. APMS처럼 전체 db가 없으므로 class_students를 그 명단으로 만든다.
+  function buildIssueDb({ classId, classes, byClass } = {}) {
+    const res = byClass || {};
+    const arr = (value) => (Array.isArray(value) ? value : []);
+    const cls = text(classId);
+    const students = arr(res.students).filter((row) => text(row?.id))
+      .map((row) => ({ ...row, id: text(row.id), status: text(row.status) || "재원" }));
+    const sessionIds = new Set(arr(res.sessions).map((row) => text(row?.id)).filter(Boolean));
+    return {
+      classes: arr(classes).map((row) => ({ ...row, id: text(row?.id) })),
+      students,
+      class_students: students.map((row) => ({ class_id: cls, student_id: row.id })),
+      exam_sessions: arr(res.sessions),
+      // 서버는 반 학생의 오답 전부를 준다. APMS(clinicPrintRefreshClassAssignments)처럼 받은 응시의 오답만 남긴다.
+      wrong_answers: arr(res.wrong_answers).filter((row) => sessionIds.has(text(row?.session_id))),
+      exam_blueprints: arr(res.blueprints),
+      class_exam_assignments: arr(res.assignments),
+      class_exam_assignment_exclusions: arr(res.exclusions),
+      assessment_result_items: arr(res.result_items),
+      class_exam_assignment_questions: arr(res.assignment_questions),
+    };
+  }
+
+  // 출제 시험 목록 기간(원장 결정 2026-11-29): 기본 최근 1달, "더 보기"는 1달 반(45일)까지만. 그보다 오래된 시험은 보이지 않는다.
+  const MORE_DAYS = 45;
+  function daysAgo(today, days) {
+    const base = issueDate(today);
+    if (!base) return "";
+    const date = new Date(`${base}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() - days);
+    return date.toISOString().slice(0, 10);
+  }
+  // 출제 시험 목록 창 { from, to }. more면 45일 전부터, 아니면 달력 한 달 전부터(오늘 포함).
+  function examWindow(today, more = false) {
+    const to = issueDate(today);
+    return { from: more ? daysAgo(to, MORE_DAYS) : monthAgo(to), to };
+  }
+  // rows: 지금 보이는 시험. moreCount: "더 보기"를 누르면 더 보이는(1달~45일) 시험 수. 45일보다 오래된 시험은 어느 쪽에도 없다.
+  // 날짜가 없는 시험은 숨기지 않는다.
+  function recentExams(groups, { today, showMore = false } = {}) {
+    const all = Array.isArray(groups) ? groups : [];
+    const month = examWindow(today, false).from, more = examWindow(today, true).from;
+    const dated = (group) => issueDate(group?.examDate);
+    const inMonth = (group) => !dated(group) || !month || dated(group) >= month;
+    const inMore = (group) => !dated(group) || !more || dated(group) >= more;
+    const moreCount = all.filter((group) => inMore(group) && !inMonth(group)).length;
+    return { rows: all.filter(showMore ? inMore : inMonth), moreCount };
+  }
+
+  // ---- 학년 공통 ----
+  // exam-sessions/by-grade?class=&grade=&from=&to= 주소. APMS clinicPrintRefreshGradeClinicData와 같은 인자, 기간은 출제 시험 목록 창.
+  function gradeRoute(classId, grade, { from, to } = {}) {
+    const params = new URLSearchParams({ class: text(classId), grade: text(grade), from: text(from), to: text(to) });
+    return `/exam-sessions/by-grade?${params.toString()}`;
+  }
+  const GRADE_TABLES = ["classes", "class_students", "students", "assignments", "sessions", "wrong_answers", "blueprints", "exclusions"];
+  // by-grade 응답 -> ClinicIssueCore ctx.gradeData 한 칸. APMS처럼 표가 빠진 응답은 실패로 본다(던진다).
+  function buildGradeData(res, { from, to } = {}) {
+    if (!res || res.success !== true || res.error || !GRADE_TABLES.every((name) => Array.isArray(res[name]))) {
+      throw Object.assign(new Error(text(res?.error || res?.message) || "학년 전체 조회 응답을 확인할 수 없습니다."), { badResponse: true });
+    }
+    return { ...res, result_items: Array.isArray(res.result_items) ? res.result_items : [],
+      assignment_questions: Array.isArray(res.assignment_questions) ? res.assignment_questions : [], from, to, status: "ready" };
+  }
+  // 학년 자료의 반 목록을 db.classes에 합친다(APMS clinicPrintMergeDbRows('classes')와 같은 뜻: 같은 id는 서버 값이 이긴다).
+  // 공용 모듈은 db.classes의 그 반 grade로 학년 반을 찾으므로, 서버가 정규화한 학년 이름을 그 반에 넣는다.
+  function withGradeClasses(db, gradeData, classId) {
+    if (gradeData?.status !== "ready") return db;
+    const byId = new Map((db?.classes || []).map((row) => [text(row.id), row]));
+    for (const row of gradeData.classes || []) if (text(row?.id)) byId.set(text(row.id), { ...byId.get(text(row.id)), ...row, id: text(row.id) });
+    const own = byId.get(text(classId));
+    if (own && text(gradeData.grade)) byId.set(text(classId), { ...own, grade: text(gradeData.grade) });
+    return { ...db, classes: [...byId.values()] };
+  }
+
+  // 시험 한 줄에 쓰는 응시 학생 수(같은 학생이 두 번 응시해도 한 명)
+  function examTakers(group) {
+    return new Set((group?.sessions || []).map((s) => text(s?.student_id)).filter(Boolean)).size;
+  }
+
+  // "중2A 오답 클리닉 · 11/29"
+  function defaultIssueTitle(className, today) {
+    const date = issueDate(today);
+    const md = date ? `${Number(date.slice(5, 7))}/${Number(date.slice(8, 10))}` : "";
+    return `${text(className) || "반"} 오답 클리닉${md ? ` · ${md}` : ""}`;
+  }
+
+  // 고른 값 -> 출제 요약과 서버로 보낼 본문. core = ClinicIssueCore(화면은 window의 것을, 테스트는 require한 것을 넘긴다).
+  // mode student: 고른 학생 중 고른 시험에 오답이 있는 학생만 받는다(오답 0인 학생은 빈 문제지가 생기지 않게 빼고 skipped로 알린다).
+  // mode class : 반 전체 통계의 공통 오답을 고른 학생 모두가 같은 문항으로 받는다.
+  // mode grade : 그 반 학년의 모든 반 응시를 모아 학년 공통 오답(중복 뺀 문항)을 고른 학생 모두가 받는다.
+  //              ctx.gradeData에 그 반의 학년 자료(by-grade)가 ready여야 한다. 없거나 받는 중·실패면 낼 수 없다.
+  function issuePlan(core, ctx, classId, { mode = "student", examKeys = [], studentIds = [], title = "" } = {}) {
+    const issueMode = ["class", "grade"].includes(mode) ? mode : "student";
+    const exams = (examKeys || []).map(String).filter(Boolean);
+    const chosen = [...new Set((studentIds || []).map(text).filter(Boolean))];
+    const base = { mode: issueMode, examCount: exams.length, chosenCount: chosen.length, recipients: [], skipped: [], itemCount: 0, perStudent: [], classCount: 0, payload: null, request: null };
+    if (issueMode === "grade") {
+      const status = ctx?.gradeData?.get?.(text(classId))?.status;
+      if (status !== "ready") return { ...base, canIssue: false, reason: status === "loading" ? "grade-loading" : status === "error" ? "grade-error" : "grade-missing" };
+      if (!text(core.getClassGrade(ctx, classId))) return { ...base, canIssue: false, reason: "no-grade" };
+    }
+    if (!exams.length) return { ...base, canIssue: false, reason: "no-exam" };
+    if (!chosen.length) return { ...base, canIssue: false, reason: "no-student" };
+    const payload = core.buildPayload(ctx, classId, {
+      mode: issueMode, selectedExamKeys: exams, selectedStudentIds: chosen,
+      headerOptions: text(title) ? { title: text(title) } : null,
+    });
+    const pool = issueMode === "grade" ? core.getGradeStudents(ctx, classId) : core.getClassStudents(ctx, classId);
+    const names = new Map(pool.map((s) => [text(s.id), text(s.name) || "이름 없음"]));
+    const classOf = new Map(pool.map((s) => [text(s.id), text(s.classId || classId)]));
+    let recipients, perStudent, itemCount;
+    if (issueMode === "grade") {
+      itemCount = (payload.gradeWrongItems || []).length;
+      recipients = itemCount ? chosen.filter((id) => names.has(id)) : [];
+      perStudent = recipients.map((id) => ({ id, name: names.get(id), count: itemCount }));
+    } else if (issueMode === "student") {
+      const counts = new Map((payload.students || []).map((row) => [text(row.studentId), (row.wrongItems || []).length]));
+      recipients = chosen.filter((id) => (counts.get(id) || 0) > 0);
+      perStudent = recipients.map((id) => ({ id, name: names.get(id) || "이름 없음", count: counts.get(id) }));
+      itemCount = perStudent.reduce((sum, row) => sum + row.count, 0);
+    } else {
+      itemCount = (payload.classWrongItems || []).length;
+      recipients = itemCount ? chosen.filter((id) => names.has(id)) : [];
+      perStudent = recipients.map((id) => ({ id, name: names.get(id), count: itemCount }));
+    }
+    const skipped = chosen.filter((id) => !recipients.includes(id)).map((id) => ({ id, name: names.get(id) || "이름 없음" }));
+    const request = recipients.length ? core.buildWrongClinicRequest(ctx, classId, payload, recipients) : null;
+    const reason = !itemCount ? "no-wrong" : !recipients.length ? "no-recipient" : "";
+    const classCount = new Set(recipients.map((id) => classOf.get(id) || text(classId))).size;
+    return { ...base, recipients, skipped, itemCount, perStudent, classCount, payload, request, canIssue: !reason, reason };
+  }
+
+  // 학년 공통 요약 줄: 받는 학생을 반별로 센다 [{ classId, className, count }] (반 이름 순)
+  function gradeRecipientsByClass(core, ctx, classId, recipients) {
+    const want = new Set((recipients || []).map(text));
+    const byClass = new Map();
+    for (const s of core.getGradeStudents(ctx, classId)) {
+      if (!want.has(text(s.id))) continue;
+      const key = text(s.classId);
+      if (!byClass.has(key)) byClass.set(key, { classId: key, className: text(s.className) || "반", count: 0 });
+      byClass.get(key).count += 1;
+    }
+    return [...byClass.values()].sort((a, b) => byName(a.className, b.className));
+  }
+
+  // 미리보기는 학생 한 명 것만 보낸다(학생별이면 그 학생 문항, 반 공통이면 공통 문항 그대로).
+  function previewPayload(plan, studentId) {
+    const payload = plan?.payload;
+    if (!payload) return null;
+    if (plan.mode !== "student") return payload;
+    const id = text(studentId) || plan.recipients[0] || "";
+    return { ...payload, students: (payload.students || []).filter((row) => text(row.studentId) === id) };
+  }
+
+  const ISSUE_REASONS = {
+    "no-exam": "오답을 모을 시험을 고르세요.",
+    "no-student": "받을 학생을 고르세요.",
+    "no-wrong": "고른 시험에서 고른 학생들의 오답이 없습니다. 다른 시험이나 학생을 골라 보세요.",
+    "no-recipient": "받을 학생 중 이 반(학년) 명단에 있는 학생이 없습니다.",
+    "grade-loading": "학년 자료를 받는 중입니다. 잠시만 기다려 주세요.",
+    "grade-error": "학년 자료를 받지 못해 학년 공통으로 낼 수 없습니다. 다시 시도해 주세요.",
+    "grade-missing": "학년 자료를 아직 받지 않았습니다.",
+    "no-grade": "이 반의 학년이 정해져 있지 않아 학년 공통으로 낼 수 없습니다. APMS 반 설정에서 학년을 넣어 주세요.",
+  };
+  const issueReasonText = (reason) => ISSUE_REASONS[reason] || "";
+
+  // 출제(POST wrong-clinics) 실패 문구. 학생에게 가지 않았음을 분명히 하고, 고른 값은 화면이 그대로 둔다.
+  function issueFailureText(error) {
+    const kind = errorKind(error);
+    if (kind === "login") return "로그인이 풀려 출제하지 못했습니다. 학생에게 가지 않았습니다. 다시 로그인한 뒤 출제해 주세요.";
+    if (kind === "forbidden") return "이 반(또는 고른 학생)에게 출제할 권한이 없습니다. 학생에게 가지 않았습니다.";
+    if (error?.timeout) return "응답이 늦어 출제됐는지 확인하지 못했습니다. 출제별 목록을 새로 고침해 확인한 뒤 다시 시도해 주세요.";
+    const server = text(error?.data?.message || "");
+    return `출제하지 못했습니다. 학생에게 가지 않았습니다.${server && server !== "Forbidden" ? ` (${server})` : ""} 잠시 뒤 다시 시도해 주세요.`;
+  }
+
   return {
     issueDate, monthAgo, isOld, todayKst, scopeLabel, flatten, filterByPeriod,
     summarizeStudents, studentRows, groupBySet, packetUrl, newClinicUrl, errorKind,
+    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, examTakers, defaultIssueTitle, issuePlan,
+    gradeRoute, buildGradeData, withGradeClasses, gradeRecipientsByClass, previewPayload, issueReasonText, issueFailureText,
   };
 });

@@ -1,0 +1,10 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["-5","-4","1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"2","y":"-9","marker":"NONE"}],"overlays":{"points":[{"id":"O","x":"0","y":"0","coordinates":false},{"id":"A","x":"0","y":"-5","coordinates":false},{"id":"B","x":"2","y":"-9","coordinates":false},{"id":"C","x":"5","y":"0","coordinates":true}],"segments":[{"id":"OA","from":"O","to":"A"},{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CO","from":"C","to":"O"}]},"axisTickValues":{"x":[],"y":[]}},
+  "coordinateBand":{"hide":["V"]},
+  "caption":"문제 그림: y=x²−4x−5와 꼭짓점 B, y절편 A, C(5,0), 원점 O가 만드는 사각형.",
+  "accessibilityDescription":"포물선과 O,A,B,C를 순서대로 이은 사각형이다. 좌표는 주어진 C(5,0)만 보이고 꼭짓점·넓이의 풀이값은 쓰지 않는다.",
+  "sourceQuote":"이차함수 $y = x^2 - 4x - 5$의 그래프",
+  "sourceConditions":[{"id":"curve","condition":"주어진 이차식","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"vertices","condition":"OABC 네 꼭짓점","mappedTo":"graphPlan.overlays.points[3]"},{"id":"edges","condition":"사각형 OABC 네 변","mappedTo":"graphPlan.overlays.segments[3]"}],
+  "newVisualInformation":["원문이 말한 누락 그림을 추정 값 없이 함수·사각형 소비 필드로 복원한다. 숨은 B 좌표는 표시하지 않는다."]
+}

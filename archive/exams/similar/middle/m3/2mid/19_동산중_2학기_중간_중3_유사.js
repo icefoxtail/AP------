@@ -44,7 +44,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 1번 해설 그림. y=(x−3)²−4의 꼭짓점·두 영점과 사분면을 확인",
+    "solutionImageCaption": "해설 관계: y=(x−3)²−4의 꼭짓점·두 영점과 사분면을 확인",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -89,7 +93,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-044",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 2번 해설 그림. 꼭짓점식에 점 (1,0)을 대입해 결정한 y=(x+2)²−9",
+    "solutionImageCaption": "해설 관계: 꼭짓점식에 점 (1,0)을 대입해 결정한 y=(x+2)²−9",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -135,7 +143,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-045",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 3번 해설 그림. 철망 길이의 제약 0<x<8과 넓이 S=−2x²+16x의 꼭짓점 (4,32)",
+    "solutionImageCaption": "해설 관계: 철망 길이의 제약 0<x<8과 넓이 S=−2x²+16x의 꼭짓점 (4,32)",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -489,7 +501,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-009",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 11번 해설 그림. 세 정사각형 넓이 100=53+47의 관계와 색칠한 한 변 √47",
+    "solutionImageCaption": "해설 관계: 세 정사각형 넓이 100=53+47의 관계와 색칠한 한 변 √47",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -534,7 +550,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-010",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 12번 해설 그림. 피타고라스 관계 7²+(4√2)²=9²인 직각삼각형",
+    "solutionImageCaption": "해설 관계: 피타고라스 관계 7²+(4√2)²=9²인 직각삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -580,7 +600,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-011",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 13번 해설 그림. 접은 대응각과 EB=ED인 이등변삼각형, EC=6",
+    "solutionImageCaption": "해설 관계: 접은 대응각과 EB=ED인 이등변삼각형, EC=6",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -625,7 +649,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-012",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 14번 해설 그림. 연속 빗변 제곱 2s²,3s²,4s²,5s²의 피타고라스 사슬",
+    "solutionImageCaption": "해설 관계: 연속 빗변 제곱 2s²,3s²,4s²,5s²의 피타고라스 사슬",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -670,7 +698,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-013",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 15번 해설 그림. AD=BD=6, DC=2√3을 합쳐 BC를 구하고 밑변·높이로 넓이 계산",
+    "solutionImageCaption": "해설 관계: AD=BD=6, DC=2√3을 합쳐 BC를 구하고 밑변·높이로 넓이 계산",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -762,7 +794,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 17번 해설 그림. BL=18/5, LC=32/5, AL=24/5 및 넓이 18·36의 비교",
+    "solutionImageCaption": "해설 관계: BL=18/5, LC=32/5, AL=24/5 및 넓이 18·36의 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -808,7 +844,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-008",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 18번 해설 그림. 공간대각선 제곱 3²+4²+12²=13²로 세로 12",
+    "solutionImageCaption": "해설 관계: 공간대각선 제곱 3²+4²+12²=13²로 세로 12",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -854,7 +894,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-009",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 19번 해설 그림. 구 반지름 9, 평면까지 5, 단면 반지름 √56의 직각 관계",
+    "solutionImageCaption": "해설 관계: 구 반지름 9, 평면까지 5, 단면 반지름 √56의 직각 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -900,7 +944,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-010",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 20번 해설 그림. 밑면 반지름 5, 모선 9, 높이 2√14의 직각 단면",
+    "solutionImageCaption": "해설 관계: 밑면 반지름 5, 모선 9, 높이 2√14의 직각 단면",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -946,7 +994,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-011",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 21번 해설 그림. 옆면 전개도 가로 8π·세로 15π의 대각선 17π",
+    "solutionImageCaption": "해설 관계: 옆면 전개도 가로 8π·세로 15π의 대각선 17π",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -984,7 +1036,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-052",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 22번 해설 그림. y=−(x−2)²+9, 두 영점 −1·5, y절편5와 삼각형 ABC 넓이15",
+    "solutionImageCaption": "해설 관계: y=−(x−2)²+9, 두 영점 −1·5, y절편5와 삼각형 ABC 넓이15",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1100,6 +1156,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 25번 해설 그림. AFC 정삼각형 한 변9√2, 중심 J와 BJ⊥AFC, BJ=3√3",
+    "solutionImageCaption": "해설 관계: AFC 정삼각형 한 변9√2, 중심 J와 BJ⊥AFC, BJ=3√3",
+    "solutionImageSize": "full"
   }
 ];

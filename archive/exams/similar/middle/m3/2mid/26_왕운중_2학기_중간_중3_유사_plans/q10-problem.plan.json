@@ -1,167 +1,216 @@
 {
-  "capability": "construction-spike-v1",
-  "mathPlan": {
-    "schemaVersion": "construction-spike-v1",
-    "realization": {
-      "recipeId": "PLANE_FIGURE_v1",
-      "unit": "source-length",
-      "reflectionEquivalent": false
-    },
-    "nodes": [
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "SOURCE_COORDINATE_AXES_v1",
+   "unit": "source-coordinate",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "O",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
       {
-        "id": "O",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            { "kind": "integer", "value": "0" },
-            { "kind": "integer", "value": "0" }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+       "kind": "integer",
+       "value": "0"
       },
       {
-        "id": "A",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            { "kind": "integer", "value": "-5" },
-            { "kind": "integer", "value": "0" }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "B",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            { "kind": "integer", "value": "0" },
-            { "kind": "rational", "numerator": "15", "denominator": "4" }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "lAB",
-        "op": "LINE_THROUGH",
-        "inputs": ["A", "B"],
-        "args": {},
-        "outputType": "LINE",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "H",
-        "op": "PERPENDICULAR_FOOT",
-        "inputs": ["O", "lAB"],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "L1",
-        "op": "TRANSLATE_POINT",
-        "inputs": ["O"],
-        "args": {
-          "dx": { "kind": "integer", "value": "-6" },
-          "dy": { "kind": "rational", "numerator": "-3", "denominator": "4" }
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "L2",
-        "op": "TRANSLATE_POINT",
-        "inputs": ["O"],
-        "args": {
-          "dx": { "kind": "integer", "value": "1" },
-          "dy": { "kind": "rational", "numerator": "9", "denominator": "2" }
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "Xl",
-        "op": "TRANSLATE_POINT",
-        "inputs": ["O"],
-        "args": {
-          "dx": { "kind": "rational", "numerator": "-13", "denominator": "2" },
-          "dy": { "kind": "integer", "value": "0" }
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "Xr",
-        "op": "TRANSLATE_POINT",
-        "inputs": ["O"],
-        "args": {
-          "dx": { "kind": "integer", "value": "2" },
-          "dy": { "kind": "integer", "value": "0" }
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "Yb",
-        "op": "TRANSLATE_POINT",
-        "inputs": ["O"],
-        "args": {
-          "dx": { "kind": "integer", "value": "0" },
-          "dy": { "kind": "rational", "numerator": "-3", "denominator": "2" }
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "Yt",
-        "op": "TRANSLATE_POINT",
-        "inputs": ["O"],
-        "args": {
-          "dx": { "kind": "integer", "value": "0" },
-          "dy": { "kind": "integer", "value": "5" }
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
+       "kind": "integer",
+       "value": "0"
       }
-    ]
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-5"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "rational",
+       "numerator": "15",
+       "denominator": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "H",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "-9",
+       "denominator": "5"
+      },
+      {
+       "kind": "rational",
+       "numerator": "12",
+       "denominator": "5"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "P1",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "-7"
+      },
+      {
+       "kind": "rational",
+       "numerator": "-3",
+       "denominator": "2"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "P2",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "2"
+      },
+      {
+       "kind": "rational",
+       "numerator": "21",
+       "denominator": "4"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ]
+ },
+ "displayPoints": [
+  "O",
+  "A",
+  "B",
+  "H",
+  "P1",
+  "P2"
+ ],
+ "hiddenPointNames": [
+  "P1",
+  "P2"
+ ],
+ "hiddenPointStyle": "NONE",
+ "displayLines": [],
+ "displayCircles": [],
+ "displaySegments": [
+  {
+   "id": "sLine",
+   "refs": [
+    "P1",
+    "P2"
+   ]
   },
-  "displayPoints": ["O", "A", "B", "H", "L1", "L2", "Xl", "Xr", "Yb", "Yt"],
-  "pointNames": { "O": "O", "A": "A", "B": "B", "H": "H" },
-  "hiddenPointNames": ["L1", "L2", "Xl", "Xr", "Yb", "Yt"],
-  "unmarkedPointNames": ["L1", "L2", "Xl", "Xr", "Yb", "Yt"],
-  "displayLines": [],
-  "displayCircles": [],
-  "displaySegments": [
-    { "id": "sXaxis", "refs": ["Xl", "Xr"], "arrow": "END" },
-    { "id": "sYaxis", "refs": ["Yb", "Yt"], "arrow": "END" },
-    { "id": "sLineAB", "refs": ["L1", "L2"] },
-    { "id": "sOH", "refs": ["O", "H"] }
-  ],
-  "rightAngles": [
-    { "id": "rH", "refs": ["O", "H", "A"] }
-  ],
-  "planeMarks": {
-    "expressionLabels": [
-      { "id": "lx", "ownerSegment": "sXaxis", "text": "x" },
-      { "id": "ly", "ownerSegment": "sYaxis", "text": "y" },
-      { "id": "eOH", "ownerSegment": "sOH", "text": "3", "factRole": "GIVEN" }
+  {
+   "id": "sOH",
+   "refs": [
+    "O",
+    "H"
+   ]
+  }
+ ],
+ "rightAngles": [
+  {
+   "id": "rH",
+   "refs": [
+    "O",
+    "H",
+    "A"
+   ]
+  }
+ ],
+ "planeMarks": {
+  "angles": [
+   {
+    "id": "aA",
+    "refs": [
+     "B",
+     "A",
+     "O"
     ],
-    "angles": [
-      { "id": "aBAO", "refs": ["O", "A", "B"], "value": 36.87, "label": "α", "labelKind": "MATH", "arcs": 1, "factRole": "GIVEN" }
-    ]
-  },
-  "caption": "원점 O에서 제2사분면을 지나는 직선 AB에 내린 수선의 발 H와 OH=3, 각 BAO=α를 나타낸 그림.",
-  "accessibilityDescription": "좌표평면 위의 원점 O에서 x축 위의 점 A와 y축 위의 점 B를 지나는 직선에 내린 수선의 발이 H이고, 선분 OH의 길이는 3, 각 BAO의 크기는 α로 표시되어 있다.",
-  "sourceQuote": "그림에서 두 점 A, B는 각각 직선 y=mx+n과 x축, y축의 교점이고 AB⊥OH, OH=3이다. ∠BAO=α",
-  "sourceConditions": [
-    { "id": "c1", "condition": "직선 AB는 x축, y축과 각각 점 A, B에서 만나며 제2사분면을 지난다.", "mappedTo": ["A", "B", "sLineAB"] },
-    { "id": "c2", "condition": "AB⊥OH, OH=3, ∠BAO=α", "mappedTo": ["H", "rH", "eOH", "aBAO"] }
+    "value": 36.87,
+    "label": "α",
+    "labelKind": "MATH",
+    "factRole": "GIVEN"
+   }
   ],
-  "newVisualInformation": ["문제 조건에 맞는 좌표축 위 직선, 수선의 발 H, 길이 3, 각 α를 배치한 문제 그림이다."]
+  "expressionLabels": [
+   {
+    "id": "lLine",
+    "ownerSegment": "sLine",
+    "text": "y=mx+n"
+   }
+  ]
+ },
+ "coordinateCanvas": {
+  "width": 640,
+  "height": 540
+ },
+ "caption": "직선 y=mx+n과 좌표축의 교점 A, B 및 원점 O에서 내린 수선의 발 H",
+ "accessibilityDescription": "좌표평면에서 제2사분면을 지나는 직선 y=mx+n이 x축과 점 A, y축과 점 B에서 만나고 원점 O에서 이 직선에 내린 수선의 발이 H이다. 각 BAO의 크기가 표시되어 있고 점 H에는 직각 표시가 있다.",
+ "newVisualInformation": [
+  "직선 y=mx+n이 점 A와 B를 지나고 원점에서 내린 수선의 발이 H이다."
+ ],
+ "sourceConditions": [
+  {
+   "id": "source",
+   "condition": "그림에서 두 점 $\\text{A}, \\text{B}$는 각각 직선 $y = mx + n$과 $x$축, $y$축의 교점이고 $\\overline{\\text{AB}} \\perp \\overline{\\text{OH}}$, $\\overline{\\text{OH}} = 3$이다. $\\angle\\text{BAO} = \\alpha$라 하면 $\\tan\\alpha = \\frac{3}{4}$일 때, 양수 $m, n$에 대하여 $m + n$의 값은? (단, $\\text{O}$는 원점이고, 직선은 제 $2$사분면을 지난다.) (4점)",
+   "mappedTo": "PRESERVED_ARCHIVE_BANK"
+  }
+ ],
+ "axisTickValues": {
+  "x": [],
+  "y": []
+ }
 }

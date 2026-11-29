@@ -352,7 +352,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-002",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고2_수학I_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 감소하는 함수 f(x)=log_(1/3)(x+2)-4와 증가하는 함수 g(x)=log_3(x)의 그래프를 비교하며 점(-1,-4)를 표시한다.",
+    "solutionImageCaption": "밑 1/3의 감소 로그함수와 밑 3의 증가 로그함수의 개형 차이",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -1146,7 +1150,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고2_수학I_유사/q26-solution.svg",
+    "solutionImageAlt": "해설 그림: 반원 호의 첫 분할점 P1은 A 가까이에 있고 B에서 P1까지 현이 길다는 점을 보여 주며 A에서 P1으로 이어진 선분도 표시한다.",
+    "solutionImageCaption": "해설의 반원 분할점 P1이 A에서 시작하는 번호임을 확인하는 대표 현 도식",
+    "solutionImageSize": "full"
   },
   {
     "id": 27,
@@ -1223,7 +1231,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고2_수학I_유사/q28-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름 OQ와 호 위 점 A, 수선발 B, 세로선 x=r 위의 P를 연결하여 두 직각삼각형 OAB와 OPQ가 같은 θ를 공유함을 나타낸다.",
+    "solutionImageCaption": "해설의 직각삼각형 OAB와 OPQ에서 AB=r sin θ, PQ=r tan θ에 대응하는 두 수선",
+    "solutionImageSize": "full"
   },
   {
     "id": 29,

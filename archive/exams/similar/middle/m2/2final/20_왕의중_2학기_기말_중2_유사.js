@@ -492,7 +492,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/20_왕의중_2학기_기말_중2_유사/q11-problem.svg",
+    "imageAlt": "세 평행선 l, m, n과 두 직선. 첫 번째 직선에서 3cm, 9cm, 두 번째 직선에서 5cm, x cm이다.",
+    "imageCaption": "세 평행선 l, m, n과 두 직선. 첫 번째 직선에서 3cm, 9cm, 두 번째 직선에서 5cm, x cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -671,7 +675,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/20_왕의중_2학기_기말_중2_유사/q15-problem.svg",
+    "imageAlt": "삼각형 ABC의 무게중심 G, 중선 AM, 선분 BG의 중점 N을 나타낸 그림이다(BN=GN).",
+    "imageCaption": "삼각형 ABC의 무게중심 G, 중선 AM, 선분 BG의 중점 N을 나타낸 그림이다(BN=GN).",
+    "imageSize": "full"
   },
   {
     "id": 16,

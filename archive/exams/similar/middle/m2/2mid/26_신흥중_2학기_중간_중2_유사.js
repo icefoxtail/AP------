@@ -931,7 +931,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-209",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/26_신흥중_2학기_중간_중2_유사/q19-problem.svg",
+    "imageAlt": "위로 넓어지는 원뿔 모양 그릇의 아래쪽에서 전체 높이의 절반까지 물이 찬 부분을 옅게 표시하고 수면의 타원을 그린다.",
+    "imageCaption": "꼭짓점이 아래인 원뿔 그릇에서 물은 전체 높이의 1/2 지점까지 차 있다.",
+    "imageSize": "full"
   },
   {
     "id": 20,

@@ -3,7 +3,6 @@
  * 오답 클리닉 출력 센터 1차 구현
  */
 
-const AP_CLINIC_PRINT_STORAGE_KEY = 'AP_CLINIC_PRINT_PAYLOAD';
 const AP_CLINIC_EXAM_PERIODS = [
     ['all', '전체'], ['1mid', '1학기 중간'], ['1final', '1학기 기말'],
     ['2mid', '2학기 중간'], ['2final', '2학기 기말'], ['other', '기타 시험']
@@ -4424,7 +4423,8 @@ function clinicPrintGetGradeSessionsForExamGroup(classId, examGroupKey) { return
 
 function clinicPrintGetWrongIdsBySession(sessionId, gradeClassId) { return clinicPrintCore().getWrongIdsBySession(clinicPrintCoreContext(), sessionId, gradeClassId); }
 
-function clinicPrintDedupeWrongItemsBySource(items) { return clinicPrintCore().dedupeWrongItemsBySource(items); }
+// 유형 클리닉도 출제(학생별·반·학년)와 같은 기준(문항 UID)으로 세도록 ctx를 넘긴다.
+function clinicPrintDedupeWrongItemsBySource(items) { return clinicPrintCore().dedupeWrongItemsBySource(items, clinicPrintCoreContext()); }
 
 function clinicPrintBuildStudentWrongItems(classId, selectedExamKeys, selectedStudentIds, options) { return clinicPrintCore().buildStudentWrongItems(clinicPrintCoreContext(), classId, selectedExamKeys, selectedStudentIds, options); }
 
@@ -4432,33 +4432,15 @@ function clinicPrintBuildExamCohortCounts(classId, selectedExamKeys, selectedStu
 
 function clinicPrintBuildGradeWrongSource(classId, selectedExamKeys) { return clinicPrintCore().buildGradeWrongSource(clinicPrintCoreContext(), classId, selectedExamKeys); }
 
-function clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts) { return clinicPrintCore().buildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts); }
+function clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts) { return clinicPrintCore().buildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts, clinicPrintCoreContext()); }
 
 function clinicPrintBuildPayload(classId, config) { return clinicPrintCore().buildPayload(clinicPrintCoreContext(), classId, config); }
 
-function clinicPrintOpenEngine(payload) {
-    try {
-        const payloadJson = JSON.stringify(payload);
-        sessionStorage.setItem('AP_CLINIC_PRINT_PAYLOAD', payloadJson);
-        localStorage.setItem('AP_CLINIC_PRINT_PAYLOAD', payloadJson);
-    } catch (e) {
-        toast('오답지 데이터를 저장하지 못했습니다.', 'error');
-        return;
-    }
-
-    const engineUrl = new URL('wrong_print_engine.html', window.location.href).toString();
-    const win = window.open(engineUrl, '_blank', 'noopener');
-    if (!win) {
-        toast('팝업 차단을 해제하세요', 'warn');
-    }
-}
-
 function clinicPrintOpenEngineUrl(url) {
     const absoluteUrl = new URL(url, window.location.href).toString();
-    const win = window.open(absoluteUrl, '_blank', 'noopener');
-    if (!win) {
-        toast('팝업 차단을 해제하세요', 'warn');
-    }
+    // 'noopener'로 열면 창이 열려도 null이 돌아온다. 그 값으로 팝업 차단을 판단하면 성공할 때마다 거짓 안내가 뜬다.
+    // 창이 막혔더라도 출제는 이미 저장됐고, 낸 클리닉은 목록의 문제·해설 단추로 다시 열 수 있다.
+    window.open(absoluteUrl, '_blank', 'noopener');
 }
 
 function clinicPrintBuildWrongClinicTargets(classId, payload, selectedStudentIds) { return clinicPrintCore().buildWrongClinicTargets(clinicPrintCoreContext(), classId, payload, selectedStudentIds); }
@@ -4478,13 +4460,16 @@ async function clinicPrintSaveAndOpen(classId, payload, selectedStudentIds = [])
     return result;
 }
 
-async function clinicPrintOpenStoredOrFallback(classId, payload, selectedStudentIds = []) {
+// 출제(서버 저장)가 실패하면 인쇄 창을 열지 않는다. 예전에는 이 브라우저에만 남는 임시 출력으로 넘어가
+// 학생 포털에는 안 갔는데 "냈다"고 착각하게 했다(2026-11-29 원장 결정으로 없앰). 선택 상태는 그대로 두어 다시 누르면 재시도한다.
+async function clinicPrintSaveOrNotify(classId, payload, selectedStudentIds = []) {
     try {
         await clinicPrintSaveAndOpen(classId, payload, selectedStudentIds);
+        return true;
     } catch (e) {
-        console.warn('[clinic-print] stored wrong clinic failed; fallback to storage payload:', e);
-        toast('저장형 오답 클리닉 생성 실패. 임시 출력으로 진행합니다.', 'warn');
-        clinicPrintOpenEngine(payload);
+        console.warn('[clinic-print] stored wrong clinic failed:', e);
+        toast('출제 저장에 실패해 학생에게 가지 않았습니다. 다시 눌러 주세요.', 'error');
+        return false;
     }
 }
 
@@ -5263,7 +5248,7 @@ async function clinicPrintSubmit(classId) {
             toast('출력 가능한 오답 문항이 없습니다.', 'warn');
             return;
         }
-        await clinicPrintOpenStoredOrFallback(classId, typePayload, selectedStudentIds);
+        await clinicPrintSaveOrNotify(classId, typePayload, selectedStudentIds);
         return;
     }
 
@@ -5287,7 +5272,7 @@ async function clinicPrintSubmit(classId) {
 
     if (!clinicPrintConfirmRecommendationRecipients(classId, payload, selectedStudentIds)) return;
 
-    await clinicPrintOpenStoredOrFallback(classId, payload, selectedStudentIds);
+    await clinicPrintSaveOrNotify(classId, payload, selectedStudentIds);
 }
 
 // 클리닉 진입점. 2버튼 메뉴·반 고르기 모달은 없어졌다(2026-11-02, M7).
@@ -5403,17 +5388,6 @@ function clinicPrintOpenSimilarMenu(classId = '') {
             openClinicSimilarForClass(classId);
             return;
         }
-        if (typeof openClinicBasketForClass === 'function') {
-            openClinicBasketForClass(classId);
-            return;
-        }
-        toast('준비 중입니다.', 'info');
-        return;
-    }
-
-    if (typeof openClinicBasket === 'function') {
-        openClinicBasket();
-        return;
     }
 
     toast('준비 중입니다.', 'info');

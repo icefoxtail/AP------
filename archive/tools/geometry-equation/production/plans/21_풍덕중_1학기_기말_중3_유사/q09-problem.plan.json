@@ -1,0 +1,16 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"rational","numerator":"6155367","denominator":"1000000"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"3236068","denominator":"1000000"},{"kind":"rational","numerator":"2351141","denominator":"1000000"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","C","D"],"displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sBC","refs":["B","C"]},{"id":"sBD","refs":["B","D"]}],"displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":480,"height":520},
+  "planeMarks":{"angles":[{"id":"aA","refs":["B","A","C"],"value":36,"label":"36","arcs":1,"style":"ARC","factRole":"GIVEN"},{"id":"aB1","refs":["C","B","D"],"value":36,"noLabel":true,"arcs":1,"style":"ARC","factRole":"GIVEN"},{"id":"aB2","refs":["D","B","A"],"value":36,"noLabel":true,"arcs":2,"style":"ARC","factRole":"GIVEN"}],"equalLengths":[{"id":"eABAC","count":1,"segments":["sAB","sAC"]}],"expressionLabels":[{"id":"base4","ownerSegment":"sBC","text":"4","unit":"cm","factRole":"GIVEN"}]},
+  "caption":"문제 그림: AB=AC, 꼭짓각 36°, BC=4cm, B의 각이등분선 BD.",
+  "accessibilityDescription":"이등변삼각형 ABC에서 꼭짓점 A가 위에 있고 D는 AC 위, BD가 B각을 둘로 나눈다. AB의 길이는 표시하지 않는다.",
+  "sourceQuote":"$\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}}$인 이등변삼각형",
+  "sourceConditions":[{"id":"base","condition":"BC=4cm","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"angle","condition":"꼭짓각 36도","mappedTo":"planeMarks.angles[0]"},{"id":"equal","condition":"AB=AC","mappedTo":"planeMarks.equalLengths[0]"},{"id":"bisector","condition":"BD가 B각의 이등분선","mappedTo":"displaySegments[3]"}],
+  "newVisualInformation":["36°와 BC=4로 정해지는 삼각형·D의 34자리 이하 근사 좌표를 엔진 작도에 결속하며 AB 정답은 쓰지 않는다."]
+}

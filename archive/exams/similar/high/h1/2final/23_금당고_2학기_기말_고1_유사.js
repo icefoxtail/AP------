@@ -315,7 +315,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_금당고_2학기_기말_고1_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_금당고_2학기_기말_고1_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/23_금당고_2학기_기말_고1_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: x=1을 경계로 갈라지는 유리곡선의 두 가지가 y=−1에 가까워지고 점근선 교점을 지나는 비스듬한 직선이 함께 보인다.",
+    "solutionImageCaption": "유리함수는 y=−1−3/(x−1)이고 점근선은 x=1, y=−1이다. 표시한 점선 직선은 두 점근선 교점을 지나는 기울기 1의 직선 y=x−2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -805,7 +809,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-102",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_금당고_2학기_기말_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_금당고_2학기_기말_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_금당고_2학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 높이 2의 수평선과 g의 세 교점 U V W 및 f의 증가 구간 위에서 그 교점들의 입력값을 출력으로 갖는 세 점 P Q R을 표시한다.",
+    "solutionImageCaption": "수평선 y=2가 g를 만나는 입력은 u=2/3, 3/2, 3이다. f(x)=u의 해는 x=1/3, 3/4, 3/2이며 합은 31/12이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

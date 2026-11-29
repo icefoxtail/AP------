@@ -926,7 +926,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름 3인 두 원에서 AB=2와 O1D=4루트2를 확인하고, 계산된 CO2=14/3을 표시한다. C O2 D가 순서대로 한 직선 위이므로 길이를 합하여 CD를 얻는다.",
+    "solutionImageCaption": "해설축: AB와 O₁D의 코사인법칙으로 구한 반지름 3과 이어지는 CO₂=14/3을 표시하여 CD 길이 계산을 설명한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

@@ -78,3 +78,53 @@ body[data-archive-view="clinic"] .clinic-surface { max-width: 1160px; margin-inl
   .clinic-surface .cl-set-student .cl-actions { margin: 0; width: 100%; }
   .clinic-surface .cl-set-head { padding: 14px; }
 }
+
+/* 출제 단계(?issue=1): 왼쪽 단계, 오른쪽 미리보기(PC) / 한 줄로 아래로, 출제 단추는 아래 고정(폰) */
+.clinic-surface .cl-issue { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.clinic-surface .cl-issue-form { min-width: 0; display: grid; gap: 12px; }
+.clinic-surface .cl-step { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); min-width: 0; }
+.clinic-surface .cl-step h3, .clinic-surface .cl-issue-preview h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: .95rem; }
+.clinic-surface .cl-step-no { display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 12px; background: var(--brand-soft); color: var(--brand-ink); font-size: 13px; font-weight: 700; flex: 0 0 auto; }
+.clinic-surface .cl-step-val { margin-left: auto; color: var(--muted); font-size: .85rem; font-weight: 500; }
+.clinic-surface .cl-tight { margin: 0 0 10px; }
+.clinic-surface .cl-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.clinic-surface .cl-pick { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 500; }
+.clinic-surface .cl-pick:hover { background: var(--chip); }
+.clinic-surface .cl-pick[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); font-weight: 700; }
+.clinic-surface .cl-pick-mark { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; font-size: 12px; background: var(--surface); }
+.clinic-surface .cl-pick[aria-pressed="true"] .cl-pick-mark { background: var(--brand); border-color: var(--brand); color: #fff; }
+.clinic-surface .cl-count.warn { background: var(--warn-bg); color: var(--warn); }
+.clinic-surface .cl-grade-class { margin-top: 10px; }
+.clinic-surface .cl-grade-class-head { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: .85rem; font-weight: 700; color: var(--ink-2); }
+.clinic-surface .cl-exams { display: grid; gap: 8px; }
+.clinic-surface .cl-exam { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); cursor: pointer; min-width: 0; }
+.clinic-surface .cl-exam:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.clinic-surface .cl-exam.is-disabled { cursor: not-allowed; opacity: .6; }
+.clinic-surface .cl-exam input { width: 20px; height: 20px; margin: 3px 0 0; flex: 0 0 auto; }
+.clinic-surface .cl-exam-body { min-width: 0; flex: 1 1 auto; }
+.clinic-surface .cl-exam .cl-meta { margin-top: 4px; }
+.clinic-surface .cl-title-field { display: grid; gap: 6px; font-size: .85rem; color: var(--ink-2); }
+.clinic-surface .cl-title-field input { min-height: 44px; width: 100%; box-sizing: border-box; font-size: 1rem; }
+.clinic-surface .cl-sum { margin: 12px 0 6px; font-size: 1rem; }
+.clinic-surface .cl-skip { color: var(--warn); }
+.clinic-surface .cl-per { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.clinic-surface .cl-per li { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; }
+.clinic-surface .cl-submit-bar { display: flex; justify-content: flex-end; }
+.clinic-surface .cl-issue-go { min-height: 48px; min-width: 180px; font-size: 1rem; }
+.clinic-surface .cl-issue-preview { position: sticky; top: 12px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.clinic-surface .cl-preview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.clinic-surface .cl-preview-who { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; white-space: nowrap; max-width: 100%; }
+.clinic-surface .cl-preview-who select { min-height: 40px; max-width: 100%; }
+.clinic-surface .cl-preview-frame iframe { display: block; width: 100%; height: 70vh; min-height: 420px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+
+@media (max-width: 900px) {
+  .clinic-surface .cl-issue { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .clinic-surface .cl-issue-preview { position: static; }
+  .clinic-surface .cl-submit-bar { position: sticky; bottom: var(--archive2-mobile-bottom-nav-offset, 0px); z-index: 5; margin: 0 -12px; padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--line); }
+  .clinic-surface .cl-issue-go { width: 100%; }
+  .clinic-surface .cl-preview-frame iframe { height: 60vh; min-height: 360px; }
+}
+@media (max-width: 700px) {
+  .clinic-surface .cl-step { padding: 12px; }
+  .clinic-surface .cl-pick { padding: 0 10px; font-size: 13px; }
+}

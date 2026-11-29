@@ -49,5 +49,32 @@
     return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
   }
 
-  return { TIMEOUT_MS, request, isTransient, failure };
+  /**
+   * Server calls (any method, headers, body) with the same time limit. Resolves { response, body } for EVERY HTTP status,
+   * because the caller decides what 401 or 500 means (the portal's apiGet/apiPost). body = read(response), read within
+   * the time limit; a body that cannot be read becomes null. Rejects only when no answer came:
+   * REQUEST_NETWORK / REQUEST_TIMEOUT (both transient).
+   */
+  function send(fetchImpl, url, init, { read, timeoutMs = TIMEOUT_MS } = {}) {
+    if (typeof fetchImpl !== 'function') return Promise.reject(failure('REQUEST_NETWORK'));
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    let timer = null;
+    const timeout = new Promise((resolve, reject) => {
+      timer = setTimeout(() => {
+        try { controller?.abort(); } catch (error) { /* nothing to cancel */ }
+        reject(failure('REQUEST_TIMEOUT'));
+      }, timeoutMs);
+    });
+    const work = (async () => {
+      let response;
+      try { response = await fetchImpl(url, controller ? { ...(init || {}), signal: controller.signal } : (init || {})); } catch (error) { throw failure('REQUEST_NETWORK'); }
+      if (!response) throw failure('REQUEST_NETWORK');
+      let body = null;
+      if (typeof read === 'function') { try { body = await read(response); } catch (error) { body = null; } }
+      return { response, body };
+    })();
+    return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
+  }
+
+  return { TIMEOUT_MS, request, send, isTransient, failure };
 });

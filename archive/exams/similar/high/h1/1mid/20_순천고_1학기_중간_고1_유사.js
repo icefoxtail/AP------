@@ -90,7 +90,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-001",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 직육면체에 바닥 대각선 AC, 세로 모서리 CG, 공간대각선 AG가 표시되고 C에서 직각임을 보여 준다.",
+    "solutionImageCaption": "바닥 대각선 AC와 수직 모서리 CG가 공간대각선 AG와 직각삼각형 ACG를 이룬다. AG²=a²+b²+c²=(a+b+c)²−2(ab+bc+ca)=25이므로 AG=5cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -495,7 +499,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 y=(x−2)²이 x축에 T(2,0)에서 접하는 경계 경우다.",
+    "solutionImageCaption": "두 실근의 경계 a=4에서는 y=(x−2)²이 x축에 T(2,0)에서 접한다. 서로 다른 두 점에서 만나려면 a<4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -540,7 +548,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 y=x²+5x에 직선 y=x−4가 점 T(−2,−6)에서 단 한 번 접하고 꼭짓점은 (−2.5,−6.25)이다.",
+    "solutionImageCaption": "접함 조건에서 k=−4이고 포물선 y=x²+5x와 직선 y=x−4는 T(−2,−6)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -585,7 +597,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점 V(3,−5)가 x축 아래에 있다.",
+    "solutionImageCaption": "y=x²−6x+4=(x−3)²−5이므로 꼭짓점 V(3,−5)가 전체 실수에서의 최솟점이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -630,7 +646,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 닫힌 구간 −3≤x≤3의 아래로 열린 포물선에서 왼쪽 끝 L(−3,−12), 꼭짓점 V(2,13), 오른쪽 끝 R(3,12)가 표시된다.",
+    "solutionImageCaption": "x²+y²=9에서 −3≤x≤3, y²=9−x²이다. 목표식 h(x)=−x²+4x+9의 최대는 V(2,13), 최소는 왼쪽 끝 L(−3,−12)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -676,7 +696,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 닫힌 구간 2≤x≤6에서 포물선의 최솟점 V(4,−26)가 표시되고 직선 y=−6x−2가 A(2,−14)와 V(4,−26)에서 만난다.",
+    "solutionImageCaption": "교점의 x좌표 2,4와 최솟값 −26에서 a=3이다. f(x)=3(x−4)²−26, 직선 y=−6x−2와는 x=2,4에서 만나고 제한 구간의 최솟점은 (4,−26)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -721,7 +745,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-041",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 치환해 얻은 포물선 x²+3x−10이 x축과 x=−5,2에서 만나 두 연립방정식 해의 x좌표를 결정한다.",
+    "solutionImageCaption": "y=x+3을 x²+y²=29에 대입하면 x²+3x−10=0으로 x=−5,2를 얻는다. 이에 대응하는 두 해는 (−5,−2),(2,5)로 합의 총합은 0이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -766,7 +794,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선에서 −3과 5는 빈 원이며 그 사이 일곱 정수점 −2부터 4까지 표시된다.",
+    "solutionImageCaption": "절댓값을 구간별로 풀면 −3<x<5이고 정수해는 −2,−1,0,1,2,3,4이다. 최소 a=−2, 최대 b=4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -811,7 +843,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선의 −4/3과 6 사이만 포함하고 양 끝은 모두 빈 원으로 표시한다.",
+    "solutionImageCaption": "√((2x−1)²)=|2x−1|이므로 |2x−1|<x+5는 −4/3<x<6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -856,7 +892,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-047",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 첫째 수직선은 −2 초과, 둘째는 닫힌 구간 −3부터 −1, 최종 교집합은 −2 제외·−1 포함이다.",
+    "solutionImageCaption": "첫째 x>−2와 둘째 −3≤x≤−1의 공통부분은 −2<x≤−1이다. 따라서 a=−2,b=−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -901,7 +941,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 계약량 구간의 공통범위에 자연수 205, 206, 207, 208이 표시된다.",
+    "solutionImageCaption": "수직선의 n은 본문 계약량 N을 뜻한다. 하루 6대씩 35일이면 204<N≤210, 8대씩 26일이면 200<N≤208이다. 교집합 정수 205~208대는 모두 하루 10대 생산 시 21일 걸린다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -979,7 +1023,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 세 조각으로 이어지는 곡선 h(x)의 경계 L(−4,−8), R(2,4)와 가운데 꼭짓점 V(0,8), 수평선 y=4와 y=8이 표시된다. 두 선 사이 높이가 네 교점을 만드는 구간이다.",
+    "solutionImageCaption": "교점 조건을 k=h(x)=|x²+2x−8|+2x로 바꾸면, 경계 x=−4,2 사이에서 h(x)=−x²+8이다. 두 바깥 구간의 교점 각각 하나와 가운데 두 교점을 얻으려면 4<k<8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1018,6 +1066,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-047",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천고_1학기_중간_고1_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/20_순천고_1학기_중간_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 매개변수 k의 두 열린 경계 −6과 10 사이가 허용 구간으로 표시된다.",
+    "solutionImageCaption": "t=x+1의 두 근이 서로 다른 양수가 되려면 판별식 k<10, 근의 곱 k+6>0으로 k>−6이다. 따라서 −6<k<10이다.",
+    "solutionImageSize": "full"
   }
 ];

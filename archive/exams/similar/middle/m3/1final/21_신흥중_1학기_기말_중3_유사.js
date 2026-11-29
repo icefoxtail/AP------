@@ -533,7 +533,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점이 꼭짓점이며 (2,10)을 지나는 위로 열리는 포물선. 풀이 단계의 대칭 관계를 나타낸다.",
+    "solutionImageCaption": "x축 대칭으로 얻은 포물선 y=5x²/2와 대칭점 (2,10)을 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -627,7 +631,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 원래 색칠한 영역에 네 경계점의 좌표와 두 평행한 대응 현을 추가한 풀이용 그림.",
+    "solutionImageCaption": "해설: 두 곡선의 높이 차가 2이고 폭이 3−1=2이므로 대응 넓이는 4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -810,6 +818,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/21_신흥중_1학기_기말_중3_유사/q19-problem.svg",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -977,7 +986,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 꼭짓점 (2,−1)과 서로 대칭인 (0,1), (4,1)을 지나는 아래로 볼록한 포물선.",
+    "solutionImageCaption": "해설: y=(x−2)²/2−1, 꼭짓점 (2,−1), y절편 1을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1019,6 +1032,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 단계에서 포물선의 세 주요 점 좌표와 밑변, 높이를 모두 나타낸다.",
+    "solutionImageCaption": "해설: a=−10, A(−5,0), B(1,0), C(−2,−18), 삼각형 넓이 54.",
+    "solutionImageSize": "full"
   }
 ];

@@ -567,6 +567,10 @@ window.questionBank = [
       "CC_DEFINITE_INTEGRAL_AREA_DECOMPOSITION"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_070_등비급수의실생활활용_고2_유형은행1/q15-problem.svg",
+    "imageAlt": "x축 오른쪽 위에 볼록한 포물선과 점 (2,12)에서 맞닿는 접선, x=1 세로선, x=1부터 2까지 두 곡선 사이 밝게 채운 영역이 있다.",
+    "imageCaption": "포물선 y=3x², (2,12)에서의 접선 y=12x-12, 수직선 x=1과 둘 사이의 칠한 영역.",
+    "imageSize": "full"
   }
 ];

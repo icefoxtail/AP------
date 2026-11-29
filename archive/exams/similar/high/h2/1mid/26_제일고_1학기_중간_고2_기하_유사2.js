@@ -521,7 +521,11 @@ window.questionBank = [
     "score": 3.7,
     "sourceQid": 10,
     "variationType": "EXAM_FOLLOWUP",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_기하.js#q10"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_기하.js#q10",
+    "image": "assets/images/26_제일고_1학기_중간_고2_기하_유사2/q10-problem.svg",
+    "imageAlt": "정사면체 ABCD와 정팔면체 EFGHIJ(위 꼭짓점 G, 아래 꼭짓점 J, 가운데 정사각형 EFHI)를 나타낸 그림이다.",
+    "imageCaption": "정사면체 ABCD와 정팔면체 EFGHIJ(위 꼭짓점 G, 아래 꼭짓점 J, 가운데 정사각형 EFHI)를 나타낸 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 11,

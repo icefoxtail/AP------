@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 1번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 1번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -95,7 +99,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 2번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 2번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -282,7 +290,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 6번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 6번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -330,7 +342,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 7번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 7번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -379,7 +395,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 8번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 8번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -428,7 +448,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 9번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 9번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -476,7 +500,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 10번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 10번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -524,7 +552,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 11번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 11번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -621,7 +653,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 13번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 13번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -667,7 +703,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 14번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 14번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -713,7 +753,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 15번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 15번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -805,7 +849,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 17번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 17번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -851,7 +899,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 18번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 18번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -900,7 +952,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 19번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 19번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -948,7 +1004,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 20번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 20번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -991,7 +1051,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 21번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 21번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1033,7 +1097,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_연향중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/19_연향중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 19_연향중_2학기_기말_중3_유사 22번 해설의 수학적 도출 관계를 나타내는 도형",
+    "solutionImageCaption": "19_연향중_2학기_기말_중3_유사 22번 해설: 독립 검산 결과와 보조 관계의 기하 시각화",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

@@ -532,6 +532,10 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "a=1일 때 h(x)=-(x+2)(x-8)이며 x절편 -2, 8의 중점 x=3에서 최대 25를 얻는다.",
+    "solutionImageCaption": "a=1일 때 h(x)=-(x+2)(x-8)이며 x절편 -2, 8의 중점 x=3에서 최대 25를 얻는다.",
+    "solutionImageSize": "full",
     "category": "이차함수의 최대·최소",
     "standardCourse": "수학(상)",
     "curriculum": "2015",

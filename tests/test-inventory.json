@@ -7,9 +7,11 @@
  },
  "run": {
   "auto": [
-   "tests/*.test.js"
+   "tests/*.test.js",
+   "tests/*.test.mjs",
+   "tests/*.test.cjs"
   ],
-  "autoNote": "tools/run-tests.js의 collectTests()가 tests/ 바로 아래 *.test.js를 이름순으로 자동 수집(quarantined 제외). 이 규칙에 맞는 새 파일은 이 목록을 고치지 않아도 됨.",
+  "autoNote": "tools/run-tests.js가 tests/ 바로 아래 *.test.js(collectTests, quarantined 제외)와 *.test.mjs·*.test.cjs(collectAutoModuleCommands: 손으로 적은 명령이 이미 돌리는 것과 이 목록의 notRun·elsewhere는 제외, `node --test`)를 이름순으로 자동 수집. 이 규칙에 맞는 새 파일은 이 목록을 고치지 않아도 됨. 이 목록에는 여기서 돌리지 않는 것(notRun·elsewhere)과 tests/ 밖·하위 폴더의 테스트만 적는다.",
   "explicit": "tools/run-tests.js의 requiredCommands(손으로 적은 명령). 목록 검사는 실행기에서 직접 읽으므로 여기에 다시 적지 않음."
  },
  "elsewhere": [
@@ -279,17 +281,6 @@
    "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — Cannot find module 'C:/workspace/scratch/0a70543c4ce8/m3-prep/e043-q11-helper-scratch/candidate/archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs'"
   },
   {
-   "match": ".claude/skills/security-audit/validate-findings.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 2401,
-    "mode": "node --test",
-    "signature": "✖ accepts a producer-shaped findings document through the CLI (345.8211ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ accepts a producer-shaped findings document through the CLI (345.8211ms)"
-  },
-  {
    "match": "apmath/playground/next/tools/video-pins-player.test.mjs",
    "local": {
     "result": "fail",
@@ -299,72 +290,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ pin region is built before captions, stays absent for existing lessons/videos and uses the existing math renderer (23.6227ms)"
-  },
-  {
-   "match": "archive/prototypes/ap-galaxy/tests/galaxy-cinematic-flight.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 1265,
-    "mode": "node --test",
-    "signature": "✖ all document and dynamic imports use Stage 5 revision (1.574ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ all document and dynamic imports use Stage 5 revision (1.574ms)"
-  },
-  {
-   "match": "archive/prototypes/ap-galaxy/tests/galaxy-depth-space.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 1484,
-    "mode": "node --test",
-    "signature": "✖ official HTML + dynamic import share Stage 4 cache id (18.7593ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ official HTML + dynamic import share Stage 4 cache id (18.7593ms)"
-  },
-  {
-   "match": "archive/prototypes/ap-galaxy/tests/galaxy-navigation-layout.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 1125,
-    "mode": "node --test",
-    "signature": "✖ renderer bundle import and page assets share the current cache revision (1.8343ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ renderer bundle import and page assets share the current cache revision (1.8343ms)"
-  },
-  {
-   "match": "archive/prototypes/ap-galaxy/tests/galaxy-navigation-model.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 1960,
-    "mode": "node --test",
-    "signature": "✖ subject facet and curriculum grouping use the exact same canonical course label (9.1121ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ subject facet and curriculum grouping use the exact same canonical course label (9.1121ms)"
-  },
-  {
-   "match": "archive/prototypes/ap-galaxy/tests/visual-profile.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 730,
-    "mode": "node --test",
-    "signature": "✖ authored module and shipped bundle use the same stable visual profile fields (6.5152ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ authored module and shipped bundle use the same stable visual profile fields (6.5152ms)"
-  },
-  {
-   "match": "archive/tools/adjudicate-create-false-hold.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 1229,
-    "mode": "node --test",
-    "signature": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
   },
   {
    "match": "archive/tools/archive-codex-handoff.test.mjs",
@@ -399,17 +324,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — ENOENT: no such file or directory, open 'C:/mnt/data/gpt2_runner_pilot/H1_GPT2_20261006/A/20_순천여고_1학기_중간_고1_기출/handoffs/R1.json'"
-  },
-  {
-   "match": "archive/tools/intelligence/build-tag-master-v1.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 551,
-    "mode": "node --test",
-    "signature": "✖ full tag master compiler resolves the canonical document path and keeps old provenance references (75.2532ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ full tag master compiler resolves the canonical document path and keeps old provenance references (75.2532ms)"
   },
   {
    "match": "archive/tools/meta-foundation/rpm-primary-high-school-semantic-regression.test.mjs",
@@ -477,17 +391,6 @@
    "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ new Past Exam source skeleton includes the complete advanced metadata contract (4.8736ms)"
   },
   {
-   "match": "archive/tools/pipeline-core/tests/closure.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 48596,
-    "mode": "node --test",
-    "signature": "✖ complete test fixture passes the logic-visual adapter with explicit scope (1250.9245ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ complete test fixture passes the logic-visual adapter with explicit scope (1250.9245ms)"
-  },
-  {
    "match": "archive/tools/pipeline-core/tests/generator.test.mjs",
    "local": {
     "result": "fail",
@@ -534,39 +437,6 @@
    "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find module 'sharp'"
   },
   {
-   "match": "archive/tools/pipeline-core/tests/solution-quality.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 7126,
-    "mode": "node --test",
-    "signature": "✖ all math/render gates PASS but solution defect blocks final closure: q1 answer-only (510.836ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ all math/render gates PASS but solution defect blocks final closure: q1 answer-only (510.836ms)"
-  },
-  {
-   "match": "archive/tools/pipeline-core/tests/visual.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 2871,
-    "mode": "node --test",
-    "signature": "✖ canonical generator cartesian output passes extractSvgGeometry and verifySvgGeometry (594.2632ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ canonical generator cartesian output passes extractSvgGeometry and verifySvgGeometry (594.2632ms)"
-  },
-  {
-   "match": "archive/tools/prepare-existing-target-registration-update.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 4002,
-    "mode": "node --test",
-    "signature": "✖ rejects any non-target runtime tuple change (823.858ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ rejects any non-target runtime tuple change (823.858ms)"
-  },
-  {
    "match": "archive/tools/prepare-target-registration-candidate.test.mjs",
    "local": {
     "result": "fail",
@@ -579,28 +449,6 @@
    "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — ENOENT: no such file or directory, open 'archive/analysis/codex-sourceonly-h2-1mid-20261011-dispatch05/ROOT_PUBLICATION/ROOT.registration-roster.locked.rev1.json'"
   },
   {
-   "match": "archive/tools/problem-bank-meta-projection.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 2800,
-    "mode": "node --test",
-    "signature": "✖ projects all twenty published Maesan Math I core tags for search without changing canonical assignment status (2333.8925ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ projects all twenty published Maesan Math I core tags for search without changing canonical assignment status (2333.8925ms)"
-  },
-  {
-   "match": "archive/tools/question-only-replacement-v2.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 729,
-    "mode": "node --test",
-    "signature": "AssertionError [ERR_ASSERTION]: [\"QUESTION_ONLY_TARGET_PROFILE_NOT_ALLOWLISTED\"]"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — AssertionError [ERR_ASSERTION]: [\"QUESTION_ONLY_TARGET_PROFILE_NOT_ALLOWLISTED\"]"
-  },
-  {
    "match": "archive/tools/r2e/tests/lean.test.mjs",
    "local": {
     "result": "timeout",
@@ -610,39 +458,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 시간 초과(분류: 시간 초과) — 120초 제한 초과"
-  },
-  {
-   "match": "archive/tools/r2e/tests/rpm-semantic-authority.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 1159,
-    "mode": "node --test",
-    "signature": "✖ legacy RPM migration-gap evidence reclassifies to semantic FINAL plus projection pending (53.5967ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ legacy RPM migration-gap evidence reclassifies to semantic FINAL plus projection pending (53.5967ms)"
-  },
-  {
-   "match": "archive/tools/rebind-m2-create-physical-evidence.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 429,
-    "mode": "node --test",
-    "signature": "Error: EXAM_PATH_NOT_INSIDE_ARCHIVE_REPOSITORY"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — Error: EXAM_PATH_NOT_INSIDE_ARCHIVE_REPOSITORY"
-  },
-  {
-   "match": "archive/tools/register-existing-target-exam-update.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 11752,
-    "mode": "node --test",
-    "signature": "✖ rejects registry baseline drift before applying and rolls back only writes it started (2166.0475ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ rejects registry baseline drift before applying and rolls back only writes it started (2166.0475ms)"
   },
   {
    "match": "tests/apmath-scheduled-routing.test.mjs",
@@ -675,28 +490,6 @@
    },
    "reason": "pending",
    "detail": "통과하지만 켜지 않음 — 끝난 블루프린트 보충 캠페인의 보관 SQL(reports/backups, 2026-06-22) 한 벌에 대한 일회성 검사"
-  },
-  {
-   "match": "tests/archive-blueprint-backfill-plan-validation.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 438,
-    "mode": "node --test",
-    "signature": "Error: Command failed: C:/Program Files/nodejs/node.exe archive/tools/intelligence/validate-archive-blueprint-backfill-plan.mjs --report C:/Users/USER/Desktop/AP------/.claude/worktrees/a"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — Error: Command failed: C:/Program Files/nodejs/node.exe archive/tools/intelligence/validate-archive-blueprint-backfill-plan.mjs --report C:/Users/USER/Desktop/AP------/.claude/worktrees/a"
-  },
-  {
-   "match": "tests/archive-blueprint-backfill-sample-review.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 462,
-    "mode": "node --test",
-    "signature": "Error: Command failed: C:/Program Files/nodejs/node.exe archive/tools/intelligence/review-archive-blueprint-backfill-sample.mjs --report C:/Users/USER/Desktop/AP------/.claude/worktrees/a"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — Error: Command failed: C:/Program Files/nodejs/node.exe archive/tools/intelligence/review-archive-blueprint-backfill-sample.mjs --report C:/Users/USER/Desktop/AP------/.claude/worktrees/a"
   },
   {
    "match": "tests/archive-blueprint-blocker-disposition.test.mjs",
@@ -760,17 +553,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — ENOENT: no such file or directory, open 'archive/data/question_metadata.json'"
-  },
-  {
-   "match": "tests/archive-generated-artifact-git-policy.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 11012,
-    "mode": "node --test",
-    "signature": "✖ generated roots contain no tracked files (1676.6193ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ generated roots contain no tracked files (1676.6193ms)"
   },
   {
    "match": "tests/archive-hierarchical-classification-v1.test.mjs",
@@ -852,17 +634,6 @@
    "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — ENOENT: no such file or directory, open 'archive/data/question_metadata.json'"
   },
   {
-   "match": "tests/archive-phase5-gate5-readiness.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 304,
-    "mode": "node --test",
-    "signature": "✖ Gate 5 technical readiness passes while operational exposure remains held (11.5361ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ Gate 5 technical readiness passes while operational exposure remains held (11.5361ms)"
-  },
-  {
    "match": "tests/archive-question-metadata-consistency.test.mjs",
    "local": {
     "result": "fail",
@@ -873,17 +644,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — ENOENT: no such file or directory, open 'archive/data/question_metadata.json'"
-  },
-  {
-   "match": "tests/archive-question-type-coverage.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 592,
-    "mode": "node --test",
-    "signature": "✖ original questionType values are preserved in question-index (125.006ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ original questionType values are preserved in question-index (125.006ms)"
   },
   {
    "match": "tests/archive-reviewed-exam-meta-source-course-labels.test.mjs",
@@ -907,28 +667,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 시간 초과(분류: 시간 초과) — 120초 제한 초과"
-  },
-  {
-   "match": "tests/archive-school-fingerprint-gate.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 20327,
-    "mode": "node --test",
-    "signature": "✖ Phase 4 school fingerprint technical gate passes while exposure remains held (7654.5611ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ Phase 4 school fingerprint technical gate passes while exposure remains held (7654.5611ms)"
-  },
-  {
-   "match": "tests/archive-school-fingerprint-policy.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 7395,
-    "mode": "node --test",
-    "signature": "✖ school alias and threshold policy audit is complete but non-operational (3977.3233ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ school alias and threshold policy audit is complete but non-operational (3977.3233ms)"
   },
   {
    "match": "tests/archive-school-fingerprint-runtime.test.mjs",
@@ -973,28 +711,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ 2025 왕운중 중2 2학기 중간 16번은 half 도형 크기를 사용한다 (4.6174ms)"
-  },
-  {
-   "match": "tests/archive-weakness-contract-audit.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 1575,
-    "mode": "node --test",
-    "signature": "✖ Phase 5A/5B/5C/5D/5E contract audit passes without operational exposure (605.8653ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ Phase 5A/5B/5C/5D/5E contract audit passes without operational exposure (605.8653ms)"
-  },
-  {
-   "match": "tests/archive-weakness-input-policy.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 306,
-    "mode": "node --test",
-    "signature": "✖ wrong_ids-only input policy is preserved across student, teacher, and worker flows (12.3542ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ wrong_ids-only input policy is preserved across student, teacher, and worker flows (12.3542ms)"
   },
   {
    "match": "tests/archive2-basic-scope-display.test.cjs",

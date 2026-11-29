@@ -396,7 +396,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 원뿔 전개도의 부채꼴 반지름은 모선 24이고 호는 밑면 둘레 6π와 같다.",
+    "solutionImageCaption": "밑면 반지름 3, 모선 24인 원뿔의 전개도: 부채꼴의 중심각은 π/4이고 호 길이는 6π이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -529,7 +533,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-012",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 제2사분면의 직각삼각형에서 수평변 길이 5, 수직변 12, 빗변 13과 직각 표식을 보인다.",
+    "solutionImageCaption": "P(-5,12)에서 x축에 수선을 내리면 5-12-13 직각삼각형이 되어 사인·코사인·탄젠트의 부호와 크기를 읽을 수 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,

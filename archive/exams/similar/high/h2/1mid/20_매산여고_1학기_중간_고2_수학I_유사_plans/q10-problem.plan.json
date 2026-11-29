@@ -1,0 +1,65 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -2,
+   7,
+   -5,
+   4
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "kind": "EXPONENTIAL",
+    "base": "2",
+    "coefficients": [
+     "1",
+     "1",
+     "-4"
+    ],
+    "shiftX": "2",
+    "domain": [
+     "-1",
+     "6"
+    ],
+    "label": {
+     "hidden": true,
+     "reason": "ANSWER",
+     "name": "f"
+    }
+   }
+  ],
+  "axisTickValues": {
+   "x": [],
+   "y": [
+    "-4"
+   ]
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "P",
+     "x": "4",
+     "y": "0",
+     "coordinates": true,
+     "unnamed": true
+    }
+   ],
+   "lines": [
+    {
+     "id": "asym",
+     "slope": "0",
+     "intercept": "-4",
+     "style": "DASHED"
+    }
+   ]
+  }
+ },
+ "caption": "지수함수의 그래프가 점 (4, 0)을 지나고 직선 y = -4가 점근선이다.",
+ "accessibilityDescription": "좌표평면에 지수함수 곡선과 점선으로 된 수평 점근선 y = -4가 그려져 있고 곡선이 점 (4, 0)을 지난다.",
+ "newVisualInformation": [
+  "곡선 위의 점 (4, 0)",
+  "점근선 y = -4"
+ ]
+}

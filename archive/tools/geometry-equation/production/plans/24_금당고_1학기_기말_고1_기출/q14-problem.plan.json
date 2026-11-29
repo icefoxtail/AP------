@@ -1,0 +1,39 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "givenLine1",
+        "kind": "LINE",
+        "coefficients": ["-7", "-3"],
+        "domain": ["-4", "1"]
+      },
+      {
+        "id": "givenLine2",
+        "kind": "LINE",
+        "coefficients": ["-1", "1/3"],
+        "domain": ["-4", "1"]
+      }
+    ]
+  },
+  "caption": "문제에서 주어진 두 직선의 위치와 교차만 나타내며 각의 이등분선이나 정답의 기울기는 표시하지 않는다.",
+  "accessibilityDescription": "좌표평면에서 직선 3x+y+7=0과 직선 x−3y−3=0이 한 점에서 만난다. 문제에서 구해야 할 각의 이등분선은 그려지지 않았다.",
+  "sourceQuote": "$3x+y+7=0$, $x-3y-3=0$이 이루는 각",
+  "sourceConditions": [
+    {
+      "id": "givenSteepLine",
+      "condition": "원문에서 주어진 첫 직선 3x+y+7=0, 즉 y=−3x−7은 기울기 −3과 절편 −7을 갖는다.",
+      "mappedTo": ["graphPlan.curves[0].kind", "graphPlan.curves[0].coefficients", "graphPlan.curves[0].domain"]
+    },
+    {
+      "id": "givenShallowLine",
+      "condition": "원문에서 주어진 둘째 직선 x−3y−3=0, 즉 y=x/3−1은 기울기 1/3과 절편 −1을 갖는다.",
+      "mappedTo": ["graphPlan.curves[1].kind", "graphPlan.curves[1].coefficients", "graphPlan.curves[1].domain"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 PNG에는 두 원문 직선뿐 아니라 기울기 양수인 각의 이등분선에 해당하는 세 번째 급경사 직선까지 보인다. 이를 정답 방향 선공개로 판정해 원본 PNG를 보존하고 문제용 공식 plan에 원문 두 직선만 정확한 식으로 그린다.",
+    "첫 직선 y=−3x−7과 둘째 직선 y=x/3−1의 서로 다른 기울기와 한 교점의 구조를 실제 graphPlan.curves 두 행으로 그린다. 구해야 할 이등분선은 그리지 않는다."
+  ]
+}

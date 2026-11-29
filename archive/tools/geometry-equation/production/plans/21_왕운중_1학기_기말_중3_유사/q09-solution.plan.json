@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","0","1/2"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"referenceCurves":[{"id":"g","name":"g","coefficients":["0","0","1"],"intersectionX":["0"]},{"id":"h","name":"h","coefficients":["0","0","2/3"],"intersectionX":["0"]}],"requiredPoints":[{"id":"O","x":"0","y":"0","marker":"NONE"}],"axisTickValues":{"x":[],"y":[]}},
+  "caption":"해설: y=x²/2와 y=x² 사이의 y=2x²/3을 비교한다.",
+  "accessibilityDescription":"원점을 공유하는 위로 열린 세 포물선의 폭을 비교하여 중간 계수 2/3을 설명한다.",
+  "sourceQuote":"$y=\\frac{1}{2}x^2$, $y=x^2$",
+  "sourceConditions":[{"id":"lower","condition":"y=x²/2","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"upper","condition":"y=x²","mappedTo":"graphPlan.referenceCurves[0].coefficients"},{"id":"mid","condition":"해설에서 확인한 y=2x²/3","mappedTo":"graphPlan.referenceCurves[1].coefficients"}],
+  "newVisualInformation":["세 개의 계수 크기가 반영된 포물선을 각각 실제 엔진 곡선 필드로 제공한다."]
+}

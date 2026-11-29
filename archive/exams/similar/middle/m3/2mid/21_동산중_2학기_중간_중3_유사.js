@@ -271,7 +271,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 원점을 지나고 꼭짓점이 (3,-9)인 이차함수 그래프",
+    "solutionImageCaption": "해설: 원점을 지나고 꼭짓점이 (3,-9)인 이차함수 그래프",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -409,7 +413,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 아래로 열린 포물선의 x절편 -2와 1을 보이는 대표 그래프(계수 a=-1은 형태 예시)",
+    "solutionImageCaption": "해설: 아래로 열린 포물선의 x절편 -2와 1을 보이는 대표 그래프(계수 a=-1은 형태 예시)",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -589,7 +597,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC의 AB=8, AC=15와 D에서 BC에 내린 수선 DE 및 각 BDE=x",
+    "solutionImageCaption": "해설: 직각삼각형 ABC의 AB=8, AC=15와 D에서 BC에 내린 수선 DE 및 각 BDE=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -633,7 +645,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각이등변삼각형의 AC 삼등분점 D와 각 DBC=x",
+    "solutionImageCaption": "해설: 직각이등변삼각형의 AC 삼등분점 D와 각 DBC=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -727,7 +743,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 단위원의 제1사분원 호 AP C와 직각삼각형 OPH, 각 POH=x",
+    "solutionImageCaption": "해설: 단위원의 제1사분원 호 AP C와 직각삼각형 OPH, 각 POH=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -775,7 +795,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에서 AB=100, B=68도, C=90도",
+    "solutionImageCaption": "해설: 직각삼각형 ABC에서 AB=100, B=68도, C=90도",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -819,7 +843,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에서 BC=6cm, tan B=5/3에 대응하는 변의 비",
+    "solutionImageCaption": "해설: 직각삼각형 ABC에서 BC=6cm, tan B=5/3에 대응하는 변의 비",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -867,7 +895,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC, BD=12cm, 각 B=30도, ADB=120도",
+    "solutionImageCaption": "해설: 직각삼각형 ABC, BD=12cm, 각 B=30도, ADB=120도",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -914,7 +946,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에서 각 B=30도, AB=12, A의 이등분선 AD",
+    "solutionImageCaption": "해설: 직각삼각형 ABC에서 각 B=30도, AB=12, A의 이등분선 AD",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -962,7 +998,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 한 변 6√3인 마름모 ABCD의 한 내각 60도",
+    "solutionImageCaption": "해설: 한 변 6√3인 마름모 ABCD의 한 내각 60도",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1010,7 +1050,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 정사각형 ABCD 한 변 6, AD 중점 E, CD의 C쪽 삼등분점 F, 각 EBF=x",
+    "solutionImageCaption": "해설: 정사각형 ABCD 한 변 6, AD 중점 E, CD의 C쪽 삼등분점 F, 각 EBF=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1050,7 +1094,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 포물선 위의 A(0,2), 꼭짓점 B(4,10)과 수선의 발 C(4,0)가 이루는 사다리꼴 OABC",
+    "solutionImageCaption": "해설: 포물선 위의 A(0,2), 꼭짓점 B(4,10)과 수선의 발 C(4,0)가 이루는 사다리꼴 OABC",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1090,7 +1138,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에 BC 위 D, AB=8, AD=5, CD=3",
+    "solutionImageCaption": "해설: 직각삼각형 ABC에 BC 위 D, AB=8, AD=5, CD=3",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1130,6 +1182,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: C에서 AB에 내린 수선 CH와 AH=15, BH=5, CH=15√3",
+    "solutionImageCaption": "해설: C에서 AB에 내린 수선 CH와 AH=15, BH=5, CH=15√3",
+    "solutionImageSize": "full"
   }
 ];

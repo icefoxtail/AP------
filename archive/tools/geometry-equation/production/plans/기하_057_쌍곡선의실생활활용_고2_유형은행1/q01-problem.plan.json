@@ -1,0 +1,104 @@
+{
+ "capability": "ellipse-figure-v1",
+ "conic": {
+  "kind": "HYPERBOLA",
+  "center": [
+   "0",
+   "0"
+  ],
+  "aSquared": "16",
+  "bSquared": "9",
+  "transverse": "X"
+ },
+ "points": [
+  {
+   "id": "A",
+   "kind": "FOCUS",
+   "side": -1
+  },
+  {
+   "id": "B",
+   "kind": "FOCUS",
+   "side": 1
+  },
+  {
+   "id": "P",
+   "kind": "ON_CONIC",
+   "y": "3",
+   "branch": "POS"
+  },
+  {
+   "id": "H",
+   "kind": "FOOT",
+   "from": "P",
+   "onto": "ax",
+   "rightAngle": true,
+   "label": false
+  }
+ ],
+ "lines": [
+  {
+   "id": "ax",
+   "y": "0",
+   "hidden": true
+  }
+ ],
+ "segments": [
+  {
+   "id": "sAB",
+   "from": "A",
+   "to": "B"
+  },
+  {
+   "id": "sPA",
+   "from": "P",
+   "to": "A"
+  },
+  {
+   "id": "sPB",
+   "from": "P",
+   "to": "B"
+  },
+  {
+   "id": "sPH",
+   "from": "P",
+   "to": "H",
+   "dashed": true
+  }
+ ],
+ "caption": "두 기지국과 거리의 차가 일정한 배의 위치",
+ "accessibilityDescription": "x축 위 두 기지국 A(-50,0), B(50,0) 사이가 100 km이고, 두 기지국까지 거리의 차가 80 km인 곡선 위 제1사분면의 배 P가 해안선에서 30 km 떨어져 있다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "AB=100 km, 해안선을 x축",
+   "mappedTo": [
+    "A",
+    "B",
+    "sAB"
+   ]
+  },
+  {
+   "id": "c2",
+   "condition": "거리의 차 80 km인 배의 경로",
+   "mappedTo": [
+    "conic",
+    "sPA",
+    "sPB"
+   ]
+  },
+  {
+   "id": "c3",
+   "condition": "해안선에서 30 km, 제1사분면",
+   "mappedTo": [
+    "P",
+    "H",
+    "sPH"
+   ]
+  }
+ ],
+ "newVisualInformation": [
+  "배의 좌표는 적지 않음",
+  "10 km를 1칸으로 줄여 그림"
+ ]
+}

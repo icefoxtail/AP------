@@ -48,7 +48,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 1번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 원주각 ADC45°와 중심각 BOC50°에 대응하는 호.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 01번 해설: 원주각 ADC45°와 중심각 BOC50°에 대응하는 호",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -97,7 +101,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 2번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 현 BC6cm와 sin A=3/5를 갖는 외접원.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 02번 해설: 현 BC6cm와 sin A=3/5를 갖는 외접원",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -145,7 +153,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-076",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 3번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 원둘레의 1/5·1/4인 두 호와 현의 내부 교점.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 03번 해설: 원둘레의 1/5·1/4인 두 호와 현의 내부 교점",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -193,7 +205,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 4번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 교차 현이 만드는 각60°와 두 호의 길이 4π·6π.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 04번 해설: 교차 현이 만드는 각60°와 두 호의 길이 4π·6π",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -241,7 +257,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 5번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 내접 정오각형이 아닌 일반 오각형의 원주각 85°·135°.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 05번 해설: 내접 정오각형이 아닌 일반 오각형의 원주각 85°·135°",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -289,7 +309,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-072",
     "sourceQid": 6,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 6번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 정사각형 네 변을 지름으로 하는 바깥쪽 반원 자취.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 06번 해설: 정사각형 네 변을 지름으로 하는 바깥쪽 반원 자취",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -337,7 +361,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-080",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 7번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 원에 내접하는 사각형의 마주 보는 대변 연장 교점 E·F.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 07번 해설: 원에 내접하는 사각형의 마주 보는 대변 연장 교점 E·F",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -385,7 +413,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-069-S2P-9483",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 8번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 접점 T·접선 PQ, TA=AB, 외각35°와 원주각30°.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 08번 해설: 접점 T·접선 PQ, TA=AB, 외각35°와 원주각30°",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -433,7 +465,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 9번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 원 밖 P에서 그은 두 접선 PA·PB와 원 위 C.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 09번 해설: 원 밖 P에서 그은 두 접선 PA·PB와 원 위 C",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -481,7 +517,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-068",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 10번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 지름 AC, B에서의 접선 ET와 평행 현 AD.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 10번 해설: 지름 AC, B에서의 접선 ET와 평행 현 AD",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -1044,7 +1084,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077-S2P-E468",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_신흥중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 22번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 지름 AB10cm·접선 l·수선 AH8cm의 닮은 직각삼각형.",
+    "solutionImageCaption": "신흥중 중3 2학기 기말 22번 해설: 지름 AB10cm·접선 l·수선 AH8cm의 닮은 직각삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

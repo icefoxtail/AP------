@@ -881,7 +881,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_효천고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: n의 허용 범위는 열린 구간 -1에서 4 사이이며 정수점 0, 1, 2, 3이 표시된다.",
+    "solutionImageCaption": "−2<x<0에서 두 지수함수의 교점 높이 조건을 만족하는 정수 n은 0부터 3까지다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -963,7 +967,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_효천고_1학기_중간_고2_수학I_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선에서 2는 열린 점, 16은 닫힌 점으로 표시되고 사이의 정수들이 놓인다.",
+    "solutionImageCaption": "로그 진수와 부등식을 연립한 해 2<x≤16에서 정수 3부터 16까지 센다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1001,7 +1009,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-005",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_효천고_1학기_중간_고2_수학I_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: x=2, 8에서는 열린 점으로 표시되고 그 사이의 아래로 열린 포물선 h(x)가 x=5에서 높이 9를 갖는다.",
+    "solutionImageCaption": "로그의 진수 h(x)=(x−2)(8−x)는 2<x<8에서 x=5일 때 최대가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

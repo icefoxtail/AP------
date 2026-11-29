@@ -484,7 +484,7 @@ window.questionBank = [
       "지수법칙"
     ],
     "wide": false,
-    "content": "$\\triangle ABC$의 변 $\\overline{AC}$ 위에 점 $D$가 있다. $\\overline{AB} = 9\\rm\\,cm$, $\\overline{AD} = 3\\rm\\,cm$, $\\overline{AC} = 27\\rm\\,cm$, $\\overline{BD} = 5\\rm\\,cm$일 때, 다음 <보기> 중 옳은 것을 있는 대로 고른 것은? [4점]\n<보기>\nㄱ. $\\triangle ABD \\sim \\triangle ACB$ ($AA$ 닮음) ㄴ. $\\angle ADB = \\angle ACB$ ㄷ. $\\overline{BC} = 15\\rm\\,cm$",
+    "content": "$\\triangle ABC$의 변 $\\overline{AC}$ 위에 점 $D$가 있다. $\\overline{AB} = 9\\rm\\,cm$, $\\overline{AD} = 3\\rm\\,cm$, $\\overline{AC} = 27\\rm\\,cm$, $\\overline{BD} = 7\\rm\\,cm$일 때, 다음 <보기> 중 옳은 것을 있는 대로 고른 것은? [4점]\n<보기>\nㄱ. $\\triangle ABD \\sim \\triangle ACB$ ($AA$ 닮음) ㄴ. $\\angle ADB = \\angle ACB$ ㄷ. $\\overline{BC} = 21\\rm\\,cm$",
     "choices": [
       "ㄱ",
       "ㄷ",
@@ -493,7 +493,7 @@ window.questionBank = [
       "ㄱ, ㄴ, ㄷ"
     ],
     "answer": "②",
-    "solution": "$\\triangle ABD$와 $\\triangle ACB$에서 $$\n\\begin{aligned}\n\\overline{AD} : \\overline{AB} &= 3 : 9 = 1 : 3 \\\n\\overline{AB} : \\overline{AC} &= 9 : 27 = 1 : 3 \\\n\\angle A &\\text{는 공통}\n\\end{aligned}\n$$\n두 쌍의 대응변의 길이의 비가 같고 그 끼인각의 크기가 같으므로\n$$\n\\triangle ABD \\sim \\triangle ACB \\quad (SAS \\text{ 닮음})\n$$ ㄱ. 닮음 조건은 $SAS$ 닮음이므로 $AA$ 닮음이라고 한 것은 거짓이다. ㄴ. 대응점의 순서가 $A \\leftrightarrow A$, $B \\leftrightarrow C$, $D \\leftrightarrow B$이므로 대응각은 $\\angle ADB = \\angle ABC$이다. 따라서 거짓이다. ㄷ. 닮음비가 $1:3$이므로 $$\n\\overline{BD} : \\overline{BC} = 1 : 3 \\implies 5 : \\overline{BC} = 1 : 3 \\implies \\overline{BC} = 15\\rm\\,cm \\quad (\\text{참})\n$$\n따라서 옳은 것은 ㄷ뿐이다.\n\n\n\n\n\n---",
+    "solution": "$\\triangle ABD$와 $\\triangle ACB$에서\n$\\overline{AD} : \\overline{AB} = 3 : 9 = 1 : 3$\n$\\overline{AB} : \\overline{AC} = 9 : 27 = 1 : 3$\n$\\angle A$는 공통\n두 쌍의 대응변의 길이의 비가 같고 그 끼인각의 크기가 같으므로 $\\triangle ABD \\sim \\triangle ACB$ ($SAS$ 닮음)이다.\nㄱ. 닮음 조건은 $SAS$ 닮음이므로 $AA$ 닮음이라고 한 것은 거짓이다.\nㄴ. 대응점이 $A \\leftrightarrow A$, $B \\leftrightarrow C$, $D \\leftrightarrow B$이므로 $\\angle ADB$의 대응각은 $\\angle ABC$이다. 따라서 $\\angle ADB = \\angle ACB$는 거짓이다.\nㄷ. 닮음비가 $1 : 3$이므로 $\\overline{BD} : \\overline{CB} = 1 : 3$이다.\n$7 : \\overline{BC} = 1 : 3$에서 $\\overline{BC} = 21\\rm\\,cm$이므로 참이다.\n따라서 옳은 것은 ㄷ뿐이므로 정답은 ②이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,

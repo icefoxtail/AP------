@@ -132,7 +132,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-003",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 정육각형 BC의 중점 M과 E를 연결하고 보조선 BE·CE로 거리 관계를 보인다.",
+    "solutionImageCaption": "정육각형 BC의 중점 M과 E를 연결하고 보조선 BE·CE로 거리 관계를 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -221,7 +225,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-005",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 대각선 AC가 볼록사각형을 삼각형 ADC와 ABC로 나누며, 코사인법칙에서 구한 AC의 길이를 표시한다.",
+    "solutionImageCaption": "대각선 AC가 볼록사각형을 삼각형 ADC와 ABC로 나누며, 코사인법칙에서 구한 AC의 길이를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -309,7 +317,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-037",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 폭 1, 양쪽 세로 길이 √k와 √(k+1)인 사다리꼴을 직선 변으로 연결하여 S_k를 계산한다.",
+    "solutionImageCaption": "폭 1, 양쪽 세로 길이 √k와 √(k+1)인 사다리꼴을 직선 변으로 연결하여 S_k를 계산한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -354,7 +366,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: AB 400m, BC 600m이고 두 주행시간으로 구한 PB 1400m, PC 1000m를 표시하여 삼각형 PBC·PBA를 구별한다.",
+    "solutionImageCaption": "AB 400m, BC 600m이고 두 주행시간으로 구한 PB 1400m, PC 1000m를 표시하여 삼각형 PBC·PBA를 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -398,7 +414,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: n=1일 때의 원 C₁과 C₂ 및 공통 교점 P의 높이를 설명하는 대표 그림이다.",
+    "solutionImageCaption": "n=1일 때의 원 C₁과 C₂ 및 공통 교점 P의 높이를 설명하는 대표 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -574,7 +594,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름 2인 원과 원 밖 예시 점 A를 지나 가장 가까운 원 위 점 L, 가장 먼 원 위 점 R을 함께 보인다.",
+    "solutionImageCaption": "반지름 2인 원과 원 밖 예시 점 A를 지나 가장 가까운 원 위 점 L, 가장 먼 원 위 점 R을 함께 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -663,7 +687,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 세 수선의 발 D,E,F와 점 P, 삼각형 EFP를 표시하고 면적 분할에서 얻은 PF 길이를 덧붙인다.",
+    "solutionImageCaption": "세 수선의 발 D,E,F와 점 P, 삼각형 EFP를 표시하고 면적 분할에서 얻은 PF 길이를 덧붙인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -708,7 +736,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름 15, 현 BC 24인 원에서 b와 c가 같아지는 대칭 내접 삼각형으로 최댓값의 등호 조건을 보인다.",
+    "solutionImageCaption": "반지름 15, 현 BC 24인 원에서 b와 c가 같아지는 대칭 내접 삼각형으로 최댓값의 등호 조건을 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -784,6 +816,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 내접원의 중심 I에서 OA의 접점 P까지 내린 수직 반지름과 중심 O에서 I까지의 선분으로 반각 관계를 보인다.",
+    "solutionImageCaption": "내접원의 중심 I에서 OA의 접점 P까지 내린 수직 반지름과 중심 O에서 I까지의 선분으로 반각 관계를 보인다.",
+    "solutionImageSize": "full"
   }
 ];

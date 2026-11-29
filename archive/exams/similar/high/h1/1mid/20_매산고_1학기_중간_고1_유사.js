@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: k=0인 포물선과 고정된 직선이 점 T(0,−3)에서 접하며 포물선 꼭짓점은 (−1,−4)이다.",
+    "solutionImageCaption": "k에 무관한 접선 조건에서 a=0, b=3이다. k=0을 대표로 택하면 포물선 y=x²+2x−3은 직선 y=2x−3에 T(0,−3)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -496,7 +500,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-013",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: B가 직각인 이등변삼각형 ABC에서 AB=a=6, BC=b=6, CA=c=6√2이다.",
+    "solutionImageCaption": "등식에서 a²+b²=c²를 얻으므로 c가 빗변이다. 직각이등변삼각형의 넓이가 18이어서 a=b=6, c=6√2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -586,7 +594,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고1_유사/q13-solution-first.svg",
+    "solutionImageAlt": "해설 그림: 첫째 위로 열린 포물선 y=(x−5)²이 x축 위의 점 T(5,0)에서 한 점으로 접한다.",
+    "solutionImageCaption": "첫째 판별식 D₁=0에서 k=5 또는 −1이다. 둘째 판별식 D₂>0으로 k>1을 요구하므로 k=5를 택한다. 첫째 곡선은 x=5에서 x축에 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -715,7 +727,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-047",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선에서 2와 14가 열린 끝점으로 표시되고, 그 안의 정수 3, 4, …, 13이 정수점으로 표시된다.",
+    "solutionImageCaption": "(a−2)(a−14)<0이므로 2<a<14이다. 2와 14는 포함하지 않고 정수 3부터 13까지이며 최댓값은 13이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -793,7 +809,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 직선 y=0, y=2x와 세로선 x=6으로 둘러싸인 직각삼각형의 밑변 6, 높이 12가 표시된다.",
+    "solutionImageCaption": "공통 접선은 y=0과 y=2x이다. 여기에 x=6을 더하면 O(0,0), B(6,0), C(6,12)의 직각삼각형이 생겨 넓이는 36이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -871,6 +891,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선의 열린 경계 −3과 6 사이에 −2, −1, 0, 1, 2, 3, 4, 5 여덟 정수점이 표시된다. 두 번째 부등식은 그중 n+1 한 점을 제외한다.",
+    "solutionImageCaption": "kp=−3, α=6, β=−3이므로 첫째 부등식은 −3<x<6이다. 정수 후보 −2부터 5까지 8개 중 두 번째 부등식이 n+1 한 개를 제외해야 7개가 된다.",
+    "solutionImageSize": "full"
   }
 ];

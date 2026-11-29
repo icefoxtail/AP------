@@ -1,0 +1,178 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "① 직각삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 340
+        },
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "raB",
+            "refs": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "base",
+              "from": "A",
+              "to": "B",
+              "label": "x",
+              "unit": "cm",
+              "side": "BELOW"
+            },
+            {
+              "id": "height",
+              "from": "B",
+              "to": "C",
+              "label": "12",
+              "unit": "cm",
+              "side": "RIGHT"
+            },
+            {
+              "id": "hyp",
+              "from": "A",
+              "to": "C",
+              "label": "13",
+              "unit": "cm",
+              "side": "ABOVE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "② 반지름 3 cm인 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "CONE",
+            "radius": 3,
+            "height": 4
+          }
+        ],
+        "dims": [
+          {
+            "radius": "bottom"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "① 빗변 13cm, 한 변 12cm, 나머지 한 변 x cm인 직각삼각형. ② 밑면의 반지름이 3cm인 원뿔.",
+  "accessibilityDescription": "① 빗변 13cm, 한 변 12cm, 나머지 한 변 x cm인 직각삼각형. ② 밑면의 반지름이 3cm인 원뿔."
+}

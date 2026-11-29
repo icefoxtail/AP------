@@ -834,7 +834,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 볼록한 넓이 함수 y=24x−2x²가 같은 높이 70의 점 (5,70)과 (7,70)을 지나며 꼭짓점은 (6,72)이다.",
+    "solutionImageCaption": "철망 24m의 두 변 x와 남은 변 24−2x가 만드는 넓이 70m²의 교점은 x=5, 7이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -973,7 +977,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점을 공유하는 위로 볼록한 y=−3x², 아래로 볼록한 y=5x² 두 포물선의 폭과 방향을 비교한다.",
+    "solutionImageCaption": "y=−3x²과 y=5x²은 위아래 방향이 다르고 |−3|<|5|이므로 첫 포물선의 폭이 더 넓다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1020,7 +1028,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점 꼭짓점 포물선 y=x²에 주어진 점 (2,4)와 풀이점 (−3,9)이 표시된다.",
+    "solutionImageCaption": "(2,4)를 대입하여 a=1이고 이 포물선의 x=−3에서 높이는 k=9다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1143,6 +1155,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_동산중_1학기_기말_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 서로 x축 대칭인 위아래 포물선과 점 (3,−12), (3,12)가 표시된다.",
+    "solutionImageCaption": "x축 대칭으로 계수가 −4/3에서 4/3으로 바뀐다. x=3에서 b=12이므로 ab=16이다.",
+    "solutionImageSize": "full"
   }
 ];

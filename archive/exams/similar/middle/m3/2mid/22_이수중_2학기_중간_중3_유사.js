@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "변 AB=12, BC=5를 갖는 직각삼각형의 각 C=x.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "빗변 AB=√5, 직각변 AC=1인 직각삼각형 ABC와 A의 각 호 표식.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -318,7 +326,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "AC=6, ∠A=60°, 직각 C인 삼각형과 미지변 x,y.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -366,7 +378,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "빗변 2√3, ∠B=60°, ∠C=90°인 직각삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -414,7 +430,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "BC=10, ∠C=150°, 넓이 20√3인 삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -463,7 +483,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "연못 바깥 측량 삼각형에서 AC=12m, ∠A=75°, ∠C=60°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -511,7 +535,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "AB=AC=6√2인 이등변삼각형의 밑각 75°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -559,7 +587,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "평행사변형에서 AD=8, 대각선 BD=10, ∠DBC=45°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -607,7 +639,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "한 변 8cm, ∠A=135°인 마름모.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -651,7 +687,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "원 밖의 점 P에서 원에 그을 수 있는 두 접선 PT, PU의 구성.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -788,7 +828,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "반지름 8과 한 접선 PT=15인 원의 접점 T.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -928,7 +972,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "원 O에서 두 현 AB, AC까지의 거리가 같고 ∠BAC=70°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -970,7 +1018,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "∠B=45°, ∠C=60°, AB=6√2, AD⊥BC인 삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1054,7 +1106,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_이수중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "AB=√15, BC=4, ∠B=30°인 삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

@@ -68,11 +68,11 @@ window.questionBank = [
     "wide": false,
     "content": "좌표평면 위의 세 점 $\\mathrm{O}(0, 0), \\mathrm{A}(-2, 4), \\mathrm{B}(2, 2)$에 대하여\n$$\\vec{\\mathrm{OP}} = t\\vec{\\mathrm{OA}} + (1-t)\\vec{\\mathrm{OB}} \\quad (0 \\le t \\le 1)$$\n를 만족하는 점 $\\mathrm{P}$가 움직이는 도형의 길이는?",
     "choices": [
-      "\\sqrt{10}",
-      "\\sqrt{13}",
-      "\\sqrt{15}",
-      "3\\sqrt{2}",
-      "2\\sqrt{5}"
+      "$\\sqrt{10}$",
+      "$\\sqrt{13}$",
+      "$\\sqrt{15}$",
+      "$3\\sqrt{2}$",
+      "$2\\sqrt{5}$"
     ],
     "answer": "⑤",
     "solution": "[선분의 벡터방정식 성질] $0 \\le t \\le 1$일 때 $\\vec{\\mathrm{OP}} = t\\vec{\\mathrm{OA}} + (1-t)\\vec{\\mathrm{OB}}$를 만족하는 점 $\\mathrm{P}$가 나타내는 도형은 선분 $\\mathrm{AB}$이다.\n[도형의 길이 정의] 점 $\\mathrm{P}$가 움직이는 도형의 길이는 두 점 $\\mathrm{A}(-2, 4)$와 $\\mathrm{B}(2, 2)$ 사이의 거리 $\\overline{\\mathrm{AB}}$이다.\n[두 점 사이의 거리 공식] $\\overline{\\mathrm{AB}} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$\n[좌표 대입] $\\overline{\\mathrm{AB}} = \\sqrt{(2 - (-2))^2 + (2 - 4)^2} = \\sqrt{(2 + 2)^2 + (-2)^2}$\n[중간 계산] $\\overline{\\mathrm{AB}} = \\sqrt{4^2 + 4} = \\sqrt{16 + 4} = \\sqrt{20}$\n[근호 단순화] $\\sqrt{20} = 2\\sqrt{5}$\n따라서 정답은 ⑤이다.",
@@ -156,11 +156,11 @@ window.questionBank = [
     "wide": false,
     "content": "세 점 $\\mathrm{O}(0, 0), \\mathrm{A}(-1, 4), \\mathrm{B}(2, 3)$에 대하여\n$$\\vec{\\mathrm{OP}} = t\\vec{\\mathrm{OA}} + (1-t)\\vec{\\mathrm{OB}} \\quad (-1 \\le t \\le 2)$$\n를 만족하는 점 $\\mathrm{P}$가 움직이는 도형의 길이는?",
     "choices": [
-      "2\\sqrt{10}",
-      "4\\sqrt{5}",
-      "3\\sqrt{10}",
-      "5\\sqrt{5}",
-      "4\\sqrt{10}"
+      "$2\\sqrt{10}$",
+      "$4\\sqrt{5}$",
+      "$3\\sqrt{10}$",
+      "$5\\sqrt{5}$",
+      "$4\\sqrt{10}$"
     ],
     "answer": "③",
     "solution": "[선분 AB의 길이 계산] 두 점 $\\mathrm{A}(-1, 4), \\mathrm{B}(2, 3)$ 사이의 거리는 $\\overline{\\mathrm{AB}} = \\sqrt{(2 - (-1))^2 + (3 - 4)^2} = \\sqrt{3^2 + (-1)^2} = \\sqrt{9 + 1} = \\sqrt{10}$이다.\n[위치벡터식 정리] $\\vec{\\mathrm{OP}} = \\vec{\\mathrm{OB}} + t(\\vec{\\mathrm{OA}} - \\vec{\\mathrm{OB}}) = \\vec{\\mathrm{OB}} + t\\vec{\\mathrm{BA}}$이다.\n[양 끝점 위치벡터 계산] $t = -1$일 때의 점을 $\\mathrm{P}_1$, $t = 2$일 때의 점을 $\\mathrm{P}_2$라 하면 $\\vec{\\mathrm{OP}}_1 = \\vec{\\mathrm{OB}} - \\vec{\\mathrm{BA}}$, $\\vec{\\mathrm{OP}}_2 = \\vec{\\mathrm{OB}} + 2\\vec{\\mathrm{BA}}$이다.\n[자취 선분 벡터 산출] $\\vec{\\mathrm{P}_1\\mathrm{P}_2} = \\vec{\\mathrm{OP}}_2 - \\vec{\\mathrm{OP}}_1 = (\\vec{\\mathrm{OB}} + 2\\vec{\\mathrm{BA}}) - (\\vec{\\mathrm{OB}} - \\vec{\\mathrm{BA}}) = 3\\vec{\\mathrm{BA}}$이다.\n[도형의 길이 계산] 선분 $\\mathrm{P}_1\\mathrm{P}_2$의 길이는 $|3\\vec{\\mathrm{BA}}| = 3|\\vec{\\mathrm{BA}}| = 3\\overline{\\mathrm{AB}}$이다.\n[최종 값 계산] $3 \\times \\sqrt{10} = 3\\sqrt{10}$\n따라서 정답은 ③이다.",
@@ -246,9 +246,9 @@ window.questionBank = [
     "wide": false,
     "content": "$|\\vec{\\mathrm{OA}}| = 5, |\\vec{\\mathrm{OB}}| = 3, \\angle\\mathrm{AOB} = \\frac{\\pi}{3}$인 평면 위의 삼각형 $\\mathrm{OAB}$에 대하여\n$$\\vec{\\mathrm{OP}} = k\\vec{\\mathrm{OA}} + l\\vec{\\mathrm{OB}} \\quad (\\text{단, } 0 \\le l \\le 1, l - k = 1)$$\n을 만족하는 점 $\\mathrm{P}$가 나타내는 도형의 길이는? (단, $\\mathrm{O}$는 원점이다.)",
     "choices": [
-      "\\sqrt{13}",
+      "$\\sqrt{13}$",
       "5",
-      "2\\sqrt{7}",
+      "$2\\sqrt{7}$",
       "6",
       "7"
     ],

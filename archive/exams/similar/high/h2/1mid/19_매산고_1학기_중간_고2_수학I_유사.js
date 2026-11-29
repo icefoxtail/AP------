@@ -441,7 +441,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-040",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_매산고_1학기_중간_고2_수학I_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 코사인곡선의 극값과 중심선 교점이 표시되며, 아래에서 위로 통과하는 두 지점의 차이가 4π임을 나타낸다.",
+    "solutionImageCaption": "진폭 a=3, 중심선 d=2, 주기 4π에서 b=1/2을 얻고 증가하며 중심선을 지나는 위상으로 c=3/4을 정하는 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -851,6 +855,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_매산고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 단위원의 제4사분면에서 두 수선을 그린 후 삼각형 OCD와 ABC의 서로 다른 넓이를 두 색으로 표시한다.",
+    "solutionImageCaption": "대표 배치에서 파란 직각삼각형 OCD와 주황 직각삼각형 ABC를 분리해 밑변·높이의 비를 비교한다.",
+    "solutionImageSize": "full"
   }
 ];

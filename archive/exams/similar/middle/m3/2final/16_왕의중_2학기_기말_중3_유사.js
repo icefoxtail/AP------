@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 1번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 1번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 2번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 2번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -140,7 +148,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 3번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 3번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -234,7 +246,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 5,
     "variationType": "CONCEPT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 5번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 5번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -330,7 +346,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 7번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 7번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -380,7 +400,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 8번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 8번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -427,7 +451,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 9번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 9번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -476,7 +504,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 10번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 10번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -524,7 +556,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 11번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 11번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -572,7 +608,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 12번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 12번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -668,7 +708,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 14번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 14번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -714,7 +758,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 15번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 15번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -760,7 +808,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 16번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 16번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -901,7 +953,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 19번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 19번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -949,7 +1005,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 20번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 20번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -992,7 +1052,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 21번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 21번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1035,7 +1099,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 22번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 22번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1077,7 +1145,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 23번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 23번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1119,6 +1191,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/16_왕의중_2학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 24번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+    "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 24번 해설의 보조 관계와 독립 계산으로 얻은 결론",
+    "solutionImageSize": "full"
   }
 ];

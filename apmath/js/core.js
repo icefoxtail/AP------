@@ -407,84 +407,6 @@ function ensureTimetableConflictFoundationState() {
     return state.ui.timetableConflictFoundation;
 }
 
-async function loadTimetableConflictFoundation(options = {}) {
-    const store = ensureTimetableConflictFoundationState();
-    const force = !!options.force;
-    const maxAgeMs = Number.isFinite(Number(options.maxAgeMs)) ? Number(options.maxAgeMs) : 5 * 60 * 1000;
-
-    if (!force && store.loadedAt && (Date.now() - store.loadedAt) < maxAgeMs) {
-        return {
-            timetable_conflict_logs: Array.isArray(state.db.timetable_conflict_logs) ? state.db.timetable_conflict_logs : [],
-            timetable_conflict_overrides: Array.isArray(state.db.timetable_conflict_overrides) ? state.db.timetable_conflict_overrides : []
-        };
-    }
-
-    if (store.inFlight) return store.inFlight;
-
-    store.loading = true;
-    store.error = '';
-
-    const promise = Promise.allSettled([
-        api.get('timetable-conflicts?limit=500'),
-        api.get('timetable-conflict-overrides')
-    ])
-        .then(results => {
-            const currentLogs = Array.isArray(state.db.timetable_conflict_logs) ? state.db.timetable_conflict_logs : [];
-            const currentOverrides = Array.isArray(state.db.timetable_conflict_overrides) ? state.db.timetable_conflict_overrides : [];
-            const errors = [];
-
-            const conflictRes = results[0];
-            const hasConflictRows = conflictRes.status === 'fulfilled' && (
-                Array.isArray(conflictRes.value?.conflicts) ||
-                Array.isArray(conflictRes.value?.timetable_conflict_logs)
-            );
-            if (hasConflictRows && !conflictRes.value?.error && conflictRes.value?.success !== false) {
-                state.db.timetable_conflict_logs = readApiArray(conflictRes.value, ['conflicts', 'timetable_conflict_logs']);
-            } else {
-                errors.push('timetable_conflict_logs');
-                state.db.timetable_conflict_logs = currentLogs;
-            }
-
-            const overrideRes = results[1];
-            const hasOverrideRows = overrideRes.status === 'fulfilled' && (
-                Array.isArray(overrideRes.value?.overrides) ||
-                Array.isArray(overrideRes.value?.timetable_conflict_overrides)
-            );
-            if (hasOverrideRows && !overrideRes.value?.error && overrideRes.value?.success !== false) {
-                state.db.timetable_conflict_overrides = readApiArray(overrideRes.value, ['overrides', 'timetable_conflict_overrides']);
-            } else {
-                errors.push('timetable_conflict_overrides');
-                state.db.timetable_conflict_overrides = currentOverrides;
-            }
-
-            store.loading = false;
-            store.loadedAt = Date.now();
-            store.error = errors.join(',');
-
-            return {
-                timetable_conflict_logs: state.db.timetable_conflict_logs,
-                timetable_conflict_overrides: state.db.timetable_conflict_overrides
-            };
-        })
-        .catch(err => {
-            state.db.timetable_conflict_logs = Array.isArray(state.db.timetable_conflict_logs) ? state.db.timetable_conflict_logs : [];
-            state.db.timetable_conflict_overrides = Array.isArray(state.db.timetable_conflict_overrides) ? state.db.timetable_conflict_overrides : [];
-            store.loading = false;
-            store.loadedAt = store.loadedAt || 0;
-            store.error = String(err?.message || err || 'timetable conflict foundation load failed');
-            return {
-                timetable_conflict_logs: state.db.timetable_conflict_logs,
-                timetable_conflict_overrides: state.db.timetable_conflict_overrides
-            };
-        })
-        .finally(() => {
-            store.inFlight = null;
-        });
-
-    store.inFlight = promise;
-    return promise;
-}
-
 const RISK_LOOKBACK_DAYS = 14;
 const RISK_ABSENCE_THRESHOLD = 2;
 const RISK_HOMEWORK_THRESHOLD = 3;
@@ -1645,8 +1567,6 @@ function renderWeakUnitSummary(items, emptyText = '누적 오답 단원 데이�
     `;
 }
 
-const CLINIC_CART_KEY = 'APMATH_CLINIC_CANDIDATES';
-
 function apEscapeAttr(text) {
     return apEscapeHtml(text).replace(/`/g, '&#96;');
 }
@@ -1828,254 +1748,12 @@ function isOriginalWrongQuestion(item, filePath, questionId) {
     });
 }
 
-function makeRecommendCandidateKey(candidate) {
-    return `${normalizeArchivePath(candidate.archiveFile || candidate.file)}::${Number(candidate.questionNo || candidate.questionId)}`;
-}
-
-function makeClinicItemId(candidate, context = {}) {
-    const targetType = context.targetType || candidate.targetType || 'general';
-    const targetId = context.targetId || candidate.targetId || 'general';
-    return `${makeRecommendCandidateKey(candidate)}::${targetType}::${targetId}`;
-}
-
-function normalizeClinicContext(context = null) {
-    const safe = context && typeof context === 'object' ? context : {};
-    const targetType = ['student', 'class', 'general'].includes(safe.targetType) ? safe.targetType : 'general';
-    const targetId = String(safe.targetId || targetType || 'general');
-    const targetLabel = String(safe.targetLabel || (targetType === 'student' ? '학생' : targetType === 'class' ? '반' : '일반'));
-    return { targetType, targetId, targetLabel };
-}
-
-function normalizeClinicBasketItem(raw, fallbackContext = null) {
-    if (!raw || typeof raw !== 'object') return null;
-
-    const context = normalizeClinicContext({
-        targetType: raw.targetType,
-        targetId: raw.targetId,
-        targetLabel: raw.targetLabel,
-        ...(fallbackContext || {})
-    });
-
-    const archiveFile = normalizeArchivePath(raw.archiveFile || raw.file || raw.source_archive_file || '');
-    const questionNo = Number(raw.questionNo ?? raw.questionId ?? raw.source_question_no);
-    if (!archiveFile || !Number.isFinite(questionNo)) return null;
-
-    const item = {
-        id: raw.id || '',
-        archiveFile,
-        questionNo,
-        sourceTitle: raw.sourceTitle || raw.examTitle || getExamDisplayTitle({}, archiveFile),
-        standardUnitKey: raw.standardUnitKey || raw.standard_unit_key || '',
-        standardUnit: raw.standardUnit || raw.standard_unit || raw.standardUnitKey || raw.standard_unit_key || '',
-        standardCourse: raw.standardCourse || raw.standard_course || '',
-        conceptClusterKey: raw.conceptClusterKey || raw.concept_cluster_key || '',
-        level: raw.level || '',
-        preview: raw.preview || raw.contentPreview || '',
-        matchType: raw.matchType || 'unknown',
-        targetType: context.targetType,
-        targetId: context.targetId,
-        targetLabel: context.targetLabel,
-        addedAt: raw.addedAt || new Date().toISOString()
-    };
-
-    item.id = makeClinicItemId(item, context);
-    return item;
-}
-
-function getClinicCart() {
-    try {
-        const arr = JSON.parse(localStorage.getItem(CLINIC_CART_KEY) || '[]');
-        if (!Array.isArray(arr)) return [];
-        return arr.map(item => normalizeClinicBasketItem(item)).filter(Boolean);
-    } catch (e) {
-        return [];
-    }
-}
-
-function saveClinicCart(items) {
-    try {
-        const safe = (Array.isArray(items) ? items : []).map(item => normalizeClinicBasketItem(item)).filter(Boolean);
-        localStorage.setItem(CLINIC_CART_KEY, JSON.stringify(safe));
-        return safe;
-    } catch (e) {
-        toast('클리닉 바구니 저장에 실패했습니다.', 'warn');
-        return getClinicCart();
-    }
-}
-
-function addClinicCandidate(candidateKey, contextKey = '') {
-    const candidate = state.ui.recommendationCandidates?.[candidateKey];
-    if (!candidate) {
-        toast('추천 문항 데이터를 찾을 수 없습니다.', 'warn');
-        return;
-    }
-
-    const context = state.ui.clinicContexts?.[contextKey] || state.ui.activeClinicContext || null;
-    const item = normalizeClinicBasketItem(candidate, context);
-    if (!item) {
-        toast('클리닉 후보로 담을 수 없는 문항입니다.', 'warn');
-        return;
-    }
-
-    const cart = getClinicCart();
-    if (cart.some(x => x.id === item.id)) {
-        toast('이미 해당 대상의 클리닉 바구니에 담긴 문항입니다.', 'warn');
-        return;
-    }
-
-    cart.push(item);
-    saveClinicCart(cart);
-    toast(`클리닉 바구니에 담았습니다. (${cart.length}개)`, 'info');
-}
-
-function removeClinicCandidate(itemId, contextKey = '') {
-    const id = String(itemId || '');
-    if (!id) return;
-    const next = getClinicCart().filter(item => item.id !== id);
-    saveClinicCart(next);
-    toast('클리닉 후보를 삭제했습니다.', 'info');
-    openClinicBasketByKey(contextKey);
-}
-
-function clearClinicBasket(contextKey = '') {
-    const context = state.ui.clinicContexts?.[contextKey] || null;
-    const cart = getClinicCart();
-    const filtered = context
-        ? cart.filter(item => item.targetType === context.targetType && item.targetId === context.targetId)
-        : cart;
-
-    if (!filtered.length) {
-        toast('비울 클리닉 후보가 없습니다.', 'warn');
-        return;
-    }
-
-    const label = context ? `${context.targetLabel} 바구니` : '전체 클리닉 바구니';
-    if (!confirm(`${label}의 후보 ${filtered.length}개를 모두 비울까요?`)) return;
-
-    const removeIds = new Set(filtered.map(item => item.id));
-    saveClinicCart(cart.filter(item => !removeIds.has(item.id)));
-    toast('클리닉 바구니를 비웠습니다.', 'info');
-    openClinicBasketByKey(contextKey);
-}
-
-function makeClinicContextKey(context = null) {
-    if (!state.ui.clinicContexts) state.ui.clinicContexts = {};
-    const normalized = normalizeClinicContext(context);
-    const key = `clinic_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    state.ui.clinicContexts[key] = normalized;
-    return key;
-}
-
-function openClinicBasketForClass(classId) {
-    const cls = (state.db.classes || []).find(c => c.id === classId);
-    const key = makeClinicContextKey({ targetType: 'class', targetId: classId, targetLabel: cls?.name || '반' });
-    openClinicBasketByKey(key);
-}
-
 // 반 유사문항. 예전엔 모달 연쇄(목록 → 단원 → 추천 → 바구니)의 첫 모달이었다.
 // 지금은 클리닉 작업 화면(반 전환 탭 + 보기 탭)의 "유사문항" 보기를 연다(js/ws-clinic-similar.js, 2026-11-02 M7).
 async function openClinicSimilarForClass(classId) {
     if (typeof wsClinicOpenSimilar === 'function') return wsClinicOpenSimilar(classId);
     toast('유사문항 화면을 불러오지 못했습니다. 새로고침 후 다시 시도하세요.', 'warn');
     return false;
-}
-
-function openClinicBasketForStudent(studentId) {
-    const s = (state.db.students || []).find(st => st.id === studentId);
-    const key = makeClinicContextKey({ targetType: 'student', targetId: studentId, targetLabel: s?.name || '학생' });
-    openClinicBasketByKey(key);
-}
-
-function openClinicBasket(context = null) {
-    const key = context ? makeClinicContextKey(context) : '';
-    openClinicBasketByKey(key);
-}
-
-function groupClinicItems(items) {
-    const groups = {};
-    items.forEach(item => {
-        const targetKey = `${item.targetType}::${item.targetId}`;
-        if (!groups[targetKey]) {
-            groups[targetKey] = {
-                targetType: item.targetType,
-                targetId: item.targetId,
-                targetLabel: item.targetLabel,
-                units: {}
-            };
-        }
-        const unitKey = item.standardUnitKey || item.standardUnit || '미분류';
-        if (!groups[targetKey].units[unitKey]) {
-            groups[targetKey].units[unitKey] = {
-                unitKey,
-                unitLabel: item.standardUnit || item.standardUnitKey || '미분류 단원',
-                items: []
-            };
-        }
-        groups[targetKey].units[unitKey].items.push(item);
-    });
-    return Object.values(groups);
-}
-
-// [UI Standard Applied]: 클리닉 바구니 아이템
-function renderClinicBasketItems(items, contextKey = '') {
-    if (!items.length) {
-        return `<div style="font-size:12px; color:var(--secondary); background:var(--bg); border:1px dashed var(--border); border-radius:12px; padding:18px; text-align:center; font-weight:600; line-height:1.5;">담긴 클리닉 후보가 없습니다.</div>`;
-    }
-
-    const groups = groupClinicItems(items);
-    return `
-        <div style="display:flex; flex-direction:column; gap:12px; max-height:62vh; overflow-y:auto; padding-right:2px;">
-            ${groups.map(group => `
-                <div style="border:1px solid var(--border); border-radius:18px; background:var(--surface); overflow:hidden;">
-                    <div style="background:var(--bg); padding:12px 14px; border-bottom:1px solid var(--border);">
-                        <div style="font-size:16px; font-weight:700; color:var(--primary); line-height:1.3;">${apEscapeHtml(group.targetLabel || '일반')}</div>
-                        <div style="font-size:11px; color:var(--secondary); margin-top:2px; font-weight:600; line-height:1.5;">${group.targetType === 'student' ? '학생별 클리닉' : group.targetType === 'class' ? '반별 클리닉' : '일반 클리닉'}</div>
-                    </div>
-                    ${Object.values(group.units).map(unit => `
-                        <div style="padding:12px 14px; border-bottom:1px solid var(--border);">
-                            <div style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px; line-height:1.4;">${apEscapeHtml(unit.unitLabel)} ${unit.unitKey && unit.unitKey !== unit.unitLabel ? `<span style="font-size:11px; color:var(--secondary); font-weight:600; line-height:1.5;">${apEscapeHtml(unit.unitKey)}</span>` : ''}</div>
-                            <div style="display:flex; flex-direction:column; gap:10px;">
-                                ${unit.items.map(item => `
-                                    <div style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:var(--surface);">
-                                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-                                            <div style="flex:1; min-width:0;">
-                                                <div style="font-size:13px; font-weight:700; color:var(--primary); line-height:1.5; word-break:break-word;">${apEscapeHtml(item.sourceTitle)}</div>
-                                                <div style="font-size:11px; color:var(--secondary); font-weight:600; margin-top:3px; line-height:1.5;">Q${apEscapeHtml(item.questionNo)}${item.level ? ` · ${apEscapeHtml(item.level)}` : ''} · ${item.matchType === 'standardUnitKey' ? '단원 일치' : item.matchType === 'conceptClusterKey' ? '개념군 보완' : '후보'}</div>
-                                                ${item.preview ? `<div style="font-size:11px; color:var(--secondary); line-height:1.5; margin-top:6px; word-break:break-word;">${apEscapeHtml(item.preview)}</div>` : ''}
-                                            </div>
-                                            <button class="btn" style="padding:4px 8px; font-size:11px; font-weight:700; color:var(--error); border-color:transparent; background:rgba(255,71,87,0.1); border-radius:8px; line-height:1.5;" onclick="removeClinicCandidate('${apEscapeAttr(item.id)}','${apEscapeAttr(contextKey)}')">삭제</button>
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `).join('')}
-        </div>
-    `;
-}
-
-function openClinicBasketByKey(contextKey = '') {
-    const context = state.ui.clinicContexts?.[contextKey] || null;
-    const cart = getClinicCart();
-    const filtered = context
-        ? cart.filter(item => item.targetType === context.targetType && item.targetId === context.targetId)
-        : cart;
-    const title = context ? `🧺 ${context.targetLabel} 클리닉 바구니` : '🧺 클리닉 바구니';
-    const scopeLabel = context ? `${context.targetLabel} 후보 ${filtered.length}개 / 전체 ${cart.length}개` : `전체 후보 ${cart.length}개`;
-
-    showModal(title, `
-        <div style="background:var(--bg); border:1px solid transparent; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
-            <div style="font-size:16px; font-weight:700; color:var(--primary); line-height:1.3;">${apEscapeHtml(scopeLabel)}</div>
-            <div style="font-size:11px; color:var(--secondary); margin-top:4px; line-height:1.5; font-weight:600;">학생별·반별·단원별로 담긴 유사문항 후보를 관리합니다.</div>
-        </div>
-        ${renderClinicBasketItems(filtered, contextKey)}
-        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-            <button class="btn" style="flex:1; min-width:120px; min-height:44px; padding:10px 14px; color:var(--error); border-color:transparent; background:rgba(255,71,87,0.1); font-size:13px; font-weight:700; border-radius:12px; line-height:1.2;" onclick="clearClinicBasket('${apEscapeAttr(contextKey)}')">${context ? '현재 바구니 비우기' : '전체 비우기'}</button>
-            <button class="btn btn-primary" style="flex:1; min-width:140px; min-height:44px; padding:10px 14px; font-size:13px; font-weight:700; border-radius:12px; line-height:1.2;" onclick="openClinicWorksheet('${apEscapeAttr(contextKey)}')">클리닉지 출력</button>
-        </div>
-    `);
 }
 
 async function buildSimilarQuestionCandidates(item, limit = 10) {
@@ -2145,18 +1823,16 @@ async function buildSimilarQuestionCandidates(item, limit = 10) {
 }
 
 // [UI Standard Applied]: 유사문항 추천 리스트
-function renderSimilarQuestionCandidates(candidates, contextKey = '') {
+// 보기 전용이다. 예전 "클리닉 후보 담기 → 바구니 → 클리닉지 출력"은 이 브라우저에만 남고 학생에게 가지 않아 없앴다(2026-11-29 원장 결정).
+// 학생에게 보내려면 오답 클리닉 출력 센터의 유사 문항 추천·출제하기를 쓴다.
+function renderSimilarQuestionCandidates(candidates) {
     if (!Array.isArray(candidates) || !candidates.length) {
         return `<div style="font-size:12px; color:var(--secondary); background:var(--bg); border:1px dashed var(--border); border-radius:12px; padding:16px; text-align:center; font-weight:600; line-height:1.5;">추천 가능한 유사문항을 아직 찾지 못했습니다.</div>`;
     }
 
-    if (!state.ui.recommendationCandidates) state.ui.recommendationCandidates = {};
-
     return `
         <div style="display:flex; flex-direction:column; gap:10px; max-height:62vh; overflow-y:auto; padding-right:2px;">
             ${candidates.map((c, idx) => {
-                const key = `rec_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 7)}`;
-                state.ui.recommendationCandidates[key] = c;
                 const matchLabel = c.matchType === 'standardUnitKey' ? '단원 일치' : '개념군 보완';
                 return `
                     <div style="border:1px solid var(--border); background:var(--surface); border-radius:18px; padding:14px 12px;">
@@ -2168,7 +1844,6 @@ function renderSimilarQuestionCandidates(candidates, contextKey = '') {
                             </div>
                             <span style="font-size:11px; font-weight:700; color:${c.matchType === 'standardUnitKey' ? 'var(--success)' : 'var(--warning)'}; background:var(--bg); border-radius:8px; padding:4px 8px; white-space:nowrap; line-height:1.5;">${matchLabel}</span>
                         </div>
-                        <button class="btn" style="width:100%; margin-top:12px; min-height:44px; padding:10px 14px; font-size:13px; font-weight:700; border:1px solid var(--primary); color:var(--primary); border-radius:12px; line-height:1.2;" onclick="addClinicCandidate('${key}','${contextKey}')">클리닉 후보 담기</button>
                     </div>
                 `;
             }).join('')}
@@ -2184,8 +1859,6 @@ async function openSimilarQuestionRecommendations(detailKey) {
     }
 
     const item = payload.item;
-    const contextKey = makeClinicContextKey(payload.context || null);
-    state.ui.activeClinicContext = state.ui.clinicContexts?.[contextKey] || normalizeClinicContext(null);
 
     showModal('유사문항 추천', `
         <div style="text-align:center; padding:32px 24px; color:var(--secondary);">
@@ -2196,16 +1869,15 @@ async function openSimilarQuestionRecommendations(detailKey) {
 
     try {
         const candidates = await buildSimilarQuestionCandidates(item, 10);
-        const cartCount = getClinicCart().length;
         showModal('유사문항 추천', `
             <div style="background:var(--bg); border:1px solid transparent; border-radius:12px; padding:12px 14px; margin-bottom:14px;">
                 <div style="font-size:16px; font-weight:700; color:var(--primary); line-height:1.3;">${apEscapeHtml(item.label || '취약 단원')}</div>
                 <div style="font-size:11px; color:var(--secondary); margin-top:4px; line-height:1.5; font-weight:600;">
-                    ${item.unitKey ? `기준 단원 ${apEscapeHtml(item.unitKey)} · ` : ''}${item.cluster ? `개념군 ${apEscapeHtml(item.cluster)} · ` : ''}전체 후보 ${cartCount}개 보관 중
+                    ${item.unitKey ? `기준 단원 ${apEscapeHtml(item.unitKey)} · ` : ''}${item.cluster ? `개념군 ${apEscapeHtml(item.cluster)} · ` : ''}후보 ${candidates.length}개
                 </div>
-                <button class="btn" style="width:100%; margin-top:10px; min-height:44px; padding:10px 14px; font-size:13px; font-weight:700; background:var(--primary); color:#fff; border:none; border-radius:12px; line-height:1.2;" onclick="openClinicBasketByKey('${contextKey}')">🧺 클리닉 바구니 보기</button>
+                <div style="font-size:12px; color:var(--secondary); margin-top:4px; line-height:1.5; font-weight:600;">학생에게 보내려면 오답 클리닉 출력 센터에서 유사 문항 추천을 고르고 출제하기를 누르세요.</div>
             </div>
-            ${renderSimilarQuestionCandidates(candidates, contextKey)}
+            ${renderSimilarQuestionCandidates(candidates)}
         `);
     } catch (e) {
         console.warn('[3D] 유사문항 추천 실패:', e);
@@ -2217,38 +1889,6 @@ async function openSimilarQuestionRecommendations(detailKey) {
     }
 }
 
-
-function getClinicCartItemsForContext(contextKey = '') {
-    const context = state.ui.clinicContexts?.[contextKey] || null;
-    const cart = getClinicCart();
-    if (!context) return cart;
-    return cart.filter(item => item.targetType === context.targetType && item.targetId === context.targetId);
-}
-
-function makeClinicPrintKey(context = null) {
-    const targetType = context?.targetType || 'all';
-    const rawTargetId = context?.targetId || 'basket';
-    const safeTargetId = String(rawTargetId).replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40) || 'basket';
-    return `clinic_${targetType}_${safeTargetId}_${Date.now()}`;
-}
-
-function makeClinicPrintTitle(context = null) {
-    const today = new Date().toLocaleDateString('sv-SE').replace(/-/g, '').slice(2);
-    const label = context?.targetLabel || '전체';
-    return `${label} 클리닉지 - ${today}`;
-}
-
-function normalizeClinicSourceFile(file) {
-    const path = normalizeArchivePath(file);
-    return path.replace(/^\.\//, '');
-}
-
-function getQuestionNumberFromClinicItem(item) {
-    const raw = item?.questionNo ?? item?.questionId ?? item?._sourceQuestionNo ?? item?.sourceQuestionNo;
-    const n = Number(raw);
-    return Number.isFinite(n) ? n : null;
-}
-
 function findQuestionInBank(questionBank, questionNo, fromExamData = false) {
     if (!Array.isArray(questionBank) || questionNo === null || questionNo === undefined) return null;
     const byId = fromExamData
@@ -2258,148 +1898,6 @@ function findQuestionInBank(questionBank, questionNo, fromExamData = false) {
     const idx = Number(questionNo) - 1;
     if (Number.isInteger(idx) && idx >= 0 && idx < questionBank.length) return questionBank[idx];
     return null;
-}
-
-function cloneQuestionForClinicPrint(original, item, outputNo, bankData) {
-    const sourceFile = normalizeClinicSourceFile(item.archiveFile || item.file || item.sourceFile || item._sourceFile || '');
-    const sourceTitle = item.sourceTitle || item.examTitle || bankData?.examTitle || sourceFile.replace(/^exams\//, '').replace(/\.js$/, '');
-    const sourceQuestionNo = getQuestionNumberFromClinicItem(item) ?? original?.id ?? outputNo;
-    const q = JSON.parse(JSON.stringify(original || {}));
-
-    q.id = outputNo;
-    q._originalId = original?.id ?? sourceQuestionNo;
-    q._sourceFile = sourceFile;
-    q._sourceTitle = sourceTitle;
-    q._sourceQuestionNo = sourceQuestionNo;
-
-    if (q.solution == null) q.solution = '';
-    if (q.answer == null) q.answer = '';
-    if (!Array.isArray(q.choices)) q.choices = q.choices ? [q.choices] : [];
-
-    q.standardUnitKey = q.standardUnitKey || item.standardUnitKey || '';
-    q.standardUnit = q.standardUnit || item.standardUnit || '';
-    q.standardCourse = q.standardCourse || item.standardCourse || '';
-    q.conceptClusterKey = q.conceptClusterKey || item.conceptClusterKey || '';
-    q.level = q.level || item.level || '';
-
-    return q;
-}
-
-async function hydrateClinicBasketItems(items = []) {
-    const output = [];
-    const failures = [];
-    const bankCache = {};
-
-    for (const item of (Array.isArray(items) ? items : [])) {
-        const file = normalizeClinicSourceFile(item.archiveFile || item.file || item.sourceFile || item._sourceFile || '');
-        const qNo = getQuestionNumberFromClinicItem(item);
-        if (!file || qNo === null) {
-            failures.push({ item, reason: '문항 출처 또는 번호 없음' });
-            continue;
-        }
-
-        try {
-            if (!bankCache[file]) bankCache[file] = await loadArchiveQuestionBank(file);
-            const bankData = bankCache[file];
-            const original = findQuestionInBank(bankData.questionBank, qNo, !!bankData.fromExamData);
-            if (!original) {
-                failures.push({ item, reason: `${file} ${qNo}번 문항 없음` });
-                continue;
-            }
-            output.push(cloneQuestionForClinicPrint(original, item, output.length + 1, bankData));
-        } catch (e) {
-            console.warn('[3F] 클리닉 문항 로드 실패:', file, qNo, e);
-            failures.push({ item, reason: e?.message || '문항 로드 실패' });
-        }
-    }
-
-    return { questions: output, failures };
-}
-
-function buildClinicMixedMeta(items, questions, context = null, key = '') {
-    const title = makeClinicPrintTitle(context);
-    const unitSummary = [...new Set((items || []).map(item => item.standardUnit || item.standardUnitKey || '').filter(Boolean))];
-    return {
-        title,
-        customTitle: title,
-        source: 'apmath_clinic',
-        key,
-        targetType: context?.targetType || 'all',
-        targetId: context?.targetId || '',
-        targetLabel: context?.targetLabel || '전체',
-        createdAt: new Date().toISOString(),
-        unitSummary,
-        qCount: questions.length,
-        qpp: 4,
-        printMode: 'exam'
-    };
-}
-
-function saveClinicMixedPayload(key, questions, meta) {
-    const qStr = JSON.stringify(questions || []);
-    const mStr = JSON.stringify(meta || {});
-    try {
-        localStorage.setItem('mixedQuestions_' + key, qStr);
-        localStorage.setItem('mixedMeta_' + key, mStr);
-        return 'localStorage';
-    } catch (e) {
-        console.warn('[3F] localStorage 저장 실패, sessionStorage fallback:', e);
-        sessionStorage.setItem('mixedQuestions', qStr);
-        sessionStorage.setItem('mixedMeta', mStr);
-        return 'sessionStorage';
-    }
-}
-
-function buildMixedEngineClinicUrl(key, qpp = 4) {
-    const base = getJsArchiveBaseUrl();
-    const url = new URL('mixed_engine.html', base);
-    url.searchParams.set('key', key);
-    url.searchParams.set('mode', 'exam');
-    url.searchParams.set('qpp', String(qpp || 4));
-    return url.toString();
-}
-
-async function openClinicWorksheet(contextKey = '') {
-    const context = state.ui.clinicContexts?.[contextKey] || null;
-    const items = getClinicCartItemsForContext(contextKey);
-    if (!items.length) {
-        toast('출력할 클리닉 문항이 없습니다.', 'warn');
-        return;
-    }
-
-    const popup = window.open('', '_blank');
-    if (!popup) {
-        toast('새 창이 차단되었습니다. 팝업 허용 후 다시 시도하세요.', 'warn');
-        return;
-    }
-
-    popup.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>클리닉지 준비 중</title></head><body style="font-family:system-ui,-apple-system,sans-serif;padding:24px;line-height:1.6;"><h3>클리닉지 준비 중...</h3><p>JS아카이브 문항을 불러오는 중입니다.</p></body></html>`);
-    popup.document.close();
-
-    try {
-        const { questions, failures } = await hydrateClinicBasketItems(items);
-        if (!questions.length) {
-            popup.close();
-            toast('출력 가능한 문항을 불러오지 못했습니다.', 'warn');
-            return;
-        }
-
-        const key = makeClinicPrintKey(context);
-        const meta = buildClinicMixedMeta(items, questions, context, key);
-        saveClinicMixedPayload(key, questions, meta);
-
-        if (failures.length) {
-            toast(`일부 문항 ${failures.length}개는 불러오지 못해 제외했습니다.`, 'warn');
-        } else {
-            toast(`${questions.length}문항 클리닉지를 생성합니다.`, 'info');
-        }
-
-        popup.location.href = buildMixedEngineClinicUrl(key, meta.qpp);
-    } catch (e) {
-        console.warn('[3F] 클리닉지 생성 실패:', e);
-        try { popup.close(); } catch (_) {}
-        toast('클리닉지 생성 중 오류가 발생했습니다.', 'error');
-    }
 }
 
 function addToSyncQueue(method, resource, data) {
@@ -2468,10 +1966,4 @@ async function processSyncQueue() {
         toast(authFailure ? '로그인 또는 권한을 확인해 주세요. 미전송 데이터는 보존했습니다.' : '동기화 실패: 대기열을 보존했습니다.', 'warn');
     }
     return { synced: syncedCount, failed: failedCount, pending: syncQueue.length, authFailure };
-}
-
-async function goHome() { 
-    if (!getSession()) return; 
-    state.ui.currentClassId = null; 
-    await loadData(); 
 }

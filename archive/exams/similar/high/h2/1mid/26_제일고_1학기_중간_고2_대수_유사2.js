@@ -1034,6 +1034,10 @@ window.questionBank = [
     "sourceQid": 23,
     "variationType": "EXAM_FOLLOWUP",
     "followupKind": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_대수.js#q23"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_대수.js#q23",
+    "solutionImage": "assets/images/26_제일고_1학기_중간_고2_대수_유사2/q23-solution.svg",
+    "solutionImageAlt": "x<-2에서 직선 y=-x-1이 점 (-2,1)에서 끝나 속이 비어 있고, 점 (-2,4)에서 시작한 곡선이 x=-1에서 0까지 내려갔다가 다시 올라 y=4에 아래쪽에서 가까워진다.",
+    "solutionImageCaption": "f(x)의 개형: 열린 점 (-2,1), 닫힌 점 (-2,4), 꺾임점 (-1,0), 점근선 y=4",
+    "solutionImageSize": "full"
   }
 ];

@@ -1,0 +1,104 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "rational", "numerator": "7", "denominator": "5" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "m",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "rational", "numerator": "3", "denominator": "2" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sub",
+                  "args": [
+                    { "kind": "expression", "op": "sqrt", "args": [{ "kind": "integer", "value": "73" }] },
+                    { "kind": "integer", "value": "1" }
+                  ]
+                },
+                { "kind": "integer", "value": "4" }
+              ]
+            },
+            { "kind": "integer", "value": "0" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["L", "m", "M", "R"],
+  "hiddenPointNames": ["L", "m", "M", "R"],
+  "unmarkedPointNames": ["L", "R"],
+  "displayLines": [],
+  "displaySegments": [
+    { "id": "leftAxis", "refs": ["L", "m"] },
+    { "id": "validA", "refs": ["m", "M"], "emphasis": "BOLD" },
+    { "id": "rightAxis", "refs": ["M", "R"] }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      { "id": "lower", "at": [1.5, -0.25], "text": "3/2", "labelKind": "TEXT" },
+      { "id": "upper", "at": [1.88, -0.35], "text": "(√73−1)/4", "labelKind": "TEXT" },
+      { "id": "parameter", "at": [2, 0.15], "text": "a", "labelKind": "MATH" }
+    ]
+  },
+  "caption": "제2사분면 선분의 끝점은 제외되므로 끝점 넓이의 극한이 경계값에 같아도 되고, 허용되는 a의 양끝을 포함한다.",
+  "accessibilityDescription": "매개변수 a의 수직선에서 3/2와 (√73−1)/4가 채운 점으로 표시되고 두 점 사이가 굵은 선분으로 연결된다. 두 끝값 모두 허용된다.",
+  "sourceQuote": "따라서 $m=\\dfrac32$, $M=",
+  "sourceConditions": [
+    {
+      "id": "openEndpointLimits",
+      "condition": "점 C는 직선 4x−3y+12=0의 제2사분면 열린 선분 위에 있으므로 두 끝점은 포함되지 않고, 넓이 극한의 등호가 허용된다.",
+      "mappedTo": ["mathPlan.nodes[1]", "mathPlan.nodes[2]", "displayPoints[1]", "displayPoints[2]"]
+    },
+    {
+      "id": "lowerBound",
+      "condition": "상한 넓이의 극한 (2−a)(2a+7)/2≤5/2와 −2<a<2에서 a≥3/2가 된다.",
+      "mappedTo": ["mathPlan.nodes[1]", "displaySegments[1]", "planeMarks.textLabels[0]"]
+    },
+    {
+      "id": "upperBound",
+      "condition": "하한 넓이의 극한 (2−a)(2a+5)/2≥1/2에서 a≤(√73−1)/4이다.",
+      "mappedTo": ["mathPlan.nodes[2]", "displaySegments[1]", "planeMarks.textLabels[1]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG는 a=7/4와 선분 위 C의 한 사례를 보이는 데 그친다. 도출된 매개변수 a의 두 경곗값 3/2 및 (√73−1)/4를 정확한 점으로 추가한다.",
+    "두 경계의 점 표식을 채운 채 두 점 사이에 굵은 선분을 연결해, C의 열린 끝점 때문에 a의 양끝값은 포함된다는 독립적인 관계를 그린다."
+  ]
+}

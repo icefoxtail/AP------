@@ -185,6 +185,10 @@ window.questionBank = [
   },
   {
     "id": "qid_v1_728774a2314cfbdfa88a63449f9759677ca6746214dfaee5271d3af156849e1f",
+    "solutionImage": "assets/images/비상_공통수학2_선분의내분과직선_중단원학습점검_고1/d138-solution.svg",
+    "solutionImageAlt": "k=5일 때 x절편 20, y절편 10이 만드는 직각삼각형의 넓이는 100이다.",
+    "solutionImageCaption": "k=5일 때 x절편 20, y절편 10이 만드는 직각삼각형의 넓이는 100이다.",
+    "solutionImageSize": "full",
     "level": "",
     "category": "직선의 방정식",
     "originalCategory": "도형의 방정식",

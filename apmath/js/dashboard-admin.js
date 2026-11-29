@@ -8,31 +8,6 @@ function apAdminDashboardRole() {
     return String((typeof state !== 'undefined' && state?.auth?.role) || '').toLowerCase();
 }
 
-function apAdminAcademyScheduleSeries(fromDate, toDate) {
-    const groups = new Map();
-    (state.db.academy_schedules || [])
-        .filter(s => String(s.is_deleted || 0) !== '1' && String(s.target_scope || 'global') === 'global')
-        .forEach((row) => {
-            const key = String(row.series_id || row.id || '');
-            if (!groups.has(key)) groups.set(key, []);
-            groups.get(key).push(row);
-        });
-
-    return [...groups.values()].map((rows) => {
-        rows.sort((a, b) => String(a.schedule_date || '').localeCompare(String(b.schedule_date || '')));
-        const first = rows[0];
-        const last = rows[rows.length - 1] || first;
-        const visibleDate = rows.find(row => row.schedule_date >= fromDate && row.schedule_date <= toDate)?.schedule_date || '';
-        return {
-            ...first,
-            schedule_date: visibleDate,
-            range_start: first.schedule_date || '',
-            range_end: last.schedule_date || first.schedule_date || '',
-            occurrence_count: rows.length
-        };
-    }).filter(item => item.schedule_date);
-}
-
 function apRemoveAdminSystemGate() {
     if (typeof document === 'undefined') return;
     document.querySelectorAll('#ap-system-gate, .ap-system-gate, .ap-admin-app-gate, [data-ap-system-gate="true"]').forEach(el => el.remove());
@@ -748,37 +723,6 @@ function adminBuildGradeHoverRows(students = []) {
     return labels.map(label => ({ label, value: counts[label] }));
 }
 
-function renderAdminMiniMetric(label, value, tone = 'text', onclick = '', hoverRows = []) {
-    const colorMap = {
-        primary: 'var(--text)',
-        success: 'var(--text)',
-        warning: 'var(--warning)',
-        error: 'var(--error)',
-        secondary: 'var(--secondary)',
-        text: 'var(--text)'
-    };
-    const color = colorMap[tone] || colorMap.text;
-    const clickAttr = onclick ? ` onclick="${onclick}"` : '';
-    const cursor = onclick ? 'cursor:pointer;' : '';
-    const roleAttr = onclick ? ' role="button" tabindex="0"' : '';
-    const safeLabel = apEscapeHtml(label);
-    const safeValue = apEscapeHtml(String(value ?? 0));
-    const hoverText = dashboardEscapeAttr(`${label} ${value ?? 0}명`);
-    const rows = Array.isArray(hoverRows) ? hoverRows : [];
-    const hoverHtml = rows.length
-        ? `<div class="ap-admin-mini-metric__hover" style="position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%); min-width:132px; padding:10px 12px; border-radius:12px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); color:var(--text); font-size:12px; font-weight:500; line-height:1.45; opacity:0; pointer-events:none; z-index:20; transition:opacity .14s ease, transform .14s ease;">
-            <div style="font-size:12px; font-weight:700; margin-bottom:6px; white-space:nowrap;">${safeLabel} ${safeValue}명</div>
-            ${rows.map(row => `<div style="display:flex; justify-content:space-between; gap:12px; white-space:nowrap;"><span>${apEscapeHtml(row.label)}</span><strong>${apEscapeHtml(String(row.value || 0))}명</strong></div>`).join('')}
-        </div>`
-        : '';
-    return `
-        <div class="ap-admin-mini-metric"${roleAttr} aria-label="${hoverText}"${clickAttr} style="${cursor} position:relative; min-height:44px; padding:0 10px; border-radius:12px; background:var(--surface); border:1px solid var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; box-sizing:border-box; box-shadow:none;" onmouseenter="this.querySelector('.ap-admin-mini-metric__hover')?.style.setProperty('opacity','1'); this.querySelector('.ap-admin-mini-metric__hover')?.style.setProperty('transform','translateX(-50%) translateY(-2px)')" onmouseleave="this.querySelector('.ap-admin-mini-metric__hover')?.style.setProperty('opacity','0'); this.querySelector('.ap-admin-mini-metric__hover')?.style.setProperty('transform','translateX(-50%)')">
-            <div style="font-size:13px; font-weight:500; color:${color}; line-height:1.25; white-space:nowrap;">${safeLabel}</div>
-            ${hoverHtml}
-        </div>
-    `;
-}
-
 function renderAdminAssessmentArchiveMetric(url = '../archive/assessment/assessment-mvp.html') {
     return `
         <div class="ap-admin-mini-metric ap-admin-assessment-card" role="button" tabindex="0" title="진단평가 · 단원평가 · 중간·기말평가" aria-label="시험지 보관함: 진단평가, 단원평가, 중간·기말평가" data-assessment-archive-url="${url}" onclick="openAdminAssessmentArchiveWindow(event)" style="cursor:pointer; min-height:44px; padding:0 10px; border-radius:12px; background:var(--surface); border:1px solid var(--border); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; box-sizing:border-box; box-shadow:none;">
@@ -790,28 +734,6 @@ function renderAdminAssessmentArchiveMetric(url = '../archive/assessment/assessm
 /* [REDESIGN] 운영 지표를 KPI 카드로 승격.
    - 숫자는 평소 blur로 가리고 마우스 호버 시에만 표시(원장님 요청).
    - tone/value/onclick/hoverRows 데이터는 기존과 동일 → 기능 변화 없음. */
-function renderAdminKpiCard(label, value, tone, onclick, hoverRows = [], unit = '명') {
-    const toneClass = { primary: 'blue', success: 'green', secondary: 'amber', warning: 'amber', error: 'red' }[tone] || 'blue';
-    const rows = Array.isArray(hoverRows) ? hoverRows : [];
-    const chips = rows.length
-        ? `<div class="ap-owner-kpi__chips">${rows.map(r => `<span class="ap-owner-kpi__chip">${apEscapeHtml(r.label)} <b class="t-num">${apEscapeHtml(String(r.value || 0))}</b></span>`).join('')}</div>`
-        : '';
-    const clickAttr = onclick ? ` role="button" tabindex="0" onclick="${onclick}"` : '';
-    return `
-        <div class="ap-owner-kpi ap-owner-kpi--${toneClass}"${clickAttr} aria-label="${dashboardEscapeAttr(`${label} ${value}${unit}`)}">
-            <div class="ap-owner-kpi__top">
-                <span class="ap-owner-kpi__label">${apEscapeHtml(label)}</span>
-                <span class="ap-owner-kpi__eye" aria-hidden="true">
-                    <svg class="ap-owner-kpi__eye-off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16"/><path d="M9.6 5.8A9.3 9.3 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-2.4 3.1M6.3 7.9A15.7 15.7 0 0 0 2.5 12S6 18.5 12 18.5c1 0 1.9-.2 2.7-.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
-                    <svg class="ap-owner-kpi__eye-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </span>
-            </div>
-            <div class="ap-owner-kpi__num t-num">${apEscapeHtml(String(value ?? 0))}<small>${apEscapeHtml(unit)}</small></div>
-            ${chips}
-        </div>
-    `;
-}
-
 /* [REDESIGN] 운영 통계 카드.
    - 앞면은 큰 라인 아이콘 + 큰 라벨만 노출한다(숫자/•• 표기 없음 — 원장님 요청: 숫자 노출 금지).
    - 마우스 호버 시 학년/구분별 브레이크다운 툴팁(실제 인원 포함)을 보여준다.

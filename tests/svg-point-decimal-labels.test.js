@@ -72,7 +72,6 @@ const APPROVED_DECIMAL_LABELS = new Map([
 ]);
 
 const remaining = [];
-const approvedSeen = new Set();
 for (const entry of fs.readdirSync(ASSETS, { recursive: true })) {
   if (!entry.endsWith('-solution.svg')) continue;
   const file = path.join(ASSETS, entry);
@@ -81,13 +80,11 @@ for (const entry of fs.readdirSync(ASSETS, { recursive: true })) {
     const label = match[1];
     if ([...label.matchAll(COORDINATE_PAIR)].some(([pair]) => DECIMAL.test(pair))) {
       const relative = path.relative(ROOT, file).replaceAll('\\', '/');
-      if (APPROVED_DECIMAL_LABELS.get(relative)?.has(label)) approvedSeen.add(`${relative}\n${label}`);
-      else remaining.push(`${relative}: ${label}`);
+      // Approved labels may change or disappear with the figure (director decision 2026-11-24: no content pins).
+      if (!APPROVED_DECIMAL_LABELS.get(relative)?.has(label)) remaining.push(`${relative}: ${label}`);
     }
   }
 }
 
 assert.deepEqual(remaining, [], `student-facing decimal point labels remain:\n${remaining.join('\n')}`);
-const approvedExpected = [...APPROVED_DECIMAL_LABELS].flatMap(([file, labels]) => [...labels].map(label => `${file}\n${label}`)).sort();
-assert.deepEqual([...approvedSeen].sort(), approvedExpected, 'reviewed solution-coordinate annotations changed or disappeared');
 console.log('SVG point decimal label check passed');

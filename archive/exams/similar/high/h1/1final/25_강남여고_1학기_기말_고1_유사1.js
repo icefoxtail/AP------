@@ -111,7 +111,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 2x−1<x+5≤3x−3의 공통해 4≤x<6",
+    "solutionImageCaption": "2x−1<x+5≤3x−3의 공통해 4≤x<6",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -139,7 +143,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−2x²+8x−3의 꼭짓점 (2,5)에서 최댓값은 5이다.",
+    "solutionImageCaption": "y=−2x²+8x−3의 꼭짓점 (2,5)에서 최댓값은 5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -167,7 +175,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: |2x−3|<x+3의 정수해는 1,2,3,4,5",
+    "solutionImageCaption": "|2x−3|<x+3의 정수해는 1,2,3,4,5",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -223,7 +235,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: f(x−1)=x²−4x−12<0의 해 −2<x<6",
+    "solutionImageCaption": "f(x−1)=x²−4x−12<0의 해 −2<x<6",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -251,7 +267,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q09-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 조건을 만족하는 포물선의 한 예시다. 꼭짓점의 x좌표가 2이면 두 근의 합은 항상 4다.",
+    "solutionImageCaption": "조건을 만족하는 포물선의 한 예시다. 꼭짓점의 x좌표가 2이면 두 근의 합은 항상 4다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -279,7 +299,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 원 x²+y²=18에 직선 x−y=6이 점 T(3,−3)에서 접한다.",
+    "solutionImageCaption": "원 x²+y²=18에 직선 x−y=6이 점 T(3,−3)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -307,7 +331,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-07-CORE",
     "subUnit": "합의 법칙과 곱의 법칙 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q11-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 도로 개수는 18+17x=120에서 x=6으로 결정된다.",
+    "solutionImageCaption": "도로 개수는 18+17x=120에서 x=6으로 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -363,7 +391,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: −1≤x≤4에서 y=−x²+6x+4의 최대 13과 최소 −3",
+    "solutionImageCaption": "−1≤x≤4에서 y=−x²+6x+4의 최대 13과 최소 −3",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -475,7 +507,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q17-solution-graph.svg",
+    "solutionImageAlt": "해설 그림: 절댓값 합의 세 조각 그래프와 기준선 y=6의 두 교점 x=−4,2",
+    "solutionImageCaption": "절댓값 합의 세 조각 그래프와 기준선 y=6의 두 교점 x=−4,2",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -503,7 +539,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: A(−1,3), B(4,8), C(3,3), D(−2,8), AC=4, BD=6, S:T=3:2",
+    "solutionImageCaption": "A(−1,3), B(4,8), C(3,3), D(−2,8), AC=4, BD=6, S:T=3:2",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -531,7 +571,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: k=16일 때 정수해 2,3,4,5의 합은 14",
+    "solutionImageCaption": "k=16일 때 정수해 2,3,4,5의 합은 14",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -559,7 +603,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-FUNCTION_BASIC",
     "subUnit": "함수의 뜻과 그래프",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: t=2에서 P(2,8), Q(2,4), PQ=4로 최대이며 A=(4,8)이다.",
+    "solutionImageCaption": "t=2에서 P(2,8), Q(2,4), PQ=4로 최대이며 A=(4,8)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -607,7 +655,11 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: a=0인 대표 경우 두 해집합의 교집합은 2<x≤4",
+    "solutionImageCaption": "a=0인 대표 경우 두 해집합의 교집합은 2<x≤4",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

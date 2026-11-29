@@ -484,7 +484,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천여고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 0≤x≤4에서 아래로 열린 포물선 h(x)의 정점은 (1,2), 오른쪽 끝점은 (4,-7)이다.",
+    "solutionImageCaption": "3의 지수 h(x)=−x²+2x+1의 최댓값과 최솟값이 정점 및 구간 끝에서 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -572,7 +576,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천여고_1학기_중간_고2_수학I_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 로그 조건은 [1/3,27], 지수 부등식은 음수부터 0까지와 2 이상의 구간, 공통 범위는 [2,27]이다.",
+    "solutionImageCaption": "로그 조건과 지수 조건의 공통 범위에서 자연수 2부터 27까지가 허용된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -616,7 +624,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천여고_1학기_중간_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: A는 -3/5, C는 0, B는 9/5에 순서대로 놓이고 AC 대 CB의 비율은 1 대 3이다.",
+    "solutionImageCaption": "같은 높이의 세 교점 A, C, B의 수평거리 비가 1 대 3인 해설 수직선이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -661,7 +673,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천여고_1학기_중간_고2_수학I_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름의 범위 0에서 12까지 아래로 열린 포물선이 보이며 정점은 (6,36)이다.",
+    "solutionImageCaption": "둘레 24인 부채꼴의 넓이 S(r)=12r−r²가 반지름 6에서 최대인 과정을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -793,7 +809,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-014",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: t의 닫힌 구간 -1에서 1 사이에 포물선이 놓이고, 정점은 (1/2,5/4), 왼쪽 끝은 (-1,-1)이다.",
+    "solutionImageCaption": "t=cos x로 두면 k=1+t−t²이므로 정점과 끝점에서 값의 범위가 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -881,7 +901,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천여고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 위쪽 반원에 P(-4/5,3/5), 밖에 Q(-2,-1)가 있고, 반지름 OP와 접선 QP가 P에서 직각으로 만난다. QR은 끝점 R(1,0)을 향한다.",
+    "solutionImageCaption": "해설에서 점 P가 위쪽 단위원에 있고 QP의 기울기가 접선에서 최대가 되는 경우를 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -919,7 +943,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천여고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: x=0에서 -1로 시작하고 x=π/3에서 5가 되며 x=2π/3에서 다시 -1이 되는 코사인 그래프다.",
+    "solutionImageCaption": "첫 최솟값에서 첫 최댓값까지가 코사인 함수의 반주기임을 보여 주는 해설 그래프다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

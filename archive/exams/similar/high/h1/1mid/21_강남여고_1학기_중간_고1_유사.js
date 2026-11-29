@@ -135,7 +135,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 구간 양끝의 높이는 6으로 같고, 그 사이의 꼭짓점은 (2,−3)에 있는 위로 열린 포물선.",
+    "solutionImageCaption": "닫힌 구간 [−1,5]에서 y=(x−2)²−3의 최솟값은 −3, 두 끝점의 최댓값은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -360,7 +364,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선과 오른쪽 위로 향한 직선이 x좌표 −1과 7에서 교차한다.",
+    "solutionImageCaption": "y=x²과 y=6x+7의 교점은 A(−1,1), B(7,49)이고 두 x좌표의 합은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -405,7 +413,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 접하는 포물선 k가 −1인 경우와, 그보다 1 높은 두 x절편을 갖는 k가 0인 경우를 비교한다.",
+    "solutionImageCaption": "경계값 k=−1에서는 포물선이 T(1/2,0)에 접하고, 예시 k=0에서는 서로 다른 두 점에서 x축을 만난다. 따라서 k>−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -674,7 +686,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 25/12보다 큰 구간을 열린 끝점에서 오른쪽으로 나타내고, 구간에 포함되는 자연수 3, 4, 5, 6의 정수점을 표시한 수직선이다.",
+    "solutionImageCaption": "이차방정식의 판별식 −12k+25<0에서 k>25/12이다. 자연수 중 이 범위에 처음 포함되는 값은 3이며 뒤의 4, 5, 6도 조건을 만족한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -720,7 +736,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 양 끝 0과 60을 포함하지 않는 넓이 그래프가 꼭짓점 (30,450)을 가지며 양 끝에서 넓이는 0에 접근한다.",
+    "solutionImageCaption": "철망 60m가 만드는 두 직각변을 x, 60−x로 두면 넓이 S(x)=−x²/2+30x는 x=30에서 450m²로 최대다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -946,7 +966,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-001",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 반원 안의 직사각형 ABCD의 밑변 중앙에 O가 있고 BO와 OC에는 같은 길이 표식 p, 높이 CD에는 q, 윗변 DA에는 2p가 붙는다.",
+    "solutionImageCaption": "반원의 대칭으로 BO=OC=p, AB=CD=q, DA=2p이다. 주어진 두 길이 조건에서 p=x+3, q=y+3이므로 넓이는 2pq이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -991,7 +1015,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 첫 수직선은 1부터 오른쪽 무한대, 둘째 수직선은 −1부터 오른쪽 무한대까지 닫힌 점과 색이 있는 해집합을 표시한다.",
+    "solutionImageCaption": "P=0의 실근 조건은 a≥1, Q=0의 실근 조건은 a≥−1이므로 P의 실근 조건은 Q의 실근 조건에 포함된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1069,7 +1097,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-023",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선에서 −1은 0인 복소수를 만들어 제외된 ×표시, 2는 P, 4는 Q로 표시되어 두 허용 조건이 서로 다른 위치임을 보여 준다.",
+    "solutionImageCaption": "실수부 (a+1)(a−4), 허수부 (a+1)(a−2)의 공통 근 a=−1에서는 z=0이므로 제외한다. P는 z가 0이 아닌 실수인 a=2, Q는 순허수인 a=4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1108,7 +1140,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선이 꼭짓점 V(3,−2)과 x축 교점 P(0,0), Q(6,0)을 가지며 두 근은 x=3을 중심으로 대칭이다.",
+    "solutionImageCaption": "꼭짓점 (3,−2)을 중심으로 x절편 P(0,0), Q(6,0)의 간격이 6인 포물선이며 y=(2/9)(x−3)²−2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 26,
@@ -1147,6 +1183,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 26,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q26-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_강남여고_1학기_중간_고1_유사_plans/q26-problem.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고1_유사/q26-solution.svg",
+    "solutionImageAlt": "해설 그림: 닫힌 구간 0부터 4까지의 위로 열린 포물선. 최솟점은 (4/3,32/3), 오른쪽 끝 최댓점은 (4,32)이다.",
+    "solutionImageCaption": "x+y=4, x,y≥0에서 2x²+y²=3x²−8x+16은 x=4/3에서 32/3으로 최소, x=4에서 32로 최대다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -28,58 +28,24 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "H",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "rational",
-              "numerator": "1040",
-              "denominator": "41"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "C",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "40"
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "192"
+                }
+              ]
             },
             {
               "kind": "integer",
               "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "D",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "40"
-            },
-            {
-              "kind": "rational",
-              "numerator": "300",
-              "denominator": "13"
             }
           ]
         },
@@ -94,11 +60,17 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "20"
+              "value": "0"
             },
             {
-              "kind": "integer",
-              "value": "20"
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "192"
+                }
+              ]
             }
           ]
         },
@@ -106,50 +78,107 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "E",
+        "id": "D",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
           "coordinates": [
             {
-              "kind": "rational",
-              "numerator": "1040",
-              "denominator": "41"
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "192"
+                }
+              ]
             },
             {
-              "kind": "rational",
-              "numerator": "600",
-              "denominator": "41"
+              "kind": "integer",
+              "value": "8"
             }
           ]
         },
         "outputType": "POINT",
         "factRole": "GIVEN"
+      },
+      {
+        "id": "ac",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bd",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "ac",
+          "bd"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "E",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
   "displayPoints": [
+    "A",
     "B",
-    "H",
     "C",
     "D",
-    "A",
-    "E"
+    "E",
+    "H"
   ],
-  "displayLines": [],
-  "displayCircles": [],
   "displaySegments": [
     {
-      "id": "sBH",
+      "id": "sAB",
       "refs": [
-        "B",
-        "H"
+        "A",
+        "B"
       ]
     },
     {
-      "id": "sHC",
+      "id": "sBC",
       "refs": [
-        "H",
+        "B",
         "C"
       ]
     },
@@ -161,59 +190,38 @@
       ]
     },
     {
-      "id": "sAB",
+      "id": "sAC",
       "refs": [
         "A",
-        "B"
-      ]
-    },
-    {
-      "id": "sAE",
-      "refs": [
-        "A",
-        "E"
-      ]
-    },
-    {
-      "id": "sEC",
-      "refs": [
-        "E",
         "C"
       ]
     },
     {
-      "id": "sBE",
+      "id": "sBD",
       "refs": [
         "B",
-        "E"
-      ]
-    },
-    {
-      "id": "sED",
-      "refs": [
-        "E",
         "D"
       ]
     },
     {
       "id": "sEH",
       "refs": [
-        "H",
-        "E"
+        "E",
+        "H"
       ]
     }
   ],
   "rightAngles": [
     {
-      "id": "raA",
+      "id": "r0",
       "refs": [
-        "B",
         "A",
+        "B",
         "C"
       ]
     },
     {
-      "id": "raC",
+      "id": "r1",
       "refs": [
         "B",
         "C",
@@ -221,7 +229,7 @@
       ]
     },
     {
-      "id": "raH",
+      "id": "r2",
       "refs": [
         "E",
         "H",
@@ -240,7 +248,7 @@
         ],
         "value": 45,
         "label": "45",
-        "arcs": 1
+        "factRole": "GIVEN"
       },
       {
         "id": "aD",
@@ -251,35 +259,33 @@
         ],
         "value": 60,
         "label": "60",
-        "arcs": 1
+        "factRole": "GIVEN"
       }
     ],
-    "dimensions": [
+    "expressionLabels": [
       {
-        "id": "dCD",
-        "from": "C",
-        "to": "D",
-        "label": "8",
-        "side": "RIGHT",
-        "style": "BRACE"
+        "id": "lCD",
+        "ownerSegment": "sCD",
+        "text": "8"
       }
     ]
   },
+  "displayLines": [],
   "coordinateCanvas": {
-    "width": 460,
-    "height": 340
+    "width": 520,
+    "height": 440
   },
-  "caption": "각 C가 직각인 두 직각삼각형 ABC와 DBC에서 선분 AC와 BD의 교점 E에서 밑변 BC에 내린 수선의 발이 H인 도형이다.",
-  "accessibilityDescription": "직각삼각형 ABC와 DBC가 밑변 BC를 공유하고 있고 각 A와 각 C는 직각이다. 선분 CD의 길이는 8이고 각 BDC는 60도, 각 ACB는 45도로 표시되어 있으며 선분 AC와 BD의 교점 E에서 변 BC에 수선 EH를 내렸다.",
+  "caption": "변 BC를 공유하는 두 직각삼각형 ABC, DBC와 교점 E에서 BC에 내린 수선 EH",
+  "accessibilityDescription": "각 B가 직각인 삼각형 ABC와 각 C가 직각인 삼각형 DBC가 변 BC를 공유한다. 각 ACB는 45도, 각 BDC는 60도, 변 CD의 길이는 8이다. 선분 AC와 BD의 교점 E에서 BC에 내린 수선의 발이 H이다.",
   "newVisualInformation": [
-    "선분 CD의 길이는 8이다.",
-    "각 BDC는 60도이다.",
-    "각 ACB는 45도이다."
+    "두 직각삼각형 ABC, DBC",
+    "각 ACB 45도, 각 BDC 60도, CD=8",
+    "교점 E와 수선의 발 H"
   ],
   "sourceConditions": [
     {
       "id": "source",
-      "condition": "【서술형 1】 다음 그림과 같이 $\\angle C = 90^\\circ$인 두 직각삼각형 $\\mathrm{ABC}$와 $\\mathrm{DBC}$에서 $\\angle\\mathrm{ACB} = 45^\\circ$, $\\angle\\mathrm{BDC} = 60^\\circ$, $\\overline{\\mathrm{CD}} = 8$이고, $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BD}}$의 교점 $\\mathrm{E}$에서 $\\overline{\\mathrm{BC}}$에 내린 수선의 발을 $\\mathrm{H}$라 할 때, $\\overline{\\mathrm{EH}}$의 길이를 삼각비를 이용하여 구하여라.",
+      "condition": "∠ABC=∠DCB=90°, ∠ACB=45°, ∠BDC=60°, CD=8, AC와 BD의 교점 E에서 BC에 내린 수선의 발 H",
       "mappedTo": "PRESERVED_ARCHIVE_BANK"
     }
   ]

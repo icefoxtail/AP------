@@ -225,7 +225,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_2학기_기말_고1_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 원함수의 제곱근 곡선과 역함수의 포물선 오른쪽 가지, 대칭축 y=x, 맞바뀐 두 시작점을 보여 준다.",
+    "solutionImageCaption": "y=√(x+3)+2의 역함수는 x≥2에서 y=(x−2)^2−3이고 두 시작점 (-3,2),(2,-3)은 y=x 대칭이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -630,7 +634,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-112",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_복성고_2학기_기말_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_2학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: t가 양수인 증가 유리곡선이 (0,-2)에서 열린 경계로 출발해 y=3에 아래쪽에서 접근한다.",
+    "solutionImageCaption": "선분 내분점의 좌표 f(t)=(3t−2)/(t+1)은 t>0에서 열린 시작점 (0,-2)을 향하고 y=3을 수평점근선으로 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

@@ -425,8 +425,7 @@ window.questionBank = [
     "templateKey": null,
     "nullReason": "Current 2015 M2-1 crosswalk record is RPM_ONLY / NO_ACTIVE_MAPPING; exact ACTIVE PT/TPL is not safely resolvable.",
     "projectionReason": "Preserve RPM semantic without inventing PT/TPL.",
-    "semanticBoundaryReason": "Current source choices ③ and ⑤ are byte-identical.",
-    "boundaryStatus": "SOURCE_REPAIR_REQUIRED"
+    "semanticBoundaryReason": "Current source choices ③ and ⑤ are byte-identical."
   },
   {
     "id": 7,
@@ -498,8 +497,7 @@ window.questionBank = [
     "templateKey": null,
     "nullReason": "Current 2015 M2-1 crosswalk record is RPM_ONLY / NO_ACTIVE_MAPPING; exact ACTIVE PT/TPL is not safely resolvable.",
     "projectionReason": "Preserve RPM semantic without inventing PT/TPL.",
-    "semanticBoundaryReason": "Current source distractors reference statement labels absent from the stem.",
-    "boundaryStatus": "SOURCE_REPAIR_REQUIRED"
+    "semanticBoundaryReason": "Current source distractors reference statement labels absent from the stem."
   },
   {
     "id": 8,
@@ -1134,8 +1132,7 @@ window.questionBank = [
     "templateKey": null,
     "nullReason": "Current 2015 M2-1 crosswalk record is RPM_ONLY / NO_ACTIVE_MAPPING; exact ACTIVE PT/TPL is not safely resolvable.",
     "projectionReason": "Preserve RPM semantic without inventing PT/TPL.",
-    "semanticBoundaryReason": "The current JS references a problem image asset that is absent from Git; text mathematics remains independently checkable.",
-    "boundaryStatus": "SOURCE_REPAIR_REQUIRED"
+    "semanticBoundaryReason": "The current JS references a problem image asset that is absent from Git; text mathematics remains independently checkable."
   },
   {
     "id": 17,
@@ -1205,8 +1202,7 @@ window.questionBank = [
     "templateKey": null,
     "nullReason": "Current 2015 M2-1 crosswalk record is RPM_ONLY / NO_ACTIVE_MAPPING; exact ACTIVE PT/TPL is not safely resolvable.",
     "projectionReason": "Preserve RPM semantic without inventing PT/TPL.",
-    "semanticBoundaryReason": "The current JS references a problem image asset that is absent from Git; text mathematics remains independently checkable.",
-    "boundaryStatus": "SOURCE_REPAIR_REQUIRED"
+    "semanticBoundaryReason": "The current JS references a problem image asset that is absent from Git; text mathematics remains independently checkable."
   },
   {
     "id": 18,

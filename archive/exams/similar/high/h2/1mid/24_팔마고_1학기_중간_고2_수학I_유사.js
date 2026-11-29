@@ -747,6 +747,7 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "image": "assets/images/24_팔마고_1학기_중간_고2_수학I_유사/q18-problem.svg",
     "category": "지수의 뜻과 성질",
     "standardCourse": "수학I",
     "curriculum": "2015",

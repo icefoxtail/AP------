@@ -545,16 +545,16 @@ window.questionBank = [
       "삼각형의 성질"
     ],
     "wide": false,
-    "content": "$\\angle C = 90^\\circ$인 직각삼각형 $ABC$에서 $\\angle A$의 이등분선과 변 $BC$의 교점을 $D$라 하자. $\\overline{AB} = 20\\text{ cm}$, $\\overline{CD} = 7\\text{ cm}$일 때, $\\triangle ABD$의 넓이는?",
+    "content": "$\\angle C = 90^\\circ$인 직각삼각형 $ABC$에서 $\\angle A$의 이등분선과 변 $BC$의 교점을 $D$라 하자. $\\overline{AB} = 20\\text{ cm}$, $\\overline{CD} = 5\\text{ cm}$일 때, $\\triangle ABD$의 넓이는?",
     "choices": [
+      "$30\\text{ cm}^2$",
+      "$40\\text{ cm}^2$",
+      "$50\\text{ cm}^2$",
       "$60\\text{ cm}^2$",
-      "$70\\text{ cm}^2$",
-      "$80\\text{ cm}^2$",
-      "$100\\text{ cm}^2$",
-      "$140\\text{ cm}^2$"
+      "$100\\text{ cm}^2$"
     ],
-    "answer": "②",
-    "solution": "점 $D$에서 변 $AB$에 내린 수선의 발을 $H$라 하면 각의 이등분선 위의 점에서 각의 두 변에 이르는 거리는 같으므로 $\\overline{DH} = \\overline{CD} = 7\\text{ cm}$이다. $\\therefore \\triangle ABD = \\dfrac{1}{2} \\times \\overline{AB} \\times \\overline{DH} = \\dfrac{1}{2} \\times 20 \\times 7 = 70\\text{ (cm}^2\\text{)}$ $\\therefore$ ②",
+    "answer": "③",
+    "solution": "점 $D$에서 변 $AB$에 내린 수선의 발을 $H$라 하자.\n$\\triangle ACD$와 $\\triangle AHD$에서 $\\angle ACD = \\angle AHD = 90^\\circ$, $\\angle CAD = \\angle HAD$, $\\overline{AD}$는 공통이므로 $\\triangle ACD \\equiv \\triangle AHD$ ($RHA$ 합동)이다.\n따라서 $\\overline{DH} = \\overline{CD} = 5\\text{ cm}$이다.\n$\\triangle ABD$는 밑변이 $\\overline{AB} = 20\\text{ cm}$, 높이가 $\\overline{DH} = 5\\text{ cm}$이므로\n$\\triangle ABD = \\dfrac{1}{2} \\times 20 \\times 5 = 50\\text{ (cm}^2\\text{)}$\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,

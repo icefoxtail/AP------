@@ -222,7 +222,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-105",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_연향중_2학기_기말_중2_유사/q5-problem.svg",
+    "imageAlt": "AB=AC인 이등변삼각형 ABC. 밑변 BC=16cm, 넓이 48cm²이다.",
+    "imageCaption": "AB=AC인 이등변삼각형 ABC. 밑변 BC=16cm, 넓이 48cm²이다.",
+    "imageSize": "full"
   },
   {
     "id": 6,
@@ -755,7 +759,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_연향중_2학기_기말_중2_유사/q17-problem.svg",
+    "imageAlt": "가로 5칸, 세로 3칸의 바둑판 모양 도로망. A에서 P까지 가로 3칸·세로 1칸, P에서 B까지 가로 2칸·세로 2칸이다.",
+    "imageCaption": "가로 5칸, 세로 3칸의 바둑판 모양 도로망. A에서 P까지 가로 3칸·세로 1칸, P에서 B까지 가로 2칸·세로 2칸이다.",
+    "imageSize": "full"
   },
   {
     "id": 18,
@@ -877,7 +885,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-105",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_연향중_2학기_기말_중2_유사/q20-problem.svg",
+    "imageAlt": "∠A=90°인 직각삼각형 ABC에서 AB=15, AC=20, BC=25이고, A에서 BC에 내린 수선의 발이 H이다.",
+    "imageCaption": "∠A=90°인 직각삼각형 ABC에서 AB=15, AC=20, BC=25이고, A에서 BC에 내린 수선의 발이 H이다.",
+    "imageSize": "full"
   },
   {
     "id": 21,

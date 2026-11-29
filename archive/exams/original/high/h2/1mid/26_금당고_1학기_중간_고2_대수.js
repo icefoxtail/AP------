@@ -620,7 +620,11 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "nullableFieldReason": "현재 고2 2022 개정 대수의 question_metadata.json H22-A-01..04/대수 행에는 problemTypeKey/templateKey가 비어 있고 현재 runtime taxonomy에도 이 범위의 active exact PT/TPL row가 없다. nearest-match를 만들지 않고 두 nullable projection debt를 기록한다."
+    "nullableFieldReason": "현재 고2 2022 개정 대수의 question_metadata.json H22-A-01..04/대수 행에는 problemTypeKey/templateKey가 비어 있고 현재 runtime taxonomy에도 이 범위의 active exact PT/TPL row가 없다. nearest-match를 만들지 않고 두 nullable projection debt를 기록한다.",
+    "solutionImage": "assets/images/26_금당고_1학기_중간_고2_대수/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 개의 포물선 그래프. 위는 A=4일 때 꼭짓점 (3, 0)이 t축에 닿는 모양이고, 아래는 A=5일 때 꼭짓점 (15/4, -9/8)이 t축 아래에 있는 모양이다.",
+    "solutionImageCaption": "t=log₂x, A=log₂a로 놓으면 Q=2t²−3At+A²+2이다. 모든 t에서 Q≥0이려면 그래프가 t축 아래로 내려가면 안 된다. A=4일 때 Q=2(t−3)²으로 꼭짓점이 t축에 닿아 경계이고, A=5이면 꼭짓점이 t축 아래로 내려가 부등식이 성립하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["-5/2","3","-1/2"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"3","y":"2"}],"overlays":{"points":[{"id":"Y","x":"0","y":"-5/2","coordinates":true}]},"axisTickValues":{"x":[],"y":[]}},
+  "caption":"해설: 꼭짓점 (3,2)인 포물선은 제1·3·4사분면을 지난다.",
+  "accessibilityDescription":"이차함수의 y절편은 음수이고 꼭짓점은 제1사분면에 있어, 제2사분면은 지나지 않는다.",
+  "sourceQuote":"$y = -\\dfrac{1}{2}(x-3)^2 + 2$",
+  "sourceConditions":[{"id":"curve","condition":"전개식 −x²/2+3x−5/2","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"vertex","condition":"꼭짓점 (3,2)","mappedTo":"graphPlan.requiredPoints[0]"},{"id":"intercept","condition":"y절편 (0,−5/2)","mappedTo":"graphPlan.overlays.points[0]"}],
+  "newVisualInformation":["실제 함수 곡선·꼭짓점·y절편으로 네 사분면 통과 여부를 검증한다."]
+}

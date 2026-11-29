@@ -178,7 +178,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: a>0, q<0의 대표 예시 y=x²−2; 실제 미정계수의 확정값이 아님",
+    "solutionImageCaption": "해설 관계: a>0, q<0의 대표 예시 y=x²−2; 실제 미정계수의 확정값이 아님",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -222,7 +226,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 해답 계수 a=−2의 포물선에 P(3,−18), Q(−2,−8)가 함께 놓이는지 확인",
+    "solutionImageCaption": "해설 관계: 해답 계수 a=−2의 포물선에 P(3,−18), Q(−2,−8)가 함께 놓이는지 확인",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -266,7 +274,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: ①의 축 x=−2와 나머지 대표 ②의 축 x=0 차이를 비교",
+    "solutionImageCaption": "해설 관계: ①의 축 x=−2와 나머지 대표 ②의 축 x=0 차이를 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -310,7 +322,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 같은 대칭축의 꼭짓점 높이가 −5와 2이므로 7만큼 위로 이동함",
+    "solutionImageCaption": "해설 관계: 같은 대칭축의 꼭짓점 높이가 −5와 2이므로 7만큼 위로 이동함",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -354,7 +370,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 꼭짓점이 (0,0)에서 (4,−3)으로 이동하는 두 포물선",
+    "solutionImageCaption": "해설 관계: 꼭짓점이 (0,0)에서 (4,−3)으로 이동하는 두 포물선",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -398,7 +418,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 서로 다른 절댓값의 이차항 계수 1과 3이 만드는 다른 폭",
+    "solutionImageCaption": "해설 관계: 서로 다른 절댓값의 이차항 계수 1과 3이 만드는 다른 폭",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -442,7 +466,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 꼭짓점 (2,7)의 왼쪽에서 증가, 오른쪽에서 감소하는 y=−4(x−2)²+7",
+    "solutionImageCaption": "해설 관계: 꼭짓점 (2,7)의 왼쪽에서 증가, 오른쪽에서 감소하는 y=−4(x−2)²+7",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -487,7 +515,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: a=−1,p=2,q=−5의 예시이며 제2사분면의 꼭짓점(−2,5)을 갖는 위로 볼록한 곡선",
+    "solutionImageCaption": "해설 관계: a=−1,p=2,q=−5의 예시이며 제2사분면의 꼭짓점(−2,5)을 갖는 위로 볼록한 곡선",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -531,7 +563,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 계산된 y=−2x²−4x+3의 꼭짓점과 y절편 위치",
+    "solutionImageCaption": "해설 관계: 계산된 y=−2x²−4x+3의 꼭짓점과 y절편 위치",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -575,7 +611,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 오른쪽 4 이동 후 (4,3)을 지나는 새 포물선",
+    "solutionImageCaption": "해설 관계: 오른쪽 4 이동 후 (4,3)을 지나는 새 포물선",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -621,7 +661,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: x절편 −2,4와 y절편 8의 대칭축 중간 x=1 및 최댓값 9",
+    "solutionImageCaption": "해설 관계: x절편 −2,4와 y절편 8의 대칭축 중간 x=1 및 최댓값 9",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -665,10 +709,15 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: a=−2로 결정된 y=−2x²−12x−1의 꼭짓점 x=−3",
+    "solutionImageCaption": "해설 관계: a=−2로 결정된 y=−2x²−12x−1의 꼭짓점 x=−3",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
+    "image": "assets/images/20_신흥중_2학기_중간_중3_유사/q16-problem.svg",
     "category": "이차함수의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -710,7 +759,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: AB=6이고 C에서 x축까지의 높이는 5인 삼각형 넓이 관계",
+    "solutionImageCaption": "해설 관계: AB=6이고 C에서 x축까지의 높이는 5인 삼각형 넓이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -756,7 +809,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 피타고라스에서 구한 빗변 AB=4를 더해 삼각비를 확인",
+    "solutionImageCaption": "해설 관계: 피타고라스에서 구한 빗변 AB=4를 더해 삼각비를 확인",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -802,7 +859,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: BC=2√3, BD=√3, AD=√7인 직각삼각형 ABD에서 cosx=AB/AD",
+    "solutionImageCaption": "해설 관계: BC=2√3, BD=√3, AD=√7인 직각삼각형 ABD에서 cosx=AB/AD",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -848,7 +909,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 8·15·17 직각삼각형에서 cosA−sinA=(15−8)/17",
+    "solutionImageCaption": "해설 관계: 8·15·17 직각삼각형에서 cosA−sinA=(15−8)/17",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -933,7 +998,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: BC=4·AB=2√21로 삼각비 sin,cos,tan을 대응",
+    "solutionImageCaption": "해설 관계: BC=4·AB=2√21로 삼각비 sin,cos,tan을 대응",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -971,7 +1040,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: y=−2(x+3)²−4 꼭짓점(−3,−4)와 대칭축 x=−3",
+    "solutionImageCaption": "해설 관계: y=−2(x+3)²−4 꼭짓점(−3,−4)와 대칭축 x=−3",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1047,6 +1120,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 그림: 꼭짓점 (2,3), 아래로 열린 포물선 y=−x²/4+x+2의 계수 확인",
+    "solutionImageCaption": "해설 관계: 꼭짓점 (2,3), 아래로 열린 포물선 y=−x²/4+x+2의 계수 확인",
+    "solutionImageSize": "full"
   }
 ];

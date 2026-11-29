@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 5-12-13 직각삼각형에 직각과 세 변을 직접 표시",
+    "solutionImageCaption": "해설 도식: 5-12-13 직각삼각형에 직각과 세 변을 직접 표시",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -94,7 +98,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 8-15-17 직각삼각형과 D에서 BC에 내린 수선 DE, 각 BDE의 위치",
+    "solutionImageCaption": "해설 도식: 8-15-17 직각삼각형과 D에서 BC에 내린 수선 DE, 각 BDE의 위치",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -141,7 +149,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 직선 y=2x+6과 양의 x축의 예각 및 해설의 기울기 1:2",
+    "solutionImageCaption": "해설 도식: 직선 y=2x+6과 양의 x축의 예각 및 해설의 기울기 1:2",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -330,7 +342,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 내심 I와 BIC=105도 및 직각 C의 위치",
+    "solutionImageCaption": "해설 도식: 내심 I와 BIC=105도 및 직각 C의 위치",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -378,7 +394,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: AC=10,BC=14,각 C의 3:4:5 삼각비 비율",
+    "solutionImageCaption": "해설 도식: AC=10,BC=14,각 C의 3:4:5 삼각비 비율",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -427,7 +447,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: B,C 사이 발 H와 서로 다른 두 앙각 45도,60도",
+    "solutionImageCaption": "해설 도식: B,C 사이 발 H와 서로 다른 두 앙각 45도,60도",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -475,7 +499,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 변 AB=10,AC=15와 60도 각 A의 이등분선 AD",
+    "solutionImageCaption": "해설 도식: 변 AB=10,AC=15와 60도 각 A의 이등분선 AD",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -523,7 +551,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 한 중심 둘레의 합동 마름모 6개의 60도 모임과 변 10",
+    "solutionImageCaption": "해설 도식: 한 중심 둘레의 합동 마름모 6개의 60도 모임과 변 10",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -571,7 +603,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 폭 6의 종이테이프 접기와 45도 이등변삼각형의 기하 관계",
+    "solutionImageCaption": "해설 도식: 폭 6의 종이테이프 접기와 45도 이등변삼각형의 기하 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -617,7 +653,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 중심에서 현에 내린 수선 OM와 현 AB, 호상의 C까지 거리 MC=4",
+    "solutionImageCaption": "해설 도식: 중심에서 현에 내린 수선 OM와 현 AB, 호상의 C까지 거리 MC=4",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -665,7 +705,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 원 내 접선 길이가 아닌 중심에서 두 현으로 내린 수선의 동일 길이 3",
+    "solutionImageCaption": "해설 도식: 원 내 접선 길이가 아닌 중심에서 두 현으로 내린 수선의 동일 길이 3",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -711,7 +755,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 반지름 6 원의 접기 대칭 축과 현 AB",
+    "solutionImageCaption": "해설 도식: 반지름 6 원의 접기 대칭 축과 현 AB",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -760,7 +808,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 중심에서 세 현에 내린 동거리 수선이 만드는 정삼각형 ABC",
+    "solutionImageCaption": "해설 도식: 중심에서 세 현에 내린 동거리 수선이 만드는 정삼각형 ABC",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -809,7 +861,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 접선 PA,PB와 OP의 각 이등분, 반지름 OA,OB의 직각",
+    "solutionImageCaption": "해설 도식: 접선 PA,PB와 OP의 각 이등분, 반지름 OA,OB의 직각",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -858,7 +914,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: AB를 지름으로 하는 위쪽 반원과 세 접선 AD,CD,BC",
+    "solutionImageCaption": "해설 도식: AB를 지름으로 하는 위쪽 반원과 세 접선 AD,CD,BC",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -906,7 +966,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 두 접선의 접선분 길이 AC=4, CE=10, PC=12의 관계",
+    "solutionImageCaption": "해설 도식: 두 접선의 접선분 길이 AC=4, CE=10, PC=12의 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -954,7 +1018,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 원 외접 사각형의 네 변과 직각 C 및 대각선 BD",
+    "solutionImageCaption": "해설 도식: 원 외접 사각형의 네 변과 직각 C 및 대각선 BD",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1035,7 +1103,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 정사각형의 중점 M,N과 각 MBN=x 및 삼각형 BMN",
+    "solutionImageCaption": "해설 도식: 정사각형의 중점 M,N과 각 MBN=x 및 삼각형 BMN",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1077,6 +1149,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 9-12-15 직각삼각형과 반지름 3인 접원, 세 접점",
+    "solutionImageCaption": "해설 도식: 9-12-15 직각삼각형과 반지름 3인 접원, 세 접점",
+    "solutionImageSize": "full"
   }
 ];

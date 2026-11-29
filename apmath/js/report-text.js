@@ -850,7 +850,7 @@ function reportArchiveText(value) {
 }
 
 function reportArchiveToday() {
-    return new Date().toLocaleDateString('sv-SE');
+    return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
 }
 
 function reportArchivePeriodLabel(start, end) {
