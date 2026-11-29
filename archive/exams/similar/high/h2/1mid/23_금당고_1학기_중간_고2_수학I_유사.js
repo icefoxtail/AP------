@@ -176,7 +176,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-004",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 로그함수는 -1에서 2로 x가 증가할수록 감소하며, 왼쪽 끝점만 좌표로 표시한다. 오른쪽 끝점과 최솟값은 설명문에 있다.",
+    "solutionImageCaption": "밑이 1/3인 로그함수는 감소한다. 구간 왼쪽 끝 (-1,3)이 최댓값, 오른쪽 끝 (2,2)가 최솟값이다. 오른쪽 끝점은 도식에 직접 표시되지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -308,7 +312,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-037",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 서로 y=x에 대칭인 지수·로그 곡선 위에서 (1,0), (1,2), (4,2), (4,16)을 수직·수평 선분으로 연결한다.",
+    "solutionImageCaption": "로그의 x절편 a=1에서 지수함수로 c=2, 로그함수로 b=4, 다시 지수함수로 d=16을 얻는 세 단계 이동이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,

@@ -180,7 +180,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 가로축과 세로축이 만나는 원점을 꼭짓점으로 하여 위쪽으로 열린 아래로 볼록한 포물선이 그려져 있다.",
+    "solutionImageCaption": "원점을 꼭짓점으로 하고 아래로 볼록한 이차함수의 그래프이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -224,7 +228,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: x축을 기준으로 서로 대칭인 두 이차함수 y=±3x²/7의 그래프.",
+    "solutionImageCaption": "x축을 기준으로 서로 대칭인 두 이차함수 y=±3x²/7의 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -269,7 +277,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 상수 a=3을 예시로 택해 폭이 좁은 포물선을 비교한 해설 그림.",
+    "solutionImageCaption": "상수 a=3을 예시로 택해 폭이 좁은 포물선을 비교한 해설 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -315,7 +327,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 직각삼각형 ABC에서 변 AB 옆의 17, 변 AC 옆의 15, 변 BC 옆의 8, 꼭짓점 C의 직각 표시가 보인다.",
+    "solutionImageCaption": "세 변의 길이가 17, 15, 8인 직각삼각형 ABC",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -405,7 +421,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "53°인 반지름 1의 사분원; 가로 성분은 원문 반올림 0.60으로 표기.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -495,7 +515,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 직각삼각형 ABC가 있고 변 AB 옆에 4 센티미터가 적혀 있으며, 꼭짓점 B에 직각 표시가 보인다.",
+    "solutionImageCaption": "각 B가 직각인 직각삼각형 ABC에서 변 AB의 길이 4 센티미터를 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -541,7 +565,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "직각 C, ∠A=30°, BC=8cm인 삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -587,7 +615,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "공통변 BC=12에 대한 45° 및 30°의 두 직각삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -633,7 +665,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 점과 선분, 원과 기하 표식을 확인하는 그림.",
+    "solutionImageCaption": "물매 8/25를 나타내는 삼각형; 실제 경사각 17.7447°와 표의 18°는 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -725,7 +761,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 이차함수를 위로 5 이동하면 (1/2,8)을 지나는 것을 보여 주는 해설 그래프.",
+    "solutionImageCaption": "이차함수를 위로 5 이동하면 (1/2,8)을 지나는 것을 보여 주는 해설 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -771,7 +811,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: y=2x²를 왼쪽으로 5 이동한 포물선의 꼭짓점과 원래 그래프.",
+    "solutionImageCaption": "y=2x²를 왼쪽으로 5 이동한 포물선의 꼭짓점과 원래 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -815,7 +859,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 꼭짓점 (3,8)과 점 (1,0)을 지나는 포물선 y=-2(x-3)²+8.",
+    "solutionImageCaption": "꼭짓점 (3,8)과 점 (1,0)을 지나는 포물선 y=-2(x-3)²+8.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -861,7 +909,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 원래 함수와 오른쪽 3, 아래쪽 4만큼 이동한 함수의 꼭짓점 비교.",
+    "solutionImageCaption": "원래 함수와 오른쪽 3, 아래쪽 4만큼 이동한 함수의 꼭짓점 비교.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -909,7 +961,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 좌표평면에 위로 볼록한 포물선과 아래로 볼록한 포물선이 서로의 꼭짓점을 지나도록 그려져 있다. 왼쪽 위의 점 A에서 오른쪽의 점 B까지 가로로 수평인 선분이 그려져 있다.",
+    "solutionImageCaption": "두 포물선의 꼭짓점과 AB=6의 대칭성을 해설하는 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -949,7 +1005,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 풀이의 서로 다른 이차함수 그래프를 패널로 구분한다.",
+    "solutionImageCaption": "수준별 1-①과 1-②에서 각각 완성한 두 이차함수 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -989,7 +1049,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 수준 2-②의 꼭짓점 A와 좌표축 교점 B,C,O를 이은 사각형 ABOC.",
+    "solutionImageCaption": "수준 2-②의 꼭짓점 A와 좌표축 교점 B,C,O를 이은 사각형 ABOC.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1029,7 +1093,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_매산중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 문항의 도형을 정확하게 나타낸 그림.",
+    "solutionImageCaption": "문항의 도형을 정확하게 나타낸 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

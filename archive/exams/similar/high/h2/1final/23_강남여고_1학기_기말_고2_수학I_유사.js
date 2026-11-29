@@ -924,7 +924,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_기말_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC의 외접원에서 OM이 BC에 수직이고 길이가 2이다. 해설에서 계산한 반지름 OB=6, 현 BC=8루트2를 실제 선분에 표시했다.",
+    "solutionImageCaption": "해설축: 현 BC와 중심 O 사이 거리 OM=2, cos A=1/3으로 얻은 외접원 반지름 6과 현 BC=8√2를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1001,7 +1005,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-025",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_기말_고2_수학I_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: AB=4, AC=8인 삼각형 ABC의 각 A가 120도이고 선분 AD가 이를 두 개의 60도 각으로 나눈다. 해설에서 얻은 AD=8/3이 실제 AD 선분에 표시되어 있다.",
+    "solutionImageCaption": "해설축: 120°를 두 60°로 나누어 두 부분삼각형의 넓이를 합하면 이등분선 AD=8/3을 얻는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1077,6 +1085,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_기말_고2_수학I_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC의 BC=8, CA=7, AB=5인 비례 대표 도형이다. 각 A에서 코사인법칙으로 cos A를 평가할 수 있다.",
+    "solutionImageCaption": "해설축: 사인법칙의 비 a:b:c=8:7:5를 k=1로 대표 배치하여 코사인법칙을 적용한다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -860,7 +860,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 색칠한 직사각형 단면에 넓이 300, 밑변 50-2x와 높이 x의 치수선이 표시된다.",
+    "solutionImageCaption": "접어 올린 단면의 가로는 50−2x, 세로는 x이고 색칠한 넓이는 300cm²이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -907,7 +911,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 빈 직사각형의 가로 치수선에는 x, 세로 치수선에는 6-x가 적혀 둘레 조건을 두 길이에 연결한다.",
+    "solutionImageCaption": "둘레가 12m인 직사각형 꽃밭의 가로는 x, 세로는 6−x이므로 넓이는 x(6−x)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -955,7 +963,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선이 원점과 (8,0)을 지나며 두 교점의 가운데 아래쪽에 꼭짓점 (4,-16)이 있다.",
+    "solutionImageCaption": "이차함수 y=x²−8x의 두 영점 0, 8의 중점 x=4에 꼭짓점 (4, −16)이 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -997,7 +1009,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-021",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_신흥중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 왼쪽 아래 큰 정사각형 하나에 직사각형 여섯 개와 작은 정사각형 여덟 개가 맞닿아 큰 직사각형을 이루며 두 변에 x+4와 x+2가 적혀 있다.",
+    "solutionImageCaption": "x² 타일 하나, x 타일 여섯 개, 1 타일 여덟 개를 직사각형으로 재배열하면 가로 x+4, 세로 x+2가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

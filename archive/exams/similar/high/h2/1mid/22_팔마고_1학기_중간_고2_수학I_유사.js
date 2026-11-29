@@ -484,7 +484,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 밑 3인 지수곡선과 역함수 로그곡선 및 대칭축 y=x가 함께 그려진다.",
+    "solutionImageCaption": "y=3^(x−2)+1과 그 역함수 y=log_3(x−1)+2는 직선 y=x를 기준으로 대칭이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -704,7 +708,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: a=5인 아래로 열린 포물선은 꼭짓점 (5,26)을 가지며 수평선 3·9·27과의 교점 개수는 각각 2·2·0이다.",
+    "solutionImageCaption": "해설의 허용값 a=5를 예로 들면 포물선 최대는 26이며 y=3과 9는 각각 두 번, y=27은 만나지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -792,7 +800,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-014",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 치환한 t에 대해 닫힌 구간 2/3부터 4/3, 그리고 8/3 이상인 두 분리된 범위를 표시한다.",
+    "solutionImageCaption": "t=8/(1+log_3 n)>0으로 치환하면 거리 조건의 해는 [2/3,4/3] 또는 [8/3,∞)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -874,7 +886,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 0<r<10의 아래로 열린 넓이 포물선 꼭짓점은 r=5, S=25이다.",
+    "solutionImageCaption": "부채꼴 둘레 20에서 넓이 S=10r−r²은 반지름 5일 때 최대 25이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

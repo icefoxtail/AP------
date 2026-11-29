@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 첫 줄은 −3/2 이상 5 이하인 범위, 둘째 줄은 −1부터 5까지 정수 일곱 점 중 0에 제외 표시가 있고 나머지 여섯 점은 허용됨을 보인다.",
+    "solutionImageCaption": "판별식 6a+9≥0과 a≤5를 합치면 −3/2≤a≤5이다. 이 범위의 정수 후보 −1,0,1,2,3,4,5 중 a=0은 이차방정식의 최고차항이 사라지므로 ×로 제외한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -495,7 +499,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 판별식이 영인 경계의 포물선이 x축에 한 점에서 접하는 모습이다.",
+    "solutionImageCaption": "경계값 a=4/3에서 y=3(x−1/3)²이 되어 T(1/3,0)에서 x축에 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -630,7 +638,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 한 포물선은 x축에 한 점에서 접하고, 기울기 4인 직선은 포물선을 두 점에서 가로지른다.",
+    "solutionImageCaption": "가능한 최대 정수 a=1에서 f(x)=(x+1/2)²은 x축에 접하지만 y=4x와는 서로 다른 두 점에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -675,7 +687,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q15-solution-left.svg",
+    "solutionImageAlt": "해설 그림: 대칭축 x=2의 왼쪽에서 끝나는 닫힌 구간 위의 감소하는 포물선 조각이다.",
+    "solutionImageCaption": "0<a<2인 경우의 위치를 보기 위한 예시 a=1: 그래프는 [0,1]에서 감소해 오른쪽 끝에서 최소이다(이 예시의 최솟값은 2).",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -765,7 +781,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: x=2를 축으로 하는 포물선의 두 대칭점 (1,−1)과 (3,−1)이 같은 수평선에 있다.",
+    "solutionImageCaption": "k=1/15인 해설의 포물선은 축 x=2, f(−2)=0이며 구간 [1,3] 양 끝값 f(1)=f(3)=−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -843,7 +863,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-007",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 닫힌 구간 −1부터 1까지의 포물선 조각과 좌측 끝점, 꼭짓점, 우측 끝점을 표시한다.",
+    "solutionImageCaption": "f(x)=2(x−1/2)²+3/2는 닫힌 구간 [−1,1]에서 꼭짓점의 최솟값 3/2와 왼쪽 끝점의 최댓값 6을 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -921,7 +945,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-013",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 직각이 C에 있는 삼각형 ABC에 BC 5, CA 12, 빗변 AB 13과 직각 표식이 붙어 있다.",
+    "solutionImageCaption": "c(a+b)(a²+b²−c²)=0이므로 ∠C=90°이고, a=BC=5·b=CA=12·c=AB=13인 직각삼각형이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -960,6 +988,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 볼록한 포물선과 기울기 4인 직선이 두 군데에서 교차하는 해설 그래프이다.",
+    "solutionImageCaption": "목적식 (m+1)²−11이 최소가 되는 m=−1에서 f(x)=x²−2x−7과 직선 y=4x−1은 서로 다른 두 점에서 만난다.",
+    "solutionImageSize": "full"
   }
 ];

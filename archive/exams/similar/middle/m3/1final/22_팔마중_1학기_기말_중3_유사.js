@@ -619,7 +619,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: y=4x²을 x축에 대칭시켜 y=−4x²; 점 (2,k)에서 k=−16이다.",
+    "solutionImageCaption": "y=4x²을 x축에 대칭시켜 y=−4x²; 점 (2,k)에서 k=−16이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -755,7 +759,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 그래프의 꼭짓점 A(−2,0), B(4,0)는 x축 위에 있으므로 AB=6이다.",
+    "solutionImageCaption": "두 그래프의 꼭짓점 A(−2,0), B(4,0)는 x축 위에 있으므로 AB=6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -803,7 +811,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−4x²+16x−11=−4(x−2)²+5이므로 a=−4, m=2, n=5, 합은 3이다.",
+    "solutionImageCaption": "y=−4x²+16x−11=−4(x−2)²+5이므로 a=−4, m=2, n=5, 합은 3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -850,7 +862,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: y=(x+4)²−9은 꼭짓점 (−4,−9), x절편 −7과 −1이므로 옳은 설명은 ④·⑤이다.",
+    "solutionImageCaption": "y=(x+4)²−9은 꼭짓점 (−4,−9), x절편 −7과 −1이므로 옳은 설명은 ④·⑤이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -946,7 +962,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 축 x=2와 x절편 간격 6에서 두 근 −1,5; a=1,b=5/2이므로 ab=5/2이다.",
+    "solutionImageCaption": "축 x=2와 x절편 간격 6에서 두 근 −1,5; a=1,b=5/2이므로 ab=5/2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -994,7 +1014,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: y=x²/4−x의 꼭짓점 P(2,−1), x절편 O(0,0), A(4,0)로 △OPA 넓이는 2이다.",
+    "solutionImageCaption": "y=x²/4−x의 꼭짓점 P(2,−1), x절편 O(0,0), A(4,0)로 △OPA 넓이는 2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1117,7 +1141,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 대칭축 x=3에서 p=3; 점 (5,0)을 대입해 q=3, 포물선은 y=−3/4(x−3)²+3이다.",
+    "solutionImageCaption": "대칭축 x=3에서 p=3; 점 (5,0)을 대입해 q=3, 포물선은 y=−3/4(x−3)²+3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1159,6 +1187,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_팔마중_1학기_기말_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/22_팔마중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: x축 접점이 꼭짓점 (2,0)이므로 y=a(x−2)²; (0,−4)를 넣으면 a=−1, y=−x²+4x−4.",
+    "solutionImageCaption": "x축 접점이 꼭짓점 (2,0)이므로 y=a(x−2)²; (0,−4)를 넣으면 a=−1, y=−x²+4x−4.",
+    "solutionImageSize": "full"
   }
 ];

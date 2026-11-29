@@ -529,7 +529,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-012",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 코사인 그래프가 x=0부터 π 직전까지 네 주기를 반복하며 높이 1/2의 수평선과 여덟 번 교차한다.",
+    "solutionImageCaption": "0≤x<π에서 y=cos(8x)와 y=1/2의 교점 개수를 세는 해설 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -963,7 +967,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 2는 열린 원, 8은 닫힌 원으로 그린 수직선 구간에 정수 3부터 8까지 표시한다.",
+    "solutionImageCaption": "로그 진수와 이차부등식을 결합한 해 2<x≤8의 정수들을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1039,7 +1047,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 닫힌 구간 -1부터 1의 아래로 열린 포물선 g(t)가 t=-1/2에서 13/4의 최대와 t=1에서 1의 최소를 보인다.",
+    "solutionImageCaption": "t=cos x, −1≤t≤1에서 g(t)=−t²−t+3의 꼭짓점과 끝점으로 최댓값·최솟값을 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,

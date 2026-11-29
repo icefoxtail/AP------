@@ -514,7 +514,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점에서 출발하는 좁고 높은 포물선과 넓은 포물선, 각각의 주어진 점 (1,6),(3,3)이 표시된다.",
+    "solutionImageCaption": "좁은 포물선은 (1,6)을 지나 a=6, 넓은 포물선은 (3,3)을 지나 b=1/3이고 ab=2다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -565,7 +569,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 포물선 y=4x²과 y=x²에 세로선 x=2를 그려 위에서부터 A(2,16), B(2,4), C(2,0)가 놓인다.",
+    "solutionImageCaption": "x=2에서 A(2,16), B(2,4), C(2,0)이므로 AB=12, BC=4, AB=3BC; a=1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -610,7 +618,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 볼록한 같은 폭의 포물선이 꼭짓점 (0,0)에서 (2,5)로 평행이동한 모습이다.",
+    "solutionImageCaption": "y=2/3x²을 오른쪽 2, 위쪽 5 평행이동하면 y=2/3(x−2)²+5가 되어 ③과 포개진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -657,7 +669,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 볼록한 포물선의 꼭짓점 (3,0) 좌우에 같은 높이의 두 점 (0,−18),(6,−18)이 표시된다.",
+    "solutionImageCaption": "x방향으로 3 이동한 y=−2(x−3)²에서 y=−18과 만나는 두 x값 0,6의 합은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -796,7 +812,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 볼록한 포물선의 꼭짓점 (3,4), y축 교점 (0,−5), 대칭점 (6,−5)이 표시된다.",
+    "solutionImageCaption": "y=−(x−3)²+4의 실제 y절편은 (0,−5)이지 보기 ⑤의 (0,4)가 아니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -845,7 +865,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 볼록한 포물선의 교점 (−4,0),(2,0),(0,−16)과 꼭짓점 (−1,−18)이 보인다.",
+    "solutionImageCaption": "두 x절편 −4·2와 y절편 −16을 모두 지나도록 계수를 구하면 y=2x²+4x−16, a+b+c=−10이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -932,7 +956,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점을 공유하는 위아래 대칭 포물선에 주어진 점 (3,−3)과 답 점 (6,12)이 보인다.",
+    "solutionImageCaption": "(3,−3)을 지나는 y=−1/3x²와 x축 대칭인 y=1/3x²을 그리면 (6,12)를 지나므로 k=12다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -974,6 +1002,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_연향중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 볼록한 포물선이 (2,3)에서 최대이며 (0,1)과 (4,1)이 같은 높이에 놓인다.",
+    "solutionImageCaption": "y=−1/2(x−2)²+3은 x=2까지 증가하고 그 뒤 감소하며 꼭짓점은 (2,3)이다.",
+    "solutionImageSize": "full"
   }
 ];

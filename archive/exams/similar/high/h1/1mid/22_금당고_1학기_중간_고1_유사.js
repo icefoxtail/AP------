@@ -181,7 +181,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_1학기_중간_고1_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 y=x²−6x+14의 최솟점 (3,5)을 정확하게 표시한다.",
+    "solutionImageCaption": "y=x²−6x+14=(x−3)²+5의 꼭짓점 V(3,5)가 함수의 최솟값 5를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -271,7 +275,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 y=(x−3)²의 꼭짓점 T(3,0)가 x축과 접하고 다른 x절편은 없다.",
+    "solutionImageCaption": "k=3일 때 y=(x−3)²은 x축에 T(3,0)에서 접하므로 중근을 가진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -317,7 +325,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_1학기_중간_고1_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: x=2부터 x=5까지의 닫힌 포물선 구간과 양 끝점 (2,5), (5,14)을 표시한다.",
+    "solutionImageCaption": "f(x)=x²−4x+9는 [2,5]에서 증가하고, f(2)=5와 f(5)=14이므로 오른쪽 끝점 B가 최댓값을 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -453,7 +465,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선 y=(x+3/4)²과 직선 y=3x의 접점 (3/4,9/4), x축 접점 (−3/4,0)을 한 좌표평면에 표시한다.",
+    "solutionImageCaption": "최대 a=1/4이면 f(x)=(x+3/4)²은 V(−3/4,0)에서 x축에 접하고, y=3x와는 T(3/4,9/4)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -499,7 +515,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선 y=x²+4x−5가 x축과 만나는 A(−5,0), B(1,0), 꼭짓점 P(−2,−9)을 표시한다.",
+    "solutionImageCaption": "a=4에서 y=x²+4x−5=(x+5)(x−1)이고, 고정점 P(−2,−9)가 꼭짓점이며 두 근 −5,1의 절댓값 합은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -679,7 +699,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-029",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 y=x²+x−2가 x축의 A(−2,0)와 B(1,0)을 통과하고 꼭짓점 V(−1/2,−9/4)가 축 아래에 있다.",
+    "solutionImageCaption": "a=1에서 x²+x−2=(x+2)(x−1)의 두 근 −2와 1은 0의 양쪽에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -926,6 +950,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-029",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_금당고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 f의 꼭짓점 A(4,−16), 아래로 열린 g의 꼭짓점 B(8,0), 두 곡선의 두 교점 A와 B를 한 좌표축에 표시한다.",
+    "solutionImageCaption": "조건을 풀면 a=4, b=−64, f(x)=x²−8x와 g(x)=−x²+16x−64가 A(4,−16), B(8,0)에서 만나고 β−α=4이다.",
+    "solutionImageSize": "full"
   }
 ];

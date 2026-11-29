@@ -653,7 +653,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-021",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_매산중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_매산중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선의 -5와 -2에 빈 원이 있고 그 사이 범위가 굵게 표시되어 절댓값의 부호를 비교한다.",
+    "solutionImageCaption": "-5와 -2 사이 열린 구간에서 x+5는 양수이고 x+2는 음수이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1119,6 +1123,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_매산중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_매산중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/22_매산중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 직사각형 판의 가로 24cm와 세로 15cm를 치수선으로 나타내고 둘레 계산을 설명한다.",
+    "solutionImageCaption": "카드의 짧은 변 6cm, 긴 변 9cm를 얻으므로 판은 가로 24cm, 세로 15cm이고 둘레는 78cm이다.",
+    "solutionImageSize": "full"
   }
 ];
