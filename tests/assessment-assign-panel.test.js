@@ -103,7 +103,6 @@ function boot({ storage = makeStorage(), search = '', server = makeServer(), wit
   if (withPanel) {
     let active = null;
     sandbox.Archive2Assign = {
-      useLegacy: Assign.useLegacy,
       handlePopState: () => false,
       isOpen: () => Boolean(active),
       // 실제 open()은 DOM 위에 같은 상태 기계(createModel)를 올린다: 여기서는 DOM 없이 같은 모델을 만든다.
@@ -149,8 +148,11 @@ test('일반 시험지 출력(QR 없음)은 옛 길 그대로 쪽당 문항 모�
   assert.equal(ctx.getNode('assessmentQppModal').classList.contains('open'), true);
 });
 
-test('주소에 assign=legacy가 있거나 패널 스크립트가 없으면 옛 출제 모달 길로 간다', () => {
-  for (const [label, opts] of [['assign=legacy', { search: '?assign=legacy' }], ['패널 스크립트 없음', { withPanel: false }]]) {
+test('패널 스크립트가 없을 때만 옛 출제 모달 길로 가고, assign=legacy 주소는 새 패널로 간다', () => {
+  const legacyUrl = boot({ search: '?assign=legacy' });
+  call(legacyUrl, 'openAssessmentPrintModeModal(packs[0]); selectAssessmentPrintMode(true);');
+  assert.equal(legacyUrl.panelOpens.length, 1, '되돌림 스위치가 없어 새 패널이 열린다');
+  for (const [label, opts] of [['패널 스크립트 없음', { withPanel: false }]]) {
     const ctx = boot(opts);
     call(ctx, 'openAssessmentPrintModeModal(packs[0]); selectAssessmentPrintMode(true);');
     assert.equal(ctx.panelOpens.length, 0, label);

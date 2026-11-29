@@ -236,8 +236,8 @@ function openPapersView(runtime) {
   runtime.window.UnitPastExams.gridShowPapers();
   return runtime.getElement('unit-content').innerHTML;
 }
-const fakePanel = (opened, { legacy = false } = {}) => ({
-  open: options => { opened.push(options); return {}; }, isOpen: () => false, useLegacy: () => legacy, handlePopState: () => false,
+const fakePanel = (opened) => ({
+  open: options => { opened.push(options); return {}; }, isOpen: () => false, handlePopState: () => false,
 });
 
 test('여러 권이면 `전체 출제 (N권)` 버튼이 있고, 권마다 버튼은 `출제`다', () => {
@@ -251,8 +251,8 @@ test('여러 권이면 `전체 출제 (N권)` 버튼이 있고, 권마다 버튼
   assert.doesNotMatch(html, /반에 출제/);
 });
 
-test('패널을 쓸 수 없으면(assign=legacy·스크립트 없음) 전체 출제 버튼이 없고 옛 iframe 경로로 간다', () => {
-  for (const panel of [undefined, fakePanel([], { legacy: true })]) {
+test('패널 스크립트가 없을 때만 전체 출제 버튼이 없고 옛 iframe 경로로 간다(assign=legacy 스위치 없음)', () => {
+  for (const panel of [undefined]) {
     const runtime = createRuntime({ questionIndex: manyRecords, window: panel ? { Archive2Assign: panel } : {} });
     const html = openPapersView(runtime);
     assert.ok((html.match(/class="ug-paper"/g) || []).length >= 2);
