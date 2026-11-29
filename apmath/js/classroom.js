@@ -8,9 +8,9 @@
 
 // ── 필수 유틸리티 (중복 선언 방어) ──────────────────────────────────
 if (typeof apEscapeHtml !== 'function') {
+    // core.js 판과 같은 동작(숫자 0은 '0', 작은따옴표도 escape). 앱에서는 core.js가 먼저 로드되어 쓰이지 않는다.
     window.apEscapeHtml = function(str) {
-        if (!str) return '';
-        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     };
 }
 

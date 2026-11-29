@@ -47,10 +47,7 @@ function copyPhoneNumber(text) {
     }
 }
 
-function apEscapeHtml(str) {
-    if (!str) return '';
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+// apEscapeHtml은 core.js 한 벌만 둔다(여기 두 번째 판이 뒤에 로드되어 숫자 0을 빈칸으로 덮어썼다).
 
 function apParseLocalDateTime(value) {
     const str = String(value || '').trim();
