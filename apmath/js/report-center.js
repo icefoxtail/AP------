@@ -2494,7 +2494,7 @@ function reportCenterBuildExamAnalysisPrintDocument(archiveFile, opts = {}) {
             <header class="aprc-print-head">
                 <div class="aprc-print-brand">AP MATH REPORT</div>
                 <h1>${reportCenterEscape(hub.title || archiveKey)} 분석표</h1>
-                <p>${reportCenterEscape([hub.school, hub.grade].filter(Boolean).join(' · ') || archiveKey)} · 응시 ${sessions.length}명 · 전체 평균 ${avg === null ? '-' : `${avg}점`} · 작성일 ${new Date().toISOString().slice(0, 10)}</p>
+                <p>${reportCenterEscape([hub.school, hub.grade].filter(Boolean).join(' · ') || archiveKey)} · 응시 ${sessions.length}명 · 전체 평균 ${avg === null ? '-' : `${avg}점`} · 작성일 ${reportArchiveToday()}</p>
             </header>
             <section class="aprc-print-summary">
                 <div><strong>단원 분포</strong><div>${summaryList(unitCounts) || '<span class="aprc-print-muted">단원 정보 없음</span>'}</div></div>
@@ -5455,7 +5455,7 @@ function reportCenterBuildSchoolExamDetailedPrintDocument(studentId, sessionId, 
             ? ((Array.isArray(ai.nextActions) && ai.nextActions.length) ? ai.nextActions.join('\n') : (ai.nextPlan || actionItems.join('\n')))
             : actionItems.join('\n'));
     return `
-        <main class="aprc-school-detail-document" data-report-school-exam-print="detail" data-generated-date="${reportCenterAttr(new Date().toISOString().slice(0, 10))}">
+        <main class="aprc-school-detail-document" data-report-school-exam-print="detail" data-generated-date="${reportCenterAttr(reportArchiveToday())}">
             ${reportCenterBuildSchoolExamPrintSummaryPage(data, parentWrongRows, planText)}
             ${reportCenterBuildSchoolExamDetailedParentReport(studentId, archiveFile, {
                 archiveDetails: data.archiveDetails,
