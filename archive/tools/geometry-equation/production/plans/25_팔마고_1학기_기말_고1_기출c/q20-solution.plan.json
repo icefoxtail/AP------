@@ -1,0 +1,64 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": { "text": "k=-2: x=-4에서 접함" },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": ["-16", "-8", "-1"],
+          "sourceDomain": { "kind": "ALL_REALS" },
+          "domain": [-7, -1],
+          "viewport": [-7, -1, -10, 2],
+          "requiredPoints": [{ "id": "T", "x": -4, "y": 0 }],
+          "axisTickValues": { "x": [-4], "y": [] }
+        }
+      }
+    },
+    {
+      "caption": { "text": "k=1: x=2에서 접함" },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": ["-4", "4", "-1"],
+          "sourceDomain": { "kind": "ALL_REALS" },
+          "domain": [-1, 5],
+          "viewport": [-1, 5, -10, 2],
+          "requiredPoints": [{ "id": "U", "x": 2, "y": 0 }],
+          "axisTickValues": { "x": [2], "y": [] }
+        }
+      }
+    }
+  ],
+  "caption": "주어진 함수족의 두 경계 k=-2와 k=1에서 포물선은 각각 x=-4, x=2에서 x축에 접한다.",
+  "accessibilityDescription": "위쪽은 k=-2일 때 y=-(x+4)²의 x축 접점 (-4,0), 아래쪽은 k=1일 때 y=-(x-2)²의 접점 (2,0)을 실제 함수족의 두 포물선으로 비교한다.",
+  "sourceQuote": "그래프가 $x$축에 접해야 하므로 $D(k)=0",
+  "sourceConditions": [
+    {
+      "id": "originalFamily",
+      "condition": "원문의 f(x)=-x²+4kx+4k-8이라는 아래로 열린 이차함수족을 보존하고, k=-2와 k=1을 정확하게 대입한다.",
+      "mappedTo": ["panels[0].plan.graphPlan.coefficients", "panels[1].plan.graphPlan.coefficients"]
+    },
+    {
+      "id": "leftTangency",
+      "condition": "k=-2이면 f(x)=-(x+4)²이므로 x축과의 유일한 접점은 (-4,0)이고, f(x)≥0의 해는 x=-4 하나이다.",
+      "mappedTo": ["panels[0].plan.graphPlan.coefficients", "panels[0].plan.graphPlan.requiredPoints[0]"]
+    },
+    {
+      "id": "rightTangency",
+      "condition": "k=1이면 f(x)=-(x-2)²이므로 x축과의 유일한 접점은 (2,0)이고, f(x)≥0의 해는 x=2 하나이다.",
+      "mappedTo": ["panels[1].plan.graphPlan.coefficients", "panels[1].plan.graphPlan.requiredPoints[0]"]
+    },
+    {
+      "id": "parameterBoundary",
+      "condition": "D(k)=16(k+2)(k-1)의 두 영점 k=-2와 k=1이 각각 별도 패널에서 x축 접촉으로 실현된다. 내부 k 범위는 원문 해설의 판별식 부호 계산으로 확인한다.",
+      "mappedTo": ["panels[0].caption.text", "panels[1].caption.text", "panels[0].plan.graphPlan.requiredPoints[0]", "panels[1].plan.graphPlan.requiredPoints[0]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 SVG의 임의 접촉 포물선 y=-(x-1)² 대신, 실제 함수족에서 k=-2일 때 도출되는 y=-(x+4)²와 접점 (-4,0)을 첫 그래프에 그린다.",
+    "같은 원문의 다른 접촉 경계 k=1에서는 y=-(x-2)²와 접점 (2,0)을 별도 그래프 필드에 그려 판별식 영점 두 경우를 독립적으로 비교한다."
+  ]
+}
