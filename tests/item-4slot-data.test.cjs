@@ -3,6 +3,8 @@
 //            goal·method 비어 있음, 문항 번호 중복/시험지 문항과 불일치.
 // 시험지가 그사이 수정되어 blob가 달라진 것은 실패가 아니다(다른 세션의 정상 수정이 해시 고정값을 깨서 main CI가 막힌 전례가 있다).
 // 그런 파일은 STALE 안내만 출력한다. 재검 방법: docs/operations/JS_Archive_4Slot_Review_and_Main_Import_CURRENT_v1.md §7.
+// evidence·reviewedBy(또는 evidence.branch/commit/path)가 없는 파일은 검수 전 초안 등급이다(docs/agents/metadata.md "단일 모델 초안 등급").
+// 실패가 아니라 DRAFT 안내와 건수만 출력하고 검수 값으로 세지 않는다. 형식·사전·문항 결함은 그대로 실패한다.
 'use strict';
 const assert = require('assert');
 const crypto = require('crypto');
@@ -66,6 +68,7 @@ function gitBlob(file) {
 
 const problems = [];
 const stale = [];
+const drafts = [];
 let files = [];
 if (fs.existsSync(dataDir)) files = walk(dataDir);
 
@@ -76,8 +79,13 @@ for (const file of files) {
   let d;
   try { d = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { bad('JSON parse error ' + e.message); continue; }
   if (d.schemaVersion !== SCHEMA) bad(`schemaVersion ${d.schemaVersion} != ${SCHEMA}`);
-  for (const k of ['sourceArchiveFile', 'sourceGitBlobSha', 'dictionaryVersion', 'evidence', 'reviewedBy', 'items']) if (!(k in d)) bad('missing field ' + k);
-  if (!partial.hasScope(d) && d.evidence) for (const k of ['branch', 'commit', 'path']) if (!d.evidence[k] || typeof d.evidence[k] !== 'string') bad('evidence.' + k + ' missing');
+  for (const k of ['sourceArchiveFile', 'sourceGitBlobSha', 'dictionaryVersion', 'items']) if (!(k in d)) bad('missing field ' + k);
+  const draftWhy = ['evidence', 'reviewedBy'].filter(k => !(k in d)).map(k => 'no ' + k);
+  if (!partial.hasScope(d) && d.evidence) {
+    const gaps = ['branch', 'commit', 'path'].filter(k => !d.evidence[k] || typeof d.evidence[k] !== 'string');
+    if (gaps.length) draftWhy.push('evidence without ' + gaps.join('/'));
+  }
+  if (draftWhy.length) drafts.push(`${rel}: ${draftWhy.join(', ')}`);
   if (d.reviewedBy) {
     if (!d.reviewedBy.agent || typeof d.reviewedBy.agent !== 'string') bad('reviewedBy.agent missing');
     if (!d.reviewedBy.at) bad('reviewedBy.at missing');
@@ -162,10 +170,15 @@ if (stale.length) {
   for (const s of stale.slice(0, 20)) console.log('  STALE ' + s);
   if (stale.length > 20) console.log(`  ... and ${stale.length - 20} more`);
 }
+if (drafts.length) {
+  console.log(`DRAFT notice (not a failure): ${drafts.length} compact file(s) have no review/evidence reference (draft grade, not counted as reviewed).`);
+  for (const s of drafts.slice(0, 20)) console.log('  DRAFT ' + s);
+  if (drafts.length > 20) console.log(`  ... and ${drafts.length - 20} more`);
+}
 if (problems.length) {
   console.error(`item-4slot-data: ${problems.length} defect(s)`);
   for (const p of problems.slice(0, 50)) console.error('  FAIL ' + p);
   if (problems.length > 50) console.error(`  ... and ${problems.length - 50} more`);
 }
 assert.strictEqual(problems.length, 0, 'item-4slot data defects found');
-console.log(`item-4slot-data: ${files.length} file(s) checked, 0 defects` + (stale.length ? `, ${stale.length} STALE` : ''));
+console.log(`item-4slot-data: ${files.length} file(s) checked, 0 defects` + (stale.length ? `, ${stale.length} STALE` : '') + (drafts.length ? `, ${drafts.length} DRAFT` : ''));
