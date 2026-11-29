@@ -435,5 +435,11 @@
       max-width: 100% !important;
       height: auto !important;
     }
+
+    /* The print slot profile compresses figures to 150px. An explicit tall
+       SVG in the mobile reading column has its own height limit. */
+    .q-box .q-image-wrap.image-override-tall img[src*=".svg" i] {
+      max-height: 320px;
+    }
   }
 }
