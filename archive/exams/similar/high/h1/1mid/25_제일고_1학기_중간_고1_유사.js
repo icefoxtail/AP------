@@ -433,7 +433,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-13-QUADRATIC_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_중간_고1_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "파란 포물선 y=x²와 초록 포물선 y=x²−4x+9에 같은 주황색 직선이 접한다.",
+    "solutionImageCaption": "k=0과 k=1일 때의 두 포물선은 같은 직선 y=5x/2−25/16에 각각 접한다. 두 사례는 항등식으로 구한 공통 접선의 예시이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
