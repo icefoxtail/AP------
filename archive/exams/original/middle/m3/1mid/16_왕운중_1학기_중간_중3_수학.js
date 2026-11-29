@@ -195,8 +195,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "6. 수직선 위의 점 $\\mathrm{A}(3)$을 한 꼭짓점으로 하고 넓이가 5인 정사각형 $\\mathrm{ABCD}$가 있다. 점 $\\mathrm{A}$를 중심으로 하고 선분 $\\mathrm{AB}$를 반지름으로 하는 원을 그렸다. 이 원과 수직선의 교점을 각각 $\\mathrm{P}(a)$, $\\mathrm{Q}(b)$라 할 때, $b^2-a^2$의 값은? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q6-problem-visual-v2.svg\" alt=\"A(3)를 중심으로 한 원이 수직선의 P와 Q에서 만난다. A의 오른쪽 위 B와 왼쪽 위 D는 원 위에 있으며, 네 점 A, B, C, D가 정사각형을 이룬다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "6. 수직선 위의 점 $\\mathrm{A}(3)$을 한 꼭짓점으로 하고 넓이가 5인 정사각형 $\\mathrm{ABCD}$가 있다. 점 $\\mathrm{A}$를 중심으로 하고 선분 $\\mathrm{AB}$를 반지름으로 하는 원을 그렸다. 이 원과 수직선의 교점을 각각 $\\mathrm{P}(a)$, $\\mathrm{Q}(b)$라 할 때, $b^2-a^2$의 값은? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q6-problem-visual-v2.svg\" alt=\"A(3)를 중심으로 한 원이 수직선의 P와 Q에서 만난다. A의 오른쪽 위 B와 왼쪽 위 D는 원 위에 있으며, 네 점 A, B, C, D가 정사각형을 이룬다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "6. 수직선 위의 점 $\\mathrm{A}(3)$을 한 꼭짓점으로 하고 넓이가 5인 정사각형 $\\mathrm{ABCD}$가 있다. 점 $\\mathrm{A}$를 중심으로 하고 선분 $\\mathrm{AB}$를 반지름으로 하는 원을 그렸다. 이 원과 수직선의 교점을 각각 $\\mathrm{P}(a)$, $\\mathrm{Q}(b)$라 할 때, $b^2-a^2$의 값은? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q06.png\" alt=\"수직선 위의 점 A(3)을 한 꼭짓점으로 하고 넓이가 5인 정사각형 ABCD 및 원과 수직선의 교점 P, Q 그림\" />",
+      "question": "6. 수직선 위의 점 $\\mathrm{A}(3)$을 한 꼭짓점으로 하고 넓이가 5인 정사각형 $\\mathrm{ABCD}$가 있다. 점 $\\mathrm{A}$를 중심으로 하고 선분 $\\mathrm{AB}$를 반지름으로 하는 원을 그렸다. 이 원과 수직선의 교점을 각각 $\\mathrm{P}(a)$, $\\mathrm{Q}(b)$라 할 때, $b^2-a^2$의 값은? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q06.png\" alt=\"수직선 위의 점 A(3)을 한 꼭짓점으로 하고 넓이가 5인 정사각형 ABCD 및 원과 수직선의 교점 P, Q 그림\" />",
       "choices": [
         "$\\sqrt{5}$",
         "3",
@@ -296,8 +296,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "9. 수직선 위에 자연수의 양의 제곱근\n$$1, \\sqrt{2}, \\sqrt{3}, 2, \\sqrt{5}, \\sqrt{6}, \\sqrt{7}, \\sqrt{8}, 3, \\cdots$$\n에 대응하는 점을 나타내면 다음과 같다.\n\n이렇게 나타낸 점은 1과 2 사이에는 2개 있고, 2와 3 사이에는 4개 있다. 이와 같은 방식으로 계속 점을 나타낸다고 할 때, 이러한 점 중에서 1007과 1008 사이에 있는 점의 개수는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q9-problem-visual-v2.svg\" alt=\"왼쪽부터 1, √2, √3, 2, √5, √6, √7, √8, 3이 순서대로 놓였다. 수가 커지면서 표시한 점 사이의 간격이 조금씩 좁아진다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "9. 수직선 위에 자연수의 양의 제곱근\n$$1, \\sqrt{2}, \\sqrt{3}, 2, \\sqrt{5}, \\sqrt{6}, \\sqrt{7}, \\sqrt{8}, 3, \\cdots$$\n에 대응하는 점을 나타내면 다음과 같다.\n\n이렇게 나타낸 점은 1과 2 사이에는 2개 있고, 2와 3 사이에는 4개 있다. 이와 같은 방식으로 계속 점을 나타낸다고 할 때, 이러한 점 중에서 1007과 1008 사이에 있는 점의 개수는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q9-problem-visual-v2.svg\" alt=\"왼쪽부터 1, √2, √3, 2, √5, √6, √7, √8, 3이 순서대로 놓였다. 수가 커지면서 표시한 점 사이의 간격이 조금씩 좁아진다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "9. 수직선 위에 자연수의 양의 제곱근\n$$1, \\sqrt{2}, \\sqrt{3}, 2, \\sqrt{5}, \\sqrt{6}, \\sqrt{7}, \\sqrt{8}, 3, \\cdots$$\n에 대응하는 점을 나타내면 다음과 같다.\n\n이렇게 나타낸 점은 1과 2 사이에는 2개 있고, 2와 3 사이에는 4개 있다. 이와 같은 방식으로 계속 점을 나타낸다고 할 때, 이러한 점 중에서 1007과 1008 사이에 있는 점의 개수는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q09.png\" alt=\"수직선 위에 자연수의 양의 제곱근에 대응하는 점들의 분포를 나타낸 그림\" />",
+      "question": "9. 수직선 위에 자연수의 양의 제곱근\n$$1, \\sqrt{2}, \\sqrt{3}, 2, \\sqrt{5}, \\sqrt{6}, \\sqrt{7}, \\sqrt{8}, 3, \\cdots$$\n에 대응하는 점을 나타내면 다음과 같다.\n\n이렇게 나타낸 점은 1과 2 사이에는 2개 있고, 2와 3 사이에는 4개 있다. 이와 같은 방식으로 계속 점을 나타낸다고 할 때, 이러한 점 중에서 1007과 1008 사이에 있는 점의 개수는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q09.png\" alt=\"수직선 위에 자연수의 양의 제곱근에 대응하는 점들의 분포를 나타낸 그림\" />",
       "choices": [
         "2012",
         "2013",
@@ -463,8 +463,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "14. 다음 그림의 직사각형을 모두 이어 붙여 하나의 큰 직사각형을 만들 때, 큰 직사각형의 둘레의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q14-problem-visual-v2.svg\" alt=\"왼쪽에는 변이 x인 정사각형 하나, 가운데에는 높이 x와 폭 1인 직사각형 세 개, 오른쪽에는 변이 1인 작은 정사각형이 두 개 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "14. 다음 그림의 직사각형을 모두 이어 붙여 하나의 큰 직사각형을 만들 때, 큰 직사각형의 둘레의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q14-problem-visual-v2.svg\" alt=\"왼쪽에는 변이 x인 정사각형 하나, 가운데에는 높이 x와 폭 1인 직사각형 세 개, 오른쪽에는 변이 1인 작은 정사각형이 두 개 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "14. 다음 그림의 직사각형을 모두 이어 붙여 하나의 큰 직사각형을 만들 때, 큰 직사각형의 둘레의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q14.png\" alt=\"넓이가 각각 x제곱, x, 1인 직사각형 조각들을 이어 붙인 도형 그림\" />",
+      "question": "14. 다음 그림의 직사각형을 모두 이어 붙여 하나의 큰 직사각형을 만들 때, 큰 직사각형의 둘레의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q14.png\" alt=\"넓이가 각각 x제곱, x, 1인 직사각형 조각들을 이어 붙인 도형 그림\" />",
       "choices": [
         "$x+1$",
         "$x+3$",
@@ -498,8 +498,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "15. 오른쪽 그림은 왕운이네 집의 평면도를 나타낸 것이다. 이 평면도는 넓이가 $3x^2-10xy-8y^2$이고, 가로의 길이가 $3x+2y$인 직사각형 모양이다. 이 평면도형의 세로의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q15-problem-visual-v2.svg\" alt=\"실내에는 침실 세 곳이 표시되어 있다. 위쪽과 가운데는 공용 공간과 작은 실로 나뉘고 오른쪽에는 바닥선이 반복된 좁은 공간이 있다. 집의 바깥 경계는 직사각형이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "15. 오른쪽 그림은 왕운이네 집의 평면도를 나타낸 것이다. 이 평면도는 넓이가 $3x^2-10xy-8y^2$이고, 가로의 길이가 $3x+2y$인 직사각형 모양이다. 이 평면도형의 세로의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q15-problem-visual-v2.svg\" alt=\"실내에는 침실 세 곳이 표시되어 있다. 위쪽과 가운데는 공용 공간과 작은 실로 나뉘고 오른쪽에는 바닥선이 반복된 좁은 공간이 있다. 집의 바깥 경계는 직사각형이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "15. 오른쪽 그림은 왕운이네 집의 평면도를 나타낸 것이다. 이 평면도는 넓이가 $3x^2-10xy-8y^2$이고, 가로의 길이가 $3x+2y$인 직사각형 모양이다. 이 평면도형의 세로의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q15.png\" alt=\"가로의 길이가 3x+2y이고 넓이가 3x제곱-10xy-8y제곱인 직사각형 모양의 집 평면도 그림\" />",
+      "question": "15. 오른쪽 그림은 왕운이네 집의 평면도를 나타낸 것이다. 이 평면도는 넓이가 $3x^2-10xy-8y^2$이고, 가로의 길이가 $3x+2y$인 직사각형 모양이다. 이 평면도형의 세로의 길이는? [4점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q15.png\" alt=\"가로의 길이가 3x+2y이고 넓이가 3x제곱-10xy-8y제곱인 직사각형 모양의 집 평면도 그림\" />",
       "choices": [
         "$x-4y$",
         "$x-y$",
@@ -728,8 +728,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "[서술형2] 오른쪽 그림은 두 개의 원 모양으로 디자인된 펜던트를 모형화하여 그린 것이다. 두 원의 중심은 $\\overline{\\mathrm{AB}}$ 위에 있고 $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BD}}$의 길이의 합은 $1.8\\mathrm{cm}$이다. 색칠한 부분의 둘레의 길이가 $12\\pi\\mathrm{cm}$일 때, 색칠한 부분의 넓이를 구하는 과정을 서술하시오. [5점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q22-problem-visual-v2.svg\" alt=\"바깥쪽 원에서 A와 B는 위와 아래의 끝점이다. 같은 세로선이 안쪽 원에서 만나는 점은 위의 C와 아래의 D이다. 두 원 사이를 옅은 청록으로 채웠다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "[서술형2] 오른쪽 그림은 두 개의 원 모양으로 디자인된 펜던트를 모형화하여 그린 것이다. 두 원의 중심은 $\\overline{\\mathrm{AB}}$ 위에 있고 $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BD}}$의 길이의 합은 $1.8\\mathrm{cm}$이다. 색칠한 부분의 둘레의 길이가 $12\\pi\\mathrm{cm}$일 때, 색칠한 부분의 넓이를 구하는 과정을 서술하시오. [5점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q22-problem-visual-v2.svg\" alt=\"바깥쪽 원에서 A와 B는 위와 아래의 끝점이다. 같은 세로선이 안쪽 원에서 만나는 점은 위의 C와 아래의 D이다. 두 원 사이를 옅은 청록으로 채웠다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "[서술형2] 오른쪽 그림은 두 개의 원 모양으로 디자인된 펜던트를 모형화하여 그린 것이다. 두 원의 중심은 $\\overline{\\mathrm{AB}}$ 위에 있고 $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BD}}$의 길이의 합은 $1.8\\mathrm{cm}$이다. 색칠한 부분의 둘레의 길이가 $12\\pi\\mathrm{cm}$일 때, 색칠한 부분의 넓이를 구하는 과정을 서술하시오. [5점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q22.png\" alt=\"선분 AB 위에 두 원의 중심이 위치하고 바깥쪽 및 안쪽 원의 지름 관계가 주어진 고리 모양 펜던트 모형 그림\" />",
+      "question": "[서술형2] 오른쪽 그림은 두 개의 원 모양으로 디자인된 펜던트를 모형화하여 그린 것이다. 두 원의 중심은 $\\overline{\\mathrm{AB}}$ 위에 있고 $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BD}}$의 길이의 합은 $1.8\\mathrm{cm}$이다. 색칠한 부분의 둘레의 길이가 $12\\pi\\mathrm{cm}$일 때, 색칠한 부분의 넓이를 구하는 과정을 서술하시오. [5점]<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q22.png\" alt=\"선분 AB 위에 두 원의 중심이 위치하고 바깥쪽 및 안쪽 원의 지름 관계가 주어진 고리 모양 펜던트 모형 그림\" />",
       "choices": [],
       "images": ["assets/images/16_왕운중_1학기_중간_중3_수학/q22-problem-visual-v2.svg"],
       "answer": "$5.4\\pi\\mathrm{cm}^2$ (또는 $\\dfrac{27}{5}\\pi\\mathrm{cm}^2$)",
@@ -787,8 +787,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "[서술형4] 오른쪽 그림과 같이 한 변의 길이가 각각 $a$, $b$ ($0<a<b$)인 두 정사각형이 있다. $\\overline{\\mathrm{AC}}$의 중점을 $\\mathrm{D}$라고 할 때, $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$를 각각 한 변으로 하는 정사각형의 넓이를 $S_1$, $S_2$라고 하자. 이때 $S_1-S_2$의 값을 구하는 과정을 서술하시오. [5.0점]\n\n(1) $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$의 길이를 각각 구하여라 (3점)\n\n(2) $S_1-S_2$를 구하여라 (2점)<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q24-problem-visual-v2.svg\" alt=\"밑변 위의 점은 A, D, B, C 순이다. 왼쪽 바깥 정사각형은 한 변의 길이가 b, 오른쪽은 a이다. 왼쪽 큰 정사각형 안에 AD로 만든 S₁과 DB로 만든 S₂를 점선으로 그었다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "[서술형4] 오른쪽 그림과 같이 한 변의 길이가 각각 $a$, $b$ ($0<a<b$)인 두 정사각형이 있다. $\\overline{\\mathrm{AC}}$의 중점을 $\\mathrm{D}$라고 할 때, $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$를 각각 한 변으로 하는 정사각형의 넓이를 $S_1$, $S_2$라고 하자. 이때 $S_1-S_2$의 값을 구하는 과정을 서술하시오. [5.0점]\n\n(1) $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$의 길이를 각각 구하여라 (3점)\n\n(2) $S_1-S_2$를 구하여라 (2점)<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q24-problem-visual-v2.svg\" alt=\"밑변 위의 점은 A, D, B, C 순이다. 왼쪽 바깥 정사각형은 한 변의 길이가 b, 오른쪽은 a이다. 왼쪽 큰 정사각형 안에 AD로 만든 S₁과 DB로 만든 S₂를 점선으로 그었다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "[서술형4] 오른쪽 그림과 같이 한 변의 길이가 각각 $a$, $b$ ($0<a<b$)인 두 정사각형이 있다. $\\overline{\\mathrm{AC}}$의 중점을 $\\mathrm{D}$라고 할 때, $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$를 각각 한 변으로 하는 정사각형의 넓이를 $S_1$, $S_2$라고 하자. 이때 $S_1-S_2$의 값을 구하는 과정을 서술하시오. [5.0점]\n\n(1) $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$의 길이를 각각 구하여라 (3점)\n\n(2) $S_1-S_2$를 구하여라 (2점)<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q24.png\" alt=\"한 변의 길이가 각각 a와 b인 두 정사각형과 선분의 중점을 나타낸 그림\" />",
+      "question": "[서술형4] 오른쪽 그림과 같이 한 변의 길이가 각각 $a$, $b$ ($0<a<b$)인 두 정사각형이 있다. $\\overline{\\mathrm{AC}}$의 중점을 $\\mathrm{D}$라고 할 때, $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$를 각각 한 변으로 하는 정사각형의 넓이를 $S_1$, $S_2$라고 하자. 이때 $S_1-S_2$의 값을 구하는 과정을 서술하시오. [5.0점]\n\n(1) $\\overline{\\mathrm{AD}}$, $\\overline{\\mathrm{DB}}$의 길이를 각각 구하여라 (3점)\n\n(2) $S_1-S_2$를 구하여라 (2점)<br><img src=\"assets/images/16_왕운중_1학기_중간_중3_수학/q24.png\" alt=\"한 변의 길이가 각각 a와 b인 두 정사각형과 선분의 중점을 나타낸 그림\" />",
       "choices": [],
       "images": ["assets/images/16_왕운중_1학기_중간_중3_수학/q24-problem-visual-v2.svg"],
       "answer": "(1) $\\overline{\\mathrm{AD}} = \\dfrac{a+b}{2}, \\overline{\\mathrm{DB}} = \\dfrac{b-a}{2}$\\n(2) $ab$",
