@@ -68,16 +68,24 @@ test('buildIssueDb: by-class 응답이 공용 모듈 db가 되고, 반 명단·�
   assert.deepEqual(Model.buildIssueDb({}).exam_sessions, [], '빈 응답도 깨지지 않는다');
 });
 
-test('시험 목록: 기본은 최근 1달, 더 보기로 넓히고 숨긴 개수를 센다', () => {
+test('시험 목록: 기본은 최근 1달, 더 보기는 1달 반(45일)까지만, 그보다 오래된 시험은 보이지 않는다', () => {
   const groups = Core.getClassExamGroups(ctxOf(db()), 'c1');
   assert.equal(groups.length, 2);
   const recent = Model.recentExams(groups, { today: TODAY });
   assert.deepEqual(recent.rows.map((g) => g.examTitle), ['2학기 중간 대비']);
-  assert.equal(recent.hiddenCount, 1);
-  const all = Model.recentExams(groups, { today: TODAY, showAll: true });
-  assert.equal(all.rows.length, 2);
-  assert.equal(all.hiddenCount, 1);
+  assert.equal(recent.moreCount, 0, '9월 시험은 45일보다 오래돼 더 보기에도 없다');
+  assert.deepEqual(Model.recentExams(groups, { today: TODAY, showMore: true }).rows.map((g) => g.examTitle), ['2학기 중간 대비']);
   assert.equal(Model.examTakers(groups.find((g) => g.examTitle === '2학기 중간 대비')), 3);
+
+  // 경계: 한 달 전(10-29)은 기본에 보이고, 45일 전(10-15)은 더 보기에만, 10-14는 어디에도 없다. 날짜 없는 시험은 늘 보인다.
+  const g = (examTitle, examDate) => ({ examKey: examTitle, examTitle, examDate });
+  const sample = [g('a', '2026-11-28'), g('b', '2026-10-29'), g('c', '2026-10-28'), g('d', '2026-10-15'), g('e', '2026-10-14'), g('f', '')];
+  const base = Model.recentExams(sample, { today: TODAY });
+  assert.deepEqual(base.rows.map((r) => r.examTitle), ['a', 'b', 'f']);
+  assert.equal(base.moreCount, 2);
+  assert.deepEqual(Model.recentExams(sample, { today: TODAY, showMore: true }).rows.map((r) => r.examTitle), ['a', 'b', 'c', 'd', 'f']);
+  assert.deepEqual(Model.examWindow(TODAY), { from: '2026-10-29', to: TODAY });
+  assert.deepEqual(Model.examWindow(TODAY, true), { from: '2026-10-15', to: TODAY });
 });
 
 test('issuePlan 학생별: 오답 없는 학생은 빠지고 요약 숫자가 모듈 payload와 같다', () => {
@@ -194,7 +202,7 @@ test('화면 출제: POST wrong-clinics 본문이 모듈 결과와 같고, 두 �
   const [exam] = Core.getClassExamGroups(ctx, 'c1');
   S.pick = null;
   // pick()은 화면 안에서 만든다: 첫 submit 전에 값을 넣기 위해 한 번 만들어 둔다.
-  S.pick = { classId: 'c1', students: new Set(['s1', 's2', 's3']), exams: new Set([exam.examKey]), mode: 'student', showAllExams: false, title: '', titleEdited: false, previewId: '', previewOpen: false, busy: false, error: '' };
+  S.pick = { classId: 'c1', students: new Set(['s1', 's2', 's3']), exams: new Set([exam.examKey]), mode: 'student', showMore: false, title: '', titleEdited: false, previewId: '', previewOpen: false, busy: false, error: '' };
 
   const first = Screen.submitIssue();
   const second = Screen.submitIssue(); // 진행 중에 또 누름
@@ -224,7 +232,7 @@ test('화면 출제 실패: 문구를 보이고 고른 값을 그대로 두며 �
   };
   const { Screen, S } = loadScreen(fake);
   const [exam] = Core.getClassExamGroups(ctxOf(S.issueData.get('c1').db), 'c1');
-  S.pick = { classId: 'c1', students: new Set(['s1']), exams: new Set([exam.examKey]), mode: 'class', showAllExams: false, title: '내 제목', titleEdited: true, previewId: '', previewOpen: false, busy: false, error: '' };
+  S.pick = { classId: 'c1', students: new Set(['s1']), exams: new Set([exam.examKey]), mode: 'class', showMore: false, title: '내 제목', titleEdited: true, previewId: '', previewOpen: false, busy: false, error: '' };
   await Screen.submitIssue();
   assert.equal(calls.length, 1);
   assert.equal(S.issue, true);

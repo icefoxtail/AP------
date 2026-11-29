@@ -192,11 +192,30 @@
     };
   }
 
-  // 시험 목록 기본은 최근 1달(보기 화면과 같은 규칙). 날짜가 없는 시험은 숨기지 않는다.
-  function recentExams(groups, { today, showAll = false } = {}) {
+  // 출제 시험 목록 기간(원장 결정 2026-11-29): 기본 최근 1달, "더 보기"는 1달 반(45일)까지만. 그보다 오래된 시험은 보이지 않는다.
+  const MORE_DAYS = 45;
+  function daysAgo(today, days) {
+    const base = issueDate(today);
+    if (!base) return "";
+    const date = new Date(`${base}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() - days);
+    return date.toISOString().slice(0, 10);
+  }
+  // 출제 시험 목록 창 { from, to }. more면 45일 전부터, 아니면 달력 한 달 전부터(오늘 포함).
+  function examWindow(today, more = false) {
+    const to = issueDate(today);
+    return { from: more ? daysAgo(to, MORE_DAYS) : monthAgo(to), to };
+  }
+  // rows: 지금 보이는 시험. moreCount: "더 보기"를 누르면 더 보이는(1달~45일) 시험 수. 45일보다 오래된 시험은 어느 쪽에도 없다.
+  // 날짜가 없는 시험은 숨기지 않는다.
+  function recentExams(groups, { today, showMore = false } = {}) {
     const all = Array.isArray(groups) ? groups : [];
-    const old = (group) => isOld(group?.examDate, today);
-    return { rows: showAll ? all : all.filter((group) => !old(group)), hiddenCount: all.filter(old).length };
+    const month = examWindow(today, false).from, more = examWindow(today, true).from;
+    const dated = (group) => issueDate(group?.examDate);
+    const inMonth = (group) => !dated(group) || !month || dated(group) >= month;
+    const inMore = (group) => !dated(group) || !more || dated(group) >= more;
+    const moreCount = all.filter((group) => inMore(group) && !inMonth(group)).length;
+    return { rows: all.filter(showMore ? inMore : inMonth), moreCount };
   }
 
   // 시험 한 줄에 쓰는 응시 학생 수(같은 학생이 두 번 응시해도 한 명)
@@ -273,6 +292,6 @@
   return {
     issueDate, monthAgo, isOld, todayKst, scopeLabel, flatten, filterByPeriod,
     summarizeStudents, studentRows, groupBySet, packetUrl, newClinicUrl, errorKind,
-    buildIssueDb, recentExams, examTakers, defaultIssueTitle, issuePlan, previewPayload, issueReasonText, issueFailureText,
+    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, examTakers, defaultIssueTitle, issuePlan, previewPayload, issueReasonText, issueFailureText,
   };
 });

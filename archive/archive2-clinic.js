@@ -23,7 +23,7 @@
     host: null, ctx: null, message: "", notice: "",
     // 출제 단계(?issue=1). 자료는 반마다 exam-sessions/by-class 한 번(issueData), 고른 값은 반을 바꾸면 비운다.
     issue: false, issuePushed: false, issueData: new Map(),
-    pick: null, // { classId, students:Set, exams:Set, mode, showAllExams, title, titleEdited, previewId, previewOpen, busy, error }
+    pick: null, // { classId, students:Set, exams:Set, mode, showMore, title, titleEdited, previewId, previewOpen, busy, error }
   };
   const Core = () => window.ClinicIssueCore;
 
@@ -232,7 +232,7 @@
   // 오답 모으기·payload·요청 본문은 ClinicIssueCore(APMS 출력 센터와 같은 한 벌), 요약은 Model.issuePlan이 만든다.
   function newPick(classId) {
     return {
-      classId, students: new Set(), exams: new Set(), mode: "student", showAllExams: false,
+      classId, students: new Set(), exams: new Set(), mode: "student", showMore: false,
       title: "", titleEdited: false, previewId: "", previewOpen: false, busy: false, error: "",
     };
   }
@@ -281,7 +281,7 @@
       mode: p.mode, examKeys, studentIds: students.filter((s) => p.students.has(s.id)).map((s) => s.id), title: p.title,
     });
     if (!plan.recipients.includes(p.previewId)) p.previewId = plan.recipients[0] || "";
-    return { cls, groups, recent: Model.recentExams(groups, { today, showAll: p.showAllExams }), students, wrongBy, examKeys, plan };
+    return { cls, groups, recent: Model.recentExams(groups, { today, showMore: p.showMore }), students, wrongBy, examKeys, plan };
   }
 
   function issueStudents(view) {
@@ -303,17 +303,19 @@
 
   function issueExams(view) {
     const p = pick();
-    const { rows, hiddenCount } = view.recent;
+    const { rows, moreCount } = view.recent;
     const list = rows.length ? rows.map((g) => {
       const on = p.exams.has(g.examKey);
       const disabled = !g.printable;
       return `<label class="cl-exam${disabled ? " is-disabled" : ""}"><input type="checkbox" data-cl-exam value="${esc(g.examKey)}" ${on ? "checked" : ""} ${disabled ? "disabled" : ""}>
         <span class="cl-exam-body"><span class="cl-line">${esc(g.examTitle || "시험명 없음")}</span>
         <span class="cl-meta"><span class="cl-pill">${esc(dateText(g.examDate))}</span><span class="cl-pill">응시 ${Model.examTakers(g)}명</span><span class="cl-pill ${g.wrongCount ? "status-pending" : ""}">오답 ${g.wrongCount}</span>${disabled ? '<span class="cl-pill">문제 파일 없음 · 낼 수 없음</span>' : ""}</span></span></label>`;
-    }).join("") : `<div class="cl-empty">${hiddenCount ? "최근 1달 안에 본 시험이 없습니다." : "이 반에 시험 기록이 없습니다."}</div>`;
-    const more = hiddenCount
-      ? `<p class="muted cl-note">${p.showAllExams ? `1달이 지난 시험 ${hiddenCount}개도 보고 있습니다` : `1달이 지난 시험 ${hiddenCount}개는 숨겼습니다`} · <button type="button" class="small cl-link" data-cl="issue-exams-more">${p.showAllExams ? "숨기기" : "더 보기"}</button></p>` : "";
-    return `${more}<div class="cl-exams">${list}</div>`;
+    }).join("") : `<div class="cl-empty">${p.showMore ? "최근 1달 반 안에 본 시험이 없습니다." : "최근 1달 안에 본 시험이 없습니다."}</div>`;
+    const span = p.showMore ? "최근 1달 반" : "최근 1달";
+    const more = p.showMore
+      ? ` · <button type="button" class="small cl-link" data-cl="issue-exams-more">1달만 보기</button>`
+      : moreCount ? ` · <button type="button" class="small cl-link" data-cl="issue-exams-more">더 보기(1달 반까지 ${moreCount}개)</button>` : "";
+    return `<p class="muted cl-note" data-cl-exam-span>${span} 시험${more}</p><div class="cl-exams">${list}</div>`;
   }
 
   function issueSummary(view) {
@@ -508,7 +510,7 @@
     } else if (act === "issue-students-all" && view) { view.students.forEach((s) => p.students.add(s.id)); draw(); }
     else if (act === "issue-students-wrong" && view) { p.students = new Set(view.students.filter((s) => view.wrongBy.get(s.id)).map((s) => s.id)); draw(); }
     else if (act === "issue-students-none") { p.students.clear(); draw(); }
-    else if (act === "issue-exams-more") { p.showAllExams = !p.showAllExams; draw(); }
+    else if (act === "issue-exams-more") { p.showMore = !p.showMore; draw(); }
     else if (act === "issue-mode") { p.mode = el.dataset.clMode === "class" ? "class" : "student"; draw(); }
     else if (act === "issue-preview") { p.previewOpen = true; draw(); }
     else if (act === "issue-submit") submitIssue();
