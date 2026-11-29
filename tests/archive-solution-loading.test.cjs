@@ -218,17 +218,30 @@ for (const phase of ['load', 'decode', 'already-aborted']) {
   });
 }
 
+// 2026-11-29: 시험지 렌더는 쪽당 값과 무관하게 계획기 한 벌(layout-planner.js + equal-slot-engine.js)로 간다.
+// 칸 배정(쪽 DOM)은 그림을 기다리기 전에 만들 수 있지만, 수식 조판과 크기 측정(finalize)은 그림이 다 받아진 뒤에만 한다.
 function examImageHarness(imageState, signal) {
   const timing = readinessHarness(), events = [];
+  let document;
   const node = (tag = 'div') => {
-    const value = { tag, style: {}, dataset: {}, children: [], className: '',
-      classList: { add() {}, remove() {} },
+    const classes = new Set();
+    const value = { tag, style: {}, dataset: {}, children: [], className: '', attributes: {},
+      classList: { add(...names) { names.forEach(name => classes.add(name)); }, remove(...names) { names.forEach(name => classes.delete(name)); }, contains: name => classes.has(name) },
+      get ownerDocument() { return document; },
+      get childNodes() { return this.children; },
+      setAttribute(name, val) { this.attributes[name] = String(val); },
+      removeAttribute(name) { delete this.attributes[name]; },
       appendChild(child) { this.children.push(child); return child; },
+      append(...nodes) { nodes.forEach(child => this.appendChild(child)); },
       removeChild(child) { this.children.splice(this.children.indexOf(child), 1); },
+      querySelector() { return null; },
       querySelectorAll(selector) {
         const all = this.children.flatMap(child => [child, ...child.querySelectorAll('*')]);
-        return selector === '*' ? all : all.filter(child => child.className === 'q-box');
+        if (selector === '*') return all;
+        if (selector === 'img') return all.filter(child => child.tag === 'img');
+        return all.filter(child => child.className === 'q-box');
       },
+      getBoundingClientRect() { events.push({ kind: 'geometry', box: this.className === 'q-box' }); return { left: 0, top: 0, right: 100, bottom: 60, width: 100, height: 60 }; },
       cloneNode() { const clone = node(tag); clone.className = this.className; clone.dataset = { ...this.dataset }; return clone; }
     };
     Object.defineProperties(value, {
@@ -238,9 +251,12 @@ function examImageHarness(imageState, signal) {
     });
     return value;
   };
-  const document = { createElement: node }, staging = node(), area = node();
-  const context = { module: { exports: {} }, URL };
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../archive/exam-render-executor.js'), 'utf8'), context);
+  document = { createElement: node };
+  const staging = node(), area = node();
+  const context = { module: { exports: {} }, URL, getComputedStyle: () => ({ position: 'static', display: 'block' }) };
+  for (const file of ['layout-planner.js', 'equal-slot-engine.js', 'exam-render-executor.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../archive', file), 'utf8'), context);
+  }
   const pass = value => value;
   const deps = { document, stagingHost: staging, appState: { qpp: 1 }, abortSignal: signal,
     makePage(target, type, number) { events.push({ kind: 'page', number }); const page = node('page'); page.body = node('body'); page.appendChild(page.body); target.appendChild(page); return page; },
@@ -254,27 +270,32 @@ function examImageHarness(imageState, signal) {
     getArchiveQuestionSourceRef: (question, index) => 'fixture#' + index,
     stripInlineImagesFromContent: pass, sanitizeProtectedSegments: pass, normalizeQuestionNotes: pass,
     normalizeViewBlocks: pass, normalizeQuestionTables: pass, formatQuestionContent: pass, wrapLatex: pass,
-    renderQuestionImageHTML: () => '', renderChoicesHTML: () => '', normalizeQuestionImageSources() {},
-    fitQuestionBox() {}, autoCompress() {}, rendererMode: () => 'batch', measurementMode: () => 'batch' };
+    renderQuestionImageHTML: () => '', renderChoicesHTML: () => '', normalizeQuestionImageSources() {} };
   return { ...timing, events, area,
     outcome: observe(context.module.exports.render({ area, data: [{ content: 'first' }, { content: 'second' }], deps })) };
 }
 
-test('shared exam staging waits for delayed figures before MathJax, profile measurement and pages', async () => {
+// 그림을 기다리는 동안 일어난 일: 쪽 DOM 만들기(page)뿐이다. 수식 조판·측정은 하나도 없다.
+const beforeImagesReady = events => events.slice(0, events.findIndex(item => item.kind === 'images-ready') < 0 ? events.length : events.findIndex(item => item.kind === 'images-ready'));
+
+test('shared exam staging waits for delayed figures before MathJax and any measurement', async () => {
   const item = pendingImage(), abort = trackedAbort();
   const h = examImageHarness(item, abort.signal);
-  assert.equal(h.events[0].timeoutMs, 15000);
-  assert.equal(h.events[0].signal, abort.signal);
+  const wait = h.events.find(entry => entry.kind === 'images');
+  assert.ok(wait, 'the figure wait starts at once');
+  assert.equal(wait.timeoutMs, 15000);
+  assert.equal(wait.signal, abort.signal);
   await h.advance(6000);
   assert.equal(h.outcome.settled, false);
-  assert.deepEqual(h.events.map(item => item.kind), ['images'], 'valid slow images cannot be measured as unloaded placeholders');
+  assert.deepEqual([...new Set(h.events.map(entry => entry.kind))].filter(kind => kind !== 'page'), ['images'],
+    'valid slow images cannot be measured or typeset as unloaded placeholders');
   item.load(); await h.advance(); await h.advance();
   assert.equal(h.outcome.error, undefined);
   assert.equal(h.outcome.value, h.area);
-  assert.ok(h.events.filter(item => item.kind === 'geometry' && item.box).length >= 4, 'both raw and tight question measurements still execute');
-  assert.ok(h.events.some(item => item.kind === 'math'));
-  assert.ok(h.events.filter(item => item.kind === 'page' && item.number > 0).length > 0);
-  assert.equal(h.events.findIndex(item => item.kind === 'images-ready'), 1);
+  assert.ok(beforeImagesReady(h.events).every(entry => entry.kind === 'page' || entry.kind === 'images'), 'nothing but slot pages is built before the figures are ready');
+  const ready = h.events.findIndex(entry => entry.kind === 'images-ready');
+  assert.ok(h.events.findIndex(entry => entry.kind === 'math') > ready, 'MathJax runs only after the figures are ready');
+  assert.ok(h.events.filter(entry => entry.kind === 'page' && entry.number > 0).length > 0);
   assert.equal(h.timerCount(), 0);
   assert.equal(abort.listenerCount(), 0);
 });
@@ -290,7 +311,7 @@ for (const failure of ['network', 'timeout', 'cancel']) {
     await h.advance(failure === 'timeout' ? 1 : 0);
     assert.equal(h.outcome.error?.code, failure === 'cancel' ? 'DISCARDED_STALE' :
       failure === 'timeout' ? 'QUESTION_IMAGE_READINESS_INCOMPLETE' : 'QUESTION_IMAGE_LOAD_FAILED');
-    assert.deepEqual(h.events.map(item => item.kind), ['images']);
+    assert.deepEqual(h.events.map(entry => entry.kind).filter(kind => kind !== 'page'), ['images'], 'no MathJax or measurement after a failed figure wait');
     assert.equal(h.timerCount(), 0);
     assert.equal(item.listenerCount(), 0);
     assert.equal(abort.listenerCount(), 0);

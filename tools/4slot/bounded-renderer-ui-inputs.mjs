@@ -28,6 +28,7 @@ export const BOUNDED_RENDERER_UI_INPUTS = Object.freeze([
   "archive/js/ap-table-engine.js",
   "archive/layout-authority.js",
   "archive/layout-materializer.js",
+  "archive/layout-planner.js",
   "archive/mathjax_render_loop.js",
   "archive/native_print.js",
   "archive/print-contract.js",

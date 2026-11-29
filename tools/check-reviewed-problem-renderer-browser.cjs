@@ -682,6 +682,10 @@ async function inspectStudentUi({ root, out, expectedCommit, executablePath }) {
     try {
       const rel = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).replace(/^\//, '');
       if (rel === 'favicon.ico') { response.writeHead(204); response.end(); return; }
+      // archive2-catalog-shards-v1/ is a gitignored build output (.gitignore). The page asks for its small
+      // per-exam shards first (svg-accessibility-lazy.js, question-meta.js) and falls back to the tracked whole
+      // index when they are absent, so a 404 there is the normal checkout state, not a missing student file.
+      if (rel.startsWith('archive/data/archive2-catalog-shards-v1/')) { response.writeHead(404); response.end(); return; }
       // The engine also loads its tracked ../apmath navigation resources.
       // read() requires an exact regular file in this immutable checkout tree;
       // it cannot expose an untracked file, symlink, traversal or Git internals.
