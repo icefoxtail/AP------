@@ -1,147 +1,282 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "O",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "150"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "230"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "310"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "CIRC",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
-    },
-    {
-      "id": "A",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "O"
-      ],
-      "args": {
-        "r": 3,
-        "deg": 150
+    ]
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "givenEqualChords",
+        "count": 1,
+        "segments": [
+          "AB",
+          "CD"
+        ]
       }
-    },
-    {
-      "id": "B",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "O"
-      ],
-      "args": {
-        "r": 3,
-        "deg": 230
-      }
-    },
-    {
-      "id": "C",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "O"
-      ],
-      "args": {
-        "r": 3,
-        "deg": 310
-      }
-    },
-    {
-      "id": "D",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "O"
-      ],
-      "args": {
-        "r": 3,
-        "deg": 30
-      }
-    },
-    {
-      "id": "M",
-      "op": "MIDPOINT",
-      "inputs": [
-        "A",
-        "B"
-      ]
-    },
-    {
-      "id": "N",
-      "op": "MIDPOINT",
-      "inputs": [
-        "C",
-        "D"
-      ]
-    },
-    {
-      "id": "CIR",
-      "op": "CIRCLE_CENTER_RADIUS",
-      "inputs": [
-        "O"
-      ],
-      "args": {
-        "r": 3
-      }
-    },
+    ]
+  },
+  "caption": "원 O의 중심에서 길이가 같은 두 현 AB, CD에 내린 수선 OM, ON",
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "N",
+    "X"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "CIRC"
+  ],
+  "displaySegments": [
     {
       "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "A",
         "B"
       ]
     },
     {
       "id": "CD",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "D"
       ]
     },
     {
       "id": "OM",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "O",
         "M"
       ]
     },
     {
       "id": "ON",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "O",
         "N"
       ]
     },
     {
       "id": "OA",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "O",
         "A"
       ]
     },
     {
       "id": "OC",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "O",
         "C"
       ]
     }
   ],
-  "planeMarks": {
-    "rightAngles": [
-      {
-        "vertex": "M",
-        "ray1": "O",
-        "ray2": "A"
-      },
-      {
-        "vertex": "N",
-        "ray1": "O",
-        "ray2": "C"
-      }
-    ]
-  },
-  "caption": "원 O의 중심에서 길이가 같은 두 현 AB, CD에 내린 수선 OM, ON"
+  "rightAngles": [
+    {
+      "id": "rM",
+      "refs": [
+        "O",
+        "M",
+        "A"
+      ]
+    },
+    {
+      "id": "rN",
+      "refs": [
+        "O",
+        "N",
+        "C"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "X"
+  ],
+  "hiddenPointStyle": "NONE",
+  "accessibilityDescription": "같은 원에서 AB와 CD가 같은 현이고 중심 O에서 각 현에 수선 OM, ON을 내린다.",
+  "sourceQuote": "오른쪽 그림과 같이 원 $\\mathrm{O}$의 중심에서 두 현 $\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$에 내린 수선의 발을 각각 $\\mathrm{M}$과 $\\mathrm{N}$이라 하자. 다음은 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{CD}}$이면 $\\overline{\\mathrm{OM}} = \\overline{\\mathrm{ON}}$임을 보이는 과정이다.\n\n원의 중심에서 현에 내린 수선은 그 현을 이등분하므로 $\\overline{\\mathrm{AM}} = \\dfrac{1}{2}\\overline{\\mathrm{AB}}$, $\\overline{\\mathrm{CN}} = \\dfrac{1}{2}\\overline{\\mathrm{CD}}$이다. 그런데 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{CD}}$이므로 (㉮) $= \\overline{\\mathrm{CN}}$이다. 두 직각삼각형 $\\mathrm{OAM}$과 $\\mathrm{OCN}$에서 $\\overline{\\mathrm{OA}}$와 $\\overline{\\mathrm{OC}}$는 원의 (㉯)이므로 $\\overline{\\mathrm{OA}} = \\overline{\\mathrm{OC}}$, (㉮) $= \\overline{\\mathrm{CN}}$이므로 $\\triangle\\mathrm{OAM} \\equiv \\triangle\\mathrm{OCN}$ ((㉰) 합동) 따라서 $\\overline{\\mathrm{OM}} = \\overline{\\mathrm{ON}}$이다.\n\n빈칸 ㉮, ㉯, ㉰에 들어갈 알맞은 것끼리 짝지어진 것은?",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "오른쪽 그림과 같이 원 $\\mathrm{O}$의 중심에서 두 현 $\\overline{\\mathrm{AB}}$와 $\\overline{\\mathrm{CD}}$에 내린 수선의 발을 각각 $\\mathrm{M}$과 $\\mathrm{N}$이라 하자. 다음은 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{CD}}$이면 $\\overline{\\mathrm{OM}} = \\overline{\\mathrm{ON}}$임을 보이는 과정이다.\n\n원의 중심에서 현에 내린 수선은 그 현을 이등분하므로 $\\overline{\\mathrm{AM}} = \\dfrac{1}{2}\\overline{\\mathrm{AB}}$, $\\overline{\\mathrm{CN}} = \\dfrac{1}{2}\\overline{\\mathrm{CD}}$이다. 그런데 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{CD}}$이므로 (㉮) $= \\overline{\\mathrm{CN}}$이다. 두 직각삼각형 $\\mathrm{OAM}$과 $\\mathrm{OCN}$에서 $\\overline{\\mathrm{OA}}$와 $\\overline{\\mathrm{OC}}$는 원의 (㉯)이므로 $\\overline{\\mathrm{OA}} = \\overline{\\mathrm{OC}}$, (㉮) $= \\overline{\\mathrm{CN}}$이므로 $\\triangle\\mathrm{OAM} \\equiv \\triangle\\mathrm{OCN}$ ((㉰) 합동) 따라서 $\\overline{\\mathrm{OM}} = \\overline{\\mathrm{ON}}$이다.\n\n빈칸 ㉮, ㉯, ㉰에 들어갈 알맞은 것끼리 짝지어진 것은?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "display-unit",
+      "condition": "반지름 1은 형상 배치 기준이며 길이 조건으로 표시하지 않는다.",
+      "mappedTo": "mathPlan.nodes[A-D]; mathPlan.nodes[CIRC]"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 길이의 두 현과 중심에서 현에 내린 수선을 나타낸다."
+  ]
 }
