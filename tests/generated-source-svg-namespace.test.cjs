@@ -14,7 +14,7 @@ test('prefixed SVG must bind its own namespace and close its matching root',()=>
 });
 
 const normalizeQid9Svg=require('../archive/tools/generated-meta/normalize-qid9-svg.cjs');
-const {validateSvgStudentLanguage}=require('../archive/tools/svg-language-contract.cjs');
+const {assertSvgStudentLanguage, validateSvgStudentLanguage}=require('../archive/tools/svg-language-contract.cjs');
 
 test('QID9 accessibility normalization ignores RDF dc:title metadata in the live blocked source',()=>{
  const sourcePath=require('node:path').join(__dirname,'../alive/06_EXECUTION/H1_SCHOOL_EXPANSION/2025/25_효천고_2학기_기말_고1/assets/q20-B3-solution.svg');
@@ -87,8 +87,18 @@ test('QID9 derived SVG removes scale guidance from description while keeping the
  assert.equal(normalized.match(/<path[^>]*>/)[0],source.match(/<path[^>]*>/)[0]);
 });
 
-test('QID9 derived SVG fails closed when scale guidance is its only description',()=>{
- assert.throws(()=>normalizeQid9Svg('<svg><title>점근선 직사각형</title><desc>x축과 y축의 단위 축척은 같다.</desc></svg>','ALITE-TEST-Q14-A1'),/QID9_SVG_ACCESSIBILITY_DESCRIPTION_SCALE_GUIDANCE_UNRESOLVED/);
+test('QID9 derived SVG retains a scale-only student description as a language advisory',()=>{
+ const start='<svg xmlns="http://www.w3.org/2000/svg"><title>두 좌표축과 점근선 직사각형</title>';
+ const description='x축과 y축의 단위 축척을 같게 표시한 직사각형 그림이다.';
+ const uid='ALITE-TEST-Q14-A1';
+ for(const normalized of [normalizeQid9Svg(start+`<desc>${description}</desc></svg>`,uid),
+   normalizeQid9Svg(start+'</svg>',uid,{description})]) {
+   assert(normalized.includes(description));
+   const advisory=[];
+   assertSvgStudentLanguage(normalized,{assetRef:'derived/q14.svg',advisory});
+   assert(advisory.some(row=>row.code==='SVG_SCALE_GUIDANCE_FORBIDDEN'));
+ }
+ assert.throws(()=>normalizeQid9Svg(start+'<desc>source 내부 도형의 축척을 확인한다.</desc></svg>',uid),/QID9_SVG_ACCESSIBILITY_DESCRIPTION_SCALE_GUIDANCE_UNRESOLVED/);
 });
 
 test('QID9 derived SVG removes internal format wording from desc and uses the approved student caption without changing artwork',()=>{
