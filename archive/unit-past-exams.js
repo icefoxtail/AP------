@@ -1125,7 +1125,7 @@
     const app = document.getElementById('unit-content');
     if (!app) return;
     setStatus('');
-    app.innerHTML = `<div class="unit-error unit-fallback"><strong>단원별 출제 도구를 불러오지 못했습니다.</strong><br>${escapeHtml(message || '일시적인 로딩 오류입니다.')}<div class="unit-fallback-actions"><button type="button" class="unit-btn primary" onclick="location.reload()">다시 시도</button></div></div>`;
+    app.innerHTML = `<div class="unit-error unit-fallback"><strong>단원별 기출을 불러오지 못했습니다.</strong><br>${escapeHtml(message || '일시적인 로딩 오류입니다.')}<div class="unit-fallback-actions"><button type="button" class="unit-btn primary" onclick="location.reload()">다시 시도</button></div></div>`;
   }
   // 표가 이 페이지의 유일한 화면이다. 처음 보이는 순간부터 새 틀(메뉴·머리글)이고, 큰 자료(question-index.js, 메타·카탈로그)는
   // 학년 버튼·탭 뼈대를 그려 화면에 올린 뒤에 해석한다(archive2-boot.js의 firstPaint 문). 이유: 해석이 끝나기 전에 옛 화면이 비쳤다.
