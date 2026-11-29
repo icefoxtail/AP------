@@ -1,0 +1,21 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients":["1","2","-1"]}],
+    "breakpoints": [],
+    "sourceDomain": {"kind":"INTERVAL","range":[0,4]},
+    "domain": [0,4],
+    "viewport": [-0.5,4.5,-8,3],
+    "requiredPoints": [{"id":"V","x":1,"y":2},{"id":"R","x":4,"y":-7}],
+    "axisTickValues": {"x":["1","4"],"y":["2","-7"]}
+  },
+  "caption": "3의 지수 h(x)=−x²+2x+1의 최댓값과 최솟값이 정점 및 구간 끝에서 결정된다.",
+  "accessibilityDescription": "0≤x≤4에서 아래로 열린 포물선 h(x)의 정점은 (1,2), 오른쪽 끝점은 (4,-7)이다.",
+  "sourceConditions": [
+    {"id":"exponent","condition":"h(x)=-x²+2x+1","mappedTo":"graphPlan.pieces[0].coefficients"},
+    {"id":"domain","condition":"0≤x≤4","mappedTo":"graphPlan.sourceDomain"},
+    {"id":"range","condition":"h의 최댓값 2, 최솟값 -7","mappedTo":"graphPlan.requiredPoints"}
+  ],
+  "newVisualInformation": ["지수함수의 단조성과 합성하여 지수식의 최대·최소를 계산하는 구간별 근거를 시각화한다."]
+}
