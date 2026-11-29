@@ -25,16 +25,18 @@ const ALL = [1, 2, 3, 4, 5, 6, 7, 8];
 
 test('두 출력 화면이 같은 진단·배치 파일을 같은 ?v=로 불러온다', () => {
   const versions = (html, names) => names.map(name => (new RegExp(`<script src="${name.replace('.', '\\.')}\\?v=([^"]+)"`).exec(read(html)) || [])[1]);
-  const names = ['render-diagnostics.js', 'equal-slot-engine.js', 'exam-render-executor.js', 'solution-render-executor.js', 'screen-runtime.js'];
+  const names = ['render-diagnostics.js', 'layout-planner.js', 'equal-slot-engine.js', 'exam-render-executor.js', 'solution-render-executor.js', 'screen-runtime.js'];
   const engine = versions('archive/engine.html', names);
   const mixed = versions('archive/mixed_engine.html', names);
   assert.ok(engine.every(Boolean), 'engine.html must load all files');
   assert.deepEqual(engine, mixed, 'engine.html and mixed_engine.html must use one ?v= per file');
   const diagnostics = read('archive/render-diagnostics.js');
   for (const name of ['guardOverflow', 'replaceUnfit', 'apRenderReport', 'LAYOUT_CANNOT_FIT']) assert.ok(diagnostics.includes(name), name);
-  for (const file of ['archive/equal-slot-engine.js', 'archive/exam-render-executor.js', 'archive/solution-render-executor.js', 'archive/layout-materializer.js']) {
+  // 시험지(문제 모드)는 2026-11-29부터 균등 칸 엔진 한 벌로만 그리므로 그 안전망은 equal-slot-engine.js의 finalize에 있다.
+  for (const file of ['archive/equal-slot-engine.js', 'archive/solution-render-executor.js', 'archive/layout-materializer.js']) {
     assert.match(read(file), /APRenderDiagnostics\??\.guardOverflow/, `${file}: 쪽을 넘치는 문항만 자리 표시로 바꾸는 안전망을 부른다`);
   }
+  assert.match(read('archive/exam-render-executor.js'), /APEqualSlotEngine\.render\(/, 'exam-render-executor.js: 시험지는 안전망이 있는 균등 칸 엔진으로 그린다');
 });
 
 function serve() {

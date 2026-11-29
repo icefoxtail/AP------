@@ -10,6 +10,10 @@ import {
 // 2026-11-24: 서버 PDF도 고쳐진 내용으로. 캐시 키에 "필요한 시험지 파일의 현재 지문"이 들어가고(helpers/exam-pdf-current.js),
 // 그릴 때 학생 화면과 같은 규칙으로 문항 내용을 지금 원본으로 덮는다. 키 모양이 바뀌었으므로 판본을 올려 옛 PDF를 한 번 새로 만든다.
 const PDF_RENDER_REVISION = 'exam-pdf-current-content-v1-20261124';
+// 2026-11-29 배치 계획기 통합: 쪽당 4는 출력이 그대로라 판본을 그대로 두고(이미 만든 PDF를 다시 쓴다),
+// 배치가 바뀐 쪽당 1·2·6·8만 새 판본으로 다시 만든다. 다음에 판본을 올릴 때는 둘을 하나로 합친다.
+const PDF_RENDER_REVISION_REGRID = 'exam-pdf-layout-unify-v1-20261129';
+const pdfRenderRevision = qpp => (Number(qpp) === 4 ? PDF_RENDER_REVISION : PDF_RENDER_REVISION_REGRID);
 const DEFAULT_ARCHIVE_BASE_URL = 'https://icefoxtail.github.io/AP------/archive';
 const PDF_STATUS_READY = 'ready';
 
@@ -92,7 +96,7 @@ export async function buildPdfIdentity(assignment, options = {}) {
     ? new TextEncoder().encode(JSON.stringify(mixedPayload)).byteLength
     : 0;
   const canonical = JSON.stringify({
-    revision: PDF_RENDER_REVISION,
+    revision: pdfRenderRevision(qpp),
     archive2_output_revision: outputEnvelope?.contractVersion || (assignment?.archive2_write_key ? 'archive2-rc2-v1' : undefined),
     assignment_id: String(assignment?.id || ''),
     class_id: String(assignment?.class_id || ''),
@@ -115,7 +119,7 @@ export async function buildPdfIdentity(assignment, options = {}) {
     outputEnvelopeMetrics,
     assignmentPayloadBytes,
     hash,
-    objectKey: `exam-pdfs/${PDF_RENDER_REVISION}/${hash}.pdf`
+    objectKey: `exam-pdfs/${pdfRenderRevision(qpp)}/${hash}.pdf`
   };
 }
 
@@ -322,7 +326,7 @@ export async function refreshAssignmentPdfIfStale(env, assignment, options = {})
       pageCount = rendered.pageCount;
       await env.EXAM_PDF_BUCKET.put(identity.objectKey, rendered.pdf, {
         httpMetadata: { contentType: 'application/pdf' },
-        customMetadata: { contentHash: identity.hash, renderRevision: PDF_RENDER_REVISION, pageCount: String(pageCount) }
+        customMetadata: { contentHash: identity.hash, renderRevision: pdfRenderRevision(identity.qpp), pageCount: String(pageCount) }
       });
     }
     await updatePdfState(env, assignment.id, {
@@ -368,7 +372,7 @@ export async function ensureAssignmentPdf(env, assignment, options = {}) {
         httpMetadata: { contentType: 'application/pdf' },
         customMetadata: {
           contentHash: identity.hash,
-          renderRevision: PDF_RENDER_REVISION,
+          renderRevision: pdfRenderRevision(identity.qpp),
           pageCount: String(pageCount)
         }
       });

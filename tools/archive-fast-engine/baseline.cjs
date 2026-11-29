@@ -2,7 +2,7 @@ const {chromium}=require(process.env.AP_PLAYWRIGHT_MODULE || 'playwright');
 const fs=require('fs'); const path=require('path'); const zlib=require('zlib');
 const root=path.resolve(__dirname,'../..');
 const crypto=require('crypto');
-const implementationFiles=['engine.html','screen-runtime.js','screen-runtime-adapter.js','render-state-normalizer.js','side-effect-ledger.js','mathjax_render_loop.js','exam-render-executor.js','solution-render-executor.js','answer-render-executor.js'];
+const implementationFiles=['engine.html','screen-runtime.js','screen-runtime-adapter.js','render-state-normalizer.js','side-effect-ledger.js','mathjax_render_loop.js','layout-planner.js','equal-slot-engine.js','exam-render-executor.js','solution-render-executor.js','answer-render-executor.js'];
 const implementationHashes=()=>Object.fromEntries(implementationFiles.filter(f=>fs.existsSync(path.join(root,'archive',f))).map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'archive',f))).digest('hex')]));
 const phase=process.argv[2] || 'phase1a';
 const out=path.join(root,'reports/archive-fast-engine-v2');

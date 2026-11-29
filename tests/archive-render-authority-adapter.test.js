@@ -36,16 +36,12 @@ test('Archive adapter records opt-in canonical dual-run evidence while retaining
   assertLoads(engine, 'solution-render-executor.js', 'engine');
   assertLoads(engine, 'answer-render-executor.js', 'engine');
   assertLoads(engine, 'exam-render-executor.js', 'engine');
-  assert.match(engine, /function recordArchiveLayoutPromotionGate\(area, ctx(?: = null)?\)/);
-  assert.match(engine, /recordArchiveLayoutPromotionGate\(area, ctx(?: = null)?\)/);
+  // 2026-11-29: 문제 모드 배치는 계획기 한 벌이라 문제 모드 승격 관문(recordArchiveLayoutPromotionGate)은 없다. 해설 관문은 그대로다.
+  assert.doesNotMatch(engine, /recordArchiveLayoutPromotionGate/);
   assert.match(engine, /function recordArchiveSolutionLayoutPromotionGate\(area, ctx(?: = null)?\)/);
   assert.match(engine, /recordArchiveSolutionLayoutPromotionGate\(area, ctx(?: = null)?\)/);
+  // RENDER_INCOMPLETE·expected/observedQuestionCount·proxyHeight_*는 지운 문제 모드 dual-run 관문(renderAuthorityDualRun=1 전용 진단)의 것이었다.
   assert.match(engine, /layoutMeasurementLedger/);
-  assert.match(engine, /RENDER_INCOMPLETE/);
-  assert.match(engine, /expectedQuestionCount/);
-  assert.match(engine, /observedQuestionCount/);
-  assert.match(engine, /proxyHeight_raw/);
-  assert.match(engine, /proxyHeight_tight/);
   assert.match(engine, /renderSharedLayoutWitness/);
   assert.match(engine, /inspectRenderedOverflow/);
   assert.match(engine, /inspectRenderedLayoutGeometry/);
@@ -58,9 +54,9 @@ test('Archive adapter records opt-in canonical dual-run evidence while retaining
   assert.match(engine, /async function renderExam\(area, data, ctx = null\)/);
   assert.match(engine, /async function renderSol\(area, data, ctx = null\)/);
   assert.match(engine, /async function renderSolLegacy\(area, data, ctx = null\)/);
-  assert.match(engine, /async function renderExamLegacy\(area, data, ctx = null\)/);
+  // 문제 모드는 공용 실행기 한 벌만 부른다: 옛 사본(renderExamLegacy)과 examAuthority 갈림이 없다(2026-11-29).
+  assert.doesNotMatch(engine, /renderExamLegacy|examAuthority/);
   assert.match(engine, /APExamRenderExecutor\.render\(\{ area, data, deps: ctx\?\.deps \|\| archiveExamDeps \}\)/);
-  assert.match(engine, /examAuthority/);
   assert.match(engine, /function renderAnsLegacy\(area, data, perPage = 40, ctx = null\)/);
   assert.match(engine, /APAnswerRenderExecutor\.render\(\{ area, data, perPage, deps: ctx\?\.deps \|\| archiveAnswerDeps \}\)/);
   assert.match(engine, /const authority = requestedAuthority \|\| 'shared'/);
@@ -123,9 +119,10 @@ test('Archive answer executor is a mechanical DOM extraction with explicit legac
 test('Archive exam executor is a mechanical DOM extraction with explicit legacy rollback', () => {
   assert.match(examExecutor, /APExamRenderExecutor/);
   assert.match(examExecutor, /async function render\(\{ area, data, deps \}\)/);
-  assert.match(examExecutor, /subjective-2up/);
-  assert.match(examExecutor, /subjective-4up/);
-  assert.match(examExecutor, /fitQuestionBox/);
+  // 2026-11-29: 실행기는 배치를 직접 하지 않는다. 시험지(render)와 오답·반 합성(renderComposed) 모두 균등 칸 엔진에 넘기고, 엔진이 없으면 옛 사본으로 가지 않고 오류로 끝난다.
+  assert.equal(examExecutor.split('APEqualSlotEngine.render(').length - 1, 2);
+  assert.match(examExecutor, /EQUAL_SLOT_ENGINE_UNAVAILABLE/);
+  assert.doesNotMatch(examExecutor, /fitQuestionBox|subjective-4up/);
   assert.match(examExecutor, /renderQuestionImageHTML/);
   assert.match(examExecutor, /renderChoicesHTML/);
   const api = require('../archive/exam-render-executor.js');
