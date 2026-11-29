@@ -8,31 +8,6 @@ function apAdminDashboardRole() {
     return String((typeof state !== 'undefined' && state?.auth?.role) || '').toLowerCase();
 }
 
-function apAdminAcademyScheduleSeries(fromDate, toDate) {
-    const groups = new Map();
-    (state.db.academy_schedules || [])
-        .filter(s => String(s.is_deleted || 0) !== '1' && String(s.target_scope || 'global') === 'global')
-        .forEach((row) => {
-            const key = String(row.series_id || row.id || '');
-            if (!groups.has(key)) groups.set(key, []);
-            groups.get(key).push(row);
-        });
-
-    return [...groups.values()].map((rows) => {
-        rows.sort((a, b) => String(a.schedule_date || '').localeCompare(String(b.schedule_date || '')));
-        const first = rows[0];
-        const last = rows[rows.length - 1] || first;
-        const visibleDate = rows.find(row => row.schedule_date >= fromDate && row.schedule_date <= toDate)?.schedule_date || '';
-        return {
-            ...first,
-            schedule_date: visibleDate,
-            range_start: first.schedule_date || '',
-            range_end: last.schedule_date || first.schedule_date || '',
-            occurrence_count: rows.length
-        };
-    }).filter(item => item.schedule_date);
-}
-
 function apRemoveAdminSystemGate() {
     if (typeof document === 'undefined') return;
     document.querySelectorAll('#ap-system-gate, .ap-system-gate, .ap-admin-app-gate, [data-ap-system-gate="true"]').forEach(el => el.remove());
