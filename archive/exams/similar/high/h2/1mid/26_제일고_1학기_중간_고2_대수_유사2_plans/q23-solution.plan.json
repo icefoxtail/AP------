@@ -1,6 +1,18 @@
 {
-  "status": "UNSUPPORTED",
-  "reason": "문항의 해설용 개형은 정의역이 끊긴 직선 y=-x-1 (x<-2)과 지수함수 절댓값 y=|2^(1-x)-4| (x>=-2)의 조합을 한 좌표계에 그려야 한다. 현행 공식 graphPlan capability는 이 식을 동시에 처리하는 조각별 exponential-absolute 함수, 열린 왼쪽 끝과 닫힌 오른쪽 시작점, 수평선별 교점 수 검증을 제공하지 않는다.",
-  "requiredEngineExtension": "piecewise-exponential-absolute-spike-v1",
-  "studentRequirements": ["열린 점 (-2,1)", "닫힌 점 (-2,4)", "절댓값 꼭짓점 (-1,0)", "오른쪽 수평점근선 y=4 아래쪽 접근", "높이 n별 교점 개수 0/1/2/3"]
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-9, 5, -1, 9],
+    "curves": [
+      {"id": "L", "kind": "LINE", "coefficients": ["-1", "-1"], "domain": {"from": "-9", "to": "-2", "fromState": "NONE", "toState": "OPEN"}, "color": "BLUE", "label": "y=-x-1"},
+      {"id": "E1", "kind": "EXPONENTIAL", "base": "2", "coefficients": ["2", "-1", "-4"], "domain": {"from": "-2", "to": "-1", "fromState": "CLOSED", "toState": "NONE"}, "color": "WARM", "hideLabel": true},
+      {"id": "E2", "kind": "EXPONENTIAL", "base": "2", "coefficients": ["-2", "-1", "4"], "domain": {"from": "-1", "to": "5"}, "color": "WARM", "hideLabel": true},
+      {"id": "A", "kind": "LINE", "coefficients": ["4", "0"], "domain": {"from": "-9", "to": "5"}, "color": "GREEN", "style": "DASHED", "label": "y=4"}
+    ],
+    "axisTickValues": {"x": ["-2", "-1"], "y": ["1"]}
+  },
+  "caption": "x<-2에서는 직선 y=-x-1(점 (-2,1)은 속이 빈 점), x≥-2에서는 y=|2^(1-x)-4|(점 (-2,4)는 닫힌 점, x=-1에서 꺾이고 y=4에 아래에서 가까워짐)이다.",
+  "accessibilityDescription": "왼쪽에서 내려오는 직선이 점 (-2,1)에서 끝나 속이 비어 있고, 점 (-2,4)에서 시작한 곡선이 x=-1에서 0까지 내려갔다가 다시 올라 y=4에 아래쪽에서 가까워진다.",
+  "sourceConditions": [{"id": "s1", "condition": "f(x)=-x-1 (x<-2), |2^(1-x)-4| (x>=-2)", "mappedTo": ["graphPlan.curves"]}],
+  "newVisualInformation": ["열린 점 (-2,1), 닫힌 점 (-2,4), 꺾임점 (-1,0), 점근선 y=4를 보여 준다"]
 }

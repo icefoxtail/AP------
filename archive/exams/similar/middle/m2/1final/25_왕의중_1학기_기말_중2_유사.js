@@ -546,7 +546,7 @@ window.questionBank = [
       "$3$"
     ],
     "answer": "②",
-    "solution": "기울기 $a = \\frac{-8}{4} = -2$",
+    "solution": "일차함수 $y=ax-2$에서 $x$의 값이 $1$만큼 증가할 때 $y$의 값의 증가량이 기울기 $a$이다.\n$x$의 값이 $4$만큼 증가할 때 $y$의 값이 $8$만큼 감소하므로 ($y$의 증가량) $=-8$이다.\n$a=\\dfrac{(y\\text{의 증가량})}{(x\\text{의 증가량})}=\\dfrac{-8}{4}=-2$\n따라서 정답은 ②이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,

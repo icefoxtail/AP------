@@ -976,16 +976,16 @@ window.questionBank = [
       "사각형의 성질"
     ],
     "wide": false,
-    "content": "평행한 두 직선 $l$, $m$에 대하여 직선 $l$ 위에 두 점 $A$, $D$가 있고 직선 $m$ 위에 세 점 $B$, $C$, $E$가 이 순서대로 놓여 있으며, $\\overline{AE} \\parallel \\overline{DC}$이다. $\\square ABCD$의 넓이가 $26\\text{cm}^2$이고 $\\triangle DEC$의 넓이가 $12\\text{cm}^2$일 때, $\\square ABED$의 넓이는?",
+    "content": "평행한 두 직선 $l$, $m$에 대하여 직선 $l$ 위에 두 점 $A$, $D$가 있고 직선 $m$ 위에 세 점 $B$, $E$, $C$가 이 순서대로 놓여 있으며, $\\overline{AE} \\parallel \\overline{DC}$이다. $\\square ABCD$의 넓이가 $26\\text{cm}^2$이고 $\\triangle DEC$의 넓이가 $12\\text{cm}^2$일 때, $\\triangle ABC$의 넓이는?",
     "choices": [
-      "$36\\text{cm}^2$",
-      "$38\\text{cm}^2$",
-      "$40\\text{cm}^2$",
-      "$42\\text{cm}^2$",
-      "$44\\text{cm}^2$"
+      "$12\\text{cm}^2$",
+      "$13\\text{cm}^2$",
+      "$14\\text{cm}^2$",
+      "$15\\text{cm}^2$",
+      "$16\\text{cm}^2$"
     ],
-    "answer": "②",
-    "solution": "$B, C, E$가 직선 $m$ 위에 이 순서대로 있으므로 사각형 $ABED$는 사각형 $ABCD$와 삼각형 $DEC$로 이루어진다.  \n$\\square ABED = \\square ABCD + \\triangle DEC = 26 + 12 = 38\\text{cm}^2$  \n따라서 정답은 ②이다.",
+    "answer": "③",
+    "solution": "(1) $\\overline{AE} \\parallel \\overline{DC}$이므로 밑변 $\\overline{DC}$를 공통으로 하는 $\\triangle DEC$와 $\\triangle DAC$는 높이가 같다. (평행한 두 직선 사이의 거리는 일정하다.)\n(2) 따라서 $\\triangle DAC = \\triangle DEC = 12\\text{cm}^2$이다.\n(3) $\\square ABCD$는 대각선 $\\overline{AC}$로 $\\triangle ABC$와 $\\triangle DAC$로 나뉘므로 $\\square ABCD = \\triangle ABC + \\triangle DAC$이다.\n(4) $\\triangle ABC = 26 - 12 = 14\\text{cm}^2$이다.\n따라서 정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 1,
