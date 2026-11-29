@@ -200,7 +200,7 @@
       document.body.dataset.studentView = view;
       const nav = $('student-nav');
       if (!nav) return;
-      nav.hidden = !session?.student_id || ['boot', 'login', 'preview-error'].includes(view);
+      nav.hidden = !session?.student_id || ['boot', 'login', 'preview-error', 'home-retry'].includes(view);
       if (nav.hidden) return;
       const restoreNavFocus = nav.contains(document.activeElement);
       const selected = selectedOverride || (view.startsWith('omr-') ? 'exams' : view === 'planner-unavailable' ? 'planner' : view === 'home' ? 'home' : 'more');
@@ -535,16 +535,39 @@
       isLoading = false;
       isLoadingViewGeneration = null;
     }
+    // 서버 호출 한 길(2026-11-29): 시간 제한은 student-fetch.js(StudentFetch.send, 15초). 통신이 끊김·시간 초과·5xx는
+    // error.transient === true(잠깐 뒤 다시 하면 될 수 있음), 서버가 답한 거절은 error.status(401/403/404 = 로그인이 안 맞음).
+    // 학생은 휴대폰으로 학원 와이파이·이동 중에 쓴다: 통신 오류를 로그인 만료로 보지 않는다(loadHome).
+    async function apiRequest(path, init) {
+      const helper = typeof StudentFetch !== 'undefined' && typeof StudentFetch.send === 'function' ? StudentFetch : null;
+      const read = response => response.json();
+      const { response: r, body } = helper
+        ? await helper.send(fetch, `${API_BASE}/${path}`, init, { read })
+        : await fetch(`${API_BASE}/${path}`, init).then(async response => ({ response, body: await read(response).catch(() => null) }));
+      const data = body && typeof body === 'object' ? body : {};
+      if (!r.ok || data.success === false) {
+        const status = Number(r.status) || 0;
+        const error = new Error(data.message || data.error || '요청 실패');
+        error.status = status;
+        error.transient = !r.ok && (status >= 500 || status === 408 || status === 429);
+        throw error;
+      }
+      return data;
+    }
+    const STUDENT_CONNECTION_MESSAGE = '연결이 불안정합니다. 잠시 뒤 다시 시도해 주세요.';
+    // 학생 화면에 보일 오류 문구: 통신 오류는 한국어 안내 하나로, 그 밖에는 서버가 준 한국어 문구, 없으면 fallback(영어 원문을 보이지 않는다).
+    function studentErrorMessage(e, fallback) {
+      if (e?.transient === true || e instanceof TypeError) return STUDENT_CONNECTION_MESSAGE;
+      const message = String(e?.message || '');
+      return /[가-힣]/.test(message) ? message : fallback;
+    }
     async function apiPost(path, body) {
       if (isTeacherPreview) throw new Error('학생 화면 확인에서는 저장할 수 없습니다.');
-      const r = await fetch(`${API_BASE}/${path}`, {
+      return apiRequest(path, {
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify(body || {})
       });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || data.success === false) throw new Error(data.message || data.error || '요청 실패');
-      return data;
     }
     async function apiGet(path, token) {
       const headers = { 'Content-Type':'application/json' };
@@ -554,10 +577,7 @@
       } else if (token) {
         headers['X-Student-Token'] = token;
       }
-      const r = await fetch(`${API_BASE}/${path}`, { headers });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok || data.success === false) throw new Error(data.message || data.error || '요청 실패');
-      return data;
+      return apiRequest(path, { headers });
     }
     async function downloadExamPdf(assignmentId) {
       const exam = findOmrExam(assignmentId);
@@ -668,7 +688,7 @@
         saveSession(next);
         await loadHome();
       } catch (e) {
-        toast(e.message || '이름 또는 PIN을 확인하세요.');
+        toast(studentErrorMessage(e, '이름 또는 PIN을 확인하세요.'));
         if (btn) {
           btn.disabled = false;
           btn.textContent = '로그인';
@@ -689,8 +709,20 @@
       }
       const continuation = beginStudentRequest('homeBootstrap');
       const request = beginStudentRequest('home');
+      let homeShown = false;
       try {
-        const nextHome = await apiGet(`student-portal/home?student_id=${encodeURIComponent(request.studentId)}`, request.studentToken);
+        let nextHome;
+        try {
+          nextHome = await apiGet(`student-portal/home?student_id=${encodeURIComponent(request.studentId)}`, request.studentToken);
+        } catch (e) {
+          // 세션을 지우는 것은 서버가 이 로그인을 거절했을 때뿐(Worker student-portal.js: 401 토큰 불일치, 404 재원 아님, 403 권한 없음).
+          if (!isTeacherPreview && isStudentRequestCurrent(request) && [401, 403, 404].includes(e?.status)) {
+            clearSession();
+            renderLogin(studentErrorMessage(e, '학생 로그인이 만료되었습니다. 다시 로그인하세요.'));
+            return;
+          }
+          throw e;
+        }
         if (!isStudentRequestCurrent(request)) return;
         setStudentPortalHomeData(nextHome);
         if (isTeacherPreview && homeData?.read_only !== true) throw new Error('읽기 전용 권한을 확인할 수 없습니다.');
@@ -704,6 +736,7 @@
         }
         if (!isStudentRequestCurrent(request)) return;
         renderHome();
+        homeShown = true;
         const homeView = captureStudentView();
         if (!isTeacherPreview && getPendingWrongClinicKeyFromUrl()) {
           pendingWrongClinicOpen = { request: continuation, view: homeView };
@@ -721,13 +754,44 @@
       } catch (e) {
         if (!isStudentRequestCurrent(request)) return;
         if (isTeacherPreview) {
-          renderPreviewError(e.message || '학생 정보를 확인할 수 없습니다.');
+          renderPreviewError(studentErrorMessage(e, '학생 정보를 확인할 수 없습니다.'));
           return;
         }
-        clearSession();
-        renderLogin(e.message || '학생 로그인이 만료되었습니다. 다시 로그인하세요.');
+        // 통신 오류·시간 초과·5xx·화면 오류: 세션(토큰)은 그대로 두고 다시 시도하게 한다. PIN을 다시 치게 하지 않는다.
+        console.warn('[student portal] home load failed:', e);
+        if (homeShown) {
+          toast(studentErrorMessage(e, '화면을 여는 중 문제가 생겼습니다. 다시 시도해 주세요.'));
+          return;
+        }
+        renderHomeRetry(studentErrorMessage(e, '학생 정보를 불러오지 못했습니다. 다시 시도해 주세요.'));
       }
     }
+    function renderHomeRetry(message) {
+      enterStudentView('home-retry');
+      setTopStudent(session?.name || '');
+      $('app').innerHTML = `
+        ${renderHero()}
+        <section class="card login-card">
+          <div class="stack">
+            <div class="notice" role="alert"><span style="font-weight:600;">연결 확인</span><br>${escapeHtml(message || STUDENT_CONNECTION_MESSAGE)}</div>
+            <button type="button" class="btn btn-primary" onclick="retryLoadHome(this)">다시 시도</button>
+            <button type="button" class="btn" onclick="logoutStudent()">다른 이름으로 로그인</button>
+            ${renderStudentAppVersion()}
+          </div>
+        </section>
+      `;
+    }
+    function retryLoadHome(button) {
+      if (button) {
+        button.disabled = true;
+        button.textContent = '다시 연결하는 중...';
+      }
+      return loadHome();
+    }
+    // 연결이 돌아오면(비행기 모드 해제·와이파이 재연결) 다시 시도 화면에서 저절로 다시 부른다.
+    window.addEventListener('online', () => {
+      if (currentStudentView === 'home-retry' && session?.student_token) loadHome();
+    });
     function setStudentPortalHomeData(next) {
       homeData = next || null;
       homeIndex = null;
