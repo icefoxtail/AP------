@@ -75,7 +75,8 @@ self.addEventListener('fetch', event => {
 
   // 시험지 문항 파일(archive/exams/*.js)은 고치면 학생 화면에 바로 보여야 한다(2026-11-24): 네트워크 먼저, 못 받으면(오프라인) 캐시.
   // 캐시 먼저 분기로 가면 한 번 받은 시험지가 포털 버전을 올릴 때까지 계속 옛 사본으로 나간다. 그림 등 다른 정적 파일은 아래 그대로다.
-  if (/\/archive\/exams\/.+\.js$/i.test(url.pathname)) {
+  // 빌드가 만드는 자료(archive/data/*.json: 같은 유형 색인·조각, 유사 시험지 지도, 그림 갱신 색인)도 같은 부류라 같은 규칙이다(2026-11-29).
+  if (/\/archive\/(exams\/.+\.js|data\/.+\.json)$/i.test(url.pathname)) {
     event.respondWith(networkFirst(req));
     return;
   }
