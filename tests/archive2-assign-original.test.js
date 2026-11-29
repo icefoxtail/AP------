@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, "..");
 const read = (...parts) => fs.readFileSync(path.join(root, ...parts), "utf8");
 const Assign = require("../archive/archive2-assign.js");
 const Output = require("../archive/archive2-output.js");
-const { readWorkspace } = require("./helpers/archive2-workspace-source.cjs");
+const { readWorkspace, loadWorkspace } = require("./helpers/archive2-workspace-source.cjs");
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 const NOW = Date.parse("2026-11-10T03:00:00Z"); // 한국 시간 2026-11-10 12:00
@@ -944,10 +944,71 @@ test("workspace: source-issue는 새 패널 함수로 가고, 단원별 기출·
   assert.match(read("archive", "archive2-entry.js"), /window\.prepareArchive2OriginalAssignment = async function/);
 });
 
+// 학교별 기출 화면 코드를 실제로 올려 시험 줄·유사문제 칸·유사 세트 대화상자가 그리는 `출제` 단추를 꺼낸다(소스 글자가 아니라 나온 HTML을 본다).
+function renderedIssueButtons() {
+  const ORIGINAL = { ...EXAM, file: "original/middle/m1/1mid/25_왕운중_1학기_중간_중1_기출.js", identityTitle: "" };
+  const ONE_SET = { ...EXAM, file: "similar/25_왕운중_1학기_중간_중1_유사.js", contentType: "기출유사", identityTitle: "" };
+  const TWO_A = { ...EXAM_B, file: "similar/25_왕운중_1학기_기말_중1_유사.js", contentType: "기출유사", identityTitle: "" };
+  const TWO_B = { ...EXAM_B, file: "similar/25_왕운중_1학기_기말_중1_유사2.js", contentType: "기출유사", identityTitle: "" };
+  const ORIGINAL_B = { ...EXAM_B, file: "original/middle/m1/1final/25_왕운중_1학기_기말_중1_기출.js", identityTitle: "" };
+  const exams = [ORIGINAL, ONE_SET, ORIGINAL_B, TWO_A, TWO_B];
+  const setsOf = { [ORIGINAL.file]: [ONE_SET], [ORIGINAL_B.file]: [TWO_A, TWO_B] };
+  const pairs = { setsFor: (file) => setsOf[file] || [], originalFileFor: () => null };
+  const node = () => ({ innerHTML: "", textContent: "", dataset: {}, setAttribute() {}, addEventListener() {}, querySelectorAll: () => [],
+    classList: { toggle() {}, add() {}, remove() {} }, close() {}, showModal() {} });
+  const context = {
+    console, URL, URLSearchParams, structuredClone, Date, crypto: require("node:crypto"),
+    location: new URL("https://archive.test/archive/workspace.html?view=find&material=exam"),
+    history: { pushState() {}, replaceState() {} }, scrollY: 0, scrollTo() {},
+    setTimeout: () => 0, clearTimeout() {}, matchMedia: () => ({ matches: false }),
+    localStorage: { getItem: () => null, setItem() {} }, open: () => ({}),
+    document: { baseURI: "https://archive.test/archive/workspace.html", getElementById: node, querySelector: () => null, querySelectorAll: () => [],
+      body: { dataset: {} }, addEventListener() {} },
+    addEventListener() {},
+    fetch: async () => { throw new Error("unexpected network"); },
+    Archive2Core: require("../archive/archive2-core.js"),
+    ProblemBankMeta: require("../archive/problem-bank-meta.js"),
+    Archive2Output: Output,
+    Archive2Papers: require("../archive/archive2-papers.js"),
+    Archive2History: require("../archive/archive2-history.js"),
+    Archive2Source: require("../archive/archive2-source.js"),
+    Archive2Similar: require("../archive/archive2-similar.js"),
+    Archive2Assign: { open() {}, useLegacy: () => false, isOpen: () => false },
+  };
+  context.Archive2Canonical = context.Archive2Core.Canonical;
+  context.window = context;
+  loadWorkspace(vm.createContext(context), `
+    render = () => {};
+    similarPairs = () => globalThis.__pairs;
+    showDialog = (title, body) => { globalThis.__dialog = body; };
+    globalThis.workspaceTest = { state, examRowMarkup, openSimilarList };
+  `);
+  context.__pairs = pairs;
+  const w = context.workspaceTest;
+  w.state.catalog = { exams };
+  const issueButtons = (html) => [...html.matchAll(/<button data-action="source-issue" ([^>]*)>([^<]*)<\/button>/g)]
+    .map(([, attrs, text]) => ({ text, ariaLabel: (attrs.match(/aria-label="([^"]*)"/) || [])[1], exam: (attrs.match(/data-exam="([^"]*)"/) || [])[1], primary: /class="primary"/.test(attrs) }));
+  w.openSimilarList(ORIGINAL_B);
+  return {
+    exams, title: (exam) => Output.displayTitle(exam),
+    row: issueButtons(w.examRowMarkup(ORIGINAL, 0, { pairs })),
+    dialog: issueButtons(context.__dialog || ""),
+  };
+}
+
 test("버튼 글자: 줄에는 '출제', 패널 제목은 '반에 출제', 스크린리더 이름은 풀어 쓴다", () => {
   const workspace = readWorkspace();
-  assert.match(workspace, /button\("source-issue", "출제", `type="button" class="primary" data-exam="\$\{index\}" aria-label="\$\{esc\(title\)\} 반에 출제"`\)/);
-  assert.match(workspace, /button\("source-issue", "출제", `type="button" class="primary" data-exam="\$\{setIndex\}" aria-label="\$\{esc\(setTitle\)\} 반에 출제"`\)/);
+  const { exams, title, row, dialog } = renderedIssueButtons();
+  // 시험 줄: 시험지 자신의 출제 + 유사문제 한 세트 칸의 출제. 유사 세트 대화상자: 세트마다 하나.
+  assert.deepEqual(row.map((b) => b.exam), ["0", "1"]);
+  assert.deepEqual(dialog.map((b) => b.exam), ["3", "4"]);
+  for (const b of [...row, ...dialog]) {
+    const exam = exams[Number(b.exam)];
+    assert.ok(title(exam), "시험지 이름이 있다");
+    assert.equal(b.text, "출제", "줄의 단추 글자는 '출제'");
+    assert.ok(b.primary, "출제 단추는 주 단추 모양");
+    assert.equal(b.ariaLabel, `${title(exam)} 반에 출제`, "스크린리더 이름은 '<시험지 이름> 반에 출제'");
+  }
   assert.match(workspace, /alreadySaved \? "저장한 문제지 출제" : "저장하고 출제"/);
   assert.match(workspace, /aria-label="\$\{alreadySaved \? "저장한 문제지 반에 출제" : "저장하고 반에 출제"\}"/);
   assert.match(workspace, /"이 저장본 출제"/);
