@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선의 가장 높은 꼭짓점 (3,11)과 y축 교점 (0,2)을 표시한다.",
+    "solutionImageCaption": "y=−(x−3)²+11의 꼭짓점은 V(3,11)로, a=3과 최댓값 b=11을 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -450,7 +454,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 서로 다른 색의 위로 열린 세 포물선 f0, f1, f2가 각각 x좌표 2, 1, 0에서 x축에 접한다. 세 경우는 임의의 k에 대한 접선 조건의 대표 사례다.",
+    "solutionImageCaption": "해설의 a=b=4에서 f(x)=(x+k−2)²이다. 대표적으로 k=0,1,2일 때 f0, f1, f2의 꼭짓점은 각각 (2,0), (1,0), (0,0)으로 모두 x축과 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -541,7 +549,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 세로 길이 h가 0m와 80m 사이일 때 넓이 S의 그래프가 아래로 열린 포물선을 이루고, 꼭짓점은 (40,2400)에 있다.",
+    "solutionImageCaption": "나란한 두 꽃밭은 2w+3h=240이므로 전체 넓이 S=−3h²/2+120h는 h=40m, w=60m에서 2400m²로 최대다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -811,7 +823,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: t=1부터 5까지 양 끝이 포함된 위로 열린 포물선이며 (1,−6)이 꼭짓점 (7/2,−49/4)과 오른쪽 끝 (5,−10)보다 높다.",
+    "solutionImageCaption": "t=f(x)의 실제 범위는 1≤t≤5이다. A=t²−7t는 t=1에서 −6으로 최대이며 x=2에서 이 값이 나온다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -856,7 +872,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 왼쪽 끝 −2√5부터 오른쪽 끝 2√5까지의 닫힌 구간과 내부의 대칭축 위치 √5를 같은 눈금 위에 표시한다.",
+    "solutionImageCaption": "p²=20이므로 p=2√5이다. [−p,p]에서 포물선 축 p/2=√5로부터 가장 먼 곳은 왼쪽 끝 −p이며 최솟값은 −45다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -940,7 +960,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_금당고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고1_유사/q21-solution-maximum.svg",
+    "solutionImageAlt": "해설 그림: t가 0 이상인 부분의 아래로 열린 포물선에서 꼭짓점 (2,7)이 최댓점이고 왼쪽 기준점은 (0,3)이다. 그림은 t=0부터 5까지를 보여 준다.",
+    "solutionImageCaption": "k=1에서 t=x²−2x≥0로 치환하면 y=−t²+4t+3=−(t−2)²+7이며 t=2에서 최댓값 7이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

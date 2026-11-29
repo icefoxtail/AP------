@@ -704,7 +704,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-040",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_금당고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 0부터 8π까지의 사인곡선과 높이 1인 수평선이 세 점에서 만난다. 양끝 교점은 3π/2와 15π/2이며 곡선의 최저 높이는 -2이다.",
+    "solutionImageCaption": "y=2sin((x-π)/3)과 y=1의 세 교점 중 양끝 두 점을 밑변으로 택하면 길이 6π이며, 곡선의 최솟값 -2에서 수직 거리가 3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -748,7 +752,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_금당고_1학기_기말_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: A는 (-2,0), P는 제1사분면에 있고 Q는 같은 원 위의 다른 점이다. PA와 PQ에 같은 길이 표식을 넣고 원의 중심 O와 세 반지름을 점선으로 연결한다.",
+    "solutionImageCaption": "반지름 2인 원 위 A,P,Q와 PA=PQ를 만족하는 한 대표 배치다. OP가 이등변삼각형 APQ를 두 합동 삼각형으로 나눈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -836,7 +844,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_금당고_1학기_기말_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 0≤t≤1에서 아래로 열린 포물선 k=2+2t-4t²가 (0,2), (1/4,9/4), (1,0)을 지난다. 높이 2와 9/4의 점선은 네 해가 되는 경계 범위를 설명한다.",
+    "solutionImageCaption": "t=sin x로 바꾸면 k=2+2t-4t²의 꼭짓점 높이는 9/4이다. k=2부터 꼭짓점 직전까지 수평선이 두 t값과 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

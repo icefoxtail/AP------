@@ -578,7 +578,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 양의 이차계수 5는 3보다 커서 포물선의 폭이 더 좁다.",
+    "solutionImageCaption": "양의 이차계수 5는 3보다 커서 포물선의 폭이 더 좁다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -622,7 +626,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 꼭짓점 (3,5), 통과점 (1,1), y절편 (0,−4)을 가진 y=−(x−3)²+5.",
+    "solutionImageCaption": "꼭짓점 (3,5), 통과점 (1,1), y절편 (0,−4)을 가진 y=−(x−3)²+5.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -714,7 +722,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−x²/2+4x−5는 꼭짓점 (4,3)·y절편 (0,−5)을 갖는 아래쪽 포물선이다.",
+    "solutionImageCaption": "y=−x²/2+4x−5는 꼭짓점 (4,3)·y절편 (0,−5)을 갖는 아래쪽 포물선이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -807,7 +819,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 오른쪽 5·위로 2 평행이동하여 꼭짓점 (2,−2), 증가 구간 x<2이다.",
+    "solutionImageCaption": "오른쪽 5·위로 2 평행이동하여 꼭짓점 (2,−2), 증가 구간 x<2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -851,7 +867,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 점 (1,−12), (−2,−3)과 y절편 −7을 만족하는 y=−x²−4x−7.",
+    "solutionImageCaption": "점 (1,−12), (−2,−3)과 y절편 −7을 만족하는 y=−x²−4x−7.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -895,7 +915,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 포물선의 꼭짓점 (0,3), (2,−1)이 서로 상대 함수 그래프 위에 있다.",
+    "solutionImageCaption": "두 포물선의 꼭짓점 (0,3), (2,−1)이 서로 상대 함수 그래프 위에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1012,7 +1036,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 서답형 3-①: 꼭짓점 (−2,7)과 y절편 −1로 계수 a=−2가 정해진다.",
+    "solutionImageCaption": "서답형 3-①: 꼭짓점 (−2,7)과 y절편 −1로 계수 a=−2가 정해진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1051,6 +1079,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 서답형 4-①: 꼭짓점 A(−2,9), B(−2,0), C(0,1), O로 구성한 사다리꼴 면적은 10이다.",
+    "solutionImageCaption": "서답형 4-①: 꼭짓점 A(−2,9), B(−2,0), C(0,1), O로 구성한 사다리꼴 면적은 10이다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -89,9 +89,9 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "solutionImage": "assets/images/24_여수고_1학기_중간_고1_유사/q2-solution.svg",
-    "solutionImageAlt": "위로 열린 포물선 y=x²-4x+1이 (2,-3)에서 수평 점선 y=-3에 접한다. 그보다 아래쪽의 수평선은 포물선과 만나지 않는다.",
-    "solutionImageCaption": "포물선의 꼭짓점 (2,-3)에서 접하는 경계 직선 y=-3을 점선으로 표시한다. 교점이 없는 y=k는 이 직선 아래에 있어 k<-3이다.",
+    "solutionImage": "assets/images/24_여수고_1학기_중간_고1_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점 V(2,−3) 아래에 수평선 y=−4가 지나며 서로 만나지 않는다.",
+    "solutionImageCaption": "y=(x−2)²−3의 최소 높이는 −3이므로 예시 y=−4처럼 k<−3인 수평선은 교점이 없다.",
     "solutionImageSize": "full"
   },
   {

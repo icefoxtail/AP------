@@ -42,7 +42,11 @@ window.questionBank = [
       "CC_PERPENDICULAR_BISECTOR"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_057_쌍곡선의실생활활용_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "x축 위 두 기지국 A(-50,0), B(50,0) 사이가 100 km이고, 두 기지국까지 거리의 차가 80 km인 곡선 위 제1사분면의 배 P가 해안선에서 30 km 떨어져 있다.",
+    "imageCaption": "두 기지국과 거리의 차가 일정한 배의 위치",
+    "imageSize": "full"
   },
   {
     "id": 2,
@@ -87,7 +91,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_057_쌍곡선의실생활활용_고2_유형은행1/q2-problem.svg",
+    "imageAlt": "두 기지 A(30,0), B(-30,0) 사이가 60 km이고 거리의 차가 20 km인 곡선 위의 배 P에서 기지 A로 그은 선분 PA가 x축에 수직이다.",
+    "imageCaption": "두 기지와 거리의 차가 일정한 배",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -128,7 +136,11 @@ window.questionBank = [
     "templateKey": "TPL_GEO_HYPERBOLA_MODEL",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/기하_057_쌍곡선의실생활활용_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "x축 위 두 기지 A, B 사이가 120 km이고 중점이 원점 O이며 두 기지까지 거리의 차가 일정한 배의 경로가 곡선으로 그려져 있다.",
+    "imageCaption": "두 기지로부터 거리의 차가 일정한 배의 경로",
+    "imageSize": "full"
   },
   {
     "id": 4,

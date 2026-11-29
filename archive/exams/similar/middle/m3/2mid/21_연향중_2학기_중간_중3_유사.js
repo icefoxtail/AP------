@@ -48,7 +48,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 반지름 17인 원의 지름 AB와 원주각 C=90도, 현 BC=16",
+    "solutionImageCaption": "해설 도식: 반지름 17인 원의 지름 AB와 원주각 C=90도, 현 BC=16",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -97,7 +101,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 반지름 1 사분원과 32도에 따른 수선·좌표 비율",
+    "solutionImageCaption": "해설 도식: 반지름 1 사분원과 32도에 따른 수선·좌표 비율",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -235,7 +243,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 단위원 호 점의 x가 90도로 갈 때 길이·각 변화",
+    "solutionImageCaption": "해설 도식: 단위원 호 점의 x가 90도로 갈 때 길이·각 변화",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -284,7 +296,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 34도 사분원에서 OB=cos34도와 BD=1-OB의 관계",
+    "solutionImageCaption": "해설 도식: 34도 사분원에서 OB=cos34도와 BD=1-OB의 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -330,7 +346,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 중심에서 같은 거리 4인 두 평행 현과 반지름",
+    "solutionImageCaption": "해설 도식: 중심에서 같은 거리 4인 두 평행 현과 반지름",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -378,7 +398,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 중심에서 두 현에 내린 수선과 중심각 BOC=110도",
+    "solutionImageCaption": "해설 도식: 중심에서 두 현에 내린 수선과 중심각 BOC=110도",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -427,7 +451,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 내접원에 접하는 삼각형의 접선분 7·12·14",
+    "solutionImageCaption": "해설 도식: 내접원에 접하는 삼각형의 접선분 7·12·14",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -473,7 +501,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 지름방향 현 AB의 절반 12와 CD=6",
+    "solutionImageCaption": "해설 도식: 지름방향 현 AB의 절반 12와 CD=6",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -522,7 +554,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 외접 두 원의 공통 접선과 공통 접점 T, 접선분 PA=PB=PT",
+    "solutionImageCaption": "해설 도식: 외접 두 원의 공통 접선과 공통 접점 T, 접선분 PA=PB=PT",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -570,7 +606,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 반원의 현 AB와 중심수선 CD, 접선·원호의 길이 12/6",
+    "solutionImageCaption": "해설 도식: 반원의 현 AB와 중심수선 CD, 접선·원호의 길이 12/6",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -619,7 +659,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 8×11 직사각형의 세 변에 접하는 원과 DE의 추가 접선",
+    "solutionImageCaption": "해설 도식: 8×11 직사각형의 세 변에 접하는 원과 DE의 추가 접선",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -896,7 +940,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 직각삼각형의 두 단계 수선 CD,DE 및 BE=3,EC=12",
+    "solutionImageCaption": "해설 도식: 직각삼각형의 두 단계 수선 CD,DE 및 BE=3,EC=12",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -939,7 +987,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설: 직각삼각형의 내접원과 접점 D,E,F 및 BE=8,CE=12",
+    "solutionImageCaption": "해설 도식: 직각삼각형의 내접원과 접점 D,E,F 및 BE=8,CE=12",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

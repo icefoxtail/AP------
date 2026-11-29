@@ -484,7 +484,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 한 주기의 코사인 곡선과 높이 1/2의 수평선이 두 점에서 만난다.",
+    "solutionImageCaption": "0≤x<2π에서 y=cos x와 y=1/2가 만나는 두 해의 위치를 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -1101,7 +1105,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고2_수학I_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 단위원 위의 B에서 OA로 내린 수선 BD, A를 지나는 수직선 AC와 동경 OBC가 직각 표시와 함께 있다.",
+    "solutionImageCaption": "직각삼각형 OBD와 OAC에서 BD=sinθ, 1/OC=cosθ임을 비교한다. 주어진 길이 관계는 sinθ+cosθ=6/5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 26,
@@ -1260,7 +1268,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_강남여고_1학기_중간_고2_수학I_유사/q29-solution.svg",
+    "solutionImageAlt": "해설 그림: 연속하는 최고점 두 곳과 그 사이 최저점이 나타난 코사인 그래프를 통해 진폭과 주기를 확인한다.",
+    "solutionImageCaption": "최댓값 5, 최솟값 -1, 연속한 두 극대 x=π/6와 7π/6에서 코사인 함수의 진폭 3과 주기 π를 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 30,

@@ -2,13 +2,12 @@
  *
  * 옛 흐름(전부 새 모달, 취소 = 반 화면): 유사문항 목록 → 단원 상세 → 유사문항 추천 → 바구니.
  *   단원 A에서 단원 B로 가려면 취소로 반 화면까지 나가 다시 들어와야 했다.
- * 새 흐름(한 화면): 왼쪽 취약 단원 목록 / 오른쪽 선택 단원의 [오답 문항 | 유사문항 추천 | 바구니].
- *   단원을 고르는 데 서버 왕복이 없고, 추천·담기·삭제가 모두 같은 자리에서 일어난다. 취소는 한 번에 닫는다.
+ * 새 흐름(한 화면): 왼쪽 취약 단원 목록 / 오른쪽 선택 단원의 [오답 문항 | 유사문항 추천].
+ *   단원을 고르는 데 서버 왕복이 없다. 취소는 한 번에 닫는다.
  *
- * 재사용: computeClassWeakUnits·buildSimilarQuestionCandidates·addClinicCandidate·getClinicCart·saveClinicCart·
- *   openClinicWorksheet(core.js)는 그대로 부른다. 후보 담기·바구니는 이 브라우저 localStorage 이고 학생에게 가지 않는다.
- *   옛 모달 함수(openWeakUnitDetail·openSimilarQuestionRecommendations·openClinicBasketByKey)는 시험 상세·학생 상세가
- *   부르므로 core.js 에 그대로 남아 있다.
+ * 보기 전용이다. 예전 "클리닉 후보 담기 → 바구니 → 클리닉지 출력"은 이 브라우저 localStorage 에만 남고 학생에게
+ *   가지 않아 없앴다(2026-11-29 원장 결정). 학생에게 보내는 길은 "오답 출력" 보기(출력 센터)의 출제하기다.
+ * 재사용: computeClassWeakUnits·buildSimilarQuestionCandidates(core.js).
  */
 let wsClinicSimilar = null;
 
@@ -38,13 +37,10 @@ async function wsClinicOpenSimilar(classId) {
     if (!wsClinicIsCurrent(token)) return false;
 
     const units = computeClassWeakUnits(classId);
-    const context = { targetType: 'class', targetId: classId, targetLabel: cls.name || '반' };
-    const contextKey = makeClinicContextKey(context);
-    state.ui.activeClinicContext = state.ui.clinicContexts?.[contextKey] || null;
     wsClinicSimilar = {
-        classId: String(classId), className: cls.name || '반', units, context, contextKey, token,
+        classId: String(classId), className: cls.name || '반', units, token,
         selected: units.length ? 0 : -1,
-        sub: units.length ? 'wrong' : 'basket',
+        sub: 'wrong',
         rec: {}
     };
     const view = document.getElementById('ws-clinic-view');
@@ -52,11 +48,6 @@ async function wsClinicOpenSimilar(classId) {
     view.innerHTML = wsClinicListHtml(wsClinicSimilar) + '<div class="apms-workspace__detail ws-clinic-detail" id="ws-clinic-detail"></div>';
     wsClinicRenderDetail();
     return true;
-}
-
-function wsClinicBasketItems() {
-    const data = wsClinicSimilar;
-    return data ? getClinicCartItemsForContext(data.contextKey) : [];
 }
 
 function wsClinicListHtml(data) {
@@ -103,11 +94,8 @@ function wsClinicRecHtml(data, unit) {
         return `<div class="ws-clinic-empty ws-clinic-empty--error">유사문항 추천을 불러오지 못했습니다. JS아카이브 db.js 또는 exams 경로를 확인하세요.<br><button type="button" class="btn apms-unified-quiet ws-clinic-btn" onclick="wsClinicLoadRecommendations(${data.selected}, true)">다시 찾기</button></div>`;
     }
     if (!rec.candidates.length) return '<div class="ws-clinic-empty">추천 가능한 유사문항을 아직 찾지 못했습니다.</div>';
-    const inBasket = new Set(wsClinicBasketItems().map(item => item.id));
-    return `<div class="ws-clinic-note">후보 ${rec.candidates.length}개 · 담은 문항은 "바구니"에서 모아 클리닉지로 출력합니다.</div>
-        <div class="ws-clinic-cards">${rec.candidates.map(({ key, candidate: c }, idx) => {
-            const normalized = typeof normalizeClinicBasketItem === 'function' ? normalizeClinicBasketItem(c, data.context) : null;
-            const added = !!normalized && inBasket.has(normalized.id);
+    return `<div class="ws-clinic-note">후보 ${rec.candidates.length}개 · 학생에게 보내려면 "오답 출력" 보기에서 유사 문항 추천을 고르고 출제하기를 누르세요.</div>
+        <div class="ws-clinic-cards">${rec.candidates.map((c, idx) => {
             const exact = c.matchType === 'standardUnitKey';
             return `<article class="ws-clinic-candidate">
                 <div class="ws-clinic-candidate__head">
@@ -116,35 +104,8 @@ function wsClinicRecHtml(data, unit) {
                 </div>
                 <div class="ws-clinic-row__meta">Q${apEscapeHtml(c.questionId)} · ${apEscapeHtml(c.standardUnit || '')}${c.level ? ` · ${apEscapeHtml(c.level)}` : ''}</div>
                 <div class="ws-clinic-candidate__preview">${apEscapeHtml(c.contentPreview || '')}</div>
-                <button type="button" class="btn ws-clinic-btn ws-clinic-btn--outline"${added ? ' disabled' : ''} onclick="wsClinicAddCandidate(${wsClinicJsArg(key)})">${added ? '바구니에 담김' : '클리닉 후보 담기'}</button>
             </article>`;
         }).join('')}</div>`;
-}
-
-function wsClinicBasketHtml(data) {
-    const items = wsClinicBasketItems();
-    const bar = `<div class="ws-clinic-basket-bar">
-        <div class="ws-clinic-note">${apEscapeHtml(data.className)} 바구니 · 후보 ${items.length}개</div>
-        <div class="ws-clinic-basket-actions">
-            <button type="button" class="btn ws-clinic-btn ws-clinic-btn--danger"${items.length ? '' : ' disabled'} onclick="wsClinicClearBasket()">바구니 비우기</button>
-            <button type="button" class="btn btn-primary ws-clinic-btn ws-clinic-btn--primary"${items.length ? '' : ' disabled'} onclick="wsClinicPrintBasket()">클리닉지 출력</button>
-        </div>
-    </div>`;
-    if (!items.length) return `${bar}<div class="ws-clinic-empty">담긴 클리닉 후보가 없습니다. "유사문항 추천"에서 후보를 담아 보세요.</div>`;
-    const groups = groupClinicItems(items);
-    return `${bar}<div class="ws-clinic-basket">${groups.map(group => Object.values(group.units).map(unit => `
-        <section class="ws-clinic-basket-unit">
-            <div class="ws-clinic-basket-unit__title">${apEscapeHtml(unit.unitLabel)}${unit.unitKey && unit.unitKey !== unit.unitLabel ? ` <span class="ws-clinic-row__meta">${apEscapeHtml(unit.unitKey)}</span>` : ''}</div>
-            ${unit.items.map(item => `
-            <div class="ws-clinic-basket-item">
-                <div class="ws-clinic-row__main">
-                    <div class="ws-clinic-row__name">${apEscapeHtml(item.sourceTitle)}</div>
-                    <div class="ws-clinic-row__meta">Q${apEscapeHtml(item.questionNo)}${item.level ? ` · ${apEscapeHtml(item.level)}` : ''} · ${item.matchType === 'standardUnitKey' ? '단원 일치' : item.matchType === 'conceptClusterKey' ? '개념군 보완' : '후보'}</div>
-                    ${item.preview ? `<div class="ws-clinic-candidate__preview">${apEscapeHtml(item.preview)}</div>` : ''}
-                </div>
-                <button type="button" class="btn ws-clinic-btn ws-clinic-btn--danger" aria-label="${apEscapeHtml(`${item.sourceTitle} Q${item.questionNo} 삭제`)}" onclick="wsClinicRemoveCandidate(${wsClinicJsArg(item.id)})">삭제</button>
-            </div>`).join('')}
-        </section>`).join('')).join('')}</div>`;
 }
 
 function wsClinicRenderDetail(keepScroll) {
@@ -153,15 +114,13 @@ function wsClinicRenderDetail(keepScroll) {
     if (!data || !box) return;
     const scrollTop = keepScroll ? box.scrollTop : 0;
     const unit = data.units[data.selected];
-    const basketCount = wsClinicBasketItems().length;
     let html;
     if (!unit) {
-        // 추천 가능한 단원이 없어도 담아 둔 후보는 볼 수 있다.
-        html = `<div class="ws-clinic-detail__head"><div class="ws-clinic-detail__title">클리닉 바구니</div></div>${wsClinicBasketHtml(data)}`;
+        html = '<div class="ws-clinic-empty">아직 추천 가능한 오답 단원이 없습니다.</div>';
     } else {
         const meta = [unit.unitKey ? `단원키 ${unit.unitKey}` : '', `오답 ${unit.count}회`, unit.studentCount ? `${unit.studentCount}명` : ''].filter(Boolean).join(' · ');
         const sub = (id, label, extra = '') => `<button type="button" class="ws-clinic-subtab${data.sub === id ? ' is-active' : ''}" aria-pressed="${data.sub === id ? 'true' : 'false'}" onclick="wsClinicSetSub('${id}')">${label}${extra}</button>`;
-        const body = data.sub === 'rec' ? wsClinicRecHtml(data, unit) : data.sub === 'basket' ? wsClinicBasketHtml(data) : wsClinicWrongRowsHtml(unit);
+        const body = data.sub === 'rec' ? wsClinicRecHtml(data, unit) : wsClinicWrongRowsHtml(unit);
         html = `
             <div class="ws-clinic-detail__head">
                 <div class="ws-clinic-detail__title">${apEscapeHtml(unit.label || '취약 단원')}</div>
@@ -170,7 +129,6 @@ function wsClinicRenderDetail(keepScroll) {
             <div class="ws-clinic-subtabs" role="group" aria-label="단원 상세 보기">
                 ${sub('wrong', '오답 문항', ` <span class="ws-clinic-count">${(unit.questions || []).length}</span>`)}
                 ${sub('rec', '유사문항 추천')}
-                ${sub('basket', '바구니', ` <span class="ws-clinic-count ws-clinic-basket-count">${basketCount}</span>`)}
             </div>
             <div class="ws-clinic-detail__body">${body}</div>`;
     }
@@ -207,7 +165,7 @@ function wsClinicSelectUnit(index) {
 
 function wsClinicSetSub(sub) {
     const data = wsClinicSimilar;
-    if (!data || !['wrong', 'rec', 'basket'].includes(sub)) return;
+    if (!data || !['wrong', 'rec'].includes(sub)) return;
     data.sub = sub;
     if (sub === 'rec' && data.selected >= 0) wsClinicLoadRecommendations(data.selected);
     wsClinicRenderDetail();
@@ -225,15 +183,7 @@ async function wsClinicLoadRecommendations(index, force) {
     let result;
     try {
         const candidates = await buildSimilarQuestionCandidates(unit, 10);
-        if (!state.ui.recommendationCandidates) state.ui.recommendationCandidates = {};
-        result = {
-            status: 'ready',
-            candidates: candidates.map((candidate, idx) => {
-                const candidateKey = `rec_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 7)}`;
-                state.ui.recommendationCandidates[candidateKey] = candidate;
-                return { key: candidateKey, candidate };
-            })
-        };
+        result = { status: 'ready', candidates: Array.isArray(candidates) ? candidates : [] };
     } catch (e) {
         console.warn('[ws-clinic] 유사문항 추천 실패:', e);
         result = { status: 'error', candidates: [] };
@@ -243,41 +193,4 @@ async function wsClinicLoadRecommendations(index, force) {
     data.rec[key] = result;
     const selected = data.units[data.selected];
     if (selected && wsClinicUnitKey(selected) === key && data.sub === 'rec') wsClinicRenderDetail(true);
-}
-
-function wsClinicAddCandidate(candidateKey) {
-    const data = wsClinicSimilar;
-    if (!data) return;
-    state.ui.activeClinicContext = state.ui.clinicContexts?.[data.contextKey] || state.ui.activeClinicContext;
-    addClinicCandidate(candidateKey, data.contextKey);
-    wsClinicRenderDetail(true);
-}
-
-function wsClinicRemoveCandidate(itemId) {
-    const data = wsClinicSimilar;
-    const id = String(itemId || '');
-    if (!data || !id) return;
-    saveClinicCart(getClinicCart().filter(item => item.id !== id));
-    toast('클리닉 후보를 삭제했습니다.', 'info');
-    wsClinicRenderDetail(true);
-}
-
-function wsClinicClearBasket() {
-    const data = wsClinicSimilar;
-    const items = wsClinicBasketItems();
-    if (!data || !items.length) {
-        toast('비울 클리닉 후보가 없습니다.', 'warn');
-        return;
-    }
-    if (!confirm(`${data.className} 바구니의 후보 ${items.length}개를 모두 비울까요?`)) return;
-    const removeIds = new Set(items.map(item => item.id));
-    saveClinicCart(getClinicCart().filter(item => !removeIds.has(item.id)));
-    toast('클리닉 바구니를 비웠습니다.', 'info');
-    wsClinicRenderDetail(true);
-}
-
-function wsClinicPrintBasket() {
-    const data = wsClinicSimilar;
-    if (!data) return;
-    openClinicWorksheet(data.contextKey);
 }

@@ -799,7 +799,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: A(2,12), B(−4,0), 원점 O를 연결한 삼각형 ABO에 높이를 나타내는 점선을 추가했다.",
+    "solutionImageCaption": "해설: 24=(4×12)/2이고 y=3x² 위 제1사분면 점 A=(2,12)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

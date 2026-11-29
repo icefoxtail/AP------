@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/20_금당고_1학기_중간_고1_유사/q06-solution-k8.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선이 x축의 2와 4를 지나며 꼭짓점은 (3,−1)이다.",
+    "solutionImageCaption": "k=8을 택한 대표 경우 y=x²−6x+8은 x=2와 x=4에서 x축을 서로 다르게 통과한다. 1≤k≤8인 자연수는 모두 두 근을 가진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -360,7 +364,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/20_금당고_1학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 정의역이 −1에서 4까지인 위로 열린 포물선에서 가장 낮은 점 V(2,3)과 두 끝점 A(−1,12), B(4,7)을 표시한다.",
+    "solutionImageCaption": "구간 −1≤x≤4의 이차함수 y=(x−2)²+3은 꼭짓점 (2,3)에서 최솟값 3, 왼쪽 끝점 (−1,12)에서 최댓값 12를 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -586,7 +594,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/20_금당고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선이 x축의 −8과 18을 지나고 세로 대칭축 x=5를 중심으로 양쪽 근이 똑같이 떨어져 있다.",
+    "solutionImageCaption": "양의 계수의 대표값 a=1/10으로 크기만 정한 그래프다. 실제 f의 축은 x=5이고 한 근 18의 대칭인 다른 근은 −8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -980,6 +992,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_금당고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/20_금당고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점은 (2,10)이고 왼쪽의 T(0,14)에서 우하향 직선 y=−4x+14가 포물선에 접한다.",
+    "solutionImageCaption": "a=2/3, b=3, c=−4이므로 f(x)=x²−4x+14이고 직선 y=−4x+14와의 접점은 T(0,14)이다.",
+    "solutionImageSize": "full"
   }
 ];
