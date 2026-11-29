@@ -1,0 +1,69 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A", "op": "SOURCE_POINT", "inputs": [],
+        "args": {"coordinates": [{"kind": "integer", "value": "-4"}, {"kind": "integer", "value": "-3"}]},
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "B", "op": "SOURCE_POINT", "inputs": [],
+        "args": {"coordinates": [{"kind": "integer", "value": "-4"}, {"kind": "integer", "value": "3"}]},
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "T", "op": "TRANSLATE_POINT", "inputs": ["A"],
+        "args": {"dx": {"kind": "integer", "value": "0"}, "dy": {"kind": "integer", "value": "3"}},
+        "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circleA", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["A"],
+        "args": {"radius": {"kind": "integer", "value": "3"}},
+        "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["A", "B", "T"],
+  "hiddenPointNames": ["T"],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": ["circleA"],
+  "displayLines": [],
+  "displaySegments": [{"id": "sAT", "refs": ["A", "T"], "dashed": true}],
+  "coordinateLabels": ["A", "B"],
+  "coordinatePlacement": "PANEL",
+  "axisTickValues": {"x": ["-4"], "y": ["-3", "3"]},
+  "coordinateCanvas": {"width": 720, "height": 480},
+  "sourceQuote": "점 $A$를 중심으로 하고 $x$축에 접하는 원 위의 점 $Q$",
+  "caption": "두 고정점 A, B와 x축에 접하는 원. P는 y축 위, Q는 원 위에서 움직인다.",
+  "accessibilityDescription": "A(-4,-3)와 B(-4,3), A를 중심으로 x축에 접하는 반지름 3의 원과 중심에서 x축 접점까지의 점선. 움직이는 P, Q의 특정 좌표는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "given-point-a", "condition": "A(-4,-3)인 고정점",
+      "mappedTo": ["mathPlan.nodes[0].args.coordinates", "coordinateLabels[0]"]
+    },
+    {
+      "id": "given-point-b", "condition": "B(-4,3)인 고정점",
+      "mappedTo": ["mathPlan.nodes[1].args.coordinates", "coordinateLabels[1]"]
+    },
+    {
+      "id": "x-axis-tangent-circle", "condition": "원의 중심은 A(-4,-3), x축과 접하므로 반지름 3 및 접점 (-4,0)",
+      "mappedTo": ["mathPlan.nodes[2].args.dy", "mathPlan.nodes[3].inputs[0]", "mathPlan.nodes[3].args.radius", "displayCircles[0]", "displaySegments[0]"]
+    },
+    {
+      "id": "moving-loci", "condition": "P는 y축 위의 가변점, Q는 원 위의 가변점이며 두 점의 미지 좌표는 주어지지 않음",
+      "mappedTo": ["mathPlan.realization.recipeId", "displayCircles[0]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제에는 그림이 없어 분리돼 있던 두 고정점과 원·x축·y축의 상대적 위치를 한 좌표평면에 나타낸다.",
+    "원의 중심 A에서 x축까지의 수직 점선과 실제 접점을 보여 주고 원의 반지름 3을 좌표 차로 검산할 수 있게 한다.",
+    "P와 Q의 위치를 한 점으로 확정하지 않으며 최솟값을 만드는 P=(0,0), 대칭점 A′, 접선 C·D, 정답 넓이를 미리 공개하지 않는다."
+  ]
+}
