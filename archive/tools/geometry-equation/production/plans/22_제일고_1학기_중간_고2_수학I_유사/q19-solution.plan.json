@@ -1,0 +1,16 @@
+{
+  "capability":"number-line-figure-v1",
+  "numberLine":{"variable":"x","rows":[
+    {"kind":"SET","label":"진수 조건","pieces":[{"lo":{"value":"5","state":"OPEN"},"hi":null}]},
+    {"kind":"SET","label":"이차 부등식","pieces":[{"lo":{"value":"-4","state":"CLOSED"},"hi":{"value":"10","state":"CLOSED"}}]},
+    {"kind":"RESULT","label":"공통 정수","integerPoints":true}
+  ]},
+  "caption":"로그 진수 x>5와 (x−10)(x+4)≤0의 공통 정수는 6부터 10까지이다.",
+  "accessibilityDescription":"열린 경계 5와 닫힌 경계 10 사이의 공통 범위를 수직선에 그리고 정수 6,7,8,9,10을 나타낸다.",
+  "sourceConditions":[
+    {"id":"domain","condition":"x−1>0, x−5>0 ⇒ x>5","mappedTo":"numberLine.rows[0].pieces"},
+    {"id":"inequality","condition":"(x−10)(x+4)≤0 ⇒ −4≤x≤10","mappedTo":"numberLine.rows[1].pieces"},
+    {"id":"integers","condition":"공통 범위의 정수 6부터 10","mappedTo":"numberLine.rows[2]"}
+  ],
+  "newVisualInformation":["열린 정의역 경계와 포함되는 마지막 정수의 차이를 수직선으로 구분한다."]
+}

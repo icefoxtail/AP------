@@ -1,0 +1,16 @@
+{
+  "capability":"trigonometric-spike-v1",
+  "graphPlan":{
+    "family":"trigonometric","function":"SIN","coefficients":["4","1/2","0"],"phasePi":"-1/12",
+    "sourceDomain":{"kind":"INTERVAL_PI","rangePi":["0","4"],"states":["CLOSED","CLOSED"]},
+    "keyPoints":true,"axisTickPi":true,"axisTickValues":{"x":["7/6","19/6"],"y":["-4","4"]}
+  },
+  "caption":"해설에서 최솟값을 얻는 c=π/12를 대입하면 x=7π/6에서 최고 4, x=19π/6에서 다음 최저 −4이다.",
+  "accessibilityDescription":"진폭 4, 주기 4π의 사인 곡선에서 지정한 최고점과 다음 최저점의 가로 간격은 2π이다.",
+  "sourceConditions":[
+    {"id":"amplitude","condition":"a>0, 최고 4와 최저 −4","mappedTo":"graphPlan.coefficients"},
+    {"id":"extrema","condition":"최고 x=7π/6, 그 다음 최저 x=19π/6","mappedTo":"graphPlan.axisTickValues.x"},
+    {"id":"phase","condition":"최소 양수 c=π/12에서 대표 곡선","mappedTo":"graphPlan.phasePi"}
+  ],
+  "newVisualInformation":["반주기가 2π인 곡선과 지정 극값의 정확한 위치를 연결한다."]
+}

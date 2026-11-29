@@ -1,0 +1,17 @@
+{
+  "capability":"trigonometric-spike-v1",
+  "graphPlan":{
+    "family":"trigonometric","function":"SIN","ratePi":"1/4","coefficients":["1","0"],"phasePi":"0",
+    "sourceDomain":{"kind":"INTERVAL","range":["0","10"],"states":["CLOSED","CLOSED"]},
+    "referenceLines":[{"id":"h","y":"3/4","intersectionCount":3}],
+    "keyPoints":true,"axisTickValues":{"x":["2","4","6","8"],"y":["-1","3/4","1"]}
+  },
+  "caption":"현행 y=3/4와 sin(πx/4)의 첫 세 교점: 앞 두 점은 x=2 대칭, 첫째와 셋째는 주기 8만큼 떨어진다.",
+  "accessibilityDescription":"x=0부터 10까지의 사인 함수 주기는 8이며 높이 3/4 선과 세 번 교차한다.",
+  "sourceConditions":[
+    {"id":"function","condition":"f(x)=sin(πx/4), x≥0","mappedTo":"graphPlan.function,graphPlan.ratePi,graphPlan.sourceDomain"},
+    {"id":"level","condition":"처음 세 교점 y=3/4","mappedTo":"graphPlan.referenceLines[0]"},
+    {"id":"period","condition":"주기 8, 첫 극대 x=2","mappedTo":"graphPlan.axisTickValues.x"}
+  ],
+  "newVisualInformation":["첫 두 해의 반사 대칭과 세 번째 해의 주기 이동이 곡선·기준선으로 관찰된다."]
+}

@@ -1,0 +1,17 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{
+    "family":"polynomial","coefficients":["0","10","-1"],
+    "sourceDomain":{"kind":"ALL_REALS"},
+    "domain":[0,10],"viewport":[-1,11,-3,31],"axisVariable":"r",
+    "axisTickValues":{"x":["5"],"y":["25"]}
+  },
+  "caption":"부채꼴 둘레 20에서 넓이 S=10r−r²은 반지름 5일 때 최대 25이다.",
+  "accessibilityDescription":"0<r<10의 아래로 열린 넓이 포물선 꼭짓점은 r=5, S=25이다.",
+  "sourceConditions":[
+    {"id":"perimeter","condition":"2r+l=20, 0<r<10; 곡선 표본 창은 0≤r≤10이며 열린 끝점 표식은 생략","mappedTo":"graphPlan.domain"},
+    {"id":"area","condition":"S=r(20−2r)/2=10r−r²","mappedTo":"graphPlan.coefficients"},
+    {"id":"maximum","condition":"최대 S=25 at r=5","mappedTo":"graphPlan.axisTickValues"}
+  ],
+  "newVisualInformation":["넓이 최대 조건의 대칭축과 꼭짓점을 곡선으로 확인한다."]
+}
