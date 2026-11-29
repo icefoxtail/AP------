@@ -558,9 +558,12 @@
       p.recommendation.itemsByStudent = itemsByStudent;
       p.recommendation.verifiedByKey = verifiedByKey;
       p.recommendation.failedIds = [...new Set(failedIds)];
-      p.recommendation.status = "ready";
       const added = Object.values(itemsByStudent).reduce((sum, rows) => sum + rows.length, 0);
-      p.recommendation.summary = added
+      const allStudentsFailed = activeTargets.length > 0 && p.recommendation.failedIds.length === activeTargets.length && added === 0;
+      p.recommendation.status = allStudentsFailed ? "error" : "ready";
+      p.recommendation.summary = allStudentsFailed
+        ? "모든 학생의 유사 문항을 확인하지 못했습니다. 다시 고르거나 유사 문항을 넣지 않도록 바꿔 주세요."
+        : added
         ? `유사 문항 ${added}개를 확인했습니다.${failedIds.length ? ` ${new Set(failedIds).size}명은 확인에 실패했습니다.` : ""}`
         : "확인할 유사 문항이 없었습니다. 틀린 문항만 출제할 수 있습니다.";
       draw();
