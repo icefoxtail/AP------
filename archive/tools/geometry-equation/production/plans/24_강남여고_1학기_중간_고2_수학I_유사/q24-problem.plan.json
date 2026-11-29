@@ -1,0 +1,58 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "3",
+      "1",
+      "2"
+    ],
+    "phasePi": "-1",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "5",
+        "-1"
+      ]
+    }
+  },
+  "caption": "문제에 주어진 코사인 그래프의 연속한 최솟값 위치 0과 2π 및 최고·최저 높이 5와 −1을 보인다. 구하는 함수값은 표시하지 않는다.",
+  "accessibilityDescription": "가로축에 0, π, 2π가 표시되고 세로축에 5와 -1이 눈금으로 있으며, 코사인 곡선이 0과 2π에서 최솟값을, π에서 최댓값을 갖는 모양이 보인다.",
+  "sourceConditions": [
+    {
+      "id": "m24-min",
+      "condition": "연속된 두 최솟값의 x좌표 0, 2π",
+      "mappedTo": [
+        "graphPlan.sourceDomain.rangePi",
+        "graphPlan.phasePi",
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "m24-range",
+      "condition": "최댓값 5와 최솟값 -1",
+      "mappedTo": [
+        "graphPlan.axisTickValues.y",
+        "graphPlan.coefficients"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "코사인 곡선의 최댓값 5와 최솟값 -1, 그리고 연속한 두 최솟값의 x좌표 0과 2π가 드러난다."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      9,
+      -6,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "2"
+        ],
+        "domain": [
+          "2001/1000",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "7",
+          "4"
+        ],
+        "domain": [
+          "-6",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "g"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "color": "GREEN",
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "6"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "3"
+        }
+      ],
+      "lines": [
+        {
+          "id": "asym",
+          "x": "2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "해설 단계: 점근선과 g의 교점 A(2,6), 기울기 −1인 직선상의 B(5,3), 여기서 계산한 k=2를 반영한 두 로그곡선을 나타낸다.",
+  "accessibilityDescription": "두 로그 곡선 f와 g가 있고, 세로 점근선 x=2 위의 점 A에서 기울기 -1인 직선이 점 B까지 이어진 모습이 보인다.",
+  "sourceConditions": [
+    {
+      "id": "m18-f",
+      "condition": "해설로 정해진 k=2를 대입한 f(x)=log_3(x−2)+2",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "m18-g",
+      "condition": "주어진 g(x)=log_3(x+7)+4",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "m18-line",
+      "condition": "A를 지나고 기울기 −1인 직선",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "m18-asym",
+      "condition": "f의 점근선 x=2",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "m18-ab",
+      "condition": "AB=3√2를 만족하는 해설의 A(2,6), B(5,3)",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설로 계산한 A와 B의 위치",
+    "k를 결정한 뒤의 f·g와 점근선 및 기울기 −1의 직선"
+  ]
+}
