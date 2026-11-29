@@ -55,7 +55,15 @@ let clinicPrintRepeatState = {
 // 아래 clinicPrint* 감싸개는 APMS의 state.db·학년 자료·apms 도우미를 ctx로 넘기기만 한다.
 function clinicPrintCore() {
     const core = globalThis.ClinicIssueCore;
-    if (!core) throw new Error('클리닉 출제 모듈(shared/clinic/clinic-issue-core.js)이 불러와지지 않았습니다.');
+    if (!core) {
+        // 배포 직후 브라우저가 옛 index.html을 쥐고 있으면 이 모듈 없이 새 clinic-print.js만 받을 수 있다.
+        // 단추가 말없이 멈춘 것처럼 보이지 않게 한 번 알린다(새로고침하면 풀린다). 빈 출제를 만들지는 않는다.
+        if (!clinicPrintCore.warned && typeof toast === 'function') {
+            clinicPrintCore.warned = true;
+            toast('클리닉 화면을 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.', 'warn');
+        }
+        throw new Error('클리닉 출제 모듈(shared/clinic/clinic-issue-core.js)이 불러와지지 않았습니다.');
+    }
     return core;
 }
 
