@@ -381,9 +381,6 @@
     light: null,
     // 학교별 기출 표(조각 3단계): common.json의 finder 부분을 풀어 둔 것. 있으면 홈·학교별 기출이 조각 없이 시험지 목록만으로 정확히 답한다.
     finderTable: null,
-    // ?assign=legacy(옛 출제 화면으로 되돌리는 스위치)는 페이지를 열 때 읽어 둔다. 시작할 때 routeUrl()이 주소를
-    // 다시 쓰면 location.search에서 사라지므로, 이 값을 보고 주소를 다시 쓸 때마다 assign=legacy를 붙여 유지한다.
-    assignLegacy: new URLSearchParams(location.search).get("assign") === "legacy",
     recentRows: [],
     recentClassId: "",
     recentFilters: { from: "", to: "", grade: "", subject: "", query: "" },

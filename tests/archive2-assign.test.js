@@ -714,11 +714,8 @@ test("H3: 이력이 비어 있어도 이번 접속에서 이 패널로 성공한
   assert.deepEqual(store.datesFor(P1, "c1"), ["2026-11-10"]);
 });
 
-test("옛 경로로 되돌리는 주소 스위치", () => {
-  assert.equal(Assign.useLegacy("?view=saved&assign=legacy"), true);
-  assert.equal(Assign.useLegacy("?view=saved"), false);
-  assert.equal(Assign.useLegacy("?assign=new"), false);
-  assert.equal(Assign.useLegacy(""), false);
+test("옛 경로로 되돌리는 주소 스위치는 없다(2026-11-29 폐지)", () => {
+  assert.equal(typeof Assign.useLegacy, "undefined");
 });
 
 // ---- 화면 제어(open): 가짜 DOM ------------------------------------------------------------------------------
@@ -858,7 +855,7 @@ function workspaceDispatch({ search = "", papersFromApi = null, assign = true })
     location: { search },
     document: { activeElement: { id: "opener" } },
     window: {
-      Archive2Assign: assign ? { open: (o) => opened.push(o), useLegacy: Assign.useLegacy, isOpen: () => false } : undefined,
+      Archive2Assign: assign ? { open: (o) => opened.push(o), isOpen: () => false } : undefined,
       Archive2Library: { currentHistory: () => "HISTORY", refreshHistory: () => refresh.push(1) },
     },
     openSavedPaperIssue: (id) => legacy.push(id),
@@ -868,11 +865,11 @@ function workspaceDispatch({ search = "", papersFromApi = null, assign = true })
   vm.runInNewContext(code + "\nthis.openSavedPaperAssign = openSavedPaperAssign; this.assignRequest = assignRequest;", context);
   return { context, opened, legacy, requests, refresh };
 }
-test("workspace: 저장본 출제는 패널을 열고 assign=legacy면 옛 iframe 모달로 간다", async () => {
+test("workspace: 저장본 출제는 패널을 열고 assign=legacy 주소여도 옛 iframe으로 가지 않는다", async () => {
   let h = workspaceDispatch({ search: "?view=saved&assign=legacy" });
   await h.context.openSavedPaperAssign(P1, { papers: [paper(P1)] });
-  assert.equal(JSON.stringify(h.legacy), JSON.stringify([P1]));
-  assert.equal(h.opened.length, 0);
+  assert.equal(h.legacy.length, 0, "되돌림 길이 없다");
+  assert.equal(h.opened.length, 1, "새 출제 패널이 열린다");
   h = workspaceDispatch({ search: "?view=saved", assign: false });
   await h.context.openSavedPaperAssign(P1);
   assert.equal(JSON.stringify(h.legacy), JSON.stringify([P1]), "패널 스크립트가 없으면 옛 경로");

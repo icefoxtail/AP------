@@ -192,7 +192,7 @@
     else if (action === "sol") core.openEngine(pack, "sol", 2).catch((error) => console.error(error));
     else if (action === "assign") {
       if (core.assignPanelAvailable()) core.openAssignPanel(pack, el);
-      else { state.note = "이 화면에서는 출제 패널을 쓸 수 없습니다(주소의 assign=legacy). 시험지 보관함에서 출제해 주세요."; refresh(); }
+      else { state.note = "이 화면에서는 출제 패널을 쓸 수 없습니다. 페이지를 새로고침하거나 시험지 보관함에서 출제해 주세요."; refresh(); }
     }
   }
 
