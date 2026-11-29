@@ -122,6 +122,37 @@ test('issuePlan 반 공통: 고른 학생 모두가 같은 공통 문항을 받�
   assert.equal(plan.request.mode, 'class');
 });
 
+test('issuePlan 유사 포함: VERIFIED 원본만 중복 제거해 더하고 학생별 합계와 출제 본문이 일치한다', () => {
+  const ctx = ctxOf(db());
+  const [exam] = Core.getClassExamGroups(ctx, 'c1');
+  const plan = Model.issuePlan(Core, ctx, 'c1', { mode: 'student', examKeys: [exam.examKey], studentIds: ['s1', 's2'] });
+  const uid = `qid_v1_${'a'.repeat(64)}`;
+  const record = {
+    sourceFile: FILE, sourceOrdinal: 7, sourceQuestionNo: '7', questionUid: uid,
+    identityStatus: 'VERIFIED', sourceIntegrityStatus: 'VERIFIED', sourceStatus: 'VERIFIED', sourceFingerprint: 'source-fingerprint',
+    currentSourceJsSha256: 'source-js-sha', canonicalProjectionVersion: 'projection-v1',
+  };
+  const candidate = { sourceArchiveFile: FILE, sourceQuestionOrdinal: 7, sourceQuestionNo: '7', sourceQuestionUid: uid, sourceFingerprint: 'source-fingerprint' };
+  const sameAsWrong = { ...candidate, sourceQuestionUid: 'qid_v1_2', sourceQuestionOrdinal: 2, sourceQuestionNo: '2' };
+  const rejected = { ...candidate, sourceQuestionUid: `qid_v1_${'b'.repeat(64)}` };
+  const verifiedByKey = {
+    [JSON.stringify(['s1', uid])]: { status: 'VERIFIED', record },
+    [JSON.stringify(['s1', 'qid_v1_2'])]: { status: 'VERIFIED', record: { ...record, sourceOrdinal: 2, sourceQuestionNo: '2', questionUid: 'qid_v1_2' } },
+    [JSON.stringify(['s1', rejected.sourceQuestionUid])]: { status: 'FAILED', record },
+  };
+  const added = Model.appendIssueRecommendations(Core, ctx, 'c1', plan, {
+    status: 'ready',
+    itemsByStudent: { s1: [candidate, sameAsWrong, rejected] },
+    verifiedByKey,
+  });
+  assert.deepEqual(added, { addedCount: 1, addedByStudent: { s1: 1 } });
+  assert.deepEqual(plan.perStudent.map((row) => [row.id, row.wrongCount, row.similarCount, row.count]), [['s1', 2, 1, 3], ['s2', 1, 0, 1]]);
+  assert.equal(plan.itemCount, 4);
+  assert.equal(plan.request.payload.students.reduce((sum, student) => sum + student.wrongItems.length, 0), 4);
+  assert.equal(plan.request.payload.students[0].wrongItems.at(-1).sourceContentVerificationStatus, 'VERIFIED');
+  assert.deepEqual(plan.request.payload.students[1].wrongItems.map((item) => item.sourceQuestionUid), ['qid_v1_2']);
+});
+
 test('issuePlan: 시험·학생을 안 골랐거나 오답이 0건이면 낼 수 없고 읽히는 문구가 있다', () => {
   const ctx = ctxOf(db());
   const [exam] = Core.getClassExamGroups(ctx, 'c1');
