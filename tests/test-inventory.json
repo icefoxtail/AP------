@@ -585,26 +585,22 @@
   {
    "match": "tests/archive-m2s1-current-definition-application.test.mjs",
    "local": {
-    "result": "fail",
-    "ms": 288,
-    "mode": "node --test",
-    "signature": "Windows 경로 오류(C:/C:/ 이중 드라이브): archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs",
-    "envFactor": "Windows 경로 처리(URL.pathname) 문제로 보임"
+    "result": "pass",
+    "mode": "node --test --test-concurrency=1; ARCHIVE_TEST_REPO set for baseline",
+    "signature": "두 파일에서 50개 검사 통과"
    },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Windows 경로 오류(C:/C:/ 이중 드라이브): archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs"
+   "reason": "pending",
+   "detail": "Windows URL 경로 변환을 수리하고 명시 루트로 50개 검사 통과. 순차 실행 263초로 일반 CI 편입 전에 중복과 실행 비용을 확인한다."
   },
   {
    "match": "tests/archive-m2s1-prerequisite-existing-application.test.mjs",
    "local": {
-    "result": "fail",
-    "ms": 313,
-    "mode": "node --test",
-    "signature": "Windows 경로 오류(C:/C:/ 이중 드라이브): archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs",
-    "envFactor": "Windows 경로 처리(URL.pathname) 문제로 보임"
+    "result": "pass",
+    "mode": "node --test --test-concurrency=1; ARCHIVE_TEST_REPO set for baseline",
+    "signature": "두 파일에서 50개 검사 통과"
    },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Windows 경로 오류(C:/C:/ 이중 드라이브): archive/tools/meta-foundation/reviewed-exam-registration-v2.mjs"
+   "reason": "pending",
+   "detail": "Windows URL 경로 변환을 수리하고 명시 루트로 50개 검사 통과. 순차 실행 263초로 일반 CI 편입 전에 중복과 실행 비용을 확인한다."
   },
   {
    "match": "tests/archive-m3-06-circle-subunits.test.mjs",
