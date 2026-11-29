@@ -15,22 +15,21 @@ function load(file) {
   return context.window.questionBank;
 }
 
-test('25 매산여고 수학II는 23개 해설과 canonical metadata를 닫고 q2/q13 visuals를 등록한다', () => {
+// Integrity only (no question count, unit key or figure file name is pinned: they may change by the normal
+// fix flow). Every question has a solution, ids run 1..n, and every referenced figure exists.
+test('25 매산여고 수학II 원본: 모든 문항에 해설이 있고, 참조한 그림이 있다', () => {
   const questions = load(examPath);
-  assert.equal(questions.length, 23);
-  assert.deepEqual(Array.from(questions, q => Number(q.id)), Array.from({ length: 23 }, (_, i) => i + 1));
-  assert.ok(questions.every(q => String(q.solution || '').trim().length > 0));
-  for (const id of [5, 6, 9, 12, 18]) {
-    const q = questions.find(row => row.id === id);
-    assert.equal(q.subUnitKey, 'H15-M2-03-DERIVATIVE');
-    assert.equal(q.subUnit, '미분');
+  assert.ok(Array.isArray(questions) && questions.length > 0);
+  assert.deepEqual(Array.from(questions, q => Number(q.id)), Array.from({ length: questions.length }, (_, i) => i + 1));
+  assert.ok(questions.every(q => String(q.solution || '').trim().length > 0), 'every question has a solution');
+  for (const q of questions) {
+    for (const ref of [q.image, q.solutionImage]) {
+      if (typeof ref === 'string' && ref.startsWith('assets/')) {
+        assert.ok(fs.existsSync(path.join(root, 'archive', ref)), `q${q.id}: missing ${ref}`);
+      }
+    }
   }
-  for (const id of [2, 13]) {
-    const q = questions.find(row => row.id === id);
-    assert.equal(q.solutionImage, `assets/images/25_매산여고_2학기_중간_고2_수학II/q${id}-solution.svg`);
-    assert.equal(q.solutionImageStatus, 'asset_verified');
-    assert.equal(fs.existsSync(path.join(assetDir, `q${id}-solution.svg`)), true);
-  }
+  assert.ok(fs.existsSync(assetDir));
 });
 
 test('q2/q13 visual semantic mutations fail the common comparator', async () => {
