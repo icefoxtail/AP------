@@ -356,13 +356,14 @@
 }
 
 
-/* Direct problem sheets use the mobile reading column for SVGs and author-marked
+/* Direct problem sheets use the mobile reading column for tables, SVGs and author-marked
    inline problem images. The A4 pagination and print layout stay separate. */
 @media screen and (max-width: 640px) {
   html:not([data-archive2-context]):has(#qpp-display)[data-ap-render-ready="true"]
     #print-area:has(.page-exam-frame):has(
       .q-box :is(.q-content, .q-image-wrap, .choice-text) :is(svg:not(mjx-container svg, .katex svg), img[src*=".svg" i], img[src^="data:image/svg+xml" i]),
-      .q-box .q-content img[data-archive-mobile-figure="true"]:not([hidden])
+      .q-box .q-content img[data-archive-mobile-figure="true"]:not([hidden]),
+      .q-box .q-content table.ap-table
     ) {
     box-sizing: border-box;
     width: calc(100vw - 16px);
