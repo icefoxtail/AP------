@@ -5148,6 +5148,29 @@ def _mc_obs_expression(text,code,allow_x=True):
     if expression.free_symbols-{x}:raise ValueError(code)
     return expression,S.lambdify(x,expression,'math')
 
+def _mc_obs_expression_domain(text, interval, ident):
+    """Independently check original Python syntax subexpressions before simplification."""
+    import ast
+    from sympy.calculus.util import continuous_domain
+    x=S.Symbol('x',real=True)
+    bounds=S.Interval(*(S.Rational(v.numerator,v.denominator) for v in interval))
+    names={'x':x,'pi':S.pi,'e':S.E,'sqrt':S.sqrt,'sin':S.sin,'cos':S.cos,
+           'tan':S.tan,'ln':S.log,'log':S.log,'exp':S.exp,'abs':S.Abs}
+    undefined='MULTI_CURVE_EXPRESSION_UNDEFINED:'+ident
+    unknown='MULTI_CURVE_EXPRESSION_DOMAIN_UNPROVEN:'+ident
+    try:tree=ast.parse(text.replace('^','**'),mode='eval')
+    except SyntaxError:raise ValueError(unknown) from None
+    for node in ast.walk(tree):
+        if not isinstance(node,(ast.BinOp,ast.UnaryOp,ast.Call)):continue
+        try:
+            expression=S.sympify(ast.unparse(node),locals=names,rational=True,evaluate=False)
+            missing=bounds-continuous_domain(expression,x,bounds)
+            if missing==S.EmptySet:continue
+            if missing.is_empty is False:raise ValueError(undefined)
+            raise ValueError(unknown)
+        except (NotImplementedError,TypeError,AttributeError,ZeroDivisionError,S.SympifyError):
+            raise ValueError(unknown) from None
+
 def _mc_obs_expression_value(function,x_value):
     try:value=function(float(x_value))
     except (ValueError,ZeroDivisionError,OverflowError,TypeError):return None
@@ -5683,6 +5706,7 @@ def multi_curve_audit(plan,svg,transform,model=False):
                     if any(abs(_mc_obs_y_plain(curve,x))>10**8 for x in (lo,hi)):
                         raise ValueError('MULTI_CURVE_EXPONENTIAL_NUMERIC_SCOPE:'+ident)
                 if kind=='EXPRESSION':
+                    _mc_obs_expression_domain(curve['text'],(lo,hi),ident)
                     for index in range(401):
                         value=_mc_obs_y_plain(curve,float(lo)+(float(hi)-float(lo))*index/400)
                         if value is None or abs(value)>10**6:raise ValueError('MULTI_CURVE_EXPRESSION_UNDEFINED:'+ident)

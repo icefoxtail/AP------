@@ -4765,8 +4765,46 @@ def _mc_expression_interval(value,code):
     if not lo<hi:raise ValueError(code)
     return lo,hi
 
+def _mc_expression_domain_check(tree, interval, ident):
+    """Prove each original syntax node is defined on the closed interval.
+
+    Checking children separately preserves restrictions lost when SymPy simplifies
+    a quotient, zero product, or power. An unproved domain is not a proof of a gap.
+    """
+    from sympy.calculus.util import continuous_domain
+    x=S.Symbol('x', real=True)
+    bounds=S.Interval(*(S.Rational(v.numerator,v.denominator) for v in interval))
+    undefined='MULTI_CURVE_EXPRESSION_UNDEFINED:'+ident
+    unknown='MULTI_CURVE_EXPRESSION_DOMAIN_UNPROVEN:'+ident
+    functions={'sqrt':S.sqrt,'sin':S.sin,'cos':S.cos,'tan':S.tan,
+               'ln':S.log,'log':S.log,'exp':S.exp,'abs':S.Abs}
+    def visit(node):
+        if node.kind=='number':return S.Rational(node.value)
+        if node.kind=='symbol':return {'x':x,'pi':S.pi,'e':S.E}[node.value]
+        if node.kind=='group':return visit(node.args[0])
+        if node.kind=='unary':
+            value=visit(node.args[0]);return -value if node.value=='-' else value
+        if node.kind=='call':
+            value=functions[node.args[0].value](visit(node.args[1]))
+        else:
+            a,b=(visit(child) for child in node.args)
+            value={'+':lambda:S.Add(a,b,evaluate=False),'-':lambda:S.Add(a,-b,evaluate=False),
+                   '*':lambda:S.Mul(a,b,evaluate=False),
+                   '/':lambda:S.Mul(a,S.Pow(b,-1,evaluate=False),evaluate=False),
+                   '^':lambda:S.Pow(a,b,evaluate=False)}[node.value]()
+        try:
+            domain=continuous_domain(value,x,bounds)
+            missing=bounds-domain
+            if missing==S.EmptySet:return value
+            if missing.is_empty is False:raise ValueError(undefined)
+            raise ValueError(unknown)
+        except (NotImplementedError,TypeError,AttributeError,ZeroDivisionError):
+            raise ValueError(unknown) from None
+    visit(tree)
+
 def _mc_expression_check(curve):
     """Every sample of the closed draw interval is defined and finite (no pole, no gap, no complex power inside it)."""
+    _mc_expression_domain_check(curve['tree'],curve['interval'],curve['id'])
     lo,hi=(float(value) for value in curve['interval']);n=MULTI_CURVE_EXPRESSION_SAMPLES
     for index in range(n+1):
         y=_mc_expression_eval(curve['tree'],lo+(hi-lo)*index/n)

@@ -76,3 +76,27 @@ test('EXPRESSION refuses unknown names, implicit products, decimals, a pole insi
     assert.ok(String(res.result?.code || res.result?.message || res.result).includes(code), `${JSON.stringify(res)} expected ${code}`);
   }
 });
+
+test('EXPRESSION preserves hidden source-domain holes in both framing and observation', async () => {
+  const bad = 'x*exp(x)*(sin(x)-sin(1/1000))^2/(sin(x)-sin(1/1000))^2';
+  const secondHole = 'x*exp(x)*(sin(x)-sin(3))^2/(sin(x)-sin(3))^2';
+  // sin(3) is attained on [-1, 2] at pi-3, so use a strictly positive denominator instead.
+  const safe = 'x*exp(x)*(sin(x)-sin(-2))^2/(sin(x)-sin(-2))^2';
+  const make = (expression) => ({ family: 'multi-curve', viewport: productPlan.viewport, axisTickValues: productPlan.axisTickValues, curves: [
+    { id: 'f', kind: 'EXPRESSION', expression, domain: ['-1', '2'], hideLabel: true }, productPlan.curves[1],
+  ] });
+  for (const expression of [bad, secondHole, '0*ln((x-1/1000)^2)', '1/(x-1/1000)^2']) {
+    const res = await pythonWorker({ action: 'frame_graph', graphPlan: make(expression) });
+    assert.equal(res.status, 'ERROR', expression);
+    assert.match(JSON.stringify(res.result), /MULTI_CURVE_EXPRESSION_UNDEFINED:f/);
+  }
+  const { graphPlan } = await checked({ action: 'frame_graph', graphPlan: make(safe) });
+  const { svg, transform } = await checked({ action: 'graph', graphPlan });
+  const { result: pass } = await pythonWorker({ graphPlan, svg, transform }, { script: observerScript });
+  assert.equal(pass.status, 'PASS', JSON.stringify(pass.errors));
+  const tampered = structuredClone(graphPlan);
+  tampered.curves[0].expression = bad;
+  const { result: failure } = await pythonWorker({ graphPlan: tampered, svg, transform }, { script: observerScript });
+  assert.notEqual(failure.status, 'PASS');
+  assert.match(JSON.stringify(failure.errors), /MULTI_CURVE_EXPRESSION_UNDEFINED:f/);
+});
