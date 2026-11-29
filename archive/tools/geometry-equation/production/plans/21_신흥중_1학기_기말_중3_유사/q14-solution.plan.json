@@ -1,0 +1,18 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{
+    "family":"piecewise-polynomial",
+    "pieces":[{"coefficients":["0","0","1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},
+    "referenceCurves":[{"id":"g","name":"g","coefficients":["2","0","1"],"intersectionX":[]}],
+    "requiredPoints":[{"id":"O","x":"0","y":"0","marker":"NONE"},{"id":"Vg","x":"0","y":"2","marker":"NONE"}],
+    "regions":[{"id":"S","upper":"g","lower":"f","from":"1","to":"3","fill":"LIGHT"}],
+    "overlays":{"points":[{"id":"A","x":"1","y":"1","coordinates":true},{"id":"B","x":"1","y":"3","coordinates":true},{"id":"C","x":"3","y":"9","coordinates":true},{"id":"D","x":"3","y":"11","coordinates":true}],"segments":[{"id":"L1","from":"A","to":"B","dashed":true},{"id":"L2","from":"C","to":"D","dashed":true},{"id":"AC","from":"A","to":"C"},{"id":"BD","from":"B","to":"D"}]},
+    "axisTickValues":{"x":[1,3],"y":[]}
+  },
+  "coordinateBand":{"hide":["O"]},
+  "caption":"해설: 두 곡선의 높이 차가 2이고 폭이 3−1=2이므로 대응 넓이는 4이다.",
+  "accessibilityDescription":"원래 색칠한 영역에 네 경계점의 좌표와 두 평행한 대응 현을 추가한 풀이용 그림.",
+  "newVisualInformation":["해설의 네 경계점과 수직 평행이동에 대응하는 두 현을 풀이용 필드로 추가한다."],
+  "sourceQuote":"두 포물선과 두 직선 $x=1$, $x=3$으로 둘러싸인 색칠한 부분의 넓이는?",
+  "sourceConditions":[{"id":"f","condition":"y=x²","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"g","condition":"y=x²+2","mappedTo":"graphPlan.referenceCurves[0].coefficients"},{"id":"strip","condition":"두 포물선 사이 넓이","mappedTo":"graphPlan.regions[0]"},{"id":"bounds","condition":"두 수직 점선","mappedTo":"graphPlan.overlays.segments[1]"},{"id":"chords","condition":"수직 이동하는 대응 현","mappedTo":"graphPlan.overlays.segments[3]"}]
+}

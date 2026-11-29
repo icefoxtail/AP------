@@ -1,0 +1,15 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{
+    "family":"piecewise-polynomial","pieces":[{"coefficients":["-10","8","2"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},
+    "requiredPoints":[{"id":"V","x":"-2","y":"-18","marker":"NONE"}],
+    "overlays":{"points":[{"id":"A","x":"-5","y":"0","coordinates":true},{"id":"B","x":"1","y":"0","coordinates":true},{"id":"C","x":"-2","y":"-18","coordinates":true}],"segments":[{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CA","from":"C","to":"A"}],"guides":[{"id":"height","from":"C","axis":"x"}]},
+    "axisTickValues":{"x":[],"y":[]}
+  },
+  "coordinateBand":{"hide":["V"]},
+  "caption":"해설: a=−10, A(−5,0), B(1,0), C(−2,−18), 삼각형 넓이 54.",
+  "accessibilityDescription":"해설 단계에서 포물선의 세 주요 점 좌표와 밑변, 높이를 모두 나타낸다.",
+  "newVisualInformation":["풀이에서 도출한 a와 세 점 좌표, 꼭짓점에서 x축으로 내린 높이 안내선을 추가한다."],
+  "sourceQuote":"$\\overline{\\mathrm{AB}}=6$이다. $\\triangle\\mathrm{ABC}$의 넓이를 구하시오.",
+  "sourceConditions":[{"id":"curve","condition":"계산된 a=−10을 대입한 실제 포물선","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"roots","condition":"두 x절편 차가 6","mappedTo":"graphPlan.overlays.points[1]"},{"id":"vertex","condition":"꼭짓점 C","mappedTo":"graphPlan.overlays.points[2]"},{"id":"triangle","condition":"삼각형의 세 변","mappedTo":"graphPlan.overlays.segments[2]"}]
+}
