@@ -865,6 +865,33 @@ const requiredCommands = [
   }
 ];
 
+// tests/ 바로 아래 *.test.mjs·*.test.cjs도 *.test.js처럼 자동으로 돈다(`node --test <file>`). 손으로 적은 명령이 이미 그 파일을
+// 돌리면(제한 시간·옵션이 따로 있는 것) 그 명령만 쓰고, tests/test-inventory.json이 여기서 돌리지 않는다고 적은 파일(notRun, elsewhere)은
+// 줍지 않는다. 그래서 한 파일은 한 번만 돌고, 새 파일을 목록에 적는 것을 잊어도 빠지지 않는다(2026-11-28 목록 누락으로 main이 빨개졌다).
+// 수집한 명령은 requiredCommands 끝에 붙여, 전체·범위·샤드 실행과 목록 검사가 같은 명령 목록 하나를 본다.
+const AUTO_MODULE_TEST = /\.test\.(?:mjs|cjs)$/;
+function inventoryClaims() {
+  const inventory = JSON.parse(fs.readFileSync(path.join(testsDir, 'test-inventory.json'), 'utf8'));
+  const toRe = pattern => new RegExp('^' + pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*') + '$');
+  const patterns = [
+    ...(inventory.notRun || []).map(entry => entry.match),
+    ...(inventory.elsewhere || []).flatMap(group => group.match || []),
+  ];
+  const res = patterns.map(toRe);
+  return file => res.some(re => re.test(file));
+}
+function collectAutoModuleCommands(commands) {
+  const named = new Set(commands.filter(command => !command.args.includes('--check')).flatMap(command => command.args));
+  const claimed = inventoryClaims();
+  return fs.readdirSync(testsDir)
+    .filter(name => AUTO_MODULE_TEST.test(name))
+    .sort()
+    .map(name => `tests/${name}`)
+    .filter(file => !named.has(file) && !claimed(file))
+    .map(file => ({ label: file, args: ['--test', file], auto: true }));
+}
+requiredCommands.push(...collectAutoModuleCommands(requiredCommands));
+
 // The collection is exported so tests/test-inventory.test.js can prove every test
 // file is either run here, run by another job, or listed (with a reason) as not run.
 // Order and membership are exactly what the runner used inline before.
