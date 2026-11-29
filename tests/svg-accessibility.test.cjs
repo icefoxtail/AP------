@@ -65,6 +65,16 @@ test('SVG accessibility resolver replaces generic Korean internal alt summaries 
   assert.equal(mixedEnglish, '원과 두 접선. 원과 두 접선의 접점 및 두 직선의 교점을 나타낸 그림');
 });
 
+test('Korean measurement descriptions keep standard unit symbols in the rendered alt text', () => {
+  const { selectAccessibleAlt } = loadAccessibilityHelper();
+  const asset = 'assets/images/not-indexed.svg';
+  for (const unit of ['mm', 'cm', 'm', 'km', 'g', 'kg', 'ha']) {
+    const description = `어떤 양을 4 ${unit}로 나타낸 그림`;
+    assert.equal(selectAccessibleAlt(asset, 'problem', null, description, '문제 그림'), description);
+  }
+  assert.equal(selectAccessibleAlt(asset, 'problem', null, '4 cm long rectangular bar', '문제 그림'), '문제 그림');
+});
+
 test('SVG accessibility resolver skips unsafe, data, blob, cross-origin, and unknown asset refs', () => {
   const { createResolver } = loadAccessibilityHelper();
   const resolve = createResolver(records, { baseUrl: 'https://example.test/archive/engine.html' });

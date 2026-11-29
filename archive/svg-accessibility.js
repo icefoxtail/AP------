@@ -7,7 +7,8 @@
 
     const MATH_WORDS = new Set([
         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
-        'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'log', 'ln', 'lim', 'max', 'min', 'sqrt', 'pi', 'theta', 'alpha', 'beta', 'gamma', 'delta', 'omega'
+        'sin', 'cos', 'tan', 'cot', 'sec', 'csc', 'log', 'ln', 'lim', 'max', 'min', 'sqrt', 'pi', 'theta', 'alpha', 'beta', 'gamma', 'delta', 'omega',
+        'mm', 'cm', 'km', 'kg', 'ha'
     ]);
 
     function text(value) {
