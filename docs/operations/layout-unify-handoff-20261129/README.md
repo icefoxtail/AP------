@@ -14,17 +14,16 @@
 
 ### 미병합 (이어받을 것)
 
-21:50까지 올린 PR은 전부 병합됐습니다. 아래 7개는 **21:58에 시작해 22:20에 커밋·푸시로 끊은 작업**입니다(작업자 Opus, 별도 검수 없음 — 다음 창이 검수 뒤 병합). 모두 main(ac79929b94 부근) 기준 브랜치이고 PR은 없습니다.
+22:16까지 올린 PR은 전부 병합됐습니다. 아래 6개는 **21:58에 시작해 22:20에 커밋·푸시로 끊은 작업**입니다(작업자 Opus, **별도 검수 없음** — 다음 창이 검수 뒤 PR·병합). 모두 main(db2605be27 부근) 기준 브랜치이고 PR은 없습니다. 같은 때 시작한 일곱 번째(반 공통 모수)는 검수 PASS로 병합됐습니다(#3676). 작업자별 자세한 보고는 §10.
 
 | 일 | 브랜치 | 상태 (마감 기준) | 다음 할 일 |
 |---|---|---|---|
-| 도움말: 아카이브 클리닉 란(보기·출제) + 문제지 만들기 생성 이후 단계 | `claude/help-archive-clinic-20261129` | 【T1】 | 검수(화면에서 "?" 겹침·내용 대조) → PR → 병합 |
-| 도움말: APMS 서랍 메뉴 + 출제 흐름 | `claude/help-apms-drawer-20261129` | 【T2】 | 같음 |
-| 도움말: 학생 포털 들어가기·홈 | `claude/help-student-home-20261129` | 【T3】 | 같음(서비스 워커·버전 표기 확인) |
-| 반 공통 모수를 합집합으로 + 공통 목록 테스트 보강(공용 모듈) | `claude/clinic-common-cohort-20261129` | 【T5】 | 검수 → PR → 병합. `claude/clinic-issue-similar-20261129`와 같은 파일(`clinic-issue-core.js`, `?v=` 두 곳)을 고쳐 나중 것에서 충돌이 남 |
-| 오답 엔진 휴대폰 화면(≤640px) 그림 크기 규칙 | `claude/wrong-print-phone-figure-20261129` | 【T6】 | 검수(폭 390 전/후 그림) → PR → 병합 |
-| 단원별 기출 작은 결함 2건(보충 샤드 실패 반복 요청, 소단원 줄 숫자) | `claude/unit-past-small-fixes-20261129` | 【T7】 | 검수 → PR → 병합 |
-| 클리닉 출제에 유사 문제 포함 — 첫 단계(추천 계산을 공용 모듈로 + 테스트) | `claude/clinic-issue-similar-20261129` | 【T9】 | 화면(학생별 "유사 n개 더하기 / 목표 n문항까지") 붙이기 → 로컬 Worker로 실제 출제 확인 → 검수 → 병합 |
+| 도움말: 아카이브 클리닉 란(보기·출제) + 문제지 만들기 생성 이후 단계 | `claude/help-archive-clinic-20261129` | 커밋 9f404c5c33 푸시. **클리닉 란(보기 4장·출제 5장) 끝, 문제지 만들기 이후 단계는 미착수.** 검수 없음. help 테스트 12/12 | 검수(화면에서 "?" 겹침·내용 대조) → PR → 병합 |
+| 도움말: APMS 서랍 메뉴 + 출제 흐름 | `claude/help-apms-drawer-20261129` | 커밋 eb4a62583a 푸시. 기본 화면(선생님·원장)·클리닉 출력 센터 카드. **메뉴 4개 설명은 짐작(아래 보고).** 검수 없음. help 테스트 12/12 | 같음 |
+| 도움말: 학생 포털 들어가기·홈 | `claude/help-student-home-20261129` | 커밋 ec9e20cbee 푸시. 로그인 3장·홈 5장. 포털 버전 2026.11.29.3 → .4. 검수 없음. 관련 테스트 통과 | 같음(서비스 워커·버전 표기 확인) |
+| 오답 엔진 휴대폰 화면(≤640px) 그림 크기 규칙 | `claude/wrong-print-phone-figure-20261129` | 커밋 c71fcf0d1a 푸시(`apmath/wrong_print_engine.html` +18줄). 검수 없음. 관련 테스트 14개 통과 | 검수(폭 390 전/후 그림) → PR → 병합 |
+| 단원별 기출 작은 결함 2건(보충 샤드 실패 반복 요청, 소단원 줄 숫자) | `claude/unit-past-small-fixes-20261129` | 커밋 a71106c102 푸시. **1번(실패 기억 + 안내·다시 시도)만, 화면 확인 못 함. 2번은 미착수(원인 짐작만).** 검수 없음. 관련 테스트 129/129 | 검수 → PR → 병합 |
+| 클리닉 출제에 유사 문제 포함 — 첫 단계(추천 계산을 공용 모듈로 + 테스트) | `claude/clinic-issue-similar-20261129` | 커밋 68fc8a3fbc 푸시. **계산 + 테스트까지 끝, 화면은 미착수.** 검수 없음. clinic 테스트 114/114 | 화면(학생별 "유사 n개 더하기 / 목표 n문항까지") 붙이기 → 로컬 Worker로 실제 출제 확인 → 검수 → 병합 |
 
 ### 오늘 운영 병합한 것
 
@@ -47,6 +46,7 @@
 | 반·학년 공통 오답을 문항 UID로 집계(같은 문항 한 번만) | #3669 | 21:46 b12bfd54e9 |
 | 출제 성공 때 뜨던 거짓 "팝업 차단" 안내 제거 + 유형 클리닉도 UID 집계 | #3673 | 21:49 ac79929b94 |
 | 학생 클리닉 입구 테스트의 `?v=` 글자 고정 → "한 주소로 부른다" 검사 | #3675 | 22:08 b947a91180 |
+| 반 공통 오답의 모수를 "그 문항을 본 학생" 합집합으로 + 공통 목록 테스트 보강(검수 PASS) | #3676 | 22:16 497d92d033 |
 
 배포: Pages 배포 성공 확인은 a957c511(run 46255510497, 20:15경: #3602·#3605·#3598·#3611 포함)까지. **#3600 이후 병합분(#3600·#3647·#3637·#3659 …)을 담은 Pages 배포는 확인하지 못함**(등록 스냅샷 커밋이 생기면 시작됨) — §2 B. Worker 배포는 #3595·#3594 성공 확인(그 뒤 PR은 Worker 파일 변경 없음).
 
@@ -54,8 +54,8 @@
 
 ### A. 클리닉 (원장 최우선: "APMS 클리닉 기능이 그대로 아카이브로 오면서 정리")
 
-- [ ] **§1 미병합 7건 마무리** — 표의 "다음 할 일"대로. 클리닉 쪽 두 건(`clinic-common-cohort`, `clinic-issue-similar`)을 먼저.
-- [x] UID 집계(원장 21:17 "옛방식은 가고 지금 방식으로 가야지 uid집계로") — #3669·#3673 병합. 남은 것은 `clinic-common-cohort` 브랜치(반 공통 모수 합집합, 공통 목록의 모수·정답률·순서 테스트).
+- [ ] **§1 미병합 6건 마무리** — 표의 "다음 할 일"대로. 순서 권고: 휴대폰 그림 크기(학생이 바로 겪음) → 도움말 3건 → 단원별 기출 → 유사 포함(화면 붙이기).
+- [x] UID 집계(원장 21:17 "옛방식은 가고 지금 방식으로 가야지 uid집계로") — #3669·#3673·#3676 병합. 남은 작은 것: 유형 클리닉 반 범위의 모수(§10 "병합된 것의 후속").
 - [ ] **PR3 — 유사 문제 포함**(설계 §6 PR3): 학생별 "유사 n개 더하기 / 목표 n문항까지 채우기". 첫 단계(추천 계산을 공용 모듈로)는 `claude/clinic-issue-similar-20261129` — §1 표와 맨 아래 갱신 기록의 작업자 보고("다음 단계")부터 읽고 화면을 붙임. 완료 기준은 설계 문서.
 - [ ] **PR4 — APMS 입구를 아카이브로**(설계 §6 PR4): 서랍·반 화면 단추·월간 오답 줄·시험 결과 화면·학생 상세의 클리닉 입구가 `workspace.html?view=clinic&issue=1&clinic_class=…`을 열게. 그 전에 원장 확인이 남은 것: 유형 출제(최다빈출·최다오답·단원별), 선택 문항 시험 배정, 추천클리닉 반복 운영을 **쓰는지**(학생에게 가는 길이라 오늘은 지우지 않았음) / 학생 스스로 공부 기록(오답 다시 풀기·유사 풀어보기)을 선생님 클리닉 화면에 묶을지.
 - [ ] 작은 것
@@ -167,8 +167,8 @@
 
 ## 8. 작업 폴더·브랜치
 
-- 이 PC의 작업 폴더(`D:/AP-worktrees`): §1 표 7개 브랜치의 폴더가 그대로 있음 — `help-archive-20261129`, `help-apms-20261129`, `help-student-20261129`, `clinic-cohort-20261129`, `wrong-phone-fig-20261129`, `unit-small-20261129`, `clinic-similar-20261129`. 이 PC에서 이어 가면 그대로 쓰고, 병합되면 지움. 그 밖의 내 폴더는 병합 뒤 전부 삭제했음(인계 브랜치용 `handoff-20261129`는 마감 때 삭제).
-- origin에 있는 내 미병합 브랜치: §1 표의 7개 + 이 인계 브랜치. 다른 PC에서는 `git fetch origin <브랜치>` 뒤 `git worktree add <폴더> origin/<브랜치>`로 이어 갑니다.
+- 이 PC의 작업 폴더(`D:/AP-worktrees`): §1 표 6개 브랜치의 폴더가 그대로 있음 — `help-archive-20261129`, `help-apms-20261129`, `help-student-20261129`, `wrong-phone-fig-20261129`, `unit-small-20261129`(git 무시 파일 `archive/data/question_metadata.json`을 루트에서 복사해 둠 — 커밋 대상 아님), `clinic-similar-20261129`. 이 PC에서 이어 가면 그대로 쓰고, 병합되면 지움. 그 밖의 내 폴더는 병합 뒤 전부 삭제했음(인계 브랜치용 `handoff-20261129`는 마감 때 삭제).
+- origin에 있는 내 미병합 브랜치: §1 표의 6개 + 이 인계 브랜치. 다른 PC에서는 `git fetch origin <브랜치>` 뒤 `git worktree add <폴더> origin/<브랜치>`로 이어 갑니다.
 - 남의 것(건드리지 않음): `refactor-*` 워크트리, 루트 `.claude/worktrees/refactor-main-20261124`.
 - 새 워크트리에는 git 무시 생성 파일 `archive/data/question_metadata.json`(105MB)이 없어 그것을 읽는 테스트 몇 개가 ENOENT로 실패합니다(수정과 무관) — 루트 체크아웃의 파일을 복사하거나 CI에 맡깁니다.
 
@@ -188,7 +188,47 @@
 - 21:20 인계 브랜치 방식으로 전면 다시 씀(읽을 순서·상태 표·작업 목록·지키는 것·도구).
 - 21:32 #3653, 21:37 #3660, 21:46 #3669, 21:49 #3673 병합 → 21:50 기준 내 PR 전부 병합.
 - 21:58 원장 "30분동안 더 할 수 있는 거 없나? 병렬로 돌려도 이것밖에 못한거야?" / "22시 30분까지만 커밋 푸시하면 돼 최대한 많이" → Opus 작업자 7명을 한꺼번에 시작(§1 표), 22:20에 커밋·푸시로 끊음. 작업자별 보고는 아래.
-【작업자 보고】
+
+### 작업자 보고 — 유사 포함 첫 단계 (`claude/clinic-issue-similar-20261129`, 68fc8a3fbc)
+- 한 것: APMS의 유사 추천 붙이기 계산을 공용 모듈 `ClinicIssueCore`로 옮김 — `planBatchTargets`(학생별 목표: 틀린 문항 없으면 skip, 목표 이상이면 full, 아니면 need, 최대 400), `batchSummaryText`, `findSimilarBase`(`similarOf` 꼬리표), `buildRecommendationPrintItem(ctx, candidate, baseItems, verification)`(원본 확인이 VERIFIED가 아니면 null), `appendRecommendationItems(ctx, payload, getSelectedItems, getVerification)`(틀린 문항 뒤에 붙임, 같은 UID 제외, `{addedCount, addedByStudent}`), `verifyPerStudent(groups, verifyGroup, hooks)`(한 학생 실패해도 나머지 진행). APMS 쪽 `clinicPrint*` 함수는 얇은 감싸개. 새 테스트 `tests/clinic-issue-similar.test.js` 4개(목표 계산, 중복 제외, 한 학생 실패, 옮기기 직전 main의 clinic-print.js와 같은 표본으로 `deepEqual`). 5개 파일 +356/−113. NOT_RUN: 화면, 로컬 Worker 출제.
+- 다음 단계(이어받는 순서):
+  1. `apmath/js/clinic-print.js`의 `clinicPrintVerifyBatchRecommendations`(약 5859줄)는 아직 안 옮김. 그 반복문을 `Core.verifyPerStudent`로 감쌈. 주의: 지금 코드는 원본 복원을 마친 뒤 상태를 고치기 전에 `clinicPrintRecommendationState !== state`를 봄 → 감싸개의 `verifyGroup` 안에서 상태를 고치기 직전에 그 검사를 하고, 바뀌었으면 고치지 않고 돌아가며 `shouldStop`이 null을 돌려주게. 실패 학생 문항의 `validationErrors.set`은 `hooks.onError`로.
+  2. `apmath/js/clinic-recommendations.js`는 전역 상태를 안 쓰는 UMD라 아카이브에서 바로 불러도 됨. 기대는 쪽은 clinic-print.js의 호출부(3548·3636·3687줄 `window.ClinicRecommendations.build`)와 입력을 만드는 `clinicPrintBuildPerStudentRecommendations`(약 3450줄대)·`clinicPrintLoadRecommendations`. 아카이브에서는 카탈로그와 유형 사다리를 `archive2-derive.js` 것으로 넘김(설계 §6 PR3).
+  3. 아카이브 화면(`archive/archive2-clinic.js`, `archive2-clinic-model.js`) 학생별 모드에 "유사 n개 더하기 / 목표 n문항까지" 칸: `Core.planBatchTargets` → 학생마다 `ClinicRecommendations.build` → 원본 확인(clinic-print.js의 `clinicPrintRestoreRecommendationSources`·`clinicPrintFindRecommendationRecord`에 해당하는 아카이브 쪽 복원)을 `Core.verifyPerStudent`로 → `Core.appendRecommendationItems` → `buildWrongClinicRequest`. 요약 줄 `틀린 a + 유사 b`는 plan의 wrongCount와 `addedByStudent`로. payload 모양·Worker는 그대로(모자란 서버 필드는 이번 범위에서 발견 못 함).
+  4. clinic-print.js나 공용 모듈을 다시 고치면 두 html의 `?v=`를 새 값으로. `clinic-common-cohort` 브랜치(또는 PR #3676 병합분)와 `clinic-issue-core.js`·`?v=` 줄에서 충돌이 나므로 main을 먼저 병합.
+
+### 작업자 보고 — 도움말: 아카이브 클리닉 란 (`claude/help-archive-clinic-20261129`, 9f404c5c33)
+- 한 것: `shared/help/content/archive.js` +106 — 화면 키 `clinic`(view=clinic)·`clinicIssue`(반이 골라졌고 issue=1). 보기 카드 4장(반·학생 고르기, 문제·정답·해설·삭제, 출제별 보기, 새 클리닉 출제), 출제 카드 5장(①무엇을 ②받을 학생 ③어느 시험 — 1달 기본·더 보기 1달 반 ④제목과 요약 ⑤미리보기 → 출제, 실패하면 "학생에게 가지 않았습니다"). `archive/workspace.html` 내용 파일 `?v=` 1줄, `tests/help-module.test.js` 선택자 찾는 목록에 `archive2-clinic*.js` 추가. 화면 4장(PC·폰 × 보기·출제) "?" 겹침 0, 가로 넘침 0, 새는 요청 0건. 그림 `D:/AI_WS/tmp/help-archive2/shots/`.
+- NOT_RUN: 가짜 클리닉 목록이 비어 문제·정답·해설·삭제 단추 짚기와 출제 실패 문구 장면은 화면으로 못 봄.
+- 남은 것: **문제지 만들기의 생성 이후 단계**. 지금 `compose` 도움말에 "문제지 만들고 문제 바꾸기"·"문제지 저장하고 출력하기" 카드가 이미 있으니, 생성 뒤 툴바를 그리는 파일(`archive2-workspace.js`가 아님)을 찾아 실제 단추 이름과 맞는지 보고 빠진 단계를 더함.
+
+### 작업자 보고 — 도움말: 학생 포털 (`claude/help-student-home-20261129`, ec9e20cbee)
+- 한 것: `shared/help/content/student.js` +93 — 화면 키 `login`(카드 3장: 이름과 PIN으로 로그인, 안 될 때, 휴대폰 홈 화면에 추가)·`home`(카드 5장: 내 시험지, 최근 시험지 이어 하기, 틀린 문제 스스로 다시 풀기, 선생님이 낸 오답 클리닉, 학습 플래너·실험실). 포털 버전은 `tools/bump-student-portal-version.mjs --write`로 .3 → .4(`apmath/student/index.html`·`sw.js`·`manifest.json`·`student-version.json`). 화면(390·1366 × 로그인·홈) "?" 겹침 없음, 새는 요청 0건. 그림 `D:\AI_WS\tmp\help-student2\`.
+- 화면과 맞춘 점: 로그인은 "번호"가 아니라 **이름 + 개인 PIN**. 오답 클리닉은 홈에 바로 있지 않고 "학습 기록 · 오답 복습" → "오답 클리닉". 로그인·홈은 처음 들어오면 따라 하기가 저절로 한 번 뜸(시험 입력 화면은 안 뜸).
+- 병합 때 주의: main에서 다른 PR이 포털 버전을 먼저 올렸으면 버전 파일에서 충돌 — main을 병합한 뒤 `bump-student-portal-version.mjs --write`를 다시.
+
+### 작업자 보고 — 오답 엔진 휴대폰 그림 크기 (`claude/wrong-print-phone-figure-20261129`, c71fcf0d1a)
+- 원인: 오답 엔진은 휴대폰(`fit=screen`)에서도 A4 쪽을 만든 뒤 화면 폭에 맞춰 줄여 보이는데, `archive/figure-size.css:24`의 `@media not screen and (max-width: 640px)`이 휴대폰 폭에서 규칙 전체를 꺼서 쪽 안 그림이 옛 등급 규칙(`wrong_print_engine.html:112-165`)을 따름 → 같은 쪽인데 그림이 PC보다 커져 칸이 넘치고 2번 그림 아래가 잘림.
+- 수정: `apmath/wrong_print_engine.html` +18줄 — 이 화면에서만 `figure-size.css`의 휴대폰 제외 조건을 실행 중에 `all`로 넓히는 작은 스크립트. `figure-size.js/.css` 값·파일은 그대로.
+- 전/후(19 신흥중 1~3번, 폭 390): 쪽 안 문제 그림 285×218 → 237×182px(PC와 같음), 화면 표시 약 134×103 → 112×86px. 2번 그림 잘림 없어짐(메인이 후 그림 확인). PC 1366 문제 모드는 전/후 PNG가 바이트 단위로 같음. 그림 `D:\AI_WS\tmp\wrong-phone-fig\`. 새는 요청 0건.
+- 검수 때 볼 것: 스타일시트 규칙을 실행 중에 바꾸는 방식이 괜찮은지(대안: `figure-size.css`에 오답 엔진용 조건을 한 줄 더 두기), 화면 표시가 16%쯤 작아진 것이 휴대폰에서 읽기에 괜찮은지, 해설 모드 PC 전/후, 실제 인쇄. `file://`로 열면 적용되지 않음(운영 http는 됨).
+
+### 병합된 것의 후속 — 반 공통 모수 (#3676)
+- 유형 클리닉의 **반 범위**(`apmath/js/clinic-print.js:4612` 부근 `clinicPrintGetScopeWrongItems`)는 아직 옛 모수("시험 모수 중 최댓값")를 씀. 같게 하려면 공용 모듈이 `buildClassSourceCohorts`를 밖으로 내놓고 거기서 넘겨야 함(작음).
+- 공통 목록 정렬은 정답률 **높은** 순(옮기기 전과 같음). 출력 화면은 `clinic-print.js` 4666행 부근에서 고른 정렬로 다시 줄 세움.
+- 한 시험 묶음 안에서 일부 응시만 `question_count`가 0인 옛 자료면, 맞힌 학생이 모수에서 빠질 수 있음(틀린 학생은 항상 들어감).
+
+### 작업자 보고 — 단원별 기출 작은 결함 (`claude/unit-past-small-fixes-20261129`, a71106c102)
+- 1번(한 것): `archive/unit-past-exams.js` +20/−3 — 보충 샤드 받기에 실패한 학년을 `supplementFailed`에 기억해 칸을 눌러도 다시 요청하지 않음. 출처 칸에 "기출 밖 문항을 더 받아 오지 못했습니다. 지금은 받아 둔 문항만 씁니다." + [다시 시도](`gridSupplementRetry()`). `unit-past-exams.html` `?v=`. 테스트 129/129.
+- 1번 NOT_RUN: 실패 안내 화면, 클릭마다 요청이 늘지 않는지, 다시 시도 복구. 이유: 로컬(워크트리·루트 모두)에 `archive/data/archive2-catalog-shards-v1/`가 없어 화면이 전체 묶음 경로로 뜨고 보충 샤드 경로가 돌지 않음. 확인하려면 로컬에 샤드를 먼저 생성한 뒤 `D:/AI_WS/tmp/unit-small/shot.mjs`의 2단계(보충 샤드 abort, 칸 4번 클릭, 다시 시도).
+- 2번(미착수, 코드만 읽은 판단): 소단원 줄 칸은 단원 칸과 같은 `gridCellHtml`이라 표시 문제가 아님. 소단원 숫자는 `unit-past-exams-core.js` `countGrid`(2055행 부근)가 `tree.childKeyOf(unit.key, record)`가 키를 돌려준 문항만 셈 → 유형은행·유사 문항에서는 `childKeyOf`가 빈 값을 돌려주는 것으로 보임. 고칠 곳은 중단원 tree 모듈(`treeApi().createTree`)의 `childKeyOf`가 보충 문항의 소단원 정보를 읽게 하는 것. tree 모듈과 보충 문항 필드는 아직 안 열어 봄.
+
+### 작업자 보고 — 도움말: APMS (`claude/help-apms-drawer-20261129`, eb4a62583a)
+- 한 것: `shared/help/content/apms.js` +약 165줄, `apmath/index.html` 내용 파일 `?v=` 1줄. "?"가 서랍이 있는 기본 화면과 클리닉 출력 센터에서도 보임(화면 고르는 순서: 출력 센터 → 원내평가·OMR → 기본 화면, 서랍의 `data-role="admin"`으로 원장 화면 구분). 기본 화면(선생님): 출제 흐름 카드(시험 배정 → OMR 응시 → 결과 → 클리닉에서 출제하기 → 학생 포털 클리닉) + 서랍 구역별 메뉴 한 줄 설명. 원장: 원장 서랍 구역 설명. 출력 센터: 출제 기준 → 시험 → 학생 → 미리보기 → 출제하기 5장(실패 안내 포함). 세 화면 모두 처음 들어올 때 저절로 뜨지 않음. 화면 4장(PC·폰 × 기본·출력 센터), 새는 요청 0건. 그림 `D:\AI_WS\tmp\help-apms2\`.
+- **EVIDENCE_DEBT**: 메뉴 설명 중 **관리 · 시스템 동기화 · 수업자료 · 리포트 센터**는 함수 이름으로 짐작해 씀(실제 화면 미확인). 검수 때 실제 화면과 맞출 것. 원장 화면은 찍지 않음. 그림 4장 중 2장만 작업자가 직접 봄.
+- 모듈 쪽 관찰(고치지 않음): 패널이 열려 있을 때 패널이 "?" 단추를 덮어 "?"를 다시 눌러 닫을 수 없음(닫기 단추·Esc로는 닫힘) — `shared/help/ap-help.js`.
+
+- 22:20 작업자 7명 모두 커밋·푸시 완료. #3676(반 공통 모수)은 검수 PASS로 22:16 병합. 나머지 6개 브랜치는 검수 없이 origin에 있음(§1 표). 인계 브랜치 최종 푸시.
 
 ## 11. 회고 — 다음 창이 다르게 할 것
 
