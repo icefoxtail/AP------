@@ -218,6 +218,32 @@
     return { rows: all.filter(showMore ? inMore : inMonth), moreCount };
   }
 
+  // ---- 학년 공통 ----
+  // exam-sessions/by-grade?class=&grade=&from=&to= 주소. APMS clinicPrintRefreshGradeClinicData와 같은 인자, 기간은 출제 시험 목록 창.
+  function gradeRoute(classId, grade, { from, to } = {}) {
+    const params = new URLSearchParams({ class: text(classId), grade: text(grade), from: text(from), to: text(to) });
+    return `/exam-sessions/by-grade?${params.toString()}`;
+  }
+  const GRADE_TABLES = ["classes", "class_students", "students", "assignments", "sessions", "wrong_answers", "blueprints", "exclusions"];
+  // by-grade 응답 -> ClinicIssueCore ctx.gradeData 한 칸. APMS처럼 표가 빠진 응답은 실패로 본다(던진다).
+  function buildGradeData(res, { from, to } = {}) {
+    if (!res || res.success !== true || res.error || !GRADE_TABLES.every((name) => Array.isArray(res[name]))) {
+      throw Object.assign(new Error(text(res?.error || res?.message) || "학년 전체 조회 응답을 확인할 수 없습니다."), { badResponse: true });
+    }
+    return { ...res, result_items: Array.isArray(res.result_items) ? res.result_items : [],
+      assignment_questions: Array.isArray(res.assignment_questions) ? res.assignment_questions : [], from, to, status: "ready" };
+  }
+  // 학년 자료의 반 목록을 db.classes에 합친다(APMS clinicPrintMergeDbRows('classes')와 같은 뜻: 같은 id는 서버 값이 이긴다).
+  // 공용 모듈은 db.classes의 그 반 grade로 학년 반을 찾으므로, 서버가 정규화한 학년 이름을 그 반에 넣는다.
+  function withGradeClasses(db, gradeData, classId) {
+    if (gradeData?.status !== "ready") return db;
+    const byId = new Map((db?.classes || []).map((row) => [text(row.id), row]));
+    for (const row of gradeData.classes || []) if (text(row?.id)) byId.set(text(row.id), { ...byId.get(text(row.id)), ...row, id: text(row.id) });
+    const own = byId.get(text(classId));
+    if (own && text(gradeData.grade)) byId.set(text(classId), { ...own, grade: text(gradeData.grade) });
+    return { ...db, classes: [...byId.values()] };
+  }
+
   // 시험 한 줄에 쓰는 응시 학생 수(같은 학생이 두 번 응시해도 한 명)
   function examTakers(group) {
     return new Set((group?.sessions || []).map((s) => text(s?.student_id)).filter(Boolean)).size;
@@ -233,20 +259,33 @@
   // 고른 값 -> 출제 요약과 서버로 보낼 본문. core = ClinicIssueCore(화면은 window의 것을, 테스트는 require한 것을 넘긴다).
   // mode student: 고른 학생 중 고른 시험에 오답이 있는 학생만 받는다(오답 0인 학생은 빈 문제지가 생기지 않게 빼고 skipped로 알린다).
   // mode class : 반 전체 통계의 공통 오답을 고른 학생 모두가 같은 문항으로 받는다.
+  // mode grade : 그 반 학년의 모든 반 응시를 모아 학년 공통 오답(중복 뺀 문항)을 고른 학생 모두가 받는다.
+  //              ctx.gradeData에 그 반의 학년 자료(by-grade)가 ready여야 한다. 없거나 받는 중·실패면 낼 수 없다.
   function issuePlan(core, ctx, classId, { mode = "student", examKeys = [], studentIds = [], title = "" } = {}) {
-    const issueMode = mode === "class" ? "class" : "student";
+    const issueMode = ["class", "grade"].includes(mode) ? mode : "student";
     const exams = (examKeys || []).map(String).filter(Boolean);
     const chosen = [...new Set((studentIds || []).map(text).filter(Boolean))];
-    const base = { mode: issueMode, examCount: exams.length, chosenCount: chosen.length, recipients: [], skipped: [], itemCount: 0, perStudent: [], payload: null, request: null };
+    const base = { mode: issueMode, examCount: exams.length, chosenCount: chosen.length, recipients: [], skipped: [], itemCount: 0, perStudent: [], classCount: 0, payload: null, request: null };
+    if (issueMode === "grade") {
+      const status = ctx?.gradeData?.get?.(text(classId))?.status;
+      if (status !== "ready") return { ...base, canIssue: false, reason: status === "loading" ? "grade-loading" : status === "error" ? "grade-error" : "grade-missing" };
+      if (!text(core.getClassGrade(ctx, classId))) return { ...base, canIssue: false, reason: "no-grade" };
+    }
     if (!exams.length) return { ...base, canIssue: false, reason: "no-exam" };
     if (!chosen.length) return { ...base, canIssue: false, reason: "no-student" };
     const payload = core.buildPayload(ctx, classId, {
       mode: issueMode, selectedExamKeys: exams, selectedStudentIds: chosen,
       headerOptions: text(title) ? { title: text(title) } : null,
     });
-    const names = new Map(core.getClassStudents(ctx, classId).map((s) => [text(s.id), text(s.name) || "이름 없음"]));
+    const pool = issueMode === "grade" ? core.getGradeStudents(ctx, classId) : core.getClassStudents(ctx, classId);
+    const names = new Map(pool.map((s) => [text(s.id), text(s.name) || "이름 없음"]));
+    const classOf = new Map(pool.map((s) => [text(s.id), text(s.classId || classId)]));
     let recipients, perStudent, itemCount;
-    if (issueMode === "student") {
+    if (issueMode === "grade") {
+      itemCount = (payload.gradeWrongItems || []).length;
+      recipients = itemCount ? chosen.filter((id) => names.has(id)) : [];
+      perStudent = recipients.map((id) => ({ id, name: names.get(id), count: itemCount }));
+    } else if (issueMode === "student") {
       const counts = new Map((payload.students || []).map((row) => [text(row.studentId), (row.wrongItems || []).length]));
       recipients = chosen.filter((id) => (counts.get(id) || 0) > 0);
       perStudent = recipients.map((id) => ({ id, name: names.get(id) || "이름 없음", count: counts.get(id) }));
@@ -259,7 +298,21 @@
     const skipped = chosen.filter((id) => !recipients.includes(id)).map((id) => ({ id, name: names.get(id) || "이름 없음" }));
     const request = recipients.length ? core.buildWrongClinicRequest(ctx, classId, payload, recipients) : null;
     const reason = !itemCount ? "no-wrong" : !recipients.length ? "no-recipient" : "";
-    return { ...base, recipients, skipped, itemCount, perStudent, payload, request, canIssue: !reason, reason };
+    const classCount = new Set(recipients.map((id) => classOf.get(id) || text(classId))).size;
+    return { ...base, recipients, skipped, itemCount, perStudent, classCount, payload, request, canIssue: !reason, reason };
+  }
+
+  // 학년 공통 요약 줄: 받는 학생을 반별로 센다 [{ classId, className, count }] (반 이름 순)
+  function gradeRecipientsByClass(core, ctx, classId, recipients) {
+    const want = new Set((recipients || []).map(text));
+    const byClass = new Map();
+    for (const s of core.getGradeStudents(ctx, classId)) {
+      if (!want.has(text(s.id))) continue;
+      const key = text(s.classId);
+      if (!byClass.has(key)) byClass.set(key, { classId: key, className: text(s.className) || "반", count: 0 });
+      byClass.get(key).count += 1;
+    }
+    return [...byClass.values()].sort((a, b) => byName(a.className, b.className));
   }
 
   // 미리보기는 학생 한 명 것만 보낸다(학생별이면 그 학생 문항, 반 공통이면 공통 문항 그대로).
@@ -275,7 +328,11 @@
     "no-exam": "오답을 모을 시험을 고르세요.",
     "no-student": "받을 학생을 고르세요.",
     "no-wrong": "고른 시험에서 고른 학생들의 오답이 없습니다. 다른 시험이나 학생을 골라 보세요.",
-    "no-recipient": "받을 학생 중 이 반 명단에 있는 학생이 없습니다.",
+    "no-recipient": "받을 학생 중 이 반(학년) 명단에 있는 학생이 없습니다.",
+    "grade-loading": "학년 자료를 받는 중입니다. 잠시만 기다려 주세요.",
+    "grade-error": "학년 자료를 받지 못해 학년 공통으로 낼 수 없습니다. 다시 시도해 주세요.",
+    "grade-missing": "학년 자료를 아직 받지 않았습니다.",
+    "no-grade": "이 반의 학년이 정해져 있지 않아 학년 공통으로 낼 수 없습니다. APMS 반 설정에서 학년을 넣어 주세요.",
   };
   const issueReasonText = (reason) => ISSUE_REASONS[reason] || "";
 
@@ -292,6 +349,7 @@
   return {
     issueDate, monthAgo, isOld, todayKst, scopeLabel, flatten, filterByPeriod,
     summarizeStudents, studentRows, groupBySet, packetUrl, newClinicUrl, errorKind,
-    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, examTakers, defaultIssueTitle, issuePlan, previewPayload, issueReasonText, issueFailureText,
+    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, examTakers, defaultIssueTitle, issuePlan,
+    gradeRoute, buildGradeData, withGradeClasses, gradeRecipientsByClass, previewPayload, issueReasonText, issueFailureText,
   };
 });
