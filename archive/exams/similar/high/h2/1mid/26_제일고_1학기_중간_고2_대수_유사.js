@@ -1319,6 +1319,10 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_대수.js#q23",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_제일고_1학기_중간_고2_대수_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_제일고_1학기_중간_고2_대수_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_제일고_1학기_중간_고2_대수_유사_plans/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_제일고_1학기_중간_고2_대수_유사/q23-solution.svg",
+    "solutionImageAlt": "왼쪽의 직선 y=x+7이 (-2,5)에서 열린 점으로 끝난다. (-2,4) 닫힌 점에서 지수곡선이 (-1,0)으로 내려간 뒤 우상향하여 y=4 점근선에 접근한다. x=-2의 두 점이 서로 다른 높이에 있는 불연속 그래프이다.",
+    "solutionImageCaption": "왼쪽의 직선 y=x+7이 (-2,5)에서 열린 점으로 끝난다. (-2,4) 닫힌 점에서 지수곡선이 (-1,0)으로 내려간 뒤 우상향하여 y=4 점근선에 접근한다. x=-2의 두 점이 서로 다른 높이에 있는 불연속 그래프이다.",
+    "solutionImageSize": "full"
   }
 ];

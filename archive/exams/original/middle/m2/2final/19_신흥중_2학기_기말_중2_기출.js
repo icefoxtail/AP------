@@ -70,7 +70,11 @@ window.questionBank = [
       "midUnit": "삼각형의 무게중심",
       "l3": "중선과 무게중심",
       "l4": "2:1 비"
-    }
+    },
+    "solutionImage": "assets/images/19_신흥중_2학기_기말_중2_기출/q1-solution.svg",
+    "solutionImageAlt": "E는 AC의 중점이므로 AC=8, AE=EC=4이다. BG=6이고 무게중심 G는 중선 BE를 꼭짓점 B 쪽에서 2:1로 나누므로 GE=3이다.",
+    "solutionImageCaption": "E는 AC의 중점이므로 AC=8, AE=EC=4이다. BG=6이고 무게중심 G는 중선 BE를 꼭짓점 B 쪽에서 2:1로 나누므로 GE=3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,

@@ -339,7 +339,11 @@ window.questionBank = [
     "subUnitKey": "M1-03-LINEAR_EQUATION_WORD",
     "subUnit": "일차방정식의 활용",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/AP수학학원_1학기_기말_중1_모의고사_1회/q12-solution.svg",
+    "solutionImageAlt": "동생 출발 0분, 형 출발 12분, 만난 때 20분의 세 시각과 형이 출발한 후 8분의 간격을 시간축에 표시한다.",
+    "solutionImageCaption": "동생 출발 0분, 형 출발 12분, 만난 때 20분의 세 시각과 형이 출발한 후 8분의 간격을 시간축에 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
