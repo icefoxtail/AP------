@@ -28,6 +28,8 @@ function load(db) {
     toast() {}
   };
   vm.createContext(context);
+  // 출제 계산 공용 모듈을 같은 context에 먼저 싣는다(브라우저에서 index.html이 먼저 부르는 것과 같다).
+  vm.runInContext(require('fs').readFileSync(require('path').join(__dirname, '../shared/clinic/clinic-issue-core.js'), 'utf8'), context);
   vm.runInContext(clinicPrintSource, context, { filename: 'clinic-print.js' });
   return context;
 }

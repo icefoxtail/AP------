@@ -54,6 +54,7 @@ const server = http.createServer((req, res) => {
             window.showModal = (title, markup) => { document.body.innerHTML = '<main id="modal-body">' + markup + '</main>'; };
             window.toast = () => {};
         });
+        await page.addScriptTag({ path: path.join(root, 'shared/clinic/clinic-issue-core.js') });
         await page.addScriptTag({ path: path.join(root, 'apmath/js/clinic-print.js') });
         await page.evaluate(() => openClinicPrintCenter('c1'));
         await page.locator('.clinic-print-mode-card[data-mode="grade"]').click();
