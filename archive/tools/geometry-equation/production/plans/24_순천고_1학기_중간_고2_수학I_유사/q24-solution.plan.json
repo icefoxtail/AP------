@@ -1,0 +1,33 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 6, -2, 7],
+    "curves": [
+      {"id": "f", "kind": "EXPONENTIAL", "base": "4/3", "shiftX": "-1", "coefficients": ["1", "1", "2"], "domain": ["-1", "5"], "color": "BLUE", "label": "f"},
+      {"id": "g", "kind": "EXPONENTIAL", "base": "4/3", "shiftX": "2", "coefficients": ["1", "1", "-1"], "domain": ["-1", "5"], "color": "WARM", "label": "g"},
+      {"id": "line", "kind": "LINE", "coefficients": ["43/9", "-1"], "domain": ["-1", "6"], "color": "GREEN", "label": "y=-x+43/9"}
+    ],
+    "axisTickValues": {"x": ["1", "5/2", "4"], "y": ["41/18"]},
+    "overlays": {
+      "points": [
+        {"id": "O", "x": "0", "y": "0"},
+        {"id": "A", "x": "1", "y": "34/9", "coordinates": true},
+        {"id": "B", "x": "4", "y": "7/9", "coordinates": true},
+        {"id": "M", "x": "5/2", "y": "41/18", "coordinates": true}
+      ],
+      "polygons": [{"id": "triangle", "points": ["O", "A", "B"], "fill": "LIGHT"}]
+    }
+  },
+  "sourceQuote": "삼각형 $OAB$의 넓이 $S$",
+  "caption": "밑 4/3인 두 지수곡선과 기울기 -1인 직선, 삼각형 OAB와 중점 M을 표시한다.",
+  "accessibilityDescription": "지수곡선 f와 그것을 오른쪽 세 칸 아래쪽 세 칸 옮긴 g, 기울기 마이너스 일인 교선에서 A와 B, 그 중점 M 및 삼각형 OAB를 나타낸다.",
+  "sourceConditions": [
+    {"id": "f", "condition": "f(x)=(4/3)^(x+1)+2이다.", "mappedTo": "graphPlan.curves[0]"},
+    {"id": "g", "condition": "g(x)=(4/3)^(x-2)-1이다.", "mappedTo": "graphPlan.curves[1]"},
+    {"id": "slope", "condition": "두 점을 지나는 직선의 기울기는 -1이다.", "mappedTo": "graphPlan.curves[2].coefficients"},
+    {"id": "middle", "condition": "중점의 x좌표는 5/2이다.", "mappedTo": "graphPlan.overlays.points[3].x"},
+    {"id": "area", "condition": "원점과 교점 두 개가 삼각형을 이룬다.", "mappedTo": "graphPlan.overlays.polygons[0].points"}
+  ],
+  "newVisualInformation": ["현행 해설의 A B M 정확 좌표", "삼각형 OAB의 경계와 두 곡선의 평행이동"]
+}

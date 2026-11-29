@@ -1,0 +1,33 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 7, -1, 10],
+    "curves": [
+      {"id": "log", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["4", "1", "-1", "0"], "domain": ["5/4", "13/2"], "color": "BLUE", "label": "f"},
+      {"id": "exp", "kind": "EXPONENTIAL", "base": "2", "shiftX": "3", "coefficients": ["1", "1", "0"], "domain": ["0", "13/2"], "color": "WARM", "label": "g"}
+    ],
+    "axisTickValues": {"x": ["3", "5", "6"], "y": ["4", "8"]},
+    "overlays": {
+      "points": [
+        {"id": "A", "x": "3", "y": "4", "coordinates": true},
+        {"id": "B", "x": "5", "y": "4", "coordinates": true},
+        {"id": "C", "x": "6", "y": "8", "coordinates": true},
+        {"id": "D", "x": "5", "y": "8", "coordinates": true}
+      ],
+      "polygons": [{"id": "abcd", "points": ["A", "B", "C", "D"], "fill": "LIGHT"}],
+      "segments": [{"id": "bd", "from": "B", "to": "D", "dashed": true}]
+    }
+  },
+  "sourceQuote": "사다리꼴 $ABCD$에서",
+  "caption": "로그·지수곡선과 A(3,4), B(5,4), C(6,8), D(5,8)의 사다리꼴을 그린다.",
+  "accessibilityDescription": "파란 로그곡선과 주황 지수곡선 사이의 A B C D를 선분으로 연결하고, AB와 DC가 수평이고 BD가 수직인 사다리꼴을 나타낸다.",
+  "sourceConditions": [
+    {"id": "log", "condition": "y=4log₂(x-1)이다.", "mappedTo": "graphPlan.curves[0].coefficients"},
+    {"id": "exp", "condition": "y=2^(x-3)이다.", "mappedTo": "graphPlan.curves[1].shiftX"},
+    {"id": "ab", "condition": "AB=2, AB는 수평이다.", "mappedTo": "graphPlan.overlays.points[1].x"},
+    {"id": "bd", "condition": "BD=4, BD는 수직이다.", "mappedTo": "graphPlan.overlays.segments[0]"},
+    {"id": "polygon", "condition": "ABCD의 넓이를 구한다.", "mappedTo": "graphPlan.overlays.polygons[0].points"}
+  ],
+  "newVisualInformation": ["해설에서 계산한 네 점의 정확한 좌표", "AB·DC 수평과 BD 수직, 사다리꼴 면적을 이루는 실제 경계"]
+}
