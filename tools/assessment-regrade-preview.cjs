@@ -2,7 +2,7 @@
 'use strict';
 // 평가 팩 정답 변경(#3625) 재채점 미리 보기 도구.
 // 입력: 정답 변경 TSV + 운영에서 읽기 전용 SELECT로 내보낸 결과 행 JSON.
-// 출력: 바뀌는 결과 목록(JSON)과 적용용 SQL 초안(파일). DB에는 아무것도 쓰지 않는다.
+// 출력: 문항별 판정과 근거가 충분한 세션의 점수 미리 보기(JSON).
 // 절차: docs/operations/Assessment_Regrade_Answer_Changes_Procedure.md
 
 const fs = require('fs');
@@ -16,22 +16,37 @@ function parseAnswerChangesTsv(text) {
   if (!lines.length) return [];
   const header = lines[0].split('\t');
   const col = name => header.indexOf(name);
-  for (const name of ['packId', 'no', 'oldAnswer', 'newAnswer']) {
+  for (const name of ['packId', 'no', 'oldAnswer', 'newAnswer', 'stemChoicesUnchanged']) {
     if (col(name) < 0) throw new Error(`answer-changes TSV missing column: ${name}`);
   }
-  return lines.slice(1).map(line => {
+  const seen = new Set();
+  return lines.slice(1).map((line, index) => {
     const cells = line.split('\t');
-    return {
+    const change = {
       packId: String(cells[col('packId')] || '').trim(),
       no: Number(cells[col('no')]),
       oldAnswer: cells[col('oldAnswer')] || '',
-      newAnswer: cells[col('newAnswer')] || ''
+      newAnswer: cells[col('newAnswer')] || '',
+      sameQuestionAndChoices: cells[col('stemChoicesUnchanged')]?.trim() === 'Y'
     };
-  }).filter(change => change.packId && Number.isInteger(change.no) && change.no > 0);
+    const key = changeKey(change.packId, change.no);
+    if (!change.packId || !Number.isSafeInteger(change.no) || change.no < 1 ||
+        !normalizeAnswer(change.oldAnswer) || !normalizeAnswer(change.newAnswer) || seen.has(key)) {
+      throw new Error(`invalid or duplicate answer change at TSV row ${index + 2}`);
+    }
+    seen.add(key);
+    return change;
+  });
 }
 
 function changeKey(packId, no) {
   return `${String(packId || '').trim()}#${Number(no)}`;
+}
+
+function readCorrect(value) {
+  if (value === 1 || value === '1') return 1;
+  if (value === 0 || value === '0') return 0;
+  return null;
 }
 
 // 결과 행 하나를 새 정답으로 다시 판정한다.
@@ -41,9 +56,9 @@ function changeKey(packId, no) {
 //   needs_paper     - 학생 답 없음 + 옛 기준 오답: 새 정답과 같은 답을 썼는지 알 수 없음(시험지 확인 필요)
 //   unanswered      - 채점되지 않았거나 답을 안 씀: 바꾸지 않음
 //   same_answer     - 옛/새 정답이 정규화 후 같음: 바꾸지 않음
+//   needs_review    - 발문·보기가 동일하다는 근거가 없거나 기존 정오와 기록이 모순됨
 function regradeItem(row, change) {
-  const oldCorrect = row.is_correct === 1 || row.is_correct === '1' ? 1
-    : row.is_correct === 0 || row.is_correct === '0' ? 0 : null;
+  const oldCorrect = readCorrect(row.is_correct);
   const base = {
     sessionId: row.session_id,
     orderNo: Number(row.order_no),
@@ -53,7 +68,12 @@ function regradeItem(row, change) {
     newCorrect: oldCorrect,
     changed: false
   };
-  if (normalizeAnswer(change.oldAnswer) === normalizeAnswer(change.newAnswer)) {
+  if (!change.sameQuestionAndChoices) {
+    return { ...base, status: 'needs_review', reason: 'question_or_choices_not_confirmed' };
+  }
+  const oldAnswer = normalizeAnswer(change.oldAnswer);
+  const newAnswer = normalizeAnswer(change.newAnswer);
+  if (oldAnswer === newAnswer) {
     return { ...base, status: 'same_answer' };
   }
   const answer = normalizeAnswer(row.student_answer);
@@ -61,8 +81,11 @@ function regradeItem(row, change) {
   if (oldCorrect === null || status === 'unchecked' || status === 'partial') {
     return { ...base, status: 'unanswered' };
   }
+  if (status !== (oldCorrect ? 'correct' : 'wrong') || (answer && Number(answer === oldAnswer) !== oldCorrect)) {
+    return { ...base, status: 'needs_review', reason: 'stored_grade_inconsistent' };
+  }
   if (answer) {
-    const newCorrect = answer === normalizeAnswer(change.newAnswer) ? 1 : 0;
+    const newCorrect = Number(answer === newAnswer);
     return { ...base, status: 'regraded', newCorrect, changed: newCorrect !== oldCorrect };
   }
   if (oldCorrect === 1) {
@@ -72,75 +95,71 @@ function regradeItem(row, change) {
 }
 
 function sessionScore(questionCount, wrongCount) {
-  const count = Math.max(1, Number(questionCount) || 0);
-  return Math.round(((count - wrongCount) / count) * 100);
+  return Math.round(((questionCount - wrongCount) / questionCount) * 100);
+}
+
+function groupBySession(rows, idOf) {
+  const grouped = new Map();
+  for (const row of rows) {
+    const id = String(idOf(row) ?? '');
+    if (!id.trim()) throw new Error('missing session id in input');
+    if (!grouped.has(id)) grouped.set(id, []);
+    grouped.get(id).push(row);
+  }
+  return grouped;
+}
+
+function projectSession(sessionId, sessionRows, rows, items) {
+  const session = sessionRows.length === 1 ? sessionRows[0] : null;
+  const questionCount = Number(session?.question_count);
+  const oldScore = session?.score == null || String(session.score).trim() === '' ? null : Number(session.score);
+  const review = reason => ({ sessionId, status: 'needs_review', reason, oldScore, newScore: null });
+  if (!session) return review('missing_or_duplicate_session');
+  if (!Number.isSafeInteger(questionCount) || questionCount < 1 || rows.length !== questionCount) {
+    return review('incomplete_result_snapshot');
+  }
+  const orderNos = new Set();
+  let oldWrong = 0;
+  for (const row of rows) {
+    const order = Number(row.order_no);
+    const correct = readCorrect(row.is_correct);
+    if (!Number.isSafeInteger(order) || order < 1 || order > questionCount || orderNos.has(order) ||
+        correct === null || row.result_status !== (correct ? 'correct' : 'wrong')) {
+      return review('incomplete_result_snapshot');
+    }
+    orderNos.add(order);
+    oldWrong += Number(correct === 0);
+  }
+  if (oldScore !== sessionScore(questionCount, oldWrong)) return review('stored_score_mismatch');
+  if (items.some(item => ['needs_review', 'needs_paper', 'unanswered'].includes(item.status))) {
+    return review('item_review_required');
+  }
+  const wrongDelta = items.reduce((delta, item) => delta + (item.changed ? item.oldCorrect - item.newCorrect : 0), 0);
+  const newWrong = oldWrong + wrongDelta;
+  return { sessionId, status: 'projected', questionCount, oldWrong, newWrong, oldScore, newScore: sessionScore(questionCount, newWrong) };
 }
 
 // rows: assessment_result_items 행 배열, sessions: exam_sessions 행 배열(id, question_count, score)
 function buildRegradePlan(changes, rows, sessions = []) {
   const changeByKey = new Map(changes.map(change => [changeKey(change.packId, change.no), change]));
-  const sessionById = new Map((sessions || []).map(session => [String(session.id), session]));
-  const wrongCountBySession = new Map();
-  for (const row of rows || []) {
-    const id = String(row.session_id);
-    const isWrong = row.is_correct === 0 || row.is_correct === '0';
-    wrongCountBySession.set(id, (wrongCountBySession.get(id) || 0) + (isWrong ? 1 : 0));
-  }
+  const sessionsById = groupBySession(sessions, session => session.id);
+  const rowsBySession = groupBySession(rows, row => row.session_id);
   const items = [];
-  const counts = { regraded: 0, inferred_wrong: 0, needs_paper: 0, unanswered: 0, same_answer: 0 };
-  for (const row of rows || []) {
+  const counts = { regraded: 0, inferred_wrong: 0, needs_paper: 0, unanswered: 0, same_answer: 0, needs_review: 0 };
+  for (const row of rows) {
     const change = changeByKey.get(changeKey(row.pack_id, row.order_no));
     if (!change) continue;
     const result = regradeItem(row, change);
     counts[result.status] += 1;
     items.push(result);
   }
-  const deltaBySession = new Map();
-  for (const item of items) {
-    if (!item.changed) continue;
-    const delta = item.newCorrect === 0 ? 1 : -1; // 오답 수 변화
-    deltaBySession.set(String(item.sessionId), (deltaBySession.get(String(item.sessionId)) || 0) + delta);
-  }
+  const affectedItems = items.filter(item => item.changed || ['needs_review', 'needs_paper', 'unanswered'].includes(item.status));
   const sessionChanges = [];
-  for (const [sessionId, wrongDelta] of deltaBySession) {
-    const session = sessionById.get(sessionId) || {};
-    const questionCount = Number(session.question_count) || rows.filter(row => String(row.session_id) === sessionId).length;
-    const oldWrong = wrongCountBySession.get(sessionId) || 0;
-    const newWrong = oldWrong + wrongDelta;
-    sessionChanges.push({
-      sessionId,
-      questionCount,
-      oldWrong,
-      newWrong,
-      oldScore: session.score ?? sessionScore(questionCount, oldWrong),
-      newScore: sessionScore(questionCount, newWrong)
-    });
+  for (const [sessionId, sessionItems] of groupBySession(affectedItems, item => item.sessionId)) {
+    sessionChanges.push(projectSession(sessionId, sessionsById.get(sessionId) || [], rowsBySession.get(sessionId), sessionItems));
   }
   sessionChanges.sort((a, b) => a.sessionId.localeCompare(b.sessionId));
   return { counts, items, changedItems: items.filter(item => item.changed), sessionChanges };
-}
-
-function sqlText(value) {
-  return `'${String(value).replace(/'/g, "''")}'`;
-}
-
-// 적용용 SQL 초안. 각 UPDATE는 옛 값 조건을 걸어 두 번 돌려도 같은 결과가 되게 한다.
-function buildApplySql(plan) {
-  const lines = ['-- 재채점 SQL 초안: 원장 확인과 백업 뒤에만 적용한다.', 'BEGIN TRANSACTION;'];
-  for (const item of plan.changedItems) {
-    const status = item.newCorrect ? 'correct' : 'wrong';
-    lines.push(`UPDATE assessment_result_items SET is_correct = ${item.newCorrect}, result_status = '${status}', updated_at = CURRENT_TIMESTAMP WHERE session_id = ${sqlText(item.sessionId)} AND order_no = ${item.orderNo} AND is_correct = ${item.oldCorrect};`);
-    if (item.newCorrect === 0) {
-      lines.push(`INSERT INTO wrong_answers (session_id, question_id, student_id) SELECT ${sqlText(item.sessionId)}, ${sqlText(String(item.orderNo))}, ${item.studentId ? sqlText(item.studentId) : 'NULL'} WHERE NOT EXISTS (SELECT 1 FROM wrong_answers WHERE session_id = ${sqlText(item.sessionId)} AND question_id = ${sqlText(String(item.orderNo))});`);
-    } else {
-      lines.push(`DELETE FROM wrong_answers WHERE session_id = ${sqlText(item.sessionId)} AND question_id = ${sqlText(String(item.orderNo))};`);
-    }
-  }
-  for (const session of plan.sessionChanges) {
-    lines.push(`UPDATE exam_sessions SET score = ${session.newScore}, updated_at = DATETIME('now') WHERE id = ${sqlText(session.sessionId)};`);
-  }
-  lines.push('COMMIT;');
-  return lines.join('\n') + '\n';
 }
 
 function readJsonRows(file) {
@@ -154,11 +173,16 @@ function readJsonRows(file) {
 
 function main(argv) {
   const args = {};
-  for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) args[argv[i].slice(2)] = argv[i + 1], i++;
+  for (let i = 0; i < argv.length; i += 2) {
+    const option = argv[i].slice(2);
+    if (!['--changes', '--items', '--sessions', '--out'].includes(argv[i]) || !argv[i + 1] || argv[i + 1].startsWith('--')) {
+      console.error(`invalid preview option: ${argv[i]}`);
+      process.exit(2);
+    }
+    args[option] = argv[i + 1];
   }
   if (!args.changes || !args.items || !args.out) {
-    console.error('usage: node tools/assessment-regrade-preview.cjs --changes answer-changes.tsv --items result-items.json [--sessions sessions.json] --out preview.json [--sql apply.sql]');
+    console.error('usage: node tools/assessment-regrade-preview.cjs --changes answer-changes.tsv --items result-items.json [--sessions sessions.json] --out preview.json');
     process.exit(2);
   }
   const changes = parseAnswerChangesTsv(fs.readFileSync(args.changes, 'utf8'));
@@ -166,10 +190,11 @@ function main(argv) {
   const sessions = args.sessions ? readJsonRows(args.sessions) : [];
   const plan = buildRegradePlan(changes, rows, sessions);
   fs.writeFileSync(args.out, JSON.stringify(plan, null, 2) + '\n');
-  if (args.sql) fs.writeFileSync(args.sql, buildApplySql(plan));
-  console.log(JSON.stringify({ counts: plan.counts, changedItems: plan.changedItems.length, sessionsChanged: plan.sessionChanges.length }));
+  console.log(JSON.stringify({ counts: plan.counts, changedItems: plan.changedItems.length,
+    sessionsProjected: plan.sessionChanges.filter(session => session.status === 'projected').length,
+    sessionsNeedingReview: plan.sessionChanges.filter(session => session.status === 'needs_review').length }));
 }
 
-module.exports = { normalizeAnswer, parseAnswerChangesTsv, regradeItem, buildRegradePlan, buildApplySql, sessionScore };
+module.exports = { normalizeAnswer, parseAnswerChangesTsv, regradeItem, buildRegradePlan, sessionScore };
 
 if (require.main === module) main(process.argv.slice(2));

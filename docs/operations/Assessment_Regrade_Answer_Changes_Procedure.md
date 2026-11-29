@@ -1,16 +1,17 @@
 # 평가 팩 정답 변경 재채점 절차 (2026-11-29)
 
-#3625에서 평가 팩 정답 133개(44팩)가 원본 시험지에 맞춰 바뀌었다. 이미 본 학생 결과는 옛 정답으로 채점돼 있다. 이 문서는 운영 자료를 바꾸기 전 미리 보기와 적용 순서다. 운영 적용은 원장 확인 뒤에만 한다.
+#3625에서 평가 팩 정답 133개(44팩)가 원본 시험지에 맞춰 바뀌었다. 이 절차는 기존 학생 결과에 미치는 영향을 미리 확인하기 위한 것이다. 운영 적용 범위와 방법은 결과를 검토한 뒤 별도로 결정한다.
 
 ## 1. 결론: 학생이 고른 답은 서버에 없다
 
 - 제출은 "틀린 번호 목록"만 보낸다. 학생 OMR(`apmath/student/index.html` 2530~2533 틀린 번호 켜고 끄기, 2600 제출)과 선생님 입력(`routes/exams.js` 3115)은 `wrong_ids`만 서버에 보낸다. 고른 보기 번호는 보내지 않는다.
 - 서버는 받은 시점에 한 번만 점수를 낸다. `routes/student-portal.js` 827~828행: `score = round((문항수 - 오답수) / 문항수 * 100)`. 정답 키를 서버가 갖고 비교하지 않는다. 다시 계산하는 API도 없다.
 - `assessment_result_items.student_answer`·`correct_answer`·`score` 칸은 있지만(`schema.sql` 122~124) 저장할 때 항상 NULL이다(`helpers/assessment-result-items.js` 435~438).
-- 그래서 확실히 정할 수 있는 것은 한쪽뿐이다.
+- 발문과 보기가 같다고 표시된 정답 변경(`stemChoicesUnchanged=Y`)에 한해 다음처럼 판정한다.
   - 옛 기준 **정답**으로 표시된 문항: 학생 답 = 옛 정답이었다는 뜻이므로 새 기준으로는 **오답**(`inferred_wrong`). 단, 학생·선생님이 표시를 정확히 했다는 전제다.
   - 옛 기준 **오답**: 새 정답을 골랐는지 알 수 없다(`needs_paper`). 시험지·OMR 종이를 보고 사람이 정해야 한다. 도구는 이 행을 바꾸지 않고 목록으로만 낸다.
   - 나중에 `student_answer`가 채워진 행이 있으면 새 정답과 직접 비교한다(`regraded`).
+  - 발문이나 보기의 동일성이 확인되지 않았거나, 저장된 답과 기존 정오가 모순되면 `needs_review`로 보낸다.
 
 ## 2. 저장 구조 (재채점에 쓰는 것)
 
@@ -25,23 +26,25 @@
 
 ## 3. 순서
 
-1. **읽기 전용 SELECT** (운영 D1, 원장 또는 권한자가 실행. 쓰기 없음). 팩 목록은 `answer-changes.tsv`의 `packId` 44개.
+1. **읽기 전용 SELECT** (운영 D1, 원장 또는 권한자가 실행). 팩 목록은 `answer-changes.tsv`의 `packId` 44개다. 영향받는 세션을 먼저 찾고, 점수 검산에 필요한 전체 문항을 내보낸다.
    ```sql
-   SELECT i.id, i.session_id, i.order_no, COALESCE(i.pack_id, a.pack_id) AS pack_id, i.student_id,
-          i.is_correct, i.result_status, i.student_answer
+   SELECT DISTINCT i.session_id
    FROM assessment_result_items i
    LEFT JOIN class_exam_assignments a ON a.id = i.assignment_id
    WHERE COALESCE(i.pack_id, a.pack_id) IN ('<packId>', ...);
 
+   SELECT i.session_id, i.order_no, COALESCE(i.pack_id, a.pack_id) AS pack_id, i.student_id,
+          i.is_correct, i.result_status, i.student_answer
+   FROM assessment_result_items i
+   LEFT JOIN class_exam_assignments a ON a.id = i.assignment_id
+   WHERE i.session_id IN ('<sessionId>', ...);
+
    SELECT s.id, s.question_count, s.score FROM exam_sessions s
-   WHERE s.id IN (SELECT session_id FROM assessment_result_items WHERE ...같은 조건...);
+   WHERE s.id IN ('<sessionId>', ...);
    ```
-   `assessment_result_items`가 없는 옛 결과는 `wrong_answers`로 행을 만들어야 한다(문항 1..question_count, 오답 목록에 있으면 0). 이 경우는 따로 보고한다.
-2. **미리 보기**: `node tools/assessment-regrade-preview.cjs --changes answer-changes.tsv --items items.json --sessions sessions.json --out preview.json --sql apply.sql`. 결과·SQL은 Drive나 `D:\AI_WS\tmp\...`에만 두고 저장소에 넣지 않는다(학생 id가 들어간다).
-3. **원장 확인**: `preview.json`의 `sessionChanges`(세션별 옛 점수 → 새 점수), `counts.needs_paper`(종이 확인이 필요한 수).
-4. **백업**: 해당 세션의 세 테이블 행을 SELECT해 JSON으로 보관(또는 D1 Time Travel 시점 기록).
-5. **적용**: `apply.sql`. 각 UPDATE에 옛 값 조건이 있어 두 번 돌려도 결과가 같다. `needs_paper`는 종이 확인 뒤 별도 처리.
-6. **확인**: 표본 세션의 점수·오답 수를 학생 화면·리포트에서 본다.
+   `assessment_result_items`가 없는 옛 결과는 이 조회의 탐지 범위 밖이다. 배정 및 기존 제출 자료와 대조해 별도로 집계한다.
+2. **미리 보기**: `node tools/assessment-regrade-preview.cjs --changes answer-changes.tsv --items items.json --sessions sessions.json --out preview.json`. 학생 ID가 포함된 입력과 결과는 접근이 제한된 업무 저장소에 보관한다.
+3. **원장 확인**: `sessionChanges`에서 `projected`인 세션만 새 점수를 표시한다. 문항 번호 1부터 마지막 번호까지 중복 없이 채점 결과가 있고, 계산한 옛 점수가 저장 점수와 일치하며, 변경된 문항 중 확인 대기 건이 없는 경우다. `needs_review` 세션에는 새 점수 대신 확인 사유를 넣는다. `items`에서 발문·보기 및 기록을 대조할 항목과 종이 확인 대상(`needs_paper`)을 찾는다.
 
 ## 4. 학생·학부모에게 달라지는 것
 
