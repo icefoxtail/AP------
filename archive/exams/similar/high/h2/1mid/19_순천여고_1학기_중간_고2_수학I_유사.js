@@ -309,7 +309,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점 오른쪽으로 갈수록 증가하는 지수곡선 y=3의 x제곱과 곡선 위 점 (0,1).",
+    "solutionImageCaption": "f(x)=−x+2이므로 주어진 지수함수는 y=3^x이다. (0,1)을 지나며 증가하고 x축에 가까워진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -353,7 +357,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: −1에서 1까지 증가하는 지수곡선과 양 끝 점의 높이가 각각 4와 81로 표시된 해설 그림.",
+    "solutionImageCaption": "구간 −1≤x≤1의 y=18(9/2)^x는 증가하므로 양 끝에서 4와 81을 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -397,7 +405,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 제3사분면에서 감소하는 지수곡선과 증가하는 로그곡선이 한 점에서 만나는 대표 해설 그림.",
+    "solutionImageCaption": "허용 구간 내부의 한 예 a=2: 감소하는 y=−2^(x+1)+1과 증가하는 y=log₂(x+2)−1은 −1<x<0에서 교차한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -441,7 +453,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-040",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 3과 10 사이가 열린 구간으로 표시되고 그 사이의 정수 여섯 개가 강조된 수직선.",
+    "solutionImageCaption": "p<10과 p>3을 동시에 만족하는 정수는 4,5,6,7,8,9의 6개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -530,7 +546,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-012",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점에서 제1사분면과 제2사분면으로 향하는 대칭 동경과 α, 180도에서 α를 뺀 각이 표시되어 있다.",
+    "solutionImageCaption": "동경 OP와 OP′가 y축에 대칭이므로 기준각 α와 180°−α의 합은 180°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -706,7 +726,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-040",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 탄젠트 곡선의 한 주기가 x=0의 수직점근선에서 양쪽 가지로 나뉘는 해설 그래프.",
+    "solutionImageCaption": "f(x)=tan(3x−π/2)+2의 한 주기에서 x=0의 수직점근선을 보이고, 주기는 π/3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -751,7 +775,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 코사인 곡선과 y=1/2가 π/3, 5π/3에서 만나는 해설 그래프.",
+    "solutionImageCaption": "cos x=1/2의 교점 x=π/3, 5π/3을 표시해 차가 4π/3임을 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -795,7 +823,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-014",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 코사인 곡선의 y=−1/2 아래 부분이 2π/3과 4π/3 사이에 있는 해설 그래프.",
+    "solutionImageCaption": "cos x≤−1/2의 해는 2π/3≤x≤4π/3이며 두 끝값의 합은 2π이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -871,7 +903,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 높이 -4에서 4 사이를 진동하는 코사인 곡선 한 주기와 x=0에서의 점 2√3을 보여 준다.",
+    "solutionImageCaption": "최댓값 4, 최솟값 −4, 주기 2π/3이며 (0,2√3)을 지나는 f(x)=4cos(3x+π/6)의 한 주기.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -909,7 +945,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-027",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC에서 A에 직각표식이 있으며 BC는 a, AC는 b, AB는 c로 표기되어 있다.",
+    "solutionImageCaption": "a²=b²+c²이므로 ∠A=90°인 직각삼각형이다. 길이의 구체적인 숫자는 정해지지 않았다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -947,6 +987,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-040",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선 위에 1, 33/2, 32가 같은 두 간격으로 나란히 있고 각각 A, M, B로 표시되었다.",
+    "solutionImageCaption": "직선 y=4 위의 두 교점 A(1,4)와 B(32,4) 사이의 중점 M은 x=33/2에 있으며 AM=MB=31/2이다.",
+    "solutionImageSize": "full"
   }
 ];
