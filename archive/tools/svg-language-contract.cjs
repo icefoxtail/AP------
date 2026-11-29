@@ -185,13 +185,15 @@ function validateSvgStudentLanguage(svg, options = {}) {
 }
 
 // 문구 품질 미달: 그림이 열리고 읽히는 데는 지장이 없다. 등록기(studentIndexes)에서는 게시를 막지 않고 목록·건수로만 보고한다
-// (options.advisory 배열을 주면 이 코드들은 거기에 쌓고 통과, 나머지 실제 결함(루트 없음·보이는 글의 내부 문구·엔진 그림의 축척 안내·모양이 가리키는 id 중복)은 계속 던진다).
+// (options.advisory 배열을 주면 이 코드들은 거기에 쌓고 통과, 나머지 실제 결함(루트 없음·보이는 글의 내부 문구·모양이 가리키는 id 중복)은 계속 던진다).
 // 이유: 저장소에 같은 판정에 걸리는 옛 그림이 수천 개라, 그 그림을 건드리거나 새로 연결하는 수정 하나가 게시를 멈췄다.
 const QUALITY_ONLY_CODES = new Set([
   'SVG_ACCESSIBILITY_DESCRIPTION_NOT_SUBSTANTIVE',
   'SVG_ACCESSIBILITY_KOREAN_MEANING_REQUIRED',
   'SVG_ENGLISH_STUDENT_TEXT_REQUIRES_REVIEW',
-  'SVG_MATH_MARKUP_ACCESSIBILITY_REQUIRES_REVIEW'
+  'SVG_MATH_MARKUP_ACCESSIBILITY_REQUIRES_REVIEW',
+  // Scale guidance ("same scale" notes) reads fine to students and never shows wrong math: list it for every figure, engine output included (director decision 2026-11-29).
+  'SVG_SCALE_GUIDANCE_FORBIDDEN'
 ]);
 
 // 보이지 않는 접근성 표기 누락(title/desc·role·aria 참조 없음): 학생 눈에는 보이지 않는 표기 문제라, 엔진 그림이든 옛 그림이든 막지 않고 목록으로만 남긴다
@@ -206,7 +208,7 @@ const HIDDEN_NOTATION_CODES = new Set([
   'SVG_ACCESSIBILITY_TITLE_DESC_ID_INVALID'
 ]);
 // 수리 목록의 legacy-a11y 분류에 쓰는 전체 집합: 위 4종 + 그림 안의 "축척" 안내 문구(한국어 "좌표는 발문과 동일한 축척으로 표시" 등).
-// 축척 안내는 학생 눈에 보이는 글이라 옛 그림만 목록으로 두고(학생 피해 없이 읽히는 부가 문구, 2026-11-24), 엔진 그림은 계속 막는다.
+// 축척 안내는 학생이 읽어도 피해 없는 부가 문구라 옛 그림·엔진 그림 모두 목록으로만 둔다(옛 그림 2026-11-24, 엔진 그림 2026-11-29: QUALITY_ONLY_CODES).
 // 영어 문구는 이 코드와 별개로 ENGLISH_STUDENT_TEXT_REQUIRES_REVIEW 목록에 그대로 남는다.
 const LEGACY_ACCESSIBILITY_CODES = new Set([...HIDDEN_NOTATION_CODES, 'SVG_SCALE_GUIDANCE_FORBIDDEN']);
 // 엔진 표지는 두 종류다(저장소 archive/assets SVG 전수 조사, 표지가 있는 그림 수 / 그중 표기 누락 수):

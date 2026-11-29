@@ -220,7 +220,11 @@ window.questionBank = [
     "integrationPattern": "MULTI_STEP",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_풍덕중_2학기_기말_중2_유사/q5-problem.svg",
+    "imageAlt": "좌표평면 위의 두 점 A(1, 4), B(3, 1)과 선분 AB.",
+    "imageCaption": "좌표평면 위의 두 점 A(1, 4), B(3, 1)과 선분 AB.",
+    "imageSize": "full"
   },
   {
     "id": 6,
@@ -574,7 +578,11 @@ window.questionBank = [
     "integrationPattern": "MULTI_STEP",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_풍덕중_2학기_기말_중2_유사/q13-problem.svg",
+    "imageAlt": "원 위에 놓인 서로 다른 일곱 점 A, B, C, D, E, F, G.",
+    "imageCaption": "원 위에 놓인 서로 다른 일곱 점 A, B, C, D, E, F, G.",
+    "imageSize": "full"
   },
   {
     "id": 14,
@@ -921,7 +929,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_풍덕중_2학기_기말_중2_유사/q21-problem.svg",
+    "imageAlt": "일차함수 y=ax+b의 그래프가 점 (0, 3)과 (4, 0)을 지난다.",
+    "imageCaption": "일차함수 y=ax+b의 그래프가 점 (0, 3)과 (4, 0)을 지난다.",
+    "imageSize": "full"
   },
   {
     "id": 22,

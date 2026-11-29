@@ -1026,7 +1026,9 @@ function wrapLatex(text) {
     const combRepl = T => (m, a1, a2, b1, b2) => `$_{${a1||a2}}${T}_{${b1||b2}}$`;
     const combPat = prefix => new RegExp(`(?<!\\$)(?:\\{\\}|\\[\\])_(?:\\{([^}]+)\\}|([a-zA-Z0-9+\\-]+))${prefix}_(?:\\{([^}]+)\\}|([a-zA-Z0-9+\\-]+))`, 'g');
     const htmlTags = [];
-    s = s.replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<br\s*\/?>|<\/?(div|span|b|i|strong|em|u|sup|sub|table|thead|tbody|tr|th|td|colgroup|col)[^>]*>/gi, m => {
+    // 원본 열기(archive/render-text.js)처럼 문단 태그 <p>도 살린다. 빠지면 원본 문항 글의 <p>가 글자로 찍힌다.
+    // 수식 분할 전이므로 $·< 가 든 조각($a<p$ … $q>1$)은 태그로 보지 않는다. 태그 옆 개행은 <br>이 되지 않게 함께 뺀다.
+    s = s.replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<br\s*\/?>|\n*<\/?p(?:\s[^<>$]*)?>\n*|<\/?(div|span|b|i|strong|em|u|sup|sub|table|thead|tbody|tr|th|td|colgroup|col)[^>]*>/gi, m => {
         const token = `__HTMLTAG_${htmlTags.length}__`;
         htmlTags.push(m);
         return token;

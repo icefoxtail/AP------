@@ -901,6 +901,10 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "solutionImage": "assets/images/23_매산여고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "해설에서 구한 a=6일 때 지수·로그 역함수의 교점 A(1,6), B(6,1)는 y=x 대칭이다. AB∥CD인 사다리꼴 ACDB의 밑변은 각각 5√2와 √2이다.",
+    "solutionImageCaption": "해설에서 구한 a=6일 때 지수·로그 역함수의 교점 A(1,6), B(6,1)는 y=x 대칭이다. AB∥CD인 사다리꼴 ACDB의 밑변은 각각 5√2와 √2이다.",
+    "solutionImageSize": "full",
     "category": "삼각함수의 그래프",
     "standardCourse": "",
     "curriculum": "2015",

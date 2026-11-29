@@ -182,7 +182,11 @@ window.examData = {
         "$y = -1$"
       ],
       "answer": "④",
-      "solution": "<p>연립방정식 $\\begin{cases}2x-y-3=0\\\\x-3y+1=0\\end{cases}$의 해가 교점이다.<br>첫째 식에서 $y=2x-3$이다. 둘째 식에 대입하면 $x-3(2x-3)+1=0$, $-5x+10=0$이므로 $x=2$이고 $y=1$이다.<br>교점은 $(2,1)$이다. $x$축에 평행한 직선은 $y=$(상수) 꼴이므로 $y=1$이다.</p>"
+      "solution": "<p>연립방정식 $\\begin{cases}2x-y-3=0\\\\x-3y+1=0\\end{cases}$의 해가 교점이다.<br>첫째 식에서 $y=2x-3$이다. 둘째 식에 대입하면 $x-3(2x-3)+1=0$, $-5x+10=0$이므로 $x=2$이고 $y=1$이다.<br>교점은 $(2,1)$이다. $x$축에 평행한 직선은 $y=$(상수) 꼴이므로 $y=1$이다.</p>",
+      "solutionImage": "assets/images/21_향림중_2학기_중간_중2_수학/q13-solution.svg",
+      "solutionImageAlt": "두 직선 y=2x−3과 y=(x+1)/3은 (2,1)에서 만나므로 구하는 수평선은 y=1이다.",
+      "solutionImageCaption": "두 직선 y=2x−3과 y=(x+1)/3은 (2,1)에서 만나므로 구하는 수평선은 y=1이다.",
+      "solutionImageSize": "full"
     },
     {
       "id": 14,

@@ -260,12 +260,14 @@ test('production compiler lists description-quality shortfalls as advisory and s
   const report = compileManifest({ repoRoot: files.repoRoot, baseRef: files.baseRef });
   assert.equal(report.recordCount, 2);
   assert.ok(report.qualityAdvisory.some(row => row.assetRef === 'assets/images/new.svg' && row.code === 'SVG_ACCESSIBILITY_DESCRIPTION_NOT_SUBSTANTIVE'), JSON.stringify(report.qualityAdvisory));
-  // 엔진 그림의 aria 참조 깨짐(보이지 않는 표기)은 목록으로만 남고 통과한다. 학생 눈에 보이는 축척 안내는 계속 막는다.
+  // 엔진 그림의 aria 참조 깨짐(보이지 않는 표기)은 목록으로만 남고 통과한다. 축척 안내도 막지 않고 목록으로 남는다(2026-11-29).
   fs.writeFileSync(newSvg, '<svg xmlns="http://www.w3.org/2000/svg" data-engine-version="geometry-visual-v1" role="img" aria-labelledby="missing svg-desc"><title id="svg-title">직선과 점</title><desc id="svg-desc">한 점을 지나고 기울기가 일정한 직선을 나타낸 그림</desc></svg>\n');
   const ariaReport = compileManifest({ repoRoot: files.repoRoot, baseRef: files.baseRef });
   assert.ok(ariaReport.qualityAdvisory.some(row => row.assetRef === 'assets/images/new.svg' && row.code === 'SVG_ACCESSIBILITY_ARIA_REFERENCE_INVALID'), JSON.stringify(ariaReport.qualityAdvisory));
   fs.writeFileSync(newSvg, '<svg xmlns="http://www.w3.org/2000/svg" data-engine-version="geometry-visual-v1" role="img" aria-labelledby="svg-title svg-desc"><title id="svg-title">직선과 점</title><desc id="svg-desc">한 점을 지나고 기울기가 일정한 직선을 나타낸 그림</desc><text>축척: x,y 동일 단위</text></svg>\n');
-  assert.throws(() => compileManifest({ repoRoot: files.repoRoot, baseRef: files.baseRef }), /SVG_STUDENT_LANGUAGE_CONTRACT_FAIL.*SCALE_GUIDANCE_FORBIDDEN/);
+  const scaleReport = compileManifest({ repoRoot: files.repoRoot, baseRef: files.baseRef });
+  assert.equal(scaleReport.recordCount, 2);
+  assert.ok(scaleReport.qualityAdvisory.some(row => row.assetRef === 'assets/images/new.svg' && row.code === 'SVG_SCALE_GUIDANCE_FORBIDDEN'), JSON.stringify(scaleReport.qualityAdvisory));
 });
 
 test('production compiler lets a legacy or engine SVG without accessibility markup through with a machine substitute name, but blocks visible defects', t => {
@@ -312,11 +314,11 @@ test('production compiler lets a legacy or engine SVG without accessibility mark
   // visible defects, referenced duplicate ids and a missing root keep blocking even for legacy figures
   const legacyHead = '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">';
   const body = '<title id="t">직선과 점</title><desc id="d">한 점을 지나고 기울기가 일정한 직선을 나타낸 그림</desc>';
-  // scale guidance text and visible internal text: listed only for a legacy figure, still blocked for engine output
+  // scale guidance text: listed only, for a legacy figure and for engine output alike (2026-11-29); visible internal text stays blocked for engine output
   fs.writeFileSync(newSvg, `${legacyHead}${body}<text>축척: x,y 동일 단위</text></svg>\n`);
   assert.ok(compile().qualityAdvisory.some(row => row.assetRef === 'assets/images/new.svg' && row.code === 'SVG_SCALE_GUIDANCE_FORBIDDEN'));
   fs.writeFileSync(newSvg, `${legacyHead.replace('<svg ', '<svg data-engine-version="geometry-visual-v1" ')}${body}<text>축척: x,y 동일 단위</text></svg>\n`);
-  assert.throws(compile, /SCALE_GUIDANCE_FORBIDDEN/);
+  assert.ok(compile().qualityAdvisory.some(row => row.assetRef === 'assets/images/new.svg' && row.code === 'SVG_SCALE_GUIDANCE_FORBIDDEN'), 'engine scale guidance is listed, not blocked');
   fs.writeFileSync(newSvg, `${legacyHead.replace('<svg ', '<svg data-engine-version="geometry-visual-v1" ')}${body}<text>source 값</text></svg>
 `);
   assert.throws(compile, /INTERNAL_STUDENT_TEXT_FORBIDDEN/);
@@ -546,7 +548,7 @@ test('--quality-report lists every flagged SVG with its exams and text, English/
   const more = writeQualityReport({ repoRoot, outPath: path.join(repoRoot, 'more.tsv'), uses });
   assert.equal(more.flagged, 5);
   const moreRows = fs.readFileSync(path.join(repoRoot, 'more.tsv'), 'utf8').trim().split('\n').slice(1).map(line => line.split('\t'));
-  assert.equal(moreRows.find(row => row[0] === 'assets/images/visible.svg')[1], 'defect', 'scale guidance in engine output is a defect');
+  assert.equal(moreRows.find(row => row[0] === 'assets/images/visible.svg')[1], 'legacy-a11y', 'scale guidance in engine output stays on the repair list but does not block');
   assert.equal(moreRows.find(row => row[0] === 'assets/images/engine.svg')[1], 'legacy-a11y', 'engine output missing invisible markup stays on the repair list but does not block');
   const jsonOut = path.join(repoRoot, 'report.json');
   assert.equal(writeQualityReport({ repoRoot, outPath: jsonOut, uses }).flagged, 5);

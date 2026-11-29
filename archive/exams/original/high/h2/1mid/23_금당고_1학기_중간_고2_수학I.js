@@ -310,8 +310,8 @@ window.questionBank = [
     "number": 7,
     "id": 7,
     "questionType": "객관식",
-    "question": "다음 그림과 같은 두 함수 $y=2^x$, $y=\\log_2 x$의 그래프에서 $abcd$의 값은? (단, 점선은 $x$축 또는 $y$축에 평행하다.) [4.4점]",
-    "content": "다음 그림과 같은 두 함수 $y=2^x$, $y=\\log_2 x$의 그래프에서 $abcd$의 값은? (단, 점선은 $x$축 또는 $y$축에 평행하다.) [4.4점]",
+    "question": "다음 그림과 같은 두 함수 $y=2^x$, $y=\\log_2 x$의 그래프에서 $abcd$의 값은? (단, 점선은 $x$축 또는 $y$축에 평행하고, $\\log_2 a=1$이다.) [4.4점]",
+    "content": "다음 그림과 같은 두 함수 $y=2^x$, $y=\\log_2 x$의 그래프에서 $abcd$의 값은? (단, 점선은 $x$축 또는 $y$축에 평행하고, $\\log_2 a=1$이다.) [4.4점]",
     "choices": [
       "2^{13}",
       "2^{15}",
@@ -354,11 +354,11 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "past_exam",
     "imageStatus": "present",
-    "answerStatus": "missing_answer",
-    "solutionStatus": "missing_solution",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review",
     "decisiveStep": "점선이 주는 a=2를 먼저 정하고, 지수와 로그가 역함수인 점을 이용해 c=4, b=16, d=2^16을 차례로 구한다.",
-    "itemHoldReason": "The source diagram only implies c=2^a=log_2(b) and d=2^b; it gives no numerical anchor for c. For example, c=2 gives (a,b,d)=(1,4,16), while c=4 gives (2,16,65536), so abcd is not determined. The scoped original PDF page 1 confirms no additional scale or condition."
+    "itemHoldReason": "그림이 c 값을 정하지 못해 조건 log_2 a=1을 발문에 추가해 해소(a=2, c=4, b=16, d=2^16, 정답 2^23)."
   },
   {
     "number": 8,

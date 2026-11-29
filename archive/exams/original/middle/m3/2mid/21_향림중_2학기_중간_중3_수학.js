@@ -760,6 +760,10 @@ window.examData = {
   },
     {
       "id": 20,
+      "solutionImage": "assets/images/21_향림중_2학기_중간_중3_수학/q20-solution.svg",
+      "solutionImageAlt": "두 근 -3·5가 축 x=1을 중심으로 8만큼 떨어진 포물선 y=x²−2x−15",
+      "solutionImageCaption": "두 근 -3·5가 축 x=1을 중심으로 8만큼 떨어진 포물선 y=x²−2x−15",
+      "solutionImageSize": "full",
       "score": 5.0,
       "question": "이차함수 $y=x^2+ax+b$의 그래프는 $x<1$일 때 $x$의 값이 증가하면 $y$의 값은 감소하고, $x>1$일 때 $x$의 값이 증가하면 $y$의 값도 증가한다. 이 그래프가 $x$축과 만나는 두 점 사이의 거리가 $8$일 때, 상수 $a, b$의 값은? [5점]",
       "choices": [
