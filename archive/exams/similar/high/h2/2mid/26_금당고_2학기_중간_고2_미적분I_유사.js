@@ -178,7 +178,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q04-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q4-solution.svg",
+    "solutionImageAlt": "제1사분면에서 오른쪽으로 갈수록 낮아지는 유리함수 곡선에 x=2, x=5인 두 점 A, B가 표시되어 있다. A의 높이는 8, B의 높이는 2이다.",
+    "solutionImageCaption": "구간 [2,5]에서 감소하는 유리함수 y=8/(x-1)과 양 끝점 A, B의 위치를 비교한 해설 그래프.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 5,
@@ -310,7 +315,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-061",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q07-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q7-solution.svg",
+    "solutionImageAlt": "포물선의 구간 [0,3] 위에 왼쪽 점 (0,-1), 오른쪽 점 (3,8)이 표시되고 두 점을 잇는 기울기 3의 직선이 그려져 있다.",
+    "solutionImageCaption": "함수 y=x²-1의 두 점 (0,-1), (3,8)을 잇는 할선의 기울기가 구간 [0,3]의 평균변화율인 해설 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -488,7 +498,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q11-solution.svg",
+    "solutionImageAlt": "왼쪽으로 이어지는 직선 2x-1과 가운데 포물선 x제곱-4는 (-1,-3)에서 이어지고, 가운데 포물선과 오른쪽으로 이어지는 직선 2x-1은 (3,5)에서 이어진다. 포물선의 꼭짓점은 (0,-4)이다.",
+    "solutionImageCaption": "b=4, a=2, c=-1일 때 x=-1과 x=3에서 세 구간의 함수값이 이어지는 연속함수이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 12,

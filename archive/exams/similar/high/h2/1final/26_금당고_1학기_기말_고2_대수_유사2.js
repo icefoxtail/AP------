@@ -125,7 +125,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q3",
     "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q03-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q3-solution.svg",
+    "solutionImageAlt": "BC가 6√3이며 각 A가 60도인 삼각형이다.",
+    "solutionImageCaption": "한 외각이 120°인 삼각형의 내각 A=60°를 사인법칙에 적용하는 해설 도식",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -171,7 +175,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q4",
     "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q04-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q04-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q04-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q4-solution.svg",
+    "solutionImageAlt": "변 AB가 8, BC가 6이고 끼인각 B가 60도이다.",
+    "solutionImageCaption": "외각 120°의 보각 60°를 이용하여 넓이를 계산하는 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -394,7 +402,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q9",
     "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q9-solution.svg",
+    "solutionImageAlt": "등변사다리꼴 ABCD의 대각선 전체 AC와 BD의 길이는 각각 10이고 두 대각선 사이 예각은 60도이다.",
+    "solutionImageCaption": "대각선이 각각 10이고, 대각선 사이의 예각은 60°인 등변사다리꼴",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -436,7 +448,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q10",
     "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q10-solution.svg",
+    "solutionImageAlt": "t가 양수일 때 AB=AC=5t, BC=2t인 대표 이등변삼각형으로 변의 길이 비 AB:AC:BC=5:5:2를 나타낸다.",
+    "solutionImageCaption": "사인법칙으로 얻은 변의 비 a:b:c=2:5:5를 AB=AC=5t, BC=2t (t>0)로 나타낸 이등변삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -646,7 +662,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q15",
     "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q15-solution.svg",
+    "solutionImageAlt": "두 변 AB와 AC가 8로 같은 삼각형에서 A가 60도이다.",
+    "solutionImageCaption": "AB·AC=64의 제곱합이 최소가 되는 AB=AC=8인 경우",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -832,7 +852,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q19",
     "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q19-solution.svg",
+    "solutionImageAlt": "원내접사각형에서 AB가 6, BC가 8, CD가 10이고 대각선 BD가 2√17이다.",
+    "solutionImageCaption": "해설의 CD=10, BD=2√17을 현과 대각선에 나타낸 원내접사각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
