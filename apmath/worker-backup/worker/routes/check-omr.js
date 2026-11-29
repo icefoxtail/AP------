@@ -1,23 +1,7 @@
-import { sha256hex } from '../helpers/admin-db.js';
 import { getAllowedClassIds } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
 const columnCacheByEnv = new WeakMap();
-
-async function verifyAuth(request, env) {
-  const auth = request.headers.get('Authorization') || '';
-  if (!auth.startsWith('Basic ')) return null;
-  try {
-    const [loginId, password] = atob(auth.slice(6)).split(':');
-    const hash = await sha256hex(password);
-    const authTeacher = await env.DB.prepare(
-      'SELECT id, name, role FROM teachers WHERE login_id = ? AND password_hash = ?'
-    ).bind(loginId, hash).first();
-    return authTeacher || null;
-  } catch (e) {
-    return null;
-  }
-}
 
 function todayKstDateString() {
   return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -102,7 +86,7 @@ async function resolveCheckOmrAssignment(env, classId, examTitle, examDate, arch
 }
 
 async function handleQrClasses(request, env, teacher, url) {
-  const currentTeacher = teacher || await verifyAuth(request, env);
+  const currentTeacher = teacher;
   if (!currentTeacher) return jsonResponse({ error: 'Unauthorized' }, 401);
 
   const allowedClassIds = await getAllowedClassIds(env, currentTeacher);
