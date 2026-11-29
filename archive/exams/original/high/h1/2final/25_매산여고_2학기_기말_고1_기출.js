@@ -122,8 +122,8 @@ window.questionBank = [
     "curriculum": "2022 개정 교육과정",
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
-    "image": "assets/images/25_매산여고_2학기_기말_고1_기출/q3-problem.svg",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q3-solution.svg",
+    "image": "assets/images/25_매산여고_2학기_기말_고1_기출/q3-problem-20261129-324e42dc.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q3-solution-20261129-196da182.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "REQUIRED",
@@ -294,7 +294,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q6-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q6-solution-20261129-294a6faf.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -453,7 +453,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q10-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q10-solution-20261129-66768eb4.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -495,7 +495,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q11-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q11-solution-20261129-39ea68d5.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -576,7 +576,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q13-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q13-solution-20261129-0867c836.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -618,7 +618,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q14-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q14-solution-20261129-5ba8a307.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -659,7 +659,7 @@ window.questionBank = [
     "curriculum": "2022 개정 교육과정",
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
-    "image": "assets/images/25_매산여고_2학기_기말_고1_기출/q15-problem.svg",
+    "image": "assets/images/25_매산여고_2학기_기말_고1_기출/q15-problem-20261129-48ba26bd.svg",
     "solutionImage": "",
     "visualDisposition": {
       "problemVisual": {
@@ -737,7 +737,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q16-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q16-solution-20261129-0aa75325.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -779,7 +779,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q17-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q17-solution-20261129-d18ea213.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -821,7 +821,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q18-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q18-solution-20261129-4dcd344d.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -863,7 +863,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q19-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q19-solution-20261129-31a3261c.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -905,7 +905,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q20-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q20-solution-20261129-2e9634bd.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
@@ -974,7 +974,7 @@ window.questionBank = [
     "metadataStatus": "PENDING_STAGE3",
     "reviewStatus": "STAGE2_SELF_CHECKED_R1_PENDING",
     "image": "",
-    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q22-solution.svg",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고1_기출/q22-solution-20261129-2ab9c2e6.svg",
     "visualDisposition": {
       "problemVisual": {
         "requirement": "NOT_ASSESSED",
