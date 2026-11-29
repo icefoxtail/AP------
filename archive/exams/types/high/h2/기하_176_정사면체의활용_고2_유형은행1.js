@@ -21,7 +21,7 @@ window.questionBank = [
       "공간도형 핵심 개념"
     ],
     "wide": false,
-    "content": "한 모서리의 길이가 $6$인 정사면체 $ABCD$에서 모서리 $AD$의 중점을 $M$이라 하자. 두 평면 $BCM$과 $BCD$가 이루는 예각의 크기를 $\theta$라 할 때, $cos\\theta$의 값은? [그림: 한 모서리의 길이가 6인 정사면체 ABCD에서 선분 AD의 중점 M과 삼각형 BCM이 표시되어 있음]",
+    "content": "한 모서리의 길이가 $6$인 정사면체 $ABCD$에서 모서리 $AD$의 중점을 $M$이라 하자. 두 평면 $BCM$과 $BCD$가 이루는 예각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값은? [그림: 한 모서리의 길이가 6인 정사면체 ABCD에서 선분 AD의 중점 M과 삼각형 BCM이 표시되어 있음]",
     "choices": [
       "\\frac{1}{3}",
       "\\frac{\\sqrt{3}}{3}",
