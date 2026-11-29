@@ -862,7 +862,7 @@ async function main() {
     assert(scopePath && output, 'UI_PLAN_ARGUMENTS');
     const reader = createGitReader(root, expectedCommit), manifest = JSON.parse(reader.read(MANIFEST_PATH));
     const scopeModule = await import('./ci/archive-ci-scope.mjs');
-    const scope = scopeModule.readScope(scopePath, root);
+    const scope = scopeModule.readScope(scopePath, root, process.env.GITHUB_EVENT_NAME);
     const plan = planRequired(manifest, scope, reader.commit);
     fs.mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
     fs.writeFileSync(output, JSON.stringify(plan, null, 2) + '\n');
