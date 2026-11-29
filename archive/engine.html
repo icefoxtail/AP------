@@ -150,7 +150,7 @@
     <script src="svg-accessibility-lazy.js?v=20261124-lazy-1"></script>
     <script src="render-authority.js?v=20261014-svg-alt-1" onerror="console.warn('[render-authority] normalizer 로드 실패 — legacy renderer 유지')"></script>
     <script src="layout-authority.js?v=20261009.1" onerror="console.warn('[layout-authority] promotion bridge 로드 실패 — legacy pagination 유지')"></script>
-    <script src="layout-materializer.js?v=20261123-engine-robust-1"></script>
+    <script src="layout-materializer.js?v=20261129-answer-fit-1"></script>
     <script src="solution-render-executor.js?v=20261123-engine-robust-2" onerror="console.warn('[solution-render-executor] shared solution renderer 로드 실패 — legacy renderer 유지')"></script>
     <script src="answer-render-executor.js?v=20261029-sections-1" onerror="console.warn('[answer-render-executor] shared answer renderer 로드 실패 — legacy renderer 유지')"></script>
     <script src="layout-planner.js?v=20261129-layout-unify-1"></script>
@@ -2608,20 +2608,17 @@ function renderAnsLegacy(area, data, perPage = 40, ctx = null) {
     }
 }
 
-function answerPagesOverflow(area) {
-    return Array.from(area.querySelectorAll('.page')).some(page =>
-        page.querySelector('.page-body')?.scrollHeight > page.querySelector('.page-body')?.clientHeight + 2
-    );
-}
-
 async function fitAnswerPages(area, data, ctx = null) {
-    if (!answerPagesOverflow(area)) return;
-    for (const perPage of [32, 24, 16]) {
-        area.innerHTML = '';
-        renderAns(area, data, perPage, ctx);
-        await (ctx?.deps.typesetMath || typesetMath)('answer-refit', [area]);
-        if (!answerPagesOverflow(area)) return;
-    }
+    const fit = window.APArchiveLayoutMaterializer?.fitAnswerPages;
+    const render = perPage => renderAns(area, data, perPage, ctx);
+    const typeset = ctx?.deps.typesetMath || typesetMath;
+    if (fit) return fit(area, render, typeset);
+
+    // Keep the answer sheet printable if the shared layout file did not load.
+    if (!Array.from(area.querySelectorAll('.page .page-body')).some(body => body.scrollHeight > body.clientHeight + 2)) return;
+    area.innerHTML = '';
+    render(16);
+    await typeset('answer-refit', [area]);
 }
 
 // MathJax 로딩을 기다리되, 실패하거나 지연돼도 렌더를 막지 않는다.
