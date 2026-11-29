@@ -1,0 +1,18 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"16"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"24"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"24"},{"kind":"integer","value":"16"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","P","Q"],"displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]},{"id":"sPQ","refs":["P","Q"]}],"displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":600,"height":430},
+  "rightAngles":[{"id":"rB","refs":["A","B","C"]}],"planeMarks":{"dimensions":[{"id":"dAB","from":"A","to":"B","label":"16","unit":"cm","side":"LEFT","factRole":"GIVEN"},{"id":"dBC","from":"B","to":"C","label":"24","unit":"cm","side":"BELOW","factRole":"GIVEN"}]},
+  "caption":"문제 그림: 직사각형 ABCD에서 P는 AB 위, Q는 BC 위를 이동한다.",
+  "accessibilityDescription":"세로 16cm, 가로 24cm의 직사각형 안에서 P와 Q가 서로 직각인 두 변 위에 있고 PQ로 삼각형을 만든다. 출발 후 시간은 밝히지 않는다.",
+  "sourceQuote":"$\\overline{\\mathrm{AB}} = 16\\text{ cm}$, $\\overline{\\mathrm{BC}} = 24\\text{ cm}$",
+  "sourceConditions":[{"id":"height","condition":"AB=16cm","mappedTo":"planeMarks.dimensions[0]"},{"id":"width","condition":"BC=24cm","mappedTo":"planeMarks.dimensions[1]"},{"id":"right","condition":"직사각형 B 직각","mappedTo":"rightAngles[0]"},{"id":"moving","condition":"P는 AB, Q는 BC에서 이동","mappedTo":"displaySegments[4]"}],
+  "newVisualInformation":["P,Q는 시간을 명시하지 않은 임의 예시 위치에 놓고 실제 정답 시각 3·5초는 P축 어디에도 쓰지 않는다."]
+}

@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","0","3"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"referenceCurves":[{"id":"g","name":"g","coefficients":["0","0","-1"],"intersectionX":["0"]}],"requiredPoints":[{"id":"O","x":"0","y":"0","marker":"NONE"}],"axisTickValues":{"x":[],"y":[]}},
+  "caption":"해설: 개형에 부합하는 예시 a=3일 때 두 곡선은 y=3x², y=−x²다.",
+  "accessibilityDescription":"㉠의 계수는 양수, ㉡은 그 부호가 반대이며 절댓값이 더 작아 그래프가 더 넓다.",
+  "sourceQuote":"이차함수 $y=ax^2$의 그래프가 오른쪽 그림의 ㉠과 같을 때",
+  "sourceConditions":[{"id":"curve1","condition":"㉠ 계수 a>0의 예시 a=3","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"curve2","condition":"㉡ 계수 −a/3의 예시 −1","mappedTo":"graphPlan.referenceCurves[0].coefficients"}],
+  "newVisualInformation":["정답 ③의 관계를 만족하는 한 쌍의 실그래프로 폭 차이를 재현한다."]
+}
