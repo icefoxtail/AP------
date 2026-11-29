@@ -1,0 +1,114 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 5,
+      "rows": 3
+    },
+    "points": {
+      "A": [
+        0,
+        3
+      ],
+      "B": [
+        5,
+        0
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "forbidden": [
+      [
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "counts": false
+  },
+  "caption": "A에서 B까지 이어지는 도로망의 실제 간선과 끊어진 여섯 간선을 나타낸 문제 그림이다. 경로 개수는 미표시한다.",
+  "sourceConditions": [
+    {
+      "id": "s09-grid",
+      "condition": "가로 5칸·세로 3칸인 격자 도로망",
+      "mappedTo": [
+        "lattice.grid"
+      ]
+    },
+    {
+      "id": "s09-endpoints",
+      "condition": "기출 PNG 및 연결 유사 SVG에 보이는 출발 A(왼쪽 위)와 도착 B(오른쪽 아래)",
+      "mappedTo": [
+        "lattice.points.A",
+        "lattice.points.B"
+      ]
+    },
+    {
+      "id": "s09-missing",
+      "condition": "상단 오른쪽과 하단 왼쪽의 미존재 도로 선분 6개",
+      "mappedTo": [
+        "lattice.forbidden"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "그림의 A·B 위치",
+    "왼쪽 아래·오른쪽 위에서 끊어진 도로 여섯 개"
+  ],
+  "accessibilityDescription": "가로 5칸, 세로 3칸 격자에서 왼쪽 위 A에서 오른쪽 아래 B로 향하는 도로이며, 왼쪽 아래와 오른쪽 위 일부 도로가 끊겨 있다."
+}

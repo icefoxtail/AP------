@@ -1,0 +1,91 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A"
+  ],
+  "displayLines": [],
+  "displaySegments": [],
+  "displayCircles": [],
+  "coordinateLabels": [
+    "A"
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "caption": "좌표평면의 원점 O와 목적지 A(2,3)를 표시하였다. 일곱 번 이동하여 도달하는 경우의 수는 나타내지 않는다.",
+  "accessibilityDescription": "가로축과 세로축이 있고 원점 O와 오른쪽 위의 점 A가 좌표와 함께 표시되어 있다.",
+  "newVisualInformation": [
+    "주어진 좌표 A(2,3)와 원점 O의 상대적인 위치"
+  ],
+  "sourceConditions": [
+    {
+      "id": "s19-a",
+      "condition": "목표 지점 A(2,3)",
+      "mappedTo": [
+        "mathPlan.nodes[2].args.coordinates",
+        "coordinateLabels[0]"
+      ]
+    },
+    {
+      "id": "s19-origin",
+      "condition": "좌표평면의 출발점 O",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "displayPoints[0]"
+      ]
+    }
+  ]
+}
