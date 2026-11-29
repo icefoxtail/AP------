@@ -170,6 +170,7 @@
     <script src="screen-runtime-adapter.js?v=20261124-svg-lazy-1"></script>
     <script src="print-runtime.js?v=20260906.2" onerror="console.warn('[print-runtime] readiness tracker 로드 실패 — existing transport 유지')"></script>
     <link rel="stylesheet" href="archive2-output-bar.css?v=20261116-polish-3">
+    <link rel="stylesheet" href="css/solution-shared.css?v=20261129-solution-1">
     <style>
         @import url('vendor/nanum-myeongjo/nanum-myeongjo.css');
         @font-face {
@@ -289,11 +290,6 @@
         .grid-col.sol-fullwidth-column { height: auto; min-height: 0; padding: 0 12px; overflow: visible; }
 
         .q-box { flex: 1; padding: 10px 0; border-bottom: none; display: flex; flex-direction: column; min-height: 0; overflow-x: visible; overflow-y: hidden; }
-        .q-box.sol-box { flex: none; border-bottom: 0.5px solid #eee; padding-bottom: 2.2em; margin-bottom: 2.2em; overflow: visible; }
-        .q-box.sol-box.sol-box-long { overflow: visible; padding-bottom: 1em; margin-bottom: 0; }
-        .sol-meta { background: #fdfdfd; padding: 8px; border: 1px solid #eee; border-radius: 3px; margin-top: 10px; }
-        .sol-ans { font-weight: bold; color: #dc2626; margin-bottom: 6px; }
-        .sol-exp { font-size: 8.5pt; line-height: 1.55; color: #333; }
         /* <p> in question/solution source is only a block line break: no default margins, no other styling. */
         .q-content p, .sol-exp p, [data-semantic-content] p { margin: 0; }
         /* 반폭 칸을 넘치는 해설은 전폭으로 올리지 않고 칸 안에서 줄바꿈·글자 단계 축소로 맞춘다(layout-materializer fitSolutionToNarrowColumn). 잘라 숨기지 않는다. */
@@ -323,14 +319,6 @@
         .q-box.sol-box[data-sol-shrink="4"] { zoom: 0.7; }
         .q-box.sol-box[data-sol-shrink="5"] { zoom: 0.6; }
         [data-ap-mjx-clip] mjx-stretchy-h > mjx-ext { contain: paint; }
-        .sol-sec-label { display: inline; margin: 0 3px 0 0; padding: 0; border-radius: 0; background: transparent; color: #111; font-weight: 700; font-size: inherit; }
-        .sol-chunk { display: inline; }
-        .sol-image-wrap { display: block; margin: 10px auto 2px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
-        .sol-image-wrap img { display: block; width: auto; max-width: 100%; max-height: 180px; height: auto; margin: 0 auto; object-fit: contain; }
-        .sol-image-wrap.image-small img { max-width: 48%; max-height: 105px; }
-        .sol-image-wrap.image-medium img { max-width: 72%; max-height: 145px; }
-        .sol-image-wrap.image-large img { max-width: 92%; max-height: 180px; }
-        .sol-image-wrap.image-full img { max-width: 90%; max-height: 340px; }
         /* 2026-11-11 사용자 결정: 해설 SVG는 크기 등급(small/medium/large)과 무관하게 라벨이 읽히는 크기로 보인다.
            표시 폭 = 자연 폭 x 0.6(solution-render-executor.js가 쪽 나누기 전에 img 폭으로 지정), 칸 폭이 상한, 높이는 auto.
            아래 규칙은 그 스크립트가 못 돌아도 SVG가 105/145/180px 높이 상한에 눌리지 않게 하는 대비책이다(칸 폭까지, 높이 제한 없음).
