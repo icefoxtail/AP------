@@ -315,7 +315,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_매산여고_1학기_중간_고1_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC에서 AB=c, BC=a, CA=b이고 B에 직각 표시가 있다. 넓이는 두 직각변의 곱의 절반이다.",
+    "solutionImageCaption": "a²+c²=b²에서 빗변 b에 대한 직각삼각형의 개형이다. 수치 비율은 설명용 대표 배치이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -495,7 +499,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_매산여고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선이 꼭짓점 T(−2,0)에서 x축에 닿는다. k가 4보다 작으면 x축과 두 점에서 만난다.",
+    "solutionImageCaption": "경계값 k=4에서 y=x²+4x+4는 T(−2,0)에서 x축에 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -540,7 +548,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-013",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_매산여고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 정점 B에서 A와 C까지 두 변이 같은 길이이며 두 변에 한 개씩 동일한 눈금이 있다.",
+    "solutionImageCaption": "인수분해로 얻은 a=c를 AB=BC의 같은 길이 눈금으로 표시한 이등변삼각형의 대표 배치이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -720,7 +732,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_매산여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선에서 닫힌 구간의 양 끝 L(-1,5), R(4,0)과 꼭짓점 V(1,9)를 표시한다.",
+    "solutionImageCaption": "k=8일 때 꼭짓점 V(1,9)가 최댓값을, 구간 오른쪽 끝 R(4,0)이 최솟값을 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -961,6 +977,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산여고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_매산여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 g(x)의 포물선에서 왼쪽 끝 A(-5,35), 가장 낮은 V(-3/2,21/2), 오른쪽 끝 C(0,15)를 나타낸다.",
+    "solutionImageCaption": "A에서 C까지 움직이는 점 P에 대한 식 g(x)=−6x+y+5=2x²+6x+15의 극값을 구간에서 비교한다.",
+    "solutionImageSize": "full"
   }
 ];

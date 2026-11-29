@@ -264,7 +264,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-012",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고2_수학I_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: x가 -1에서 2까지 증가할 때 곡선이 10/9에서 4까지 높아진다.",
+    "solutionImageCaption": "주어진 구간에서 증가하는 지수함수의 양 끝점에서 최솟값과 최댓값을 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -309,7 +313,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-037",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고2_수학I_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 왼쪽에서 높은 지수곡선이 오른쪽으로 내려가며 y=-3에 접근하고 y축은 1에서 만난다.",
+    "solutionImageCaption": "밑이 2인 감소 지수함수의 절편과 수평 점근선을 통해 그래프가 지나는 사분면을 판단한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -486,7 +494,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 최고점 사이의 거리가 2π/3이고 x=0에서 최저점 -3인 코사인 곡선이다.",
+    "solutionImageCaption": "진폭 3, 주기 2π/3, 위상 이동 π인 y=3cos(3x+π)를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -738,7 +750,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: y=41의 x-41제곱에 39를 더한 곡선과 대각선 y=x가 두 곳에서 교차한다.",
+    "solutionImageCaption": "a=41에서 증가하는 지수곡선과 직선 y=x가 서로 다른 두 점에서 만남을 확인하는 해설 도식이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -852,6 +868,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 최고점이 27인 포물선에 y=3과 9는 두 번, y=27은 꼭짓점에서 한 번 닿는다.",
+    "solutionImageCaption": "최댓값 27인 아래로 열린 포물선과 y=3, 9, 27의 교점 개수를 각각 확인하는 최댓값 달성 사례이다.",
+    "solutionImageSize": "full"
   }
 ];

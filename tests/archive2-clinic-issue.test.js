@@ -243,3 +243,125 @@ test('화면 출제 실패: 문구를 보이고 고른 값을 그대로 두며 �
   assert.equal(S.pick.busy, false, '다시 누를 수 있다');
   assert.match(S.pick.error, /학생에게 가지 않았습니다/);
 });
+
+// ---- 학년 공통: exam-sessions/by-grade 응답을 ctx.gradeData에 얹고, 본문은 공용 모듈 결과 그대로 ----
+const GRADE_WINDOW = { from: '2026-10-29', to: TODAY };
+function byGradeResponse() {
+  const base = byClassResponse();
+  const q = (assignmentId, orderNo) => ({ ...base.assignment_questions[orderNo - 1], assignment_id: assignmentId });
+  return {
+    success: true, grade: '중2', ...GRADE_WINDOW,
+    classes: [{ id: 'c1', name: '중2A', grade: '중2' }, { id: 'c2', name: '중2B', grade: '중2' }],
+    class_students: [
+      { class_id: 'c1', student_id: 's1' }, { class_id: 'c1', student_id: 's2' }, { class_id: 'c1', student_id: 's3' },
+      { class_id: 'c2', student_id: 's4' }, { class_id: 'c2', student_id: 's5' },
+    ],
+    students: [...base.students, { id: 's4', name: '최지우', grade: '중2' }, { id: 's5', name: '정민서', grade: '중2' }]
+      .map((s) => ({ status: '재원', ...s })),
+    assignments: [base.assignments[0], { id: 'a3', class_id: 'c2', exam_date: '2026-11-21', exam_title: '2학기 중간 대비', archive_file: FILE, question_count: 5 }],
+    sessions: [
+      ...base.sessions.slice(0, 3),
+      { id: 'e31', assignment_id: 'a3', class_id: 'c2', student_id: 's4', exam_date: '2026-11-21', exam_title: '2학기 중간 대비', archive_file: FILE, question_count: 5 },
+      { id: 'e32', assignment_id: 'a3', class_id: 'c2', student_id: 's5', exam_date: '2026-11-21', exam_title: '2학기 중간 대비', archive_file: FILE, question_count: 5 },
+    ],
+    wrong_answers: [
+      { session_id: 'e11', question_id: 2 }, { session_id: 'e11', question_id: 4 }, { session_id: 'e12', question_id: 2 },
+      { session_id: 'e31', question_id: 2 }, { session_id: 'e31', question_id: 5 }, { session_id: 'e32', question_id: 1 },
+    ],
+    blueprints: [], exclusions: [], result_items: [],
+    assignment_questions: [...base.assignment_questions, ...[1, 2, 3, 4, 5].map((n) => q('a3', n))],
+  };
+}
+const gradeCtxOf = (g) => ({ db: Model.withGradeClasses(db(), g, 'c1'), gradeData: new Map([['c1', g]]), now: NOW });
+
+test('학년 공통 issuePlan: 학년 자료로 공용 모듈 payload·본문과 같고, 몇 반·몇 명에게 가는지 센다', () => {
+  const g = Model.buildGradeData(byGradeResponse(), GRADE_WINDOW);
+  const ctx = gradeCtxOf(g);
+  const groups = Core.getClassExamGroups(ctx, 'c1', 'grade');
+  const exam = groups.find((row) => row.archiveFile.endsWith(FILE));
+  assert.ok(exam, '두 반의 같은 시험이 학년 시험 하나로 묶인다');
+  const ids = ['s1', 's3', 's4', 's5'];
+  const plan = Model.issuePlan(Core, ctx, 'c1', { mode: 'grade', examKeys: [exam.examKey], studentIds: ids, title: '중2 학년 클리닉' });
+  const payload = Core.buildPayload(ctx, 'c1', { mode: 'grade', selectedExamKeys: [exam.examKey], selectedStudentIds: ids, headerOptions: { title: '중2 학년 클리닉' } });
+  assert.equal(plan.canIssue, true);
+  assert.equal(plan.itemCount, payload.gradeWrongItems.length);
+  assert.ok(plan.itemCount > 0);
+  assert.deepEqual(plan.recipients, ids);
+  assert.equal(plan.classCount, 2);
+  assert.deepEqual(plan.request, Core.buildWrongClinicRequest(ctx, 'c1', payload, ids));
+  assert.equal(plan.request.mode, 'grade');
+  assert.equal(plan.request.source.scope_type, 'grade');
+  assert.deepEqual(plan.request.targets.map((t) => [t.student_id, t.class_id]), [['s1', 'c1'], ['s3', 'c1'], ['s5', 'c2'], ['s4', 'c2']], '반 이름·학생 이름 순');
+  assert.deepEqual(Model.gradeRecipientsByClass(Core, ctx, 'c1', plan.recipients).map((c) => [c.className, c.count]), [['중2A', 2], ['중2B', 2]]);
+  assert.equal(payload.range.from, GRADE_WINDOW.from, '기간은 받은 학년 자료의 창');
+});
+
+test('학년 공통: 학년 자료가 없거나 받는 중·실패면 낼 수 없고, 깨진 응답은 실패로 본다', () => {
+  const ctx = ctxOf(db());
+  const [exam] = Core.getClassExamGroups(ctx, 'c1');
+  const input = { mode: 'grade', examKeys: [exam.examKey], studentIds: ['s1'] };
+  const cases = [[undefined, 'grade-missing'], [{ status: 'loading' }, 'grade-loading'], [{ status: 'error' }, 'grade-error']];
+  for (const [entry, reason] of cases) {
+    const c = entry ? { ...ctx, gradeData: new Map([['c1', entry]]) } : ctx;
+    const plan = Model.issuePlan(Core, c, 'c1', input);
+    assert.equal(plan.canIssue, false);
+    assert.equal(plan.reason, reason);
+    assert.equal(plan.request, null);
+    assert.ok(Model.issueReasonText(reason).length > 5);
+  }
+  assert.throws(() => Model.buildGradeData({ success: true, classes: [] }, GRADE_WINDOW), /학년/);
+  assert.throws(() => Model.buildGradeData({ error: 'Forbidden' }, GRADE_WINDOW));
+});
+
+test('화면 학년 공통: by-grade를 출제 시험 목록 창으로 받고, 본문이 모듈 결과와 같으며 두 번 눌러도 1건, 학년 자료가 없으면 보내지 않는다', async () => {
+  const calls = [];
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  const fake = async (route, body, method) => {
+    calls.push({ route, body, method });
+    if (route.startsWith('/exam-sessions/by-grade')) return byGradeResponse();
+    if (route === '/wrong-clinics') { await gate; return { success: true, set_id: 'wcs_g', packet_count: 3, packets: [] }; }
+    if (route.startsWith('/wrong-clinics/class-status')) return { success: true, clinics: [] };
+    if (route.startsWith('/class-exam-assignments/roster')) return { success: true, students: [] };
+    throw new Error(`unexpected ${route}`);
+  };
+  const { Screen, S } = loadScreen(fake);
+  S.pick = { classId: 'c1', students: new Set(['s1']), exams: new Set(), mode: 'grade', showMore: false, title: '학년 제목', titleEdited: true, previewId: '', previewOpen: false, busy: false, error: '', examFiles: null };
+
+  // 학년 자료를 받기 전: 출제 단추를 눌러도 아무것도 보내지 않는다
+  await Screen.submitIssue();
+  assert.equal(calls.filter((c) => c.route === '/wrong-clinics').length, 0);
+
+  await Screen.loadGradeData('c1', false);
+  const get = calls.find((c) => c.route.startsWith('/exam-sessions/by-grade'));
+  const params = new URLSearchParams(get.route.split('?')[1]);
+  const win = Model.examWindow(Model.todayKst(), false);
+  assert.deepEqual([params.get('class'), params.get('grade'), params.get('from'), params.get('to')], ['c1', '중2', win.from, win.to]);
+  assert.equal(S.gradeData.get('c1').status, 'ready');
+
+  // 시험 날짜가 고정된 학년 자료로 다시 채운다(오늘 날짜와 무관하게 같은 결과)
+  const g = { ...Model.buildGradeData(byGradeResponse(), GRADE_WINDOW), more: false, kind: '' };
+  S.gradeData.set('c1', g);
+  const ctx = gradeCtxOf(g);
+  const exam = Core.getClassExamGroups(ctx, 'c1', 'grade').find((row) => row.archiveFile.endsWith(FILE));
+  S.pick.students = new Set(['s1', 's2', 's4']);
+  S.pick.exams = new Set([exam.examKey]);
+
+  const first = Screen.submitIssue();
+  const second = Screen.submitIssue();
+  release();
+  await Promise.all([first, second]);
+  const posts = calls.filter((c) => c.route === '/wrong-clinics');
+  assert.equal(posts.length, 1, '같은 출제를 두 번 보내지 않는다');
+  const payload = Core.buildPayload(ctx, 'c1', { mode: 'grade', selectedExamKeys: [exam.examKey], selectedStudentIds: ['s1', 's2', 's4'], headerOptions: { title: '학년 제목' } });
+  const expected = Core.buildWrongClinicRequest(ctx, 'c1', payload, ['s1', 's2', 's4']);
+  assert.deepEqual(stripTime(JSON.parse(JSON.stringify(posts[0].body))), stripTime(JSON.parse(JSON.stringify(expected))));
+  assert.match(S.notice, /3명에게 냈습니다/);
+
+  // 학년 자료 실패: 다시 눌러도 보내지 않는다
+  S.issue = true;
+  S.pick = { classId: 'c1', students: new Set(['s1']), exams: new Set([exam.examKey]), mode: 'grade', showMore: false, title: '', titleEdited: false, previewId: '', previewOpen: false, busy: false, error: '', examFiles: null };
+  S.gradeData.set('c1', { status: 'error', more: false, kind: 'failed' });
+  await Screen.submitIssue();
+  assert.equal(calls.filter((c) => c.route === '/wrong-clinics').length, 1);
+});

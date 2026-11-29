@@ -1,0 +1,100 @@
+{
+ "capability": "ellipse-figure-v1",
+ "conics": [
+  {
+   "id": "c1",
+   "kind": "HYPERBOLA",
+   "center": [
+    "0",
+    "0"
+   ],
+   "aSquared": "49/16",
+   "bSquared": "15/16",
+   "transverse": "X"
+  },
+  {
+   "id": "c2",
+   "kind": "PARABOLA",
+   "vertex": [
+    "-3",
+    "0"
+   ],
+   "p": "5",
+   "axis": "X"
+  }
+ ],
+ "points": [
+  {
+   "id": "F",
+   "kind": "FOCUS",
+   "side": 1,
+   "curve": "c1"
+  },
+  {
+   "id": "F'",
+   "kind": "FOCUS",
+   "side": -1,
+   "curve": "c1"
+  },
+  {
+   "id": "A",
+   "kind": "VERTEX",
+   "curve": "c2"
+  },
+  {
+   "id": "P",
+   "kind": "ON_CONIC",
+   "curve": "c1",
+   "y": "1",
+   "branch": "POS"
+  }
+ ],
+ "segments": [
+  {
+   "id": "sPF",
+   "from": "P",
+   "to": "F"
+  },
+  {
+   "id": "sPFp",
+   "from": "P",
+   "to": "F'"
+  }
+ ],
+ "caption": "초점 F를 공유하는 쌍곡선과 포물선",
+ "accessibilityDescription": "두 점 F, F′을 초점으로 하는 쌍곡선과 꼭짓점 A, 초점 F인 오른쪽으로 열린 포물선이 있고 쌍곡선 위의 점 P와 두 초점을 잇는 선분이 있다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "초점 F(k,0), F′(-k,0)인 쌍곡선, |PF-PF′|=14",
+   "mappedTo": [
+    "c1",
+    "F",
+    "F'",
+    "P",
+    "sPF",
+    "sPFp"
+   ]
+  },
+  {
+   "id": "c2",
+   "condition": "F를 초점으로 하는 포물선 y²=80(x+c), 꼭짓점 A",
+   "mappedTo": [
+    "c2",
+    "A"
+   ]
+  },
+  {
+   "id": "c3",
+   "condition": "AF′:FF′=1:4 (조건을 만족하는 실제 위치로 그림)",
+   "mappedTo": [
+    "A",
+    "F'",
+    "F"
+   ]
+  }
+ ],
+ "newVisualInformation": [
+  "P는 쌍곡선 위의 한 예 위치"
+ ]
+}

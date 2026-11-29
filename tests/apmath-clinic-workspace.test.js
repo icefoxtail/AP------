@@ -73,7 +73,7 @@ check('출력 센터 본문(입력 ID·출제/미리보기 버튼)은 그대로�
 });
 
 check('껍데기는 출제·출력 로직과 학생에게 가는 데이터를 건드리지 않는다', () => {
-    for (const forbidden of ['api.post', 'api.patch', 'api.delete', 'fetch(', 'clinicPrintSubmit(', 'clinicPrintOpenStoredOrFallback', 'clinicPrintRefreshClassAssignments', 'localStorage']) {
+    for (const forbidden of ['api.post', 'api.patch', 'api.delete', 'fetch(', 'clinicPrintSubmit(', 'clinicPrintSaveOrNotify', 'clinicPrintRefreshClassAssignments', 'localStorage']) {
         assert.equal(shell.includes(forbidden), false, `ws-clinic-shell.js 에 ${forbidden} 가 있다`);
     }
     assert.equal(/api\.(post|patch|put|delete)\(/.test(similar), false, 'ws-clinic-similar.js 는 서버에 쓰지 않는다');
@@ -107,12 +107,32 @@ check('유사문항 보기는 늦게 온 응답을 버리고, 단원 선택에 �
     assert.equal(/font-size:\s*(?:[0-9]|1[01])px/.test(similar), false, '유사문항 보기에 12px 미만 인라인 글자');
 });
 
-check('바구니 삭제·비우기는 옛 모달(openClinicBasketByKey)을 다시 열지 않고 같은 자리에서 반영한다', () => {
-    for (const name of ['function wsClinicRemoveCandidate(', 'function wsClinicClearBasket(', 'function wsClinicAddCandidate(']) {
-        const body = functionBody(similar, name);
-        assert.equal(/openClinicBasketByKey|showModal|setModalBody/.test(body), false, `${name} 가 모달을 다시 연다`);
-        assert.match(body, /wsClinicRenderDetail\(true\)/);
+// 2026-11-29 원장 결정: 학생에게 가지 않는 출력(이 브라우저에만 남는 바구니 → 클리닉지 출력)은 없앤다.
+check('학생에게 안 가는 "클리닉지 출력"·바구니·담기 단추가 없고, 화면 단추는 있는 함수만 부른다', () => {
+    for (const [name, src] of [['core.js', core], ['ws-clinic-similar.js', similar], ['clinic-print.js', clinicPrint]]) {
+        // 단추 글자(태그 안·문자열)만 본다. 없앤 이유를 적은 주석은 남아도 된다.
+        assert.equal(/[>'"]\s*(?:클리닉지 출력|클리닉 후보 담기|바구니에 담김|(?:🧺\s*)?클리닉 바구니 보기)\s*[<'"]/.test(src), false, `${name} 에 학생에게 안 가는 출력·담기 단추가 남아 있다`);
+        assert.equal(/\b(openClinicWorksheet|wsClinicPrintBasket|addClinicCandidate|openClinicBasketByKey|wsClinicAddCandidate)\s*\(/.test(src), false, `${name} 가 없어진 출력·바구니 함수를 부른다`);
     }
+    // 유사문항 보기는 [오답 문항 | 유사문항 추천] 두 칸만 둔다.
+    assert.match(functionBody(similar, 'function wsClinicSetSub('), /\['wrong', 'rec'\]\.includes\(sub\)/);
+    // onclick 으로 부르는 wsClinic* 함수는 모두 정의돼 있다(죽은 단추 0).
+    const defined = new Set([...(shell + similar).matchAll(/function (wsClinic\w+)\(/g)].map(m => m[1]));
+    for (const m of (shell + similar).matchAll(/on(?:click|change)="(wsClinic\w+)\(/g)) {
+        assert.ok(defined.has(m[1]), `${m[1]} 를 부르는 단추가 있는데 함수가 없다`);
+    }
+});
+
+check('출제 저장이 실패하면 임시 출력 창을 열지 않고 안내만 띄운다(성공하면 ?set= 인쇄 창)', () => {
+    const notify = functionBody(clinicPrint, 'async function clinicPrintSaveOrNotify(');
+    assert.match(notify, /await clinicPrintSaveAndOpen\(/);
+    assert.match(notify, /학생에게 가지 않았습니다/);
+    assert.equal(/window\.open|clinicPrintOpenEngine|sessionStorage|localStorage/.test(notify), false, '실패 때 인쇄 창을 열거나 이 브라우저에 출력물을 남긴다');
+    assert.equal(/AP_CLINIC_PRINT_PAYLOAD/.test(clinicPrint), false, '출력 센터가 이 브라우저용 임시 출력물을 남긴다');
+    assert.match(functionBody(clinicPrint, 'async function clinicPrintSaveAndOpen('), /clinicPrintOpenEngineUrl\(engineUrl\)/);
+    const submit = functionBody(clinicPrint, 'async function clinicPrintSubmit(');
+    assert.match(submit, /clinicPrintSaveOrNotify\(/, '출제는 저장 길로 간다');
+    assert.equal(/clinicPrintOpenStoredOrFallback/.test(submit), false, '실패 때 임시 출력으로 넘어가는 옛 길이 남아 있다');
 });
 
 check('반 탭 표기: 공통 함수 apmsClassLabel 을 먼저 쓰고 학년을 겹쳐 쓰지 않는다', () => {

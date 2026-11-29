@@ -101,11 +101,20 @@ function initialData(data) {
     };
 }
 
+// 로컬이 아닌 요청 기록. 전부 abort 되거나(아래 catch-all) 가짜 API 응답을 받는다 — 실제 운영으로 새는 요청 0건.
+const nonLocalBlocked = [];
+
 async function openApp(browser, base, device, theme, scale, options = {}) {
     const data = buildData(scale);
     const context = await browser.newContext({
         viewport: { width: device.width, height: device.height },
-        deviceScaleFactor: 1, hasTouch: device.mobile, isMobile: device.mobile && device.width < 700
+        deviceScaleFactor: 1, hasTouch: device.mobile, isMobile: device.mobile && device.width < 700,
+        serviceWorkers: 'block'
+    });
+    // 먼저 등록한 route가 나중 것보다 뒤에 검사된다: 가짜 API 응답이 우선하고, 나머지 로컬 밖 요청은 여기서 막힌다.
+    await context.route(url => !/^(http:\/\/127\.0\.0\.1[:/]|data:|blob:|about:)/.test(String(url)), route => {
+        nonLocalBlocked.push(route.request().url());
+        return route.abort();
     });
     const apiCalls = [];
     await context.route(API + '**', async route => {
@@ -237,23 +246,6 @@ const OPEN = {
         other: async page => {
             await page.evaluate(() => openClinicCenter('c1'));
             await page.waitForTimeout(500);
-        },
-        // 바구니 보기(후보 2개 담은 뒤)
-        basket: async page => {
-            await page.evaluate(() => openClinicCenter('c1'));
-            await page.waitForTimeout(400);
-            await page.getByRole('tab', { name: '유사문항' }).click();
-            await page.waitForTimeout(500);
-            const tab = page.locator('.ws-clinic-subtab', { hasText: '유사문항 추천' });
-            if (await tab.count()) {
-                await tab.click();
-                await page.waitForSelector('.ws-clinic-candidate');
-                const add = page.locator('.ws-clinic-candidate button:not(:disabled)');
-                await add.first().click();
-                await add.first().click();
-                await page.locator('.ws-clinic-subtab', { hasText: '바구니' }).click();
-                await page.waitForTimeout(300);
-            }
         }
     }
 };
@@ -333,24 +325,17 @@ async function behaviour(browser, base) {
         assert.equal(await page.locator('.ws-clinic-unit[aria-current="true"]').count(), 1, '선택 단원은 하나');
         assert.equal(await page.evaluate(() => document.getElementById('ws-clinic-root').dataset.marker), 'same-modal', '단원을 골라도 모달 내용을 갈아 끼우지 않는다');
 
-        // 5) 유사문항 추천 → 후보 담기 → 바구니(같은 자리) → 단원 B로 바로 이동 → 삭제
+        // 5) 유사문항 추천(보기 전용) → 단원 B로 바로 이동. 학생에게 안 가는 담기·바구니·클리닉지 출력은 없다(2026-11-29).
         await page.locator('.ws-clinic-subtab', { hasText: '유사문항 추천' }).click();
         await page.waitForSelector('.ws-clinic-candidate', { timeout: 8000 });
-        await page.locator('.ws-clinic-candidate button', { hasText: '클리닉 후보 담기' }).first().click();
-        await page.waitForTimeout(200);
-        assert.match(await page.locator('.ws-clinic-basket-count').first().innerText(), /1/);
-        assert.equal(await page.locator('.ws-clinic-candidate button:disabled').count(), 1, '담은 후보는 "바구니에 담김"으로 바뀐다');
+        assert.equal(await page.locator('.ws-clinic-candidate button').count(), 0, '추천 후보에 담기 단추가 없다');
+        assert.equal(await page.locator('.ws-clinic-subtab', { hasText: '바구니' }).count(), 0, '바구니 칸이 없다');
+        assert.equal(await page.locator('button', { hasText: '클리닉지 출력' }).count(), 0, '학생에게 안 가는 출력 단추가 없다');
         await page.locator('.ws-clinic-unit').nth(2).click();
         await page.waitForSelector('.ws-clinic-candidate', { timeout: 8000 });
         assert.equal(await page.locator('.ws-clinic-unit[aria-current="true"] .ws-clinic-unit__name').count(), 1, '단원 A→B 이동 후에도 추천 보기가 이어진다');
-        await page.locator('.ws-clinic-subtab', { hasText: '바구니' }).click();
-        await page.waitForSelector('.ws-clinic-basket');
-        assert.equal(await page.locator('.ws-clinic-basket-item').count(), 1);
-        assert.equal(await title(), '클리닉', '추천·담기·바구니·단원 이동 내내 모달은 하나');
-        assert.equal(await page.evaluate(() => window.__overlayHidden), hiddenBefore, '추천·바구니·단원 이동 내내 모달이 닫히지 않는다');
-        await page.locator('.ws-clinic-basket-item button', { hasText: '삭제' }).first().click();
-        await page.waitForTimeout(200);
-        assert.equal(await page.locator('.ws-clinic-basket-item').count(), 0, '바구니 삭제는 같은 자리에서 반영된다');
+        assert.equal(await title(), '클리닉', '추천·단원 이동 내내 모달은 하나');
+        assert.equal(await page.evaluate(() => window.__overlayHidden), hiddenBefore, '추천·단원 이동 내내 모달이 닫히지 않는다');
         assert.equal(await page.evaluate(() => document.getElementById('ws-clinic-root').dataset.marker), 'same-modal');
 
         // 6) 취소는 한 번에 닫히고 시작한 반 화면으로 돌아간다(옛: 취소 = 반 화면 이탈이 단계마다 반복)
@@ -443,7 +428,7 @@ async function behaviour(browser, base) {
 async function shoot(browser, base) {
     fs.mkdirSync(shotDir, { recursive: true });
     const problems = [];
-    const views = flow === 'legacy' ? ['menu', 'picker', 'print', 'similar', 'detail'] : ['print', 'similar', 'detail', 'basket', 'other'];
+    const views = flow === 'legacy' ? ['menu', 'picker', 'print', 'similar', 'detail'] : ['print', 'similar', 'detail', 'other'];
     for (const device of DEVICES) {
         for (const theme of ['light', 'dark']) {
             if (theme === 'dark' && device.id !== 'phone-390x844') continue; // 다크는 대표 1기기(휴대폰)
@@ -521,6 +506,7 @@ async function dumpPayloads(browser, base, file) {
         if (!process.env.APMS_SKIP_BEHAVIOUR && flow === 'workspace') {
             await behaviour(browser, base);
             console.log('APMS 클리닉 작업 화면 동작 검사 통과');
+            console.log(`로컬 밖 요청: 가짜 API 외 ${nonLocalBlocked.length}건 차단(abort), 실제 네트워크로 나간 요청 0건`);
         }
         if (shotDir) {
             const problems = await shoot(browser, base);

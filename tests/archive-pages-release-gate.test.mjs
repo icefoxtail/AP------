@@ -42,7 +42,7 @@ test('Pages consumes verified registration and keeps student availability requir
   assert.match(steps.find(step => step.id === 'registered').text, /archive-registration-writer\.mjs --check/);
   assert.ok(gateRequired.includes('staged_site_chrome'));
   assert.doesNotMatch(workflow.slice(workflow.indexOf('id: staged_site_chrome'),workflow.indexOf('id: worker_order')),/check-generated-bank-browser\.cjs/);
-  assert.ok(gateRequired.includes('selection_tests'));
+  assert.ok((/--advisory (\S+)/.exec(workflow)||[])[1].split(',').includes('selection_tests'), 'selection tests warn, they do not block a student release');
   assert.equal(evaluateGate({steps:{selection_tests:{outcome:'success'},chrome_generated_bank:{outcome:'failure'}},required:['selection_tests'],advisory:['chrome_generated_bank']}).pass,true);
   assert.equal(evaluateGate({steps:{selection_tests:{outcome:'failure'},chrome_generated_bank:{outcome:'success'}},required:['selection_tests'],advisory:['chrome_generated_bank']}).pass,false);
 });
@@ -72,9 +72,13 @@ test("gate CLI exits 1 on a failed required step, 0 on success, 1 on unreadable 
 });
 
 test("workflow: every required verification has a bounded real outcome; continued failures reach the gate", () => {
-  // Structure, not a pinned list: a site that is not built, not openable or not the registered tree still blocks.
-  for (const id of ["registered", "package_shards", "identity", "pages_build", "staged_site_chrome", "snapshot_guard"])
+  // Owner decision 2026-11-29: only "the site is built and opens" blocks a student release.
+  // Structure, not a pinned list: the registered tree, its package, the build, the real-Chrome open,
+  // the Worker order and the R2 images still block; test suites and campaign witnesses only warn.
+  for (const id of ["registered", "package_shards", "identity", "pages_build", "staged_site_chrome", "worker_order", "image_order", "snapshot_guard"])
     assert.ok(gateRequired.includes(id), `${id} stays required`);
+  for (const id of ["selection_tests", "mock_qa", "archive2_runtime"])
+    assert.ok(!gateRequired.includes(id), `${id} warns instead of blocking`);
   for (const id of gateRequired) {
     const step = steps.find(s => s.id === id);
     assert.ok(step, `required step id ${id} exists`);
@@ -86,7 +90,7 @@ test("workflow: every required verification has a bounded real outcome; continue
     assert.ok(steps.some(s => s.id === id), `advisory step id ${id} exists`);
     assert.ok(!gateRequired.includes(id), `${id} is either required or advisory, not both`);
   }
-  const skipOk = (/skip_ok='([^']+)'/.exec(gateStep.text) || [])[1].split(",");
+  const skipOk = [...gateStep.text.matchAll(/skip_ok='([^']*)'/g)].flatMap(m => m[1].split(",")).filter(Boolean);
   for (const id of skipOk) assert.ok(gateRequired.includes(id), `skip-ok ${id} is a required step`);
   for (const step of steps.filter(s => s.continueOnError)) {
     assert.ok(step.id && (gateRequired.includes(step.id) || advisory.includes(step.id)), `continue-on-error step "${step.name}" must be gated or advisory`);
@@ -133,7 +137,7 @@ function blockScript(text) {
   return body.join("\n");
 }
 
-test("real workflow gate only accepts Archive skips with explicit matching proof; any failed outcome still blocks", t => {
+test("real workflow gate: advisory steps never block (failed or skipped); any failed required outcome still blocks", t => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pages-real-gate-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const reused = ["selection_tests", "chrome_geumdang", "chrome_qid9_student", "mock_qa", "archive2_runtime"];
@@ -143,15 +147,20 @@ test("real workflow gate only accepts Archive skips with explicit matching proof
       RELEASE_EVIDENCE_DIR: directory, GITHUB_STEP_SUMMARY: path.join(directory, "summary.md") }
   });
   const skipped = { ...base, ...Object.fromEntries(reused.map(id => [id, { outcome: "skipped" }])) };
-  assert.equal(run("false", skipped).status, 0, "verified identical Archive inputs permit only declared skips");
-  for (const uncertain of ["true", "", "unknown"]) assert.equal(run(uncertain, skipped).status, 1, `no proof for ${uncertain}`);
-  for (const failed of ["identity", "registered", "image_order", "worker_order", "snapshot_guard", "selection_tests"]) {
+  for (const archiveNeeded of ["false", "true", "", "unknown"]) assert.equal(run(archiveNeeded, skipped).status, 0, `skipped advisory steps never block (${archiveNeeded})`);
+  const suites = ["selection_tests", "mock_qa", "archive2_runtime"];
+  const warned = run("true", { ...base, ...Object.fromEntries(suites.map(id => [id, { outcome: "failure", conclusion: "success" }])) });
+  assert.equal(warned.status, 0, "failed test suites warn, the deploy continues");
+  for (const id of suites) assert.match(warned.stdout, new RegExp(`^OPEN advisory ${id}: outcome=failure`, "m"));
+  for (const failed of ["identity", "registered", "package_shards", "pages_build", "staged_site_chrome", "image_order", "worker_order", "snapshot_guard"]) {
     const result = run("false", { ...base, [failed]: { outcome: "failure", conclusion: "success" } });
     assert.equal(result.status, 1, `${failed}: continue-on-error conclusion cannot mask the failed outcome`);
   }
   for (const id of reused) assert.match(steps.find(step => step.id === id).text, /steps\.identity\.outputs\.archive_needed != 'false'/);
   for (const id of ["pages_build", "staged_site_chrome", "worker_order", "image_order", "snapshot_guard"])
     assert.doesNotMatch(steps.find(step => step.id === id).text, /archive_needed/, `${id} is never bypassed by Archive-only reuse`);
+  for (const id of gateRequired)
+    assert.doesNotMatch(steps.find(step => step.id === id).text, /steps\.identity\.outputs\.archive_needed != 'false'/, `required ${id} always runs`);
 });
 
 test("identity process crashes still collect diagnostics, and its real failure stays required at the final gate", () => {

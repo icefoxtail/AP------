@@ -94,6 +94,8 @@ body[data-archive-view="clinic"] .clinic-surface { max-width: 1160px; margin-inl
 .clinic-surface .cl-pick-mark { display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 9px; font-size: 12px; background: var(--surface); }
 .clinic-surface .cl-pick[aria-pressed="true"] .cl-pick-mark { background: var(--brand); border-color: var(--brand); color: #fff; }
 .clinic-surface .cl-count.warn { background: var(--warn-bg); color: var(--warn); }
+.clinic-surface .cl-grade-class { margin-top: 10px; }
+.clinic-surface .cl-grade-class-head { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: .85rem; font-weight: 700; color: var(--ink-2); }
 .clinic-surface .cl-exams { display: grid; gap: 8px; }
 .clinic-surface .cl-exam { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); cursor: pointer; min-width: 0; }
 .clinic-surface .cl-exam:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }

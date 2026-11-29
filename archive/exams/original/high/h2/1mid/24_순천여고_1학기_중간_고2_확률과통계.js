@@ -964,7 +964,7 @@ window.questionBank = [
     "answer": "⑤",
     "solution": "회전하여 같은 배열을 하나로 보므로 전체 원형 배열은 $5!=120$가지입니다. 조건을 만족하는 이웃 쌍은 $4,6$ 또는 $5,6$입니다. 각 쌍이 이웃한 배열은 둘을 한 묶음으로 보아\n$\\displaystyle 2\\times4!=48$\n가지씩입니다. 두 조건이 동시에 일어나면 $4-6-5$가 한 덩어리가 되고, 덩어리의 방향이 2가지이며 네 덩어리의 원순열이 $3!$가지이므로 $2\\times3!=12$가지입니다. 포함배제로\n$\\displaystyle 48+48-12=84$\n가지입니다. 따라서 정답은 ⑤입니다.",
     "page": 2,
-    "image": "assets/images/24_순천여고_1학기_중간_고2_확률과통계/q12_source-correction.png",
+    "image": "",
     "content": "1부터 6까지의 자연수가 하나씩 적혀 있는 6개의 의자가 있다. 이 6개의 의자를 일정한 간격을 두고 원형으로 배열할 때, 서로 이웃한 2개의 의자에 적혀 있는 수의 합이 10 이상인 경우가 존재하도록 배열하는 경우의 수는? [4.3] (단, 회전하여 일치하는 것은 같은 것으로 본다.)",
     "decisiveStep": "120−(48+48−12)=84.",
     "level": "상",
@@ -1011,10 +1011,10 @@ window.questionBank = [
     "rpmCurriculum": "2015",
     "rpmSemanticStatus": "FINAL",
     "rpmSemanticReason": "",
-    "problemVisualDisposition": "REQUIRED_SOURCE_ASSET",
+    "problemVisualDisposition": "EXEMPT_TEXT_COMPLETE",
     "solutionVisualDisposition": "BENEFICIAL_SOLUTION_SVG",
     "visualDisposition": {
-      "problem": "REQUIRED_SOURCE_ASSET",
+      "problem": "EXEMPT_TEXT_COMPLETE",
       "solution": "BENEFICIAL_SOLUTION_SVG"
     },
     "questionUid": "qid_v1_ea3e1c7764844133ff64aee5151bf5745b088198d58307d16f7b83b00adba04f",

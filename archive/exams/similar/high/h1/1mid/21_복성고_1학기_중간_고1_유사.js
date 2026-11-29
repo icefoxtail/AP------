@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점 T(1,0)이 x축 위에 있는 접선 조건을 보여 준다.",
+    "solutionImageCaption": "k=2일 때 y=2(x−1)²은 T(1,0)에서 x축에 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -315,7 +319,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선에 최댓값을 나타내는 꼭짓점 V(3,13)과 y축 교점 Y(0,4)를 표시한다.",
+    "solutionImageCaption": "y=−(x−3)²+13의 가장 높은 꼭짓점은 V(3,13)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -585,7 +593,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선과 직선의 두 교점 P(-1,3), Q(3,15)를 표시한다.",
+    "solutionImageCaption": "a=1, b=6일 때 포물선 y=x²+x+3과 직선 y=3x+6은 x=−1,3에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -630,7 +642,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점 V(3,2), 왼쪽 끝 L(0,11), 오른쪽 끝 R(4,3)를 비교한다.",
+    "solutionImageCaption": "k=11일 때 0≤x≤4에서 V(3,2)가 최솟값을, 왼쪽 끝 L(0,11)이 최댓값을 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -855,7 +871,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선과 완만한 직선이 P(-1,33/5), Q(6,47/5)에서 만나고 꼭짓점 V(2,3)가 x=1부터 3 사이에 있다.",
+    "solutionImageCaption": "a=2/5일 때 f(x)=a(x−2)²+3과 y=ax+7은 x=−1,6에서 만나며, 1≤x≤3의 최솟값은 f(2)=3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -939,7 +959,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-013",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC의 AB와 AC에 같은 길이 표시가 있으며 밑변 BC는 6, 높이 AH는 점선으로 4이고 H에 직각 표시가 있다.",
+    "solutionImageCaption": "b=c=5와 a=6인 이등변삼각형의 가장 긴 밑변 BC에 높이 AH=4를 내리면 BH=HC=3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -979,6 +1003,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_복성고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 한 변 12인 큰 정사각형 안에 EFGH 정사각형이 마름모 모양으로 내접하고 A에서 E, H까지 길이 6이 표시되며 A의 각은 직각이다.",
+    "solutionImageCaption": "x=6에서 AE=AH=6이고, 직각삼각형 AEH의 EH²=6²+6²=72가 내접 정사각형의 최소 넓이이다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -308,7 +308,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고2_수학I_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 가운데 높이 1을 오가는 코사인 곡선은 x=π/4에서 높이 4에 이른다.",
+    "solutionImageCaption": "y=3cos(2x−π/2)+1의 최고점과 기준선 y=1을 보며 보기의 점이 곡선 위에 있는지 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -441,7 +445,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-014",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고2_수학I_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 오른쪽으로 증가하는 지수곡선이 점 (4,0)을 지나며 왼쪽에서 y=-4에 가까워진다.",
+    "solutionImageCaption": "x=4에서 x축과 만나고 수평점근선이 y=-4인 지수함수를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -530,7 +538,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-042",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고2_수학I_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 로그곡선이 A(6,0)과 B(12,1)을 통과한다.",
+    "solutionImageCaption": "y=log_2(x/6)의 두 점 (6,0), (12,1)로 로그의 밑이 2일 때 진수가 두 배가 되면 값이 1 커짐을 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -706,7 +718,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: t가 -1부터 3까지인 위로 열린 포물선의 꼭짓점은 (2,-1)이고 왼쪽 끝의 높이는 8이다.",
+    "solutionImageCaption": "t=log_2 x로 치환한 이차식 (t−2)^2−1은 구간 -1≤t≤3에서 최솟값 -1, 최댓값 8을 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -985,6 +1001,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-025",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_매산여고_1학기_중간_고2_수학I_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점은 (1/3,2/3), 양 끝은 (0,1), (1,2)다.",
+    "solutionImageCaption": "t=sin²x로 치환한 구간 0≤t≤1의 포물선에서 최솟값 2/3과 오른쪽 끝의 최댓값 2를 비교한다.",
+    "solutionImageSize": "full"
   }
 ];

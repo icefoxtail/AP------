@@ -176,7 +176,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-004",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학I_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름 6, 중심각 π/6인 부채꼴을 음영 표시했다. 곡선 호 AB 옆에는 해설에서 계산한 길이 π가 표시되어 있다.",
+    "solutionImageCaption": "해설의 호 길이 π 및 부채꼴 넓이 3π를 얻는 반지름 6, 중심각 π/6의 도식",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -396,7 +400,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학I_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 가로축이 치환 변수 t를 뜻하는 포물선이며, 범위 −3에서 3까지의 끝점과 꼭짓점 t=−1을 표시한다.",
+    "solutionImageCaption": "t=log₃x로 치환했을 때 −3≤t≤3에서 y=t²+2t−3의 꼭짓점과 양 끝값",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,

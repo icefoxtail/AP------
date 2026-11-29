@@ -37,12 +37,18 @@ test('teacher dashboard aggregates academy occurrences into one weekly item', ()
   assert.equal(result[0].occurrence_count, 3);
 });
 
-test('admin dashboard aggregates academy occurrences into one weekly item', () => {
-  const result = runHelper('apmath/js/dashboard-admin.js', 'apAdminAcademyScheduleSeries', 'apRemoveAdminSystemGate', rows);
-  assert.equal(result.length, 1);
-  assert.equal(result[0].range_start, '2026-07-01');
-  assert.equal(result[0].range_end, '2026-07-03');
-  assert.equal(result[0].occurrence_count, 3);
+// 원장 대시보드도 같은 주간 렌더러(→ getDashboardAcademyScheduleSeries)를 쓴다. 원장 쪽에 따로 둔 사본은
+// 호출되지 않는데 테스트만 그 사본을 시험해, 사본을 고치면 통과하고 화면은 그대로인 함정이었다.
+test('admin dashboard aggregates through the shared teacher series helper (no admin copy)', () => {
+  const teacherSource = fs.readFileSync(path.join(root, 'apmath/js/dashboard.js'), 'utf8');
+  const adminSource = fs.readFileSync(path.join(root, 'apmath/js/dashboard-admin.js'), 'utf8');
+  const weeklyRenderer = extractFunction(
+    teacherSource,
+    'renderDashboardWeeklyScheduleSection',
+    'renderOnboardingWeeklyScheduleRows'
+  );
+  assert.match(weeklyRenderer, /getDashboardAcademyScheduleSeries\(/);
+  assert.doesNotMatch(adminSource, /function\s+\w*AcademyScheduleSeries\s*\(/);
 });
 
 test('teacher and admin dashboards use the same weekly schedule renderer', () => {

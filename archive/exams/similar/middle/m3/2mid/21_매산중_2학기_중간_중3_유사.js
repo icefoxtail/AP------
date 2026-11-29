@@ -44,7 +44,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 5-12-13 직각삼각형 ABC의 모든 주어진 변",
+    "solutionImageCaption": "해설: 5-12-13 직각삼각형 ABC의 모든 주어진 변",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -89,7 +93,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC의 sin A=3/4를 만족하는 대표 k=1 도형",
+    "solutionImageCaption": "해설: 직각삼각형 ABC의 sin A=3/4를 만족하는 대표 k=1 도형",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -227,7 +235,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
+    "solutionImageCaption": "해설: C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -275,7 +287,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 좌표축의 단위원과 x축 접점 A의 수직 접선 AB, 각 AOB=x",
+    "solutionImageCaption": "해설: 좌표축의 단위원과 x축 접점 A의 수직 접선 AB, 각 AOB=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -323,7 +339,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: AB=8, AC=15인 직각삼각형에서 D의 수선 발 E와 CDE=x",
+    "solutionImageCaption": "해설: AB=8, AC=15인 직각삼각형에서 D의 수선 발 E와 CDE=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -417,7 +437,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 한 모서리 6인 정사면체에서 BC의 중점 E로 DE와 AE를 연결하고 각 EDA를 표시한다.",
+    "solutionImageCaption": "해설: 모든 모서리가 6인 정사면체 A-BCD, BC의 중점 E, 각 EDA=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -465,7 +489,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: AB=14cm, 각 B=30도, A에서 BC에 내린 수선의 발 H",
+    "solutionImageCaption": "해설: AB=14cm, 각 B=30도, A에서 BC에 내린 수선의 발 H",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -511,7 +539,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
+    "solutionImageCaption": "해설: 은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -558,7 +590,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 좌표평면에서 2x-3y+6=0의 직선과 양의 x축이 이루는 각 a",
+    "solutionImageCaption": "해설: 좌표평면에서 2x-3y+6=0의 직선과 양의 x축이 이루는 각 a",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -602,7 +638,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에서 BC=9, tan A=3/4",
+    "solutionImageCaption": "해설: 직각삼각형 ABC에서 BC=9, tan A=3/4",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -646,7 +686,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
+    "solutionImageCaption": "해설: 원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -690,7 +734,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 현 AB=24cm, 중심 수선 OM=5cm인 원 O",
+    "solutionImageCaption": "해설: 현 AB=24cm, 중심 수선 OM=5cm인 원 O",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -737,7 +785,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 원 밖 P의 두 접선 PA=3x+2, PB=7x-10",
+    "solutionImageCaption": "해설: 원 밖 P의 두 접선 PA=3x+2, PB=7x-10",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -784,7 +836,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 동심원 두 개와 작은 원에 접하는 큰 원의 현 AB=12cm",
+    "solutionImageCaption": "해설: 동심원 두 개와 작은 원에 접하는 큰 원의 현 AB=12cm",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -831,7 +887,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 변 AB=10, BC=12, CA=14인 삼각형의 내접원 O와 접점 D,E,F",
+    "solutionImageCaption": "해설: 변 AB=10, BC=12, CA=14인 삼각형의 내접원 O와 접점 D,E,F",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -877,7 +937,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
+    "solutionImageCaption": "해설: 원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -925,7 +989,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_매산중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설 도형: 내접원 O에 외접하는 사각형 ABCD, B=90°, AB=6, AD=5, AC=2√34",
+    "solutionImageCaption": "해설: 내접원 O에 외접하는 사각형 ABCD, B=90°, AB=6, AD=5, AC=2√34",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

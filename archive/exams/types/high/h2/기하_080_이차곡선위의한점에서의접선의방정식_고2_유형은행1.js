@@ -107,7 +107,7 @@ window.questionBank = [
       "이차곡선의 접선 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 포물선 $y^2=4px \\;(p>0)$ 위의 제1사분면에 있는 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발을 $\\mathrm{H}$라 하고, 점 $\\mathrm{P}$에서의 접선이 $x$축과 만나는 점을 $\\mathrm{Q}$라 하자. $\\overline{\\mathrm{QH}}=10$일 때, 선분 $\\mathrm{OH}$의 길이는? (단, $\\mathrm{O}$는 원점이다.)\n[그림: 좌표평면에 포물선 $y^2=4px \\;(p>0)$가 그려져 있고, 제1사분면 위의 포물선 위의 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발이 $\\mathrm{H}$, 점 $\\mathrm{P}$에서의 접선이 $x$축의 음의 부분과 만나는 점이 $\\mathrm{Q}$, 원점 $\\mathrm{O}$가 점 $\\mathrm{Q}$와 점 $\\mathrm{H}$ 사이에 표시되어 있다.]",
+    "content": "그림과 같이 포물선 $y^2=4px \\;(p>0)$ 위의 제1사분면에 있는 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발을 $\\mathrm{H}$라 하고, 점 $\\mathrm{P}$에서의 접선이 $x$축과 만나는 점을 $\\mathrm{Q}$라 하자. $\\overline{\\mathrm{QH}}=10$일 때, 선분 $\\mathrm{OH}$의 길이는? (단, $\\mathrm{O}$는 원점이다.)",
     "choices": [
       "1",
       "2",
@@ -157,7 +157,7 @@ window.questionBank = [
       "이차곡선의 접선 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 타원 $\\frac{x^2}{16}+\\frac{y^2}{5}=1$ 위의 제1사분면에 있는 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발을 $\\mathrm{H}$, 점 $\\mathrm{P}$에서의 타원의 접선이 $x$축과 만나는 점을 $\\mathrm{Q}$라 할 때, $\\overline{\\mathrm{OH}} \\times \\overline{\\mathrm{OQ}}$의 값은? (단, $\\mathrm{O}$는 원점이다.)\n[그림: 좌표평면에 타원 $\\frac{x^2}{16}+\\frac{y^2}{5}=1$이 그려져 있고, 제1사분면 위의 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발 $\\mathrm{H}$, 점 $\\mathrm{P}$에서의 접선이 $x$축과 만나는 점 $\\mathrm{Q}(x>4)$가 표시되어 있다.]",
+    "content": "그림과 같이 타원 $\\frac{x^2}{16}+\\frac{y^2}{5}=1$ 위의 제1사분면에 있는 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발을 $\\mathrm{H}$, 점 $\\mathrm{P}$에서의 타원의 접선이 $x$축과 만나는 점을 $\\mathrm{Q}$라 할 때, $\\overline{\\mathrm{OH}} \\times \\overline{\\mathrm{OQ}}$의 값은? (단, $\\mathrm{O}$는 원점이다.)",
     "choices": [
       "8",
       "10",
@@ -207,7 +207,7 @@ window.questionBank = [
       "이차곡선의 접선 핵심 개념"
     ],
     "wide": false,
-    "content": "그림과 같이 쌍곡선 $\\frac{x^2}{6}-\\frac{y^2}{3}=1 \\;(x>0)$ 위의 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발을 $\\mathrm{H}$, 점 $\\mathrm{P}$에서의 쌍곡선의 접선이 $x$축과 만나는 점을 $\\mathrm{Q}$라 할 때, $\\overline{\\mathrm{OH}} \\times \\overline{\\mathrm{OQ}}$의 값은? (단, $\\mathrm{O}$는 원점이다.)\n[그림: 좌표평면에 쌍곡선 $\\frac{x^2}{6}-\\frac{y^2}{3}=1$의 $x>0$인 부분이 그려져 있고, 제1사분면 위의 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발 $\\mathrm{H}$, 점 $\\mathrm{P}$에서의 접선이 $x$축과 만나는 점 $\\mathrm{Q}$가 원점과 점 $\\mathrm{H}$ 사이에 표시되어 있다.]",
+    "content": "그림과 같이 쌍곡선 $\\frac{x^2}{6}-\\frac{y^2}{3}=1 \\;(x>0)$ 위의 점 $\\mathrm{P}$에서 $x$축에 내린 수선의 발을 $\\mathrm{H}$, 점 $\\mathrm{P}$에서의 쌍곡선의 접선이 $x$축과 만나는 점을 $\\mathrm{Q}$라 할 때, $\\overline{\\mathrm{OH}} \\times \\overline{\\mathrm{OQ}}$의 값은? (단, $\\mathrm{O}$는 원점이다.)",
     "choices": [
       "4",
       "6",

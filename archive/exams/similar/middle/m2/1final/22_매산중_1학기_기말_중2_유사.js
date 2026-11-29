@@ -455,7 +455,7 @@ window.questionBank = [
       "$9$"
     ],
     "answer": "③",
-    "solution": "$f(2) = -4(2)+1 = -8+1 = -7$",
+    "solution": "함수 $f(x)=-4x+1$에서 $f(2)$는 $x$에 $2$를 대입한 값이다.\n$f(2)=-4\\times 2+1$\n$=-8+1$\n$=-7$\n따라서 정답은 ③이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,
