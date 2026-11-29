@@ -296,7 +296,7 @@
     ]
   },
   "caption": "상·하 두 행, 좌·우 네 열의 자리 여덟 개. 같은 열과 이웃한 열의 자리는 수직·수평으로 이웃한다.",
-  "accessibilityDescription": "여덟 좌석을 2행 4열 격자와 열·행의 실선 경계로 표시한다.",
+  "accessibilityDescription": "여덟 좌석이 위아래 두 행과 네 열로 배열되어 있으며 윗행과 아랫행이 표시되어 있다.",
   "sourceConditions": [
     {
       "id": "seats",
@@ -487,13 +487,19 @@
     "textLabels": [
       {
         "id": "upperRow",
-        "at": [-1, 1],
+        "at": [
+          -1,
+          3
+        ],
         "text": "윗행",
         "labelKind": "TEXT"
       },
       {
         "id": "lowerRow",
-        "at": [-1, 3],
+        "at": [
+          -1,
+          1
+        ],
         "text": "아랫행",
         "labelKind": "TEXT"
       }
