@@ -1111,10 +1111,10 @@ window.questionBank = [
       "삼각형의 닮음 조건과 대응변의 길이"
     ],
     "wide": false,
-    "content": "[서답형 3] $\\overline{AB} // \\overline{CD}$, $\\overline{AE} // \\overline{BC}$이고 점 $E$가 선분 $BD$ 위에 있을 때, $\\overline{AB} = 12\\text{ cm}$, $\\overline{CD} = 8\\text{ cm}$, $\\overline{AE} = 15\\text{ cm}$이다. 다음 물음에 답하시오. [5점]\n\n- (1) $\\triangle ABE$와 $\\triangle CDB$가 서로 닮은 도형임을 설명하시오.  \n- (2) $\\overline{BC}$의 길이를 구하시오.",
+    "content": "[서답형 3] $\\overline{AB} // \\overline{CD}$, $\\overline{AE} // \\overline{BC}$이고 점 $E$가 선분 $BD$ 위에 있을 때, $\\overline{AB} = 8\\text{ cm}$, $\\overline{CD} = 12\\text{ cm}$, $\\overline{AE} = 10\\text{ cm}$이다. 다음 물음에 답하시오. [5점]\n\n- (1) $\\triangle ABE$와 $\\triangle CDB$가 서로 닮은 도형임을 설명하시오.  \n- (2) $\\overline{BC}$의 길이를 구하시오.",
     "choices": [],
-    "answer": "(1) $\\triangle ABE \\sim \\triangle CDB$ ($\\text{AA}$ 닮음) / (2) $10\\text{ cm}$",
-    "solution": "(1) $\\triangle ABE$와 $\\triangle CDB$에서 $\\overline{AB} // \\overline{CD}$이므로 엇각 $\\angle ABE = \\angle CDB$이고,  \n$\\overline{AE} // \\overline{BC}$이므로 엇각 $\\angle AEB = \\angle CBD$이다.  \n따라서 두 쌍의 대응각의 크기가 각각 같으므로 $\\triangle ABE \\sim \\triangle CDB$ ($\\text{AA}$ 닮음)이다.  \n(2) 대응변의 비 $\\overline{AB} : \\overline{CD} = \\overline{AE} : \\overline{CB}$에서 $12 : 8 = 15 : \\overline{BC} \\implies 3 : 2 = 15 : \\overline{BC} \\implies \\overline{BC} = 10\\text{ (cm)}$이다.",
+    "answer": "(1) $\\triangle ABE \\sim \\triangle CDB$ ($\\text{AA}$ 닮음) / (2) $15\\text{ cm}$",
+    "solution": "(1) $\\triangle ABE$와 $\\triangle CDB$에서\n$\\overline{AB} // \\overline{CD}$이므로 엇각의 크기가 같아 $\\angle ABE = \\angle CDB$이다.\n$\\overline{AE} // \\overline{BC}$이므로 엇각의 크기가 같아 $\\angle AEB = \\angle CBD$이다.\n두 쌍의 대응각의 크기가 각각 같으므로 $\\triangle ABE \\sim \\triangle CDB$ ($\\text{AA}$ 닮음)이다.\n(2) 대응변의 길이의 비가 같으므로 $\\overline{AB} : \\overline{CD} = \\overline{AE} : \\overline{CB}$이다.\n$8 : 12 = 10 : \\overline{BC}$\n$2 : 3 = 10 : \\overline{BC}$\n$2 \\times \\overline{BC} = 30$이므로 $\\overline{BC} = 15\\text{ (cm)}$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

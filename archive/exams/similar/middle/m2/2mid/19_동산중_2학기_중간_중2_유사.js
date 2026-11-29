@@ -694,7 +694,7 @@ window.questionBank = [
       "사각형의 성질"
     ],
     "wide": false,
-    "content": "평행사변형 $ABCD$에서 두 대각선의 교점을 $O$라 하자. $\\overline{AC} = 10\\text{ cm}$, $\\overline{BC} = 12\\text{ cm}$, $\\overline{BD} = 14\\text{ cm}$일 때, $\\triangle AOD$의 둘레의 길이는? [3점]",
+    "content": "평행사변형 $ABCD$에서 두 대각선의 교점을 $O$라 하자. $\\overline{AC} = 10\\text{ cm}$, $\\overline{BC} = 10\\text{ cm}$, $\\overline{BD} = 14\\text{ cm}$일 때, $\\triangle AOD$의 둘레의 길이는? [3점]",
     "choices": [
       "$22\\text{ cm}$",
       "$24\\text{ cm}$",
@@ -702,8 +702,8 @@ window.questionBank = [
       "$30\\text{ cm}$",
       "$36\\text{ cm}$"
     ],
-    "answer": "②",
-    "solution": "평행사변형의 대변의 길이가 같으므로 $\\overline{AD} = \\overline{BC} = 12\\text{ cm}$이고,  \n두 대각선은 서로 다른 것을 이등분하므로 $\\overline{OA} = \\dfrac{1}{2}\\overline{AC} = 5\\text{ cm}$, $\\overline{OD} = \\dfrac{1}{2}\\overline{BD} = 7\\text{ cm}$이다.  \n따라서 $\\triangle AOD$의 둘레의 길이는 $5 + 7 + 12 = 24\\text{ (cm)}$이다.",
+    "answer": "①",
+    "solution": "평행사변형의 대변의 길이는 같으므로 $\\overline{AD} = \\overline{BC} = 10\\text{ cm}$이다.\n두 대각선은 서로 다른 것을 이등분하므로\n$\\overline{OA} = \\dfrac{1}{2}\\overline{AC} = \\dfrac{1}{2} \\times 10 = 5\\text{ (cm)}$\n$\\overline{OD} = \\dfrac{1}{2}\\overline{BD} = \\dfrac{1}{2} \\times 14 = 7\\text{ (cm)}$\n따라서 $\\triangle AOD$의 둘레의 길이는\n$\\overline{OA} + \\overline{OD} + \\overline{AD} = 5 + 7 + 10 = 22\\text{ (cm)}$\n정답은 ①이다.",
     "score": 3,
     "points": 3,
     "difficultyBucket": 1,

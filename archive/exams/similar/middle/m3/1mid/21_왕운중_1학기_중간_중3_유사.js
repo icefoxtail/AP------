@@ -899,6 +899,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/21_왕운중_1학기_중간_중3_유사/q20-problem.svg",
     "category": "근호를 포함한 식의 계산",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -922,7 +923,7 @@ window.questionBank = [
     "content": "[단답형 1] 오른쪽 그림과 같이 밑면의 반지름의 길이가 $\\sqrt{3}\\text{ cm}$, 높이가 $2\\sqrt{5}\\text{ cm}$인 원기둥의 부피를 $A\\text{ cm}^3$, 겉넓이를 $B\\text{ cm}^2$라고 할 때, $\\frac{B}{A} = a\\sqrt{3} + b\\sqrt{5}$이다. 이때 $a + b$의 값을 구하시오. (단, $a, b$는 유리수) [4점]",
     "choices": [],
     "answer": "$\\frac{13}{15}$",
-    "solution": "밑면의 반지름이 $\\sqrt{3}\\text{ cm}$, 높이가 $2\\sqrt{5}\\text{ cm}$이므로 부피 $A$와 겉넓이 $B$는 다음과 같다.\n\n$$\\begin{aligned} A &= \\pi(\\sqrt{3})^2 \\times 2\\sqrt{5} = 6\\sqrt{5}\\pi \\ B &= 2\\pi(\\sqrt{3})^2 + 2\\pi(\\sqrt{3})(2\\sqrt{5}) = 6\\pi + 4\\sqrt{15}\\pi \\end{aligned}$$\n\n따라서 $\\frac{B}{A}$를 구하고 분모를 유리화하면 다음과 같다. $$\\begin{aligned} \\frac{B}{A} &= \\frac{6\\pi + 4\\sqrt{15}\\pi}{6\\sqrt{5}\\pi} = \\frac{1}{\\sqrt{5}} + \\frac{2\\sqrt{3}}{3} \\ &= \\frac{2}{3}\\sqrt{3} + \\frac{1}{5}\\sqrt{5} \\end{aligned}$$\n\n$a = \\frac{2}{3}$, $b = \\frac{1}{5}$이므로 $a + b = \\frac{2}{3} + \\frac{1}{5} = \\frac{13}{15}$이다.",
+    "solution": "밑면의 반지름이 $\\sqrt{3}\\text{ cm}$, 높이가 $2\\sqrt{5}\\text{ cm}$인 원기둥이다.\n부피 $A = \\pi \\times (\\sqrt{3})^2 \\times 2\\sqrt{5} = 6\\sqrt{5}\\pi\\ (\\text{cm}^3)$\n겉넓이 $B = 2 \\times \\pi(\\sqrt{3})^2 + 2\\pi \\times \\sqrt{3} \\times 2\\sqrt{5} = 6\\pi + 4\\sqrt{15}\\pi\\ (\\text{cm}^2)$\n$\\dfrac{B}{A} = \\dfrac{6\\pi + 4\\sqrt{15}\\pi}{6\\sqrt{5}\\pi} = \\dfrac{6 + 4\\sqrt{15}}{6\\sqrt{5}}$\n분모를 유리화하기 위해 분자와 분모에 $\\sqrt{5}$를 곱하면\n$\\dfrac{(6 + 4\\sqrt{15})\\sqrt{5}}{6 \\times 5} = \\dfrac{6\\sqrt{5} + 20\\sqrt{3}}{30}$\n$= \\dfrac{\\sqrt{5}}{5} + \\dfrac{2\\sqrt{3}}{3} = \\dfrac{2}{3}\\sqrt{3} + \\dfrac{1}{5}\\sqrt{5}$\n$a = \\dfrac{2}{3}$, $b = \\dfrac{1}{5}$이므로 $a + b = \\dfrac{2}{3} + \\dfrac{1}{5} = \\dfrac{13}{15}$이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 3,
