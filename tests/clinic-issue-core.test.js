@@ -220,9 +220,28 @@ test('옮기기 전 clinic-print.js와 payload·대상·POST 본문이 같다', 
     return;
   }
   assert.ok(!legacy.includes('ClinicIssueCore'), '비교 기준은 옮기기 전 판이다');
+  // 집계 키(itemKey) 글자 모양은 2026-11-29 문항 UID 집계로 바뀌었다(uid:X|meta:… → uid:X). 그 밖은 옮기기 전과 같아야 한다.
+  // 같은 UID인데 Meta 판만 다른 문항(재배정)은 옮기기 전엔 둘로 갈렸고 지금은 하나다. 공통 오답 목록은 "같은 문항 집합 + 중복 없음"으로 본다.
+  const AGG = ['classWrongItems', 'gradeWrongItems'];
+  const idOf = item => item.sourceQuestionUid || `${item.archiveFile}#${item.questionNo}`;
+  const split = (run) => {
+    const aggs = [];
+    const rest = JSON.parse(JSON.stringify(run, (k, v) => {
+      if (k === 'itemKey') return undefined;
+      if (AGG.includes(k)) { aggs.push((v || []).map(idOf)); return undefined; }
+      return v;
+    }));
+    return { rest, aggs };
+  };
   for (const kase of CASES) {
-    const before = await runCase(loadClinicPrint(legacy, false, []), kase);
-    const after = await runCase(loadClinicPrint(clinicSrc, true, []), kase);
+    const b = split(await runCase(loadClinicPrint(legacy, false, []), kase));
+    const a = split(await runCase(loadClinicPrint(clinicSrc, true, []), kase));
+    assert.equal(a.aggs.length, b.aggs.length);
+    a.aggs.forEach((ids, i) => {
+      assert.deepEqual([...new Set(ids)].sort(), [...new Set(b.aggs[i])].sort(), `${kase.name}: 공통 오답 문항 집합`);
+      assert.equal(new Set(ids).size, ids.length, `${kase.name}: 공통 오답 중복 없음`);
+    });
+    const before = b.rest, after = a.rest;
     assert.ok(after.payload.students.length > 0 || kase.mode !== 'student', `${kase.name}: 표본에 오답이 있다`);
     assert.deepEqual(after.groups, before.groups, `${kase.name}: 시험 묶음`);
     assert.deepEqual(after.payload, before.payload, `${kase.name}: payload`);
@@ -230,4 +249,49 @@ test('옮기기 전 clinic-print.js와 payload·대상·POST 본문이 같다', 
     assert.equal(after.posts.length, 1);
     assert.deepEqual(after.posts, before.posts, `${kase.name}: POST wrong-clinics 본문`);
   }
+});
+
+// 옛 방식 자료: 응시에 배정 id·문항별 결과 기록이 없다. 같은 문항은 문항 UID(없으면 시험 파일+번호)로 한 번만 센다.
+test('두 반이 같은 시험을 따로 배정받은 옛 방식 자료도 반·학년 공통에서 같은 문항은 한 번만 나온다', () => {
+  const Core = require(CORE_PATH);
+  const session = (id, classId, studentId) => ({ id, class_id: classId, student_id: studentId, exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 });
+  const db = {
+    classes: [{ id: 'c1', name: '중2A', grade: '중2', is_active: 1 }, { id: 'c2', name: '중2B', grade: '중2', is_active: 1 }],
+    students: [{ id: 's1', name: '김하늘', status: '재원' }, { id: 's2', name: '이도윤', status: '재원' }, { id: 's5', name: '정다른반', status: '재원' }],
+    class_students: [{ class_id: 'c1', student_id: 's1' }, { class_id: 'c1', student_id: 's2' }, { class_id: 'c2', student_id: 's5' }],
+    class_exam_assignments: [
+      { id: 'a1', class_id: 'c1', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 },
+      { id: 'b1', class_id: 'c2', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 }
+    ],
+    class_exam_assignment_exclusions: [],
+    exam_sessions: [session('o11', 'c1', 's1'), session('o12', 'c1', 's2'), session('o51', 'c2', 's5')],
+    wrong_answers: [
+      { session_id: 'o11', question_id: 2 }, { session_id: 'o12', question_id: 2 }, { session_id: 'o12', question_id: 3 },
+      { session_id: 'o51', question_id: 2 }, { session_id: 'o51', question_id: 3 }
+    ],
+    // 2번은 문항 UID가 있고, 3번은 UID가 없다(시험 파일+번호로 센다).
+    exam_blueprints: [{ archive_file: A1, question_no: 2, source_question_uid: 'uid-legacy-q2' }],
+    assessment_result_items: [], class_exam_assignment_questions: []
+  };
+  const ctx = { db, now: () => new Date(NOW) };
+  const keys = Core.getClassExamGroups(ctx, 'c1').map(g => g.examKey);
+  assert.ok(keys.length > 0);
+  const keyOf = items => items.map(item => `${item.archiveFile}#${item.questionNo}`);
+  const noDup = (items, label) => assert.equal(new Set(keyOf(items)).size, items.length, label);
+
+  const cls = Core.buildPayload(ctx, 'c1', { mode: 'class', selectedExamKeys: keys, selectedStudentIds: ['s1', 's2'] });
+  noDup(cls.classWrongItems, '반 공통: 같은 문항 한 번');
+  const q2 = cls.classWrongItems.find(item => item.questionNo === 2);
+  assert.equal(q2.wrongCount, 2, '반 공통: 두 학생의 2번 오답이 한 문항에 모인다');
+  assert.ok(cls.classWrongItems.some(item => item.questionNo === 3), 'UID 없는 3번도 빠지지 않는다');
+
+  const grade = Core.buildPayload(ctx, 'c1', { mode: 'grade', selectedExamKeys: keys, selectedStudentIds: ['s1', 's5'] });
+  noDup(grade.gradeWrongItems, '학년 공통: 반이 달라도 같은 문항 한 번');
+  assert.equal(grade.gradeWrongItems.find(item => item.questionNo === 2)?.wrongCount, 3, '학년 공통: 두 반 세 학생');
+  assert.equal(grade.gradeWrongItems.find(item => item.questionNo === 3)?.wrongCount, 2, '학년 공통: UID 없는 문항도 하나로 센다');
+
+  // 학생별: 학생 한 명 안의 문항은 그대로, 문항의 출처 기록(얼린 결과만)은 바꾸지 않는다.
+  const st = Core.buildPayload(ctx, 'c1', { mode: 'student', selectedExamKeys: keys, selectedStudentIds: ['s1', 's2'] });
+  assert.deepEqual(st.students.map(s => [s.studentId, s.wrongItems.map(item => item.questionNo)]).sort(), [['s1', [2]], ['s2', [2, 3]]]);
+  assert.ok(st.students.every(s => s.wrongItems.every(item => item.sourceQuestionUid === '')), '블루프린트 UID는 집계에만 쓰고 출처 기록으로 올리지 않는다');
 });
