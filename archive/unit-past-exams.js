@@ -631,11 +631,11 @@
     setStatus(`${paper.title} ${entry.count}문항을 문제지 만들기에서 열었습니다. 열린 창에서 문제지 만들기를 누르면 이 문항 그대로 담기고, 거기서 보관함에 저장합니다.`);
   }
   // ---- 화면 안 출제 패널(archive2-assign.js) ----
-  // 단원별 기출의 `출제`는 보관함·학교 기출과 같은 패널로 낸다. 패널 스크립트가 없거나 주소에 assign=legacy가 있으면
+  // 단원별 기출의 `출제`는 보관함·학교 기출과 같은 패널로 낸다. 패널 스크립트가 없을 때만(옛 ?assign=legacy 스위치는 2026-11-29 폐지)
   // 아래 assignPaper의 옛 경로(index.html iframe)로 간다. 요청 본문은 옛 모달과 같고(archive2-assign.js unitBodyFor) 서버는 그대로다.
   function assignPanelAvailable() {
     const panel = window.Archive2Assign;
-    return Boolean(panel && typeof panel.open === 'function' && !(typeof panel.useLegacy === 'function' && panel.useLegacy(window.location.search)));
+    return Boolean(panel && typeof panel.open === 'function');
   }
   // 로그인 인증 머리글은 이 브라우저에 이미 있는 교사 세션에서만 읽는다(archive2-workspace.js headers()와 같은 규칙).
   function assignAuthHeader() {
@@ -724,7 +724,7 @@
   }
   async function assignPaper(unitKey, paperIndex, button) {
     if (assignPanelAvailable()) { openAssignPanel([{ unitKey, paperIndex }], button); return; }
-    // 되돌림 길(주소에 assign=legacy이거나 패널 스크립트가 없을 때): 1.0 출제 화면을 이 페이지 안 iframe으로 연다.
+    // 패널 스크립트가 없을 때: 1.0 출제 화면을 이 페이지 안 iframe으로 연다.
     try {
       const { paper, outputEnvelope } = await preparePaper(unitKey, paperIndex, button);
       const url = new URL('index.html', window.location.href);

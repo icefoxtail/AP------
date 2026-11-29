@@ -858,7 +858,7 @@ function workspaceHarness({ search = "", assign = true, catalog = null } = {}) {
     state: { originalReceipts: [{ id: "stale" }], catalog: catalog || { indexVersion: INDEX_VERSION, sourceHashes: [[FILE, "hash-abc"]], exams: [EXAM] } },
     location: { search },
     document: { activeElement: { id: "opener" } },
-    window: { Archive2Assign: assign ? { open: (o) => opened.push(o), useLegacy: Assign.useLegacy, isOpen: () => false } : undefined, Archive2Library: {} },
+    window: { Archive2Assign: assign ? { open: (o) => opened.push(o), isOpen: () => false } : undefined, Archive2Library: {} },
     O: Output,
     Source: { load: async (file, hash) => { loads.push([file, hash]); return QUESTIONS; } },
     originalSettingsForExam: (exam) => Output.settings({ header: { title: Output.displayTitle(exam), subtitle: exam.subject }, qpp: 6 }),
@@ -871,7 +871,7 @@ function workspaceHarness({ search = "", assign = true, catalog = null } = {}) {
   vm.runInNewContext(code + "\nthis.openOriginalAssign = openOriginalAssign;", context);
   return { context, opened, legacy, notices, loads };
 }
-test("workspace: 학교 기출·유사문제·홈의 출제는 원본 항목으로 패널을 열고, assign=legacy면 옛 iframe으로 간다", async () => {
+test("workspace: 학교 기출·유사문제·홈의 출제는 원본 항목으로 패널을 열고, assign=legacy 주소여도 새 패널로 간다", async () => {
   let h = workspaceHarness({ search: "?view=find" });
   h.context.openOriginalAssign(EXAM);
   assert.equal(h.legacy.length, 0);
@@ -896,8 +896,8 @@ test("workspace: 학교 기출·유사문제·홈의 출제는 원본 항목으�
 
   h = workspaceHarness({ search: "?view=find&assign=legacy" });
   h.context.openOriginalAssign(EXAM);
-  assert.equal(h.opened.length, 0);
-  assert.deepEqual(h.legacy, [[FILE, "targets"]]);
+  assert.equal(h.opened.length, 1, "되돌림 스위치가 없어 새 패널이 열린다");
+  assert.equal(h.legacy.length, 0);
 
   h = workspaceHarness({ search: "", assign: false });
   h.context.openOriginalAssign(EXAM);
@@ -973,7 +973,7 @@ function renderedIssueButtons() {
     Archive2History: require("../archive/archive2-history.js"),
     Archive2Source: require("../archive/archive2-source.js"),
     Archive2Similar: require("../archive/archive2-similar.js"),
-    Archive2Assign: { open() {}, useLegacy: () => false, isOpen: () => false },
+    Archive2Assign: { open() {}, isOpen: () => false },
   };
   context.Archive2Canonical = context.Archive2Core.Canonical;
   context.window = context;
