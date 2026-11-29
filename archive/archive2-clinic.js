@@ -236,7 +236,7 @@
     return {
       classId, students: new Set(), exams: new Set(), mode: "student", showMore: false,
       title: "", titleEdited: false, previewId: "", previewOpen: false, busy: false, error: "", examFiles: null,
-      recommendation: { mode: "none", count: 1, target: 20, customTarget: 20, status: "idle", requestId: 0, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], needByStudent: {}, summary: "" },
+      recommendation: { mode: "none", count: 1, target: 20, customTarget: 20, selectionBasis: "wrong_type", status: "idle", requestId: 0, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], needByStudent: {}, summary: "" },
     };
   }
   function pick() {
@@ -247,7 +247,7 @@
   function resetRecommendations(p) {
     const old = p.recommendation;
     p.recommendation = {
-      mode: old.mode, count: old.count, target: old.target, customTarget: old.customTarget,
+      mode: old.mode, count: old.count, target: old.target, customTarget: old.customTarget, selectionBasis: old.selectionBasis || "wrong_type",
       status: "idle", requestId: old.requestId + 1, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], needByStudent: {}, summary: "",
     };
   }
@@ -491,7 +491,8 @@
       const history = selectedRecommendationHistory(issueCtx(entry), view.examKeys);
       const candidateRecords = prepareRecommendationRecords(candidateCatalog.records);
       const grade = String(view.cls?.grade || "");
-      const typeLadder = typeLadderFor(candidateCatalog, candidateRecords, grade, recommendations);
+      const selectionBasis = p.recommendation.selectionBasis === "concept_path" ? "concept_path" : "wrong_type";
+      const typeLadder = selectionBasis === "wrong_type" ? typeLadderFor(candidateCatalog, candidateRecords, grade, recommendations) : null;
       const baseInput = {
         ...history,
         studentIds: activeTargets.map((row) => row.studentId),
@@ -499,8 +500,8 @@
         archive2Core: window.Archive2Core,
         canonicalAuthority: candidateCatalog.catalog.canonicalAuthority,
         targetGrade: grade,
-        selectionBasis: "wrong_type",
-        typeLadder,
+        selectionBasis,
+        ...(typeLadder ? { typeLadder } : {}),
         evidenceSessionIds: history.sessions.map((row) => String(row.id)),
         coverage: { scope: "class", from: "", to: "", limited: true, sessionLimit: 200 },
         asOf: new Date().toISOString(),
@@ -513,7 +514,11 @@
         p.recommendation.summary = `유사 문항을 고르는 중… ${i + 1}/${activeTargets.length}명`;
         draw();
         try {
-          const result = recommendations.build({ ...baseInput, studentIds: [target.studentId], countPerStudent: target.need, recommendationOptions: { countPerStudent: target.need } });
+          const recommendationOptions = {
+            countPerStudent: target.need,
+            ...(mode === "per-wrong" ? { maxPerBaseQuestion: value } : {}),
+          };
+          const result = recommendations.build({ ...baseInput, studentIds: [target.studentId], countPerStudent: target.need, recommendationOptions });
           const group = (result.candidates || []).find((row) => String(row.studentId) === target.studentId);
           groups.push(group || { studentId: target.studentId, items: [], shortfall: target.need });
         } catch (error) {
@@ -688,7 +693,8 @@
     const button = r.mode === "none" ? "" : `<button type="button" class="small" data-cl="issue-recommendations" ${canBuild ? "" : "disabled"}>${r.status === "ready" ? "다시 고르기" : "유사 문항 고르기"}</button>`;
     const status = r.summary && r.status !== "ready" ? `<p class="muted cl-note" role="status" data-cl-rec-status>${esc(r.summary)}</p>`
       : r.mode !== "none" && !view.plan.canIssue ? '<p class="muted cl-note">학생과 시험을 고르면 유사 문항을 고를 수 있습니다.</p>' : "";
-    return `<div class="cl-rec-box"><label class="cl-rec-mode">유사 문항 <select data-cl-rec-mode><option value="none" ${r.mode === "none" ? "selected" : ""}>넣지 않음</option><option value="per-wrong" ${r.mode === "per-wrong" ? "selected" : ""}>틀린 문항마다</option><option value="target" ${r.mode === "target" ? "selected" : ""}>목표 문항까지 채우기</option></select></label>${quantity}${button}${status}</div>`;
+    const advanced = r.mode === "none" ? "" : `<details class="cl-rec-advanced"><summary>고급 기준</summary><label>유사 문항 기준 <select data-cl-rec-basis><option value="wrong_type" ${r.selectionBasis !== "concept_path" ? "selected" : ""}>틀린 유형 (기본)</option><option value="concept_path" ${r.selectionBasis === "concept_path" ? "selected" : ""}>개념 경로</option></select></label></details>`;
+    return `<div class="cl-rec-box"><label class="cl-rec-mode">유사 문항 <select data-cl-rec-mode><option value="none" ${r.mode === "none" ? "selected" : ""}>넣지 않음</option><option value="per-wrong" ${r.mode === "per-wrong" ? "selected" : ""}>틀린 문항마다</option><option value="target" ${r.mode === "target" ? "selected" : ""}>목표 문항까지 채우기</option></select></label>${quantity}${button}${advanced}${status}</div>`;
   }
 
   function issueSummary(view) {
@@ -727,9 +733,16 @@
 
   function issueButton(view) {
     const p = pick();
+    const recommendation = p.recommendation || { mode: "none", status: "idle" };
+    const needsRecommendation = view.plan.mode === "student" && recommendation.mode !== "none";
+    const recommendationReady = !needsRecommendation || recommendation.status === "ready";
+    const canSubmit = view.plan.canIssue && !p.busy && recommendationReady;
     const n = view.plan.recipients.length;
-    const label = p.busy ? "출제하는 중…" : view.plan.canIssue ? `${n}명에게 출제` : "출제";
-    return `<button type="button" class="primary cl-issue-go" data-cl="issue-submit" ${view.plan.canIssue && !p.busy ? "" : "disabled"} aria-busy="${p.busy}">${label}</button>`;
+    const label = p.busy ? "출제하는 중…"
+      : needsRecommendation && recommendation.status === "loading" ? "유사 문항을 확인하는 중…"
+        : needsRecommendation && !recommendationReady ? "유사 문항 확인 필요"
+          : view.plan.canIssue ? `${n}명에게 출제` : "출제";
+    return `<button type="button" class="primary cl-issue-go" data-cl="issue-submit" ${canSubmit ? "" : "disabled"} aria-busy="${p.busy || (needsRecommendation && recommendation.status === "loading")}">${label}</button>`;
   }
 
   function drawIssueParts(root, view) {
@@ -833,6 +846,7 @@
     const p = pick();
     const entry = S.issueData.get(S.classId);
     if (p.busy || entry?.state !== "ready") return;
+    if (p.mode === "student" && p.recommendation?.mode !== undefined && p.recommendation.mode !== "none" && p.recommendation.status !== "ready") { draw(); return; }
     const view = issueView(entry);
     const { plan } = view;
     if (!plan.canIssue || !plan.request) { draw(); return; }
@@ -883,6 +897,14 @@
       draw();
     } else if (t.matches?.("[data-cl-rec-target]")) {
       p.recommendation.target = t.value === "custom" ? "custom" : Number(t.value);
+      resetRecommendations(p);
+      draw();
+    } else if (t.matches?.("[data-cl-rec-custom]")) {
+      p.recommendation.customTarget = t.value;
+      resetRecommendations(p);
+      draw();
+    } else if (t.matches?.("[data-cl-rec-basis]")) {
+      p.recommendation.selectionBasis = t.value === "concept_path" ? "concept_path" : "wrong_type";
       resetRecommendations(p);
       draw();
     }

@@ -275,6 +275,27 @@ test('화면 출제 실패: 문구를 보이고 고른 값을 그대로 두며 �
   assert.match(S.pick.error, /학생에게 가지 않았습니다/);
 });
 
+test('유사 모드에서 추천 상태가 idle·loading·error면 출제 핸들러가 오답만 몰래 보내지 않는다', async () => {
+  const calls = [];
+  const fake = async (route, body, method) => {
+    calls.push({ route, method });
+    return { success: true, set_id: 'unexpected', packet_count: 1 };
+  };
+  const { Screen, S } = loadScreen(fake);
+  const [exam] = Core.getClassExamGroups(ctxOf(S.issueData.get('c1').db), 'c1');
+  S.pick = {
+    classId: 'c1', students: new Set(['s1']), exams: new Set([exam.examKey]), mode: 'student',
+    showMore: false, title: '', titleEdited: false, previewId: '', previewOpen: false, busy: false, error: '',
+    recommendation: { mode: 'target', status: 'idle' },
+  };
+  for (const status of ['idle', 'loading', 'error']) {
+    S.pick.recommendation.status = status;
+    await Screen.submitIssue();
+    assert.equal(calls.some((call) => call.route === '/wrong-clinics'), false, `${status} 상태에서는 학생에게 보내지 않는다`);
+    assert.equal(S.issue, true);
+  }
+});
+
 // ---- 학년 공통: exam-sessions/by-grade 응답을 ctx.gradeData에 얹고, 본문은 공용 모듈 결과 그대로 ----
 const GRADE_WINDOW = { from: '2026-10-29', to: TODAY };
 function byGradeResponse() {
