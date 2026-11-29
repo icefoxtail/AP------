@@ -1,0 +1,28 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-18, 18, -3, 5],
+    "curves": [
+      {"id": "f", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["1", "1", "-4", "0"], "domain": ["21/5", "17"], "color": "BLUE", "label": "f"},
+      {"id": "g", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["1", "-1", "-4", "0"], "domain": ["-17", "-21/5"], "color": "WARM", "label": "g"},
+      {"id": "h", "kind": "LINE", "coefficients": ["3", "0"], "domain": ["-17", "17"], "style": "DASHED", "label": "y=3"}
+    ],
+    "axisTickValues": {"x": ["-12", "12"], "y": ["3"]},
+    "overlays": {
+      "points": [
+        {"id": "A", "x": "12", "y": "3", "coordinates": true},
+        {"id": "B", "x": "-12", "y": "3", "coordinates": true}
+      ],
+      "segments": [{"id": "AB", "from": "A", "to": "B", "length": true}]
+    }
+  },
+  "caption": "k=4일 때 좌우 로그곡선이 수평선 y=3과 A(12,3), B(-12,3)에서 만나므로 AB=24이다.",
+  "accessibilityDescription": "x축 왼쪽과 오른쪽으로 나뉜 두 로그곡선은 y=3의 좌우 교점 B(-12,3), A(12,3)을 갖고 선분 AB의 길이는 24이다.",
+  "sourceConditions": [
+    {"id": "m12-curves", "condition": "k=4를 대입한 y=log_2(x−4), y=log_2(−x−4)", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "m12-line", "condition": "공통 수평선 y=3", "mappedTo": "graphPlan.curves[2]"},
+    {"id": "m12-length", "condition": "A(12,3), B(-12,3), AB=24", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.segments[0]"]}
+  ],
+  "newVisualInformation": ["두 로그곡선의 정의역이 x축 좌우로 갈라지는 모습", "수평선 위 두 교점과 AB=24의 실제 위치 관계"]
+}
