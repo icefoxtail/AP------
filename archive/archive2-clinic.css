@@ -33,7 +33,7 @@ body[data-archive-view="clinic"] .clinic-surface { max-width: 1160px; margin-inl
 .clinic-surface .cl-badge { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 13px; font-weight: 700; line-height: 24px; text-align: center; }
 .clinic-surface .cl-detail-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
 .clinic-surface .cl-detail-head h2 { margin: 0; font-size: 1.1rem; }
-.clinic-surface .cl-back { display: none; }
+.clinic-surface .cl-back { display: none; white-space: nowrap; padding: 0 14px; line-height: 1.2; }
 
 /* 줄 (portal-assignment-row) */
 .clinic-surface .cl-list { display: grid; gap: 12px; }
@@ -66,7 +66,7 @@ body[data-archive-view="clinic"] .clinic-surface { max-width: 1160px; margin-inl
   .clinic-surface .cl-split { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .clinic-surface .cl-split[data-step="list"] .cl-pane-detail { display: none; }
   .clinic-surface .cl-split[data-step="detail"] .cl-pane-students { display: none; }
-  .clinic-surface .cl-back { display: inline-flex; }
+  .clinic-surface .cl-back { display: inline-flex; align-items: center; }
 }
 @media (max-width: 700px) {
   .clinic-surface .cl-intro { align-items: flex-start; flex-direction: column; }

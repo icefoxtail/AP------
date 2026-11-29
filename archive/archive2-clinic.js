@@ -272,7 +272,7 @@
     } else if (act === "student") {
       S.studentId = el.dataset.id; S.filter = "all"; S.pushedStep = true;
       pushUrl(); draw();
-      S.host.querySelector(".cl-pane-detail")?.scrollIntoView?.({ block: "start" });
+      if (window.innerWidth <= 900) window.scrollTo(0, 0); // 폰: 다음 화면은 맨 위부터
     } else if (act === "back") {
       if (S.pushedStep) { S.pushedStep = false; history.back(); return; }
       S.studentId = ""; replaceUrl(); draw();
