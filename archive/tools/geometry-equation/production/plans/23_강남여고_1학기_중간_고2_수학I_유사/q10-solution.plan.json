@@ -1,0 +1,76 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "tan 양수",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1/2",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "cos 상한",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5/6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7/6",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "caption": "t=x/π로 두면 두 삼각부등식의 공통 범위는 1<t<7/6이다.",
+  "accessibilityDescription": "첫 줄의 탄젠트 양수 구간 두 조각과 둘째 줄의 코사인 조건 구간이 표시되며 마지막 줄에 그 교집합이 열린 점으로 그려진다.",
+  "sourceConditions": [
+    {
+      "id": "tangent",
+      "condition": "0≤x<2π에서 tan x>0",
+      "mappedTo": "numberLine.rows[0].pieces"
+    },
+    {
+      "id": "cosine",
+      "condition": "cos x<−√3/2",
+      "mappedTo": "numberLine.rows[1].pieces"
+    },
+    {
+      "id": "intersection",
+      "condition": "1<t=x/π<7/6",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 조건의 구간 교집합에서 α,β의 차이가 π/6임을 시각화한다."
+  ]
+}

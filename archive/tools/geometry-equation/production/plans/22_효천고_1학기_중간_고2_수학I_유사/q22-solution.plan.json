@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "로그 부등식",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "16",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "로그 진수와 부등식을 연립한 해 2<x≤16에서 정수 3부터 16까지 센다.",
+  "accessibilityDescription": "수직선에서 2는 열린 점, 16은 닫힌 점으로 표시되고 사이의 정수들이 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "log-domain",
+      "condition": "로그의 진수 조건은 x>2",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo"
+    },
+    {
+      "id": "upper-bound",
+      "condition": "로그 부등식의 해 x≤16",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi"
+    },
+    {
+      "id": "integers",
+      "condition": "2<x≤16의 정수점 표시",
+      "mappedTo": "numberLine.rows[0].integerPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "열린 하한과 닫힌 상한에서 정수 해 14개의 분포를 보인다."
+  ]
+}
