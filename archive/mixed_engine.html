@@ -459,7 +459,7 @@
     <link rel="stylesheet" href="equal-slot-engine.css?v=20261129-layout-unify-1">
     <link rel="stylesheet" href="figure-size.css?v=20261123-wide-full-1">
     <script src="exam-render-executor.js?v=20261129-layout-unify-2"></script>
-    <script src="layout-materializer.js?v=20261123-engine-robust-1"></script>
+    <script src="layout-materializer.js?v=20261129-answer-fit-1"></script>
     <script src="solution-render-executor.js?v=20261123-engine-robust-2"></script>
     <script src="answer-render-executor.js?v=20261029-sections-1"></script>
     <link rel="stylesheet" href="archive2-reader-controls.css?v=20261123-reader-qpp-1">
@@ -2381,20 +2381,17 @@ function renderAns(area, data, perPage = 40) {
     }
 }
 
-function answerPagesOverflow(area) {
-    return Array.from(area.querySelectorAll('.page')).some(page =>
-        page.querySelector('.page-body')?.scrollHeight > page.querySelector('.page-body')?.clientHeight + 2
-    );
-}
-
 async function fitAnswerPages(area, data) {
-    if (!answerPagesOverflow(area)) return;
-    for (const perPage of [32, 24, 16]) {
-        area.innerHTML = '';
-        renderAns(area, data, perPage);
-        await typesetMath('answer-refit', [area]);
-        if (!answerPagesOverflow(area)) return;
-    }
+    const fit = window.APArchiveLayoutMaterializer?.fitAnswerPages;
+    const render = perPage => renderAns(area, data, perPage);
+    const typeset = typesetMath;
+    if (fit) return fit(area, render, typeset);
+
+    // Keep the answer sheet printable if the shared layout file did not load.
+    if (!Array.from(area.querySelectorAll('.page .page-body')).some(body => body.scrollHeight > body.clientHeight + 2)) return;
+    area.innerHTML = '';
+    render(16);
+    await typeset('answer-refit', [area]);
 }
 
 // MathJax 로딩을 기다리되, 실패하거나 지연돼도 렌더를 막지 않는다.
@@ -3278,7 +3275,6 @@ return { AppState,
     renderSol,
     formatGridAnswer,
     renderAns,
-    answerPagesOverflow,
     fitAnswerPages,
     waitForMathJaxOrContinue,
     render,

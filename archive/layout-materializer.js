@@ -377,5 +377,15 @@
             probe.remove();
         }
     }
-    global.APArchiveLayoutMaterializer = Object.freeze({ solution });
+    async function fitAnswerPages(area, render, typeset) {
+        for (const perPage of [32, 24, 16]) {
+            const overflows = Array.from(area.querySelectorAll('.page .page-body')).some(body =>
+                body.scrollHeight > body.clientHeight + 2);
+            if (!overflows) return;
+            area.innerHTML = '';
+            render(perPage);
+            await typeset('answer-refit', [area]);
+        }
+    }
+    global.APArchiveLayoutMaterializer = Object.freeze({ solution, fitAnswerPages });
 }(typeof window === 'undefined' ? globalThis : window));
