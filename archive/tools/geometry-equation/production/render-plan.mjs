@@ -65,12 +65,12 @@ const stdoutView=r=>{const {detailFull,errors,hint,...rest}=r;return {...rest,..
 // The score state (candidate, scored acceptance) belongs to one render: inside an exam batch several renders run at once in this process, so each gets its own (score-candidate.mjs withScoreState).
 export function renderPlan(args){return withScoreState(()=>renderPlanScored(args));}
 async function renderPlanScored(args){
-  const first=await renderPlanOnce(args);
+  const first=await renderPlanWithScaleRecovery(args);
   if(!(args.acceptScored??process.env.APMS_ACCEPT_SCORED==='1'))return first;
   if(first.status!=='FAILED'||first.scoreGate?.status!=='SCORED_PASS')return first;
   enableScoredAcceptance(true);
   let second;
-  try{second=await renderPlanOnce(args);}finally{enableScoredAcceptance(false);}
+  try{second=await renderPlanWithScaleRecovery(args);}finally{enableScoredAcceptance(false);}
   if(second.status==='ARCHIVE_BOUND'&&second.scoreGate?.status==='SCORED_PASS')return second;
   // still not bound (another check failed): the first failure stays as the result, with its candidate and score
   const name=String(args.item?.dir??args.item?.tag??'figure');
@@ -78,7 +78,15 @@ async function renderPlanScored(args){
   return first;
 }
 
-async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeClass}){
+async function renderPlanWithScaleRecovery(args){
+  const result=await renderPlanOnce(args);
+  if(result.stage!=='capture'||result.code!=='ARCHIVE_DISPLAY_SCALE_MISMATCH')return result;
+  // The question can shrink after the solution figure enters its actual A4 box.
+  // Re-measure in that layout, then rebuild and check the real SVG again.
+  return renderPlanOnce({...args,inPageProbe:true});
+}
+
+async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeClass,inPageProbe=false}){
   fs.mkdirSync(outDir,{recursive:true});
   const meta={...item};
   const name=String(meta.dir??meta.tag??'figure');
@@ -226,7 +234,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       for(let pass=0;pass<3;pass++){
         const {width,height}=comp.compositeStackSize(panelSizes,comp.compositeSharedRowCount(checked),stackLayout,captionRow);
         stage='measure';
-        measured=await cap.measureArchiveTypographyPolicy({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:'full',intrinsicSvg:{width,height},runId:`pilot-measure-${tag}${attempt?'-retry'+attempt:''}${pass?'-size'+pass:''}`});
+        measured=await cap.measureArchiveTypographyPolicy({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:'full',intrinsicSvg:{width,height},inPageProbe,runId:`pilot-measure-${tag}${attempt?'-retry'+attempt:''}${pass?'-size'+pass:''}`});
         watch.lap('measure');
         if(measured.status!=='MEASURED')throw {stage,detail:{status:measured.status,detail:measured.detail}};
         stage='compose';
@@ -268,7 +276,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       }
       stage='capture';
       composed=toCapture(composed);
-      const capture=await cap.captureArchiveCandidate({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:'full',composed,measuredPolicy:measured,alt:authored.caption||'',fixtureClassification:'PILOT_AUTHOR_PLAN_CANDIDATE',runId:`pilot-capture-${tag}`});
+      const capture=await cap.captureArchiveCandidate({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:'full',composed,measuredPolicy:measured,alt:authored.caption||'',fixtureClassification:'PILOT_AUTHOR_PLAN_CANDIDATE',inPageProbe,runId:`pilot-capture-${tag}`});
       if(capture.status!=='ARCHIVE_BOUND')throw {stage,detail:{status:capture.status,detail:capture.detail}};
       await bind({plan,model,composed,capture});
       row.status='ARCHIVE_BOUND';row.sizeClass='full';row.panels=checked.length;
@@ -299,7 +307,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
         const {width,height}=spec.viewport;
         const key=[sizeClass,width,height].join(':');
         if(measurements.has(key))return measurements.get(key);
-        const result=await cap.measureArchiveTypographyPolicy({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:sizeClass,intrinsicSvg:{width,height},runId:`pilot-measure-${tag}${suffix}${runSuffix}`});
+        const result=await cap.measureArchiveTypographyPolicy({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:sizeClass,intrinsicSvg:{width,height},inPageProbe,runId:`pilot-measure-${tag}${suffix}${runSuffix}`});
         // The same question and viewport use the same measured type policy on every placement retry.
         if(result.status==='MEASURED')measurements.set(key,result);
         return result;
@@ -469,7 +477,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
     if(shown.status!=='PASS')throw {stage,detail:{code:'POINT_DISPLAY_NAME_MISMATCH',errors:shown.errors}};
     stage='capture';
     composed=toCapture(composed);
-    const capture=await cap.captureArchiveCandidate({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:size,composed,measuredPolicy:measured,alt:plan.caption||'',fixtureClassification:'PILOT_AUTHOR_PLAN_CANDIDATE',runId:`pilot-capture-${tag}`});
+    const capture=await cap.captureArchiveCandidate({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:size,composed,measuredPolicy:measured,alt:plan.caption||'',fixtureClassification:'PILOT_AUTHOR_PLAN_CANDIDATE',inPageProbe,runId:`pilot-capture-${tag}`});
     if(capture.status!=='ARCHIVE_BOUND')throw {stage,detail:{status:capture.status,detail:capture.detail}};
     await bind({plan,model,composed,capture});
     row.status='ARCHIVE_BOUND';row.sizeClass=size;

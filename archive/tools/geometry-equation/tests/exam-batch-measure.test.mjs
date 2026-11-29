@@ -58,6 +58,26 @@ test('a figure the batch cannot vouch for is left to the single call; a figure l
   assert.deepEqual(fs.readdirSync(requests[3].run),[]);
 });
 
+test('a single in-page probe binds the sized placeholder to the actual solution box',async()=>{
+  const request=ask({...figures[0],solutionImageScale:85},runDir('actual-box'));
+  const measured=await measureArchiveDisplayEnvelope({...request,inPageProbe:true,blockExternalRequests:true});
+  const {observation:proof,rowEvidence}=measured;
+  assert.equal(measured.status,'PASS');
+  assert.equal(proof.measurementMode,'IN_PAGE_PLACEHOLDER');
+  assert.equal(proof.solutionImageScale,85);
+  assert.equal(proof.profiles.length,1);
+  const profile=proof.profiles[0];
+  assert.equal(profile.dataScale,'85');
+  assert.deepEqual(profile.imageRect,proof.existingSolutionImage.rect);
+  assert.ok(profile.imageRect.width>0 && profile.imageRect.height>0);
+  assert.equal(profile.naturalWidth,request.intrinsicSvg.width);
+  assert.equal(profile.naturalHeight,request.intrinsicSvg.height);
+  assert.equal(rowEvidence.network.policy,'LOCAL_ONLY');
+  const responses=rowEvidence.responses.filter(response=>decodeURIComponent(new URL(response.url).pathname)==='/archive/'+proof.placeholder.archivePath);
+  assert.ok(responses.length>0);
+  assert.ok(responses.every(response=>response.status===200 && response.sha256===proof.placeholder.sha256));
+});
+
 test('fewer than two valid figures: no page is opened and every figure is left to the single call',async()=>{
   const answers=await measureArchiveDisplayEnvelopeBatch({requests:[ask(figures[0],runDir('one-0'))],blockExternalRequests:true});
   assert.deepEqual(answers,[{ok:false}]);

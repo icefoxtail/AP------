@@ -134,7 +134,7 @@ const writeNew=(file,data)=>{fs.mkdirSync(path.dirname(file),{recursive:true});f
  * Measure the real Archive mode=sol size of one question's solution image and turn it into the typography policy L1 takes.
  * LOCAL_ONLY. The policy provenance is ARCHIVE_MEASURED: the evidence refs name the raw Archive row and screenshot of this run.
  */
-export async function measureArchiveTypographyPolicy({identity,sourcePath,ordinal,requestedSizeClass,intrinsicSvg,runId,signal,onProgress}={}){
+export async function measureArchiveTypographyPolicy({identity,sourcePath,ordinal,requestedSizeClass,intrinsicSvg,runId,signal,onProgress,inPageProbe=false}={}){
   const state={policy:null,policySha256:null,provenance:null,paths:null,solutionImageScale:undefined,evidence:{observationSha256:null,matrixSha256:null,archiveRow:null,screenshot:null,engineSha256:null}};
   const outcome=(status,detail=null)=>({schemaVersion:ARCHIVE_CAPTURE_VERSION,status,detail,policy:state.policy,policySha256:state.policySha256,provenance:state.provenance,evidence:{...state.evidence},paths:state.paths,...(state.solutionImageScale!==undefined?{solutionImageScale:state.solutionImageScale}:{}),...flags(onProgress)});
   try{
@@ -153,7 +153,7 @@ export async function measureArchiveTypographyPolicy({identity,sourcePath,ordina
       const preflightRun=path.join(input.productionDir,scale===undefined?'display-envelope-preflight':'display-envelope-preflight-scale'+scale);fs.mkdirSync(preflightRun,{recursive:true});
       state.paths={runRoot:rel(input.runRoot),matrix:rel(path.join(preflightRun,'archive-render-matrix.json'))};
       let measured;
-      try{measured=await measureEnvelope({run:preflightRun,sourceRef:input.sourceRef,sourceOrdinal:ordinal,targetId:identity.assetId,questionUid:identity.questionUid,intrinsicSvg,signal,onProgress,blockExternalRequests:true,sizeClasses:[requestedSizeClass],...(scale!==undefined?{solutionImageScale:scale}:{})});}
+      try{measured=await measureEnvelope({run:preflightRun,sourceRef:input.sourceRef,sourceOrdinal:ordinal,targetId:identity.assetId,questionUid:identity.questionUid,intrinsicSvg,signal,onProgress,blockExternalRequests:true,sizeClasses:[requestedSizeClass],...(inPageProbe?{inPageProbe:true}:{}),...(scale!==undefined?{solutionImageScale:scale}:{})});}
       catch(error){if(isCancel(error))throw error;throw new Stop('ARCHIVE_PREFLIGHT_FAIL',{message:errorText(error)});}
       if(measured.status!=='PASS')throw new Stop('ARCHIVE_PREFLIGHT_FAIL',{message:'MEASUREMENT_NOT_PASS'});
       const names=fs.readdirSync(measured.captureFolder),rowName=names.find(name=>name===identity.assetId+'-sol-desktop-envelope.json'),shotName=names.find(name=>name.endsWith('-'+identity.assetId+'-envelope-context.png'));
@@ -207,7 +207,7 @@ export async function measureArchiveTypographyPolicy({identity,sourcePath,ordina
 function measureEnvelope(args){
   const single=()=>measureArchiveDisplayEnvelope(args);
   // A scored re-render (render-plan --accept-scored) is captured alone, as outside a batch: its layout violations are scored per figure, which one shared page cannot do.
-  const session=args.signal===undefined&&args.onProgress===undefined&&!scoredAcceptanceEnabled()?currentBatchSession():null;
+  const session=!args.inPageProbe&&args.signal===undefined&&args.onProgress===undefined&&!scoredAcceptanceEnabled()?currentBatchSession():null;
   if(!session)return single();
   const {run,sourceRef,sourceOrdinal,targetId,questionUid,intrinsicSvg,sizeClasses,solutionImageScale}=args;
   return session.submit({kind:'measure',group:sourceRef.path+'|'+args.blockExternalRequests,dupKey:targetId,payload:{run,sourceRef,sourceOrdinal,targetId,questionUid,intrinsicSvg,sizeClasses,solutionImageScale},
@@ -374,7 +374,7 @@ function checkMeasuredPolicy({measuredPolicy,composed,identity,sourceRef,engineR
  * that the size class is the requested one and that the displayed scale is the one the measured policy used. Nothing outside .tmp/archive/<runId> is written.
  */
 export async function captureArchiveCandidate(args={}){
-  const session=args.signal===undefined&&args.onProgress===undefined?currentBatchSession():null;
+  const session=!args.inPageProbe&&args.signal===undefined&&args.onProgress===undefined?currentBatchSession():null;
   if(!session)return captureCore(args,null,null);
   // Inside an exam batch the figures of one exam that are ready in the same round are shown to one open Archive page. A figure the batch did not carry through to ARCHIVE_BOUND
   // is captured alone, from the start, exactly as outside a batch (a new run directory, so its refusal is the one it gets alone). A refusal from before the page was needed is the same either way.
