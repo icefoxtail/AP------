@@ -88,7 +88,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_여수고_1학기_중간_고1_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점 V(2,−3) 아래에 수평선 y=−4가 지나며 서로 만나지 않는다.",
+    "solutionImageCaption": "y=(x−2)²−3의 최소 높이는 −3이므로 예시 y=−4처럼 k<−3인 수평선은 교점이 없다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -447,7 +451,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-034",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_여수고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: x축에 접하는 위로 열린 포물선과 접점 T(−2/3,0)을 표시한다. k=0의 대표 사례이다.",
+    "solutionImageCaption": "a=2/3, b=4/9를 구한 후 k=0인 대표 사례는 f(x)=(x+2/3)²로 T(−2/3,0)에서 x축에 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -891,7 +899,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_여수고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선 위 세 점 A,B,C를 잇는 삼각형과 밑변 AB=2, 점 C에서 AB 연장선에 내린 높이 CH=8 및 H의 직각 표식을 보여 준다.",
+    "solutionImageCaption": "a=5/2, b=9/2, c=13/2에서 AB=2, C에서 AB에 내린 높이 CH=8이므로 삼각형 넓이는 8이다. t=0인 대표 평행이동 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

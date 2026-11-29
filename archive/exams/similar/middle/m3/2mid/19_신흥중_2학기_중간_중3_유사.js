@@ -532,7 +532,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 12번 해설 그림. AE12 및 닮음으로 AF=AE²/AD=48/5가 되는 수선 F",
+    "solutionImageCaption": "해설 관계: AE12 및 닮음으로 AF=AE²/AD=48/5가 되는 수선 F",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -578,7 +582,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 13번 해설 그림. 정육각형 중심을 지나는 가장 긴 대각선 AD=2·3=6",
+    "solutionImageCaption": "해설 관계: 정육각형 중심을 지나는 가장 긴 대각선 AD=2·3=6",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -624,7 +632,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 14번 해설 그림. 30°·60°·90°와 45°·45°·90°의 변 대응으로 AC4, CD2√6",
+    "solutionImageCaption": "해설 관계: 30°·60°·90°와 45°·45°·90°의 변 대응으로 AC4, CD2√6",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -669,7 +681,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 15번 해설 그림. BF=FD=10, AF=6에서 △FBD 넓이40인 접기 대칭",
+    "solutionImageCaption": "해설 관계: BF=FD=10, AF=6에서 △FBD 넓이40인 접기 대칭",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -714,7 +730,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 16번 해설 그림. P는 BC 중점인 예시이며 두 수선의 거리합은 넓이로 항상4",
+    "solutionImageCaption": "해설 관계: P는 BC 중점인 예시이며 두 수선의 거리합은 넓이로 항상4",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -804,7 +824,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 18번 해설 그림. 사면체 E−AFH의 부피36, 밑넓이18√3, 높이2√3",
+    "solutionImageCaption": "해설 관계: 사면체 E−AFH의 부피36, 밑넓이18√3, 높이2√3",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -850,7 +874,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 19번 해설 그림. 두 정삼각형 ABC·ACD를 AC로 펼쳐 E−D가 직선이 되는 전개도, ∠ECD120°",
+    "solutionImageCaption": "해설 관계: 두 정삼각형 ABC·ACD를 AC로 펼쳐 E−D가 직선이 되는 전개도, ∠ECD120°",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -896,7 +924,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 20번 해설 그림. EF4, BE=BF=2√7, 밑변 EF에 대한 높이2√6인 이등변삼각형 BEF",
+    "solutionImageCaption": "해설 관계: EF4, BE=BF=2√7, 밑변 EF에 대한 높이2√6인 이등변삼각형 BEF",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -974,7 +1006,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 22번 해설 그림. 한 변12 정사각형의 위아래 쌍뿔 높이 각각6√2",
+    "solutionImageCaption": "해설 관계: 한 변12 정사각형의 위아래 쌍뿔 높이 각각6√2",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1013,6 +1049,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 신흥중 23번 해설 그림. 앞면·오른쪽 면을 펼친 12×5 직사각형의 대각선 13",
+    "solutionImageCaption": "해설 관계: 앞면·오른쪽 면을 펼친 12×5 직사각형의 대각선 13",
+    "solutionImageSize": "full"
   }
 ];

@@ -572,7 +572,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_제일고_1학기_중간_고2_수학I_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 0<r<12에서 아래로 열린 포물선 S=12r−r²의 꼭짓점은 (6,36)이다.",
+    "solutionImageCaption": "둘레가 24일 때 부채꼴 넓이 S=12r−r²은 r=6에서 최대 36이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -704,7 +708,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-004",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_제일고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: x=0부터 10까지의 사인 함수 주기는 8이며 높이 3/4 선과 세 번 교차한다.",
+    "solutionImageCaption": "현행 y=3/4와 sin(πx/4)의 첫 세 교점: 앞 두 점은 x=2 대칭, 첫째와 셋째는 주기 8만큼 떨어진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -834,7 +842,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_제일고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 열린 경계 5와 닫힌 경계 10 사이의 공통 범위를 수직선에 그리고 정수 6,7,8,9,10을 나타낸다.",
+    "solutionImageCaption": "로그 진수 x>5와 (x−10)(x+4)≤0의 공통 정수는 6부터 10까지이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

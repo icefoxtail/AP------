@@ -135,7 +135,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고1_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선의 꼭짓점 V가 (4,7)에 있어 x가 4일 때 최대 높이 7이다.",
+    "solutionImageCaption": "완전제곱식 y=−(x−4)²+7의 꼭짓점 V(4,7)이 최댓값 7을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -315,7 +319,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고1_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선과 기울기 1의 직선이 판별식 0의 경계에서 T(−3,−4) 한 점에서 접한다.",
+    "solutionImageCaption": "경계 k=−1에서 y=x²+7x+8과 y=x−1은 T(−3,−4)에서 접한다. k>−1이면 서로 다른 두 교점이 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -360,7 +368,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 구간 2부터 7까지 포물선의 오른쪽 증가 부분만 보이며 왼쪽 끝이 −4, 오른쪽 끝이 21이다.",
+    "solutionImageCaption": "2≤x≤7에서 y=(x−2)²−4는 증가하므로 왼쪽 끝 L(2,−4)이 최소, 오른쪽 끝 R(7,21)이 최대이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -540,7 +552,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-041",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선과 오른쪽으로 내려가는 직선이 (2,3) 한 점에서 접한다.",
+    "solutionImageCaption": "k=5일 때 두 식 y=−x²+3x+1과 y=5−x는 T(2,3)에서 접해 연립방정식의 해가 하나뿐이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -720,7 +736,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선이 x축의 한 점 (3,0)에 접하며 그 아래로 내려가지 않는다.",
+    "solutionImageCaption": "a가 허용되는 최대 경계 3일 때 y=(x−3)²이 x축에 T(3,0)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -855,7 +875,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 꼭짓점 V(−1,0)인 포물선은 두 닫힌 끝 가운데 왼쪽 끝의 높이가 더 높다. 원래 함수 f는 이 그래프를 세로로 b−1만큼 옮긴 것이다.",
+    "solutionImageCaption": "세로 이동량 b−1을 뺀 g(x)=f(x)−b+1=(x+1)²의 그림이다. 대칭축 x=−1에서 왼쪽 끝 −8/3이 오른쪽 끝 1/3보다 멀어 최댓값은 왼쪽 끝에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

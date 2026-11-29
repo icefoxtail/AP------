@@ -14526,9 +14526,8 @@
           "_assessmentSkill": "참거짓",
           "_assessmentQualityScore": 100,
           "_assessmentPackId": "SUB_1SEM_M2_03_01_10",
-          "image": "assets/images/25_왕운중_1학기_중간_중2_기출/q15-problem-visual-v2.svg",
-          "imageAlt": "위에는 차중량제한이라고 적혀 있다. 아래 흰 바탕 원형 표지 안에 5.5 t가 표시돼 있다.",
-          "imageSize": "tall"
+          "image": "assets/images/25_왕운중_1학기_중간_중2_기출/q15.png",
+          "imageAlt": "위에는 차중량제한이라고 적혀 있다. 아래 흰 바탕 원형 표지 안에 5.5 t가 표시돼 있다."
         },
         {
           "id": 4,
@@ -17413,9 +17412,8 @@
           "_assessmentSkill": "참거짓",
           "_assessmentQualityScore": 100,
           "_assessmentPackId": "UNIT_1SEM_M2_03_25",
-          "image": "assets/images/25_왕운중_1학기_중간_중2_기출/q15-problem-visual-v2.svg",
-          "imageAlt": "위에는 차중량제한이라고 적혀 있다. 아래 흰 바탕 원형 표지 안에 5.5 t가 표시돼 있다.",
-          "imageSize": "tall"
+          "image": "assets/images/25_왕운중_1학기_중간_중2_기출/q15.png",
+          "imageAlt": "위에는 차중량제한이라고 적혀 있다. 아래 흰 바탕 원형 표지 안에 5.5 t가 표시돼 있다."
         },
         {
           "id": 4,
@@ -19051,7 +19049,7 @@
           "choices": [],
           "answer": "4개",
           "solution": "[핵심]\n서로 떨어진 삼각형은 성냥개비 $3$개, 사각형은 $4$개가 필요하다.\n[풀이]\n삼각형을 $x$개, 사각형을 $y$개라 하면 $x+y=9$, $3x+4y=32$이다. $y=9-x$를 대입하면 $3x+4(9-x)=32$, 따라서 $x=4$이다.\n[결론]\n삼각형은 $4$개이다.",
-          "image": "assets/images/22_왕운중_1학기_기말_중2_기출/q23-problem-visual-v2.svg",
+          "image": "assets/images/22_왕운중_1학기_기말_중2_기출/q23.png",
           "_sourceTitle": "22_왕운중_1학기_기말_중2_기출",
           "_sourceFile": "original/middle/m2/1final/22_왕운중_1학기_기말_중2_기출.js",
           "_sourceQuestionNo": 23,
@@ -19060,7 +19058,6 @@
           "_assessmentQualityScore": 80,
           "_assessmentPackId": "DIAG_1SEM_M2_U123_25",
           "imageAlt": "왼쪽은 성냥개비로 만든 삼각형의 예이고 오른쪽은 성냥개비로 만든 사각형의 예다. 두 도형은 서로 떨어져 있다.",
-          "imageSize": "tall",
           "solutionImage": "assets/images/22_왕운중_1학기_기말_중2_기출/q23-solution.svg",
           "solutionImageAlt": "해설 그림: 점과 도형의 관계를 확인한다.",
           "solutionImageCaption": "서로 떨어져 있어 삼각형은 3개, 사각형은 4개씩 필요하며 공유변 없음. x+y9,3x+4y32의 교점 (4,5), 삼각형 4개. 원래 성냥 도형 예시는 유지한다.",
@@ -19124,7 +19121,7 @@
           ],
           "wide": false,
           "content": "한 변의 길이가 6cm인 정사각형 모양의 종이를 그림과 같이 이웃하는 종이끼리 1cm만큼 겹치도록 이어 붙여서 직사각형을 만들려고 한다. 직사각형의 넓이가 $360\\text{cm}^2$ 이상이 되도록 할 때, 종이를 최소 몇 장 붙여야 하는지 구하면? [5점]",
-          "image": "assets/images/24_향림중_1학기_기말_중2_기출/q7-problem-visual-v2.svg",
+          "image": "assets/images/24_향림중_1학기_기말_중2_기출/q7.png",
           "choices": [
             "11장",
             "12장",
@@ -19141,8 +19138,7 @@
           "_assessmentSkill": "",
           "_assessmentQualityScore": 80,
           "_assessmentPackId": "DIAG_1SEM_M2_U123_25",
-          "imageAlt": "한 변이 6 cm인 정사각형 종이를 오른쪽으로 이어 붙였다. 이웃 종이가 겹치는 띠의 너비는 1 cm이다. 뒤의 종이 끝은 띠 안에 점선으로 보인다.",
-          "imageSize": "full"
+          "imageAlt": "한 변이 6 cm인 정사각형 종이를 오른쪽으로 이어 붙였다. 이웃 종이가 겹치는 띠의 너비는 1 cm이다. 뒤의 종이 끝은 띠 안에 점선으로 보인다."
         },
         {
           "id": 8,
