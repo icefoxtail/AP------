@@ -313,8 +313,8 @@ function assertExam(data, count, recipients = 1) {
                 try { assert.equal(missing.outcome.ok, false, `${kind}: unavailable strict compositor must not silently change layout`); results.push({ name: `${kind}-missing-engine`, ok: true }); console.log('PASS missing engine', kind); }
                 finally { await missing.context.close(); }
                 const compatible = await launch(browser, origin, { kind, count: 9, missingEngine: true, strict: false });
-                // 2026-11-29: 원본 열기·문제지 만들기는 옛 배치로 몰래 떨어지지 않는다(한 벌). 오답 엔진의 반 합성(renderComposed)만 특수 배치 갈래가 남아 있다.
-                try { assert.equal(compatible.outcome.ok, kind === 'wrong', `${kind}: without the equal-slot engine only the wrong engine's composed special layout may render`); results.push({ name: `${kind}-missing-engine-special-compatibility`, ok: true }); }
+                // 2026-11-29: 원본 열기·문제지 만들기·오답 엔진 모두 옛 배치로 몰래 떨어지지 않는다(한 벌). 균등 칸 엔진이 없으면 셋 다 오류로 끝난다.
+                try { assert.equal(compatible.outcome.ok, false, `${kind}: without the equal-slot engine nothing may silently render through an old layout`); results.push({ name: `${kind}-missing-engine-special-compatibility`, ok: true }); }
                 finally { await compatible.context.close(); }
                 const executorMissing = await launch(browser, origin, { kind, count: 4, missingEngine: 'executor' });
                 try { assert.equal(executorMissing.outcome.ok, false, `${kind}: strict mode cannot use missing executor fallback`); }
@@ -333,9 +333,8 @@ function assertExam(data, count, recipients = 1) {
                     finally { await run.context.close(); }
                 }
                 assert.equal(pair[1].overflow, 0);
-                // 원본 열기·문제지 만들기는 ?slotEngine=legacy에도 같은 한 벌로 그린다. 옛 갈래가 남은 오답 엔진만 개선 폭을 본다.
-                if (kind === 'wrong') assert.ok(pair[0].overflow > pair[1].overflow, `${kind}: clipping fixture must improve`);
-                else assert.equal(pair[0].overflow, 0, `${kind}: the one planner has no clipping either way`);
+                // 세 화면 모두 ?slotEngine=legacy에도 같은 한 벌로 그린다(옛 갈래 없음). 어느 쪽으로 열어도 잘림이 없어야 한다.
+                assert.equal(pair[0].overflow, 0, `${kind}: the one planner has no clipping either way`);
                 results.push({ name: `${kind}-clip-improvement`, ok: true, pair }); console.log('QUALITY', kind, pair);
             }
         }
