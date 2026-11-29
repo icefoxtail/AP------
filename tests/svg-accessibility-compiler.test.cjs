@@ -390,8 +390,29 @@ function productionFixture(t, sourceRoot = 'archive/exams') {
   const newBytes = svg('직선과 점', '한 점을 지나고 기울기가 일정한 직선을 나타낸 그림');
   fs.writeFileSync(path.join(assetDir, 'new.svg'), newBytes);
   fs.writeFileSync(path.join(repoRoot, sourceRef), "window.questions=[{qid:'sample-q1',image:'assets/images/sample.svg'},{qid:'sample-q2',image:'assets/images/new.svg'}];\n");
-  return { repoRoot, baseRef, outputPath: path.join(manifestDir, 'svg-accessibility-index.js') };
+  return { repoRoot, baseRef, git, outputPath: path.join(manifestDir, 'svg-accessibility-index.js') };
 }
+
+test('production compiler accepts retiring an unmanaged SVG when its source uses a raster replacement', t => {
+  const { compileManifest } = loadCompiler();
+  const { repoRoot, git, outputPath } = productionFixture(t);
+  const svgPath = path.join(repoRoot, 'archive', 'assets', 'images', 'new.svg');
+  const sourcePath = path.join(repoRoot, 'archive', 'exams', 'sample.js');
+  const priorSource = fs.readFileSync(sourcePath, 'utf8');
+  git('add', '.');
+  git('commit', '-qm', 'add source-bound SVG without a managed row');
+  const baseRef = git('rev-parse', 'HEAD');
+  const compile = () => compileManifest({ repoRoot, baseRef });
+
+  fs.unlinkSync(svgPath);
+  fs.writeFileSync(path.join(path.dirname(svgPath), 'new.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX2cAAAAASUVORK5CYII=', 'base64'));
+  fs.writeFileSync(sourcePath, priorSource.replace('new.svg', 'new.png'));
+  assert.equal(compile().recordCount, 1);
+  assert.doesNotMatch(fs.readFileSync(outputPath, 'utf8'), /new\.svg/);
+
+  fs.writeFileSync(sourcePath, priorSource);
+  assert.throws(compile, /SVG_ACCESSIBILITY_ASSET_NOT_FOUND:assets\/images\/new\.svg/);
+});
 
 test('production compiler derives a new Generated problem row from the current source image binding', t => {
   const { compileManifest } = loadCompiler();
