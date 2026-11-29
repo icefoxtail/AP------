@@ -88,7 +88,8 @@ test('registered runtime verification preserves the snapshot and executes the ex
     assert.ok(!calls[1].args.includes(timingFile));
   }
   assert.ok(calls[1].args.includes('archive/tools/meta-foundation/rpm-active-resolver.test.mjs'));
-  assert.ok(calls.every(call => call.options.timeout > 0 && call.options.timeout <= 180000));
+  // 묶음 전체의 벽시계 한도(멈춘 실행을 끊는 용도)는 6분이다. 두 단계가 같은 마감을 나눠 쓴다는 성질은 아래 줄이 본다.
+  assert.ok(calls.every(call => call.options.timeout > 0 && call.options.timeout <= 360000));
   assert.ok(calls[1].options.timeout <= calls[0].options.timeout, 'both stages share one original deadline');
   assert.ok(calls.every(call => !call.args.includes('--write')), 'registered verification does not rewrite sources');
 });
