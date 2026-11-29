@@ -302,6 +302,27 @@
     return { ...base, recipients, skipped, itemCount, perStudent, classCount, payload, request, canIssue: !reason, reason };
   }
 
+  // 원본 확인이 끝난 학생별 유사 문항을 payload에 붙이고 화면 합계·서버 요청을 같은 payload에서 갱신한다.
+  function appendIssueRecommendations(core, ctx, classId, plan, recommendation) {
+    if (!plan?.canIssue || plan.mode !== "student" || !recommendation || recommendation.status !== "ready") return { addedCount: 0, addedByStudent: {} };
+    const wrongCounts = new Map(plan.perStudent.map((row) => [row.id, row.count]));
+    const added = core.appendRecommendationItems(
+      { getArchiveDisplayTitle: (file) => String(file || "").split("/").pop() || "Archive 2.0 문항" },
+      plan.payload,
+      (studentId) => recommendation.itemsByStudent?.[studentId] || [],
+      (studentId, candidate) => recommendation.verifiedByKey?.[JSON.stringify([String(studentId || ""), String(candidate?.sourceQuestionUid || "")])] || null,
+    );
+    plan.perStudent = plan.perStudent.map((row) => ({
+      ...row,
+      wrongCount: wrongCounts.get(row.id) || 0,
+      similarCount: added.addedByStudent[row.id] || 0,
+      count: (wrongCounts.get(row.id) || 0) + (added.addedByStudent[row.id] || 0),
+    }));
+    plan.itemCount = plan.perStudent.reduce((sum, row) => sum + row.count, 0);
+    if (added.addedCount) plan.request = core.buildWrongClinicRequest(ctx, classId, plan.payload, plan.recipients);
+    return added;
+  }
+
   // 학년 공통 요약 줄: 받는 학생을 반별로 센다 [{ classId, className, count }] (반 이름 순)
   function gradeRecipientsByClass(core, ctx, classId, recipients) {
     const want = new Set((recipients || []).map(text));
@@ -349,7 +370,7 @@
   return {
     issueDate, monthAgo, isOld, todayKst, scopeLabel, flatten, filterByPeriod,
     summarizeStudents, studentRows, groupBySet, packetUrl, newClinicUrl, errorKind,
-    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, examTakers, defaultIssueTitle, issuePlan,
+    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, examTakers, defaultIssueTitle, issuePlan, appendIssueRecommendations,
     gradeRoute, buildGradeData, withGradeClasses, gradeRecipientsByClass, previewPayload, issueReasonText, issueFailureText,
   };
 });

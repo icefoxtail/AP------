@@ -700,7 +700,11 @@ window.examData = {
       "l4": "외심의 위치·각"
     },
     "primaryMethod": "중심각의 비례배분 후 원주각",
-    "decisiveStep": "한바퀴360을2:4:3으로 배분한 뒤 목표원주각을 반으로 구한다."
+    "decisiveStep": "한바퀴360을2:4:3으로 배분한 뒤 목표원주각을 반으로 구한다.",
+    "solutionImage": "assets/images/20_왕의중_2학기_중간_중2_수학/q11-solution.svg",
+    "solutionImageAlt": "전체 360°를 2:4:3으로 나누면 AOB=80°, ACB=40°이다.",
+    "solutionImageCaption": "전체 360°를 2:4:3으로 나누면 AOB=80°, ACB=40°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -760,7 +764,11 @@ window.examData = {
       "l4": "각의 이등분선과 내심"
     },
     "primaryMethod": "내심의 이등분선과 평행선의 등변 형성",
-    "decisiveStep": "엇각과 이등분각으로 DB=DI,EC=EI를 얻고 일반적으로 BI=CI는 아님을 판단한다."
+    "decisiveStep": "엇각과 이등분각으로 DB=DI,EC=EI를 얻고 일반적으로 BI=CI는 아님을 판단한다.",
+    "solutionImage": "assets/images/20_왕의중_2학기_중간_중2_수학/q12-solution.svg",
+    "solutionImageAlt": "내심의 각 이등분선과 DE∥BC에서 두 이등변삼각형의 대응각을 비교한다.",
+    "solutionImageCaption": "내심의 각 이등분선과 DE∥BC에서 두 이등변삼각형의 대응각을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,

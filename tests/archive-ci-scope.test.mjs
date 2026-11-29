@@ -407,6 +407,22 @@ test('same event is deterministic; persisted plans reject a different checkout o
   const updated = planCiScope({ root: f.root, baseSha: f.baseSha }); assert.equal(updated.mode, 'full');
 });
 
+test('persisted plans preserve technical PR scope and keep the same files full on a main push', t => {
+  const f = fixture(t, Object.fromEntries(['archive/css/solution-shared.css', 'archive/engine.html', 'archive/mixed_engine.html'].map(file => [file, 'change'])));
+  const file = path.join(f.root, 'scope.json');
+  const pull = f.plan();
+  assert.equal(pull.mode, 'archive-technical');
+  assert.deepEqual(pull.groups, ['output', 'screen']);
+  fs.writeFileSync(file, JSON.stringify(pull));
+  assert.deepEqual(readScope(file, f.root, 'pull_request'), pull);
+  assert.throws(() => readScope(file, f.root, 'push'), /CI scope no longer matches snapshot: eventName/);
+
+  const push = planCiScope({ root: f.root, eventName: 'push', event: { before: f.baseSha }, expectedSha: f.headSha });
+  assert.equal(push.mode, 'full');
+  fs.writeFileSync(file, JSON.stringify(push));
+  assert.deepEqual(readScope(file, f.root, 'push'), push);
+});
+
 test('a solution SVG-only replacement resolves real source consumers at the exact Git snapshot', t => {
   const f = fixture(t, { [asset]: '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L1 1"/></svg>' });
   const plan = f.plan(); assert.equal(plan.mode, 'archive-content');

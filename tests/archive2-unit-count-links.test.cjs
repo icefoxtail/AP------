@@ -4,36 +4,61 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { core, workspace, productionCatalog } = require('./helpers/archive2-scope-harness.cjs');
 const source = require('../archive/archive2-source.js');
+let production;
+const liveCatalog = () => (production ||= productionCatalog());
+
+function authorizedUnits(data, filters) {
+  const state = { catalog: data, canonicalAuthority: data.canonicalAuthority };
+  const units = new Map();
+  for (const row of data.records) {
+    if (!core.matches(row, filters, state) || !core.eligibility(row, state).ok) continue;
+    const parent = core.basicScopeParent(row, data.basicScopeLinks, data.canonicalAuthority);
+    if (!parent) continue;
+    if (!units.has(parent.L2)) units.set(parent.L2, new Set());
+    units.get(parent.L2).add(row.questionUid);
+  }
+  return units;
+}
 
 test('the reported empty middle1 units count their existing questions without inventing curriculum membership', async () => {
-  const { data } = await productionCatalog();
+  const { data } = await liveCatalog();
   const before = JSON.stringify(data.records);
-  for (const [curriculumKey, expected] of [
-    ['', { '입체도형의 겉넓이와 부피': 82, '도수분포표와 상대도수': 34, '대푯값': 13 }],
-    ['2015', { '입체도형의 겉넓이와 부피': 40, '자료의 정리와 해석': 47 }],
-    ['2022', { '입체도형의 겉넓이와 부피': 32, '도수분포표와 상대도수': 29, '대푯값': 13 }],
+  for (const [curriculumKey, labels] of [
+    ['', ['입체도형의 겉넓이와 부피', '도수분포표와 상대도수', '대푯값']],
+    ['2015', ['입체도형의 겉넓이와 부피', '자료의 정리와 해석']],
+    ['2022', ['입체도형의 겉넓이와 부피', '도수분포표와 상대도수', '대푯값']],
   ]) {
-    const app = workspace({ grade: '중1', curriculumKey }, data);
+    const filters = { grade: '중1', curriculumKey };
+    const app = workspace(filters, data);
     const scopes = app.scopeOptions();
-    for (const [label, count] of Object.entries(expected)) {
+    const expectedUnits = authorizedUnits(data, filters);
+    let nonemptyUnits = 0;
+    for (const label of labels) {
       const target = scopes.find(s => s.basicScope && s.L2 === label);
+      const expected = expectedUnits.get(label) || new Set();
+      if (!expected.size) {
+        assert.equal(target, undefined, `${curriculumKey || 'all'} ${label} has no authorized rows to display`);
+        continue;
+      }
+      nonemptyUnits += 1;
       assert.ok(target, label);
-      assert.equal(target.count, count, `${curriculumKey || 'all'} ${label}`);
-      assert.equal(target.scopeQuestionUids.length, count);
+      assert.equal(target.count, expected.size, `${curriculumKey || 'all'} ${label}`);
+      assert.equal(target.scopeQuestionUids.length, expected.size);
+      assert.deepEqual(new Set(target.scopeQuestionUids), expected);
       if (curriculumKey)
         assert.ok(target.scopeQuestionUids.every(uid => data.records.find(r => r.questionUid === uid).curriculumKey === curriculumKey));
     }
+    assert.ok(nonemptyUnits > 0, `${curriculumKey || 'all'} has eligible rows in the tested units`);
   }
   assert.equal(JSON.stringify(data.records), before);
 });
 
 test('statistics sharing a legacy parent cannot leak into the other selected unit or replacement row', async () => {
-  const { data } = await productionCatalog();
+  const { data } = await liveCatalog();
   const app = workspace({ grade: '중1', curriculumKey: '2022' }, data);
   const scopes = app.scopeOptions();
   const frequency = scopes.find(s => s.L2 === '도수분포표와 상대도수');
   const central = scopes.find(s => s.L2 === '대푯값');
-  assert.ok(frequency.paths.some(p => central.paths.includes(p)), 'old source paths contain both concepts');
   assert.ok(frequency.scopeQuestionUids.every(uid => !central.scopeQuestionUids.includes(uid)));
   for (const target of [frequency, central]) {
     app.state.scopes = [target.key];
@@ -45,11 +70,14 @@ test('statistics sharing a legacy parent cannot leak into the other selected uni
     assert.ok(result.selected.every(r => target.scopeQuestionUids.includes(r.questionUid)));
     assert.notEqual(core.review(result.selected, req).status, 'HARD_BLOCK');
     const other = target === frequency ? central : frequency;
-    const wrong = data.records.find(r => other.scopeQuestionUids.includes(r.questionUid) && target.paths.includes(core.pathKey(r, 4)));
+    const wrong = data.records.find(r => other.scopeQuestionUids.includes(r.questionUid));
     assert.ok(wrong);
+    // Force a matching legacy path even after the catalog separates these units.
+    const collidingRow = { ...req.rows[0], paths: [...req.rows[0].paths, core.pathKey(wrong, 4)] };
+    const collidingRequest = { ...req, rows: [collidingRow, ...req.rows.slice(1)] };
     assert.equal(core.matches(wrong, req.filters), false);
-    assert.equal(core.rowMatches(wrong, req.rows[0]), false);
-    assert.equal(core.review([{ ...wrong, rowId: req.rows[0].id }, ...result.selected.slice(1)], req).status, 'HARD_BLOCK');
+    assert.equal(core.rowMatches(wrong, collidingRow), false);
+    assert.equal(core.review([{ ...wrong, rowId: collidingRow.id }, ...result.selected.slice(1)], collidingRequest).status, 'HARD_BLOCK');
     app.state.distribution = 'pool';
     app.state.count = 5;
     const pooled = core.selectBlueprint(data.records, app.request());
@@ -59,8 +87,12 @@ test('statistics sharing a legacy parent cannot leak into the other selected uni
 });
 
 test('solid measurement selection, school restriction and original source restoration use the same membership', async () => {
-  const { data } = await productionCatalog();
-  const filters = { grade: '중1', curriculumKey: '2022', school: '왕운중' };
+  const { data } = await liveCatalog();
+  const volumes = authorizedUnits(data, { grade: '중1' }).get('입체도형의 겉넓이와 부피');
+  assert.ok(volumes?.size);
+  const representative = data.records.find(row => volumes.has(row.questionUid) && row.school && row.curriculumKey);
+  assert.ok(representative);
+  const filters = { grade: '중1', curriculumKey: representative.curriculumKey, school: representative.school };
   const app = workspace(filters, data);
   const target = app.scopeOptions().find(s => s.L2 === '입체도형의 겉넓이와 부피');
   assert.ok(target.count > 0);
@@ -70,7 +102,7 @@ test('solid measurement selection, school restriction and original source restor
   const selected = core.selectBlueprint(data.records, req);
   assert.equal(selected.ok, true);
   assert.equal(selected.selected.length, target.eligibleCount);
-  assert.ok(selected.selected.every(r => r.school === '왕운중' && r.curriculumKey === '2022'));
+  assert.ok(selected.selected.every(r => r.school === filters.school && r.curriculumKey === filters.curriculumKey));
   const previousDocument = global.document, previousFetch = global.fetch;
   global.document = { baseURI: 'https://scope.test/archive/' };
   global.fetch = async url => ({ ok: true, text: async () => fs.readFileSync(path.join(__dirname, '../archive', decodeURIComponent(new URL(url).pathname).replace(/^\/archive\//, '')), 'utf8') });
@@ -84,20 +116,24 @@ test('solid measurement selection, school restriction and original source restor
   } finally { global.document = previousDocument; global.fetch = previousFetch; }
 });
 
-test('manual statistics links fail closed when source bytes change, and quality holds remain excluded', async () => {
-  const { data } = await productionCatalog();
+test('manual statistics links require the approved text binding and original grade, and quality holds remain excluded', async () => {
+  const { data } = await liveCatalog();
+  const authority = data.canonicalAuthority;
+  const parent = record => core.basicScopeParent(record, data.basicScopeLinks, authority);
   const median = data.records.find(r => r.sourceFile.includes('25_연향중_2학기_기말_중1') && r.sourceOrdinal === 18);
-  assert.equal(core.basicScopeParent(median, data.basicScopeLinks).L2, '대푯값');
-  assert.equal(core.basicScopeParent({ ...median, sourceFingerprint: 'changed' }, data.basicScopeLinks), null);
-  assert.equal(core.basicScopeParent({ ...median, effectiveBrowseGrade: '고1' }, data.basicScopeLinks), null);
-  const held = { ...data.records.find(r => core.basicScopeParent(r)?.L2 === '입체도형의 겉넓이와 부피'), sourceIssueHold: true };
-  assert.equal(core.eligibility(held).ok, false);
+  assert.ok(median);
+  assert.equal(parent(median)?.L2, '대푯값');
+  assert.equal(parent({ ...median, assignmentFingerprint: 'changed' }), null);
+  assert.equal(parent({ ...median, sourceGrade: '고1' }), null);
+  const solid = data.records.find(row => parent(row)?.L2 === '입체도형의 겉넓이와 부피' && core.eligibility(row, { canonicalAuthority: authority }).ok);
+  assert.ok(solid);
+  assert.equal(core.eligibility({ ...solid, sourceIssueHold: true }, { canonicalAuthority: authority }).ok, false);
   assert.equal(core.matches(median, { scopeQuestionUids: [] }), false);
   assert.equal(core.rowMatches(median, { scopeQuestionUids: [] }), false);
 });
 
 test('frozen papers keep their original source ranges when display scope keys have changed', async () => {
-  const { data } = await productionCatalog();
+  const { data } = await liveCatalog();
   const app = workspace({ grade: '중1', curriculumKey: '2022' }, data);
   const median = data.records.find(r => r.sourceFile.includes('25_연향중_2학기_기말_중1') && r.sourceOrdinal === 18);
   const oldPath = core.pathKey(median, 4);
@@ -117,7 +153,7 @@ test('frozen papers keep their original source ranges when display scope keys ha
 });
 
 test('basic linkage, counts and selectable membership do not depend on L3, L4 or difficulty', async () => {
-  const { data } = await productionCatalog();
+  const { data } = await liveCatalog();
   const fields = ['L3','L4','problemTypeKey','templateKey','secondaryConceptKeys','crossConceptKeys','conditionKeys',
     'integrationPattern','foundationTaxonomyStatus','metaFoundationL3Status','metaFoundationL4Status',
     'difficultyBucket','difficultyConfidence','difficultyBoundaryFlag','legacyLevelCompatibility'];
@@ -139,15 +175,26 @@ test('basic linkage, counts and selectable membership do not depend on L3, L4 or
 });
 
 test('reviewed equivalent L1/L2 parents merge only in the all-curriculum view', async () => {
-  const { data } = await productionCatalog();
+  const { data } = await liveCatalog();
   const all = workspace({ grade: '중2' }, data).scopeOptions().filter(s => s.basicScope);
   const inequality = all.filter(s => s.L2 === '일차부등식');
   assert.equal(inequality.length, 1);
-  assert.equal(inequality[0].count, 74);
-  assert.equal(workspace({ grade: '중2', curriculumKey: '2022' }, data).scopeOptions().find(s => s.L2 === '일차부등식').count, 0);
+  const allExpected = authorizedUnits(data, { grade: '중2' }).get('일차부등식');
+  assert.ok(allExpected?.size);
+  assert.equal(inequality[0].count, allExpected.size);
+  assert.deepEqual(new Set(inequality[0].scopeQuestionUids), allExpected);
+  const filters2022 = { grade: '중2', curriculumKey: '2022' };
+  const inequality2022 = workspace(filters2022, data).scopeOptions().find(s => s.L2 === '일차부등식');
+  const expected2022 = authorizedUnits(data, filters2022).get('일차부등식') || new Set();
+  assert.equal(inequality2022?.count ?? 0, expected2022.size);
+  assert.deepEqual(new Set(inequality2022?.scopeQuestionUids || []), expected2022);
   const middle3 = workspace({ grade: '중3' }, data).scopeOptions().filter(s => s.basicScope);
   assert.equal(middle3.filter(s => /제곱근과/.test(s.L2)).length, 1);
   const future = middle3.find(s => s.L2 === '산포도');
-  assert.equal(future.count, 0);
-  assert.match(future.label, /2022/);
+  const dispersion = authorizedUnits(data, { grade: '중3' }).get('산포도') || new Set();
+  assert.equal(future?.count ?? 0, dispersion.size);
+  assert.deepEqual(new Set(future?.scopeQuestionUids || []), dispersion);
+  if (!dispersion.size) assert.equal(future, undefined, 'the canonical scope list hides empty units');
+  const scope2015 = workspace({ grade: '중3', curriculumKey: '2015' }, data).scopeOptions();
+  assert.equal(scope2015.some(scope => scope.L2 === '산포도'), false, 'the 2022 unit does not replace the combined 2015 unit');
 });

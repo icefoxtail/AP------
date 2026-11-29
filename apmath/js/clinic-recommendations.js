@@ -46,6 +46,8 @@
         const requestedCount = hasNestedCount ? options.countPerStudent
             : hasLegacyCount ? input.countPerStudent : 5;
         const countPerStudent = Number(requestedCount);
+        const hasPerBaseLimit = own(options, 'maxPerBaseQuestion');
+        const maxPerBaseQuestion = hasPerBaseLimit ? Number(options.maxPerBaseQuestion) : null;
         const errors = [];
         if (hasOptions && (!input.recommendationOptions || typeof input.recommendationOptions !== 'object' || Array.isArray(input.recommendationOptions))) {
             errors.push({
@@ -59,6 +61,13 @@
                 code: 'invalid_count_per_student',
                 field: hasNestedCount ? 'recommendationOptions.countPerStudent' : 'countPerStudent',
                 message: 'countPerStudent must be an integer from 1 to 400.',
+            });
+        }
+        if (hasPerBaseLimit && (!Number.isInteger(maxPerBaseQuestion) || maxPerBaseQuestion < 1 || maxPerBaseQuestion > 400)) {
+            errors.push({
+                code: 'invalid_max_per_base_question',
+                field: 'recommendationOptions.maxPerBaseQuestion',
+                message: 'maxPerBaseQuestion must be an integer from 1 to 400.',
             });
         }
 
@@ -116,6 +125,7 @@
                     ? countPerStudent : null,
                 difficultyMode,
                 selectedDifficultyBuckets,
+                ...(hasPerBaseLimit ? { maxPerBaseQuestion: Number.isInteger(maxPerBaseQuestion) && maxPerBaseQuestion >= 1 && maxPerBaseQuestion <= 400 ? maxPerBaseQuestion : null } : {}),
             },
             errors,
         };
@@ -604,9 +614,11 @@
         const typedBases = [];
         const seenBase = new Set();
         const pathTargets = [];
+        const maxPerBaseQuestion = config.maxPerBaseQuestion;
         let untypedBaseCount = 0;
         for (const target of targets) {
             let needsPath = false;
+            const untypedUids = new Set();
             for (const baseUid of refUidsOf(target)) {
                 const info = baseUid ? typeLadder.baseInfo(baseUid) : null;
                 if (info && info.typed) {
@@ -617,9 +629,15 @@
                 } else {
                     needsPath = true;
                     untypedBaseCount++;
+                    if (baseUid) untypedUids.add(String(baseUid));
                 }
             }
-            if (needsPath) pathTargets.push(target);
+            if (needsPath) {
+                const untypedRefs = (target.sourceOriginRefs || []).filter((ref) => untypedUids.has(text(ref?.sourceQuestionUid)));
+                pathTargets.push(Number.isInteger(maxPerBaseQuestion) && untypedRefs.length
+                    ? { ...target, sourceOriginRefs: untypedRefs }
+                    : target);
+            }
         }
         const summary = {
             baseCount: typedBases.length,
@@ -634,48 +652,76 @@
         const targetByBase = new Map(typedBases.map(base => [base.uid, base.target]));
         const exclude = new Set(includeSeenQuestionUids ? [] : recent);
         for (const uidValue of extraExclude) exclude.add(uidValue);
-        for (let round = 0; typedBases.length && round < limit && availableItems.length < limit; round++) {
-            const out = typeLadder.derive(baseUids, { exclude, buckets: wantedBuckets, seed });
-            let fresh = false;
-            // 한 바퀴 안에서는 유형이 더 가까운 단(세부 유형 → 유형 → 개념 → 단원)의 후보를 먼저 쓴다. 같은 단 안은 기준
-            // 문항(많이 틀린 개념) 순서 그대로. 시험 범위 안 다른 단원(none)은 같은 유형·같은 단원이 아니라 쓰지 않는다.
-            const ranked = (Array.isArray(out?.picks) ? out.picks : [])
-                .map((pick, order) => ({ pick, order, rank: (TYPE_RUNG_RANK[text(pick?.rung)] ?? 9) * 2 + (pick?.hintOnly === true ? 1 : 0) }))
-                .filter(row => row.rank < 9 * 2)
-                .sort((a, b) => a.rank - b.rank || a.order - b.order);
-            for (const { pick } of ranked) {
-                if (availableItems.length >= limit) break;
-                const pickedUid = text(pick?.pickedUid);
-                if (!pickedUid || used.has(pickedUid) || exclude.has(pickedUid)) continue;
-                fresh = true;
-                exclude.add(pickedUid);
-                const fact = candidateFacts.get(pickedUid);
-                if (!fact) {
-                    exclusions.typeLadderPickIneligible++;
-                    continue;
-                }
-                const target = targetByBase.get(text(pick.baseUid)) || typedBases[0].target;
-                used.add(pickedUid);
-                const itemBase = itemTarget(target);
-                const requestedBucket = difficultyMode === 'selected' ? fact.bucket : itemBase.difficultyBucket;
-                const item = clinicItemForCandidate(fact.record, fact.identity, itemBase, fact.meta, requestedBucket, difficultyMode);
-                item.recommendationReason = {
-                    ...item.recommendationReason,
-                    basis: 'wrong_type',
-                    baseQuestionUid: text(pick.baseUid),
-                    typeRung: text(pick.rung) || 'none',
-                    hintOnly: pick.hintOnly === true,
-                    wrongPath: { ...itemBase.path },
-                    path: { ...(canonicalPath(fact.meta)?.path || {}) },
-                };
-                availableItems.push(item);
-                summary.typedPickCount++;
-                if (Object.prototype.hasOwnProperty.call(summary.rungCounts, item.recommendationReason.typeRung)) {
-                    summary.rungCounts[item.recommendationReason.typeRung]++;
-                }
-                if (pick.hintOnly === true) summary.hintOnlyCount++;
+        const rankedPicks = (picks) => (Array.isArray(picks) ? picks : [])
+            .map((pick, order) => ({ pick, order, rank: (TYPE_RUNG_RANK[text(pick?.rung)] ?? 9) * 2 + (pick?.hintOnly === true ? 1 : 0) }))
+            .filter(row => row.rank < 9 * 2)
+            .sort((a, b) => a.rank - b.rank || a.order - b.order);
+        const appendPick = (pick) => {
+            const pickedUid = text(pick?.pickedUid);
+            if (!pickedUid || used.has(pickedUid) || exclude.has(pickedUid)) return false;
+            exclude.add(pickedUid);
+            const fact = candidateFacts.get(pickedUid);
+            if (!fact) {
+                exclusions.typeLadderPickIneligible++;
+                return false;
             }
-            if (!fresh) break;
+            const target = targetByBase.get(text(pick.baseUid)) || typedBases[0].target;
+            used.add(pickedUid);
+            const itemBase = itemTarget(target);
+            const requestedBucket = difficultyMode === 'selected' ? fact.bucket : itemBase.difficultyBucket;
+            const item = clinicItemForCandidate(fact.record, fact.identity, itemBase, fact.meta, requestedBucket, difficultyMode);
+            item.recommendationReason = {
+                ...item.recommendationReason,
+                basis: 'wrong_type',
+                baseQuestionUid: text(pick.baseUid),
+                typeRung: text(pick.rung) || 'none',
+                hintOnly: pick.hintOnly === true,
+                wrongPath: { ...itemBase.path },
+                path: { ...(canonicalPath(fact.meta)?.path || {}) },
+            };
+            availableItems.push(item);
+            summary.typedPickCount++;
+            if (Object.prototype.hasOwnProperty.call(summary.rungCounts, item.recommendationReason.typeRung)) {
+                summary.rungCounts[item.recommendationReason.typeRung]++;
+            }
+            if (pick.hintOnly === true) summary.hintOnlyCount++;
+            return true;
+        };
+        if (Number.isInteger(maxPerBaseQuestion) && maxPerBaseQuestion > 0) {
+            for (const base of typedBases) {
+                let pickedForBase = 0;
+                for (let round = 0; pickedForBase < maxPerBaseQuestion && round < limit && availableItems.length < limit; round++) {
+                    const out = typeLadder.derive([base.uid], { exclude, buckets: wantedBuckets, seed });
+                    const ranked = rankedPicks(out?.picks).filter(row => text(row.pick?.baseUid) === base.uid);
+                    let fresh = false;
+                    for (const { pick } of ranked) {
+                        const pickedUid = text(pick?.pickedUid);
+                        if (!pickedUid || used.has(pickedUid) || exclude.has(pickedUid)) continue;
+                        fresh = true;
+                        if (appendPick(pick)) {
+                            pickedForBase++;
+                            break;
+                        }
+                    }
+                    if (!fresh) break;
+                }
+                if (availableItems.length >= limit) break;
+            }
+        } else {
+            for (let round = 0; typedBases.length && round < limit && availableItems.length < limit; round++) {
+                const out = typeLadder.derive(baseUids, { exclude, buckets: wantedBuckets, seed });
+                let fresh = false;
+                // 한 바퀴 안에서는 유형이 더 가까운 단(세부 유형 → 유형 → 개념 → 단원)의 후보를 먼저 쓴다. 같은 단 안은 기준
+                // 문항(많이 틀린 개념) 순서 그대로. 시험 범위 안 다른 단원(none)은 같은 유형·같은 단원이 아니라 쓰지 않는다.
+                for (const { pick } of rankedPicks(out?.picks)) {
+                    if (availableItems.length >= limit) break;
+                    const pickedUid = text(pick?.pickedUid);
+                    if (!pickedUid || used.has(pickedUid) || exclude.has(pickedUid)) continue;
+                    fresh = true;
+                    appendPick(pick);
+                }
+                if (!fresh) break;
+            }
         }
         return { pathTargets, summary };
     }
@@ -1029,6 +1075,10 @@
             const typeRun = typeLadder ? selectRowByWrongType(row, recent, used, availableItems) : null;
             for (const target of typeRun ? typeRun.pathTargets : row.targets) {
                 if (availableItems.length >= limit) break;
+                const maxPerBaseQuestion = recommendationConfig.normalized.maxPerBaseQuestion;
+                const baseQuestionCount = new Set((target.sourceOriginRefs || []).map((ref) => text(ref.sourceQuestionUid)).filter(Boolean)).size || 1;
+                const targetLimit = Number.isInteger(maxPerBaseQuestion) ? maxPerBaseQuestion * baseQuestionCount : limit;
+                let targetAdded = 0;
                 const group = candidateIndex.get(`${target.pathDepth}|${target.pathKey}`);
                 const filterMode = recommendationConfig.normalized.difficultyMode;
                 const buckets = filterMode === 'selected'
@@ -1043,7 +1093,7 @@
                     continue;
                 }
                 for (const fact of pool) {
-                    if (availableItems.length >= limit) break;
+                    if (availableItems.length >= limit || targetAdded >= targetLimit) break;
                     const { record: candidate, identity, meta } = fact;
                     if (target.pathDepth > 4 && !fact.advancedPathEligible) {
                         exclusions.candidateAdvancedIneligible++;
@@ -1064,6 +1114,7 @@
                     used.add(identity.questionUid);
                     const requestedBucket = filterMode === 'selected' ? fact.bucket : target.difficultyBucket;
                     availableItems.push(clinicItemForCandidate(candidate, identity, target, meta, requestedBucket, filterMode));
+                    targetAdded++;
                 }
             }
             const items = availableItems;

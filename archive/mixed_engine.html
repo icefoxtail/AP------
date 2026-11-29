@@ -80,7 +80,7 @@
     <script src="concept_map.js" onerror="console.warn('[3B-MIXED] concept_map.js 로드 실패 — conceptClusterKey 비워서 진행')"></script>
     <script src="output-metadata-loader.js?v=20261106-output-performance-1"></script>
     <script src="question-identity.js?v=20260820.2" onerror="console.warn('[identity] question-identity.js 로드 실패 — legacy lookup으로 제한')"></script>
-    <script src="svg-accessibility.js?v=20261014.1"></script>
+    <script src="svg-accessibility.js?v=20261130.1"></script>
     <!-- 그림 이름 색인(data/svg-accessibility-index.js, 압축 1.4~1.8MB)은 정적으로 받지 않는다: 문제지에 든 시험지들의 그림 몇 개 분량 파일만 받고(svg-alt/<키>.json), 없거나 안 맞으면 예전처럼 전체를 받는다. 본문을 그리기 전에 renderBody가 prepare()로 기다린다. -->
     <script src="svg-accessibility-lazy.js?v=20261124-lazy-1"></script>
     <script src="print-contract.js?v=20261009.1" onerror="console.warn('[render-authority] print contract 로드 실패 — legacy renderer 유지')"></script>
@@ -2338,77 +2338,6 @@ async function renderSol(area, data) {
             await placeSolutionBox(solutionBoxes[i], i + 1);
         }
         return;
-    }
-    let pNum = 1;
-    function makeGridPage() {
-        const p = makePage(area, 'sol', pNum++);
-        const grid = document.createElement('div'); grid.className = 'grid-container';
-        const l = document.createElement('div'); l.className = 'grid-col';
-        const r = document.createElement('div'); r.className = 'grid-col';
-        grid.appendChild(l); grid.appendChild(r); p.body.appendChild(grid);
-        return { p, cols: [l, r] };
-    }
-    let { cols } = makeGridPage(); let colIdx = 0;
-
-    async function placeSolutionBox(box) {
-        let placed = false;
-        while (!placed) {
-            const targetCol = cols[colIdx];
-            targetCol.appendChild(box);
-            await typesetMath('solution-reminder-box', [box]);
-            await raf();
-
-            if (targetCol.scrollHeight <= targetCol.clientHeight + 2) {
-                placed = true;
-                break;
-            }
-
-            autoCompress(box);
-            await raf();
-            await raf();
-
-            if (targetCol.scrollHeight <= targetCol.clientHeight + 2) {
-                placed = true;
-                break;
-            }
-
-            const isOnlyBoxInColumn = targetCol.querySelectorAll('.sol-box').length === 1;
-            if (isOnlyBoxInColumn) {
-                placed = true;
-                break;
-            }
-
-            targetCol.removeChild(box);
-            if (colIdx === 0) {
-                colIdx = 1;
-            } else {
-                ({ cols } = makeGridPage());
-                colIdx = 0;
-            }
-        }
-    }
-
-    for (let i = 0; i < data.length; i++) {
-        const q = data[i];
-        const box = document.createElement('div'); box.className = 'q-box sol-box'; box.dataset.sourceRef = getMixedQuestionSourceRef(q, i);
-        const solText = q.solution || q.explanation || q.sol || '해설이 없습니다.';
-
-        const reminderRawContent = stripInlineImagesFromContent(q.content || q.question || '', !!q.image);
-        const reminderContent = sanitizeProtectedSegments(
-            normalizeQuestionNotes(
-                normalizeViewBlocks(
-                    normalizeQuestionTables(
-                        formatQuestionContent(wrapLatex(reminderRawContent), q)
-                    )
-                )
-            )
-        );
-
-        box.innerHTML = `<div class="q-num">${i+1}.</div>
-                         <div data-semantic-content="1" style="margin-bottom:8px; color:#555; font-size:8.5pt;">${reminderContent}</div>
-                         <div class="sol-meta"><div class="sol-ans">[정답] ${wrapLatex(q.answer ?? '–')}</div>${renderSolutionImageHTML(q)}<div class="sol-exp">${formatSolutionHtml(solText)}</div></div>`;
-        normalizeQuestionImageSources(box);
-        await placeSolutionBox(box);
     }
 }
 

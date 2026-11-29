@@ -602,7 +602,7 @@ body.archive2-assessment .exam-card.is-active .card-actions { padding: 0 21px 19
       _pendingAssessmentSubmitQr = withSubmitQr;
       document.getElementById('assessmentPrintModeModal').classList.remove('open');
       // 출제(제출 QR)는 Archive 2.0 출제 패널로 낸다: 반 고르기·쪽당 문항·실패 안내·이미 낸 건 표시가 다른 화면과 같다.
-      // 주소에 assign=legacy가 있거나 패널 스크립트가 없으면 아래 옛 모달 길(쪽당 문항 → 출제 대상 → 반)로 간다.
+      // 패널 스크립트가 없을 때만 아래 옛 모달 길(쪽당 문항 → 출제 대상 → 반)로 간다.
       if (withSubmitQr && _pendingAssessmentPack && assessmentAssignPanelAvailable()) {
         openAssessmentAssignPanel(_pendingAssessmentPack, _assessmentActionButton);
         return;
@@ -1235,7 +1235,7 @@ body.archive2-assessment .exam-card.is-active .card-actions { padding: 0 21px 19
 
     // ── 시험지 열기·출제 패널 (공용 코드: assessment-pack-core.js) ──────────────────────────────────
     // 평가 전달 자료(mixedQuestions_assessment_…) 정리·저장, 팝업 차단 대비, 엔진 주소 만들기, 출제 패널 열기는
-    // 빠른 평가의 "준비된 평가지"와 같은 코드를 쓴다(두 벌 없음). 이 화면에 남은 것: 옛 출제 모달(?assign=legacy)과 그 등록.
+    // 빠른 평가의 "준비된 평가지"와 같은 코드를 쓴다(두 벌 없음). 이 화면에 남은 것: 옛 출제 모달(패널 스크립트가 없을 때)과 그 등록.
     // 출제 등록이 실패했을 때 선생님께 보일 안내(영어 원문·내부 용어 없이, 등록됐는지 모를 때는 모른다고 말한다).
     // 등록 요청은 서버가 PDF를 만드는 동안 기다리므로, 실패 응답이어도 출제 행이 이미 생겼을 수 있다: 무조건 "다시 누르라"고 하지 않는다.
     function assessmentRegistrationFailureMessage(error) {

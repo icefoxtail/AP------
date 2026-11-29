@@ -418,9 +418,10 @@ function fontFailureDiagnostic(observation, error) {
 }
 
 function validateManifest(manifest) {
-  ownKeys(manifest, ['schemaVersion', 'scope', 'expectedCases', 'viewports', 'items'], 'UI_MANIFEST_KEYS');
+  ownKeys(manifest, ['schemaVersion', 'scope', 'originalImageRestoreCommit', 'expectedCases', 'viewports', 'items'], 'UI_MANIFEST_KEYS');
   assert.equal(manifest.schemaVersion, 'archive-reviewed-problem-renderer-ui-manifest-v1', 'UI_MANIFEST_SCHEMA');
   assert.equal(manifest.scope, 'PR2188_PROBLEM_RENDERERS_AND_Q3_LABEL_REPAIR_ONLY', 'UI_MANIFEST_SCOPE');
+  assert(SHA1.test(manifest.originalImageRestoreCommit), 'UI_ORIGINAL_IMAGE_RESTORE_COMMIT');
   assert.equal(manifest.expectedCases, 6, 'UI_MANIFEST_CASE_COUNT');
   assert.deepEqual(manifest.viewports, [{ name: 'desktop', width: 1365, height: 1000 }, { name: 'mobile', width: 390, height: 844 }], 'UI_VIEWPORTS');
   assert(Array.isArray(manifest.items), 'UI_ITEMS');
@@ -428,12 +429,15 @@ function validateManifest(manifest) {
   const uids = new Set();
   const locators = new Set();
   for (const item of manifest.items) {
-    ownKeys(item, ['key', 'questionUid', 'sourceOrdinal', 'sourcePath', 'problemPayloadSha256', 'presentationSha256', 'assetPath', 'assetSha256'], 'UI_ITEM_KEYS');
+    ownKeys(item, ['key', 'questionUid', 'sourceOrdinal', 'sourcePath', 'problemPayloadSha256', 'presentationSha256', 'assetPath', 'assetSha256', 'restoredPresentation'], 'UI_ITEM_KEYS');
     assert(/^qid_v1_[a-f0-9]{64}$/.test(item.questionUid) && !uids.has(item.questionUid), 'UI_UNIQUE_UID');
     uids.add(item.questionUid);
     assert(Number.isInteger(item.sourceOrdinal) && item.sourceOrdinal > 0, 'UI_ORDINAL');
     assert(relativePath(item.sourcePath) && item.sourcePath.startsWith('archive/exams/original/middle/m2/2final/') && item.sourcePath.endsWith('.js'), 'UI_SOURCE_PATH');
     assert(relativePath(item.assetPath) && item.assetPath.startsWith('archive/assets/images/') && item.assetPath.endsWith('.svg'), 'UI_ASSET_PATH');
+    ownKeys(item.restoredPresentation, ['assetPath', 'presentationSha256'], 'UI_RESTORED_PRESENTATION_KEYS');
+    assert.equal(item.restoredPresentation.assetPath, path.posix.join(path.posix.dirname(item.assetPath), `q${item.sourceOrdinal}.png`), 'UI_RESTORED_ASSET_PATH');
+    assert(SHA256.test(item.restoredPresentation.presentationSha256), 'UI_RESTORED_PRESENTATION_HASH');
     const locator = `${item.sourcePath}:${item.sourceOrdinal}`;
     assert(!locators.has(locator), 'UI_UNIQUE_LOCATOR');
     locators.add(locator);
@@ -456,7 +460,11 @@ function planRequired(manifest, scope, checkoutCommit) {
   assert(scope.changedFiles === null || (Array.isArray(scope.changedFiles) && scope.changedFiles.every(relativePath)), 'UI_CHANGED_FILES');
   const triggers = new Set([MANIFEST_PATH, CHECKER_PATH, TEST_PATH, WORKFLOW_PATH, 'archive/engine.html',
     FONT_STYLESHEET, FONT_LICENSE]);
-  for (const item of manifest.items) { triggers.add(item.sourcePath); triggers.add(item.assetPath); }
+  for (const item of manifest.items) {
+    triggers.add(item.sourcePath);
+    triggers.add(item.assetPath);
+    triggers.add(item.restoredPresentation.assetPath);
+  }
   const repaired = manifest.items.find(item => item.key === 'E006-Q3');
   triggers.add(repaired.assetPath.replace('-v3.svg', '-v2.svg'));
   const matchedPaths = (scope.changedFiles || []).filter(file => triggers.has(file) || file.startsWith(FONT_DIR)).sort();
@@ -532,17 +540,18 @@ function preflight(reader, manifest) {
     assert.equal(matched.length, 1, 'UI_UNIQUE_IDENTITY_RECORD');
     assert.equal(matched[0].questionUid, item.questionUid, 'UI_IDENTITY_UID_MISMATCH');
     assert.equal(sha256(stable({ content: question.content ?? question.question, choices: question.choices ?? [] })), item.problemPayloadSha256, 'UI_PROBLEM_PAYLOAD_DRIFT');
-    assert.equal(question.image, item.assetPath.slice('archive/'.length), 'UI_IMAGE_POINTER_MISMATCH');
-    assert.equal(sha256(stable({ imageAlt: question.imageAlt, imageSize: question.imageSize, layoutTag: question.layoutTag })), item.presentationSha256, 'UI_PRESENTATION_DRIFT');
-    const asset = reader.read(item.assetPath);
-    // 그림 파일의 바이트는 승인 당시 값과 같아야 하는 조건이 아니다(2026-11-24 사용자 결정: 그림이 바뀌어도 판정은 유효, 새 그림을 게시할 때의
-    // 검수가 곧 새 승인). 문항(발문·보기)·그림 포인터가 맞으면 현재 그림으로 화면 검사를 한다. 실제 바이트는 아래 assetRef에 그대로 남고,
-    // 승인 당시와 다르면 assetChangedSinceReview로만 표시한다.
-    return { assetChangedSinceReview: sha256(asset) !== item.assetSha256, key: item.key, questionUid: item.questionUid, sourceOrdinal: item.sourceOrdinal,
-      problemPayloadSha256: item.problemPayloadSha256, presentationSha256: item.presentationSha256,
-      sourceRef: reader.ref(item.sourcePath, bytes), assetRef: reader.ref(item.assetPath, asset) };
+    const { assetPath, presentationSha256 } = item.restoredPresentation;
+    assert.equal(question.image, assetPath.slice('archive/'.length), 'UI_IMAGE_POINTER_MISMATCH');
+    assert.equal(sha256(stable({ imageAlt: question.imageAlt, imageSize: question.imageSize, layoutTag: question.layoutTag })), presentationSha256, 'UI_PRESENTATION_DRIFT');
+    const assetRef = reader.ref(assetPath);
+    // The current screenshot uses the checkout bytes of the restored original. Keep the earlier SVG review traceable.
+    return { assetChangedSinceReview: assetRef.path !== item.assetPath || assetRef.sha256 !== item.assetSha256,
+      key: item.key, questionUid: item.questionUid, sourceOrdinal: item.sourceOrdinal,
+      problemPayloadSha256: item.problemPayloadSha256, presentationSha256,
+      reviewedSvg: { path: item.assetPath, sha256: item.assetSha256, presentationSha256: item.presentationSha256 },
+      sourceRef: reader.ref(item.sourcePath, bytes), assetRef };
   });
-  return { identityRef: reader.ref(IDENTITY_PATH, identityBytes), items };
+  return { identityRef: reader.ref(IDENTITY_PATH, identityBytes), originalImageRestoreCommit: manifest.originalImageRestoreCommit, items };
 }
 
 const mime = rel => ({ '.js': 'text/javascript', '.json': 'application/json', '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml',
@@ -853,7 +862,7 @@ async function main() {
     assert(scopePath && output, 'UI_PLAN_ARGUMENTS');
     const reader = createGitReader(root, expectedCommit), manifest = JSON.parse(reader.read(MANIFEST_PATH));
     const scopeModule = await import('./ci/archive-ci-scope.mjs');
-    const scope = scopeModule.readScope(scopePath, root);
+    const scope = scopeModule.readScope(scopePath, root, process.env.GITHUB_EVENT_NAME);
     const plan = planRequired(manifest, scope, reader.commit);
     fs.mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
     fs.writeFileSync(output, JSON.stringify(plan, null, 2) + '\n');

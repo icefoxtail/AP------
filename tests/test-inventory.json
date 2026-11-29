@@ -312,18 +312,6 @@
    "detail": "메타 조립 후 16개 통과. 전체 실행에 넣기 전에 Stage Validator 워크플로와의 중복 및 실행 소요 시간을 확인한다."
   },
   {
-   "match": "archive/tools/gpt2-remote-closeout.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 577,
-    "mode": "node --test",
-    "signature": "ENOENT: no such file or directory, open 'C:/mnt/data/gpt2_runner_pilot/H1_GPT2_20261006/A/20_순천여고_1학기_중간_고1_기출/handoffs/R1.json'",
-    "envFactor": "입력 자료 없음(저장소에 없는 파일)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — ENOENT: no such file or directory, open 'C:/mnt/data/gpt2_runner_pilot/H1_GPT2_20261006/A/20_순천여고_1학기_중간_고1_기출/handoffs/R1.json'"
-  },
-  {
    "match": "archive/tools/meta-foundation/rpm-primary-high-school-semantic-regression.test.mjs",
    "local": {
     "result": "fail",
@@ -698,45 +686,12 @@
   {
    "match": "tests/archive2-basic-scope-display.test.cjs",
    "local": {
-    "result": "fail",
+    "result": "pass",
     "mode": "메타 조립 후 node --test",
-    "signature": "URLSearchParams is not defined; runtime pack count 16 !== 10"
+    "signature": "화면 범위 및 부모 링크 6개 검사 통과"
    },
-   "reason": "fails-now",
-   "detail": "메타 조립 후 공식 부모 링크 검사 통과. 화면 VM에 URLSearchParams가 없고 활성 팩 수를 10으로 고정한 검사는 실패한다."
-  },
-  {
-   "match": "tests/archive2-bokseong-b01-b02-consumer.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 641,
-    "mode": "node --test",
-    "signature": "✖ B01+B02 student-first A1 83 frozen, A2 83 exact; 83 registered with approved q11 semantics (2.1807ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ B01+B02 student-first A1 83 frozen, A2 83 exact; 83 registered with approved q11 semantics (2.1807ms)"
-  },
-  {
-   "match": "tests/archive2-bokseong-b04-b05-consumer.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 488,
-    "mode": "node --test",
-    "signature": "✖ B04 26 and B05 Q21 9 are uniquely registered, while Q22 10 HOLD never become selectable (2.2152ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ B04 26 and B05 Q21 9 are uniquely registered, while Q22 10 HOLD never become selectable (2.2152ms)"
-  },
-  {
-   "match": "tests/archive2-bokseong-b06-consumer.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 338,
-    "mode": "node --test",
-    "signature": "✖ B06 25 new UIDs registered without disrupting 165 original approvals or 12 prior HOLD UID exclusions (2.4245ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ B06 25 new UIDs registered without disrupting 165 original approvals or 12 prior HOLD UID exclusions (2.4245ms)"
+   "reason": "pending",
+   "detail": "화면 VM과 등록 팩 대조를 갱신한 뒤 전부 통과했다. 부모 링크 확인 자체가 33.9초여서 전체 실행 편입 전 실행 비용 검토가 남아 있다."
   },
   {
    "match": "tests/archive2-entry-qpp.test.cjs",
@@ -765,12 +720,12 @@
   {
    "match": "tests/archive2-unit-count-links.test.cjs",
    "local": {
-    "result": "fail",
+    "result": "pass",
     "mode": "메타 조립 후 node --test",
-    "signature": "URLSearchParams is not defined; Cannot read properties of null (reading 'L2')"
+    "signature": "단원 소속·선택·원본 복원 7개 검사 통과"
    },
-   "reason": "fails-now",
-   "detail": "메타 조립 후에도 화면 VM에 URLSearchParams가 없고, 특정 옛 도수분포 연결을 찾는 검사에서 부모 범위가 비어 있다."
+   "reason": "pending",
+   "detail": "현행 승인 메타·발문 지문으로 고친 뒤 단독 실행 7개가 통과했다. 마지막 실행이 49.8초여서 전체 목록 편입 전 실행 비용 검토가 남아 있다."
   },
   {
    "match": "tests/assessment-m1-type-source-integrity.test.js",

@@ -492,7 +492,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_풍덕중_1학기_중간_중2_유사/q11-problem.svg",
+    "imageAlt": "삼각형 ABC의 AB, AC에 같은 길이 눈금이 있고 BC를 C 바깥으로 연장한 CE와 CA가 만드는 외각이 125도이다.",
+    "imageCaption": "삼각형 ABC의 AB, AC에 같은 길이 눈금이 있고 BC를 C 바깥으로 연장한 CE와 CA가 만드는 외각이 125도이다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "C의 외각 125도와 안쪽 55도, B의 55도, 꼭짓점 A의 70도 호가 모두 표시된다.",
+    "solutionImageCaption": "C의 외각 125도와 안쪽 55도, B의 55도, 꼭짓점 A의 70도 호가 모두 표시된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -536,7 +544,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_풍덕중_1학기_중간_중2_유사/q12-problem.svg",
+    "imageAlt": "이등변삼각형 꼭짓각 110도와 두 변 AB AC의 같은 길이 표시가 있다.",
+    "imageCaption": "이등변삼각형 꼭짓각 110도와 두 변 AB AC의 같은 길이 표시가 있다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "두 밑각 35도와 꼭짓각 110도가 각호로 표현된다.",
+    "solutionImageCaption": "두 밑각 35도와 꼭짓각 110도가 각호로 표현된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -628,7 +644,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_풍덕중_1학기_중간_중2_유사/q14-problem.svg",
+    "imageAlt": "외각 방향의 BC 연장 점선, B의 같은 각호 한 쌍과 C의 같은 각호 한 쌍 및 D를 보인다.",
+    "imageCaption": "외각 방향의 BC 연장 점선, B의 같은 각호 한 쌍과 C의 같은 각호 한 쌍 및 D를 보인다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "A44도, B34도, C56도와 D22도의 각호를 실제 네 방향선에 붙인다.",
+    "solutionImageCaption": "A44도, B34도, C56도와 D22도의 각호를 실제 네 방향선에 붙인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -672,7 +696,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_풍덕중_1학기_중간_중2_유사/q15-problem.svg",
+    "imageAlt": "두 직각삼각형을 나란히 놓고 직각 C,F 네모와 같은 빗변 및 한 변의 눈금, B의 35도 각호를 보여 준다.",
+    "imageCaption": "두 직각삼각형을 나란히 놓고 직각 C,F 네모와 같은 빗변 및 한 변의 눈금, B의 35도 각호를 보여 준다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "직각 C,F, 서로 대응하는 빗변과 한 변의 눈금, 두 삼각형의 B와 E에서 35도, D에서 55도 호가 있다.",
+    "solutionImageCaption": "직각 C,F, 서로 대응하는 빗변과 한 변의 눈금, 두 삼각형의 B와 E에서 35도, D에서 55도 호가 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -812,7 +844,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_풍덕중_1학기_중간_중2_유사/q18-problem.svg",
+    "imageAlt": "삼각형 내심 I에서 세 꼭짓점으로 점선 각의 이등분선을 그리고 A에 64도 각호를 표시했다.",
+    "imageCaption": "삼각형 내심 I에서 세 꼭짓점으로 점선 각의 이등분선을 그리고 A에 64도 각호를 표시했다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "내심의 세 이등분선과 꼭짓각 64도, 그 절반 32도, 내심 각 BIC 122도의 각호가 있다.",
+    "solutionImageCaption": "내심의 세 이등분선과 꼭짓각 64도, 그 절반 32도, 내심 각 BIC 122도의 각호가 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -856,7 +896,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_풍덕중_1학기_중간_중2_유사/q19-problem.svg",
+    "imageAlt": "삼각형 ABC의 외접원과 외심 O, 같은 길이인 세 반지름의 눈금, AC의 10cm 표시가 있다.",
+    "imageCaption": "삼각형 ABC의 외접원과 외심 O, 같은 길이인 세 반지름의 눈금, AC의 10cm 표시가 있다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "O에서 A,C,B로 그은 점선 반지름이 같고 OA에는 7cm, AC에는 10cm 길이가 표시된다.",
+    "solutionImageCaption": "O에서 A,C,B로 그은 점선 반지름이 같고 OA에는 7cm, AC에는 10cm 길이가 표시된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -900,7 +948,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_풍덕중_1학기_중간_중2_유사/q20-problem.svg",
+    "imageAlt": "삼각형 내부의 접원에 접한 점 D,E,F가 각 변 위에 있으며 AD=5, CE=7 치수선이 있다.",
+    "imageCaption": "삼각형 내부의 접원에 접한 점 D,E,F가 각 변 위에 있으며 AD=5, CE=7 치수선이 있다.",
+    "imageSize": "full"
   },
   {
     "id": 21,
@@ -944,7 +996,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_풍덕중_1학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "O의 중심각 100도, A의 원주각 50도와 내심각 140도를 같은 외접원에서 보여 준다.",
+    "solutionImageCaption": "O의 중심각 100도, A의 원주각 50도와 내심각 140도를 같은 외접원에서 보여 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

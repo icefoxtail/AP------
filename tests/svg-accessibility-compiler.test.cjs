@@ -390,8 +390,29 @@ function productionFixture(t, sourceRoot = 'archive/exams') {
   const newBytes = svg('직선과 점', '한 점을 지나고 기울기가 일정한 직선을 나타낸 그림');
   fs.writeFileSync(path.join(assetDir, 'new.svg'), newBytes);
   fs.writeFileSync(path.join(repoRoot, sourceRef), "window.questions=[{qid:'sample-q1',image:'assets/images/sample.svg'},{qid:'sample-q2',image:'assets/images/new.svg'}];\n");
-  return { repoRoot, baseRef, outputPath: path.join(manifestDir, 'svg-accessibility-index.js') };
+  return { repoRoot, baseRef, git, outputPath: path.join(manifestDir, 'svg-accessibility-index.js') };
 }
+
+test('production compiler accepts retiring an unmanaged SVG when its source uses a raster replacement', t => {
+  const { compileManifest } = loadCompiler();
+  const { repoRoot, git, outputPath } = productionFixture(t);
+  const svgPath = path.join(repoRoot, 'archive', 'assets', 'images', 'new.svg');
+  const sourcePath = path.join(repoRoot, 'archive', 'exams', 'sample.js');
+  const priorSource = fs.readFileSync(sourcePath, 'utf8');
+  git('add', '.');
+  git('commit', '-qm', 'add source-bound SVG without a managed row');
+  const baseRef = git('rev-parse', 'HEAD');
+  const compile = () => compileManifest({ repoRoot, baseRef });
+
+  fs.unlinkSync(svgPath);
+  fs.writeFileSync(path.join(path.dirname(svgPath), 'new.png'), Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aX2cAAAAASUVORK5CYII=', 'base64'));
+  fs.writeFileSync(sourcePath, priorSource.replace('new.svg', 'new.png'));
+  assert.equal(compile().recordCount, 1);
+  assert.doesNotMatch(fs.readFileSync(outputPath, 'utf8'), /new\.svg/);
+
+  fs.writeFileSync(sourcePath, priorSource);
+  assert.throws(compile, /SVG_ACCESSIBILITY_ASSET_NOT_FOUND:assets\/images\/new\.svg/);
+});
 
 test('production compiler derives a new Generated problem row from the current source image binding', t => {
   const { compileManifest } = loadCompiler();
@@ -448,6 +469,32 @@ test('production compiler rebuilds a managed row from the current SVG when its h
   // a description-only change is stale too
   fs.writeFileSync(sample, edited.toString('utf8').replace('반지름을 ', '반지름과 중심을 '));
   assert.ok(compileManifest({ repoRoot: files.repoRoot, baseRef: files.baseRef }).qualityAdvisory.some(item => item.code === 'SVG_ACCESSIBILITY_MANAGED_ROW_STALE'));
+});
+
+test('production compiler rebuilds an obsolete managed substitute from a repaired engine description', t => {
+  const { compileManifest } = loadCompiler();
+  const files = productionFixture(t);
+  const manifestPath = path.join(files.repoRoot, 'archive', 'data', 'svg-accessibility-manifest.v1.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const record = manifest.records[0];
+  record.textSource = 'MACHINE_SUBSTITUTE';
+  record.titleKo = '문제 그림';
+  record.descriptionKo = '시험지에 표시된 문제 그림';
+  const manifestBefore = JSON.stringify(manifest);
+  fs.writeFileSync(manifestPath, manifestBefore);
+
+  const file = path.join(files.repoRoot, 'archive', record.assetRef);
+  const repaired = fs.readFileSync(file, 'utf8').replace('<svg ', '<svg data-engine-version="geometry-visual-v1" ');
+  fs.writeFileSync(file, repaired);
+  const report = compileManifest({ repoRoot: files.repoRoot, baseRef: files.baseRef });
+  assert.ok(report.qualityAdvisory.some(row => row.assetRef === record.assetRef && row.code === 'SVG_ACCESSIBILITY_MANAGED_ROW_STALE'));
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(files.outputPath, 'utf8'), context);
+  const row = Array.from(context.window.APSvgAccessibilityIndex.records).find(row => row.assetRef === record.assetRef);
+  assert.equal(row.titleKo, '원과 중심');
+  assert.equal(row.descriptionKo, '중심에서 원 위의 점까지의 거리가 같은 원을 나타낸 그림');
+  assert.equal(row.textSource, undefined);
+  assert.equal(fs.readFileSync(manifestPath, 'utf8'), manifestBefore);
 });
 
 test('production compiler still blocks a stale managed row whose SVG is missing or unparsable, and rebuilds one whose engine SVG lost its invisible markup', t => {
