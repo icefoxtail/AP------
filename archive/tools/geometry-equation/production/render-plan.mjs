@@ -138,7 +138,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
     if(authored.roomPad!==undefined){const {roomPad:_ignored,...rest}=authored;authored=rest;(row.ignoredAuthoredFields??=[]).push('roomPad');}
     // figureRole / keepProblemColor (problem-mono.mjs) belong to the paint pass, not to the figure: taken off before the engine reads the plan.
     // A problem figure is drawn in black (strokes, text) and greys, its lines told apart by dash and width; the pass runs on the composed SVG just before the capture.
-    let mono=false;{const split=splitRoleFields(authored);authored=split.plan;mono=wantsMono({plan:authored,role:split.role,item:meta,name});}
+    let mono=false;{const split=splitRoleFields(authored);authored=split.plan;mono=wantsMono({plan:authored,role:split.role,item:meta,name,planPath:planInput});}
     const toCapture=composed=>mono?monoComposed(composed):composed;
     where.authored=where.plan=authored;
     // A curve label {hidden:true,reason:"ANSWER",name} is the neutral-name label the plan stands for (hidden-curve-label.mjs); plans without it pass through untouched.

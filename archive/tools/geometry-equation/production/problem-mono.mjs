@@ -4,7 +4,7 @@
 // so geometry, labels and layout are exactly the ones that were checked; only paint changes:
 //   - a coloured stroke, text or marker fill becomes ink (#111); greys, white, none and currentColor stay;
 //   - each distinct coloured stroke is one line group (the engine's "same colour = same thing"): the groups take, from the heaviest (the main line) down, ties in order of first appearance,
-//     solid, long dash, dash-dot, dotted, dash-dot-dot. When the figure already has a solid ink curve (data-role="curve"), the first coloured group starts at the long dash.
+//     solid, long dash, dash-dot, dotted, dash-dot-dot, and long-short dash. When the figure already has a solid ink curve (data-role="curve"), the first coloured group starts at the long dash.
 //     An element that was already dashed keeps its own dash. A line that gets a dash is at least DASHED_MIN_WIDTH wide so the dash reads at phone width.
 //   - each distinct light coloured fill (a region, an angle sector, a legend swatch) is one fill group: light grey, diagonal hatching, mid grey, cross hatching ...
 //     (its opacity stays); a dark coloured fill (a filled point) is ink.
@@ -14,18 +14,24 @@
 import {createHash} from 'node:crypto';
 
 export const INK='#111';
-export const DASH_CYCLE=[null,'9 4','10 3 2 3','2 3','12 3 2 3 2 3'];
+export const DASH_CYCLE=[null,'9 4','10 3 2 3','2 3','12 3 2 3 2 3','14 4 5 4'];
 export const DASHED_MIN_WIDTH=1.6;
 const FILL_GREYS=['#cfcfcf','#a8a8a8','#8a8a8a','#6e6e6e'];
 const PROBLEM_NAME=/(?:^|[-_./\\])problem(?:$|[-_./\\])/i;
 const ROLE_FIELDS=['figureRole','keepProblemColor'];
 
-export function isProblemFigure({plan,item,name}={}){
+const SOLUTION_NAME=/(?:^|[-_./\\])solution(?:$|[-_./\\])/i;
+
+export function isProblemFigure({plan,item,name,planPath}={}){
   const role=plan?.figureRole??item?.figureRole;
   if(role==='problem')return true;
   if(role==='solution')return false;
   if(role!==undefined)throw Error('INVALID_FIGURE_ROLE:'+String(role));
-  return PROBLEM_NAME.test(String(name??item?.dir??item?.tag??''));
+  const renderName=String(name??item?.dir??item?.tag??'');
+  if(PROBLEM_NAME.test(renderName))return true;
+  if(SOLUTION_NAME.test(renderName))return false;
+  const planName=typeof planPath==='string'?planPath.split(/[\\/]/).at(-1):'';
+  return PROBLEM_NAME.test(planName);
 }
 // The two fields are this pass's, not the figure's: they are taken off the plan before the engine reads it.
 export function splitRoleFields(plan){
@@ -35,9 +41,9 @@ export function splitRoleFields(plan){
   if(role.keepProblemColor!==undefined&&typeof role.keepProblemColor!=='boolean')throw Error('INVALID_KEEP_PROBLEM_COLOR');
   return {plan:rest,role};
 }
-export const wantsMono=({plan,role,item,name})=>{
+export const wantsMono=({plan,role,item,name,planPath})=>{
   const merged={...(plan??{}),...(role??{})};
-  return isProblemFigure({plan:merged,item,name})&&merged.keepProblemColor!==true;
+  return isProblemFigure({plan:merged,item,name,planPath})&&merged.keepProblemColor!==true;
 };
 
 const rgbOf=value=>{
@@ -48,7 +54,7 @@ const rgbOf=value=>{
   if(m)return [0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16));
   m=/^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(v);
   if(m)return m.slice(1,4).map(Number);
-  const named={red:[255,0,0],blue:[0,0,255],green:[0,128,0],orange:[255,165,0],purple:[128,0,128],navy:[0,0,128],teal:[0,128,128],crimson:[220,20,60],royalblue:[65,105,225],steelblue:[70,130,180],darkblue:[0,0,139],darkred:[139,0,0],darkgreen:[0,100,0]};
+  const named={black:[0,0,0],red:[255,0,0],blue:[0,0,255],green:[0,128,0],orange:[255,165,0],purple:[128,0,128],navy:[0,0,128],teal:[0,128,128],crimson:[220,20,60],royalblue:[65,105,225],steelblue:[70,130,180],darkblue:[0,0,139],darkred:[139,0,0],darkgreen:[0,100,0]};
   return named[v]??null;
 };
 // chroma above ~10% of the range: blue, warm, green, rose, violet and the slate blues; greys stay as they are
@@ -84,7 +90,11 @@ export function monoSvg(svg){
   // the heaviest group is the main line and stays solid; ties keep the order of first appearance
   [...strokeSeen].sort((x,y)=>y[1].width-x[1].width||x[1].first-y[1].first).forEach(([key],i)=>strokeGroups.set(key,i));
   const start=inkCurve?1:0;
-  const dashFor=key=>DASH_CYCLE[(strokeGroups.get(key)+start)%DASH_CYCLE.length];
+  const dashFor=key=>{
+    const index=strokeGroups.get(key)+start;
+    if(index===0)return null;
+    return DASH_CYCLE[1+(index-1)%(DASH_CYCLE.length-1)];
+  };
   const patterns=new Set();
   const fillFor=key=>{
     const k=fillGroups.get(key);

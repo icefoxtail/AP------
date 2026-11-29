@@ -25,6 +25,17 @@ test('an ink curve already drawn solid pushes the first coloured curve to the lo
   assert.equal(dashOf(out,'a'),'5 4');
 });
 
+test('a standard black curve and five coloured curves keep six distinct line styles',()=>{
+  const out=monoSvg(curves(
+    ['original','black',2], ['blue','#1f5fa8',2], ['warm','#b85c00',2],
+    ['green','#2e7d32',2], ['violet','#6b46b3',2], ['teal','#266f73',2],
+  ));
+  const ids=['original','blue','warm','green','violet','teal'];
+  const lineStyles=ids.map(id=>dashOf(out,id));
+  assert.equal(lineStyles[0],null);
+  assert.equal(new Set(lineStyles).size,ids.length);
+});
+
 test('a thin coloured line that gets a dash is widened for phone screens; the same colour is the same line style everywhere (legend swatch)',()=>{
   const out=monoSvg(curves(['f','#1f5fa8',2.1],['g','#b85c00',0.8],['legend-g','#b85c00',0.8]));
   assert.match(tagOf(out,'g'),new RegExp(`stroke-width="${DASHED_MIN_WIDTH}"`));
@@ -65,6 +76,11 @@ test('which figure is a problem figure, and the one exception',()=>{
   assert.equal(isProblemFigure({name:'q14-problem-v2'}),true);
   assert.equal(isProblemFigure({name:'q10-solution'}),false);
   assert.equal(isProblemFigure({name:'problems-x'}),false);
+  assert.equal(isProblemFigure({name:'figure',planPath:'plans/q10-problem.plan.json'}),true);
+  assert.equal(isProblemFigure({name:'q10',planPath:String.raw`C:\plans\q10-problem.plan.json`}),true);
+  assert.equal(isProblemFigure({name:'q10',planPath:'only-problem/q10-solution.plan.json'}),false);
+  assert.equal(isProblemFigure({name:'q10-solution',planPath:'plans/q10-problem.plan.json'}),false);
+  assert.equal(isProblemFigure({item:{figureRole:'solution'},planPath:'plans/q10-problem.plan.json'}),false);
   assert.equal(isProblemFigure({plan:{figureRole:'solution'},name:'q1-problem'}),false);
   assert.equal(isProblemFigure({item:{figureRole:'problem'},name:'figure'}),true);
   assert.throws(()=>isProblemFigure({plan:{figureRole:'PROBLEM'}}),/INVALID_FIGURE_ROLE/);
@@ -72,6 +88,7 @@ test('which figure is a problem figure, and the one exception',()=>{
   assert.deepEqual(plan,{capability:'x'});
   assert.equal(wantsMono({plan,role,name:'figure'}),false);
   assert.equal(wantsMono({plan:{},role:{},name:'q3-problem'}),true);
+  assert.equal(wantsMono({plan:{},role:{},name:'figure',planPath:'plans/q3-problem.plan.json'}),true);
   assert.throws(()=>splitRoleFields({keepProblemColor:'yes'}),/INVALID_KEEP_PROBLEM_COLOR/);
   assert.equal(INK,'#111');
 });
