@@ -244,6 +244,9 @@ def leader_clear(start,end,obstacles,owner_ids,clearance=6.0,near_start=False,st
                     # A leader may leave its source circle at the exact owner
                     # point, but it may not exit through the circle again.
                     if end_radius>radius+clearance and distance<radius-clearance:return False
+                elif start_radius<radius and end_radius<radius:
+                    # A leader inside a circle must also clear the inner edge.
+                    if radius-max(start_radius,end_radius)<=clearance:return False
                 elif away_from_circles and start_radius>radius and end_radius>=start_radius-1e-6 and distance>=start_radius-1e-6:continue   # (CL) a point beside a circle (not on it): a leader that only moves away from it
                 elif ((start_radius-radius)*(end_radius-radius)<=0 or
                       (start_radius>radius and end_radius>radius and distance<radius+clearance)):
@@ -590,6 +593,7 @@ def owner_incident_ids(start,owner_marker,occupied):
     """The point itself and every line, curve, circle or other label's leader through it: a leader may touch these only at the point."""
     incident={owner_marker['id']}|{o.get('id') for o in occupied if o.get('kind') in {'line','axis','auxiliary','curve','leader'}
         and isinstance(o.get('geometry'),(list,tuple)) and len(o['geometry'])>=2
+        and not (o.get('kind')=='leader' and o.get('tickOwner'))
         and any(point_segment_distance(start,c,d)<=1e-3 for c,d in zip(o['geometry'],o['geometry'][1:]))}
     incident|={o.get('id') for o in occupied if o.get('kind')=='circle' and abs(math.dist(start,o['geometry'][:2])-o['geometry'][2])<=1e-3}
     # (G18b) another dot drawn on the very same place (the end dot of a square root under a declared overlay point, say) is part of the point: the leader starts inside it
@@ -1794,15 +1798,15 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
                 end=tick_leader_endpoint(box,label['at'],ink) if ink is not None else owner_leader_endpoint(box,label['at'],center)
                 owner_ids={tick_owner['id'],label['tickAxis']+'-axis'}|tick_start_circle_ids(occupied,label['at'],end)
                 # A dot drawn exactly on its own tick (a declared function value on an axis) is part of that tick, not an obstacle to its leader.
-                owner_ids|={o.get('id') for o in occupied if o.get('kind') in {'circle','point'} and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3}
+                owner_ids|={o.get('id') for o in occupied if o.get('kind') in {'circle','point'} and o['geometry'][2]<=6 and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3}
                 # A trigonometric curve (f-branch-N) is the ground of a tick only through a key dot drawn exactly on that tick (the curve's zero or extremum on the axis): the dot is part of the tick and the curve runs through the dot.
-                dot_on_tick=any(o.get('kind') in {'circle','point'} and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3 for o in occupied)
+                dot_on_tick=any(o.get('kind') in {'circle','point'} and o['geometry'][2]<=6 and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3 for o in occupied)
                 # Likewise a dashed approach guide, or an overlay line/guide (a vertical line x=a through the tick, G5b), that passes exactly through this tick belongs to it (the leader may touch it only at its start).
                 owner_ids|={o.get('id') for o in occupied if (o.get('kind')=='line' and ('-guide-' in str(o.get('id')) or str(o.get('id','')).startswith(('overlay-line-','overlay-guide-','trig-pole-','line-'))) or o.get('kind')=='curve' and str(o.get('id','')).split('-piece-')[0] in ('f','g') or o.get('kind')=='curve' and dot_on_tick and re.fullmatch(r'[fg]-branch-[0-9]+',str(o.get('id','')))) and isinstance(o.get('geometry'),(list,tuple)) and any(point_segment_distance(label['at'],c,d)<=1e-3 for c,d in zip(o['geometry'],o['geometry'][1:]))}
-                if not leader_clear(label['at'],end,occupied,owner_ids):
+                if not leader_clear(label['at'],end,occupied,owner_ids,clearance=label.get('tickLeaderClearance',6.0)):
                     # A drawn segment or line running over the tick (the segment y=-5 over the tick -5) is the tick's own ground: its crossing at the leader's start is allowed.
                     owner_ids|=tick_ground_line_ids(occupied,label['at'])
-                if not leader_clear(label['at'],end,occupied,owner_ids):
+                if not 1e-6<math.dist(label['at'],end)<=48 or not leader_clear(label['at'],end,occupied,owner_ids,clearance=label.get('tickLeaderClearance',6.0)):
                     chosen=None;method=None
                     trace.append({'id':label['id'],'fallback':'POLISH_REQUIRED','suggestions':['OWNER_LEADER_CLEARANCE']})
                     if label['id']==must_place:return None
@@ -1812,7 +1816,7 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
                 leaders.append({'schemaVersion':'TICK_LABEL_OWNER_LEADER_v1','id':leader_id,
                     'from':list(label['at']),'to':end,'ownerLabelId':label['id'],'tickId':tick_owner['id'],
                     'axis':label['tickAxis'],'value':label['tickValue']})
-                occupied.append({'id':leader_id,'kind':'leader','geometry':[list(label['at']),end]})
+                occupied.append({'id':leader_id,'kind':'leader','tickOwner':tick_owner['id'],'geometry':[list(label['at']),end]})
         else:
             if 'wedgeSearch' in label and not force_leader:
                 # An angle label inside its angle: slide the box out along the bisector until it clears the marks and stays within the two rays.

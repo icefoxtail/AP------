@@ -1582,7 +1582,9 @@ def prepare(spec):
         decorate(prepared, labels, obstacles, vp, semantic)
     return prepared,labels,obstacles,vp,semantic,sampling
 
-def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,last_resort=False):
+def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,last_resort=False,tick_leader_clearance=6.0):
+    if not isinstance(tick_leader_clearance,(int,float)) or not math.isfinite(tick_leader_clearance) or tick_leader_clearance<6:
+        raise ValueError('INVALID_TICK_LEADER_CLEARANCE')
     prepared,labels,obstacles,vp,semantic,sampling=prepare(spec)
     if strict_measured_fragments:
         if not isinstance(measurements,dict) or not isinstance(fragments,dict):raise ValueError('BROWSER_MEASURED_TYPOGRAPHY_REQUIRED')
@@ -1621,6 +1623,7 @@ def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,
                 # The browser's own report of where the glyphs sit inside the frozen fragment (observedBBox: getBBox of the fragment root): the tick gap is judged on it.
                 ink=measured_tick_ink(fragments.get(label['id']))
                 if ink is not None:label['tickInk']=ink
+                if label['kind']=='TICK_LABEL':label['tickLeaderClearance']=tick_leader_clearance
             if label['kind']=='GRAPH_ANNOTATION':
                 label['gaps']=(12,20,32,48)
                 if label['id'].startswith('tick-y-'):label['directions']=('W','E');label['priority']=0
@@ -1631,7 +1634,9 @@ def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,
     if spec['displayFacts'].get('labelHints') is not None:apply_label_hints(labels,spec['displayFacts']['labelHints'])
     result=layout(labels,obstacles,safe,panel,measurements,require_measurements=strict_measured_fragments,last_resort=last_resort,band_ids=tuple((spec['displayFacts'].get('equationLabelCenters') or {})))
     for row in result.get('labels',[])+result.get('suppressed',[]):
-        if isinstance(row,dict):row.pop('tickInk',None)   # a placement input only: the witness and the SVG carry what they carried before
+        if isinstance(row,dict):
+            row.pop('tickLeaderClearance',None)
+            row.pop('tickInk',None)   # a placement input only: the witness and the SVG carry what they carried before
     if fragments is not None:result['basis']='BROWSER_MEASURED_FROZEN_FRAGMENTS'
     for row in result.get('labels',[]):
         # (AXV) A label that names a value on an axis gets a short mark on the axis at that value, so the number has a position to point at (a number over bare axis names no place);
