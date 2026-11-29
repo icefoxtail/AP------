@@ -1,0 +1,8 @@
+{"capability":"construction-spike-v1","caption":"좌표평면 위의 두 점 A, B 사이의 거리","mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"SOURCE_COORDINATE_AXES_v1","unit":"source-coordinate","reflectionEquivalent":false},"nodes":[
+  {"id":"O","op":"NORMALIZATION_ORIGIN","inputs":[],"outputType":"POINT","args":{},"factRole":"DERIVED_INTERMEDIATE"},
+  {"id":"X","op":"NORMALIZATION_AXIS","inputs":[],"outputType":"POINT","args":{"length":{"kind":"integer","value":"1"}},"factRole":"DERIVED_INTERMEDIATE"},
+  {"id":"A","op":"SOURCE_POINT","inputs":[],"outputType":"POINT","args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"1"}]},"factRole":"GIVEN"},{"id":"B","op":"SOURCE_POINT","inputs":[],"outputType":"POINT","args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"4"}]},"factRole":"GIVEN"}]},
+ "displayPoints":["O","A","B"],"displayLines":[],"displayCircles":[],"coordinateLabels":["A","B"],
+ "displaySegments":[{"id":"sAB","refs":["A","B"]}],"axisTickValues":{"x":[],"y":[]},
+ "coordinateCanvas":{"width":384,"height":320},
+ "planeMarks":{"dimensions":[{"id":"dAB","from":"A","to":"B","label":"5","style":"CURVE"}]}}

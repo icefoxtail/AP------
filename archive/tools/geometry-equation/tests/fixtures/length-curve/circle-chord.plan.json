@@ -1,0 +1,7 @@
+{"capability":"construction-spike-v1","caption":"원 O의 현 AB와 반지름","mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[{"id":"O","op":"SOURCE_POINT","inputs":[],"outputType":"POINT","args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"factRole":"GIVEN"},{"id":"A","op":"SOURCE_POINT","inputs":[],"outputType":"POINT","args":{"coordinates":[{"kind":"integer","value":"-4"},{"kind":"integer","value":"3"}]},"factRole":"GIVEN"},{"id":"B","op":"SOURCE_POINT","inputs":[],"outputType":"POINT","args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"3"}]},"factRole":"GIVEN"},{"id":"k","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"outputType":"CIRCLE","args":{"radius":{"kind":"integer","value":"5"}},"factRole":"GIVEN"}]},
+ "displayPoints":["O","A","B"],"displayLines":[],"displayCircles":["k"],
+ "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sOA","refs":["O","A"]},{"id":"sOB","refs":["O","B"]}],
+ "coordinateCanvas":{"width":384,"height":320},
+ "planeMarks":{"dimensions":[
+  {"id":"dAB","from":"A","to":"B","label":"8","style":"CURVE"},
+  {"id":"dOB","from":"O","to":"B","label":"5","style":"CURVE"}]}}

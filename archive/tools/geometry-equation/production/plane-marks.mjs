@@ -171,8 +171,84 @@ export function textLabelExtentPoints(plan){
 // planeMarks.dimensions:[{id,from,to,label,labelKind?,unit?,side,style?,offset?,value?,factRole?}] writes a length between two displayed points on a line
 // parallel to them, on one screen side (ABOVE, BELOW, LEFT, RIGHT: the perpendicular that points that way), as a bar (default), arrows or a brace.
 export const DIMENSION_SIDES=['ABOVE','BELOW','LEFT','RIGHT'];
-export const DIMENSION_STYLES=['BAR','ARROW','BRACE','INLINE'];
+export const DIMENSION_STYLES=['BAR','ARROW','BRACE','INLINE','CURVE'];
 export const DIMENSION_FIRST_PX=24,DIMENSION_STEP_PX=44;   // the same px distances as the engine draws (the independent observer keeps its own copy)
+// Length curve (style CURVE): a thin dashed circular arc between the two points that bulges out to one side, stopping a little short of both, with the label beyond
+// its top. Its bulge (sagitta) is the tier distance, but at least 0.12 and at most 0.3 of the length, so a long side bulges in proportion and a short one never
+// becomes a half circle. `side` may be "AUTO" (the default for CURVE): the side whose arc crosses fewer drawn segments and circles, then the side with more free
+// room in front of the middle of the two points (up to 0.6 of the length), then the side away from the middle of the figure's points, then up, then left.
+export const DIMENSION_CURVE_MIN_RATIO=0.12,DIMENSION_CURVE_MAX_RATIO=0.3;
+export const dimensionCurveSagitta=(dist,length)=>Math.min(Math.max(dist,DIMENSION_CURVE_MIN_RATIO*length),DIMENSION_CURVE_MAX_RATIO*length);
+const DIMENSION_CURVE_ROOM=0.6;   // AUTO side: a side with this many lengths of free room along the normal counts as fully roomy
+const dimensionSideAuto=row=>!!row&&typeof row==='object'&&(row.side==='AUTO'||(row.side===undefined&&row.style==='CURVE'));
+export const hasAutoDimensionSide=plan=>(Array.isArray(plan?.planeMarks?.dimensions)?plan.planeMarks.dimensions:[]).some(dimensionSideAuto);
+const MODEL_SIDE_VECTORS=[['ABOVE',[0,1]],['BELOW',[0,-1]],['LEFT',[-1,0]],['RIGHT',[1,0]]];   // model y points up (the screen's ABOVE)
+const properCross=(p,q,r,s)=>{
+  const o=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  const d1=o(r,s,p),d2=o(r,s,q),d3=o(p,q,r),d4=o(p,q,s);
+  return ((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0));
+};
+/** The arc of a length curve from a to b bulging along the unit normal n by the sagitta h, as sampled points (model or screen coordinates alike), its ends
+ *  trimmed by `trim` (a length along the arc) at both points. */
+export function dimensionCurvePoints(a,b,n,h,trim=0,samples=48){
+  const length=Math.hypot(b[0]-a[0],b[1]-a[1]),R=(length*length/4+h*h)/(2*h),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],c=[mid[0]-n[0]*(R-h),mid[1]-n[1]*(R-h)];
+  const wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
+  const t0=Math.atan2(a[1]-c[1],a[0]-c[0]),apex=Math.atan2(mid[1]+n[1]*h-c[1],mid[0]+n[0]*h-c[0]);
+  // the sweep goes through the apex: of the two ways round, the one whose middle is the apex
+  let sweep=wrap(Math.atan2(b[1]-c[1],b[0]-c[0])-t0);
+  if(Math.abs(wrap(t0+sweep/2-apex))>1e-6)sweep-=Math.sign(sweep)*2*Math.PI;
+  const cut=Math.sign(sweep)*Math.min(trim/R,Math.abs(sweep)/4),from=t0+cut,span=sweep-2*cut;
+  return Array.from({length:samples+1},(_,i)=>[c[0]+R*Math.cos(from+span*i/samples),c[1]+R*Math.sin(from+span*i/samples)]);
+}
+function autoDimensionSide(a,b,plan,points,model,row){
+  const length=Math.hypot(b[0]-a[0],b[1]-a[1]),d=[(b[0]-a[0])/length,(b[1]-a[1])/length],mid=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  const segments=(plan.displaySegments||[]).map(s=>(Array.isArray(s?.refs)?s.refs:[]).map(id=>points[id]?.approximation)).filter(e=>e.length===2&&e[0]&&e[1]);
+  // the circles drawn: the listed ones, or every model circle when none is listed (an SSS realization draws none: its circles are construction aids)
+  const circleIds=plan.mathPlan?.realization?.recipeId==='SSS_POSITIVE_SIDE_v1'?[]:Array.isArray(plan.displayCircles)?plan.displayCircles:Object.keys(model?.circles||{});
+  const circles=circleIds.map(id=>model?.circles?.[id]?.approximation).filter(c=>Array.isArray(c)&&c.length===3&&c.every(Number.isFinite));
+  const all=Object.values(points).map(p=>p?.approximation).filter(Array.isArray),centroid=all.length?[all.reduce((s,p)=>s+p[0],0)/all.length,all.reduce((s,p)=>s+p[1],0)/all.length]:mid;
+  // the arc's bulge in model units, from an estimate of the px scale (the figure and its circles fill about 0.8 of the canvas; the frame is not known yet)
+  const xs=[...all.map(p=>p[0]),...circles.flatMap(([cx,_cy,r])=>[cx-r,cx+r])],ys=[...all.map(p=>p[1]),...circles.flatMap(([_cx,cy,r])=>[cy-r,cy+r])];
+  const canvas=plan.coordinateCanvas??{width:384,height:320},span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys),length);
+  const pxPerUnit=0.8*Math.min(canvas.width,canvas.height)/span,style=row?.style??'BAR',tier=Number.isInteger(row?.offset)?row.offset:1;
+  const sagitta=(style==='CURVE'?dimensionCurveSagitta(dimensionDistance(style,tier,row?.offsetPx),length*pxPerUnit):dimensionDistance(style,tier,row?.offsetPx))/pxPerUnit;
+  const score=n=>{
+    const curve=style==='CURVE'?dimensionCurvePoints(a,b,n,sagitta,0.04*length,24):[a,[a[0]+n[0]*sagitta,a[1]+n[1]*sagitta],[b[0]+n[0]*sagitta,b[1]+n[1]*sagitta],b];let crossings=0;
+    for(const [p,q] of segments)for(let i=1;i<curve.length;i++)if(properCross(curve[i-1],curve[i],p,q))crossings++;
+    for(const [cx,cy,r] of circles)for(let i=1;i<curve.length;i++)if((Math.hypot(curve[i-1][0]-cx,curve[i-1][1]-cy)-r)*(Math.hypot(curve[i][0]-cx,curve[i][1]-cy)-r)<0)crossings++;
+    // the room on that side: how far a ray from the middle of the two points runs before it meets a drawn segment or circle (capped: past
+    // DIMENSION_CURVE_ROOM lengths both sides are roomy enough for the arc and its label, and the other rules decide)
+    let free=DIMENSION_CURVE_ROOM*length;
+    for(const [p,q] of segments){
+      const e=[q[0]-p[0],q[1]-p[1]],den=n[0]*e[1]-n[1]*e[0];
+      if(Math.abs(den)<1e-12)continue;
+      const w=[p[0]-mid[0],p[1]-mid[1]],t=(w[0]*e[1]-w[1]*e[0])/den,u=(w[0]*n[1]-w[1]*n[0])/den;
+      if(t>1e-9*length&&u>=-1e-9&&u<=1+1e-9)free=Math.min(free,t);
+    }
+    for(const [cx,cy,r] of circles){
+      const w=[mid[0]-cx,mid[1]-cy],B=w[0]*n[0]+w[1]*n[1],C=w[0]*w[0]+w[1]*w[1]-r*r,disc=B*B-C;
+      if(disc<0)continue;
+      for(const t of [-B-Math.sqrt(disc),-B+Math.sqrt(disc)])if(t>1e-9*length)free=Math.min(free,t);
+    }
+    const away=(n[0]*(mid[0]-centroid[0])+n[1]*(mid[1]-centroid[1]))/length;
+    return {crossings,free:Math.round(free/length*1e6),away:Math.abs(away)<0.02?0:away,up:n[1],left:-n[0]};
+  };
+  const [n1,n2]=[[-d[1],d[0]],[d[1],-d[0]]].map(n=>({n,s:score(n)}));
+  const better=(x,y)=>x.s.crossings!==y.s.crossings?x.s.crossings<y.s.crossings:x.s.free!==y.s.free?x.s.free>y.s.free:x.s.away!==y.s.away?x.s.away>y.s.away:Math.abs(x.s.up-y.s.up)>1e-9?x.s.up>y.s.up:x.s.left>=y.s.left;
+  const n=(better(n1,n2)?n1:n2).n;
+  return MODEL_SIDE_VECTORS.reduce((best,[side,v])=>{const dot=n[0]*v[0]+n[1]*v[1];return dot>best.dot+1e-9?{side,dot}:best;},{side:'ABOVE',dot:-Infinity}).side;
+}
+/** The plan with every dimension whose side is AUTO (or a CURVE without a side) given its chosen screen side; the same plan object when there is none. */
+export function resolveDimensionSides(plan,points,model){
+  if(!hasAutoDimensionSide(plan))return plan;
+  const dimensions=plan.planeMarks.dimensions.map(row=>{
+    if(!dimensionSideAuto(row)||!points[row.from]||!points[row.to]||row.from===row.to)return row;
+    const a=points[row.from].approximation,b=points[row.to].approximation;
+    if(!(Math.hypot(b[0]-a[0],b[1]-a[1])>1e-9))return row;
+    return {...row,side:autoDimensionSide(a,b,plan,points,model,row)};
+  });
+  return {...plan,planeMarks:{...plan.planeMarks,dimensions}};
+}
 // E32: offset "AUTO" stacks dimensions that share one line and side in tiers by themselves; extension NONE draws no extension lines; offsetPx moves the first tier
 // closer to (or further from) the points; crossArcs lets the dimension line cross circular arcs; style INLINE writes the length on the segment itself (arrowheads at its
 // two points, the label beside it) for a segment inside the figure.
@@ -181,7 +257,8 @@ export const DIMENSION_OFFSET_PX_MIN=8,DIMENSION_OFFSET_PX_MAX=120,DIMENSION_MAX
 const dimensionDistance=(style,offset,offsetPx)=>style==='INLINE'?0:(offsetPx??DIMENSION_FIRST_PX)+DIMENSION_STEP_PX*(offset-1);
 /** The tier (1..3) every dimension stands on, as {id:tier}: a number is kept, "AUTO" is the lowest tier whose rows on the same line and side do not overlap it (shorter spans first, so the
  *  longest total stands outermost). Rows that are not usable are skipped here (planeMarkSpec reports them). */
-export function resolveDimensionOffsets(plan,points){
+export function resolveDimensionOffsets(plan,points,constructionModel){
+  plan=resolveDimensionSides(plan,points,constructionModel);
   const rows=(Array.isArray(plan?.planeMarks?.dimensions)?plan.planeMarks.dimensions:[]).filter(row=>row&&typeof row==='object'&&points[row.from]&&points[row.to]&&row.from!==row.to&&DIMENSION_SIDES.includes(row.side));
   const model=new Map(rows.map(row=>{const a=points[row.from].approximation,b=points[row.to].approximation;return [row.id,{row,a,b,length:norm(sub(b,a))}];}));
   const all=[...model.values()].filter(item=>item.length>1e-12),scale=Math.max(1e-9,...all.map(item=>item.length));
@@ -222,7 +299,8 @@ export function dimensionLabelParts(row){
 function dimensionFrame(p,q,side,offset,offsetPx,style){
   const length=Math.hypot(q[0]-p[0],q[1]-p[1]),d=[(q[0]-p[0])/length,(q[1]-p[1])/length],want=DIMENSION_SIDE_VECTORS[side];
   const score=v=>v[0]*want[0]+v[1]*want[1],candidates=[[-d[1],d[0]],[d[1],-d[0]]],n=score(candidates[0])>=score(candidates[1])?candidates[0]:candidates[1];
-  return {length,d,n,dist:dimensionDistance(style,offset,offsetPx),ok:score(n)>=0.2};
+  const dist=dimensionDistance(style,offset,offsetPx);
+  return {length,d,n,dist:style==='CURVE'?dimensionCurveSagitta(dist,length):dist,ok:score(n)>=0.2};
 }
 
 /** An equalLengths entry {"path":[ids]} (E32): displayed segments chained end to end through shared points; returns {rep: the first id, ids}. */
@@ -374,6 +452,7 @@ export function collectLineColors(plan){
 }
 
 export function planeMarkSpec(plan,model,points,segmentIds){
+  plan=resolveDimensionSides(plan,points,model);   // a dimension with side AUTO (a length curve by default) gets its chosen side first
   const marks=plan.planeMarks;
   if(marks===undefined)return {objects:[],factRolesByLabel:{}};
   if(!marks||typeof marks!=='object'||Array.isArray(marks))bad('PLANE_MARKS_INVALID');
@@ -685,7 +764,7 @@ export function planeMarkSpec(plan,model,points,segmentIds){
   }
 
   // --- dimension lines: a length between two points on a parallel line, with a bar, arrow or brace style
-  const autoOffsets=resolveDimensionOffsets(plan,points);
+  const autoOffsets=resolveDimensionOffsets(plan,points,model);
   for(const row of list(marks.dimensions,'dimensions')){
     if(!row||typeof row!=='object'||Array.isArray(row))bad('MARK_FIELD_INVALID:dimensions');
     keysOk(row,KEYS.dimensions,'dimensions');claim(row.id,'dimensions');
@@ -701,6 +780,7 @@ export function planeMarkSpec(plan,model,points,segmentIds){
     if(row.extension!==undefined&&!DIMENSION_EXTENSIONS.includes(row.extension))bad('DIMENSION_EXTENSION_INVALID:'+row.id);
     if(row.offsetPx!==undefined&&(typeof row.offsetPx!=='number'||!Number.isFinite(row.offsetPx)||row.offsetPx<DIMENSION_OFFSET_PX_MIN||row.offsetPx>DIMENSION_OFFSET_PX_MAX))bad('DIMENSION_OFFSET_PX_INVALID:'+row.id);
     if(row.crossArcs!==undefined&&typeof row.crossArcs!=='boolean')bad('DIMENSION_CROSS_ARCS_INVALID:'+row.id);
+    if(style==='CURVE'&&row.extension!==undefined)bad('DIMENSION_CURVE_FIELD_INVALID:'+row.id);   // a length curve has no extension lines
     if(style==='INLINE'&&(row.offset!==undefined&&row.offset!==1||row.offsetPx!==undefined||row.extension!==undefined||row.crossArcs!==undefined))bad('DIMENSION_INLINE_FIELD_INVALID:'+row.id);
     const parts=dimensionLabelParts(row);
     if(parts.conflict)bad('MARK_UNIT_INVALID:dimensions:'+row.id);
@@ -1018,9 +1098,10 @@ export function arcLabelFraming(plan,model,points,bounds,canvas){
 // dimensions widens its model bounds on the sides they face until the lines, the labels (size estimated, as for arc labels) and a safe margin all fit; a
 // plan without one is returned unchanged, so every other figure keeps its frame byte for byte.
 const DIMENSION_LABEL_GAP_PX=8,DIMENSION_VIEW_SAFE_PX=14;
-export function dimensionSites(plan,points){
+export function dimensionSites(plan,points,model){
+  plan=resolveDimensionSides(plan,points,model);
   const rows=Array.isArray(plan?.planeMarks?.dimensions)?plan.planeMarks.dimensions:[],sites=[];
-  let tiers={};try{tiers=resolveDimensionOffsets(plan,points);}catch{/* planeMarkSpec reports the real error */}
+  let tiers={};try{tiers=resolveDimensionOffsets(plan,points,model);}catch{/* planeMarkSpec reports the real error */}
   for(const row of rows){
     if(!row||typeof row!=='object')continue;
     try{
@@ -1032,7 +1113,7 @@ export function dimensionSites(plan,points){
 }
 export function dimensionFraming(plan,model,points,bounds,canvas,extraSites=[]){
   if(!planeMarksAllowed(plan,model))return bounds;
-  const sites=[...dimensionSites(plan,points),...extraSites];   // extraSites (E37): the dimension lines of the callouts
+  const sites=[...dimensionSites(plan,points,model),...extraSites];   // extraSites (E37): the dimension lines of the callouts
   if(!sites.length)return bounds;
   let {xMin,xMax,yMin,yMax}=bounds;
   for(let pass=0;pass<80;pass++){
