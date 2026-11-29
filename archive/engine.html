@@ -153,10 +153,11 @@
     <script src="layout-materializer.js?v=20261123-engine-robust-1"></script>
     <script src="solution-render-executor.js?v=20261123-engine-robust-2" onerror="console.warn('[solution-render-executor] shared solution renderer 로드 실패 — legacy renderer 유지')"></script>
     <script src="answer-render-executor.js?v=20261029-sections-1" onerror="console.warn('[answer-render-executor] shared answer renderer 로드 실패 — legacy renderer 유지')"></script>
-    <script src="equal-slot-engine.js?v=20261123-engine-robust-2"></script>
-    <link rel="stylesheet" href="equal-slot-engine.css?v=20261118-auto-promote-2">
+    <script src="layout-planner.js?v=20261129-layout-unify-1"></script>
+    <script src="equal-slot-engine.js?v=20261129-layout-unify-1"></script>
+    <link rel="stylesheet" href="equal-slot-engine.css?v=20261129-layout-unify-1">
     <link rel="stylesheet" href="figure-size.css?v=20261123-wide-full-1">
-    <script src="exam-render-executor.js?v=20261123-engine-robust-2" onerror="console.warn('[exam-render-executor] shared exam renderer 로드 실패 — legacy renderer 유지')"></script>
+    <script src="exam-render-executor.js?v=20261129-layout-unify-1" onerror="console.warn('[exam-render-executor] 시험지 렌더 실행기 로드 실패')"></script>
     <script src="render-state-normalizer.js?v=20261118-auto-promote-1"></script>
     <script src="side-effect-ledger.js?v=20260911.5"></script>
     <script src="screen-runtime.js?v=20261123-engine-robust-1"></script>
@@ -1603,74 +1604,6 @@ async function recordArchiveDualRun(area, ctx = null) {
     }
 }
 
-async function recordArchiveLayoutPromotionGate(area, ctx = null) {
-    const AppState = ctx?.buildState || committedArchiveState;
-    const typesetMath = ctx?.deps.typesetMath || committedTypesetMath;
-    if (new URLSearchParams(ctx ? new URL(ctx.candidate.environment.url).search : window.location.search).get('renderAuthorityDualRun') !== '1') return;
-    const authority = window.APLayoutAuthority;
-    if (!authority?.observeLegacyDomLayout || !authority?.buildExpectedLayoutMaps || !authority?.comparePromotionLayouts) return;
-    try {
-        const sectionId = `archive:${AppState.mode}`;
-        const ledger = AppState.layoutMeasurementLedger;
-        if (AppState.mode !== 'exam' || !ledger || ledger.mode !== 'exam') {
-            setArchiveBuildEvidence('apLayoutAuthorityDualRun', JSON.stringify({ source: 'archive', mode: AppState.mode, skipped: 'STAGING_MEASUREMENT_LEDGER_UNAVAILABLE' }), ctx);
-            return;
-        }
-        // A page can exist while renderExam is still appending later pages.
-        // Promotion evidence must fail closed instead of snapshotting that
-        // partial DOM and treating it as the legacy production layout.
-        const expectedQuestionCount = AppState.canonicalData.length;
-        const observedQuestionCount = area.querySelectorAll('.q-box[data-source-ref]').length;
-        if (observedQuestionCount !== expectedQuestionCount) {
-            setArchiveBuildEvidence('apLayoutAuthorityDualRun', JSON.stringify({
-                source: 'archive', mode: AppState.mode, equal: false, error: 'RENDER_INCOMPLETE',
-                expectedQuestionCount, observedQuestionCount,
-                differences: [{ field: 'renderCompleteness', observed: observedQuestionCount, expected: expectedQuestionCount }]
-            }), ctx);
-            return;
-        }
-        const ledgerBySource = new Map(ledger.entries.map(entry => [entry.sourceRef, entry]));
-        const records = new Map(AppState.canonicalData.map(question => [
-            `${question.sourceRef.sourceArchiveFile}#${question.sourceRef.sourceQuestionUid}`,
-            { sectionId, sourceRef: question.sourceRef, displayNo: question.displayNo, layoutTag: window.APRenderStateNormalizer.renderLayoutTag(question.layoutTag), wide: false,
-                measurements: ledgerBySource.get(`${question.sourceRef.sourceArchiveFile}#${question.sourceRef.sourceQuestionUid}`) }
-        ]));
-        const observation = authority.observeLegacyDomLayout(area, {
-            qpp: AppState.qpp,
-            columns: 2,
-            sectionId,
-            blockGap: SE_BLOCK_GAP,
-            usableHeight: ledger.usableHeight,
-            resolveRecord: sourceRef => records.get(sourceRef) || null
-        });
-        const observedBase = authority.materializeLegacyLayoutMaps(observation.legacyInput, observation.blockMap, { sectionId });
-        const expectedBase = authority.buildExpectedLayoutMaps(observation.expectedInput, observation.blockMap, { sectionId });
-        const witness = authority.renderSharedLayoutWitness(area, expectedBase.layout, { resolveElement: blockId => observation.elementsByBlockId[blockId] || null });
-        await new Promise(resolve => setTimeout(resolve, 0));
-        const observed = {
-            ...observedBase,
-            renderedGeometry: authority.inspectRenderedLayoutGeometry(area),
-            renderedOverflow: authority.inspectRenderedOverflow(area, { tolerance: SE_PAGE_TOLERANCE })
-        };
-        const expected = {
-            ...expectedBase,
-            renderedGeometry: authority.inspectRenderedLayoutGeometry(witness),
-            renderedOverflow: authority.inspectRenderedOverflow(witness, { tolerance: SE_PAGE_TOLERANCE })
-        };
-        const comparison = authority.comparePromotionLayouts(observed, expected);
-        witness.remove();
-        setArchiveBuildEvidence('apLayoutAuthorityDualRun', JSON.stringify({
-            source: 'archive', mode: AppState.mode, equal: comparison.equal, parity: comparison.parity,
-            expectedQuestionCount, observedQuestionCount,
-            legacyGeometry: observed.renderedGeometry, sharedGeometry: expected.renderedGeometry,
-            renderGeometry: comparison.parity.renderGeometry,
-            overflowParity: comparison.parity.overflow, differences: comparison.differences.slice(0, 8)
-        }), ctx);
-    } catch (error) {
-        setArchiveBuildEvidence('apLayoutAuthorityDualRun', JSON.stringify({ source: 'archive', mode: AppState.mode, error: String(error?.message || error) }), ctx);
-    }
-}
-
 async function recordArchiveSolutionLayoutPromotionGate(area, ctx = null) {
     const AppState = ctx?.buildState || committedArchiveState;
     const typesetMath = ctx?.deps.typesetMath || committedTypesetMath;
@@ -2297,243 +2230,6 @@ async function applyAutoImageSizeClasses(root, timeoutMs = 1200, signal) {
 }
 
 
-async function renderExamLegacy(area, data, ctx = null) {
-    const AppState = ctx?.buildState || committedArchiveState;
-    const { makePage, getArchiveQuestionSourceRef } = ctx?.deps || archiveExamDeps;
-    const typesetMath = ctx?.deps.typesetMath || committedTypesetMath;
-    const raf = ctx?.deps.raf || committedRaf;
-    const rendererMode = ctx?.deps.rendererMode || committedRendererMode;
-    const staging = (ctx?.stagingHost || document.getElementById('staging')); staging.style.width = '83mm'; staging.innerHTML = '';
-    let pNum = 1;
-    const items = data.map((q, i) => {
-        const box = document.createElement('div'); box.className = 'q-box'; box.dataset.sourceRef = getArchiveQuestionSourceRef(q, i);
-        if (window.APFigureSize?.choicesAreFigure(q)) box.dataset.apFigBundle = '1';
-        const hasImageField = !!q.image;
-        const rawContent = stripInlineImagesFromContent(q.content || q.question || '', hasImageField);
-        const formattedContent = sanitizeProtectedSegments(
-            normalizeQuestionNotes(
-                normalizeViewBlocks(
-                    normalizeQuestionTables(
-                        formatQuestionContent(wrapLatex(rawContent), q)
-                    )
-                )
-            )
-        );
-        const imageHTML = renderQuestionImageHTML(q, AppState);
-        const choicesHTML = renderChoicesHTML(q);
-        box.innerHTML = `<div class="q-num">${i + 1}.</div>
-                         <div class="q-content">${formattedContent}</div>
-                         ${imageHTML}
-                         ${choicesHTML}`;
-        normalizeQuestionImageSources(box);
-        staging.appendChild(box); return { q, box, originalIndex: i };
-    });
-    await applyAutoImageSizeClasses(staging);
-    await typesetMath('exam-staging', [staging]); await raf();
-    for (const item of items) {
-        const p = {}; p.proxyHeight_raw = item.box.scrollHeight; item.box.classList.add('fit-tight'); await raf();
-        p.proxyHeight_tight = item.box.scrollHeight; item.box.classList.remove('fit-tight');
-        item.profile = p;
-    }
-    const tempPage = makePage(area, 'exam', 0);
-    const usablePageHeight = tempPage.body.clientHeight;
-    area.removeChild(tempPage);
-    AppState.layoutMeasurementLedger = {
-        mode: 'exam',
-        qpp: AppState.qpp,
-        usableHeight: Math.max(1, usablePageHeight),
-        entries: items.map(item => ({
-            sourceRef: getArchiveQuestionSourceRef(item.q, item.originalIndex),
-            raw: item.profile.proxyHeight_raw,
-            tight: item.profile.proxyHeight_tight,
-            layoutTag: item.q.layoutTag || '',
-            wide: item.q.wide === true
-        }))
-    };
-
-    // 2up은 별도 페이지를 강제하지 않고 현재 문항/쪽의 세로 칸을 점유한다.
-    // qpp=4에서는 2up 1개 + 일반 2개가 한 페이지(실제 3문항)에 배치된다.
-    const usesSlotLayout = items.some(item => ['subjective-2up', 'subjective-4up'].includes(item.q.layoutTag || ''));
-    if (usesSlotLayout) {
-        const rowCount = Math.max(1, Math.ceil(AppState.qpp / 2));
-        const spanFor = item => {
-            const tag = item.q.layoutTag || '';
-            if (tag === 'subjective-2up') return rowCount;
-            if (tag === 'subjective-4up') return Math.max(1, Math.ceil(rowCount / 2));
-            return 1;
-        };
-        const newSlotPage = () => ({ placements: [], occupied: Array.from({ length: rowCount }, () => [false, false]) });
-        const findSlot = (pageData, span) => {
-            for (let row = 0; row <= rowCount - span; row += 1) {
-                for (let col = 0; col < 2; col += 1) {
-                    let fits = true;
-                    for (let offset = 0; offset < span; offset += 1) {
-                        if (pageData.occupied[row + offset][col]) { fits = false; break; }
-                    }
-                    if (fits) return { row, col, span };
-                }
-            }
-            return null;
-        };
-        const slotPages = [];
-        let slotPage = newSlotPage();
-        const flushSlotPage = () => {
-            if (slotPage.placements.length) slotPages.push(slotPage);
-            slotPage = newSlotPage();
-        };
-
-        for (const item of items) {
-            const tag = item.q.layoutTag || '';
-            if (tag === 'fullwidth') {
-                flushSlotPage();
-                slotPages.push({ wideItem: item });
-                continue;
-            }
-            const span = Math.min(rowCount, spanFor(item));
-            let placement = findSlot(slotPage, span);
-            // 앞의 일반 문항을 한 열에 모을 수 있으면 다른 열 전체를 2up에 내준다.
-            if (!placement && span === rowCount) {
-                const usedSpan = slotPage.placements.reduce((sum, entry) => sum + entry.span, 0);
-                if (usedSpan <= rowCount) {
-                    slotPage.occupied = Array.from({ length: rowCount }, () => [false, false]);
-                    let packedRow = 0;
-                    slotPage.placements.forEach(entry => {
-                        entry.row = packedRow; entry.col = 0;
-                        for (let offset = 0; offset < entry.span; offset += 1) slotPage.occupied[packedRow + offset][0] = true;
-                        packedRow += entry.span;
-                    });
-                    placement = findSlot(slotPage, span);
-                }
-            }
-            if (!placement) {
-                flushSlotPage();
-                placement = findSlot(slotPage, span);
-            }
-            for (let offset = 0; offset < span; offset += 1) slotPage.occupied[placement.row + offset][placement.col] = true;
-            slotPage.placements.push({ item, ...placement });
-        }
-        flushSlotPage();
-
-        let slotPageNumber = 1;
-        for (const slotPageData of slotPages) {
-            const page = makePage(area, 'exam', slotPageNumber++);
-            if (slotPageData.wideItem) {
-                const wideCol = document.createElement('div');
-                wideCol.style.cssText = 'flex:1; display:flex; flex-direction:column; padding:0 8px; min-height:0; overflow:hidden;';
-                wideCol.appendChild(slotPageData.wideItem.box.cloneNode(true));
-                page.body.appendChild(wideCol);
-            } else {
-                const grid = document.createElement('div'); grid.className = 'grid-container'; grid.style.flex = '1 1 0';
-                const columns = [0, 1].map(() => { const col = document.createElement('div'); col.className = 'grid-col'; grid.appendChild(col); return col; });
-                page.body.appendChild(grid);
-                const hasSpecialPlacement = slotPageData.placements.some(entry => entry.span > 1);
-                if (!hasSpecialPlacement) {
-                    const ordered = slotPageData.placements.map(entry => entry.item);
-                    const split = Math.ceil(ordered.length / 2);
-                    ordered.slice(0, split).forEach(item => columns[0].appendChild(item.box.cloneNode(true)));
-                    ordered.slice(split).forEach(item => columns[1].appendChild(item.box.cloneNode(true)));
-                } else {
-                    for (let col = 0; col < 2; col += 1) {
-                        let row = 0;
-                        while (row < rowCount) {
-                            const placement = slotPageData.placements.find(entry => entry.col === col && entry.row === row);
-                            if (placement) {
-                                const clone = placement.item.box.cloneNode(true);
-                                clone.style.flex = `${placement.span} 1 0`;
-                                columns[col].appendChild(clone);
-                                row += placement.span;
-                            } else {
-                                const spacer = document.createElement('div'); spacer.style.flex = '1 1 0';
-                                columns[col].appendChild(spacer);
-                                row += 1;
-                            }
-                        }
-                    }
-                }
-            }
-            if (rendererMode() === 'legacy') await typesetMath('exam-slot-page', [page]);
-            await raf();
-            const allPageBoxes = page.querySelectorAll('.q-box');
-            allPageBoxes.forEach(box => fitQuestionBox(box));
-            if (page.body.scrollHeight > usablePageHeight + SE_PAGE_TOLERANCE) {
-                allPageBoxes.forEach(box => autoCompress(box));
-                await raf();
-                if (rendererMode() === 'legacy') await typesetMath('exam-slot-overflow', [page]);
-            }
-        }
-        return;
-    }
-
-    let firstPage = null; let pages = [];
-    let currentPage = { blocks: [], usedHeight: 0 };
-    let activeChunk = []; let currentType = null;
-    const flushBlock = () => {
-        if (activeChunk.length === 0) return;
-        const type = currentType; const chunk = [...activeChunk];
-        let hType = (type === 'normal') ? 'proxyHeight_tight' : 'proxyHeight_raw';
-        let blockH;
-        if (type === 'wide') {
-            blockH = chunk[0].profile.proxyHeight_raw + SE_OVERHEAD_COL + SE_OVERHEAD_GRID;
-        } else {
-            const split = Math.ceil(chunk.length / 2);
-            const leftH = chunk.slice(0, split).reduce((s, it) => s + it.profile[hType], 0) + SE_OVERHEAD_COL;
-            const rightH = chunk.slice(split).reduce((s, it) => s + it.profile[hType], 0) + SE_OVERHEAD_COL;
-            blockH = Math.max(leftH, rightH) + SE_OVERHEAD_GRID;
-        }
-        const isNormalForceBreak = (type === 'normal' && currentPage.blocks.length > 0);
-        const gap = (currentPage.blocks.length > 0) ? SE_BLOCK_GAP : 0;
-        if ((isNormalForceBreak || (currentPage.usedHeight + gap + blockH > usablePageHeight)) && currentPage.blocks.length > 0) {
-            pages.push(currentPage); currentPage = { blocks: [], usedHeight: 0 };
-        }
-        currentPage.usedHeight += (currentPage.blocks.length > 0 ? SE_BLOCK_GAP : 0) + blockH;
-        currentPage.blocks.push({ type, items: chunk, blockH });
-        activeChunk = [];
-    };
-    items.forEach(item => {
-        const lt = item.q.layoutTag || '';
-        let qType = 'normal'; let limit = AppState.qpp;
-        if (lt === 'fullwidth') { qType = 'wide'; limit = 1; }
-        else if (lt === 'subjective-2up') { qType = 'subj2'; limit = 2; }
-        else if (lt === 'subjective-4up') { qType = 'subj4'; limit = 4; }
-        const isSpecialType = (qType === 'subj2' || qType === 'subj4' || qType === 'wide');
-        const prevWasSpecial = (currentType === 'subj2' || currentType === 'subj4' || currentType === 'wide');
-        if ((currentType !== null && currentType !== qType) || (activeChunk.length >= limit) || ((isSpecialType || prevWasSpecial) && currentPage.blocks.length > 0)) {
-            flushBlock();
-            if (isSpecialType && currentPage.blocks.length > 0) { pages.push(currentPage); currentPage = { blocks: [], usedHeight: 0 }; }
-            currentType = qType;
-        }
-        if (currentType === null) currentType = qType;
-        activeChunk.push(item);
-    });
-    flushBlock(); if (currentPage.blocks.length > 0) pages.push(currentPage);
-    for (let pIdx = 0; pIdx < pages.length; pIdx++) {
-        const pageData = pages[pIdx];
-        const page = (!firstPage) ? (firstPage = makePage(area, 'exam', pNum)) : makePage(area, 'exam', ++pNum);
-        pageData.blocks.forEach((block, bIdx) => {
-            if (block.type === 'wide') {
-                const wideCol = document.createElement('div'); wideCol.style.cssText = 'flex:1; display:flex; flex-direction:column; padding:0 8px; min-height:0; overflow:hidden;';
-                wideCol.appendChild(block.items[0].box.cloneNode(true)); page.body.appendChild(wideCol);
-            } else {
-                const bGrid = document.createElement('div'); bGrid.className = 'grid-container';
-                bGrid.style.flex = (block.type === 'normal') ? '1 1 0' : 'none';
-                if (bIdx < pageData.blocks.length - 1) bGrid.style.marginBottom = SE_BLOCK_GAP + 'px';
-                const bLeft = document.createElement('div'); bLeft.className = 'grid-col';
-                const bRight = document.createElement('div'); bRight.className = 'grid-col';
-                bGrid.appendChild(bLeft); bGrid.appendChild(bRight); page.body.appendChild(bGrid);
-                const split = Math.ceil(block.items.length / 2);
-                block.items.slice(0, split).forEach(it => bLeft.appendChild(it.box.cloneNode(true)));
-                block.items.slice(split).forEach(it => bRight.appendChild(it.box.cloneNode(true)));
-            }
-        });
-        if (rendererMode() === 'legacy') await typesetMath('exam-page', [page]); await raf();
-        const allPageBoxes = page.querySelectorAll('.q-box'); allPageBoxes.forEach(b => fitQuestionBox(b));
-        if (page.body.scrollHeight > usablePageHeight + SE_PAGE_TOLERANCE) {
-            allPageBoxes.forEach(b => autoCompress(b)); await raf();
-            if (rendererMode() === 'legacy') await typesetMath('exam-page-overflow', [page]);
-        }
-    }
-}
-
 const archiveExamDeps = Object.freeze({
     get document() { return document; },
     appState: AppState,
@@ -2565,15 +2261,11 @@ const archiveExamDeps = Object.freeze({
     SE_BLOCK_GAP
 });
 
+// 시험지 문제 모드: 배치 힌트를 렌더용 사본에서 접은 뒤(자료는 고치지 않는다) 공용 실행기 한 벌로 그린다.
+// 쪽당 문항 수·배치 태그와 무관하게 같은 계획기(layout-planner.js)가 놓는다. 문제지 만들기(mixed_engine.html)도 같은 실행기를 쓴다.
 async function renderExam(area, data, ctx = null) {
-    const slotParams = new URLSearchParams(ctx ? new URL(ctx.candidate.environment.url).search : window.location.search);
-    if (slotParams.get('equalSlots') === '1' && slotParams.get('slotEngine') !== 'legacy' && Number((ctx?.buildState || AppState).qpp) === 4 && (!window.APExamRenderExecutor?.render || !window.APEqualSlotEngine)) throw Object.assign(new Error('EQUAL_SLOT_ENGINE_UNAVAILABLE'), { code: 'EQUAL_SLOT_ENGINE_UNAVAILABLE' });
-    const requestedAuthority = new URLSearchParams(ctx ? new URL(ctx.candidate.environment.url).search : window.location.search).get('examAuthority');
-    const authority = requestedAuthority || 'shared';
+    if (!window.APExamRenderExecutor?.render) throw Object.assign(new Error('EXAM_RENDER_EXECUTOR_UNAVAILABLE'), { code: 'EXAM_RENDER_EXECUTOR_UNAVAILABLE' });
     data = data.map(question => question && typeof question === 'object' ? { ...window.APRenderStateNormalizer.renderQuestionLayout(question), __apExamSubjectiveSpacing: true } : question);
-    if (authority === 'legacy') return renderExamLegacy(area, data, ctx);
-    if (authority !== 'shared') throw new Error(`UNKNOWN_EXAM_AUTHORITY:${authority}`);
-    if (!window.APExamRenderExecutor?.render) return renderExamLegacy(area, data, ctx);
     return window.APExamRenderExecutor.render({ area, data, deps: ctx?.deps || archiveExamDeps });
 }
 
@@ -3032,7 +2724,6 @@ async function renderBody(ctx = null) {
     injectSubmitQrToLastExamPage(area, ctx);
     await window.APEqualSlotEngine?.finalize(area, { afterRelayout: () => { injectQrToLastExamPage(area, ctx); injectSubmitQrToLastExamPage(area, ctx); } });
     markArchiveReadiness('LAYOUT_READY', { pages: area.querySelectorAll('.page').length, mode: AppState.mode }, ctx);
-    await recordArchiveLayoutPromotionGate(area, ctx);
     await recordArchiveSolutionLayoutPromotionGate(area, ctx);
     await recordArchiveDualRun(area, ctx);
     if (ctx) return;
