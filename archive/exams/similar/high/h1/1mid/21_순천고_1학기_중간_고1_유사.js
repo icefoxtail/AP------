@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선 세 줄에서 x가 2보다 큰 구간, 5 이하인 구간, 두 구간에 공통인 정수 3·4·5를 나타낸다.",
+    "solutionImageCaption": "3x−7<4x−9에서 x>2, 4x−9≤2x+1에서 x≤5이므로 정수해는 3, 4, 5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -630,7 +634,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선이 x축과 −5, 1에서 만나 두 x절편의 차가 6이고 꼭짓점이 V(−2,−9)임을 보여 준다.",
+    "solutionImageCaption": "근과 계수의 관계로 k=5를 구하면 두 x축 교점 A(−5,0), B(1,0)의 간격은 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -675,7 +683,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선 y=x²와 직선 y=6x−9가 점 T(3,9)에서 한 번 만나는 접선 관계를 보여 주는 a=0의 예시 그래프다.",
+    "solutionImageCaption": "m=3, n=−9를 구한 뒤 예를 들어 a=0이면 y=x²와 공통 접선 y=6x−9는 T(3,9)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -720,7 +732,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 정의역 −3부터 2까지와 왼쪽 끝 L(−3,0), 꼭짓점 V(−2,−1), 오른쪽 끝 R(2,15)를 비교한다.",
+    "solutionImageCaption": "k=3인 y=(x+2)²−1은 [−3,2]에서 꼭짓점 V(−2,−1)이 최솟값, 오른쪽 끝 R(2,15)이 최댓값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -855,7 +871,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 가로축은 100원씩 이익을 낮춘 횟수 x, 세로축은 원 단위 총이익이다. 아래로 열린 포물선의 꼭짓점 V(4,32000)를 표시한다.",
+    "solutionImageCaption": "x는 100원씩 이익을 줄인 횟수, y는 하루 이익금(원)이다. x=4에서 32000원으로 최대이고 판매량은 40개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -894,7 +914,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선에서 두 x축 교점 A(−3,0), B(5,0), y축 교점 C(0,30), 꼭짓점 V(1,32)를 함께 표시한다.",
+    "solutionImageCaption": "x절편 −3, 5와 y절편 30에서 f(x)=−2(x−1)²+32이며 꼭짓점 V(1,32)가 최댓값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -972,6 +996,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_순천고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_유사/q22-solution-m27.svg",
+    "solutionImageAlt": "해설 그림: 포물선 y=x²+3x−18의 두 x절편 −6, 3과 x=3인 세로 보조선을 그려 겹친 근을 강조한다.",
+    "solutionImageCaption": "m=27이면 이차인수는 (x−3)(x+6)이며 x=3은 다른 인수 (x−3)과 겹쳐 삼차식의 중근이다.",
+    "solutionImageSize": "full"
   }
 ];

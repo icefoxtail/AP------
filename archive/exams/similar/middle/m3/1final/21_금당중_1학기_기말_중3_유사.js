@@ -628,7 +628,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_금당중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 이차계수의 절댓값 3이 같으므로 y=3(x−2)²과 y=−3x²은 서로 같은 폭이다.",
+    "solutionImageCaption": "이차계수의 절댓값 3이 같으므로 y=3(x−2)²과 y=−3x²은 서로 같은 폭이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -851,7 +855,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_금당중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: x축 대칭은 모든 y좌표의 부호를 반전하므로 y=−3(x−2)²−5가 된다.",
+    "solutionImageCaption": "x축 대칭은 모든 y좌표의 부호를 반전하므로 y=−3(x−2)²−5가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1024,7 +1032,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_금당중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−2(x+2)(x−4)의 꼭짓점 A(1,18), 절편 B(−2,0), C(4,0), △ABC의 넓이 54이다.",
+    "solutionImageCaption": "y=−2(x+2)(x−4)의 꼭짓점 A(1,18), 절편 B(−2,0), C(4,0), △ABC의 넓이 54이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1062,6 +1074,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_금당중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−2(x−2)²+3은 꼭짓점(2,3), y절편(0,−5), 대칭점(4,−5)을 지나며 제2사분면을 지나지 않는다.",
+    "solutionImageCaption": "y=−2(x−2)²+3은 꼭짓점(2,3), y절편(0,−5), 대칭점(4,−5)을 지나며 제2사분면을 지나지 않는다.",
+    "solutionImageSize": "full"
   }
 ];

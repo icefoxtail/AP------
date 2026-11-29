@@ -238,7 +238,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 5번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 05번 해설: 중심각 BOC 50°, 원주각 CED 25°가 보는 두 호의 합",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -286,7 +290,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 6번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 06번 해설: 내접원 접선과 세 꼭짓점에서의 접선 길이 대응",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -335,7 +343,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 7번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 07번 해설: 6×8 직사각형과 반지름 3의 접원, D에서 그은 접선",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -384,7 +396,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 8번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 08번 해설: 대각선이 직교하는 외접사각형의 피타고라스와 접선 길이",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -480,7 +496,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 10번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 10번 해설: 교차 현의 두 호 비 1:4와 교각 75°",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -622,7 +642,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 13,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 13번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 13번 해설: 같은 쪽의 세 원주각 50°·45°·50°",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -670,7 +694,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 14번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 14번 해설: 내접오각형의 원주각 95°와 중심각 40°",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1092,7 +1120,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 23,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_동산중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 23번 해설에 사용하는 점·현·원·각과 그 연결 관계를 엔진으로 나타낸 그림.",
+    "solutionImageCaption": "동산중 중3 2학기 기말 23번 해설: 깨진 원호의 세 점에서 그은 두 현의 수직이등분선",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

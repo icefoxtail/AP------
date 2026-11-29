@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 구간 양 끝 (0,2),(5,7)과 위쪽 꼭짓점 (3,11)이 표시되어 최솟값이 왼쪽 끝에 있음을 보여 준다.",
+    "solutionImageCaption": "닫힌 구간 0≤x≤5에서 f(x)=−(x−3)²+11의 꼭짓점은 최대점이고 최솟값은 양 끝점 f(0)=2, f(5)=7 가운데 더 작은 2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -360,7 +364,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선 y=x²+2x−5와 기울기 4의 직선 y=4x−6이 T(1,−2)에서 접한다. 포물선 꼭짓점은 (−1,−6)이다.",
+    "solutionImageCaption": "판별식이 0인 경계 k=6에서 y=x²+2x−5와 직선 y=4x−6은 T(1,−2)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -495,7 +503,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점 V(−2,−7)이 최솟점이다.",
+    "solutionImageCaption": "최솟점의 x좌표가 −2여서 a=2, 최솟값 −7에서 b=−3을 얻는다. f(x)=(x+2)²−7이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -630,7 +642,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-007",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: k=0 대표 포물선이 x축에 T(3,0)에서 접하고 아래로 내려가지 않는다.",
+    "solutionImageCaption": "항등식으로 a=−3,b=9를 구했다. 대표 k=0에서 포물선 y=x²−6x+9=(x−3)²은 x축과 T(3,0)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -675,7 +691,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-049",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선 x²+(5−x)²의 최솟점은 (5/2,25/2)로 모든 실수 x에 대해 제곱합의 하한을 나타낸다.",
+    "solutionImageCaption": "x+y=5에서 x²+y²=x²+(5−x)²=2(x−5/2)²+25/2로 최소 25/2이다. 따라서 k−2≥25/2이고 자연수 k의 최솟값은 15이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -720,7 +740,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 윗경계 x<4는 열린 끝점, 아랫경계 x≥4는 닫힌 끝점으로 두 구간이 만나지 않는다.",
+    "solutionImageCaption": "해가 없도록 하는 정수 a의 경계는 a=2이며 이때 두 조건은 x<4, x≥4라 공통 해가 없다. a가 더 작아도 해가 없고 최댓값은 2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -765,7 +789,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-045",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선에서 −3과 1의 열린 끝점 사이가 해이며 왼쪽이 6/a, 오른쪽이 −2/a에 해당한다.",
+    "solutionImageCaption": "a<0에서 −2<ax<6의 부등호를 뒤집어 x∈(6/a,−2/a)이다. 왼쪽 경계가 −3이어서 a=−2, 오른쪽 경계 b=1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -811,7 +839,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 가로 x가 0부터 8 사이일 때 내접 직사각형 넓이 S가 x=4에서 12로 최대가 되는 포물선이다.",
+    "solutionImageCaption": "닮음으로 y=6−3x/4이고 넓이 S=xy=−3x²/4+6x=−3(x−4)²/4+12이다. 따라서 x=4에서 최대 12, y=3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -856,7 +888,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 좌우 대칭인 사차곡선 y⁴+2y²−4가 원점 위 x값 0에서 −4로 최솟값을 가진다.",
+    "solutionImageCaption": "x=3−y²를 대입하면 목표식은 y⁴+2y²−4이다. y²≥0이므로 y=0에서 최솟값 −4이고 좌우로 대칭 증가한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -980,7 +1016,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 교점 A(−2,0),B(6,0),C(0,−6), 꼭짓점 V(2,−8)와 삼각형 ACB의 넓이 24가 표시된다.",
+    "solutionImageCaption": "삼각형 넓이 24와 높이 6에서 AB=8이고 축 x=2에서 A(−2,0),B(6,0)이다. C(0,−6)를 지나므로 f(x)=(x+2)(x−6)/2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1019,6 +1059,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/20_순천여고_1학기_중간_고1_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/20_순천여고_1학기_중간_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 최종 포물선 y=2(x+1)²−18에서 x=−1이 축이고 양 끝 x=−2와 0의 높이가 모두 −16이다. 점 (−4,0)도 주어진 조건을 만족한다.",
+    "solutionImageCaption": "f(-4)=0, 꼭짓점 x=−1을 사용해 f(x)=a(x+1)²−9a이다. 길이 2 구간에서 양 끝이 축에서 같은 거리인 p=−2일 때 g가 최소이며 f(−2)=f(0)=−8a=−16이므로 a=2이다.",
+    "solutionImageSize": "full"
   }
 ];

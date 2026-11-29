@@ -706,7 +706,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 반원의 중심 O에서 C까지 반지름 6인 선분을 그어, 문제의 영역을 왼쪽 삼각형과 오른쪽 부채꼴로 나누었다. 호 CB는 4π이고 지름 AB는 12이다.",
+    "solutionImageCaption": "해설: 중심 O와 선분 OC로 영역을 삼각형 AOC 및 부채꼴 COB로 나눔",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -839,7 +843,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 함수 f는 x=−2와 x=2에서 0, −1≤x≤1에서 1이며 나머지 구간에서 직선으로 이어진다. 지수함수 a의 f제곱은 a가 1보다 큰지 작은지에 따라 최댓값과 최솟값 위치가 바뀐다.",
+    "solutionImageCaption": "해설용: f(x)의 최솟값은 양 끝에서, 최댓값은 가운데 평평한 구간에서 생긴다",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

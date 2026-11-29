@@ -135,7 +135,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고1_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점은 (−2,−2)이고 기울기 4인 직선 y=4x+2와 접점 (0,2) 하나를 공유한다.",
+    "solutionImageCaption": "경계값 k=2에서 y=x²+4x+2와 y=4x+2는 T(0,2)에 접한다. k<2이면 직선이 아래로 내려가 교점이 없다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -360,7 +364,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-041",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점 O를 중심으로 반지름 5인 원과 직선 x+2y=5가 A(5,0), B(−3,4) 두 점에서 만난다.",
+    "solutionImageCaption": "x²+y²=25인 원과 직선 x+2y=5의 교점은 A(5,0), B(−3,4)이다. x+y=b<2 조건은 B의 b=1을 고른다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -753,7 +761,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: x=1에서 꼭짓점 (1,−4)으로 시작해 오른쪽 위로 증가하여 닫힌 끝점 (4,5)에 이르는 포물선 조각.",
+    "solutionImageCaption": "f(x)=(x−1)²−4는 [1,4]에서 증가하므로 최솟값 f(1)=−4, 최댓값 f(4)=5이며 합은 1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -831,7 +843,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고1_유사/q19-solution-perimeter.svg",
+    "solutionImageAlt": "해설 그림: t가 0과 5 사이일 때 직사각형 둘레 L의 포물선이 (4,52)에서 가장 높고 양 끝은 열린 점이다.",
+    "solutionImageCaption": "직사각형의 좌측 아래 꼭짓점 B(t,0), 우측 아래 C(10−t,0)에서 둘레 L(t)=−2t²+16t+20은 t=4에서 52로 최대다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
