@@ -1136,7 +1136,11 @@ window.questionBank = [
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_순천고_1학기_기말_고1_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_순천고_1학기_기말_고1_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_순천고_1학기_기말_고1_유사_plans/q20-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "x가 0부터 40까지 변할 때 하루 이익이 x=15에서 최댓값 187500원인 아래로 열린 포물선.",
+    "solutionImageCaption": "판매가를 30원씩 x번 올렸을 때 하루 이익은 -300(x-15)²+187500이고 x=15에서 최대다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

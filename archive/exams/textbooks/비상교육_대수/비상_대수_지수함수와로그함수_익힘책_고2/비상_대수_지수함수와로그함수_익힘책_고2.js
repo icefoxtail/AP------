@@ -601,7 +601,11 @@ window.questionBank = [
     "content": "곡선 $y=f(x)$와 직선 $y=g(x)$가 오른쪽 그림과 같을 때, 부등식 $\\left(\\frac{1}{2}\\right)^{f(x)} < \\left(\\frac{1}{2}\\right)^{g(x)}$을 만족시키는 실수 $x$의 값의 범위를 구하시오.\n<img src=\"q21.png\" />",
     "choices": [],
     "answer": "$x<-2$ 또는 $x>3$",
-    "solution": "[풀이 전략]\n밑이 $\\frac{1}{2}$인 지수함수는 감소하므로 $\\left(\\frac{1}{2}\\right)^{f(x)}<\\left(\\frac{1}{2}\\right)^{g(x)}$은 $f(x)>g(x)$와 같다. 그래프에서 곡선이 직선보다 위에 있는 범위를 읽는다.\n[단계별 풀이]\n부등식은 $f(x)>g(x)$와 같다.\n그림에서 곡선 $y=f(x)$와 직선 $y=g(x)$는 $x=-2$와 $x=3$에서 만난다.\n$x<-2$ 또는 $x>3$일 때 곡선이 직선보다 위에 있으므로 $f(x)>g(x)$이다.\n[결론]\n$x<-2$ 또는 $x>3$"
+    "solution": "[풀이 전략]\n밑이 $\\frac{1}{2}$인 지수함수는 감소하므로 $\\left(\\frac{1}{2}\\right)^{f(x)}<\\left(\\frac{1}{2}\\right)^{g(x)}$은 $f(x)>g(x)$와 같다. 그래프에서 곡선이 직선보다 위에 있는 범위를 읽는다.\n[단계별 풀이]\n부등식은 $f(x)>g(x)$와 같다.\n그림에서 곡선 $y=f(x)$와 직선 $y=g(x)$는 $x=-2$와 $x=3$에서 만난다.\n$x<-2$ 또는 $x>3$일 때 곡선이 직선보다 위에 있으므로 $f(x)>g(x)$이다.\n[결론]\n$x<-2$ 또는 $x>3$",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_익힘책_고2/q21-solution.svg",
+    "solutionImageAlt": "원본 개형의 두 교점 x=-2, 3을 그대로 재현한 대표식 f=x²-4, g=x+2의 비교. 밑 1/2는 감소하므로 f>g인 x<-2 또는 x>3을 곡선 굵은 구간으로 나타낸다.",
+    "solutionImageCaption": "원본 개형의 두 교점 x=-2, 3을 그대로 재현한 대표식 f=x²-4, g=x+2의 비교. 밑 1/2는 감소하므로 f>g인 x<-2 또는 x>3을 곡선 굵은 구간으로 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
