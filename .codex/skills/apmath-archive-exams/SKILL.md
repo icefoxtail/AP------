@@ -73,7 +73,7 @@ Exit this skill and follow the assigned stage directly. Read only the relevant c
 - parent existing-exam production contract when needed: `docs/rules/02_PIPELINES/Archive_GPT_Artifact_First_Lightweight_v1.md`
 - source/layout: `docs/rules/01_CANONICAL/JS아카이브_문항조판_운영규칙_v1.md`
 - student solution: `docs/rules/01_CANONICAL/JS아카이브_학생용해설_운영규칙_v1.md`
-- routine visual: `.codex/skills/apmath-visual-upgrade/SKILL.md` in `ROUTINE_EXAM_VISUAL`
+- routine visual: `docs/agents/visual-svg.md`. For official geometry-equation plans, also follow `docs/agents/typebank-figure-plan-execution.md` and `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md`. Apply the current task's requested scope; plan-only tasks do not imply browser rendering.
 - write-finalization failure: `docs/rules/02_PIPELINES/Archive_Authority_Write_Pending_Materialization_v1.md`
 
 Do not read unrelated pipeline documents.
