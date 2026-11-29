@@ -10,13 +10,15 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: high-school-student-live
-  cancel-in-progress: true
-
 jobs:
+  release-activity:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read
+    uses: ./.github/workflows/archive-pages-live-audit-gate.yml
   pin-main:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: release-activity
+    if: ${{ !cancelled() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && needs.release-activity.outputs.audit != 'false' }}
     runs-on: ubuntu-24.04
     outputs:
       sha: ${{ steps.pin.outputs.sha }}
@@ -30,6 +32,9 @@ jobs:
         run: printf 'sha=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   published-site:
     needs: pin-main
+    concurrency:
+      group: high-school-student-live-${{ matrix.course }}
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
