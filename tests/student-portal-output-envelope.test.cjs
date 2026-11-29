@@ -70,7 +70,8 @@ test('storage failure and inconsistent count do not fall back to the current sou
 });
 test('the click reserves its popup before async publication and closes it on failure', async () => {
   const html = fs.readFileSync(require.resolve('../apmath/student/index.html'), 'utf8');
-  const handler = html.slice(html.indexOf('    async function openOmrReview('), html.indexOf('    function renderOmrReviewActions('));
+  const handler = html.slice(html.indexOf('    async function openOmrReview('), html.indexOf('    function renderOmrReviewActions('))
+    + html.slice(html.indexOf('    function studentErrorMessage('), html.indexOf('    async function apiPost('));
   const calls = [];
   const popup = { opener: {}, location: {}, close: () => calls.push('close') };
   const ctx = {
@@ -87,7 +88,8 @@ test('the click reserves its popup before async publication and closes it on fai
   assert.equal(popup.location.href, 'https://archive.test/frozen');
   ctx.window.StudentArchiveReviewOutput.prepare = async () => { throw new Error('storage unavailable'); };
   await ctx.openOmrReview('a', 'ans');
-  assert.deepEqual(calls.slice(-3), ['open', 'close', 'storage unavailable']);
+  // A raw English error is not shown to the student; the Korean guidance is (studentErrorMessage).
+  assert.deepEqual(calls.slice(-3), ['open', 'close', '출력을 준비하지 못했습니다. 시험지 목록에서 다시 열어 주세요.']);
 });
 
 test('teacher preview assignment links show only the exact student Assignment', () => {

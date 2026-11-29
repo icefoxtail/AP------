@@ -34,7 +34,7 @@ const functionNames = [
   'refreshMaterialWrongAssignments', 'openMaterialWrongOmr',
   'submitMaterialWrongOmr', 'renderWrongClinicReview', 'renderOmrInput',
   'renderOmrResult', 'renderOmrExams', 'hasUnfinishedStudentWork',
-  'reloadStudentPortalWithVersion', 'submitOmr', 'toggleOmrWrong'
+  'reloadStudentPortalWithVersion', 'submitOmr', 'toggleOmrWrong', 'studentErrorMessage'
 ];
 const production = functionNames.map(productionFunction).join('\n\n');
 
@@ -386,7 +386,8 @@ test('a failed OMR submission after reentry is reported and releases the lock fo
   assert.equal(h.context.currentStudentView, 'omr-input');
   assert.equal(h.exams.get('exam-A').is_submitted, 0);
   assert.deepEqual(Array.from(h.context.omrDraft.wrong_ids), [2]);
-  assert.ok(h.calls.toasts.includes('Synthetic connection failure'), 'a reentered form still needs the result of its own pending submission');
+  // The student sees the Korean fallback, never the raw English error text (studentErrorMessage).
+  assert.ok(h.calls.toasts.includes('OMR 제출에 실패했습니다.'), 'a reentered form still needs the result of its own pending submission');
   assert.equal(h.context.pendingOmrSubmissionIds.size, 0);
   assert.equal(h.context.pendingStudentWrites, 0);
   assert.equal(h.element('omr-submit-btn').disabled, false);

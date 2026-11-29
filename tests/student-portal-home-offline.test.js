@@ -86,6 +86,31 @@ for (const status of [401, 403, 404]) {
   });
 }
 
+test('주소 없음 404(문구 없음, 배포가 어긋난 순간)는 로그아웃하지 않고 다시 시도 화면으로', async () => {
+  const portal = makePortal(() => json(404, { error: 'API Endpoint Not Found' }));
+  await portal.run('loadHome()');
+  assert.ok(portal.store.has(SESSION_KEY), '세션이 남는다');
+  assert.equal(portal.run('currentStudentView'), 'home-retry');
+  assert.doesNotMatch(portal.elements.app.innerHTML, /Endpoint|Not Found/);
+});
+
+test('재원 아님 404(success:false + 문구)는 세션을 지우고 로그인 화면으로', async () => {
+  const portal = makePortal(() => json(404, { success: false, message: '학생 정보를 확인할 수 없습니다.' }));
+  await portal.run('loadHome()');
+  assert.ok(!portal.store.has(SESSION_KEY));
+  assert.equal(portal.run('currentStudentView'), 'login');
+  assert.match(portal.elements.app.innerHTML, /학생 정보를 확인할 수 없습니다/);
+});
+
+test('다른 화면의 통신 오류 토스트에도 영어 코드(REQUEST_NETWORK 등)가 나가지 않는다', async () => {
+  const portal = makePortal(offline);
+  portal.run('enterStudentView("home")');
+  await portal.run('openHomeOmrInput("a1")');
+  const message = portal.context.document.getElementById('toast').textContent;
+  assert.equal(message, '연결이 불안정합니다. 잠시 뒤 다시 시도해 주세요.');
+  assert.doesNotMatch(message, /REQUEST_|Failed to fetch/);
+});
+
 test('로그인 중 통신 오류는 한국어 안내로, 단추는 다시 누를 수 있게', async () => {
   const portal = makePortal(offline);
   portal.run('clearSession(); renderLogin();');
