@@ -69,7 +69,7 @@ window.questionBank = [
       "벡터의 성분"
     ],
     "wide": false,
-    "content": "그림과 같이 한 변의 길이가 $1$인 두 개의 정육각형이 한 변을 공유하며 평면 위에 놓여 있다. $\\vec{AB} = \\vec{a}$, $\\vec{AJ} = \\vec{b}$라 할 때, 다음 [보기] 중 옳은 것만을 있는 대로 고른 것은? [그림: 한 변 $ID$를 공유하는 합동인 두 정육각형 $ABCDEJ$와 $DEFGHI$가 있다. 왼쪽 정육각형은 위에서부터 시계 방향으로 꼭짓점 $J, I, D, C, B, A$이고, 오른쪽 정육각형은 꼭짓점 $I, H, G, F, E, D$ 순서이다. 변 $AB$와 변 $ID$는 수직이다. 벡터 $\\vec{AB}=\\vec{a}$, $\\vec{AJ}=\\vec{b}$이다.]\n\n<보기>\nㄱ. $\\vec{BE} = 2\\vec{a} + 3\\vec{b}$\nㄴ. $\\vec{AG} = 2\\vec{a} + 4\\vec{b}$\nㄷ. $\\vec{BH} = \\vec{a} + 3\\vec{b}",
+    "content": "그림과 같이 한 변의 길이가 $1$인 두 개의 정육각형이 한 변을 공유하며 평면 위에 놓여 있다. $\\vec{AB} = \\vec{a}$, $\\vec{AJ} = \\vec{b}$라 할 때, 다음 [보기] 중 옳은 것만을 있는 대로 고른 것은? [그림: 한 변 $ID$를 공유하는 합동인 두 정육각형 $ABCDEJ$와 $DEFGHI$가 있다. 왼쪽 정육각형은 위에서부터 시계 방향으로 꼭짓점 $J, I, D, C, B, A$이고, 오른쪽 정육각형은 꼭짓점 $I, H, G, F, E, D$ 순서이다. 변 $AB$와 변 $ID$는 수직이다. 벡터 $\\vec{AB}=\\vec{a}$, $\\vec{AJ}=\\vec{b}$이다.]\n\n<보기>\nㄱ. $\\vec{BE} = 2\\vec{a} + 3\\vec{b}$\nㄴ. $\\vec{AG} = 2\\vec{a} + 4\\vec{b}$\nㄷ. $\\vec{BH} = \\vec{a} + 3\\vec{b}$",
     "choices": [
       "ㄱ",
       "ㄴ",
