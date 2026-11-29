@@ -1,0 +1,85 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "-6" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "-3" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["L", "A", "B", "R"],
+  "hiddenPointNames": ["L", "A", "B", "R"],
+  "unmarkedPointNames": ["L", "R"],
+  "displayLines": [],
+  "displaySegments": [
+    { "id": "axis", "refs": ["L", "R"] },
+    { "id": "leftSolutionRay", "refs": ["L", "A"], "emphasis": "BOLD", "arrow": "START" },
+    { "id": "rightSolutionRay", "refs": ["B", "R"], "emphasis": "BOLD", "arrow": "END" }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      { "id": "leftEnd", "at": [-3, -0.56], "text": "-3", "labelKind": "MATH" },
+      { "id": "rightEnd", "at": [3, -0.56], "text": "3", "labelKind": "MATH" },
+      { "id": "variable", "at": [6.3, 0.35], "text": "x", "labelKind": "MATH" }
+    ]
+  },
+  "caption": "절댓값을 세 구간으로 나누어 푼 결과, -3 이하 또는 3 이상만 해에 포함된다.",
+  "accessibilityDescription": "수직선의 -3과 3에 닫힌 점을 찍고, -3부터 왼쪽 무한 방향과 3부터 오른쪽 무한 방향을 굵은 화살표 선분으로 표시하며 두 점 사이에는 굵은 해 표시가 없다.",
+  "sourceQuote": "부등식의 해는 $x \\le -3$ 또는 $x \\ge 3$이다.",
+  "sourceConditions": [
+    {
+      "id": "leftPiece",
+      "condition": "x<-1의 경우 -3x≥9이므로 x≤-3이고 -3을 포함하며 왼쪽으로 무한히 연장된다.",
+      "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "displayPoints[1]", "displaySegments[1]"]
+    },
+    {
+      "id": "middlePieceEmpty",
+      "condition": "-1≤x<2의 경우 x≥5와 공통 부분이 없어 -3과 3 사이에 해가 없다.",
+      "mappedTo": ["mathPlan.nodes[1]", "mathPlan.nodes[2]", "displaySegments[0]", "displaySegments[1]", "displaySegments[2]"]
+    },
+    {
+      "id": "rightPiece",
+      "condition": "x≥2의 경우 3x≥9이므로 x≥3이고 3을 포함하며 오른쪽으로 무한히 연장된다.",
+      "mappedTo": ["mathPlan.nodes[2]", "mathPlan.nodes[3]", "displayPoints[2]", "displaySegments[2]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 SVG에 있는 세 경우의 정의역 분할과 달리 풀이 후 남는 최종 해 x≤-3과 x≥3을 양쪽 굵은 반직선·양끝 닫힌 점으로 직접 그린다.",
+    "-3과 3 사이가 제외됨을 두 해 반직선 사이의 가는 축과 굵은 부분의 부재로 명확히 하며, 절댓값 함수 그래프는 그리지 않는다."
+  ]
+}
