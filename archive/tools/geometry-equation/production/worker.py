@@ -53,7 +53,7 @@ def main():
         elif action == 'build':
             sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
             from visual_engine.engine import build
-            result = build(payload['spec'],payload.get('measurements'),payload.get('fragments'),strict_measured_fragments=True,last_resort=payload.get('lastResort') is True)
+            result = build(payload['spec'],payload.get('measurements'),payload.get('fragments'),strict_measured_fragments=True,last_resort=payload.get('lastResort') is True,tick_leader_clearance=payload.get('tickLeaderClearance',6.0))
         elif action == 'prepare':
             sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
             from visual_engine.engine import prepare
