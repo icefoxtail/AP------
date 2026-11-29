@@ -55,12 +55,42 @@
       }
     ],
     "axisTickValues": {
-      "x": ["1", "2", "4"],
-      "y": ["4"]
+      "x": [
+        "1",
+        "2",
+        "4"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T0",
+          "x": "1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "T1",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "T2",
+          "x": "4",
+          "y": "4",
+          "coordinates": true,
+          "marker": "OPEN",
+          "color": "ROSE"
+        }
+      ]
     }
   },
-  "caption": "h(t)=t+f(t)의 두 조각 h1·h2와 직선 y=4의 만남을 본다. t=1,2는 가능하지만 t=4는 실제 f(x)의 치역에 없어 제외한다.",
-  "accessibilityDescription": "0≤t≤2에서 h(t)=-t²+3t+2, 2<t≤4에서 h(t)=8-t이다. 높이 4와의 후보는 t=1,2,4이나 t=4는 f의 치역 [0,4)에 포함되지 않는다.",
+  "caption": "수평선과 h(t)=t+f(t)의 후보 교점 t=1,2,4 중 t=4는 원래 f의 치역 밖이므로 열린 점으로 제외한다. t=1,2만 다시 f(x)=t에 대입한다.",
+  "accessibilityDescription": "수평선과 h(t)=t+f(t)의 후보 교점 t=1,2,4 중 t=4는 원래 f의 치역 밖이므로 열린 점으로 제외한다. t=1,2만 다시 f(x)=t에 대입한다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -69,6 +99,6 @@
     }
   ],
   "newVisualInformation": [
-    "h(t)=t+f(t)를 실제 두 조각으로 표시하고 t=1,2의 허용 교점과 t=4의 제외 조건을 함께 읽게 한다."
+    "수평선과 h(t)=t+f(t)의 후보 교점 t=1,2,4 중 t=4는 원래 f의 치역 밖이므로 열린 점으로 제외한다. t=1,2만 다시 f(x)=t에 대입한다."
   ]
 }

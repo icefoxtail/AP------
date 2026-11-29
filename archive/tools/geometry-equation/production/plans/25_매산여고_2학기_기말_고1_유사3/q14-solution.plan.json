@@ -4,8 +4,8 @@
     "family": "multi-curve",
     "viewport": [
       -10,
+      -0.5,
       0,
-      -1,
       7
     ],
     "curves": [
@@ -25,10 +25,13 @@
           "-4"
         ],
         "color": "BLUE",
-        "label": "Fleft",
+        "label": "F1",
         "domainStates": [
           "CLOSED",
           "CLOSED"
+        ],
+        "hideLabels": [
+          "asymptotes"
         ]
       },
       {
@@ -47,10 +50,13 @@
           "-1"
         ],
         "color": "GREEN",
-        "label": "Fright",
+        "label": "F2",
         "domainStates": [
           "OPEN",
           "CLOSED"
+        ],
+        "hideLabels": [
+          "asymptotes"
         ]
       },
       {
@@ -67,12 +73,39 @@
           "-1"
         ],
         "color": "WARM",
-        "label": "root"
+        "label": "g"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "M0",
+          "x": "-4",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "M1",
+          "x": "-1",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-9",
+        "-4",
+        "-1"
+      ],
+      "y": [
+        "2",
+        "3"
+      ]
+    }
   },
-  "caption": "왼쪽 조각은 x=-4를 포함하고 오른쪽 조각은 제외하며, k=1일 때 두 끝점 x=-4,-1에서 각각 만난다.",
-  "accessibilityDescription": "왼쪽 조각은 x=-4를 포함하고 오른쪽 조각은 제외하며, k=1일 때 두 끝점 x=-4,-1에서 각각 만난다.",
+  "caption": "각 조각에서 H(x)=F(x)-√(-x)는 증가한다. k=1에서 왼쪽 조각의 (-4,3)과 오른쪽 조각의 (-1,2)가 모두 실제 교점이다.",
+  "accessibilityDescription": "각 조각에서 H(x)=F(x)-√(-x)는 증가한다. k=1에서 왼쪽 조각의 (-4,3)과 오른쪽 조각의 (-1,2)가 모두 실제 교점이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -81,6 +114,6 @@
     }
   ],
   "newVisualInformation": [
-    "왼쪽 조각은 x=-4를 포함하고 오른쪽 조각은 제외하며, k=1일 때 두 끝점 x=-4,-1에서 각각 만난다."
+    "각 조각에서 H(x)=F(x)-√(-x)는 증가한다. k=1에서 왼쪽 조각의 (-4,3)과 오른쪽 조각의 (-1,2)가 모두 실제 교점이다."
   ]
 }

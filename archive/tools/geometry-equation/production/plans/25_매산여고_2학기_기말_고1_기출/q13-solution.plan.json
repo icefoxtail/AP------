@@ -3,7 +3,7 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
-      -7,
+      -6,
       7,
       -8,
       4
@@ -23,7 +23,39 @@
           "3/4"
         ],
         "color": "BLUE",
-        "label": "f"
+        "label": "f0"
+      },
+      {
+        "id": "step1",
+        "kind": "SQRT",
+        "radicand": [
+          "7",
+          "-4"
+        ],
+        "amplitude": "-1",
+        "offset": "0",
+        "domain": [
+          "-4",
+          "7/4"
+        ],
+        "color": "GREEN",
+        "label": "f1"
+      },
+      {
+        "id": "step2",
+        "kind": "SQRT",
+        "radicand": [
+          "7",
+          "-4"
+        ],
+        "amplitude": "-1",
+        "offset": "-2",
+        "domain": [
+          "-4",
+          "7/4"
+        ],
+        "color": "VIOLET",
+        "label": "f2"
       },
       {
         "id": "final",
@@ -39,12 +71,38 @@
           "6"
         ],
         "color": "WARM",
-        "label": "g"
+        "label": "f3",
+        "weight": "BOLD"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "S",
+          "x": "3/4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "-7/4",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "3/4",
+        "-7/4"
+      ],
+      "y": [
+        "-2"
+      ]
+    }
   },
-  "caption": "원함수와 이동·대칭 후 최종 무리함수의 방향 및 시작점이 서로 달라짐을 비교한다.",
-  "accessibilityDescription": "원함수와 이동·대칭 후 최종 무리함수의 방향 및 시작점이 서로 달라짐을 비교한다.",
+  "caption": "곡선 f0 → f1 → f2 → f3 순으로 오른쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "accessibilityDescription": "곡선 f0 → f1 → f2 → f3 순으로 오른쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -53,6 +111,6 @@
     }
   ],
   "newVisualInformation": [
-    "원함수와 이동·대칭 후 최종 무리함수의 방향 및 시작점이 서로 달라짐을 비교한다."
+    "곡선 f0 → f1 → f2 → f3 순으로 오른쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. S는 처음 시작점, T는 최종 시작점이다."
   ]
 }
