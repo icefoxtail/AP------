@@ -89,7 +89,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-008",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/20_금당중_2학기_기말_중2_유사/q2-problem.svg",
+    "imageAlt": "삼각형 ABC의 변 AC 위에 D, 변 BC 위에 E가 있고 선분 DE가 그어져 있다. 각 A와 각 DEC에 같은 표시가 있고, AD에 4, DC에 6, EC에 5가 적혀 있다.",
+    "imageCaption": "삼각형 ABC에서 ∠A=∠DEC이고 AD=4cm, DC=6cm, EC=5cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -223,7 +227,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-011",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/20_금당중_2학기_기말_중2_유사/q5-problem.svg",
+    "imageAlt": "삼각형 ABC의 세 변 AB, BC, CA의 중점 D, E, F와 세 중점을 이은 선분. AB=10cm, AC=12cm, BC=14cm이다.",
+    "imageCaption": "삼각형 ABC의 세 변 AB, BC, CA의 중점 D, E, F와 세 중점을 이은 선분. AB=10cm, AC=12cm, BC=14cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 6,
@@ -267,7 +275,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/20_금당중_2학기_기말_중2_유사/q6-problem.svg",
+    "imageAlt": "세 평행선 l, m, n과 두 직선. 왼쪽 직선 위에서 l과 m 사이 8cm, l과 n 사이 12cm, 오른쪽 직선 위에서 l과 m 사이 10cm, m과 n 사이 x cm이다.",
+    "imageCaption": "세 평행선 l, m, n과 두 직선. 왼쪽 직선 위에서 l과 m 사이 8cm, l과 n 사이 12cm, 오른쪽 직선 위에서 l과 m 사이 10cm, m과 n 사이 x cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -356,7 +368,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/20_금당중_2학기_기말_중2_유사/q8-problem.svg",
+    "imageAlt": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
+    "imageCaption": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -400,7 +416,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/20_금당중_2학기_기말_중2_유사/q9-problem.svg",
+    "imageAlt": "평행사변형 ABCD에서 M, N은 변 BC, CD의 중점이고, 대각선 BD가 AM, AN과 만나는 점이 E, F이다.",
+    "imageCaption": "평행사변형 ABCD에서 M, N은 변 BC, CD의 중점이고, 대각선 BD가 AM, AN과 만나는 점이 E, F이다.",
+    "imageSize": "full"
   },
   {
     "id": 10,

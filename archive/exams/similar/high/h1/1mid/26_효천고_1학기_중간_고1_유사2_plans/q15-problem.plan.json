@@ -1,0 +1,49 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-4",
+          "5",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "requiredPoints": [
+      {
+        "id": "R1",
+        "x": "1",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "R2",
+        "x": "4",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "V",
+        "x": "5/2",
+        "y": "9/4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "4"
+      ],
+      "y": []
+    }
+  },
+  "caption": "이차함수 y=f(x)의 그래프가 x축과 1, 4에서 만나는 모양을 나타낸 그림이다.",
+  "accessibilityDescription": "포물선이 x축의 1과 4를 지나는 모양이다."
+}

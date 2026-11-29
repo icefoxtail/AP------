@@ -746,7 +746,11 @@ window.questionBank = [
     "solutionImage": "assets/images/26_매산고_1학기_중간_고1_유사2/q15-solution.svg",
     "solutionImageAlt": "이차함수 h(x)=−(x+2)(x−4)의 두 영점 A(−2,0), B(4,0)와 꼭짓점 V(1,9)",
     "solutionImageCaption": "이차함수 h(x)=−(x+2)(x−4)의 두 영점 A(−2,0), B(4,0)와 꼭짓점 V(1,9)",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_매산고_1학기_중간_고1_유사2/q15-problem.svg",
+    "imageAlt": "위로 볼록한 포물선 y=f(x)와 직선 y=g(x)가 x좌표 -2, 4인 두 점에서 만나고, 두 교점에서 x축으로 점선이 내려와 있다.",
+    "imageCaption": "이차함수 y=f(x)의 그래프와 직선 y=g(x)가 x좌표가 -2, 4인 두 점에서 만난다.",
+    "imageSize": "full"
   },
   {
     "id": 16,

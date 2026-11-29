@@ -358,7 +358,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/20_향림중_2학기_기말_중2_유사/q8-problem.svg",
+    "imageAlt": "∠C=90°인 직각삼각형 ABC의 세 변을 한 변으로 하는 정사각형 ACHI, ADEB, BFGC. 정사각형 ACHI의 넓이 25, ADEB의 넓이 169가 적혀 있다.",
+    "imageCaption": "∠C=90°인 직각삼각형 ABC의 세 변을 한 변으로 하는 정사각형 ACHI, ADEB, BFGC. 정사각형 ACHI의 넓이 25, ADEB의 넓이 169가 적혀 있다.",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -627,7 +631,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/20_향림중_2학기_기말_중2_유사/q14-problem.svg",
+    "imageAlt": "세 평행선 l, m, n과 두 직선. 첫 번째 직선에서 l과 n 사이 24, m과 n 사이 9, 두 번째 직선에서 l과 m 사이 10, m과 n 사이 x이다.",
+    "imageCaption": "세 평행선 l, m, n과 두 직선. 첫 번째 직선에서 l과 n 사이 24, m과 n 사이 9, 두 번째 직선에서 l과 m 사이 10, m과 n 사이 x이다.",
+    "imageSize": "full"
   },
   {
     "id": 15,
@@ -1049,6 +1057,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/20_향림중_2학기_기말_중2_유사/q24-problem.svg",
+    "imageAlt": "정사각형 ABCD를 선분 HI를 접는 선으로 하여 C가 변 AD 위의 E에 오도록 접은 그림. DI=5cm, IC=13cm, ED=12cm이다.",
+    "imageCaption": "정사각형 ABCD를 선분 HI를 접는 선으로 하여 C가 변 AD 위의 E에 오도록 접은 그림. DI=5cm, IC=13cm, ED=12cm이다.",
+    "imageSize": "full"
   }
 ];

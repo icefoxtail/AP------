@@ -615,7 +615,11 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "$f(t)=0$의 두 근이 $1,4$이므로 $f(x+a)=0$의 두 근은 $x+a=1$ 또는 $x+a=4$에서 $1-a$, $4-a$이다.\n두 근의 곱은 $(1-a)(4-a)=a^2-5a+4$이다.\n주어진 조건에 의해 $a^2-5a+4=a^2-11$이므로 $-5a=-15$, $a=3$이다. 정답은 ⑤이다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "image": "assets/images/26_효천고_1학기_중간_고1_유사2/q15-problem.svg",
+    "imageAlt": "포물선이 x축의 1과 4를 지나는 모양이다.",
+    "imageCaption": "이차함수 y=f(x)의 그래프가 x축과 1, 4에서 만나는 모양을 나타낸 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 16,
