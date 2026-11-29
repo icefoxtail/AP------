@@ -85,6 +85,7 @@ jobs:
       - name: Fetch the latest main test open list
         if: always()
         continue-on-error: true
+        timeout-minutes: 2
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -108,21 +109,21 @@ jobs:
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
-          REPORT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPORT_SHA: ${{ needs.plan.outputs.checkout_ref }}
         run: |
           warn=""
           if [[ "$EVENT_NAME" == "pull_request" ]]; then warn="--warn-new"; fi
           node tools/ci/test-open-list.mjs --dir "$RUNNER_TEMP/test-shard-results" \
             --baseline "$RUNNER_TEMP/test-open-list-baseline/open-list.json" --sha "$REPORT_SHA" \
-            --out "$RUNNER_TEMP/test-open-list/open-list.json" --markdown "$RUNNER_TEMP/test-open-list/open-list.md" $warn || true
+            --out "$RUNNER_TEMP/test-open-list/open-list.json" --complete-only $warn || true
       - name: Upload the test open list
-        if: always()
+        if: always() && github.event_name == 'push'
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: test-open-list
-          path: ${{ runner.temp }}/test-open-list/
-          if-no-files-found: warn
+          path: ${{ runner.temp }}/test-open-list/open-list.json
+          if-no-files-found: ignore
           retention-days: 30
           overwrite: true
 

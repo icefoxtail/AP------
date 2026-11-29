@@ -3,7 +3,7 @@
 // The single `test` verdict (aggregate-test-shards.mjs) is unchanged.
 //
 //   node tools/ci/test-open-list.mjs --dir <shard results> [--baseline <previous open-list.json>]
-//        [--sha <commit>] [--out <open-list.json>] [--markdown <open-list.md>] [--summary <file>] [--warn-new]
+//        [--sha <commit>] [--out <open-list.json>] [--complete-only] [--markdown <open-list.md>] [--summary <file>] [--warn-new]
 //
 // --warn-new (PR runs): print a ::warning for each failure that the baseline (latest main list) does not have.
 import fs from 'node:fs';
@@ -13,9 +13,29 @@ import { readShardResults } from './aggregate-test-shards.mjs';
 
 export const SCHEMA = 'archive-test-open-list-v1';
 
+function hasFullCoverage(results) {
+  const [first] = results;
+  if (!first || !Number.isInteger(first.of) || first.of < 1 || results.length !== first.of ||
+      !Number.isInteger(first.fullTotal) || first.fullTotal < 1) return false;
+  const shards = new Set();
+  let covered = 0;
+  for (const result of results) {
+    if (result.mode !== 'full' || result.of !== first.of || result.fullTotal !== first.fullTotal ||
+        !Number.isInteger(result.shard) || result.shard < 1 || result.shard > first.of || shards.has(result.shard) ||
+        !Number.isInteger(result.total) || result.total < 1 || !Number.isInteger(result.passed) || result.passed < 0 ||
+        !Array.isArray(result.failed) || !Array.isArray(result.knownFailed) ||
+        result.passed + result.failed.length + result.knownFailed.length !== result.total) return false;
+    shards.add(result.shard);
+    covered += result.total;
+  }
+  return covered === first.fullTotal;
+}
+
+const isBaseline = baseline => baseline?.schema === SCHEMA && baseline.coverageComplete === true && Array.isArray(baseline.entries);
+
 // Pure: shard results (+ optional baseline) -> open list. A test still open keeps the commit where it was first seen.
 export function buildOpenList({ results, sha = null, baseline = null }) {
-  const before = new Map((baseline?.entries || []).map(entry => [entry.test, entry]));
+  const before = new Map((isBaseline(baseline) ? baseline.entries : []).map(entry => [entry.test, entry]));
   const entries = new Map();
   for (const result of [...results].sort((a, b) => a.shard - b.shard)) {
     for (const test of result.failed || []) {
@@ -33,21 +53,22 @@ export function buildOpenList({ results, sha = null, baseline = null }) {
       });
     }
   }
-  return { schema: SCHEMA, sha, entries: [...entries.values()].sort((a, b) => a.test.localeCompare(b.test)) };
+  return { schema: SCHEMA, sha, coverageComplete: hasFullCoverage(results), entries: [...entries.values()].sort((a, b) => a.test.localeCompare(b.test)) };
 }
 
 // Pure: compare two open lists by test name. A missing baseline compares nothing (everything is just "open").
 export function compareOpenLists(current, baseline) {
-  if (!baseline || baseline.schema !== SCHEMA || !Array.isArray(baseline.entries)) {
-    return { baselineAvailable: false, added: [], kept: current.entries, resolved: [] };
+  if (!isBaseline(baseline)) {
+    return { baselineAvailable: false, coverageComplete: current.coverageComplete, added: [], kept: current.entries, resolved: [] };
   }
   const now = new Set(current.entries.map(entry => entry.test));
   const before = new Set(baseline.entries.map(entry => entry.test));
   return {
     baselineAvailable: true,
+    coverageComplete: current.coverageComplete,
     added: current.entries.filter(entry => !before.has(entry.test)),
     kept: current.entries.filter(entry => before.has(entry.test)),
-    resolved: baseline.entries.filter(entry => !now.has(entry.test)),
+    resolved: current.coverageComplete ? baseline.entries.filter(entry => !now.has(entry.test)) : [],
   };
 }
 
@@ -64,12 +85,14 @@ function table(title, rows) {
 // Pure: markdown summary with the three tables (or one table when there is no baseline).
 export function renderMarkdown(comparison, { sha = null, baselineSha = null } = {}) {
   const lines = [`### test OPEN list${sha ? ` @ ${short(sha)}` : ''} (report only, never blocks)`, ''];
+  if (!comparison.coverageComplete) lines.push('Coverage is partial. Resolution was not assessed.', '');
   if (!comparison.baselineAvailable) {
     lines.push('No previous main open list was available; this run\'s failures are listed without comparison.', '');
     lines.push(...table('Open', comparison.kept));
   } else {
     lines.push(`Compared with the latest main list${baselineSha ? ` @ ${short(baselineSha)}` : ''}.`, '');
-    lines.push(...table('New', comparison.added), ...table('Still open', comparison.kept), ...table('Resolved', comparison.resolved));
+    lines.push(...table('New', comparison.added), ...table('Still open', comparison.kept));
+    if (comparison.coverageComplete) lines.push(...table('Resolved', comparison.resolved));
   }
   return lines.join('\n') + '\n';
 }
@@ -87,7 +110,10 @@ function main(args) {
   const comparison = compareOpenLists(current, baseline);
   const markdown = renderMarkdown(comparison, { sha, baselineSha: baseline?.sha });
   const out = option('--out');
-  if (out) { fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true }); fs.writeFileSync(out, JSON.stringify(current, null, 1) + '\n'); }
+  if (out && (!args.includes('--complete-only') || current.coverageComplete)) {
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    fs.writeFileSync(out, JSON.stringify(current, null, 1) + '\n');
+  }
   const md = option('--markdown');
   if (md) { fs.mkdirSync(path.dirname(path.resolve(md)), { recursive: true }); fs.writeFileSync(md, markdown); }
   const summary = option('--summary') || process.env.GITHUB_STEP_SUMMARY;

@@ -11,11 +11,14 @@ const { spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const tool = path.join(root, 'tools/ci/test-open-list.mjs');
 const load = () => import(require('node:url').pathToFileURL(tool).href);
-const shard = (index, failed, failedDetail = {}) => ({ schema: 'archive-test-shard-result-v1', shard: index, of: 2, mode: 'scoped', passed: 3, failed, failedDetail });
+const shard = (index, failed, failedDetail = {}, of = 2) => ({
+  schema: 'archive-test-shard-result-v1', shard: index, of, mode: 'full', total: 3, fullTotal: 3 * of,
+  passed: 3 - failed.length, failed, knownFailed: [], failedDetail
+});
 
 test('new, still open and resolved are told apart; first-seen commit is kept', async () => {
   const { buildOpenList, compareOpenLists, renderMarkdown } = await load();
-  const baseline = buildOpenList({ results: [shard(1, ['tests/a.test.js', 'tests/b.test.js', 'tests/gone.test.js'])], sha: 'old0000000aaa' });
+  const baseline = buildOpenList({ results: [shard(1, ['tests/a.test.js', 'tests/b.test.js', 'tests/gone.test.js'], {}, 1)], sha: 'old0000000aaa' });
   const current = buildOpenList({
     results: [shard(2, ['tests/new.test.js'], { 'tests/new.test.js': { exit: 'exit 1' } }), shard(1, ['tests/a.test.js', 'tests/b.test.js'])],
     sha: 'new0000000bbb', baseline,
@@ -32,6 +35,23 @@ test('new, still open and resolved are told apart; first-seen commit is kept', a
   assert.match(md, /#### New: 1/);
   assert.match(md, /#### Still open: 2/);
   assert.match(md, /#### Resolved: 1/);
+});
+
+test('missing, duplicate and scoped shards cannot resolve prior failures', async () => {
+  const { buildOpenList, compareOpenLists, renderMarkdown } = await load();
+  const baseline = buildOpenList({ results: [shard(1, ['tests/old.test.js'], {}, 1)], sha: 'main' });
+  const first = shard(1, ['tests/new.test.js']);
+  const second = shard(2, []);
+  for (const results of [[], [first], [first, first], [first, { ...second, mode: 'scoped' }], [first, { ...second, fullTotal: 7 }]]) {
+    const current = buildOpenList({ results });
+    const compared = compareOpenLists(current, baseline);
+    assert.strictEqual(current.coverageComplete, false);
+    assert.deepStrictEqual(compared.resolved, []);
+    assert.match(renderMarkdown(compared), /Resolution was not assessed/);
+    assert.doesNotMatch(renderMarkdown(compared), /#### Resolved/);
+  }
+  const invalidBaseline = { ...baseline, coverageComplete: false };
+  assert.strictEqual(compareOpenLists(buildOpenList({ results: [first, second] }), invalidBaseline).baselineAvailable, false);
 });
 
 test('no baseline: list only, no comparison', async () => {
@@ -53,7 +73,7 @@ test('CLI writes open-list.json, warns only for new failures, and exits 0 even o
     fs.mkdirSync(path.join(shards, 'test-shard-1'), { recursive: true });
     fs.writeFileSync(path.join(shards, 'test-shard-1', 'r.json'), JSON.stringify(shard(1, ['tests/a.test.js', 'tests/new.test.js'])));
     const baseline = path.join(dir, 'base.json');
-    fs.writeFileSync(baseline, JSON.stringify({ schema: 'archive-test-open-list-v1', sha: 'base', entries: [{ test: 'tests/a.test.js', firstSeenSha: 'base' }] }));
+    fs.writeFileSync(baseline, JSON.stringify({ schema: 'archive-test-open-list-v1', sha: 'base', coverageComplete: true, entries: [{ test: 'tests/a.test.js', firstSeenSha: 'base' }] }));
     const out = path.join(dir, 'out', 'open-list.json');
     const summary = path.join(dir, 'summary.md');
     const run = spawnSync(process.execPath, [tool, '--dir', shards, '--baseline', baseline, '--sha', 'head', '--out', out, '--summary', summary, '--warn-new'], { encoding: 'utf8' });
@@ -61,6 +81,14 @@ test('CLI writes open-list.json, warns only for new failures, and exits 0 even o
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(out, 'utf8')).entries.map(e => e.test), ['tests/a.test.js', 'tests/new.test.js']);
     assert.deepStrictEqual(run.stdout.split('\n').filter(l => l.startsWith('::warning')), ['::warning title=New test failure (not on main)::tests/new.test.js']);
     assert.match(fs.readFileSync(summary, 'utf8'), /#### New: 1/);
+    const baselineOut = path.join(dir, 'publishable.json');
+    const partial = spawnSync(process.execPath, [tool, '--dir', shards, '--out', baselineOut, '--complete-only'], { encoding: 'utf8' });
+    assert.strictEqual(partial.status, 0);
+    assert.strictEqual(fs.existsSync(baselineOut), false, 'a missing shard must not replace the main baseline');
+    fs.writeFileSync(path.join(shards, 'test-shard-1', 'r.json'), JSON.stringify(shard(1, [], {}, 1)));
+    const complete = spawnSync(process.execPath, [tool, '--dir', shards, '--out', baselineOut, '--complete-only'], { encoding: 'utf8' });
+    assert.strictEqual(complete.status, 0);
+    assert.strictEqual(JSON.parse(fs.readFileSync(baselineOut, 'utf8')).coverageComplete, true);
     const broken = spawnSync(process.execPath, [tool, '--dir', path.join(dir, 'missing'), '--baseline', path.join(dir, 'missing.json'), '--out', path.join(out, 'x', 'y')], { encoding: 'utf8' });
     assert.strictEqual(broken.status, 0, 'the open list never blocks');
   } finally {
