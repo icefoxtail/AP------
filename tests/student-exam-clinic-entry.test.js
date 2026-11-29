@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { test } = require('node:test');
+const { assertLoads } = require('./helpers/html-asset-refs.cjs');
 
 const root = path.resolve(__dirname, '..');
 const student = fs.readFileSync(path.join(root, 'apmath/js/student.js'), 'utf8');
@@ -66,8 +67,9 @@ test('단추는 편집 권한이 있고 틀린 문항이 있는 시험에만 붙
   assert.ok(!/function openStudentClinic|function studentOpenClinic/.test(student));
 });
 
-test('고친 student.js의 ?v=는 apmath/index.html에서 새 값이다', () => {
-  assert.match(indexHtml, /js\/student\.js\?v=20261123-self-study-2/);
+// ?v= 글자는 배포 때 파일 해시로 찍히는 바뀌는 값이라 붙잡지 않는다. 결함은 "안 부른다 / 서로 다른 ?v=로 두 번 부른다"이다.
+test('apmath/index.html이 student.js를 한 가지 주소로 부른다', () => {
+  assertLoads(indexHtml, 'js/student.js', 'apmath/index.html');
 });
 
 // ---------- 시험 여러 개 선택 -> 오답 클리닉 한 번에 ----------

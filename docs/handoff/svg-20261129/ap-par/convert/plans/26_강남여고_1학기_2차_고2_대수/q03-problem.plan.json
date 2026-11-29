@@ -1,0 +1,15 @@
+{"capability":"construction-spike-v1","mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+{"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+{"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"4"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"2"}]}]},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+{"id":"A","op":"POLAR_POINT","inputs":["B","C"],"args":{"length":{"kind":"integer","value":"7"},"angleDeg":{"kind":"integer","value":"135"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"}]},
+"axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
+"displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCA","refs":["C","A"]}],
+"displayPoints":["A","B","C"],
+"planeMarks":{"angles":[{"id":"aB","refs":["A","B","C"],"value":135,"label":"3pi/4","labelKind":"MATH","arcs":1,"factRole":"GIVEN"}],
+"expressionLabels":[{"id":"tAB","ownerSegment":"sAB","text":"7"},{"id":"tBC","ownerSegment":"sBC","text":"4sqrt(2)"}]},
+"caption":"삼각형 ABC에서 AB=7, BC=4√2이고 각 B의 크기는 3π/4이다.",
+"accessibilityDescription":"왼쪽 위 꼭짓점 A, 아래 가운데 꼭짓점 B, 오른쪽 꼭짓점 C로 된 둔각삼각형이다. 변 AB의 길이 7, 변 BC의 길이 4√2, 각 B의 크기 3π/4가 표시되어 있다.",
+"sourceConditions":[{"id":"c1","condition":"삼각형 ABC, AB=7, BC=4√2, ∠ABC=3π/4","mappedTo":["A","B","C"]}],
+"newVisualInformation":["원본의 점 A, B, C, 두 변의 길이 7, 4√2와 끼인각 3π/4를 같은 배치로 옮긴다. 스캔 얼룩은 옮기지 않는다."],
+"sourceQuote":"다음 그림과 같은 삼각형 $ABC$의 넓이를 구하면?",
+"coordinateCanvas":{"width":520,"height":300}}
