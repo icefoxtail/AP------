@@ -87,6 +87,7 @@ jobs:
       actions: write
     outputs:
       skip_register: ${{ steps.handoff.outputs.dispatched }}
+      pages_dispatched_sha: ${{ steps.handoff.outputs.dispatched_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -112,6 +113,7 @@ jobs:
             exit 0
           fi
           gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$PUSH_SHA"
+          printf 'dispatched_sha=%s\n' "$PUSH_SHA" >> "$GITHUB_OUTPUT"
           echo "Pages dispatched for $PUSH_SHA (required lanes current)." >> "$GITHUB_STEP_SUMMARY"
           # Nothing else needed: the register job has no work for this push.
           if [[ "$(node -p "const r=require(process.argv[1]);r.needed===false" "$out/report.json")" == true ]]; then
@@ -167,20 +169,23 @@ jobs:
             --remote origin --branch main --max-attempts 4 \
             --summary-file "$GITHUB_STEP_SUMMARY" --label 'required Archive registration lanes'
       - name: Publish the required-lane snapshot before the long pass
+        id: publish_required
         if: steps.persist_required.outcome == 'success'
         timeout-minutes: 10
         env:
           GH_TOKEN: ${{ github.token }}
           FIRST_SAVE_SHA: ${{ steps.persist_required.outputs.registered_sha }}
           FIRST_SAVE_RESULT: ${{ steps.persist_required.outputs.result }}
+          CLASSIFY_PAGES_SHA: ${{ needs.classify.outputs.pages_dispatched_sha }}
         run: |
           set -euo pipefail
           [[ "$FIRST_SAVE_SHA" =~ ^[a-f0-9]{40}$ ]]
           git checkout --detach "$FIRST_SAVE_SHA"
           out="$WRITER_WORK_DIR/persisted-required"
           node tools/ci/archive-registration-writer.mjs --check --work-dir "$out" > /dev/null
-          if [[ "$(node -p "const r=require(process.argv[1]);r.publishable===true" "$out/report.json")" == true && ( "$FIRST_SAVE_RESULT" == PUSHED || "$GITHUB_EVENT_NAME" != schedule ) ]]; then
+          if [[ "$FIRST_SAVE_SHA" != "${CLASSIFY_PAGES_SHA:-}" && "$(node -p "const r=require(process.argv[1]);r.publishable===true" "$out/report.json")" == true && ( "$FIRST_SAVE_RESULT" == PUSHED || "$GITHUB_EVENT_NAME" != schedule ) ]]; then
             gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$FIRST_SAVE_SHA"
+            printf 'dispatched_sha=%s\n' "$FIRST_SAVE_SHA" >> "$GITHUB_OUTPUT"
           fi
       # When the required lanes were written onto a newer main tip (another merge landed first), this pass would only compute that
       # merge's work, which the registration run queued by its push does from the latest main. Stop here instead of computing it twice.
@@ -230,8 +235,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REGISTERED_MAIN_SHA: ${{ steps.persist.outputs.registered_sha }}
+          CLASSIFY_PAGES_SHA: ${{ needs.classify.outputs.pages_dispatched_sha }}
+          REQUIRED_PAGES_SHA: ${{ steps.publish_required.outputs.dispatched_sha }}
         run: |
           [[ "$REGISTERED_MAIN_SHA" =~ ^[a-f0-9]{40}$ ]]
+          if [[ "$REGISTERED_MAIN_SHA" == "${CLASSIFY_PAGES_SHA:-}" || "$REGISTERED_MAIN_SHA" == "${REQUIRED_PAGES_SHA:-}" ]]; then
+            echo "Pages was already dispatched for $REGISTERED_MAIN_SHA in this registration run."
+            exit 0
+          fi
           gh workflow run archive-pages-release.yml --ref main -f registered_main_sha="$REGISTERED_MAIN_SHA"
       - name: Report incomplete required registration without publishing
         if: steps.persist.outcome == 'success' && steps.registered.outputs.publishable != 'true'
