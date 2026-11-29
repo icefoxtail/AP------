@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{C}=90^\\circ$, $\\overline{\\text{AB}}=6$, $\\overline{\\text{BC}}=3\\sqrt{3}$이므로 $$\\overline{\\text{AC}} = \\sqrt{6^2 - (3\\sqrt{",
+    "solutionImageCaption": "해설 관계: 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{C}=90^\\circ$, $\\overline{\\text{AB}}=6$, $\\overline{\\text{BC}}=3\\sqrt{3}$이므로 $$\\overline{\\text{AC}} = \\sqrt{6^2 - (3\\sqrt{",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -94,7 +98,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-056",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 직각삼각형 ABC에서 각 A가 직각이고 세 변 AB, AC, BC의 길이가 각각 4, 3, 5로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 직각삼각형 ABC에서 각 A가 직각이고 세 변 AB, AC, BC의 길이가 각각 4, 3, 5로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -188,7 +196,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-058",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 직각삼각형 ABC에서 CD가 AB에 수직이고, 각 ACD는 x, 각 BCD는 y로 표시되어 있다. AC는 5, BC는 12이다.",
+    "solutionImageCaption": "해설 관계: 직각삼각형 ABC에서 CD가 AB에 수직이고, 각 ACD는 x, 각 BCD는 y로 표시되어 있다. AC는 5, BC는 12이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -283,7 +295,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-060",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 반지름의 길이가 1인 사분원에서 중심각이 40도일 때의 삼각비를 나타낸 그림이다.",
+    "solutionImageCaption": "해설 관계: 반지름의 길이가 1인 사분원에서 중심각이 40도일 때의 삼각비를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -331,7 +347,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 삼각형 ABC의 꼭짓점 A에서 변 BC에 내린 수선의 발이 D이고, 선분 AB의 길이는 6루트2 센티미터, 각 B는 45도, 각 C는 60도이다.",
+    "solutionImageCaption": "해설 관계: 삼각형 ABC의 꼭짓점 A에서 변 BC에 내린 수선의 발이 D이고, 선분 AB의 길이는 6루트2 센티미터, 각 B는 45도, 각 C는 60도이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -379,7 +399,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-056",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 삼각형 ABC에서 변 AC의 길이가 8, 변 BC의 길이가 10으로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 삼각형 ABC에서 변 AC의 길이가 8, 변 BC의 길이가 10으로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -428,7 +452,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-063",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 해안가의 두 지점 A, B 사이의 거리가 100 m이고, 바다 위의 C를 바라본 각이 A에서 60도, B에서 75도인 삼각형 ABC가 그려져 있다.",
+    "solutionImageCaption": "해설 관계: 해안가의 두 지점 A, B 사이의 거리가 100 m이고, 바다 위의 C를 바라본 각이 A에서 60도, B에서 75도인 삼각형 ABC가 그려져 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -477,7 +505,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-064",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 지면 위에 B, D, C가 이 순서로 놓여 있고, B와 D에서 건물의 꼭대기 A를 올려다본 각이 각각 30도와 45도이며, B와 D 사이의 거리가 20 m이다.",
+    "solutionImageCaption": "해설 관계: 지면 위에 B, D, C가 이 순서로 놓여 있고, B와 D에서 건물의 꼭대기 A를 올려다본 각이 각각 30도와 45도이며, B와 D 사이의 거리가 20 m이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -525,7 +557,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-065",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 정사각형 ABCD에서 변 AD의 중점 M과 변 CD의 중점 N을 잡고, B와 M, B와 N을 잇는 선분을 그린 그림이다. 한 변의 길이는 8 cm이고 각 MBN은 x로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 정사각형 ABCD에서 변 AD의 중점 M과 변 CD의 중점 N을 잡고, B와 M, B와 N을 잇는 선분을 그린 그림이다. 한 변의 길이는 8 cm이고 각 MBN은 x로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -574,7 +610,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-066",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 삼각형 ABC에서 변 BC의 길이가 9 cm이고, 꼭짓점 B의 각이 60도로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 삼각형 ABC에서 변 BC의 길이가 9 cm이고, 꼭짓점 B의 각이 60도로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -669,7 +709,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-072",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 원 O의 두 현 AB와 CD에 대하여 중심 O에서 각 현에 내린 수선의 발이 각각 M, N이다. M과 N에 직각 표시가 있고, 선분 OM과 ON에는 같은 길이라는 표시가 되어 있다.",
+    "solutionImageCaption": "해설 관계: 원 O의 두 현 AB와 CD에 대하여 중심 O에서 각 현에 내린 수선의 발이 각각 M, N이다. M과 N에 직각 표시가 있고, 선분 OM과 ON에는 같은 길이라는 표시가 되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -715,7 +759,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-073",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 반지름이 14 cm인 원 모양의 종이에서 현 AB를 접는 선으로 접었을 때, 접힌 호 AB가 원의 중심 O를 지나는 모양을 나타낸 그림이다.",
+    "solutionImageCaption": "해설 관계: 반지름이 14 cm인 원 모양의 종이에서 현 AB를 접는 선으로 접었을 때, 접힌 호 AB가 원의 중심 O를 지나는 모양을 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -763,7 +811,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-069-S2P-9483",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 반지름이 10 cm인 원의 일부에서 현 AB의 중점 H를 지나 이 현에 수직인 선이 호와 만나는 점을 P라 한 그림이다. 선분 HP의 길이는 4 cm이다.",
+    "solutionImageCaption": "해설 관계: 반지름이 10 cm인 원의 일부에서 현 AB의 중점 H를 지나 이 현에 수직인 선이 호와 만나는 점을 P라 한 그림이다. 선분 HP의 길이는 4 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -811,7 +863,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 원의 중심 O에서 현 AB에 내린 수선의 발이 M인 그림이다. 두 현 AB와 CD의 길이가 같고 OM의 길이가 8 cm이며, 색칠한 삼각형 OCD의 넓이는 48제곱센티미터이다.",
+    "solutionImageCaption": "해설 관계: 원의 중심 O에서 현 AB에 내린 수선의 발이 M인 그림이다. 두 현 AB와 CD의 길이가 같고 OM의 길이가 8 cm이며, 색칠한 삼각형 OCD의 넓이는 48제곱센티미터이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -859,7 +915,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-068",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 원 O 밖의 점 P에서 원에 그은 두 접선이 A, B에서 접하고, 선분 PO가 원과 만나는 점이 C인 그림이다. 원의 반지름은 5 cm이고 PC는 8 cm이다.",
+    "solutionImageCaption": "해설 관계: 원 O 밖의 점 P에서 원에 그은 두 접선이 A, B에서 접하고, 선분 PO가 원과 만나는 점이 C인 그림이다. 원의 반지름은 5 cm이고 PC는 8 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -908,7 +968,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-069",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 원 O 밖의 점 P에서 그은 두 접선 PA, PB가 A, B에서 접하고 각 P가 60도인 그림이다. 선분 OA의 길이는 8 cm이다.",
+    "solutionImageCaption": "해설 관계: 원 O 밖의 점 P에서 그은 두 접선 PA, PB가 A, B에서 접하고 각 P가 60도인 그림이다. 선분 OA의 길이는 8 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -957,7 +1021,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-070",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 선분 AB를 지름으로 하는 원 O에 세 선분 AD, BC, CD가 접하는 그림이다. AD는 4 cm, BC는 6 cm이다.",
+    "solutionImageCaption": "해설 관계: 선분 AB를 지름으로 하는 원 O에 세 선분 AD, BC, CD가 접하는 그림이다. AD는 4 cm, BC는 6 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1006,7 +1074,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-071",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 원 O가 삼각형 ABC의 내접원이고 변 AB, BC, CA에 각각 D, E, F에서 접하는 그림이다. AB는 11 cm, AC는 13 cm, AD는 6 cm이다.",
+    "solutionImageCaption": "해설 관계: 원 O가 삼각형 ABC의 내접원이고 변 AB, BC, CA에 각각 D, E, F에서 접하는 그림이다. AB는 11 cm, AC는 13 cm, AD는 6 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1046,7 +1118,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-058",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: (1) $0^\\circ < \\angle A < 90^\\circ$이고 $\\tan A = \\frac{3}{1}$이므로 밑변이 $1$, 높이가 $3$인 직각삼각형에서 빗변은 $\\sqrt{1^2+3^2}=\\sqrt{10}$이다. 따라서 $\\sin A = \\frac{3}{\\sqrt{10",
+    "solutionImageCaption": "해설 관계: (1) $0^\\circ < \\angle A < 90^\\circ$이고 $\\tan A = \\frac{3}{1}$이므로 밑변이 $1$, 높이가 $3$인 직각삼각형에서 빗변은 $\\sqrt{1^2+3^2}=\\sqrt{10}$이다. 따라서 $\\sin A = \\frac{3}{\\sqrt{10",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1132,7 +1208,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-069-S2P-9483",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 원 O 밖의 점 Q에서 원에 그은 두 접선이 C, D에서 접하는 그림이다. 두 접선 QC와 QD, 두 반지름 OC와 OD, 선분 QO가 보인다.",
+    "solutionImageCaption": "해설 관계: 원 O 밖의 점 Q에서 원에 그은 두 접선이 C, D에서 접하는 그림이다. 두 접선 QC와 QD, 두 반지름 OC와 OD, 선분 QO가 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1175,6 +1255,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_팔마중_2학기_중간_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 원 O에 내접하는 삼각형 ABC에서 중심 O에서 두 현 AB, AC에 내린 수선의 발이 D, E인 그림이다. DO와 EO의 길이는 같고 DO는 3 cm이며 각 B는 60도, 각 A는 x로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 원 O에 내접하는 삼각형 ABC에서 중심 O에서 두 현 AB, AC에 내린 수선의 발이 D, E인 그림이다. DO와 EO의 길이는 같고 DO는 3 cm이며 각 B는 60도, 각 A는 x로 표시되어 있다.",
+    "solutionImageSize": "full"
   }
 ];
