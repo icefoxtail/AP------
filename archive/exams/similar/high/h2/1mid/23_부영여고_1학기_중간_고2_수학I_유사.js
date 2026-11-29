@@ -733,12 +733,7 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": "",
-    "solutionImage": "assets/images/23_부영여고_1학기_중간_고2_수학I_유사/q16-solution.svg",
-    "solutionImageAlt": "−1에서 1까지의 닫힌 정의역에 그린 아래로 열린 포물선에 꼭짓점 (−1/2,13/4)과 양 끝점의 실제 높이가 표시되어 있다.",
-    "solutionImageCaption": "t=cos x의 범위 −1≤t≤1에서 k=−t²−t+3이다. 꼭짓점 (−1/2,13/4)이 최댓값, 오른쪽 끝 (1,1)이 최솟값이므로 b−a=9/4다.",
-    "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "variationType": ""
   },
   {
     "id": 17,

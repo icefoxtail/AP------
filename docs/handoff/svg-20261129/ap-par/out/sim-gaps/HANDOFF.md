@@ -24,8 +24,3 @@
 5. 연결: keys 파일·js 목록 만들고 `bash D:/AP-par/tools/claim.sh sim-gaps <js...>` → `bash D:/AP-par/tools/refresh-own.sh sim-gaps js-prN.txt` → `node link.mjs keys-prN.txt paths-prN.txt` → `bash D:/AP-par/tools/commit-own.sh sim-gaps <브랜치> msgN.txt paths-prN.txt` → gh pr create → 대기열 `<번호> <sha>`.
 - runs/a-*: 지시 변경 전 기존 plan 렌더 시도(중단·폐기, render-farm 몫). 무시.
 - 관련 테스트: archive-inline-image-inventory 실패는 공유 폴더에서 다른 라인이 고친 원본 24_순천여고 q12 건(이 라인 무관).
-
-## 22:00 추가 연장 (22:01~22:12)
-- 22:01에 지시를 받아 남은 시간이 11분뿐이었다. 복사 가능 후보 두 개(26_강남여고 유사2 q7, 26_효천고 대수 유사2 q23)를 열어 보니 같은 번호 유사 plan이 EXEMPT여서 SKIP 처리했다(result.tsv). 새로 렌더하거나 PR로 낸 것은 없다.
-- 복사 가능 25키가 remaining.tsv에 남아 있다. 대부분 해설 plan(qNN-solution.plan.json)에서 문제 패널만 덜어 쓰는 종류다(정답·풀이 요소를 빼야 함). 25_제일고 2중간 확통 6키는 stat-chart다.
-- (22:20 연장) #3655 MERGED, claim 해제. 21_팔마중 2기말 중2 유사 q1(두 패널) PR #3677 head 6b3e1745b4727b6835d830c5c37327839e2265b6 대기열 — 병합 뒤 `bash D:/AP-par/tools/release.sh sim-gaps $(cat D:/AP-par/out/sim-gaps/js-pr4.txt)`. 26_동산중 1기말 q6 SKIP(정답 노출). 복사 가능 남은 23키(remaining.tsv, note 빈 칸·src_plan 있음).

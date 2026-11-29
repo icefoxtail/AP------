@@ -323,11 +323,7 @@ window.questionBank = [
     "content": "함수 $y=\\log_3(x-a)+b$의 그래프가 다음 그림과 같고 직선 $x=1$이 이 그래프의 점근선일 때, 실수 $a, b$의 값을 구하시오.\n<img src=\"q11.png\" />",
     "choices": [],
     "answer": "$a=1,\\ b=2$",
-    "solution": "함수 $y=\\log_3(x-a)+b$의 그래프의 점근선은 직선 $x=a$이다. 직선 $x=1$이 점근선이므로 $a=1$이다.\n그래프가 점 $(4,\\ 3)$을 지나므로 $3=\\log_3(4-1)+b=1+b$에서 $b=2$이다.",
-    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_대단원학습평가_고2/q11-solution.svg",
-    "solutionImageAlt": "오른쪽으로 증가하는 로그곡선, x=1에 세로 점선 점근선, (4,3)을 축에 연결하는 두 점선과 계산된 이동량.",
-    "solutionImageCaption": "점근선 x=1에서 a=1, 곡선 위 점 (4,3)에서 b=2를 결정한다.",
-    "solutionImageSize": "full"
+    "solution": "함수 $y=\\log_3(x-a)+b$의 그래프의 점근선은 직선 $x=a$이다. 직선 $x=1$이 점근선이므로 $a=1$이다.\n그래프가 점 $(4,\\ 3)$을 지나므로 $3=\\log_3(4-1)+b=1+b$에서 $b=2$이다."
   },
   {
     "id": 12,

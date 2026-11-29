@@ -1,3 +1,3 @@
-한 것: EXPRESSION kind 추가·테스트·예제 3장·분류표·HANDOFF, push e882386d
-남은 것: 입체 가변 단면, conics 3곡선, exp regions, 사인 라벨 끄기, 매개곡선
-예상 남은 시간: 종료(인계)
+한 것: 작업 폴더·전수 목록(raw 253건) 작성, 정규분포·통계그림은 기존 기능(plan-only) 확인
+남은 것: classify.tsv, 일반식 곡선(EXPRESSION) multi-curve 추가·테스트·예제, plan-only.tsv
+예상 남은 시간: 약 3시간 (18:45 기준)

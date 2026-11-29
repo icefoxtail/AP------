@@ -44,11 +44,7 @@ window.questionBank = [
     "integrationPattern": "MULTI_STEP",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 1,
-    "variationType": "NUMERIC",
-    "image": "assets/images/21_팔마중_2학기_기말_중2_유사/q1-problem.svg",
-    "imageAlt": "그림 1: 삼각형 ABC에서 DE∥BC, AD=x, DB=4, EC=5, AC=15(cm). 그림 2: AB, AC의 연장선 위의 D, E에 대해 DE∥BC, ED=4, EA=3, BC=8, AC=y(cm).",
-    "imageCaption": "그림 1: 삼각형 ABC에서 DE∥BC, AD=x, DB=4, EC=5, AC=15(cm). 그림 2: AB, AC의 연장선 위의 D, E에 대해 DE∥BC, ED=4, EA=3, BC=8, AC=y(cm).",
-    "imageSize": "full"
+    "variationType": "NUMERIC"
   },
   {
     "id": 2,

@@ -39,11 +39,7 @@ window.questionBank = [
     "conditionKeys": [
       "COND_NATURAL_NUMBER"
     ],
-    "integrationPattern": "SEQUENTIAL",
-    "image": "assets/images/미적분II_264_정적분과급수의활용_고2_유형은행1/q1-problem.svg",
-    "imageAlt": "예: n+k=2에서 y=x+2와 x축을 잇는 세로 AB=4, 오른쪽으로 폭 3인 직사각형.",
-    "imageCaption": "예: n+k=2에서 y=x+2와 x축을 잇는 세로 AB=4, 오른쪽으로 폭 3인 직사각형.",
-    "imageSize": "full"
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 2,

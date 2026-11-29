@@ -267,11 +267,7 @@ window.questionBank = [
     "image": "assets/images/미래엔_대수_지수함수와로그함수_대단원마무리_고2/q9-problem.svg",
     "imageAlt": "x축과 -1에서 만나고 y=-1에 가까워지는 주어진 지수함수 그래프",
     "imageCaption": "x축과 -1에서 만나고 y=-1에 가까워지는 주어진 지수함수 그래프",
-    "imageSize": "full",
-    "solutionImage": "assets/images/미래엔_대수_지수함수와로그함수_대단원마무리_고2/q9-solution.svg",
-    "solutionImageAlt": "지수함수 y=3^(x+1)-1은 점 (-1,0)과 (0,2)를 지나고 점근선은 y=-1이다.",
-    "solutionImageCaption": "x절편과 점근선으로 지수함수의 평행이동량을 결정한 해설 그래프",
-    "solutionImageSize": "full"
+    "imageSize": "full"
   },
   {
     "id": 10,
@@ -363,11 +359,7 @@ window.questionBank = [
     "image": "assets/images/미래엔_대수_지수함수와로그함수_대단원마무리_고2/q12-problem.svg",
     "imageAlt": "로그곡선과 직선 y=x 사이의 수평·수직 점선 대응과 미지 눈금 a,b,c",
     "imageCaption": "로그곡선과 직선 y=x 사이의 수평·수직 점선 대응과 미지 눈금 a,b,c",
-    "imageSize": "full",
-    "solutionImage": "assets/images/미래엔_대수_지수함수와로그함수_대단원마무리_고2/q12-solution.svg",
-    "solutionImageAlt": "로그곡선과 y=x의 점선 이동에 의해 a는 1, b는 2, c는 4로 정해진다.",
-    "solutionImageCaption": "해설: a=1, b=2, c=4인 점선 대응. 합은 발문·해설 문장에만 표시",
-    "solutionImageSize": "full"
+    "imageSize": "full"
   },
   {
     "id": 13,

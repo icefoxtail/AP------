@@ -677,39 +677,6 @@
         return counts;
     }
 
-    // 문항 집계 키마다 "그 문항을 본 학생" 집합을 모은다(공통 오답의 모수).
-    // 같은 UID가 여러 시험 묶음(재시험·조립 시험지)에 걸쳐도 학생은 한 번만 센다.
-    function addSessionExposure(ctx, session, studentId, sourceCohorts, gradeData = null) {
-        const questionCount = Math.max(0, Number(session.question_count || 0));
-        for (let questionNo = 1; questionNo <= questionCount; questionNo++) {
-            const snapshot = findQuestionSnapshot(ctx, session, questionNo, gradeData);
-            const identity = getSourceIdentity(snapshot);
-            const key = getWrongItemSourceKey({
-                archiveFile: getSessionArchiveFile(session),
-                questionNo,
-                displayQuestionNo: questionNo,
-                ...identity,
-                examTitle: session.exam_title || '',
-                examDate: session.exam_date || ''
-            }, ctx);
-            if (!sourceCohorts.has(key)) sourceCohorts.set(key, new Set());
-            sourceCohorts.get(key).add(studentId);
-        }
-    }
-
-    function buildClassSourceCohorts(ctx, classId, selectedExamKeys, selectedStudentIds) {
-        const selectedStudents = new Set((selectedStudentIds || []).map(id => String(id)));
-        const sourceCohorts = new Map();
-        (selectedExamKeys || []).forEach(examKey => {
-            getSessionsForExamGroup(ctx, classId, examKey).forEach(session => {
-                const studentId = String(session.student_id || '');
-                if (!studentId || (selectedStudents.size && !selectedStudents.has(studentId))) return;
-                addSessionExposure(ctx, session, studentId, sourceCohorts);
-            });
-        });
-        return sourceCohorts;
-    }
-
     function buildGradeWrongSource(ctx, classId, selectedExamKeys) {
         const gradeStudents = getGradeStudents(ctx, classId);
         const studentMap = new Map(gradeStudents.map(student => [String(student.id), student]));
@@ -727,7 +694,21 @@
             sessions.forEach(session => {
                 const studentId = String(session.student_id || '');
                 if (!studentId || !studentMap.has(studentId)) return;
-                addSessionExposure(ctx, session, studentId, sourceCohorts, gradeData);
+                const questionCount = Math.max(0, Number(session.question_count || 0));
+                for (let questionNo = 1; questionNo <= questionCount; questionNo++) {
+                    const snapshot = findQuestionSnapshot(ctx, session, questionNo, gradeData);
+                    const identity = getSourceIdentity(snapshot);
+                    const key = getWrongItemSourceKey({
+                        archiveFile: getSessionArchiveFile(session),
+                        questionNo,
+                        displayQuestionNo: questionNo,
+                        ...identity,
+                        examTitle: session.exam_title || '',
+                        examDate: session.exam_date || ''
+                    }, ctx);
+                    if (!sourceCohorts.has(key)) sourceCohorts.set(key, new Set());
+                    sourceCohorts.get(key).add(studentId);
+                }
             });
 
             sessions.forEach(session => {
@@ -832,10 +813,8 @@
         });
 
         return Object.values(map).map(item => {
-            // 틀린 학생은 그 문항을 본 학생이다(응시 문항 수가 비어 있는 옛 자료에서도 모수가 오답 수보다 작지 않게).
             const total = sourceCohorts?.has(item.itemKey)
-                ? new Set([...sourceCohorts.get(item.itemKey), ...item.wrongStudents.map(row => String(row.studentId))]).size
-                : Number(item.totalCount || 0);
+                ? sourceCohorts.get(item.itemKey).size : Number(item.totalCount || 0);
             return {
                 ...item,
                 totalCount: total,
@@ -863,8 +842,7 @@
         const allClassStudentIds = getClassStudents(ctx, classId).map(student => String(student.id));
         const classCohortWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, allClassStudentIds, { excludeEmpty: true });
         const classCohortCounts = buildExamCohortCounts(ctx, classId, selectedExamKeys, allClassStudentIds);
-        const classSourceCohorts = buildClassSourceCohorts(ctx, classId, selectedExamKeys, allClassStudentIds);
-        const classWrongItems = buildClassWrongItems(classCohortWrongItems, classCohortCounts, classSourceCohorts, ctx);
+        const classWrongItems = buildClassWrongItems(classCohortWrongItems, classCohortCounts, null, ctx);
         const gradeSource = mode === 'grade'
             ? buildGradeWrongSource(ctx, classId, selectedExamKeys)
             : { cohortCounts: {}, studentWrongItems: [] };

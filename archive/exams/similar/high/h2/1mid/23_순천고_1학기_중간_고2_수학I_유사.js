@@ -184,11 +184,7 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-004",
     "sourceQid": null,
-    "variationType": "",
-    "solutionImage": "assets/images/23_순천고_1학기_중간_고2_수학I_유사/q4-solution.svg",
-    "solutionImageAlt": "원점의 왼쪽과 오른쪽에 각각 한 개씩 놓인 로그 곡선은 y축 대칭이며 x=0에서 정의되지 않는다.",
-    "solutionImageCaption": "log(x²)=2log|x|이며 x=0만 제외한다. x<0과 x>0에서 두 로그 가지가 y축에 대칭이고 x=0이 공통 수직 점근선이다.",
-    "solutionImageSize": "full"
+    "variationType": ""
   },
   {
     "id": 5,

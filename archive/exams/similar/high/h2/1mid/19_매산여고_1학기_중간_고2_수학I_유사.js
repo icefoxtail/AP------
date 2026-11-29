@@ -848,11 +848,7 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": "",
-    "solutionImage": "assets/images/19_매산여고_1학기_중간_고2_수학I_유사/q19-solution.svg",
-    "solutionImageAlt": "t=sin x∈[−1,1]에서 a=2t²+2t−2의 최솟값은 −5/2, 최댓값은 2이므로 pq=−5이다.",
-    "solutionImageCaption": "t=sin x∈[−1,1]에서 a=2t²+2t−2의 최솟값은 −5/2, 최댓값은 2이므로 pq=−5이다.",
-    "solutionImageSize": "full"
+    "variationType": ""
   },
   {
     "id": 20,

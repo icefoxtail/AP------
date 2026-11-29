@@ -546,11 +546,7 @@ window.questionBank = [
     "subUnitKey": "M1-04-COORDINATE_PLANE",
     "subUnit": "좌표평면",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/AP수학학원_1학기_기말_중1_기말고사/q19-solution.svg",
-    "solutionImageAlt": "t=0,20,40,60분에 높이가 5m이고 t=10,30,50분에 30m인 세 주기 곡선이다. 한 바퀴는 20분이다.",
-    "solutionImageCaption": "최저점으로 돌아오는 데 20분이 걸려 한 바퀴 30분이라는 ⑤는 틀리다. 30m 높이는 10분, 30분, 50분에 나타난다.",
-    "solutionImageSize": "full"
+    "subUnitClassificationDepth": "complete_rule"
   },
   {
     "id": 20,
