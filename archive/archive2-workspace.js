@@ -162,7 +162,8 @@
   }
   function render() {
     dropStaleDeferredClick();
-    if (state.view !== "home") Boot?.demand?.();
+    // 클리닉 란은 문항 자료(카탈로그)를 읽지 않으므로 받기를 재촉하지 않는다.
+    if (state.view !== "home" && state.view !== "clinic") Boot?.demand?.();
     // Reuse scope counts only within this render. Every interaction rechecks
     // the current filters, catalog quality gates and previous-round exclusions.
     V.scopeRenderCache = null;
@@ -195,8 +196,8 @@
   }
   const isAuthError = (error) => error?.status === 401 || error?.status === 403;
   function loginNoticeMarkup(kind) {
-    const saved = kind === "saved";
-    return `<section class="panel login-notice" data-login-notice="${kind}">${window.Archive2Navigation?.libraryTabs?.(kind) || ""}<h1>${saved ? "보관함" : "출제 내역"}</h1><p>선생님 계정으로 로그인하면 ${saved ? "보관함" : "출제 내역"}을 볼 수 있습니다.</p><p><a class="button-like primary" href="../apmath/" target="_blank" rel="noopener">선생님 로그인</a></p><p class="muted">로그인한 뒤 이 화면으로 돌아오면 됩니다.</p></section>`;
+    const label = kind === "saved" ? "보관함" : kind === "clinic" ? "클리닉" : "출제 내역";
+    return `<section class="panel login-notice" data-login-notice="${kind}">${window.Archive2Navigation?.libraryTabs?.(kind) || ""}<h1>${label}</h1><p>선생님 계정으로 로그인하면 ${label}을 볼 수 있습니다.</p><p><a class="button-like primary" href="../apmath/" target="_blank" rel="noopener">선생님 로그인</a></p><p class="muted">로그인한 뒤 이 화면으로 돌아오면 됩니다.</p></section>`;
   }
   function showLoginNotice(kind) {
     hideErrorToast();
@@ -238,6 +239,20 @@
           const failure = describeError(error, "문제지를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.");
           $("content").innerHTML = `<section class="panel">${window.Archive2Navigation?.libraryTabs?.("saved") || ""}<h1>보관함</h1><p class="callout danger" role="alert">${esc(failure.message)}</p>${failure.hasDetail && window.Archive2ErrorDetail ? window.Archive2ErrorDetail.markup(failure) : ""}<p><button type="button" class="primary" data-action="library-reload">다시 시도</button></p></section>`;
         });
+      return;
+    }
+    if (state.view === "clinic") {
+      // 클리닉 란: 카탈로그 없이 서버의 클리닉 출제 현황만 읽는다(archive2-clinic.js). 주소·뒤로 가기는 이 파일이 맡는다.
+      syncViewNavigation();
+      if (!window.Archive2Clinic) {
+        $("content").innerHTML = '<section class="panel"><h1>클리닉</h1><p class="callout danger" role="alert">클리닉 화면을 구성하는 파일을 받지 못했습니다. 새로고침해 주세요.</p></section>';
+        return;
+      }
+      window.Archive2Clinic.render($("content"), {
+        teacherOk: teacherSessionOk, loginNotice: loginNoticeMarkup, urlState, replaceUrlState,
+        active: () => state.view === "clinic",
+      });
+      Boot?.refresh?.();
       return;
     }
     if (!state.catalog) {
@@ -356,6 +371,9 @@
       if (state.recentClassId) url.searchParams.set("class", state.recentClassId);
       if (state.recentSelectedAssignmentId)
         url.searchParams.set("assignment_id", state.recentSelectedAssignmentId);
+    } else if (state.view === "clinic") {
+      for (const [key, value] of Object.entries(window.Archive2Clinic?.routeParams?.() || {}))
+        url.searchParams.set(key, value);
     } else if (state.view === "saved") {
       if (state.savedPaperId) url.searchParams.set("paper_id", state.savedPaperId);
       if (state.savedLibraryStatusFilter !== "ACTIVE")
@@ -1539,7 +1557,7 @@
       state.selected = [];
       state.rows = [];
     }
-    state.view = ["home", "find", "compose", "saved", "recent", "health", "five-minute", "subunit-test", "unit-test", "monthly-test", "diagnostic"].includes(p.get("view"))
+    state.view = ["home", "find", "compose", "saved", "recent", "clinic", "health", "five-minute", "subunit-test", "unit-test", "monthly-test", "diagnostic"].includes(p.get("view"))
       ? p.get("view")
       : "home";
     if (isQuickAssessmentView()) {

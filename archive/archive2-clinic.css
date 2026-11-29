@@ -1,0 +1,80 @@
+/* 클리닉 란. 줄 모양·상태 알약·거르기 탭은 학생 포털의 오답 클리닉 목록(portal-assignment-*, omr-filter-tab, status-done/pending)과 거의 같게 하고,
+   색·간격은 archive2-tokens.css의 값을 쓴다. 학생 포털 파일은 건드리지 않는다. */
+body[data-archive-view="clinic"] .clinic-surface { max-width: 1160px; margin-inline: auto; min-width: 0; }
+.clinic-surface .cl-intro { margin-bottom: 16px; gap: 12px; }
+.clinic-surface .cl-intro p { margin-block: 5px 0; font-size: .85rem; }
+.clinic-surface .cl-intro .actions { flex-wrap: wrap; gap: 6px; }
+.clinic-surface .cl-panel { padding: 18px; }
+.clinic-surface .cl-note { margin: 8px 0; font-size: .85rem; line-height: 1.5; }
+.clinic-surface .cl-class-title { margin: 14px 0 10px; font-size: 1rem; }
+
+/* 반 칩: PC는 줄바꿈, 폰은 한 줄로 옆으로 밀어 본다 */
+.clinic-surface .cl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.clinic-surface .cl-chip { flex: 0 0 auto; min-height: 44px; padding: 0 16px; font-size: .9rem; white-space: nowrap; }
+
+/* 학생별 | 출제별, 거르기 탭 (portal omr-filter-tab) */
+.clinic-surface .cl-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 12px; }
+.clinic-surface .cl-tab { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink-2); font-size: 14px; font-weight: 500; }
+.clinic-surface .cl-tab:hover { background: var(--chip); }
+.clinic-surface .cl-tab[aria-pressed="true"] { color: var(--brand-ink); background: var(--brand-soft); border-color: var(--brand); font-weight: 700; }
+.clinic-surface .cl-count { display: inline-flex; min-width: 20px; justify-content: center; padding: 0 6px; border-radius: 10px; background: var(--chip); color: var(--ink-2); font-size: 12px; line-height: 20px; }
+.clinic-surface .cl-by > .small { margin-left: auto; }
+.clinic-surface .cl-link { min-height: 32px; padding: 0 10px; border-width: 1px; font-size: .8rem; }
+
+/* 학생 목록 + 상세 */
+.clinic-surface .cl-split { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.clinic-surface .cl-pane { min-width: 0; }
+.clinic-surface .cl-students { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.clinic-surface .cl-student { position: relative; width: 100%; min-height: 56px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; padding: 8px 44px 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); color: var(--ink); text-align: left; font-weight: 500; }
+.clinic-surface .cl-student:hover { background: var(--chip); }
+.clinic-surface .cl-student[aria-pressed="true"] { background: var(--selected); border-color: var(--ink); }
+.clinic-surface .cl-student-name { font-weight: 700; font-size: 1rem; overflow-wrap: anywhere; }
+.clinic-surface .cl-student-meta { color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.clinic-surface .cl-badge { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-size: 13px; font-weight: 700; line-height: 24px; text-align: center; }
+.clinic-surface .cl-detail-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.clinic-surface .cl-detail-head h2 { margin: 0; font-size: 1.1rem; }
+.clinic-surface .cl-back { display: none; }
+
+/* 줄 (portal-assignment-row) */
+.clinic-surface .cl-list { display: grid; gap: 12px; }
+.clinic-surface .cl-row { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); min-width: 0; }
+.clinic-surface .cl-line { font-size: 1rem; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.clinic-surface .cl-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.clinic-surface .cl-pill { display: inline-flex; align-items: center; min-height: 26px; max-width: 100%; padding: 3px 8px; border-radius: 6px; background: var(--chip); color: var(--ink-2); font-size: 12px; line-height: 1.5; font-weight: 500; }
+.clinic-surface .cl-pill.status-done { background: var(--good-bg); color: var(--good); }
+.clinic-surface .cl-pill.status-pending { background: var(--warn-bg); color: var(--warn); }
+.clinic-surface .cl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.clinic-surface .cl-actions .small { min-width: 72px; padding: 0 14px; font-size: 13px; }
+
+/* 출제별 */
+.clinic-surface .cl-set { padding: 0; overflow: hidden; }
+.clinic-surface .cl-set-head { display: block; width: 100%; min-height: 0; padding: 16px; border: 0; border-radius: 0; background: var(--surface); text-align: left; font-weight: 500; color: var(--ink); }
+.clinic-surface .cl-set-head:hover { background: var(--chip); }
+.clinic-surface .cl-set-head[aria-expanded="true"] { background: var(--chip); }
+.clinic-surface .cl-set-students { list-style: none; margin: 0; padding: 4px 16px 12px; border-top: 1px solid var(--line); }
+.clinic-surface .cl-set-student { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.clinic-surface .cl-set-student:last-child { border-bottom: 0; }
+.clinic-surface .cl-set-name { flex: 0 0 auto; min-width: 72px; font-weight: 700; overflow-wrap: anywhere; }
+.clinic-surface .cl-set-student .cl-actions { margin: 0 0 0 auto; }
+
+.clinic-surface .cl-empty { padding: 28px 12px; border: 1px dashed var(--line); border-radius: var(--radius-card); color: var(--muted); text-align: center; font-size: .9rem; }
+.clinic-surface .cl-state { padding: 16px; border: 1px solid var(--danger); border-radius: var(--radius-card); background: var(--danger-bg); color: var(--danger-ink); }
+.clinic-surface .cl-state p { margin: 0 0 10px; }
+.clinic-surface .cl-state p:last-child { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 900px) {
+  .clinic-surface .cl-split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .clinic-surface .cl-split[data-step="list"] .cl-pane-detail { display: none; }
+  .clinic-surface .cl-split[data-step="detail"] .cl-pane-students { display: none; }
+  .clinic-surface .cl-back { display: inline-flex; }
+}
+@media (max-width: 700px) {
+  .clinic-surface .cl-intro { align-items: flex-start; flex-direction: column; }
+  .clinic-surface .cl-panel { padding: 12px; }
+  .clinic-surface .cl-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-inline: -4px; padding-inline: 4px; -webkit-overflow-scrolling: touch; }
+  .clinic-surface .cl-row { padding: 14px; }
+  .clinic-surface .cl-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clinic-surface .cl-actions .small { min-width: 0; }
+  .clinic-surface .cl-set-student .cl-actions { margin: 0; width: 100%; }
+  .clinic-surface .cl-set-head { padding: 14px; }
+}

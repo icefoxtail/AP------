@@ -23,14 +23,31 @@ test('unit papers are a primary task in both surfaces and no legacy/tool links a
   assert.match(navigation.markup('unit'), /href="workspace.html\?view=compose"/);
 });
 
-test('PC menu has six entries in order and the phone menu has six short ones including 빠른평가', () => {
+test('PC menu has seven entries in order (클리닉 last) and the phone menu keeps six short ones including 빠른평가', () => {
   for (const mode of ['workspace', 'unit']) {
     const html = navigation.markup(mode);
     assert.deepEqual(labelsOf(html, /<nav class="archive-navigation-tasks"[\s\S]*?<\/nav>/),
-      ['홈', '학교별 기출', '단원별 기출', '문제지 만들기', '빠른 평가', '출제 내역 · 보관함']);
+      ['홈', '학교별 기출', '단원별 기출', '문제지 만들기', '빠른 평가', '출제 내역 · 보관함', '클리닉']);
     assert.deepEqual(labelsOf(html, /<nav class="archive-mobile-tabs"[\s\S]*?<\/nav>/),
       ['홈', '학교별', '단원별', '만들기', '빠른평가', '출제내역']);
   }
+});
+
+test('클리닉: PC 메뉴 칸이 있고, 폰은 출제내역 칸이 켜진 채 전환(출제 내역 | 보관함 | 클리닉)으로 들어간다', () => {
+  assert.ok(navigation.matches('clinic', 'clinic'));
+  assert.equal(navigation.matches('library', 'clinic'), false);
+  assert.ok(navigation.currentView('workspace') === 'home');
+  const html = navigation.markup('workspace', { view: 'clinic' });
+  const sidebar = html.match(/<nav class="archive-navigation-tasks"[\s\S]*?<\/nav>/)[0];
+  const phone = html.match(/<nav class="archive-mobile-tabs"[\s\S]*?<\/nav>/)[0];
+  const lit = part => [...part.matchAll(/<button[^>]*aria-current="page"[^>]*>[\s\S]*?<span class="archive-nav-label">([^<]*)<\/span>/g)].map(m => m[1]);
+  assert.deepEqual(lit(sidebar), ['클리닉']);
+  assert.deepEqual(lit(phone), ['출제내역']);
+  assert.match(navigation.markup('unit'), /href="workspace\.html\?view=clinic" data-nav-key="clinic"/);
+  const tabs = navigation.libraryTabs('clinic');
+  assert.match(tabs, /data-view="clinic" aria-pressed="true">클리닉/);
+  assert.match(tabs, /data-view="recent" aria-pressed="false">출제 내역/);
+  assert.equal(navigation.titleFor('clinic'), '클리닉');
 });
 
 test('the menu carries no icons or text symbols', () => {
