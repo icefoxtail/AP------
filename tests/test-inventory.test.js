@@ -12,7 +12,7 @@ const { execFileSync } = require('node:child_process');
 const repo = path.join(__dirname, '..');
 const INVENTORY = 'tests/test-inventory.json';
 const inventory = JSON.parse(fs.readFileSync(path.join(repo, INVENTORY), 'utf8'));
-const { collectTests } = require('../tools/run-tests.js');
+const { collectTests, collectAutoModuleCommands, normalizeTestPath } = require('../tools/run-tests.js');
 const { stripPathFilters, referencesEntry } = require('./helpers/workflow-references.cjs');
 
 const REASONS = ['pending', 'finished-campaign', 'fails-now', 'quarantined'];
@@ -35,7 +35,7 @@ function runnerFiles() {
   const files = new Set(collected.tests.map(name => `tests/${name}`));
   for (const command of collected.requiredCommands) {
     if (command.args.includes('--check')) continue; // 문법 검사일 뿐 테스트 실행이 아님
-    for (const arg of command.args) if (/\.(?:js|mjs|cjs)$/.test(arg) && !arg.startsWith('--')) files.add(arg);
+    for (const arg of command.args) if (/\.(?:js|mjs|cjs)$/.test(arg) && !arg.startsWith('--')) files.add(normalizeTestPath(arg));
   }
   return files;
 }
@@ -155,7 +155,8 @@ test('실행기의 quarantined 목록은 notRun/elsewhere 중 한 곳에 적혀 
   const dropped = topLevel.filter(name => name.endsWith('.test.js') && !collected.tests.includes(name) && !quarantinedNames.has(name));
   assert.deepEqual(dropped, [], `tests/ 바로 아래 *.test.js가 실행기에 수집되지 않았습니다: ${dropped.join(', ')}`);
   // .mjs·.cjs: 목록이 여기서 돌리지 않는다고 적은 것(notRun·elsewhere) 말고는 모두 돌고, 정확히 한 명령이 돌린다
-  const commandsOf = file => collected.requiredCommands.filter(command => !command.args.includes('--check') && command.args.includes(file));
+  const commandsOf = file => collected.requiredCommands.filter(command =>
+    !command.args.includes('--check') && command.args.some(arg => normalizeTestPath(arg) === file));
   const modules = topLevel.filter(name => /\.test\.(?:mjs|cjs)$/.test(name)).map(name => `tests/${name}`)
     .filter(file => !(notRunHits.get(file)?.length) && !(elsewhereHits.get(file)?.length));
   const notOnce = modules.filter(file => commandsOf(file).length !== 1).map(file => `${file} (${commandsOf(file).length}번)`);
@@ -163,4 +164,18 @@ test('실행기의 quarantined 목록은 notRun/elsewhere 중 한 곳에 적혀 
   const autoClaimed = collected.requiredCommands.filter(command => command.auto)
     .filter(command => notRunHits.get(command.args[1])?.length || elsewhereHits.get(command.args[1])?.length).map(command => command.label);
   assert.deepEqual(autoClaimed, [], `목록이 여기서 돌리지 않는다고 적은 파일을 자동 수집했습니다: ${autoClaimed.join(', ')}`);
+});
+
+test('모듈 자동 수집은 기존 실행 경로와 목록 분류를 존중하고 새 파일을 실행한다', () => {
+  const commands = [
+    { args: ['--test', './tests/explicit.test.mjs'], timeout: 120_000 },
+    { args: ['--test', '.\\tests\\windows.test.cjs'] },
+    { args: ['--check', 'tests/syntax.test.mjs'] }
+  ];
+  const names = ['explicit.test.mjs', 'windows.test.cjs', 'syntax.test.mjs', 'new.test.cjs',
+    'worker-contract.test.mjs', 'deferred.test.cjs', 'regular.test.js', 'notes.mjs'];
+  const inventory = { elsewhere: [{ match: ['tests/worker-*.test.mjs'] }], notRun: [{ match: 'tests/deferred.test.cjs' }] };
+  assert.deepEqual(collectAutoModuleCommands(commands, names, inventory).map(command => command.args), [
+    ['--test', 'tests/new.test.cjs'], ['--test', 'tests/syntax.test.mjs']
+  ]);
 });

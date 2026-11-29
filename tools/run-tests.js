@@ -870,8 +870,12 @@ const requiredCommands = [
 // 줍지 않는다. 그래서 한 파일은 한 번만 돌고, 새 파일을 목록에 적는 것을 잊어도 빠지지 않는다(2026-11-28 목록 누락으로 main이 빨개졌다).
 // 수집한 명령은 requiredCommands 끝에 붙여, 전체·범위·샤드 실행과 목록 검사가 같은 명령 목록 하나를 본다.
 const AUTO_MODULE_TEST = /\.test\.(?:mjs|cjs)$/;
-function inventoryClaims() {
-  const inventory = JSON.parse(fs.readFileSync(path.join(testsDir, 'test-inventory.json'), 'utf8'));
+function normalizeTestPath(arg) {
+  const relative = path.isAbsolute(arg) ? path.relative(root, arg) : arg;
+  return path.posix.normalize(relative.replaceAll('\\', '/'));
+}
+
+function inventoryClaims(inventory) {
   const toRe = pattern => new RegExp('^' + pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*') + '$');
   const patterns = [
     ...(inventory.notRun || []).map(entry => entry.match),
@@ -880,17 +884,20 @@ function inventoryClaims() {
   const res = patterns.map(toRe);
   return file => res.some(re => re.test(file));
 }
-function collectAutoModuleCommands(commands) {
-  const named = new Set(commands.filter(command => !command.args.includes('--check')).flatMap(command => command.args));
-  const claimed = inventoryClaims();
-  return fs.readdirSync(testsDir)
+function collectAutoModuleCommands(commands, names, inventory) {
+  const named = new Set(commands.filter(command => !command.args.includes('--check'))
+    .flatMap(command => command.args.map(normalizeTestPath)));
+  const claimed = inventoryClaims(inventory);
+  return names
     .filter(name => AUTO_MODULE_TEST.test(name))
     .sort()
     .map(name => `tests/${name}`)
     .filter(file => !named.has(file) && !claimed(file))
     .map(file => ({ label: file, args: ['--test', file], auto: true }));
 }
-requiredCommands.push(...collectAutoModuleCommands(requiredCommands));
+const moduleTestNames = fs.readdirSync(testsDir, { withFileTypes: true }).filter(entry => entry.isFile()).map(entry => entry.name);
+const testInventory = JSON.parse(fs.readFileSync(path.join(testsDir, 'test-inventory.json'), 'utf8'));
+requiredCommands.push(...collectAutoModuleCommands(requiredCommands, moduleTestNames, testInventory));
 
 // The collection is exported so tests/test-inventory.test.js can prove every test
 // file is either run here, run by another job, or listed (with a reason) as not run.
@@ -1070,5 +1077,5 @@ if (failed.length > 0) {
   process.exit(1);
 }
 }
-module.exports = { collectTests, quarantined, requiredCommands, jsTestTimeout };
+module.exports = { collectTests, collectAutoModuleCommands, normalizeTestPath, quarantined, requiredCommands, jsTestTimeout };
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
