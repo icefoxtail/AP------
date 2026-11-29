@@ -96,6 +96,63 @@ test('굵은 글씨 나누기와 말풍선 자리', () => {
   assert.equal(phoneBottom.dock, 'bottom');
 });
 
+test('따라 하기 자동 시작: 학생이 시험지를 푸는 화면(OMR 입력)은 저절로 띄우지 않고, 다른 화면은 처음 한 번만', () => {
+  const screens = Help.validateDef(CONTENT.student).def.screens;
+  assert.equal(screens['omr-input'].autoTour, false, 'OMR 입력은 autoTour:false');
+  assert.ok(screens['omr-input'].tour.length >= 3, 'OMR 입력의 따라 하기는 "처음 안내 다시 보기"로 볼 수 있게 남아 있다');
+  assert.equal(Help.shouldAutoTour(screens['omr-input'], false, false), false);
+  assert.equal(Help.shouldAutoTour(screens['omr-list'], false, false), true);
+  assert.equal(Help.shouldAutoTour(screens['omr-list'], true, false), false, '이미 봤으면 다시 띄우지 않음');
+  assert.equal(Help.shouldAutoTour(screens['omr-list'], false, true), false, '자동 시험 브라우저에서는 띄우지 않음');
+  for (const screen of Object.values(Help.validateDef(CONTENT.archive).def.screens)) assert.equal(screen.autoTour, true);
+});
+
+test('"?" 자리: 화면 아래 고정 막대의 단추와 겹치지 않게 올라가고, 오른쪽이 차면 왼쪽·사이로 간다', () => {
+  const vp = { width: 390, height: 800 };
+  const overlaps = (s, r) => s.left < r.right && s.left + 44 > r.left && s.top < r.bottom && s.top + 44 > r.top;
+  // 아무것도 없으면 기본 자리 그대로
+  assert.deepEqual(Help.pickFabSpot(vp, [], { startTop: 740 }), { left: 334, top: 740, free: true });
+  // OMR 제출 띠처럼 폭 전체를 차지하는 아래 단추 → 그 위로
+  const submit = { left: 16, top: 700, right: 374, bottom: 760 };
+  const s1 = Help.pickFabSpot(vp, [submit], { startTop: 740 });
+  assert.ok(s1.free && !overlaps(s1, submit) && s1.top + 44 <= submit.top, JSON.stringify(s1));
+  assert.equal(s1.left, 334, '오른쪽 줄을 먼저 쓴다');
+  // 오른쪽 줄 전체가 단추로 차 있으면 왼쪽 줄
+  const rightColumn = { left: 300, top: 0, right: 390, bottom: 800 };
+  const s2 = Help.pickFabSpot(vp, [rightColumn], { startTop: 740 });
+  assert.ok(s2.free && s2.left === 12, JSON.stringify(s2));
+  // 양 끝이 다 차 있으면 사이 줄
+  const leftColumn = { left: 0, top: 0, right: 90, bottom: 800 };
+  const s3 = Help.pickFabSpot(vp, [rightColumn, leftColumn], { startTop: 740 });
+  assert.ok(s3.free && !overlaps(s3, rightColumn) && !overlaps(s3, leftColumn), JSON.stringify(s3));
+  // 빈 곳이 전혀 없으면 겹침이 가장 적은 자리(던지지 않음)
+  const s4 = Help.pickFabSpot(vp, [{ left: 0, top: 0, right: 390, bottom: 800 }], { startTop: 740 });
+  assert.equal(s4.free, false);
+});
+
+test('패널 바깥 누르기: 패널 안·"?" 단추·다른 도움말 층은 바깥이 아니고, 바깥 막과 화면 요소는 바깥이다', () => {
+  const node = (aph, parent) => ({
+    aph, parent,
+    closest(sel) { for (let n = this; n; n = n.parent) if (sel === '[data-aph]' && n.aph) return n; return null; },
+    getAttribute(name) { return name === 'data-aph' ? this.aph || null : null; }
+  });
+  const panel = node('panel'); const inPanel = node(null, panel);
+  panel.contains = (t) => { for (let n = t; n; n = n.parent) if (n === panel) return true; return false; };
+  const fab = node('fab'); fab.contains = (t) => t === fab;
+  const backdrop = node('backdrop'); const bubble = node('bubble'); const page = node(null, node(null));
+  assert.equal(Help.isOutsidePanel(inPanel, panel, fab), false);
+  assert.equal(Help.isOutsidePanel(panel, panel, fab), false);
+  assert.equal(Help.isOutsidePanel(fab, panel, fab), false);
+  assert.equal(Help.isOutsidePanel(bubble, panel, fab), false);
+  assert.equal(Help.isOutsidePanel(backdrop, panel, fab), true);
+  assert.equal(Help.isOutsidePanel(page, panel, fab), true);
+  assert.equal(Help.isOutsidePanel(page, null, fab), false, '패널이 없으면 닫을 것도 없음');
+  // 화면에서 바깥 누르기를 실제로 받는 장치(바깥 막·pointerdown)가 연결돼 있다
+  const src = read('shared/help/ap-help.js');
+  assert.ok(src.includes('addEventListener("pointerdown", outsideDown, true)') && src.includes('removeEventListener("pointerdown", outsideDown, true)'));
+  assert.ok(/\.aph-backdrop\s*\{[^}]*position:\s*fixed/.test(read('shared/help/ap-help.css')), '좁은 화면 바깥 막');
+});
+
 // 내용 자료의 선택자가 실제 화면 코드에 있는 이름인지(추측한 선택자 방지). 이름 조각이 화면 소스에 한 번도 없으면 결함.
 const SOURCES = {
   archive: () => [...listFiles('archive', '.js').filter((f) => /archive2-(workspace|navigation)/.test(f)), 'archive/workspace.html'],

@@ -38,7 +38,13 @@
   outline-offset: 2px;
 }
 @media (max-width: 600px) {
-  .aph-fab { right: 12px; bottom: calc(var(--aph-fab-bottom-m, 16px) + env(safe-area-inset-bottom, 0px)); }
+  /* 기본 자리. 실제 자리는 ap-help.js 가 다른 단추와 겹치지 않게 다시 잡는다. */
+  .aph-fab { right: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
+/* 패널 바깥 막: 좁은 화면에서만. 누르면 패널이 닫히고, 그 아래 단추는 눌리지 않는다. */
+.aph-backdrop { display: none; }
+@media (max-width: 600px) {
+  .aph-backdrop { display: block; position: fixed; inset: 0; z-index: 10045; background: rgba(15, 18, 26, .28); }
 }
 
 /* 도움말 패널 */
@@ -127,6 +133,6 @@
 }
 @media (prefers-reduced-motion: reduce) { .aph-ring { transition: none; } }
 @media (prefers-color-scheme: dark) { .aph-fab { border-color: #2a2f3b; } }
-@media print { .aph-fab, .aph-panel, .aph-bubble, .aph-ring { display: none !important; } }
+@media print { .aph-fab, .aph-panel, .aph-bubble, .aph-ring, .aph-backdrop { display: none !important; } }
 .aph-fab { transition: opacity .15s, transform .15s; }
 .aph-fab.aph-fab-away { opacity: 0; transform: scale(.8); pointer-events: none; }

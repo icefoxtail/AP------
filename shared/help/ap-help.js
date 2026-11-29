@@ -2,8 +2,11 @@
  *
  * 하는 일
  *  1. 화면 구석에 "?" 단추를 달고, 누르면 지금 화면에 해당하는 도움말 카드(하고 싶은 일 단위)를 작은 패널로 보여 준다.
+ *     "?" 단추는 화면의 다른 단추·링크·입력칸(아래 고정 막대 포함)과 겹치지 않는 자리를 재서 앉는다(pickFabSpot).
+ *     패널은 닫기 단추·Esc·"?" 다시 누르기·패널 바깥 누르기로 닫힌다.
  *  2. 카드의 "지금 해 보기"는 그 화면의 단추를 스크롤해 짚어 준다(요소가 없으면 조용히 건너뜀).
- *  3. 처음 들어온 화면에서만 "따라 하기"(단추를 하나씩 짚는 3~5걸음)를 자동으로 보여 준다. 봤는지는 이 브라우저(localStorage)에만 기억한다.
+ *  3. 처음 들어온 화면에서만 "따라 하기"(단추를 하나씩 짚는 3~5걸음)를 자동으로 보여 준다(화면 자료에 autoTour:false 면 자동으로 띄우지 않음).
+ *     봤는지는 이 브라우저(localStorage)에만 기억한다.
  *
  * 쓰는 법: 화면 HTML에 ap-help.css, ap-help.js, content/<화면>.js 를 불러오기만 한다(content 파일이 mount를 부른다).
  * 호스트 화면의 전역 변수·CSS에 기대지 않는다(클래스·id는 모두 aph- 접두사). 실패(자료 없음·선택자 없음·저장소 막힘)는 모두 조용히 넘긴다.
@@ -86,9 +89,59 @@
       });
       if (tour.length > MAX_TOUR_STEPS) problems.push(where + ".tour 가 " + MAX_TOUR_STEPS + "걸음을 넘음");
       if (!cards.length && !tour.length) { problems.push(where + " 에 카드도 걸음도 없음"); return; }
-      clean.screens[key] = { title: s.title.trim(), cards: cards, tour: tour.slice(0, MAX_TOUR_STEPS), fabBottom: typeof s.fabBottom === "number" ? s.fabBottom : null };
+      clean.screens[key] = { title: s.title.trim(), cards: cards, tour: tour.slice(0, MAX_TOUR_STEPS), autoTour: s.autoTour !== false };
     });
     return { def: clean, problems: problems };
+  }
+
+  // 처음 들어온 화면에서 따라 하기를 저절로 띄울지. autoTour:false 인 화면(학생이 시험지를 푸는 화면 등)은 "?" 패널에서만 연다.
+  function shouldAutoTour(screen, alreadySeen, isAutomated) {
+    return !!(screen && screen.autoTour !== false && screen.tour && screen.tour.length >= 2 && !alreadySeen && !isAutomated);
+  }
+
+  function rectsOverlap(a, b, gap) {
+    var g = gap || 0;
+    return a.left < b.right + g && a.right > b.left - g && a.top < b.bottom + g && a.bottom > b.top - g;
+  }
+
+  // "?" 단추 자리 고르기. 기본 자리(오른쪽 아래)에서 위로 한 칸씩 올려 보고, 오른쪽 줄에 빈 곳이 없으면 왼쪽 줄, 그다음 사이 줄을 본다.
+  // obstacles: 화면에 보이는 다른 단추·링크·입력칸의 사각형(뷰포트 좌표). 어느 것과도 겹치지 않는 첫 자리를 돌려준다.
+  // 화면 아래 고정 막대(제출 띠·출제 막대·하단 메뉴)의 단추도 obstacles 에 들어 있으므로 그 위로 저절로 올라간다.
+  // 빈 자리가 없으면 겹치는 단추가 가장 적은 자리를 돌려준다(free:false).
+  function pickFabSpot(vp, obstacles, opts) {
+    var o = opts || {};
+    var size = o.size || 44;
+    var margin = o.margin == null ? 12 : o.margin;
+    var gap = o.gap == null ? 6 : o.gap;
+    var step = o.step || 8;
+    var startTop = o.startTop == null ? vp.height - size - 16 : o.startTop;
+    var topLimit = o.topLimit == null ? 8 : o.topLimit;
+    var list = Array.isArray(obstacles) ? obstacles : [];
+    var right = vp.width - margin - size;
+    // 오른쪽 줄 → 왼쪽 줄 → (둘 다 단추로 차 있으면, 예: 단원 목록 줄마다 양 끝에 단추) 그 사이 줄을 오른쪽부터.
+    var xs = [right, margin];
+    for (var x = right - step; x > margin; x -= step) xs.push(x);
+    var best = null;
+    for (var xi = 0; xi < xs.length; xi++) {
+      for (var top = startTop; top >= topLimit; top -= step) {
+        var cand = { left: xs[xi], top: top, right: xs[xi] + size, bottom: top + size };
+        var hits = 0;
+        for (var i = 0; i < list.length; i++) if (rectsOverlap(cand, list[i], gap)) hits++;
+        if (!hits) return { left: cand.left, top: cand.top, free: true };
+        if (!best || hits < best.hits) best = { left: cand.left, top: cand.top, hits: hits };
+      }
+    }
+    return best ? { left: best.left, top: best.top, free: false } : { left: xs[0], top: startTop, free: false };
+  }
+
+  // 패널 바깥을 눌렀는지. 패널 안·"?" 단추·다른 도움말 층([data-aph], 바깥 막 제외)은 바깥이 아니다.
+  function isOutsidePanel(target, panel, fab) {
+    if (!target || !panel) return false;
+    if (panel.contains && panel.contains(target)) return false;
+    if (fab && fab.contains && fab.contains(target)) return false;
+    var layer = target.closest ? target.closest("[data-aph]") : null;
+    if (layer && layer.getAttribute("data-aph") !== "backdrop") return false;
+    return true;
   }
 
   // 따라 하기 진행 상태. isAvailable(step)이 거짓인 걸음(화면에 그 요소가 없음)은 건너뛴다.
@@ -259,8 +312,17 @@
         body.appendChild(foot);
       }
       panel.appendChild(body);
+      // 바깥 막: 좁은 화면(CSS)에서만 보인다. 누르면 패널만 닫히고 그 아래 단추(예: OMR 제출)는 눌리지 않는다.
+      var backdrop = el("div", "aph-backdrop");
+      backdrop.setAttribute("data-aph", "backdrop");
+      backdrop.setAttribute("aria-hidden", "true");
+      backdrop.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); closePanel(true); });
+      document.body.appendChild(backdrop);
       document.body.appendChild(panel);
       state.panel = panel;
+      state.backdrop = backdrop;
+      // 넓은 화면: 패널 바깥을 누르면 패널을 닫고, 누른 것은 그대로 동작한다.
+      document.addEventListener("pointerdown", outsideDown, true);
       fab.setAttribute("aria-expanded", "true");
       try { title.tabIndex = -1; title.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
     }
@@ -288,8 +350,15 @@
       }
       return art;
     }
+    function outsideDown(e) {
+      if (!state.panel) return;
+      if (e.target === state.backdrop) return; // 바깥 막은 click 에서 닫는다
+      if (isOutsidePanel(e.target, state.panel, fab)) closePanel(false);
+    }
     function closePanel(restoreFocus) {
       if (!state.panel) return;
+      document.removeEventListener("pointerdown", outsideDown, true);
+      if (state.backdrop) { state.backdrop.remove(); state.backdrop = null; }
       state.panel.remove();
       state.panel = null;
       fab.setAttribute("aria-expanded", "false");
@@ -506,7 +575,7 @@
       var token = state.autoToken;
       var key = state.key;
       var screen = currentScreen();
-      if (!screen || screen.tour.length < 2 || seen.has(key) || automated()) return;
+      if (!shouldAutoTour(screen, seen.has(key), automated())) return;
       var tries = 0;
       (function poll() {
         state.autoTimer = root.setTimeout(function () {
@@ -529,10 +598,71 @@
       }
       var screen = currentScreen();
       fab.hidden = !screen;
-      var offset = screen && screen.fabBottom != null ? screen.fabBottom : null;
-      // 좁은 화면에서만 쓰는 아래 여백(호스트의 하단 메뉴·고정 단추 위로 올린다). 넓은 화면은 CSS 기본값.
-      if (offset != null) fab.style.setProperty("--aph-fab-bottom-m", offset + "px"); else fab.style.removeProperty("--aph-fab-bottom-m");
+      if (screen) {
+        placeFab();
+        // 고정 막대가 미끄러져 나오는 화면(한꺼번에 출제 등)은 움직임이 끝난 뒤 한 번 더 잰다.
+        root.clearTimeout(state.placeTimer);
+        state.placeTimer = root.setTimeout(placeFab, 400);
+      }
       if (changed && screen) scheduleAuto();
+    }
+    // --- "?" 단추 자리: 화면의 다른 단추와 겹치지 않는 곳 ---
+    var OBSTACLE_SEL = 'button, a, [role="button"], input:not([type="hidden"]), select, textarea, summary';
+    function obstacleRects(vw, vh) {
+      var out = [];
+      var list;
+      seenBars = typeof root.Map === "function" ? new root.Map() : null;
+      try { list = document.querySelectorAll(OBSTACLE_SEL); } catch (e) { return out; }
+      for (var i = 0; i < list.length; i++) {
+        var n = list[i];
+        if (n === fab || (n.closest && n.closest("[data-aph]"))) continue;
+        var r = n.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
+        var cs = root.getComputedStyle ? root.getComputedStyle(n) : null;
+        if (cs && cs.visibility === "hidden") continue;
+        out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+        // 화면 끝 줄 근처의 단추가 고정·sticky 막대 안에 있으면 막대 전체(안내 글 포함)를 피한다.
+        // 화면 높이 40%가 넘는 큰 틀은 막대로 보지 않는다.
+        if (r.right >= vw - 90 || r.left <= 90) {
+          var bar = fixedBarOf(n, vh, seenBars);
+          if (bar) out.push(bar);
+        }
+      }
+      return out;
+    }
+    var seenBars = null;
+    function fixedBarOf(node, vh, cache) {
+      if (!root.getComputedStyle || !cache) return null;
+      for (var p = node.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+        if (cache.has(p)) return null;
+        cache.set(p, true);
+        var pos = root.getComputedStyle(p).position;
+        if (pos === "fixed" || pos === "sticky") {
+          var r = p.getBoundingClientRect();
+          return r.height > 0 && r.height < vh * 0.4 ? { left: r.left, top: r.top, right: r.right, bottom: r.bottom } : null;
+        }
+      }
+      return null;
+    }
+    function placeFab() {
+      if (fab.hidden || !fab.isConnected) return;
+      try {
+        fab.style.left = ""; fab.style.top = ""; fab.style.right = ""; fab.style.bottom = "";
+        // 비켜 두기(scale) 중에도 실제 크기로 재도록 변형이 없는 배치 값(offset*)을 쓴다.
+        var w = fab.offsetWidth, h = fab.offsetHeight;
+        var base = { left: fab.offsetLeft, top: fab.offsetTop, width: w, right: fab.offsetLeft + w, bottom: fab.offsetTop + h };
+        var vw = document.documentElement.clientWidth || root.innerWidth;
+        var vh = document.documentElement.clientHeight || root.innerHeight;
+        if (!base.width || !vw || !vh) return;
+        var spot = pickFabSpot({ width: vw, height: vh }, obstacleRects(vw, vh), {
+          size: base.width, margin: Math.max(0, vw - base.right), startTop: base.top, topLimit: 8
+        });
+        if (Math.abs(spot.left - base.left) < 1 && Math.abs(spot.top - base.top) < 1) return;
+        fab.style.left = Math.round(spot.left) + "px";
+        fab.style.top = Math.round(spot.top) + "px";
+        fab.style.right = "auto";
+        fab.style.bottom = "auto";
+      } catch (e) { /* 자리를 못 재면 CSS 기본 자리에 둔다 */ }
     }
     function scheduleRefresh() {
       if (state.refreshTimer) return;
@@ -541,21 +671,41 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && state.panel && !state.tour) { e.preventDefault(); closePanel(true); }
     });
-    // 스크롤하는 동안은 "?" 단추를 잠깐 비켜 둔다(오른쪽 끝 단추를 가리지 않게). 멈추면 돌아온다.
+    // 스크롤하는 동안은 "?" 단추를 잠깐 비켜 둔다(오른쪽 끝 단추를 가리지 않게). 멈추면 빈 자리를 다시 재고 돌아온다.
     var awayTimer = 0;
     document.addEventListener("scroll", function () {
       if (state.panel) return;
       fab.classList.add("aph-fab-away");
       root.clearTimeout(awayTimer);
-      awayTimer = root.setTimeout(function () { fab.classList.remove("aph-fab-away"); }, 700);
+      awayTimer = root.setTimeout(function () { placeFab(); fab.classList.remove("aph-fab-away"); }, 700);
     }, { capture: true, passive: true });
+    var resizeTimer = 0;
+    root.addEventListener("resize", function () {
+      root.clearTimeout(resizeTimer);
+      resizeTimer = root.setTimeout(placeFab, 200);
+    });
 
     function attach() {
       document.body.appendChild(fab);
       refresh();
       try {
-        var mo = new root.MutationObserver(scheduleRefresh);
-        mo.observe(document.body, { childList: true, subtree: true });
+        // 화면 내용이 바뀌거나(새 목록·막대) 호스트가 class·hidden 으로 막대를 띄우면 다시 읽는다. 도움말 자신의 변화는 무시한다.
+        var mo = new root.MutationObserver(function (records) {
+          for (var i = 0; i < records.length; i++) {
+            var t = records[i].target;
+            var node = t && t.nodeType === 1 ? t : t && t.parentElement;
+            if (records[i].type === "childList" && t === document.body) {
+              var added = records[i].addedNodes, removed = records[i].removedNodes, ours = true;
+              for (var a = 0; a < added.length; a++) if (!(added[a].getAttribute && added[a].getAttribute("data-aph"))) ours = false;
+              for (var r = 0; r < removed.length; r++) if (!(removed[r].getAttribute && removed[r].getAttribute("data-aph"))) ours = false;
+              if (ours) continue;
+            }
+            if (node && node.closest && node.closest("[data-aph]")) continue;
+            scheduleRefresh();
+            return;
+          }
+        });
+        mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
       } catch (e) { /* 관찰이 안 되면 주소 변화와 클릭 뒤에만 다시 읽는다 */ }
       root.addEventListener("popstate", scheduleRefresh);
       root.addEventListener("hashchange", scheduleRefresh);
@@ -580,6 +730,9 @@
     createSeenStore: createSeenStore,
     splitEmphasis: splitEmphasis,
     computeBubblePosition: computeBubblePosition,
+    shouldAutoTour: shouldAutoTour,
+    pickFabSpot: pickFabSpot,
+    isOutsidePanel: isOutsidePanel,
     limits: { maxLines: MAX_LINES, maxTourSteps: MAX_TOUR_STEPS }
   };
 });

@@ -21,7 +21,6 @@
     screens: {
       "omr-list": {
         title: "시험지 목록 사용법",
-        fabBottom: 16,
         cards: [
           {
             title: "시험지 풀고 틀린 번호 내기",
@@ -75,8 +74,8 @@
       },
       "omr-input": {
         title: "틀린 번호 체크 사용법",
-        // 아래에 고정된 제출 띠가 있어서 좁은 화면에서는 그 위로 올린다(px).
-        fabBottom: 96,
+        // 시험지를 푸는 화면이라 따라 하기를 저절로 띄우지 않는다("?" → 처음 안내 다시 보기로만 본다).
+        autoTour: false,
         cards: [
           {
             title: "틀린 번호만 눌러 제출하기",
@@ -104,7 +103,6 @@
       },
       "omr-result": {
         title: "제출 결과 보기",
-        fabBottom: 16,
         cards: [
           {
             title: "점수와 틀린 번호 확인하기",
@@ -140,7 +138,6 @@
       },
       "omr-self-study": {
         title: "문항 풀어보기 사용법",
-        fabBottom: 16,
         cards: [
           {
             title: "문제 풀고 채점하기",
