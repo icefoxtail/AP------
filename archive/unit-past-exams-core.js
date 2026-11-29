@@ -1932,13 +1932,27 @@
     if (file.startsWith('textbooks/')) return WORKBOOK_PREFIXES.some(prefix => file.startsWith(prefix)) ? 'workbook' : 'textbook';
     return '';
   }
-  // 그 학년 단원표에 보충으로 들어갈 파일인가(파일 이름만 보고). 유사·유형은행은 기출과 같은 학년 폴더, 교재는 학년 폴더가 없어 모두 후보다(분류가 거른다).
+  // 교재 폴더(textbooks/<출판사>_<과목>)의 과목 이름 -> 쓰는 학년. 모르는 과목은 어느 학년에도 넣지 않는다(받지 않는다).
+  const TEXTBOOK_SUBJECT_GRADES = Object.freeze([
+    [/공통수학/, ['고1']],
+    [/대수|미적분|확률과\s*통계|기하|수학\s*(I|Ⅰ|II|Ⅱ)/, ['고2', '고3']],
+    [/중\s*1|중학\s*수학\s*1/, ['중1']], [/중\s*2|중학\s*수학\s*2/, ['중2']], [/중\s*3|중학\s*수학\s*3/, ['중3']]
+  ]);
+  function profileGrades(profile) { return isHighSemanticProfile(profile) ? ['고2', '고3'] : [profile.grade]; }
+  function textbookGrades(path) {
+    const folder = String(path.split('/')[1] || '');
+    const subject = folder.slice(folder.indexOf('_') + 1);
+    const hit = TEXTBOOK_SUBJECT_GRADES.find(([pattern]) => pattern.test(subject));
+    return hit ? hit[1] : [];
+  }
+  // 그 학년 단원표에 보충으로 들어갈 파일인가(파일 이름만 보고: 샤드를 고를 때도 쓴다). 유사·유형은행은 기출과 같은 학년 폴더,
+  // 교재는 폴더의 과목 이름으로 학년을 정한다(다른 학년 교재 샤드를 받지 않게).
   function isSupplementFileInScope(file, profileOrId) {
     const profile = getProfile(profileOrId);
     const path = normalizePath(file);
     const tier = getSourceTier({ sourceFile: path });
     if (!tier || tier === 'original') return false;
-    if (tier === 'workbook' || tier === 'textbook') return true;
+    if (tier === 'workbook' || tier === 'textbook') return textbookGrades(path).some(grade => profileGrades(profile).includes(grade));
     const prefixes = profile.scope.sourcePrefixes || [profile.scope.sourcePrefix];
     return prefixes.some(prefix => path.startsWith(String(prefix).replace(/^original\//, `${tier}/`)));
   }
@@ -1996,12 +2010,12 @@
     const limit = Number.isFinite(options.limit) ? Math.max(0, options.limit) : Infinity;
     let rows = (Array.isArray(records) ? records : []).map(record => ({
       record, type: getVarietyTypeKey(record), year: getExamYear(record) || 0, pair: getPairKey(record),
-      last: isLast && isLast(record) ? 1 : 0, recency: recencyRankOf(record), score: stableSelectionScore(record, seed)
+      last: isLast && isLast(record) ? 1 : 0, recency: recencyRankOf(record), approved: isMetadataApproved(record) ? 0 : 1, score: stableSelectionScore(record, seed)
     }));
     const out = [];
     const better = (a, b, typeUseA, typeUseB) =>
       a.last - b.last || (a.type ? 0 : 1) - (b.type ? 0 : 1) || typeUseA - typeUseB ||
-      (state.years.get(a.year) || 0) - (state.years.get(b.year) || 0) || a.recency - b.recency || compareText(a.score, b.score);
+      (state.years.get(a.year) || 0) - (state.years.get(b.year) || 0) || a.recency - b.recency || a.approved - b.approved || compareText(a.score, b.score);
     while (rows.length && out.length < limit) {
       rows = rows.filter(row => !row.pair || !state.pairs.has(row.pair));
       if (!rows.length) break;
@@ -2010,7 +2024,7 @@
       if (best.type) {
         for (const row of rows) {
           if (row.type !== best.type || row.last !== best.last) continue;
-          const diff = (state.years.get(row.year) || 0) - (state.years.get(best.year) || 0) || row.recency - best.recency || compareText(row.score, best.score);
+          const diff = (state.years.get(row.year) || 0) - (state.years.get(best.year) || 0) || row.recency - best.recency || row.approved - best.approved || compareText(row.score, best.score);
           if (diff < 0) best = row;
         }
       }
@@ -2019,7 +2033,7 @@
       rows = rows.filter(row => row !== best);
     }
     if (rows.length) {
-      rows.sort((a, b) => a.last - b.last || (a.type ? 0 : 1) - (b.type ? 0 : 1) || a.recency - b.recency || compareText(a.score, b.score));
+      rows.sort((a, b) => a.last - b.last || (a.type ? 0 : 1) - (b.type ? 0 : 1) || a.recency - b.recency || a.approved - b.approved || compareText(a.score, b.score));
       out.push(...rows.map(row => row.record));
     }
     return out;
@@ -2235,9 +2249,16 @@
           wanted = perCell * bySchool.size;
         } else if (perCell) {
           // 칸마다 N문항: 기출에서 다른 유형·연도부터 고르고(fill), 모자라면 켠 등급 차례로 채운다. mix는 한 풀로 섞는다.
-          ordered = pool && pool.mode === 'mix'
-            ? vary(candidates, perCell + 8)
-            : [pool0, ...extras].flatMap(list => vary(list, perCell + 8));
+          // mix: 기출과 기출 밖을 번갈아 넣어 기출이 적어도 절반은 들어가게 한다(유형 값이 없는 기출이 유형은행에 밀려 빠지지 않게).
+          if (pool && pool.mode === 'mix') {
+            const own = vary(pool0, perCell + 8);
+            const other = vary(extras.flat(), perCell + 8);
+            ordered = [];
+            for (let i = 0; i < Math.max(own.length, other.length); i += 1) {
+              if (i < own.length) ordered.push(own[i]);
+              if (i < other.length) ordered.push(other[i]);
+            }
+          } else ordered = [pool0, ...extras].flatMap(list => vary(list, perCell + 8));
         } else {
           ordered = pool && pool.mode === 'mix' ? candidates : pool0;
           if (pool && pool.mode === 'fill') reserves.push({ cell, scopeKey, lists: extras });
@@ -2609,6 +2630,7 @@
     SOURCE_TIER_LABELS,
     getSourceTier,
     isSupplementFileInScope,
+    getProfileGrades: profileGrades,
     isSupplementInScope,
     getPairKey,
     getVarietyTypeKey,

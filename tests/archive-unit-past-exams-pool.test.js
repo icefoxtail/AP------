@@ -104,3 +104,21 @@ test('countGrid: pool을 주면 칸 숫자에 켠 등급이 더해지고 extra·
   assert.deepEqual(grid.U1.bySource, { original: 1, types: 1 });
   assert.equal(tierOf(unit.supplementRecords[0]), 'types');
 });
+
+test('섞어서 + 칸마다 N: 유형 값이 없는 기출도 유형은행에 밀려 빠지지 않는다(기출이 적어도 절반)', () => {
+  const originals = Array.from({ length: 30 }, (_, i) => rec(`original/high/h2/1final/2${i % 6}_s${i}_1학기_기말_고2_기하.js`, i + 1));
+  const types = Array.from({ length: 30 }, (_, i) => supplement('types/high/h2/t.js', i + 1, { templateKey: `TT${i}` }));
+  const result = core.buildSelectionPapers([{ unitKey: 'U1', step: 3 }], { units: [unitWith(originals, types)], perCell: 10, pool: { mode: 'mix', tiers: ['types'] } });
+  assert.equal(result.total, 10);
+  assert.ok(result.bySource.original >= 5, `기출 ${result.bySource.original}`);
+  assert.ok(result.bySource.types > 0, '섞인다');
+});
+
+test('교재 파일은 폴더 과목 이름의 학년에만 들어간다(다른 학년 교재 샤드를 받지 않게)', () => {
+  assert.ok(core.isSupplementFileInScope('textbooks/백발백중_공통수학2/a.js', 'h1'));
+  assert.ok(!core.isSupplementFileInScope('textbooks/백발백중_공통수학2/a.js', 'm1'));
+  assert.ok(!core.isSupplementFileInScope('textbooks/비상교육_기하/a.js', 'h1'));
+  assert.ok(core.isSupplementFileInScope('textbooks/비상교육_기하/a.js', 'h2'));
+  assert.ok(!core.isSupplementFileInScope('textbooks/비상교육_미적분1/a.js', 'm3'));
+  assert.deepEqual(core.getProfileGrades(core.getProfile('h2')), ['고2', '고3']);
+});

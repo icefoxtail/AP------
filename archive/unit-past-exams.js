@@ -1046,10 +1046,10 @@
       ['단계별 문항', stepText],
       ...(filterText ? [['유형', filterText]] : []),
       ['문항 수', `${paper.count}문항`],
-      ['원본 시험지', `${paper.sourceCount}개`]
+      [gridSourceMixText(paper.bySource) ? '출처 파일' : '원본 시험지', `${paper.sourceCount}개`]
     ].map(([label, value]) => `<div class="unit-summary-row"><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
     const pager = state.generatedPapers.length > 1 ? `<div class="unit-preview-pager"><button class="unit-btn" type="button" aria-label="이전 문제지" onclick="UnitPastExams.selectPreviewPaper(${state.previewPaperPosition - 1})"${state.previewPaperPosition <= 0 ? ' disabled' : ''}>이전</button><span>${state.previewPaperPosition + 1} / ${state.generatedPapers.length}</span><button class="unit-btn" type="button" aria-label="다음 문제지" onclick="UnitPastExams.selectPreviewPaper(${state.previewPaperPosition + 1})"${state.previewPaperPosition >= state.generatedPapers.length - 1 ? ' disabled' : ''}>다음</button></div>` : '';
-    root.innerHTML = `<section class="unit-workflow"><div class="unit-edit-head"><button type="button" class="ug-btn" onclick="UnitPastExams.gridLeaveEdit()">권 목록으로</button><div class="unit-edit-title"><h2>${escapeHtml(paper.title)}</h2>${renderContextStrip(unit, paper.count)}</div></div><div class="unit-confirmation"><div class="unit-preview-pane"><div class="unit-preview-toolbar"><div class="unit-preview-title"><strong>미리보기</strong><span>${paper.count}문항 · 원본 시험지 ${paper.sourceCount}개</span></div></div><div class="unit-preview-frame" id="unit-preview-frame"><div class="unit-preview-loading"><span>실제 문제지를 준비하는 중입니다.</span></div></div>${pager}</div><aside class="unit-confirm-pane"><h2>이 권의 조건</h2><dl class="unit-summary-list">${rows}</dl><section class="unit-print-header-editor" aria-labelledby="unit-print-header-title"><h3 id="unit-print-header-title">시험지 헤더</h3><div class="unit-print-header-fields"><label>제목<input id="unit-print-header-title-input" type="text" maxlength="80" value="${escapeHtml(printHeaderOptions.title)}" oninput="UnitPastExams.updatePrintHeaderOption('title', this.value)"></label><label>우측 문구<input type="text" maxlength="60" value="${escapeHtml(printHeaderOptions.metaRight)}" oninput="UnitPastExams.updatePrintHeaderOption('metaRight', this.value)"></label><label>보조 문구<input type="text" maxlength="120" value="${escapeHtml(printHeaderOptions.subtitle)}" oninput="UnitPastExams.updatePrintHeaderOption('subtitle', this.value)"></label></div><div class="unit-print-header-checks"><label><input type="checkbox"${printHeaderOptions.showNameLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showNameLine', this.checked)"> 이름칸</label><label><input type="checkbox"${printHeaderOptions.showScoreLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showScoreLine', this.checked)"> 점수칸</label></div></section><div class="unit-confirm-actions"><button type="button" class="unit-btn" onclick="UnitPastExams.printPaper('${unit.key}', '${paper.index}', this)">일반 출력</button><button type="button" class="unit-btn primary" onclick="UnitPastExams.assignPaper('${unit.key}', '${paper.index}', this)">학생에게 출제</button></div></aside></div></section>`;
+    root.innerHTML = `<section class="unit-workflow"><div class="unit-edit-head"><button type="button" class="ug-btn" onclick="UnitPastExams.gridLeaveEdit()">권 목록으로</button><div class="unit-edit-title"><h2>${escapeHtml(paper.title)}</h2>${renderContextStrip(unit, paper.count)}</div></div><div class="unit-confirmation"><div class="unit-preview-pane"><div class="unit-preview-toolbar"><div class="unit-preview-title"><strong>미리보기</strong><span>${paper.count}문항 · ${gridSourceMixText(paper.bySource) ? '출처 파일' : '원본 시험지'} ${paper.sourceCount}개</span></div></div><div class="unit-preview-frame" id="unit-preview-frame"><div class="unit-preview-loading"><span>실제 문제지를 준비하는 중입니다.</span></div></div>${pager}</div><aside class="unit-confirm-pane"><h2>이 권의 조건</h2><dl class="unit-summary-list">${rows}</dl><section class="unit-print-header-editor" aria-labelledby="unit-print-header-title"><h3 id="unit-print-header-title">시험지 헤더</h3><div class="unit-print-header-fields"><label>제목<input id="unit-print-header-title-input" type="text" maxlength="80" value="${escapeHtml(printHeaderOptions.title)}" oninput="UnitPastExams.updatePrintHeaderOption('title', this.value)"></label><label>우측 문구<input type="text" maxlength="60" value="${escapeHtml(printHeaderOptions.metaRight)}" oninput="UnitPastExams.updatePrintHeaderOption('metaRight', this.value)"></label><label>보조 문구<input type="text" maxlength="120" value="${escapeHtml(printHeaderOptions.subtitle)}" oninput="UnitPastExams.updatePrintHeaderOption('subtitle', this.value)"></label></div><div class="unit-print-header-checks"><label><input type="checkbox"${printHeaderOptions.showNameLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showNameLine', this.checked)"> 이름칸</label><label><input type="checkbox"${printHeaderOptions.showScoreLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showScoreLine', this.checked)"> 점수칸</label></div></section><div class="unit-confirm-actions"><button type="button" class="unit-btn" onclick="UnitPastExams.printPaper('${unit.key}', '${paper.index}', this)">일반 출력</button><button type="button" class="unit-btn primary" onclick="UnitPastExams.assignPaper('${unit.key}', '${paper.index}', this)">학생에게 출제</button></div></aside></div></section>`;
     const headerEditor = root.querySelector('.unit-print-header-editor');
     headerEditor?.insertAdjacentHTML('afterend', `${renderQuestionEditToggle()}${renderQuestionReplacementPanel(unit, paper)}`);
     loadPreviewPaper(state.previewPaperPosition);
@@ -1155,8 +1155,19 @@
   function shardKeysOfProfile(profileId) {
     const loader = shardLoader();
     const scope = core.getProfile(profileId).scope;
-    // 기출과 함께 보충 등급(유사·유형은행·교재) 파일도 받는다: 기출이 모자란 단원을 채울 때 쓴다.
-    return loader.keysFor({ exams: loader.examFiles().filter(file => core.isInScope({ sourceFile: file }, scope) || core.isSupplementFileInScope(file, profileId)) }).keys;
+    return loader.keysFor({ exams: loader.examFiles().filter(file => core.isInScope({ sourceFile: file }, scope)) }).keys;
+  }
+  // 보충 등급(유사·유형은행·교재) 샤드: 그 학년 파일이 든 샤드 중 그 학년 보기에 쓰이는 것(browseGrades)만, 아직 안 받은 것만.
+  // 첫 화면에서는 받지 않는다(기출 샤드만 = 이전과 같은 양). 기출이 모자랄 때만 gridEnsureSupplements가 받는다.
+  function shardSupplementKeysOfProfile(profileId) {
+    const loader = shardLoader();
+    // 같은 학년 보기에 쓰이는 샤드(browseGrades) 중 그 학년 과목 묶음만. 고1 공통수학 샤드(약 15MB)는 고2·고3에 받지 않는다: 그 안의 고2 폴더 유형·유사 약 50문항은 기출이 넉넉한 대수 단원에만 들어가 아낄 것이 없다.
+    const profile = core.getProfile(profileId);
+    const family = key => (/^high1-/.test(key) ? 'h1' : /^m[123]/.test(key) ? key.slice(0, 2) : 'h23');
+    const want = core.isHighSemanticProfile(profile) ? 'h23' : profile.id;
+    const own = new Set(loader.keysFor({ grades: core.getProfileGrades(profile) }).keys.filter(key => family(key) === want));
+    return loader.keysFor({ exams: loader.examFiles().filter(file => core.isSupplementFileInScope(file, profileId)) }).keys
+      .filter(key => own.has(key) && !shard.joined.has(key));
   }
   function shardProfileMissing(profileId) {
     if (!shard.tried || !shardsOn()) return false;
@@ -1460,6 +1471,7 @@
   const GRID_TIER_LABELS = { original: '기출', similar: '유사', types: '유형', workbook: '문제집', textbook: '교과서' };
   // 단원 기출이 이보다 적으면 단원 줄에 "기출 부족"을 보인다(문제지 한 권 기준).
   const GRID_SHORT_ORIGINALS = 20;
+  const GRID_FILL_TO = 20; // 기출 먼저 + 있는 만큼 전부: 한 권을 이만큼까지 채운다(core POOL_FILL_TO_DEFAULT와 같다)
   function gridPoolOptions() { return G.pool.tiers.size ? { mode: G.pool.mode, tiers: GRID_POOL_TIERS.filter(tier => G.pool.tiers.has(tier)) } : null; }
   function gridPoolKey() { const pool = gridPoolOptions(); return pool ? `${pool.mode}:${pool.tiers.join(',')}` : 'original'; }
   function gridCountOptions(tree, excluded, sourceFilter) {
@@ -1555,6 +1567,30 @@
     G.resultVersion = G.givenVersion;
     if (!gridHasPapers()) G.view = 'grid';
     gridWriteStore();
+    gridEnsureSupplements();
+  }
+  // 기출이 모자랄 때만 보충 등급 샤드를 받는다: 지금 과목에 기출 20문항 미만 단원이 있거나, 고른 칸이 모자라거나(칸마다 N),
+  // "전부"인데 한 권(20문항)에 못 미칠 때. 받는 동안 칸의 "+m"은 비어 있다가 받은 뒤 같은 선택으로 다시 그린다.
+  const supplementAsked = new Set();
+  function gridNeedsSupplements() {
+    if (!G.pool.tiers.size || !state.catalog) return false;
+    if (state.catalog.units.some(unit => unit.course === G.course && (unit.selectableCount || 0) < GRID_SHORT_ORIGINALS)) return true;
+    const result = G.result;
+    if (!result || !G.cells.size) return false;
+    if (result.shortages && result.shortages.length) return true;
+    return G.amount !== 'each' && result.total < GRID_FILL_TO;
+  }
+  function gridEnsureSupplements() {
+    const profileId = G.profileId;
+    if (!profileId || supplementAsked.has(profileId) || !shard.tried || !shardsOn() || !gridNeedsSupplements()) return;
+    let keys;
+    try { keys = shardSupplementKeysOfProfile(profileId); } catch (error) { return; }
+    supplementAsked.add(profileId);
+    if (!keys.length) return;
+    shardLoadKeys(keys).then(() => {
+      G.catalogs.delete(profileId);
+      if (G.profileId === profileId && !state.busyKey && G.view !== 'edit') gridSelectGrade(profileId, { fromPopstate: true, course: G.course, view: G.view });
+    }, error => { supplementAsked.delete(profileId); console.warn('[unit-past] 보충 자료를 받지 못해 기출만 씁니다.', error); });
   }
   // 옛 3단계 화면이 쓰던 주소 값. 옛 즐겨찾기로 열려도 표 화면이 이 값을 주소에서 지운다(grade·course·unit만 이어받는다).
   const LEGACY_URL_PARAMS = [
@@ -2388,7 +2424,7 @@
     return `<div class="ug-courses" role="group" aria-label="과목">${courses.map((course, index) => `<button type="button" class="ug-seg${course === G.course ? ' is-on' : ''}${gridCourseTotal(course) ? '' : ' is-quiet'}" data-focus="s:${index}" aria-pressed="${course === G.course ? 'true' : 'false'}" onclick="UnitPastExams.gridSetCourse(${index})">${escapeHtml(course)}</button>`).join('')}</div>`;
   }
   function gridTabsHtml() {
-    return '<div class="ug-tabs" role="tablist" aria-label="자료 종류"><button type="button" role="tab" class="ug-tab is-on" aria-selected="true">기출</button><button type="button" role="tab" class="ug-tab is-soon" aria-selected="false" aria-disabled="true" aria-describedby="ug-soon-note" tabindex="-1">유사문제</button><button type="button" role="tab" class="ug-tab is-soon" aria-selected="false" aria-disabled="true" aria-describedby="ug-soon-note" tabindex="-1">유사문제 먼저, 기출 다음</button><span class="ug-soon-note" id="ug-soon-note">유사문제 단계 작업이 끝나면 열립니다</span></div>';
+    return '<div class="ug-tabs" role="tablist" aria-label="자료 종류"><button type="button" role="tab" class="ug-tab is-on" aria-selected="true">기출</button><span class="ug-soon-note" id="ug-soon-note">기출이 모자란 단원은 유사·유형·문제집·교과서에서 채웁니다. 켜고 끄기·섞어 출제는 \'문항 수 · 출처\' 칸에서 합니다.</span></div>';
   }
   // 자료를 해석하는 동안 보이는 표 뼈대: 학년 버튼·탭은 바로 쓸 수 있고, 칸 숫자는 자료가 준비된 뒤에만 채운다(가짜 숫자 없음).
   function renderGridLoading(root) {
@@ -2457,7 +2493,7 @@
     const cards = result.papers.map(paper => {
       const composition = describeStepComposition(paper.stepSummary);
       const label = gridPaperLabel(paper, result.order, result);
-      const facts = [`${paper.count}문항`, `원본 시험지 ${paper.sourceCount}개${gridPaperSourceText(paper, result)}`];
+      const facts = [`${paper.count}문항`, `${gridSourceMixText(paper.bySource) ? '출처 파일' : '원본 시험지'} ${paper.sourceCount}개${gridPaperSourceText(paper, result)}`];
       if (paper.givenCount) facts.push(`이미 준 문항 ${paper.givenCount}개 포함`);
       const mix = gridSourceMixText(paper.bySource);
       if (mix) facts.push(mix);
