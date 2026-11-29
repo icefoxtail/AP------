@@ -269,7 +269,7 @@ window.questionBank = [
       "순환마디와 표현"
     ],
     "wide": false,
-    "content": "순환소수 1.4\\overline{273}의 소수점 아래 첫째 자리부터 30번째 자리까지 각 숫자의 합을 고르시오.",
+    "content": "순환소수 $1.4\\overline{273}$의 소수점 아래 첫째 자리부터 30번째 자리까지 각 숫자의 합을 고르시오.",
     "choices": [
       "7",
       "30",
@@ -295,7 +295,6 @@ window.questionBank = [
     "tagConfidence": "medium",
     "tagStatus": "manual_review",
     "sourceType": "기출",
-    "imageStatus": "manual_review",
     "answerStatus": "verified",
     "solutionStatus": "created",
     "reviewStatus": "manual_review",

@@ -360,7 +360,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_제일고_1학기_중간_고2_수학I_유사/q8-problem.svg",
+    "imageAlt": "증가하는 로그곡선 위 꼭짓점 A와 x축의 B,C 및 첫사분면의 D가 정사각형을 이루고 BC에 길이 2가 표시되어 있다.",
+    "imageCaption": "로그곡선 y=log_3 x 위의 A에서 x축에 수선을 내려 B를 얻고, 오른쪽으로 BC=2인 정사각형 ABCD를 놓았다. 문제 그림에는 미지 점의 좌표를 적지 않는다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_제일고_1학기_중간_고2_수학I_유사/q8-solution.svg",
+    "solutionImageAlt": "로그곡선과 정사각형 위에 A(9,2), D(11,2) 및 길이 BC=2가 추가로 표시되어 있다.",
+    "solutionImageCaption": "AB=2이므로 log_3(x_A)=2, A=(9,2)이다. 오른쪽으로 2만큼 이동한 D=(11,2)이므로 a+b=13이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -633,6 +641,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "image": "assets/images/21_제일고_1학기_중간_고2_수학I_유사/q15-problem.svg",
     "category": "지수함수의 활용",
     "standardCourse": "",
     "curriculum": "2015",

@@ -261,7 +261,6 @@ window.questionBank = [
   },
   {
     "id": 5,
-    "imageSize": "tall",
     "imageAlt": "중심 O에서 오른쪽으로 P, Q, R이 놓인다. OP, PQ, QR에는 같은 눈금을 붙였다. 안에서부터 영역은 (가), (나), (다)이다.",
     "questionType": "객관식",
     "tags": [
@@ -277,7 +276,7 @@ window.questionBank = [
       "1:9",
       "3:4"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중2_기출/q5-problem-visual-v2.svg",
+    "image": "assets/images/21_왕운중_2학기_기말_중2_기출/q05-r4.png",
     "answer": "①",
     "solution": "$OP=PQ=QR=r$라 두면 동심원의 반지름은 차례로 $r$, $2r$, $3r$이다.\n(가)의 넓이는 반지름이 $r$인 원의 넓이이므로\n$S_{(가)}=\\pi r^2$이다.\n(다)의 넓이는 반지름 $3r$인 원에서 반지름 $2r$인 원을 뺀 넓이이므로\n$S_{(다)}=\\pi(3r)^2-\\pi(2r)^2=5\\pi r^2$이다.\n따라서 $S_{(가)}:S_{(다)}=1:5$이고 정답은 ①이다.",
     "level": "중",

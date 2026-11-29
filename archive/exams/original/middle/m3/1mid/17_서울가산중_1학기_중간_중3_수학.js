@@ -190,7 +190,6 @@ window.examData = {
       "solutionImageCaption": "AB=√(1²+3²)=√10이므로 수직선에서 a=4+√10이다. 이 위치와 다른 설명은 ⑤이다.",
       "solutionImageAlt": "수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다. 모눈의 가로 칸과 세로 칸으로 반지름을 구하는 두 직각변을 표시했다.",
       "solutionImage": "assets/images/17_서울가산중_1학기_중간_중3_수학/q6-solution-visual-v2.svg",
-      "imageSize": "large",
       "imageAlt": "수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다.",
       "score": 4,
       "level": "중",
@@ -206,9 +205,9 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "image": "assets/images/17_서울가산중_1학기_중간_중3_수학/q6-problem-visual-v2.svg",
-      "question": "<p>※ [6~7] 아래 그림에서 모눈 한 칸은 한 변의 길이가 $1$인 정사각형이고, $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$ 이다. 다음 물음에 답하여라.</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q6-problem-visual-v2.svg\" alt=\"수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>6. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a$에 대한 설명으로 옳지 않은 것은? [4점]</p>",
-      "content": "<p>※ [6~7] 아래 그림에서 모눈 한 칸은 한 변의 길이가 $1$인 정사각형이고, $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$ 이다. 다음 물음에 답하여라.</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q6-problem-visual-v2.svg\" alt=\"수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>6. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a$에 대한 설명으로 옳지 않은 것은? [4점]</p>",
+      "image": "assets/images/17_서울가산중_1학기_중간_중3_수학/q06.png",
+      "question": "<p>※ [6~7] 아래 그림에서 모눈 한 칸은 한 변의 길이가 $1$인 정사각형이고, $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$ 이다. 다음 물음에 답하여라.</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q06.png\" alt=\"모눈종이 위 직각삼각형과 수직선 위의 점 Q\" /></p><p>6. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a$에 대한 설명으로 옳지 않은 것은? [4점]</p>",
+      "content": "<p>※ [6~7] 아래 그림에서 모눈 한 칸은 한 변의 길이가 $1$인 정사각형이고, $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$ 이다. 다음 물음에 답하여라.</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q06.png\" alt=\"모눈종이 위 직각삼각형과 수직선 위의 점 Q\" /></p><p>6. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a$에 대한 설명으로 옳지 않은 것은? [4점]</p>",
       "choices": [
         "무리수이다.",
         "소수로 나타내면 순환하지 않는 무한소수가 된다.",
@@ -234,7 +233,6 @@ window.examData = {
       "solutionImageCaption": "a=4+√10이다. (4+√10)(4−√10)=6이므로 6/a=4−√10이다. 따라서 a+6/a=8이고 정답은 ⑤이다.",
       "solutionImageAlt": "수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다. 모눈의 가로 칸과 세로 칸으로 반지름을 구하는 두 직각변을 표시했다.",
       "solutionImage": "assets/images/17_서울가산중_1학기_중간_중3_수학/q7-solution-visual-v2.svg",
-      "imageSize": "large",
       "imageAlt": "수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다.",
       "score": 4,
       "level": "중",
@@ -250,9 +248,9 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "image": "assets/images/17_서울가산중_1학기_중간_중3_수학/q7-problem-visual-v2.svg",
-      "question": "<p>7. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a + \\dfrac{6}{a}$ 의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q7-problem-visual-v2.svg\" alt=\"수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-      "content": "<p>7. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a + \\dfrac{6}{a}$ 의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q7-problem-visual-v2.svg\" alt=\"수직선의 A는 0에서 오른쪽으로 네 칸, 정사각형의 이웃한 B는 A에서 왼쪽으로 한 칸과 위쪽으로 세 칸이다. A를 중심으로 B를 지나가는 원호가 오른쪽 수직선에서 Q와 만난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "image": "assets/images/17_서울가산중_1학기_중간_중3_수학/q07.png",
+      "question": "<p>7. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a + \\dfrac{6}{a}$ 의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q07.png\" alt=\"수직선 위의 점 Q에 대응하는 수 a\" /></p>",
+      "content": "<p>7. 점 $\\mathrm{Q}$에 대응하는 수를 $a$라고 할 때, $a + \\dfrac{6}{a}$ 의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q07.png\" alt=\"수직선 위의 점 Q에 대응하는 수 a\" /></p>",
       "choices": [
         "$-8$",
         "$4 - \\sqrt{10}$",
@@ -350,7 +348,6 @@ window.examData = {
       "solutionImageCaption": "밑면 넓이는 (2√2)×√6=4√3 cm²이다. 4√3·x=12이므로 x=√3 cm이다. 정답은 ①이다.",
       "solutionImageAlt": "직육면체의 밑면 두 변의 길이는 2√2 cm와 √6 cm이다. 수직 모서리의 길이는 x cm이다. 앞면과 옆면은 다른 색이다.",
       "solutionImage": "assets/images/17_서울가산중_1학기_중간_중3_수학/q10-solution-visual-v2.svg",
-      "imageSize": "large",
       "imageAlt": "직육면체의 밑면 두 변의 길이는 2√2 cm와 √6 cm이다. 수직 모서리의 길이는 x cm이다. 앞면과 옆면은 다른 색이다.",
       "score": 4,
       "level": "중",
@@ -366,9 +363,9 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "image": "assets/images/17_서울가산중_1학기_중간_중3_수학/q10-problem-visual-v2.svg",
-      "question": "<p>10. 오른쪽 그림과 같은 직육면체의 부피가 $12\\,\\text{cm}^3$라 할 때, $x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q10-problem-visual-v2.svg\" alt=\"직육면체의 밑면 두 변의 길이는 2√2 cm와 √6 cm이다. 수직 모서리의 길이는 x cm이다. 앞면과 옆면은 다른 색이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-      "content": "<p>10. 오른쪽 그림과 같은 직육면체의 부피가 $12\\,\\text{cm}^3$라 할 때, $x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q10-problem-visual-v2.svg\" alt=\"직육면체의 밑면 두 변의 길이는 2√2 cm와 √6 cm이다. 수직 모서리의 길이는 x cm이다. 앞면과 옆면은 다른 색이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "image": "assets/images/17_서울가산중_1학기_중간_중3_수학/q10.png",
+      "question": "<p>10. 오른쪽 그림과 같은 직육면체의 부피가 $12\\,\\text{cm}^3$라 할 때, $x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q10.png\" alt=\"밑면의 가로가 루트8, 세로가 루트6, 높이가 x인 직육면체\" /></p>",
+      "content": "<p>10. 오른쪽 그림과 같은 직육면체의 부피가 $12\\,\\text{cm}^3$라 할 때, $x$의 값을 구하면? [4점]</p><p><img src=\"assets/images/17_서울가산중_1학기_중간_중3_수학/q10.png\" alt=\"밑면의 가로가 루트8, 세로가 루트6, 높이가 x인 직육면체\" /></p>",
       "choices": [
         "$\\sqrt{3}$",
         "$2\\sqrt{3}$",

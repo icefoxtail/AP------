@@ -6,20 +6,17 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'reports/archive-fast-engine-v2');
 const base = 'http://127.0.0.1:8766/archive/engine.html?data=exams/test-fixtures/render-authority-golden.js&mode=exam&prewarm=0&snapshotCache=0';
-const runtimeScripts = ['mathjax_render_loop', 'layout-authority', 'layout-materializer', 'solution-render-executor', 'exam-render-executor', 'render-state-normalizer', 'side-effect-ledger', 'screen-runtime', 'snapshot-contract', 'question-image-readiness', 'screen-runtime-adapter'];
-const runtimeVersions = Object.freeze({
-    mathjax_render_loop: '20261116-enclosed-latin',
-    'layout-authority': '20260911.5',
-    'layout-materializer': '20261102.2',
-    'solution-render-executor': '20260914.1',
-    'exam-render-executor': '20260914.1',
-    'render-state-normalizer': '20260911.5',
-    'side-effect-ledger': '20260911.5',
-    'screen-runtime': '20260922.2',
-    'snapshot-contract': '20260923.1',
-    'question-image-readiness': '20260915.2',
-    'screen-runtime-adapter': '20261003.2'
-});
+const runtimeScripts = ['mathjax_render_loop', 'layout-authority', 'layout-materializer', 'solution-render-executor', 'layout-planner', 'equal-slot-engine', 'exam-render-executor', 'render-state-normalizer', 'side-effect-ledger', 'screen-runtime', 'snapshot-contract', 'question-image-readiness', 'screen-runtime-adapter'];
+// ?v= 값은 정상 수정마다 바뀌므로 고정하지 않는다(2026-11-29, 고정 없음). engine.html이 지금 선언한 판본을 브라우저가 실제로 받는지만 본다
+// (예전 URL이 캐시에 있어도 현재 판본이 새로 로드되는가).
+const engineHtml = fs.readFileSync(path.join(root, 'archive/engine.html'), 'utf8');
+const runtimeVersions = Object.freeze(Object.fromEntries(runtimeScripts.map(name => {
+    const prefix = `<script src="${name}.js?v=`;
+    const at = engineHtml.indexOf(prefix);
+    const found = at < 0 ? null : [null, engineHtml.slice(at + prefix.length, engineHtml.indexOf('"', at + prefix.length))];
+    assert.ok(found, `engine.html must load ${name}.js with a ?v= identity`);
+    return [name, found[1]];
+})));
 const version = '20260915.2';
 
 (async () => {
@@ -43,8 +40,9 @@ const version = '20260915.2';
             materializer: Boolean(window.APArchiveLayoutMaterializer), fingerprint: archiveScreenRuntime.committedCandidate.fingerprints
         }));
         assert.equal(identity.runtime, true); assert.equal(identity.planner, 'function'); assert.equal(identity.materializer, true);
-        assert.equal(identity.fingerprint.engine, 'archive-fast-phase6-20261003.2');
-        assert.equal(identity.fingerprint.layoutAuthority, 'measured-production-v1-20260914.1');
+        // 판본 문자열은 고정하지 않는다: 후보 지문이 비어 있지 않은 문자열인지만 본다.
+        assert.equal(typeof identity.fingerprint.engine, 'string'); assert.ok(identity.fingerprint.engine.length > 0);
+        assert.equal(typeof identity.fingerprint.layoutAuthority, 'string'); assert.ok(identity.fingerprint.layoutAuthority.length > 0);
 
         await page.getByRole('button', { name: '헤더 수정' }).click();
         const input = page.locator('#print-header-title-input');

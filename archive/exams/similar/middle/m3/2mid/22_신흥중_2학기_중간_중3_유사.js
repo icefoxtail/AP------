@@ -458,6 +458,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q11-problem-engine-repair-20261129.svg",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -551,6 +552,7 @@ window.questionBank = [
   },
   {
     "id": 13,
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q13-problem.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -571,16 +573,16 @@ window.questionBank = [
       "삼각비의 활용"
     ],
     "wide": false,
-    "content": "다음 그림과 같은 사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AB}} = 6\\text{ cm}$, $\\overline{\\mathrm{BC}} = 4\\sqrt{3}\\text{ cm}$, $\\overline{\\mathrm{CD}} = 8\\text{ cm}$, $\\overline{\\mathrm{DA}} = 10\\text{ cm}$이고 $\\angle B = 150^\\circ$, $\\angle D = 60^\\circ$일 때, 사각형 $\\mathrm{ABCD}$의 넓이는?",
+    "content": "다음 그림과 같은 사각형 $\\mathrm{ABCD}$에서 $\\overline{\\mathrm{AB}} = 6\\text{ cm}$, $\\overline{\\mathrm{BC}} = 2\\sqrt{3}\\text{ cm}$, $\\overline{\\mathrm{CD}} = 8\\text{ cm}$, $\\overline{\\mathrm{DA}} = 10\\text{ cm}$이고 $\\angle B = 150^\\circ$, $\\angle D = 60^\\circ$일 때, 사각형 $\\mathrm{ABCD}$의 넓이는?",
     "choices": [
-      "$22\\sqrt{3}\\text{ cm}^2$",
-      "$24\\sqrt{3}\\text{ cm}^2$",
-      "$26\\sqrt{3}\\text{ cm}^2$",
-      "$28\\sqrt{3}\\text{ cm}^2$",
-      "$30\\sqrt{3}\\text{ cm}^2$"
+      "$20\\sqrt{3}\\text{ cm}^2$",
+      "$21\\sqrt{3}\\text{ cm}^2$",
+      "$23\\sqrt{3}\\text{ cm}^2$",
+      "$25\\sqrt{3}\\text{ cm}^2$",
+      "$26\\sqrt{3}\\text{ cm}^2$"
     ],
     "answer": "③",
-    "solution": "대각선 $\\overline{\\mathrm{AC}}$를 그어 사각형 $\\mathrm{ABCD}$를 $\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{ACD}$로 나눈다. $\\triangle\\mathrm{ABC}$에서 $\\angle B = 150^\\circ$는 둔각이므로 넓이는 $$\\triangle\\mathrm{ABC} = \\frac{1}{2} \\times 6 \\times 4\\sqrt{3} \\times \\sin(180^\\circ - 150^\\circ) = 12\\sqrt{3} \\times \\frac{1}{2} = 6\\sqrt{3}\\text{ cm}^2$$ $\\triangle\\mathrm{ACD}$에서 $\\angle D = 60^\\circ$이므로 넓이는 $$\\triangle\\mathrm{ACD} = \\frac{1}{2} \\times 8 \\times 10 \\times \\sin 60^\\circ = 40 \\times \\frac{\\sqrt{3}}{2} = 20\\sqrt{3}\\text{ cm}^2$$ 따라서 사각형 $\\mathrm{ABCD}$의 넓이는 $$6\\sqrt{3} + 20\\sqrt{3} = 26\\sqrt{3}\\text{ cm}^2$$ 따라서 정답은 ③이다.",
+    "solution": "대각선 $\\overline{\\mathrm{AC}}$를 그어 사각형 $\\mathrm{ABCD}$를 $\\triangle\\mathrm{ABC}$와 $\\triangle\\mathrm{ACD}$로 나눈다.\n$\\triangle\\mathrm{ABC}$에서 $\\angle B = 150^\\circ$는 둔각이므로 $180^\\circ - 150^\\circ = 30^\\circ$의 사인값을 쓴다.\n$\\triangle\\mathrm{ABC} = \\dfrac{1}{2} \\times 6 \\times 2\\sqrt{3} \\times \\sin 30^\\circ$\n$= 6\\sqrt{3} \\times \\dfrac{1}{2}$\n$= 3\\sqrt{3}\\ (\\text{cm}^2)$\n$\\triangle\\mathrm{ACD}$에서 $\\angle D = 60^\\circ$이므로\n$\\triangle\\mathrm{ACD} = \\dfrac{1}{2} \\times 8 \\times 10 \\times \\sin 60^\\circ$\n$= 40 \\times \\dfrac{\\sqrt{3}}{2}$\n$= 20\\sqrt{3}\\ (\\text{cm}^2)$\n따라서 사각형 $\\mathrm{ABCD}$의 넓이는\n$3\\sqrt{3} + 20\\sqrt{3} = 23\\sqrt{3}\\ (\\text{cm}^2)$\n정답은 ③이다.",
     "score": 4,
     "points": 4,
     "difficultyBucket": 2,
@@ -646,6 +648,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q15-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -849,6 +852,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q20-problem.svg",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",

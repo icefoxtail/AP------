@@ -47,10 +47,7 @@ function copyPhoneNumber(text) {
     }
 }
 
-function apEscapeHtml(str) {
-    if (!str) return '';
-    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
+// apEscapeHtml은 core.js 한 벌만 둔다(여기 두 번째 판이 뒤에 로드되어 숫자 0을 빈칸으로 덮어썼다).
 
 function apParseLocalDateTime(value) {
     const str = String(value || '').trim();
@@ -949,18 +946,6 @@ function computeRiskStudents() {
     state.dashboardClearedCareLogs = clearedCareLogs;
 
     return risks.sort((a, b) => Number(b.riskScore || 0) - Number(a.riskScore || 0));
-}
-
-
-// [Final Fix] 관리 메뉴 퇴원생 버튼과 연동
-function openRiskStudentReport(studentId) {
-    const risks = typeof computeRiskStudents === 'function' ? computeRiskStudents() : [];
-    const risk = risks.find(r => String(r.student?.id) === String(studentId));
-    if (typeof openStudentReportModal === 'function') {
-        openStudentReportModal(studentId, { riskInfo: risk || null, title: '관리필요 학생 문구 생성' });
-        return;
-    }
-    toast('보고 문구 모듈을 불러오지 못했습니다.', 'warn');
 }
 
 

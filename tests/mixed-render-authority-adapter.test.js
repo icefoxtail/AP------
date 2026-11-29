@@ -26,19 +26,12 @@ test('Mixer adapter dual-runs canonical normalization without changing storage, 
   assert.match(html, /getMixedQuestionIdentity\(q\)/);
   assert.match(html, /compareAnswerSemantics/);
   assertLoads(html, 'layout-authority.js', 'html');
-  assert.match(html, /function recordMixedLayoutPromotionGate\(area\)/);
-  assert.match(html, /recordMixedLayoutPromotionGate\(area\)/);
+  // 2026-11-29: 문제 모드 배치는 계획기 한 벌이라 문제 모드 승격 관문(recordMixedLayoutPromotionGate)은 없다.
+  assert.doesNotMatch(html, /recordMixedLayoutPromotionGate/);
+  // 문제지 만들기에는 해설 dual-run 관문이 없어서, 문제 모드 관문과 함께 그 비교(RENDER_INCOMPLETE·witness·geometry)도 없어졌다.
+  // 배치는 계획기 한 벌(tests/archive-layout-planner.test.js)이 지킨다.
   assert.match(html, /layoutMeasurementLedger/);
-  assert.match(html, /RENDER_INCOMPLETE/);
-  assert.match(html, /expectedQuestionCount/);
-  assert.match(html, /observedQuestionCount/);
-  assert.match(html, /proxyHeight_raw/);
-  assert.match(html, /proxyHeight_tight/);
-  assert.match(html, /renderSharedLayoutWitness/);
-  assert.match(html, /inspectRenderedOverflow/);
-  assert.match(html, /inspectRenderedLayoutGeometry/);
-  assert.match(html, /renderGeometry: comparison\.parity\.renderGeometry/);
-  assert.match(html, /sharedGeometry: expected\.renderedGeometry/);
+  assert.doesNotMatch(html, /renderSharedLayoutWitness|RENDER_INCOMPLETE/);
   assert.match(layout, /const legacyPages = Array\.from\(area\.querySelectorAll\('\.page'\)\)/);
   assert.match(layout, /legacyPages\[pageLayout\.pageNo - 1\]/);
   assert.match(layout, /pageHasSlotRows/);

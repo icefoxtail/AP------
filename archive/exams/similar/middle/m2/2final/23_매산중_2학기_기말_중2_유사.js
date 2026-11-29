@@ -968,7 +968,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-105",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_매산중_2학기_기말_중2_유사/q22-problem.svg",
+    "imageAlt": "① 빗변 13cm, 한 변 12cm, 나머지 한 변 x cm인 직각삼각형. ② 밑면의 반지름이 3cm인 원뿔.",
+    "imageCaption": "① 빗변 13cm, 한 변 12cm, 나머지 한 변 x cm인 직각삼각형. ② 밑면의 반지름이 3cm인 원뿔.",
+    "imageSize": "full"
   },
   {
     "id": 23,

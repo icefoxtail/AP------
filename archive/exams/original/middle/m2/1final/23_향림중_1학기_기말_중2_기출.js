@@ -161,7 +161,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "일차부등식 $\\dfrac16x-\\dfrac{x-8}{2}\\leq\\dfrac{x+2}{3}$의 해를 수직선 위에 바르게 나타낸 것은?",
-    "image": "assets/images/23_향림중_1학기_기말_중2_기출/q3-problem-visual-v2.svg",
+    "image": "assets/images/23_향림중_1학기_기말_중2_기출/q3.png",
     "imageScale": 100,
     "imageSize": "tall",
     "choices": [],
@@ -1122,7 +1122,6 @@ window.questionBank = [
   },
   {
     "id": 17,
-    "imageSize": "tall",
     "imageAlt": "격자 위에서 직선이 세로축의 −4를 지난다. 오른쪽의 가로 2와 4 사이에서 가로축을 가로지른다.",
     "level": "하",
     "category": "일차함수 그래프의 기울기",
@@ -1141,7 +1140,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "일차함수의 그래프가 다음 그림과 같을 때, 기울기를 구하면?",
-    "image": "assets/images/23_향림중_1학기_기말_중2_기출/q17-problem-visual-v2.svg",
+    "image": "assets/images/23_향림중_1학기_기말_중2_기출/q17.png",
     "choices": [
       "1",
       "$\\dfrac34$",

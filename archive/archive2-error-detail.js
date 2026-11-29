@@ -71,7 +71,7 @@
     if (given) return given;
     const path = text(file);
     if (!path) return "";
-    if (/^MIXED:/i.test(path)) return "단원별 문제지";
+    if (/^MIXED:/i.test(path)) return "단원별 기출 문제지";
     const name = path.split(/[?#]/)[0].split(/[\\/]/).pop().replace(/\.js$/i, "");
     if (!name) return "";
     const reader = displayTitleApi();

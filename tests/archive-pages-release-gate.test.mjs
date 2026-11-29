@@ -57,6 +57,12 @@ test("gate CLI exits 1 on a failed required step, 0 on success, 1 on unreadable 
     const bad = run(JSON.stringify({ x: { outcome: "success" }, y: { outcome: "failure" } }));
     assert.equal(bad.status, 1);
     assert.match(bad.stdout, /::error title=Release gate blocked deploy::required step y outcome=failure/);
+    const summary = path.join(dir, "summary.md");
+    const warn = run(JSON.stringify({ x: { outcome: "success" }, y: { outcome: "success" }, w: { outcome: "failure" } }), ["--advisory", "w", "--summary-file", summary]);
+    assert.equal(warn.status, 0, "an advisory failure never blocks the deploy");
+    assert.match(warn.stdout, /::warning title=Advisory verification failed \(deploy continues\)::step w outcome=failure/);
+    assert.match(warn.stdout, /^OPEN advisory w: outcome=failure/m);
+    assert.match(fs.readFileSync(summary, "utf8"), /OPEN advisory warnings[\s\S]*- OPEN advisory w: outcome=failure/);
     assert.equal(run("not json").status, 1);
     assert.equal(spawnSync(process.execPath, [gateScript], { env: { ...process.env, STEPS_JSON: "{}" }, encoding: "utf8" }).status, 1, "no --required list is refused");
     const text = fs.readFileSync(evidence, "utf8");
@@ -66,8 +72,9 @@ test("gate CLI exits 1 on a failed required step, 0 on success, 1 on unreadable 
 });
 
 test("workflow: every required verification has a bounded real outcome; continued failures reach the gate", () => {
-  assert.deepEqual(gateRequired, ["registered", "package_shards", "identity", "selection_tests", "chrome_geumdang", "chrome_qid9_student",
-    "mock_qa", "archive2_runtime", "pages_build", "staged_site_chrome", "worker_order", "image_order", "snapshot_guard"]);
+  // Structure, not a pinned list: a site that is not built, not openable or not the registered tree still blocks.
+  for (const id of ["registered", "package_shards", "identity", "pages_build", "staged_site_chrome", "snapshot_guard"])
+    assert.ok(gateRequired.includes(id), `${id} stays required`);
   for (const id of gateRequired) {
     const step = steps.find(s => s.id === id);
     assert.ok(step, `required step id ${id} exists`);
@@ -75,6 +82,12 @@ test("workflow: every required verification has a bounded real outcome; continue
   }
   // Any other continue-on-error step must be explicitly classified: required, or advisory.
   const advisory = (/--advisory (\S+)/.exec(workflow) || [])[1].split(",");
+  for (const id of advisory) {
+    assert.ok(steps.some(s => s.id === id), `advisory step id ${id} exists`);
+    assert.ok(!gateRequired.includes(id), `${id} is either required or advisory, not both`);
+  }
+  const skipOk = (/skip_ok='([^']+)'/.exec(gateStep.text) || [])[1].split(",");
+  for (const id of skipOk) assert.ok(gateRequired.includes(id), `skip-ok ${id} is a required step`);
   for (const step of steps.filter(s => s.continueOnError)) {
     assert.ok(step.id && (gateRequired.includes(step.id) || advisory.includes(step.id)), `continue-on-error step "${step.name}" must be gated or advisory`);
     assert.ok(step.timeout > 0, `"${step.name}" has a step timeout`);

@@ -44,7 +44,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_신흥중_2학기_기말_중2_유사/q1-problem.svg",
+    "imageAlt": "삼각형 ABC의 중선 AD와 무게중심 G. AD=15cm, AG=x, GD=y이다.",
+    "imageCaption": "삼각형 ABC의 중선 AD와 무게중심 G. AD=15cm, AG=x, GD=y이다.",
+    "imageSize": "full"
   },
   {
     "id": 2,
@@ -222,7 +226,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_신흥중_2학기_기말_중2_유사/q5-problem.svg",
+    "imageAlt": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
+    "imageCaption": "삼각형 ABC의 무게중심 G와 삼각형 GBC의 무게중심 G', 변 BC의 중점 D를 나타낸 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 6,
@@ -802,6 +810,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/21_신흥중_2학기_기말_중2_유사/q19-problem.svg",
     "category": "경우의 수와 확률",
     "standardCourse": "중2",
     "curriculum": "2015",
@@ -1039,6 +1048,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/21_신흥중_2학기_기말_중2_유사/q24-problem.svg",
+    "imageAlt": "AB=AC인 이등변삼각형 ABC이고 밑변 BC의 길이는 16cm이다.",
+    "imageCaption": "AB=AC인 이등변삼각형 ABC이고 밑변 BC의 길이는 16cm이다.",
+    "imageSize": "full"
   }
 ];

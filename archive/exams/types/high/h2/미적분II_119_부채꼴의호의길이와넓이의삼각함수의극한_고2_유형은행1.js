@@ -40,7 +40,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/미적분II_119_부채꼴의호의길이와넓이의삼각함수의극한_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "지름 6의 윗반원에 내접한 ABC, 내심 I와 두 접점 D,E, 내접원의 작은 호 DE와 외원의 호 AC를 보인다.",
+    "imageCaption": "지름 6의 윗반원에 내접한 ABC, 내심 I와 두 접점 D,E, 내접원의 작은 호 DE와 외원의 호 AC를 보인다.",
+    "imageSize": "full"
   },
   {
     "id": 2,

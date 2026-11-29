@@ -140,7 +140,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-148",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_유사/q03-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 감소하는 직선 y=6-3x/2와 증가하는 직선 y=3x-3이 점 (2,3)에서 만난다.",
+    "solutionImageCaption": "3x+2y=12와 y=3x-3의 교점은 (2,3)이며 x+y=5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -465,7 +469,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_유사/q10-solution.followup.svg",
+    "solutionImageAlt": "해설 그림: 기울기 2가 같은 평행한 두 직선에 주어진 네 점이 정확한 좌표로 표시된다.",
+    "solutionImageCaption": "(1,8),(3,12)를 지나는 직선과 (2,3),(5,9)를 지나는 직선은 기울기 2로 서로 평행하다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,

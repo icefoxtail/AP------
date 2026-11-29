@@ -1,23 +1,7 @@
-import { sha256hex } from '../helpers/admin-db.js';
 import { getAllowedClassIds } from '../helpers/foundation-db.js';
 import { jsonResponse } from '../helpers/response.js';
 
 const columnCacheByEnv = new WeakMap();
-
-async function verifyAuth(request, env) {
-  const auth = request.headers.get('Authorization') || '';
-  if (!auth.startsWith('Basic ')) return null;
-  try {
-    const [loginId, password] = atob(auth.slice(6)).split(':');
-    const hash = await sha256hex(password);
-    const authTeacher = await env.DB.prepare(
-      'SELECT id, name, role FROM teachers WHERE login_id = ? AND password_hash = ?'
-    ).bind(loginId, hash).first();
-    return authTeacher || null;
-  } catch (e) {
-    return null;
-  }
-}
 
 function todayKstDateString() {
   return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -102,7 +86,7 @@ async function resolveCheckOmrAssignment(env, classId, examTitle, examDate, arch
 }
 
 async function handleQrClasses(request, env, teacher, url) {
-  const currentTeacher = teacher || await verifyAuth(request, env);
+  const currentTeacher = teacher;
   if (!currentTeacher) return jsonResponse({ error: 'Unauthorized' }, 401);
 
   const allowedClassIds = await getAllowedClassIds(env, currentTeacher);
@@ -134,7 +118,12 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
   if (resource === 'check-pin' && method === 'POST') {
     const { student_id, pin } = await request.json();
     const student = await env.DB.prepare('SELECT student_pin FROM students WHERE id = ?').bind(student_id).first();
-    if (!student?.student_pin || student.student_pin === String(pin)) {
+    // An unknown student id is a failure, not a pass (this endpoint needs no login, so it must not confirm anything
+    // for an id that does not exist). A student without a PIN still passes, as before.
+    if (!student) {
+      return jsonResponse({ success: false, message: 'PIN 번호가 일치하지 않습니다.' }, 401);
+    }
+    if (!student.student_pin || student.student_pin === String(pin)) {
       return jsonResponse({ success: true });
     }
     return jsonResponse({ success: false, message: 'PIN 번호가 일치하지 않습니다.' }, 401);
@@ -163,7 +152,8 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
 
     const [clsInfo, stds, sessions] = await Promise.all([
       env.DB.prepare('SELECT name FROM classes WHERE id = ?').bind(classId).first(),
-      env.DB.prepare("SELECT id, name, school_name, grade, student_pin FROM students WHERE id IN (SELECT student_id FROM class_students WHERE class_id = ?) AND status = '재원'").bind(classId).all(),
+      // No student_pin here: this endpoint is reachable without a login, and a PIN is all it takes to open a student's portal.
+      env.DB.prepare("SELECT id, name, school_name, grade FROM students WHERE id IN (SELECT student_id FROM class_students WHERE class_id = ?) AND status = '재원'").bind(classId).all(),
       env.DB.prepare("SELECT id, student_id, exam_title, exam_date, score FROM exam_sessions WHERE exam_title = ? AND exam_date = ? AND student_id IN (SELECT student_id FROM class_students WHERE class_id = ?)").bind(examTitle, targetDate, classId).all()
     ]);
 

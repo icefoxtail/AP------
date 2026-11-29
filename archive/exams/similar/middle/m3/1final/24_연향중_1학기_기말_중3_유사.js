@@ -376,6 +376,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/24_연향중_1학기_기말_중3_유사/q09-problem.svg",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

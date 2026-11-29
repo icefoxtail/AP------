@@ -374,7 +374,11 @@ window.questionBank = [
     "subUnitKey": "H22-C2-02-LINE_EQUATION",
     "subUnit": "직선의 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_순천여고_2학기_중간_고1_공통수학2_강화유사문제/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 좌표평면에서 직선 BC, 점 A와 수선의 발 M, 선분 AM 및 M의 직각 표식과 M의 좌표를 표시한다.",
+    "solutionImageCaption": "B(0,3), C(4,7)을 지나는 직선 y=x+3에 A(4,1)에서 수선을 내리면 발 M=(1,4)이다. 따라서 a²+b²=17이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -545,7 +549,11 @@ window.questionBank = [
     "subUnitKey": "H22-C2-04-CORE",
     "subUnit": "도형의 이동 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_순천여고_2학기_중간_고1_공통수학2_강화유사문제/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 점을 지나는 대칭축 l, 점 P와 반대편 대칭점 P′, 두 점을 잇는 수선, 수선의 발 H와 직각 표식을 그렸다.",
+    "solutionImageCaption": "l:y=2x+1을 축으로 P(1,4)와 P′=(9/5,18/5)는 대칭이다. PH는 l과 직교하고 H는 PP′의 중점이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

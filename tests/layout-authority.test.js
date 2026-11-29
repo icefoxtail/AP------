@@ -66,26 +66,12 @@ test('subjective layout tags automatically reserve legacy-compatible row spans a
   assert.deepEqual(layout.pages.map(page => page.blockIds), [['normal-a', 'normal-b', 'subj2'], ['subj4']]);
 });
 
-test('pure legacy SLOT_POLICY and CHUNK_POLICY preserve deterministic left/right and 2up repack placement facts', () => {
-  const chunk = L.planLegacyProductionLayout({ pageGeometry: { usableHeight: 200, columns: 2, qpp: 4, blockGap: 7 }, blocks: [
-    { blockId: 'a', questionKey: 'a', measuredHeight: 20 }, { blockId: 'b', questionKey: 'b', measuredHeight: 20 },
-    { blockId: 'c', questionKey: 'c', measuredHeight: 20 }, { blockId: 'd', questionKey: 'd', measuredHeight: 20 }
-  ] });
-  assert.equal(chunk.planner, 'LEGACY_SLOT_CHUNK_POLICY');
-  assert.deepEqual(chunk.pages[0].columns.map(column => column.items.map(item => item.blockId)), [['a', 'b'], ['c', 'd']]);
-  assert.deepEqual(chunk.pages[0].columns[0].items.map(item => item.columnOrder), [0, 1]);
-
-  const slot = L.planLegacyProductionLayout({ pageGeometry: { usableHeight: 200, columns: 2, qpp: 4 }, blocks: [
-    { blockId: 'normal-a', questionKey: 'a', measuredHeight: 20 },
-    { blockId: 'normal-b', questionKey: 'b', measuredHeight: 20 },
-    { blockId: 'subj2', questionKey: 'c', measuredHeight: 20, layoutTag: 'subjective-2up' },
-    { blockId: 'wide', questionKey: 'd', measuredHeight: 20, layoutTag: 'fullwidth' }
-  ] });
-  assert.deepEqual(slot.pages[0].columns.map(column => column.items.map(item => item.blockId)), [['normal-a', 'normal-b'], ['subj2']]);
-  const subj2 = slot.columnMap.find(item => item.blockId === 'subj2');
-  assert.deepEqual({ columnNo: subj2.columnNo, rowStart: subj2.slotRowStart, rows: subj2.slotSpanRows, kind: subj2.placementKind }, { columnNo: 2, rowStart: 0, rows: 2, kind: 'subjective-2up' });
-  assert.equal(slot.pages[1].columns[0].items[0].blockId, 'wide');
-  assert.equal(slot.pages[1].columns[0].items[0].columnSpan, 2);
+// 2026-11-29: 문제 모드의 옛 SLOT/CHUNK 계획기(planLegacyProductionLayout)는 지웠다. 문제 모드 배치는 layout-planner.js 한 벌이고
+// 그 성질은 tests/archive-layout-planner.test.js·tests/exam-layout-reading-order.test.js가 본다. 여기서는 두 번째 계획기가 되살아나지 않는지만 본다.
+test('layout-authority no longer exports a second exam-mode planner', () => {
+  assert.equal(L.planLegacyProductionLayout, undefined);
+  assert.equal(L.observeLegacyDomLayout, undefined);
+  assert.equal(typeof L.planMeasuredSolutionLayout, 'function', 'solution planner stays');
 });
 
 test('measured solution production planner requests only source-free range geometry then seals placement', () => {

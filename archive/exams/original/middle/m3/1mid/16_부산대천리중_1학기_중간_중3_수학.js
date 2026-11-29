@@ -118,7 +118,6 @@ window.examData = {
     },
     {
       "id": 4,
-      "imageSize": "full",
       "imageAlt": "가장 위의 어떤 수에서 출발하여 A 단계, B 단계, C 단계를 차례로 아래 방향으로 거쳐 가장 아래의 결과 값에 이른다.",
       "number": 4,
       "questionNumber": 4,
@@ -142,10 +141,10 @@ window.examData = {
         "제곱근의 정의와 연산"
       ],
       "hasVisual": true,
-      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q4-problem-visual-v2.svg",
+      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q04.png",
       "images": ["assets/images/16_부산대천리중_1학기_중간_중3_수학/q4-problem-visual-v2.svg"],
       "accessibility": "어떤 수에서 A 단계, B 단계, C 단계를 거쳐 결과 값으로 이어지는 단계별 순서도",
-      "question": "<p>4. 다음 그림과 같이 어떤 수를 넣으면 <보기>와 같이 $\\mathrm{A}\\to\\mathrm{B}\\to\\mathrm{C}$를 거쳐서 또 다른 수가 나오게 된다고 한다. 만약 양수 $a$를 넣었다면 어떤 수가 나오겠는가? [3.5점]\n\n<보기>\n$\\mathrm{A}$ : 어떤 수를 제곱한다.\n$\\mathrm{B}$ : 이 수를 2배 한다.\n$\\mathrm{C}$ : 이 수의 양의 제곱근을 구한다.</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q4-problem-visual-v2.svg\" alt=\"가장 위의 어떤 수에서 출발하여 A 단계, B 단계, C 단계를 차례로 아래 방향으로 거쳐 가장 아래의 결과 값에 이른다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>4. 다음 그림과 같이 어떤 수를 넣으면 <보기>와 같이 $\\mathrm{A}\\to\\mathrm{B}\\to\\mathrm{C}$를 거쳐서 또 다른 수가 나오게 된다고 한다. 만약 양수 $a$를 넣었다면 어떤 수가 나오겠는가? [3.5점]\n\n<보기>\n$\\mathrm{A}$ : 어떤 수를 제곱한다.\n$\\mathrm{B}$ : 이 수를 2배 한다.\n$\\mathrm{C}$ : 이 수의 양의 제곱근을 구한다.</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q04.png\" alt=\"어떤 수에서 A 단계, B 단계, C 단계를 거쳐 결과 값으로 이어지는 단계별 순서도\" /></p>",
       "choices": [
         "① $2^2$",
         "② $\\pm \\sqrt{a}$",
@@ -310,7 +309,6 @@ window.examData = {
     },
     {
       "id": 9,
-      "imageSize": "large",
       "imageAlt": "정사각형 A, B, C, D가 왼쪽부터 공통 밑변 위에 놓인다. 바로 오른쪽 정사각형의 넓이는 왼쪽 정사각형 넓이의 절반이다.",
       "number": 9,
       "questionNumber": 9,
@@ -334,10 +332,10 @@ window.examData = {
         "정사각형의 넓이와 변의 길이"
       ],
       "hasVisual": true,
-      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q9-problem-visual-v2.svg",
+      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q09.png",
       "images": ["assets/images/16_부산대천리중_1학기_중간_중3_수학/q9-problem-visual-v2.svg"],
       "accessibility": "가로로 나란히 맞닿아 있는 네 개의 정사각형 A, B, C, D의 넓이 비교 도판",
-      "question": "<p>9. 다음 조건을 만족할 때, 도형 $D$의 한 변의 길이는? [4.0점]\n\n(가) $A, B, C, D$는 모두 정사각형이다.\n(나) $A$의 넓이는 $B$의 넓이의 2배이다.\n(다) $B$의 넓이는 $C$의 넓이의 2배이다.\n(라) $C$의 넓이는 $D$의 넓이의 2배이다.\n(마) $A$의 넓이는 $1\\mathrm{cm}^2$이다.</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q9-problem-visual-v2.svg\" alt=\"정사각형 A, B, C, D가 왼쪽부터 공통 밑변 위에 놓인다. 바로 오른쪽 정사각형의 넓이는 왼쪽 정사각형 넓이의 절반이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>9. 다음 조건을 만족할 때, 도형 $D$의 한 변의 길이는? [4.0점]\n\n(가) $A, B, C, D$는 모두 정사각형이다.\n(나) $A$의 넓이는 $B$의 넓이의 2배이다.\n(다) $B$의 넓이는 $C$의 넓이의 2배이다.\n(라) $C$의 넓이는 $D$의 넓이의 2배이다.\n(마) $A$의 넓이는 $1\\mathrm{cm}^2$이다.</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q09.png\" alt=\"가로로 나란히 맞닿아 있는 네 개의 정사각형 A, B, C, D의 넓이 비교 도판\" /></p>",
       "choices": [
         "① $\\dfrac{1}{4}\\mathrm{cm}$",
         "② $\\dfrac{\\sqrt{2}}{4}\\mathrm{cm}$",
@@ -464,7 +462,6 @@ window.examData = {
     },
     {
       "id": 13,
-      "imageSize": "tall",
       "imageAlt": "원점 O에서 A, B, C까지 각각 연결한다. 이 세 길이를 반지름으로 하는 점선 원호가 수직선 위의 P, Q, R에서 끝난다.",
       "number": 13,
       "questionNumber": 13,
@@ -488,10 +485,10 @@ window.examData = {
         "수직선 위의 점과 실수의 대응"
       ],
       "hasVisual": true,
-      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q13-problem-visual-v2.svg",
+      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q13.png",
       "images": ["assets/images/16_부산대천리중_1학기_중간_중3_수학/q13-problem-visual-v2.svg"],
       "accessibility": "수직선 위에 모눈 직사각형들과 컴퍼스로 호를 그려 점 P, Q, R의 위치를 나타낸 기하 도판",
-      "question": "<p>13. 다음 그림에서 사각형들은 한 변의 길이가 1인 정사각형이다. 컴퍼스를 사용하여 $\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OP}}$, $\\overline{\\mathrm{OB}}=\\overline{\\mathrm{OQ}}$, $\\overline{\\mathrm{OC}}=\\overline{\\mathrm{OR}}$가 되도록 수직선 위에 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$를 정할 때, 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$에 대응하는 세 수의 곱은? [4.0점]</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q13-problem-visual-v2.svg\" alt=\"원점 O에서 A, B, C까지 각각 연결한다. 이 세 길이를 반지름으로 하는 점선 원호가 수직선 위의 P, Q, R에서 끝난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>13. 다음 그림에서 사각형들은 한 변의 길이가 1인 정사각형이다. 컴퍼스를 사용하여 $\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OP}}$, $\\overline{\\mathrm{OB}}=\\overline{\\mathrm{OQ}}$, $\\overline{\\mathrm{OC}}=\\overline{\\mathrm{OR}}$가 되도록 수직선 위에 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$를 정할 때, 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$에 대응하는 세 수의 곱은? [4.0점]</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q13.png\" alt=\"수직선 위에 모눈 직사각형들과 컴퍼스로 호를 그려 점 P, Q, R의 위치를 나타낸 기하 도판\" /></p>",
       "choices": [
         "① $\\sqrt{6}$",
         "② $\\sqrt{10}$",
@@ -1056,7 +1053,6 @@ window.examData = {
     },
     {
       "id": 28,
-      "imageSize": "large",
       "imageAlt": "세로가 모두 x인 직사각형 셋을 옆으로 이어 놓았다. 왼쪽 정사각형의 가로는 x이고 오른쪽 두 직사각형의 가로는 각각 1이다.",
       "number": 28,
       "questionNumber": 28,
@@ -1082,10 +1078,10 @@ window.examData = {
         "도형의 넓이와 인수분해"
       ],
       "hasVisual": true,
-      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q28-problem-visual-v2.svg",
+      "image": "assets/images/16_부산대천리중_1학기_중간_중3_수학/q28.png",
       "images": ["assets/images/16_부산대천리중_1학기_중간_중3_수학/q28-problem-visual-v2.svg"],
       "accessibility": "한 변이 x인 정사각형 1개와 폭이 1이고 높이가 x인 직사각형 2개가 붙어 있는 도형",
-      "question": "<p>28. 다음 그림의 이어 붙인 세 직사각형을 이용하여 어떤 식을 인수분해하였다. 다음 중 어떤 식으로 옳은 것은? [2.5점]</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q28-problem-visual-v2.svg\" alt=\"세로가 모두 x인 직사각형 셋을 옆으로 이어 놓았다. 왼쪽 정사각형의 가로는 x이고 오른쪽 두 직사각형의 가로는 각각 1이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>28. 다음 그림의 이어 붙인 세 직사각형을 이용하여 어떤 식을 인수분해하였다. 다음 중 어떤 식으로 옳은 것은? [2.5점]</p><p><img src=\"assets/images/16_부산대천리중_1학기_중간_중3_수학/q28.png\" alt=\"한 변이 x인 정사각형 1개와 폭이 1이고 높이가 x인 직사각형 2개가 붙어 있는 도형\" /></p>",
       "choices": [
         "① $x^2+2x$",
         "② $x^2+2x+1$",

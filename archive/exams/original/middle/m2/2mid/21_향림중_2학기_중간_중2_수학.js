@@ -61,7 +61,7 @@ window.examData = {
     {
       "id": 5,
       "score": 3.0,
-      "question": "<p>5. 오른쪽 그림과 같은 일차함수의 그래프와 일차함수 $y = ax - 1$의 그래프의 기울기가 서로 같을 때, 상수 $a$의 값을 구하면? [3점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q5-problem-visual-v2.svg\" alt=\"검은 직선이 세로축의 3과 가로축의 1을 지난다. 좌표축과 단위 모눈의 눈금을 함께 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>5. 오른쪽 그림과 같은 일차함수의 그래프와 일차함수 $y = ax - 1$의 그래프의 기울기가 서로 같을 때, 상수 $a$의 값을 구하면? [3점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q05.png\" /></p>",
       "choices": [
         "$-3$",
         "$-\\dfrac{1}{3}$",
@@ -89,7 +89,7 @@ window.examData = {
     {
       "id": 7,
       "score": 4.0,
-      "question": "<p>7. 일차함수 $y = ax - b$의 그래프가 오른쪽 그림과 같을 때, $a$와 $b$의 부호는? (단, $a$와 $b$는 상수) [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q7-problem-visual-v2.svg\" alt=\"검은 직선이 왼쪽 위에서 오른쪽 아래로 내려간다. 세로축과 만나는 점은 원점 아래이고, 가로축과 만나는 점은 원점 왼쪽이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>7. 일차함수 $y = ax - b$의 그래프가 오른쪽 그림과 같을 때, $a$와 $b$의 부호는? (단, $a$와 $b$는 상수) [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q07.png\" /></p>",
       "choices": [
         "$a > 0, b > 0$",
         "$a > 0, b < 0$",
@@ -182,7 +182,11 @@ window.examData = {
         "$y = -1$"
       ],
       "answer": "④",
-      "solution": "<p>연립방정식 $\\begin{cases}2x-y-3=0\\\\x-3y+1=0\\end{cases}$의 해가 교점이다.<br>첫째 식에서 $y=2x-3$이다. 둘째 식에 대입하면 $x-3(2x-3)+1=0$, $-5x+10=0$이므로 $x=2$이고 $y=1$이다.<br>교점은 $(2,1)$이다. $x$축에 평행한 직선은 $y=$(상수) 꼴이므로 $y=1$이다.</p>"
+      "solution": "<p>연립방정식 $\\begin{cases}2x-y-3=0\\\\x-3y+1=0\\end{cases}$의 해가 교점이다.<br>첫째 식에서 $y=2x-3$이다. 둘째 식에 대입하면 $x-3(2x-3)+1=0$, $-5x+10=0$이므로 $x=2$이고 $y=1$이다.<br>교점은 $(2,1)$이다. $x$축에 평행한 직선은 $y=$(상수) 꼴이므로 $y=1$이다.</p>",
+      "solutionImage": "assets/images/21_향림중_2학기_중간_중2_수학/q13-solution.svg",
+      "solutionImageAlt": "두 직선 y=2x−3과 y=(x+1)/3은 (2,1)에서 만나므로 구하는 수평선은 y=1이다.",
+      "solutionImageCaption": "두 직선 y=2x−3과 y=(x+1)/3은 (2,1)에서 만나므로 구하는 수평선은 y=1이다.",
+      "solutionImageSize": "full"
     },
     {
       "id": 14,
@@ -201,7 +205,7 @@ window.examData = {
     {
       "id": 15,
       "score": 4.0,
-      "question": "<p>15. 오른쪽 그림과 같이 $\\overline{\\text{AB}} = \\overline{\\text{AC}}$인 이등변삼각형 $\\text{ABC}$에서 $\\angle\\text{B}$의 이등분선과 $\\angle\\text{C}$의 외각의 이등분선의 교점을 $\\text{D}$라고 하자. $\\angle\\text{ABD} = 22^\\circ$일 때, $\\angle\\text{BDC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q15-problem-visual-v2.svg\" alt=\"AB와 AC는 같은 길이이다. B의 각을 이등분한 BD와 C의 외각을 이등분한 CD가 D에서 만난다. 각 ABD는 22°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>15. 오른쪽 그림과 같이 $\\overline{\\text{AB}} = \\overline{\\text{AC}}$인 이등변삼각형 $\\text{ABC}$에서 $\\angle\\text{B}$의 이등분선과 $\\angle\\text{C}$의 외각의 이등분선의 교점을 $\\text{D}$라고 하자. $\\angle\\text{ABD} = 22^\\circ$일 때, $\\angle\\text{BDC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q15.png\" /></p>",
       "choices": [
         "$40^\\circ$",
         "$42^\\circ$",
@@ -215,7 +219,7 @@ window.examData = {
     {
       "id": 16,
       "score": 4.0,
-      "question": "<p>16. 다음 중 오른쪽 그림의 삼각형과 합동인 삼각형을 고르면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16-problem-visual-v2.svg\" alt=\"맨 위의 빗변 길이는 10 cm이다. 오른쪽 위의 각은 40°이고 아래 꼭짓점은 직각이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>16. 다음 중 오른쪽 그림의 삼각형과 합동인 삼각형을 고르면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16.png\" /></p>",
       "choices": [
         "<img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16_1.png\" />",
         "<img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16_2.png\" />",
@@ -229,7 +233,7 @@ window.examData = {
     {
       "id": 17,
       "score": 4.0,
-      "question": "<p>17. 오른쪽 그림과 같이 $\\angle\\text{C} = 90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$, 점 $\\text{D}$에서 $\\overline{\\text{AB}}$에 내린 수선의 발을 $\\text{M}$이라 하자. $\\overline{\\text{AM}} = \\overline{\\text{BM}}$일 때, 다음 중 옳지 않은 것은? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q17-problem-visual-v2.svg\" alt=\"C는 직각이다. A의 각을 이등분한 AD와, D에서 AB의 중점 M에 내린 수선 DM을 표시했다. AM과 BM은 같은 길이이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>17. 오른쪽 그림과 같이 $\\angle\\text{C} = 90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$, 점 $\\text{D}$에서 $\\overline{\\text{AB}}$에 내린 수선의 발을 $\\text{M}$이라 하자. $\\overline{\\text{AM}} = \\overline{\\text{BM}}$일 때, 다음 중 옳지 않은 것은? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q17.png\" /></p>",
       "choices": [
         "$\\overline{\\text{BD}} = \\overline{\\text{AD}}$",
         "$\\overline{\\text{BM}} = \\overline{\\text{AC}}$",
@@ -243,7 +247,7 @@ window.examData = {
     {
       "id": 18,
       "score": 4.0,
-      "question": "<p>18. 오른쪽 그림과 같이 $\\angle\\text{B}$가 직각인 직각이등변삼각형 $\\text{ABC}$의 두 꼭짓점 $\\text{A, C}$에서 직선 $l$에 내린 수선의 발을 각각 $\\text{D, E}$라고 할 때, 사각형 $\\text{ADEC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q18-problem-visual-v2.svg\" alt=\"직각이등변삼각형 ABC에서 B는 직각이다. A에서 D까지 6 cm, C에서 E까지 8 cm이고, AB는 10 cm이다. D와 E를 지나는 직선은 l이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>18. 오른쪽 그림과 같이 $\\angle\\text{B}$가 직각인 직각이등변삼각형 $\\text{ABC}$의 두 꼭짓점 $\\text{A, C}$에서 직선 $l$에 내린 수선의 발을 각각 $\\text{D, E}$라고 할 때, 사각형 $\\text{ADEC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q18.png\" /></p>",
       "choices": [
         "$88\\text{ cm}^2$",
         "$90\\text{ cm}^2$",
@@ -257,7 +261,7 @@ window.examData = {
     {
       "id": 19,
       "score": 4.0,
-      "question": "<p>19. 오른쪽 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심일 때, $\\angle\\text{BAC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q19-problem-visual-v2.svg\" alt=\"외심 O를 세 꼭짓점과 이었다. 각 BOC는 110°이고 C의 각 OCA가 20°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>19. 오른쪽 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심일 때, $\\angle\\text{BAC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q19.png\" /></p>",
       "choices": [
         "$55^\\circ$",
         "$56^\\circ$",
@@ -321,7 +325,7 @@ window.examData = {
     {
       "id": 24,
       "score": 5.0,
-      "question": "<p>서술형 2. 두 점 $\\text{A}(1, 4)$, $\\text{B}(3, 3)$에 대하여 일차함수 $y = 3x + b$의 그래프가 선분 $\\text{AB}$와 만나도록 하는 상수 $b$의 값의 범위를 구하시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q24-problem-visual-v2.svg\" alt=\"A(1,4)와 B(3,3)을 검정색 선분으로 이었다. 옅은 단위 모눈을 사용했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>서술형 2. 두 점 $\\text{A}(1, 4)$, $\\text{B}(3, 3)$에 대하여 일차함수 $y = 3x + b$의 그래프가 선분 $\\text{AB}$와 만나도록 하는 상수 $b$의 값의 범위를 구하시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s02.png\" /></p>",
       "choices": [],
       "answer": "$-6\\le b\\le1$",
       "solution": "<p>일차함수 $y=3x+b$는 기울기가 $3$으로 일정하고 $b$가 커질수록 위로 평행이동한다.<br>점 $\\mathrm{A}(1,4)$를 지날 때: $4=3\\times1+b$이므로 $b=1$<br>점 $\\mathrm{B}(3,3)$을 지날 때: $3=3\\times3+b$이므로 $b=-6$<br>$b=-6$이면 점 $\\mathrm{B}$를 지나고 $b=1$이면 점 $\\mathrm{A}$를 지나므로 선분 $\\mathrm{AB}$와 만나려면 $-6\\le b\\le1$이다.</p>"
@@ -329,7 +333,7 @@ window.examData = {
     {
       "id": 25,
       "score": 6.0,
-      "question": "<p>서술형 3. 물이 조금 들어 있는 직육면체 모양의 수조에 시간당 일정한 양의 수돗물을 채우고 있다. 수돗물을 채우기 시작한 지 5분 후에 물의 높이가 바닥으로부터 $20\\text{ cm}$가 되었고, 15분 후에는 바닥으로부터 $40\\text{ cm}$까지 채워졌다. 바닥으로부터의 물의 높이가 $90\\text{ cm}$가 되는 것은 수돗물을 채우기 시작한 지 몇 분 후 인지 구하시오. [6점]<br/>[물을 채우기 시작한 지 $x$분 후의 물의 높이를 $y\\text{ cm}$라고 하고 식을 세워 풀이 과정과 함께 답을 쓰시오.]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q25-problem-visual-v2.svg\" alt=\"수도꼭지에서 물이 아래로 흘러 직육면체 수조에 들어가는 모습을 보여 준다. 수면 아래의 물이 든 영역만 연한 검정으로 칠했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>서술형 3. 물이 조금 들어 있는 직육면체 모양의 수조에 시간당 일정한 양의 수돗물을 채우고 있다. 수돗물을 채우기 시작한 지 5분 후에 물의 높이가 바닥으로부터 $20\\text{ cm}$가 되었고, 15분 후에는 바닥으로부터 $40\\text{ cm}$까지 채워졌다. 바닥으로부터의 물의 높이가 $90\\text{ cm}$가 되는 것은 수돗물을 채우기 시작한 지 몇 분 후 인지 구하시오. [6점]<br/>[물을 채우기 시작한 지 $x$분 후의 물의 높이를 $y\\text{ cm}$라고 하고 식을 세워 풀이 과정과 함께 답을 쓰시오.]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s03.png\" /></p>",
       "choices": [],
       "answer": "$40$분 후",
       "solution": "<p>물의 높이는 시간에 따라 일정하게 증가하므로 $y=ax+b$ 꼴이다.<br>$x=5$일 때 $y=20$, $x=15$일 때 $y=40$이므로 기울기는 $\\frac{40-20}{15-5}=2$이다.<br>$y=2x+b$에 $(5,20)$을 대입하면 $20=10+b$이므로 $b=10$이다. 따라서 $y=2x+10$이다.<br>$y=90$이면 $90=2x+10$, $2x=80$이므로 $x=40$이다.</p>"
@@ -337,7 +341,7 @@ window.examData = {
     {
       "id": 26,
       "score": 5.0,
-      "question": "<p>서술형 4. 오른쪽 그림에서 점 $\\text{O}$는 삼각형 $\\text{ABC}$의 외심이다. $\\angle\\text{OAB} = 48^\\circ$, $\\angle\\text{OCA} = 32^\\circ$이고 $\\overline{\\text{AO}} = 9\\text{ cm}$일 때, 부채꼴 $\\text{BOC}$의 호의 길이를 구하는 과정과 답을 쓰시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q26-problem-visual-v2.svg\" alt=\"O는 삼각형의 외심이고 반지름 AO는 9 cm이다. 각 OAB는 48°이고 각 OCA는 32°이다. B에서 C까지 연결되는 부채꼴 호를 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "question": "<p>서술형 4. 오른쪽 그림에서 점 $\\text{O}$는 삼각형 $\\text{ABC}$의 외심이다. $\\angle\\text{OAB} = 48^\\circ$, $\\angle\\text{OCA} = 32^\\circ$이고 $\\overline{\\text{AO}} = 9\\text{ cm}$일 때, 부채꼴 $\\text{BOC}$의 호의 길이를 구하는 과정과 답을 쓰시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s04.png\" /></p>",
       "choices": [],
       "answer": "$8\\pi\\ \\text{cm}$",
       "solution": "<p>$\\mathrm{O}$가 외심이므로 $\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OB}}=\\overline{\\mathrm{OC}}$이다.<br>$\\angle\\mathrm{OAB}=48^\\circ$이므로 $\\angle\\mathrm{OBA}=48^\\circ$이고 $\\angle\\mathrm{AOB}=180^\\circ-96^\\circ=84^\\circ$이다.<br>$\\angle\\mathrm{OCA}=32^\\circ$이므로 $\\angle\\mathrm{OAC}=32^\\circ$이고 $\\angle\\mathrm{AOC}=180^\\circ-64^\\circ=116^\\circ$이다.<br>$\\angle\\mathrm{BOC}=360^\\circ-84^\\circ-116^\\circ=160^\\circ$이다. (확인: $\\angle\\mathrm{A}=48^\\circ+32^\\circ=80^\\circ$이고 $\\angle\\mathrm{BOC}=2\\angle\\mathrm{A}=160^\\circ$)<br>부채꼴 $\\mathrm{BOC}$의 반지름은 $9\\,\\text{cm}$이므로 호의 길이는 $2\\pi\\times9\\times\\frac{160}{360}=8\\pi\\,(\\text{cm})$이다.</p>"
@@ -479,7 +483,7 @@ window.questionBank = [
   {
     "id": 5,
     "score": 3,
-    "question": "<p>5. 오른쪽 그림과 같은 일차함수의 그래프와 일차함수 $y = ax - 1$의 그래프의 기울기가 서로 같을 때, 상수 $a$의 값을 구하면? [3점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q5-problem-visual-v2.svg\" alt=\"검은 직선이 세로축의 3과 가로축의 1을 지난다. 좌표축과 단위 모눈의 눈금을 함께 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>5. 오른쪽 그림과 같은 일차함수의 그래프와 일차함수 $y = ax - 1$의 그래프의 기울기가 서로 같을 때, 상수 $a$의 값을 구하면? [3점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q05.png\" /></p>",
     "choices": [
       "$-3$",
       "$-\\dfrac{1}{3}$",
@@ -489,7 +493,7 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "<p>그림의 직선은 $y$절편이 $3$이고 $x$절편이 $1$이므로 두 점 $(0,3)$, $(1,0)$을 지난다.<br>기울기는 $\\frac{0-3}{1-0}=-3$이다.<br>$y=ax-1$의 기울기 $a$가 이와 같으므로 $a=-3$이다.</p>",
-    "content": "<div>5. 오른쪽 그림과 같은 일차함수의 그래프와 일차함수 $y = ax - 1$의 그래프의 기울기가 서로 같을 때, 상수 $a$의 값을 구하면? [3점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q5-problem-visual-v2.svg\" alt=\"검은 직선이 세로축의 3과 가로축의 1을 지난다. 좌표축과 단위 모눈의 눈금을 함께 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>5. 오른쪽 그림과 같은 일차함수의 그래프와 일차함수 $y = ax - 1$의 그래프의 기울기가 서로 같을 때, 상수 $a$의 값을 구하면? [3점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q05.png\" /></div>",
     "templateKey": "TPL_FUNCTION_GRAPH_PROPERTY_JUDGMENT",
     "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
     "standardUnitKey": "M2-04",
@@ -553,7 +557,7 @@ window.questionBank = [
   {
     "id": 7,
     "score": 4,
-    "question": "<p>7. 일차함수 $y = ax - b$의 그래프가 오른쪽 그림과 같을 때, $a$와 $b$의 부호는? (단, $a$와 $b$는 상수) [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q7-problem-visual-v2.svg\" alt=\"검은 직선이 왼쪽 위에서 오른쪽 아래로 내려간다. 세로축과 만나는 점은 원점 아래이고, 가로축과 만나는 점은 원점 왼쪽이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>7. 일차함수 $y = ax - b$의 그래프가 오른쪽 그림과 같을 때, $a$와 $b$의 부호는? (단, $a$와 $b$는 상수) [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q07.png\" /></p>",
     "choices": [
       "$a > 0, b > 0$",
       "$a > 0, b < 0$",
@@ -563,7 +567,7 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "<p>그래프가 오른쪽 아래로 향하므로 기울기 $a<0$이다.<br>그래프가 $y$축과 원점보다 아래에서 만나므로 $y$절편 $-b<0$, 즉 $b>0$이다.</p>",
-    "content": "<div>7. 일차함수 $y = ax - b$의 그래프가 오른쪽 그림과 같을 때, $a$와 $b$의 부호는? (단, $a$와 $b$는 상수) [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q7-problem-visual-v2.svg\" alt=\"검은 직선이 왼쪽 위에서 오른쪽 아래로 내려간다. 세로축과 만나는 점은 원점 아래이고, 가로축과 만나는 점은 원점 왼쪽이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>7. 일차함수 $y = ax - b$의 그래프가 오른쪽 그림과 같을 때, $a$와 $b$의 부호는? (단, $a$와 $b$는 상수) [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q07.png\" /></div>",
     "templateKey": "TPL_FUNCTION_GRAPH_PROPERTY_JUDGMENT",
     "problemTypeKey": "PT_FUNCTION_GRAPH_PROPERTIES",
     "standardUnitKey": "M2-04",
@@ -815,7 +819,7 @@ window.questionBank = [
   {
     "id": 15,
     "score": 4,
-    "question": "<p>15. 오른쪽 그림과 같이 $\\overline{\\text{AB}} = \\overline{\\text{AC}}$인 이등변삼각형 $\\text{ABC}$에서 $\\angle\\text{B}$의 이등분선과 $\\angle\\text{C}$의 외각의 이등분선의 교점을 $\\text{D}$라고 하자. $\\angle\\text{ABD} = 22^\\circ$일 때, $\\angle\\text{BDC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q15-problem-visual-v2.svg\" alt=\"AB와 AC는 같은 길이이다. B의 각을 이등분한 BD와 C의 외각을 이등분한 CD가 D에서 만난다. 각 ABD는 22°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>15. 오른쪽 그림과 같이 $\\overline{\\text{AB}} = \\overline{\\text{AC}}$인 이등변삼각형 $\\text{ABC}$에서 $\\angle\\text{B}$의 이등분선과 $\\angle\\text{C}$의 외각의 이등분선의 교점을 $\\text{D}$라고 하자. $\\angle\\text{ABD} = 22^\\circ$일 때, $\\angle\\text{BDC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q15.png\" /></p>",
     "choices": [
       "$40^\\circ$",
       "$42^\\circ$",
@@ -825,7 +829,7 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "<p>$\\angle\\mathrm{ABD}=22^\\circ$이고 $\\mathrm{BD}$가 $\\angle\\mathrm{B}$의 이등분선이므로 $\\angle\\mathrm{B}=44^\\circ$이다.<br>$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AC}}$이므로 $\\angle\\mathrm{C}=\\angle\\mathrm{B}=44^\\circ$이다.<br>$\\angle\\mathrm{C}$의 외각은 $180^\\circ-44^\\circ=136^\\circ$이고 그 이등분선이 만드는 각은 $68^\\circ$이다.<br>$\\triangle\\mathrm{DBC}$에서 $\\angle\\mathrm{DBC}=22^\\circ$, $\\angle\\mathrm{BCD}=44^\\circ+68^\\circ=112^\\circ$이다.<br>$\\angle\\mathrm{BDC}=180^\\circ-22^\\circ-112^\\circ=46^\\circ$</p>",
-    "content": "<div>15. 오른쪽 그림과 같이 $\\overline{\\text{AB}} = \\overline{\\text{AC}}$인 이등변삼각형 $\\text{ABC}$에서 $\\angle\\text{B}$의 이등분선과 $\\angle\\text{C}$의 외각의 이등분선의 교점을 $\\text{D}$라고 하자. $\\angle\\text{ABD} = 22^\\circ$일 때, $\\angle\\text{BDC}$의 크기를 구하면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q15-problem-visual-v2.svg\" alt=\"AB와 AC는 같은 길이이다. B의 각을 이등분한 BD와 C의 외각을 이등분한 CD가 D에서 만난다. 각 ABD는 22°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>15. 오른쪽 그림과 같이 $\\overline{\\text{AB}} = \\overline{\\text{AC}}$인 이등변삼각형 $\\text{ABC}$에서 $\\angle\\text{B}$의 이등분선과 $\\angle\\text{C}$의 외각의 이등분선의 교점을 $\\text{D}$라고 하자. $\\angle\\text{ABD} = 22^\\circ$일 때, $\\angle\\text{BDC}$의 크기를 구하면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q15.png\" /></div>",
     "templateKey": "TPL_ISOSCELES_BASE_ANGLES",
     "problemTypeKey": "PT_ISOSCELES_TRIANGLE",
     "standardUnitKey": "M2-05",
@@ -856,7 +860,7 @@ window.questionBank = [
   {
     "id": 16,
     "score": 4,
-    "question": "<p>16. 다음 중 오른쪽 그림의 삼각형과 합동인 삼각형을 고르면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16-problem-visual-v2.svg\" alt=\"맨 위의 빗변 길이는 10 cm이다. 오른쪽 위의 각은 40°이고 아래 꼭짓점은 직각이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>16. 다음 중 오른쪽 그림의 삼각형과 합동인 삼각형을 고르면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16.png\" /></p>",
     "choices": [
       "<img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16_1.png\" />",
       "<img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16_2.png\" />",
@@ -866,7 +870,7 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "<p>기준 삼각형은 빗변의 길이가 $10\\,\\text{cm}$이고 한 예각이 $40^\\circ$인 직각삼각형이다.<br>직각삼각형은 빗변의 길이와 한 예각의 크기가 각각 같으면 합동(RHA 합동)이다.<br>⑤는 직각삼각형이고 빗변이 $10\\,\\text{cm}$이며 한 예각이 $50^\\circ$이므로 다른 예각은 $90^\\circ-50^\\circ=40^\\circ$이다. 따라서 합동이다.<br>① 한 변이 $6\\,\\text{cm}$이고 빗변이 $10\\,\\text{cm}$, ② 한 변이 $5\\,\\text{cm}$인 직각삼각형, ③, ④는 $10\\,\\text{cm}$인 변이 빗변이 아니므로 합동이 아니다.</p>",
-    "content": "<div>16. 다음 중 오른쪽 그림의 삼각형과 합동인 삼각형을 고르면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16-problem-visual-v2.svg\" alt=\"맨 위의 빗변 길이는 10 cm이다. 오른쪽 위의 각은 40°이고 아래 꼭짓점은 직각이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>16. 다음 중 오른쪽 그림의 삼각형과 합동인 삼각형을 고르면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q16.png\" /></div>",
     "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_ANGLE",
     "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
     "standardUnitKey": "M2-05",
@@ -895,7 +899,7 @@ window.questionBank = [
   {
     "id": 17,
     "score": 4,
-    "question": "<p>17. 오른쪽 그림과 같이 $\\angle\\text{C} = 90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$, 점 $\\text{D}$에서 $\\overline{\\text{AB}}$에 내린 수선의 발을 $\\text{M}$이라 하자. $\\overline{\\text{AM}} = \\overline{\\text{BM}}$일 때, 다음 중 옳지 않은 것은? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q17-problem-visual-v2.svg\" alt=\"C는 직각이다. A의 각을 이등분한 AD와, D에서 AB의 중점 M에 내린 수선 DM을 표시했다. AM과 BM은 같은 길이이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>17. 오른쪽 그림과 같이 $\\angle\\text{C} = 90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$, 점 $\\text{D}$에서 $\\overline{\\text{AB}}$에 내린 수선의 발을 $\\text{M}$이라 하자. $\\overline{\\text{AM}} = \\overline{\\text{BM}}$일 때, 다음 중 옳지 않은 것은? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q17.png\" /></p>",
     "choices": [
       "$\\overline{\\text{BD}} = \\overline{\\text{AD}}$",
       "$\\overline{\\text{BM}} = \\overline{\\text{AC}}$",
@@ -905,7 +909,7 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "<p>$\\overline{\\mathrm{AM}}=\\overline{\\mathrm{BM}}$이고 $\\overline{\\mathrm{DM}}\\perp\\overline{\\mathrm{AB}}$이므로 $\\mathrm{DM}$은 $\\overline{\\mathrm{AB}}$의 수직이등분선이다. 따라서 $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{BD}}$이다. (①)<br>$\\triangle\\mathrm{ACD}\\equiv\\triangle\\mathrm{AMD}$ (RHA 합동, 빗변 $\\mathrm{AD}$ 공통, $\\angle\\mathrm{CAD}=\\angle\\mathrm{MAD}$)이므로 $\\overline{\\mathrm{CD}}=\\overline{\\mathrm{MD}}$ (④), $\\angle\\mathrm{ADC}=\\angle\\mathrm{ADM}$이다.<br>$\\triangle\\mathrm{AMD}\\equiv\\triangle\\mathrm{BMD}$이므로 $\\angle\\mathrm{DAB}=\\angle\\mathrm{B}$이고 $\\angle\\mathrm{CAD}=\\angle\\mathrm{DAB}=\\angle\\mathrm{B}$이다.<br>$\\angle\\mathrm{A}+\\angle\\mathrm{B}=90^\\circ$에서 $3\\angle\\mathrm{B}=90^\\circ$이므로 $\\angle\\mathrm{B}=30^\\circ$이다. (③ $45^\\circ$는 옳지 않다.)<br>$30^\\circ$인 각의 대변인 $\\overline{\\mathrm{AC}}$는 빗변 $\\overline{\\mathrm{AB}}$의 절반이므로 $\\overline{\\mathrm{AC}}=\\overline{\\mathrm{BM}}$이다. (②)<br>$\\angle\\mathrm{BDM}=\\angle\\mathrm{ADM}=\\angle\\mathrm{ADC}$이다. (⑤)</p>",
-    "content": "<div>17. 오른쪽 그림과 같이 $\\angle\\text{C} = 90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$, 점 $\\text{D}$에서 $\\overline{\\text{AB}}$에 내린 수선의 발을 $\\text{M}$이라 하자. $\\overline{\\text{AM}} = \\overline{\\text{BM}}$일 때, 다음 중 옳지 않은 것은? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q17-problem-visual-v2.svg\" alt=\"C는 직각이다. A의 각을 이등분한 AD와, D에서 AB의 중점 M에 내린 수선 DM을 표시했다. AM과 BM은 같은 길이이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>17. 오른쪽 그림과 같이 $\\angle\\text{C} = 90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{A}$의 이등분선이 $\\overline{\\text{BC}}$와 만나는 점을 $\\text{D}$, 점 $\\text{D}$에서 $\\overline{\\text{AB}}$에 내린 수선의 발을 $\\text{M}$이라 하자. $\\overline{\\text{AM}} = \\overline{\\text{BM}}$일 때, 다음 중 옳지 않은 것은? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q17.png\" /></div>",
     "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_ANGLE",
     "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
     "standardUnitKey": "M2-05",
@@ -936,7 +940,7 @@ window.questionBank = [
   {
     "id": 18,
     "score": 4,
-    "question": "<p>18. 오른쪽 그림과 같이 $\\angle\\text{B}$가 직각인 직각이등변삼각형 $\\text{ABC}$의 두 꼭짓점 $\\text{A, C}$에서 직선 $l$에 내린 수선의 발을 각각 $\\text{D, E}$라고 할 때, 사각형 $\\text{ADEC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q18-problem-visual-v2.svg\" alt=\"직각이등변삼각형 ABC에서 B는 직각이다. A에서 D까지 6 cm, C에서 E까지 8 cm이고, AB는 10 cm이다. D와 E를 지나는 직선은 l이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>18. 오른쪽 그림과 같이 $\\angle\\text{B}$가 직각인 직각이등변삼각형 $\\text{ABC}$의 두 꼭짓점 $\\text{A, C}$에서 직선 $l$에 내린 수선의 발을 각각 $\\text{D, E}$라고 할 때, 사각형 $\\text{ADEC}$의 넓이를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q18.png\" /></p>",
     "choices": [
       "$88\\text{ cm}^2$",
       "$90\\text{ cm}^2$",
@@ -946,7 +950,7 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "<p>$\\triangle\\mathrm{ABC}$는 직각이등변삼각형이므로 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BC}}=10\\,\\text{cm}$이다.<br>$\\angle\\mathrm{DAB}+\\angle\\mathrm{ABD}=90^\\circ$이고 $\\angle\\mathrm{ABD}+\\angle\\mathrm{CBE}=90^\\circ$이므로 $\\angle\\mathrm{DAB}=\\angle\\mathrm{EBC}$이다.<br>$\\triangle\\mathrm{ADB}\\equiv\\triangle\\mathrm{BEC}$ (RHA 합동)이다.<br>$\\overline{\\mathrm{BE}}=\\overline{\\mathrm{AD}}=6$, $\\overline{\\mathrm{DB}}=\\overline{\\mathrm{EC}}=8$이므로 $\\overline{\\mathrm{DE}}=8+6=14$이다.<br>사각형 $\\mathrm{ADEC}$는 사다리꼴이므로 넓이는 $\\frac{1}{2}(6+8)\\times14=98\\,(\\text{cm}^2)$이다.</p>",
-    "content": "<div>18. 오른쪽 그림과 같이 $\\angle\\text{B}$가 직각인 직각이등변삼각형 $\\text{ABC}$의 두 꼭짓점 $\\text{A, C}$에서 직선 $l$에 내린 수선의 발을 각각 $\\text{D, E}$라고 할 때, 사각형 $\\text{ADEC}$의 넓이를 구하면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q18-problem-visual-v2.svg\" alt=\"직각이등변삼각형 ABC에서 B는 직각이다. A에서 D까지 6 cm, C에서 E까지 8 cm이고, AB는 10 cm이다. D와 E를 지나는 직선은 l이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>18. 오른쪽 그림과 같이 $\\angle\\text{B}$가 직각인 직각이등변삼각형 $\\text{ABC}$의 두 꼭짓점 $\\text{A, C}$에서 직선 $l$에 내린 수선의 발을 각각 $\\text{D, E}$라고 할 때, 사각형 $\\text{ADEC}$의 넓이를 구하면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q18.png\" /></div>",
     "templateKey": "TPL_RIGHT_TRIANGLE_HYPOTENUSE_ANGLE",
     "problemTypeKey": "PT_RIGHT_TRIANGLE_CONGRUENCE",
     "standardUnitKey": "M2-05",
@@ -971,7 +975,7 @@ window.questionBank = [
   {
     "id": 19,
     "score": 4,
-    "question": "<p>19. 오른쪽 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심일 때, $\\angle\\text{BAC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q19-problem-visual-v2.svg\" alt=\"외심 O를 세 꼭짓점과 이었다. 각 BOC는 110°이고 C의 각 OCA가 20°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>19. 오른쪽 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심일 때, $\\angle\\text{BAC}$의 크기를 구하면? [4점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q19.png\" /></p>",
     "choices": [
       "$55^\\circ$",
       "$56^\\circ$",
@@ -981,7 +985,7 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "<p>점 $\\mathrm{O}$가 외심이므로 $\\angle\\mathrm{BAC}$는 호 $\\mathrm{BC}$의 원주각이고 $\\angle\\mathrm{BOC}$는 같은 호의 중심각이다.<br>$\\angle\\mathrm{BAC}=\\frac{1}{2}\\angle\\mathrm{BOC}=\\frac{1}{2}\\times110^\\circ=55^\\circ$<br>(확인: $\\angle\\mathrm{OAC}=\\angle\\mathrm{OCA}=20^\\circ$이므로 $\\angle\\mathrm{AOC}=140^\\circ$, $\\angle\\mathrm{AOB}=360^\\circ-110^\\circ-140^\\circ=110^\\circ$이고 $\\angle\\mathrm{OAB}=35^\\circ$이므로 $\\angle\\mathrm{BAC}=35^\\circ+20^\\circ=55^\\circ$)</p>",
-    "content": "<div>19. 오른쪽 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심일 때, $\\angle\\text{BAC}$의 크기를 구하면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q19-problem-visual-v2.svg\" alt=\"외심 O를 세 꼭짓점과 이었다. 각 BOC는 110°이고 C의 각 OCA가 20°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>19. 오른쪽 그림에서 점 $\\text{O}$는 $\\triangle\\text{ABC}$의 외심일 때, $\\angle\\text{BAC}$의 크기를 구하면? [4점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q19-restored-20261105.png\" /></div>",
     "templateKey": "TPL_TRIANGLE_CIRCUMCENTER",
     "problemTypeKey": "PT_TRIANGLE_CENTERS",
     "standardUnitKey": "M2-05",
@@ -1174,11 +1178,11 @@ window.questionBank = [
   {
     "id": 24,
     "score": 5,
-    "question": "<p>서술형 2. 두 점 $\\text{A}(1, 4)$, $\\text{B}(3, 3)$에 대하여 일차함수 $y = 3x + b$의 그래프가 선분 $\\text{AB}$와 만나도록 하는 상수 $b$의 값의 범위를 구하시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q24-problem-visual-v2.svg\" alt=\"A(1,4)와 B(3,3)을 검정색 선분으로 이었다. 옅은 단위 모눈을 사용했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>서술형 2. 두 점 $\\text{A}(1, 4)$, $\\text{B}(3, 3)$에 대하여 일차함수 $y = 3x + b$의 그래프가 선분 $\\text{AB}$와 만나도록 하는 상수 $b$의 값의 범위를 구하시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s02.png\" /></p>",
     "choices": [],
     "answer": "$-6\\le b\\le1$",
     "solution": "<p>일차함수 $y=3x+b$는 기울기가 $3$으로 일정하고 $b$가 커질수록 위로 평행이동한다.<br>점 $\\mathrm{A}(1,4)$를 지날 때: $4=3\\times1+b$이므로 $b=1$<br>점 $\\mathrm{B}(3,3)$을 지날 때: $3=3\\times3+b$이므로 $b=-6$<br>$b=-6$이면 점 $\\mathrm{B}$를 지나고 $b=1$이면 점 $\\mathrm{A}$를 지나므로 선분 $\\mathrm{AB}$와 만나려면 $-6\\le b\\le1$이다.</p>",
-    "content": "<div>서술형 2. 두 점 $\\text{A}(1, 4)$, $\\text{B}(3, 3)$에 대하여 일차함수 $y = 3x + b$의 그래프가 선분 $\\text{AB}$와 만나도록 하는 상수 $b$의 값의 범위를 구하시오. [5점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q24-problem-visual-v2.svg\" alt=\"A(1,4)와 B(3,3)을 검정색 선분으로 이었다. 옅은 단위 모눈을 사용했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>서술형 2. 두 점 $\\text{A}(1, 4)$, $\\text{B}(3, 3)$에 대하여 일차함수 $y = 3x + b$의 그래프가 선분 $\\text{AB}$와 만나도록 하는 상수 $b$의 값의 범위를 구하시오. [5점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s02.png\" /></div>",
     "templateKey": "TPL_INTERSECTION_SEGMENT_RANGE",
     "problemTypeKey": "PT_LINE_INTERSECTION_CONDITION",
     "standardUnitKey": "M2-04",
@@ -1207,11 +1211,11 @@ window.questionBank = [
   {
     "id": 25,
     "score": 6,
-    "question": "<p>서술형 3. 물이 조금 들어 있는 직육면체 모양의 수조에 시간당 일정한 양의 수돗물을 채우고 있다. 수돗물을 채우기 시작한 지 5분 후에 물의 높이가 바닥으로부터 $20\\text{ cm}$가 되었고, 15분 후에는 바닥으로부터 $40\\text{ cm}$까지 채워졌다. 바닥으로부터의 물의 높이가 $90\\text{ cm}$가 되는 것은 수돗물을 채우기 시작한 지 몇 분 후 인지 구하시오. [6점]<br/>[물을 채우기 시작한 지 $x$분 후의 물의 높이를 $y\\text{ cm}$라고 하고 식을 세워 풀이 과정과 함께 답을 쓰시오.]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q25-problem-visual-v2.svg\" alt=\"수도꼭지에서 물이 아래로 흘러 직육면체 수조에 들어가는 모습을 보여 준다. 수면 아래의 물이 든 영역만 연한 검정으로 칠했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>서술형 3. 물이 조금 들어 있는 직육면체 모양의 수조에 시간당 일정한 양의 수돗물을 채우고 있다. 수돗물을 채우기 시작한 지 5분 후에 물의 높이가 바닥으로부터 $20\\text{ cm}$가 되었고, 15분 후에는 바닥으로부터 $40\\text{ cm}$까지 채워졌다. 바닥으로부터의 물의 높이가 $90\\text{ cm}$가 되는 것은 수돗물을 채우기 시작한 지 몇 분 후 인지 구하시오. [6점]<br/>[물을 채우기 시작한 지 $x$분 후의 물의 높이를 $y\\text{ cm}$라고 하고 식을 세워 풀이 과정과 함께 답을 쓰시오.]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s03.png\" /></p>",
     "choices": [],
     "answer": "$40$분 후",
     "solution": "<p>물의 높이는 시간에 따라 일정하게 증가하므로 $y=ax+b$ 꼴이다.<br>$x=5$일 때 $y=20$, $x=15$일 때 $y=40$이므로 기울기는 $\\frac{40-20}{15-5}=2$이다.<br>$y=2x+b$에 $(5,20)$을 대입하면 $20=10+b$이므로 $b=10$이다. 따라서 $y=2x+10$이다.<br>$y=90$이면 $90=2x+10$, $2x=80$이므로 $x=40$이다.</p>",
-    "content": "<div>서술형 3. 물이 조금 들어 있는 직육면체 모양의 수조에 시간당 일정한 양의 수돗물을 채우고 있다. 수돗물을 채우기 시작한 지 5분 후에 물의 높이가 바닥으로부터 $20\\text{ cm}$가 되었고, 15분 후에는 바닥으로부터 $40\\text{ cm}$까지 채워졌다. 바닥으로부터의 물의 높이가 $90\\text{ cm}$가 되는 것은 수돗물을 채우기 시작한 지 몇 분 후 인지 구하시오. [6점]<br/>[물을 채우기 시작한 지 $x$분 후의 물의 높이를 $y\\text{ cm}$라고 하고 식을 세워 풀이 과정과 함께 답을 쓰시오.]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q25-problem-visual-v2.svg\" alt=\"수도꼭지에서 물이 아래로 흘러 직육면체 수조에 들어가는 모습을 보여 준다. 수면 아래의 물이 든 영역만 연한 검정으로 칠했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>서술형 3. 물이 조금 들어 있는 직육면체 모양의 수조에 시간당 일정한 양의 수돗물을 채우고 있다. 수돗물을 채우기 시작한 지 5분 후에 물의 높이가 바닥으로부터 $20\\text{ cm}$가 되었고, 15분 후에는 바닥으로부터 $40\\text{ cm}$까지 채워졌다. 바닥으로부터의 물의 높이가 $90\\text{ cm}$가 되는 것은 수돗물을 채우기 시작한 지 몇 분 후 인지 구하시오. [6점]<br/>[물을 채우기 시작한 지 $x$분 후의 물의 높이를 $y\\text{ cm}$라고 하고 식을 세워 풀이 과정과 함께 답을 쓰시오.]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s03.png\" /></div>",
     "templateKey": "",
     "problemTypeKey": "PT_LINE_EQUATION",
     "standardUnitKey": "M2-04",
@@ -1240,11 +1244,11 @@ window.questionBank = [
   {
     "id": 26,
     "score": 5,
-    "question": "<p>서술형 4. 오른쪽 그림에서 점 $\\text{O}$는 삼각형 $\\text{ABC}$의 외심이다. $\\angle\\text{OAB} = 48^\\circ$, $\\angle\\text{OCA} = 32^\\circ$이고 $\\overline{\\text{AO}} = 9\\text{ cm}$일 때, 부채꼴 $\\text{BOC}$의 호의 길이를 구하는 과정과 답을 쓰시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q26-problem-visual-v2.svg\" alt=\"O는 삼각형의 외심이고 반지름 AO는 9 cm이다. 각 OAB는 48°이고 각 OCA는 32°이다. B에서 C까지 연결되는 부채꼴 호를 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "question": "<p>서술형 4. 오른쪽 그림에서 점 $\\text{O}$는 삼각형 $\\text{ABC}$의 외심이다. $\\angle\\text{OAB} = 48^\\circ$, $\\angle\\text{OCA} = 32^\\circ$이고 $\\overline{\\text{AO}} = 9\\text{ cm}$일 때, 부채꼴 $\\text{BOC}$의 호의 길이를 구하는 과정과 답을 쓰시오. [5점]</p><p><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s04.png\" /></p>",
     "choices": [],
     "answer": "$8\\pi\\ \\text{cm}$",
     "solution": "<p>$\\mathrm{O}$가 외심이므로 $\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OB}}=\\overline{\\mathrm{OC}}$이다.<br>$\\angle\\mathrm{OAB}=48^\\circ$이므로 $\\angle\\mathrm{OBA}=48^\\circ$이고 $\\angle\\mathrm{AOB}=180^\\circ-96^\\circ=84^\\circ$이다.<br>$\\angle\\mathrm{OCA}=32^\\circ$이므로 $\\angle\\mathrm{OAC}=32^\\circ$이고 $\\angle\\mathrm{AOC}=180^\\circ-64^\\circ=116^\\circ$이다.<br>$\\angle\\mathrm{BOC}=360^\\circ-84^\\circ-116^\\circ=160^\\circ$이다. (확인: $\\angle\\mathrm{A}=48^\\circ+32^\\circ=80^\\circ$이고 $\\angle\\mathrm{BOC}=2\\angle\\mathrm{A}=160^\\circ$)<br>부채꼴 $\\mathrm{BOC}$의 반지름은 $9\\,\\text{cm}$이므로 호의 길이는 $2\\pi\\times9\\times\\frac{160}{360}=8\\pi\\,(\\text{cm})$이다.</p>",
-    "content": "<div>서술형 4. 오른쪽 그림에서 점 $\\text{O}$는 삼각형 $\\text{ABC}$의 외심이다. $\\angle\\text{OAB} = 48^\\circ$, $\\angle\\text{OCA} = 32^\\circ$이고 $\\overline{\\text{AO}} = 9\\text{ cm}$일 때, 부채꼴 $\\text{BOC}$의 호의 길이를 구하는 과정과 답을 쓰시오. [5점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/q26-problem-visual-v2.svg\" alt=\"O는 삼각형의 외심이고 반지름 AO는 9 cm이다. 각 OAB는 48°이고 각 OCA는 32°이다. B에서 C까지 연결되는 부채꼴 호를 나타냈다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></div>",
+    "content": "<div>서술형 4. 오른쪽 그림에서 점 $\\text{O}$는 삼각형 $\\text{ABC}$의 외심이다. $\\angle\\text{OAB} = 48^\\circ$, $\\angle\\text{OCA} = 32^\\circ$이고 $\\overline{\\text{AO}} = 9\\text{ cm}$일 때, 부채꼴 $\\text{BOC}$의 호의 길이를 구하는 과정과 답을 쓰시오. [5점]</div><div><img src=\"assets/images/21_향림중_2학기_중간_중2_수학/s04.png\" /></div>",
     "templateKey": "TPL_TRIANGLE_CIRCUMCENTER",
     "problemTypeKey": "PT_TRIANGLE_CENTERS",
     "standardUnitKey": "M2-05",

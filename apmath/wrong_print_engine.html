@@ -191,9 +191,15 @@
     <script src="../archive/render-state-normalizer.js?v=20261118-auto-promote-1"></script>
     <script src="../archive/screen-runtime.js?v=20260913.1"></script>
     <script src="../archive/common-fast-runtime.js?v=20261123-engine-robust-2"></script>
-    <script src="../archive/equal-slot-engine.js?v=20261121-raster-page"></script>
-    <link rel="stylesheet" href="../archive/equal-slot-engine.css?v=20261118-auto-promote-2">
-    <script src="../archive/exam-render-executor.js?v=20261118-auto-promote-1"></script>
+    <!-- 그림 준비 대기: 안 받아진 그림 한 장은 빈 상자로 바꾸고 계속한다(균등 칸 엔진이 이 모듈을 쓴다). 없으면 그림 하나가 묶음 전체를 막는다. -->
+    <script src="../archive/question-image-readiness.js?v=20261123-image-fail-1"></script>
+    <script src="../archive/layout-planner.js?v=20261129-layout-unify-1"></script>
+    <script src="../archive/equal-slot-engine.js?v=20261129-layout-unify-2"></script>
+    <link rel="stylesheet" href="../archive/equal-slot-engine.css?v=20261129-layout-unify-1">
+    <script src="../archive/exam-render-executor.js?v=20261129-layout-unify-2"></script>
+    <!-- 그림 크기 규칙은 아카이브 시험지와 같은 것을 쓴다(단 폭 비율 하나). 이 규칙이 없으면 단보다 넓은 그림 하나가 문항 전체를 줄인다. -->
+    <link rel="stylesheet" href="../archive/figure-size.css?v=20261123-wide-full-1">
+    <script src="../archive/figure-size.js?v=20261119-figchoice-1"></script>
     <script src="../archive/solution-render-executor.js?v=20261117-cont-label-1"></script>
     <script src="../archive/answer-render-executor.js?v=20261029-sections-1"></script>
     <script src="js/clinic-solution-checkpoint.js?v=20260928.1"></script>
@@ -1020,7 +1026,9 @@ function wrapLatex(text) {
     const combRepl = T => (m, a1, a2, b1, b2) => `$_{${a1||a2}}${T}_{${b1||b2}}$`;
     const combPat = prefix => new RegExp(`(?<!\\$)(?:\\{\\}|\\[\\])_(?:\\{([^}]+)\\}|([a-zA-Z0-9+\\-]+))${prefix}_(?:\\{([^}]+)\\}|([a-zA-Z0-9+\\-]+))`, 'g');
     const htmlTags = [];
-    s = s.replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<br\s*\/?>|<\/?(div|span|b|i|strong|em|u|sup|sub|table|thead|tbody|tr|th|td|colgroup|col)[^>]*>/gi, m => {
+    // 원본 열기(archive/render-text.js)처럼 문단 태그 <p>도 살린다. 빠지면 원본 문항 글의 <p>가 글자로 찍힌다.
+    // 수식 분할 전이므로 $·< 가 든 조각($a<p$ … $q>1$)은 태그로 보지 않는다. 태그 옆 개행은 <br>이 되지 않게 함께 뺀다.
+    s = s.replace(/<svg[\s\S]*?<\/svg>|<img[^>]*>|<br\s*\/?>|\n*<\/?p(?:\s[^<>$]*)?>\n*|<\/?(div|span|b|i|strong|em|u|sup|sub|table|thead|tbody|tr|th|td|colgroup|col)[^>]*>/gi, m => {
         const token = `__HTMLTAG_${htmlTags.length}__`;
         htmlTags.push(m);
         return token;
@@ -1144,11 +1152,21 @@ function waitForQuestionImage(img, timeoutMs = 1200) {
 }
 
 async function waitForClinicPrintImages(root, timeoutMs = 5000) {
-    const results = await Promise.all(Array.from(root?.querySelectorAll('img') || []).map(img => waitForQuestionImage(img, timeoutMs)));
-    if (window.APPrintRuntime?.summarizeImageReadiness) return window.APPrintRuntime.summarizeImageReadiness(results);
+    const images = Array.from(root?.querySelectorAll('img') || []);
+    const waited = await Promise.all(images.map(img => waitForQuestionImage(img, timeoutMs)));
+    // 안 받아진 그림 한 장이 묶음 전체(화면·인쇄)를 막지 않게, 그 그림만 같은 자리의 빈 상자로 바꾸고 알림에 남긴 뒤 계속한다.
+    // 아카이브 시험지와 같은 처리다(render-diagnostics.js replaceImage). 바꾸지 못한 그림이 남으면 예전처럼 실패한다.
+    let replaced = 0;
+    const results = waited.filter((result, index) => {
+        if (result.status === 'loaded') return true;
+        const handled = window.APRenderDiagnostics?.replaceImage?.(images[index], { ...result, src: images[index].getAttribute('src') || '' }) === true;
+        if (handled) replaced += 1;
+        return !handled;
+    });
+    if (window.APPrintRuntime?.summarizeImageReadiness) return { ...window.APPrintRuntime.summarizeImageReadiness(results), replaced };
     const bad = results.find(result => result.status !== 'loaded');
     if (bad) { const error = new Error('IMAGE_READINESS_INCOMPLETE'); error.code = 'IMAGE_READINESS_INCOMPLETE'; throw error; }
-    return { images: results.length, loaded: results.length, errors: 0, timeouts: 0 };
+    return { images: results.length, loaded: results.length, errors: 0, timeouts: 0, replaced };
 }
 
 async function applyAutoImageSizeClasses(root) {
@@ -1169,6 +1187,8 @@ async function applyAutoImageSizeClasses(root) {
         .filter(img => !img.closest('.q-image-wrap'))
         .map(img => waitForQuestionImage(img));
     await Promise.all([...wrapTasks, ...contentTasks]);
+    // 그림이 모두 불러와진 지금, 배치 측정 전에 가로로 긴 그림·묶음 그림·배율 덮어쓰기를 표시한다(아카이브 시험지와 같은 순서).
+    window.APFigureSize?.classify(root);
 }
 
 function extractChoice(choice) {
@@ -1607,7 +1627,10 @@ function renderQuestionImageHTML(q) {
     const alt = window.APSvgAccessibility?.selectAccessibleAlt(image, 'image', q, q.imageAlt || '', '문제 그림') || q.imageAlt || '문제 그림';
     const imageSrc = withArchiveAssetCacheBuster(url);
     const cors = typeof examImageCrossOriginAttr === 'function' ? examImageCrossOriginAttr(imageSrc) : '';
-    return `<div class="q-image-wrap${sizeClass}"><img src="${escapeHtml(imageSrc)}"${cors} alt="${escapeHtml(alt)}"></div>`;
+    // 그림 하나 단위 크기 덮어쓰기(imageScale 30~100, 단 폭 %): 아카이브 시험지와 같은 규칙(figure-size.css).
+    const figureScale = window.APFigureSize?.parseScale(q.imageScale);
+    const scaleAttr = figureScale == null ? '' : ` data-scale="${figureScale}"`;
+    return `<div class="q-image-wrap${sizeClass}"><img src="${escapeHtml(imageSrc)}"${cors}${scaleAttr} alt="${escapeHtml(alt)}"></div>`;
 }
 
 function renderSolutionImageHTML(q) {
@@ -1999,170 +2022,10 @@ function getGroupTitle(defaultTitle) {
 }
 
 
+// 오답 시험지 한 구역(학생·반·학년·유형)을 그린다. 배치는 아카이브 시험지와 같은 계획기 한 벌(layout-planner.js)이 한다.
 async function renderMeasuredExamPages(area, items, pageMeta = {}) {
-    const slotParams = new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : window.location.search);
-    if (slotParams.get('equalSlots') === '1' && slotParams.get('slotEngine') !== 'legacy' && (!buildContext || !window.APExamRenderExecutor?.renderComposed || !window.APEqualSlotEngine)) throw Object.assign(new Error('EQUAL_SLOT_ENGINE_UNAVAILABLE'), { code: 'EQUAL_SLOT_ENGINE_UNAVAILABLE' });
-    if (buildContext && useSharedExecutor()) return APExamRenderExecutor.renderComposed({ area, items, deps: wrongExamDeps(pageMeta) });
-    if (!items.length) return;
-    const staging = (buildContext?.stagingHost || document.getElementById('staging'));
-    staging.style.width = '83mm';
-    staging.innerHTML = '';
-
-    const stagedItems = items.map((q, idx) => {
-        const box = stampMathDiagnostics(htmlToElement(buildQuestionBoxHTML(q, idx + 1, pageMeta.showWrongNote !== false)), q, idx + 1);
-        staging.appendChild(box);
-        return { q, box };
-    });
-
-    await applyAutoImageSizeClasses(staging);
-    if (window.MathJax?.typesetPromise) {
-        try { await MathJax.typesetPromise([staging]); window.APRenderDiagnostics?.sanitize([staging]); } catch (e) { console.warn(e); }
-    }
-    await raf();
-
-    for (const item of stagedItems) {
-        const profile = {};
-        profile.proxyHeight_raw = item.box.scrollHeight;
-        item.box.classList.add('fit-tight');
-        await raf();
-        profile.proxyHeight_tight = item.box.scrollHeight;
-        item.box.classList.remove('fit-tight');
-        item.profile = profile;
-    }
-
-    const headerExtra = {
-        nameLabel: pageMeta.nameLabel || '이름',
-        nameValue: pageMeta.nameValue || '',
-        dateText: pageMeta.dateText || '',
-        subtitleFallback: pageMeta.subtitleFallback || '',
-        recipientId: pageMeta.recipientId || '',
-        sectionId: pageMeta.sectionId || ''
-    };
-    // 첫 페이지 기준(전체 헤더)으로 본문 높이를 측정한다.
-    const tempPage = makePage(area, 'exam', getGroupTitle(pageMeta.title), pageMeta.metaLeft || '', pageMeta.metaRight || '', 0, { ...headerExtra, headerMode: 'full' });
-    const usablePageHeight = tempPage.body.clientHeight;
-    area.removeChild(tempPage.page);
-
-    const pages = [];
-    let currentPage = { blocks: [], usedHeight: 0 };
-    let activeChunk = [];
-    let currentType = null;
-
-    const flushBlock = () => {
-        if (!activeChunk.length) return;
-        const type = currentType || 'normal';
-        const chunk = [...activeChunk];
-        const hType = type === 'normal' ? 'proxyHeight_tight' : 'proxyHeight_raw';
-        let blockH;
-
-        if (type === 'wide') {
-            blockH = chunk[0].profile.proxyHeight_raw + SE_OVERHEAD_COL + SE_OVERHEAD_GRID;
-        } else {
-            const split = Math.ceil(chunk.length / 2);
-            const leftH = chunk.slice(0, split).reduce((sum, item) => sum + item.profile[hType], 0) + SE_OVERHEAD_COL;
-            const rightH = chunk.slice(split).reduce((sum, item) => sum + item.profile[hType], 0) + SE_OVERHEAD_COL;
-            blockH = Math.max(leftH, rightH) + SE_OVERHEAD_GRID;
-        }
-
-        const gap = currentPage.blocks.length ? SE_BLOCK_GAP : 0;
-        const normalForceBreak = type === 'normal' && currentPage.blocks.length > 0;
-        if ((normalForceBreak || currentPage.usedHeight + gap + blockH > usablePageHeight) && currentPage.blocks.length > 0) {
-            pages.push(currentPage);
-            currentPage = { blocks: [], usedHeight: 0 };
-        }
-
-        currentPage.usedHeight += (currentPage.blocks.length ? SE_BLOCK_GAP : 0) + blockH;
-        currentPage.blocks.push({ type, items: chunk, blockH });
-        activeChunk = [];
-    };
-
-    stagedItems.forEach(item => {
-        const layoutTag = item.q.layoutTag || '';
-        let qType = 'normal';
-        let limit = CLINIC_QPP;
-        if (item.q.wide === true || layoutTag === 'fullwidth') {
-            qType = 'wide';
-            limit = 1;
-        } else if (layoutTag === 'subjective-2up') {
-            qType = 'subj2';
-            limit = 2;
-        } else if (layoutTag === 'subjective-4up') {
-            qType = 'subj4';
-            limit = 4;
-        }
-
-        const isSpecialType = qType === 'subj2' || qType === 'subj4' || qType === 'wide';
-        const prevWasSpecial = currentType === 'subj2' || currentType === 'subj4' || currentType === 'wide';
-        if ((currentType !== null && currentType !== qType) || activeChunk.length >= limit || ((isSpecialType || prevWasSpecial) && currentPage.blocks.length > 0)) {
-            flushBlock();
-            if (isSpecialType && currentPage.blocks.length > 0) {
-                pages.push(currentPage);
-                currentPage = { blocks: [], usedHeight: 0 };
-            }
-            currentType = qType;
-        }
-        if (currentType === null) currentType = qType;
-        activeChunk.push(item);
-    });
-    flushBlock();
-    if (currentPage.blocks.length > 0) pages.push(currentPage);
-
-    for (let pageIdx = 0; pageIdx < pages.length; pageIdx++) {
-        const pageData = pages[pageIdx];
-        // 첫 페이지만 전체 헤더, 2페이지부터는 작은 러닝 이름표
-        const page = makePage(area, 'exam', getGroupTitle(pageMeta.title), pageMeta.metaLeft || '', pageMeta.metaRight || '', pageIdx + 1, { ...headerExtra, headerMode: pageIdx === 0 ? 'full' : 'running' });
-
-        pageData.blocks.forEach((block, blockIdx) => {
-            if (block.type === 'wide') {
-                const wideCol = document.createElement('div');
-                wideCol.style.cssText = 'flex:1; display:flex; flex-direction:column; padding:0 8px; min-height:0; overflow:hidden;';
-                wideCol.appendChild(block.items[0].box.cloneNode(true));
-                page.body.appendChild(wideCol);
-                return;
-            }
-
-            const grid = document.createElement('div');
-            grid.className = 'grid-container';
-            grid.style.flex = block.type === 'normal' ? '1 1 0' : 'none';
-            if (blockIdx < pageData.blocks.length - 1) grid.style.marginBottom = `${SE_BLOCK_GAP}px`;
-
-            const left = document.createElement('div');
-            left.className = 'grid-col';
-            const right = document.createElement('div');
-            right.className = 'grid-col';
-            grid.appendChild(left);
-            grid.appendChild(right);
-            page.body.appendChild(grid);
-
-            const split = Math.ceil(block.items.length / 2);
-            block.items.slice(0, split).forEach(item => left.appendChild(item.box.cloneNode(true)));
-            block.items.slice(split).forEach(item => right.appendChild(item.box.cloneNode(true)));
-        });
-
-        if (pageIdx === pages.length - 1 && pageMeta.homeworkCheckHTML) {
-            page.body.insertAdjacentHTML('beforeend', pageMeta.homeworkCheckHTML);
-        }
-
-        if (window.MathJax?.typesetPromise) {
-            try { await MathJax.typesetPromise([page.page]); window.APRenderDiagnostics?.sanitize([page.page]); } catch (e) { console.warn(e); }
-        }
-        await raf();
-
-        const boxes = page.page.querySelectorAll('.q-box');
-        boxes.forEach(box => fitQuestionBox(box));
-
-        if (page.body.scrollHeight > usablePageHeight + SE_PAGE_TOLERANCE) {
-            boxes.forEach(box => autoCompress(box));
-            await raf();
-            if (window.MathJax?.typesetPromise) {
-                try { await MathJax.typesetPromise([page.page]); window.APRenderDiagnostics?.sanitize([page.page]); } catch (e) { console.warn(e); }
-            }
-        }
-
-        if (pageIdx === pages.length - 1 && state.mode === 'exam' && !isQrSolutionMode() && pageMeta.solutionQrPayload) {
-            injectSolutionQrToPage(page.page, pageMeta.solutionQrPayload);
-        }
-    }
+    if (!window.APExamRenderExecutor?.renderComposed) throw Object.assign(new Error('EXAM_RENDER_EXECUTOR_UNAVAILABLE'), { code: 'EXAM_RENDER_EXECUTOR_UNAVAILABLE' });
+    return APExamRenderExecutor.renderComposed({ area, items, deps: wrongExamDeps(pageMeta) });
 }
 
 async function renderStudentPages(area, payload) {
@@ -2942,6 +2805,8 @@ async function render() {
             try { await MathJax.typesetPromise([area]); window.APRenderDiagnostics?.sanitize([area]); } catch (e) { console.warn(e); }
         }
         await raf();
+        // 문제 모드 쪽은 균등 칸 엔진이 그렸다: 맞춤을 확정하고 감사한다(넘치는 한 문항이 전체를 막지 않게 자리 표시로 바꾸는 단계 포함).
+        await window.APEqualSlotEngine?.finalize(area);
         const imageReadiness = await waitForClinicPrintImages(area);
         markClinicReadiness('IMAGE_READY', imageReadiness);
         await recordClinicDualRun(area);
@@ -3201,14 +3066,24 @@ async function boot() {
 if (!buildContext) setTimeout(boot, 0);
 
 function useSharedExecutor() { return new URLSearchParams(buildContext.input.url).get('executor') !== 'legacy'; }
+// 빠른 실행기 없이 그릴 때(buildContext 없음)의 수식 조판.
+async function wrongLegacyTypeset(label, nodes) {
+    if (!window.MathJax?.typesetPromise) return;
+    try { await MathJax.typesetPromise(nodes); window.APRenderDiagnostics?.sanitize(nodes); } catch (error) { console.warn(error); }
+}
 function wrongExamDeps(meta) {
     const header = { nameLabel: meta.nameLabel || '이름', nameValue: meta.nameValue || '', dateText: meta.dateText || '', subtitleFallback: meta.subtitleFallback || '', recipientId: meta.recipientId || '', sectionId: meta.sectionId || '' };
-    return { document, staging: buildContext.stagingHost, qpp: CLINIC_QPP, SE_OVERHEAD_COL, SE_OVERHEAD_GRID, SE_PAGE_TOLERANCE, SE_BLOCK_GAP,
-        buildBox: (q, index) => stampMathDiagnostics(htmlToElement(buildQuestionBoxHTML(q, index + 1, meta.showWrongNote !== false)), q, index + 1),
+    return { document, staging: buildContext?.stagingHost || document.getElementById('staging'), qpp: CLINIC_QPP,
+        buildBox: (q, index) => {
+            const box = stampMathDiagnostics(htmlToElement(buildQuestionBoxHTML(q, index + 1, meta.showWrongNote !== false)), q, index + 1);
+            // 보기가 그림 안에 든 문항은 그림을 줄이지 않는다(figure-size.js).
+            if (window.APFigureSize?.choicesAreFigure(q)) box.dataset.apFigBundle = '1';
+            return box;
+        },
         makePage: (area, no) => makePage(area, 'exam', getGroupTitle(meta.title), meta.metaLeft || '', meta.metaRight || '', no, { ...header, headerMode: no <= 1 ? 'full' : 'running' }),
         decorateBody(page, last) { if (last && meta.homeworkCheckHTML) page.body.insertAdjacentHTML('beforeend', meta.homeworkCheckHTML); },
         afterPage(page, last) { if (last && state.mode === 'exam' && !isQrSolutionMode() && meta.solutionQrPayload) injectSolutionQrToPage(page.page, meta.solutionQrPayload); },
-        typesetMath: buildContext.typeset, raf, fitQuestionBox, autoCompress, applyAutoImageSizeClasses
+        typesetMath: buildContext?.typeset || wrongLegacyTypeset, raf, applyAutoImageSizeClasses
     };
 }
 function wrongSolutionDeps(meta) {

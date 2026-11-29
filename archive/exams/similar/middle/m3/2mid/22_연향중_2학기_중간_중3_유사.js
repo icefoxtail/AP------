@@ -700,6 +700,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/22_연향중_2학기_중간_중3_유사/q16-problem-engine-repair-20261129.svg",
     "category": "원과 직선",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -841,6 +842,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/22_연향중_2학기_중간_중3_유사/q19-problem.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -861,10 +863,10 @@ window.questionBank = [
       "삼각비의 활용"
     ],
     "wide": false,
-    "content": "【서술형 1】 다음 그림과 같이 $\\angle C = 90^\\circ$인 두 직각삼각형 $\\mathrm{ABC}$와 $\\mathrm{DBC}$에서 $\\angle\\mathrm{ACB} = 45^\\circ$, $\\angle\\mathrm{BDC} = 60^\\circ$, $\\overline{\\mathrm{CD}} = 8$이고, $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BD}}$의 교점 $\\mathrm{E}$에서 $\\overline{\\mathrm{BC}}$에 내린 수선의 발을 $\\mathrm{H}$라 할 때, $\\overline{\\mathrm{EH}}$의 길이를 삼각비를 이용하여 구하여라.",
+    "content": "【서술형 1】 다음 그림과 같이 $\\angle\\mathrm{ABC} = 90^\\circ$인 직각삼각형 $\\mathrm{ABC}$와 $\\angle\\mathrm{DCB} = 90^\\circ$인 직각삼각형 $\\mathrm{DBC}$에서 $\\angle\\mathrm{ACB} = 45^\\circ$, $\\angle\\mathrm{BDC} = 60^\\circ$, $\\overline{\\mathrm{CD}} = 8$이다. $\\overline{\\mathrm{AC}}$와 $\\overline{\\mathrm{BD}}$의 교점 $\\mathrm{E}$에서 $\\overline{\\mathrm{BC}}$에 내린 수선의 발을 $\\mathrm{H}$라 할 때, $\\overline{\\mathrm{EH}}$의 길이를 삼각비를 이용하여 구하여라.",
     "choices": [],
     "answer": "$12 - 4\\sqrt{3}$",
-    "solution": "직각삼각형 $\\mathrm{DBC}$에서 $\\angle C = 90^\\circ$, $\\angle\\mathrm{BDC} = 60^\\circ$, $\\overline{\\mathrm{CD}} = 8$이므로 $$\\overline{\\mathrm{BC}} = 8\\tan 60^\\circ = 8\\sqrt{3}$$ 점 $\\mathrm{E}$에서 $\\overline{\\mathrm{BC}}$에 내린 수선의 발이 $\\mathrm{H}$이고 $\\angle\\mathrm{ECH} = 45^\\circ$이므로 직각삼각형 $\\mathrm{ECH}$에서 $$\\overline{\\mathrm{CH}} = \\frac{\\overline{\\mathrm{EH}}}{\\tan 45^\\circ} = \\overline{\\mathrm{EH}}$$ 또한 $\\angle\\mathrm{EBH} = \\angle\\mathrm{DBC} = 30^\\circ$이므로 직각삼각형 $\\mathrm{BEH}$에서 $$\\overline{\\mathrm{BH}} = \\frac{\\overline{\\mathrm{EH}}}{\\tan 30^\\circ} = \\sqrt{3},\\overline{\\mathrm{EH}}$$ 따라서 $\\overline{\\mathrm{BH}} + \\overline{\\mathrm{CH}} = \\overline{\\mathrm{BC}}$이므로 $$(\\sqrt{3} + 1),\\overline{\\mathrm{EH}} = 8\\sqrt{3}$$ $$\\overline{\\mathrm{EH}} = \\frac{8\\sqrt{3}}{\\sqrt{3} + 1} = \\frac{8\\sqrt{3}(\\sqrt{3} - 1)}{3 - 1} = 4\\sqrt{3}(\\sqrt{3} - 1) = 12 - 4\\sqrt{3}$$",
+    "solution": "직각삼각형 $\\mathrm{DBC}$에서 $\\angle\\mathrm{DCB} = 90^\\circ$, $\\angle\\mathrm{BDC} = 60^\\circ$, $\\overline{\\mathrm{CD}} = 8$이므로\n$\\overline{\\mathrm{BC}} = \\overline{\\mathrm{CD}} \\times \\tan 60^\\circ = 8\\sqrt{3}$\n$\\angle\\mathrm{DBC} = 90^\\circ - 60^\\circ = 30^\\circ$\n$\\overline{\\mathrm{EH}} = h$라 하자.\n직각삼각형 $\\mathrm{ECH}$에서 $\\angle\\mathrm{ECH} = \\angle\\mathrm{ACB} = 45^\\circ$이므로\n$\\overline{\\mathrm{CH}} = \\dfrac{h}{\\tan 45^\\circ} = h$\n직각삼각형 $\\mathrm{EBH}$에서 $\\angle\\mathrm{EBH} = \\angle\\mathrm{DBC} = 30^\\circ$이므로\n$\\overline{\\mathrm{BH}} = \\dfrac{h}{\\tan 30^\\circ} = \\sqrt{3}\\,h$\n$\\overline{\\mathrm{BH}} + \\overline{\\mathrm{CH}} = \\overline{\\mathrm{BC}}$이므로\n$\\sqrt{3}\\,h + h = 8\\sqrt{3}$\n$(\\sqrt{3} + 1)h = 8\\sqrt{3}$\n$h = \\dfrac{8\\sqrt{3}}{\\sqrt{3} + 1}$\n$= \\dfrac{8\\sqrt{3}(\\sqrt{3} - 1)}{(\\sqrt{3} + 1)(\\sqrt{3} - 1)}$\n$= \\dfrac{8\\sqrt{3}(\\sqrt{3} - 1)}{2}$\n$= 4\\sqrt{3}(\\sqrt{3} - 1)$\n$= 12 - 4\\sqrt{3}$\n따라서 $\\overline{\\mathrm{EH}} = 12 - 4\\sqrt{3}$이다.",
     "score": 7,
     "points": 7,
     "difficultyBucket": 4,

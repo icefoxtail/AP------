@@ -254,17 +254,29 @@ test('the index lists courses and the shard of every exam, so a screen needs no 
   assert.deepEqual(courses.map((course) => course.key), index.courses.map((course) => course.key));
   for (const course of courses) assert.deepEqual(loader.shardKeysOfCourse(course.key), course.shards);
   assert.throws(() => loader.shardKeysOfCourse('no-such-course'), (error) => error.code === 'CATALOG_SHARD_UNKNOWN');
-  // an exam is found through the index, never through its subject name: every middle-school exam is in the shard of its own grade, whatever
-  // course name its registration carries (five 중2 exams are registered with the course "중1 수학")
+  // an exam is found through the index, never through its subject name: every middle-school exam is in a shard of the course of its own
+  // grade, whatever course name its registration carries (five 중2 exams are registered with the course "중1 수학"). The shard key itself is
+  // not the grade: a course that grows past the size limit is split by semester, then year (m3 -> m3-s1, m3-s2; splitBucketFiles).
+  const { files: shardFiles } = await built();
+  const shardOfUid = new Map();
+  for (const shard of index.shards) {
+    for (const record of JSON.parse(shardFiles.get(shard.path).toString('utf8')).records) shardOfUid.set(record.questionUid, shard.key);
+  }
+  const courseOfShard = new Map(index.shards.map((shard) => [shard.key, shard.course]));
   let crossNamed = 0;
   for (const exam of full.exams) {
     const key = loader.shardKeyOfExam(exam.file);
     assert.ok(key, `an exam has a shard: ${exam.file}`);
+    assert.ok(loader.shardKeysOfCourse(courseOfShard.get(key)).includes(key), `the shard of ${exam.file} is listed under its course`);
     const grade = String(exam.grade || exam.sourceGrade || '');
     if (/^중[123]$/.test(grade)) {
-      assert.equal(key, `m${grade.slice(1)}`, exam.file);
+      assert.equal(courseOfShard.get(key), `m${grade.slice(1)}`, exam.file);
       if (exam.primaryStandardCourse && !String(exam.primaryStandardCourse).startsWith(grade)) crossNamed += 1;
     }
+  }
+  // the shard the index names for an exam is the shard that holds its questions (so a screen asking by exam gets them all)
+  for (const record of full.records) {
+    assert.equal(shardOfUid.get(record.questionUid), loader.shardKeyOfExam(record.sourceFile), `${record.questionUid} (${record.sourceFile}) is in the shard the index names`);
   }
   assert.equal(loader.shardKeyOfExam('original/no/such/exam.js'), null);
   // asking by exam loads exactly that exam's shard
