@@ -129,6 +129,14 @@ test('G5b: a vertical overlay line through the tick belongs to the tick and may 
   const ok=analyzeRenderedLayout(through);assert.equal(ok.status,'PASS',JSON.stringify(ok.errors));
   const beside=make();beside.geometry.push({id:'overlay-line-k',kind:'line',role:'line',points:[[112,20],[112,300]],client:{x:112,y:20,width:1,height:280},strokeWidthPx:1,paintOrder:1});
   assert.ok(analyzeRenderedLayout(beside).errors.includes('TICK_LABEL_OWNER_LEADER_CLEARANCE_FAIL:tick-x--3-label'));
+  // A semantic role does not change an SVG line's geometry. An asymptote on
+  // the axis is touched at the start, while one crossed later still fails.
+  const asymptote=make();
+  asymptote.geometry.push({id:'exponential-horizontal-asymptote',primitiveTag:'line',kind:'exponential-asymptote',role:'exponential-asymptote',points:[[20,160],[280,160]],client:{x:20,y:160,width:260,height:0},strokeWidthPx:1,paintOrder:1});
+  assert.equal(analyzeRenderedLayout(asymptote).status,'PASS');
+  const crossing=structuredClone(asymptote);
+  Object.assign(crossing.geometry.at(-1),{points:[[20,152],[280,152]],client:{x:20,y:152,width:260,height:0}});
+  assert.ok(analyzeRenderedLayout(crossing).errors.includes('TICK_LABEL_OWNER_LEADER_CLEARANCE_FAIL:tick-x--3-label'));
 });
 test('a trigonometric curve (f-branch-N) through the tick belongs to the tick like a piecewise curve; a curve beside it may not be touched',()=>{
   const make=()=>{
