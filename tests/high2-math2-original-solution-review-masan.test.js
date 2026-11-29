@@ -34,7 +34,11 @@ test('25 매산고 수학II 원본: 모든 문항에 해설이 있고, 참조한
   vm.runInNewContext(fs.readFileSync(path.join(root, 'archive', 'question-index.js'), 'utf8'), indexContext, { timeout: 3000 });
   const indexed = indexContext.window.questionIndex.filter(question => question.sourceFile === archiveFile);
   assert.deepEqual(Array.from(indexed, question => Number(question.id)).sort((a, b) => a - b), Array.from(questions, question => Number(question.id)));
-  for (const question of questions.filter(row => row.solutionImage)) {
-    assert.equal(indexed.find(row => Number(row.id) === Number(question.id)).hasSolutionImage, true, `q${question.id}`);
+  const indexedById = new Map(indexed.map(row => [Number(row.id), row]));
+  for (const question of questions) {
+    const row = indexedById.get(Number(question.id));
+    const hasImage = Boolean(question.image) || /<(?:img|svg|table)\b/i.test(String(question.content || ''));
+    assert.equal(row.hasImage, hasImage, `q${question.id}: problem visual index flag`);
+    assert.equal(row.hasSolutionImage, Boolean(question.solutionImage), `q${question.id}: solution image index flag`);
   }
 });
