@@ -1,0 +1,90 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "-1" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "1" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["L", "A", "B", "R"],
+  "hiddenPointNames": ["L", "A", "B", "R"],
+  "unmarkedPointNames": ["L", "R"],
+  "displayLines": [],
+  "displaySegments": [
+    { "id": "leftAxis", "refs": ["L", "A"] },
+    { "id": "allowedA", "refs": ["A", "B"], "emphasis": "BOLD" },
+    { "id": "rightAxis", "refs": ["B", "R"] }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      { "id": "boundZero", "at": [0, -0.45], "text": "0", "labelKind": "MATH" },
+      { "id": "boundOne", "at": [1, -0.45], "text": "1", "labelKind": "MATH" },
+      { "id": "parameter", "at": [2.23, 0.25], "text": "a", "labelKind": "MATH" }
+    ]
+  },
+  "caption": "0<x<1에서 함숫값이 항상 양수가 되는 매개변수는 0≤a≤1이고 양 끝도 포함한다.",
+  "accessibilityDescription": "매개변수 a의 수직선이다. 0과 1을 채운 점으로 표시하고 그 사이만 굵은 선분으로 이어, 양 끝점이 해에 포함되는 닫힌 구간 0≤a≤1을 나타낸다.",
+  "sourceQuote": "따라서 구하는 범위는 $0\\le a\\le1$이다.",
+  "sourceConditions": [
+    {
+      "id": "interiorPositive",
+      "condition": "원문 조건 x²−x<0에서 0<x<1이고, 0<a<1일 때 f(x)=(x-a)²+a(1-a)>0이므로 a의 내부 구간은 허용된다.",
+      "mappedTo": ["mathPlan.nodes[1]", "mathPlan.nodes[2]", "displaySegments[1]"]
+    },
+    {
+      "id": "zeroIncluded",
+      "condition": "a=0일 때는 f(x)=x²>0 (0<x<1)로 하한 a=0이 포함되므로 0에는 열린 원이 아닌 채운 점이 그려진다.",
+      "mappedTo": ["mathPlan.nodes[1]", "displayPoints[1]", "planeMarks.textLabels[0]"]
+    },
+    {
+      "id": "oneIncluded",
+      "condition": "a=1일 때는 f(x)=(x−1)²>0 (0<x<1)로 상한 a=1도 포함되므로 1에는 열린 원이 아닌 채운 점이 그려진다.",
+      "mappedTo": ["mathPlan.nodes[2]", "displayPoints[2]", "planeMarks.textLabels[1]"]
+    },
+    {
+      "id": "outsideExcluded",
+      "condition": "a<0 또는 a>1이면 t=a/(2a−1)는 0<t<1이고 f(t)=t(t−1)<0인 반례이므로 구간 밖에는 굵은 해 표시가 없다.",
+      "mappedTo": ["displaySegments[0]", "displaySegments[1]", "displaySegments[2]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG의 내부 사례 a=1/2 포물선과 별개로, 매개변수의 두 경계 a=0과 a=1을 실제 점 필드와 채운 점 표식으로 새로 나타낸다.",
+    "두 점 사이만 굵은 선분으로 표시하여 원문 x 범위가 열린 구간이라도 매개변수 a의 정답 범위는 닫힌 구간임을 도형으로 보여 준다."
+  ]
+}
