@@ -36,6 +36,7 @@ import {duplicateRequiredPointId} from './duplicate-key-point.mjs';
 import {runExamBatch} from './exam-batch.mjs';
 import {resetCandidate,takeCandidate,restoreCandidate,enableScoredAcceptance,takeScoredAcceptance,withScoreState} from './score-candidate.mjs';
 import {scoreFigure} from '../ops/score/score.mjs';
+import {splitRoleFields,wantsMono,monoComposed} from './problem-mono.mjs';
 
 // The git worktree root: production/ -> geometry-equation/ -> tools/ -> archive/ -> root.
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../../../').replace(/\\/g,'/')+'/';
@@ -135,6 +136,10 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
     // roomPad is the frame padding only the label-room rescue below sets (phase2 ROOM_PADS) and the bound plan of a rescued figure keeps it. A plan that carries it (a rescued figure rendered again, or an author's) is not refused: the first try starts without it
     // (so its frame is the written one) and the ladder puts it back when the figure fails again, so the same figure comes out. The result row says it was ignored.
     if(authored.roomPad!==undefined){const {roomPad:_ignored,...rest}=authored;authored=rest;(row.ignoredAuthoredFields??=[]).push('roomPad');}
+    // figureRole / keepProblemColor (problem-mono.mjs) belong to the paint pass, not to the figure: taken off before the engine reads the plan.
+    // A problem figure is drawn in black (strokes, text) and greys, its lines told apart by dash and width; the pass runs on the composed SVG just before the capture.
+    let mono=false;{const split=splitRoleFields(authored);authored=split.plan;mono=wantsMono({plan:authored,role:split.role,item:meta,name,planPath:planInput});}
+    const toCapture=composed=>mono?monoComposed(composed):composed;
     where.authored=where.plan=authored;
     // A curve label {hidden:true,reason:"ANSWER",name} is the neutral-name label the plan stands for (hidden-curve-label.mjs); plans without it pass through untouched.
     {const hiddenLabels=expandHiddenCurveLabels(authored);if(hiddenLabels.notes.length){authored=hiddenLabels.plan;row.hiddenFormulaLabels=hiddenLabels.notes;}}
@@ -160,7 +165,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
     };
     // Standalone figure kinds (set diagram, stat chart, container fill, lattice path, ellipse): one table row each (standalone-kinds.mjs), one shared runner.
     {const standalone=standaloneKindFor(authored.capability);
-    if(standalone){await runStandaloneKind(standalone,{authored,identity,meta,tag,row,setStage:s=>{stage=s;},bind,clip,write,name});return finish();}}
+    if(standalone){await runStandaloneKind(standalone,{authored,identity,meta,tag,row,setStage:s=>{stage=s;},bind,clip,write,name,toCapture});return finish();}}
     if(authored.capability==='composite-panels-v1'||authored.capability===chain.CHAIN_CAPABILITY||authored.capability===nlf.FIGURE_CAPABILITY||authored.capability===sol.SOLID_CAPABILITY){
       // Panels: frame -> model -> spec each; one Archive policy for the stacked size; L1 per panel inside the composite; then the same capture.
       stage='composite-panels';
@@ -262,6 +267,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
         if(shown.status!=='PASS')throw {stage,detail:{code:'POINT_DISPLAY_NAME_MISMATCH',panel:i,errors:shown.errors}};
       }
       stage='capture';
+      composed=toCapture(composed);
       const capture=await cap.captureArchiveCandidate({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:'full',composed,measuredPolicy:measured,alt:authored.caption||'',fixtureClassification:'PILOT_AUTHOR_PLAN_CANDIDATE',runId:`pilot-capture-${tag}`});
       if(capture.status!=='ARCHIVE_BOUND')throw {stage,detail:{status:capture.status,detail:capture.detail}};
       await bind({plan,model,composed,capture});
@@ -462,6 +468,7 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
     const shown=observeDisplayedPointNames(composed.svg,planNameExpectations(plan));
     if(shown.status!=='PASS')throw {stage,detail:{code:'POINT_DISPLAY_NAME_MISMATCH',errors:shown.errors}};
     stage='capture';
+    composed=toCapture(composed);
     const capture=await cap.captureArchiveCandidate({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:size,composed,measuredPolicy:measured,alt:plan.caption||'',fixtureClassification:'PILOT_AUTHOR_PLAN_CANDIDATE',runId:`pilot-capture-${tag}`});
     if(capture.status!=='ARCHIVE_BOUND')throw {stage,detail:{status:capture.status,detail:capture.detail}};
     await bind({plan,model,composed,capture});

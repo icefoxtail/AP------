@@ -8,6 +8,7 @@ import { captionText, compositePanels, composeCompositeCandidate, isSetPanel, is
 import { composeEllipseFigure, solveEllipseFigure } from './ellipse-figure-v1.mjs';
 import { composeSolidFigurePanel, solveSolidFigure } from './solid-figure-v1.mjs';
 import { composeProblemPresentation } from './problem-figure-presentation.mjs';
+import { splitRoleFields, monoComposed } from './problem-mono.mjs';
 import { isSourceSchematicCapability, composeSourceSchematic } from './source-schematic-figure.mjs';
 import { loadBank } from '../build-visual-render-matrix.mjs';
 import { repoRoot, launchBrowser } from '../visual-browser-runtime.mjs';
@@ -90,11 +91,14 @@ fs.mkdirSync(outputPath);
 const needsBrowser = config.figures.some(({ plan }) => !presentationCapabilities.has(plan.capability));
 const browser = needsBrowser ? await launchBrowser() : null;
 try {
-  for (const { slot, plan, typography } of config.figures) {
+  for (const { slot, plan: written, typography } of config.figures) {
+    // Problem figures are black and grey (problem-mono.mjs); keepProblemColor:true keeps the colours. A presentation profile keeps its source as it is.
+    const { plan, role } = splitRoleFields(written);
     const identity = assetIdentity(path.posix.basename(sourcePath, '.js') + '|' + config.questionId, 'PROBLEM_VISUAL', slot);
-    const composed = presentationCapabilities.has(plan.capability)
+    const drawn = presentationCapabilities.has(plan.capability)
       ? composeProblemPresentation(plan, { repoRoot, identity })
       : await composeProblem(plan, identity, typography, browser);
+    const composed = presentationCapabilities.has(plan.capability) || role.keepProblemColor === true ? drawn : monoComposed(drawn);
     const { svg, ...result } = composed;
     fs.writeFileSync(path.join(outputPath, slot + '.json'), JSON.stringify({ identity, ...result }, null, 2) + '\n');
     if (!['COMPOSED', 'STYLE_RECOMPOSED'].includes(composed.status)) {

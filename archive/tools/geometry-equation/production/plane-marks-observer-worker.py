@@ -156,6 +156,10 @@ DIM_LABEL_MAX_GAP_PX=30.0      # and its nearest edge within this distance beyon
 DIM_INLINE_TIP_INSET_PX=5.0    # style INLINE: no line of its own; the arrowheads' tips stand this far inside the two points
 DIM_OFFSET_PX_RANGE=(8.0,120.0)
 DIM_MAX_TIER=3
+DIM_CURVE_MIN_RATIO=0.12       # style CURVE (length curve): the arc bulges by the tier distance, but at least this and at most DIM_CURVE_MAX_RATIO of the length
+DIM_CURVE_MAX_RATIO=0.3
+DIM_CURVE_TOLERANCE_PX=0.5     # the arc is a sampled polyline written with rounded coordinates
+DIM_CURVE_GAP_RANGE=(2.0,9.0)  # each end of the arc stops this far short of its point (clear of the dot, still reading as reaching it)
 
 def resolve_dimension_tiers(rows,peer_point):
     """{id: tier} of every dimension row: a number is kept, "AUTO" is the lowest tier whose rows on the same line and side do not overlap it (shorter spans first). Own copy of the rule."""
@@ -195,6 +199,10 @@ def dimension_distance(row,style,offset):
     if style=='INLINE':return 0.0
     first=row.get('offsetPx');first=DIM_FIRST_PX if first is None else float(first)
     return first+DIM_STEP_PX*(offset-1)
+
+def dimension_curve_sagitta(dist,length):
+    """A length curve's bulge: the tier distance, kept between 0.12 and 0.3 of the length. Own copy of the rule."""
+    return min(max(dist,DIM_CURVE_MIN_RATIO*length),DIM_CURVE_MAX_RATIO*length)
 
 def dimension_label_parts(row):
     """(label, unit) of a dimension: a trailing thin-space unit written in the label ("24\\,cm") is the unit, as in the plan's own reading of it."""
@@ -1200,7 +1208,7 @@ def audit(p):
         if n[0]*want[0]+n[1]*want[1]<DIM_SIDE_MIN_DOT:errors.append('DIMENSION_SIDE_AMBIGUOUS:'+oid);continue
         style=row.get('style','BAR');offset=dimension_tiers.get(oid) if row.get('offset')=='AUTO' else row.get('offset',1)
         if isinstance(offset,bool) or not isinstance(offset,int) or not 1<=offset<=DIM_MAX_TIER:errors.append('DIMENSION_OFFSET_INVALID:'+oid);continue
-        if style not in ('BAR','ARROW','BRACE','INLINE'):errors.append('DIMENSION_STYLE_INVALID:'+oid);continue
+        if style not in ('BAR','ARROW','BRACE','INLINE','CURVE'):errors.append('DIMENSION_STYLE_INVALID:'+oid);continue
         extension=row.get('extension','FULL')
         if extension not in ('FULL','NONE'):errors.append('DIMENSION_EXTENSION_INVALID:'+oid);continue
         if row.get('offsetPx') is not None and not DIM_OFFSET_PX_RANGE[0]<=float(row['offsetPx'])<=DIM_OFFSET_PX_RANGE[1]:errors.append('DIMENSION_OFFSET_PX_INVALID:'+oid);continue
@@ -1208,10 +1216,11 @@ def audit(p):
             drawn_length=norm(sub(peer_point(row['to']),peer_point(row['from'])))
             if abs(drawn_length-float(row['value']))>1e-6*max(1.0,float(row['value'])):errors.append('DIMENSION_FACT_MISMATCH:'+oid+':declared=%s:drawn=%.6f'%(row['value'],drawn_length))
         dist=dimension_distance(row,style,offset)
+        if style=='CURVE':dist=dimension_curve_sagitta(dist,length)
         frame=lambda q:((q[0]-a[0])*d[0]+(q[1]-a[1])*d[1],(q[0]-a[0])*n[0]+(q[1]-a[1])*n[1])   # (along p->q, across toward the declared side) of an svg point
         parts={}
         for node in by_mark.get(('dimension',oid),[]):parts.setdefault(node.get('data-mark-part'),[]).append(node)
-        wanted=['brace'] if style=='BRACE' else ['arrow-from','arrow-to'] if style=='INLINE' else (['ext-from','ext-to'] if extension!='NONE' else [])+['line']+(['tick-from','tick-to'] if style=='BAR' else ['arrow-from','arrow-to'])
+        wanted=['curve'] if style=='CURVE' else ['brace'] if style=='BRACE' else ['arrow-from','arrow-to'] if style=='INLINE' else (['ext-from','ext-to'] if extension!='NONE' else [])+['line']+(['tick-from','tick-to'] if style=='BAR' else ['arrow-from','arrow-to'])
         missing=[part for part in wanted if len(parts.get(part,[]))!=1]
         for part in missing:errors.append('DIMENSION_PART_MISSING:'+oid+':'+part)
         for part in parts:
@@ -1233,6 +1242,18 @@ def audit(p):
                 expected=brace_expected(length,dist);observed=[frame(q) for q in points]
                 if any(across<-tol for _a,across in observed):errors.append('DIMENSION_SIDE_MISMATCH:'+oid)
                 elif len(observed)!=len(expected) or any(not near(o[0],e[0]) or not near(o[1],e[1]) for o,e in zip(observed,expected)):errors.append('DIMENSION_BRACE_MISMATCH:'+oid)
+                dimension_lines[oid]=points
+        elif style=='CURVE':
+            # a length curve: every sample on the declared side, its top at the bulge over the middle, all on the one circle through the two points
+            # with that bulge, both ends a little short of the points, the stroke dashed
+            points=polygon_points('curve')
+            if points is not None:
+                observed=[frame(q) for q in points];radius=(length*length/4+dist*dist)/(2*dist);centre=(length/2,dist-radius);ctol=DIM_CURVE_TOLERANCE_PX
+                if len(observed)<3 or any(across<-ctol for _a,across in observed):errors.append('DIMENSION_SIDE_MISMATCH:'+oid)
+                elif abs(max(across for _a,across in observed)-dist)>ctol:errors.append('DIMENSION_OFFSET_MISMATCH:'+oid)
+                elif any(abs(math.hypot(u-centre[0],v-centre[1])-radius)>ctol for u,v in observed):errors.append('DIMENSION_CURVE_MISMATCH:'+oid)
+                elif not all(DIM_CURVE_GAP_RANGE[0]<=gap<=DIM_CURVE_GAP_RANGE[1] for gap in (math.hypot(observed[0][0],observed[0][1]),math.hypot(observed[-1][0]-length,observed[-1][1]))):errors.append('DIMENSION_END_MISMATCH:'+oid)
+                if not parts['curve'][0].get('stroke-dasharray'):errors.append('DIMENSION_CURVE_NOT_DASHED:'+oid)
                 dimension_lines[oid]=points
         elif style=='INLINE':
             # arrowheads inside the two points, tips on the segment, no line of its own: the segment itself stands for the dimension line
@@ -1281,6 +1302,7 @@ def audit(p):
         a=forward(peer_point(row['from']));b=forward(peer_point(row['to']));length=norm(sub(b,a));d=((b[0]-a[0])/length,(b[1]-a[1])/length)
         want=DIM_SIDE_VECTORS[row['side']];n=max(((-d[1],d[0]),(d[1],-d[0])),key=lambda v:v[0]*want[0]+v[1]*want[1])
         dist=dimension_distance(row,row.get('style','BAR'),dimension_tiers.get(oid) if row.get('offset')=='AUTO' else row.get('offset',1))
+        if row.get('style')=='CURVE':dist=dimension_curve_sagitta(dist,length)
         frame=lambda q:((q[0]-a[0])*d[0]+(q[1]-a[1])*d[1],(q[0]-a[0])*n[0]+(q[1]-a[1])*n[1])
         box=label_clear(oid+'-label')
         if box is not None:

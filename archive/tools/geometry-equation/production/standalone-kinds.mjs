@@ -180,7 +180,7 @@ export const standaloneKindFor = capability => STANDALONE_KINDS.find(k => k.capa
 // ctx: {authored, identity, meta, tag, row, setStage(stage) (render-plan's own stage variable), bind({plan,model,composed,capture}), clip}
 // Sets row.status/row.sizeClass on success; the caller returns finish(). A failure throws as the engine always threw ({stage,detail:{status,detail}}).
 export async function runStandaloneKind(kind, ctx) {
-  const {authored, identity, meta, tag, row, setStage, bind, clip, write, name} = ctx;
+  const {authored, identity, meta, tag, row, setStage, bind, clip, write, name, toCapture = c => c} = ctx;
   let stage = kind.stage;
   const st = s => { stage = s; setStage(s); };
   st(kind.stage);
@@ -218,6 +218,8 @@ export async function runStandaloneKind(kind, ctx) {
   }
   if (composed.status !== 'COMPOSED') throw {stage, detail: {status: composed.status, detail: composed.detail}};
   st('capture');
+  // a problem figure's paint pass (problem-mono.mjs): render-plan passes it, other callers bind the composed figure as it is
+  composed = toCapture(composed);
   const capture = await cap.captureArchiveCandidate({identity, sourcePath: meta.sourcePath, ordinal: meta.ordinal, requestedSizeClass: 'full', composed, measuredPolicy: measured, alt: authored.caption || '', fixtureClassification: 'PILOT_AUTHOR_PLAN_CANDIDATE', runId: `pilot-capture-${tag}`});
   if (capture.status !== 'ARCHIVE_BOUND') throw {stage, detail: {status: capture.status, detail: capture.detail}};
   await bind({plan: authored, model, composed, capture});
