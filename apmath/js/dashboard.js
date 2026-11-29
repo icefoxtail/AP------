@@ -949,18 +949,6 @@ function computeRiskStudents() {
 }
 
 
-// [Final Fix] 관리 메뉴 퇴원생 버튼과 연동
-function openRiskStudentReport(studentId) {
-    const risks = typeof computeRiskStudents === 'function' ? computeRiskStudents() : [];
-    const risk = risks.find(r => String(r.student?.id) === String(studentId));
-    if (typeof openStudentReportModal === 'function') {
-        openStudentReportModal(studentId, { riskInfo: risk || null, title: '관리필요 학생 문구 생성' });
-        return;
-    }
-    toast('보고 문구 모듈을 불러오지 못했습니다.', 'warn');
-}
-
-
 // --- Teacher Dashboard 공통 함수 ---
 
 

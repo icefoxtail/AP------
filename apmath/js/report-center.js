@@ -388,33 +388,6 @@ function reportCenterBuildQuestionStats(session) {
     };
 }
 
-function reportCenterBuildDifficultyChartHtml(stats) {
-    if (!stats || !stats.rows || !stats.rows.length) return '';
-    const order = ['쉬움', '보통', '어려움', '매우 어려움', '자료 부족'];
-    const max = Math.max(1, ...order.map(k => stats.bucket[k] || 0));
-    return `
-        <div style="border:1px solid var(--border); border-radius:14px; background:var(--surface); padding:13px 14px; display:flex; flex-direction:column; gap:9px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div style="font-size:13px; font-weight:700; color:var(--text);">문항 난이도 분포</div>
-                <div style="font-size:11px; font-weight:700; color:var(--secondary);">전체 제출 ${reportCenterEscape(stats.totalSessions)}명 기준</div>
-            </div>
-            ${order.map(label => {
-                const count = stats.bucket[label] || 0;
-                const width = Math.max(3, Math.round((count / max) * 100));
-                return `
-                    <div style="display:grid; grid-template-columns:64px 1fr 34px; gap:8px; align-items:center;">
-                        <div style="font-size:11px; font-weight:700; color:var(--secondary);">${label}</div>
-                        <div style="height:9px; border-radius:999px; background:var(--surface-2); overflow:hidden; border:1px solid var(--border);">
-                            <div style="height:100%; width:${width}%; border-radius:999px; background:var(--primary);"></div>
-                        </div>
-                        <div style="font-size:11px; font-weight:700; color:var(--text); text-align:right;">${count}</div>
-                    </div>
-                `;
-            }).join('')}
-        </div>
-    `;
-}
-
 
 // ─────────────────────────────────────────
 // [Report Center v3] 아카이브 문항 원문 연결
@@ -3588,42 +3561,6 @@ function openReportCenterModal(studentId, activeTab = 'daily', options = {}) {
         });
     }
     reportCenterShowWideModal('리포트 센터', reportCenterBuildDrilldownShell(studentId));
-}
-
-function openReportCenterDaily(studentId) {
-    const ctx = buildReportContext(studentId);
-    if (!ctx.student) {
-        toast('학생 정보를 찾을 수 없습니다.', 'warn');
-        return;
-    }
-
-    const text = reportCenterBuildDailyPreview(ctx);
-    const body = `
-        <div style="display:flex; flex-direction:column; gap:12px;">
-            <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;">
-                <div style="padding:11px; border-radius:12px; background:var(--surface); border:1px solid var(--border);">
-                    <div style="font-size:11px; font-weight:700; color:var(--secondary);">출결</div>
-                    <div style="font-size:14px; font-weight:700; color:var(--text); margin-top:2px;">${reportCenterEscape(ctx.attendance)}</div>
-                </div>
-                <div style="padding:11px; border-radius:12px; background:var(--surface); border:1px solid var(--border);">
-                    <div style="font-size:11px; font-weight:700; color:var(--secondary);">숙제</div>
-                    <div style="font-size:14px; font-weight:700; color:var(--text); margin-top:2px;">${reportCenterEscape(ctx.homework)}</div>
-                </div>
-                <div style="padding:11px; border-radius:12px; background:var(--surface); border:1px solid var(--border);">
-                    <div style="font-size:11px; font-weight:700; color:var(--secondary);">최근평균</div>
-                    <div style="font-size:14px; font-weight:700; color:var(--text); margin-top:2px;">${ctx.avg === null ? '-' : `${ctx.avg}점`}</div>
-                </div>
-            </div>
-            <textarea id="report-center-daily-text" class="btn" style="width:100%; min-height:300px; text-align:left; background:var(--surface); border:1px solid var(--border); padding:16px; font-size:14px; line-height:1.7; resize:vertical; font-family:inherit; white-space:pre-wrap;">${escapeHtmlForTextarea(text)}</textarea>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <button class="btn btn-primary" style="min-height:46px; font-size:13px; font-weight:700; border-radius:12px;" onclick="reportCenterCopyText('report-center-daily-text')">카톡 문구 복사</button>
-                <button class="btn" style="min-height:46px; font-size:13px; font-weight:700; border-radius:12px; background:var(--surface); border:1px solid var(--border);" onclick="reportCenterPrintText('report-center-daily-text', 'AP Math 데일리 리포트')">출력</button>
-            </div>
-            <button class="btn" style="min-height:44px; font-size:12px; font-weight:700; border-radius:12px; color:var(--primary); background:rgba(26,92,255,0.08); border:1px solid rgba(26,92,255,0.14);" onclick="requestAiReport('${escapeReportJsString(studentId)}', 'parent')">AI 데일리 문구 생성</button>
-        </div>
-    `;
-
-    reportCenterShowWideModal('리포트 센터', reportCenterBaseShell(studentId, 'daily', body));
 }
 
 
@@ -8444,47 +8381,6 @@ function reportCenterCopyExamAiPayload(studentId, sessionId) {
     }).catch(() => {
         toast('복사에 실패했습니다.', 'warn');
     });
-}
-
-function openReportCenterCounsel(studentId) {
-    const ctx = buildReportContext(studentId);
-    if (!ctx.student) {
-        toast('학생 정보를 찾을 수 없습니다.', 'warn');
-        return;
-    }
-
-    const text = reportCenterBuildCounselPreview(studentId);
-    const consultations = reportCenterGetRecentConsultations(studentId, 5);
-    const consultHtml = consultations.length
-        ? consultations.map(c => `
-            <div style="padding:10px 0; border-bottom:1px solid var(--border);">
-                <div style="font-size:12px; font-weight:700; color:var(--secondary);">${reportCenterEscape(c.date || '-')} · ${reportCenterEscape(c.type || '상담')}</div>
-                <div style="font-size:13px; font-weight:700; color:var(--text); line-height:1.5; margin-top:4px;">${reportCenterEscape(c.content || '')}</div>
-            </div>
-        `).join('')
-        : `<div style="padding:18px; text-align:center; color:var(--secondary); font-size:12px; font-weight:700;">최근 상담 기록이 없습니다.</div>`;
-
-    const body = `
-        <div style="display:flex; flex-direction:column; gap:12px;">
-            <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;">
-                <div style="padding:11px; border-radius:12px; background:var(--surface); border:1px solid var(--border);"><div style="font-size:11px; font-weight:700; color:var(--secondary);">출결</div><div style="font-size:14px; font-weight:700; color:var(--text); margin-top:2px;">${reportCenterEscape(ctx.attendance)}</div></div>
-                <div style="padding:11px; border-radius:12px; background:var(--surface); border:1px solid var(--border);"><div style="font-size:11px; font-weight:700; color:var(--secondary);">숙제</div><div style="font-size:14px; font-weight:700; color:var(--text); margin-top:2px;">${reportCenterEscape(ctx.homework)}</div></div>
-                <div style="padding:11px; border-radius:12px; background:var(--surface); border:1px solid var(--border);"><div style="font-size:11px; font-weight:700; color:var(--secondary);">최근평균</div><div style="font-size:14px; font-weight:700; color:var(--text); margin-top:2px;">${ctx.avg === null ? '-' : `${ctx.avg}점`}</div></div>
-            </div>
-            <div style="padding:12px 14px; border-radius:14px; background:var(--surface); border:1px solid var(--border); max-height:170px; overflow-y:auto;">
-                <div style="font-size:12px; font-weight:700; color:var(--secondary); margin-bottom:4px;">최근 상담 기록</div>
-                ${consultHtml}
-            </div>
-            <textarea id="report-center-counsel-text" class="btn" style="width:100%; min-height:320px; text-align:left; background:var(--surface); border:1px solid var(--border); padding:16px; font-size:14px; line-height:1.7; resize:vertical; font-family:inherit; white-space:pre-wrap;">${escapeHtmlForTextarea(text)}</textarea>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <button class="btn btn-primary" style="min-height:46px; font-size:13px; font-weight:700; border-radius:12px;" onclick="reportCenterCopyText('report-center-counsel-text')">상담 요약 복사</button>
-                <button class="btn" style="min-height:46px; font-size:13px; font-weight:700; border-radius:12px; background:var(--surface); border:1px solid var(--border);" onclick="reportCenterPrintText('report-center-counsel-text', 'AP Math 상담 리포트')">출력</button>
-            </div>
-            <button class="btn" style="min-height:44px; font-size:12px; font-weight:700; border-radius:12px; color:var(--primary); background:rgba(26,92,255,0.08); border:1px solid rgba(26,92,255,0.14);" onclick="copyReport('${escapeReportJsString(studentId)}', 'counsel')">기존 상담용 문구 열기</button>
-        </div>
-    `;
-
-    reportCenterShowWideModal('리포트 센터', reportCenterBaseShell(studentId, 'counsel', body));
 }
 
 

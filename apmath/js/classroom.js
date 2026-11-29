@@ -3506,28 +3506,6 @@ async function removeClassProgressCourse(groupKey) {
     rerenderClassProgressTextbookDetail();
 }
 
-function addClassProgressCourseFromSelect() {
-    syncClassProgressUnitDraftsFromDom();
-    const select = document.getElementById('record-progress-course-select');
-    const root = document.getElementById('record-progress-course-panels');
-    if (!select || !root || !state.ui?.classProgressModalGroups) return;
-    const key = String(select.value || '');
-    const group = state.ui.classProgressModalGroups.find(item => item.key === key);
-    if (!group) return;
-    if (Array.from(root.querySelectorAll('[data-progress-group]')).some(node => node.getAttribute('data-progress-group') === key)) return;
-    root.querySelector('.ap-class-progress-course-empty')?.remove();
-    root.insertAdjacentHTML('beforeend', renderClassProgressCoursePanel(group, getClassProgressSelectedPathDraft()));
-    const modalState = getClassProgressModalState();
-    if (!Array.isArray(modalState.activeGroupKeys)) modalState.activeGroupKeys = [];
-    if (!modalState.activeGroupKeys.includes(key)) modalState.activeGroupKeys.push(key);
-    const option = Array.from(select.options).find(item => item.value === key);
-    if (option) option.disabled = true;
-    select.value = '';
-    modalState.courseAddOpen = false;
-    const addControl = document.getElementById('record-progress-course-add');
-    if (addControl) addControl.outerHTML = renderClassProgressCourseAddControl();
-}
-
 // options.mode: 'manage'면 교재 관리 모드로 연다. options.classScope: 'all'이면 반 탭에 모든 반을 올린다(서랍 "교재관리").
 // options.textbookId / options.addOpen: 교재 관리 모드에서 미리 고를 교재, 추가 폼을 열어 둘지.
 async function openClassRecordModal(cid, requestedDate, options = {}) {
