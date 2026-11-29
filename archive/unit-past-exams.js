@@ -1750,7 +1750,8 @@
     const parts = [`기출 ${originals.toLocaleString()}`];
     for (const tier of GRID_POOL_TIERS) if (bySource[tier]) parts.push(`${GRID_TIER_LABELS[tier]} ${bySource[tier].toLocaleString()}`);
     const short = originals < GRID_SHORT_ORIGINALS;
-    return `<div class="ug-unit-src${short ? ' is-short' : ''}">${escapeHtml(parts.join(' · '))}${short ? '<span class="ug-short-tag">기출 부족</span>' : ''}</div>`;
+    const years = gridYearCounts([unit]).map(([year, count]) => `${year ? `${String(year).slice(2)}년` : '연도 미상'} ${count}`).join(', ');
+    return `<div class="ug-unit-src${short ? ' is-short' : ''}"${years ? ` title="연도별 기출: ${escapeHtml(years)}"` : ''}>${parts.map(part => `<span class="ug-src-part">${escapeHtml(part)}</span>`).join('')}${short ? '<span class="ug-short-tag">기출 부족</span>' : ''}</div>`;
   }
   // "기출 6 · 유형 14": 기출 밖 문항이 섞였을 때만(기출만이면 빈 글자).
   function gridSourceMixText(bySource) {
@@ -1758,6 +1759,22 @@
     const keys = Object.keys(bySource).filter(key => bySource[key] > 0);
     if (!keys.some(key => key !== 'original')) return '';
     return ['original', ...GRID_POOL_TIERS].filter(key => bySource[key]).map(key => `${GRID_TIER_LABELS[key] || key} ${bySource[key]}`).join(' · ');
+  }
+  // 연도별 기출 문항 수(최신 연도부터): 지금 과목의 단원 전부. 한 해로 쏠렸는지 한눈에 보이게 한다.
+  function gridYearCounts(units) {
+    const counts = new Map();
+    for (const unit of units) for (const record of unit.selectableRecords || []) {
+      const year = core.getExamYear(record);
+      const key = year >= 1900 && year <= 2200 ? year : 0;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => (b[0] || -1) - (a[0] || -1));
+  }
+  function gridYearStripHtml(units) {
+    const list = gridYearCounts(units);
+    if (!list.length) return '';
+    const chips = list.map(([year, count]) => `<span class="ug-year"><b>${year ? `${String(year).slice(2)}년` : '연도 미상'}</b> ${count.toLocaleString()}</span>`).join('');
+    return `<div class="ug-years" aria-label="연도별 기출 문항 수"><span class="ug-years-title">연도별 기출</span>${chips}</div>`;
   }
   function gridUnitKindName() { return String(G.profileId).startsWith('m') ? '중단원' : '소단원'; }
   function gridUnitRowHtml(unit, tokens, reports, partial) {
@@ -1788,7 +1805,7 @@
     const head = `<tr class="ug-head-row"><th scope="col" class="ug-unit-head"><span class="ug-head-title">단원</span><span class="ug-head-hint">${scopeText}</span></th>${GRID_STEPS.map(token => `<th scope="col" class="ug-step-head">${stepButton(token)}</th>`).join('')}${G.showNone ? '<th scope="col" class="ug-step-head ug-none-head">미지정</th>' : ''}</tr>`;
     const rows = units.map(unit => gridUnitRowHtml(unit, tokens, reports, partial)).join('');
     const allbar = `<div class="ug-allbar" role="group" aria-label="체크한 단원 전체에 단계 적용"><span class="ug-allbar-label">${checkedCount ? `체크한 ${checkedCount}개 단원 전체에` : '보이는 모든 단원에'}</span>${GRID_STEPS.map(token => stepButton(token, 'b')).join('')}</div>`;
-    return `${allbar}<table class="ug-table" style="--ug-cols:${tokens.length}"><thead>${head}</thead><tbody>${rows || '<tr><td class="ug-empty-row">이 과목에는 단원 정보가 없습니다.</td></tr>'}</tbody></table>`;
+    return `${allbar}${gridYearStripHtml(units)}<table class="ug-table" style="--ug-cols:${tokens.length}"><thead>${head}</thead><tbody>${rows || '<tr><td class="ug-empty-row">이 과목에는 단원 정보가 없습니다.</td></tr>'}</tbody></table>`;
   }
   // 표의 한 줄(단원 하나 또는 단원의 중단원 하나)의 이름: "평면도형" 또는 "평면도형 › 원과 부채꼴".
   function gridScopeLabel(unitKey, childKey) {
@@ -1843,7 +1860,14 @@
   }
   function gridSelectedTotal() {
     let sum = 0;
-    for (const key of G.cells) { const parsed = gridParseKey(key); sum += gridCountsOf(parsed.unitKey, parsed.childKey)?.[parsed.step] || 0; }
+    // 기출 먼저(fill)면 칸의 기출 밖 수(extra)는 모자랄 때만 쓰므로 "전부"에 넣지 않는다(실제 문항 수는 뽑은 결과가 정한다).
+    const fill = G.pool.tiers.size && G.pool.mode !== 'mix';
+    for (const key of G.cells) {
+      const parsed = gridParseKey(key);
+      const row = gridCountsOf(parsed.unitKey, parsed.childKey);
+      sum += (row?.[parsed.step] || 0) - (fill ? row?.extra?.[parsed.step] || 0 : 0);
+    }
+    if (fill && G.result && G.result.total > sum) return G.result.total;
     return sum;
   }
 
