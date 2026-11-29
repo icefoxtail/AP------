@@ -33,7 +33,7 @@
           "4"
         ],
         "color": "GREEN",
-        "label": "inverse"
+        "label": "f^-1"
       },
       {
         "id": "diag",
@@ -47,13 +47,31 @@
           "14/3"
         ],
         "color": "WARM",
-        "label": "diag",
+        "label": "y=x",
         "style": "DASHED"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "2"
+      ]
+    }
   },
-  "caption": "k=3인 경우 f와 역함수가 y=x의 고정점 (2,2)에서 만나는 모습을 확인한다.",
-  "accessibilityDescription": "k=3인 경우 f와 역함수가 y=x의 고정점 (2,2)에서 만나는 모습을 확인한다.",
+  "caption": "함수와 역함수의 실제 교점 P(2,2)는 대칭축 y=x 위에 있다. 이 점은 문제에서 허용한 k 중 한 대표 경우이며, 다른 정수 k는 해설의 정의역 조건으로 구분한다.",
+  "accessibilityDescription": "함수와 역함수의 실제 교점 P(2,2)는 대칭축 y=x 위에 있다. 이 점은 문제에서 허용한 k 중 한 대표 경우이며, 다른 정수 k는 해설의 정의역 조건으로 구분한다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -62,6 +80,6 @@
     }
   ],
   "newVisualInformation": [
-    "k=3인 경우 f와 역함수가 y=x의 고정점 (2,2)에서 만나는 모습을 확인한다."
+    "함수와 역함수의 실제 교점 P(2,2)는 대칭축 y=x 위에 있다. 이 점은 문제에서 허용한 k 중 한 대표 경우이며, 다른 정수 k는 해설의 정의역 조건으로 구분한다."
   ]
 }

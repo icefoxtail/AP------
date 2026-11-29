@@ -3,10 +3,10 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
-      -7,
+      -4,
       7,
-      -8,
-      5
+      -6,
+      4
     ],
     "curves": [
       {
@@ -23,7 +23,39 @@
           "2"
         ],
         "color": "BLUE",
-        "label": "f"
+        "label": "f0"
+      },
+      {
+        "id": "step1",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "3"
+        ],
+        "amplitude": "-1",
+        "offset": "-1",
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "color": "GREEN",
+        "label": "f1"
+      },
+      {
+        "id": "step2",
+        "kind": "SQRT",
+        "radicand": [
+          "9",
+          "3"
+        ],
+        "amplitude": "-1",
+        "offset": "-1",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "VIOLET",
+        "label": "f2"
       },
       {
         "id": "final",
@@ -36,15 +68,42 @@
         "offset": "2",
         "domain": [
           "-3",
-          "6"
+          "5"
         ],
         "color": "WARM",
-        "label": "g"
+        "label": "f3",
+        "weight": "BOLD"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "S",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "-3",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "2",
+        "-3"
+      ],
+      "y": [
+        "-1",
+        "2"
+      ]
+    }
   },
-  "caption": "원함수와 이동·대칭 후 최종 무리함수의 방향 및 시작점이 서로 달라짐을 비교한다.",
-  "accessibilityDescription": "원함수와 이동·대칭 후 최종 무리함수의 방향 및 시작점이 서로 달라짐을 비교한다.",
+  "caption": "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 왼쪽으로 1 → 위로 3을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "accessibilityDescription": "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 왼쪽으로 1 → 위로 3을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -53,6 +112,6 @@
     }
   ],
   "newVisualInformation": [
-    "원함수와 이동·대칭 후 최종 무리함수의 방향 및 시작점이 서로 달라짐을 비교한다."
+    "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 왼쪽으로 1 → 위로 3을 적용한다. S는 처음 시작점, T는 최종 시작점이다."
   ]
 }

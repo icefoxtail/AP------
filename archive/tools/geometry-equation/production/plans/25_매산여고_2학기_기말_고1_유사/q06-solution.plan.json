@@ -45,10 +45,44 @@
         "color": "WARM",
         "label": "g"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "2"
+      ],
+      "y": [
+        "3",
+        "5"
+      ]
+    }
   },
-  "caption": "원래 점근선 (-3,3)에서 이동 후 (2,5)로 옮겨진다.",
-  "accessibilityDescription": "원래 점근선 (-3,3)에서 이동 후 (2,5)로 옮겨진다.",
+  "caption": "두 유리함수의 점근선 교점 P(-3,3)와 Q(2,5)를 점선으로 연결한다. 이동량은 가로 5, 세로 2이다.",
+  "accessibilityDescription": "두 유리함수의 점근선 교점 P(-3,3)와 Q(2,5)를 점선으로 연결한다. 이동량은 가로 5, 세로 2이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -57,6 +91,6 @@
     }
   ],
   "newVisualInformation": [
-    "원래 점근선 (-3,3)에서 이동 후 (2,5)로 옮겨진다."
+    "두 유리함수의 점근선 교점 P(-3,3)와 Q(2,5)를 점선으로 연결한다. 이동량은 가로 5, 세로 2이다."
   ]
 }

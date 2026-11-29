@@ -53,7 +53,7 @@
           "13"
         ],
         "color": "WARM",
-        "label": "lower"
+        "label": "y=-x"
       },
       {
         "id": "upper",
@@ -67,7 +67,7 @@
           "13"
         ],
         "color": "VIOLET",
-        "label": "upper"
+        "label": "y=-x+3"
       }
     ],
     "overlays": {
@@ -81,6 +81,18 @@
           "id": "B",
           "x": "-5",
           "y": "5"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "-4",
+          "y": "6",
+          "coordinates": true
         }
       ],
       "segments": [
@@ -88,13 +100,20 @@
           "id": "AB",
           "from": "A",
           "to": "B",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
           "dashed": true
         }
       ]
     }
   },
-  "caption": "두 곡선이 (-6,6)만큼 평행이동되며 넓이 6·3=18이다.",
-  "accessibilityDescription": "두 곡선이 (-6,6)만큼 평행이동되며 넓이 6·3=18이다.",
+  "caption": "대응 선분 AB와 CD는 두 곡선을 잇는 같은 방향의 평행한 선분이다. 그 길이는 6√2로 일정하고 평행한 두 직선 사이 거리는 3/√2이므로 넓이는 6×3이다. 색칠하지 않은 곡선 사이 영역을 같은 길이의 띠로 생각한다.",
+  "accessibilityDescription": "대응 선분 AB와 CD는 두 곡선을 잇는 같은 방향의 평행한 선분이다. 그 길이는 6√2로 일정하고 평행한 두 직선 사이 거리는 3/√2이므로 넓이는 6×3이다. 색칠하지 않은 곡선 사이 영역을 같은 길이의 띠로 생각한다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -103,7 +122,7 @@
     }
   ],
   "newVisualInformation": [
-    "두 곡선이 (-6,6)만큼 평행이동되며 넓이 6·3=18이다."
+    "대응 선분 AB와 CD는 두 곡선을 잇는 같은 방향의 평행한 선분이다. 그 길이는 6√2로 일정하고 평행한 두 직선 사이 거리는 3/√2이므로 넓이는 6×3이다. 색칠하지 않은 곡선 사이 영역을 같은 길이의 띠로 생각한다."
   ],
   "coordinateCanvas": {
     "width": 720,

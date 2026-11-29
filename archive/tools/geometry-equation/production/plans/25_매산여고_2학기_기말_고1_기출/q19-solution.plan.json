@@ -55,12 +55,39 @@
       }
     ],
     "axisTickValues": {
-      "x": ["3/2", "4"],
-      "y": ["4"]
+      "x": [
+        "3/2",
+        "4"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T0",
+          "x": "0",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "T1",
+          "x": "3/2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "T2",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
     }
   },
-  "caption": "h(t)=t+f(t)의 두 구간 그래프 h1·h2가 직선 y=4와 만나는 t=0, 3/2, 4를 확인한다. 이후 f(x)=t를 각각 푼다.",
-  "accessibilityDescription": "t=f(x)로 치환하여 만든 h(t)=t+f(t)는 0≤t≤2에서 2t²-3t+4, 2<t≤4에서 8-t이다. 이 두 조각이 y=4와 만나는 t는 0, 3/2, 4이다.",
+  "caption": "수평선과 h(t)=t+f(t)의 교점 좌표를 표시한다. 먼저 후보 t를 찾은 뒤, 각 t에 대해 f(x)=t를 풀어 원래 x의 개수를 확인한다.",
+  "accessibilityDescription": "수평선과 h(t)=t+f(t)의 교점 좌표를 표시한다. 먼저 후보 t를 찾은 뒤, 각 t에 대해 f(x)=t를 풀어 원래 x의 개수를 확인한다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -69,6 +96,6 @@
     }
   ],
   "newVisualInformation": [
-    "원래 함수 f가 아니라 h(t)=t+f(t)의 두 조각을 그려 직선 y=4와 만나는 t=0, 3/2, 4를 보여 준다."
+    "수평선과 h(t)=t+f(t)의 교점 좌표를 표시한다. 먼저 후보 t를 찾은 뒤, 각 t에 대해 f(x)=t를 풀어 원래 x의 개수를 확인한다."
   ]
 }

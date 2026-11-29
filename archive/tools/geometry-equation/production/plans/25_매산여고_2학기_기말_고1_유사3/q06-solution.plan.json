@@ -45,10 +45,44 @@
         "color": "WARM",
         "label": "g"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "2"
+      ],
+      "y": [
+        "4",
+        "1"
+      ]
+    }
   },
-  "caption": "원래 중심 (-1,4)에서 최종 중심 (2,1)로 이동하므로 p=3, q=-3이다.",
-  "accessibilityDescription": "원래 중심 (-1,4)에서 최종 중심 (2,1)로 이동하므로 p=3, q=-3이다.",
+  "caption": "두 유리함수의 점근선 교점 P(-1,4)와 Q(2,1)를 점선으로 연결한다. 이동량은 가로 3, 세로 -3이다.",
+  "accessibilityDescription": "두 유리함수의 점근선 교점 P(-1,4)와 Q(2,1)를 점선으로 연결한다. 이동량은 가로 3, 세로 -3이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -57,6 +91,6 @@
     }
   ],
   "newVisualInformation": [
-    "원래 중심 (-1,4)에서 최종 중심 (2,1)로 이동하므로 p=3, q=-3이다."
+    "두 유리함수의 점근선 교점 P(-1,4)와 Q(2,1)를 점선으로 연결한다. 이동량은 가로 3, 세로 -3이다."
   ]
 }

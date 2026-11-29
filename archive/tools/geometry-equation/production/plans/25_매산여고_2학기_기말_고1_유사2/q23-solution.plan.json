@@ -39,7 +39,7 @@
           "8"
         ],
         "color": "WARM",
-        "label": "plus",
+        "label": "y=17",
         "style": "DASHED"
       },
       {
@@ -54,13 +54,40 @@
           "8"
         ],
         "color": "VIOLET",
-        "label": "minus",
+        "label": "y=-17",
         "style": "DASHED"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "B",
+          "x": "1",
+          "y": "-17",
+          "coordinates": true
+        },
+        {
+          "id": "G",
+          "x": "24/7",
+          "y": "17",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "1",
+        "24/7",
+        "2"
+      ],
+      "y": [
+        "-17",
+        "17"
+      ]
+    }
   },
-  "caption": "극점 x=2 양쪽의 양의 해 x=1, 24/7은 각각 y=-17, y=17을 만족한다.",
-  "accessibilityDescription": "극점 x=2 양쪽의 양의 해 x=1, 24/7은 각각 y=-17, y=17을 만족한다.",
+  "caption": "절댓값의 두 가지 y=17, y=-17와 곡선의 교점을 나누어 읽는다. 작은 양의 근 β=1, 큰 양의 근 γ=24/7이며, 분모가 0인 입력 x=2은 제외한다.",
+  "accessibilityDescription": "절댓값의 두 가지 y=17, y=-17와 곡선의 교점을 나누어 읽는다. 작은 양의 근 β=1, 큰 양의 근 γ=24/7이며, 분모가 0인 입력 x=2은 제외한다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -69,6 +96,6 @@
     }
   ],
   "newVisualInformation": [
-    "극점 x=2 양쪽의 양의 해 x=1, 24/7은 각각 y=-17, y=17을 만족한다."
+    "절댓값의 두 가지 y=17, y=-17와 곡선의 교점을 나누어 읽는다. 작은 양의 근 β=1, 큰 양의 근 γ=24/7이며, 분모가 0인 입력 x=2은 제외한다."
   ]
 }

@@ -5,8 +5,8 @@
     "viewport": [
       -10,
       -3,
-      0,
-      8
+      -1,
+      6
     ],
     "curves": [
       {
@@ -25,7 +25,10 @@
           "-4"
         ],
         "color": "BLUE",
-        "label": "f"
+        "label": "f",
+        "hideLabels": [
+          "asymptotes"
+        ]
       },
       {
         "id": "root",
@@ -43,10 +46,29 @@
         "color": "WARM",
         "label": "g"
       }
-    ]
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "M0",
+          "x": "-4",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        "-9",
+        "-4"
+      ],
+      "y": [
+        "3"
+      ]
+    }
   },
-  "caption": "닫힌 구간 오른쪽 끝 x=-4에서 교점이 생기고 그때 k=1이다.",
-  "accessibilityDescription": "닫힌 구간 오른쪽 끝 x=-4에서 교점이 생기고 그때 k=1이다.",
+  "caption": "교점 조건을 k=h(x)로 정리하면 h는 주어진 닫힌구간에서 증가한다. 최댓값은 오른쪽 끝점의 표시된 교점에서 결정된다.",
+  "accessibilityDescription": "교점 조건을 k=h(x)로 정리하면 h는 주어진 닫힌구간에서 증가한다. 최댓값은 오른쪽 끝점의 표시된 교점에서 결정된다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -55,6 +77,6 @@
     }
   ],
   "newVisualInformation": [
-    "닫힌 구간 오른쪽 끝 x=-4에서 교점이 생기고 그때 k=1이다."
+    "교점 조건을 k=h(x)로 정리하면 h는 주어진 닫힌구간에서 증가한다. 최댓값은 오른쪽 끝점의 표시된 교점에서 결정된다."
   ]
 }
