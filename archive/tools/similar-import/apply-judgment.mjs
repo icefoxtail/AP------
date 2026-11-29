@@ -20,9 +20,10 @@ export { reviewState };
 const slotFormat = item => ({ 객관식: '단일 정답', 단답형: '단답', 서술형: '서술' }[item.questionType] || '단일 정답');
 
 /** 그림 판단 NONE/SELF_CONTAINED 는 문제 그림 EXEMPT 와 근거. NEEDS_FIGURE 는 쓰지 않는다(그림 파일이 없으면 시험지가 보류된다). */
-export function problemVisual(j) {
+export function problemVisual(j, figureLater = false) {
   if (j.figureNeed === 'NONE') return { problem: 'EXEMPT', problemReason: '발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.' };
   if (j.figureNeed === 'SELF_CONTAINED') return { problem: 'EXEMPT', problemReason: `그림을 가리키는 말(「${String(j.figureEvidence).trim()}」)이 있으나 글만으로 풀려 그림이 필요 없다.` };
+  if (figureLater && j.figureNeed === 'NEEDS_FIGURE') return { problem: 'REQUIRED', problemReason: `그림의 값·모양을 읽어야 풀린다(「${String(j.figureEvidence).trim()}」). 그림은 나중에 채운다.` };
   return null;
 }
 /** 해설 그림 판단: NONE 은 불필요(EXEMPT), NEEDS_FIGURE 는 값만 기록한다(보류 없음). */
@@ -83,7 +84,7 @@ export function buildReceipt({ stem, targetJsPath, targetMetaPath, blob, bank, j
 
 export function applyJudgments({
   jsPath, judgmentDir, candidatesDir = null, outDir = null, only = null, partialReceipt = false, judge = 'similar-import-draft', reviewer = 'similar-import-reviewer',
-  holdFile = path.join(DEFAULT_WORK_ROOT, 'HOLD.md'), statusFile = null, date = new Date().toISOString().slice(0, 10), repoRoot = DEFAULT_REPO_ROOT, log = console.log,
+  holdFile = path.join(DEFAULT_WORK_ROOT, 'HOLD.md'), statusFile = null, date = new Date().toISOString().slice(0, 10), repoRoot = DEFAULT_REPO_ROOT, log = console.log, figureLater = false,
 }) {
   const { bank, examDisplayTitle, text: jsText } = readBank(jsPath);
   const stem = path.basename(jsPath, '.js');
@@ -92,7 +93,7 @@ export function applyJudgments({
   const register = readJson(regPath);
   const partial = Boolean(only);
 
-  const check = checkJudgments({ jsPath, judgmentDir, candidatesDir, only, repoRoot });
+  const check = checkJudgments({ jsPath, judgmentDir, candidatesDir, only, repoRoot, figureLater });
   printReport(check, log);
   const status = (s, detail) => { if (statusFile) appendStatus(statusFile, stem, s, detail); };
 
@@ -179,7 +180,7 @@ export function applyJudgments({
       condition: conditionRationale(j, after.conditionKeys),
     };
     // 판정 기록에서 만들 수 있는 필수 메타. 근거가 없는 칸(visualNecessity.solution, provenance.generator, variationNote)은 비워 둔다.
-    after.visualNecessity = { ...(after.visualNecessity || {}), ...problemVisual(j), ...solutionVisual(j) };
+    after.visualNecessity = { ...(after.visualNecessity || {}), ...problemVisual(j, figureLater), ...solutionVisual(j) };
     // CrossConcept·Integration 은 변환기가 원천 마크다운에서 옮긴 값이다. 판정 대상이 아니므로 근거 문장만 고정 문구로 둔다.
     if (after.integrationPattern) {
       const keys = Array.isArray(after.crossConceptKeys) ? after.crossConceptKeys : [];
@@ -264,9 +265,9 @@ export function applyJudgments({
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2);
-  const { pos, opt } = parseCli(a, ['--partial-receipt', '--no-status']);
+  const { pos, opt } = parseCli(a, ['--partial-receipt', '--no-status', '--figure-later']);
   if (pos.length < 2) {
-    console.error('Usage: node apply-judgment.mjs <stem.js> <judgmentDir> [--out-dir <dir>] [--only 1,3,5] [--partial-receipt] [--judge <이름>] [--reviewer <이름>] [--hold-file <path>] [--status-file <path>] [--no-status]');
+    console.error('Usage: node apply-judgment.mjs <stem.js> <judgmentDir> [--out-dir <dir>] [--only 1,3,5] [--partial-receipt] [--judge <이름>] [--reviewer <이름>] [--hold-file <path>] [--status-file <path>] [--no-status] [--figure-later]');
     process.exit(1);
   }
   try {
@@ -274,7 +275,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       jsPath: path.resolve(pos[0]), judgmentDir: path.resolve(pos[1]),
       outDir: opt('--out-dir'), only: opt('--only') ? opt('--only').split(',').map(Number) : null, partialReceipt: a.includes('--partial-receipt'),
       judge: opt('--judge') || undefined, reviewer: opt('--reviewer') || undefined, holdFile: opt('--hold-file') || undefined,
-      statusFile: a.includes('--no-status') ? null : (opt('--status-file') || path.join(DEFAULT_WORK_ROOT, 'STATUS.tsv')), date: opt('--date') || undefined,
+      statusFile: a.includes('--no-status') ? null : (opt('--status-file') || path.join(DEFAULT_WORK_ROOT, 'STATUS.tsv')), date: opt('--date') || undefined, figureLater: a.includes('--figure-later'),
     });
     if (r.written) {
       console.log(`\n반영 완료 (${r.partial ? '일부 문항 Q' + r.appliedQids.join(',Q') : '전 문항'}) -> ${r.destDir}`);

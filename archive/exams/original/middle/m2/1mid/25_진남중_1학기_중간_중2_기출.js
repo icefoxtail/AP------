@@ -550,10 +550,10 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
-    "solutionImage": "assets/images/25_진남중_1학기_중간_중2_기출/q14-solution-visual-v2.svg",
+    "solutionImage": "assets/images/25_진남중_1학기_중간_중2_기출/q14-solution-v2.svg",
     "solutionImageAlt": "정사각형 밑면의 앞 변과 오른쪽 변에 같은 눈금과 2a²b 치수가 있다. 밑면에서 윗면까지 수직 거리 h를 표시했다.",
     "solutionImageCaption": "밑넓이는 (2a²b)²=4a⁴b²이다. 주어진 부피를 밑넓이로 나누면 높이는 2ab이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "medium"
   },
   {
     "id": 15,
@@ -788,10 +788,10 @@ window.questionBank = [
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
     "legacyLevelCompatibility": "NORMAL",
-    "solutionImage": "assets/images/25_진남중_1학기_중간_중2_기출/q20-solution-visual-v2.svg",
+    "solutionImage": "assets/images/25_진남중_1학기_중간_중2_기출/q20-solution-v2.svg",
     "solutionImageAlt": "가로축의 −11에서 함수값은 4이고, 가로축의 3에서 함수값은 −2/3이다. 두 점 사이의 직선은 내려가고 양 끝을 모두 포함한다.",
     "solutionImageCaption": "최댓값 4는 x=−11에서 나오므로 a=−1/3이다. x=3의 최솟값은 b=−2/3이므로 a−b=1/3이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "medium"
   },
   {
     "id": 21,

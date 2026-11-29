@@ -3,7 +3,6 @@ window.examTitle = "22_연향중_2학기_기말_중2_기출";
 window.questionBank = [
   {
     "id": 1,
-    "imageSize": "tall",
     "imageAlt": "세 평행선 l, m, n을 세 선이 가로지른다. 왼쪽 사선의 위와 아래는 x와 18, 가운데 사선은 16과 24, 오른쪽 세로선은 10과 y이다.",
     "level": "중",
     "category": "도형의 닮음",
@@ -18,7 +17,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q1-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q1.png",
     "content": "아래 그림에서 $l\\parallel m\\parallel n$일 때, $x+y$의 값은? (3점)",
     "choices": [
       "$25$",
@@ -33,7 +32,7 @@ window.questionBank = [
     "subUnit": "평행선 사이의 선분의 길이의 비",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q1-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q1-solution-v2.svg",
     "solutionImageAlt": "세 평행선 l, m, n을 세 선이 가로지른다. 왼쪽 사선의 위와 아래는 x와 18, 가운데 사선은 16과 24, 오른쪽 세로선은 10과 y이다. 대응비로 두 칸에 계산한 12와 15를 표시했다.",
     "solutionImageCaption": "가운데 두 구간의 비 16:24=2:3을 이용하면 x=12, y=15이다. 따라서 x+y=27이다.",
     "solutionImageSize": "full",
@@ -51,7 +50,6 @@ window.questionBank = [
   },
   {
     "id": 2,
-    "imageSize": "tall",
     "imageAlt": "DE와 BC는 평행하다. AD는 24, DB에는 x가 적혀 있다. 가운데 DF와 FE는 16과 12이고 아래 BG는 24, GC에는 y가 적혀 있다.",
     "level": "중",
     "category": "도형의 닮음",
@@ -66,7 +64,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q2-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q2.png",
     "content": "아래 그림에서 $\\overline{DE}\\parallel\\overline{BC}$일 때, $y-x$의 값은? (3점)",
     "choices": [
       "$2$",
@@ -99,7 +97,6 @@ window.questionBank = [
   },
   {
     "id": 3,
-    "imageSize": "tall",
     "imageAlt": "윗변 AD가 8 cm, 아랫변 BC가 14 cm이다. M, N은 왼쪽과 오른쪽의 중점이다. 대각선 BD와 AC가 MN과 각각 P와 Q에서 만난다.",
     "level": "중",
     "category": "도형의 닮음",
@@ -114,7 +111,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q3-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q3.png",
     "content": "아래 그림과 같이 $\\overline{AD}\\parallel\\overline{BC}$인 사다리꼴 $ABCD$에서 $\\overline{AB}$, $\\overline{DC}$의 중점을 각각 $M$, $N$이라 할 때, $\\overline{PQ}$의 길이는? (4점)",
     "choices": [
       "$6$",
@@ -129,7 +126,7 @@ window.questionBank = [
     "subUnit": "평행선 사이의 선분의 길이의 비",
     "subUnitConfidence": "rpm_primary_repair",
     "subUnitClassificationDepth": "complete_rpm_primary",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q3-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q3-solution-v2.svg",
     "solutionImageAlt": "윗변 AD가 8 cm, 아랫변 BC가 14 cm이다. M, N은 왼쪽과 오른쪽의 중점이다. 대각선 BD와 AC가 MN과 각각 P와 Q에서 만난다. 양끝의 같은 두 구간을 4 cm씩으로 표시했다.",
     "solutionImageCaption": "중점을 잇는 선 MN은 (8+14)÷2=11 cm이고 MP와 NQ는 각각 4 cm이다. 따라서 PQ=11−4−4=3 cm이다.",
     "solutionImageSize": "full",
@@ -147,7 +144,6 @@ window.questionBank = [
   },
   {
     "id": 4,
-    "imageSize": "tall",
     "imageAlt": "AB, EF와 CD는 BD에 수직이다. AB는 10 cm, CD는 15 cm, FD는 12 cm이다.",
     "level": "상",
     "category": "도형의 닮음",
@@ -162,7 +158,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q4-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q4.png",
     "content": "아래 그림에서 $\\overline{AB}$, $\\overline{EF}$, $\\overline{CD}$가 모두 $\\overline{BD}$에 수직일 때, $\\triangle EBD$의 넓이를 구하시오. (5점)",
     "choices": [
       "$40\\rm\\,cm^2$",
@@ -177,7 +173,7 @@ window.questionBank = [
     "subUnit": "평행선 사이의 선분의 길이의 비",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q4-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q4-solution-v2.svg",
     "solutionImageAlt": "AB, EF와 CD는 BD에 수직이다. AB는 10 cm, CD는 15 cm, FD는 12 cm이다. 삼각형 EBD를 색칠하고 BD 전체 길이와 높이 EF를 표시했다.",
     "solutionImageCaption": "닮음비에서 EF=6 cm이고 BD=20 cm이다. 따라서 삼각형 EBD의 넓이는 20×6÷2=60 cm²이다.",
     "solutionImageSize": "full",
@@ -211,7 +207,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "아래 그림에서 점 $G$는 $\\triangle ABC$의 무게중심이다. 다음 보기 중 옳은 것을 모두 고르시오. (4점)<br><img src=\"assets/images/22_연향중_2학기_기말_중2_기출/q5-problem-visual-v2.svg\" alt=\"삼각형 ABC의 세 중선 AQ, BR, CP가 G에서 만난다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"><br>&lt;보기&gt;<br>ㄱ. $\\overline{AG}=2\\overline{GQ}$<br>ㄴ. $\\triangle GAP\\equiv\\triangle GBP$<br>ㄷ. $\\triangle GBQ=\\dfrac12\\triangle GCA$<br>ㄹ. $\\triangle ABQ=2\\triangle GQC$",
+    "content": "아래 그림에서 점 $G$는 $\\triangle ABC$의 무게중심이다. 다음 보기 중 옳은 것을 모두 고르시오. (4점)<br><img src=\"assets/images/22_연향중_2학기_기말_중2_기출/q5.png\" alt=\"\"><br>&lt;보기&gt;<br>ㄱ. $\\overline{AG}=2\\overline{GQ}$<br>ㄴ. $\\triangle GAP\\equiv\\triangle GBP$<br>ㄷ. $\\triangle GBQ=\\dfrac12\\triangle GCA$<br>ㄹ. $\\triangle ABQ=2\\triangle GQC$",
     "choices": [
       "ㄱ, ㄴ",
       "ㄱ, ㄷ",
@@ -248,7 +244,6 @@ window.questionBank = [
   },
   {
     "id": 6,
-    "imageSize": "tall",
     "imageAlt": "중선 AD와 BE가 G에서 만난다. CE 위 F에서 EF와 FC의 길이가 같다. BG는 6, GE는 x, DF는 y이다.",
     "level": "상",
     "category": "도형의 닮음",
@@ -263,7 +258,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q6-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q6.png",
     "content": "아래 그림에서 점 $G$는 $\\triangle ABC$의 무게중심이고, $\\overline{EF}=\\overline{FC}$일 때, $x+y$의 값은? (4점)",
     "choices": [
       "$\\dfrac{15}{2}$",
@@ -298,7 +293,6 @@ window.questionBank = [
   },
   {
     "id": 7,
-    "imageSize": "tall",
     "imageAlt": "직사각형 ABCD의 AB는 6 cm, BC는 8 cm이다. 두 중점 E, F를 B와 이은 선이 대각선 AC에서 각각 G와 H를 만난다.",
     "level": "상",
     "category": "도형의 닮음",
@@ -313,7 +307,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q7-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q7.png",
     "content": "아래 그림과 같은 직사각형 $ABCD$에서 두 점 $E$, $F$는 각각 $\\overline{AD}$, $\\overline{DC}$의 중점이다. 또 대각선 $\\overline{AC}$와 $\\overline{BE}$, $\\overline{BF}$의 교점을 각각 $G$, $H$라 할 때, $\\triangle BHG$의 넓이를 구하면? (5점)",
     "choices": [
       "$18\\rm\\,cm^2$",
@@ -328,7 +322,7 @@ window.questionBank = [
     "subUnit": "평행선 사이의 선분의 길이의 비",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q7-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q7-solution-v2.svg",
     "solutionImageAlt": "직사각형 ABCD의 AB는 6 cm, BC는 8 cm이다. 두 중점 E, F를 B와 이은 선이 대각선 AC에서 각각 G와 H를 만난다. 비교할 안쪽 삼각형 BGH를 색칠하고 대각선 위에 같은 눈금을 넣었다.",
     "solutionImageCaption": "G와 H는 AC를 삼등분한다. 높이가 같은 삼각형 BGH의 넓이는 삼각형 BAC의 1/3이므로 8 cm²이다.",
     "solutionImageSize": "full",
@@ -349,7 +343,6 @@ window.questionBank = [
   },
   {
     "id": 8,
-    "imageSize": "tall",
     "imageAlt": "위쪽 AD는 6 cm이다. 사선 AB는 17 cm, CD는 10 cm이다. 두 가로변 사이의 AC에는 x cm, 밑변 BC에는 y cm가 적혀 있다.",
     "level": "중",
     "category": "피타고라스 정리",
@@ -364,7 +357,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q8-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q8.png",
     "content": "아래 그림에서 $x+y$의 값은? (3점)",
     "choices": [
       "$15\\rm\\,cm$",
@@ -379,7 +372,7 @@ window.questionBank = [
     "subUnit": "피타고라스 정리의 활용",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q8-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q8-solution-v2.svg",
     "solutionImageAlt": "위쪽 AD는 6 cm이다. 사선 AB는 17 cm, CD는 10 cm이다. 두 가로변 사이의 AC에는 x cm, 밑변 BC에는 y cm가 적혀 있다. 공통 높이와 아래 변의 계산값을 표시했다.",
     "solutionImageCaption": "작은 직각삼각형에서 x=8 cm이고 다른 삼각형에서 y=15 cm이다. 따라서 x+y=23 cm이다.",
     "solutionImageSize": "full",
@@ -436,7 +429,6 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "imageSize": "tall",
     "imageAlt": "직각삼각형의 AB는 12 cm이고 빗변의 중점 O에서 B까지는 10 cm이다. 세 변을 지름으로 만든 세 반원에서, 두 작은 반원에 속하고 큰 반원 밖에 남는 두 부분을 칠했다.",
     "level": "중",
     "category": "피타고라스 정리",
@@ -451,7 +443,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q10-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q10.png",
     "content": "아래 그림과 같이 $\\angle A=90^\\circ$인 직각삼각형 $ABC$에서 각 변을 지름으로 하는 세 반원을 그렸을 때, 어두운 부분의 넓이를 구하시오. (5점)",
     "choices": [
       "$96\\rm\\,cm^2$",
@@ -466,7 +458,7 @@ window.questionBank = [
     "subUnit": "피타고라스 정리의 활용",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q10-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q10-solution-v2.svg",
     "solutionImageAlt": "직각삼각형의 AB는 12 cm이고 빗변의 중점 O에서 B까지는 10 cm이다. 세 변을 지름으로 만든 세 반원에서, 두 작은 반원에 속하고 큰 반원 밖에 남는 두 부분을 칠했다. AC의 길이 16 cm도 표시했다.",
     "solutionImageCaption": "BO=10 cm이므로 BC=20 cm이고 AC=16 cm이다. 두 초승달의 넓이 합은 삼각형 ABC의 넓이 12×16÷2=96 cm²이다.",
     "solutionImageSize": "full",
@@ -486,7 +478,6 @@ window.questionBank = [
   },
   {
     "id": 11,
-    "imageSize": "tall",
     "imageAlt": "내려가는 직선 y=−4x/3+4가 세로축과 A에서, 가로축과 B에서 만난다. 원점 O에서 이 직선에 내린 수선은 H에 닿는다.",
     "level": "중",
     "category": "피타고라스 정리",
@@ -501,7 +492,7 @@ window.questionBank = [
       "그래프"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q11-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q11.png",
     "content": "아래 그림과 같이 직선 $y=-\\dfrac43x+4$가 $y$축, $x$축과 만나는 점을 각각 $A$, $B$라 하고, 원점 $O$에서 이 직선에 내린 수선의 발을 $H$라 할 때, $\\overline{OH}$의 길이는? (5점)",
     "choices": [
       "$2$",
@@ -516,7 +507,7 @@ window.questionBank = [
     "subUnit": "피타고라스 정리의 활용",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q11-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q11-solution-v2.svg",
     "solutionImageAlt": "내려가는 직선 y=−4x/3+4가 세로축과 A에서, 가로축과 B에서 만난다. 원점 O에서 이 직선에 내린 수선은 H에 닿는다. AOB 안쪽에 두 절편과 빗변의 길이를 표시했다.",
     "solutionImageCaption": "삼각형의 넓이는 3×4÷2=6이고 빗변 AB는 5이다. 같은 넓이를 5×OH÷2로 나타내면 OH=12/5이다.",
     "solutionImageSize": "full",
@@ -945,7 +936,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "서술형1. 아래 그림과 같이 직사각형 $ABCD$의 한 꼭짓점 $D$가 변 $BC$ 위의 점 $E$에 오도록 접었다. $\\overline{EF}$의 길이를 구하시오. (7점)<br><img src=\"assets/images/22_연향중_2학기_기말_중2_기출/q21-problem-visual-v2.svg\" alt=\"직사각형 ABCD의 가로는 10 cm, 왼쪽 AB는 6 cm이다. 접는 선 AF를 기준으로 D가 BC 위 E가 되었다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"><br>(1) $\\triangle ABE$에서 피타고라스 정리를 이용하여 $\\overline{BE}$의 길이를 구하시오. (2점)<br>(2) $\\overline{CE}$의 길이는? (1점)<br>(3) $\\triangle ABE$와 서로 닮은 삼각형을 찾고, 닮음조건을 쓰시오. (2점)<br>$\\triangle ABE\\sim(\\qquad)$<br>닮음조건:<br>(4) 비례식을 이용하여 $\\overline{EF}$의 길이를 구하시오. (2점)",
+    "content": "서술형1. 아래 그림과 같이 직사각형 $ABCD$의 한 꼭짓점 $D$가 변 $BC$ 위의 점 $E$에 오도록 접었다. $\\overline{EF}$의 길이를 구하시오. (7점)<br><img src=\"assets/images/22_연향중_2학기_기말_중2_기출/q21.png\" alt=\"\"><br>(1) $\\triangle ABE$에서 피타고라스 정리를 이용하여 $\\overline{BE}$의 길이를 구하시오. (2점)<br>(2) $\\overline{CE}$의 길이는? (1점)<br>(3) $\\triangle ABE$와 서로 닮은 삼각형을 찾고, 닮음조건을 쓰시오. (2점)<br>$\\triangle ABE\\sim(\\qquad)$<br>닮음조건:<br>(4) 비례식을 이용하여 $\\overline{EF}$의 길이를 구하시오. (2점)",
     "choices": [],
     "answer": "$\\dfrac{10}{3}\\rm\\,cm$",
     "solution": "[키포인트] 접어서 겹치는 선분의 길이가 같다는 성질과 피타고라스 정리, 닮음을 연결한다.\n(1) 점 $D$가 점 $E$에 겹치므로 $AD=AE=10\\rm\\,cm$이다. $\\triangle ABE$에서 $AB=6\\rm\\,cm$이므로\n$BE^2=AE^2-AB^2=10^2-6^2=64$에서 $BE=8\\rm\\,cm$이다.\n(2) $BC=AD=10\\rm\\,cm$이므로 $CE=BC-BE=10-8=2\\rm\\,cm$이다.\n(3) 직사각형이므로 $AB\\perp BE$, $CE\\perp CF$이고, $AB\\perp CE$이다. 또 접어서 $D$가 $E$에 겹칠 때 $AD$는 $AE$에, $DF$는 $EF$에 대응하므로 $AD\\perp DF$에서 $AE\\perp EF$이다. \n따라서 $\\angle ABE=\\angle ECF=90^\\circ$이고, 각각의 두 변이 서로 수직이므로 $\\angle BAE=\\angle CEF$이다. \n그러므로 $\\triangle ABE\\sim\\triangle ECF$이며 닮음조건은 AA이다.\n(4) 대응변의 비에서 $AB:EC=AE:EF$이므로 $6:2=10:EF$이다.\n따라서 $EF=\\dfrac{10}{3}\\rm\\,cm$이다.\n따라서 구하는 값은 $\\dfrac{10}{3}\\rm\\,cm$이다.",
@@ -975,7 +966,6 @@ window.questionBank = [
   },
   {
     "id": 22,
-    "imageSize": "tall",
     "imageAlt": "정오각형의 위 꼭짓점 A에 P가 있다. 화살표는 A에서 왼쪽 위 B로 향한다. 나머지 꼭짓점은 시계 반대 방향으로 C, D, E 순서다.",
     "level": "중",
     "category": "경우의 수와 확률",
@@ -991,7 +981,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q22-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_2학기_기말_중2_기출/q22.png",
     "content": "서술형2. 아래 그림과 같이 바둑돌 $P$가 한 변의 길이가 $1$인 정오각형 $ABCDE$의 꼭짓점 $A$를 출발하여 주사위를 던져 나온 눈의 수만큼 정오각형의 변을 따라 시계 반대 방향으로 이동한다고 하자. 주사위를 두 번 던졌을 때, 바둑돌이 꼭짓점 $B$에 있을 확률을 구하시오. (7점)",
     "choices": [],
     "answer": "$\\dfrac7{36}$",
@@ -1034,7 +1024,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "서술형3. 아래 그림과 같이 $\\angle C=90^\\circ$인 직각삼각형 $ABC$에서 점 $G$는 무게중심이다. $\\overline{DC}=9\\rm\\,cm$, $\\overline{AC}=15\\rm\\,cm$일 때, $\\triangle ABG$의 넓이는? (6점)<br><img src=\"assets/images/22_연향중_2학기_기말_중2_기출/q23-problem-visual-v2.svg\" alt=\"직각삼각형 ABC의 C는 직각이다. DC는 9 cm이고 AC는 15 cm이다. 중선 AD 위에는 무게중심 G가 있다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"><br>(1) $\\overline{BC}$의 길이는? (2점)<br>(2) $\\triangle ABC$의 넓이를 구하시오. (2점)<br>(3) $\\triangle ABG$의 넓이를 구하시오. (2점)",
+    "content": "서술형3. 아래 그림과 같이 $\\angle C=90^\\circ$인 직각삼각형 $ABC$에서 점 $G$는 무게중심이다. $\\overline{DC}=9\\rm\\,cm$, $\\overline{AC}=15\\rm\\,cm$일 때, $\\triangle ABG$의 넓이는? (6점)<br><img src=\"assets/images/22_연향중_2학기_기말_중2_기출/q23.png\" alt=\"\"><br>(1) $\\overline{BC}$의 길이는? (2점)<br>(2) $\\triangle ABC$의 넓이를 구하시오. (2점)<br>(3) $\\triangle ABG$의 넓이를 구하시오. (2점)",
     "choices": [],
     "answer": "$45\\rm\\,cm^2$",
     "solution": "[키포인트] 무게중심은 중선 위에 있으므로 중점과 넓이비를 차례로 이용한다.\n(1) $G$가 무게중심이므로 $AD$는 중선이고 $D$는 $\\overline{BC}$의 중점이다. 따라서 $BC=2DC=18\\rm\\,cm$이다.\n(2) $\\angle C=90^\\circ$이므로 $\\triangle ABC$의 넓이는 $\\dfrac12\\times18\\times15=135\\rm\\,cm^2$이다.\n(3) 중선 $AD$는 $\\triangle ABC$의 넓이를 반으로 나누므로 $\\triangle ABD$의 넓이는 $\\dfrac{135}{2}\\rm\\,cm^2$이다.\n또 무게중심은 중선을 $AG:GD=2:1$로 나눈다. $\\triangle ABG$와 $\\triangle DBG$는 꼭짓점 $B$에서 직선 $AD$에 내린 높이가 같으므로 넓이의 비도 $2:1$이다.\n따라서 $\\triangle ABG$의 넓이는 $\\dfrac23\\times\\dfrac{135}{2}=45\\rm\\,cm^2$이다.\n따라서 구하는 넓이는 $45\\rm\\,cm^2$이다.",
@@ -1042,7 +1032,7 @@ window.questionBank = [
     "subUnit": "삼각형의 무게중심의 성질",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q23-solution-visual-v2.svg",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중2_기출/q23-solution-v2.svg",
     "solutionImageAlt": "직각삼각형 ABC의 C는 직각이다. DC는 9 cm이고 AC는 15 cm이다. 중선 AD 위에는 무게중심 G가 있다. 넓이를 비교하는 두 삼각형을 각각 채웠다.",
     "solutionImageCaption": "D는 중점이므로 BC=18 cm이고 전체 넓이는 135 cm²이다. 무게중심을 쓰면 ABG는 전체 넓이의 1/3이므로 45 cm²이다.",
     "solutionImageSize": "full",

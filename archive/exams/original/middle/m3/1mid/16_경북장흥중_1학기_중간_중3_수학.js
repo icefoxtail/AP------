@@ -162,8 +162,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "5. 다음 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이고, $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BP}}$이다. 두 점 $\\mathrm{P}, \\mathrm{Q}$에 대응하는 수를 각각 $a, b$라고 할 때, $a+b$의 값은? [4.0점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q5-problem-visual-v2.svg\" alt=\"모눈 위에 왼쪽과 오른쪽 정사각형이 한 부분에서 겹친다. A는 1, B는 2에 있다. B에서 C까지의 길이를 P로, A에서 D까지의 길이를 Q로 옮긴 두 호가 점선이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-      "question": "5. 다음 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이고, $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BP}}$이다. 두 점 $\\mathrm{P}, \\mathrm{Q}$에 대응하는 수를 각각 $a, b$라고 할 때, $a+b$의 값은? [4.0점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q5-problem-visual-v2.svg\" alt=\"모눈 위에 왼쪽과 오른쪽 정사각형이 한 부분에서 겹친다. A는 1, B는 2에 있다. B에서 C까지의 길이를 P로, A에서 D까지의 길이를 Q로 옮긴 두 호가 점선이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "content": "5. 다음 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이고, $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BP}}$이다. 두 점 $\\mathrm{P}, \\mathrm{Q}$에 대응하는 수를 각각 $a, b$라고 할 때, $a+b$의 값은? [4.0점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q05.png\" alt=\"수직선 위에 한 변의 길이가 1인 모눈과 직각이등변삼각형의 빗변을 반지름으로 하여 점 A, B를 중심으로 호를 그려 수직선과 만나는 점 P, Q가 표시된 그림\" /></p>",
+      "question": "5. 다음 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이고, $\\overline{\\mathrm{AD}}=\\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{BC}}=\\overline{\\mathrm{BP}}$이다. 두 점 $\\mathrm{P}, \\mathrm{Q}$에 대응하는 수를 각각 $a, b$라고 할 때, $a+b$의 값은? [4.0점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q05.png\" alt=\"수직선 위에 한 변의 길이가 1인 모눈과 직각이등변삼각형의 빗변을 반지름으로 하여 점 A, B를 중심으로 호를 그려 수직선과 만나는 점 P, Q가 표시된 그림\" /></p>",
       "choices": [
         "① 3",
         "② $2\\sqrt{2}$",
@@ -782,8 +782,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "【서술형4】 다음 그림과 같이 한 변의 길이가 $r\\mathrm{m}$인 정사각형 모양의 공원 주변에 폭이 $a\\mathrm{m}$인 산책로가 있다. 이 산책로의 한가운데를 지나는 선의 길이를 $l\\mathrm{m}$라고 할 때,\n① $l$을 $a, r$을 사용하여 나타내고(3점),\n② 이 산책로의 넓이를 $a, l$을 사용하여 나타내시오.(2점) [5점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q24-problem-visual-v2.svg\" alt=\"두 정사각형 사이에 일정한 폭의 산책로가 있다. 안쪽 공원의 한 변에 r m, 띠를 가로지르는 길이에 a m를 적었다. 띠 한가운데의 정사각형 경계는 점선이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-      "question": "【서술형4】 다음 그림과 같이 한 변의 길이가 $r\\mathrm{m}$인 정사각형 모양의 공원 주변에 폭이 $a\\mathrm{m}$인 산책로가 있다. 이 산책로의 한가운데를 지나는 선의 길이를 $l\\mathrm{m}$라고 할 때,\n① $l$을 $a, r$을 사용하여 나타내고(3점),\n② 이 산책로의 넓이를 $a, l$을 사용하여 나타내시오.(2점) [5점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q24-problem-visual-v2.svg\" alt=\"두 정사각형 사이에 일정한 폭의 산책로가 있다. 안쪽 공원의 한 변에 r m, 띠를 가로지르는 길이에 a m를 적었다. 띠 한가운데의 정사각형 경계는 점선이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "content": "【서술형4】 다음 그림과 같이 한 변의 길이가 $r\\mathrm{m}$인 정사각형 모양의 공원 주변에 폭이 $a\\mathrm{m}$인 산책로가 있다. 이 산책로의 한가운데를 지나는 선의 길이를 $l\\mathrm{m}$라고 할 때,\n① $l$을 $a, r$을 사용하여 나타내고(3점),\n② 이 산책로의 넓이를 $a, l$을 사용하여 나타내시오.(2점) [5점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q24.png\" alt=\"한 변의 길이가 r인 정사각형 공원 둘레에 폭이 a인 직각 산책로가 둘러싸고 있고 산책로의 중앙을 지나는 점선 둘레 l이 표시된 기하 모델 다이어그램\" /></p>",
+      "question": "【서술형4】 다음 그림과 같이 한 변의 길이가 $r\\mathrm{m}$인 정사각형 모양의 공원 주변에 폭이 $a\\mathrm{m}$인 산책로가 있다. 이 산책로의 한가운데를 지나는 선의 길이를 $l\\mathrm{m}$라고 할 때,\n① $l$을 $a, r$을 사용하여 나타내고(3점),\n② 이 산책로의 넓이를 $a, l$을 사용하여 나타내시오.(2점) [5점]<p><img src=\"assets/images/16_경북장흥중_1학기_중간_중3_수학/q24.png\" alt=\"한 변의 길이가 r인 정사각형 공원 둘레에 폭이 a인 직각 산책로가 둘러싸고 있고 산책로의 중앙을 지나는 점선 둘레 l이 표시된 기하 모델 다이어그램\" /></p>",
       "choices": [],
       "images": ["assets/images/16_경북장흥중_1학기_중간_중3_수학/q24-problem-visual-v2.svg"],
       "answer": "① l = 4r + 4a (또는 4(r + a))\\n② al",
