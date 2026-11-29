@@ -447,6 +447,10 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "solutionImage": "assets/images/비상_기하_벡터_대단원학습평가_고2/q15-solution.svg",
+    "solutionImageAlt": "3x+2y−4=0과 3x+2y−7=0의 거리 PH는 3/√13이다.",
+    "solutionImageCaption": "3x+2y−4=0과 3x+2y−7=0의 거리 PH는 3/√13이다.",
+    "solutionImageSize": "full",
     "displayNo": 15,
     "setKey": "비상_기하_벡터_대단원학습평가_고2",
     "sourceQuestionNo": 15,
