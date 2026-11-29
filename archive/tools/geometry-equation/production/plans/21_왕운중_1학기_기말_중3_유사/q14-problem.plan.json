@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["-4","4","-1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"Vtx","x":"2","y":"0","marker":"NONE"}],"overlays":{"points":[{"id":"V","x":"2","y":"0","coordinates":true},{"id":"P","x":"0","y":"-4","coordinates":true}]},"axisTickValues":{"x":[],"y":[]}},
+  "caption":"문제 그림: 꼭짓점 V(2,0), y축과 만나는 P(0,−4)를 표시한 포물선.",
+  "accessibilityDescription":"위로 열린 포물선의 꼭짓점 V는 (2,0), y축 점 P는 (0,−4)이다. 미지수 a, p는 적지 않는다.",
+  "sourceQuote":"그래프의 식이 $y=a(x+p)^2$일 때",
+  "sourceConditions":[{"id":"shape","condition":"원본 SVG의 아래로 향한 y=−(x−2)² 형상","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"vertex","condition":"원본 SVG V(2,0)","mappedTo":"graphPlan.overlays.points[0]"},{"id":"intercept","condition":"원본 SVG P(0,−4)","mappedTo":"graphPlan.overlays.points[1]"}],
+  "newVisualInformation":["원본 두 주어진 점을 실제 그래프 점·좌표 필드에 결속하되 a−p는 숨긴다."]
+}

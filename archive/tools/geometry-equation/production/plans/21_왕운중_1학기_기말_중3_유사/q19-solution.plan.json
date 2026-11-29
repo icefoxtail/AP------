@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["120","50","-5"]}],"breakpoints":[],"sourceDomain":{"kind":"INTERVAL","range":["0","12"],"states":["CLOSED","CLOSED"]},"referenceLines":[{"id":"h200","y":"200","intersectionX":["2","8"]}],"requiredPoints":[{"id":"A","x":"2","y":"200"},{"id":"B","x":"8","y":"200"},{"id":"V","x":"5","y":"245","marker":"NONE"}],"axisTickValues":{"x":[2,8],"y":[120,200]}},
+  "caption":"해설: 높이 200m 이상인 구간은 t=2초에서 t=8초까지다.",
+  "accessibilityDescription":"물로켓의 높이 포물선과 수평선 y=200이 t=2,8에서 만나므로 6초간 이상 구간이 된다.",
+  "sourceQuote":"$y=-5t^2+50t+120$",
+  "sourceConditions":[{"id":"rocket","condition":"높이 −5t²+50t+120","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"boundary","condition":"높이 200m","mappedTo":"graphPlan.referenceLines[0]"},{"id":"start","condition":"도달 시각 2초","mappedTo":"graphPlan.requiredPoints[0]"},{"id":"end","condition":"이탈 시각 8초","mappedTo":"graphPlan.requiredPoints[1]"}],
+  "newVisualInformation":["문턱선 200m와 두 교점을 실제 엔진 그리기 요소에 결속한다."]
+}

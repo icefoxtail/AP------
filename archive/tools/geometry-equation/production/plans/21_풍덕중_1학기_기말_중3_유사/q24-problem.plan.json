@@ -1,0 +1,10 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","-4","1/2"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"4","y":"-8","marker":"NONE"}],"overlays":{"points":[{"id":"O","x":"0","y":"0","coordinates":false},{"id":"A","x":"8","y":"0","coordinates":true},{"id":"P","x":"4","y":"-8","coordinates":false}]},"axisTickValues":{"x":[],"y":[]}},
+  "coordinateBand":{"hide":["V"]},
+  "caption":"문제 그림: 원점 O, x절편 A(8,0), 좌표를 적지 않은 꼭짓점 P.",
+  "accessibilityDescription":"x축을 원점과 A(8,0)에서 통과하는 아래로 볼록한 포물선의 꼭짓점 P는 x축 아래에 있으며, a와 P의 값은 쓰지 않는다.",
+  "sourceQuote":"$y = \\dfrac{1}{2}x^2 + ax$",
+  "sourceConditions":[{"id":"curve","condition":"원본과 같은 포물선 (내부 작도계수 −4)","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"A","condition":"A(8,0)","mappedTo":"graphPlan.overlays.points[1]"},{"id":"P","condition":"꼭짓점 이름 P, 수치 좌표 비표시","mappedTo":"graphPlan.overlays.points[2]"}],
+  "newVisualInformation":["원본 세 점 O,A,P를 그리되 미지 a·넓이·P좌표를 P 그림의 모든 텍스트에서 숨긴다."]
+}

@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["-4","4","-1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"Vtx","x":"2","y":"0","marker":"NONE"}],"overlays":{"points":[{"id":"V","x":"2","y":"0","coordinates":true},{"id":"P","x":"0","y":"-4","coordinates":true}]},"axisTickValues":{"x":[2],"y":[-4]}},
+  "caption":"해설: V(2,0)·P(0,−4)에서 a=−1, p=−2를 구한다.",
+  "accessibilityDescription":"y=−(x−2)²의 꼭짓점과 y절편을 좌표 숫자로 확인한다. 해설 단계에서만 미지수 값을 말한다.",
+  "sourceQuote":"그래프의 식이 $y=a(x+p)^2$일 때",
+  "sourceConditions":[{"id":"curve","condition":"a=−1, p=−2의 포물선","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"vertex","condition":"V(2,0)","mappedTo":"graphPlan.overlays.points[0]"},{"id":"point","condition":"P(0,−4)","mappedTo":"graphPlan.overlays.points[1]"}],
+  "newVisualInformation":["해설의 두 좌표와 축 눈금을 실제 소비 필드로 시각화한다."]
+}
