@@ -142,10 +142,35 @@ test('publish tool writes solutionImage fields into an examData-only exam (scrat
   }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
 
-test('question UID: the textbook bank content-hash id qid_v1_<64 hex> is accepted, any other long id is still refused',()=>{
+test('question UID: the textbook bank content-hash id qid_v1_<64 hex> is accepted in its canonical form',()=>{
   const qid='qid_v1_'+'1560637dc58248b8da018f2ac85b048e9e68fdb91d0d7ce704bfb0892dc2c58b';
   assert.equal(qid.length,71);
   assert.equal(questionUidV2(EXAM,qid),`${EXAM}|${qid}`);
   assert.deepEqual(parseQuestionUidV2(`${EXAM}|${qid}`),{sourceExamId:EXAM,sourceQuestionOrdinal:qid});
   for(const bad of [qid.slice(0,-1),qid+'0',qid.toUpperCase(),'qid_v2_'+qid.slice(7),'qid_v1_'+'g'.repeat(64),'x'.repeat(71)])assert.throws(()=>questionUidV2(EXAM,bad),/QUESTION_ORDINAL_INVALID/);
+});
+
+test('Archive capture looks up the stored IDs of Baekbal textbook variants', async () => {
+  const exam = '백발백중_공통수학2_학평기출_P66-70_20261022_유사50';
+  const source = `archive/exams/textbooks/백발백중_공통수학2/${exam}.js`;
+  const variants = [
+    'BV-BAKBAL-H-COM2-P68-Q06-T1-ALT2-R3',
+    'BV-BAKBAL-H-COM2-P68-Q05-S1-ALT3-R3',
+  ];
+  for (const id of variants) {
+    const uid = questionUidV2(exam, id);
+    assert.equal(uid, `${exam}|${id}`);
+    assert.deepEqual(parseQuestionUidV2(uid), { sourceExamId: exam, sourceQuestionOrdinal: id });
+    assert.equal((await reachIn(source, id)).status, 'COMPOSED_INPUT_INVALID');
+  }
+  const missing = await reachIn(source, 'BV-BAKBAL-H-COM2-P00-Q00-S1-ALT2-R3');
+  assert.equal(missing.status, 'ARCHIVE_INPUT_INVALID');
+  assert.equal(missing.detail.reason, 'ORDINAL_NOT_IN_BANK');
+  for (const id of [
+    variants[0].replace('BAKBAL', 'OTHER'),
+    variants[0].replace('ALT2', 'ALTAXIS'),
+    variants[0].replace('-ALT2-', '/ALT2/'),
+    variants[0] + '-solution',
+    'a'.repeat(33),
+  ]) assert.throws(() => questionUidV2(exam, id), /QUESTION_ORDINAL_INVALID/);
 });
