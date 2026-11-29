@@ -798,3 +798,11 @@ Archive 2.0의 화면, 검색·선택, 출력·미리보기, 저장·출제 연�
 - 빼는 문항: 틀린 문항 자신, 그 시험의 모든 문항, 학년·과목이 다른 문항(같은 조각 = 같은 학년·통합 과목), **학생 목록에 있는 아직 제출 전인 다른 시험**(만든 시험은 문항 UID, 기출 한 장은 그 시험지 집안 전체 = 원본·유사본; 취소·교체·제외·복습 전용은 제외), 앞서 보여 준 문항. 제출 전 시험의 문항을 알 수 있는 것은 학생 목록이 이미 그 시험의 출제본을 주기 때문이다(새로 노출하는 길 없음). 한계: 아직 출제되지 않은 시험은 알 수 없다.
 - 여러 번: 한 판 = 틀린 문항당 최대 2개. "다른 유사 문항 더 풀기"가 새 판(앞서 보인 문항 제외)을 열고, 더 없으면 같은 화면에 "더 풀 유사 문항이 없어요". 판 목록은 이 기기(`ap_student_ss_type_v1_<학생>_<배정>`; 저장소가 없으면 그 페이지 안)에 기억해 다시 열면 마지막 판이 이어진다. 풀이 기록은 기존 `kind='similar'` 한 줄에 UID 키·`src`(틀린 번호)로 쌓여 선생님의 자습 기록 화면에 같은 "유사 x/y" 줄로 보인다(`tests/student-portal-self-study-type.test.js`). 유사 시험지가 연결된 기출은 첫 판이 지금 방식(같은 번호)이고, 짝이 없는 번호만 같은 유형으로 채운다.
 - 로컬 확인 방법: 로컬 `wrangler dev --local`(로컬 D1, 시험 학생·모의고사 출제본 시드) + 정적 서버, 포털의 운영 API 주소를 브라우저 쪽에서 로컬 Worker로 돌려 쓴다(저장소에 코드 없음). 학생 포털 버전을 올렸다(`2026.11.24.3`).
+
+## 클리닉 란 (2026-11-29, `workspace.html?view=clinic&clinic_class=<반id>&clinic_student=<학생id>`; 인자 이름을 `class`로 쓰지 않는 이유: 출제 내역이 `class`를 반 필터로 읽는다)
+
+- 선생님이 낸 오답 클리닉을 아카이브에서 본다: 반 칩 → 학생 목록(이름·최근 출제일·안 푼 것·오답 체크) → 학생의 클리닉 목록, 또는 "출제별"(출제 한 번 = 한 줄, 펼치면 학생별 상태). 문제·정답·해설은 `../apmath/wrong_print_engine.html?packet=<KEY>&mode=exam|ans|sol`로 새 탭, 삭제는 `DELETE wrong-clinics/packet/<KEY>`(APMS 학생 상세와 같은 API). 이유: 클리닉 출제는 `class_exam_assignments`가 아니라 `wrong_clinic_*`에 저장돼 "출제 내역"에 안 보이고 학생 상세에서만 확인됐다.
+- 입구: PC 사이드바 "클리닉", 폰은 "출제 내역" 위쪽 전환(`libraryTabs`의 클리닉 단추). 폰 하단 메뉴는 여섯 칸 그대로(클리닉 화면에서는 출제내역 칸이 켜진다).
+- 코드: 계산 `archive2-clinic-model.js`(순수, `tests/archive2-clinic-model.test.js`), 화면 `archive2-clinic.js`(단추는 `data-cl-*`만, workspace의 data-action 처리와 겹치지 않는다), 모양 `archive2-clinic.css`(학생 포털 오답 목록의 줄·알약·탭 모양을 아카이브 토큰으로). workspace는 `renderContent`에서 `view === "clinic"`이면 카탈로그 없이 `Archive2Clinic.render`만 부른다.
+- 자료: `GET wrong-clinics/class-status`(출제 묶음, 이번에 학생 packet마다 `packet_key`를 더했다)와 `class-exam-assignments/roster`(반 명단). 1달 규칙은 APMS 학생 상세(`isWrongClinicPacketOld`)와 같다(기본 최근 1달, "출제 후 1달이 지난 N건은 숨겼습니다 · 보기").
+- 새 클리닉 출제: `../apmath/#clinic=<반id>[&student=<학생id>]`을 새 탭으로 연다. APMS는 `#class=` 복원 길(`ui.js apmsClassHash*`)을 같이 쓰고 반 화면이 열린 뒤 `openClinicCenter(<반id>)`를 부른다. 학생 id는 읽기만 하고 아직 미리 고르지 않는다(출력 센터의 학생 선택은 시험 선택과 묶여 있다).

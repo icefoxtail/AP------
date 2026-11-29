@@ -36,7 +36,11 @@
           "3"
         ],
         "color": "GREEN",
-        "label": "h2"
+        "label": "h2",
+        "domainStates": [
+          "OPEN",
+          "CLOSED"
+        ]
       },
       {
         "id": "target",
@@ -73,17 +77,23 @@
           "x": "3",
           "y": "3",
           "coordinates": true
+        },
+        {
+          "id": "J",
+          "x": "2",
+          "y": "5",
+          "unnamed": true,
+          "coordinates": false
         }
       ]
     },
     "axisTickValues": {
-      "x": [
-        "3/2",
-        "3"
-      ],
-      "y": [
-        "3"
-      ]
+      "x": [],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
     }
   },
   "caption": "수평선과 h(t)=t+f(t)의 교점 좌표를 표시한다. 먼저 후보 t를 찾은 뒤, 각 t에 대해 f(x)=t를 풀어 원래 x의 개수를 확인한다.",

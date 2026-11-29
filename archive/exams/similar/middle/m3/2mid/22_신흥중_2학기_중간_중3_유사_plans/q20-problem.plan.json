@@ -47,7 +47,7 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "F",
+        "id": "E",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
@@ -63,7 +63,26 @@
           ]
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "A",
@@ -87,7 +106,7 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "ODL",
+        "id": "axis",
         "op": "LINE_THROUGH",
         "inputs": [
           "O",
@@ -98,7 +117,18 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "OAL",
+        "id": "B",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "axis"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l1",
         "op": "LINE_THROUGH",
         "inputs": [
           "O",
@@ -109,40 +139,29 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "TANL",
-        "op": "PERPENDICULAR_THROUGH",
+        "id": "l2",
+        "op": "LINE_THROUGH",
         "inputs": [
           "D",
-          "ODL"
+          "V"
         ],
         "args": {},
         "outputType": "LINE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "B",
-        "op": "PERPENDICULAR_FOOT",
-        "inputs": [
-          "A",
-          "ODL"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "C",
         "op": "LINE_INTERSECTION",
         "inputs": [
-          "OAL",
-          "TANL"
+          "l1",
+          "l2"
         ],
         "args": {},
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "CIRC",
+        "id": "circ",
         "op": "CIRCLE_CENTER_RADIUS",
         "inputs": [
           "O"
@@ -158,86 +177,64 @@
       }
     ]
   },
-  "planeMarks": {
-    "arcs": [
-      {
-        "id": "arcODF",
-        "circle": "CIRC",
-        "center": "O",
-        "from": "D",
-        "to": "F",
-        "side": "MINOR"
-      }
-    ],
-    "angles": [
-      {
-        "id": "aO",
-        "refs": [
-          "D",
-          "O",
-          "A"
-        ],
-        "value": 50,
-        "label": "50",
-        "arcs": 1,
-        "factRole": "GIVEN"
-      }
-    ]
-  },
-  "caption": "반지름 1인 사분원에서 중심각 50도와 반지름, 수선 및 접선의 구성을 나타낸다.",
   "displayPoints": [
     "O",
     "A",
     "B",
     "C",
     "D",
-    "F"
+    "E"
   ],
   "displayLines": [],
-  "displayCircles": [
-    "CIRC"
-  ],
+  "displayCircles": [],
   "displaySegments": [
     {
-      "id": "OC",
+      "id": "sOB",
       "refs": [
         "O",
-        "C"
+        "B"
       ]
     },
     {
-      "id": "OD",
+      "id": "sBD",
       "refs": [
-        "O",
+        "B",
         "D"
       ]
     },
     {
-      "id": "OF",
-      "refs": [
-        "O",
-        "F"
-      ]
-    },
-    {
-      "id": "AB",
+      "id": "sAB",
       "refs": [
         "A",
         "B"
       ]
     },
     {
-      "id": "CD",
+      "id": "sCD",
       "refs": [
         "C",
         "D"
       ]
     },
     {
-      "id": "OA",
+      "id": "sOA",
       "refs": [
         "O",
         "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sOE",
+      "refs": [
+        "O",
+        "E"
       ]
     }
   ],
@@ -259,16 +256,74 @@
       ]
     }
   ],
-  "accessibilityDescription": "반지름이 1인 사분원에서 중심각 50도의 점 A, 중심에서 OD로 내린 수선, 점 D를 지나는 접선을 나타낸다.",
-  "sourceQuote": "【서술형 5】 오른쪽 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 삼각비의 값을 구하시오. (각 2점) (1) $\\sin 50^\\circ$ (2) $\\sin 40^\\circ$ (3) $\\tan 50^\\circ$",
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a50",
+        "refs": [
+          "D",
+          "O",
+          "A"
+        ],
+        "value": 50,
+        "label": "50",
+        "arcs": 1
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "0.7660"
+      },
+      {
+        "id": "lOB",
+        "ownerSegment": "sOB",
+        "text": "0.6428"
+      },
+      {
+        "id": "lCD",
+        "ownerSegment": "sCD",
+        "text": "1.1918"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcQa",
+        "circle": "circ",
+        "center": "O",
+        "from": "D",
+        "to": "A",
+        "side": "MINOR"
+      },
+      {
+        "id": "arcQb",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "E",
+        "side": "MINOR"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "hiddenPointNames": [
+    "E"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "반지름의 길이가 1인 사분원에서 중심각의 크기가 50도일 때 삼각비에 해당하는 선분의 길이를 나타낸 그림이다.",
+  "accessibilityDescription": "중심이 O이고 반지름이 1인 사분원이 있고 중심각의 크기가 50도인 동경이 사분원과 만나는 점을 A, 밑변에 내린 수선의 발을 B라 한다. 사분원의 끝점 D에서의 접선과 동경의 연장선이 만나는 점을 C라 할 때, 선분 OB는 0.6428, 선분 AB는 0.7660, 선분 CD는 1.1918이다.",
+  "newVisualInformation": [
+    "중심각의 크기가 50도일 때 선분 OB의 길이는 0.6428, 선분 AB의 길이는 0.7660, 선분 CD의 길이는 1.1918이다."
+  ],
   "sourceConditions": [
     {
       "id": "source",
       "condition": "【서술형 5】 오른쪽 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 삼각비의 값을 구하시오. (각 2점) (1) $\\sin 50^\\circ$ (2) $\\sin 40^\\circ$ (3) $\\tan 50^\\circ$",
       "mappedTo": "PRESERVED_ARCHIVE_BANK"
     }
-  ],
-  "newVisualInformation": [
-    "반지름 1인 사분원에서 중심각 50도의 반지름과 두 직각 투영."
   ]
 }

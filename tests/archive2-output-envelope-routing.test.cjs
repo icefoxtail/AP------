@@ -70,6 +70,12 @@ test("Worker PDF builds and validates an envelope without relying on browser Ind
 
 test("frozen assignment QPP 1/2 stays exact through envelope routing and rendering", () => {
   assertMatch(mixedEngine, /return \[1, 2, 4, 6, 8\]\.includes\(parsed\) \? parsed : 4/, "mixed output renderer must accept historical frozen QPP values");
-  assertMatch(mixedEngine, /slotColumnCount = AppState\.qpp === 1 \? 1 : 2/, "one-question pages must not place a second question in the other column");
-  assertMatch(examExecutor, /slotColumnCount = Number\(qpp\) === 1 \? 1 : 2/, "shared fast renderer must use one slot column for QPP 1");
+  // 2026-11-29: 쪽당 값은 계획기 한 벌(layout-planner.js gridFor)이 격자로 바꾼다. 쪽당 1은 한 단, 쪽당 2는 행 하나(두 단).
+  const planner = require("../archive/layout-planner.js");
+  assert.deepEqual(planner.gridFor(1), { columns: 1, rows: 1 }, "one-question pages must not place a second question in the other column");
+  assert.deepEqual(planner.gridFor(2), { columns: 2, rows: 1 }, "two-question pages keep one row of two columns");
+  const one = planner.plan([1, 2, 3], { ...planner.gridFor(1) });
+  assert.deepEqual(one.map(page => page.filter(cell => cell.item).map(cell => cell.item)), [[1], [2], [3]], "QPP 1 places exactly one question per page");
+  assertMatch(examExecutor, /APEqualSlotEngine\.render\(/, "shared fast renderer uses the one planner for every QPP");
+  assertMatch(mixedEngine, /<script src="layout-planner\.js/, "mixed output renderer loads the planner");
 });

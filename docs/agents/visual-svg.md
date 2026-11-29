@@ -12,6 +12,7 @@
 
 - 문제 그림이든 해설 그림이든, 기출·유사·교재·유형·생성 문항 어느 것이든 **새로 만들거나 다시 만드는 SVG는 전부 저장소의 SVG 엔진(`archive/tools/geometry-equation/`, 작성 규칙 정본 `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md`)으로 만든다.** 손으로 쓴 SVG, 스크립트로 직접 조립한 SVG, 다른 도구가 낸 SVG는 넣지 않는다. 문항 수리·원문 복원·메타 작업처럼 그림이 본업이 아닌 작업에서 그림이 필요해져도 같다.
 - **엔진이 못 그리면 바로 엔진을 고친다 (2026-11-24 원장님: "엔진이 못 그리면 빠르게 엔진 업글해").** 아래 줄의 "엔진 미지원 보고·그림 보류"는 엔진 기능이 들어갈 때까지의 임시 상태다. 번호 보고로 끝내지 않고 결함 종류 단위의 공통 기능(예제 plan·테스트·AUTHOR_GUIDE, 골든 게이트)을 별도 PR로 넣은 뒤 그 문항을 그린다(예: 11-24 관통 구멍 `bore`, 비스듬한 callout 지시선). 그동안 문항은 그림 없이 운영에 둔다. 모든 AI 공통 흐름은 아래 "현행 흐름 (2026-11-24)" 절.
+- **기존 원본 이미지를 비엔진 SVG로 교체하지 않는다 (2026-11-29).** 잘 읽히는 원본 PNG·그림은 그대로 두고, 흐리거나 잘린 경우에만 엔진으로 새로 만들어 바꾼다. 이유: 11-29 GPT 캠페인이 원본 PNG를 색 가는 선의 비엔진 SVG로 갈아 끼워 휴대폰에서 선이 보이지 않았다. 실행 카드(Claude·GPT 공통 스킬): `.agents/skills/apmath-svg/SKILL.md`(Claude는 `/svg-engine`).
 - 엔진이 그 그림을 지원하지 못하면 손으로 그려 메우지 않는다. 지시선·라벨 등 기존 옵션으로 시도한 증거와 함께 "엔진 미지원"으로 보고하고, 그 문항은 그림 보류로 남긴다(엔진 확장은 엔진 라인의 일).
 - **제작 방식(현행, 2026-11-19 사용자 지시):** 규모에 따라 둘로 나눈다. ① **대규모 그림 캠페인**(시험지 여러 개의 해설·문제 그림을 한꺼번에 만드는 SVG 라인)은 효율을 위해 딥시크가 엔진으로 초안을 만들고 Sonnet이 검수·마감 한 번 하고 메인이 PNG 표본을 본다(① 전용 지시문: `archive/tools/geometry-equation/ops/claude-batch/prompts/ds-exam-draft.md`, `archive/tools/geometry-equation/ops/claude-batch/prompts/sonnet-exam-impl.md`). ② **그 밖의 작업에서 생기는 그림**(문항 수리, 원문 복원, 유사문제 반입의 최종 검수 등 몇 장~수십 장)은 Sonnet이 엔진으로 직접 만들고, 메인이 PNG를 눈으로 검수해 마감한다. 어느 쪽이든 엔진으로만 만든다. SVG 담당은 Claude SVG 라인 하나다(2026-11-17). 아래의 루나 구현·루나 검수 절차는 과거 이력이다. 이유: 초안을 싼 모델에 나누는 것은 양이 많을 때만 이득이고, 적은 양은 단계를 줄이는 편이 빠르고 정확하다.
 - **대량 그림(수백 장 이상)은 DeepSeek 일괄 파이프라인으로 한다 (2026-11-23 사용자: "앞으로는 딥시크한테 시키고").** 도구: 집 PC `D:/AP-svg-factory/labor/ds/`(README.md에 파일별 역할; 저장소 밖). 방식: 그림 종류별로 묶어 한 DeepSeek 호출에 8~20키(`write-plans.mjs`, 변형 `#low`), 동시 호출은 워크스페이스 공용 한도라 라인 합계 8 안팎, 렌더는 모델 없이 `render.mjs`가 엔진 `render-plan.mjs`를 일괄 호출(슬롯 1~2), 실패분만 DeepSeek 되돌림, 반입 전 Sonnet 검수·수리 1회(문제 그림 정답 노출·발문과 다른 값이 약 30% 나왔다). 안티그래비티·루나 같은 모델이 키마다 plan·렌더를 손으로 도는 방식은 쓰지 않는다. 위 ①의 시험지별 `ds-launch-exam.sh` 흐름도 대량에는 쓰지 않는다. 이유: 같은 날 키 단위 수작업은 몇 시간에 30~40키, 일괄 파이프라인은 시간당 300~400키가 통과했다.
@@ -40,7 +41,7 @@
 
 ## CURRENT HARD — 문제은행 전 문항 문제·해설 SVG 필요시 의무 생성 (2026-10-10 형님 지시)
 - **팔마고 한정 아님**. 기출·ALIVE Generated 후보/승인·교재/평가문항 등 실제 문제은행 모든 UID에 대해 **문제 그림과 해설 그림을 각각** 전수 triage한다. 텍스트만으로 풀이 가능하다는 이유로 해설 SVG를 자동 생략하지 않는다.
-- 실제 결정적 교육 가치가 있는 REQUIRED/BENEFICIAL 해설 SVG 및 필수 문제 시각자료는 기존 `.codex/skills/apmath-visual-upgrade/SKILL.md`, `도형추출.md`, 현존 `alive/engine/visual_renderer.py` 등 적절한 backend로 **생성/보강→actual geometry parity→학생용 참조→실제 렌더 증거**까지 완료한다. 충분한 원본 PNG/기존 검증 SVG를 무의미하게 중복 제작하지 않는다.
+- 실제 결정적 교육 가치가 있는 REQUIRED/BENEFICIAL 해설 SVG 및 필수 문제 시각자료는 현행 SVG 엔진(실행 카드 `.agents/skills/apmath-svg/SKILL.md`; 옛 `.codex/skills/apmath-visual-upgrade`는 2026-11-29 삭제)으로 **생성/보강→actual geometry parity→학생용 참조→실제 렌더 증거**까지 완료한다. 충분한 원본 PNG/기존 검증 SVG를 무의미하게 중복 제작하지 않는다.
 - SVG 필요인데 자산 없음/학생 UI 미연결/렌더 미검증이면 신규 RELEASE DONE 금지. 기존 승인본은 일괄 무효화하지 않고 UID별로 보강한다. 신규 엔진 중복 제작·미지원 renderer 지원 허위 주장 금지.
 - **실행 정본:** [문제은행 전 문항 문제·해설 Visual/SVG 게이트 CURRENT](../../docs/rules/04_VISUAL/Problem_Bank_All_Items_Problem_And_Solution_Visual_Gate_CURRENT_v1.md). 이번 문서 반영은 POLICY_ONLY이며 전수조사·SVG 신규 제작/렌더 완료를 의미하지 않는다.
 

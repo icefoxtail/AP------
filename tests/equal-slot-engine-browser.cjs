@@ -40,7 +40,7 @@ async function ready(page) {
 async function launch(browser, origin, { kind, count = 9, legacy = false, width = 1440, recipients = 1, broken = false, mode = 'exam', qpp = 4, strict = true, special = true, missingEngine = false }) {
     const context = await browser.newContext({ viewport: { width, height: 1050 } });
     await context.route('**/api/**', r => r.fulfill({ contentType: 'application/json', body: '{"success":true}' }));
-    if (missingEngine) await context.route(`**/${missingEngine === 'executor' ? 'exam-render-executor' : 'equal-slot-engine'}.js*`, r => r.abort());
+    if (missingEngine) await context.route(`**/${({ executor: 'exam-render-executor', planner: 'layout-planner' })[missingEngine] || 'equal-slot-engine'}.js*`, r => r.abort());
     const page = await context.newPage(); const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(() => {
@@ -136,6 +136,30 @@ function assertExam(data, count, recipients = 1) {
                 results.push({ name, ok: true, wallMs: run.wallMs, screen: screen.metrics, printAudit: print.audit, rootData: print.rootData });
                 console.log('PASS', name, run.wallMs + 'ms');
             } finally { await run.context.close(); fs.writeFileSync(path.join(out, 'browser-results.json'), JSON.stringify(results, null, 2)); }
+        }
+        // 2026-11-29: 문제 모드 배치 계획기는 한 벌이다. 원본 열기(archive)와 문제지 만들기(mixer)가 같은 문항을 쪽당 1·2·4·6·8에서
+        // 같은 쪽·같은 칸 순서·같은 칸 수로 놓는지 본다(px 값은 머리말이 달라 비교하지 않는다). ?slotEngine=legacy도 길을 바꾸지 않는다.
+        if (!process.env.AP_SLOT_SMOKE && ['all', 'unify'].includes(phase)) {
+            const layoutOf = data => data.pages.filter(p => p.boxes.some(b => b.source)).map(p => p.boxes.map(b => ({ no: (b.text.match(/검증문항(\d{3})/) || [])[1] || null, span: b.data.span || '1', empty: b.data.empty === 'true' })));
+            for (const qpp of [1, 2, 4, 6, 8]) {
+                const layouts = {};
+                for (const [kind, legacy] of [['archive', false], ['mixer', false], ['archive', true], ['mixer', true]]) {
+                    const run = await launch(browser, origin, { kind, qpp, count: 9, legacy, strict: false });
+                    try {
+                        assert.equal(run.outcome?.ok, true, JSON.stringify({ kind, qpp, outcome: run.outcome, errors: run.errors, evidence: await run.page.evaluate(() => window.__slotFailure?.issues) }));
+                        const data = await capture(run.page);
+                        assert.equal(data.audit?.ok, true, kind + ' qpp=' + qpp + ' ' + JSON.stringify(data.audit?.issues));
+                        const actual = data.questionText.join(' ').match(/검증문항\d{3}/g) || [];
+                        assert.deepEqual(actual, Array.from({ length: 9 }, (_, i) => `검증문항${String(i + 1).padStart(3, '0')}`), kind + ' qpp=' + qpp + ': every question once, in number order');
+                        layouts[kind + (legacy ? '-legacy' : '')] = layoutOf(data);
+                        assert.deepEqual(run.errors, []);
+                    } finally { await run.context.close(); }
+                }
+                assert.deepEqual(layouts.mixer, layouts.archive, `qpp=${qpp}: 원본 열기와 문제지 만들기가 같은 배치`);
+                assert.deepEqual(layouts['archive-legacy'], layouts.archive, `qpp=${qpp}: ?slotEngine=legacy는 문제 모드 길을 바꾸지 않는다`);
+                assert.deepEqual(layouts['mixer-legacy'], layouts.mixer, `qpp=${qpp}: ?slotEngine=legacy는 문제지 만들기 길도 바꾸지 않는다`);
+                results.push({ name: `unify-qpp${qpp}`, ok: true, layout: layouts.archive }); console.log('PASS unify', qpp);
+            }
         }
         if (!process.env.AP_SLOT_SMOKE && ['all', 'parity'].includes(phase)) {
             for (const kind of ['archive', 'mixer', 'wrong']) {
@@ -289,11 +313,15 @@ function assertExam(data, count, recipients = 1) {
                 try { assert.equal(missing.outcome.ok, false, `${kind}: unavailable strict compositor must not silently change layout`); results.push({ name: `${kind}-missing-engine`, ok: true }); console.log('PASS missing engine', kind); }
                 finally { await missing.context.close(); }
                 const compatible = await launch(browser, origin, { kind, count: 9, missingEngine: true, strict: false });
-                try { assert.equal(compatible.outcome.ok, true, `${kind}: special layout must remain available without v2`); results.push({ name: `${kind}-missing-engine-special-compatibility`, ok: true }); }
+                // 2026-11-29: 원본 열기·문제지 만들기는 옛 배치로 몰래 떨어지지 않는다(한 벌). 오답 엔진의 반 합성(renderComposed)만 특수 배치 갈래가 남아 있다.
+                try { assert.equal(compatible.outcome.ok, kind === 'wrong', `${kind}: without the equal-slot engine only the wrong engine's composed special layout may render`); results.push({ name: `${kind}-missing-engine-special-compatibility`, ok: true }); }
                 finally { await compatible.context.close(); }
                 const executorMissing = await launch(browser, origin, { kind, count: 4, missingEngine: 'executor' });
                 try { assert.equal(executorMissing.outcome.ok, false, `${kind}: strict mode cannot use missing executor fallback`); }
                 finally { await executorMissing.context.close(); }
+                const plannerMissing = await launch(browser, origin, { kind, count: 4, missingEngine: 'planner' });
+                try { assert.equal(plannerMissing.outcome.ok, false, `${kind}: without layout-planner.js the exam does not fall back to another planner`); results.push({ name: `${kind}-missing-planner`, ok: true }); console.log('PASS missing planner', kind); }
+                finally { await plannerMissing.context.close(); }
             }
         }
         if (phase === 'quality') {
@@ -304,7 +332,10 @@ function assertExam(data, count, recipients = 1) {
                     try { assert.equal(run.outcome.ok, true); const data = await capture(run.page); pair.push({ legacy, overflow: data.overflowBoxes.length, math: data.metrics.mathJaxCalls }); }
                     finally { await run.context.close(); }
                 }
-                assert.equal(pair[1].overflow, 0); assert.ok(pair[0].overflow > pair[1].overflow, `${kind}: clipping fixture must improve`);
+                assert.equal(pair[1].overflow, 0);
+                // 원본 열기·문제지 만들기는 ?slotEngine=legacy에도 같은 한 벌로 그린다. 옛 갈래가 남은 오답 엔진만 개선 폭을 본다.
+                if (kind === 'wrong') assert.ok(pair[0].overflow > pair[1].overflow, `${kind}: clipping fixture must improve`);
+                else assert.equal(pair[0].overflow, 0, `${kind}: the one planner has no clipping either way`);
                 results.push({ name: `${kind}-clip-improvement`, ok: true, pair }); console.log('QUALITY', kind, pair);
             }
         }

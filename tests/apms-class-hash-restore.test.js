@@ -167,3 +167,48 @@ test('카드 제목과 스크립트 버전', () => {
         assertLoads(index, `js/${f}`, 'index');
     }
 });
+
+test('#clinic=<반>[&student=<학생>]: 반 화면을 복원한 뒤 그 반의 클리닉 출력 센터를 연다', () => {
+    let env = makeEnv({ hash: '#clinic=c1&student=s7' });
+    const opened = [];
+    env.ctx.openClinicCenter = id => { opened.push(id); };
+    assert.equal(env.ctx.apmsClassHashRead(), 'c1', '#clinic= 의 반 id를 읽는다');
+    env.ctx.apmsClassHashNoteLoad({ id: 't1' });
+    assert.equal(env.ctx.apmsClassHashRestoreTarget({ id: 't1' }), 'c1', '로그인 세션이 있으면 복원');
+    env.ctx.apmsClassHashRestore('c1');
+    assert.deepEqual(env.rendered, ['c1']);
+    assert.deepEqual(opened, ['c1'], '반이 열린 뒤 출력 센터를 한 번 연다');
+    // 이후 반 화면 해시로 바뀌므로 새로고침해도 출력 센터는 다시 열리지 않는다
+    env.ctx.apmsClassHashApply();
+    assert.equal(env.location.hash, '#class=c1');
+    // 일반 #class= 는 출력 센터를 열지 않는다
+    env = makeEnv({ hash: '#class=c1' });
+    const opened2 = [];
+    env.ctx.openClinicCenter = id => { opened2.push(id); };
+    env.ctx.apmsClassHashNoteLoad({ id: 't1' });
+    env.ctx.apmsClassHashRestoreTarget({ id: 't1' });
+    env.ctx.apmsClassHashRestore('c1');
+    assert.deepEqual(opened2, []);
+    // 접근할 수 없는 반은 열지 않고 해시를 지운다
+    env = makeEnv({ hash: '#clinic=c9' });
+    env.ctx.openClinicCenter = () => { throw new Error('열면 안 된다'); };
+    env.ctx.apmsClassHashNoteLoad({ id: 't1' });
+    assert.equal(env.ctx.apmsClassHashRestoreTarget({ id: 't1' }), '');
+    assert.equal(env.location.hash, '');
+    // 뒤에 다른 값이 섞인 해시는 읽지 않는다
+    env = makeEnv({ hash: '#clinic=c1&x=1' });
+    assert.equal(env.ctx.apmsClassHashRead(), '');
+});
+
+test('#clinic= 으로 로그인 전에 열면 해시를 두었다가 로그인 뒤 이어 연다', () => {
+    const env = makeEnv({ hash: '#clinic=c1', loginVisible: true });
+    env.ctx.apmsClassHashNoteLoad(null);
+    env.ctx.apmsClassHashApply();
+    assert.equal(env.location.hash, '#clinic=c1', '로그인 화면에서 해시를 지우지 않는다');
+    assert.equal(env.ctx.apmsClassHashRestoreTarget({ id: 't1' }), 'c1', '로그인한 사용자가 접근 가능한 반이면 복원');
+    // 같은 조건의 #class= 는 (기존대로) 로그인 전 부팅이면 복원하지 않는다
+    const env2 = makeEnv({ hash: '#class=c1', loginVisible: true });
+    env2.ctx.apmsClassHashNoteLoad(null);
+    env2.ctx.apmsClassHashApply();
+    assert.equal(env2.location.hash, '');
+});

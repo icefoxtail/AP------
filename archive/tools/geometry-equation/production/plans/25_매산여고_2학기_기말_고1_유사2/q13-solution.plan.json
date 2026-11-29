@@ -10,7 +10,7 @@
     ],
     "curves": [
       {
-        "id": "start",
+        "id": "f0",
         "kind": "SQRT",
         "radicand": [
           "4",
@@ -23,10 +23,13 @@
           "6"
         ],
         "color": "BLUE",
-        "label": "f0"
+        "label": "f0",
+        "hideLabels": [
+          "start"
+        ]
       },
       {
-        "id": "step1",
+        "id": "f1",
         "kind": "SQRT",
         "radicand": [
           "6",
@@ -39,10 +42,13 @@
           "5"
         ],
         "color": "GREEN",
-        "label": "f1"
+        "label": "f1",
+        "hideLabels": [
+          "start"
+        ]
       },
       {
-        "id": "step2",
+        "id": "f2",
         "kind": "SQRT",
         "radicand": [
           "6",
@@ -55,10 +61,13 @@
           "5"
         ],
         "color": "VIOLET",
-        "label": "f2"
+        "label": "f2",
+        "hideLabels": [
+          "start"
+        ]
       },
       {
-        "id": "final",
+        "id": "f3",
         "kind": "SQRT",
         "radicand": [
           "6",
@@ -72,7 +81,10 @@
         ],
         "color": "WARM",
         "label": "f3",
-        "weight": "BOLD"
+        "weight": "BOLD",
+        "hideLabels": [
+          "start"
+        ]
       }
     ],
     "overlays": {
@@ -92,18 +104,12 @@
       ]
     },
     "axisTickValues": {
-      "x": [
-        "-2",
-        "3"
-      ],
-      "y": [
-        "-3",
-        "-5"
-      ]
+      "x": [],
+      "y": []
     }
   },
-  "caption": "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭(역방향 복원)을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
-  "accessibilityDescription": "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭(역방향 복원)을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "caption": "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. 원래 함수 f0에서 주어진 최종 함수 f3로 진행한 그림이며, 해설은 반대 순서로 복원한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "accessibilityDescription": "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. 원래 함수 f0에서 주어진 최종 함수 f3로 진행한 그림이며, 해설은 반대 순서로 복원한다. S는 처음 시작점, T는 최종 시작점이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -112,6 +118,6 @@
     }
   ],
   "newVisualInformation": [
-    "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭(역방향 복원)을 적용한다. S는 처음 시작점, T는 최종 시작점이다."
+    "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. 원래 함수 f0에서 주어진 최종 함수 f3로 진행한 그림이며, 해설은 반대 순서로 복원한다. S는 처음 시작점, T는 최종 시작점이다."
   ]
 }

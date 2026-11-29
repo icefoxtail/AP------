@@ -34,8 +34,11 @@ test('promotion only helps height-limited questions and the authority path promo
   assert.match(slot, /byWidth/);
   assert.match(slot, /!byWidth && canPromote/);
   assert.match(slot, /overflowReason/);
+  // 2026-11-29: 문제 모드 배치는 한 벌(layout-planner.js + equal-slot-engine.js)이다. 칸이 모자란 문항은 숨기지 않고
+  // 계획기가 정한 칸 수로 올리고(requiredSpan), 올릴 수 없으면 LAYOUT_OVERFLOW로 남긴다. materializer에는 문제 모드 갈래가 없다.
+  assert.match(slot, /requiredSpan\(/);
+  assert.match(slot, /LAYOUT_OVERFLOW/);
+  assert.match(slot, /state\.spans\.set\(entry\.item, entry\.span\)/);
   const materializer = fs.readFileSync(path.join(__dirname, '../archive/layout-materializer.js'), 'utf8');
-  assert.match(materializer, /clippedExamBoxes/);
-  assert.match(materializer, /LAYOUT_OVERFLOW/);
-  assert.match(materializer, /promoted\.add\(index\)/);
+  assert.doesNotMatch(materializer, /clippedExamBoxes|async function exam\(/);
 });
