@@ -1,0 +1,472 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "L1",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R1",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "L2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "L3",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "G"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-9"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R3",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "G"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "openB",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "rational",
+            "numerator": "1",
+            "denominator": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "openC",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "rational",
+            "numerator": "1",
+            "denominator": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "L1",
+    "B",
+    "R1",
+    "D",
+    "L2",
+    "C",
+    "R2",
+    "G",
+    "L3",
+    "R3"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "L1",
+    "B",
+    "R1",
+    "D",
+    "L2",
+    "C",
+    "R2",
+    "G",
+    "L3",
+    "R3"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "l11",
+      "refs": [
+        "L1",
+        "A"
+      ]
+    },
+    {
+      "id": "solution1",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "r11",
+      "refs": [
+        "B",
+        "R1"
+      ]
+    },
+    {
+      "id": "l21",
+      "refs": [
+        "L2",
+        "C"
+      ]
+    },
+    {
+      "id": "solution2",
+      "refs": [
+        "C",
+        "D"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "r21",
+      "refs": [
+        "D",
+        "R2"
+      ]
+    },
+    {
+      "id": "l31",
+      "refs": [
+        "L3",
+        "G"
+      ]
+    },
+    {
+      "id": "r31",
+      "refs": [
+        "G",
+        "R3"
+      ]
+    }
+  ],
+  "displayCircles": [
+    "openB",
+    "openC"
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "case1",
+        "at": [
+          -2.3,
+          4.85
+        ],
+        "text": "첫째 경우",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "case2",
+        "at": [
+          -2.3,
+          2.85
+        ],
+        "text": "둘째 경우",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "case3",
+        "at": [
+          -2.3,
+          0.85
+        ],
+        "text": "고립 경우",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "nminus1",
+        "at": [
+          -1,
+          3.35
+        ],
+        "text": "-1",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "nzero",
+        "at": [
+          0,
+          3.35
+        ],
+        "text": "0",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "nfive",
+        "at": [
+          5,
+          1.35
+        ],
+        "text": "5",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "nsix",
+        "at": [
+          6,
+          1.35
+        ],
+        "text": "6",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "nseven",
+        "at": [
+          7,
+          -0.65
+        ],
+        "text": "7",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "caption": "세 경우의 해집합은 첫째 구간 −1 이상 0 미만, 둘째 구간 5 초과 6 이하, 그리고 고립된 값 7을 모두 합친 범위이다.",
+  "accessibilityDescription": "세 줄 수직선 도식이다. 첫째 줄에서는 -1 위치가 채운 점이고 0 위치는 빈 원이며 두 점 사이가 굵다. 둘째 줄에서는 5 위치가 빈 원이고 6 위치는 채운 점이며 그 사이가 굵다. 셋째 줄에는 7 하나만 채운 점으로 있다. 세 줄은 합집합이다.",
+  "sourceQuote": "그러므로 가능한 $a$의 범위는",
+  "sourceConditions": [
+    {
+      "id": "negativeCase",
+      "condition": "a<4일 때 가능한 매개변수 범위 -1≤a<0의 두 끝점은 -1 포함, 0 제외이다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[2]",
+        "displaySegments[1]",
+        "displayPoints",
+        "displayCircles[0]"
+      ]
+    },
+    {
+      "id": "positiveInterval",
+      "condition": "a>4일 때 가능한 연속 범위 5<a≤6의 두 끝점은 5 제외, 6 포함이다.",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[4]",
+        "displaySegments[4]",
+        "displayPoints",
+        "displayCircles[1]"
+      ]
+    },
+    {
+      "id": "isolatedPoint",
+      "condition": "a=7에서 유일한 정수해 x=4가 생기므로 7 하나를 별도 채운 점으로 표시한다.",
+      "mappedTo": [
+        "mathPlan.nodes[8]",
+        "displayPoints",
+        "planeMarks.textLabels[7]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "풀이에서 독립적으로 구한 [-1,0)과 (5,6]을 두 행에서 굵은 선분과 채운/빈 원 끝점으로 나타낸다.",
+    "a=7을 세 번째 행의 채운 점으로 나타내어 고립 해가 연속 구간과 다름을 보여 준다.",
+    "세 행을 같은 수평 눈금에 배치하며 교집합으로 잘못 읽히지 않게 독립 경우라고 표시한다."
+  ],
+  "unmarkedPointNames": [
+    "L1",
+    "B",
+    "R1",
+    "L2",
+    "C",
+    "R2",
+    "L3",
+    "R3"
+  ]
+}
