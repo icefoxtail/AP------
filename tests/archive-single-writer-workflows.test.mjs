@@ -192,7 +192,7 @@ test('actual binding shell checks the registered commit even when main has advan
   assert.equal(f.read('summary'), '', 'a failed check emits no registration completion claim');
 });
 
-test('actual dispatch shell sends one exact SHA and refuses malformed refs before calling GitHub', t => {
+test('actual dispatch shell sends one exact SHA, rejects malformed refs and skips a SHA already sent in this run', t => {
   const f = fixture(t);
   f.put('bin/gh', '#!/usr/bin/env bash\nprintf "%s\\n" "$@" >> "$COMMAND_TRACE"\n', 0o755);
   const command = shell(step(job(writer, 'register'), /name: Dispatch the exact registered snapshot/));
@@ -201,12 +201,43 @@ test('actual dispatch shell sends one exact SHA and refuses malformed refs befor
   assert.equal(result.status, 0, result.stderr);
   assert.deepEqual(f.read('command-trace').trim().split('\n'),
     ['workflow', 'run', 'archive-pages-release.yml', '--ref', 'main', '-f', `registered_main_sha=${sha}`]);
+  for (const earlierOutput of ['CLASSIFY_PAGES_SHA', 'REQUIRED_PAGES_SHA']) {
+    f.put('command-trace', '');
+    const duplicate = f.run(command, { REGISTERED_MAIN_SHA: sha, [earlierOutput]: sha });
+    assert.equal(duplicate.status, 0, duplicate.stderr);
+    assert.equal(f.read('command-trace'), '');
+    const newSnapshot = f.run(command, { REGISTERED_MAIN_SHA: sha, [earlierOutput]: '3'.repeat(40) });
+    assert.equal(newSnapshot.status, 0, newSnapshot.stderr);
+    assert.match(f.read('command-trace'), new RegExp(`registered_main_sha=${sha}`));
+  }
   for (const invalid of ['', 'main', 'refs/heads/main', `${sha}0`]) {
     f.put('command-trace', '');
     const rejected = f.run(command, { REGISTERED_MAIN_SHA: invalid });
     assert.notEqual(rejected.status, 0, invalid || 'empty SHA');
     assert.equal(f.read('command-trace'), '', 'no unbound publication request was sent');
   }
+});
+
+test('required-lane handoff remembers only a successful exact dispatch and recognizes the classify handoff', t => {
+  const f = fixture(t);
+  f.put('bin/git', '#!/usr/bin/env bash\nexit 0\n', 0o755);
+  f.put('bin/node', '#!/usr/bin/env bash\nif [[ "$1" == -p ]]; then echo "${PUBLISHABLE:-true}"; fi\n', 0o755);
+  f.put('bin/gh', '#!/usr/bin/env bash\nprintf "%s\\n" "$@" >> "$COMMAND_TRACE"\nexit "${GH_EXIT:-0}"\n', 0o755);
+  const command = shell(step(job(writer, 'register'), /^        id: publish_required$/m));
+  const sha = '5'.repeat(40);
+  const run = extra => {
+    f.put('command-trace', ''); f.put('output', '');
+    return f.run(command, { FIRST_SAVE_SHA: sha, FIRST_SAVE_RESULT: 'NO_OP', GITHUB_EVENT_NAME: 'push', ...extra });
+  };
+  assert.equal(run({ CLASSIFY_PAGES_SHA: sha }).status, 0);
+  assert.equal(f.read('command-trace') + f.read('output'), '');
+  assert.equal(run({ PUBLISHABLE: 'false' }).status, 0);
+  assert.equal(f.read('command-trace') + f.read('output'), '');
+  assert.equal(run({ GH_EXIT: '7' }).status, 7);
+  assert.equal(f.read('output'), '');
+  assert.equal(run({ CLASSIFY_PAGES_SHA: '4'.repeat(40) }).status, 0);
+  assert.match(f.read('command-trace'), new RegExp(`registered_main_sha=${sha}`));
+  assert.equal(f.read('output'), `dispatched_sha=${sha}\n`);
 });
 
 // An already registered push must not wait behind the register lock; any doubt leaves it to the register job.
@@ -235,12 +266,12 @@ test('classify hands only a push that needs no registration straight to Pages, o
   assert.equal(run('false').status, 0);
   assert.deepEqual(f.read('command-trace').trim().split('\n'),
     ['workflow', 'run', 'archive-pages-release.yml', '--ref', 'main', '-f', `registered_main_sha=${sha}`]);
-  assert.equal(f.read('output'), 'dispatched=true\n');
+  assert.equal(f.read('output'), `dispatched_sha=${sha}\ndispatched=true\n`);
   // Required lanes current but other work pending: publish now, and keep the register job.
   run('true');
   assert.deepEqual(f.read('command-trace').trim().split('\n'),
     ['workflow', 'run', 'archive-pages-release.yml', '--ref', 'main', '-f', `registered_main_sha=${sha}`]);
-  assert.equal(f.read('output'), '', 'the register job is not skipped while other lanes are needed');
+  assert.equal(f.read('output'), `dispatched_sha=${sha}\n`, 'the exact dispatch is remembered and the register job is not skipped');
   for (const [needed, extra] of [['true', { PUBLISHABLE: 'false' }], ['false', { WRITER_FAIL: '1' }], ['false', { PUSH_SHA: 'main' }]]) {
     run(needed, extra);
     assert.equal(f.read('command-trace'), '', 'nothing was dispatched');
