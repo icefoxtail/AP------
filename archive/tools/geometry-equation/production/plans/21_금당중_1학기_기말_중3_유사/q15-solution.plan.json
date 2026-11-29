@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      3,
+      -38,
+      9
+    ],
+    "curves": [
+      {
+        "id": "base",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-3x^2"
+      },
+      {
+        "id": "shift",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-43",
+          "-24",
+          "-3"
+        ],
+        "domain": [
+          "-6",
+          "-2"
+        ],
+        "label": "y=-3(x+4)^2+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-4",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "기준 포물선을 왼쪽 4칸, 위쪽 5칸 평행이동한 결과는 y=−3(x+4)²+5이다.",
+  "accessibilityDescription": "기준 포물선을 왼쪽 4칸, 위쪽 5칸 평행이동한 결과는 y=−3(x+4)²+5이다.",
+  "newVisualInformation": [
+    "두 함수의 정확한 계수와 기하 관계를 별도의 엔진 곡선으로 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y=-3(x+4)^2+5$의 그래프는 $y=-3x^2$의 그래프를 $x$축의 방향으로 $a$만큼, $y$축의 방향으로 $b$만큼 평행이동한 것과 같다. $a, b$에 알맞은 수를 순서대로 바르게 짝지은 것은? [3점]",
+  "sourceConditions": [
+    {
+      "id": "base",
+      "condition": "원함수 y=−3x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "shift",
+      "condition": "왼쪽4, 위쪽5 이동",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "이동된 꼭짓점(−4,5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}
