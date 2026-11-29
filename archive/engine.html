@@ -125,7 +125,7 @@
     <script src="exam-display-title.js?v=20261123-korean-titles-1"></script>
     <script src="student-svg-refresh.js?v=1"></script>
     <script src="js/ap-table-engine.js?v=20261109-ap-table-1"></script>
-    <script src="render-text.js?v=20261121-question-spacing"></script>
+    <script src="render-text.js?v=20261129-solution-chunks-1"></script>
     <script src="print_image_optimizer.js?v=20261030.1"></script>
     <script src="render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
@@ -1308,48 +1308,11 @@ function fitQuestionBox(box) {
 
 function makeSolutionHtmlChunks(html) {
     const host = document.createElement('div');
-    host.innerHTML = html || '';
-    const chunks = [];
-    const pushTextChunks = (text) => {
-        const source = String(text || '');
-        const parts = [];
-        // Complete TeX segments are pagination atoms, even above 260 characters.
-        // The final alternative consumes escapes outside math without treating
-        // an escaped dollar as an opening delimiter.
-        const mathOrEscape = /(\$\$(?:\\[\s\S]|(?!\$\$)[^\\])*?\$\$|\$(?:\\[\s\S]|[^\\$])*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])|\\[\s\S]/g;
-        let cursor = 0;
-        for (const match of source.matchAll(mathOrEscape)) {
-            if (!match[1]) continue;
-            parts.push(...source.slice(cursor, match.index).split(/(\s+)/), match[1]);
-            cursor = match.index + match[1].length;
-        }
-        parts.push(...source.slice(cursor).split(/(\s+)/));
-        let buf = '';
-        for (const part of parts) {
-            if ((buf + part).length > 260 && buf.trim()) {
-                const span = document.createElement('span');
-                span.textContent = buf;
-                chunks.push(span.outerHTML);
-                buf = part;
-            } else {
-                buf += part;
-            }
-        }
-        if (buf) {
-            const span = document.createElement('span');
-            span.textContent = buf;
-            chunks.push(span.outerHTML);
-        }
-    };
-    host.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-            pushTextChunks(node.textContent || '');
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'BR') chunks.push('<br>');
-            else chunks.push(node.outerHTML);
-        }
+    const span = document.createElement('span');
+    return APRenderText.makeSolutionHtmlChunks(html, {
+        parse: source => { host.innerHTML = source; return host.childNodes; },
+        wrapText: text => { span.textContent = text; return span.outerHTML; }
     });
-    return chunks.length ? chunks : [''];
 }
 
 function makeLongSolutionShell(sourceBox, qNo, continuation) {

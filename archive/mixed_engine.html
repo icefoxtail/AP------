@@ -73,7 +73,7 @@
     <script src="exam-display-title.js?v=20261123-korean-titles-1"></script>
     <script src="student-svg-refresh.js?v=1"></script>
     <script src="js/ap-table-engine.js?v=20261109-ap-table-1"></script>
-    <script src="render-text.js?v=20261121-question-spacing"></script>
+    <script src="render-text.js?v=20261129-solution-chunks-1"></script>
     <script src="print_image_optimizer.js?v=20261030.1"></script>
     <script src="render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
@@ -1510,52 +1510,11 @@ function fitQuestionBox(box) {
 
 function makeSolutionHtmlChunks(html) {
     const host = document.createElement('div');
-    const displayMathBlocks = [];
-    const displayMathToken = index => `__AP_SOLUTION_DISPLAY_MATH_${index}__`;
-    const mathProtectedHtml = String(html || '').replace(/\$\$[\s\S]*?\$\$/g, block => {
-        const index = displayMathBlocks.push(block.replace(/<br\s*\/?>/gi, ' ')) - 1;
-        return displayMathToken(index);
-    });
-    const restoreDisplayMath = value => String(value || '').replace(/__AP_SOLUTION_DISPLAY_MATH_(\d+)__/g, (_, index) => displayMathBlocks[Number(index)] || '');
-    host.innerHTML = mathProtectedHtml;
-    const chunks = [];
-    const pushTextChunks = (text) => {
-        const parts = String(text || '').split(/(__AP_SOLUTION_DISPLAY_MATH_\d+__|\$[^$\n]*?\$|\s+)/g);
-        let buf = '';
-        const flush = () => {
-            if (!buf) return;
-            const span = document.createElement('span');
-            span.textContent = buf;
-            chunks.push(span.outerHTML);
-            buf = '';
-        };
-        for (const part of parts) {
-            const mathToken = /^__AP_SOLUTION_DISPLAY_MATH_(\d+)__$/.exec(part);
-            if (mathToken || /^\$[^$\n]*?\$$/.test(part)) {
-                flush();
-                // Text nodes decode HTML entities; escape inline TeX before
-                // inserting it as HTML again so inequalities cannot form tags.
-                chunks.push(mathToken ? displayMathBlocks[Number(mathToken[1])] : part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
-                continue;
-            }
-            if ((buf + part).length > 260 && buf.trim()) {
-                flush();
-                buf = part;
-            } else {
-                buf += part;
-            }
-        }
-        flush();
-    };
-    host.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-            pushTextChunks(node.textContent || '');
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'BR') chunks.push('<br>');
-            else chunks.push(restoreDisplayMath(node.outerHTML));
-        }
-    });
-    return chunks.length ? chunks : [''];
+    const span = document.createElement('span');
+    return APRenderText.makeSolutionHtmlChunks(html, {
+        parse: source => { host.innerHTML = source; return host.childNodes; },
+        wrapText: text => { span.textContent = text; return span.outerHTML; }
+    }, { isolateMath: true });
 }
 
 function makeLongSolutionShell(sourceBox, qNo, continuation) {
