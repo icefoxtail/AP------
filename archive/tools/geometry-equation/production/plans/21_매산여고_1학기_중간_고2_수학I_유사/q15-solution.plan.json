@@ -1,0 +1,26 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": ["5/2", "4", "1"],
+    "phasePi": "1/6",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": ["0", "1/2"],
+      "states": ["CLOSED", "CLOSED"]
+    },
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {"x": ["1/12", "1/3"], "y": ["-3/2", "1", "7/2"]}
+  },
+  "caption": "해설에서 구한 사인함수의 한 주기에서 최대와 최소, 중심선의 높이를 확인한다.",
+  "accessibilityDescription": "진폭 5/2, 중심선 y=1, 주기 π/2인 사인 그래프이다. x=π/3에서 최솟값 -3/2이고 최댓값은 7/2이다.",
+  "sourceQuote": "주기가 $\\frac{\\pi}{2}$이고",
+  "sourceConditions": [
+    {"id": "period", "condition": "주기 π/2이므로 b=4", "mappedTo": "graphPlan.coefficients,graphPlan.sourceDomain"},
+    {"id": "extrema", "condition": "a=5/2, c=1, 최댓값 7/2, 최솟값 -3/2", "mappedTo": "graphPlan.coefficients,graphPlan.keyPoints,graphPlan.axisTickValues.y"},
+    {"id": "point", "condition": "f(π/3)=-3/2", "mappedTo": "graphPlan.phasePi,graphPlan.axisTickValues.x"}
+  ],
+  "newVisualInformation": ["주어진 점과 주기를 만족하는 사인파 한 주기", "중심선·최댓값·최솟값"]
+}
