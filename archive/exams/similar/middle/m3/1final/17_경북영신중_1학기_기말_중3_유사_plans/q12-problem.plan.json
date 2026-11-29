@@ -1,11 +1,110 @@
 {
-  "capability": "SOURCE_COORDINATE_AXES_v1",
-  "curve": "-(x + 2)^2 + 3",
-  "points": {
-    "V": [
-      -2,
-      3
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -2,
+        "y": 3
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Px",
+          "x": "-2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "Py",
+          "x": "0",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "V_pt",
+          "x": "-2",
+          "y": "3",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "sg_x",
+          "from": "V_pt",
+          "to": "Px",
+          "dashed": true
+        },
+        {
+          "id": "sg_y",
+          "from": "V_pt",
+          "to": "Py",
+          "dashed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "cp",
+          "point": "Px",
+          "text": "p",
+          "direction": "S"
+        },
+        {
+          "id": "cq",
+          "point": "Py",
+          "text": "q",
+          "direction": "W"
+        },
+        {
+          "id": "ceq",
+          "point": "V_pt",
+          "text": "y=a(x-p)^2+q",
+          "direction": "NE"
+        }
+      ]
+    },
+    "viewport": [
+      -6,
+      5,
+      -3,
+      5
     ]
   },
-  "caption": "위로 볼록하고 꼭짓점이 제2사분면에 있으며 x축과 두 점에서 만나는 포물선"
+  "caption": "꼭짓점의 좌표가 p, q이고 위로 볼록한 이차함수 그래프이다.",
+  "accessibilityDescription": "좌표평면에 위로 볼록한 포물선이 그려져 있고, 꼭짓점에서 두 축에 내린 수선의 발에 각각 p와 q가 표시되어 있다.",
+  "newVisualInformation": [
+    "꼭짓점이 제2사분면에 있는 포물선",
+    "x축에 p, y축에 q가 표시되어 있다"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 그림은 이차함수 $y = a(x - p)^2 + q$의 그래프이다. 다음 설명 중 옳지 않은 것은? [3.0점]",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
 }

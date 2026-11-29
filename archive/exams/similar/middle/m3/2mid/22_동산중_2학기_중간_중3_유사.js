@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 가로축과 세로축이 있는 좌표평면에 모양이 같은 두 포물선이 위아래로 그려져 있다. 위쪽 포물선 위의 점 A와 아래쪽 포물선 위의 점 B가 같은 세로 위치에 있고, 두 점을 잇는 수직 선분이 보인다.",
+    "solutionImageCaption": "동산중 1번 해설: 같은 x좌표에서 두 포물선의 y값 차이는 항상 7이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 2번 해설: 주어진 이차함수의 꼭짓점과 대칭축을 나타낸 해설 그래프",
+    "solutionImageCaption": "동산중 2번 해설: 주어진 이차함수의 꼭짓점과 대칭축을 나타낸 해설 그래프",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -184,7 +192,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 4번 해설: 주어진 이차함수의 꼭짓점과 대칭축을 나타낸 해설 그래프",
+    "solutionImageCaption": "동산중 4번 해설: 주어진 이차함수의 꼭짓점과 대칭축을 나타낸 해설 그래프",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -320,7 +332,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 7번 해설: 꼭짓점 (-1,-5)와 y절편 -3을 통해 이차항 계수 2를 계산한다.",
+    "solutionImageCaption": "동산중 7번 해설: 꼭짓점 (-1,-5)와 y절편 -3을 통해 이차항 계수 2를 계산한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -368,7 +384,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 8번 해설: 대칭축 x=1을 중심으로 x절편 -1과 3을 대칭으로 확인한다.",
+    "solutionImageCaption": "동산중 8번 해설: 대칭축 x=1을 중심으로 x절편 -1과 3을 대칭으로 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -460,7 +480,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 직각삼각형 ABC가 있고 꼭짓점 C에 직각 표시가 있으며, 변 BC 옆에 a, 변 CA 옆에 b, 변 AB 옆에 c가 적혀 있다.",
+    "solutionImageCaption": "동산중 10번 해설: 각 C가 직각인 직각삼각형 ABC에서 세 변의 길이를 각각 a, b, c로 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -508,7 +532,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 직각삼각형 ABC에서 변 BC 위의 점 D, D에서 AB로 내린 수선 DE와 그 발 E의 직각 표시, 각 BDE의 라벨 x, 변 AC 옆의 5, 변 BC 옆의 12가 보인다.",
+    "solutionImageCaption": "동산중 11번 해설: 각 C가 직각인 직각삼각형 ABC에서 변 BC 위의 점 D와, D에서 변 AB에 내린 수선의 발 E, 각 BDE를 x로 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -554,7 +582,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 중심 O인 사분원의 호 위에 A가 있고, A에서 OD에 내린 수선의 발이 B, D에서 OD에 세운 수선이 C에서 OA와 만난다. OA의 길이는 1이고, 세 각 x, y, z가 표시되어 있다.",
+    "solutionImageCaption": "동산중 12번 해설: 반지름의 길이가 1인 사분원 O에서 호 위의 점 A와, OD에 수직인 AB, CD가 그려져 있다. 각 AOB, OAB, OCD가 각각 x, y, z로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -646,7 +678,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 직각삼각형 ABC의 AB 위 점 D에서 AD와 DC가 같고 ∠CDB는 45°이다.",
+    "solutionImageCaption": "동산중 14번 해설: 직각삼각형 ABC의 AB 위 점 D에서 AD와 DC가 같고 ∠CDB는 45°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -692,7 +728,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 중심이 O이고 반지름이 1인 사분원에서 중심각이 38도인 동경이 원호와 만나는 점에서 밑변에 내린 수선은 길이가 0.6157이고 밑변의 밑선분은 0.7880이며 밑변 끝점에서의 접선은 길이가 0.7813으로 표시되어 있다.",
+    "solutionImageCaption": "동산중 15번 해설: 반지름의 길이가 1인 사분원에서 중심각 38도에 대한 직각삼각형들과 선분의 길이",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -738,7 +778,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC의 꼭짓점 C에 직각 표시가 있고, 꼭짓점 B에 30도 각 표시, 변 AB에 6이 적혀 있다. 꼭짓점 A에서 변 BC로 내려온 선분 AD가 각 A를 같은 크기의 두 각으로 나누고, 변 CD에 x가 적혀 있다.",
+    "solutionImageCaption": "동산중 16번 해설: 직각삼각형 ABC에서 각 C가 90도, 각 B가 30도이고 변 AB의 길이가 6이며, 꼭짓점 A에서 각 A를 이등분하는 선분 AD가 변 BC와 만나는 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -786,7 +830,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC의 세 꼭짓점과 세 변이 있고, 변 AC 옆에 8, 꼭짓점 A에 75의 각 표시, 꼭짓점 C에 60의 각 표시가 보인다.",
+    "solutionImageCaption": "동산중 17번 해설: 삼각형 ABC에서 변 AC의 길이가 8이고 각 A가 75도, 각 C가 60도로 주어진 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -834,7 +882,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 테이프가 겹쳐진 평행사변형 ABCD에서 꼭짓점 B의 내각이 30도로 표시되어 있다.",
+    "solutionImageCaption": "동산중 18번 해설: 폭이 각각 4와 7인 두 종이 테이프가 30도의 각을 이루며 겹쳐진 평행사변형 ABCD",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -880,7 +932,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC에서 변 AB의 길이는 8, 변 BC의 길이는 9이고 각 B의 크기는 60도이다. 삼각형 DEF에서 변 EF의 길이는 6루트3, 변 DF의 길이는 x이고 각 F의 크기는 120도이다.",
+    "solutionImageCaption": "동산중 19번 해설: 넓이가 서로 같은 삼각형 ABC와 삼각형 DEF에서 각 변의 길이와 각의 크기를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -926,7 +982,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 첫 번째 원에서는 중심 O에서 현 AB에 내린 수선 OM의 길이가 8, 현 AB의 길이가 30, 선분 OA의 길이가 x로 표시되어 있고, 두 번째 원에서는 현 AB에 내린 수선 OM의 길이가 6, 선분 AM의 길이가 7, 현 CD에 내린 수선 ON의 길이가 y, 현 CD의 길이가 18로 표시되어 있다.",
+    "solutionImageCaption": "동산중 20번 해설: 두 원 O에서 현과 중심 사이의 수선 및 길이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -974,7 +1034,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 볼록한 호 AB와 그 아래의 현 AB가 있고, 현의 중점 M에 같은 길이 표시가 두 개 있다. M에서 호 위의 점 C까지 수선이 그어져 있고 직각 표시가 있으며, AM 옆에 12, CM 옆에 6이 적혀 있다.",
+    "solutionImageCaption": "동산중 21번 해설: 원의 일부분인 호 AB와 현 AB, 현의 중점 M에서 호 위의 점 C까지 그은 수선 CM을 나타낸 그림이다. 선분 AM의 길이는 12, 선분 CM의 길이는 6으로 주어져 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1022,7 +1086,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 반원의 지름 AB가 가로로 놓여 있고, 양 끝 A, B에서 위로 세운 선분 AC와 BD가 반원에 접하며, 두 선분의 위쪽 끝 C, D를 잇는 선분 CD도 반원에 접한다. A와 B에 직각 표시가 있고 AC 옆에 3, BD 옆에 12가 적혀 있다.",
+    "solutionImageCaption": "동산중 22번 해설: 지름 AB를 가진 반원 O에 세 선분 AC, BD, CD가 접하는 그림이다. 선분 AC의 길이는 3, 선분 BD의 길이는 12로 주어져 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1063,7 +1131,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 동산중 23번 해설: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
+    "solutionImageCaption": "동산중 23번 해설: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1103,7 +1175,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 사각형 ABCD에 대각선 BD가 그려져 있고, 꼭짓점 C에 직각 표시가 있다. 꼭짓점 D의 각 30과 꼭짓점 B의 각 60이 표시되어 있으며, 변 AD에 5, 변 CD에 12가 적혀 있다.",
+    "solutionImageCaption": "동산중 24번 해설: 대각선 BD로 나뉜 사각형 ABCD. 꼭짓점 C가 직각이고, 각 ADB 30, 각 DBC 60, 변 AD 5, 변 CD 12가 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1145,6 +1221,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_동산중_2학기_중간_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/22_동산중_2학기_중간_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 원 안에 사각형 ABCD가 있고 네 변이 원에 접한다. 두 대각선 AC와 BD가 직각으로 만나며, 변 AB 옆에 x, 변 AD 옆에 y, 변 BC 옆에 12, 변 CD 옆에 8이 적혀 있다.",
+    "solutionImageCaption": "동산중 25번 해설: 원 O에 외접하고 두 대각선이 수직으로 만나는 사각형 ABCD에서 변 BC의 길이는 12, 변 CD의 길이는 8이고 변 AB와 변 AD의 길이가 각각 x, y로 표시되어 있다.",
+    "solutionImageSize": "full"
   }
 ];

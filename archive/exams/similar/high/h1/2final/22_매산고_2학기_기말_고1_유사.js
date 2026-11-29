@@ -136,7 +136,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 제곱근 곡선이 (2,5)에서 출발해 오른쪽 아래로 진행하고 (5,2)를 통과한다.",
+    "solutionImageCaption": "정의역의 왼쪽 끝 (2,5)이 치역의 최댓값 5이며 그래프는 오른쪽으로 감소해 (5,2)를 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -362,7 +366,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-108",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 두 제1사분면 쌍곡선 위에 A B C 세 점이 있고 AB는 수평, AC는 수직으로 이어져 넓이 6의 직각삼각형을 만든다.",
+    "solutionImageCaption": "풀이에서 k=9일 때 A(3,1), B(9,1), C(3,3)은 직각삼각형을 이루고 넓이는 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -587,7 +595,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 경계 x=3에서 왼쪽 제곱근 조각은 닫힌 점 (3,-2)로 끝나고, 오른쪽 유리 조각은 x=3에서 아래로 발산하며 두 치역이 겹치지 않는다.",
+    "solutionImageCaption": "p<0, q=-3p, r=-2의 한 대표 p=-1을 사용하면 x≤3의 근호곡선은 (3,-2)를 포함하고 x>3의 유리곡선은 y=-2 아래에서 이어진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -632,7 +644,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-119",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 굽는 첫 제곱근 곡선과 위로 굽는 둘째 제곱근 곡선이 양 끝점 (-4,3), (4,-3)에서 각각 만난다.",
+    "solutionImageCaption": "k의 최댓값 9/2에서 두 제곱근 곡선은 서로 다른 점 (-4,3)과 (4,-3)에서 교차한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -834,7 +850,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-112",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 제2사분면 쌍곡선과 직선의 두 교점 P Q, 원점 O를 세 선분으로 이은 넓이 16의 삼각형이 표시된다.",
+    "solutionImageCaption": "해설로 결정한 k=-12에서 쌍곡선 y=-12/x와 직선 y=x+8의 교점은 P(-6,2), Q(-2,6)이고 △OPQ 넓이는 16이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -873,6 +893,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-102",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 공통점 (3,3)에서 교차하는 두 직선과 x=8에서 서로 다른 높이를 갖는 점 (8,8), (8,-2)가 표시된다.",
+    "solutionImageCaption": "공통 고정점 (3,3)을 지나는 가능한 두 직선 y=x와 y=−x+6을 비교하면 x=8에서 함수값 8과 −2를 확인한다.",
+    "solutionImageSize": "full"
   }
 ];

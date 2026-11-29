@@ -549,7 +549,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "image": "assets/images/17_경북영신중_1학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "문제 풀이에 필요한 그림",
+    "imageSize": "full"
   },
   {
     "id": 13,

@@ -44,7 +44,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 같은 꼭짓점을 갖는 y=-3x², y=-x², y=3x²의 폭과 대칭을 비교한 그림.",
+    "solutionImageCaption": "같은 꼭짓점을 갖는 y=-3x², y=-x², y=3x²의 폭과 대칭을 비교한 그림.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -133,7 +137,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 이차함수의 꼭짓점 (3,-1)과 y절편 2를 표시한 그래프.",
+    "solutionImageCaption": "이차함수의 꼭짓점 (3,-1)과 y절편 2를 표시한 그래프.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -224,7 +232,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점의 포물선을 왼쪽으로 2만큼 이동했을 때 꼭짓점이 (-2,0)이 되는 관계.",
+    "solutionImageCaption": "원점의 포물선을 왼쪽으로 2만큼 이동했을 때 꼭짓점이 (-2,0)이 되는 관계.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -271,7 +283,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 볼록하고 꼭짓점의 x좌표가 양수이며 y절편이 양수인 포물선.",
+    "solutionImageCaption": "위로 볼록하고 꼭짓점의 x좌표가 양수이며 y절편이 양수인 포물선.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -317,7 +333,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 직각삼각형 ABC에서 변 AB 옆의 13, 변 AC 옆의 12, 변 BC 옆의 5, 꼭짓점 C의 직각 표시가 보인다.",
+    "solutionImageCaption": "세 변의 길이가 13, 12, 5인 직각삼각형 ABC 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -454,7 +474,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC에서 꼭짓점 A에서 밑변 BC에 내린 수선의 발이 D이다. 각 B는 45도, 각 C는 60도이고, 각 ADC는 직각이다. 변 AB의 길이는 6루트2 센티미터로 표시되어 있다.",
+    "solutionImageCaption": "각 B가 45도, 각 C가 60도이고 변 AB의 길이가 6루트2 센티미터인 삼각형 ABC에서 꼭짓점 A에서 변 BC에 내린 수선 AD를 나타낸 그림이다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -500,7 +524,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "직선 y=(2/3)x+6의 두 절편 A, B와 원점 O를 이은 직각삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -548,7 +576,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 지면 위의 두 지점 B와 C 사이에 15미터가 적혀 있고, B에서 꼭대기 A를 보는 각은 60도, C에서 보는 각은 45도이다. 탑의 높이를 나타내는 수선에 x미터가 적혀 있다.",
+    "solutionImageCaption": "두 지점 B와 C가 15미터 떨어져 있고, B에서 탑의 꼭대기 A를 올려다본 각이 60도, C에서 올려다본 각이 45도인 그림. 탑의 높이는 x미터로 표시되어 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -644,7 +676,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 지름 AB를 가진 반원 O 위의 점 C와 중심 O를 이은 선분들이 있고, 작은 부채꼴 AOC와 삼각형 OCB에 색이 칠해져 있다. B의 각이 30도로 표시되고 반지름 옆에 8 cm가 적혀 있다.",
+    "solutionImageCaption": "반지름의 길이가 8 cm인 반원 O에서 ∠ABC=30도이고, 부채꼴 AOC와 삼각형 OCB가 색칠되어 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -692,7 +728,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "높이가 8 cm인 직사각형 종이의 접힌 삼각형 ABC에서 AB=BC, ∠ABC=45°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -810,7 +850,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "37°인 직각삼각형에서 대변과 빗변의 비가 sin37°이며 0.6018은 반올림한 값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -848,7 +892,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "cos A=2/5에 대응하는 직각삼각형에서 나머지 변의 길이는 √21이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -930,7 +978,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "민준이 눈높이에서 수평거리 50m, 올려다본 각 42°와 건물의 수직 높이의 관계. 원문은 tan42°를 0.90으로 반올림한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -973,6 +1025,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC의 변 BC에 6센티미터가 적혀 있고, 꼭짓점 B에 60도 각 표시가 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 변 BC의 길이가 6센티미터이고 각 B가 60도인 그림. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   }
 ];

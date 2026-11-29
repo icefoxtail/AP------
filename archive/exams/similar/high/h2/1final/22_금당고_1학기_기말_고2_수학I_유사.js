@@ -619,7 +619,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-018",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_금당고_1학기_기말_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 반원 위 삼각형 ABC의 꼭짓점 C에 직각 표시가 있고, 지름 중점 O로부터 세 점에 이어진 반지름이 보인다. 두 밑각 α,β의 위치는 원문과 같다.",
+    "solutionImageCaption": "지름 AB=6의 중점 O를 표시한다. 원주각 ACB는 직각이고 OA=OB=OC=3이므로 중심각과 두 밑각을 연결해 코사인법칙을 적용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -663,7 +667,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_금당고_1학기_기말_고2_수학I_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 0≤t<2π의 사인곡선과 y=1/2 수평선이 t=π/6과 5π/6에서 만나고, 그 사이가 부등식을 만족한다.",
+    "solutionImageCaption": "t=πx/2^n으로 치환하면 한 주기에서 sin t≥1/2인 부분은 π/6≤t≤5π/6이다. 그 구간을 정수 x의 범위로 되돌린다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

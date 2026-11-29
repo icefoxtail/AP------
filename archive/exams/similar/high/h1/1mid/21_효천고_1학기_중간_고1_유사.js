@@ -315,7 +315,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고1_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선에서 3에 열린 끝점을 놓고 3보다 오른쪽의 실수 범위에 선을 긋는다.",
+    "solutionImageCaption": "D/4=2k−6>0이므로 k>3이다. 3은 포함되지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -405,7 +409,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고1_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 이차함수와 기울기가 음수인 직선이 x=2의 한 점에서 접하고, 꼭짓점은 (5/2,−13/4)이다.",
+    "solutionImageCaption": "k=−1일 때 직선 y=−x−1은 포물선 y=x²−5x+3에 T(2,−3)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -450,7 +458,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 0초에서 높이 3m로 시작한 아래로 열린 포물선이 2초에 11m에 도달했다가 4초에 다시 높이 3m가 된다.",
+    "solutionImageCaption": "가로축 x는 공을 친 후 시간(초), 세로축 y는 공의 높이(m)이며 x=2초에서 최고 높이 11m에 이른다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -630,7 +642,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고1_유사/q14-solution-inside.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선 y=−(x−3)(x−12)이 x축을 3과 12에서 지나지만 절댓값의 안쪽 구간에 속하는 근은 3뿐이다.",
+    "solutionImageCaption": "|x−6|≤3√2인 안쪽 구간에서는 3(x−6)−((x−6)²−18)=0, 즉 −(x−3)(x−12)=0이다. 후보 3,12 중 x=3만 유효하며 전체 실근은 0,3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -927,7 +943,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 세 구간으로 이어진 이차곡선 h에 y=1을 그으면 왼쪽 꺾임점과 중앙 곡선, 오른쪽 곡선에서 세 번 교차한다.",
+    "solutionImageCaption": "h(x)=|x²−2x−3|−x의 꺾임점은 x=−1,3이고 k=1인 수평선은 x=−1,2,4에서 만나 서로 다른 세 근을 준다. k=13/4도 세 근을 만들지만 정수가 아니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
