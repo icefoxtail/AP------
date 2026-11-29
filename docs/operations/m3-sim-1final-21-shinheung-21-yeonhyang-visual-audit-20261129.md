@@ -171,7 +171,7 @@ node archive/tools/geometry-equation/production/render-plan.mjs \
 - 제작 PR **[#3588](https://github.com/icefoxtail/AP------/pull/3588)** 정상 MERGED, 병합 SHA **`27ac02bc39c5f49f7be5276eb15861459fc1acf2`**. PR head `07ae6aac525bdb0dd50b140a3330638192eccd72`, base `f76aebb14ca9845fdb28451180f5985a8ca40309`. 로컬 작업 브랜치 커밋의 파일 tree SHA `f541d8275df92cbf6c1ca15a007d63fce7a9b9bb`와 GitHub 정상 전용 브랜치에 업로드한 tree SHA도 동일했다. 본체 main 직접 커밋 없음.
 - **병합 직전** `origin/main` 재-fetch SHA `f76aebb14ca9845fdb28451180f5985a8ca40309` (이동 없음); 공식 두 폴더 Git tree 실행형 plan 여전히 **0개**. 열린 PR **89/89건**의 실제 changed-file 페이지 전수 재조회 **3,595경로 / 고유 3,454**, 누락 0, 이 PR #3588 자기 변경 16개를 제외한 **외부 직접 충돌 0건**. PR의 mergeable=true를 확인하고 force나 보호 우회 없이 GitHub 정상 merge API로 성공했다.
 - 병합 직후 다시 fetch한 원격 main SHA **`27ac02bc39c5f49f7be5276eb15861459fc1acf2`**. 각 파일을 `git show origin/main:<전체 파일 경로>`로 **16개 각각 실제 내용 readback**하고, 로컬 원본과 원격 읽은 내용에 Git `blob <byte-length>\\0<bytes>` 해시를 독립 계산해 비교: **고유 변경 16 / 원격 개별 내용 16 / SHA 일치 16 / 불일치 0 / 읽기 실패 0**.
-- 별도 증거 보완 PR은 이 사후 정보만 **동일 감사 문서 1개에 추가**한다. 새 production plan·다른 시험지 원본·큐는 이 단계에서 수정하지 않는다. 보완 PR 번호·병합 SHA 및 보완 후 최종 원격 main은 그 PR이 실제로 병합된 뒤 수행 보고에도 기재한다.
+- 별도 증거 보완 PR **[#3590](https://github.com/icefoxtail/AP------/pull/3590)**은 이 사후 정보만 **동일 감사 문서 1개에 추가**한다. 새 production plan·다른 시험지 원본·큐는 이 단계에서 수정하지 않는다. 보완 PR의 병합 SHA 및 보완 후 최종 원격 main은 그 PR이 실제로 병합된 뒤 수행 보고에도 기재한다.
 
 **제작 PR #3588의 16개 파일별 실제 원격 Git blob SHA:** 각 행에서 `local SHA = remote readback SHA`. 아래는 base ref의 tree SHA만 나열한 것이 아니라 원격 main의 **개별 파일 실제 바이트**를 다시 읽은 값이다.
 
