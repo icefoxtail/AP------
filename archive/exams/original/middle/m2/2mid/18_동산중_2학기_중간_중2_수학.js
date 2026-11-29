@@ -101,6 +101,9 @@ window.examData = {
   },
   {
     "id": 3,
+    "imageSize": "full",
+    "imageCaption": "일차방정식 y-ax+b=0의 그래프는 오른쪽 위로 향하고 y축의 음의 부분과 만나는 직선이다.",
+    "imageAlt": "좌표평면에 오른쪽 위로 향하는 직선이 있고, 이 직선은 y축의 원점 아래 부분과 x축의 원점 오른쪽 부분을 지난다.",
     "number": 3,
     "type": "MULTIPLE_CHOICE",
     "questionType": "객관식",
@@ -123,7 +126,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "<p>일차방정식 $y-ax+b=0$의 그래프가 다음 그림과 같을 때, $a$, $b$의 부호는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q03.png\" alt=\"오른쪽 위로 향하고 음의 y절편을 갖는 일차방정식 y-ax+b=0의 직선 그래프\" /></p>",
+    "question": "<p>일차방정식 $y-ax+b=0$의 그래프가 다음 그림과 같을 때, $a$, $b$의 부호는?</p>",
     "choices": [
       "$a < 0$, $b < 0$",
       "$a < 0$, $b > 0$",
@@ -133,7 +136,7 @@ window.examData = {
     ],
     "answer": "④",
     "solution": "<p>조건: 일차방정식 $y-ax+b=0$의 그래프가 오른쪽 위를 향하고 $y$축의 음의 부분과 만납니다.<br/>구할 대상: 상수 $a$와 $b$의 부호를 구합니다.</p><p>1) 방정식을 $y = mx + n$ 형태로 변형합니다: $y = ax - b$.<br/>2) 기울기 $a$의 부호는 직선의 방향(오른쪽 위 또는 오른쪽 아래)으로 결정합니다.<br/>3) $y$절편 $-b$의 부호는 $y$축과의 교점 위치(원점 위 또는 아래)로 결정합니다.</p><p>방정식을 정리하면:<br/>$$y = ax - b$$<br/>그래프를 관찰하면:<br/>1) 직선이 오른쪽 위로 향하므로 기울기는 양수입니다:<br/>$$a > 0$$<br/>2) $y$축과의 교점($y$절편)이 $x$축보다 아래쪽(음의 영역)에 위치하므로:<br/>$$\\text{y절편} = -b < 0$$<br/>양변에 $-1$을 곱하면 부등호 방향이 바뀌므로:<br/>$$b > 0$$<br/>따라서 $a > 0$, $b > 0$입니다.</p><p>① $a < 0$, $b < 0$: 거짓<br/>② $a < 0$, $b > 0$: 거짓<br/>③ $a > 0$, $b < 0$: 거짓<br/>④ $a > 0$, $b > 0$: 참 (정확히 일치)<br/>⑤ $a > 0$, $b = 0$: 거짓</p><p>따라서 정답은 ④입니다.</p>",
-    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q03.png",
+    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q3-problem-reconstructed.svg",
     "accessibility": "오른쪽 위로 향하고 음의 y절편을 갖는 일차방정식 y-ax+b=0의 직선 그래프",
     "crossConceptKeys": [],
     "conditionKeys": [],
@@ -152,6 +155,9 @@ window.examData = {
   },
   {
     "id": 4,
+    "imageSize": "full",
+    "imageCaption": "직선 y=x+6과 y축의 교점 A, 두 직선 y=x, y=x+6이 직선 x=3과 만나는 점 B, C로 이루어진 삼각형 ABC이다.",
+    "imageAlt": "평행한 두 직선 y=x와 y=x+6, 세로 직선 x=3이 있다. y축 위의 A와 x=3 위의 B, C를 이은 삼각형 ABC가 있다.",
     "number": 4,
     "type": "MULTIPLE_CHOICE",
     "questionType": "객관식",
@@ -174,7 +180,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "<p>다음 그림과 같이 직선 $y=x+6$과 $y$축의 교점은 $\\text{A}$이고, 두 직선 $y=x$, $y=x+6$과 직선 $x=3$의 교점을 각각 $\\text{B}$, $\\text{C}$라 할 때, 삼각형 $\\text{ABC}$의 넓이는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q04.png\" alt=\"직선 y=x+6과 y축의 교점 A, 직선 y=x와 y=x+6 및 x=3의 교점 B와 C로 이루어진 삼각형 ABC의 넓이를 구하는 그래프\" /></p>",
+    "question": "<p>다음 그림과 같이 직선 $y=x+6$과 $y$축의 교점은 $\\text{A}$이고, 두 직선 $y=x$, $y=x+6$과 직선 $x=3$의 교점을 각각 $\\text{B}$, $\\text{C}$라 할 때, 삼각형 $\\text{ABC}$의 넓이는?</p>",
     "choices": [
       "$7$",
       "$8$",
@@ -184,7 +190,7 @@ window.examData = {
     ],
     "answer": "③",
     "solution": "<p>조건: 직선 $y=x+6$과 $y$축의 교점은 $\\text{A}$이고, 두 직선 $y=x$, $y=x+6$과 직선 $x=3$의 교점은 각각 $\\text{B}, \\text{C}$입니다.<br/>구할 대상: 삼각형 $\\text{ABC}$의 넓이를 구합니다.</p><p>1) 각 교점 $\\text{A}, \\text{B}, \\text{C}$의 좌표를 구합니다.<br/>2) 점 $\\text{B}$와 $\\text{C}$가 수직선 $x=3$ 위에 있으므로 선분 $\\overline{\\text{BC}}$를 밑변으로 잡고, 점 $\\text{A}$의 $x$좌표와 $x=3$ 사이의 거리를 높이로 계산합니다.</p><p>각 점의 좌표를 계산합니다:<br/>- 점 $\\text{A}$: $y=x+6$의 $y$절편이므로 $\\text{A}(0, 6)$<br/>- 점 $\\text{B}$: $y=x$에 $x=3$ 대입 $\\implies y=3$, 따라서 $\\text{B}(3, 3)$<br/>- 점 $\\text{C}$: $y=x+6$에 $x=3$ 대입 $\\implies y=3+6=9$, 따라서 $\\text{C}(3, 9)$<br/>밑변 $\\overline{\\text{BC}}$의 길이는 두 점의 $y$좌표의 차입니다:<br/>$$\\overline{\\text{BC}} = 9 - 3 = 6$$<br/>점 $\\text{A}(0, 6)$에서 직선 $x=3$까지의 수직 거리가 높이이므로:<br/>$$\\text{높이} = 3 - 0 = 3$$<br/>따라서 삼각형 $\\text{ABC}$의 넓이 $S$는 다음과 같습니다:<br/>$$S = \\frac{1}{2} \\times \\text{밑변} \\times \\text{높이} = \\frac{1}{2} \\times 6 \\times 3 = 9$$</p><p>① $7$: 거짓<br/>② $8$: 거짓<br/>③ $9$: 참 (계산 결과와 일치)<br/>④ $10$: 거짓<br/>⑤ $11$: 거짓</p><p>따라서 정답은 ③입니다.</p>",
-    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q04.png",
+    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q4-problem-reconstructed.svg",
     "accessibility": "직선 y=x+6과 y축의 교점 A, 직선 y=x와 y=x+6 및 x=3의 교점 B와 C로 이루어진 삼각형 ABC의 넓이를 구하는 그래프",
     "crossConceptKeys": [
       "CC_FUNCTION_VALUE"
@@ -349,6 +355,9 @@ window.examData = {
   },
   {
     "id": 8,
+    "imageSize": "full",
+    "imageCaption": "앞과 뒤, 통로 양쪽 좌석과 가운데 생략 표시가 있는 관광버스 좌석 배치도이다.",
+    "imageAlt": "왼쪽이 버스 앞이고 오른쪽이 뒤이다. 통로 양쪽에 좌석이 놓여 있으며 중간은 생략 표시가 있다. 뒤쪽 끝에는 통로를 가로질러 좌석이 나란히 있다.",
     "number": 8,
     "type": "MULTIPLE_CHOICE",
     "questionType": "객관식",
@@ -371,7 +380,7 @@ window.examData = {
     ],
     "hasVisual": true,
     "sourceParity": "EXACT",
-    "question": "<p>우리 학교 2학년 1반은 다음 그림과 같은 45인승 관광버스를 타고 수학여행을 가려고 한다. 버스의 좌석을 제비뽑기하여 앉는다고 할 때, 해현이가 가장 뒷줄에 앉게 될 확률은?<br>(단, 학생들이 앉을 수 있는 좌석의 수는 45이다.)<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q08.png\" alt=\"학생용 45인승 관광버스의 좌석 배치도에서 맨 뒷줄 좌석의 배치를 나타낸 그림\" /></p>",
+    "question": "<p>우리 학교 2학년 1반은 다음 그림과 같은 45인승 관광버스를 타고 수학여행을 가려고 한다. 버스의 좌석을 제비뽑기하여 앉는다고 할 때, 해현이가 가장 뒷줄에 앉게 될 확률은?<br>(단, 학생들이 앉을 수 있는 좌석의 수는 45이다.)</p>",
     "choices": [
       "$\\frac{1}{45}$",
       "$\\frac{2}{45}$",
@@ -381,7 +390,7 @@ window.examData = {
     ],
     "answer": "③",
     "solution": "<p>조건: 45인승 관광버스의 좌석 45개를 제비뽑기로 배정합니다.<br/>구할 대상: 해현이가 '가장 뒷줄'에 앉게 될 확률을 구합니다.</p><p>1) 표준 45인승 관광버스는 통로 좌우로 2석씩 10줄(40석)과 가장 뒷줄의 5석으로 총 45석을 구성합니다.<br/>2) 따라서 가장 뒷줄에 있는 좌석의 수는 5개입니다.<br/>3) 확률 = $\\dfrac{\\text{가장 뒷줄 좌석 수}}{\\text{전체 좌석 수}}$입니다.</p><p>전체 좌석의 수는 45개입니다.<br/>그림에서 가장 뒷줄에 연속하여 배치된 좌석의 수는 5개입니다.<br/>따라서 해현이가 가장 뒷줄에 앉게 될 확률은 다음과 같습니다:<br/>$$\\text{확률} = \\frac{5}{45} = \\frac{1}{9}$$</p><p>① $\\frac{1}{45}$: 거짓<br/>② $\\frac{2}{45}$: 거짓<br/>③ $\\frac{1}{9}$: 참 (계산 결과와 일치)<br/>④ $\\frac{1}{5}$: 거짓<br/>⑤ $\\frac{2}{9}$: 거짓</p><p>따라서 정답은 ③입니다.</p>",
-    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q08.png",
+    "image": "assets/images/18_동산중_2학기_중간_중2_수학/q8-problem-reconstructed.svg",
     "accessibility": "학생용 45인승 관광버스의 좌석 배치도에서 맨 뒷줄 좌석의 배치를 나타낸 그림",
     "crossConceptKeys": [],
     "conditionKeys": [],

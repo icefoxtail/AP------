@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -2,
+      12
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f0",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=x+6"
+      },
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=x"
+      }
+    ],
+    "overlays": {
+      "lines": [
+        {
+          "id": "v3",
+          "x": "3",
+          "label": "x=3"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "6"
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "3"
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "sAC",
+          "from": "A",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "직선 y=x+6과 y축의 교점 A, 두 직선 y=x, y=x+6이 직선 x=3과 만나는 점 B, C로 이루어진 삼각형 ABC이다.",
+  "accessibilityDescription": "평행한 두 직선 y=x와 y=x+6, 세로 직선 x=3이 있다. y축 위의 A와 x=3 위의 B, C를 이은 삼각형 ABC가 있다.",
+  "newVisualInformation": [
+    "흐린 원본의 두 직선, x=3, 점 A, B, C를 다시 그림, 좌표 값은 쓰지 않음"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "<p>다음 그림과 같이 직선 $y=x+6$과 $y$축의 교점은 $\\text{A}$이고, 두 직선 $y=x$, $y=x+6$과 직선 $x=3$의 교점을 각각 $\\text{B}$, $\\text{C}$라 할 때, 삼각형 $\\text{ABC}$의 넓이는?<br><img src=\"assets/images/18_동산중_2학기_중간_중2_수학/q04.png\" alt=\"직선 y=x+6과 y축의 교점 A, 직선 y=x와 y=x+6 및 x=3의 교점 B와 C로 이루어진 삼각형 ABC의 넓이를 구하는 그래프\" /></p>",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}
