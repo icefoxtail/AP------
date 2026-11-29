@@ -1064,7 +1064,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-296",
     "sourceQid": 19,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q19-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_기말_고1_유사/q19-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q19-solution.plan.json",
     "solutionImage": "assets/images/26_복성고_1학기_기말_고1_유사/q19-solution.svg",
     "solutionImageAlt": "해설 그림: 네 점 A, B, C, D가 선으로 이어져 있고, A와 C, A와 B, B와 C, A와 D, C와 D가 연결되어 있으며 B와 D 사이에는 선이 없다.",
