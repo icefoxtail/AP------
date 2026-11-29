@@ -1,0 +1,43 @@
+name: Archive Pages deployment signal
+
+on:
+  workflow_call:
+    outputs:
+      audit:
+        description: Run the live audit unless the exact Pages attempt skipped deployment
+        value: ${{ jobs.release.outputs.audit }}
+
+permissions:
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      audit: ${{ steps.inspect.outputs.audit }}
+    steps:
+      - name: Read the deploy job for this release attempt
+        id: inspect
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: ${{ github.event.workflow_run.id }}
+          RELEASE_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          audit=true
+          if [[ "$RELEASE_RUN_ID" =~ ^[1-9][0-9]*$ && "$RELEASE_RUN_ATTEMPT" =~ ^[1-9][0-9]*$ ]]; then
+            outcome="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN_ID/attempts/$RELEASE_RUN_ATTEMPT/jobs?per_page=100" --jq '
+              [.jobs[] | select(.name == "Deploy the verified student release")] as $deployment |
+              if .total_count <= 100 and ($deployment | length) == 1 and $deployment[0].status == "completed" then
+                $deployment[0].conclusion
+              else "unknown" end
+            ')" || outcome=unknown
+            if [[ "$outcome" == skipped ]]; then
+              audit=false
+              echo 'This Pages attempt skipped deployment. No new public release to audit.'
+            elif [[ "$outcome" != success ]]; then
+              echo '::warning::Deployment outcome unavailable. Run the public audit.'
+            fi
+          fi
+          printf 'audit=%s\n' "$audit" >> "$GITHUB_OUTPUT"

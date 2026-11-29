@@ -1001,7 +1001,11 @@ window.questionBank = [
     "sourceQid": 23,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q23",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계_유사2_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계_유사2_plans/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사2/q23-solution.svg",
+    "solutionImageAlt": "최초 상품 선택(1/5)은 유지 시 성공, 교체 시 실패한다. 최초 빈 문(4/5)이면 남은 두 문 중 하나를 무작위로 택할 때 교체 성공 확률은 1/2이므로 4/5×1/2=2/5이다.",
+    "solutionImageCaption": "최초 상품 선택(1/5)은 유지 시 성공, 교체 시 실패한다. 최초 빈 문(4/5)이면 남은 두 문 중 하나를 무작위로 택할 때 교체 성공 확률은 1/2이므로 4/5×1/2=2/5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

@@ -80,7 +80,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_100_산술평균기하평균을이용한tanθ의최댓값_고2_유형은행1/q02-problem.svg",
+    "imageAlt": "A와 B가 양의 세로축, C가 양의 가로축에 있고 두 시선 CA, CB가 각을 이룬다. C의 거리는 임의의 양수 대표값이다.",
+    "imageCaption": "A와 B가 양의 세로축, C가 양의 가로축에 있고 두 시선 CA, CB가 각을 이룬다. C의 거리는 임의의 양수 대표값이다.",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -121,7 +125,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_100_산술평균기하평균을이용한tanθ의최댓값_고2_유형은행1/q03-problem.svg",
+    "imageAlt": "양의 가로축 위 A(9,0), B(25,0)과 양의 세로축 위 P(0,y)에서 두 시선 PA, PB가 각을 이룬다.",
+    "imageCaption": "양의 가로축 위 A(9,0), B(25,0)과 양의 세로축 위 P(0,y)에서 두 시선 PA, PB가 각을 이룬다.",
+    "imageSize": "full"
   },
   {
     "id": 4,
@@ -160,7 +168,11 @@ window.questionBank = [
       "CC_TRIG_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_100_산술평균기하평균을이용한tanθ의최댓값_고2_유형은행1/q04-problem.svg",
+    "imageAlt": "수평 지면 PC와 수직 받침대 CB=4m, 조형물 BA=12m를 그리고 P에서 A, B로 향하는 시선 사이 θ를 표시한다.",
+    "imageCaption": "수평 지면 PC와 수직 받침대 CB=4m, 조형물 BA=12m를 그리고 P에서 A, B로 향하는 시선 사이 θ를 표시한다.",
+    "imageSize": "full"
   },
   {
     "id": 5,
@@ -199,7 +211,11 @@ window.questionBank = [
       "CC_TRIG_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_100_산술평균기하평균을이용한tanθ의최댓값_고2_유형은행1/q05-problem.svg",
+    "imageAlt": "지면에서 수직 높이 5m의 받침대와 그 위 높이 15m의 조형물, 두 시선 PA와 PB를 그린다.",
+    "imageCaption": "지면에서 수직 높이 5m의 받침대와 그 위 높이 15m의 조형물, 두 시선 PA와 PB를 그린다.",
+    "imageSize": "full"
   },
   {
     "id": 6,
@@ -238,6 +254,10 @@ window.questionBank = [
       "CC_TRIG_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_100_산술평균기하평균을이용한tanθ의최댓값_고2_유형은행1/q06-problem.svg",
+    "imageAlt": "수평 지면의 P에서 벽의 9m 지점 A와 25m 지점 B로 향하는 시선 사이 θ, 건물 밑 C를 표시한다.",
+    "imageCaption": "수평 지면의 P에서 벽의 9m 지점 A와 25m 지점 B로 향하는 시선 사이 θ, 건물 밑 C를 표시한다.",
+    "imageSize": "full"
   }
 ];

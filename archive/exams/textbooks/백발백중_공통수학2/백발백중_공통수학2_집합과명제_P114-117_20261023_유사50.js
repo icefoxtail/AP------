@@ -2375,8 +2375,8 @@ window.questionBank = [
     "problemImage": "assets/images/백발백중_공통수학2_집합과명제_P114-117_20261023_유사50/BV-BAKBAL-H-COM2-P116-Q13-T1-R1-problem.svg",
     "problemImageAlt": "문항 도형",
     "problemImageSize": "large",
-    "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P114-117_20261023_유사50/BV-BAKBAL-H-COM2-P116-Q13-T1-R1-solution.svg",
-    "solutionImageAlt": "풀이 도형",
+    "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P114-117_20261023_유사50/BV-BAKBAL-H-COM2-P116-Q13-T1-R1-solution-engine.svg",
+    "solutionImageAlt": "B와 C의 공통부분 중 A에 속하지 않는 영역을 색칠한 벤 다이어그램.",
     "solutionImageSize": "large"
   },
   {
@@ -2445,8 +2445,8 @@ window.questionBank = [
     "problemImage": "assets/images/백발백중_공통수학2_집합과명제_P114-117_20261023_유사50/BV-BAKBAL-H-COM2-P116-Q13-S1-R1-problem.svg",
     "problemImageAlt": "문항 도형",
     "problemImageSize": "large",
-    "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P114-117_20261023_유사50/BV-BAKBAL-H-COM2-P116-Q13-S1-R1-solution.svg",
-    "solutionImageAlt": "풀이 도형",
+    "solutionImage": "assets/images/백발백중_공통수학2_집합과명제_P114-117_20261023_유사50/BV-BAKBAL-H-COM2-P116-Q13-S1-R1-solution-engine.svg",
+    "solutionImageAlt": "A와 B의 공통부분 중 C에 속하지 않는 영역을 색칠한 벤 다이어그램.",
     "solutionImageSize": "large"
   },
   {

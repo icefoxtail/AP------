@@ -975,7 +975,7 @@ if (args.length) {
   ];
   assembleQuestionMetadata();
   const onResult = summary => writeShardResult({ mode: 'scoped', ...summary });
-  if (runScopedTests({ root, scopeFile: args[1], availableCommands, shard, onResult })) return;
+  if (runScopedTests({ root, scopeFile: args[1], expectedEventName: process.env.GITHUB_EVENT_NAME, availableCommands, shard, onResult })) return;
 }
 assembleQuestionMetadata();
 

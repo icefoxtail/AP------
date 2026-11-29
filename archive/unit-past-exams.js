@@ -1450,7 +1450,15 @@
   function gridBuildTree(profileId, catalog) {
     const api = treeApi();
     if (!api) return null;
-    try { return api.createTree(profileId, catalog.units); } catch (error) { console.warn('[unit-past] 중단원 목록을 만들지 못해 대단원만 보입니다.', error); return null; }
+    try {
+      // 소단원 행은 기출이 비어도 보충 문항을 고를 수 있어야 한다. 출처·난이도별 숫자는 표에서 따로 센다.
+      const units = core.getProfile(profileId).id.startsWith('h')
+        ? catalog.units.map(unit => unit.supplementRecords.length
+          ? { ...unit, selectableRecords: unit.selectableRecords.concat(unit.supplementRecords) }
+          : unit)
+        : catalog.units;
+      return api.createTree(profileId, units);
+    } catch (error) { console.warn('[unit-past] 중단원 목록을 만들지 못해 대단원만 보입니다.', error); return null; }
   }
   function gridCatalogFor(profileId) {
     let entry = G.catalogs.get(profileId);
@@ -1572,6 +1580,8 @@
   // 기출이 모자랄 때만 보충 등급 샤드를 받는다: 지금 과목에 기출 20문항 미만 단원이 있거나, 고른 칸이 모자라거나(칸마다 N),
   // "전부"인데 한 권(20문항)에 못 미칠 때. 받는 동안 칸의 "+m"은 비어 있다가 받은 뒤 같은 선택으로 다시 그린다.
   const supplementAsked = new Set();
+  // 받기에 실패한 학년: 클릭마다 다시 요청하지 않고 출처 칸에 안내와 "다시 시도"를 둔다(gridSupplementRetry).
+  const supplementFailed = new Set();
   function gridNeedsSupplements() {
     if (!G.pool.tiers.size || !state.catalog) return false;
     if (state.catalog.units.some(unit => unit.course === G.course && (unit.selectableCount || 0) < GRID_SHORT_ORIGINALS)) return true;
@@ -1590,7 +1600,19 @@
     shardLoadKeys(keys).then(() => {
       G.catalogs.delete(profileId);
       if (G.profileId === profileId && !state.busyKey && G.view !== 'edit') gridSelectGrade(profileId, { fromPopstate: true, course: G.course, view: G.view });
-    }, error => { supplementAsked.delete(profileId); console.warn('[unit-past] 보충 자료를 받지 못해 기출만 씁니다.', error); });
+    }, error => {
+      supplementFailed.add(profileId);
+      console.warn('[unit-past] 보충 자료를 받지 못해 기출만 씁니다.', error);
+      if (G.profileId === profileId) gridPatch('ug-pool', gridPoolHtml());
+    });
+  }
+  function gridSupplementRetry() {
+    const profileId = G.profileId;
+    if (!profileId || !supplementFailed.has(profileId)) return;
+    supplementFailed.delete(profileId);
+    supplementAsked.delete(profileId);
+    gridPatch('ug-pool', gridPoolHtml());
+    gridEnsureSupplements();
   }
   // 옛 3단계 화면이 쓰던 주소 값. 옛 즐겨찾기로 열려도 표 화면이 이 값을 주소에서 지운다(grade·course·unit만 이어받는다).
   const LEGACY_URL_PARAMS = [
@@ -2615,7 +2637,10 @@
     const help = !G.pool.tiers.size ? '기출만 씁니다.' : mode === 'mix'
       ? '켠 출처를 기출과 섞어 고릅니다. 같은 유형은 겹치지 않게, 원본과 그 유사 문항은 한 문제지에 같이 넣지 않습니다.'
       : '기출을 먼저 쓰고, 모자란 만큼만 켠 출처에서 차례로 채웁니다(칸마다 N문항이면 칸마다, 전부면 한 권 20문항까지).';
-    return `<fieldset class="ug-amount ug-pool"><legend>출처</legend>${radio('fill', '기출 먼저')}${radio('mix', '섞어서')}<div class="ug-tiers" role="group" aria-label="기출 밖 출처"><span class="ug-tier is-on is-fixed">기출</span>${chips}</div><p class="ug-amount-help">${help}</p></fieldset>`;
+    const failed = G.pool.tiers.size && supplementFailed.has(G.profileId)
+      ? `<p class="ug-types-help">기출 밖 문항을 더 받아 오지 못했습니다. 지금은 받아 둔 문항만 씁니다.</p><button type="button" class="ug-link-btn" data-focus="g:supretry" onclick="UnitPastExams.gridSupplementRetry()">다시 시도</button>`
+      : '';
+    return `<fieldset class="ug-amount ug-pool"><legend>출처</legend>${radio('fill', '기출 먼저')}${radio('mix', '섞어서')}<div class="ug-tiers" role="group" aria-label="기출 밖 출처"><span class="ug-tier is-on is-fixed">기출</span>${chips}</div><p class="ug-amount-help">${help}</p>${failed}</fieldset>`;
   }
   function gridPoolChanged() {
     gridApplyCounts();
@@ -2764,6 +2789,6 @@
     if (window.Archive2Assign && typeof window.Archive2Assign.handlePopState === 'function' && window.Archive2Assign.handlePopState()) return;
     if (state.ready) gridRestoreFromUrl();
   });
-  window.UnitPastExams = { init, renderSafeFallback, renderGrid, gridRestoreFromUrl, gridPickGradeEarly, gridOpenEdit, gridLeaveEdit, gridSelectGrade, gridClearGrade, gridSetCourse, gridSetSrc, gridSetRange, gridSchoolQuery, gridSchoolKey, gridAddSchool, gridRemoveSchool, gridSchoolEdit, gridCondOpen, gridCondClose, gridCondReset, gridTypesOffAll, gridToggleCell, gridToggleOpen, gridToggleType, gridResetTypes, gridToggleUnit, gridApplyStep, gridClear, gridSetAmount, gridSetPoolMode, gridTogglePoolTier, gridSetPer, gridStepPer, gridSetOrder, gridShowPapers, gridBack, gridTargetClass, gridTargetStudent, gridTargetExclude, gridTargetRetry, gridTargetOpened, gridTargetForget, gridPickNext, selectPreviewPaper, tunePreviewFrame, updatePrintHeaderOption, toggleQuestionEditMode, selectPreviewQuestion, setReplacementFilter, setReplacementCandidatePage, quickReplaceSelectedQuestion, replaceSelectedQuestion, undoLastQuestionReplacement, printPaper, assignPaper, assignAllPapers, openPaperInCompose, composeEntryUrl };
+  window.UnitPastExams = { init, renderSafeFallback, renderGrid, gridRestoreFromUrl, gridPickGradeEarly, gridOpenEdit, gridLeaveEdit, gridSelectGrade, gridClearGrade, gridSetCourse, gridSetSrc, gridSetRange, gridSchoolQuery, gridSchoolKey, gridAddSchool, gridRemoveSchool, gridSchoolEdit, gridCondOpen, gridCondClose, gridCondReset, gridTypesOffAll, gridToggleCell, gridToggleOpen, gridToggleType, gridResetTypes, gridToggleUnit, gridApplyStep, gridClear, gridSetAmount, gridSetPoolMode, gridTogglePoolTier, gridSetPer, gridStepPer, gridSetOrder, gridShowPapers, gridBack, gridTargetClass, gridTargetStudent, gridTargetExclude, gridTargetRetry, gridSupplementRetry, gridTargetOpened, gridTargetForget, gridPickNext, selectPreviewPaper, tunePreviewFrame, updatePrintHeaderOption, toggleQuestionEditMode, selectPreviewQuestion, setReplacementFilter, setReplacementCandidatePage, quickReplaceSelectedQuestion, replaceSelectedQuestion, undoLastQuestionReplacement, printPaper, assignPaper, assignAllPapers, openPaperInCompose, composeEntryUrl };
   window.High1UnitPastExams = window.UnitPastExams;
 })();

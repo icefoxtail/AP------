@@ -1002,6 +1002,7 @@
         dedupeWrongItemsBySource,
         buildStudentWrongItems,
         buildExamCohortCounts,
+        buildClassSourceCohorts,
         buildGradeWrongSource,
         buildClassWrongItems,
         buildPayload,

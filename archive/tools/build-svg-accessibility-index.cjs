@@ -264,7 +264,14 @@ function productionRows(manifest, repoRoot, scopeOptions) {
   // --base에 없던 경로(새 파일)인가. 옛 엔진이 표기 없이 낸 그림이 있는 신규 경로 표지는 새 파일일 때만 엔진 산출물로 본다.
   const isNewPath = createBaseAssetLookup(repoRoot, scope.baseRef);
   for (const assetRef of scope.changedSvgRefs) {
-    const bytes = fs.readFileSync(path.resolve(repoRoot, 'archive', assetRef));
+    let bytes;
+    try {
+      bytes = fs.readFileSync(path.resolve(repoRoot, 'archive', assetRef));
+    } catch (error) {
+      // Deleted paths have no text to scan. Current source and manifest bindings are validated below.
+      if (error.code === 'ENOENT') continue;
+      throw error;
+    }
     assertSvgStudentLanguage(bytes.toString('utf8'), { assetRef, advisory, newPath: () => isNewPath(assetRef) });
   }
   const byKey = new Map();

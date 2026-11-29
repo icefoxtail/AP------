@@ -1,0 +1,29 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      },
+      {
+        "id": "C"
+      }
+    ],
+    "shade": "(B∩C)-A"
+  },
+  "caption": "두 집합의 공통 부분에서 다른 집합에 속하는 부분을 제외한다: (B∩C)-A",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "문제 그림은 B∩C에서 A에 속하는 부분을 제외한 영역을 색칠한다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "B∩C에서 A를 제외한 영역을 표시한다."
+  ]
+}

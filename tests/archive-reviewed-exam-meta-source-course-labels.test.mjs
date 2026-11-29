@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
+import vm from "node:vm";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -13,6 +13,10 @@ test("reviewed exam Meta registration resolves the existing Common Math 1 H22-C-
   const sourceArchiveFile = "original/high/h1/2mid/26_매산고_2학기_중간_고1_기출.js";
   const sourcePath = path.join(root, "archive", "exams", sourceArchiveFile);
   const bytes = fs.readFileSync(sourcePath);
+  const context = { window: {} };
+  vm.runInNewContext(bytes.toString("utf8"), context, { filename: sourcePath, timeout: 3000 });
+  const sourceQuestions = context.window.questionBank || context.window.examData?.questions;
+  assert.ok(Array.isArray(sourceQuestions) && sourceQuestions.length > 0, "the source fixture has questions");
   const expectedSourceBlobSha1 = crypto
     .createHash("sha1")
     .update(`blob ${bytes.length}\0`)
@@ -27,7 +31,7 @@ test("reviewed exam Meta registration resolves the existing Common Math 1 H22-C-
   const request = {
     schemaVersion: "archive-reviewed-exam-meta-register-request-v1",
     sourceArchiveFile,
-    expectedQuestionCount: 21,
+    expectedQuestionCount: sourceQuestions.length,
     expectedSourceBlobSha1,
     metadataReviewed: true,
     reviewPassCount: 2,
@@ -54,7 +58,8 @@ test("reviewed exam Meta registration resolves the existing Common Math 1 H22-C-
     assert.equal(result.status, 0, result.stderr || result.stdout);
     const output = JSON.parse(result.stdout);
     assert.equal(output.status, "PASS");
-    assert.equal(output.totalQuestions, 21);
+    assert.equal(output.write, false);
+    assert.equal(output.totalQuestions, sourceQuestions.length);
   } finally {
     fs.rmSync(requestPath, { force: true });
   }
