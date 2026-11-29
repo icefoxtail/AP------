@@ -28,9 +28,9 @@ test('an ink curve already drawn solid pushes the first coloured curve to the lo
 test('a standard black curve and five coloured curves keep six distinct line styles',()=>{
   const out=monoSvg(curves(
     ['original','black',2], ['blue','#1f5fa8',2], ['warm','#b85c00',2],
-    ['green','#2e7d32',2], ['violet','#6b46b3',2], ['teal','#266f73',2],
+    ['green','#2e7d32',2], ['violet','#6b46b3',2], ['rose','#b8325f',2],
   ));
-  const ids=['original','blue','warm','green','violet','teal'];
+  const ids=['original','blue','warm','green','violet','rose'];
   const lineStyles=ids.map(id=>dashOf(out,id));
   assert.equal(lineStyles[0],null);
   assert.equal(new Set(lineStyles).size,ids.length);
