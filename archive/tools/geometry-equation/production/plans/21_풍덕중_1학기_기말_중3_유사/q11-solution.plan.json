@@ -1,0 +1,21 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"MAB","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"MAC","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"MCB","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cAB","op":"CIRCLE_CENTER_RADIUS","inputs":["MAB"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cAC","op":"CIRCLE_CENTER_RADIUS","inputs":["MAC"],"args":{"radius":{"kind":"integer","value":"4"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cCB","op":"CIRCLE_CENTER_RADIUS","inputs":["MCB"],"args":{"radius":{"kind":"integer","value":"2"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","MAB","MAC","MCB"],"hiddenPointNames":["MAB","MAC","MCB"],"hiddenPointStyle":"NONE","displaySegments":[{"id":"sAC","refs":["A","C"]},{"id":"sCB","refs":["C","B"]}],"displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":600,"height":440},
+  "planeMarks":{"arcs":[{"id":"aAB","circle":"cAB","center":"MAB","from":"A","to":"B","side":"CW"},{"id":"aAC","circle":"cAC","center":"MAC","from":"A","to":"C","side":"CW"},{"id":"aCB","circle":"cCB","center":"MCB","from":"C","to":"B","side":"CW"}],"dimensions":[{"id":"dAB","from":"A","to":"B","label":"12","unit":"cm","side":"BELOW","factRole":"GIVEN"}],"expressionLabels":[{"id":"xBC","ownerSegment":"sCB","text":"4","unit":"cm","factRole":"DERIVED_INTERMEDIATE"}],"regions":[{"id":"shaded","fill":"MEDIUM","label":"8pi","shapes":[{"loop":{"start":"A","steps":[{"to":"B","arc":{"center":"MAB","side":"CW"}},{"to":"C","arc":{"center":"MCB","side":"CCW"}},{"to":"A","arc":{"center":"MAC","side":"CCW"}}]}}]}]},
+  "caption":"해설: BC=4, AC=8일 때 큰 반원 18π에서 8π와 2π를 빼면 8π.",
+  "accessibilityDescription":"큰 반원의 반지름 6, 작은 반원들의 반지름 4와 2, 색칠한 부분의 넓이 8π를 비교한다.",
+  "sourceQuote":"색칠한 부분의 넓이가 $8\\pi\\text{ cm}^2$일 때",
+  "sourceConditions":[{"id":"diameter","condition":"AB=12","mappedTo":"planeMarks.dimensions[0]"},{"id":"arc","condition":"지름 12,8,4인 세 반원","mappedTo":"planeMarks.arcs[2]"},{"id":"area","condition":"큰 반원에서 작은 둘을 뺀 영역 8π","mappedTo":"planeMarks.regions[0]"},{"id":"answer","condition":"BC=4","mappedTo":"planeMarks.expressionLabels[0]"}],
+  "newVisualInformation":["풀이로 확정된 BC 숫자는 S축에서만 표시한다."]
+}

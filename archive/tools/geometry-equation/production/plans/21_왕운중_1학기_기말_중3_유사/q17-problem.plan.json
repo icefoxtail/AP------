@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","0","3"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"referenceCurves":[{"id":"g","name":"g","coefficients":["0","0","-1"],"intersectionX":["0"]}],"requiredPoints":[{"id":"O","x":"0","y":"0","marker":"NONE"}],"axisTickValues":{"x":[],"y":[]}},
+  "caption":"문제의 개형: 원점을 공유하는 좁은 위쪽 포물선 ㉠과 넓은 아래쪽 포물선 ㉡.",
+  "accessibilityDescription":"㉠은 아래로 볼록한 좁은 포물선, ㉡은 위로 볼록하고 더 넓은 포물선이다. 계수의 비는 적지 않는다.",
+  "sourceQuote":"이차함수 $y=ax^2$의 그래프가 오른쪽 그림의 ㉠과 같을 때",
+  "sourceConditions":[{"id":"curve1","condition":"㉠ 아래로 볼록, 폭이 좁음. 예시 a=3","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"curve2","condition":"㉡ 위로 볼록, 더 넓음. 예시 계수 −1","mappedTo":"graphPlan.referenceCurves[0].coefficients"},{"id":"common","condition":"두 곡선의 공통 원점","mappedTo":"graphPlan.requiredPoints[0]"}],
+  "newVisualInformation":["계수 3과 −1은 개형을 재현하는 비표시 엔진 예시값으로만 사용한다. 원본 명칭 ㉠·㉡과 비교하여 숫자 비는 학생에게 숨긴다."]
+}

@@ -22,13 +22,17 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: g7-toc-ux-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
+  release-activity:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read
+    uses: ./.github/workflows/archive-pages-live-audit-gate.yml
   verify:
     if: github.event_name != 'workflow_run'
+    concurrency:
+      group: g7-toc-ux-${{ github.event_name }}-${{ github.ref }}
+      cancel-in-progress: false
     name: G7 contents, preserved proofs and player contracts
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -204,7 +208,11 @@ jobs:
           if-no-files-found: error
 
   published-site:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    needs: release-activity
+    if: ${{ !cancelled() && github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && needs.release-activity.outputs.audit != 'false' }}
+    concurrency:
+      group: g7-toc-ux-${{ github.event_name }}-${{ github.ref }}
+      cancel-in-progress: false
     name: Published G7 contents and exploration
     runs-on: ubuntu-24.04
     timeout-minutes: 30

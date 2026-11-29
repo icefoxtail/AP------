@@ -15,6 +15,11 @@
     resolveKey: function () {
       try {
         var view = new URLSearchParams(root.location.search).get("view") || "home";
+        if (view === "clinic") {
+          // 반을 고른 뒤 &issue=1 이면 출제 단계(archive2-clinic.js readUrl 과 같은 조건).
+          var p = new URLSearchParams(root.location.search);
+          return p.get("clinic_class") && p.get("issue") === "1" ? "clinicIssue" : "clinic";
+        }
         return view === "home" || view === "find" || view === "compose" ? view : "";
       } catch (e) { return ""; }
     },
@@ -135,31 +140,41 @@
             action: { label: "난이도 보기", targets: [{ sel: '[data-action="bucket"]', hint: "원하는 난이도를 누르세요." }, { sel: "#count", hint: "단원마다 뽑을 문항 수입니다." }] }
           },
           {
-            title: "문제지 만들고 문제 바꾸기",
+            title: "문항 고정하고 바꾸기",
             lines: [
-              "단원을 고른 뒤 **문제지 만들기**를 누르면 문제가 뽑혀 나옵니다.",
-              "마음에 안 드는 문항은 **교체**로 바꾸고, 지키고 싶은 문항은 고정하세요."
+              "**문제지 만들기**를 누른 뒤 **문항별 고정·교체**를 펼치세요.",
+              "남길 문항은 **고정**을 누르세요. 바꿀 문항에서 **교체**를 누르면 후보의 **원본 확인**과 **교체**를 할 수 있어요.",
+              "직전 교체를 취소하려면 **교체 되돌리기**를 누르세요."
             ],
             action: {
-              label: "단추 보기",
+              label: "문항 관리 위치 보기",
               targets: [
-                { sel: '[data-action="replace"]', hint: "이 단추로 문항을 다른 문제로 바꿉니다." },
-                { sel: '[data-action="generate"]', hint: "단원을 고른 뒤 이 단추로 문제지를 만듭니다." }
+                { sel: "#question-list > summary", hint: "여기를 펼쳐 문항을 고정하거나 교체합니다." },
+                { sel: '[data-action="generate"]', hint: "이 단추로 문제지를 만들면 문항을 고정하거나 교체할 수 있습니다." }
               ]
+            }
+          },
+          {
+            title: "미리보기와 출력 설정",
+            lines: [
+              "**문제지·해설·정답** 중 볼 종류를 고르고 **미리보기 펼치기**를 누르세요.",
+              "**출력 설정**을 펼치면 머리글, 쪽당 문항 수, QR 표시를 바꿀 수 있어요."
+            ],
+            action: {
+              label: "미리보기 위치 보기",
+              targets: [{ sel: '[data-action="preview-toggle"]', hint: "여기서 실제 출력 모습을 확인합니다." }]
             }
           },
           {
             title: "문제지 저장하고 출력하기",
             lines: [
-              "문제지가 만들어지면 **보관함에 저장**으로 저장하고 **출력**으로 인쇄합니다.",
-              "**저장하고 출제**를 누르면 저장과 동시에 반에 출제할 수 있어요."
+              "**출력**을 누르면 선택한 종류의 인쇄 화면이 열립니다.",
+              "다시 열어 쓰려면 **보관함에 저장**을 누르세요. 휴대폰에서는 **더보기**에 있습니다.",
+              "**저장하고 출제**는 문제지를 저장한 뒤 반과 출제 날짜를 고르는 화면을 엽니다."
             ],
             action: {
-              label: "단추 보기",
-              targets: [
-                { sel: '[data-action="save-paper"]', hint: "여기서 문제지를 보관함에 저장합니다." },
-                { sel: '[data-action="generate"]', hint: "먼저 이 단추로 문제지를 만들면 저장·출력 단추가 나옵니다." }
-              ]
+              label: "출력 단추 보기",
+              targets: [{ sel: '[data-action="print"]', hint: "여기서 현재 선택한 문제지·해설·정답을 인쇄합니다." }]
             }
           }
         ],
@@ -169,6 +184,107 @@
           { sel: "#count", text: "단원마다 뽑을 **문항 수**를 정하세요." },
           { sel: ".scope-item", text: "아래 목록에서 **단원**을 체크하세요. 화살표를 누르면 중단원이 펼쳐집니다." },
           { sel: '[data-action="generate"]', text: "마지막으로 **문제지 만들기**를 누르면 문제가 뽑힙니다." }
+        ]
+      },
+      clinic: {
+        title: "클리닉 보기",
+        cards: [
+          {
+            title: "반과 학생 고르기",
+            lines: [
+              "위쪽 **반 단추**를 누르면 그 반 학생 목록이 나옵니다.",
+              "학생 이름을 누르면 그 학생에게 낸 클리닉이 출제일·문항 수·제출 상태와 함께 보여요.",
+              "**모든 상태·미제출·제출 완료** 단추로 목록을 좁힐 수 있습니다."
+            ],
+            action: { label: "반 단추 보기", targets: [{ sel: '[data-cl="class"]', hint: "먼저 반을 고르세요." }, { sel: '[data-cl="student"]', hint: "학생을 누르면 그 학생의 클리닉이 보입니다." }] }
+          },
+          {
+            title: "문제·정답·해설 열기와 삭제",
+            lines: [
+              "클리닉 줄마다 **문제·정답·해설** 단추가 있어 새 창으로 열립니다.",
+              "잘못 낸 클리닉은 **삭제**로 지웁니다."
+            ],
+            action: { label: "단추 보기", targets: [{ sel: '[data-cl-open="exam"]', hint: "문제·정답·해설을 열 수 있습니다." }, { sel: '[data-cl="student"]', hint: "학생을 먼저 고르면 클리닉 줄이 나옵니다." }] }
+          },
+          {
+            title: "출제별로 보기",
+            lines: [
+              "**출제별** 단추를 누르면 한 번에 낸 클리닉끼리 묶어 대상·제출 학생 수를 보여 줍니다.",
+              "묶음을 누르면 학생마다 푼 상태가 펼쳐져요. **학생별**로 다시 돌아갈 수 있습니다.",
+              "출제 후 1달이 지난 것은 숨겨지고, 아래 **보기**를 누르면 함께 보입니다."
+            ],
+            action: { label: "단추 보기", targets: [{ sel: '[data-cl="by"][data-by="set"]', hint: "출제별로 묶어 봅니다." }] }
+          },
+          {
+            title: "새 클리닉 내기",
+            lines: [
+              "반을 고른 뒤 **새 클리닉 출제**를 누르세요.",
+              "학생과 시험을 고르면 틀린 문항으로 클리닉을 만들어 냅니다."
+            ],
+            action: { label: "단추 보기", targets: [{ sel: '[data-cl="issue-open"]', hint: "여기서 새 클리닉을 냅니다." }, { sel: '[data-cl="class"]', hint: "먼저 반을 고르면 새 클리닉 출제 단추가 나옵니다." }] }
+          }
+        ],
+        tour: [
+          { sel: '[data-cl="class"]', text: "먼저 **반**을 고르세요." },
+          { sel: '[data-cl="student"]', text: "학생을 누르면 그 학생에게 낸 **클리닉 목록**이 보입니다." },
+          { sel: '[data-cl-open="exam"]', text: "**문제·정답·해설**을 눌러 열어 봅니다." },
+          { sel: '[data-cl="by"][data-by="set"]', text: "**출제별**로 바꾸면 한 번에 낸 클리닉끼리 묶어 봅니다." },
+          { sel: '[data-cl="issue-open"]', text: "새로 내려면 **새 클리닉 출제**를 누르세요." }
+        ]
+      },
+      clinicIssue: {
+        title: "새 클리닉 출제하기",
+        cards: [
+          {
+            title: "① 무엇을 낼지 고르기",
+            lines: [
+              "**학생별 오답**: 학생마다 자기가 틀린 문항을 받습니다.",
+              "**반 공통 오답**: 반 전체에서 틀린 문항을 모아 고른 학생 모두 같은 문항을 받습니다.",
+              "**학년 공통 오답**: 같은 학년 모든 반에서 틀린 문항을 모읍니다."
+            ],
+            action: { label: "단추 보기", targets: [{ sel: '[data-cl="issue-mode"]', hint: "셋 중 하나를 고르세요." }] }
+          },
+          {
+            title: "② 받을 학생 고르기",
+            lines: [
+              "학생 이름을 눌러 하나씩 고르거나, **전원·오답 있는 학생만·모두 해제**로 한꺼번에 고릅니다.",
+              "시험을 고르면 이름 옆에 그 시험의 오답 수가 보여요."
+            ],
+            action: { label: "학생 보기", targets: [{ sel: '[data-cl="issue-student"]', hint: "받을 학생을 누르세요." }, { sel: '[data-cl="issue-students-all"]', hint: "한꺼번에 고를 수 있습니다." }] }
+          },
+          {
+            title: "③ 어느 시험의 오답인지 고르기",
+            lines: [
+              "최근 1달 안에 본 시험이 나옵니다. 체크 칸으로 하나 이상 고르세요.",
+              "더 오래된 시험은 **더 보기**를 누르면 1달 반까지 보입니다.",
+              "\"문제 파일 없음\"이라고 적힌 시험은 낼 수 없어요."
+            ],
+            action: { label: "시험 목록 보기", targets: [{ sel: "[data-cl-exam]", hint: "오답을 모을 시험을 체크하세요." }, { sel: '[data-cl="issue-exams-more"]', hint: "더 오래된 시험을 봅니다." }] }
+          },
+          {
+            title: "④ 제목 확인하고 요약 보기",
+            lines: [
+              "제목은 저절로 채워지며, 학생에게 보일 이름으로 고쳐 써도 됩니다.",
+              "아래 요약에서 몇 명에게 몇 문항이 가는지 확인하세요. 오답이 없는 학생은 빠진다고 알려 줍니다."
+            ],
+            action: { label: "제목칸 보기", targets: [{ sel: "[data-cl-title]", hint: "학생에게 보일 제목입니다." }] }
+          },
+          {
+            title: "⑤ 미리보고 출제하기",
+            lines: [
+              "**미리보기 열기**로 학생이 받을 문제지를 먼저 봅니다.",
+              "**○명에게 출제**를 누르면 학생 포털 \"클리닉\"에 바로 보입니다.",
+              "실패하면 \"학생에게 가지 않았습니다\"가 뜹니다. 고른 것은 그대로 있으니 다시 누르면 됩니다."
+            ],
+            action: { label: "단추 보기", targets: [{ sel: '[data-cl="issue-preview"]', hint: "학생이 받을 문제지를 미리 봅니다." }, { sel: '[data-cl="issue-submit"]', hint: "여기를 누르면 학생에게 갑니다." }] }
+          }
+        ],
+        tour: [
+          { sel: '[data-cl="issue-mode"]', text: "① **무엇을** 낼지 고르세요. 학생별·반 공통·학년 공통 오답이 있습니다." },
+          { sel: '[data-cl="issue-student"]', text: "② **받을 학생**을 누르세요. 위 단추로 한꺼번에 고를 수도 있어요." },
+          { sel: "[data-cl-exam]", text: "③ **어느 시험의 오답**인지 체크하세요. 최근 1달이 기본이고 더 보기로 1달 반까지 봅니다." },
+          { sel: "[data-cl-title]", text: "④ **제목**을 확인하고 아래 요약에서 학생 수·문항 수를 봅니다." },
+          { sel: '[data-cl="issue-submit"]', text: "⑤ 미리보기로 확인한 뒤 **출제**를 누르면 학생 포털 \"클리닉\"에 바로 보입니다." }
         ]
       }
     }

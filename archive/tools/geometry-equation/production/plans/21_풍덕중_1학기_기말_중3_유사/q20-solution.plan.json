@@ -1,0 +1,10 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","8","-1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"4","y":"16","marker":"NONE"}],"overlays":{"points":[{"id":"A","x":"2","y":"12","coordinates":true},{"id":"B","x":"2","y":"0","coordinates":true},{"id":"C","x":"6","y":"0","coordinates":true},{"id":"D","x":"6","y":"12","coordinates":true}],"segments":[{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CD","from":"C","to":"D"},{"id":"DA","from":"D","to":"A"}]},"axisTickValues":{"x":[2,4,6],"y":[]}},
+  "coordinateBand":{"hide":["V"]},
+  "caption":"해설: A(2,12), D(6,12), 가로4·세로12이므로 둘레 32.",
+  "accessibilityDescription":"구한 A와 D 좌표, x축 위의 B와 C가 만든 직사각형의 가로는 4이고 세로는 12다.",
+  "sourceQuote":"직사각형 $\\mathrm{ABCD}$의 두 꼭짓점 $\\mathrm{A, D}$가 이차함수 $y = -x^2 + 8x$의 그래프 위에 있고",
+  "sourceConditions":[{"id":"curve","condition":"y=−x²+8x","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"A","condition":"계산된 A(2,12)","mappedTo":"graphPlan.overlays.points[0]"},{"id":"D","condition":"계산된 D(6,12)","mappedTo":"graphPlan.overlays.points[3]"},{"id":"perimeter","condition":"가로 4 세로 12 둘레32","mappedTo":"graphPlan.overlays.segments[3]"}],
+  "newVisualInformation":["S축에만 구한 좌표와 폭·높이를 표시한다."]
+}

@@ -171,15 +171,13 @@
 
 .ws-clinic-rows { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ws-clinic-row,
-.ws-clinic-basket-item,
 .ws-clinic-candidate {
     box-sizing: border-box;
     border: 1px solid var(--border);
     border-radius: var(--ap-ui-radius-panel, 8px);
     background: var(--surface);
 }
-.ws-clinic-row,
-.ws-clinic-basket-item {
+.ws-clinic-row {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -235,11 +233,6 @@
 .ws-clinic-empty--error { color: var(--error); }
 .ws-clinic-empty .ws-clinic-btn { margin-top: 10px; }
 
-.ws-clinic-basket-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.ws-clinic-basket-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.ws-clinic-basket { display: flex; flex-direction: column; gap: 12px; }
-.ws-clinic-basket-unit { display: flex; flex-direction: column; gap: 6px; }
-.ws-clinic-basket-unit__title { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--text); }
 
 @media (min-width: 901px) {
     .ws-clinic-viewtab,
@@ -281,8 +274,6 @@
     /* 목록은 위쪽 일부만 보이고 안에서 스크롤해, 아래 상세가 한 화면 안에 들어온다. */
     .ws-clinic-similar > .ws-clinic-list { max-height: 36dvh; overflow-y: auto; }
     .ws-clinic-subtab { min-height: 44px; }
-    .ws-clinic-basket-actions { width: 100%; }
-    .ws-clinic-basket-actions > .ws-clinic-btn { flex: 1 1 0; }
 }
 @media (prefers-reduced-motion: reduce) {
     .ws-clinic-viewtab, .ws-clinic-classtab { transition: none; }

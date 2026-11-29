@@ -231,8 +231,9 @@ export function runScopedTests({ root, scopeFile, availableCommands, run = spawn
   commands = shardScopedCommands(commands, shard);
   if (shard) console.log(`Shard ${shard.index}/${shard.total}: ${commands.length} of ${totalCommands} selected commands.`);
   const failures = [];
+  const failedDetail = {};
   const durationsMs = {};
-  const report = () => onResult({ passed: commands.length - failures.length, failed: failures, knownFailed: [], fixedKnown: [],
+  const report = () => onResult({ passed: commands.length - failures.length, failed: failures, failedDetail, knownFailed: [], fixedKnown: [],
     total: commands.length, fullTotal: totalCommands, durationsMs });
   for (const original of commands) {
     const args = original.at(-1) === '--scope' ? [...original, path.resolve(scopeFile)] : original;
@@ -242,7 +243,13 @@ export function runScopedTests({ root, scopeFile, availableCommands, run = spawn
     const result = run(process.execPath, args, { cwd: root, stdio: 'inherit', timeout });
     durationsMs[filesInCommand(original)[0] || original.join(' ')] = Date.now() - startedAt;
     if (result.error) console.error(result.error.message);
-    if (result.error || result.status !== 0) failures.push(original[0] === '--test' ? original[1] : original[0]);
+    if (result.error || result.status !== 0) {
+      const name = original[0] === '--test' ? original[1] : original[0];
+      failures.push(name);
+      // How it ended, for the CI open list (tools/ci/test-open-list.mjs). Output stays streamed, not captured.
+      failedDetail[name] = { exit: result.error?.code === 'ETIMEDOUT' ? `timeout after ${Math.round(timeout / 1000)}s`
+        : result.error ? `error ${result.error.code || result.error.message}` : result.signal ? `signal ${result.signal}` : `exit ${result.status}` };
+    }
     if (isPackageCommand(original)) {
       if (result.error || result.status !== 0) { report(); throw new Error('Scoped package preparation failed'); }
       if (!packageShardsReady(root).ready) { report(); throw new Error('Scoped package preparation did not produce the indexed bytes'); }

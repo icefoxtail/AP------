@@ -1,0 +1,21 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"MAB","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"MAC","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"MCB","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cAB","op":"CIRCLE_CENTER_RADIUS","inputs":["MAB"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cAC","op":"CIRCLE_CENTER_RADIUS","inputs":["MAC"],"args":{"radius":{"kind":"integer","value":"4"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cCB","op":"CIRCLE_CENTER_RADIUS","inputs":["MCB"],"args":{"radius":{"kind":"integer","value":"2"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","MAB","MAC","MCB"],"hiddenPointNames":["MAB","MAC","MCB"],"hiddenPointStyle":"NONE","displaySegments":[{"id":"sAC","refs":["A","C"]},{"id":"sCB","refs":["C","B"]}],"displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":600,"height":440},
+  "planeMarks":{"arcs":[{"id":"aAB","circle":"cAB","center":"MAB","from":"A","to":"B","side":"CW"},{"id":"aAC","circle":"cAC","center":"MAC","from":"A","to":"C","side":"CW"},{"id":"aCB","circle":"cCB","center":"MCB","from":"C","to":"B","side":"CW"}],"dimensions":[{"id":"dAB","from":"A","to":"B","label":"12","unit":"cm","side":"BELOW","factRole":"GIVEN"}],"expressionLabels":[{"id":"xBC","ownerSegment":"sCB","text":"x","factRole":"GIVEN"}],"regions":[{"id":"shaded","fill":"MEDIUM","label":"8pi","shapes":[{"loop":{"start":"A","steps":[{"to":"B","arc":{"center":"MAB","side":"CW"}},{"to":"C","arc":{"center":"MCB","side":"CCW"}},{"to":"A","arc":{"center":"MAC","side":"CCW"}}]}}]}]},
+  "caption":"문제 그림: AB=12cm인 세 반원의 차집합은 8πcm², BC는 미지수 x.",
+  "accessibilityDescription":"지름 AB인 큰 반원의 윗부분에서 AC,CB를 지름으로 하는 반원 두 개를 뺀 음영 영역이다. 주어진 넓이는 8π이고 BC를 x로 표시한다.",
+  "sourceQuote":"색칠한 부분의 넓이가 $8\\pi\\text{ cm}^2$일 때",
+  "sourceConditions":[{"id":"diameter","condition":"AB=12cm","mappedTo":"planeMarks.dimensions[0]"},{"id":"threeArcs","condition":"세 반원","mappedTo":"planeMarks.arcs[2]"},{"id":"shade","condition":"두 작은 반원을 뺀 넓이 8π","mappedTo":"planeMarks.regions[0]"},{"id":"unknown","condition":"BC=x","mappedTo":"planeMarks.expressionLabels[0]"}],
+  "newVisualInformation":["내부 작도에서는 조건으로 결정되는 BC=4를 쓰되 P축의 수치 라벨은 x로 유지한다. 원본 개형의 BC:AB 비율 5:12와 다른 점은 감사에 기록한다."]
+}

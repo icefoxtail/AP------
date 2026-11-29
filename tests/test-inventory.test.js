@@ -12,7 +12,7 @@ const { execFileSync } = require('node:child_process');
 const repo = path.join(__dirname, '..');
 const INVENTORY = 'tests/test-inventory.json';
 const inventory = JSON.parse(fs.readFileSync(path.join(repo, INVENTORY), 'utf8'));
-const { collectTests } = require('../tools/run-tests.js');
+const { collectTests, collectAutoModuleCommands, normalizeTestPath } = require('../tools/run-tests.js');
 const { stripPathFilters, referencesEntry } = require('./helpers/workflow-references.cjs');
 
 const REASONS = ['pending', 'finished-campaign', 'fails-now', 'quarantined'];
@@ -29,13 +29,13 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: repo, maxBuffer: 
   .toString().split('\0').filter(Boolean);
 const universe = tracked.filter(file => (TEST_RE.test(file) && !file.includes('node_modules/')) || /^tests\/test_[^/]+\.py$/.test(file)).sort();
 
-// 실행기가 실제로 도는 파일: 자동 수집(tests/*.test.js, quarantined 제외) + 손으로 적은 명령의 파일 인자.
+// 실행기가 실제로 도는 파일: 자동 수집(tests/*.test.js, quarantined 제외) + 명령 목록의 파일 인자(손으로 적은 명령과 자동 수집한 tests/*.test.mjs·cjs).
 function runnerFiles() {
   const collected = collectTests({ includeQuarantined: false });
   const files = new Set(collected.tests.map(name => `tests/${name}`));
   for (const command of collected.requiredCommands) {
     if (command.args.includes('--check')) continue; // 문법 검사일 뿐 테스트 실행이 아님
-    for (const arg of command.args) if (/\.(?:js|mjs|cjs)$/.test(arg) && !arg.startsWith('--')) files.add(arg);
+    for (const arg of command.args) if (/\.(?:js|mjs|cjs)$/.test(arg) && !arg.startsWith('--')) files.add(normalizeTestPath(arg));
   }
   return files;
 }
@@ -52,8 +52,8 @@ const elsewhereHits = new Map(universe.map(file => [file, elsewhereMatchers.filt
 
 const HOW_TO = [
   '조치: 파일마다 맞는 칸에 넣으세요 (tests/test-inventory.json).',
-  '  - 전체 테스트(tools/run-tests.js)에서 돌릴 것: tests/ 바로 아래 `이름.test.js`로 두면 자동으로 돌아 목록은 손대지 않아도 됩니다.',
-  '    다른 확장자(.mjs/.cjs)면 tools/run-tests.js의 requiredCommands에 명령을 추가하세요(권장).',
+  '  - 전체 테스트(tools/run-tests.js)에서 돌릴 것: tests/ 바로 아래 `이름.test.js|mjs|cjs`로 두면 자동으로 돌아 목록은 손대지 않아도 됩니다.',
+  '    하위 폴더·다른 위치의 파일이거나 제한 시간·옵션이 따로 필요하면 tools/run-tests.js의 requiredCommands에 명령을 추가하세요.',
   '  - 다른 워크플로·스크립트가 돌리는 것: elsewhere에 { "job": "<워크플로 또는 스크립트 경로>", "match": ["<파일 경로 또는 *가 든 패턴>"] }',
   '  - 일부러 안 돌리는 것: notRun에 { "match": "<파일 경로>", "reason": "pending|finished-campaign|fails-now|quarantined", "detail": "<사실 한 줄>" }',
 ].join('\n');
@@ -144,14 +144,38 @@ test('elsewhere 확인 규칙 자체: paths:에만 있는 패턴·부분 문자�
   assert.equal(referencesEntry(yml, 'tests/*meta*'), true, '본문 전체로 보면 paths:에도 있어 구분 규칙이 필요하다');
 });
 
-test('실행기의 quarantined 목록은 notRun/elsewhere 중 한 곳에 적혀 있고, 자동 수집 규칙은 *.test.js 하나다', () => {
+test('실행기의 quarantined 목록은 notRun/elsewhere 중 한 곳에 적혀 있고, 자동 수집 규칙은 tests/ 바로 아래 *.test.js·mjs·cjs다', () => {
   const collected = collectTests({ includeQuarantined: false });
   const claimedQuarantine = [...collected.quarantined.keys()].map(name => `tests/${name}`)
     .filter(file => !(notRunHits.get(file)?.length) && !(elsewhereHits.get(file)?.length));
   assert.deepEqual(claimedQuarantine, [], `quarantined인데 목록에 없는 파일: ${claimedQuarantine.join(', ')}`);
-  assert.deepEqual(inventory.run.auto, ['tests/*.test.js'], 'run.auto 규칙이 실행기의 수집 규칙과 달라졌습니다');
-  const topLevelTests = fs.readdirSync(path.join(repo, 'tests')).filter(name => name.endsWith('.test.js'));
+  assert.deepEqual(inventory.run.auto, ['tests/*.test.js', 'tests/*.test.mjs', 'tests/*.test.cjs'], 'run.auto 규칙이 실행기의 수집 규칙과 달라졌습니다');
+  const topLevel = fs.readdirSync(path.join(repo, 'tests'));
   const quarantinedNames = new Set(collected.quarantined.keys());
-  const dropped = topLevelTests.filter(name => !collected.tests.includes(name) && !quarantinedNames.has(name));
+  const dropped = topLevel.filter(name => name.endsWith('.test.js') && !collected.tests.includes(name) && !quarantinedNames.has(name));
   assert.deepEqual(dropped, [], `tests/ 바로 아래 *.test.js가 실행기에 수집되지 않았습니다: ${dropped.join(', ')}`);
+  // .mjs·.cjs: 목록이 여기서 돌리지 않는다고 적은 것(notRun·elsewhere) 말고는 모두 돌고, 정확히 한 명령이 돌린다
+  const commandsOf = file => collected.requiredCommands.filter(command =>
+    !command.args.includes('--check') && command.args.some(arg => normalizeTestPath(arg) === file));
+  const modules = topLevel.filter(name => /\.test\.(?:mjs|cjs)$/.test(name)).map(name => `tests/${name}`)
+    .filter(file => !(notRunHits.get(file)?.length) && !(elsewhereHits.get(file)?.length));
+  const notOnce = modules.filter(file => commandsOf(file).length !== 1).map(file => `${file} (${commandsOf(file).length}번)`);
+  assert.deepEqual(notOnce, [], `tests/ 바로 아래 *.test.mjs·cjs가 정확히 한 번 돌지 않습니다: ${notOnce.join(', ')}`);
+  const autoClaimed = collected.requiredCommands.filter(command => command.auto)
+    .filter(command => notRunHits.get(command.args[1])?.length || elsewhereHits.get(command.args[1])?.length).map(command => command.label);
+  assert.deepEqual(autoClaimed, [], `목록이 여기서 돌리지 않는다고 적은 파일을 자동 수집했습니다: ${autoClaimed.join(', ')}`);
+});
+
+test('모듈 자동 수집은 기존 실행 경로와 목록 분류를 존중하고 새 파일을 실행한다', () => {
+  const commands = [
+    { args: ['--test', './tests/explicit.test.mjs'], timeout: 120_000 },
+    { args: ['--test', '.\\tests\\windows.test.cjs'] },
+    { args: ['--check', 'tests/syntax.test.mjs'] }
+  ];
+  const names = ['explicit.test.mjs', 'windows.test.cjs', 'syntax.test.mjs', 'new.test.cjs',
+    'worker-contract.test.mjs', 'deferred.test.cjs', 'regular.test.js', 'notes.mjs'];
+  const inventory = { elsewhere: [{ match: ['tests/worker-*.test.mjs'] }], notRun: [{ match: 'tests/deferred.test.cjs' }] };
+  assert.deepEqual(collectAutoModuleCommands(commands, names, inventory).map(command => command.args), [
+    ['--test', 'tests/new.test.cjs'], ['--test', 'tests/syntax.test.mjs']
+  ]);
 });

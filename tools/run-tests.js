@@ -163,8 +163,16 @@ function idleSuiteCommands() {
 
 // 격리(quarantined) 목록의 파일은 실패해도 막지 않고, 통과하면 FIXED 안내를 낸다. 그 밖의 실패는 그대로 실패로 센다.
 // (서명으로 알려진 실패를 허용하던 KNOWN-FAIL 장치는 2026-11-18 삭제했다: docs/agents/token-efficiency.md §12)
+// How a failed child ended (exit code, signal or timeout), for the shard result's failedDetail. Output is not captured.
+function describeExit(run, timeout) {
+  if (run.error && run.error.code === 'ETIMEDOUT') return `timeout after ${Math.round(timeout / 1000)}s`;
+  if (run.error) return `error ${run.error.code || run.error.message}`;
+  if (run.signal) return `signal ${run.signal}`;
+  return `exit ${run.status}`;
+}
+
 function runPlan({ root, plan }) {
-  const result = { passed: 0, failed: [], knownFailed: [], fixedKnown: [], durationsMs: {} };
+  const result = { passed: 0, failed: [], failedDetail: {}, knownFailed: [], fixedKnown: [], durationsMs: {} };
   for (const item of plan) {
     const startedAt = Date.now();
     const run = spawnSync(process.execPath, item.args, { cwd: root, timeout: item.timeout, stdio: 'inherit' });
@@ -176,6 +184,7 @@ function runPlan({ root, plan }) {
       result.knownFailed.push(item.failedName);
     } else {
       result.failed.push(item.failedName);
+      result.failedDetail[item.failedName] = { exit: describeExit(run, item.timeout) };
       console.error(`Test failed: ${item.shownName}`);
     }
   }
@@ -856,6 +865,40 @@ const requiredCommands = [
   }
 ];
 
+// tests/ 바로 아래 *.test.mjs·*.test.cjs도 *.test.js처럼 자동으로 돈다(`node --test <file>`). 손으로 적은 명령이 이미 그 파일을
+// 돌리면(제한 시간·옵션이 따로 있는 것) 그 명령만 쓰고, tests/test-inventory.json이 여기서 돌리지 않는다고 적은 파일(notRun, elsewhere)은
+// 줍지 않는다. 그래서 한 파일은 한 번만 돌고, 새 파일을 목록에 적는 것을 잊어도 빠지지 않는다(2026-11-28 목록 누락으로 main이 빨개졌다).
+// 수집한 명령은 requiredCommands 끝에 붙여, 전체·범위·샤드 실행과 목록 검사가 같은 명령 목록 하나를 본다.
+const AUTO_MODULE_TEST = /\.test\.(?:mjs|cjs)$/;
+function normalizeTestPath(arg) {
+  const relative = path.isAbsolute(arg) ? path.relative(root, arg) : arg;
+  return path.posix.normalize(relative.replaceAll('\\', '/'));
+}
+
+function inventoryClaims(inventory) {
+  const toRe = pattern => new RegExp('^' + pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*') + '$');
+  const patterns = [
+    ...(inventory.notRun || []).map(entry => entry.match),
+    ...(inventory.elsewhere || []).flatMap(group => group.match || []),
+  ];
+  const res = patterns.map(toRe);
+  return file => res.some(re => re.test(file));
+}
+function collectAutoModuleCommands(commands, names, inventory) {
+  const named = new Set(commands.filter(command => !command.args.includes('--check'))
+    .flatMap(command => command.args.map(normalizeTestPath)));
+  const claimed = inventoryClaims(inventory);
+  return names
+    .filter(name => AUTO_MODULE_TEST.test(name))
+    .sort()
+    .map(name => `tests/${name}`)
+    .filter(file => !named.has(file) && !claimed(file))
+    .map(file => ({ label: file, args: ['--test', file], auto: true }));
+}
+const moduleTestNames = fs.readdirSync(testsDir, { withFileTypes: true }).filter(entry => entry.isFile()).map(entry => entry.name);
+const testInventory = JSON.parse(fs.readFileSync(path.join(testsDir, 'test-inventory.json'), 'utf8'));
+requiredCommands.push(...collectAutoModuleCommands(requiredCommands, moduleTestNames, testInventory));
+
 // The collection is exported so tests/test-inventory.test.js can prove every test
 // file is either run here, run by another job, or listed (with a reason) as not run.
 // Order and membership are exactly what the runner used inline before.
@@ -1001,14 +1044,14 @@ const fullPlan = [
 // With --shard only this share runs; the shares are disjoint and together cover fullPlan exactly.
 const plan = shard ? require('./ci/test-shard.cjs').selectShard(fullPlan.map(item => ({ ...item, name: item.failedName })), shard) : fullPlan;
 if (shard) console.log(`Shard ${shard.index}/${shard.total}: ${plan.length} of ${fullPlan.length} test commands.`);
-const { passed, failed, knownFailed, fixedKnown, durationsMs } = runPlan({ root, plan });
+const { passed, failed, failedDetail, knownFailed, fixedKnown, durationsMs } = runPlan({ root, plan });
 
 if (!includeQuarantined && quarantined.size > 0) {
   console.log(`${quarantined.size} quarantined test file(s) skipped; set APMATH_RUN_QUARANTINE=1 to include them`);
 }
 
 console.log(`PASS ${passed} / FAIL ${failed.length} / QUARANTINED-FAIL ${knownFailed.length} (total ${plan.length})${shardLabel}`);
-writeShardResult({ mode: 'full', passed, failed, knownFailed, fixedKnown, total: plan.length, fullTotal: fullPlan.length, durationsMs });
+writeShardResult({ mode: 'full', passed, failed, failedDetail, knownFailed, fixedKnown, total: plan.length, fullTotal: fullPlan.length, durationsMs });
 
 if (failed.length > 0) {
   console.error('\nBlocking failures:');
@@ -1034,5 +1077,5 @@ if (failed.length > 0) {
   process.exit(1);
 }
 }
-module.exports = { collectTests, quarantined, requiredCommands, jsTestTimeout };
+module.exports = { collectTests, collectAutoModuleCommands, normalizeTestPath, quarantined, requiredCommands, jsTestTimeout };
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

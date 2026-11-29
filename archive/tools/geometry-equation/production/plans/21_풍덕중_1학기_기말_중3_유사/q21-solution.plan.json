@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["-4","4","1/2"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"-4","y":"-12"}],"overlays":{"points":[{"id":"Y","x":"0","y":"-4","coordinates":true}]},"axisTickValues":{"x":[-4],"y":[]}},
+  "caption":"해설: k=4인 y=x²/2+4x−4는 제1~4사분면을 모두 지나간다.",
+  "accessibilityDescription":"최솟값 −12와 y절편 −4를 가진 위로 열린 포물선이 네 사분면 모두와 교차한다.",
+  "sourceQuote":"$y = \\dfrac{1}{2}x^2 + kx - k$",
+  "sourceConditions":[{"id":"curve","condition":"k=4 대입","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"vertex","condition":"(−4,−12)","mappedTo":"graphPlan.requiredPoints[0]"},{"id":"yint","condition":"y절편 −4","mappedTo":"graphPlan.overlays.points[0]"}],
+  "newVisualInformation":["그린 곡선으로 네 사분면의 실제 교점을 확인한다."]
+}

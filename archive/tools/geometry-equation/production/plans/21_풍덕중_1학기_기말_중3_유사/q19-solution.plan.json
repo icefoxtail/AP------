@@ -1,0 +1,10 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["-5","-4","1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"2","y":"-9","marker":"NONE"}],"overlays":{"points":[{"id":"O","x":"0","y":"0","coordinates":false},{"id":"A","x":"0","y":"-5","coordinates":true},{"id":"B","x":"2","y":"-9","coordinates":true},{"id":"C","x":"5","y":"0","coordinates":true}],"segments":[{"id":"OA","from":"O","to":"A"},{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CO","from":"C","to":"O"},{"id":"OB","from":"O","to":"B"}]},"axisTickValues":{"x":[2,5],"y":[]}},
+  "coordinateBand":{"hide":["V"]},
+  "caption":"해설: 대각선 OB로 나눈 두 삼각형 넓이 5와 45/2의 합은 55/2다.",
+  "accessibilityDescription":"A(0,−5), B(2,−9), C(5,0), O를 이은 사각형에 풀이용 대각선 OB를 그린다.",
+  "sourceQuote":"이차함수 $y = x^2 - 4x - 5$의 그래프",
+  "sourceConditions":[{"id":"curve","condition":"이차함수 y=x²−4x−5","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"B","condition":"B=(2,−9)","mappedTo":"graphPlan.overlays.points[2]"},{"id":"diagonal","condition":"OB로 두 삼각형 분할","mappedTo":"graphPlan.overlays.segments[4]"}],
+  "newVisualInformation":["실제 계산된 점 좌표와 풀이 대각선을 S축에서만 추가한다."]
+}
