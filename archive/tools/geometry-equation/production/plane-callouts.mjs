@@ -165,6 +165,8 @@ export function calloutEntries(plan,points,bounds,hidden=new Set(),model=undefin
       object(d,'dimensions');
       const from=inside(d.from,'dimensions',d.id),to=inside(d.to,'dimensions',d.id);
       if(d.from===d.to)bad('CALLOUT_TARGET_UNKNOWN:'+cid+'.dimensions:'+d.id);
+      // a length curve's AUTO side is chosen on the main figure; a callout copy names its side itself
+      if(d.side==='AUTO'||(d.side===undefined&&d.style==='CURVE'))bad('CALLOUT_DIMENSION_SIDE_AUTO_UNSUPPORTED:'+cid+'.'+d.id);
       const out={...d,id:prefix+d.id,from,to};
       if(d.value!==undefined){
         // a declared value is the length on the page (the main figure's path between the two points); the copy is `scale` times as long

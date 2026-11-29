@@ -628,7 +628,15 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-018",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_효천고_1학기_중간_고2_수학I_유사/q14-problem.svg",
+    "imageAlt": "두 반지름 OA와 OB가 원호 AB를 잇고, OA에는 5cm, 호 AB에는 지시선으로 4cm가 쓰여 있다.",
+    "imageCaption": "두 반지름 OA와 OB가 원호 AB를 잇고, OA에는 5cm, 호 AB에는 지시선으로 4cm가 쓰여 있다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "반지름 5cm, 호 4cm와 중심에서 두 반지름 사이의 4/5 라디안 각호가 함께 표시되어 있다.",
+    "solutionImageCaption": "반지름 5cm, 호 4cm와 중심에서 두 반지름 사이의 4/5 라디안 각호가 함께 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

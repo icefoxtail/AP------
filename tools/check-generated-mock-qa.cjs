@@ -7,15 +7,16 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const http = require('node:http');
-const { spawn } = require('node:child_process');
+const vm = require('node:vm');
+const { execFileSync, spawn } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_OUT = path.join(ROOT, 'archive/analysis/palma-mock-builder-20261010/QA');
-const SOURCE_SHA = '4cfce909c023e5c4df4a759945c8cc3e0a63ec76';
-const SOURCE_COUNT = 23;
+const SOURCE_EXAM_PATH = 'archive/exams/original/high/h1/2mid/25_팔마고_2학기_중간_고1_기출.js';
+const PALMA_UID = /^ALITE-PALMA25-2MID-Q(\d{2})-([ABC][1-3])$/;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const normalize = value => String(value ?? '').replace(/\s+/g, ' ').trim();
-function missingSourceNumbersMatch(value, expected) {
+function missingSourceNumbersMatch(value, expected, sourceCount) {
   const text = normalize(value);
   const colon = text.indexOf(':');
   if (colon <= 0 || text.indexOf(':', colon + 1) !== -1) return false;
@@ -23,19 +24,19 @@ function missingSourceNumbersMatch(value, expected) {
   if (!/^[1-9]\d*번(?:,\s*[1-9]\d*번)*$/.test(body)) return false;
   const actual = body.split(/,\s*/).map(token => Number(token.slice(0, -1)));
   const valid = numbers => Array.isArray(numbers) && numbers.length > 0 &&
-    numbers.every(number => Number.isSafeInteger(number) && number >= 1 && number <= SOURCE_COUNT) &&
+    numbers.every(number => Number.isSafeInteger(number) && number >= 1 && number <= sourceCount) &&
     new Set(numbers).size === numbers.length;
   if (!valid(actual) || !valid(expected) || actual.length !== expected.length) return false;
   const ordered = [...expected].sort((a, b) => a - b);
   return [...actual].sort((a, b) => a - b).every((number, index) => number === ordered[index]);
 }
 
-function sourceCoverageMatches(value, covered) {
+function sourceCoverageMatches(value, covered, sourceCount) {
   const text = normalize(value);
   const totals = [...text.matchAll(/(?:^|\s)([1-9]\d*)문항(?=\s|$)/g)];
   const ratios = [...text.matchAll(/(?:^|\s)(0|[1-9]\d*)\/([1-9]\d*)개(?=\s|$)/g)];
-  return totals.length === 1 && Number(totals[0][1]) === SOURCE_COUNT &&
-    ratios.length === 1 && Number(ratios[0][1]) === covered && Number(ratios[0][2]) === SOURCE_COUNT;
+  return totals.length === 1 && Number(totals[0][1]) === sourceCount &&
+    ratios.length === 1 && Number(ratios[0][1]) === covered && Number(ratios[0][2]) === sourceCount;
 }
 
 function mathAudit(items) {
@@ -124,32 +125,51 @@ function bucketOf(row) {
   return Number.isInteger(value) && value >= 1 && value <= 5 ? value : null;
 }
 
-function palmaPool(index) {
-  const excluded = new Set(Array.isArray(index.excludedHoldUids) ? index.excludedHoldUids : []);
-  return index.records.filter(row => row.school === '팔마고' && row.year === 2025 && row.grade === '고1' &&
-    row.subject === '공통수학2' && row.sourceExamBlobSha === SOURCE_SHA &&
-    /^ALITE-PALMA25-2MID-Q\d{2}-[ABC][1-3]$/.test(row.uid) && approvalEligible(row) && !excluded.has(row.uid));
+function readSourceQids(sha) {
+  // The index binds generated rows to a historical source blob. Its current file may have changed.
+  const source = execFileSync('git', ['cat-file', 'blob', sha], { cwd: ROOT, encoding: 'utf8' });
+  const scope = { window: {} };
+  vm.runInNewContext(source, scope, { filename: SOURCE_EXAM_PATH, timeout: 3000,
+    contextCodeGeneration: { strings: false, wasm: false } });
+  const questions = scope.window.questionBank || scope.window.examData?.questions;
+  if (!Array.isArray(questions)) throw new Error(`Registered source ${sha} has no question array.`);
+  return Array.from(questions, question => Number(question.id ?? question.number));
 }
 
-function validatePool(index) {
+function validatePool(index, sourceQidsFor = readSourceQids) {
   if (index.schemaVersion !== 'ALIVE_GENERATED_CONSUMER_INDEX_V1' || !Array.isArray(index.records)) {
     throw new Error('Generated consumer index schema is unavailable.');
   }
-  const pool = palmaPool(index);
-  const ids = pool.map(row => row.uid);
-  if (pool.length !== 207 || new Set(ids).size !== 207) {
-    throw new Error(`Expected 207 approved Palma QID9 rows after registration; found ${pool.length} (unique ${new Set(ids).size}).`);
+  const excluded = new Set(Array.isArray(index.excludedHoldUids) ? index.excludedHoldUids : []);
+  const pool = index.records.filter(row => row.school === '팔마고' && row.year === 2025 && row.grade === '고1' &&
+    row.subject === '공통수학2' && row.sourceExamPath === SOURCE_EXAM_PATH &&
+    PALMA_UID.test(row.uid) && approvalEligible(row) && !excluded.has(row.uid));
+  const [sourceSha, ...otherShas] = new Set(pool.map(row => row.sourceExamBlobSha));
+  if (!/^[a-f0-9]{40}$/.test(sourceSha || '') || otherShas.length) {
+    throw new Error('The selectable Palma midterm pool must identify one registered source blob.');
   }
-  for (let qid = 1; qid <= SOURCE_COUNT; qid += 1) {
+  const sourceQids = sourceQidsFor(sourceSha);
+  if (sourceQids.length < 3 || sourceQids.some((qid, index) => qid !== index + 1)) {
+    throw new Error(`Registered Palma source ${sourceSha} must have consecutive question numbers and at least three questions.`);
+  }
+  const ids = pool.map(row => row.uid);
+  const expectedCount = sourceQids.length * 9;
+  if (pool.length !== expectedCount || new Set(ids).size !== expectedCount) {
+    throw new Error(`Registered Palma source requires ${expectedCount} unique approved variants; found ${pool.length} (${new Set(ids).size} unique).`);
+  }
+  for (const qid of sourceQids) {
     const group = pool.filter(row => Number(row.sourceQid) === qid);
-    if (group.length !== 9 || new Set(group.map(purposeOf)).size !== 3 || group.some(row => !bucketOf(row))) {
+    if (group.length !== 9 || group.some(row => {
+      const [, uidQid, variant] = row.uid.match(PALMA_UID);
+      return Number(uidQid) !== qid || purposeOf(row) !== variant[0] || !bucketOf(row);
+    })) {
       throw new Error(`Index coverage or purpose/difficulty metadata invalid for source q${qid}.`);
     }
   }
   if (pool.some(row => /HOLD/i.test(`${row.approval} ${row.reviewStatus}`))) {
     throw new Error('A HOLD row entered the selectable Palma pool.');
   }
-  return pool;
+  return { pool, sourceSha, sourceQids };
 }
 
 async function loadApprovedQuestions(pool, pageUrl) {
@@ -328,22 +348,32 @@ async function saveScreenshot(send, output, filename) {
 async function main() {
   const opts = options(process.argv);
   const local = opts.baseUrl ? null : await localServer();
+  try {
+    await runQA(opts, local);
+  } finally {
+    if (local?.server) await new Promise(resolve => local.server.close(resolve));
+  }
+}
+
+async function runQA(opts, local) {
   const baseUrl = opts.baseUrl || local.baseUrl;
   const indexUrl = new URL('data/generated-lite-consumer/v1/index.json', baseUrl).href;
   const indexResponse = await fetch(indexUrl, { cache: 'no-store' });
   if (!indexResponse.ok) throw new Error(`Index read failed with HTTP ${indexResponse.status}: ${indexUrl}`);
   const index = await indexResponse.json();
-  const pool = validatePool(index);
+  const { pool, sourceSha, sourceQids } = validatePool(index);
+  const sourceCount = sourceQids.length;
+  const fullCoverageReady = `document.getElementById('source-coverage')?.textContent.includes(' ${sourceCount}/${sourceCount}개 ')`;
   const questionInventory = await loadApprovedQuestions(pool, baseUrl);
   const output = opts.outDir;
   fs.mkdirSync(output, { recursive: true });
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'palma-mock-chrome-'));
   const chrome = chromePath();
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'palma-mock-chrome-'));
   let session = null;
   const evidence = {
     schemaVersion: 'PALMA_GENERATED_MOCK_REAL_CHROME_QA_V1',
     status: 'RUNNING', startedAt: new Date().toISOString(), baseUrl,
-    source: { exam: '2025 팔마고 고1 공통수학2 2학기 중간', sourceExamBlobSha: SOURCE_SHA, sourceCount: SOURCE_COUNT },
+    source: { exam: '2025 팔마고 고1 공통수학2 2학기 중간', sourceExamBlobSha: sourceSha, sourceCount },
     registeredCandidateCount: pool.length,
     registeredSourceQids: [...new Set(pool.map(row => Number(row.sourceQid)))].sort((a, b) => a - b),
     registeredQuestionForms: questionInventory.formCounts,
@@ -356,7 +386,7 @@ async function main() {
   try {
     session = await connectChrome(chrome, baseUrl, profile);
     const { evaluate, send } = session;
-    await waitFor(evaluate, "document.getElementById('source-coverage')?.textContent.includes('23/23')", 'Palma 23/23 source coverage');
+    await waitFor(evaluate, fullCoverageReady, 'Palma full source coverage');
     const initial = await evaluate(`(()=>({
       fields:Object.fromEntries(['source-year','source-school','source-grade','source-subject','source-semester','source-term'].map(id=>[id,document.getElementById(id)?.value])),
       title:document.getElementById('source-exam-title')?.textContent,
@@ -372,7 +402,7 @@ async function main() {
     assert(initial.fields['source-year'] === '2025' && initial.fields['source-school'] === '팔마고' &&
       initial.fields['source-grade'] === '고1' && initial.fields['source-subject'] === '공통수학2' &&
       initial.fields['source-semester'] === '2' && initial.fields['source-term'] === '중간', 'Wrong default source exam.', initial);
-    assert(initial.coverage.includes('23/23') && initial.missing.includes('모든 원본'), 'Full source coverage is not visible.', initial);
+    assert(sourceCoverageMatches(initial.coverage, sourceCount, sourceCount) && initial.missing.includes('모든 원본'), 'Full source coverage is not visible.', initial);
     assert(initial.purpose.every(item => item.checked) && initial.legacyCards === initial.expectedLegacyCards && initial.expectedLegacyCards >= 4 && initial.manualExists &&
       initial.teacherNoteHidden === false && initial.teacherToolsHidden === true, 'Purpose defaults, teacher gating, or existing paths changed.', initial);
     const originalViewport = await evaluate('({width:window.innerWidth,height:window.innerHeight})');
@@ -390,11 +420,11 @@ async function main() {
     await saveScreenshot(send, output, 'desktop-source-and-controls.png'); evidence.screenshots.push('desktop-source-and-controls.png');
     check('exact Palma source selected and legacy/manual paths remain present', initial);
 
-    // Simulate the previously incomplete 16/23 data state without changing files.
-    const partial = await evaluate(`(()=>{const prior=selectableRows;selectableRows=prior.filter(row=>Number(row.sourceQid)<=16);renderSourceSelection();const out={coverage:document.getElementById('source-coverage').textContent,missing:document.getElementById('source-missing-qids').textContent};selectableRows=prior;renderSourceSelection();return out;})()`);
-    const partialMissing = Array.from({ length: SOURCE_COUNT - 16 }, (_, index) => index + 17);
-    assert(sourceCoverageMatches(partial.coverage, 16) && missingSourceNumbersMatch(partial.missing, partialMissing),
-      'Incomplete source coverage must report exactly 16 of 23 and missing source numbers 17–23.', partial);
+    const partialCount = Math.ceil(sourceCount * 2 / 3);
+    const partial = await evaluate(`(()=>{const prior=selectableRows;selectableRows=prior.filter(row=>Number(row.sourceQid)<=${partialCount});renderSourceSelection();const out={coverage:document.getElementById('source-coverage').textContent,missing:document.getElementById('source-missing-qids').textContent};selectableRows=prior;renderSourceSelection();return out;})()`);
+    const partialMissing = sourceQids.slice(partialCount);
+    assert(sourceCoverageMatches(partial.coverage, partialCount, sourceCount) && missingSourceNumbersMatch(partial.missing, partialMissing, sourceCount),
+      'Incomplete source coverage must report the exact covered count and missing source numbers.', partial);
     check('incomplete coverage names every missing source question', partial);
 
     const yearOptions = await evaluate("[...document.querySelectorAll('#source-year option')].map(option=>option.value)");
@@ -417,7 +447,7 @@ async function main() {
       changedYear.schools.every(school=>school!=='팔마고') && !changedYear.title.includes('2025 팔마고'),
       'Changing year retained an incompatible school/source tuple.', changedYear);
     await evaluate("(()=>{const field=document.getElementById('source-year');field.value='2025';field.dispatchEvent(new Event('change',{bubbles:true}));return true;})()");
-    await waitFor(evaluate, "document.getElementById('source-year')?.value==='2025' && document.getElementById('source-school')?.value==='팔마고' && document.getElementById('source-coverage')?.textContent.includes('23/23')", 'restored Palma source tuple');
+    await waitFor(evaluate, `document.getElementById('source-year')?.value==='2025' && document.getElementById('source-school')?.value==='팔마고' && ${fullCoverageReady}`, 'restored Palma source tuple');
     check('cascading filters preserve the exact school/year/source exam tuple', { yearOptions, schoolOptions2025, changedYear });
 
     const allPurposes = ['A', 'B', 'C'];
@@ -463,14 +493,14 @@ async function main() {
       await configure([purpose], 'random');
       const cards = await generate();
       checkRows(cards, [purpose], 'random');
-      assert(cards.length === SOURCE_COUNT, `Purpose ${purpose} did not cover all 23 source questions.`, { count: cards.length });
+      assert(cards.length === sourceCount, `Purpose ${purpose} did not cover every source question.`, { count: cards.length, sourceCount });
       check(`random mode honors purpose ${purpose}`, { count: cards.length });
     }
     await configure(allPurposes, 'random');
     let cards = await generate();
     checkRows(cards, allPurposes, 'random');
-    assert(cards.length === SOURCE_COUNT, 'Random mode did not produce one item for each source question.', { count: cards.length });
-    assert(JSON.stringify(cards.map(card => card.qid)) === JSON.stringify(Array.from({ length: SOURCE_COUNT }, (_, index) => index + 1)),
+    assert(cards.length === sourceCount, 'Random mode did not produce one item for each source question.', { count: cards.length });
+    assert(JSON.stringify(cards.map(card => card.qid)) === JSON.stringify(sourceQids),
       'Random mode failed complete ordered source coverage.', cards.map(card => card.qid));
     await saveScreenshot(send, output, 'desktop-random-preview.png'); evidence.screenshots.push('desktop-random-preview.png');
     check('random mode selects one ordered, unique candidate per source question', { count: cards.length });
@@ -485,7 +515,7 @@ async function main() {
       regenerateDisabled:document.getElementById('regenerate-unlocked')?.disabled,
       resultCount:document.querySelectorAll('.mock-question').length
     }))()`);
-    assert(stale.resultCount === SOURCE_COUNT && stale.noteHidden === false && stale.printDisabled && stale.regenerateDisabled &&
+    assert(stale.resultCount === sourceCount && stale.noteHidden === false && stale.printDisabled && stale.regenerateDisabled &&
       normalize(stale.note).length > 0, 'Changed conditions left an unlabelled or printable stale result.', stale);
     check('condition changes label the snapshot and block stale print/regeneration', stale);
     await configure(allPurposes, 'random');
@@ -496,7 +526,7 @@ async function main() {
     let fixedPair = null;
     for (const purpose of allPurposes) for (let bucket = 1; bucket <= 5; bucket += 1) {
       const qids = new Set(pool.filter(row => purposeOf(row) === purpose && bucketOf(row) === bucket).map(row => Number(row.sourceQid)));
-      if (qids.size && qids.size < SOURCE_COUNT) { fixedPair = { purpose, bucket, qids: [...qids].sort((a, b) => a - b) }; break; }
+      if (qids.size && qids.size < sourceCount) { fixedPair = { purpose, bucket, qids: [...qids].sort((a, b) => a - b) }; break; }
     }
     assert(fixedPair, 'No sparse approved purpose/difficulty combination exists for coverage QA.');
     await configure([fixedPair.purpose], 'specified', fixedPair.bucket);
@@ -508,10 +538,10 @@ async function main() {
       summary:document.getElementById('mock-result-summary').innerText,
       missing:document.getElementById('mock-missing-qids').textContent
     }))()`);
-    const fixedMissing = Array.from({ length: SOURCE_COUNT }, (_, index) => index + 1).filter(qid => !fixedExpected.includes(qid));
-    assert(fixedExpected.length < SOURCE_COUNT &&
-      normalize(fixedCoverage.summary).includes(`기준 시험지 ${SOURCE_COUNT}문항 중 원본 번호 ${fixedExpected.length}개를 사용합니다.`) &&
-      missingSourceNumbersMatch(fixedCoverage.missing, fixedMissing), 'Fixed difficulty did not report the exact source coverage and missing-number set.', { fixedPair, fixedCoverage, fixedMissing });
+    const fixedMissing = sourceQids.filter(qid => !fixedExpected.includes(qid));
+    assert(fixedExpected.length < sourceCount &&
+      normalize(fixedCoverage.summary).includes(`기준 시험지 ${sourceCount}문항 중 원본 번호 ${fixedExpected.length}개를 사용합니다.`) &&
+      missingSourceNumbersMatch(fixedCoverage.missing, fixedMissing, sourceCount), 'Fixed difficulty did not report the exact source coverage and missing-number set.', { fixedPair, fixedCoverage, fixedMissing });
     check('fixed numeric difficulty uses metadata and reports sparse coverage', { purpose: fixedPair.purpose, bucket: fixedPair.bucket, qids: fixedExpected, missing: fixedMissing });
 
     // Mixed quotas: choose two buckets with candidates on distinct source questions.
@@ -535,8 +565,8 @@ async function main() {
     check('mixed mode satisfies exact quotas on distinct source questions', { quotas, actual: cards.map(card => ({ qid: card.qid, difficulty: card.difficulty })) });
 
     // Impossible conditions must disable generation with an explicit message.
-    const impossible = await configure(allPurposes, 'mixed', null, { 1: SOURCE_COUNT + 1 });
-    assert(impossible.disabled && normalize(impossible.ready).includes(`${SOURCE_COUNT}문항보다 1문항 많습니다`), 'Impossible quota did not show the source-size constraint.', impossible);
+    const impossible = await configure(allPurposes, 'mixed', null, { 1: sourceCount + 1 });
+    assert(impossible.disabled && normalize(impossible.ready).includes(`${sourceCount}문항보다 1문항 많습니다`), 'Impossible quota did not show the source-size constraint.', impossible);
     check('impossible mixed quota is reported and disabled', impossible);
     await configure([], 'random');
     const nonePurpose = await evaluate(`(()=>({disabled:document.getElementById('generate-mock').disabled,readiness:document.getElementById('builder-readiness').textContent}))()`);
@@ -559,20 +589,20 @@ async function main() {
       'Locking a question recreated or removed already rendered math.', { before: mathBeforeLock, after: mathAfterLock });
     check('locking preserves already rendered MathJax nodes', { mathNodes: mathAfterLock.count });
     await evaluate("document.getElementById('regenerate-unlocked').click(); true");
-    await waitFor(evaluate, "!mockBusy && document.querySelectorAll('.mock-question-body[data-loaded=true]').length===23", 'regenerated unlocked preview');
+    await waitFor(evaluate, `!mockBusy && document.querySelectorAll('.mock-question-body[data-loaded=true]').length===${sourceCount}`, 'regenerated unlocked preview');
     let regenerated = await evaluate(cardSnapshotExpression());
     assert(regenerated[0].uid === beforeLock[0].uid && regenerated[0].lockPressed, 'Locked candidate changed during regeneration.', { before: beforeLock[0], after: regenerated[0] });
     assert(regenerated.slice(1).every(card => card.uid !== beforeLock[card.qid - 1].uid), 'An unlocked source question failed to switch to a different candidate.',
       regenerated.filter(card => card.uid === beforeLock[card.qid - 1]?.uid).map(card => card.qid));
     checkRows(regenerated, allPurposes, 'random');
-    check('locked row survives regeneration and every unlocked row changes', { lockedUid: regenerated[0].uid, unlockedChanged: 22 });
+    check('locked row survives regeneration and every unlocked row changes', { lockedUid: regenerated[0].uid, unlockedChanged: sourceCount - 1 });
 
     const beforeReplace = regenerated[1];
     await evaluate("document.querySelector('.mock-question[data-source-qid=\"2\"] .mock-replace').click(); true");
     await waitFor(evaluate, `!mockBusy && document.querySelector('.mock-question[data-source-qid="2"]')?.dataset.uid!==${JSON.stringify(beforeReplace.uid)}`, 'individual replacement');
     regenerated = await evaluate(cardSnapshotExpression());
     assert(regenerated[1].qid === beforeReplace.qid && regenerated[1].uid !== beforeReplace.uid &&
-      new Set(regenerated.map(card => card.uid)).size === SOURCE_COUNT, 'Individual replacement violated qid/UID constraints.', { before: beforeReplace, after: regenerated[1] });
+      new Set(regenerated.map(card => card.uid)).size === sourceCount, 'Individual replacement violated qid/UID constraints.', { before: beforeReplace, after: regenerated[1] });
     checkRows(regenerated, allPurposes, 'random');
     check('individual replacement stays in its source-qid slot', { before: beforeReplace.uid, after: regenerated[1].uid });
 
@@ -609,7 +639,7 @@ async function main() {
       qids:[...document.querySelectorAll('.mock-question')].map(node=>Number(node.dataset.sourceQid)),
       printDisabled:document.getElementById('print-mock').disabled
     }))()`);
-    assert(afterDelayed.school === '팔마고' && afterDelayed.title === initial.title && afterDelayed.qids.length === SOURCE_COUNT &&
+    assert(afterDelayed.school === '팔마고' && afterDelayed.title === initial.title && afterDelayed.qids.length === sourceCount &&
       afterDelayed.qids.every((qid,index)=>qid===index+1) && !afterDelayed.printDisabled,
       'A delayed replacement changed or repopulated the wrong source exam.', afterDelayed);
     checkRows(regenerated, allPurposes, 'random');
@@ -624,7 +654,7 @@ async function main() {
     const examTarget=await waitForPopup(session.port,session.targetId,'/archive/mixed_engine.html');
     const examPage=await attachTarget(session.port,examTarget.id);
     const expectedQpp = 4;
-    const expectedPages = Math.ceil(SOURCE_COUNT / expectedQpp);
+    const expectedPages = Math.ceil(sourceCount / expectedQpp);
     const expectedSlots = expectedPages * expectedQpp;
     await waitFor(examPage.evaluate,`AppState?.mode==='exam' && document.querySelectorAll('#print-area .ap-equal-slot-page').length===${expectedPages} && document.querySelectorAll('#print-area .q-box').length===${expectedSlots}`,'mixer student exam render',60000);
     const paper=await examPage.evaluate(`(()=>({
@@ -644,11 +674,11 @@ async function main() {
       brokenImages:[...document.querySelectorAll('#print-area img')].filter(img=>!img.complete||img.naturalWidth===0).map(img=>img.src)
     }))()`);
     assert(paper.mode==='exam'&&paper.urlMode==='exam'&&paper.preview==='1'&&paper.qpp===expectedQpp&&
-      paper.pages===expectedPages&&paper.boxes===expectedSlots&&paper.emptySlots===expectedSlots-SOURCE_COUNT&&
-      paper.questions.length===SOURCE_COUNT&&
+      paper.pages===expectedPages&&paper.boxes===expectedSlots&&paper.emptySlots===expectedSlots-sourceCount&&
+      paper.questions.length===sourceCount&&
       JSON.stringify(paper.uids)===JSON.stringify(previewBeforePrint.map(q=>q.uid)),'Mixer exam mode, page/slot count or UID order mismatch.',paper);
     const expectedQuestions=await evaluate("Promise.all(mockItems.map(item=>questionFor(item.row)))");
-    for(let index=0;index<SOURCE_COUNT;index++){
+    for(let index=0;index<sourceCount;index++){
       const q=expectedQuestions[index],printed=paper.questions[index];
       assert(q.uid===printed.uid&&q.content===printed.content&&JSON.stringify(q.choices)===JSON.stringify(printed.choices)&&q.image===printed.image,
         'Mixer changed frozen student input or assets.',{index,uid:q.uid});
@@ -685,11 +715,11 @@ async function main() {
     // Teacher tools remain gated for students, then carry exact mode/UID/solution assets for teachers.
     await evaluate("localStorage.setItem('APMATH_SESSION',JSON.stringify({session_token:'qa-teacher-session',role:'teacher'})); true");
     await send('Page.reload', { ignoreCache: true });
-    await waitFor(evaluate, "document.getElementById('source-coverage')?.textContent.includes('23/23') && document.getElementById('teacher-mock-tools')?.hidden===false", 'teacher session and source reload');
+    await waitFor(evaluate, `${fullCoverageReady} && document.getElementById('teacher-mock-tools')?.hidden===false`, 'teacher session and source reload');
     await configure(allPurposes, 'random');
     const teacherCards = await generate();
     checkRows(teacherCards, allPurposes, 'random');
-    assert(teacherCards.length === SOURCE_COUNT, 'Teacher mock did not retain all source questions.', { count: teacherCards.length });
+    assert(teacherCards.length === sourceCount, 'Teacher mock did not retain all source questions.', { count: teacherCards.length });
     const teacherUids = teacherCards.map(card => card.uid);
     const teacherPreviewMath = mathAudit(teacherCards);
     const teacherButtons = await evaluate(`(()=>({
@@ -713,8 +743,8 @@ async function main() {
       answerCells:document.querySelectorAll('#print-area .ans-cell:not(.ans-cell-empty)').length,
       title:document.getElementById('ctrl-title')?.textContent
     }))()`);
-    assert(answerOutput.mode === 'ans' && answerOutput.urlMode === 'ans' && answerOutput.count === SOURCE_COUNT &&
-      JSON.stringify(answerOutput.uids) === JSON.stringify(teacherUids) && answerOutput.answerValues && answerOutput.answerCells === SOURCE_COUNT,
+    assert(answerOutput.mode === 'ans' && answerOutput.urlMode === 'ans' && answerOutput.count === sourceCount &&
+      JSON.stringify(answerOutput.uids) === JSON.stringify(teacherUids) && answerOutput.answerValues && answerOutput.answerCells === sourceCount,
       'Teacher answer output lost its mode, UID order, count, or answers.', answerOutput);
     await saveScreenshot(answerPage.send, output, 'teacher-answer-output.png'); evidence.screenshots.push('teacher-answer-output.png');
     check('teacher answer output preserves ans mode and all source-ordered UIDs', {
@@ -740,8 +770,8 @@ async function main() {
         title:document.getElementById('ctrl-title')?.textContent
       };
     })()`);
-    assert(solutionOutput.mode === 'sol' && solutionOutput.urlMode === 'sol' && solutionOutput.count === SOURCE_COUNT &&
-      JSON.stringify(solutionOutput.uids) === JSON.stringify(teacherUids) && solutionOutput.solutions && solutionOutput.solutionBoxes === SOURCE_COUNT,
+    assert(solutionOutput.mode === 'sol' && solutionOutput.urlMode === 'sol' && solutionOutput.count === sourceCount &&
+      JSON.stringify(solutionOutput.uids) === JSON.stringify(teacherUids) && solutionOutput.solutions && solutionOutput.solutionBoxes === sourceCount,
       'Teacher solution output lost its mode, UID order, solutions, or questions.', solutionOutput);
     assert(JSON.stringify(solutionOutput.renderedSolutionImages) === JSON.stringify(solutionOutput.expectedSolutionImages) &&
       solutionOutput.brokenImages.length === 0, 'Teacher solution output omitted or failed to load a referenced solution image.', solutionOutput);
@@ -773,7 +803,7 @@ async function main() {
       questionCount:document.querySelectorAll('.mock-question').length,
       horizontalOverflow:document.documentElement.scrollWidth>window.innerWidth
     }))()`);
-    assert(!mobile.horizontalOverflow && mobile.questionCount === SOURCE_COUNT, 'Mobile layout overflows or drops questions.', mobile);
+    assert(!mobile.horizontalOverflow && mobile.questionCount === sourceCount, 'Mobile layout overflows or drops questions.', mobile);
     await saveScreenshot(send, output, 'mobile-preview.png'); evidence.screenshots.push('mobile-preview.png');
     check('mobile preview has no horizontal overflow', mobile);
 
@@ -790,7 +820,7 @@ async function main() {
       assert(!loading.blank && loading.exams.includes('불러오는 중') && loading.generated.includes('불러오는 중'), 'Loading state is blank or unclear.', loading);
       await saveScreenshot(send, output, 'desktop-loading-state.png'); evidence.screenshots.push('desktop-loading-state.png');
       check('index loading is visible while generated records are pending', loading);
-      await waitFor(evaluate, "document.getElementById('source-coverage')?.textContent.includes('23/23')", 'delayed index completion');
+      await waitFor(evaluate, fullCoverageReady, 'delayed index completion');
 
       await send('Page.navigate', { url: local.errorUrl });
       await waitFor(evaluate, "document.getElementById('message')?.textContent.includes('시험지를 불러오지 못했습니다')", 'visible index failure state');
@@ -816,9 +846,12 @@ async function main() {
   } finally {
     if (session?.socket) session.socket.close();
     if (session?.browser && session.browser.exitCode === null) session.browser.kill('SIGTERM');
-    if (local?.server) await new Promise(resolve => local.server.close(resolve));
     try { fs.rmSync(profile, { recursive: true, force: true }); } catch (_) {}
   }
 }
 
-main().catch(error => { console.error('GENERATED_MOCK_REAL_CHROME_QA_FAIL', error.stack || error); process.exitCode = 1; });
+module.exports = { validatePool, missingSourceNumbersMatch, sourceCoverageMatches };
+
+if (require.main === module) {
+  main().catch(error => { console.error('GENERATED_MOCK_REAL_CHROME_QA_FAIL', error.stack || error); process.exitCode = 1; });
+}
