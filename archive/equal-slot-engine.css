@@ -5,6 +5,9 @@
 .ap-equal-slot-body > :not(.ap-equal-slot-grid) { flex-shrink: 0; }
 .ap-equal-slot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1 1 0; min-height: 0; min-width: 0; }
 .ap-equal-slot-grid > .grid-col { min-width: 0; overflow: visible; }
+/* 쪽당 1: 한 단. 가운데 세로줄을 지운다. */
+.ap-equal-slot-grid.ap-equal-slot-single { grid-template-columns: minmax(0, 1fr); }
+.ap-equal-slot-grid.ap-equal-slot-single::after { display: none; }
 .ap-equal-slot-grid .q-box.ap-equal-slot { flex: 1 1 0; min-width: 0; min-height: 0; padding: 10px 0; overflow: visible !important; position: relative; }
 /* Out of flow: Chromium must not paginate the unscaled content height before
    painting its transform. The fixed flex slot remains the layout footprint. */

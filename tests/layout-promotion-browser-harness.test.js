@@ -21,14 +21,15 @@ test('layout promotion browser harness reuses real Archive/Mixer fixtures and re
   assert.match(harness, /mutationParity/);
   assert.match(harness, /differenceFields: result\.differences/);
   assert.match(harness, /parity: result\.parity/);
-  assert.match(harness, /recordArchiveLayoutPromotionGate/);
+  // 2026-11-29: 문제 모드 승격 관문은 계획기 한 벌로 없어졌다. 하네스는 해설 관문만 부르고 문제 모드는 RETIRED로 끝낸다.
+  assert.doesNotMatch(harness, /child\?\.recordArchiveLayoutPromotionGate|child\?\.recordMixedLayoutPromotionGate/);
+  assert.match(harness, /LAYOUT_GATE_RETIRED/);
   assert.match(harness, /recordArchiveSolutionLayoutPromotionGate/);
   assert.match(harness, /apSolutionLayoutPromotion/);
   assert.match(harness, /modeParam/);
   assert.match(harness, /mode === 'solution'/);
   assert.match(harness, /solution-image-removal/);
   assert.match(harness, /continuation-solution-image-duplication/);
-  assert.match(harness, /recordMixedLayoutPromotionGate/);
 });
 
 test('solution executor A/B harness compares clean legacy and shared DOM transactions', () => {

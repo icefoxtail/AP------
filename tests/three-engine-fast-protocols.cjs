@@ -66,12 +66,19 @@ const base = 'http://127.0.0.1:8766';
             await page.pdf({ path: path.join(out, `public-${keyKind}.pdf`), preferCSSPageSize: true });
             await context.close();
         });
-        for (const kind of ['mixer', 'wrong']) for (const fallback of ['explicit', 'missing-executor']) await check(`${kind}: ${fallback} fallback remains operational`, async () => {
+        for (const kind of ['mixer', 'wrong']) for (const fallback of ['explicit', 'missing-executor']) await check(`${kind}: ${fallback} fallback ${kind === "mixer" && fallback === "missing-executor" ? "fails closed" : "remains operational"}`, async () => {
             const context = await browser.newContext(); const page = await context.newPage();
             if (fallback === 'missing-executor') await context.route('**/exam-render-executor.js*', route => route.abort());
             await page.goto(base + '/tests/fixtures/' + (kind === 'mixer' ? 'mixer-render-authority-storage-launcher.html' : 'wrong-print-layout-launcher.html?duplex=1'));
             await page.waitForURL(/\/(mixed_engine|wrong_print_engine)\.html\?/);
             if (fallback === 'explicit') { const url = new URL(page.url()); url.searchParams.set('runtime', 'legacy'); await page.goto(url.href); }
+            // 2026-11-29: 문제지 만들기의 문제 모드는 공용 실행기 한 벌만 쓴다. 실행기가 없으면 옛 사본으로 몰래 떨어지지 않고 오류로 끝난다.
+            if (kind === 'mixer' && fallback === 'missing-executor') {
+                await page.waitForFunction(() => window.__AP_RENDER_READY__, null, { timeout: 120000 });
+                const outcome = await page.evaluate(() => Promise.race([window.__AP_RENDER_READY__, new Promise(resolve => setTimeout(() => resolve(null), 60000))]));
+                assert.equal(outcome?.ok, false, 'mixer exam without exam-render-executor.js must fail instead of using an old copy');
+                await context.close(); return;
+            }
             await ready(page);
             assert.equal(await page.evaluate(() => !!(window.mixedFastHost || window.wrongFastHost)), false);
             assert.ok(await page.locator('#print-area .page').count()); await context.close();
