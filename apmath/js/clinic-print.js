@@ -4,7 +4,6 @@
  */
 
 const AP_CLINIC_PRINT_STORAGE_KEY = 'AP_CLINIC_PRINT_PAYLOAD';
-const AP_CLINIC_PRINT_ASSIGNMENT_FROM_DATE = '2026-06-01';
 const AP_CLINIC_EXAM_PERIODS = [
     ['all', '전체'], ['1mid', '1학기 중간'], ['1final', '1학기 기말'],
     ['2mid', '2학기 중간'], ['2final', '2학기 기말'], ['other', '기타 시험']
@@ -51,6 +50,25 @@ let clinicPrintRepeatState = {
     candidatesError: '',
     mode: ''
 };
+
+// 오답 모으기·시험 묶기·출제 payload·대상 계산은 shared/clinic/clinic-issue-core.js(ClinicIssueCore) 한 벌이다.
+// 아래 clinicPrint* 감싸개는 APMS의 state.db·학년 자료·apms 도우미를 ctx로 넘기기만 한다.
+function clinicPrintCore() {
+    const core = globalThis.ClinicIssueCore;
+    if (!core) throw new Error('클리닉 출제 모듈(shared/clinic/clinic-issue-core.js)이 불러와지지 않았습니다.');
+    return core;
+}
+
+function clinicPrintCoreContext() {
+    return {
+        db: state.db,
+        gradeData: clinicPrintGradeData,
+        getStudentsForClass: typeof apmsGetStudentsForClass === 'function' ? apmsGetStudentsForClass : null,
+        getWrongAnswersForSession: typeof apmsGetWrongAnswersForSession === 'function' ? apmsGetWrongAnswersForSession : null,
+        now: () => new Date()
+    };
+}
+
 let clinicPrintRecommendationState = {
     scope: 'class',
     status: 'idle',
@@ -141,29 +159,9 @@ async function clinicPrintLoadArchive2CandidateCatalog() {
     return clinicPrintArchive2CatalogPromise;
 }
 
-function clinicPrintGetGradeWindow(classId) {
-    const loaded = clinicPrintGradeData.get(String(classId));
-    if (loaded?.status === 'ready') return { from: loaded.from, to: loaded.to };
-    const to = new Date(new Date().getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    const date = new Date(`${to}T00:00:00Z`);
-    const day = date.getUTCDate();
-    date.setUTCDate(1);
-    date.setUTCMonth(date.getUTCMonth() - 1);
-    const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
-    date.setUTCDate(Math.min(day, lastDay));
-    return { from: date.toISOString().slice(0, 10), to };
-}
+function clinicPrintGetGradeWindow(classId) { return clinicPrintCore().getGradeWindow(clinicPrintCoreContext(), classId); }
 
-function clinicPrintGradeDataUnavailable(classId) {
-    const status = clinicPrintGradeData.get(String(classId))?.status;
-    return status === 'loading' || status === 'error';
-}
-
-function clinicPrintIsInGradeWindow(row, classId) {
-    const { from, to } = clinicPrintGetGradeWindow(classId);
-    const date = String(row.exam_date || row.created_at || row.updated_at || '').slice(0, 10);
-    return !!date && date >= from && date <= to;
-}
+function clinicPrintGradeDataUnavailable(classId) { return clinicPrintCore().gradeDataUnavailable(clinicPrintCoreContext(), classId); }
 
 function clinicPrintGetGradeDataMessage(classId) {
     const data = clinicPrintGradeData.get(String(classId));
@@ -4151,16 +4149,7 @@ function clinicPrintGetHeaderOptions(classId) {
     };
 }
 
-function clinicPrintNormalizeArchiveFile(file) {
-    const raw = String(file || '').trim();
-    if (!raw) return '';
-    if (/^MIXED:/i.test(raw)) return raw;
-    if (/^https?:\/\//i.test(raw)) return raw;
-    let path = raw.replace(/^archive\//, '').replace(/^\.\//, '').replace(/^\//, '');
-    if (!path.endsWith('.js')) path += '.js';
-    if (!/^(exams|assets|data)\//.test(path)) path = `exams/${path}`;
-    return path;
-}
+function clinicPrintNormalizeArchiveFile(file) { return clinicPrintCore().normalizeArchiveFile(file); }
 
 function clinicPrintGetArchiveDisplayTitle(file) {
     const raw = String(file || '').trim();
@@ -4201,108 +4190,15 @@ function clinicPrintGetExamGroupDisplayTitle(group = {}) {
     return `${group.examDate || group.exam_date || ''} ${group.examTitle || group.exam_title || '시험명 없음'}`.trim();
 }
 
-function clinicPrintMakeExamKey(examDate, examTitle, archiveFile, questionCount) {
-    return [
-        String(examDate || ''),
-        String(examTitle || ''),
-        clinicPrintNormalizeArchiveFile(archiveFile || ''),
-        String(questionCount || 0)
-    ].join('|');
-}
+function clinicPrintMakeExamKey(examDate, examTitle, archiveFile, questionCount) { return clinicPrintCore().makeExamKey(examDate, examTitle, archiveFile, questionCount); }
 
-function clinicPrintParseExamKey(key) {
-    const parts = String(key || '').split('|');
-    return {
-        examDate: parts[0] || '',
-        examTitle: parts[1] || '',
-        archiveFile: parts[2] || '',
-        questionCount: Number(parts[3] || 0)
-    };
-}
+function clinicPrintGetClass(classId) { return clinicPrintCore().getClass(clinicPrintCoreContext(), classId); }
 
-function clinicPrintGetClass(classId) {
-    return (state.db.classes || []).find(c => String(c.id) === String(classId)) || null;
-}
+function clinicPrintGetClassStudents(classId) { return clinicPrintCore().getClassStudents(clinicPrintCoreContext(), classId); }
 
-function clinicPrintGetActiveClasses() {
-    return (state.db.classes || [])
-        .filter(cls => Number(cls.is_active ?? 1) !== 0)
-        .sort((a, b) =>
-            String(a.grade || '').localeCompare(String(b.grade || ''), 'ko') ||
-            String(a.name || '').localeCompare(String(b.name || ''), 'ko')
-        );
-}
+function clinicPrintGetClassGrade(classId) { return clinicPrintCore().getClassGrade(clinicPrintCoreContext(), classId); }
 
-function clinicPrintGetClassStudents(classId) {
-    if (typeof apmsGetStudentsForClass === 'function') {
-        return apmsGetStudentsForClass(classId)
-            .filter(student => String(student.status || '재원') === '재원')
-            .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
-    }
-
-    const ids = new Set((state.db.class_students || [])
-        .filter(row => String(row.class_id) === String(classId))
-        .map(row => String(row.student_id)));
-
-    return (state.db.students || [])
-        .filter(student => ids.has(String(student.id)) && String(student.status || '재원') === '재원')
-        .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
-}
-
-function clinicPrintGetClassGrade(classId) {
-    return String(clinicPrintGetClass(classId)?.grade || '').trim();
-}
-
-function clinicPrintGetGradeClasses(classId) {
-    if (clinicPrintGradeDataUnavailable(classId)) return [];
-    const grade = clinicPrintGetClassGrade(classId);
-    if (!grade) return [];
-    const classes = clinicPrintGradeData.get(String(classId))?.classes || clinicPrintGetActiveClasses();
-    return classes.filter(cls => Number(cls.is_active ?? 1) !== 0 &&
-        String(cls.grade || '').replace(/\s+/g, '') === grade.replace(/\s+/g, ''));
-}
-
-function clinicPrintGetGradeStudents(classId) {
-    const classes = clinicPrintGetGradeClasses(classId);
-    const byStudent = new Map();
-    const loaded = clinicPrintGradeData.get(String(classId));
-    const loadedStudents = loaded?.status === 'ready'
-        ? new Map(loaded.students.map(student => [String(student.id), student])) : null;
-
-    classes.forEach(cls => {
-        const students = loadedStudents
-            ? loaded.class_students.filter(row => String(row.class_id) === String(cls.id))
-                .map(row => loadedStudents.get(String(row.student_id))).filter(Boolean)
-            : clinicPrintGetClassStudents(cls.id);
-        students.forEach(student => {
-            if (!['재원', 'active'].includes(String(student.status || '재원'))) return;
-            const studentId = String(student.id || '');
-            if (!studentId || byStudent.has(studentId)) return;
-            byStudent.set(studentId, {
-                ...student,
-                classId: cls.id,
-                className: cls.name || '',
-                teacherName: cls.teacher_name || ''
-            });
-        });
-    });
-
-    return [...byStudent.values()]
-        .sort((a, b) =>
-            String(a.className || '').localeCompare(String(b.className || ''), 'ko') ||
-            String(a.name || '').localeCompare(String(b.name || ''), 'ko')
-        );
-}
-
-function clinicPrintGetSessionArchiveFile(session) {
-    return clinicPrintNormalizeArchiveFile(session?.archive_file || '');
-}
-
-function clinicPrintIsOnOrAfterFromDate(value) {
-    const date = String(value || '').slice(0, 10);
-    if (!date) return true;
-    return date >= AP_CLINIC_PRINT_ASSIGNMENT_FROM_DATE;
-}
+function clinicPrintGetGradeStudents(classId) { return clinicPrintCore().getGradeStudents(clinicPrintCoreContext(), classId); }
 
 function clinicPrintMergeClassAssignments(rows) {
     if (!Array.isArray(rows) || !rows.length) return;
@@ -4512,709 +4408,25 @@ async function clinicPrintDeleteExamGroup(classId, examKey) {
     }
 }
 
-function clinicPrintIsAssignmentFullyExcluded(classId, assignment, gradeData = null) {
-    const assignmentId = String(assignment?.id || '').trim();
-    if (!assignmentId) return false;
-    const activeIds = gradeData?.status === 'ready' ? new Set(gradeData.students.map(row => String(row.id))) : null;
-    const studentIds = activeIds
-        ? gradeData.class_students.filter(row => String(row.class_id) === String(classId) && activeIds.has(String(row.student_id))).map(row => String(row.student_id || '')).filter(Boolean)
-        : clinicPrintGetClassStudents(classId).map(student => String(student.id || '')).filter(Boolean);
-    if (!studentIds.length) return false;
-    const excludedIds = new Set((gradeData?.status === 'ready' ? gradeData.exclusions : (state.db.class_exam_assignment_exclusions || []))
-        .filter(row => String(row.assignment_id || '') === assignmentId)
-        .map(row => String(row.student_id || ''))
-        .filter(Boolean));
-    return studentIds.every(studentId => excludedIds.has(studentId));
-}
+function clinicPrintGetClassExamGroups(classId, scope) { return clinicPrintCore().getClassExamGroups(clinicPrintCoreContext(), classId, scope); }
 
-function clinicPrintGetClassExamAssignments(classId) {
-    return (state.db.class_exam_assignments || state.db.exam_assignments || [])
-        .filter(row => String(row.class_id || '') === String(classId || ''))
-        .filter(row => !clinicPrintIsAssignmentFullyExcluded(classId, row))
-        .filter(row => clinicPrintIsOnOrAfterFromDate(row.exam_date || row.created_at || row.updated_at));
-}
+function clinicPrintGetSessionsForExamGroup(classId, examGroupKey) { return clinicPrintCore().getSessionsForExamGroup(clinicPrintCoreContext(), classId, examGroupKey); }
 
-function clinicPrintGetGradeExamAssignments(classId) {
-    const classIds = new Set(clinicPrintGetGradeClasses(classId).map(cls => String(cls.id)));
-    const loaded = clinicPrintGradeData.get(String(classId));
-    return (loaded?.status === 'ready' ? loaded.assignments : (state.db.class_exam_assignments || state.db.exam_assignments || []))
-        .filter(row => classIds.has(String(row.class_id || '')))
-        .filter(row => !clinicPrintIsAssignmentFullyExcluded(row.class_id || '', row, loaded))
-        .filter(row => clinicPrintIsInGradeWindow(row, classId));
-}
+function clinicPrintGetGradeSessionsForExamGroup(classId, examGroupKey) { return clinicPrintCore().getGradeSessionsForExamGroup(clinicPrintCoreContext(), classId, examGroupKey); }
 
-function clinicPrintGetMatchingExamGroup(grouped, examDate, examTitle, archiveFile, questionCount) {
-    const normalizedArchive = clinicPrintNormalizeArchiveFile(archiveFile || '');
-    const exactKey = clinicPrintMakeExamKey(examDate, examTitle, normalizedArchive, questionCount);
-    if (grouped[exactKey]) return grouped[exactKey];
+function clinicPrintGetWrongIdsBySession(sessionId, gradeClassId) { return clinicPrintCore().getWrongIdsBySession(clinicPrintCoreContext(), sessionId, gradeClassId); }
 
-    if (normalizedArchive) {
-        const qCount = Number(questionCount || 0);
-        const archiveMatch = Object.values(grouped).find(group => {
-            const groupCount = Number(group.questionCount || 0);
-            const countsCompatible = !qCount || !groupCount || qCount === groupCount;
-            return String(group.examDate || '') === String(examDate || '') &&
-                clinicPrintNormalizeArchiveFile(group.archiveFile || '') === normalizedArchive &&
-                countsCompatible;
-        });
-        if (archiveMatch) return archiveMatch;
-    }
+function clinicPrintDedupeWrongItemsBySource(items) { return clinicPrintCore().dedupeWrongItemsBySource(items); }
 
-    return Object.values(grouped).find(group =>
-        String(group.examDate || '') === String(examDate || '') &&
-        String(group.examTitle || '') === String(examTitle || '') &&
-        clinicPrintNormalizeArchiveFile(group.archiveFile || '') === normalizedArchive
-    ) || null;
-}
+function clinicPrintBuildStudentWrongItems(classId, selectedExamKeys, selectedStudentIds, options) { return clinicPrintCore().buildStudentWrongItems(clinicPrintCoreContext(), classId, selectedExamKeys, selectedStudentIds, options); }
 
-function clinicPrintEnsureExamGroup(grouped, source, options = {}) {
-    const archiveFile = clinicPrintNormalizeArchiveFile(source.archiveFile || source.archive_file || '');
-    const questionCount = Number(source.questionCount || source.question_count || 0);
-    const examDate = source.examDate || source.exam_date || '';
-    const examTitle = source.examTitle || source.exam_title || '시험명 없음';
-    const matched = options.ignoreDate && archiveFile
-        ? Object.values(grouped).find(group => group.archiveFile === archiveFile &&
-            (!group.questionCount || !questionCount || group.questionCount === questionCount))
-        : clinicPrintGetMatchingExamGroup(grouped, examDate, examTitle, archiveFile, questionCount);
-    if (matched) {
-        if (options.ignoreDate && String(examDate) > String(matched.examDate)) matched.examDate = examDate;
-        if (!matched.archiveFile && archiveFile) matched.archiveFile = archiveFile;
-        if (!Number(matched.questionCount || 0) && questionCount) matched.questionCount = questionCount;
-        if (source.assignment) {
-            matched.assignment = matched.assignment || source.assignment;
-            matched.assignments = matched.assignments || [];
-            if (!matched.assignments.some(row => String(row.id || '') === String(source.assignment.id || ''))) {
-                matched.assignments.push(source.assignment);
-            }
-        }
-        const sourceClassId = String(source.classId || source.assignment?.class_id || source.session?.class_id || '').trim();
-        if (sourceClassId && !matched.sourceClassIds.includes(sourceClassId)) matched.sourceClassIds.push(sourceClassId);
-        matched.printable = !!matched.archiveFile;
-        return matched;
-    }
+function clinicPrintBuildExamCohortCounts(classId, selectedExamKeys, selectedStudentIds) { return clinicPrintCore().buildExamCohortCounts(clinicPrintCoreContext(), classId, selectedExamKeys, selectedStudentIds); }
 
-    const key = clinicPrintMakeExamKey(options.ignoreDate ? '' : examDate,
-        options.ignoreDate && archiveFile ? '' : examTitle, archiveFile, questionCount);
-    grouped[key] = {
-        examKey: key,
-        examTitle,
-        examDate,
-        archiveFile,
-        questionCount,
-        sessions: [],
-        wrongCount: 0,
-        printable: !!archiveFile,
-        assignment: source.assignment || null,
-        assignments: source.assignment ? [source.assignment] : [],
-        sourceClassIds: [source.classId || source.assignment?.class_id || source.session?.class_id || ''].map(String).filter(Boolean)
-    };
-    return grouped[key];
-}
+function clinicPrintBuildGradeWrongSource(classId, selectedExamKeys) { return clinicPrintCore().buildGradeWrongSource(clinicPrintCoreContext(), classId, selectedExamKeys); }
 
-function clinicPrintGetClassExamGroups(classId, scope = 'class') {
-    const isGradeScope = scope === 'grade';
-    const studentIds = new Set((isGradeScope ? clinicPrintGetGradeStudents(classId) : clinicPrintGetClassStudents(classId)).map(student => String(student.id)));
-    const grouped = {};
+function clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts) { return clinicPrintCore().buildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts); }
 
-    (isGradeScope ? clinicPrintGetGradeExamAssignments(classId) : clinicPrintGetClassExamAssignments(classId)).forEach(assignment => {
-        clinicPrintEnsureExamGroup(grouped, {
-            examTitle: assignment.exam_title || '',
-            examDate: assignment.exam_date || '',
-            archiveFile: assignment.archive_file || '',
-            questionCount: Number(assignment.question_count || 0),
-            assignment,
-            classId: assignment.class_id || ''
-        }, { ignoreDate: isGradeScope });
-    });
-
-    const loaded = clinicPrintGradeData.get(String(classId));
-    const sessions = isGradeScope && loaded?.status === 'ready' ? loaded.sessions : (state.db.exam_sessions || []);
-    sessions.forEach(session => {
-        if (!studentIds.has(String(session.student_id))) return;
-        if (isGradeScope ? !clinicPrintIsInGradeWindow(session, classId)
-            : !clinicPrintIsOnOrAfterFromDate(session.exam_date || session.created_at || session.updated_at)) return;
-
-        const archiveFile = clinicPrintGetSessionArchiveFile(session);
-        const questionCount = Number(session.question_count || 0);
-        const group = clinicPrintEnsureExamGroup(grouped, {
-            examTitle: session.exam_title || '',
-            examDate: session.exam_date || '',
-            archiveFile,
-            questionCount,
-            session,
-            classId: session.class_id || ''
-        }, { ignoreDate: isGradeScope });
-
-        group.sessions.push(session);
-        group.wrongCount += clinicPrintGetWrongIdsBySession(session.id, isGradeScope ? classId : null).length;
-    });
-
-    if (isGradeScope) Object.values(grouped).forEach(group => {
-        group.sessions = clinicPrintDedupeLatestSessionByStudent(group.sessions);
-        group.wrongCount = group.sessions.reduce((total, session) => total + clinicPrintGetWrongIdsBySession(session.id, classId).length, 0);
-    });
-
-    return Object.values(grouped)
-        .filter(group => group.printable || group.sessions.length > 0)
-        .sort((a, b) => String(b.examDate || '').localeCompare(String(a.examDate || '')) || String(b.examTitle || '').localeCompare(String(a.examTitle || ''), 'ko'));
-}
-
-function clinicPrintGetSessionsForExamGroup(classId, examGroupKey) {
-    const studentIds = new Set(clinicPrintGetClassStudents(classId).map(student => String(student.id)));
-    const group = clinicPrintParseExamKey(examGroupKey);
-
-    const sessions = (state.db.exam_sessions || []).filter(session => {
-        if (!studentIds.has(String(session.student_id))) return false;
-        if (!group.examDate && !clinicPrintIsInGradeWindow(session, classId)) return false;
-        const key = clinicPrintMakeExamKey(session.exam_date, session.exam_title, clinicPrintGetSessionArchiveFile(session), Number(session.question_count || 0));
-        const sessionQuestionCount = Number(session.question_count || 0);
-        const countsCompatible = !group.questionCount || !sessionQuestionCount || sessionQuestionCount === group.questionCount;
-        return key === examGroupKey || (
-            !!group.archiveFile &&
-            (!group.examDate || String(session.exam_date || '') === group.examDate) &&
-            String(clinicPrintGetSessionArchiveFile(session) || '') === String(group.archiveFile || '') &&
-            countsCompatible
-        );
-    });
-    return group.examDate ? sessions : clinicPrintDedupeLatestSessionByStudent(sessions);
-}
-
-function clinicPrintGetGradeSessionsForExamGroup(classId, examGroupKey) {
-    const studentIds = new Set(clinicPrintGetGradeStudents(classId).map(student => String(student.id)));
-    const group = clinicPrintParseExamKey(examGroupKey);
-    const groupArchive = clinicPrintNormalizeArchiveFile(group.archiveFile || '');
-
-    const loaded = clinicPrintGradeData.get(String(classId));
-    return (loaded?.status === 'ready' ? loaded.sessions : (state.db.exam_sessions || [])).filter(session => {
-        if (!studentIds.has(String(session.student_id))) return false;
-        if (!clinicPrintIsInGradeWindow(session, classId)) return false;
-        const sessionArchive = clinicPrintNormalizeArchiveFile(clinicPrintGetSessionArchiveFile(session));
-        const sessionQuestionCount = Number(session.question_count || 0);
-        const countsCompatible = !group.questionCount || !sessionQuestionCount || sessionQuestionCount === group.questionCount;
-        return !!groupArchive && sessionArchive === groupArchive && countsCompatible;
-    });
-}
-
-function clinicPrintDedupeLatestSessionByStudent(sessions) {
-    const sessionSortValue = session => String(
-        session?.updated_at ||
-        session?.created_at ||
-        session?.submitted_at ||
-        session?.completed_at ||
-        session?.exam_date ||
-        ''
-    );
-    const sorted = [...(sessions || [])].sort((a, b) =>
-        sessionSortValue(b).localeCompare(sessionSortValue(a)) ||
-        String(b.id || '').localeCompare(String(a.id || ''))
-    );
-    const byStudent = new Map();
-    sorted.forEach(session => {
-        const studentId = String(session.student_id || '');
-        if (studentId && !byStudent.has(studentId)) byStudent.set(studentId, session);
-    });
-    return [...byStudent.values()];
-}
-
-// 학년 단위 자료는 오답 행이 수천 건이라 세션마다 처음부터 훑으면 첫 화면이 몇 초 걸린다.
-// 오답 배열 하나당 session_id별 묶음을 한 번만 만들어 둔다(배열이 바뀌거나 길이가 달라지면 다시 만든다).
-const clinicPrintWrongIndexCache = new WeakMap();
-function clinicPrintGetWrongRowsIndex(wrongAnswers) {
-    const list = Array.isArray(wrongAnswers) ? wrongAnswers : [];
-    const cached = clinicPrintWrongIndexCache.get(list);
-    if (cached && cached.length === list.length) return cached.map;
-    const map = new Map();
-    list.forEach(row => {
-        const key = String(row.session_id);
-        const bucket = map.get(key);
-        if (bucket) bucket.push(row);
-        else map.set(key, [row]);
-    });
-    clinicPrintWrongIndexCache.set(list, { length: list.length, map });
-    return map;
-}
-
-function clinicPrintGetWrongIdsBySession(sessionId, gradeClassId = null) {
-    const loaded = gradeClassId == null ? null : clinicPrintGradeData.get(String(gradeClassId));
-    const rows = loaded?.status === 'ready'
-        ? (clinicPrintGetWrongRowsIndex(loaded.wrong_answers).get(String(sessionId)) || [])
-        : typeof apmsGetWrongAnswersForSession === 'function'
-        ? apmsGetWrongAnswersForSession(sessionId)
-        : (state.db.wrong_answers || []).filter(row => String(row.session_id) === String(sessionId));
-
-    return rows
-        .map(row => Number(row.question_id))
-        .filter(no => Number.isFinite(no) && no > 0)
-        .sort((a, b) => a - b);
-}
-
-function clinicPrintFindBlueprint(session, questionNo) {
-    const archiveFile = clinicPrintGetSessionArchiveFile(session);
-    if (!archiveFile) return null;
-
-    if (typeof apmsGetExamBlueprintByArchiveQuestion === 'function') {
-        const direct = apmsGetExamBlueprintByArchiveQuestion(archiveFile, questionNo);
-        if (direct) return direct;
-    }
-
-    return (state.db.exam_blueprints || []).find(bp => {
-        const bpFile = clinicPrintNormalizeArchiveFile(bp.archive_file || '');
-        return bpFile === archiveFile && Number(bp.question_no) === Number(questionNo);
-    }) || null;
-}
-
-function clinicPrintFindQuestionSnapshot(session, questionNo, gradeData = null) {
-    const sessionId = String(session?.id || '');
-    const assignmentId = String(session?.assignment_id || '');
-    const resultRows = gradeData?.status === 'ready'
-        ? (gradeData.result_items || [])
-        : (state.db?.assessment_result_items || []);
-    const resultItem = resultRows.find(row => String(row.session_id || '') === sessionId &&
-        Number(row.order_no || row.question_no) === Number(questionNo)) || null;
-    const hasResultSnapshot = !!resultItem && !!(
-        resultItem.source_identity_status || resultItem.metadata_snapshot_status || resultItem.source_question_uid ||
-        resultItem.metadata_revision || resultItem.metadata_hash || resultItem.metadata_json
-    );
-    if (hasResultSnapshot) return resultItem;
-
-    const assignmentRows = gradeData?.status === 'ready'
-        ? (gradeData.assignment_questions || [])
-        : (state.db?.class_exam_assignment_questions || []);
-    const assignmentQuestion = assignmentRows.find(row => String(row.assignment_id || '') === assignmentId &&
-        Number(row.order_no) === Number(questionNo)) || null;
-    if (assignmentQuestion) return assignmentQuestion;
-    return resultItem;
-}
-
-function clinicPrintReadQuestionMetadata(snapshot) {
-    const raw = snapshot?.metadata_json || snapshot?.metadataJson;
-    if (!raw) return {};
-    try {
-        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-        if (!parsed || typeof parsed !== 'object') return {};
-        const isSnapshotEnvelope = parsed.schemaVersion === 'apms-blueprint-meta-snapshot-v1';
-        if (isSnapshotEnvelope) {
-            return {
-                canonicalMeta: parsed.canonicalMeta && typeof parsed.canonicalMeta === 'object' ? parsed.canonicalMeta : {},
-                archiveMetadata: parsed.archiveMetadata && typeof parsed.archiveMetadata === 'object' ? parsed.archiveMetadata : {},
-                authoringMeta: parsed.authoringMeta && typeof parsed.authoringMeta === 'object' ? parsed.authoringMeta : {},
-                legacyDifficulty: parsed.legacyDifficulty ?? parsed.archiveMetadata?.difficulty ?? null,
-                captureSource: parsed.captureSource || '',
-                metadataRevision: parsed.metadataRevision || null,
-                metadataHash: parsed.metadataHash || null,
-                metadataContentHash: parsed.metadataContentHash || null,
-                metadataSnapshotStatus: parsed.metadataSnapshotStatus || parsed.captureStatus || null
-            };
-        }
-        return {
-            canonicalMeta: {},
-            archiveMetadata: parsed.archiveMetadata && typeof parsed.archiveMetadata === 'object'
-                ? parsed.archiveMetadata
-                : parsed,
-            authoringMeta: parsed.authoringMeta && typeof parsed.authoringMeta === 'object' ? parsed.authoringMeta : {},
-            legacyDifficulty: parsed.legacyDifficulty ?? parsed.archiveMetadata?.difficulty ?? parsed.difficulty ?? null,
-            captureSource: parsed.captureSource || '',
-            metadataRevision: parsed.metadataRevision || null,
-            metadataHash: parsed.metadataHash || null,
-            metadataContentHash: parsed.metadataContentHash || null,
-            metadataSnapshotStatus: parsed.metadataSnapshotStatus || parsed.captureStatus || null
-        };
-    } catch (e) {
-        return {};
-    }
-}
-
-function clinicPrintReadMetaContentHash(snapshot) {
-    const raw = snapshot?.metadata_json || snapshot?.metadataJson;
-    if (!raw) return '';
-    try {
-        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-        return String(parsed?.metadataContentHash || '').trim();
-    } catch (e) {
-        return '';
-    }
-}
-
-// Identity comes only from the result row or the frozen assignment bridge.
-// Display order is kept separately and is never promoted to source question no.
-function clinicPrintGetSourceIdentity(snapshot) {
-    const metadata = clinicPrintReadQuestionMetadata(snapshot);
-    const archiveMetadata = metadata.archiveMetadata || {};
-    const canonicalMeta = metadata.canonicalMeta || {};
-    const legacyDifficulty = ['string', 'number'].includes(typeof metadata.legacyDifficulty)
-        ? metadata.legacyDifficulty : null;
-    const sourceArchiveFile = clinicPrintNormalizeArchiveFile(snapshot?.source_archive_file || snapshot?.sourceArchiveFile || '') || null;
-    const sourceQuestionNoValue = Number(snapshot?.source_question_no ?? snapshot?.sourceQuestionNo);
-    const sourceQuestionOrdinalValue = Number(snapshot?.source_question_ordinal ?? snapshot?.sourceQuestionOrdinal);
-    const sourceQuestionUid = String(snapshot?.source_question_uid || snapshot?.question_uid || snapshot?.sourceQuestionUid || '').trim();
-    const sourceIdentityStatus = String(snapshot?.source_identity_status || snapshot?.resolution_status || snapshot?.sourceIdentityStatus || 'UNRESOLVED').toUpperCase();
-    const metadataRevision = snapshot?.metadata_revision || snapshot?.metadataRevision || metadata.metadataRevision || archiveMetadata.metadataRevision || canonicalMeta.metadataRevision || null;
-    const metadataHash = snapshot?.metadata_hash || snapshot?.metadataHash || metadata.metadataHash || archiveMetadata.metadataHash || canonicalMeta.metadataHash || null;
-    const metadataJson = snapshot?.metadata_json ?? snapshot?.metadataJson ?? null;
-    const metadataContentHash = clinicPrintReadMetaContentHash(snapshot) || null;
-    const metadataSnapshotStatus = snapshot?.metadata_snapshot_status || snapshot?.metadataSnapshotStatus || metadata.metadataSnapshotStatus || archiveMetadata.metadataSnapshotStatus ||
-        (metadataRevision && metadataHash && metadataJson ? 'CAPTURED' : (metadataRevision || metadataHash || metadataJson ? 'PARTIAL' : 'UNRESOLVED'));
-    return {
-        sourceArchiveFile,
-        sourceQuestionNo: Number.isFinite(sourceQuestionNoValue) && sourceQuestionNoValue > 0 ? sourceQuestionNoValue : null,
-        sourceQuestionOrdinal: Number.isFinite(sourceQuestionOrdinalValue) && sourceQuestionOrdinalValue > 0 ? sourceQuestionOrdinalValue : null,
-        sourceQuestionUid: sourceIdentityStatus === 'UNRESOLVED' ? '' : sourceQuestionUid,
-        sourceIdentityStatus,
-        sourceFingerprint: snapshot?.source_fingerprint || snapshot?.sourceFingerprint || null,
-        metadataRevision,
-        metadataHash,
-        metadataJson,
-        metadataContentHash,
-        metadataSnapshotStatus,
-        unitKey: snapshot?.standard_unit_key || snapshot?.standardUnitKey || archiveMetadata.standardUnitKey || null,
-        unit: snapshot?.standard_unit || snapshot?.standardUnit || archiveMetadata.standardUnit || null,
-        course: snapshot?.standard_course || snapshot?.standardCourse || archiveMetadata.standardCourse || null,
-        cluster: snapshot?.concept_cluster_key || snapshot?.conceptClusterKey || archiveMetadata.conceptClusterKey || null,
-        typeKey: snapshot?.type_key || snapshot?.typeKey || archiveMetadata.typeKey || null,
-        difficulty: snapshot?.difficulty || snapshot?.difficulty_at_assignment || legacyDifficulty || archiveMetadata.difficulty || null,
-        canonicalMeta,
-        legacyDifficulty: metadata.legacyDifficulty ?? null
-    };
-}
-
-function clinicPrintBuildWrongItemFromSession(session, examKey, questionNo, gradeData = null) {
-    const archiveFile = clinicPrintGetSessionArchiveFile(session);
-    const snapshot = clinicPrintFindQuestionSnapshot(session, questionNo, gradeData);
-    const identity = clinicPrintGetSourceIdentity(snapshot);
-    const originRef = {
-        sessionId: String(session?.id || ''),
-        assignmentId: String(session?.assignment_id || ''),
-        orderNo: Number(questionNo),
-        examTitle: String(session?.exam_title || ''),
-        examDate: String(session?.exam_date || ''),
-        archiveFile
-    };
-    return {
-        examKey,
-        examTitle: session?.exam_title || '',
-        examDate: session?.exam_date || '',
-        archiveFile,
-        questionNo: Number(questionNo),
-        displayArchiveFile: archiveFile,
-        displayQuestionNo: Number(questionNo),
-        ...identity,
-        sourceOriginRefs: originRef.sessionId || originRef.assignmentId ? [originRef] : []
-    };
-}
-
-function clinicPrintGetWrongItemSourceKey(item) {
-    const file = clinicPrintNormalizeArchiveFile(item?.sourceArchiveFile || item?.archiveFile || '');
-    const ordinal = Number(item?.sourceQuestionOrdinal || 0);
-    const no = Number(item?.sourceQuestionNo || item?.questionNo || 0);
-    const revision = String(item?.metadataRevision || '');
-    const hash = String(item?.metadataHash || '');
-    const contentHash = String(item?.metadataContentHash || clinicPrintReadMetaContentHash(item) || '').trim();
-    const metadataKey = contentHash ? `content:${contentHash}` : `${revision}|${hash}`;
-    const uid = String(item?.sourceQuestionUid || '').trim();
-    if (uid) return `uid:${uid}|meta:${metadataKey}`;
-    if (file && ordinal > 0 && item?.sourceIdentityStatus !== 'UNRESOLVED') return `${file}|ordinal:${ordinal}|meta:${metadataKey}`;
-    if (file && no > 0 && item?.sourceIdentityStatus && item.sourceIdentityStatus !== 'UNRESOLVED') return `${file}|source-no:${no}|meta:${metadataKey}`;
-    const origin = (item?.sourceOriginRefs || [])[0] || {};
-    if (origin.assignmentId || origin.sessionId) return `origin:${origin.assignmentId || origin.sessionId}|order:${origin.orderNo || item?.displayQuestionNo || item?.questionNo || 0}`;
-    return `legacy:${file}|${Number(item?.displayQuestionNo || item?.questionNo || 0)}`;
-}
-
-function clinicPrintDedupeWrongItemsBySource(items) {
-    const byKey = new Map();
-    (items || []).forEach(item => {
-        const key = clinicPrintGetWrongItemSourceKey(item);
-        const existing = byKey.get(key);
-        if (!existing) byKey.set(key, { ...item, sourceOriginRefs: [...(item.sourceOriginRefs || [])] });
-        else {
-            const refs = new Map((existing.sourceOriginRefs || []).map(ref => [`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref]));
-            (item.sourceOriginRefs || []).forEach(ref => refs.set(`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref));
-            existing.sourceOriginRefs = [...refs.values()];
-        }
-    });
-    return [...byKey.values()];
-}
-
-function clinicPrintBuildStudentWrongItems(classId, selectedExamKeys, selectedStudentIds, options = {}) {
-    const selectedExams = new Set(selectedExamKeys || []);
-    const selectedStudents = new Set((selectedStudentIds || []).map(id => String(id)));
-    const classStudents = clinicPrintGetClassStudents(classId);
-    const studentMap = new Map(classStudents.map(student => [String(student.id), student]));
-    const rowsByStudent = {};
-
-    selectedExams.forEach(examKey => {
-        clinicPrintGetSessionsForExamGroup(classId, examKey).forEach(session => {
-            const studentId = String(session.student_id || '');
-            const student = studentMap.get(studentId);
-            if (!student || (selectedStudents.size && !selectedStudents.has(studentId))) return;
-
-            const archiveFile = clinicPrintGetSessionArchiveFile(session);
-            if (!archiveFile) return;
-
-            const wrongItems = clinicPrintGetWrongIdsBySession(session.id,
-                clinicPrintParseExamKey(examKey).examDate ? null : classId).map(questionNo =>
-                clinicPrintBuildWrongItemFromSession(session, examKey, questionNo));
-
-            if (!wrongItems.length && options.excludeEmpty !== false) return;
-
-            if (!rowsByStudent[studentId]) {
-                rowsByStudent[studentId] = {
-                    studentId,
-                    studentName: student.name || '이름 없음',
-                    wrongItems: []
-                };
-            }
-            rowsByStudent[studentId].wrongItems.push(...wrongItems);
-        });
-    });
-
-    return Object.values(rowsByStudent)
-        .map(row => ({
-            ...row,
-            wrongItems: clinicPrintDedupeWrongItemsBySource(row.wrongItems.sort((a, b) =>
-                String(b.examDate || '').localeCompare(String(a.examDate || '')) ||
-                String(a.examTitle || '').localeCompare(String(b.examTitle || ''), 'ko') ||
-                Number(a.questionNo) - Number(b.questionNo)
-            ))
-        }))
-        .filter(row => options.excludeEmpty === false || row.wrongItems.length > 0)
-        .sort((a, b) => String(a.studentName || '').localeCompare(String(b.studentName || ''), 'ko'));
-}
-
-function clinicPrintBuildExamCohortCounts(classId, selectedExamKeys, selectedStudentIds) {
-    const selectedStudents = new Set((selectedStudentIds || []).map(id => String(id)));
-    const counts = {};
-
-    (selectedExamKeys || []).forEach(examKey => {
-        const studentIds = new Set();
-        clinicPrintGetSessionsForExamGroup(classId, examKey).forEach(session => {
-            const studentId = String(session.student_id || '');
-            if (!studentId || (selectedStudents.size && !selectedStudents.has(studentId))) return;
-            studentIds.add(studentId);
-        });
-        counts[examKey] = studentIds.size;
-    });
-
-    return counts;
-}
-
-function clinicPrintBuildGradeWrongSource(classId, selectedExamKeys) {
-    const gradeStudents = clinicPrintGetGradeStudents(classId);
-    const studentMap = new Map(gradeStudents.map(student => [String(student.id), student]));
-    const rowsByStudent = {};
-    const cohortCounts = {};
-    const sourceCohorts = new Map();
-
-    (selectedExamKeys || []).forEach(examKey => {
-        const sessions = clinicPrintDedupeLatestSessionByStudent(clinicPrintGetGradeSessionsForExamGroup(classId, examKey));
-        cohortCounts[examKey] = sessions.length;
-
-        // Count each student's exposure against that session's frozen question
-        // identity. Same-title reissues may carry a different Meta snapshot.
-        const gradeData = clinicPrintGradeData.get(String(classId));
-        sessions.forEach(session => {
-            const studentId = String(session.student_id || '');
-            if (!studentId || !studentMap.has(studentId)) return;
-            const questionCount = Math.max(0, Number(session.question_count || 0));
-            for (let questionNo = 1; questionNo <= questionCount; questionNo++) {
-                const snapshot = clinicPrintFindQuestionSnapshot(session, questionNo, gradeData);
-                const identity = clinicPrintGetSourceIdentity(snapshot);
-                const key = clinicPrintGetWrongItemSourceKey({
-                    archiveFile: clinicPrintGetSessionArchiveFile(session),
-                    questionNo,
-                    displayQuestionNo: questionNo,
-                    ...identity,
-                    sourceOriginRefs: [{ sessionId: session.id, assignmentId: session.assignment_id, orderNo: questionNo }]
-                });
-                if (!sourceCohorts.has(key)) sourceCohorts.set(key, new Set());
-                sourceCohorts.get(key).add(studentId);
-            }
-        });
-
-        sessions.forEach(session => {
-            const studentId = String(session.student_id || '');
-            const student = studentMap.get(studentId);
-            if (!student) return;
-
-            const archiveFile = clinicPrintGetSessionArchiveFile(session);
-            if (!archiveFile) return;
-
-            const wrongItems = clinicPrintGetWrongIdsBySession(session.id, classId).map(questionNo =>
-                clinicPrintBuildWrongItemFromSession(session, examKey, questionNo, clinicPrintGradeData.get(String(classId))));
-
-            if (!wrongItems.length) return;
-
-            if (!rowsByStudent[studentId]) {
-                rowsByStudent[studentId] = {
-                    studentId,
-                    studentName: student.name || '이름 없음',
-                    classId: student.classId || '',
-                    className: student.className || '',
-                    wrongItems: []
-                };
-            }
-            rowsByStudent[studentId].wrongItems.push(...wrongItems);
-        });
-    });
-
-    return {
-        cohortCounts,
-        sourceCohorts,
-        studentWrongItems: Object.values(rowsByStudent)
-            .map(row => ({
-                ...row,
-                wrongItems: clinicPrintDedupeWrongItemsBySource(row.wrongItems.sort((a, b) =>
-                    String(b.examDate || '').localeCompare(String(a.examDate || '')) ||
-                    String(a.examTitle || '').localeCompare(String(b.examTitle || ''), 'ko') ||
-                    Number(a.questionNo) - Number(b.questionNo)
-                ))
-            }))
-            .sort((a, b) =>
-                String(a.className || '').localeCompare(String(b.className || ''), 'ko') ||
-                String(a.studentName || '').localeCompare(String(b.studentName || ''), 'ko')
-            )
-    };
-}
-
-function clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts = {}, sourceCohorts = null) {
-    const map = {};
-
-    (studentWrongItems || []).forEach(student => {
-        (student.wrongItems || []).forEach(item => {
-            const key = clinicPrintGetWrongItemSourceKey(item);
-            const totalCount = Number(examCohortCounts[item.examKey] || 0);
-            if (!map[key]) {
-                map[key] = {
-                    itemKey: key,
-                    examTitle: item.examTitle || '',
-                    examDate: item.examDate || '',
-                    examKey: item.examKey || '',
-                    archiveFile: clinicPrintNormalizeArchiveFile(item.archiveFile),
-                    questionNo: Number(item.questionNo),
-                    displayArchiveFile: item.displayArchiveFile || item.archiveFile || '',
-                    displayQuestionNo: Number(item.displayQuestionNo || item.questionNo),
-                    sourceArchiveFile: item.sourceArchiveFile || null,
-                    sourceQuestionNo: item.sourceQuestionNo || null,
-                    sourceQuestionOrdinal: item.sourceQuestionOrdinal || null,
-                    sourceQuestionUid: item.sourceQuestionUid || '',
-                    sourceIdentityStatus: item.sourceIdentityStatus || 'UNRESOLVED',
-                    sourceFingerprint: item.sourceFingerprint || null,
-                    metadataRevision: item.metadataRevision || null,
-                    metadataHash: item.metadataHash || null,
-                    metadataJson: item.metadataJson ?? null,
-                    metadataContentHash: item.metadataContentHash || null,
-                    metadataSnapshotStatus: item.metadataSnapshotStatus || 'UNRESOLVED',
-                    sourceOriginRefs: [...(item.sourceOriginRefs || [])],
-                    wrongCount: 0,
-                    totalCount,
-                    correctRate: null,
-                    wrongStudents: [],
-                    unitKey: item.unitKey || '',
-                    unit: item.unit || '',
-                    course: item.course || '',
-                    cluster: item.cluster || '',
-                    typeKey: item.typeKey || '',
-                    difficulty: item.difficulty || ''
-                };
-            }
-
-            const originRefs = new Map((map[key].sourceOriginRefs || []).map(ref => [`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref]));
-            (item.sourceOriginRefs || []).forEach(ref => originRefs.set(`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref));
-            map[key].sourceOriginRefs = [...originRefs.values()];
-
-            if (totalCount && totalCount > Number(map[key].totalCount || 0)) {
-                map[key].totalCount = totalCount;
-            }
-
-            if (!map[key].wrongStudents.some(row => String(row.studentId) === String(student.studentId))) {
-                map[key].wrongStudents.push({
-                    studentId: student.studentId,
-                    studentName: student.studentName
-                });
-                map[key].wrongCount += 1;
-            }
-        });
-    });
-
-    return Object.values(map).map(item => {
-        const total = sourceCohorts?.has(item.itemKey)
-            ? sourceCohorts.get(item.itemKey).size : Number(item.totalCount || 0);
-        return {
-            ...item,
-            totalCount: total,
-            correctRate: total ? Math.max(0, Math.min(100, Math.round(((total - Number(item.wrongCount || 0)) / total) * 100))) : null
-        };
-    }).sort((a, b) => {
-        const aRate = a.correctRate !== null ? a.correctRate : -1;
-        const bRate = b.correctRate !== null ? b.correctRate : -1;
-        return (bRate - aRate) ||
-            String(b.examDate || '').localeCompare(String(a.examDate || '')) ||
-            Number(a.questionNo) - Number(b.questionNo);
-    });
-}
-
-function clinicPrintBuildPayload(classId, config) {
-    const cls = clinicPrintGetClass(classId);
-    const selectedExamKeys = config.selectedExamKeys || [];
-    const selectedStudentIds = config.selectedStudentIds || [];
-    const mode = config.mode || 'student';
-    const studentWrongItems = clinicPrintBuildStudentWrongItems(classId, selectedExamKeys, selectedStudentIds, { excludeEmpty: true });
-
-    // 반 공통 오답 통계는 배포 대상 선택과 무관하게 반 전체 모집단 기준으로 계산한다.
-    // (선택한 학생은 "누구에게 배포할지"만 결정하며, "공통 오답이 무엇인지" 통계는 좁히지 않는다)
-    const allClassStudentIds = clinicPrintGetClassStudents(classId).map(student => String(student.id));
-    const classCohortWrongItems = clinicPrintBuildStudentWrongItems(classId, selectedExamKeys, allClassStudentIds, { excludeEmpty: true });
-    const classCohortCounts = clinicPrintBuildExamCohortCounts(classId, selectedExamKeys, allClassStudentIds);
-    const classWrongItems = clinicPrintBuildClassWrongItems(classCohortWrongItems, classCohortCounts);
-    const gradeSource = mode === 'grade'
-        ? clinicPrintBuildGradeWrongSource(classId, selectedExamKeys)
-        : { cohortCounts: {}, studentWrongItems: [] };
-    const gradeWrongItems = mode === 'grade'
-        ? clinicPrintBuildClassWrongItems(gradeSource.studentWrongItems, gradeSource.cohortCounts, gradeSource.sourceCohorts)
-        : [];
-    const examMap = new Map(clinicPrintGetClassExamGroups(classId, mode === 'grade' ? 'grade' : 'class').map(group => [group.examKey, group]));
-    const today = new Date().toLocaleDateString('sv-SE');
-    const gradeName = String(cls?.grade || '').trim();
-
-    return {
-        version: '1.0',
-        mode,
-        printTitle: mode === 'grade' ? `${gradeName || '학년'} 오답 클리닉` : `${cls?.name || '반'} 오답 클리닉`,
-        classId,
-        className: cls?.name || '',
-        gradeName,
-        range: {
-            type: selectedExamKeys.length > 1 ? 'multi_exam' : 'single_exam',
-            from: mode === 'grade' ? clinicPrintGetGradeWindow(classId).from : '',
-            to: mode === 'grade' ? clinicPrintGetGradeWindow(classId).to : ''
-        },
-        options: {
-            groupByStudent: mode === 'student',
-            groupByExam: true,
-            dedupeByQuestion: mode === 'class' || mode === 'grade',
-            showWrongStudents: true,
-            pageBreakByStudent: true,
-            includeAnswer: false,
-            includeSolution: false,
-            includeHomeworkCheckBox: true
-        },
-        headerOptions: config.headerOptions || null,
-        exams: selectedExamKeys.map(key => {
-            const group = examMap.get(key) || clinicPrintParseExamKey(key);
-            return {
-                examKey: key,
-                examTitle: group.examTitle || '',
-                examDate: group.examDate || '',
-                archiveFile: group.archiveFile || '',
-                questionCount: Number(group.questionCount || 0)
-            };
-        }),
-        students: studentWrongItems,
-        classWrongItems,
-        gradeWrongItems,
-        createdAt: new Date().toISOString(),
-        createdDate: today
-    };
-}
+function clinicPrintBuildPayload(classId, config) { return clinicPrintCore().buildPayload(clinicPrintCoreContext(), classId, config); }
 
 function clinicPrintOpenEngine(payload) {
     try {
@@ -5241,51 +4453,12 @@ function clinicPrintOpenEngineUrl(url) {
     }
 }
 
-// 모드/범위와 무관하게 배포 대상은 항상 화면에서 선택한 학생으로만 제한한다.
-// (반/학년 전체에 자동 배포되지 않도록 - 통계 모집단과 배포 대상을 분리)
-function clinicPrintBuildWrongClinicTargets(classId, payload, selectedStudentIds = []) {
-    const mode = payload?.mode || 'student';
-    const selected = new Set((selectedStudentIds || []).map(String));
-    const isGradeScope = mode === 'grade' || (mode === 'type' && payload.scope === 'grade');
-
-    if (isGradeScope) {
-        return clinicPrintGetGradeStudents(classId)
-            .filter(student => selected.has(String(student.id)))
-            .map(student => ({
-                type: 'student',
-                student_id: student.id,
-                student_name: student.name || '',
-                class_id: student.classId || '',
-                class_name: student.className || ''
-            }));
-    }
-
-    return clinicPrintGetClassStudents(classId)
-        .filter(student => selected.has(String(student.id)))
-        .map(student => ({
-            type: 'student',
-            student_id: student.id,
-            student_name: student.name || '',
-            class_id: classId,
-            class_name: clinicPrintGetClass(classId)?.name || ''
-        }));
-}
+function clinicPrintBuildWrongClinicTargets(classId, payload, selectedStudentIds) { return clinicPrintCore().buildWrongClinicTargets(clinicPrintCoreContext(), classId, payload, selectedStudentIds); }
 
 async function clinicPrintSaveAndOpen(classId, payload, selectedStudentIds = []) {
-    const cls = clinicPrintGetClass(classId);
-    const targets = clinicPrintBuildWrongClinicTargets(classId, payload, selectedStudentIds);
-    const result = await api.post('wrong-clinics', {
-        title: payload.headerOptions?.title || payload.printTitle || clinicPrintGetHeaderDefaultTitle(classId),
-        mode: payload.mode || 'student',
-        source: {
-            scope_type: payload.mode === 'grade' || payload.scope === 'grade' ? 'grade' : 'class',
-            class_id: classId,
-            class_name: cls?.name || '',
-            grade: payload.gradeName || cls?.grade || ''
-        },
-        targets,
-        payload
-    });
+    const result = await api.post('wrong-clinics', clinicPrintCore().buildWrongClinicRequest(clinicPrintCoreContext(), classId, payload, selectedStudentIds, {
+        defaultTitle: () => clinicPrintGetHeaderDefaultTitle(classId)
+    }));
     if (result?.success === false || result?.error || result?.message === 'Forbidden' || !result?.public_set_key) {
         throw new Error(result.message || result.error || '저장형 오답 클리닉 생성 실패');
     }

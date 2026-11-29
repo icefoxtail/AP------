@@ -5,18 +5,20 @@ const assert = require('assert');
 const root = path.resolve(__dirname, '..');
 const clinicPrint = fs.readFileSync(path.join(root, 'apmath', 'js', 'clinic-print.js'), 'utf8');
 const core = fs.readFileSync(path.join(root, 'apmath', 'js', 'core.js'), 'utf8');
+// 시험 묶기·배정 읽기 계산은 shared/clinic/clinic-issue-core.js 한 벌로 옮겼다(clinic-print.js는 감싸개).
+const issueCore = fs.readFileSync(path.join(root, 'shared', 'clinic', 'clinic-issue-core.js'), 'utf8');
 const worker = fs.readFileSync(path.join(root, 'apmath', 'worker-backup', 'worker', 'index.js'), 'utf8');
 const wrongEngine = fs.readFileSync(path.join(root, 'apmath', 'wrong_print_engine.html'), 'utf8');
 
 assert(
-  clinicPrint.includes('function clinicPrintGetClassExamAssignments') &&
-    clinicPrint.includes('state.db.class_exam_assignments || state.db.exam_assignments'),
+  issueCore.includes('function getClassExamAssignments(ctx, classId)') &&
+    issueCore.includes('db.class_exam_assignments || db.exam_assignments'),
   'clinic print should read class exam assignment rows'
 );
 
 assert(
-  clinicPrint.includes("const AP_CLINIC_PRINT_ASSIGNMENT_FROM_DATE = '2026-06-01'") &&
-    clinicPrint.includes('function clinicPrintIsOnOrAfterFromDate'),
+  issueCore.includes("const ASSIGNMENT_FROM_DATE = '2026-06-01'") &&
+    issueCore.includes('function isOnOrAfterFromDate'),
   'clinic print should use June 1, 2026 as the assignment visibility baseline'
 );
 
@@ -66,15 +68,15 @@ assert(
 );
 
 assert(
-  clinicPrint.includes('clinicPrintGetGradeExamAssignments(classId) : clinicPrintGetClassExamAssignments(classId)).forEach') &&
-    clinicPrint.includes('.filter(group => group.printable || group.sessions.length > 0)') &&
-    clinicPrint.includes('state.db.class_exam_assignments || state.db.exam_assignments'),
+  issueCore.includes('getGradeExamAssignments(ctx, classId) : getClassExamAssignments(ctx, classId)).forEach') &&
+    issueCore.includes('.filter(group => group.printable || group.sessions.length > 0)') &&
+    issueCore.includes('db.class_exam_assignments || db.exam_assignments'),
   'clinic print should preserve legacy assignment reads and show printable assignments before any student session exists'
 );
 
 assert(
-  clinicPrint.includes('countsCompatible') &&
-    clinicPrint.includes('!group.questionCount || !sessionQuestionCount || sessionQuestionCount === group.questionCount'),
+  issueCore.includes('countsCompatible') &&
+    issueCore.includes('!group.questionCount || !sessionQuestionCount || sessionQuestionCount === group.questionCount'),
   'clinic print should match assignment-created groups with later submitted sessions even when assignment question_count was missing'
 );
 
