@@ -1,0 +1,57 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{"kind":"integer","value":"-6"},{"kind":"integer","value":"0"}] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{"kind":"integer","value":"-3"},{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"3"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"3"}]}]}] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "circ", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": {"kind":"integer","value":"6"} }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "O"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sAC", "refs": ["A", "C"] }
+  ],
+  "planeMarks": {
+    "arcs": [
+      { "id": "arcAC", "circle": "circ", "center": "O", "from": "A", "to": "C", "side": "CW", "highlight": false },
+      { "id": "arcCB", "circle": "circ", "center": "O", "from": "C", "to": "B", "side": "CW", "highlight": false, "label": "4pi", "labelKind": "MATH" }
+    ],
+    "expressionLabels": [
+      { "id": "lAB", "ownerSegment": "sAB", "text": "12", "factRole": "GIVEN" }
+    ],
+    "regions": [{
+      "id": "target", "fill": "LIGHT", "factRole": "GIVEN",
+      "shapes": [{ "loop": { "start": "A", "steps": [
+        { "to": "B" },
+        { "to": "C", "arc": { "center": "O", "side": "CCW" } },
+        { "to": "A" }
+      ] } }]
+    }]
+  },
+  "coordinateCanvas": { "width": 480, "height": 340 },
+  "hiddenPointNames": ["O"],
+  "hiddenPointStyle": "NONE",
+  "caption": "지름 AB가 12인 반원에서 호 CB의 길이가 4π인 점 C와 구하려는 영역을 표시한 문제 그림",
+  "accessibilityDescription": "지름 AB가 수평인 반원에서 점 C는 왼쪽 위 호에 있다. A와 C를 선분으로 연결하고, 호 CB에 4π와 지름 AB에 12가 표시되어 있다. 두 선분과 호로 둘러싸인 부분이 강조되어 있다.",
+  "sourceQuote": "길이가 $12$인 선분 $\\mathrm{AB}$를 지름으로 하는 반원의 호",
+  "sourceConditions": [
+    { "id": "diameter", "condition": "AB=12, C는 지름 AB의 반원 위", "mappedTo": ["mathPlan.nodes", "planeMarks.arcs", "planeMarks.expressionLabels"] },
+    { "id": "arc", "condition": "호 CB의 길이는 4π", "mappedTo": ["mathPlan.nodes.C", "planeMarks.arcs.arcCB"] },
+    { "id": "region", "condition": "AB, AC, 호 CB로 둘러싸인 부분", "mappedTo": ["displaySegments", "planeMarks.regions.target"] }
+  ],
+  "newVisualInformation": [
+    "지름 12의 반원과 호 길이 4π에 맞는 C의 정확한 위치",
+    "문제가 지정한 두 선분 및 호로 둘러싸인 영역"
+  ]
+}

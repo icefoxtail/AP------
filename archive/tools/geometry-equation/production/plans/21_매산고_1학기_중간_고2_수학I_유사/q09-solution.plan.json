@@ -1,0 +1,25 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{
+    "family":"polynomial",
+    "coefficients":["-3","2","1"],
+    "sourceDomain":{"kind":"INTERVAL","range":[-3,3]},
+    "domain":[-3,3],
+    "viewport":[-4,4,-5,14],
+    "requiredPoints":[
+      {"id":"A","x":-3,"y":0},
+      {"id":"V","x":-1,"y":-4},
+      {"id":"B","x":3,"y":12}
+    ],
+    "axisTickValues":{"x":[-3,-1,3],"y":[-4,12]}
+  },
+  "caption":"t=log₃x로 치환했을 때 −3≤t≤3에서 y=t²+2t−3의 꼭짓점과 양 끝값",
+  "accessibilityDescription":"가로축이 치환 변수 t를 뜻하는 포물선이며, 범위 −3에서 3까지의 끝점과 꼭짓점 t=−1을 표시한다.",
+  "sourceQuote":"$\\frac{1}{27} \\le x \\le 27$에서 함수",
+  "sourceConditions":[
+    {"id":"t","condition":"t=log₃x, −3≤t≤3","mappedTo":"graphPlan.sourceDomain"},
+    {"id":"quadratic","condition":"y=t²+2t−3","mappedTo":"graphPlan.coefficients"},
+    {"id":"extremes","condition":"t=−1의 꼭짓점과 t=±3의 끝값","mappedTo":"graphPlan.requiredPoints"}
+  ],
+  "newVisualInformation":["대수 치환 후 포물선의 정의역과 꼭짓점 및 두 끝점의 상대 높이"]
+}

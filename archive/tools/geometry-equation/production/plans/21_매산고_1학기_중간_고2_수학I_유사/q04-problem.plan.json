@@ -1,0 +1,31 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"3"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"3"}]}]},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"circ","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints":["O","A","B"],
+  "displaySegments":[{"id":"OA","refs":["O","A"]},{"id":"OB","refs":["O","B"]}],
+  "planeMarks":{
+    "angles":[{"id":"AOB","refs":["A","O","B"],"value":30,"label":"pi/6","labelKind":"MATH","factRole":"GIVEN"}],
+    "arcs":[{"id":"ABarc","circle":"circ","center":"O","from":"A","to":"B","side":"CCW","highlight":false}],
+    "expressionLabels":[{"id":"radius","ownerSegment":"OA","text":"6","factRole":"GIVEN"}],
+    "regions":[{"id":"sector","fill":"LIGHT","factRole":"GIVEN","shapes":[{"loop":{"start":"O","steps":[{"to":"A"},{"to":"B","arc":{"center":"O","side":"CCW"}},{"to":"O"}]}}]}]
+  },
+  "coordinateCanvas":{"width":480,"height":340},
+  "caption":"반지름이 6이고 중심각이 π/6인 부채꼴",
+  "accessibilityDescription":"중심 O, 두 끝점 A와 B를 가진 작은 부채꼴. 반지름 OA에 6, 중심각 AOB에 π/6이 표시되어 있다. 호의 길이와 넓이는 아직 표시하지 않았다.",
+  "sourceQuote":"반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴",
+  "sourceConditions":[
+    {"id":"radius","condition":"반지름 OA=OB=6","mappedTo":["mathPlan.nodes","planeMarks.expressionLabels.radius"]},
+    {"id":"angle","condition":"중심각 AOB=π/6","mappedTo":["mathPlan.nodes.B","planeMarks.angles.AOB"]},
+    {"id":"sector","condition":"호 AB와 반지름 OA, OB로 이루는 부채꼴","mappedTo":["planeMarks.arcs.ABarc","planeMarks.regions.sector"]}
+  ],
+  "newVisualInformation":["원문 반지름과 중심각으로 결정되는 정확한 부채꼴"]
+}
