@@ -775,10 +775,10 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "curriculum": "2022",
     "course": "중2 수학",
-    "solutionImage": "assets/images/25_연향중_1학기_중간_중2_기출/q19-solution-visual-v2.svg",
+    "solutionImage": "assets/images/25_연향중_1학기_중간_중2_기출/q19-solution.svg",
     "solutionImageAlt": "수직선의 2는 빈 점이고 왼쪽으로 화살표가 있다. 같은 경계점을 5a/4라고도 표시했다.",
     "solutionImageCaption": "첫째 해는 x<2, 둘째 해는 x<5a/4이다. 두 해가 같으므로 5a/4=2에서 a=8/5이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "medium"
   },
   {
     "id": 20,
@@ -894,7 +894,6 @@ window.questionBank = [
   },
   {
     "id": 23,
-    "imageSize": "full",
     "imageAlt": "수직선의 −1에서 닫힌 점으로 시작해서 오른쪽 위 방향으로 이어진다.",
     "level": "중",
     "category": "서술형 3. 수직선과 부등식의 해",
@@ -913,7 +912,7 @@ window.questionBank = [
       "계수결정"
     ],
     "wide": false,
-    "image": "assets/images/25_연향중_1학기_중간_중2_기출/q23-problem-visual-v2.svg",
+    "image": "assets/images/25_연향중_1학기_중간_중2_기출/q23.png",
     "content": "다음 그림은 일차부등식 $4x-2 \\le -ax+b$의 해를 수직선 위에 나타낸 것이다. 이때, $a+b$의 값을 구하는 풀이 과정과 답을 쓰시오. (단, $a$와 $b$는 상수이고 $a < -4$이다.) [7점]",
     "choices": [],
     "answer": "-6",

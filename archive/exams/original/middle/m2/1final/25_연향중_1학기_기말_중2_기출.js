@@ -1017,10 +1017,10 @@ window.questionBank = [
       "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
       "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json"
     ],
-    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_기출/q14-solution-visual-v2.svg",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_기출/q14-solution.svg",
     "solutionImageAlt": "파란 직선은 세로축 (0,6)을 지나 오른쪽 아래로 내려간다. 가로로 2 갈 때 아래로 3 간다. 주황 점선 y=−x+6은 같은 세로축 절편에 닿는다.",
     "solutionImageCaption": "기울기는 −3/2, 세로축 절편은 6이다. 가로축 절편은 4이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "medium"
   },
   {
     "id": 15,
@@ -1310,10 +1310,10 @@ window.questionBank = [
       "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
       "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json"
     ],
-    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_기출/q18-solution-visual-v2.svg",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_기출/q18-solution.svg",
     "solutionImageAlt": "파란 직선은 y=x−6, 주황 점선은 y=−1/2 x+3이다. 두 직선이 (6,0)에서 만나고, 세로축의 (0,3), (0,−6)과 이루는 삼각형을 칠했다.",
     "solutionImageCaption": "밑변은 세로축을 따라 길이 9이고 가로 방향 높이는 6이다. 삼각형의 넓이는 27이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "medium"
   },
   {
     "id": 19,

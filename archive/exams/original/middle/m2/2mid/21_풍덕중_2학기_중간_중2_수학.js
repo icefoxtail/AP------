@@ -605,7 +605,6 @@ window.examData = {
   },
   {
     "id": 15,
-    "imageSize": "tall",
     "imageAlt": "AB는 6 cm이고 AC는 8 cm이다. AC 위의 D까지 AD는 x cm이다. 각 ABD와 ACB는 각각 40°이다.",
     "questionNumber": 15,
     "score": 4,
@@ -627,8 +626,8 @@ window.examData = {
       "도형"
     ],
     "wide": false,
-    "content": "<p>15. 오른쪽 그림에서 $x$값을 구하면? [4점]</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q15-problem-visual-v2.svg\" alt=\"AB는 6 cm이고 AC는 8 cm이다. AC 위의 D까지 AD는 x cm이다. 각 ABD와 ACB는 각각 40°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-    "question": "<p>15. 오른쪽 그림에서 $x$값을 구하면? [4점]</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q15-problem-visual-v2.svg\" alt=\"AB는 6 cm이고 AC는 8 cm이다. AC 위의 D까지 AD는 x cm이다. 각 ABD와 ACB는 각각 40°이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+    "content": "<p>15. 오른쪽 그림에서 $x$값을 구하면? [4점]</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q15.png\" alt=\"삼각형 ABC의 변 AC 위의 점 D에 대하여 각ABD와 각C가 40도로 같은 삼각형 그림\" /></p>",
+    "question": "<p>15. 오른쪽 그림에서 $x$값을 구하면? [4점]</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q15.png\" alt=\"삼각형 ABC의 변 AC 위의 점 D에 대하여 각ABD와 각C가 40도로 같은 삼각형 그림\" /></p>",
     "choices": [
       "$\\dfrac{7}{2}\\text{ cm}$",
       "$4\\text{ cm}$",
@@ -636,7 +635,7 @@ window.examData = {
       "$5\\text{ cm}$",
       "$\\dfrac{11}{2}\\text{ cm}$"
     ],
-    "image": "assets/images/21_풍덕중_2학기_중간_중2_수학/q15-problem-visual-v2.svg",
+    "image": "assets/images/21_풍덕중_2학기_중간_중2_수학/q15.png",
     "images": ["assets/images/21_풍덕중_2학기_중간_중2_수학/q15-problem-visual-v2.svg"],
     "answer": "③",
     "solution": "그림과 같이 $\\triangle\\mathrm{ABC}$에서 변 $\\overline{\\mathrm{AC}}$ 위의 점 $\\mathrm{D}$에 대하여 $\\overline{\\mathrm{AB}}=6\\text{ cm}, \\overline{\\mathrm{AC}}=8\\text{ cm}, \\overline{\\mathrm{AD}}=x\\text{ cm}$이고 $\\angle\\mathrm{ABD} = \\angle\\mathrm{C} = 40^\\circ$일 때, $x$의 값을 구한다.\n\n- $\\triangle\\mathrm{ABD}$와 $\\triangle\\mathrm{ACB}$에서:\n  1. $\\angle\\mathrm{A}$는 공통인 각이다.\n  2. $\\angle\\mathrm{ABD} = \\angle\\mathrm{ACB} = 40^\\circ$\n- 두 각의 크기가 같으므로 $\\triangle\\mathrm{ABD} \\sim \\triangle\\mathrm{ACB}$ ($\\mathrm{AA}$ 닮음)이다.\n- 대응변의 길이의 비: $\\dfrac{\\overline{\\mathrm{AD}}}{\\overline{\\mathrm{AB}}} = \\dfrac{\\overline{\\mathrm{AB}}}{\\overline{\\mathrm{AC}}}$\n\n1단계: 비례식 세우기\n대응변의 비에 의해:\n$\\overline{\\mathrm{AD}} : \\overline{\\mathrm{AB}} = \\overline{\\mathrm{AB}} : \\overline{\\mathrm{AC}}$\n$x : 6 = 6 : 8$\n\n2단계: $x$의 값 계산하기\n내항의 곱과 외항의 곱이 같으므로:\n$8x = 6 \\times 6 = 36$\n$x = \\dfrac{36}{8} = \\dfrac{9}{2}\\text{ cm}$\n\n각 선지를 확인하면 다음과 같다.\n① $\\dfrac{7}{2}\\text{ cm}$: 오답\n② $4\\text{ cm}$: 오답\n③ $\\dfrac{9}{2}\\text{ cm}$: 계산 결과와 정확히 일치함\n④ $5\\text{ cm}$: 오답\n⑤ $\\dfrac{11}{2}\\text{ cm}$: 오답\n\n따라서 $x$의 값은 ③ $\\dfrac{9}{2}\\text{ cm}$이다.",
@@ -976,7 +975,6 @@ window.examData = {
   },
   {
     "id": 24,
-    "imageSize": "tall",
     "imageAlt": "AD는 9 cm, AC는 12 cm이다. E의 AED와 B의 ABC에 같은 호를 표시했다.",
     "questionNumber": 24,
     "score": 5,
@@ -999,10 +997,10 @@ window.examData = {
       "도형"
     ],
     "wide": false,
-    "content": "<p>[서술형 3] 다음 그림의 $\\triangle\\mathrm{ABC}$에서 $\\angle\\mathrm{AED} = \\angle\\mathrm{ABC}$이고, $\\triangle\\mathrm{ADE}$의 넓이가 $18\\text{ cm}^2$일 때, 다음 물음에 답하시오.</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q24-problem-visual-v2.svg\" alt=\"AD는 9 cm, AC는 12 cm이다. E의 AED와 B의 ABC에 같은 호를 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>1) 서로 닮음 삼각형을 찾아 $\\sim$을 사용하여 나타내고, 이 때 사용한 삼각형의 닮음 조건을 쓰시오.(단답형) [2점]</p><p>2) $\\square\\mathrm{DBCE}$의 넓이를 구하시오.(풀이과정 서술) [3점]</p>",
-    "question": "<p>[서술형 3] 다음 그림의 $\\triangle\\mathrm{ABC}$에서 $\\angle\\mathrm{AED} = \\angle\\mathrm{ABC}$이고, $\\triangle\\mathrm{ADE}$의 넓이가 $18\\text{ cm}^2$일 때, 다음 물음에 답하시오.</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/q24-problem-visual-v2.svg\" alt=\"AD는 9 cm, AC는 12 cm이다. E의 AED와 B의 ABC에 같은 호를 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p><p>1) 서로 닮음 삼각형을 찾아 $\\sim$을 사용하여 나타내고, 이 때 사용한 삼각형의 닮음 조건을 쓰시오.(단답형) [2점]</p><p>2) $\\square\\mathrm{DBCE}$의 넓이를 구하시오.(풀이과정 서술) [3점]</p>",
+    "content": "<p>[서술형 3] 다음 그림의 $\\triangle\\mathrm{ABC}$에서 $\\angle\\mathrm{AED} = \\angle\\mathrm{ABC}$이고, $\\triangle\\mathrm{ADE}$의 넓이가 $18\\text{ cm}^2$일 때, 다음 물음에 답하시오.</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/s03.png\" alt=\"각AED와 각B가 같고 AD가 9cm, AC가 12cm인 삼각형 ABC 그림\" /></p><p>1) 서로 닮음 삼각형을 찾아 $\\sim$을 사용하여 나타내고, 이 때 사용한 삼각형의 닮음 조건을 쓰시오.(단답형) [2점]</p><p>2) $\\square\\mathrm{DBCE}$의 넓이를 구하시오.(풀이과정 서술) [3점]</p>",
+    "question": "<p>[서술형 3] 다음 그림의 $\\triangle\\mathrm{ABC}$에서 $\\angle\\mathrm{AED} = \\angle\\mathrm{ABC}$이고, $\\triangle\\mathrm{ADE}$의 넓이가 $18\\text{ cm}^2$일 때, 다음 물음에 답하시오.</p><p><img src=\"assets/images/21_풍덕중_2학기_중간_중2_수학/s03.png\" alt=\"각AED와 각B가 같고 AD가 9cm, AC가 12cm인 삼각형 ABC 그림\" /></p><p>1) 서로 닮음 삼각형을 찾아 $\\sim$을 사용하여 나타내고, 이 때 사용한 삼각형의 닮음 조건을 쓰시오.(단답형) [2점]</p><p>2) $\\square\\mathrm{DBCE}$의 넓이를 구하시오.(풀이과정 서술) [3점]</p>",
     "choices": [],
-    "image": "assets/images/21_풍덕중_2학기_중간_중2_수학/q24-problem-visual-v2.svg",
+    "image": "assets/images/21_풍덕중_2학기_중간_중2_수학/s03.png",
     "images": ["assets/images/21_풍덕중_2학기_중간_중2_수학/q24-problem-visual-v2.svg"],
     "answer": "1) $\\triangle\\mathrm{ADE} \\sim \\triangle\\mathrm{ACB}$ ($\\mathrm{AA}$ 닮음)\n2) $14\\text{ cm}^2$ (또는 $14$)",
     "solution": "$\\triangle\\mathrm{ABC}$에서 변 $\\overline{\\mathrm{AB}}, \\overline{\\mathrm{AC}}$ 위의 점 $\\mathrm{D}, \\mathrm{E}$에 대하여 $\\angle\\mathrm{AED} = \\angle\\mathrm{ABC}$, $\\overline{\\mathrm{AD}}=9\\text{ cm}, \\overline{\\mathrm{AC}}=12\\text{ cm}$이고 $\\triangle\\mathrm{ADE}$의 넓이가 $18\\text{ cm}^2$일 때,\n1) 닮음인 두 삼각형과 닮음 조건을 쓴다. [2점]\n2) 사각형 $\\square\\mathrm{DBCE}$의 넓이를 구한다. [3점]\n\n- $\\triangle\\mathrm{ADE}$와 $\\triangle\\mathrm{ACB}$에서 $\\angle\\mathrm{A}$가 공통이고 $\\angle\\mathrm{AED} = \\angle\\mathrm{B}$이므로 $\\mathrm{AA}$ 닮음이다.\n- 닮음비 $m : n$일 때 넓이의 비는 $m^2 : n^2$이다.\n- 사각형 $\\square\\mathrm{DBCE}$의 넓이 $= \\text{넓이}(\\triangle\\mathrm{ABC}) - \\text{넓이}(\\triangle\\mathrm{ADE})$\n\n1단계: 소문항 1) 닮음 삼각형 및 닮음 조건 작성 [2점]\n$\\triangle\\mathrm{ADE}$와 $\\triangle\\mathrm{ACB}$에서:\n$\\angle\\mathrm{A}$는 공통인 각이고,\n조건에서 $\\angle\\mathrm{AED} = \\angle\\mathrm{ABC}$이다.\n따라서 두 쌍의 대응각의 크기가 같으므로:\n$\\triangle\\mathrm{ADE} \\sim \\triangle\\mathrm{ACB}$ ($\\mathrm{AA}$ 닮음)\n\n2단계: 소문항 2) 넓이 계산 풀이과정 [3점]\n두 닮은 삼각형 $\\triangle\\mathrm{ADE}$와 $\\triangle\\mathrm{ACB}$의 대응변 $\\overline{\\mathrm{AD}}$와 $\\overline{\\mathrm{AC}}$의 길이의 비는:\n$\\text{닮음비} = \\overline{\\mathrm{AD}} : \\overline{\\mathrm{AC}} = 9 : 12 = 3 : 4$\n따라서 두 삼각형의 넓이의 비는 제곱의 비와 같으므로:\n$\\text{넓이비} = 3^2 : 4^2 = 9 : 16$\n$\\triangle\\mathrm{ADE}$의 넓이가 $18\\text{ cm}^2$이므로, $\\triangle\\mathrm{ABC}$의 넓이를 $S$라 하면:\n$18 : S = 9 : 16$\n$9S = 18 \\times 16$\n$S = 2 \\times 16 = 32\\text{ cm}^2$\n따라서 사각형 $\\square\\mathrm{DBCE}$의 넓이는:\n$\\text{넓이}(\\square\\mathrm{DBCE}) = \\text{넓이}(\\triangle\\mathrm{ABC}) - \\text{넓이}(\\triangle\\mathrm{ADE}) = 32 - 18 = 14\\text{ cm}^2$\n\n따라서 정답은\n1) $\\triangle\\mathrm{ADE} \\sim \\triangle\\mathrm{ACB}$ ($\\mathrm{AA}$ 닮음)\n2) $14\\text{ cm}^2$ (또는 $14$)이다.",
