@@ -184,6 +184,37 @@
 
 ## Git 병합·remote blob 증거 / 다음 사이클 인계
 
-- **제작 PR 병합 직전** origin/main SHA 재조회: `dd10a837de74d6c18cf87042fa3bb9c61b100f01`(착수 이후 변동 없음). 열린 PR `94/94`의 실제 changed files를 각 PR 전 페이지에 걸쳐 **재수집**: 4,162경로, 고유4,016, 누락0, 두 대상의 직접 신규 충돌0. 개별 변경 파일은 두 stem의 plan 25개와 이 감사 문서 1개(고유 26개, 추가 파일 금지)로 제한한다.
-- **제작 PR 번호 / 병합 SHA / 사후 증거 PR / 최종 remote main SHA / 파일별 remote Git blob readback**: 병합 후 별도 정상 DOC_ONLY 보완 PR에서 실제 사실과 SHA별 일치·불일치를 기록한다. 병합 전 이 필드를 완료로 간주하지 않는다.
+- **착수 origin/main** `dd10a837de74d6c18cf87042fa3bb9c61b100f01`; 외부 병합으로 먼저 `dfbd9eaaedf8048b11abfc2a6c91716309d33cd1`, 이어 **제작 PR 병합 직전** `304e6f03e2de83a4e833b1d68c39cc57b167324f`로 이동. 사이 변경 4+14파일과 이번 26파일은 비충돌. 각 PR의 실제 changed-file 경로를 전 페이지 재수집: **외부 열린 PR 94/94, 4,162경로, 고유4,016, 누락0**, 두 대상 직접 충돌0. 제작 PR 자신이 열린 뒤 **95/95, 4,188경로, 고유4,042**(이 중 자기 PR 26경로, 외부 직접 충돌0).
+- **제작 PR [#3682](https://github.com/icefoxtail/AP------/pull/3682)** 정상 MERGED, 병합 SHA `577ea41aa53670ac036219f3a3bcd2e59ee80625`. 공식 plan 25+본 문서1 = **고유 변경 26개**. 병합 후 최신 원격 `main` fetch로 같은 SHA를 확인했다. 각 파일을 원격 GitHub `fetch_file`로 **개별 26번 본문을 읽고**, 원격 실제 Git blob SHA 및 본문을 로컬 `git hash-object` SHA 및 원본 본문과 개별 비교: **26/26 일치(각 SHA·본문 모두), 불일치0, 누락0**. 아래 표는 제작 PR 병합 직후의 26개 개별 remote Git blob SHA이며 감사 문서 항목은 이 보완 PR 이전 버전이다.
+
+| 경로 아래 파일 | 원격 Git blob SHA | SHA·본문 |
+|---|---|---|
+| 왕운 `q05-solution.plan.json` | `cfab4fa181d5e1580c7a22fe0fc3c53f2fde454d` | 일치 |
+| 왕운 `q09-solution.plan.json` | `c5c485d261f4e3cfcd8c253da53899145059b65e` | 일치 |
+| 왕운 `q10-solution.plan.json` | `6e9abe5063db0a0cc0bec09fd3bedf95e8031a00` | 일치 |
+| 왕운 `q13-solution.plan.json` | `fd615bfdbaad3c9db0ecf30cd81549617af0839c` | 일치 |
+| 왕운 `q14-problem.plan.json` | `09b44fdd5513a7ef0987ddaf530362dc0258d529` | 일치 |
+| 왕운 `q14-solution.plan.json` | `7fc988ae6e7db84270da18b9dae0a664eca46bc7` | 일치 |
+| 왕운 `q17-problem.plan.json` | `53fd9088c079f767dd319c5da291953f4df724b0` | 일치 |
+| 왕운 `q17-solution.plan.json` | `ee6399b23b21e751f1d5c7451708536f4c5a7fd3` | 일치 |
+| 왕운 `q19-solution.plan.json` | `bfa0103ba4b12b9a8b1e647c86341f2852ba166a` | 일치 |
+| 풍덕 `q09-problem.plan.json` | `aee3a411029ab5d8d15ca2f5cbdb1ec4385c3914` | 일치 |
+| 풍덕 `q09-solution.plan.json` | `a4a48a1650aadf88270b8dcc0ded66327c7336c3` | 일치 |
+| 풍덕 `q11-problem.plan.json` | `f1429a28a49ead0705ebec602e6a887bd6518a95` | 일치 |
+| 풍덕 `q11-solution.plan.json` | `6a56aa13543d3f54a0070b483c31ee93070b17cc` | 일치 |
+| 풍덕 `q16-solution.plan.json` | `60ca25860f95b6c9f61ad3ace7547fcf14cafa69` | 일치 |
+| 풍덕 `q17-solution.plan.json` | `6efb36f7779c2e4f8623b27d4e1ef61ab3f2e2c2` | 일치 |
+| 풍덕 `q18-solution.plan.json` | `66ed33849bac1cd4ee6169afa640cead0ffa879a` | 일치 |
+| 풍덕 `q19-problem.plan.json` | `66e66bd695304d7b1e496870ca2837f96e6e89ad` | 일치 |
+| 풍덕 `q19-solution.plan.json` | `616592daba46f484c9ae0ddec98edc2700d9217a` | 일치 |
+| 풍덕 `q20-problem.plan.json` | `39de1acea00ef6e6e25f0792aa7f9e2234361dce` | 일치 |
+| 풍덕 `q20-solution.plan.json` | `6ac1309f4d3541ef2d762888baae2215e7224062` | 일치 |
+| 풍덕 `q21-solution.plan.json` | `072f2152ac4001afc265df3088d1f632cefac2bd` | 일치 |
+| 풍덕 `q22-problem.plan.json` | `68875610002b31f8a6b1f09783d5f1efde09fae0` | 일치 |
+| 풍덕 `q22-solution.plan.json` | `dd7a7b10bf4d51e5755480673761c58207f7d941` | 일치 |
+| 풍덕 `q24-problem.plan.json` | `9cc07a3acfbdd6e1470c95192474aeab9c0f5af2` | 일치 |
+| 풍덕 `q24-solution.plan.json` | `dfe9c507f04124460bc81951e36907d3579fa680` | 일치 |
+| `docs/operations/m3-sim-1final-21-wangun-21-pungdeok-visual-audit-20261129.md` (제작 PR 버전) | `1f9bafb3d5054ca20cd450187643c4d3078e81e7` | 일치 |
+
+위 파일명 중 `왕운` 경로는 `archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/`, `풍덕` 경로는 `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/`를 접두로 갖는다. 보완 문서 버전은 신규 blob이 되므로 이 DOC_ONLY 정상 PR 병합 후 **최종 26개 고유 파일의 원격 readback을 다시 수행**한다.
 - 다음 사이클 후보는 **이번 정확히 두 stem의 정상 PR 병합과 remote readback 이후** 최신 원격 Git tree와 열린 PR 전체 변경 경로를 다시 수집해 두 적격 JS만 선정한다. 다음 두 stem의 plan은 이 사이클에서 제작하지 않는다.
