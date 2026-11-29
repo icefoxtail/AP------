@@ -1,0 +1,26 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [0, 9, -7, 7],
+    "curves": [
+      {"id": "orig", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["1", "1", "0", "0"], "domain": ["1/8", "8"], "color": "BLUE", "label": "f"},
+      {"id": "down", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["1", "1", "0", "-3"], "domain": ["1/8", "8"], "color": "GREEN", "label": "g"},
+      {"id": "mirror", "kind": "LOGARITHMIC", "base": "1/2", "coefficients": ["1", "1", "0", "3"], "domain": ["1/8", "8"], "color": "WARM", "label": "h"}
+    ],
+    "axisTickValues": {"x": ["1", "2", "8"], "y": ["-3", "3"]},
+    "overlays": {"points": [
+      {"id": "A", "x": "1", "y": "0", "coordinates": true},
+      {"id": "B", "x": "1", "y": "-3", "coordinates": true},
+      {"id": "C", "x": "1", "y": "3", "coordinates": true}
+    ]}
+  },
+  "sourceQuote": "그래프를 $y$ 축의 방향으로 $-3$ 만큼",
+  "caption": "원곡선 log₂x를 3만큼 아래로 옮긴 뒤 x축에 대칭시키면 log₁/₂x+3이 된다.",
+  "accessibilityDescription": "파란 원래 로그곡선, 녹색 아래 이동곡선, 주황색 x축 대칭 최종 곡선을 한 좌표평면에서 비교한다.",
+  "sourceConditions": [
+    {"id": "original", "condition": "원래 함수는 y=log₂x이다.", "mappedTo": "graphPlan.curves[0].base"},
+    {"id": "translate", "condition": "y방향으로 -3만큼 평행이동한다.", "mappedTo": "graphPlan.curves[1].coefficients"},
+    {"id": "reflect", "condition": "그 결과를 x축 대칭하고 밑을 1/2로 쓴다.", "mappedTo": "graphPlan.curves[2].base"}
+  ],
+  "newVisualInformation": ["로그곡선의 3단계 변환 과정", "x=1에서 각 곡선의 정확한 높이 0, -3, 3"]
+}
