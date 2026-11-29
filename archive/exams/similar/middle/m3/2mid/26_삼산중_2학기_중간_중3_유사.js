@@ -544,7 +544,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AB는 6cm, 각 A는 60도이다. AC는 4cm, BC는 2√7cm로 표시되어 있다.",
+    "solutionImageCaption": "넓이로 AC=4cm를 구하고 BC의 길이를 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
