@@ -3886,98 +3886,32 @@ function clinicPrintGetSelectedRecommendationItems(studentId) {
 
 // 유사 추천 문항이 어느 틀린 문항의 유사인지(틀린 유형 기준 추천의 기준 문항 UID가 그 학생의 틀린 문항 중 하나일 때)를 인쇄 꼬리표용으로 찾는다.
 // 못 찾으면 null(꼬리표는 "유사 추천 · 시험 제목 · 원본 N번"으로 나온다). 시험 이름은 원문 그대로 담고 한글 제목은 인쇄 엔진이 푼다.
-function clinicPrintFindSimilarBase(candidate, baseItems = []) {
-    const baseUid = String(candidate?.recommendationReason?.baseQuestionUid || '');
-    if (!baseUid) return null;
-    const base = (Array.isArray(baseItems) ? baseItems : []).find(item => String(item?.sourceQuestionUid || '') === baseUid);
-    const questionNo = base ? Number(base.questionNo) : 0;
-    if (!base || !(questionNo > 0)) return null;
-    return { examTitle: String(base.examTitle || ''), questionNo };
+function clinicPrintFindSimilarBase(candidate, baseItems = []) { return clinicPrintCore().findSimilarBase(candidate, baseItems); }
+
+// 인쇄 문항 만들기는 공용 모듈(ClinicIssueCore.buildRecommendationPrintItem) 한 벌이다. 여기서는 원본 확인 결과·제목·Meta 칸만 넘긴다.
+function clinicPrintRecommendationItemContext() {
+    return {
+        getArchiveDisplayTitle: clinicPrintGetArchiveDisplayTitle,
+        metaFields: [...(window.Archive2Core?.META_FIELDS || []), ...(window.Archive2Core?.OPTIONAL_METADATA_FIELDS || [])]
+    };
+}
+
+function clinicPrintGetRecommendationVerification(studentId, candidate) {
+    return clinicPrintRecommendationState.verifiedByKey?.get(clinicPrintRecommendationKey(studentId, candidate?.sourceQuestionUid));
 }
 
 function clinicPrintBuildRecommendationPrintItem(studentId, candidate, baseItems = []) {
-    const key = clinicPrintRecommendationKey(studentId, candidate?.sourceQuestionUid);
-    const verification = clinicPrintRecommendationState.verifiedByKey?.get(key);
-    const record = verification?.record;
-    if (verification?.status !== 'VERIFIED' || !record) return null;
-    const sourceFile = clinicPrintNormalizeArchiveFile(record.sourceFile || candidate.sourceArchiveFile || '');
-    const sourceQuestionNo = record.sourceQuestionNo ?? candidate.sourceQuestionNo ?? null;
-    const sourceOrdinal = Number(record.sourceOrdinal || candidate.sourceQuestionOrdinal || 0);
-    const sourceUid = String(record.questionUid || candidate.sourceQuestionUid || '');
-    if (!sourceFile || !sourceOrdinal || !sourceUid || sourceQuestionNo == null) return null;
-    const canonicalMetaFields = Array.isArray(candidate.canonicalMetaFields)
-        ? candidate.canonicalMetaFields
-        : [...new Set([...(window.Archive2Core?.META_FIELDS || []), ...(window.Archive2Core?.OPTIONAL_METADATA_FIELDS || [])])];
-    const title = clinicPrintGetArchiveDisplayTitle(sourceFile) || 'Archive 2.0 문항';
-    const similarOf = clinicPrintFindSimilarBase(candidate, baseItems);
-    return {
-        examKey: `recommendation|${sourceUid}`,
-        ...(similarOf ? { similarOf } : {}),
-        examTitle: candidate.followUpMode === 'same_uid' ? `같은 UID 재연습 · ${title}`
-            : candidate.followUpMode === 'similar_uid' ? `다른 유사문항 · ${title}` : `유사 추천 · ${title}`,
-        examDate: '',
-        archiveFile: sourceFile,
-        questionNo: sourceQuestionNo,
-        displayArchiveFile: sourceFile,
-        displayQuestionNo: sourceQuestionNo,
-        sourceArchiveFile: sourceFile,
-        sourceQuestionNo,
-        sourceQuestionOrdinal: sourceOrdinal,
-        sourceQuestionUid: sourceUid,
-        sourceIdentityStatus: 'VERIFIED',
-        sourceIntegrityStatus: record.sourceIntegrityStatus,
-        sourceStatus: record.sourceStatus,
-        sourceFingerprint: record.sourceFingerprint,
-        sourceContentVerificationStatus: 'VERIFIED',
-        currentSourceJsSha256: record.currentSourceJsSha256 || '',
-        canonicalProjectionVersion: record.canonicalProjectionVersion || '',
-        sourceVerification: candidate.sourceVerification || {
-            status: 'VERIFIED',
-            sourceArchiveFile: sourceFile,
-            sourceQuestionUid: sourceUid,
-            sourceQuestionOrdinal: sourceOrdinal,
-            sourceQuestionNo,
-            sourceFingerprint: record.sourceFingerprint,
-            currentSourceJsSha256: record.currentSourceJsSha256 || '',
-            canonicalProjectionVersion: record.canonicalProjectionVersion || ''
-        },
-        metadataJson: candidate.metadataJson || null,
-        metadataRevision: candidate.metadataRevision || record.metadataRevision || null,
-        metadataHash: candidate.metadataHash || null,
-        metadataContentHash: candidate.metadataContentHash || null,
-        metadataSnapshotStatus: candidate.metadataSnapshotStatus || 'CAPTURED',
-        sourceOriginRefs: [],
-        recommendationReason: candidate.recommendationReason || {},
-        canonicalMeta: candidate.canonicalMeta || {},
-        canonicalMetaFields,
-        legacyDifficulty: candidate.legacyDifficulty || {},
-        difficultyBucket: candidate.difficultyBucket ?? null,
-        wrongCount: 0,
-        totalCount: 0,
-        correctRate: null,
-        wrongStudents: []
-    };
+    return clinicPrintCore().buildRecommendationPrintItem(clinicPrintRecommendationItemContext(), candidate, baseItems,
+        clinicPrintGetRecommendationVerification(studentId, candidate));
 }
 
 function clinicPrintApplySelectedRecommendations(payload, classId) {
     if (!payload || payload.mode !== 'student' ||
         clinicPrintRecommendationState.status !== 'ready' ||
         clinicPrintGetRecommendationContextKey(classId, clinicPrintRecommendationState.scope) !== clinicPrintRecommendationState.contextKey) return payload;
-    let addedCount = 0;
-    const addedByStudent = {};
-    (payload.students || []).forEach(student => {
-        const studentId = String(student.studentId || '');
-        const existing = new Set((student.wrongItems || []).map(item => String(item.sourceQuestionUid || '')).filter(Boolean));
-        const additions = clinicPrintGetSelectedRecommendationItems(studentId)
-            .filter(item => !existing.has(String(item.sourceQuestionUid || '')))
-            .map(item => clinicPrintBuildRecommendationPrintItem(studentId, item, student.wrongItems))
-            .filter(Boolean);
-        if (!additions.length) return;
-        student.wrongItems = [...(student.wrongItems || []), ...additions];
-        student.recommendedItemCount = additions.length;
-        addedCount += additions.length;
-        addedByStudent[studentId] = additions.length;
-    });
+    const { addedCount, addedByStudent } = clinicPrintCore().appendRecommendationItems(
+        clinicPrintRecommendationItemContext(), payload,
+        clinicPrintGetSelectedRecommendationItems, clinicPrintGetRecommendationVerification);
     if (addedCount) {
         const result = clinicPrintRecommendationState.result || {};
         payload.recommendationInfo = {
@@ -5915,33 +5849,10 @@ async function clinicPrintAutoRecommendForTarget(classId, targetCount, classBatc
 // 학생별 목표 계산(순수 함수). wrongRows는 clinicPrintBuildStudentWrongItems의 결과(오답 있는 학생만 나온다).
 // 틀린 문항이 0개인 학생은 'skip'(빈 쪽을 찍지 않는다), 틀린 문항이 목표 이상이면 'full'(유사 없이 틀린 문항만),
 // 그 밖에는 'need'(need = 목표 - 그 학생의 틀린 문항 수, 최대 400).
-function clinicPrintPlanBatchTargets(targetCount, wrongRows = [], studentIds = []) {
-    const target = Math.floor(Number(targetCount));
-    const wrongByStudent = new Map((Array.isArray(wrongRows) ? wrongRows : [])
-        .map(row => [String(row.studentId), Array.isArray(row.wrongItems) ? row.wrongItems.length : 0]));
-    return (Array.isArray(studentIds) ? studentIds : []).map(String).map(studentId => {
-        const wrongCount = wrongByStudent.get(studentId) || 0;
-        if (wrongCount < 1) return { studentId, wrongCount: 0, need: 0, kind: 'skip' };
-        const need = target - wrongCount;
-        if (!(need >= 1)) return { studentId, wrongCount, need: 0, kind: 'full' };
-        return { studentId, wrongCount, need: Math.min(400, need), kind: 'need' };
-    });
-}
+function clinicPrintPlanBatchTargets(targetCount, wrongRows = [], studentIds = []) { return clinicPrintCore().planBatchTargets(targetCount, wrongRows, studentIds); }
 
-// 끝 요약 한 줄. pickedByStudent: { 학생id: 담은 유사 개수 }, failedIds: 추천·원본 확인이 실패한 학생 id.
-function clinicPrintBatchSummaryText(targetCount, plan = [], pickedByStudent = {}, failedIds = []) {
-    const target = Math.floor(Number(targetCount));
-    const active = plan.filter(row => row.kind !== 'skip');
-    const skipped = plan.length - active.length;
-    const failed = new Set((failedIds || []).map(String));
-    const reached = row => row.kind === 'full' || row.wrongCount + Number(pickedByStudent[row.studentId] || 0) >= target;
-    const filled = active.filter(reached).length;
-    const short = active.length - filled;
-    const failedShort = active.filter(row => !reached(row) && failed.has(row.studentId)).length;
-    return `${active.length}명 중 ${filled}명 목표 채움${short ? `, ${short}명은 유사 부족` : ''}`
-        + (failedShort ? ` (${failedShort}명은 오류로 못 채움)` : '')
-        + (skipped ? ` · 틀린 문항이 없는 ${skipped}명은 뺌` : '');
-}
+// 끝 요약 한 줄(공용 모듈). pickedByStudent: { 학생id: 담은 유사 개수 }, failedIds: 추천·원본 확인이 실패한 학생 id.
+function clinicPrintBatchSummaryText(targetCount, plan = [], pickedByStudent = {}, failedIds = []) { return clinicPrintCore().batchSummaryText(targetCount, plan, pickedByStudent, failedIds); }
 
 // 고른 후보의 문항 원본 확인을 학생 한 명씩 한 번에 한다(clinicPrintValidateSelectedRecommendations와 같은 검증, 체크 하나씩 누르는 것보다 빠르다).
 // 한 학생이 실패해도 그 학생만 빼고 이어간다. 화면이 바뀌어 상태가 달라졌으면 null.
