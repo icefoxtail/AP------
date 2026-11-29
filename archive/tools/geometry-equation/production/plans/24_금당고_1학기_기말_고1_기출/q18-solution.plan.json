@@ -1,0 +1,81 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "-4" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "minA",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "-3" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "maxA",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "1" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["L", "minA", "maxA", "R"],
+  "hiddenPointNames": ["L", "minA", "maxA", "R"],
+  "unmarkedPointNames": ["L", "R"],
+  "displayLines": [],
+  "displaySegments": [
+    { "id": "leftAxis", "refs": ["L", "minA"] },
+    { "id": "validA", "refs": ["minA", "maxA"], "emphasis": "BOLD" },
+    { "id": "rightAxis", "refs": ["maxA", "R"] }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      { "id": "lower", "at": [-3, -0.25], "text": "−3", "labelKind": "TEXT" },
+      { "id": "upper", "at": [0, -0.25], "text": "0", "labelKind": "MATH" },
+      { "id": "parameter", "at": [1, 0.2], "text": "a", "labelKind": "MATH" }
+    ]
+  },
+  "caption": "두 부등식의 공통해가 정확히 3<x<4이려면 매개변수 a는 −3부터 0까지 양끝을 포함한다.",
+  "accessibilityDescription": "매개변수 a의 수직선에서 −3과 0은 채운 점이고, 그 사이만 굵게 이어져 있다. 이는 기존 그림의 a=−1 단일 사례를 보완하는 전체 허용 범위이다.",
+  "sourceQuote": "$-3\\le a\\le0$이다.",
+  "sourceConditions": [
+    {
+      "id": "firstInequality",
+      "condition": "(x+a)(x−4)<0이 (3,4)를 포함하려면 왼 경계 −a≤3, 즉 a≥−3이다. 경계 a=−3을 포함한다.",
+      "mappedTo": ["mathPlan.nodes[1]", "displayPoints[1]", "planeMarks.textLabels[0]"]
+    },
+    {
+      "id": "secondInequality",
+      "condition": "(x−a)(x−3)>0의 왼쪽 가지가 불필요한 공통해를 만들지 않으려면 a≤0이다. 경계 a=0을 포함한다.",
+      "mappedTo": ["mathPlan.nodes[2]", "displayPoints[2]", "planeMarks.textLabels[1]"]
+    },
+    {
+      "id": "completeSolutionSet",
+      "condition": "두 조건의 공통 매개변수 범위는 [−3,0]이며 두 끝값은 모두 허용된다.",
+      "mappedTo": ["mathPlan.nodes[1]", "mathPlan.nodes[2]", "displaySegments[1]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG에는 a=−1의 예시에서 x의 공통해 (3,4)만 나타난다. 새 도형은 a 자체의 전 범위 [−3,0]를 별도로 표시한다.",
+    "−3과 0의 실제 점 표식을 채우고 그 사이를 굵은 선분으로 연결해 두 경계 모두 허용됨을 도형으로 전달한다."
+  ]
+}
