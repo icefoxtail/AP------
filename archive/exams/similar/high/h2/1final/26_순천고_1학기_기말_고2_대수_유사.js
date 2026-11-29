@@ -644,6 +644,11 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "image": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q15-problem-reviewed.svg",
+    "imageAlt": "사인곡선과 직선 y=2가 네 점 A, B, C, D에서 만나고 삼각형 BOC와 선분 AD가 표시되어 있다.",
+    "imageCaption": "사인곡선과 직선 y=2가 만나는 점 A, B, C, D 및 삼각형 BOC",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고2_대수_유사/q15-problem-reviewed.plan.json",
     "category": "삼각함수의 그래프",
     "standardCourse": "대수",
     "curriculum": "2022",
