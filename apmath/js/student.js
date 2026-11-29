@@ -886,6 +886,7 @@ async function openStudentDetail(sid, options = {}) {
     // 상담 폼에 작성 중인 내용이 있으면(다른 학생·수정 화면으로 가기 전에) 확인한다.
     if (typeof wsConsultGuardLeave === 'function' && !wsConsultGuardLeave(studentId, options.mode === 'edit' ? 'edit' : normalizeStudentDetailTab(options.tab || ''))) return;
     if (!state.ui) state.ui = {};
+    state.ui.studentWrongClinicShowOldFor = ''; // 오답 탭의 "지난 것 보기"는 상세를 새로 열면 다시 숨김
     const requestToken = `${studentId}:${Date.now()}:${Math.random()}`;
     state.ui.studentTimetableDetailRequestToken = requestToken;
     const scopedStudent = (Array.isArray(state?.db?.students) ? state.db.students : [])
@@ -1876,6 +1877,39 @@ async function reissueStudentWrongClinicPacket(sid, packetKey) {
     }
 }
 
+// 오답 클리닉 출제일: 서버 created_at(KST 'YYYY-MM-DD HH:MM:SS')의 날짜 부분. 비었거나 깨졌으면 ''.
+function apmsWrongClinicIssueDate(createdAt) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(createdAt || '').trim());
+    if (!m) return '';
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > new Date(Date.UTC(y, mo, 0)).getUTCDate()) return '';
+    return `${m[1]}-${m[2]}-${m[3]}`;
+}
+
+// 오늘(KST 'YYYY-MM-DD')에서 달력 한 달 전 날짜. 전달에 같은 날이 없으면 전달 말일(3-31 → 2-28/29).
+function apmsWrongClinicMonthAgo(todayKst) {
+    const today = apmsWrongClinicIssueDate(todayKst);
+    if (!today) return '';
+    let y = Number(today.slice(0, 4)), mo = Number(today.slice(5, 7)) - 1;
+    const d = Number(today.slice(8, 10));
+    if (mo < 1) { mo = 12; y -= 1; }
+    const day = Math.min(d, new Date(Date.UTC(y, mo, 0)).getUTCDate());
+    return `${String(y).padStart(4, '0')}-${String(mo).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+// 출제 뒤 한 달이 지났으면 true(정확히 한 달 전 날짜는 아직 보임). 날짜가 없거나 깨진 행은 숨기지 않는다.
+function isWrongClinicPacketOld(createdAt, todayKst) {
+    const issued = apmsWrongClinicIssueDate(createdAt);
+    const cutoff = apmsWrongClinicMonthAgo(todayKst || new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' }));
+    return !!issued && !!cutoff && issued < cutoff;
+}
+
+function toggleStudentWrongClinicShowOld(sid) {
+    const key = String(sid || '');
+    if (!state.ui) state.ui = {};
+    state.ui.studentWrongClinicShowOldFor = state.ui.studentWrongClinicShowOldFor === key ? '' : key;
+    renderStudentDetailTabInPlace(key, 'wrong');
+}
 
 function renderStudentWrongClinicTab(sid) {
     const student = [...(state.db.students || []), ...(state.db.timetable_students || [])].find(row => String(row.id) === String(sid));
@@ -1899,11 +1933,19 @@ function renderStudentWrongClinicTab(sid) {
             </section>
         `;
     }
-    const packets = store.packets || [];
+    // 불러온 목록(store)은 재출제가 원래 packet을 찾으므로 그대로 두고, 그리는 목록만 거른다.
+    const allPackets = store.packets || [];
+    const showOld = String(state.ui?.studentWrongClinicShowOldFor || '') === String(sid || '');
+    const oldCount = allPackets.filter(packet => isWrongClinicPacketOld(packet.created_at)).length;
+    const packets = showOld ? allPackets : allPackets.filter(packet => !isWrongClinicPacketOld(packet.created_at));
+    const oldNotice = oldCount
+        ? `<div class="muted" style="font-size:12px;margin-top:8px;">${showOld ? `출제 후 1달이 지난 ${oldCount}건도 함께 보고 있습니다` : `출제 후 1달이 지난 ${oldCount}건은 숨겼습니다`} · <button type="button" class="btn apms-button apms-button--quiet" style="font-size:12px;padding:2px 8px;" onclick="toggleStudentWrongClinicShowOld(${apmsStudentJsString(sid)})">${showOld ? '숨기기' : '보기'}</button></div>`
+        : '';
     if (!packets.length) {
         return `
             <section class="ap-student-card">
                 <div class="muted">배포된 오답 클리닉이 없습니다.</div>
+                ${oldNotice}
             </section>
         `;
     }
@@ -1912,6 +1954,7 @@ function renderStudentWrongClinicTab(sid) {
         const reviewWrongIds = Array.isArray(packet.review_wrong_ids) ? packet.review_wrong_ids : [];
         const scopeLabel = scopeLabels[packet.mode] || '개인 오답';
         const key = apmsStudentJsString(packet.packet_key || '');
+        const issueDate = apmsWrongClinicIssueDate(packet.created_at);
         const reissueButton = canEdit && reviewWrongIds.length
             ? `<button type="button" class="btn apms-button apms-button--primary" onclick="reissueStudentWrongClinicPacket(${apmsStudentJsString(sid)}, ${key})">재출제</button>`
             : '';
@@ -1919,7 +1962,7 @@ function renderStudentWrongClinicTab(sid) {
             <div class="ap-student-card" style="margin:8px 0;">
                 <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;">
                     <div>
-                        <div style="font-weight:700;">${apmsStudentDetailEsc(packet.title || '오답 클리닉')} <span class="muted">· ${apmsStudentDetailEsc(scopeLabel)}</span></div>
+                        <div style="font-weight:700;">${apmsStudentDetailEsc(packet.title || '오답 클리닉')} <span class="muted">· ${apmsStudentDetailEsc(scopeLabel)}${issueDate ? ` · 출제 ${issueDate}` : ''}</span></div>
                         ${packet.subtitle ? `<div class="muted">${apmsStudentDetailEsc(packet.subtitle)}</div>` : ''}
                     </div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1939,6 +1982,7 @@ function renderStudentWrongClinicTab(sid) {
             <div class="ap-student-list">
                 ${rowsHtml}
             </div>
+            ${oldNotice}
         </section>
     `;
 }
