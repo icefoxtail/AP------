@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "30",
+          "-5"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Peak",
+        "x": "3",
+        "y": "47",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T1",
+          "x": "1",
+          "y": "27",
+          "coordinates": true
+        },
+        {
+          "id": "T5",
+          "x": "5",
+          "y": "27",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "3",
+          "y": "47",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "공의 높이 h(t)=−5t²+30t+2와 27m에 도달하는 두 시각 1초·5초.",
+  "accessibilityDescription": "공의 높이 h(t)=−5t²+30t+2와 27m에 도달하는 두 시각 1초·5초.",
+  "newVisualInformation": [
+    "그래프의 다항식 계수와 점의 좌표를 엔진 소비 필드로 결속한다."
+  ],
+  "sourceQuote": "야구 경기에서 어느 타자가 친 야구공의 $t$초 후의 높이를 $(-5t^2+30t+2)\\text{m}$라고 한다. 이 야구공이 **처음으로** 지상으로부터 높이가 $27\\text{m}$인 지점을 지날 때는 야구공을 친 지 몇 초 후인가? [4점]",
+  "sourceConditions": [
+    {
+      "id": "equation",
+      "condition": "시간과 높이 식 −5t²+30t+2",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "first",
+      "condition": "높이 27에서 t=1",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "second",
+      "condition": "높이 27에서 t=5",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

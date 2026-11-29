@@ -1,0 +1,71 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "4",
+          "-1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "4",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=−x²/2+4x−5는 꼭짓점 (4,3)·y절편 (0,−5)을 갖는 아래쪽 포물선이다.",
+  "accessibilityDescription": "y=−x²/2+4x−5는 꼭짓점 (4,3)·y절편 (0,−5)을 갖는 아래쪽 포물선이다.",
+  "newVisualInformation": [
+    "그래프의 다항식 계수와 점의 좌표를 엔진 소비 필드로 결속한다."
+  ],
+  "sourceQuote": "다음 중 이차함수 $y=-\\frac{1}{2}x^2+4x-5$의 그래프로 알맞은 것은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 y=−x²/2+4x−5",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점(4,3)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "intercept",
+      "condition": "y절편(0,−5)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-7",
+          "-4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "-2",
+        "y": "-3",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-7",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "점 (1,−12), (−2,−3)과 y절편 −7을 만족하는 y=−x²−4x−7.",
+  "accessibilityDescription": "점 (1,−12), (−2,−3)과 y절편 −7을 만족하는 y=−x²−4x−7.",
+  "newVisualInformation": [
+    "그래프의 다항식 계수와 점의 좌표를 엔진 소비 필드로 결속한다."
+  ],
+  "sourceQuote": "$y$절편이 $-7$이고, 두 점 $(1, -12)$, $(-2, -3)$을 지나는 이차함수의 그래프의 식을 $y=ax^2+bx+c$의 꼴로 나타낸 것은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "coeff",
+      "condition": "그래프 계수 a=−1,b=−4,c=−7",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "A",
+      "condition": "(1,−12)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "B",
+      "condition": "(−2,−3)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "Y",
+      "condition": "절편−7",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

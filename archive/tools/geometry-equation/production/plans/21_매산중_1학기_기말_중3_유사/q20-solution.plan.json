@@ -1,0 +1,91 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -15,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=-x^2+3"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=(x-2)^2-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V1",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "V2",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "두 포물선의 꼭짓점 (0,3), (2,−1)이 서로 상대 함수 그래프 위에 있다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점 (0,3), (2,−1)이 서로 상대 함수 그래프 위에 있다.",
+  "newVisualInformation": [
+    "원문 함수들의 계수·비교 관계를 각각의 실제 곡선으로 그린다."
+  ],
+  "sourceQuote": "두 이차함수 $y=-x^2+3$, $y=a(x-2)^2+b$의 그래프가 서로의 꼭짓점을 지날 때, 상수 $a, b$에 대하여 $ab$의 값은? [5점]",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "원함수 y=−x²+3",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "함수 y=a(x−2)²+b에서 a=1,b=−1",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertexf",
+      "condition": "첫 꼭짓점(0,3)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "vertexg",
+      "condition": "둘째 꼭짓점(2,−1)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}
