@@ -155,6 +155,10 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "내각 $B$는 외각 $120^\\circ$의 보각이므로 $B=60^\\circ$이다.<br>두 변 $AB=8$, $BC=6$과 끼인각 $B$로 넓이를 구하면 $S=\\dfrac12\\cdot8\\cdot6\\sin60^\\circ$이다.<br>$\\sin60^\\circ=\\dfrac{\\sqrt3}{2}$이므로 $S=24\\cdot\\dfrac{\\sqrt3}{2}=12\\sqrt3$이다. 정답은 ⑤이다.",
+    "image": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q4-problem.svg",
+    "imageAlt": "B에서 BC와 반대 방향으로 이어진 반직선 BX와 BA가 120도를 이룬다.",
+    "imageCaption": "삼각형 ABC의 AB=8, BC=6 및 B에서 이웃한 외각 120°",
+    "imageSize": "full",
     "points": 3.2,
     "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
     "templateKey": "TPL_H22A_05_TRIANGLE_AREA_113",
@@ -166,7 +170,7 @@ window.questionBank = [
     "sourceQid": 4,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q4",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q04-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q04-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q04-solution.plan.json"
   },
   {
@@ -374,6 +378,10 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "등변사다리꼴의 대각선 길이는 같으므로 각 대각선의 길이는 $10$이다.<br>대각선 사이의 예각을 $\\theta$라 하면 사각형의 넓이는 $S=\\dfrac12d_1d_2\\sin\\theta$이다.<br>따라서 $25\\sqrt3=\\dfrac12\\cdot10\\cdot10\\sin\\theta=50\\sin\\theta$이고 $\\sin\\theta=\\dfrac{\\sqrt3}{2}$이다.<br>$0^\\circ<\\theta\\le90^\\circ$이므로 $\\theta=60^\\circ$이다. 정답은 ⑤이다.",
+    "image": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q9-problem.svg",
+    "imageAlt": "등변사다리꼴 ABCD의 평행한 두 밑변이 표시되어 있고 두 대각선 AC와 BD가 점 E에서 만난다.",
+    "imageCaption": "대각선 길이의 합 20, 넓이 25√3인 등변사다리꼴의 두 대각선",
+    "imageSize": "full",
     "points": 4,
     "problemTypeKey": "PT_H22A_05_TRIANGLE_AREA",
     "templateKey": "TPL_H22A_05_TRIANGLE_AREA_114",
@@ -385,7 +393,7 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q9",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q09-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q09-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q09-solution.plan.json"
   },
   {
@@ -808,6 +816,10 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "두 대각선이 교차하므로 $\\angle AEB=\\angle CED$는 맞꼭지각이다. 사인법칙에서 $AB/CD=R_{EAB}/R_{ECD}=3/5$이므로 $6/CD=3/5$, 따라서 $CD=10$이다.<br>$\\angle BCD=\\theta$는 예각이고 $\\tan\\theta=4/3$이므로 $\\cos\\theta=3/5$, $\\sin\\theta=4/5$이다.<br>삼각형 $BCD$에서 코사인법칙을 사용하면 $BD^2=8^2+10^2-2\\cdot8\\cdot10\\cdot\\dfrac35=68$이므로 $BD=2\\sqrt{17}$이다.<br>$BCD$의 외접원이 곧 원 $O$이다. 사인법칙 $BD=2R\\sin\\theta$에 대입하면 $2\\sqrt{17}=2R\\cdot\\dfrac45$이므로 $R=\\dfrac{5\\sqrt{17}}4$이다. 정답은 ④이다.",
+    "image": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q19-problem.svg",
+    "imageAlt": "원 위의 네 점을 차례로 잇고 두 대각선의 내부 교점 E를 표시한다.",
+    "imageCaption": "한 원 위의 네 점 A,B,C,D와 교차하는 대각선 AC,BD; AB=6, BC=8",
+    "imageSize": "full",
     "points": 5.8,
     "problemTypeKey": "PT_H22A_05_COSINE_LAW",
     "templateKey": "TPL_H22A_05_COSINE_LAW_111",
@@ -819,7 +831,7 @@ window.questionBank = [
     "sourceQid": 19,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q19",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q19-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q19-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q19-solution.plan.json"
   },
   {

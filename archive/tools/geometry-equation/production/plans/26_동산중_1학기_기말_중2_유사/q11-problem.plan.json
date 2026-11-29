@@ -108,10 +108,18 @@
       {
         "id": "Q",
         "op": "TRANSLATE_POINT",
-        "inputs": ["P"],
+        "inputs": [
+          "P"
+        ],
         "args": {
-          "dx": {"kind":"integer","value":"3"},
-          "dy": {"kind":"integer","value":"-2"}
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-2"
+          }
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -119,10 +127,18 @@
       {
         "id": "R",
         "op": "TRANSLATE_POINT",
-        "inputs": ["P"],
+        "inputs": [
+          "P"
+        ],
         "args": {
-          "dx": {"kind":"integer","value":"0"},
-          "dy": {"kind":"integer","value":"-2"}
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-2"
+          }
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -138,7 +154,10 @@
     "Q",
     "R"
   ],
-  "hiddenPointNames": ["Q","R"],
+  "hiddenPointNames": [
+    "Q",
+    "R"
+  ],
   "hiddenPointStyle": "NONE",
   "displayLines": [],
   "displayCircles": [],
@@ -238,7 +257,16 @@
     "regions": [
       {
         "id": "area",
-        "shapes": [{"polygon":["A","P","C","D"]}],
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "P",
+              "C",
+              "D"
+            ]
+          }
+        ],
         "fill": "LIGHT"
       }
     ]

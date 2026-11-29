@@ -258,16 +258,6 @@
           "sCD"
         ]
       }
-    ],
-    "equalLengths": [
-      {
-        "id": "diagEqual",
-        "count": 1,
-        "segments": [
-          "sAC",
-          "sBD"
-        ]
-      }
     ]
   },
   "coordinateCanvas": {
@@ -275,7 +265,7 @@
     "height": 480
   },
   "caption": "대각선 길이의 합 20, 넓이 25√3인 등변사다리꼴의 두 대각선",
-  "accessibilityDescription": "위아래 밑변에 평행 표식이 있고 길이가 같은 두 대각선이 E에서 만난다.",
+  "accessibilityDescription": "등변사다리꼴 ABCD의 평행한 두 밑변이 표시되어 있고 두 대각선 AC와 BD가 점 E에서 만난다.",
   "sourceQuote": "등변사다리꼴의 두 대각선의 길이의 합은 $20$이고 넓이는 $25\\sqrt3$이다. 두 대각선이 이루는 예각의 크기는? [4점]",
   "sourceConditions": [
     {
@@ -287,9 +277,8 @@
     },
     {
       "id": "s2",
-      "condition": "길이가 같은 두 대각선, 합 20",
+      "condition": "두 대각선의 길이의 합은 20",
       "mappedTo": [
-        "diagEqual",
         "sAC",
         "sBD"
       ]
@@ -306,6 +295,6 @@
     }
   ],
   "newVisualInformation": [
-    "평행 화살표와 등길이 대각선 표식; 구하는 예각 수치는 숨김"
+    "평행한 두 밑변과 서로 만나는 두 대각선을 보인다."
   ]
 }
