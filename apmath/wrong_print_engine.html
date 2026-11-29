@@ -191,6 +191,8 @@
     <script src="../archive/render-state-normalizer.js?v=20261118-auto-promote-1"></script>
     <script src="../archive/screen-runtime.js?v=20260913.1"></script>
     <script src="../archive/common-fast-runtime.js?v=20261123-engine-robust-2"></script>
+    <!-- 그림 준비 대기: 안 받아진 그림 한 장은 빈 상자로 바꾸고 계속한다(균등 칸 엔진이 이 모듈을 쓴다). 없으면 그림 하나가 묶음 전체를 막는다. -->
+    <script src="../archive/question-image-readiness.js?v=20261123-image-fail-1"></script>
     <script src="../archive/layout-planner.js?v=20261129-layout-unify-1"></script>
     <script src="../archive/equal-slot-engine.js?v=20261129-layout-unify-2"></script>
     <link rel="stylesheet" href="../archive/equal-slot-engine.css?v=20261129-layout-unify-1">
@@ -1148,11 +1150,21 @@ function waitForQuestionImage(img, timeoutMs = 1200) {
 }
 
 async function waitForClinicPrintImages(root, timeoutMs = 5000) {
-    const results = await Promise.all(Array.from(root?.querySelectorAll('img') || []).map(img => waitForQuestionImage(img, timeoutMs)));
-    if (window.APPrintRuntime?.summarizeImageReadiness) return window.APPrintRuntime.summarizeImageReadiness(results);
+    const images = Array.from(root?.querySelectorAll('img') || []);
+    const waited = await Promise.all(images.map(img => waitForQuestionImage(img, timeoutMs)));
+    // 안 받아진 그림 한 장이 묶음 전체(화면·인쇄)를 막지 않게, 그 그림만 같은 자리의 빈 상자로 바꾸고 알림에 남긴 뒤 계속한다.
+    // 아카이브 시험지와 같은 처리다(render-diagnostics.js replaceImage). 바꾸지 못한 그림이 남으면 예전처럼 실패한다.
+    let replaced = 0;
+    const results = waited.filter((result, index) => {
+        if (result.status === 'loaded') return true;
+        const handled = window.APRenderDiagnostics?.replaceImage?.(images[index], { ...result, src: images[index].getAttribute('src') || '' }) === true;
+        if (handled) replaced += 1;
+        return !handled;
+    });
+    if (window.APPrintRuntime?.summarizeImageReadiness) return { ...window.APPrintRuntime.summarizeImageReadiness(results), replaced };
     const bad = results.find(result => result.status !== 'loaded');
     if (bad) { const error = new Error('IMAGE_READINESS_INCOMPLETE'); error.code = 'IMAGE_READINESS_INCOMPLETE'; throw error; }
-    return { images: results.length, loaded: results.length, errors: 0, timeouts: 0 };
+    return { images: results.length, loaded: results.length, errors: 0, timeouts: 0, replaced };
 }
 
 async function applyAutoImageSizeClasses(root) {
