@@ -17,13 +17,18 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: g8-g9-student-live-smoke
-  cancel-in-progress: true
-
 jobs:
+  release-activity:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read
+    uses: ./.github/workflows/archive-pages-live-audit-gate.yml
   published-site:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: release-activity
+    if: ${{ !cancelled() && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && needs.release-activity.outputs.audit != 'false' }}
+    concurrency:
+      group: g8-g9-student-live-smoke
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
