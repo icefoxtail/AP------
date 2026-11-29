@@ -198,6 +198,19 @@ test('per-wrong cap must be a positive integer no greater than 400', () => {
   assert.ok(result.errors.some((error) => error.code === 'invalid_max_per_base_question'));
 });
 
+test('정상 추천 성공이지만 적격 후보가 0개인 상태는 구조화 오류와 구분된다', () => {
+  const result = buildType({
+    sessions: [{ id: 'e1', student_id: 's1', assignment_id: 'a1', question_count: 1, exam_date: '2026-11-20' }],
+    resultItems: [snapshotRow('e1', 1, WRONG[0], 'wrong')],
+    assignmentQuestions: [], wrongAnswers: [], studentIds: ['s1'],
+    countPerStudent: 1,
+    recommendationOptions: { countPerStudent: 1, maxPerBaseQuestion: 1, difficultyMode: 'match_wrong', selectedDifficultyBuckets: [] },
+  }, { records: [WRONG[0]] });
+  assert.equal(result.status, 'no_candidates');
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.candidates.find((row) => row.studentId === 's1').shortfall, 1);
+});
+
 test('같은 유형이 모자라면 한 단계 위(유형 → 단원)로 내려가고 단계가 기록된다', () => {
   const result = buildType();
   const s1 = result.candidates.find((g) => g.studentId === 's1');

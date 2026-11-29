@@ -519,6 +519,9 @@
             ...(mode === "per-wrong" ? { maxPerBaseQuestion: value } : {}),
           };
           const result = recommendations.build({ ...baseInput, studentIds: [target.studentId], countPerStudent: target.need, recommendationOptions });
+          if (!result || ["error", "failed", "invalid_options"].includes(result.status) || (Array.isArray(result.errors) && result.errors.length)) {
+            throw new Error(result.errors?.[0]?.message || "추천 조건을 확인하지 못했습니다.");
+          }
           const group = (result.candidates || []).find((row) => String(row.studentId) === target.studentId);
           groups.push(group || { studentId: target.studentId, items: [], shortfall: target.need });
         } catch (error) {
