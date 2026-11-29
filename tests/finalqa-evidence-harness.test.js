@@ -97,7 +97,7 @@ test('정상 정밀검수: 2N축·원문 결속·블라인드 증거·린트 두
   assert.equal(result.status, 'QA_EVIDENCE_COMPLETE');
   assert.equal(result.formalQualityCertifiedBySoftware, false);
   assert.equal(result.rendering, 'NOT_RUN_BY_DESIGN');
-  assert.deepEqual(result.axes, { expected: 4, checked: 4, exempt: 1, executable: 2, unsupported: 1 });
+  assert.deepEqual(result.axes, { expected: 4, checked: 4, exempt: 1, assetBacked: 0, executable: 2, unsupported: 1 });
   assert.deepEqual(result.lint, [{ mode: 'shallow', exitCode: 0 }, { mode: 'full', exitCode: 0 }]);
 });
 

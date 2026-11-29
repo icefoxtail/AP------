@@ -3,10 +3,10 @@
   "graphPlan": {
     "family": "multi-curve",
     "viewport": [
-      -5.5,
-      -2.5,
-      -3,
-      3
+      -9,
+      4,
+      -8,
+      5
     ],
     "curves": [
       {
@@ -21,17 +21,24 @@
           "1"
         ],
         "domain": [
-          "-5",
-          "-3"
+          "-9",
+          "4"
         ],
         "color": "BLUE",
-        "label": "f",
-        "hideLabels": [
-          "asymptotes"
+        "label": "y=(-2*x-4)/(x+1)",
+        "hideLabels": [],
+        "emphasis": [
+          {
+            "from": "-5",
+            "to": "-3",
+            "color": "BLUE",
+            "fromState": "CLOSED",
+            "toState": "CLOSED"
+          }
         ]
       },
       {
-        "id": "root",
+        "id": "g",
         "kind": "SQRT",
         "radicand": [
           "0",
@@ -40,11 +47,23 @@
         "amplitude": "1",
         "offset": "-4",
         "domain": [
-          "-5",
-          "-3"
+          "-9",
+          "0"
         ],
         "color": "WARM",
-        "label": "g"
+        "label": "y=sqrt(-3*x)-4",
+        "hideLabels": [
+          "start"
+        ],
+        "emphasis": [
+          {
+            "from": "-5",
+            "to": "-3",
+            "color": "WARM",
+            "fromState": "CLOSED",
+            "toState": "CLOSED"
+          }
+        ]
       }
     ],
     "overlays": {
@@ -54,6 +73,12 @@
           "x": "-3",
           "y": "-1",
           "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true
         }
       ]
     },
@@ -62,13 +87,11 @@
         "-5",
         "-3"
       ],
-      "y": [
-        "-1"
-      ]
+      "y": []
     }
   },
-  "caption": "교점 조건을 k=h(x)로 정리하면 h는 주어진 닫힌구간에서 증가한다. 최댓값은 오른쪽 끝점의 표시된 교점에서 결정된다.",
-  "accessibilityDescription": "교점 조건을 k=h(x)로 정리하면 h는 주어진 닫힌구간에서 증가한다. 최댓값은 오른쪽 끝점의 표시된 교점에서 결정된다.",
+  "caption": "k=-4일 때 두 함수의 전체 개형을 함께 나타내고, 문제의 조건 구간 -5≤x≤-3만 굵게 표시한다. 이 구간에서 두 곡선은 오른쪽 끝점 (-3,-1)에서 만나며, A(0,-4)는 무리함수의 정의역 끝점이다.",
+  "accessibilityDescription": "k=-4일 때 두 함수의 전체 개형을 함께 나타내고, 문제의 조건 구간 -5≤x≤-3만 굵게 표시한다. 이 구간에서 두 곡선은 오른쪽 끝점 (-3,-1)에서 만나며, A(0,-4)는 무리함수의 정의역 끝점이다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -77,6 +100,6 @@
     }
   ],
   "newVisualInformation": [
-    "교점 조건을 k=h(x)로 정리하면 h는 주어진 닫힌구간에서 증가한다. 최댓값은 오른쪽 끝점의 표시된 교점에서 결정된다."
+    "k=-4일 때 두 함수의 전체 개형을 함께 나타내고, 문제의 조건 구간 -5≤x≤-3만 굵게 표시한다. 이 구간에서 두 곡선은 오른쪽 끝점 (-3,-1)에서 만나며, A(0,-4)는 무리함수의 정의역 끝점이다."
   ]
 }

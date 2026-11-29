@@ -32,6 +32,7 @@
     { key: "compose", label: "문제지 만들기", view: "compose", url: "workspace.html?view=compose" },
     { key: "quick", label: "빠른 평가", view: "five-minute", url: "workspace.html?view=five-minute" },
     { key: "library", label: "출제 내역 · 보관함", view: "recent", url: "workspace.html?view=recent" },
+    { key: "clinic", label: "클리닉", view: "clinic", url: "workspace.html?view=clinic" },
   ];
   // Phone: the same six destinations with short names (the bottom bar is six equal cells).
   const TABS = [
@@ -44,13 +45,14 @@
   ];
   // 5분 테스트 / 소단원 평가 / 중단원 평가 / 종합평가 share the 빠른 평가 menu entry.
   const QUICK_VIEWS = ["five-minute", "subunit-test", "unit-test", "monthly-test", "diagnostic"];
-  const WORKSPACE_VIEWS = ["home", "find", "compose", "saved", "recent", "health", ...QUICK_VIEWS];
+  const WORKSPACE_VIEWS = ["home", "find", "compose", "saved", "recent", "clinic", "health", ...QUICK_VIEWS];
   // Name shown in the phone top bar on every screen except 홈.
   const VIEW_TITLES = {
     find: "학교별 기출",
     compose: "문제지 만들기",
     saved: "보관함",
     recent: "출제 내역",
+    clinic: "클리닉",
     health: "자료 점검",
     "five-minute": "5분 테스트",
     "subunit-test": "소단원 평가",
@@ -74,6 +76,11 @@
     if (key === "library") return view === "saved" || view === "recent";
     if (key === "unit") return view === "unit";
     return key === view;
+  }
+
+  // The phone bottom menu has six cells and no 클리닉 cell (clinic opens from the switch on 출제 내역): 출제내역 stays lit there.
+  function isActive(key, view, role) {
+    return matches(key, view) || (role === "mobile" && key === "library" && view === "clinic");
   }
 
   function titleFor(view) {
@@ -118,7 +125,7 @@
   }
 
   function itemMarkup(mode, item, view, role, base = "") {
-    const active = matches(item.key, view);
+    const active = isActive(item.key, view, role);
     const current = active ? ' aria-current="page" class="active"' : "";
     const keyAttr = ` data-nav-key="${item.key}"`;
     const body = `<span class="archive-nav-label">${item.label}</span>`;
@@ -158,7 +165,7 @@
       if (title) title.textContent = titleFor(view);
     }
     host.querySelectorAll("[data-nav-key]").forEach((el) => {
-      const active = matches(el.dataset.navKey, view);
+      const active = isActive(el.dataset.navKey, view, el.dataset.navRole);
       el.classList.toggle("active", active);
       if (active) el.setAttribute("aria-current", "page");
       else el.removeAttribute("aria-current");
@@ -171,7 +178,7 @@
     const tab = (view, label) =>
       `<button type="button" data-view="${view}" aria-pressed="${view === active}">${label}</button>`;
     const vault = `<a href="${base}assessment/assessment-mvp.html" data-library-link="exam-vault"${active === "exam-vault" ? ' aria-current="page"' : ""}>시험지 보관함</a>`;
-    return `<div class="view-switch" role="group" aria-label="출제 내역, 보관함, 시험지 보관함">${tab("recent", "출제 내역")}${tab("saved", "보관함")}${vault}</div>`;
+    return `<div class="view-switch" role="group" aria-label="출제 내역, 보관함, 클리닉, 시험지 보관함">${tab("recent", "출제 내역")}${tab("saved", "보관함")}${tab("clinic", "클리닉")}${vault}</div>`;
   }
 
   function bind() {}

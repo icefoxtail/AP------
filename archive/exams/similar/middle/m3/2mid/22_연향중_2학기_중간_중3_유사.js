@@ -700,6 +700,7 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/22_연향중_2학기_중간_중3_유사/q16-problem-engine-repair-20261129.svg",
     "category": "원과 직선",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -841,6 +842,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/22_연향중_2학기_중간_중3_유사/q19-problem.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
