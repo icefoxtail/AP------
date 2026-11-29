@@ -188,12 +188,17 @@ function consumersAtSnapshot(root, headSha, asset) {
   return consumers;
 }
 
-export function planCiScope({ root = process.cwd(), eventName = '', event = null, expectedSha = '', baseSha: suppliedBase = '' } = {}) {
+function checkoutHead(root, expectedSha) {
   const headSha = git(root, ['rev-parse', '--verify', 'HEAD']).trim();
   if (!SHA.test(headSha)) throw new Error('checkout must identify an exact commit');
   if (expectedSha && (!SHA.test(expectedSha) || expectedSha.toLowerCase() !== headSha.toLowerCase())) {
     throw new Error('scope checkout does not match the expected event snapshot');
   }
+  return headSha;
+}
+
+export function planCiScope({ root = process.cwd(), eventName = '', event = null, expectedSha = '', baseSha: suppliedBase = '' } = {}) {
+  const headSha = checkoutHead(root, expectedSha);
   let baseSha = suppliedBase;
   if (eventName === 'pull_request') {
     baseSha = event?.pull_request?.base?.sha;
@@ -202,6 +207,10 @@ export function planCiScope({ root = process.cwd(), eventName = '', event = null
     git(root, ['merge-base', '--is-ancestor', baseSha, headSha]);
     git(root, ['merge-base', '--is-ancestor', prHead, headSha]);
   } else if (eventName === 'push') baseSha = event?.before;
+  return planSnapshot({ root, headSha, baseSha, eventName });
+}
+
+function planSnapshot({ root, headSha, baseSha, eventName }) {
   const common = { schemaVersion: 'archive-ci-scope-v2', headSha, baseSha: baseSha || '', eventName,
     pendingRequestPaths: pendingNativeRequestPaths({ root, headSha }) };
   const finish = result => ({ ...result, checks: scopeChecks(result) });
@@ -225,10 +234,19 @@ export function planCiScope({ root = process.cwd(), eventName = '', event = null
   return finish({ ...common, changedFiles, scopedBrowserChanged: changedFiles.some(file => CONTENT_BROWSER_DEPENDENCIES.has(file)), ...classification });
 }
 
-export function readScope(file, root = process.cwd()) {
+export function readScope(file, root = process.cwd(), expectedEventName = '') {
   const recorded = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (recorded.schemaVersion !== 'archive-ci-scope-v2') throw new Error('unsupported CI scope plan');
-  const current = planCiScope({ root, expectedSha: recorded.headSha, baseSha: recorded.baseSha });
+  const { baseSha, eventName } = recorded;
+  if (typeof eventName !== 'string' || (expectedEventName && eventName !== expectedEventName)) {
+    throw new Error('CI scope no longer matches snapshot: eventName');
+  }
+  const headSha = checkoutHead(root, recorded.headSha);
+  if (eventName === 'pull_request') {
+    if (!SHA.test(baseSha || '')) throw new Error('PR scope requires an exact base SHA');
+    git(root, ['merge-base', '--is-ancestor', baseSha, headSha]);
+  }
+  const current = planSnapshot({ root, headSha, baseSha, eventName });
   for (const key of ['baseSha', 'headSha', 'changedFiles', 'mode', 'groups', 'sources', 'assets', 'scopedBrowserChanged', 'pendingRequestPaths', 'checks']) {
     if (JSON.stringify(recorded[key]) !== JSON.stringify(current[key])) throw new Error(`CI scope no longer matches snapshot: ${key}`);
   }
