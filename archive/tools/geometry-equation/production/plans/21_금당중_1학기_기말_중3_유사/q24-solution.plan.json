@@ -1,0 +1,77 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "8",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "2",
+        "y": "3",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "-5",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=−2(x−2)²+3은 꼭짓점(2,3), y절편(0,−5), 대칭점(4,−5)을 지나며 제2사분면을 지나지 않는다.",
+  "accessibilityDescription": "y=−2(x−2)²+3은 꼭짓점(2,3), y절편(0,−5), 대칭점(4,−5)을 지나며 제2사분면을 지나지 않는다.",
+  "newVisualInformation": [
+    "원문의 이차함수 계수를 곡선 소비 필드에, 점과 선분을 실제 좌표 소비 필드에 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y=-2x^2+8x-5$의 그래프가 지나지 않는 사분면을 알아보고자 한다. 다음 물음에 답하시오. [8점]\n\n(1) $y=-2x^2+8x-5$를 $y=a(x-p)^2+q$의 꼴로 나타내시오. [3점] (2) 꼭짓점의 좌표와 $y$절편을 이용",
+  "sourceConditions": [
+    {
+      "id": "quadratic",
+      "condition": "원식 y=−2x²+8x−5",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "완전제곱식에서 꼭짓점(2,3)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "intercept",
+      "condition": "주어진 함수의 y절편(0,−5)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

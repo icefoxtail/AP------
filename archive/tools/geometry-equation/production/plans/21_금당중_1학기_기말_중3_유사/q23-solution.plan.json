@@ -1,0 +1,109 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "16",
+          "4",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "1",
+        "y": "18",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "18",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "lines": [],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "triangle",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=−2(x+2)(x−4)의 꼭짓점 A(1,18), 절편 B(−2,0), C(4,0), △ABC의 넓이 54이다.",
+  "accessibilityDescription": "y=−2(x+2)(x−4)의 꼭짓점 A(1,18), 절편 B(−2,0), C(4,0), △ABC의 넓이 54이다.",
+  "newVisualInformation": [
+    "원문의 이차함수 계수를 곡선 소비 필드에, 점과 선분을 실제 좌표 소비 필드에 결속한다."
+  ],
+  "sourceQuote": "그림은 이차함수 $y=-2(x+2)(x-4)$의 그래프이다. 점 $A$는 포물선의 꼭짓점이고, 점 $B, C$는 포물선이 $x$축과 만나는 점이라고 할 때, $\\triangle ABC$의 넓이를 구하려고 한다. 물음에 답하시오. [8점]\n\n(1) 점 ",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=−2(x+2)(x−4)",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertices",
+      "condition": "원문 삼각형 A,B,C",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "AB,AC,BC 실제 세 선분",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ]
+}
