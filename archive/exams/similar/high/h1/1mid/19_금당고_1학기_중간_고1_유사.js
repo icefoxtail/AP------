@@ -589,7 +589,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/19_금당고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고1_유사/q13-problem.plan.json",
     "solutionImage": "assets/images/19_금당고_1학기_중간_고1_유사/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 포물선 y=x²−3x+5와 직선 y=2x−1이 교점 A(2,3), B(3,5)에서 만난다.",
     "solutionImageCaption": "교점 x=2,3에서 x²+(m−2)x+(5−n)=(x−2)(x−3)이므로 m=−3,n=−1이다. 교점 A(2,3), B(3,5)가 두 그래프에 동시에 놓인다.",
