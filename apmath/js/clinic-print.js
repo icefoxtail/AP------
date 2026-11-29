@@ -4594,7 +4594,8 @@ function clinicPrintGetScopeWrongItems(classId, selectedExamKeys, scope) {
     const allStudentIds = clinicPrintGetClassStudents(classId).map(student => String(student.id));
     const studentWrongItems = clinicPrintBuildStudentWrongItems(classId, selectedExamKeys, allStudentIds, { excludeEmpty: true });
     const examCohortCounts = clinicPrintBuildExamCohortCounts(classId, selectedExamKeys, allStudentIds);
-    return clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts);
+    const sourceCohorts = clinicPrintCore().buildClassSourceCohorts(clinicPrintCoreContext(), classId, selectedExamKeys, allStudentIds);
+    return clinicPrintBuildClassWrongItems(studentWrongItems, examCohortCounts, sourceCohorts);
 }
 
 // 배포 대상 선택 목록의 모집단(반 또는 학년)을 반환한다.
