@@ -57,16 +57,17 @@ function main() {
   const warned = result.rows.filter(r => r.kind === "advisory" && !r.ok);
   const lines = result.rows.map(r => `${r.ok ? "PASS" : r.kind === "advisory" ? "WARN" : "FAIL"} ${r.kind} ${r.id}: ${r.outcome}`);
   // An advisory failure never blocks: it stays visible as an OPEN line (log, evidence, summary, annotation).
-  const open = warned.map(r => `OPEN advisory ${r.id}: outcome=${r.outcome}; deploy continued, see the step log with id ${r.id} and the release evidence artifact`);
+  const gateState = result.pass ? "required checks passed" : "deploy blocked by required checks";
+  const open = warned.map(r => `OPEN advisory ${r.id}: outcome=${r.outcome}; ${gateState}. See the step log with id ${r.id} and the release evidence artifact`);
   const verdict = result.pass ? "RELEASE_GATE_PASS" : "RELEASE_GATE_FAIL";
   lines.push(`${verdict}: ${result.failures.length} required verification(s) not successful, ${warned.length} advisory warning(s)`);
   console.log([...lines, ...open].join("\n"));
   if (opt.evidenceFile) fs.appendFileSync(opt.evidenceFile, `release_gate=${verdict}\n${[...lines, ...open].map(l => `# ${l}`).join("\n")}\n`);
-  for (const r of warned) console.log(`::warning title=Advisory verification failed (deploy continues)::step ${r.id} outcome=${r.outcome}; see that step's log and the release evidence artifact`);
+  for (const r of warned) console.log(`::warning title=Advisory verification failed (${gateState})::step ${r.id} outcome=${r.outcome}; see that step's log and the release evidence artifact`);
   for (const f of result.failures) console.log(`::error title=Release gate blocked deploy::required step ${f.id} outcome=${f.outcome}; the previously published student site stays live`);
   if (opt.summaryFile) {
     const md = [`### Pages release gate: ${verdict}`, "", "| step id | kind | outcome |", "| --- | --- | --- |", ...result.rows.map(r => `| ${r.id} | ${r.kind} | ${r.outcome} |`), "",
-      ...(open.length ? ["#### OPEN advisory warnings (deploy continued)", "", ...open.map(l => `- ${l}`), ""] : [])].join("\n");
+      ...(open.length ? [`#### OPEN advisory warnings (${gateState})`, "", ...open.map(l => `- ${l}`), ""] : [])].join("\n");
     fs.appendFileSync(opt.summaryFile, md + "\n");
   }
   process.exit(result.pass ? 0 : 1);
