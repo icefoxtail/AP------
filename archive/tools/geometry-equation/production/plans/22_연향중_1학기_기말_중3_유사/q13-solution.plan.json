@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -1,
+      15
+    ],
+    "curves": [
+      {
+        "id": "base",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2/3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=2/3x^2"
+      },
+      {
+        "id": "shift",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "23/3",
+          "-8/3",
+          "2/3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=2/3(x-2)^2+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "y=2/3x²을 오른쪽 2, 위쪽 5 평행이동하면 y=2/3(x−2)²+5가 되어 ③과 포개진다.",
+  "accessibilityDescription": "아래로 볼록한 같은 폭의 포물선이 꼭짓점 (0,0)에서 (2,5)로 평행이동한 모습이다.",
+  "newVisualInformation": [
+    "정답 ③의 x² 계수 동일성과 꼭짓점 평행이동 (2,5)를 원본 함수 두 곡선에 결속한다."
+  ],
+  "sourceQuote": "다음 이차함수의 그래프 중 $y=\\dfrac{2}{3}x^2$의 그래프를 평행이동하였을 때, 완전히 포개어지는 것은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "sameWidth",
+      "condition": "두 함수의 x² 계수가 동일한 2/3",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[1].coefficients"
+      ]
+    },
+    {
+      "id": "shift",
+      "condition": "꼭짓점이 (0,0)에서 (2,5)로 이동",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ]
+}

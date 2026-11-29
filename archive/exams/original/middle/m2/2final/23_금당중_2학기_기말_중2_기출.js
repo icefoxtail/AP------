@@ -129,8 +129,8 @@ window.questionBank = [
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q3-solution.svg",
-    "solutionImageAlt": "해설 그림: 두 점을 지나는 이동 후 직선과 이에 평행한 이동 전 직선.",
-    "solutionImageCaption": "기울기 a=-3이고 y절편 차 b=5이므로 a-b=-8이다. 정답 ③.",
+    "solutionImageAlt": "평행한 두 직선 y=−3x−1과 y=−3x+4는 기울기가 −3으로 같고, 위쪽 직선은 (1,1),(3,−5)를 지난다.",
+    "solutionImageCaption": "평행한 두 직선 y=−3x−1과 y=−3x+4는 기울기가 −3으로 같고, 위쪽 직선은 (1,1),(3,−5)를 지난다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
     "problemTypeKey": "PT_LINE_EQUATION",
@@ -188,8 +188,8 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q4-solution.svg",
-    "solutionImageAlt": "해설 그림: 두 점 (-1,-3), (2,3)을 지나는 일차함수 그래프.",
-    "solutionImageCaption": "기울기 a=6/3=2, y절편 b=-1이므로 b/a=-1/2이다. 정답 ③.",
+    "solutionImageAlt": "두 표시점 (-1,-3),(2,3)에서 기울기 2와 y절편 -1을 읽는다.",
+    "solutionImageCaption": "두 표시점 (-1,-3),(2,3)에서 기울기 2와 y절편 -1을 읽는다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
     "problemTypeKey": "PT_LINE_EQUATION",
@@ -299,8 +299,8 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q6-solution.svg",
-    "solutionImageAlt": "해설 그림: 사각형 ABCD와 고정점 (0,-1)에서 A와 C를 지나는 두 경계 직선.",
-    "solutionImageCaption": "기울기의 최솟값은 2/3, 최댓값은 4이므로 p+q=14/3이다. 정답 ①.",
+    "solutionImageAlt": "직사각형 ABCD와 (0,−1)을 지나는 두 경계 직선 OA, OC에서 a의 최댓값 4와 최솟값 2/3을 판단한다.",
+    "solutionImageCaption": "직사각형 ABCD와 (0,−1)을 지나는 두 경계 직선 OA, OC에서 a의 최댓값 4와 최솟값 2/3을 판단한다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
     "problemTypeKey": "PT_LINE_INTERSECTION_CONDITION",
@@ -348,8 +348,8 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q7-solution.svg",
-    "solutionImageAlt": "해설 그림: 주어진 수평선과 점 (4,2)를 지나는 수평선.",
-    "solutionImageCaption": "평행한 직선은 y=k 꼴이며 점의 y좌표가 2이므로 y=2이다. 정답 ⑤.",
+    "solutionImageAlt": "원본 직선 y=−2와 점 (4,2)를 지나는 수평 직선 y=2는 서로 평행하다.",
+    "solutionImageCaption": "원본 직선 y=−2와 점 (4,2)를 지나는 수평 직선 y=2는 서로 평행하다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
     "problemTypeKey": "PT_LINE_EQUATION",
@@ -406,8 +406,8 @@ window.questionBank = [
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
     "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q8-solution.svg",
-    "solutionImageAlt": "해설 그림: 직사각형의 중심 (7/2,4)과 원점을 지나는 직선.",
-    "solutionImageCaption": "중심은 (7/2,4)이므로 기울기는 4 ÷ (7/2)=8/7이다. 정답 ④.",
+    "solutionImageAlt": "직사각형의 대각선 교점 (7/2,4)을 지나며 원점을 지나는 직선의 기울기는 8/7이다.",
+    "solutionImageCaption": "직사각형의 대각선 교점 (7/2,4)을 지나며 원점을 지나는 직선의 기울기는 8/7이다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
     "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -485,8 +485,8 @@ window.questionBank = [
     "primaryMethod": "그래프의 공통 교점으로 계수 복원",
     "decisiveStep": "교점(1,-2)을 각 직선식에 넣어 a,b를 따로 결정한다.",
     "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q9-solution.svg",
-    "solutionImageAlt": "해설 그림: 좌표평면에 두 직선 y=x−3과 y=−4x+2가 그려져 있고, 두 직선이 점 (1, −2)에서 만난다. 교점에서 x축과 y축에 점선이 그어져 1과 −2가 표시되어 있다.",
-    "solutionImageCaption": "교점(1,−2)은 두 방정식을 모두 만족한다. x−ay=3에 대입하면1+2a=3에서a=1, bx+y=2에 대입하면b−2=2에서b=4. 실제 두 직선은y=x−3,y=−4x+2이며a−b=−3. 정답①.",
+    "solutionImageAlt": "x-ay=3은 y=x−3, bx+y=2는 y=−4x+2이며 교점 (1,−2)을 표시한다.",
+    "solutionImageCaption": "x-ay=3은 y=x−3, bx+y=2는 y=−4x+2이며 교점 (1,−2)을 표시한다.",
     "solutionImageSize": "full"
   },
   {
@@ -517,8 +517,8 @@ window.questionBank = [
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
     "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q10-solution.svg",
-    "solutionImageAlt": "해설 그림: 두 직선의 교점과 그 점을 지나는 y축 평행선.",
-    "solutionImageCaption": "두 식을 연립하면 교점의 x좌표는 -2이므로 구하는 직선은 x=-2이다. 정답 ②.",
+    "solutionImageAlt": "두 직선은 (-2,3)에서 만나므로 y축에 평행한 직선은 x=−2이다.",
+    "solutionImageCaption": "두 직선은 (-2,3)에서 만나므로 y축에 평행한 직선은 x=−2이다.",
     "solutionImageSize": "full",
     "curriculum": "2015",
     "problemTypeKey": "PT_M2_LINEAR_EQUATION_PARALLEL_TO_Y_AXIS",
@@ -952,7 +952,11 @@ window.questionBank = [
       "l4": "경우를 나누어 구하는 확률"
     },
     "primaryMethod": "합의 가능한 배수별 순서쌍 계수",
-    "decisiveStep": "합5와10을 나누어 순서쌍7개를 세고 전체36으로 나눈다."
+    "decisiveStep": "합5와10을 나누어 순서쌍7개를 세고 전체36으로 나눈다.",
+    "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q18-solution.svg",
+    "solutionImageAlt": "두 주사위 합계 5인 4칸과 10인 3칸을 별도 명도로 구별한다.",
+    "solutionImageCaption": "두 주사위 합계 5인 4칸과 10인 3칸을 별도 명도로 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1204,7 +1208,11 @@ window.questionBank = [
       "l4": "교점과 연립방정식"
     },
     "primaryMethod": "위치그래프를 식으로 만들고 만나는 시간",
-    "decisiveStep": "각 그래프의 두점으로 기울기와절편을 정하고 같은위치식을 푼다."
+    "decisiveStep": "각 그래프의 두점으로 기울기와절편을 정하고 같은위치식을 푼다.",
+    "image": "assets/images/23_금당중_2학기_기말_중2_기출/q23-problem.svg",
+    "imageAlt": "두 물체 A와 B의 시간-위치 그래프이다. A는 (0,3),(3,4)를, B는 (0,1),(2,2)를 지나고, 질문의 만나는 시점은 표시하지 않는다.",
+    "imageCaption": "두 물체 A와 B의 시간-위치 그래프이다. A는 (0,3),(3,4)를, B는 (0,1),(2,2)를 지나고, 질문의 만나는 시점은 표시하지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 24,
@@ -1304,6 +1312,10 @@ window.questionBank = [
       "l4": "경우를 나누어 구하는 확률"
     },
     "primaryMethod": "자연수 근 조건을 나누어떨어짐으로 변환",
-    "decisiveStep": "x=(b+3)/a가 자연수가 되도록 b별로 허용약수 a를 센다."
+    "decisiveStep": "x=(b+3)/a가 자연수가 되도록 b별로 허용약수 a를 센다.",
+    "solutionImage": "assets/images/23_금당중_2학기_기말_중2_기출/q25-solution.svg",
+    "solutionImageAlt": "36개 순서쌍 (a,b) 가운데 (b+3)/a가 자연수인 15칸만 표시한다.",
+    "solutionImageCaption": "36개 순서쌍 (a,b) 가운데 (b+3)/a가 자연수인 15칸만 표시한다.",
+    "solutionImageSize": "full"
   }
 ];

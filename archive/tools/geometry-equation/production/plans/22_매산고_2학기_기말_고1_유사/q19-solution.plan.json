@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "두 교점 $P, Q$의 $x$좌표를 $x_1, x_2$라 하면 $\\dfrac{k}{x} = x + 8 \\implies x^2 + 8x - k = 0$의 두 근이다",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      1,
+      -3,
+      10
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-12",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-8",
+          "-1/2"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "1"
+        ],
+        "domain": [
+          "-8",
+          "1"
+        ],
+        "color": "WARM",
+        "label": "y=x+8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-6",
+        "-2"
+      ],
+      "y": [
+        "2",
+        "6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "-6",
+          "y": "2"
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "6"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "QO",
+          "from": "Q",
+          "to": "O"
+        }
+      ]
+    }
+  },
+  "caption": "해설로 결정한 k=-12에서 쌍곡선 y=-12/x와 직선 y=x+8의 교점은 P(-6,2), Q(-2,6)이고 △OPQ 넓이는 16이다.",
+  "accessibilityDescription": "제2사분면 쌍곡선과 직선의 두 교점 P Q, 원점 O를 세 선분으로 이은 넓이 16의 삼각형이 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "m19s0",
+      "condition": "넓이 조건으로 확정한 y=-12/x와 주어진 직선",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "m19s1",
+      "condition": "두 교점 P(-6,2),Q(-2,6) 및 원점",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2"
+      ]
+    },
+    {
+      "id": "m19s2",
+      "condition": "삼각형 OPQ의 세 변",
+      "mappedTo": [
+        "graphPlan.overlays.segments.0",
+        "graphPlan.overlays.segments.1",
+        "graphPlan.overlays.segments.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌표 해석 없이 식만으로 계산한 면적의 두 교점 배치를 해설용 실제 곡선과 선분으로 확인할 수 있다."
+  ]
+}

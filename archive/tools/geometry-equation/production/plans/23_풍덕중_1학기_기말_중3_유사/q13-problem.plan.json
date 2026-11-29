@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "8",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "v",
+        "x": "-2",
+        "y": "-4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "v"
+      ]
+    }
+  },
+  "caption": "원본 꼭짓점 (-2,-4), y절편 (0,4)의 포물선; 구하는 식은 학생 라벨에 쓰지 않음.",
+  "accessibilityDescription": "원본 꼭짓점 (-2,-4), y절편 (0,4)의 포물선; 구하는 식은 학생 라벨에 쓰지 않음.",
+  "newVisualInformation": [
+    "원문 수치와 비밀 정답은 별도 검토하여 학생 축의 답을 텍스트에 노출하지 않는다.",
+    "원본의 도형 구조를 엔진 실행 필드로 결속한다."
+  ],
+  "sourceQuote": "다음 그림과 같이 꼭짓점이 $(-2, -4)$이고 점 $(0, 4)$를 지나는 이차함수의 그래프의 식으로 적절한 것을 고르시오. [4점]",
+  "sourceConditions": [
+    {
+      "id": "field1",
+      "condition": "원문 다항식 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "field2",
+      "condition": "도형 points V",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "field3",
+      "condition": "도형 points Y",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

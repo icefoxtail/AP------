@@ -1,0 +1,35 @@
+{
+  "capability":"construction-spike-v1",
+  "sourceQuote":"$CM=\\dfrac{CP^2}{CA}=\\dfrac{9}{5}$이다.",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"SOURCE_COORDINATE_AXES_v1","unit":"source-coordinate","reflectionEquivalent":false},"nodes":[
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"-1"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"N","op":"MIDPOINT","inputs":["C","A"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"K","op":"CIRCLE_CENTER_RADIUS","inputs":["C"],"args":{"radius":{"kind":"integer","value":"3"}},"outputType":"CIRCLE","factRole":"GIVEN"},
+    {"id":"aux","op":"CIRCLE_CENTER_RADIUS","inputs":["N"],"args":{"radius":{"kind":"rational","numerator":"5","denominator":"2"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"pair","op":"INTERSECTION","inputs":["K","aux"],"args":{},"outputType":"POINT_SET","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"P","op":"SELECT_POINT","inputs":["pair"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE","branch":{"kind":"SIDE_OF_ORIENTED_LINE","refs":["C","A"],"sign":1}},
+    {"id":"Q","op":"SELECT_POINT","inputs":["pair"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE","branch":{"kind":"SIDE_OF_ORIENTED_LINE","refs":["C","A"],"sign":-1}},
+    {"id":"CA","op":"LINE_THROUGH","inputs":["C","A"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"PQ","op":"LINE_THROUGH","inputs":["P","Q"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"M","op":"LINE_INTERSECTION","inputs":["CA","PQ"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cm","op":"SEGMENT_LENGTH","inputs":["C","M"],"args":{},"outputType":"SCALAR","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"am","op":"SEGMENT_LENGTH","inputs":["A","M"],"args":{},"outputType":"SCALAR","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"pq","op":"SEGMENT_LENGTH","inputs":["P","Q"],"args":{},"outputType":"SCALAR","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "coordinateCanvas":{"width":680,"height":540},
+  "displayPoints":["C","A","P","Q","M"],
+  "displayCircles":["K"],
+  "displaySegments":[{"id":"AP","refs":["A","P"]},{"id":"AQ","refs":["A","Q"]},{"id":"CP","refs":["C","P"]},{"id":"CQ","refs":["C","Q"]},{"id":"contact","refs":["P","Q"]},{"id":"CAseg","refs":["C","A"]},{"id":"CM","refs":["C","M"]},{"id":"AM","refs":["A","M"]}],
+  "scalarLabels":[{"nodeId":"cm","ownerSegment":"CM","prefix":"","value":"9/5"},{"nodeId":"am","ownerSegment":"AM","prefix":"","value":"16/5"},{"nodeId":"pq","ownerSegment":"contact","prefix":"","value":"24/5"}],
+  "rightAngles":[{"id":"rp","refs":["C","P","A"],"factRole":"DERIVED_INTERMEDIATE"},{"id":"rq","refs":["C","Q","A"],"factRole":"DERIVED_INTERMEDIATE"},{"id":"rm","refs":["P","M","A"],"factRole":"DERIVED_INTERMEDIATE"}],
+  "coordinateLabels":["C","A"],
+  "caption":"원 중심 C(1,−1), 외부 점 A(4,3)에서 그은 두 접선의 접점 P,Q를 연결하면 PQ⊥CA이다. CM=9/5, AM=16/5, PQ=24/5로 삼각형 APQ의 넓이는 192/25이다.",
+  "accessibilityDescription":"원에서 외부 점 A로 이어진 두 접선 AP와 AQ, 반지름 CP와 CQ의 직각, 접촉현 PQ와 중심선 CA의 수직 관계, 두 선의 교점 M을 보인다.",
+  "sourceConditions":[
+    {"id":"SC21A","condition":"원은 중심 C=(1,−1), 반지름 3이고 외부 점 A=(4,3)이다.","mappedTo":["mathPlan.nodes.0","mathPlan.nodes.1","mathPlan.nodes.3","displayCircles.0"]},
+    {"id":"SC21B","condition":"접점 P,Q는 CA를 지름으로 하는 보조원과 원의 교점이며 CP⊥AP, CQ⊥AQ이다.","mappedTo":["mathPlan.nodes.2","mathPlan.nodes.4","mathPlan.nodes.5","mathPlan.nodes.6","mathPlan.nodes.7","displaySegments.0","displaySegments.1","rightAngles.0","rightAngles.1"]},
+    {"id":"SC21C","condition":"접촉현 PQ는 CA와 M에서 직교하고 CM=9/5, AM=16/5, PQ=24/5이다.","mappedTo":["mathPlan.nodes.8","mathPlan.nodes.9","mathPlan.nodes.10","mathPlan.nodes.11","mathPlan.nodes.12","mathPlan.nodes.13","displaySegments.4","displaySegments.6","displaySegments.7","scalarLabels.0","scalarLabels.1","scalarLabels.2","rightAngles.2"]}
+  ],
+  "newVisualInformation":["원 밖의 한 점에서 그은 두 접선과 접촉현의 대칭 구조를 실제 작도 노드로 표현한다.","접촉현 PQ와 중심선 CA가 서로 수직이고 교점 M이 접점 삼각형의 높이를 결정하는 관계를 보인다."]
+}

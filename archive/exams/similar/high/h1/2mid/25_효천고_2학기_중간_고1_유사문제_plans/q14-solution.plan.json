@@ -1,0 +1,42 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{"kind":"integer","value":"1"},{"kind":"integer","value":"4"}] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{"kind":"integer","value":"-2"},{"kind":"integer","value":"0"}] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{"kind":"integer","value":"7"},{"kind":"integer","value":"-4"}] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "DIVISION_POINT", "inputs": ["B", "C"], "args": { "m": {"kind":"integer","value":"1"}, "n": {"kind":"integer","value":"2"}, "mode": "INTERNAL" }, "outputType": "POINT", "factRole": "CONCLUSION" }
+    ]
+  },
+  "coordinateCanvas": { "width": 680, "height": 500 },
+  "displayPoints": ["A", "B", "C", "D"],
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sAC", "refs": ["A", "C"] },
+    { "id": "sBD", "refs": ["B", "D"] },
+    { "id": "sDC", "refs": ["D", "C"] },
+    { "id": "sAD", "refs": ["A", "D"], "emphasis": "BOLD" }
+  ],
+  "coordinateLabels": ["A", "B", "C", "D"],
+  "planeMarks": {
+    "angles": [
+      { "id": "aBAD", "refs": ["B", "A", "D"], "value": 36.86989765, "noLabel": true, "style": "ARC", "color": "BLUE" },
+      { "id": "aDAC", "refs": ["D", "A", "C"], "value": 36.86989765, "noLabel": true, "style": "ARC", "color": "BLUE" }
+    ],
+    "equalAngles": [{ "angles": ["aBAD", "aDAC"], "color": "BLUE" }],
+    "expressionLabels": [
+      { "id": "ratioBD", "ownerSegment": "sBD", "text": "1" },
+      { "id": "ratioDC", "ownerSegment": "sDC", "text": "2" }
+    ]
+  },
+  "caption": "A의 같은 파란 각 호가 AD의 이등분을, BD·DC의 길이 라벨 1:2가 각의 이등분선 정리를 보인다.",
+  "accessibilityDescription": "A(1,4), B(-2,0), C(7,-4)의 삼각형에서 D는 BC를 1대2로 내분하고 선분 AD가 그려져 있다.",
+  "sourceConditions": [
+    { "id": "vertex", "condition": "A(1,4), B(-2,0), C(7,-4)", "mappedTo": "mathPlan.nodes[A,B,C]; displaySegments[sAB,sAC,sBD,sDC]" },
+    { "id": "bisector", "condition": "AB=5, AC=10이므로 ∠BAD=∠DAC 및 BD:DC=1:2", "mappedTo": "mathPlan.nodes[D].op=DIVISION_POINT; planeMarks.angles[aBAD,aDAC]; planeMarks.equalAngles; planeMarks.expressionLabels[ratioBD,ratioDC]; displaySegments[sAD]" },
+    { "id": "D", "condition": "D=(1,-4/3) (해설에서 구한 점)", "mappedTo": "mathPlan.nodes[D]; coordinateLabels[D]" }
+  ],
+  "newVisualInformation": ["원본의 좌표 세 점과 세 변을 그대로 두고, 내분점 D·AD·1:2의 실제 변 라벨과 각 A의 같은 파란 각 호 2개를 추가한다."]
+}

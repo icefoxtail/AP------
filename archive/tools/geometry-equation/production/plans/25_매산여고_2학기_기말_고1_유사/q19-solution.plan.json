@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      0,
+      9
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "3",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "h1"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "h2",
+        "domainStates": [
+          "OPEN",
+          "OPEN"
+        ]
+      },
+      {
+        "id": "target",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=4",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T0",
+          "x": "1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "T1",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "T2",
+          "x": "4",
+          "y": "4",
+          "coordinates": true,
+          "marker": "OPEN",
+          "color": "ROSE"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    }
+  },
+  "caption": "수평선과 h(t)=t+f(t)의 후보 교점 t=1,2,4 중 t=4는 원래 f의 치역 밖이므로 열린 점으로 제외한다. t=1,2만 다시 f(x)=t에 대입한다.",
+  "accessibilityDescription": "수평선과 h(t)=t+f(t)의 후보 교점 t=1,2,4 중 t=4는 원래 f의 치역 밖이므로 열린 점으로 제외한다. t=1,2만 다시 f(x)=t에 대입한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$t=f(x)$라 놓으면 $0\\le t<4$이다. $0\\le t\\le2$일 때 $t+f(t)=-t^2+3t+2=4$이므로 $t=1,2$. $2<t\\le4$일 때 $t+f(t)=8-t=4$이므로 $t=4$이나 $4$는 $f$의 치역에 없으므로 제외한다. $f(x)=1$은 두 번째 조각의 $x=\\frac72$ 하나, $f(x)=2$는 첫 조각의 $x=0,2$와 두 번째 조각의 $x=3$이다. 서로 다른 실근의 합은 $0+2+3+\\frac72=\\frac{17}2$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "수평선과 h(t)=t+f(t)의 후보 교점 t=1,2,4 중 t=4는 원래 f의 치역 밖이므로 열린 점으로 제외한다. t=1,2만 다시 f(x)=t에 대입한다."
+  ]
+}

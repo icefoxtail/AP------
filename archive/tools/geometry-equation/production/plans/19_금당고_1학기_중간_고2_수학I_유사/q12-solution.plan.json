@@ -1,0 +1,32 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "U", "op": "NORMALIZATION_AXIS", "inputs": [], "args": {"length": {"kind": "integer", "value": "1"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-5"}, {"kind": "integer", "value": "12"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "xaxis", "op": "LINE_THROUGH", "inputs": ["O", "U"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "H", "op": "PERPENDICULAR_FOOT", "inputs": ["P", "xaxis"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displaySegments": [{"id": "sOP", "refs": ["O", "P"]}, {"id": "sOH", "refs": ["O", "H"]}, {"id": "sPH", "refs": ["P", "H"], "dashed": true}],
+  "displayPoints": ["O", "P", "H"],
+  "coordinateLabels": ["P"],
+  "rightAngles": [{"id": "rH", "refs": ["P", "H", "O"]}],
+  "planeMarks": {"expressionLabels": [
+    {"id": "lenOP", "ownerSegment": "sOP", "text": "13"},
+    {"id": "lenOH", "ownerSegment": "sOH", "text": "5"},
+    {"id": "lenPH", "ownerSegment": "sPH", "text": "12"}
+  ]},
+  "axisTickValues": {"x": [], "y": []},
+  "caption": "P(-5,12)에서 x축에 수선을 내리면 5-12-13 직각삼각형이 되어 사인·코사인·탄젠트의 부호와 크기를 읽을 수 있다.",
+  "accessibilityDescription": "제2사분면의 직각삼각형에서 수평변 길이 5, 수직변 12, 빗변 13과 직각 표식을 보인다.",
+  "sourceConditions": [
+    {"id": "given", "condition": "P=(-5,12)", "mappedTo": "mathPlan.nodes.P"},
+    {"id": "foot", "condition": "H는 P에서 x축에 내린 수선의 발", "mappedTo": "mathPlan.nodes.H;rightAngles.rH"},
+    {"id": "radius", "condition": "OP=sqrt(25+144)=13", "mappedTo": "planeMarks.expressionLabels.lenOP"}
+  ],
+  "newVisualInformation": ["수선 PH와 직각 표식", "5-12-13 길이 관계"]
+}

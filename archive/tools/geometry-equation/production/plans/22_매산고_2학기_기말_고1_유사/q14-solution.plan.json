@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "$A = \\sqrt{k(x + 4)} \\ge 0$, $B = \\sqrt{k(4 - x)} \\ge 0$이라 하자. (서로 다른 두 교점이 존재하려면 $k > 0$이",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -6,
+      6
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "SQRT",
+        "radicand": [
+          "18",
+          "9/2"
+        ],
+        "amplitude": "-1",
+        "offset": "3",
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "right",
+        "kind": "SQRT",
+        "radicand": [
+          "18",
+          "-9/2"
+        ],
+        "amplitude": "1",
+        "offset": "-3",
+        "domain": [
+          "-6",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "4"
+      ],
+      "y": [
+        "-3",
+        "3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-4",
+          "y": "3"
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "-3"
+        }
+      ]
+    }
+  },
+  "caption": "k의 최댓값 9/2에서 두 제곱근 곡선은 서로 다른 점 (-4,3)과 (4,-3)에서 교차한다.",
+  "accessibilityDescription": "아래로 굽는 첫 제곱근 곡선과 위로 굽는 둘째 제곱근 곡선이 양 끝점 (-4,3), (4,-3)에서 각각 만난다.",
+  "sourceConditions": [
+    {
+      "id": "m14s0",
+      "condition": "k=9/2를 두 식에 대입한 제곱근의 정의역과 계수",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "m14s1",
+      "condition": "두 교점 (-4,3),(4,-3)",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AB=0이라는 최대경계가 실제 두 별개의 끝점 교점으로 구현됨을 보여 준다."
+  ]
+}

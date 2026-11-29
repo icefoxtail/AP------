@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      8,
+      -7,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "1",
+          "4"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-5",
+          "1"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "g"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 유리함수의 점근선 교점 P(-1,4)와 Q(2,1)를 점선으로 연결한다. 이동량은 가로 3, 세로 -3이다.",
+  "accessibilityDescription": "두 유리함수의 점근선 교점 P(-1,4)와 Q(2,1)를 점선으로 연결한다. 이동량은 가로 3, 세로 -3이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "처음 함수는 $y=4-\\frac3{x+1}$, 나중 함수는 $y=1-\\frac3{x-2}$이다. 수직점근선이 $x=-1$에서 $x=2$로 이동했으므로 $p=3$, 수평점근선이 $y=4$에서 $y=1$로 이동했으므로 $q=-3$이다. $q$가 음수라는 것은 위가 아니라 아래로 $3$만큼 이동했다는 뜻이다. 따라서 $p-q=3-(-3)=6$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "두 유리함수의 점근선 교점 P(-1,4)와 Q(2,1)를 점선으로 연결한다. 이동량은 가로 3, 세로 -3이다."
+  ]
+}

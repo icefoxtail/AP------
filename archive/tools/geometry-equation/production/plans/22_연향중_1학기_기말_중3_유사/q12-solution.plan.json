@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2.5,
+      2.5,
+      -1,
+      17
+    ],
+    "curves": [
+      {
+        "id": "steep",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=4x^2"
+      },
+      {
+        "id": "flat",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "vertical",
+          "x": "2"
+        }
+      ]
+    }
+  },
+  "caption": "x=2에서 A(2,16), B(2,4), C(2,0)이므로 AB=12, BC=4, AB=3BC; a=1이다.",
+  "accessibilityDescription": "두 포물선 y=4x²과 y=x²에 세로선 x=2를 그려 위에서부터 A(2,16), B(2,4), C(2,0)가 놓인다.",
+  "newVisualInformation": [
+    "원본 문제 그림의 세로선 A·B·C 순서와 비 3:1을 실제 두 곡선 및 세 점에 결속한다."
+  ],
+  "sourceQuote": "두 이차함수 $y=4x^2$, $y=ax^2$ ($0<a<4$)의 그래프와 직선 $x=2$의 교점을 각각 $A$, $B$라 하고 $x$축",
+  "sourceConditions": [
+    {
+      "id": "steep",
+      "condition": "주어진 y=4x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "flat",
+      "condition": "조건 AB=3BC로 a=1",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "ratio",
+      "condition": "x=2에서 A의 y16, B의 y4, C의 y0으로 12=3×4",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.lines[0]"
+      ]
+    }
+  ]
+}

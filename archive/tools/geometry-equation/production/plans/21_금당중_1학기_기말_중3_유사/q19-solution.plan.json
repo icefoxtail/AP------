@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      4,
+      -20,
+      20
+    ],
+    "curves": [
+      {
+        "id": "base",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "17",
+          "-12",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=3(x-2)^2+5"
+      },
+      {
+        "id": "reflect",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-17",
+          "12",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=-3(x-2)^2-5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "-5",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "x축 대칭은 모든 y좌표의 부호를 반전하므로 y=−3(x−2)²−5가 된다.",
+  "accessibilityDescription": "x축 대칭은 모든 y좌표의 부호를 반전하므로 y=−3(x−2)²−5가 된다.",
+  "newVisualInformation": [
+    "두 함수의 정확한 계수와 기하 관계를 별도의 엔진 곡선으로 결속한다."
+  ],
+  "sourceQuote": "다음 이차함수의 그래프 중 이차함수 $y=3(x-2)^2+5$의 그래프와 $x$축에 대하여 대칭인 것은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "base",
+      "condition": "원함수 y=3(x−2)²+5",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "ref",
+      "condition": "x축 대칭 y=−3(x−2)²−5",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertices",
+      "condition": "꼭짓점 대칭(2,±5)",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ]
+}

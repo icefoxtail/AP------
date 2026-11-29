@@ -1,0 +1,26 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "세 실수 $a$, $b$, $c$에 대하여 직선 $ax+by+c=0$이 다음 그림과 같을 때",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "L1", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "1"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "-2"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "L2", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "-2"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "1"}}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Y1", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "2"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Y2", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "-1"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "coordinateCanvas": {"width": 650, "height": 470},
+  "displayLines": ["L1", "L2"],
+  "displayPoints": ["Y1", "Y2"],
+  "planeMarks": {"lineColors": [{"lines": ["L1"], "color": "BLUE"}, {"lines": ["L2"], "color": "WARM"}]},
+  "caption": "예: a=b=1, c=-2인 경우 파란 직선 x+y-2=0은 감소하고, 주황 직선 -2x+y+1=0은 증가하며 y절편이 음수이다.",
+  "accessibilityDescription": "대표적인 계수 a=1, b=1, c=-2로 원래 직선의 음의 기울기와 양의 y절편, 계수를 서로 교환한 새 직선의 양의 기울기와 음의 y절편을 같은 좌표평면에서 비교한다.",
+  "sourceConditions": [
+    {"id": "signs", "condition": "원래 직선은 음의 기울기·양의 y절편이므로 a/b>0, c/b<0", "mappedTo": ["mathPlan.nodes[0].args", "displayLines[0]", "displayPoints[0]"]},
+    {"id": "example", "condition": "부호 조건을 만족하는 대표값 a=b=1, c=-2를 선택(원문에 수치가 정해지지 않음)", "mappedTo": ["mathPlan.nodes[0].args", "mathPlan.nodes[1].args"]},
+    {"id": "swapped", "condition": "cx+by+a=0은 양의 기울기·음의 y절편", "mappedTo": ["mathPlan.nodes[1].args", "displayLines[1]", "displayPoints[1]"]}
+  ],
+  "newVisualInformation": ["두 계수 배열에서 실제 선의 기울기와 y절편 부호가 어떻게 바뀌는지 파란 선·주황 선의 방향으로 비교한다."]
+}

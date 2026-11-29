@@ -1,0 +1,61 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conics": [
+    {
+      "id": "c1",
+      "kind": "ELLIPSE",
+      "center": [
+        "2",
+        "-1"
+      ],
+      "aSquared": "36",
+      "bSquared": "11",
+      "major": "X"
+    },
+    {
+      "id": "c2",
+      "kind": "HYPERBOLA",
+      "center": [
+        "2",
+        "-1"
+      ],
+      "aSquared": "9",
+      "bSquared": "16",
+      "transverse": "X"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "curve": "c2",
+      "side": 1
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "curve": "c2",
+      "side": -1
+    }
+  ],
+  "lines": [],
+  "segments": [],
+  "polygons": [],
+  "caption": "Q13 풀이에 쓰이는 점·선분·곡선 관계를 표시한 해설 그림: 공초점 타원과 쌍곡선의 초점 위치를 비교할 수 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원 c²=a²−b²와 쌍곡선 c²=a²+b² 비교",
+      "mappedTo": [
+        "conics",
+        "points",
+        "lines",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "공초점 타원과 쌍곡선의 초점 위치를 비교할 수 있다."
+  ],
+  "sourceQuote": "두 곡선은 모두 중심이 $(2,-1)$이고 장축과 주축이 $x$축 방향이다."
+}

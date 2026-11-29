@@ -1,0 +1,74 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "3",
+      "2",
+      "0"
+    ],
+    "phasePi": "0",
+    "absolute": true,
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "n4",
+        "slope": "3/4",
+        "perPi": true,
+        "intercept": "0",
+        "intersectionCount": 16,
+        "endCrossing": true,
+        "color": "WARM"
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickPiStep": "1/2",
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3"
+      ],
+      "y": [
+        "1",
+        "3"
+      ]
+    },
+    "displaySize": "full"
+  },
+  "caption": "n=4의 대표 경우. y=3|sin 2x|와 y=3x/(4π)는 원점을 포함한 16개 점에서 만난다. n일 때 일반적으로 4n개이다.",
+  "accessibilityDescription": "0에서 4π까지 절댓값 사인의 여덟 봉우리와 원점을 지나는 상승 직선을 비교해 교점 개수를 세는 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "sc1",
+      "condition": "y=3|sin2x|, 주기 π/2",
+      "mappedTo": "graphPlan.absolute,graphPlan.coefficients"
+    },
+    {
+      "id": "sc2",
+      "condition": "y=(3/(nπ))x; n=4인 경우만 시각화",
+      "mappedTo": "graphPlan.referenceLines.n4"
+    },
+    {
+      "id": "sc3",
+      "condition": "0≤x≤nπ만 교점이 가능하므로 대표 구간 0≤x≤4π",
+      "mappedTo": "graphPlan.sourceDomain"
+    }
+  ],
+  "newVisualInformation": [
+    "각 봉우리의 양쪽과 원점에서 생기는 교점",
+    "n=4에서 16개를 확인하여 일반 4n 규칙 이해"
+  ],
+  "sourceQuote": "방정식 $3|\\sin 2x| = \\frac{3}{n\\pi}x$는 $|\\sin 2x| = \\frac{x}{n\\pi}$와 같다.  \n$0 \\le |\\sin 2x| \\le 1$이므로 교점은 $0 \\le x \\le n\\pi$에서만 생긴다.  \n$|\\sin 2x|$의 주기는 $\\frac{\\pi}{2}$이므로 구간 $[0, n\\pi]$에는 높이 $1$인 봉우리가 $2n$개 있다.  \n- 첫 구간 $\\left[0, \\frac{\\pi}{2}\\right]$에서는 원점 $(0, 0)$과 내려가는 부분에서 각각 $1$번씩 만나므로 $2$개다.  \n- 나머지 $2n - 1$개의 구간에서는 각 봉우리 꼭대기에서 직선의 높이가 $1$ 미만이므로 올라갈 때와 내려갈 때 각각 $1$번씩, 구간마다 $2$개씩 만난다.  \n따라서 $f(n) = 2 + 2(2n - 1) = 4n$이므로  \n$$f(1) + f(2) + f(3) + f(4) = 4 + 8 + 12 + 16 = 40$$"
+}

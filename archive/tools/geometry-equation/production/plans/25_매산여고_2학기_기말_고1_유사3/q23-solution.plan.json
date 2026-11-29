@@ -1,0 +1,132 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      9,
+      -20,
+      20
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "RATIONAL",
+        "numerator": [
+          "12",
+          "0"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "f",
+        "domainStates": [
+          "NONE",
+          "OPEN"
+        ]
+      },
+      {
+        "id": "right",
+        "kind": "RATIONAL",
+        "numerator": [
+          "12",
+          "0"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "5",
+          "9"
+        ],
+        "color": "GREEN",
+        "label": "f",
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "hideLabels": [
+          "formula",
+          "asymptotes"
+        ]
+      },
+      {
+        "id": "plus",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "y=12",
+        "style": "DASHED"
+      },
+      {
+        "id": "minus",
+        "kind": "LINE",
+        "coefficients": [
+          "-12",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "color": "VIOLET",
+        "label": "y=-12",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "B",
+          "x": "1",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "G",
+          "x": "3",
+          "y": "12",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "5",
+          "y": "4",
+          "coordinates": true,
+          "marker": "OPEN",
+          "color": "ROSE"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "절댓값의 두 가지 y=12, y=-12와 곡선의 교점을 나누어 읽는다. 작은 양의 근 β=1, 큰 양의 근 γ=3이며, 분모가 0인 입력 x=2,5은 제외한다.",
+  "accessibilityDescription": "절댓값의 두 가지 y=12, y=-12와 곡선의 교점을 나누어 읽는다. 작은 양의 근 β=1, 큰 양의 근 γ=3이며, 분모가 0인 입력 x=2,5은 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f(0)=-6$에서 $b=12$이다. 분모의 인수에 따라 $x=2,5$는 반드시 제외한다. 허용된 $x$에서는 $f(x)=\\frac{ax+12}{x-2}$이고 $f(x)=4$의 형식상 해는 $x=\\frac{20}{4-a}$, $f(x)=-4$의 형식상 해는 $x=-\\frac4{a+4}$이다(각 분모가 $0$인 매개변수는 별도로 판정한다). $a 6$, 따라서 작은 양의 근 $\\beta$는 $0<\\beta<2$인 정수이므로 $1$이다. $\\beta=1$에서 $\\alpha=12$, $\\gamma=3$이고 모두 정의역에 속한다. 최종값은 $12+2\\cdot1+3=17$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값의 두 가지 y=12, y=-12와 곡선의 교점을 나누어 읽는다. 작은 양의 근 β=1, 큰 양의 근 γ=3이며, 분모가 0인 입력 x=2,5은 제외한다."
+  ]
+}

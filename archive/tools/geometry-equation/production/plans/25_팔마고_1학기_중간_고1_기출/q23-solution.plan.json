@@ -1,0 +1,36 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["12", "-16", "8"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [0, 2],
+    "viewport": [-2, 4, 0, 15],
+    "axisVariable": "t",
+    "requiredPoints": [
+      {"id": "T", "x": 1, "y": 4},
+      {"id": "L", "x": 0, "y": 12},
+      {"id": "R", "x": 2, "y": 12}
+    ],
+    "overlays": {
+      "lines": [
+        {"id": "k1", "slope": "0", "intercept": "4"}
+      ]
+    },
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "x=y−2인 가지의 이차식 8(y−1)²+4=4k²에서 k=1인 경우. 가로축 변수 t=y로 두면 g(t)=8(t−1)²+4와 기준선 g=4가 오직 T(1,4)에서 접하며 이 가지의 실수해가 하나임을 보여 준다.",
+  "accessibilityDescription": "가로축 t는 원래 좌표 y를 나타낸다. 위로 열린 포물선 g(t)=8(t−1)²+4가 수평선 g=4에 꼭짓점 T(1,4)에서만 접한다. 두 측면의 같은 높이 점은 (0,12), (2,12)이다.",
+  "sourceQuote": "k=1이면 y=1인 중근 하나가 있어 순서쌍이 1개 나온다.",
+  "sourceConditions": [
+    {"id": "second-branch", "condition": "첫 방정식의 인수 x−y+2=0에서 x=y−2로 두 번째 방정식에 대입한 8(y−1)²+4=4k²", "mappedTo": ["graphPlan.coefficients", "graphPlan.axisVariable"]},
+    {"id": "parameter-one", "condition": "k=1이면 우변 4k²=4이고 수평선 g=4", "mappedTo": ["graphPlan.overlays.lines[0]"]},
+    {"id": "single-root", "condition": "8(y−1)²+4=4가 y=1에서 중근 하나이며 t=y의 접점 (1,4)", "mappedTo": ["graphPlan.requiredPoints[0]"]},
+    {"id": "parabola-symmetry", "condition": "g(0)=g(2)=12, 대칭축 t=1, 최솟값 g(1)=4", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.requiredPoints[2]", "graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG가 k=3의 공통점 중복을 주로 설명한 데 비해, k=1에서 x=y−2 가지의 실수근이 한 개가 되는 원인을 독립적인 포물선과 수평선의 접촉으로 나타낸다.",
+    "g(t)=8(t−1)²+4의 실제 꼭짓점과 g=4 기준선을 그려 t=1에서만 만나는 관계를 곡선·선·점의 실제 plan 필드로 확인할 수 있게 한다."
+  ]
+}

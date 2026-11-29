@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $f(x) = \\dfrac{1}{2}|x^2 - 4x|$",
+  "graphPlan":{"family":"multi-curve","viewport":[-4,9,-1,7],"curves":[{"id":"left","kind":"Y_OF_X","coefficients":["0","-2","1/2"],"domain":["-4","0"],"color":"BLUE","label":"f(x)"},{"id":"middle","kind":"Y_OF_X","coefficients":["0","2","-1/2"],"domain":["0","4"],"color":"BLUE","hideLabel":true},{"id":"right","kind":"Y_OF_X","coefficients":["0","-2","1/2"],"domain":["4","9"],"color":"BLUE","hideLabel":true}],"axisTickValues":{"x":["2","4"],"y":[]},"overlays":{"lines":[{"id":"t1","slope":"0","intercept":"2-sqrt(2)","style":"DASHED","label":"t1"},{"id":"t2","slope":"0","intercept":"2+sqrt(2)","style":"DASHED","label":"t2"},{"id":"t3","slope":"0","intercept":"2+sqrt(6)","style":"DASHED","label":"t3"}]}}
+  ,"caption":"f(x)=|x²−4x|/2에 수평선 t₁=2−√2, t₂=2+√2, t₃=2+√6을 겹쳐 그렸다. 세 높이의 교점 수는 각각 4, 2, 2로 합이 8이다.",
+  "accessibilityDescription":"x=0,4에서 영이 되고 x=2에서 높이 2인 절댓값 이차함수 그래프와 서로 다른 세 수평선이 교차하는 위치를 표현한다.",
+  "sourceConditions":[{"id":"h17s1","condition":"f(x)=|x²−4x|/2는 x≤0, 0≤x≤4, x≥4의 세 이차 가지","mappedTo":["graphPlan.curves.0","graphPlan.curves.1","graphPlan.curves.2"]},{"id":"h17s2","condition":"f(t)=1의 비음수 해 t=2−√2,2+√2,2+√6","mappedTo":["graphPlan.overlays.lines.0","graphPlan.overlays.lines.1","graphPlan.overlays.lines.2"]}],
+  "newVisualInformation":["세 수평선이 절댓값 포물선과 각각 네 번·두 번·두 번 교차함을 기하적으로 확인한다."]
+}

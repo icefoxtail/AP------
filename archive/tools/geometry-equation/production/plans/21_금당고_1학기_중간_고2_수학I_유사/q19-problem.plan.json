@@ -1,0 +1,31 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {"coefficients":["2","1"]},
+      {"coefficients":["1"]},
+      {"coefficients":["2","-1"]}
+    ],
+    "breakpoints": [{"x":"-1","y":"1"},{"x":"1","y":"1"}],
+    "sourceDomain": {"kind":"INTERVAL","range":["-2","2"]},
+    "functionName": "f",
+    "requiredPoints": [
+      {"id":"A","x":"-2","y":"0"},
+      {"id":"B","x":"-1","y":"1"},
+      {"id":"C","x":"1","y":"1"},
+      {"id":"D","x":"2","y":"0"}
+    ],
+    "axisTickValues":{"x":["-2","-1","1","2"],"y":["1"]}
+  },
+  "caption":"문제에 정의된 f(x)의 대칭인 세 조각 그래프",
+  "accessibilityDescription":"x가 −2부터 −1까지 증가하는 직선, −1부터 1까지 높이가 1인 수평선, 1부터 2까지 감소하는 직선으로 이어진 짝함수 f의 그래프이다.",
+  "sourceQuote":"닫힌구간 $[-2, 2]$에서 정의된 함수",
+  "sourceConditions":[
+    {"id":"left","condition":"−2≤x<−1에서 f(x)=2+x","mappedTo":"graphPlan.pieces[0]"},
+    {"id":"flat","condition":"|x|≤1에서 f(x)=1","mappedTo":"graphPlan.pieces[1]"},
+    {"id":"right","condition":"1<x≤2에서 f(x)=2−x","mappedTo":"graphPlan.pieces[2]"},
+    {"id":"domain","condition":"−2≤x≤2","mappedTo":"graphPlan.sourceDomain"}
+  ],
+  "newVisualInformation":["문제에서 정의한 세 구간의 실제 꺾임점과 함수의 대칭 구조"]
+}

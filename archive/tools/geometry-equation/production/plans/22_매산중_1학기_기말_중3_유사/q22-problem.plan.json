@@ -1,0 +1,64 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"28"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"28"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["P","Q","C","D","E","F","G","H","I","J","K"],
+  "displaySegments": [
+    {"id":"sAB","refs":["P","Q"]},
+    {"id":"sBG","refs":["Q","G"]},
+    {"id":"sGF","refs":["G","F"]},
+    {"id":"sFE","refs":["F","E"]},
+    {"id":"sED","refs":["E","D"]},
+    {"id":"sDA","refs":["D","P"]},
+    {"id":"sEC","refs":["E","C"],"dashed":true},
+    {"id":"sCG","refs":["C","G"],"dashed":true},
+    {"id":"sHI","refs":["H","I"]},
+    {"id":"sIJ","refs":["I","J"]},
+    {"id":"sJK","refs":["J","K"]},
+    {"id":"sKH","refs":["K","H"]}
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": ["P","Q","C","D","E","F","G","H","I","J","K"],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {"width": 720, "height": 460},
+  "planeMarks": {
+    "dimensions": [
+      {"id":"outerSide","from":"P","to":"D","label":"3x-1","side":"LEFT","factRole":"GIVEN"},
+      {"id":"cutSide","from":"E","to":"C","label":"4","side":"ABOVE","factRole":"GIVEN"},
+      {"id":"rectHeight","from":"I","to":"J","label":"3x-5","side":"RIGHT","factRole":"GIVEN"},
+      {"id":"rectWidth","from":"H","to":"I","label":"가로","labelKind":"TEXT","side":"BELOW","factRole":"GIVEN"}
+    ],
+    "regions": [{"id":"Ashape","fill":"LIGHT","shapes":[{"polygon":["P","Q","G","F","E","D"]}]}],
+    "textLabels": [
+      {"id":"nameA","at":[3,4],"text":"A","labelKind":"MATH","factRole":"GIVEN"},
+      {"id":"nameB","at":[21,3],"text":"B","labelKind":"MATH","factRole":"GIVEN"}
+    ]
+  },
+  "caption": "수준별 2-②의 도형 A는 큰 정사각형에서 한 변이 4인 작은 정사각형을 뺀 모양이고, 도형 B는 같은 넓이의 직사각형이다.",
+  "accessibilityDescription": "왼쪽은 모서리의 4 곱하기 4 정사각형을 덜어 낸 도형 A, 오른쪽은 세로 3x-5인 직사각형 B이다. B의 가로는 미지수이다.",
+  "newVisualInformation": ["기존 문제 SVG가 그리지 않은 수준별 2-②를 위한 새 모식도이며, B의 가로 정답은 그림에 넣지 않는다.", "점 좌표는 두 넓이가 같은 하나의 대표 배치를 뜻하고 미지 x의 값을 가리키지 않는다."],
+  "sourceQuote": "한 변의 길이가 $3x-1$인 정사각형에서",
+  "sourceConditions": [
+    {"id":"outer","condition":"원문 A의 바깥 정사각형 한 변 3x-1","mappedTo":"planeMarks.dimensions[0]"},
+    {"id":"cut","condition":"잘라내는 작은 정사각형 한 변 4","mappedTo":["displaySegments[3]","displaySegments[6]","planeMarks.dimensions[1]"]},
+    {"id":"rect","condition":"B의 세로 길이 3x-5","mappedTo":"planeMarks.dimensions[2]"},
+    {"id":"unknown","condition":"B의 가로는 학생이 구해야 할 미지 길이","mappedTo":"planeMarks.dimensions[3]"},
+    {"id":"equalAreas","condition":"두 도형의 넓이가 같음","mappedTo":["planeMarks.regions[0]","displaySegments[8]"]}
+  ]
+}

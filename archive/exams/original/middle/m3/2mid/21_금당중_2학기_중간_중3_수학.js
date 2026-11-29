@@ -452,7 +452,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 4.0,
-    "content": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 중 옳은 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q07.png\" />",
+    "content": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 중 옳은 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q07.png?v=20261127-p0-1\" />",
     "choices": [
       "$\\sin x^\\circ = \\overline{{\\mathrm{{AB}}}}$",
       "$\\cos y^\\circ = \\overline{{\\mathrm{{BC}}}}$",
@@ -661,7 +661,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 5.0,
-    "content": "아래 그림과 같이 일차함수 $y = \\frac{3}{4}x + 2$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하고, $\\angle \\mathrm{BAO} = a^\\circ$, $\\angle \\mathrm{ABO} = b^\\circ$일 때, 다음 중 옳은 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q10.png\" />",
+    "content": "아래 그림과 같이 일차함수 $y = \\frac{3}{4}x + 2$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하고, $\\angle \\mathrm{BAO} = a^\\circ$, $\\angle \\mathrm{ABO} = b^\\circ$일 때, 다음 중 옳은 것은?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q10.png?v=20261127-p0-1\" />",
     "choices": [
       "$\\sin a^\\circ = \\frac{2}{5}$",
       "$\\tan b^\\circ = \\sqrt{7}$",
@@ -798,8 +798,8 @@ window.questionBank = [
     "semanticStatus": "FINAL",
     "meaningMeta": {"semanticStatus":"FINAL","rpmPrimaryId":"M3-RPM-059","rpmPrimaryPath":{"majorUnit":"삼각비","midUnit":"삼각비","l3":"삼각비와 길이","l4":"직각삼각형의 변"},"rpmL3":"삼각비와 길이","rpmL4":"직각삼각형의 변","subUnitKey":"M3-05-TRIG_RATIO","problemTypeKey":"PT_TRIG_RATIO_APPLICATION","templateKey":"TPL_TRIG_APPLICATION_DIRECT_MEASURE","projectionStatus":"PROJECTION_REUSE","projectionReason":"빗변c와 각A가 주어져 두 직각변을 c cosA,c sinA로 직접 표현한다."},
     "solutionImage": "assets/images/21_금당중_2학기_중간_중3_수학/q11-solution.svg",
-    "solutionImageAlt": "해설 그림: 직각삼각형 ABC에서 AB=c는 초록 빗변, AC는 주황 이웃변, BC는 파란 맞은편 변이다. 직각은 C이다.",
-    "solutionImageCaption": "AB=c는 빗변이다. AC는 각 A의 이웃한 변이므로 AC=c cos A이고, BC는 맞은편 변이므로 BC=c sin A이다. 따라서 순서는 c cos A, c sin A이며 정답은 ③이다.",
+    "solutionImageAlt": "C가 직각이고 AB=c인 삼각형에서 ∠A의 이웃변 AC=c cos A, 맞은편 변 BC=c sin A이다. 문제의 미지 각을 수치로 가정하지 않는다.",
+    "solutionImageCaption": "C가 직각이고 AB=c인 삼각형에서 ∠A의 이웃변 AC=c cos A, 맞은편 변 BC=c sin A이다. 문제의 미지 각을 수치로 가정하지 않는다.",
     "solutionImageSize": "full"
   },
   {
@@ -1257,7 +1257,7 @@ window.questionBank = [
     "sourceExamId": "21_금당중_2학기_중간_중3_수학",
     "provenance": "ORIGINAL",
     "score": 3.0,
-    "content": "아래 그림과 같이 원 $\\mathrm{O}$는 삼각형 $\\mathrm{ABC}$의 내접원이고, 세 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$은 접점일 때, $\\overline{\\mathrm{AR}}$의 길이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q18.png\" />",
+    "content": "아래 그림과 같이 원 $\\mathrm{O}$는 삼각형 $\\mathrm{ABC}$의 내접원이고, 세 점 $\\mathrm{P}, \\mathrm{Q}, \\mathrm{R}$은 접점일 때, $\\overline{\\mathrm{AR}}$의 길이는?<br><img src=\"assets/images/21_금당중_2학기_중간_중3_수학/q18.png?v=20261127-p0-1\" />",
     "choices": [
       "$8\\,\\text{cm}$",
       "$9\\,\\text{cm}$",

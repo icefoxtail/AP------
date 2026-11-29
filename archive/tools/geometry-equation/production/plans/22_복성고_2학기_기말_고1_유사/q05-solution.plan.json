@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "$y = \\sqrt{x + 3} + 2$에서 $\\sqrt{x + 3} \\ge 0$이므로 치역은 ${y \\mid y \\ge 2}$이다. $y - 2 = \\sqrt{",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      8,
+      -5,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "3",
+          "1"
+        ],
+        "amplitude": "1",
+        "offset": "2",
+        "domain": [
+          "-3",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "inv",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "2",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "8"
+        ],
+        "color": "GREEN",
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "2"
+      ],
+      "y": [
+        "-3",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "2"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "-3"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "y=√(x+3)+2의 역함수는 x≥2에서 y=(x−2)^2−3이고 두 시작점 (-3,2),(2,-3)은 y=x 대칭이다.",
+  "accessibilityDescription": "원함수의 제곱근 곡선과 역함수의 포물선 오른쪽 가지, 대칭축 y=x, 맞바뀐 두 시작점을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "b05s0",
+      "condition": "원함수 제곱근의 정의역 x≥−3",
+      "mappedTo": [
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "b05s1",
+      "condition": "역함수 (x−2)^2−3, x≥2",
+      "mappedTo": [
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "b05s2",
+      "condition": "교환된 양 시작점과 대칭축",
+      "mappedTo": [
+        "graphPlan.curves.2",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정의역과 치역 교환이 그래프의 두 시작점 대칭으로 구체화된다."
+  ]
+}

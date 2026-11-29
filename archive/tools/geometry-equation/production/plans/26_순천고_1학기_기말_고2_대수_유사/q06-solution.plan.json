@@ -1,0 +1,150 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "7"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "ab",
+        "ownerSegment": "sAB",
+        "text": "4",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc",
+        "ownerSegment": "sBC",
+        "text": "6",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 580,
+    "height": 480
+  },
+  "caption": "AB=4, BC=6, cosB=√7/4를 동시에 만족하는 삼각형",
+  "accessibilityDescription": "AB가 4이고 BC가 6인 삼각형에서 B의 코사인은 √7/4이다.",
+  "sourceQuote": "삼각형의 내각 $B$에 대하여 $\\sin B > 0$이므로  \n$$\\sin B = \\sqrt{1 - \\cos^2 B} = \\sqrt{1 - \\frac{7}{16}} = \\frac{3}{4}$$  \n따라서 삼각형 $ABC$의 넓이는  \n$$S = \\frac{1}{2} \\cdot \\overline{AB} \\cdot \\overline{BC} \\cdot \\sin B = \\frac{1}{2} \\times 4 \\times 6 \\times \\frac{3}{4} = 9$$",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "AB=4, BC=6",
+      "mappedTo": [
+        "ab",
+        "bc"
+      ]
+    },
+    {
+      "id": "s2",
+      "condition": "cos B=√7/4, sin B=3/4",
+      "mappedTo": [
+        "sAB",
+        "sBC"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "B의 코사인이 정확한 엄밀 좌표에서 나오며 넓이 계산의 끼인각이 보임"
+  ]
+}

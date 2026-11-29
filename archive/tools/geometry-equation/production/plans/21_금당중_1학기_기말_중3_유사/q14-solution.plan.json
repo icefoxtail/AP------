@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -30,
+      32
+    ],
+    "curves": [
+      {
+        "id": "shift",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-12",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=3(x-2)^2"
+      },
+      {
+        "id": "ref",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "이차계수의 절댓값 3이 같으므로 y=3(x−2)²과 y=−3x²은 서로 같은 폭이다.",
+  "accessibilityDescription": "이차계수의 절댓값 3이 같으므로 y=3(x−2)²과 y=−3x²은 서로 같은 폭이다.",
+  "newVisualInformation": [
+    "두 함수의 정확한 계수와 기하 관계를 별도의 엔진 곡선으로 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y=3(x-2)^2$의 그래프에 대한 다음 설명 중 옳은 것은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "y=3(x−2)²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "ref",
+      "condition": "폭 비교 y=−3x²",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "이동 그래프 꼭짓점(2,0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

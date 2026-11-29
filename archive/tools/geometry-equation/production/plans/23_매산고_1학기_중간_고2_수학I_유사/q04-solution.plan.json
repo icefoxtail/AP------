@@ -1,0 +1,21 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": ["1", "1", "0"],
+    "phasePi": "0",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "2"], "states": ["CLOSED", "OPEN"]},
+    "axisTickPi": true,
+    "axisTickPiStep": "1/2",
+    "axisTickValues": {"x": ["1/2", "3/2"], "y": ["-1", "1"]},
+    "displaySize": "full"
+  },
+  "caption": "탄젠트함수는 원점을 지나며 0≤x<2π에서 x=π/2와 3π/2에 수직 점근선을 갖는다. 해설 선택지 ⑤의 참인 성질이다.",
+  "accessibilityDescription": "두 주기 구간의 탄젠트 곡선은 원점을 지나고 x가 π/2와 3π/2일 때 수직 점근선을 갖는다.",
+  "sourceConditions": [
+    {"id": "m04-func", "condition": "y=tan x, tan(0)=0, 주기 π", "mappedTo": ["graphPlan.function", "graphPlan.coefficients", "graphPlan.phasePi"]},
+    {"id": "m04-range", "condition": "0≤x<2π에서 x=π/2,3π/2는 정의되지 않음", "mappedTo": ["graphPlan.sourceDomain", "graphPlan.axisTickPi", "graphPlan.axisTickValues"]}
+  ],
+  "newVisualInformation": ["탄젠트의 원점 통과와 두 점근선을 정확한 위치로 표시"]
+}

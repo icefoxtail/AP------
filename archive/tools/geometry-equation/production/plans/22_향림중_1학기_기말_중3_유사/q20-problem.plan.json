@@ -1,0 +1,282 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "OA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "OQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "PQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 500
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dim_side",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "unit": "cm",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dim_OP",
+        "from": "O",
+        "to": "P",
+        "label": "2t",
+        "unit": "cm",
+        "side": "LEFT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dim_OQ",
+        "from": "O",
+        "to": "Q",
+        "label": "10−t",
+        "unit": "cm",
+        "side": "ABOVE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "OPQ",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "P",
+              "Q"
+            ]
+          }
+        ]
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "area",
+        "at": [
+          4,
+          7
+        ],
+        "text": "넓이 21㎠",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "변 길이 10cm의 정사각형에서 P와 Q는 각각 초속 2cm·1cm로 움직인다. 학생용 선분에는 2t와 10−t만 표시한다.",
+  "accessibilityDescription": "변 길이 10cm의 정사각형에서 P와 Q는 각각 초속 2cm·1cm로 움직인다. 학생용 선분에는 2t와 10−t만 표시한다.",
+  "newVisualInformation": [
+    "문항의 실제 선분·사각형·치수 또는 영역을 엔진 작도 소비 필드에 결속한다."
+  ],
+  "sourceQuote": "한 변의 길이가 $10\\text{ cm}$인 정사각형 $OABC$에서 점 $P$는 점 $O$에서 점 $A$까지 $\\overline{OA}$ 위를 초속 $2\\text{ cm}$로, 점 $Q$는 점 $C$에서 점 $O$까지 $\\overline{CO}$ 위",
+  "sourceConditions": [
+    {
+      "id": "square",
+      "condition": "OABC 한 변10cm",
+      "mappedTo": [
+        "mathPlan.nodes[1].args.coordinates",
+        "planeMarks.dimensions[0]"
+      ]
+    },
+    {
+      "id": "speeds",
+      "condition": "OP=2t, OQ=10−t",
+      "mappedTo": [
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "삼각형 OPQ의 넓이21㎠",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.textLabels[0]"
+      ]
+    }
+  ]
+}

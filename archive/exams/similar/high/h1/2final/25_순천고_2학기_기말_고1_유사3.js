@@ -82,7 +82,11 @@ window.questionBank = [
     "templateKey": "TPL_CONVERSE_CONTRAPOSITIVE_ROOT_PARAMETER",
     "rpmPrimaryRecordId": "H1-RPM-248",
     "sourceQid": 2,
-    "variationType": "STRICT_VARIANT"
+    "variationType": "STRICT_VARIANT",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고1_유사3/q2-solution.svg",
+    "solutionImageAlt": "q의 진리집합은 {-1, 6}이다. p는 중심 2에서 거리 a 이내의 구간이므로 두 근까지의 거리는 각각 3, 4이다. 둘 다 포함하는 최소 정수 a는 4이며 이때 p의 범위는 [-2, 6]이다.",
+    "solutionImageCaption": "q의 진리집합은 {-1, 6}이다. p는 중심 2에서 거리 a 이내의 구간이므로 두 근까지의 거리는 각각 3, 4이다. 둘 다 포함하는 최소 정수 a는 4이며 이때 p의 범위는 [-2, 6]이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -260,8 +264,8 @@ window.questionBank = [
     "sourceQid": 6,
     "variationType": "STRICT_VARIANT",
     "solutionImage": "assets/images/25_순천고_2학기_기말_고1_유사3/q06-solution.svg",
-    "solutionImageAlt": "전체집합 U 안에 두 원 P, Q가 겹쳐 있고 두 원의 합집합이 색칠되어 있다",
-    "solutionImageCaption": "¬p가 q이기 위한 충분조건이므로 ¬p→q가 참이어서 Pᶜ⊆Q이다. P의 바깥이 모두 Q에 들어 있으므로 P∪Q=U이고, 따라서 (P∪Q)ᶜ=∅, 즉 Pᶜ∩Qᶜ=∅이다. 답은 ⑤이다.",
+    "solutionImageAlt": "¬p가 q의 충분조건이므로 Pᶜ⊆Q이다. Pᶜ의 전 영역이 Q 안에 있다는 포함관계에서 Qᶜ⊆P, P∪Q=U, Pᶜ∩Qᶜ=∅가 따라온다. 따라서 항상 옳은 보기는 ⑤이다.",
+    "solutionImageCaption": "¬p가 q의 충분조건이므로 Pᶜ⊆Q이다. Pᶜ의 전 영역이 Q 안에 있다는 포함관계에서 Qᶜ⊆P, P∪Q=U, Pᶜ∩Qᶜ=∅가 따라온다. 따라서 항상 옳은 보기는 ⑤이다.",
     "solutionImageSize": "full"
   },
   {
@@ -901,7 +905,11 @@ window.questionBank = [
     "templateKey": "TPL_MULTIPLE_BIJECTIONS_DEDUCTION",
     "rpmPrimaryRecordId": "H1-RPM-257",
     "sourceQid": 21,
-    "variationType": "STRICT_VARIANT"
+    "variationType": "STRICT_VARIANT",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고1_유사3/q21-solution.svg",
+    "solutionImageAlt": "f(2)=3, (g∘f)(1)=2, (f∘g)(2)=1을 만족하는 유일한 두 일대일대응은 f: 1→1, 2→3, 3→2와 g: 1→2, 2→1, 3→3이다. 따라서 f(1)=1, g(3)=3이며 g⁻¹(2)=1과 f(f(3))=3을 더하면 4이다.",
+    "solutionImageCaption": "f(2)=3, (g∘f)(1)=2, (f∘g)(2)=1을 만족하는 유일한 두 일대일대응은 f: 1→1, 2→3, 3→2와 g: 1→2, 2→1, 3→3이다. 따라서 f(1)=1, g(3)=3이며 g⁻¹(2)=1과 f(f(3))=3을 더하면 4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

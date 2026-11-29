@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -9,
+      9,
+      -4,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "10",
+          "3"
+        ],
+        "denominator": [
+          "3",
+          "1"
+        ],
+        "domain": [
+          "-9",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-9",
+          "5"
+        ],
+        "denominator": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-9",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "g"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 유리함수의 점근선 교점 P(-3,3)와 Q(2,5)를 점선으로 연결한다. 이동량은 가로 5, 세로 2이다.",
+  "accessibilityDescription": "두 유리함수의 점근선 교점 P(-3,3)와 Q(2,5)를 점선으로 연결한다. 이동량은 가로 5, 세로 2이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 식은 각각 $y=3+\\frac1{x+3}$과 $y=5+\\frac1{x-2}$이다. 수직점근선 $x=-3$이 $x=2$로 움직여 $p=5$, 수평점근선 $y=3$이 $y=5$로 움직여 $q=2$이다. 따라서 $p+q=7$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "두 유리함수의 점근선 교점 P(-3,3)와 Q(2,5)를 점선으로 연결한다. 이동량은 가로 5, 세로 2이다."
+  ]
+}

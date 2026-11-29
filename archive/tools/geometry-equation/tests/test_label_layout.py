@@ -7,6 +7,65 @@ def label(i,at,text='P',kind='POINT_NAME',priority=1,**more):
     return {'id':i,'kind':kind,'at':at,'text':text,'font':13.25,'priority':priority,**more}
 
 class LayoutTests(unittest.TestCase):
+    def test_leader_inside_circle_keeps_clearance_from_inner_edge(self):
+        obstacles=[{'id':'circle','kind':'circle','geometry':[0,0,20]}]
+        self.assertTrue(leader_clear((0,0),(13,0),obstacles,set()))
+        self.assertFalse(leader_clear((0,0),(14,0),obstacles,set()))
+        self.assertFalse(leader_clear((0,0),(19,0),obstacles,set()))
+
+    def test_tick_owner_circle_only_allows_outward_departure(self):
+        circle={'id':'K','kind':'circle','geometry':[0,0,20]}
+        inward=tick_start_circle_ids([circle],(20,0),(19,0))
+        outward=tick_start_circle_ids([circle],(20,0),(28,0))
+        self.assertNotIn('K',inward)
+        self.assertFalse(leader_clear((20,0),(19,0),[circle],inward))
+        self.assertIn('K',outward)
+        self.assertTrue(leader_clear((20,0),(28,0),[circle],outward))
+
+    def test_tick_leader_is_not_ground_of_another_point_label(self):
+        marker={'id':'P','kind':'point','geometry':[0,0,3]}
+        tick={'id':'tick-x-1-label-owner-leader','kind':'leader','tickOwner':'tick-x-1','geometry':[[0,0],[20,20]]}
+        ordinary={'id':'value-owner-leader','kind':'leader','geometry':[[0,0],[20,-20]]}
+        incident=owner_incident_ids((0,0),marker,[marker,tick,ordinary])
+        self.assertNotIn(tick['id'],incident)
+        self.assertIn(ordinary['id'],incident)
+        self.assertFalse(leader_clear((0,0),(-20,20),[tick],incident))
+
+    def test_blocked_point_value_preserves_owner_on_a_leader(self):
+        anchor=(70,10)
+        marker={'id':'A','kind':'point','geometry':(*anchor,3)}
+        item=label('value',anchor,'(1,2)','EQUATION_LABEL',target='A',pointOwned=True,directions=['N'],gaps=[8])
+        safe=Box(5,5,135,95)
+        self.assertEqual(layout([item],[marker],safe)['unresolved'],['value'])
+        placed=layout([item],[marker],safe,last_resort=True)
+        self.assertEqual(placed['unresolved'],[])
+        self.assertEqual(placed['leaders'][0]['from'],list(anchor))
+        self.assertEqual(placed['leaders'][0]['ownerId'],'A')
+        self.assertEqual(placed['labels'][0]['text'],'(1,2)')
+
+    def test_blocked_preferred_point_name_uses_a_clear_leader(self):
+        anchor=(70,10)
+        marker={'id':'A','kind':'point','geometry':(*anchor,3)}
+        item=label('A-name',anchor,'A',target='A',directions=['N'],gaps=[8])
+        safe=Box(5,5,135,95)
+        self.assertEqual(layout([item],[marker],safe)['unresolved'],['A-name'])
+        placed=layout([item],[marker],safe,last_resort=True)
+        self.assertEqual(placed['unresolved'],[])
+        self.assertEqual(placed['leaders'][0]['ownerId'],'A')
+        self.assertNotIn('crossFallback',placed['leaders'][0])
+
+    def test_routed_label_bends_around_an_edge(self):
+        anchor=(30,80)
+        wall={'id':'edge','kind':'line','geometry':[(75,50),(75,105)]}
+        safe=Box(0,0,180,160)
+        destination=lambda box:box.x>=108 and 70<=box.y<=85
+        box,points=routed_label_box(anchor,34,20,safe,[wall],set(),destination)
+        self.assertTrue(destination(box))
+        self.assertGreater(len(points),2)
+        self.assertFalse(leader_clear(points[0],points[-1],[wall],set()))
+        self.assertTrue(all(leader_clear(a,b,[wall],set()) for a,b in zip(points,points[1:])))
+        self.assertTrue(all(safe.contains(Box(*point,0,0)) for point in points))
+
     def test_cluster_name_coordinate(self):
         labels=[];obstacles=[]
         for i,p in enumerate(((160,180),(176.5,163.5),(193,147))):

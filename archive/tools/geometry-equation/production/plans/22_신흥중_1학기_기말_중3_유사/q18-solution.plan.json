@@ -1,0 +1,42 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"30"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"30"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D"],
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sBC","refs":["B","C"]},
+    {"id":"sCD","refs":["C","D"]},
+    {"id":"sDA","refs":["D","A"]}
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": ["A","B","C","D"],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {"width": 660, "height": 410},
+  "planeMarks": {
+    "dimensions": [
+      {"id":"base","from":"A","to":"B","label":"50-2x","side":"BELOW","style":"BAR","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"fold","from":"B","to":"C","label":"x","side":"RIGHT","style":"BAR","factRole":"GIVEN"}
+    ],
+    "regions": [{"id":"waterSection","fill":"LIGHT","shapes":[{"polygon":["A","B","C","D"]}]}],
+    "textLabels": [{"id":"area","at":[15,5],"text":"300","labelKind":"MATH","factRole":"GIVEN"}]
+  },
+  "caption": "접어 올린 단면의 가로는 50−2x, 세로는 x이고 색칠한 넓이는 300cm²이다.",
+  "accessibilityDescription": "색칠한 직사각형 단면에 넓이 300, 밑변 50-2x와 높이 x의 치수선이 표시된다.",
+  "newVisualInformation": ["단면 넓이 조건 x(50−2x)=300과 틀린 보기 50−x를 정확한 치수선과 대응시킨다."],
+  "sourceQuote": "폭이 $50\\text{ cm}$인 철판의 양쪽을",
+  "sourceConditions": [
+    {"id":"width","condition":"원문 폭50에서 양쪽 접힘 x씩을 빼면 바닥은 50-2x","mappedTo":"planeMarks.dimensions[0]"},
+    {"id":"fold","condition":"양쪽 같은 접힘 길이 x","mappedTo":"planeMarks.dimensions[1]"},
+    {"id":"area","condition":"색칠한 단면 넓이 300","mappedTo":["planeMarks.regions[0]","planeMarks.textLabels[0]"]}
+  ]
+}

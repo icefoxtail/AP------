@@ -1,0 +1,141 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {},
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 450
+  },
+  "caption": "해설: 사인법칙·코사인법칙 관계는 B가 직각임을 의미하고 가장 긴 변은 AC이다.",
+  "accessibilityDescription": "해설: 사인법칙·코사인법칙 관계는 B가 직각임을 의미하고 가장 긴 변은 AC이다. 점과 선분, 기하 관계를 보여 준다.",
+  "sourceQuote": "각 $A,B,C$의 대변을 차례대로 $a,b,c$라 두자. $\\sin B>0$이므로 주어진 조건에서 $\\dfrac{\\sin A}{\\sin B}=\\cos C$이다. 사인법칙에 의해 $\\dfrac ab=\\cos C$이고, 코사인법칙 $c^2=a^2+b^2-2ab\\cos C$에 대입하면 $c^2=a^2+b^2-2a^2=b^2-a^2$이다. 따라서 $b^2=a^2+c^2$이고 피타고라스 정리의 역으로 $\\angle B=90^\\circ$이다. 가장 긴 변은 이 직각의 대변인 $AC$이다.",
+  "sourceConditions": [
+    {
+      "id": "src22solution",
+      "condition": "sin A=sin B cos C ⇒ b²=a²+c², ∠B=90°",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "sAB",
+        "sBC",
+        "sCA"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "B가 직각인 동형 대표 삼각형(30-60-90)"
+  ],
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ]
+}

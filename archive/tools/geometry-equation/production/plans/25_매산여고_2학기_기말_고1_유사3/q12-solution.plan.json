@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -2,
+      50
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "f1"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "-18",
+          "16"
+        ],
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "f2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "J",
+          "x": "2",
+          "y": "14",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "a=2인 대표 경우이다. 두 직선 조각은 J(2,14)에서 이어진다. J 양쪽의 기울기 부호를 각각 따져야 전단사 여부가 결정된다.",
+  "accessibilityDescription": "a=2인 대표 경우이다. 두 직선 조각은 J(2,14)에서 이어진다. J 양쪽의 기울기 부호를 각각 따져야 전단사 여부가 결정된다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "꺾임점 전후 기울기는 $8-4a$와 $8+4a$이다. 일대일대응이 되는 조건은 두 기울기가 모두 양수인 $-2 2$에서도 기울기 부호가 서로 달라 일대일대응이 아니다. 따라서 일대일대응이 **아닌** 정수의 $|a|$ 최솟값은 $2$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "a=2인 대표 경우이다. 두 직선 조각은 J(2,14)에서 이어진다. J 양쪽의 기울기 부호를 각각 따져야 전단사 여부가 결정된다."
+  ]
+}

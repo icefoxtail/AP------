@@ -51,7 +51,7 @@ window.questionBank = [
   },
   {
     "id": 2,
-    "imageAlt": "세로가 긴 A0 용지의 위 절반은 A1이다. 아래 남은 직사각형은 왼쪽 A2와 오른쪽으로 나뉜다. 오른쪽 윗부분에 A3, 아랫부분 왼쪽에 A4가 있다.",
+    "imageAlt": "A0 용지를 가로와 세로 방향으로 번갈아 절반씩 잘라 A1, A2, A3, A4를 만든 도식. 내부 색칠 없음.",
     "level": "중",
     "category": "닮은 도형의 닮음비",
     "originalCategory": "도형의 닮음",
@@ -95,7 +95,8 @@ window.questionBank = [
     "difficultyConfidence": "high",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "넓이비에서 닮음비 역산",
-    "decisiveStep": "네 번 절반으로 자른 넓이비의 제곱근을 길이비로 읽는다."
+    "decisiveStep": "네 번 절반으로 자른 넓이비의 제곱근을 길이비로 읽는다.",
+    "imageCaption": "A0 용지를 가로와 세로 방향으로 번갈아 절반씩 잘라 A1, A2, A3, A4를 만든 도식. 내부 색칠 없음."
   },
   {
     "id": 3,
@@ -441,7 +442,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "다음 보기에서 빈 칸 <u>&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</u>&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;</u>에 각각 알맞은 말을 써 넣은 것을 고르면?<br><img src=\"assets/images/25_왕운중_2학기_기말_중2_기출/q10-problem-visual-v2.svg\" alt=\"왼쪽 ㄱ에서 평행한 세 선 l, m, n에 두 사선이 교차한다. 오른쪽 ㄴ의 바깥 액자는 15 cm×12 cm이고 테두리 폭은 위와 왼쪽으로 각각 2 cm 표시돼 있다. 안쪽 직사각형은 EFGH이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"><div class=\"question-note-box\"><strong>보기</strong><p>ㄱ. <strong>흥민</strong> 위 그림처럼 평행한 세 개의 직선이 다른 두 직선과 만나서 생기는 선분의 길이의 비는 같습니다.</p><p><strong>선생님</strong> 그럼 거꾸로 생각해서 서로 다른 세 개의 직선이 다른 두 직선과 만나서 생기는 선분의 길이의 비가 같으면 세 개의 직선은 평행할까요?</p><p><strong>흥민</strong> 세 개의 직선이 <u>&nbsp;&nbsp;A&nbsp;&nbsp;</u>.</p><p><strong>선생님</strong> 맞아요.</p><p>ㄴ. 위 그림은 가로와 세로의 길이가 각각 15 cm와 12 cm인 직사각형 모양의 액자가 있다. 이 액자의 테두리의 폭은 2 cm로 일정하다.</p><p>이때, $\\square ABCD$와 $\\square EFGH$는 <u>&nbsp;&nbsp;B&nbsp;&nbsp;</u>.</p></div>",
+    "content": "다음 보기에서 빈 칸 <u>&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;</u>&nbsp;&nbsp;<u>&nbsp;&nbsp;&nbsp;B&nbsp;&nbsp;&nbsp;</u>에 각각 알맞은 말을 써 넣은 것을 고르면?<br><img src=\"assets/images/25_왕운중_2학기_기말_중2_기출/q10-problem-visual-v2.svg\" alt=\"왼쪽 ㄱ에서 평행한 세 선 l, m, n에 두 사선이 교차한다. 오른쪽 ㄴ의 바깥 액자는 15 cm×12 cm이고 테두리 폭은 위와 왼쪽으로 각각 2 cm 표시돼 있다. 안쪽 직사각형은 EFGH이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"><div class=\"question-note-box\"><strong>보기</strong><br>ㄱ. <strong>흥민</strong> 위 그림처럼 평행한 세 개의 직선이 다른 두 직선과 만나서 생기는 선분의 길이의 비는 같습니다.<br><strong>선생님</strong> 그럼 거꾸로 생각해서 서로 다른 세 개의 직선이 다른 두 직선과 만나서 생기는 선분의 길이의 비가 같으면 세 개의 직선은 평행할까요?<br><strong>흥민</strong> 세 개의 직선이 <u>&nbsp;&nbsp;A&nbsp;&nbsp;</u>.<br><strong>선생님</strong> 맞아요.<br>ㄴ. 위 그림은 가로와 세로의 길이가 각각 15 cm와 12 cm인 직사각형 모양의 액자가 있다. 이 액자의 테두리의 폭은 2 cm로 일정하다.<br>이때, $\\square ABCD$와 $\\square EFGH$는 <u>&nbsp;&nbsp;B&nbsp;&nbsp;</u>.</div>",
     "choices": ["A. 항상 평행합니다. / B. 닮은 도형이다.","A. 항상 평행합니다. / B. 닮은 도형이 아니다.","A. 일치합니다. / B. 닮은 도형이다.","A. 평행한 것은 아닙니다. / B. 닮은 도형이다.","A. 평행한 것은 아닙니다. / B. 닮은 도형이 아니다."],
     "answer": "⑤",
     "solution": "평행선에서 얻는 선분비의 성질의 역은 항상 성립하지 않으며, 직사각형은 가로와 세로의 비를 비교하여 닮음을 판단한다.\n선분의 길이의 비가 같다는 사실만으로 세 직선이 반드시 평행하다고 할 수 없으므로 A는 “평행한 것은 아닙니다.”이다.\n바깥 직사각형은 $15:12=5:4$이고, 테두리 폭이 사방에서 $2\\mathrm{cm}$이므로 안쪽 직사각형은 $11\\mathrm{cm}\\times8\\mathrm{cm}$이다. $11:8\\ne5:4$이므로 두 직사각형은 닮지 않는다.\n따라서 정답은 ⑤이다.",
@@ -917,7 +918,7 @@ window.questionBank = [
   },
   {
     "id": 21,
-    "imageAlt": "파란 직선은 세로축의 위쪽 B부터 가로축의 오른쪽 A를 지나 아래로 내려간다. 두 축이 만나는 원점 O에서 직선으로 내린 청록색 수선의 발은 C이고, 직각이 표시돼 있다.",
+    "imageAlt": "좌표축 위에 직선 12x+5y−60=0과 절편 A, B 및 원점 O에서 그 직선에 내린 수선 OC를 나타낸 문제 그림.",
     "level": "상",
     "category": "피타고라스 정리의 활용",
     "originalCategory": "피타고라스 정리",
@@ -960,12 +961,13 @@ window.questionBank = [
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "primaryMethod": "절편에서 직각삼각형 길이와 높이",
-    "decisiveStep": "좌표축 절편으로 두 변을 얻고 피타고라스의 빗변과 같은 삼각형의 넓이 두 표현으로 수선 길이를 정한다."
+    "decisiveStep": "좌표축 절편으로 두 변을 얻고 피타고라스의 빗변과 같은 삼각형의 넓이 두 표현으로 수선 길이를 정한다.",
+    "imageCaption": "좌표축 위에 직선 12x+5y−60=0과 절편 A, B 및 원점 O에서 그 직선에 내린 수선 OC를 나타낸 문제 그림."
   },
   {
     "id": 22,
     "imageSize": "full",
-    "imageAlt": "육각형의 여섯 꼭짓점은 왼쪽 위 A에서 시작하여 반시계 방향으로 B, C, D, E, F 순이다. 위쪽 가로변 AF는 길이가 1이다. 왼쪽 기울어진 변 AB를 따라 내려가는 주황색 화살표 옆에 점 P가 표시돼 있다.",
+    "imageAlt": "변의 길이가 1인 정육각형 ABCDEF. 점 P는 A에서 출발해 A에서 B 방향으로 반시계 이동한다.",
     "level": "상",
     "category": "확률의 계산",
     "originalCategory": "확률",
@@ -1007,7 +1009,8 @@ window.questionBank = [
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "primaryMethod": "순환 경로의 이동 합을 분류한 확률",
-    "decisiveStep": "6칸을 돌면 같은 점임을 사용해 목표 도착 합4와10을 구하고 각 합의 순서쌍을 합친다."
+    "decisiveStep": "6칸을 돌면 같은 점임을 사용해 목표 도착 합4와10을 구하고 각 합의 순서쌍을 합친다.",
+    "imageCaption": "변의 길이가 1인 정육각형 ABCDEF. 점 P는 A에서 출발해 A에서 B 방향으로 반시계 이동한다."
   },
   {
     "id": 23,

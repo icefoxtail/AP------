@@ -1,0 +1,41 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "U", "op": "NORMALIZATION_AXIS", "inputs": [], "args": {"length": {"kind": "integer", "value": "1"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "1"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "expression", "op": "div", "args": [{"kind": "integer", "value": "3"}, {"kind": "integer", "value": "5"}]}, {"kind": "expression", "op": "div", "args": [{"kind": "integer", "value": "-4"}, {"kind": "integer", "value": "5"}]}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "R", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "0"}, "dy": {"kind": "integer", "value": "-1"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "ray", "op": "LINE_THROUGH", "inputs": ["O", "P"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "vertical", "op": "LINE_THROUGH", "inputs": ["A", "R"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "xaxis", "op": "LINE_THROUGH", "inputs": ["O", "A"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "B", "op": "LINE_INTERSECTION", "inputs": ["ray", "vertical"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "C", "op": "PERPENDICULAR_FOOT", "inputs": ["A", "ray"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "PERPENDICULAR_FOOT", "inputs": ["C", "xaxis"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "circle", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "1"}}, "outputType": "CIRCLE", "factRole": "GIVEN"}
+    ]
+  },
+  "displayCircles": ["circle"],
+  "displaySegments": [
+    {"id": "sOA", "refs": ["O", "A"]}, {"id": "sOB", "refs": ["O", "B"]},
+    {"id": "sAB", "refs": ["A", "B"]}, {"id": "sAC", "refs": ["A", "C"]},
+    {"id": "sCD", "refs": ["C", "D"]}
+  ],
+  "displayPoints": ["O", "A", "P", "B", "C", "D"],
+  "rightAngles": [{"id": "rC", "refs": ["A", "C", "O"]}, {"id": "rD", "refs": ["C", "D", "O"]}],
+  "axisTickValues": {"x": ["1"], "y": []},
+  "coordinateCanvas": {"width": 640, "height": 480},
+  "caption": "제4사분면에 있는 P를 대표적으로 배치해 단위원, x=1, 두 수선 AC와 CD, 점 O,A,B,C,D의 위치 관계만 나타낸 조건 도식.",
+  "accessibilityDescription": "원점 중심 단위원의 제4사분면에 P가 있고, x=1에서 B가 만나는 광선과 A에서 광선에 내린 수선, C에서 x축에 내린 수선이 모두 그려져 있다.",
+  "sourceConditions": [
+    {"id": "circle", "condition": "O 중심 반지름 1인 원에 P가 놓이고 P는 제4사분면", "mappedTo": "mathPlan.nodes.circle,P"},
+    {"id": "B", "condition": "B는 OP와 x=1의 교점", "mappedTo": "mathPlan.nodes.B;displaySegments.sAB"},
+    {"id": "C", "condition": "C는 A에서 OP에 내린 수선의 발", "mappedTo": "mathPlan.nodes.C;rightAngles.rC"},
+    {"id": "D", "condition": "D는 C에서 x축에 내린 수선의 발", "mappedTo": "mathPlan.nodes.D;rightAngles.rD"},
+    {"id": "representative", "condition": "P=(3/5,-4/5)는 일반 θ를 고정하지 않는 정확한 대표 배치", "mappedTo": "mathPlan.nodes.P"}
+  ],
+  "newVisualInformation": ["두 수선의 직각 표식", "원 위 P 및 직선 x=1의 정확한 교점 배치"]
+}

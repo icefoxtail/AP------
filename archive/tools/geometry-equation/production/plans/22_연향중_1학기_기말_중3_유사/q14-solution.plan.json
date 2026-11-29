@@ -1,0 +1,84 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-18",
+          "12",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "RootA",
+          "x": "0",
+          "y": "-18",
+          "coordinates": true
+        },
+        {
+          "id": "RootB",
+          "x": "6",
+          "y": "-18",
+          "coordinates": true
+        },
+        {
+          "id": "Vertex",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "x방향으로 3 이동한 y=−2(x−3)²에서 y=−18과 만나는 두 x값 0,6의 합은 6이다.",
+  "accessibilityDescription": "위로 볼록한 포물선의 꼭짓점 (3,0) 좌우에 같은 높이의 두 점 (0,−18),(6,−18)이 표시된다.",
+  "newVisualInformation": [
+    "평행이동 3 및 y=−18 조건을 실제 포물선과 두 풀이점에 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y=-2x^2$의 그래프를 $x$축의 방향으로 $3$만큼 평행이동하면 점 $(m, -18)$을 지날 때, 모든 $m$의 값의 ",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이차함수의 원문 수학조건과 실제 곡선 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "shift",
+      "condition": "y=−2(x−3)²의 전개계수 −18,12,−2",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "level",
+      "condition": "y=−18을 지나는 x좌표 0과6",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ]
+}

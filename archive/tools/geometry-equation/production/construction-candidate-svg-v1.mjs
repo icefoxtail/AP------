@@ -193,7 +193,11 @@ export async function composeConstructionCandidate({plan,model,identity,typograp
     lineage.measurementsSha256=digest(measurements,'measurements','OUTPUT_NOT_CANONICAL');
     if(diagnostic)Object.assign(diagnostic,{measurements,fragments});
 
-    const built=await call(worker,'build',{action:'build',spec:bridged.spec,measurements,fragments,...(lastResort?{lastResort:true}:{})});
+    // Chrome quantizes CSS dimensions to 1/64 px. Keep the verifier's 0.25 CSS px
+    // allowance in user units even when the requested display size rounds down.
+    const minimumDisplayScale=typographyPolicy.displayScale-1/(64*Math.min(spec.viewport.width,spec.viewport.height));
+    const tickLeaderClearance=6+.25/Math.max(Number.EPSILON,minimumDisplayScale)+1e-3;
+    const built=await call(worker,'build',{action:'build',spec:bridged.spec,measurements,fragments,tickLeaderClearance,...(lastResort?{lastResort:true}:{})});
     // Freeze the raw worker return before branch restoration/text-free decoration mutates built.svg.
     if(diagnostic){diagnostic.built=structuredClone(built);diagnostic.builtSvgStage='RAW_WORKER_BUILD';}
     if(typeof built.svg!=='string'||!built.svg.includes('<svg')||!built.witness?.layout)throw new Stop('WORKER_ERROR',{stage:'build',code:'BUILD_RESULT_INVALID'});

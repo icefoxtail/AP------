@@ -1,0 +1,39 @@
+{
+  "capability": "composite-panels-v1",
+  "sourceQuote": "한 반 학생 $30$명을 대상으로 두 동아리 $A$, $B$에 대한 참여 희망을 조사한 결과",
+  "panels": [
+    {
+      "caption": {"text": "교집합 최소 9명"},
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "universe": {"name": "U", "count": "30", "countUnit": "명"},
+          "sets": [{"id": "A", "count": "18", "countUnit": "명"}, {"id": "B", "count": "21", "countUnit": "명"}],
+          "elements": [{"text": "A만 9명", "in": ["A"]}, {"text": "공통 9명", "in": ["A", "B"]}, {"text": "B만 12명", "in": ["B"]}]
+        }
+      }
+    },
+    {
+      "caption": {"text": "교집합 최대 18명"},
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "universe": {"name": "U", "count": "30", "countUnit": "명"},
+          "sets": [{"id": "A", "count": "18", "countUnit": "명"}, {"id": "B", "count": "21", "countUnit": "명"}],
+          "subset": ["A", "B"],
+          "elements": [{"text": "18명", "in": ["A", "B"]}, {"text": "3명", "in": ["B"]}, {"text": "9명", "in": []}]
+        }
+      }
+    }
+  ],
+  "caption": "30명 중 A가 18명, B가 21명일 때 교집합은 최소 9명, 최대 18명이고 두 경우의 차는 9명이다.",
+  "accessibilityDescription": "첫 벤다이어그램은 두 동아리의 겹친 사람이 9명인 경우이고, 둘째는 동아리 A의 18명이 모두 B에도 속하는 경우를 나타낸다.",
+  "sourceConditions": [
+    {"id": "given", "condition": "전체 30명, A 희망 18명, B 희망 21명", "mappedTo": ["panels[0].plan.diagram.universe.count", "panels[0].plan.diagram.sets[0].count", "panels[0].plan.diagram.sets[1].count", "panels[1].plan.diagram.universe.count"]},
+    {"id": "lower", "condition": "최솟값은 18+21-30=9, 이때 A만 9명 B만 12명", "mappedTo": ["panels[0].plan.diagram.elements[0].text", "panels[0].plan.diagram.elements[1].text", "panels[0].plan.diagram.elements[2].text"]},
+    {"id": "upper", "condition": "최댓값은 18, 이때 A가 B에 포함", "mappedTo": ["panels[1].plan.diagram.subset", "panels[1].plan.diagram.elements[0].text"]}
+  ],
+  "newVisualInformation": ["합집합이 전체 30명을 채우는 최소 교집합 사례와 A가 B에 완전히 포함되는 최대 교집합 사례를 서로 다른 패널로 비교한다."]
+}

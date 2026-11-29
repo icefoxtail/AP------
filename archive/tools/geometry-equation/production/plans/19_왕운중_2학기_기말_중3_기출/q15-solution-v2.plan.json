@@ -1,0 +1,317 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "p1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1275",
+              "denominator": "1000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2825",
+              "denominator": "1000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5075",
+              "denominator": "1000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2825",
+              "denominator": "1000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3505",
+              "denominator": "1000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "4696",
+              "denominator": "1000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2845",
+              "denominator": "1000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "954",
+              "denominator": "1000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "p5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "3175",
+              "denominator": "1000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2825",
+              "denominator": "1000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "p5"
+        ],
+        "args": {
+          "radius": {
+            "kind": "rational",
+            "numerator": "1900",
+            "denominator": "1000"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {"id":"srcAxiscirc1","op":"TRANSLATE_POINT","inputs":["p5"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"srcArccirc1D0","op":"POLAR_POINT","inputs":["p5","srcAxiscirc1"],"args":{"length":{"kind":"rational","numerator":"1900","denominator":"1000"},"angleDeg":{"kind":"rational","numerator":"1","denominator":"1000"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"srcArccirc1D180","op":"POLAR_POINT","inputs":["p5","srcAxiscirc1"],"args":{"length":{"kind":"rational","numerator":"1900","denominator":"1000"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"srcArccirc1D260","op":"POLAR_POINT","inputs":["p5","srcAxiscirc1"],"args":{"length":{"kind":"rational","numerator":"1900","denominator":"1000"},"angleDeg":{"kind":"integer","value":"260"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "srcArccirc1D0",
+    "srcArccirc1D180",
+    "srcArccirc1D260"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ1"
+  ],
+  "displaySegments": [
+    {
+      "id": "s1",
+      "refs": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "id": "s2",
+      "refs": [
+        "p3",
+        "p4"
+      ]
+    },
+    {
+      "id": "s3",
+      "refs": [
+        "p3",
+        "p2"
+      ]
+    },
+    {
+      "id": "s4",
+      "refs": [
+        "p3",
+        "p1"
+      ]
+    },
+    {
+      "id": "s5",
+      "refs": [
+        "p5",
+        "p2"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [{"id":"sourceLargeArc1","circle":"circ1","center":"p5","from":"srcArccirc1D180","to":"srcArccirc1D260","side":"MINOR","color":"GREEN","factRole":"GIVEN"},{"id":"sourceLargeArc2","circle":"circ1","center":"p5","from":"srcArccirc1D260","to":"srcArccirc1D0","side":"MINOR","color":"WARM","factRole":"GIVEN"}],
+    "segmentColors": [{"segments":["s3","s4"],"color":"BLUE"},{"segments":["s5"],"color":"WARM"}],
+    "angles": [{"id":"sourceAngle1","style":"ARC","refs":["p4","p3","p2"],"factRole":"GIVEN","value":50,"label":"50"},{"id":"derivedCentral100","style":"ARC","refs":["p2","p5","p4"],"value":100,"label":"100","factRole":"DERIVED_INTERMEDIATE"}],
+    "textLabels": [
+      {
+        "id": "text1",
+        "at": [
+          3.636,
+          3.939
+        ],
+        "text": "50°",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "text2",
+        "at": [
+          2.135,
+          0.505
+        ],
+        "text": "x",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "text3",
+        "at": [
+          4.065,
+          0.505
+        ],
+        "text": "10π cm",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "text5",
+        "at": [
+          1.115,
+          2.745
+        ],
+        "text": "A",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "text6",
+        "at": [
+          5.265,
+          2.765
+        ],
+        "text": "B",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "text7",
+        "at": [
+          2.775,
+          0.674
+        ],
+        "text": "C",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "text8",
+        "at": [
+          3.575,
+          4.836
+        ],
+        "text": "P",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "text9",
+        "at": [
+          3.015,
+          2.965
+        ],
+        "text": "O",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "srcArccirc1D0",
+    "srcArccirc1D180",
+    "srcArccirc1D260"
+  ],
+  "unmarkedPointNames": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "srcArccirc1D0",
+    "srcArccirc1D180",
+    "srcArccirc1D260"
+  ],
+  "caption": "원주각과 반원 속 두 호의 길이 — 반원의 두 호를 초록 AC와 주황 BC로 나누었다. 50도 원주각과 같은 호를 보는 중심각이 두 배이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "오른쪽 그림과 같이 $\\overline{AB}$는 원 $O$의 지름이고, $\\angle BPC=50^\\circ$, $\\overset{\\frown}{BC}=10\\pi\\rm\\,cm$일 때, $x$의 길이는? (3점)",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "SOURCE_LARGE_ARC_PARITY_RESTORED: 원본 SVG의 강조 원호 2개를 정확한 원의 POLAR_POINT/planeMarks.arcs 드로잉 필드로 매핑",
+    "SOURCE_VS_PLAN_REVIEWED: 선분·원·문자·점선·선색·각 표시를 도형 필드와 대조함. 잔여 SVG 고유 텍스처·정밀 곡선/도형 배치와 렌더 실물은 별도 보강·검수 대상.",
+    "곡선/호 경로: 전용 곡선 primitive 확장 검토 필요"
+  ],
+  "coordinateCanvas": {
+    "width": 635,
+    "height": 535
+  }
+}

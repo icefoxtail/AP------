@@ -209,7 +209,7 @@ window.questionBank = [
       "그래프의 점근선은 $x = 2$이다."
     ],
     "answer": "⑤",
-    "solution": "① $x = 2$일 때 $y = 4^0 + 2 = 3$이므로 점 $(2, 3)$을 지난다. (참)  \n② 지수함수의 정의역은 실수 전체의 집합이다. (참)  \n③ 밑이 $4 > 1$이므로 증가함수이다. (참)  \n④ $y = 4^{x - 2} + 2$에서 $x - 2 = \\log_4(y - 2)$, 즉 $x = \\log_4(y - 2) + 2$이므로 역함수와 직선 $y = x$ 대칭이다. (참)  \n⑤ $4^{x - 2} > 0$이므로 그래프의 점근선은 직선 $y = 2$이다. (거짓)  \n따라서 옳지 않은 것은 ⑤이다.",
+    "solution": "① $x = 2$일 때 $y = 4^0 + 2 = 3$이므로 점 $(2, 3)$을 지난다. (참)  \n② 지수함수의 정의역은 실수 전체의 집합이다. (참)  \n③ 밑이 $4 > 1$이므로 증가함수이다. (참)  \n④ $y = 4^{x - 2} + 2$에서 $x - 2 = \\log_4(y - 2)$, 즉 $x = \\log_4(y - 2) + 2$이므로 역함수와 직선 $y = x$ 대칭이다. (참)  \n⑤ $4^{x - 2} > 0$이므로 실제 점근선은 $y = 2$이다. 보기의 $x = 2$는 점근선이 아니므로 거짓이다.  \n따라서 옳지 않은 것은 ⑤이다.",
     "score": 3.9,
     "points": 3.9,
     "difficultyBucket": 2,
@@ -220,7 +220,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-014",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고2_수학I_유사/q5-solution.svg",
+    "solutionImageAlt": "지수함수는 (2,3)을 지나며 수평선 y=2에 가까워진다. 따라서 보기의 x=2는 점근선이 아니다.",
+    "solutionImageCaption": "지수함수는 (2,3)을 지나며 수평선 y=2에 가까워진다. 따라서 보기의 x=2는 점근선이 아니다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 6,
@@ -264,7 +268,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-032",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고2_수학I_유사/q6-solution.svg",
+    "solutionImageAlt": "제2사분면의 동경 OP에 P(−3,1)을 두면 가로 길이 3, 높이 1, 빗변 OP=√10이므로 sin θ는 양수, cos θ는 음수이다.",
+    "solutionImageCaption": "제2사분면의 동경 OP에 P(−3,1)을 두면 가로 길이 3, 높이 1, 빗변 OP=√10이므로 sin θ는 양수, cos θ는 음수이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -484,7 +492,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-019",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "지수 3^u가 증가하므로 u=x²−2x−1의 구간 [-1,2] 최대 2, 최소 −2가 원함수의 최대 9와 최소 1/9를 결정한다.",
+    "solutionImageCaption": "지수 3^u가 증가하므로 u=x²−2x−1의 구간 [-1,2] 최대 2, 최소 −2가 원함수의 최대 9와 최소 1/9를 결정한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,

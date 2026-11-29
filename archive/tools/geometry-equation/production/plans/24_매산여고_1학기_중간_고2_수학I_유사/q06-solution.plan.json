@@ -1,0 +1,28 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["5", "-6", "1"]}],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "formula": "x^2-6x+5",
+    "functionName": "f",
+    "referenceLines": [{"id": "g", "slope": "1", "intercept": "-1", "intersectionX": ["1", "6"]}],
+    "requiredPoints": [
+      {"id": "A", "x": "1", "y": "0"},
+      {"id": "B", "x": "6", "y": "5"},
+      {"id": "V", "x": "3", "y": "-4"}
+    ],
+    "axisTickValues": {"x": ["1", "6"], "y": []}
+  },
+  "coordinatePlacement": "PANEL",
+  "sourceQuote": "모든 자연수 $x$의 값의 합을 구하면",
+  "caption": "f(x)-g(x)=(x-1)(x-6)이므로 두 교점의 x좌표 사이에서 포물선이 직선보다 아래에 있다.",
+  "accessibilityDescription": "포물선과 직선의 두 교점의 x좌표 1과 6을 표시하고, 그 사이에서 포물선이 아래쪽인 것을 보여 준다.",
+  "sourceConditions": [
+    {"id": "f", "condition": "f(x)=(x-3)^2-4이다.", "mappedTo": "graphPlan.pieces[0].coefficients"},
+    {"id": "g", "condition": "g(x)=x-1이다.", "mappedTo": "graphPlan.referenceLines[0].slope"},
+    {"id": "cross", "condition": "풀이에서 두 교점의 x좌표는 1과 6이다.", "mappedTo": "graphPlan.referenceLines[0].intersectionX"}
+  ],
+  "newVisualInformation": ["x=1,6에서 만나는 두 함수", "그 사이에서 f(x)<g(x)인 그래프 상대 위치"]
+}

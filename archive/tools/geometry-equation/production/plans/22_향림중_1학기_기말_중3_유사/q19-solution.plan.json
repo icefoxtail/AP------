@@ -1,0 +1,316 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "P",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "displaySegments": [
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "PB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "AD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "DE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "EP",
+      "refs": [
+        "E",
+        "P"
+      ]
+    },
+    {
+      "id": "PF",
+      "refs": [
+        "P",
+        "F"
+      ]
+    },
+    {
+      "id": "FG",
+      "refs": [
+        "G",
+        "F"
+      ]
+    },
+    {
+      "id": "GB",
+      "refs": [
+        "G",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 500
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dim_AB",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "unit": "cm",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dim_AP",
+        "from": "A",
+        "to": "P",
+        "label": "7",
+        "unit": "cm",
+        "side": "BELOW",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "dim_PB",
+        "from": "P",
+        "to": "B",
+        "label": "3",
+        "unit": "cm",
+        "side": "BELOW",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "regions": [
+      {
+        "id": "leftSquare",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "P",
+              "E",
+              "D"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rightSquare",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "P",
+              "B",
+              "G",
+              "F"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "AB=10, 두 정사각형 넓이 합 58에서 AP=7, PB=3이다.",
+  "accessibilityDescription": "AB=10, 두 정사각형 넓이 합 58에서 AP=7, PB=3이다.",
+  "newVisualInformation": [
+    "문항의 실제 선분·사각형·치수 또는 영역을 엔진 작도 소비 필드에 결속한다."
+  ],
+  "sourceQuote": "길이가 $10\\text{ cm}$인 선분 $AB$ 위에 점 $P$를 잡아 $\\overline{AP}$와 $\\overline{BP}$를 각각 한 변으로 하는 두 정사각형을 만들었다. 두 정사각형의 넓이의 합이 $58\\text{ cm}^2$일 때, $\\o",
+  "sourceConditions": [
+    {
+      "id": "AB",
+      "condition": "원문 AB=10cm",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "squares",
+      "condition": "두 제곱면적의 합 58㎠",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]"
+      ]
+    },
+    {
+      "id": "unknown",
+      "condition": "미지 선분 AP 및 나머지 PB",
+      "mappedTo": [
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]"
+      ]
+    }
+  ]
+}

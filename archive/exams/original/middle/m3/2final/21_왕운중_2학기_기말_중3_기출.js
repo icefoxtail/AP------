@@ -152,7 +152,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q04.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q04-diagram-only.png",
     "decisiveStep": "중심에서 현까지 거리와 현의 반길이로 반지름을 구하는 단계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -203,7 +203,7 @@ window.questionBank = [
       "통계",
       "산점도"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q05.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q05-diagram-only.png",
     "decisiveStep": "산점도에서 x>y인 점을 직접 세는 단계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -229,8 +229,8 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_기출/q5-solution.svg",
-    "solutionImageAlt": "해설 그림: 태도 점수를 가로, 실험 점수를 세로로 하는 산점도에 점 11개가 찍혀 있고, 가로 9점과 세로 9점의 경계선이 그어져 있다. 파란 점 5개는 두 점수가 같은 학생, 주황 점 2개는 태도 점수가 더 높은 학생이다.",
-    "solutionImageCaption": "산점도의 점은 모두 11개이다. 파란 점은 두 점수가 같은 학생 5명, 주황 점은 태도 점수가 실험 점수보다 높은 학생 2명이다. 어느 한 점수라도 9점 이상인 점은 경계선을 이용해 세면 7개이다. 정답은 ④이다.",
+    "solutionImageAlt": "전체는 11명, 두 점수가 같은 학생은 5명이며 태도 점수가 더 높은 학생은 2명이다. 적어도 한 점수가 9 이상인 학생은 7명이다.",
+    "solutionImageCaption": "전체는 11명, 두 점수가 같은 학생은 5명이며 태도 점수가 더 높은 학생은 2명이다. 적어도 한 점수가 9 이상인 학생은 7명이다.",
     "solutionImageSize": "full"
   ,
     "curriculum": "2015",
@@ -296,7 +296,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q07.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q07-diagram-only.png",
     "decisiveStep": "같은 현 AD를 보는 원주각의 크기가 같은 점",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -347,7 +347,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q08.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q08-diagram-only.png",
     "decisiveStep": "교차하는 현의 각과 호의 합 관계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -398,7 +398,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q09.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q09-diagram-only.png",
     "decisiveStep": "같은 중심 거리의 현이 같아지는 점",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -449,7 +449,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q10.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q10-diagram-only.png",
     "decisiveStep": "내접각으로 각 호를 구한 뒤 접선-현 각으로 연결하는 점",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -475,8 +475,8 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_기출/q10-solution.svg",
-    "solutionImageAlt": "해설 그림: 원에 내접하는 오각형에서 각 B는 파란색 130°, 각 E는 초록색 100°로 표시되어 있고, 점 C에서 접선 CT가 그려져 있다. 분홍색 호 CD는 100°이고, 접선과 현 CD가 이루는 각이 분홍색 호로 강조되어 있다.",
-    "solutionImageCaption": "각 B와 각 E가 보는 호에서 호 AB와 BC의 합은 100°, 호 AB, BC, CD의 합은 200°이므로 호 CD(분홍)는 100°이다. 접선과 현이 이루는 각(분홍)은 그 현이 보는 원주각의 크기와 같다. 정답은 50°이다.",
+    "solutionImageAlt": "호 AB+BC=100°, 호 AB+BC+CD=200°이므로 호 CD=100°이다. 접선과 현의 각 ∠DCT=50°이다.",
+    "solutionImageCaption": "호 AB+BC=100°, 호 AB+BC+CD=200°이므로 호 CD=100°이다. 접선과 현의 각 ∠DCT=50°이다.",
     "solutionImageSize": "full"
   ,
     "curriculum": "2015",
@@ -550,7 +550,6 @@ window.questionBank = [
       "통계",
       "평균과 분산"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q12.png",
     "decisiveStep": "분산을 반별 분산의 인원수 가중평균으로 계산하는 단계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -595,7 +594,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q13.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q13-diagram-only.png",
     "decisiveStep": "접선의 중심거리로 현의 반을 구하는 단계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -646,7 +645,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q14.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q14-diagram-only.png",
     "decisiveStep": "작은 호 AB를 3등분 비율로 나누는 단계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -790,7 +789,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q17.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q17-diagram-only.png",
     "decisiveStep": "내접 사각형의 대각 합을 삼각형 각식으로 표현하는 단계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -839,7 +838,7 @@ window.questionBank = [
       "도형",
       "원의 넓이"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q18-r1.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q18-diagram-only.png",
     "decisiveStep": "접선-현 관계로 중심각을 구하고 부채꼴과 삼각형을 더하는 단계",
     "questionType": "객관식",
     "layoutTag": "grid",
@@ -884,7 +883,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q19.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q19-diagram-only.png",
     "decisiveStep": "같은 호에 대한 원주각과 교차현 각 관계",
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -929,7 +928,7 @@ window.questionBank = [
       "도형",
       "삼각형의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q20.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q20-diagram-only.png",
     "decisiveStep": "각의 이등분선 정리와 직각삼각형 피타고라스 관계",
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -955,8 +954,8 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_기출/q20-solution.svg",
-    "solutionImageAlt": "해설 그림: 직각삼각형 ABC에 내접원 O가 있고 각 A의 이등분선 AD가 중심 O를 지난다. 변 BC 위에서 파란색 BD는 10, 주황색 DC는 6으로 적혀 있고 점 C는 직각, 분홍색 선분 OH는 반지름 r이며, 초록색 두 각은 같다.",
-    "solutionImageCaption": "BC=16이고 각의 이등분선(초록)의 정리로 AB:AC=5:3이다. 직각삼각형 ABC에서 AC=12, AB=20을 얻고, 내접원의 반지름 r은 세 변의 길이로 구한다. 정답은 4cm이다.",
+    "solutionImageAlt": "각 이등분선 정리로 AB:AC=5:3이고 BC=16이므로 변은 12,16,20cm이다. 내접원의 반지름은 4cm이다.",
+    "solutionImageCaption": "각 이등분선 정리로 AB:AC=5:3이고 BC=16이므로 변은 12,16,20cm이다. 내접원의 반지름은 4cm이다.",
     "solutionImageSize": "full"
   ,
     "curriculum": "2015",
@@ -974,7 +973,6 @@ window.questionBank = [
       "통계",
       "편차와 표준편차"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q21.png",
     "decisiveStep": "편차 합 0과 편차제곱 평균을 차례로 쓰는 단계",
     "questionType": "서술형",
     "layoutTag": "grid",
@@ -1056,7 +1054,7 @@ window.questionBank = [
       "도형",
       "원의 성질"
     ],
-    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q23.png",
+    "image": "assets/images/21_왕운중_2학기_기말_중3_기출/q23-diagram-only.png",
     "decisiveStep": "평행한 끝점 접선 사이의 거리와 공통접선 길이로 지름을 구하는 단계",
     "questionType": "서술형",
     "layoutTag": "grid",

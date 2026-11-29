@@ -1,0 +1,95 @@
+{
+  "capability": "ellipse-figure-v1",
+  "ellipses": [
+    {
+      "id": "C1",
+      "center": [
+        "0",
+        "-2"
+      ],
+      "semiAxisSquared": {
+        "major": "36",
+        "minor": "27"
+      },
+      "majorAxis": "Y"
+    },
+    {
+      "id": "C2",
+      "center": [
+        "0",
+        "0"
+      ],
+      "semiAxisSquared": {
+        "major": "4",
+        "minor": "3"
+      },
+      "majorAxis": "Y"
+    }
+  ],
+  "points": [
+    {
+      "id": "F",
+      "kind": "FOCUS",
+      "side": 1,
+      "ellipseId": "C1"
+    },
+    {
+      "id": "F'",
+      "kind": "FOCUS",
+      "side": -1,
+      "ellipseId": "C1"
+    },
+    {
+      "id": "P",
+      "kind": "ON_ELLIPSE",
+      "ellipseId": "C1",
+      "y": "-2",
+      "branch": "POS"
+    },
+    {
+      "id": "Q",
+      "kind": "ON_ELLIPSE",
+      "ellipseId": "C2",
+      "y": "0",
+      "branch": "POS"
+    }
+  ],
+  "segments": [
+    {
+      "id": "sFF",
+      "from": "F",
+      "to": "F'"
+    },
+    {
+      "id": "sFP",
+      "from": "F",
+      "to": "P"
+    },
+    {
+      "id": "sFPp",
+      "from": "F'",
+      "to": "P"
+    },
+    {
+      "id": "sFQ",
+      "from": "F",
+      "to": "Q"
+    }
+  ],
+  "caption": "Q18 풀이에 쓰이는 점·선분·곡선 관계를 표시한 해설 그림: FF'=FP=F'P=6인 정삼각형과 내분점 Q가 x축에 놓이는 이유를 이해할 수 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "타원 거리합·내분점 좌표·다른 타원의 초점 관계",
+      "mappedTo": [
+        "ellipses",
+        "points",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정삼각형의 높이와 내분점이 x축에 놓이는 이유를 이해할 수 있다."
+  ],
+  "sourceQuote": "$FF'=6$이고 $FP=6$이다. 타원 $C'$에서 $FP+F'P=12$이므로 $F'P=6$이다."
+}

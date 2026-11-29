@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"두 점근선의 교점이 $(3, 4)$이고 $1 \\le x \\le 2$에서 최댓값이 $2$",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,8,-3,10],"curves":[{"id":"f","kind":"RATIONAL","numerator":["-8","4"],"denominator":["-3","1"],"domain":["-1","8"],"color":"BLUE","label":"f(x)"}],"axisTickValues":{"x":["1","2","3","5"],"y":["2","4","6"]},"overlays":{"points":[{"id":"M","x":"1","y":"2"},{"id":"N","x":"2","y":"0"},{"id":"V","x":"5","y":"6"}]}},
+  "caption":"점근선이 x=3, y=4이고 제한 구간 [1,2]에서 왼쪽 끝 M(1,2)가 최댓값이다. a=4로 정해져 x=5에서 V(5,6)을 지난다.",
+  "accessibilityDescription":"x=3에서 갈라지는 유리곡선, y=4 수평점근선, [1,2]의 감소 가지 위 점 M과 N 및 오른쪽 가지의 V를 표시한다.",
+  "sourceConditions":[{"id":"d11s1","condition":"f(x)=4/(x−3)+4는 점근선 x=3,y=4","mappedTo":["graphPlan.curves.0","graphPlan.axisTickValues"]},{"id":"d11s2","condition":"[1,2]에서 감소, 최댓값 f(1)=2","mappedTo":["graphPlan.overlays.points.0","graphPlan.overlays.points.1"]},{"id":"d11s3","condition":"f(5)=6","mappedTo":["graphPlan.overlays.points.2"]}],
+  "newVisualInformation":["점근선 왼쪽에서 감소하는 함수의 구간 최대 위치와 오른쪽 가지의 함수값을 같은 그래프에서 비교한다."]
+}

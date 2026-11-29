@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      10,
+      -8,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f0",
+        "kind": "SQRT",
+        "radicand": [
+          "8",
+          "-4"
+        ],
+        "amplitude": "-1",
+        "offset": "1",
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "f0",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f1",
+        "kind": "SQRT",
+        "radicand": [
+          "8",
+          "4"
+        ],
+        "amplitude": "-1",
+        "offset": "1",
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "color": "GREEN",
+        "label": "f1",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f2",
+        "kind": "SQRT",
+        "radicand": [
+          "-4",
+          "4"
+        ],
+        "amplitude": "-1",
+        "offset": "1",
+        "domain": [
+          "1",
+          "9"
+        ],
+        "color": "VIOLET",
+        "label": "f2",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f3",
+        "kind": "SQRT",
+        "radicand": [
+          "-4",
+          "4"
+        ],
+        "amplitude": "-1",
+        "offset": "-1",
+        "domain": [
+          "1",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "f3",
+        "weight": "BOLD",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "S",
+          "x": "2",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "1",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 오른쪽으로 3 → 아래로 2을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "accessibilityDescription": "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 오른쪽으로 3 → 아래로 2을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "먼저 $x\\mapsto-x$를 적용하면 $y=-\\sqrt{4x+8}+1$이다. 이어 $x\\mapsto x-3$, $y\\mapsto y-2$를 적용하여 $y=-\\sqrt{4(x-3)+8}-1=-\\sqrt{4x-4}-1$을 얻는다. 따라서 $a=4,b=-4,c=-1$이고 합은 $-1$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 오른쪽으로 3 → 아래로 2을 적용한다. S는 처음 시작점, T는 최종 시작점이다."
+  ]
+}

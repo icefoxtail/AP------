@@ -1,0 +1,137 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -12,
+      15,
+      -12,
+      24
+    ],
+    "curves": [
+      {
+        "id": "C1",
+        "kind": "SQRT",
+        "radicand": [
+          "-1",
+          "1"
+        ],
+        "amplitude": "1",
+        "offset": "-1",
+        "domain": [
+          "1",
+          "12"
+        ],
+        "color": "BLUE",
+        "label": "C1",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "C2",
+        "kind": "SQRT",
+        "radicand": [
+          "5",
+          "1"
+        ],
+        "amplitude": "1",
+        "offset": "5",
+        "domain": [
+          "-5",
+          "12"
+        ],
+        "color": "GREEN",
+        "label": "C2",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-7",
+          "13"
+        ],
+        "color": "WARM",
+        "label": "y=-x"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-1"
+        ],
+        "domain": [
+          "-7",
+          "13"
+        ],
+        "color": "VIOLET",
+        "label": "y=-x+3"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "-1"
+        },
+        {
+          "id": "B",
+          "x": "-5",
+          "y": "5"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "-4",
+          "y": "6",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "대응 선분 AB와 CD는 두 곡선을 잇는 같은 방향의 평행한 선분이다. 그 길이는 6√2로 일정하고 평행한 두 직선 사이 거리는 3/√2이므로 넓이는 6×3이다. 색칠하지 않은 곡선 사이 영역을 같은 길이의 띠로 생각한다.",
+  "accessibilityDescription": "대응 선분 AB와 CD는 두 곡선을 잇는 같은 방향의 평행한 선분이다. 그 길이는 6√2로 일정하고 평행한 두 직선 사이 거리는 3/√2이므로 넓이는 6×3이다. 색칠하지 않은 곡선 사이 영역을 같은 길이의 띠로 생각한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "이동된 곡선은 $y=\\sqrt{x-1+d}-1+d$이다. 이동 방향 $(-d,d)$는 두 직선의 방향과 같고, $x+y=t$가 일정할 때 두 곡선의 $x$좌표 간격은 항상 $d$다. 두 직선의 절편 차가 $3$이므로 넓이는 $3d$. 따라서 $3d=18$에서 $d=6$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "대응 선분 AB와 CD는 두 곡선을 잇는 같은 방향의 평행한 선분이다. 그 길이는 6√2로 일정하고 평행한 두 직선 사이 거리는 3/√2이므로 넓이는 6×3이다. 색칠하지 않은 곡선 사이 영역을 같은 길이의 띠로 생각한다."
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  }
+}

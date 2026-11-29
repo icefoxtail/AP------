@@ -1,0 +1,90 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-16",
+          "4",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "-18",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "R1",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R2",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Y0",
+          "x": "0",
+          "y": "-16",
+          "coordinates": true
+        },
+        {
+          "id": "Vertex",
+          "x": "-1",
+          "y": "-18",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "두 x절편 −4·2와 y절편 −16을 모두 지나도록 계수를 구하면 y=2x²+4x−16, a+b+c=−10이다.",
+  "accessibilityDescription": "아래로 볼록한 포물선의 교점 (−4,0),(2,0),(0,−16)과 꼭짓점 (−1,−18)이 보인다.",
+  "newVisualInformation": [
+    "원문 세 교점과 독립 계산한 포물선 계수를 실제 그래프에 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y=ax^2+bx+c$의 그래프가 $x$축과 두 점 $(-4, 0)$, $(2, 0)$에서 만나고, $y$축과 점 $(0, -",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이차함수의 원문 수학조건과 실제 곡선 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "xInts",
+      "condition": "원문의 x절편 −4,2",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "yInt",
+      "condition": "원문의 y절편 −16",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

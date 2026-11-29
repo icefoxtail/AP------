@@ -1,0 +1,68 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "9/2",
+    "coefficients": [
+      "18",
+      "1",
+      "0"
+    ],
+    "shiftX": "0",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      1
+    ],
+    "viewport": [
+      -1.5,
+      1.5,
+      -2,
+      90
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": [
+        4,
+        18,
+        81
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "curveX": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "curveX": "1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "구간 −1≤x≤1의 y=18(9/2)^x는 증가하므로 양 끝에서 4와 81을 갖는다.",
+  "accessibilityDescription": "−1에서 1까지 증가하는 지수곡선과 양 끝 점의 높이가 각각 4와 81로 표시된 해설 그림.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "3^(2x+2)×2^(−x+1)=18(9/2)^x",
+      "mappedTo": "graphPlan.base/coefficients"
+    },
+    {
+      "id": "s2",
+      "condition": "−1≤x≤1에서 최솟값 4·최댓값 81",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "함수 증가와 양 끝값의 비교"
+  ]
+}

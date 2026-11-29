@@ -1,79 +1,153 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "C",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "B",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 1.732,
-        "y": 0
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
-    },
-    {
-      "id": "A",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 3
+    ]
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 60,
+        "label": "60",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
-    },
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAB",
+        "ownerSegment": "AB",
+        "text": "2√3",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "각 C=90도, 빗변 AB=2√3 cm, 각 B=60도인 직각삼각형 ABC",
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
     {
       "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "A",
         "B"
       ]
     },
     {
       "id": "BC",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "B",
         "C"
       ]
     },
     {
       "id": "CA",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "A"
       ]
     }
   ],
-  "planeMarks": {
-    "rightAngles": [
-      {
-        "vertex": "C",
-        "ray1": "A",
-        "ray2": "B"
-      }
-    ],
-    "angleArcs": [
-      {
-        "vertex": "B",
-        "ray1": "A",
-        "ray2": "C",
-        "label": "60°"
-      }
-    ],
-    "segmentLabels": [
-      {
-        "from": "A",
-        "to": "B",
-        "label": "2√3 cm"
-      }
-    ]
-  },
-  "caption": "각 C=90도, 빗변 AB=2√3 cm, 각 B=60도인 직각삼각형 ABC"
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "accessibilityDescription": "각 C가 직각인 삼각형 ABC에서 빗변 AB는 2√3 cm이고 각 B는 60도이다.",
+  "sourceQuote": "그림과 같이 $\\angle C = 90^\\circ$인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} = 2\\sqrt{3}\\text{ cm}$, $\\angle B = 60^\\circ$일 때, $\\overline{\\mathrm{AC}}$의 길이는?",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "그림과 같이 $\\angle C = 90^\\circ$인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} = 2\\sqrt{3}\\text{ cm}$, $\\angle B = 60^\\circ$일 때, $\\overline{\\mathrm{AC}}$의 길이는?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "직각삼각형의 빗변과 한 각을 주어진 값으로 표시한다."
+  ]
 }

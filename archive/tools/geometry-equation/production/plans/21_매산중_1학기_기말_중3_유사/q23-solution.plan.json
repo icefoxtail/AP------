@@ -1,0 +1,71 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1",
+          "-8",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "-2",
+        "y": "7",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-1",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "서답형 3-①: 꼭짓점 (−2,7)과 y절편 −1로 계수 a=−2가 정해진다.",
+  "accessibilityDescription": "서답형 3-①: 꼭짓점 (−2,7)과 y절편 −1로 계수 a=−2가 정해진다.",
+  "newVisualInformation": [
+    "그래프의 다항식 계수와 점의 좌표를 엔진 소비 필드로 결속한다."
+  ],
+  "sourceQuote": "【서답형 3】 [서술형]\n\n**【수준별 3-①】** (4점) 꼭짓점의 좌표가 $(-2, 7)$이고 $y$축과의 교점의 좌표가 $(0, -1)$인 그래프를 나타내는 이차함수의 식을 $y=a(x-p)^2+q$라고 할 때, 상수 $a, p, q$에 대하여 $a+p+q$의 값",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "서답형3-①의 이차함수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (−2,7)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "intercept",
+      "condition": "y절편 −1",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

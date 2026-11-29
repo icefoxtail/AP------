@@ -1,0 +1,26 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": ["1", "3", "0"],
+    "phasePi": "0",
+    "sourceDomain": {"kind":"INTERVAL_PI","rangePi":["0","1/2"],"states":["CLOSED","OPEN"]},
+    "referenceLines": [
+      {"id":"upper","y":"1/2","intersectionCount":2,"color":"WARM"},
+      {"id":"lower","y":"-1/2","intersectionCount":1,"color":"BLUE"}
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {"x":["1/18","5/18","7/18"],"y":["-1/2","1/2"]},
+    "keyPoints": true,
+    "displaySize": "full"
+  },
+  "caption": "0≤x<π/2에서 sin(3x)가 ±1/2에 닿는 지점을 두 기준선으로 나타냈다.",
+  "accessibilityDescription": "sin(3x) 그래프가 1/2과 두 번, -1/2과 한 번 교차하고, x=π/2 끝점은 열려 있다.",
+  "sourceConditions": [
+    {"id":"domain","condition":"0≤x<π/2","mappedTo":"graphPlan.sourceDomain"},
+    {"id":"threshold","condition":"sin²3x≥1/4 ⇔ |sin3x|≥1/2","mappedTo":["graphPlan.coefficients","graphPlan.referenceLines"]},
+    {"id":"cuts","condition":"교점 π/18,5π/18,7π/18","mappedTo":"graphPlan.axisTickValues"}
+  ],
+  "newVisualInformation": ["부호가 다른 두 기준선의 교점과 오른쪽 열린 구간 끝을 함께 표시한다. 해집합 구간 자체의 채움은 그리지 않는다."]
+}

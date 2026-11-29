@@ -1,80 +1,150 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "B",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "C",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 4,
-        "y": 0
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "15"
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
-    },
-    {
-      "id": "A",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "B"
-      ],
-      "args": {
-        "r": 3.873,
-        "deg": 30
+    ]
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "C",
+          "B",
+          "A"
+        ],
+        "value": 30,
+        "label": "30",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
-    },
+    ],
+    "expressionLabels": [
+      {
+        "id": "givenAB",
+        "ownerSegment": "AB",
+        "text": "√15"
+      },
+      {
+        "id": "givenBC",
+        "ownerSegment": "BC",
+        "text": "4"
+      }
+    ]
+  },
+  "caption": "AB=√15, BC=4, 각 B=30도인 삼각형 ABC",
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
     {
       "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "A",
         "B"
       ]
     },
     {
       "id": "BC",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "B",
         "C"
       ]
     },
     {
       "id": "CA",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "A"
       ]
     }
   ],
-  "planeMarks": {
-    "angleArcs": [
-      {
-        "vertex": "B",
-        "ray1": "C",
-        "ray2": "A",
-        "label": "30°"
-      }
-    ],
-    "segmentLabels": [
-      {
-        "from": "A",
-        "to": "B",
-        "label": "√15"
-      },
-      {
-        "from": "B",
-        "to": "C",
-        "label": "4"
-      }
-    ]
-  },
-  "caption": "AB=√15, BC=4, 각 B=30도인 삼각형 ABC"
+  "rightAngles": [],
+  "accessibilityDescription": "삼각형 ABC에서 AB는 √15, BC는 4이고 끼인각 B는 30도이다.",
+  "sourceQuote": "【서술형 3】 그림과 같은 $\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} = \\sqrt{15}$, $\\overline{\\mathrm{BC}} = 4$, $\\angle B = 30^\\circ$일 때, $\\triangle\\mathrm{ABC}$의 넓이를 구하는 풀이 과정과 답을 쓰시오.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "【서술형 3】 그림과 같은 $\\triangle\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}} = \\sqrt{15}$, $\\overline{\\mathrm{BC}} = 4$, $\\angle B = 30^\\circ$일 때, $\\triangle\\mathrm{ABC}$의 넓이를 구하는 풀이 과정과 답을 쓰시오.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "두 변의 길이와 그 사이의 각을 주어진 조건으로 표시한다."
+  ]
 }

@@ -1,0 +1,64 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-11",
+          "16",
+          "-4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "2",
+        "y": "5",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=−4x²+16x−11=−4(x−2)²+5이므로 a=−4, m=2, n=5, 합은 3이다.",
+  "accessibilityDescription": "y=−4x²+16x−11=−4(x−2)²+5이므로 a=−4, m=2, n=5, 합은 3이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "이차함수 $y=ax^2$의 그래프를 $x$축의 방향으로 $m$만큼, $y$축의 방향으로 $n$만큼 평행이동하였더니 이차함수 $y=-4x^2+16x-11$의 그래프와 일치하였다. $a+m+n$의 값은? (단, $a$는 수이다.) [4점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (2,5)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "V=(2, 5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

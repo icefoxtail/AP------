@@ -1,0 +1,20 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"방정식 $\\sqrt{x-k}=\\dfrac{2x-5}{x-4}$ $(x\\ge k,x\\ne4)$",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[0,12,-2,8],
+    "curves":[
+      {"id":"h","kind":"SQRT","radicand":["-2","1"],"domain":["2","12"],"color":"BLUE","label":"y=sqrt(x-2)"},
+      {"id":"g","kind":"RATIONAL","numerator":["-5","2"],"denominator":["-4","1"],"domain":["0","12"],"color":"WARM","label":"y=(2x-5)/(x-4)"}
+    ],
+    "axisTickValues":{"x":["2","5/2","4"],"y":["2"]}
+  },
+  "caption":"경계 정수 k=2일 때 y=√(x−2)는 x=2에서 시작해 증가하고 유리함수는 x=4 양쪽에서 각각 감소한다. 왼쪽 구간 [2,5/2]과 오른쪽 구간 (4,∞)에서 각각 한 번씩 교차한다.",
+  "accessibilityDescription":"증가하는 제곱근 곡선과 x=4에서 갈라지는 감소 유리함수의 두 가지를 같은 좌표축에 표시한다. 왼쪽과 오른쪽에 교차가 각각 하나씩 존재하는 위치 관계가 보인다.",
+  "sourceConditions":[
+    {"id":"m16s1","condition":"해설의 최댓값 경계 k=2에서 h(x)=sqrt(x−2), 정의역 x≥2","mappedTo":["graphPlan.curves.0","graphPlan.axisTickValues.x"]},
+    {"id":"m16s2","condition":"g(x)=2+3/(x−4), x≤5/2 또는 x>4에서 음이 아닌 값; 각 구간 감소","mappedTo":["graphPlan.curves.1","graphPlan.axisTickValues.x"]}
+  ],
+  "newVisualInformation":["sqrt(x−2)의 자연 시작점과 유리함수의 수직점근선 x=4를 실제 두 곡선과 눈금으로 표현한다.","서로 단조 방향이 반대여서 좌우 두 구간에 각 한 번씩 교차하는 구조를 보여 준다."]
+}

@@ -1,0 +1,12 @@
+{
+  "capability":"polynomial-spike-v1",
+  "sourceQuote":"$t=3$ 또는 $t=-1$이다.",
+  "graphPlan":{"family":"polynomial","coefficients":["-3","4","2","-4","1"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[-2,4],"viewport":[-2,4,-5,8],"requiredPoints":[{"id":"A","x":-1,"y":0},{"id":"B","x":1,"y":0},{"id":"C","x":3,"y":0}],"axisTickValues":{"x":[],"y":[]}},
+  "caption":"사차식 (x²−2x)²−2(x²−2x)−3은 x=−1과 x=3에서 축을 통과하고 x=1에서 축과 접한다. 중근을 포함해 네 실근이다.",
+  "accessibilityDescription":"사차함수 그래프가 x축과 만나는 −1과 3은 가로지르고, 중근 1에서는 x축을 스치고 돌아가는 모습을 나타낸다.",
+  "sourceConditions":[
+    {"id":"GD19A","condition":"주어진 식을 전개하면 x⁴−4x³+2x²+4x−3이다.","mappedTo":["graphPlan.coefficients","graphPlan.sourceDomain"]},
+    {"id":"GD19B","condition":"t=x²−2x를 대입하면 (t−3)(t+1)=0이고, 근은 −1,1(중근),3이다.","mappedTo":["graphPlan.requiredPoints.0","graphPlan.requiredPoints.1","graphPlan.requiredPoints.2"]}
+  ],
+  "newVisualInformation":["단순 근 나열과 달리 중근 x=1의 접촉과 양쪽 단순근의 축 통과를 곡선으로 구분한다."]
+}

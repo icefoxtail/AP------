@@ -1,0 +1,378 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "3"
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "div",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "mul",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "sqrt",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "3"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "add",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "5"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "33"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "integer",
+                "value": "6"
+              }
+            ]
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "neg",
+            "args": [
+              {
+                "kind": "expression",
+                "op": "div",
+                "args": [
+                  {
+                    "kind": "expression",
+                    "op": "add",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "9"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "33"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angDBE",
+        "refs": [
+          "D",
+          "B",
+          "E"
+        ],
+        "value": 30,
+        "label": "30",
+        "labelKind": "DEGREE",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "bd",
+        "ownerSegment": "sBD",
+        "text": "2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bd2",
+        "ownerSegment": "sBC",
+        "text": "2√3",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "k",
+        "points": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 430
+  },
+  "caption": "해설: 넓이비 4:1을 만족하는 배치 중 한 경우의 각의 이등분선 AE와 교차 현 BD.",
+  "accessibilityDescription": "해설: 넓이비 4:1을 만족하는 배치 중 한 경우의 각의 이등분선 AE와 교차 현 BD.",
+  "sourceQuote": "조건 (나)에서 $\\overline{BD} = R = 2$이므로 현 $BD$에 대한 중심각은 $60^\\circ$, 원주각은 $\\angle BAD = 30^\\circ$이다.  \n조건 (다)에 의해 $AE$는 $\\angle A$의 이등분선이므로 $\\angle BAC = 60^\\circ$이다.  \n$\\overline{AB} = c$, $\\overline{AC} = b$라 하면 코사인법칙과 조건 (라)에 의해  \n$$\\overline{BC}^2 = b^2 + c^2 - 2bc\\cos 60^\\circ = b^2 + c^2 - bc = 12 \\implies \\overline{BC} = 2\\sqrt{3}$$  \n$\\triangle ACE \\sim \\triangle BDE$ (AA 닮음)이고 닮음비가 $b : 2$이므로 넓이의 비는 $b^2 : 4$이다.  \n따라서 $\\triangle BDE = \\triangle ABC \\cdot \\frac{b}{b+c} \\cdot \\frac{4}{b^2} = \\triangle ABC \\cdot \\frac{4}{b(b+c)}$이다.  \n조건 $\\triangle ABC = 4\\triangle BDE$에서 $b(b+c) = 16 \\implies c = \\frac{16 - b^2}{b}$이다.  \n이를 $b^2 + c^2 - bc = 12$에 대입하고 $t = b^2$이라 하면  \n$$t + \\frac{(16 - t)^2}{t} - (16 - t) = 12 \\implies 3t^2 - 60t + 256 = 0$$  \n두 근 $t_1, t_2$는 $0 < t_1, t_2 < 16$을 만족하며 $t_1 + t_2 = 20$, $t_1 t_2 = \\frac{256}{3}$이다.  \n한편 $\\overline{BE} = \\frac{2\\sqrt{3}c}{b+c} = \\frac{2\\sqrt{3}(16 - t)}{16} = \\frac{\\sqrt{3}}{8}(16 - t)$이므로 모든 $\\overline{BE}$의 곱은  \n$$\\frac{3}{64}(16 - t_1)(16 - t_2) = \\frac{3}{64}\\left(256 - 16 \\cdot 20 + \\frac{256}{3}\\right) = \\frac{3}{64} \\cdot \\frac{64}{3} = 1$$",
+  "sourceConditions": [
+    {
+      "id": "src18problem",
+      "condition": "R=BD=2; ∠DBE=30°; AB/AC=BE/CE; AB²+AC²−AB·AC=12; [ABC]=4[BDE]",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "sAB",
+        "sAC",
+        "sBC",
+        "sAD",
+        "sBD",
+        "k"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "BC=2√3 및 E의 내분 관계와 넓이비를 실제 도형으로 검산한 첫 번째 분기"
+  ]
+}

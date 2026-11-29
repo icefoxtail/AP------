@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      7,
+      -16,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-7",
+          "7"
+        ],
+        "label": "y=-x^2/4"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "계수 절댓값 1/4가 3보다 작아 y=−x²/4가 더 넓은 포물선이다.",
+  "accessibilityDescription": "계수 절댓값 1/4가 3보다 작아 y=−x²/4가 더 넓은 포물선이다.",
+  "newVisualInformation": [
+    "원문 함수들의 계수·비교 관계를 각각의 실제 곡선으로 그린다."
+  ],
+  "sourceQuote": "다음은 이차함수 $y=-\\frac{1}{4}x^2$의 그래프에 대한 설명이다. **옳지 않은** 것을 찾으면? [3점]",
+  "sourceConditions": [
+    {
+      "id": "wide",
+      "condition": "y=−x²/4",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "narrow",
+      "condition": "y=−3x²",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "pass",
+      "condition": "(2,−1) 통과",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

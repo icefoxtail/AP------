@@ -1,0 +1,28 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "직선 $BC$의 기울기는 $1$이므로 $y=x+3$이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"1"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"L","op":"LINE_THROUGH","inputs":["B","C"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"M","op":"PERPENDICULAR_FOOT","inputs":["A","L"],"args":{},"outputType":"POINT","factRole":"CONCLUSION"}
+    ]
+  },
+  "coordinateCanvas":{"width":640,"height":500},
+  "displayPoints":["A","B","C","M"],
+  "displayLines":["L"],
+  "displaySegments":[{"id":"AM","refs":["A","M"]},{"id":"BM","refs":["B","M"]}],
+  "rightAngles":[{"id":"R1","refs":["A","M","B"],"factRole":"DERIVED_INTERMEDIATE"}],
+  "coordinateLabels":["A","B","C","M"],
+  "caption":"B(0,3), C(4,7)을 지나는 직선 y=x+3에 A(4,1)에서 수선을 내리면 발 M=(1,4)이다. 따라서 a²+b²=17이다.",
+  "accessibilityDescription":"좌표평면에서 직선 BC, 점 A와 수선의 발 M, 선분 AM 및 M의 직각 표식과 M의 좌표를 표시한다.",
+  "sourceConditions":[
+    {"id":"SC12A","condition":"A(4,1), B(0,3), C(4,7)은 원문 좌표이다.","mappedTo":["mathPlan.nodes.0","mathPlan.nodes.1","mathPlan.nodes.2","coordinateLabels"]},
+    {"id":"SC12B","condition":"M은 A에서 BC로 내린 수선의 발이며 (1,4)이다.","mappedTo":["mathPlan.nodes.3","mathPlan.nodes.4","displaySegments.0","rightAngles.0","coordinateLabels.3"]}
+  ],
+  "newVisualInformation":["점 M이 직선 BC 위에 있고 AM과 BC가 직교하는 실제 기하 관계를 확인한다.","해설에서 확정한 M의 좌표와 그 수선의 발 위치를 대응시킨다."]
+}

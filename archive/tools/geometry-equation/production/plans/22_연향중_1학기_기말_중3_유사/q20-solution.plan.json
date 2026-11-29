@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      7,
+      -14,
+      14
+    ],
+    "curves": [
+      {
+        "id": "given",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/3"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=-1/3x^2"
+      },
+      {
+        "id": "mirror",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=1/3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Given",
+          "x": "3",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "Answer",
+          "x": "6",
+          "y": "12",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "(3,−3)을 지나는 y=−1/3x²와 x축 대칭인 y=1/3x²을 그리면 (6,12)를 지나므로 k=12다.",
+  "accessibilityDescription": "원점을 공유하는 위아래 대칭 포물선에 주어진 점 (3,−3)과 답 점 (6,12)이 보인다.",
+  "newVisualInformation": [
+    "x축 대칭은 함수의 계수 부호만 바뀐다는 사실을 두 실제 곡선과 점으로 보인다."
+  ],
+  "sourceQuote": "원점을 꼭짓점으로 하는 이차함수 $y=ax^2$의 그래프가 점 $(3, -3)$을 지난다. 이 이차함수의 그래프와 $x$축에 대칭인 그래",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "주어진 (3,−3)에 맞는 a=−1/3",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "mirror",
+      "condition": "반사곡선 +1/3x²과 (6,12)",
+      "mappedTo": [
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ]
+}

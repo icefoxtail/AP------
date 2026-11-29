@@ -1,0 +1,95 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-9",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": [
+        "-9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-9",
+          "coordinates": true
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "f(x)=a(x+3)(x-3), f(0)=-9로 a=1, 따라서 f(4)=7.",
+  "accessibilityDescription": "f(x)=a(x+3)(x-3), f(0)=-9로 a=1, 따라서 f(4)=7.",
+  "newVisualInformation": [
+    "문제축 작도 위에 독립 풀이의 중간 좌표·관계 표시"
+  ],
+  "sourceQuote": "아래 그림과 같은 그래프를 나타내는 이차함수의 식을 $y = f(x)$라 할 때, $f(4)$의 값은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "points L의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "points R의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c5",
+      "condition": "points Y의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

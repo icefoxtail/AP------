@@ -1,0 +1,21 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric", "function": "SIN", "coefficients": ["1/4", "2", "-1"], "phasePi": "1/3",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["-1/6", "5/6"], "states": ["CLOSED", "CLOSED"]},
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {"x": ["1/12", "7/12"], "y": ["-3/4", "-1", "-5/4"]},
+    "displaySize": "full"
+  },
+  "sourceQuote": "함수 $y = \\dfrac{1}{4}\\sin",
+  "caption": "사인함수의 진폭은 1/4이고 중심선은 y=-1이다. 한 주기 π 안에서 최고점과 최저점을 보인다.",
+  "accessibilityDescription": "π 길이의 구간 안에 위아래로 1/4만큼 진동하는 사인곡선과 최고점·최저점이 표시된다.",
+  "sourceConditions": [
+    {"id": "amp", "condition": "사인 함수 앞의 계수는 1/4이다.", "mappedTo": "graphPlan.coefficients[0]"},
+    {"id": "freq", "condition": "사인의 각속도는 2이다.", "mappedTo": "graphPlan.coefficients[1]"},
+    {"id": "phase", "condition": "위상 이동은 π/3이다.", "mappedTo": "graphPlan.phasePi"},
+    {"id": "vert", "condition": "세로로 -1만큼 평행이동했다.", "mappedTo": "graphPlan.coefficients[2]"}
+  ],
+  "newVisualInformation": ["진폭, 중심선 및 정확한 주기의 관계", "한 주기에 있는 최고점과 최저점"]
+}

@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -11,
+      2
+    ],
+    "curves": [
+      {
+        "id": "given",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-x^2"
+      },
+      {
+        "id": "wide",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2/5"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-(2/5)x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "계수가 음수이고 절댓값이 1보다 작은 a=−2/5의 포물선은 y=−x²보다 폭이 넓다.",
+  "accessibilityDescription": "계수가 음수이고 절댓값이 1보다 작은 a=−2/5의 포물선은 y=−x²보다 폭이 넓다.",
+  "newVisualInformation": [
+    "두 실제 함수의 계수·평행이동과 교점 또는 기준점을 엔진의 독립 곡선·점 데이터로 결속한다."
+  ],
+  "sourceQuote": "이차함수 $y=ax^2$의 그래프가 위로 볼록하고, $y=-x^2$의 그래프보다 폭이 넓을 때, 다음 중 이 그래프의 식이 될 수 있는 것은? [3점]",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "기준 그래프 y=−x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "wide",
+      "condition": "정답 후보 a=−2/5",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $f(x) = \\sqrt{ax+b} - 2$",
+  "graphPlan":{"family":"multi-curve","viewport":[-3,11,-4,12],"curves":[{"id":"f","kind":"SQRT","radicand":["1","3"],"offset":"-2","domain":["-1/3","11"],"color":"BLUE","label":"f(x)"},{"id":"inv","kind":"Y_OF_X","coefficients":["1","4/3","1/3"],"domain":["-2","4"],"color":"WARM","label":"f^-1(x)"},{"id":"diag","kind":"LINE","coefficients":["0","1"],"domain":["-3","11"],"style":"DASHED","label":"y=x"}],"axisTickValues":{"x":["3","5","8"],"y":["2","3","8"]},"overlays":{"points":[{"id":"P","x":"5","y":"2"},{"id":"Q","x":"8","y":"3"},{"id":"R","x":"3","y":"8"}]}}
+  ,"caption":"두 조건에서 a=3, b=1이다. f는 (5,2),(8,3)을 지나고 역함수는 (3,8)을 지난다. (8,3)과 (3,8)은 y=x 대칭쌍이다.",
+  "accessibilityDescription":"√(3x+1)−2와 그 역함수, 대칭선 y=x 및 주어진 세 점을 하나의 좌표계에 나타낸다.",
+  "sourceConditions":[{"id":"h19s1","condition":"f(5)=2, f(8)=3에서 a=3,b=1","mappedTo":["graphPlan.curves.0","graphPlan.overlays.points.0","graphPlan.overlays.points.1"]},{"id":"h19s2","condition":"역함수 (3,8)과 원함수 (8,3) y=x 대칭","mappedTo":["graphPlan.curves.1","graphPlan.curves.2","graphPlan.overlays.points.1","graphPlan.overlays.points.2"]}],
+  "newVisualInformation":["역함수의 주어진 점을 원함수의 점으로 옮기는 축대칭 관계를 실제 곡선 위에서 확인한다."]
+}

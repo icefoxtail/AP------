@@ -1,0 +1,28 @@
+{
+  "capability":"construction-spike-v1",
+  "sourceQuote":"아래 그림의 영역 $\\mathrm{A}$, $\\mathrm{B}$, $\\mathrm{C}$, $\\mathrm{D}$, $\\mathrm{E}$, $\\mathrm{F}$, $\\mathrm{G}$ $7$개",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"O0","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O1","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O2","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"-6"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O3","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"-12"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O4","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-12"},{"kind":"integer","value":"-6"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O5","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-12"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I0","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"5"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I1","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"-4"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I2","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"-4"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["O0","O1","O2","O3","O4","O5","I0","I1","I2"],
+  "hiddenPointNames":["O0","O1","O2","O3","O4","O5","I0","I1","I2"],"hiddenPointStyle":"NONE",
+  "displaySegments":[
+    {"id":"outerA","refs":["O0","O1"]},{"id":"outerB","refs":["O1","O2"]},{"id":"outerC","refs":["O2","O3"]},{"id":"outerD","refs":["O3","O4"]},{"id":"outerE","refs":["O4","O5"]},{"id":"outerF","refs":["O5","O0"]},
+    {"id":"centerB","refs":["I0","I1"]},{"id":"centerD","refs":["I1","I2"]},{"id":"centerF","refs":["I2","I0"]},
+    {"id":"spokeA0","refs":["O0","I0"]},{"id":"spokeA1","refs":["O1","I0"]},{"id":"spokeC0","refs":["O2","I1"]},{"id":"spokeC1","refs":["O3","I1"]},{"id":"spokeE0","refs":["O4","I2"]},{"id":"spokeE1","refs":["O5","I2"]}
+  ],
+  "coordinateCanvas":{"width":650,"height":600},
+  "planeMarks":{"textLabels":[{"id":"A","at":[4,8],"text":"A"},{"id":"B","at":[8,0],"text":"B"},{"id":"C","at":[7,-8],"text":"C"},{"id":"D","at":[-3,-8],"text":"D"},{"id":"E","at":[-10,-1],"text":"E"},{"id":"F","at":[-6,5],"text":"F"},{"id":"G","at":[0,-1],"text":"G"}]},
+  "caption":"A–B–C–D–E–F–A가 여섯 칸의 바깥 고리를 만들고, 가운데 G는 B·D·F와만 변을 공유하는 일곱 영역의 인접 도식이다. 아직 색은 칠하지 않았다.",
+  "accessibilityDescription":"바깥 여섯 영역 A B C D E F가 원형으로 차례로 인접한다. 내부 삼각형 G의 세 변은 B D F와 각각 닿고 A C E는 내부 삼각형의 꼭짓점에만 닿는다.",
+  "sourceConditions":[{"id":"d17p1","condition":"둘레 A-B-C-D-E-F-A의 여섯 연속 인접 관계","mappedTo":["displaySegments.0","displaySegments.1","displaySegments.2","displaySegments.3","displaySegments.4","displaySegments.5","displaySegments.9","displaySegments.10","displaySegments.11","displaySegments.12","displaySegments.13","displaySegments.14"]},{"id":"d17p2","condition":"가운데 G가 B,D,F와 세 변을 공유하지만 A,C,E와는 변을 공유하지 않음","mappedTo":["displaySegments.6","displaySegments.7","displaySegments.8","mathPlan.nodes.6","mathPlan.nodes.7","mathPlan.nodes.8"]},{"id":"d17p3","condition":"일곱 영역 A~G의 문자 표식은 색 또는 경우의 수를 나타내지 않음","mappedTo":["planeMarks.textLabels.0","planeMarks.textLabels.1","planeMarks.textLabels.2","planeMarks.textLabels.3","planeMarks.textLabels.4","planeMarks.textLabels.5","planeMarks.textLabels.6"]}],
+  "newVisualInformation":["가운데 영역이 선택적으로 세 영역과 접하는 인접 관계를 실제 삼각형 경계와 분할선으로 표현한다.","색 선택이나 정답을 드러내지 않은 원문 조건만 일곱 영역 문자로 표시한다."]
+}

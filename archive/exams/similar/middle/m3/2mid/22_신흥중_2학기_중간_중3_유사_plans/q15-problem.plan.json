@@ -1,77 +1,235 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "B",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "C",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 5.657,
-        "y": 0
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "128"
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "45"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BCL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "X"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BCCIRCLE",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "128"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "BCSET",
+        "op": "INTERSECTION",
+        "inputs": [
+          "BCL",
+          "BCCIRCLE"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "BCSET"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "B",
+            "Y"
+          ],
+          "sign": -1
+        }
       }
-    },
-    {
-      "id": "A",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 4,
-        "y": 4
+    ]
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 45,
+        "label": "45",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
-    },
+    ],
+    "equalLengths": [
+      {
+        "id": "eqFold",
+        "count": 1,
+        "segments": [
+          "AB",
+          "BC"
+        ]
+      }
+    ]
+  },
+  "caption": "세로 길이가 8cm인 직사각형 종이를 접어 만든 이등변삼각형 ABC (각 ABC=45도)",
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "X",
+    "Y"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
     {
       "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "A",
         "B"
       ]
     },
     {
       "id": "BC",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "B",
         "C"
       ]
     },
     {
       "id": "CA",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "A"
       ]
     }
   ],
-  "planeMarks": {
-    "angleArcs": [
-      {
-        "vertex": "B",
-        "ray1": "C",
-        "ray2": "A",
-        "label": "45°"
-      }
-    ],
-    "equalSegments": [
-      [
-        [
-          "A",
-          "B"
-        ],
-        [
-          "B",
-          "C"
-        ]
-      ]
-    ]
-  },
-  "caption": "세로 길이가 8cm인 직사각형 종이를 접어 만든 이등변삼각형 ABC (각 ABC=45도)"
+  "rightAngles": [],
+  "hiddenPointNames": [
+    "X",
+    "Y"
+  ],
+  "hiddenPointStyle": "NONE",
+  "accessibilityDescription": "접은 삼각형 ABC에서 AB와 BC가 같고, B에서 두 변이 이루는 각은 45도이다.",
+  "sourceQuote": "다음 그림은 세로의 길이가 $8\\text{ cm}$인 직사각형 모양의 종이를 접은 것이다. $\\angle\\mathrm{ABC} = 45^\\circ$일 때, $\\triangle\\mathrm{ABC}$의 넓이는?",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 그림은 세로의 길이가 $8\\text{ cm}$인 직사각형 모양의 종이를 접은 것이다. $\\angle\\mathrm{ABC} = 45^\\circ$일 때, $\\triangle\\mathrm{ABC}$의 넓이는?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "접은 종이에서 생긴 AB=BC와 각 ABC=45도의 관계."
+  ]
 }

@@ -1,0 +1,27 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": ["1", "2", "0"],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": ["0", "1"],
+      "states": ["CLOSED", "OPEN"]
+    },
+    "referenceLines": [{"id": "h", "y": "-1/4", "intersectionCount": 2}],
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {"x": ["1/2"], "y": ["-1/4", "-1", "1"]}
+  },
+  "caption": "0 이상 π 미만에서 코사인 곡선과 높이 -1/4인 수평선의 두 교점이 π/2를 중심으로 대칭임을 보여 준다.",
+  "accessibilityDescription": "0 이상 π 미만에서 y=cos(2x)와 y=-1/4의 교점 두 개, 가운데 π/2의 눈금이 보인다.",
+  "sourceQuote": "방정식 $\\cos 2x = -\\frac{1}{4}$의 두 근",
+  "sourceConditions": [
+    {"id": "domain", "condition": "0≤x<π", "mappedTo": "graphPlan.sourceDomain"},
+    {"id": "equation", "condition": "cos(2x)=-1/4", "mappedTo": "graphPlan.function,graphPlan.coefficients,graphPlan.referenceLines[0]"},
+    {"id": "roots", "condition": "서로 다른 두 근의 대칭 관계", "mappedTo": "graphPlan.referenceLines[0].intersectionCount,graphPlan.axisTickValues.x"}
+  ],
+  "newVisualInformation": ["수평선과 코사인 곡선의 교점 두 개", "두 근의 합이 π가 되는 대칭 배치"]
+}

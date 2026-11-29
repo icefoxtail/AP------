@@ -1,0 +1,54 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "l1", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "3"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "3"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "l2", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "1"}, "b": {"kind": "integer", "value": "-3"}, "c": {"kind": "integer", "value": "-9"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "A", "op": "TRANSLATE_POINT", "inputs": ["O"], "args": {"dx": {"kind": "integer", "value": "0"}, "dy": {"kind": "integer", "value": "-3"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "B", "op": "TRANSLATE_POINT", "inputs": ["O"], "args": {"dx": {"kind": "integer", "value": "-1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "C", "op": "TRANSLATE_POINT", "inputs": ["O"], "args": {"dx": {"kind": "integer", "value": "9"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "M", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "k", "op": "CIRCLE_THROUGH_POINT", "inputs": ["M", "B"], "args": {}, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "16"}, "dy": {"kind": "integer", "value": "12"}}, "outputType": "POINT", "factRole": "CONCLUSION"},
+      {"id": "Q", "op": "CENTROID", "inputs": ["P", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "CONCLUSION"}
+    ]
+  },
+  "displayPoints": ["O", "A", "B", "C", "M", "P", "Q"],
+  "displayLines": ["l1", "l2"],
+  "displayCircles": ["k"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sAC", "refs": ["A", "C"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sPB", "refs": ["P", "B"]},
+    {"id": "sPC", "refs": ["P", "C"]},
+    {"id": "sPM", "refs": ["P", "M"], "emphasis": "ACCENT"}
+  ],
+  "coordinateLabels": ["A", "B", "C", "M", "P", "Q"],
+  "coordinatePlacement": "PANEL",
+  "axisTickValues": {"x": ["-1", "4", "9", "16"], "y": ["-3", "3", "9"]},
+  "coordinateCanvas": {"width": 720, "height": 360},
+  "sourceQuote": "$Q$는 삼각형 $PBC$의 무게중심이므로",
+  "caption": "삼각형 ABC의 외접원 위 무게중심 Q와 삼각형 PBC의 중선 PM",
+  "accessibilityDescription": "두 주어진 직선이 A에서 직각으로 만나는 삼각형 ABC와 BC를 지름으로 하는 원, 원 위 무게중심 Q와 제1사분면의 P를 잇는 중선 PM을 나타낸 좌표 그림.",
+  "sourceConditions": [
+    {"id": "given-lines", "condition": "주어진 l1:3x+y+3=0, l2:x-3y-9=0; A는 두 직선의 교점 (0,-3)", "mappedTo": ["mathPlan.nodes[1].args", "mathPlan.nodes[2].args", "mathPlan.nodes[3].inputs", "mathPlan.nodes[3].args", "displayLines[0]", "displayLines[1]"]},
+    {"id": "axis-intercepts", "condition": "l1, l2의 x축 교점 B=(-1,0), C=(9,0), BC 길이 10", "mappedTo": ["mathPlan.nodes[4].args", "mathPlan.nodes[5].args", "displaySegments[2].refs"]},
+    {"id": "circumcircle", "condition": "AB와 AC가 수직이므로 BC가 외접원의 지름, 중심 M=(4,0), 반지름 5", "mappedTo": ["mathPlan.nodes[6].inputs", "mathPlan.nodes[7].inputs", "displayCircles[0]"]},
+    {"id": "area-and-quadrant", "condition": "삼각형 ABC의 넓이 15, PBC는 세 배인 45, P는 제1사분면이므로 P=(16,9); A에서 P까지 이동량 (16,12)", "mappedTo": ["mathPlan.nodes[8].inputs", "mathPlan.nodes[8].args", "coordinateLabels[4]", "displaySegments[3]", "displaySegments[4]"]},
+    {"id": "centroid-on-circle", "condition": "Q는 PBC의 무게중심, Q=((16-1+9)/3,9/3)=(8,3); (8-4)^2+3^2=5^2", "mappedTo": ["mathPlan.nodes[9].inputs", "mathPlan.nodes[9].op", "coordinateLabels[5]", "displaySegments[5].refs"]},
+    {"id": "median", "condition": "M은 BC의 중점이므로 P,M,Q는 동일한 중선 위에 있으며 PQ:QM=2:1", "mappedTo": ["mathPlan.nodes[6]", "mathPlan.nodes[9]", "displaySegments[5].emphasis"]}
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG가 그리지 않은 제1사분면의 P와 외접원 위의 Q를 실제 무게중심 계산 노드로 표시한다.",
+    "P에서 BC의 중점 M으로 이어지는 중선 PM을 강조해 Q가 그 선분의 2:1 위치에 있음을 점과 선으로 전달한다.",
+    "주어진 두 직선과 ABC의 외접원, 삼각형 PBC를 동일 좌표평면에 놓고 Q가 원 위에 놓이는 조건을 동시에 검증 가능하게 한다."
+  ]
+}

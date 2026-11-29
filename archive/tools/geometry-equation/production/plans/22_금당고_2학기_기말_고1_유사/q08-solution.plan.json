@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "함수 $y = \\sqrt{2x - 6} + 3$과 그 역함수의 그래프는 서로 다른 두 점에서 만난다. 이때 두 교점 사이의",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      9,
+      0,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "-6",
+          "2"
+        ],
+        "offset": "3",
+        "domain": [
+          "3",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "inv",
+        "color": "WARM",
+        "label": "g(x)",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "15/2",
+          "-3",
+          "1/2"
+        ],
+        "domain": [
+          "3",
+          "6"
+        ]
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "color": "GREEN",
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "5"
+      ],
+      "y": [
+        "3",
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "3"
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "원함수와 역함수의 교점 A(3,3),B(5,5)가 모두 y=x 위에 있어 선분 AB의 길이는 2√2, 기울기는 1이다.",
+  "accessibilityDescription": "증가하는 제곱근 곡선과 역곡선이 y=x 위 두 점 (3,3),(5,5)에서 만나고 두 점을 연결한 선분이 표시돼 있다.",
+  "sourceConditions": [
+    {
+      "id": "s8s1",
+      "condition": "주어진 f(x)=√(2x−6)+3",
+      "mappedTo": [
+        "graphPlan.curves.0.radicand",
+        "graphPlan.curves.0.offset"
+      ]
+    },
+    {
+      "id": "s8s2",
+      "condition": "원함수·역함수의 y=x 대칭",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.2"
+      ]
+    },
+    {
+      "id": "s8s3",
+      "condition": "두 교점과 거리·기울기",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.segments.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원곡선과 역곡선이 대각선 위에서 두 번 교차하는 실제 관계를 보여 준다."
+  ]
+}

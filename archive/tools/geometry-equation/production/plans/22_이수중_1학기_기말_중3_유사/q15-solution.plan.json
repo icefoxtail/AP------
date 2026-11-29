@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "-8",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "점 (2,−8)을 대입하면 a=−2, 따라서 b=−2이고 ab=4이다.",
+  "accessibilityDescription": "점 (2,−8)을 대입하면 a=−2, 따라서 b=−2이고 ab=4이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "이차함수 $y = ax^2$의 그래프가 두 점 $(2, -8)$, $(-1, b)$를 지날 때, $ab$의 값은? (단, $a$는 상수) [3점]",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (0,0)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "A=(2, -8)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "B=(-1, -2)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

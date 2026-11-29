@@ -1,0 +1,174 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Pprime",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "X",
+    "P",
+    "Pprime"
+  ],
+  "pointNames": {
+    "Pprime": "P′"
+  },
+  "displaySegments": [
+    {
+      "id": "rOP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "rOPp",
+      "refs": [
+        "O",
+        "Pprime"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "alpha",
+        "refs": [
+          "X",
+          "O",
+          "P"
+        ],
+        "value": 45,
+        "label": "α",
+        "style": "ARC",
+        "arcs": 1,
+        "side": "INNER"
+      },
+      {
+        "id": "supplement",
+        "refs": [
+          "X",
+          "O",
+          "Pprime"
+        ],
+        "value": 135,
+        "label": "(180-α)",
+        "style": "ARC",
+        "arcs": 1,
+        "side": "INNER",
+        "ring": 2
+      }
+    ]
+  },
+  "caption": "동경 OP와 OP′가 y축에 대칭이므로 기준각 α와 180°−α의 합은 180°이다.",
+  "accessibilityDescription": "원점에서 제1사분면과 제2사분면으로 향하는 대칭 동경과 α, 180도에서 α를 뺀 각이 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "p1",
+      "condition": "OP는 제1사분면, OP′는 제2사분면",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "p2",
+      "condition": "두 동경은 y축에 대해 대칭",
+      "mappedTo": "mathPlan.nodes[P,Pprime]"
+    },
+    {
+      "id": "p3",
+      "condition": "시초선 OX와 OP 사이의 각 α",
+      "mappedTo": "planeMarks.angles[alpha]"
+    },
+    {
+      "id": "s1",
+      "condition": "일반각의 합은 360°(l+m)+180°",
+      "mappedTo": "planeMarks.angles"
+    }
+  ],
+  "newVisualInformation": [
+    "대표 도식에서 두 동경의 기준각 α와 180°−α를 함께 표시해 합이 180°임을 풀이에 연결한다."
+  ]
+}

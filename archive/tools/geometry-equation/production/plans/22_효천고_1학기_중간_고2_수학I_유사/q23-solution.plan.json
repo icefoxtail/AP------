@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-16",
+          "10",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        2,
+        8
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      2,
+      8
+    ],
+    "viewport": [
+      1,
+      9,
+      -1,
+      10
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 5,
+        "y": 9
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "5",
+        "8"
+      ],
+      "y": [
+        "9"
+      ]
+    }
+  },
+  "caption": "로그의 진수 h(x)=(x−2)(8−x)는 2<x<8에서 x=5일 때 최대가 된다.",
+  "accessibilityDescription": "x=2, 8에서는 열린 점으로 표시되고 그 사이의 아래로 열린 포물선 h(x)가 x=5에서 높이 9를 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "log-domain",
+      "condition": "x-2>0과 8-x>0에 의해 2<x<8",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "quadratic-argument",
+      "condition": "로그 진수 h(x)=−x²+10x−16",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "진수 최대 h(5)=9",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "로그 함수가 증가하므로 진수 포물선의 꼭짓점에서 y의 최대가 결정됨을 확인한다."
+  ]
+}

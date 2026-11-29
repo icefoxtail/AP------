@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -9,
+      9,
+      -7,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "8",
+          "3"
+        ],
+        "denominator": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-9",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "7",
+          "-1"
+        ],
+        "denominator": [
+          "-5",
+          "1"
+        ],
+        "domain": [
+          "-9",
+          "9"
+        ],
+        "color": "WARM",
+        "label": "g"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "5",
+          "y": "-1",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 유리함수의 점근선 교점 P(-2,3)와 Q(5,-1)를 점선으로 연결한다. 이동량은 가로 7, 세로 -4이다.",
+  "accessibilityDescription": "두 유리함수의 점근선 교점 P(-2,3)와 Q(5,-1)를 점선으로 연결한다. 이동량은 가로 7, 세로 -4이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "원래 함수를 정리하면 $y=\\dfrac{3x+8}{x+2}=3+\\dfrac2{x+2}$이다. 점근선은 $x=-2$, $y=3$이다.\n이동한 함수는 $y=\\dfrac{-x+7}{x-5}=-1+\\dfrac2{x-5}$이고 점근선은 $x=5$, $y=-1$이다.\n따라서 오른쪽으로 $7$만큼, 아래로 $4$만큼 이동했으므로 $p=7$, $q=-4$이다.\n$p+q=3$이므로 정답은 ③이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "두 유리함수의 점근선 교점 P(-2,3)와 Q(5,-1)를 점선으로 연결한다. 이동량은 가로 7, 세로 -4이다."
+  ]
+}

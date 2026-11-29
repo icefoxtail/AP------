@@ -1,0 +1,51 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "그림과 같이 네 점 $O(0,0)$, $A(0,11)$, $B(-14,11)$, $C(-14,0)$을 꼭짓점으로 하는 직사각형",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "11"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-14"}, {"kind": "integer", "value": "11"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-14"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-2"}, {"kind": "integer", "value": "3"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "edgeR", "op": "LINE_THROUGH", "inputs": ["O", "A"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "edgeT", "op": "LINE_THROUGH", "inputs": ["A", "B"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "edgeL", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "edgeB", "op": "LINE_THROUGH", "inputs": ["C", "O"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P1", "op": "LINE_REFLECTION", "inputs": ["P", "edgeR"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P2", "op": "LINE_REFLECTION", "inputs": ["P", "edgeT"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P3", "op": "LINE_REFLECTION", "inputs": ["P", "edgeL"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P4", "op": "LINE_REFLECTION", "inputs": ["P", "edgeB"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "h", "op": "LINE_THROUGH", "inputs": ["P1", "P3"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "v", "op": "LINE_THROUGH", "inputs": ["P2", "P4"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Mx", "op": "MIDPOINT", "inputs": ["P1", "P3"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "My", "op": "MIDPOINT", "inputs": ["P2", "P4"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "bx", "op": "PERPENDICULAR_THROUGH", "inputs": ["Mx", "h"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "by", "op": "PERPENDICULAR_THROUGH", "inputs": ["My", "v"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Q", "op": "LINE_INTERSECTION", "inputs": ["bx", "by"], "args": {}, "outputType": "POINT", "factRole": "CONCLUSION"}
+    ]
+  },
+  "coordinateCanvas": {"width": 720, "height": 540},
+  "displayPoints": ["O", "A", "B", "C", "P", "Q", "P1", "P2", "P3", "P4"],
+  "displayLines": ["bx", "by"],
+  "pointNames": {"P1": "P_1", "P2": "P_2", "P3": "P_3", "P4": "P_4"},
+  "displaySegments": [
+    {"id": "sOA", "refs": ["O", "A"]}, {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]}, {"id": "sCO", "refs": ["C", "O"]},
+    {"id": "sP1Q", "refs": ["P1", "Q"]}, {"id": "sP2Q", "refs": ["P2", "Q"]},
+    {"id": "sP3Q", "refs": ["P3", "Q"]}, {"id": "sP4Q", "refs": ["P4", "Q"]}
+  ],
+  "coordinateLabels": ["P", "Q"],
+  "planeMarks": {"equalLengths": [{"id": "eqPaths", "count": 1, "segments": ["sP1Q", "sP2Q", "sP3Q", "sP4Q"]}]},
+  "caption": "P를 직사각형의 네 변에 대칭이동한 P₁~P₄에서 Q(-12,8)까지의 거리는 모두 √221로 같다. 각 반사 경로의 두 구간 길이 합도 같다.",
+  "accessibilityDescription": "직사각형 OABC의 안쪽에 P와 Q가 있고 바깥쪽 네 방향에 P의 대칭점 네 개가 있다. 네 대칭점에서 Q까지 이어진 선분에 같은 길이 표식이 있다.",
+  "sourceConditions": [
+    {"id": "rectangle", "condition": "O(0,0), A(0,11), B(-14,11), C(-14,0)", "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1].args.coordinates", "mathPlan.nodes[2].args.coordinates", "mathPlan.nodes[3].args.coordinates", "displaySegments[0]", "displaySegments[1]", "displaySegments[2]", "displaySegments[3]"]},
+    {"id": "reflection", "condition": "P(-2,3)의 네 변 대칭점은 (2,3),(-2,19),(-26,3),(-2,-3)", "mappedTo": ["mathPlan.nodes[4]", "mathPlan.nodes[9]", "mathPlan.nodes[10]", "mathPlan.nodes[11]", "mathPlan.nodes[12]"]},
+    {"id": "bisectors", "condition": "대칭점의 두 쌍의 수직이등분선 x=-12와 y=8의 교점이 Q", "mappedTo": ["mathPlan.nodes[15]", "mathPlan.nodes[16]", "mathPlan.nodes[17]", "mathPlan.nodes[18]", "mathPlan.nodes[19]", "displayLines[0]", "displayLines[1]"]},
+    {"id": "equal", "condition": "네 대칭점에서 Q까지 거리의 제곱은 모두 221", "mappedTo": ["displaySegments[4]", "displaySegments[5]", "displaySegments[6]", "displaySegments[7]", "planeMarks.equalLengths[0]"]}
+  ],
+  "newVisualInformation": ["네 변에 대한 실제 반사점과, 두 쌍의 수직이등분선으로 얻은 Q 및 길이가 같은 네 직선 경로를 모두 표시한다."]
+}

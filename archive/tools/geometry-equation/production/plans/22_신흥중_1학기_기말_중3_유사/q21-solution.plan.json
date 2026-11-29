@@ -1,0 +1,64 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"M","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"N","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","P","Q"],
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sBC","refs":["B","C"]},
+    {"id":"sCD","refs":["C","D"]},
+    {"id":"sDA","refs":["D","A"]},
+    {"id":"dividerEF","refs":["E","F"]},
+    {"id":"dividerGH","refs":["G","H"]},
+    {"id":"dividerIJ","refs":["I","J"]},
+    {"id":"dividerKL","refs":["K","L"]},
+    {"id":"dividerMN","refs":["M","N"]},
+    {"id":"dividerPQ","refs":["P","Q"]}
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","P","Q"],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {"width": 720, "height": 540},
+  "planeMarks": {
+    "dimensions": [
+      {"id":"width","from":"A","to":"B","label":"x+4","side":"BELOW","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"height","from":"B","to":"C","label":"x+2","side":"RIGHT","factRole":"DERIVED_INTERMEDIATE"}
+    ],
+    "textLabels": [
+      {"id":"tileX2","at":[4,4],"text":"x²","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"tileX","at":[9,4],"text":"x","labelKind":"MATH","factRole":"GIVEN"},
+      {"id":"tileOne","at":[9,9],"text":"1","labelKind":"MATH","factRole":"GIVEN"}
+    ]
+  },
+  "caption": "x² 타일 하나, x 타일 여섯 개, 1 타일 여덟 개를 직사각형으로 재배열하면 가로 x+4, 세로 x+2가 된다.",
+  "accessibilityDescription": "왼쪽 아래 큰 정사각형 하나에 직사각형 여섯 개와 작은 정사각형 여덟 개가 맞닿아 큰 직사각형을 이루며 두 변에 x+4와 x+2가 적혀 있다.",
+  "newVisualInformation": ["해설에서만 원본의 흩어진 1+6+8개 타일을 1개의 큰 직사각형으로 배치하여 x²+6x+8=(x+2)(x+4)를 도식화한다.", "그림의 격자 좌표는 타일 상대 크기의 한 대표 비례모식도이지 변수 x의 새 조건이 아니다."],
+  "sourceQuote": "타일이 $x^2$이 $1$개, $x$가 $6$개, $1$이 $8$개",
+  "sourceConditions": [
+    {"id":"oneSquare","condition":"한 개의 x² 타일은 원점 옆 왼쪽 큰 사각형","mappedTo":["displaySegments[4]","displaySegments[5]"]},
+    {"id":"sixStrips","condition":"x 타일 6개: 오른쪽 4칸과 위쪽 2칸","mappedTo":["displaySegments[4]","displaySegments[5]","displaySegments[6]","displaySegments[7]","displaySegments[8]","displaySegments[9]"]},
+    {"id":"eightUnits","condition":"1 타일 8개: 오른쪽 위 4열 2행","mappedTo":["displaySegments[5]","displaySegments[6]","displaySegments[7]","displaySegments[8]","displaySegments[9]"]},
+    {"id":"factorSides","condition":"독립 인수분해 결과 큰 직사각형의 두 변 x+4, x+2","mappedTo":"planeMarks.dimensions"}
+  ]
+}

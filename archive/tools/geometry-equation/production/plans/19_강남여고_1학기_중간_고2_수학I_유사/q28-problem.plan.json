@@ -1,0 +1,271 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "rational",
+              "numerator": "40",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "Q",
+    "Y",
+    "A",
+    "B",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "OQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "OY",
+      "refs": [
+        "O",
+        "Y"
+      ]
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "PQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateLabels": [],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "hiddenPointNames": [
+    "Y"
+  ],
+  "rightAngles": [
+    {
+      "id": "raB",
+      "refs": [
+        "A",
+        "B",
+        "Q"
+      ]
+    },
+    {
+      "id": "raQ",
+      "refs": [
+        "O",
+        "Q",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcQY",
+        "circle": "K",
+        "center": "O",
+        "from": "Q",
+        "to": "Y",
+        "side": "CCW"
+      }
+    ],
+    "angles": [
+      {
+        "id": "theta",
+        "refs": [
+          "Q",
+          "O",
+          "A"
+        ],
+        "value": 53.13,
+        "label": "θ",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "radiusOQ",
+        "ownerSegment": "OQ",
+        "text": "r",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "반지름 r인 사분원의 호 위 A와 x축 수선발 B, 직선 OA와 x=r의 교점 P를 표시한 대표 도식",
+  "accessibilityDescription": "제1사분면 사분원에서 OQ는 반지름이고, A에서 x축으로 내린 수선 AB 및 Q를 지나는 수직선 PQ가 그려져 있다. OA의 직선과 PQ가 P에서 만난다.",
+  "newVisualInformation": [
+    "원문에 주어진 O,A,B,P,Q의 위치와 AOQ의 각 θ를 실제 원호·선분·각 마크로 나타낸다.",
+    "대표 배치에서 원의 반지름 10, A(6,8)이며 임의의 특정 tan θ 값이나 구하는 길이 비는 제시하지 않는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[서술형 2] 좌표평면에서 중심이 원점 $\\mathrm{O}$이고 반지름의 길이가 $r$인 제1사분면의 사분원이 $x$축과 만나는 점을 $\\mathrm{Q}(r, 0)$이라 하자. 이 사분원의 호 위의 점 $\\mathrm{A}$에 대하여 $\\angle\\mathrm{AOQ} = \\theta$ ($0 < \\theta < \\frac{\\pi}{2}$)라 하고, 점 $\\mathrm{A}$에서 $x$축에 내린 수선의 발을 $\\mathrm{B}$, 직선 $\\mathrm{OA}$가 직선 $x = r$과 만나는 점을 $\\mathrm{P}$라 할 때, $\\tan\\theta = a$ ($a > 0$)이면 $\\frac{\\overline{\\mathrm{AB}}}{\\overline{\\mathrm{PQ}}}$를 $a$에 대한 식으로 나타내시오.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "s2",
+      "condition": "AB⊥OQ, PQ⊥OQ",
+      "mappedTo": "rightAngles"
+    }
+  ]
+}

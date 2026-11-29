@@ -1,0 +1,32 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"R","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-1"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"-4","denominator":"5"},{"kind":"rational","numerator":"3","denominator":"5"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-2"},{"kind":"integer","value":"-1"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"circ","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"1"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints":["O","R","L","P","Q"],
+  "displayCircles":[],
+  "displayLines":[],
+  "displaySegments":[{"id":"OP","refs":["O","P"]},{"id":"QP","refs":["Q","P"]},{"id":"LR","refs":["L","R"],"dashed":true},{"id":"QR","refs":["Q","R"],"dashed":true}],
+  "rightAngles":[{"id":"perp","refs":["O","P","Q"]}],
+  "planeMarks":{"arcs":[{"id":"upper","circle":"circ","center":"O","from":"R","to":"L","side":"CCW"}]},
+  "coordinateCanvas":{"width":480,"height":440},
+  "caption":"해설에서 점 P가 위쪽 단위원에 있고 QP의 기울기가 접선에서 최대가 되는 경우를 보인다.",
+  "accessibilityDescription":"위쪽 반원에 P(-4/5,3/5), 밖에 Q(-2,-1)가 있고, 반지름 OP와 접선 QP가 P에서 직각으로 만난다. QR은 끝점 R(1,0)을 향한다.",
+  "sourceConditions":[
+    {"id":"semicircle","condition":"P=(cos x,sin x), 0≤x≤π","mappedTo":["mathPlan.nodes","planeMarks.arcs[0]"]},
+    {"id":"external","condition":"Q=(-2,-1)","mappedTo":"mathPlan.nodes[4]"},
+    {"id":"slope","condition":"(sin x+1)/(cos x+2)는 QP 기울기","mappedTo":"displaySegments[1]"},
+    {"id":"tangency","condition":"최대일 때 OP와 QP가 수직","mappedTo":"rightAngles[0]"},
+    {"id":"minimum","condition":"최소 기울기는 우측 반원 끝점 R=(1,0)에서의 QR","mappedTo":"displaySegments[3]"}
+  ],
+  "newVisualInformation":["반원의 접선과 원점에서 접점으로 그은 반지름이 서로 수직임을 실제 선과 직각 표식으로 드러낸다."]
+}

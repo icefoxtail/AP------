@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "first",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-12",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=3(x-2)^2-7"
+      },
+      {
+        "id": "second",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "0"
+        ],
+        "label": "y=2(x+2)^2-3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-7",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "축 x=2로 p=-2, y축 교점 (0,5)에서 q=7을 계산한 두 이차함수.",
+  "accessibilityDescription": "첫째 포물선의 축은 x=2이고 두 포물선은 y축 위의 같은 점 (0,5)을 지난다.",
+  "newVisualInformation": [
+    "원문에서 계산된 두 함수의 실제 계수와 공통 y절편을 곡선·점 필드에 결속."
+  ],
+  "sourceQuote": "이차함수 $y=3(x+p)^2-q$의 그래프가 직선 $x=2$를 축으로 하고",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "p=-2,q=7을 대입한 첫 함수",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "second",
+      "condition": "기준 함수 y=2(x+2)²-3",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "y",
+      "condition": "y축 교점 (0,5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

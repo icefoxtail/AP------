@@ -1,0 +1,96 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-9",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-9",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": [
+        "-9"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-3",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-9",
+          "coordinates": false
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "원본 그래프의 두 x절편 -3,3 및 y절편 -9만 표시하고 f(4) 값은 숨김.",
+  "accessibilityDescription": "원본 그래프의 두 x절편 -3,3 및 y절편 -9만 표시하고 f(4) 값은 숨김.",
+  "newVisualInformation": [
+    "원본 SVG·본문 기하 조건을 실제 엔진 점·선·곡선 필드로 재구성; 미지 정답 라벨 없음"
+  ],
+  "sourceQuote": "아래 그림과 같은 그래프를 나타내는 이차함수의 식을 $y = f(x)$라 할 때, $f(4)$의 값은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "points L의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "points R의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c5",
+      "condition": "points Y의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      },
+      {
+        "id": "G",
+        "x": "2",
+        "y": "4",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "Given",
+          "x": "2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "Answer",
+          "x": "-3",
+          "y": "9",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "G",
+        "O"
+      ]
+    }
+  },
+  "caption": "(2,4)를 대입하여 a=1이고 이 포물선의 x=−3에서 높이는 k=9다.",
+  "accessibilityDescription": "원점 꼭짓점 포물선 y=x²에 주어진 점 (2,4)와 풀이점 (−3,9)이 표시된다.",
+  "newVisualInformation": [
+    "풀이에서 a=1을 독립 계산하여 원문의 미지계수 곡선에 결속한다.",
+    "풀이의 대입 결과 k=9는 S축에서만 풀이점으로 나타낸다."
+  ],
+  "sourceQuote": "그림과 같이 원점을 꼭짓점으로 하는 이차함수의 그래프가 점 $(2, 4)$를 지나고 있다. 이 그래프가 점 $(-3, k)$를 지날 때,",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이차함수의 원문 수학조건과 실제 곡선 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "given",
+      "condition": "주어진 점 (2,4)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "answer",
+      "condition": "x=−3에 대입한 y=9",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}

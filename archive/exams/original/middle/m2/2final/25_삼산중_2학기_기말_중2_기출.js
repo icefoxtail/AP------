@@ -234,7 +234,7 @@ window.questionBank = [
   {
     "id": 5,
     "imageSize": "full",
-    "imageAlt": "삼각형 ABC에서 BC의 중점 D와 A를 이었다. AD 위의 G는 무게중심이다. B와 G를 연결하고 삼각형 GBD를 청록으로 칠했다.",
+    "imageAlt": "삼각형 ABC의 무게중심 G, BC의 중점 D, 중선 AD와 선분 BG. 원본에서 색칠한 △GBD만 채운다.",
     "level": "중",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",
@@ -288,7 +288,8 @@ window.questionBank = [
       "l4": "넓이 분할"
     },
     "primaryMethod": "무게중심에 의한 여섯 등넓이 분할",
-    "decisiveStep": "GBD가 전체의1/6임을 바로 적용한다."
+    "decisiveStep": "GBD가 전체의1/6임을 바로 적용한다.",
+    "imageCaption": "삼각형 ABC의 무게중심 G, BC의 중점 D, 중선 AD와 선분 BG. 원본에서 색칠한 △GBD만 채운다."
   },
   {
     "id": 6,
@@ -1009,7 +1010,7 @@ window.questionBank = [
   {
     "id": 19,
     "imageSize": "full",
-    "imageAlt": "M과 N은 변 AB와 AC의 중점이고 L은 BC의 가운데이다. M과 N을 이은 선은 중선 AL과 P에서 만난다. 무게중심 G를 지나며 BC와 평행한 선은 D와 E를 잇는다.",
+    "imageAlt": "△ABC의 중점 M·N·L, 중선 AL, 무게중심 G와 G를 지나는 BC의 평행선 DE, MN과 AL의 교점 P",
     "level": "상",
     "category": "도형의 닮음",
     "originalCategory": "도형의 닮음",
@@ -1066,7 +1067,8 @@ window.questionBank = [
       "l4": "무게중심을 이용한 복합도형"
     },
     "primaryMethod": "무게중심비·중점연결·등고 넓이비",
-    "decisiveStep": "BC를 공통 기준으로 MP,DG,BL을 나타낸 뒤 z를 넓이비로 구한다."
+    "decisiveStep": "BC를 공통 기준으로 MP,DG,BL을 나타낸 뒤 z를 넓이비로 구한다.",
+    "imageCaption": "△ABC의 중점 M·N·L, 중선 AL, 무게중심 G와 G를 지나는 BC의 평행선 DE, MN과 AL의 교점 P"
   },
   {
     "id": 20,
@@ -1198,7 +1200,7 @@ window.questionBank = [
     "solution": "지름이 $d$인 반원의 넓이는 $\\dfrac{\\pi d^2}{8}$이고, 피타고라스 정리 때문에 세 반원의 넓이도 같은 합 관계를 갖는다.\n그림에서 $AB=12\\rm\\,cm$, $BC=13\\rm\\,cm$, $\\angle A=90^\\circ$이므로 $AC=5\\rm\\,cm$이다.\n(1) $S_1=\\dfrac{\\pi\\cdot12^2}{8}=18\\pi$, $S_2=\\dfrac{\\pi\\cdot5^2}{8}=\\dfrac{25\\pi}{8}$, $S_3=\\dfrac{\\pi\\cdot13^2}{8}=\\dfrac{169\\pi}{8}$이다. 따라서 $S_1+S_2=S_3$이다.\n(2) 큰 반원의 넓이는 두 작은 반원의 넓이의 합과 같으므로, 공통으로 겹치는 부분을 제거하면 두 어두운 초승달 부분의 넓이의 합은 $\\triangle ABC$의 넓이와 같다.\n$[ABC]=\\dfrac12\\times12\\times5=30\\rm\\,cm^2$이다.\n따라서 어두운 부분의 넓이는 $30\\rm\\,cm^2$이다.",
     "solutionImage": "assets/images/25_삼산중_2학기_기말_중2_기출/q22-solution-v2.svg",
     "choices": [],
-    "image": "assets/images/25_삼산중_2학기_기말_중2_기출/q22-problem-visual-v2.svg",
+    "image": "assets/images/25_삼산중_2학기_기말_중2_기출/q22_question-v2.svg",
     "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
     "subUnit": "피타고라스 정리의 활용",
     "subUnitConfidence": "rule_inferred",
@@ -1245,7 +1247,7 @@ window.questionBank = [
     "solution": "평행사변형의 대각선이 서로를 이등분한다는 성질로 각 삼각형의 두 중선을 찾는다.\n(1) 두 대각선의 교점을 $O$라 하면 평행사변형의 성질에 의해 $O$는 $AC$와 $BD$의 중점이다. $M$은 $BC$의 중점이므로 $AM$과 $BO$는 $\\triangle ABC$의 두 중선이고 그 교점 $E$는 무게중심이다. 같은 이유로 $N$은 $CD$의 중점이고 $AN$, $DO$는 $\\triangle ACD$의 두 중선이므로 그 교점 $F$는 무게중심이다.\n(2) $BD=18\\rm\\,cm$이므로 $BO=DO=9\\rm\\,cm$이다. 무게중심은 중선을 꼭짓점에서 $2:1$로 나누므로 $BE=DF=6\\rm\\,cm$, 따라서 $EO=OF=3\\rm\\,cm$이다.\n$B-E-O-F-D$ 순서이므로 $EF=EO+OF=3+3=6\\rm\\,cm$이다.\n따라서 구하는 길이는 $6\\rm\\,cm$이다.",
     "solutionImage": "assets/images/25_삼산중_2학기_기말_중2_기출/q23-solution-v2.svg",
     "choices": [],
-    "image": "assets/images/25_삼산중_2학기_기말_중2_기출/q23-problem-visual-v2.svg",
+    "image": "assets/images/25_삼산중_2학기_기말_중2_기출/q23_question-v2.svg",
     "subUnitKey": "M2-06-TRIANGLE_CENTROID",
     "subUnit": "삼각형의 무게중심의 성질",
     "subUnitConfidence": "rule_inferred",

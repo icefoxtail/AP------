@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -9,
+      23
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "1/2"
+        ],
+        "color": "WARM",
+        "label": "f1"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "10"
+        ],
+        "domain": [
+          "1/2",
+          "3"
+        ],
+        "color": "GREEN",
+        "label": "f2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "J",
+          "x": "1/2",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "a=2인 대표 경우이다. 두 직선 조각은 J(1/2,0)에서 이어진다. J 양쪽의 기울기 부호를 각각 따져야 전단사 여부가 결정된다.",
+  "accessibilityDescription": "a=2인 대표 경우이다. 두 직선 조각은 J(1/2,0)에서 이어진다. J 양쪽의 기울기 부호를 각각 따져야 전단사 여부가 결정된다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "절댓값 안이 음수인 구간에서는 기울기가 $6-2a$, 양수인 구간에서는 $6+2a$이다. 연속인 두 반직선의 함수가 실수 전체로 일대일대응이 되려면 두 기울기가 모두 양수이거나 모두 음수여야 한다. 합이 $12>0$이므로 둘 다 양수여야 하며 $6-2a>0$, $6+2a>0$에서 $-3<a<3$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "a=2인 대표 경우이다. 두 직선 조각은 J(1/2,0)에서 이어진다. J 양쪽의 기울기 부호를 각각 따져야 전단사 여부가 결정된다."
+  ]
+}

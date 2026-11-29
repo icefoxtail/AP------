@@ -22,10 +22,10 @@
 - **새 테스트 파일은 목록의 한 칸에 둔다:** `tests/test-inventory.json`의 run(`tests/` 바로 아래 *.test.js는 자동)·elsewhere·notRun 중 하나여야 한다(`docs/agents/token-efficiency.md` §11). 이유: 실행기에 없는 테스트가 수백 개 꺼져 있었다.
 - **병합과 배포는 따로 기록한다:** `main` 반영은 사용자 승인 범위와 해당 작업의 필수 검사·병합 조건을 지킨다. CI·Pages·학생 배포 결과는 사실대로 따로 남긴다. 보호 규칙 우회, 강제 push, 다른 사람 브랜치의 이력 재작성은 하지 않는다.
 - **Git에는 운영물만 둔다:** 운영 소스·자산·런타임·빌드/테스트 도구·현행 계약만 커밋한다. 원시 이력·캡처·로그·렌더 출력 같은 증거는 Drive에 둔다(허용된 cold root와 절차: `docs/agents/git-evidence.md`).
-- **루트 폴더는 main 전용:** 본 체크아웃에서 커밋·브랜치 전환·파일 편집 금지. 자기 worktree에서 작업한다(상세: `docs/agents/git-evidence.md`). 이유: 루트가 main보다 1,679커밋 뒤처진 다른 브랜치가 된 일이 있다.
-- **워크트리 정리:** 내 PR이 `main`에 병합되면 그 작업 워크트리는 바로 지운다. 남의 것·미병합 커밋이 있는 것은 지우지 않고 보고한다(절차: `docs/agents/git-evidence.md`). 이유: 워크트리 하나가 약 7GB라 C 드라이브가 찬 적이 있다.
+- **루트 폴더는 main 전용:** 본 체크아웃에서 커밋·브랜치 전환·파일 편집 금지. 작업에는 안전하게 재사용 가능한 기존 작업용 체크아웃을 우선 사용하고, 다른 라인과 충돌하거나 격리가 실제 필요한 경우에만 별도 worktree를 만든다. **작업마다 새 폴더를 만드는 것은 의무가 아니다.** 루트의 무관한 미추적 파일은 보존하되 매번 작업 시작 보고의 소재로 삼지 않는다(상세: `docs/agents/git-evidence.md`).
+- **워크트리 정리:** 일회성 작업용 worktree는 해당 PR 병합 후 안전 조건을 확인하여 정리한다. 진행 중인 재사용 작업공간·남의 작업·미병합 커밋은 지우지 않는다(절차: `docs/agents/git-evidence.md`).
 - **공유 데이터 고정값:** 원본 시험지 JS·공유 크로스워크·생성문항 Meta를 바꾸면 `docs/agents/common.md` "공유 데이터 고정값" 절을 따르고, PR CI의 실패는 병합을 막지 않고 수리 목록으로 넘긴다(먼저 병합, 수리는 마지막에 관제가: 같은 문서 맨 위 절). 이유: 해시 고정값이 정상 수정에 깨져 main CI·배포가 막힌 적이 있다.
-- **새 SVG는 엔진으로만:** 문제·해설 그림을 새로 만들 때는 어떤 작업이든 저장소 SVG 엔진으로 만들고, 손·스크립트 조립 SVG는 넣지 않는다. 엔진이 못 그리면 엔진을 고친다(`docs/agents/visual-svg.md` 맨 위 절). 이유: 직접 조립한 그림은 검증되지 않는다.
+- **SVG는 실제 AUTHOR_GUIDE 직접 확인:** SVG plan 작성·수정·검수 시 **현재 체크아웃의 실제 파일 `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md`를 열어 해당 capability 계약을 읽는다.** 오래된 스킬·요약·인계 문구로 대신하지 않는다. 신규 SVG는 저장소 공식 엔진만 사용하고 손·스크립트 조립 SVG는 넣지 않는다. 엔진이 못 그리면 엔진을 고친다(`docs/agents/visual-svg.md`). plan-only 작업과 실제 Chromium 렌더·화면 검수는 현재 사용자 지시와 작업 단계에 따라 구분한다.
 - **Archive 2.0 코드:** 화면·검색·출력·저장 코드를 바꾸면 먼저 `docs/rules/01_CANONICAL/Archive2_Runtime_Responsiveness_and_Original_Source_Contract_v1.md`를 읽는다. 병합 전에 `node tools/check-archive2-runtime.cjs`를 통과시키고, 흐름을 바꿨으면 실제 Chrome으로 확인한다. 원본 기출은 `engine.html?data=exams/<file>&mode=exam|sol|ans`로 바로 열리게 유지한다.
 
 ## 토큰 효율

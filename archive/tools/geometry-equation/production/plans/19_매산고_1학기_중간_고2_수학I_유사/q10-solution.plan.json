@@ -1,0 +1,25 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": ["3", "1/2", "2"],
+    "phasePi": "-3/4",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["-1", "6"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [-3.2, 19],
+    "viewport": [-4, 20, -5, 6],
+    "referenceLines": [{"id": "mid", "y": "2", "intersectionCount": 3}],
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {"x": ["1/2", "9/2"], "y": ["5", "-1", "2"]},
+    "displaySize": "full"
+  },
+  "caption": "진폭 a=3, 중심선 d=2, 주기 4π에서 b=1/2을 얻고 증가하며 중심선을 지나는 위상으로 c=3/4을 정하는 그래프.",
+  "accessibilityDescription": "코사인곡선의 극값과 중심선 교점이 표시되며, 아래에서 위로 통과하는 두 지점의 차이가 4π임을 나타낸다.",
+  "sourceConditions": [
+    {"id": "extrema", "condition": "최댓값 5, 최솟값 -1에서 a=3,d=2", "mappedTo": "graphPlan.coefficients"},
+    {"id": "period", "condition": "연속한 두 증가 통과점의 간격 4π에서 b=1/2", "mappedTo": "graphPlan.sourceDomain;referenceLines.mid"},
+    {"id": "phase", "condition": "x=π/2에서 위상이 -π/2이므로 c=3/4", "mappedTo": "graphPlan.phasePi"}
+  ],
+  "newVisualInformation": ["최고·최저 및 중심선 교점의 관계", "위상과 반복 주기의 해설"]
+}

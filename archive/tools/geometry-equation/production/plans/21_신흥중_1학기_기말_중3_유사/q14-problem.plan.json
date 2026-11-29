@@ -1,0 +1,18 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{
+    "family":"piecewise-polynomial","domain":[-1,4],"viewport":[-1,4,-1,18],
+    "pieces":[{"coefficients":["0","0","1"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},
+    "referenceCurves":[{"id":"g","name":"g","coefficients":["2","0","1"],"intersectionX":[]}],
+    "requiredPoints":[{"id":"O","x":"0","y":"0","marker":"NONE"},{"id":"Vg","x":"0","y":"2","marker":"NONE"}],
+    "regions":[{"id":"S","upper":"g","lower":"f","from":"1","to":"3","fill":"LIGHT"}],
+    "overlays":{"points":[{"id":"A","x":"1","y":"1","coordinates":false},{"id":"B","x":"1","y":"3","coordinates":false},{"id":"C","x":"3","y":"9","coordinates":false},{"id":"D","x":"3","y":"11","coordinates":false}],"segments":[{"id":"L1","from":"A","to":"B","dashed":true},{"id":"L2","from":"C","to":"D","dashed":true}]},
+    "axisTickValues":{"x":[1,3],"y":[]}
+  },
+  "coordinateBand":{"hide":["O"]},
+  "caption":"두 포물선 y=x², y=x²+2와 x=1, x=3 사이의 영역을 색칠한다.",
+  "accessibilityDescription":"서로 2만큼 수직 이동한 두 포물선 사이, x가 1부터 3인 부분만 연하게 색칠되어 있다. 넓이 정답은 없다.",
+  "newVisualInformation":["두 곡선의 계수와 정확한 곡선 사이 영역·경계 직선을 엔진이 직접 소비한다."],
+  "sourceQuote":"두 이차함수 $y=x^2$, $y=x^2+2$의 그래프",
+  "sourceConditions":[{"id":"lower","condition":"아래 포물선 y=x²","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"upper","condition":"위 포물선 y=x²+2","mappedTo":"graphPlan.referenceCurves[0].coefficients"},{"id":"region","condition":"x=1부터 3까지 곡선 사이 색칠","mappedTo":"graphPlan.regions[0]"},{"id":"bounds","condition":"두 수직 경계의 점선","mappedTo":"graphPlan.overlays.segments[1]"}]
+}

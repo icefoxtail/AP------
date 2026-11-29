@@ -1,0 +1,128 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-1",
+          "1/4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "Extremum",
+        "x": "2",
+        "y": "-1",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "triangleOPA",
+          "points": [
+            "O",
+            "P",
+            "A"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "PO",
+          "from": "P",
+          "to": "O"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=x²/4−x의 꼭짓점 P(2,−1), x절편 O(0,0), A(4,0)로 △OPA 넓이는 2이다.",
+  "accessibilityDescription": "y=x²/4−x의 꼭짓점 P(2,−1), x절편 O(0,0), A(4,0)로 △OPA 넓이는 2이다.",
+  "newVisualInformation": [
+    "문항의 이차식과 주어진 점·축을 실제 그래프의 계수 및 점 필드에 연결한다."
+  ],
+  "sourceQuote": "이차함수 $y=\\dfrac{1}{4}x^2+ax$의 그래프의 꼭짓점을 $P$라 하고, 포물선이 $x$축과 만나는 두 점을 각각 $A, O$라고 할 때, 점 $A$의 좌표는 $(4, 0)$이다. 삼각형 $OPA$의 넓이는? (단, $O$는 원점) [4점",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "문항 수학식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 직접 계산한 극점 (2,-1)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point0",
+      "condition": "O=(0, 0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "A=(4, 0)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "point2",
+      "condition": "P=(2, -1)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "visibleSegments",
+      "condition": "원본의 실제 연결 선분을 오버레이의 소비 필드에 대응",
+      "mappedTo": [
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.overlays.segments[2]"
+      ]
+    },
+    {
+      "id": "triangleArea",
+      "condition": "삼각형 OPA의 꼭짓점과 실제 채움 영역",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}

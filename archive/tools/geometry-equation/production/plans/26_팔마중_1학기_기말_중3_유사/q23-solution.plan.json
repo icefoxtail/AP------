@@ -1,0 +1,93 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "given",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "0"
+        ],
+        "label": "y=(x+2)^2"
+      },
+      {
+        "id": "answer",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-16",
+          "-16",
+          "-4"
+        ],
+        "domain": [
+          "-4",
+          "0"
+        ],
+        "label": "y=-4(x+2)^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "-2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-16",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "공통 꼭짓점 (-2,0)과 점 (-3,-4)로 구한 y=-4(x+2)²의 y절편 -16.",
+  "accessibilityDescription": "위로 열린 주어진 포물선과 공통 꼭짓점에서 아래로 열린 구한 포물선, 점 (-3,-4), y절편을 표시한다.",
+  "newVisualInformation": [
+    "풀이로 결정한 -4와 y절편 -16을 해설축에만 명시한다."
+  ],
+  "sourceQuote": "이차함수 $y = (x+2)^2$의 그래프와 꼭짓점이 일치하고",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "주어진 포물선 y=(x+2)²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "answer",
+      "condition": "지나는 점에서 도출한 y=-4(x+2)²",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "p",
+      "condition": "원문 점 (-3,-4)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "intercept",
+      "condition": "계산한 y절편 -16",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ]
+}

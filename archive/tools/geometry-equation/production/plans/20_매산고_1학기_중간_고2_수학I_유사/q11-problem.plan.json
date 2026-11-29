@@ -1,0 +1,16 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric", "function": "COS",
+    "coefficients": ["3", "3", "0"], "phasePi": "1",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "4/3"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [0, 4.2], "viewport": [-0.4, 4.6, -4, 4],
+    "axisTickPi": true, "axisTickPiStep": "1/3",
+    "axisTickValues": {"x": [], "y": ["3", "-3"]},
+    "hideLabels": ["formula"]
+  },
+  "caption": "진폭의 위아래 경계와 연속하는 두 최고점 및 x=0에서의 최저점이 있는 코사인형 곡선이다.",
+  "accessibilityDescription": "최고점의 높이는 3, 최저점의 높이는 -3이며 π/3과 π에서 최고점, 원점의 세로축에서 최저점이 보인다.",
+  "newVisualInformation": ["최대·최소의 높이", "두 연속 최고점과 x=0 최저점의 위치"],
+  "sourceConditions": [{"id": "source", "condition": "a>0, b>0, 0<c≤π인 y=a cos(bx+c); 최댓값 3, 최솟값 -3; 연속 최고점 x=π/3과 π; x=0에서 최솟값", "mappedTo": "PRESERVED_ARCHIVE_BANK"}]
+}

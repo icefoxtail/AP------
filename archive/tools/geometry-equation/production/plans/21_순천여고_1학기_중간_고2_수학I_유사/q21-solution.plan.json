@@ -1,0 +1,24 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": ["3", "3", "2"],
+    "phasePi": "1",
+    "sourceDomain": {"kind":"INTERVAL_PI","rangePi":["0","2/3"],"states":["CLOSED","CLOSED"]},
+    "referenceLines": [
+      {"id":"max","y":"5","intersectionCount":1,"color":"WARM"}
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {"x":["1/3"],"y":["-1","2","5"]},
+    "keyPoints": true,
+    "displaySize": "full"
+  },
+  "caption": "첫 최솟값에서 첫 최댓값까지가 코사인 함수의 반주기임을 보여 주는 해설 그래프다.",
+  "accessibilityDescription": "x=0에서 -1로 시작하고 x=π/3에서 5가 되며 x=2π/3에서 다시 -1이 되는 코사인 그래프다.",
+  "sourceConditions": [
+    {"id":"range","condition":"최댓값 5, 최솟값 -1","mappedTo":["graphPlan.coefficients","graphPlan.referenceLines"]},
+    {"id":"first","condition":"x=0의 최솟값, x=π/3의 첫 최댓값","mappedTo":["graphPlan.phasePi","graphPlan.axisTickValues","graphPlan.keyPoints"]}
+  ],
+  "newVisualInformation": ["변위와 반주기를 동일 그래프의 극값 두 개로 직접 대조한다."]
+}

@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      9,
+      -4,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "4",
+          "4"
+        ],
+        "amplitude": "1",
+        "offset": "-2",
+        "domain": [
+          "-1",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "f",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "inv",
+        "inverseOf": "f",
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "GREEN",
+        "label": "f^-1"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "8"
+        ],
+        "color": "WARM",
+        "label": "y=x",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "k=-1인 대표 경우이다. 함수와 역함수의 실제 교점 P(0,0)는 대칭축 y=x 위에 있다. 이 점은 문제에서 허용한 k 중 한 대표 경우이며, 다른 정수 k는 해설의 정의역 조건으로 구분한다.",
+  "accessibilityDescription": "k=-1인 대표 경우이다. 함수와 역함수의 실제 교점 P(0,0)는 대칭축 y=x 위에 있다. 이 점은 문제에서 허용한 k 중 한 대표 경우이며, 다른 정수 k는 해설의 정의역 조건으로 구분한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "엄격히 증가하는 함수에서 역함수와의 교점은 $y=x$ 위에 있다. $\\sqrt{4x+3-k}=x+2$에서 $x\\ge-2$이고 $k=4x+3-(x+2)^2=-x^2-1$이다. 이 함수의 최댓값은 $x=0$에서 $-1$이고 왼쪽 끝 $x=-2$에서 $-5$이다. 따라서 $k<-5$이면 해가 한 개, $-5\\le k<-1$이면 두 개, $k=-1$이면 한 개다. $k\\ge-8$인 정수는 $-8,-7,-6,-1$ 네 개이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "k=-1인 대표 경우이다. 함수와 역함수의 실제 교점 P(0,0)는 대칭축 y=x 위에 있다. 이 점은 문제에서 허용한 k 중 한 대표 경우이며, 다른 정수 k는 해설의 정의역 조건으로 구분한다."
+  ]
+}

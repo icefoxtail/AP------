@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      7,
+      -8,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f0",
+        "kind": "SQRT",
+        "radicand": [
+          "4",
+          "2"
+        ],
+        "amplitude": "1",
+        "offset": "-3",
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "f0",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f1",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "2"
+        ],
+        "amplitude": "1",
+        "offset": "-3",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "f1",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f2",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "2"
+        ],
+        "amplitude": "1",
+        "offset": "-5",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "VIOLET",
+        "label": "f2",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f3",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "-2"
+        ],
+        "amplitude": "1",
+        "offset": "-5",
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "color": "WARM",
+        "label": "f3",
+        "weight": "BOLD",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "S",
+          "x": "-2",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "3",
+          "y": "-5",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. 원래 함수 f0에서 주어진 최종 함수 f3로 진행한 그림이며, 해설은 반대 순서로 복원한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "accessibilityDescription": "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. 원래 함수 f0에서 주어진 최종 함수 f3로 진행한 그림이며, 해설은 반대 순서로 복원한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "최종 식에서 $y$축 대칭을 역으로 되돌리면 $y=\\sqrt{2x+6}-5$이다. 아래쪽으로 $2$ 이동했던 것을 위쪽으로 $2$ 되돌리면 $y=\\sqrt{2x+6}-3$이다. 마지막으로 왼쪽으로 $1$ 이동했던 것을 오른쪽으로 $1$ 되돌려 $y=\\sqrt{2(x-1)+6}-3=\\sqrt{2x+4}-3$을 얻는다. 따라서 $(a,b,c)=(2,4,-3)$이고 $a+b+c=3$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 f0 → f1 → f2 → f3 순으로 왼쪽으로 1 → 아래로 2 → y축 대칭을 적용한다. 원래 함수 f0에서 주어진 최종 함수 f3로 진행한 그림이며, 해설은 반대 순서로 복원한다. S는 처음 시작점, T는 최종 시작점이다."
+  ]
+}

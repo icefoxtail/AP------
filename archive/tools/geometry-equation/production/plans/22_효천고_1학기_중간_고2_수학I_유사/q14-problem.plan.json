@@ -1,0 +1,329 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "135",
+            "denominator": "1"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "rational",
+            "numerator": "135",
+            "denominator": "1"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c4",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c8",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aO",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 135,
+        "label": "135",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcAB",
+        "circle": "c4",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "arcCD",
+        "circle": "c8",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "CW",
+        "highlight": false
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lOA",
+        "ownerSegment": "sOA",
+        "text": "4",
+        "unit": "cm"
+      },
+      {
+        "id": "lOC",
+        "ownerSegment": "sOC",
+        "text": "8",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "rg",
+        "fill": "LIGHT",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "C"
+                },
+                {
+                  "to": "D",
+                  "arc": {
+                    "center": "O",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 420
+  },
+  "caption": "중심 O를 공유하는 반지름 4cm, 8cm와 공통 중심각 3π/4인 두 부채꼴의 띠 모양 넓이 영역.",
+  "accessibilityDescription": "O를 중심으로 135도 벌어진 두 부채꼴 OAB와 OCD가 있고 각 반지름 4cm와 8cm가 표시되며 두 호 사이 띠 모양 영역만 음영으로 구분된다.",
+  "newVisualInformation": [
+    "중심이 같은 두 부채꼴 OAB, OCD",
+    "반지름 4cm와 8cm, 중심각 135도",
+    "큰 부채꼴에서 작은 부채꼴을 제외한 색칠 부분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "shared-center",
+      "condition": "두 부채꼴 OAB, OCD는 중심 O를 공유하며 동심으로 겹친다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]"
+      ]
+    },
+    {
+      "id": "radius-small",
+      "condition": "작은 부채꼴 반지름 4cm",
+      "mappedTo": [
+        "mathPlan.nodes[1].args.coordinates",
+        "mathPlan.nodes[3].args.length",
+        "mathPlan.nodes[5].args.radius",
+        "planeMarks.expressionLabels[0]"
+      ]
+    },
+    {
+      "id": "radius-large",
+      "condition": "큰 부채꼴 반지름 8cm",
+      "mappedTo": [
+        "mathPlan.nodes[2].args.coordinates",
+        "mathPlan.nodes[4].args.length",
+        "mathPlan.nodes[6].args.radius",
+        "planeMarks.expressionLabels[1]"
+      ]
+    },
+    {
+      "id": "angle",
+      "condition": "두 부채꼴 공통 중심각 3π/4=135°",
+      "mappedTo": [
+        "mathPlan.nodes[3].args.angleDeg",
+        "mathPlan.nodes[4].args.angleDeg",
+        "planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "annular-sector",
+      "condition": "큰 부채꼴에서 작은 부채꼴을 제외한 부분",
+      "mappedTo": [
+        "planeMarks.arcs",
+        "planeMarks.regions[0]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X1",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      {
+        "id": "X2",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      {
+        "id": "X3",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "4"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 2
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 0
+        },
+        "to": {
+          "column": 2,
+          "element": 2
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 1
+        },
+        "to": {
+          "column": 2,
+          "element": 0
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 1,
+          "element": 2
+        },
+        "to": {
+          "column": 2,
+          "element": 1
+        },
+        "style": "SOLID"
+      }
+    ],
+    "arrowGroups": [
+      {
+        "name": "f",
+        "from": "X1",
+        "to": "X2",
+        "color": "BLUE"
+      },
+      {
+        "name": "g",
+        "from": "X2",
+        "to": "X3",
+        "color": "WARM"
+      }
+    ],
+    "highlightPaths": [
+      {
+        "path": [
+          "2",
+          "4",
+          "2"
+        ],
+        "color": "GREEN"
+      }
+    ]
+  },
+  "caption": "역함수는 화살표를 거꾸로 읽는다. 강조된 합성 경로를 정방향으로 확인한 뒤, 필요한 입력과 출력의 방향을 구별한다.",
+  "accessibilityDescription": "역함수는 화살표를 거꾸로 읽는다. 강조된 합성 경로를 정방향으로 확인한 뒤, 필요한 입력과 출력의 방향을 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$f^{-1}(4)=2$이므로 $g(f^{-1}(4))=g(2)=1$이다. 또 $(g\\circ f)(2)=g(4)=2$이므로 $(g\\circ f)^{-1}(2)=2$이다. 두 값을 더하면 $1+2=3$이다.",
+      "mappedTo": "diagram"
+    }
+  ],
+  "newVisualInformation": [
+    "역함수는 화살표를 거꾸로 읽는다. 강조된 합성 경로를 정방향으로 확인한 뒤, 필요한 입력과 출력의 방향을 구별한다."
+  ]
+}

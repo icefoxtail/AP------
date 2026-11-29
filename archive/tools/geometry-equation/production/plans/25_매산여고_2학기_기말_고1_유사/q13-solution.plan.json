@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      7,
+      -6,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f0",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "-3"
+        ],
+        "amplitude": "-1",
+        "offset": "-1",
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "f0",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f1",
+        "kind": "SQRT",
+        "radicand": [
+          "6",
+          "3"
+        ],
+        "amplitude": "-1",
+        "offset": "-1",
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "color": "GREEN",
+        "label": "f1",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f2",
+        "kind": "SQRT",
+        "radicand": [
+          "9",
+          "3"
+        ],
+        "amplitude": "-1",
+        "offset": "-1",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "VIOLET",
+        "label": "f2",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "f3",
+        "kind": "SQRT",
+        "radicand": [
+          "9",
+          "3"
+        ],
+        "amplitude": "-1",
+        "offset": "2",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "f3",
+        "weight": "BOLD",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "S",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "-3",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 왼쪽으로 1 → 위로 3을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "accessibilityDescription": "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 왼쪽으로 1 → 위로 3을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "먼저 $x$를 $-x$로 바꾸면 $y=-\\sqrt{3x+6}-1$이다. 이어 왼쪽으로 $1$ 평행이동하면 $y=-\\sqrt{3(x+1)+6}-1=-\\sqrt{3x+9}-1$이고 위쪽으로 $3$ 옮기면 $y=-\\sqrt{3x+9}+2$이다. 따라서 $a=3,b=9,c=2$이고 $a+b-c=3+9-2=10$이다.",
+      "mappedTo": "graphPlan.curves"
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 왼쪽으로 1 → 위로 3을 적용한다. S는 처음 시작점, T는 최종 시작점이다."
+  ]
+}

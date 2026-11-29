@@ -1,0 +1,140 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "두 집합 $A = \\left\\{(x, y)",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -12,
+      7,
+      -3,
+      3
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-2",
+          "-1"
+        ],
+        "denominator": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-12",
+          "0"
+        ],
+        "domainStates": [
+          "NONE",
+          "OPEN"
+        ],
+        "color": "BLUE",
+        "label": "f1(x)"
+      },
+      {
+        "id": "middle",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "domainStates": [
+          "CLOSED",
+          "OPEN"
+        ],
+        "color": "BLUE",
+        "label": "y=-1"
+      },
+      {
+        "id": "right",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "0"
+        ],
+        "domain": [
+          "2",
+          "7"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "BLUE",
+        "label": "y=1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-1",
+        "1"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "m1",
+          "slope": "-1/2",
+          "intercept": "0",
+          "label": "y=-x/2"
+        },
+        {
+          "id": "m2",
+          "slope": "-3/2+sqrt(2)",
+          "intercept": "0",
+          "label": "y=(-3/2+sqrt(2))*x"
+        }
+      ],
+      "points": [
+        {
+          "id": "T",
+          "x": "-2-2*sqrt(2)",
+          "y": "sqrt(2)-1"
+        }
+      ]
+    }
+  },
+  "caption": "절댓값 분기에서 x<0은 유리곡선, 0≤x<2는 y=−1, x>2는 y=1이다. 원점 통과 경계직선 두 개 중 기울기 −1/2는 (2,−1)을 빠진 끝점에서 지나고, 기울기 −3/2+√2는 왼쪽 곡선에 접한다.",
+  "accessibilityDescription": "왼쪽 부드러운 유리곡선이 (0,−1)에 접근하고 중앙의 수평선 y=−1은 x=0부터 2 직전까지, 오른쪽 수평선 y=1은 x=2 다음에서 시작한다. 두 개의 원점 통과 직선 가운데 완만한 직선은 x<0에서 곡선에 접한다.",
+  "sourceConditions": [
+    {
+      "id": "d13s1",
+      "condition": "x<0에서 y=(-x−2)/(2−x)",
+      "mappedTo": [
+        "graphPlan.curves.0.numerator",
+        "graphPlan.curves.0.denominator",
+        "graphPlan.curves.0.domainStates"
+      ]
+    },
+    {
+      "id": "d13s2",
+      "condition": "0≤x<2에서 y=−1; x>2에서 y=1, x=2 제외",
+      "mappedTo": [
+        "graphPlan.curves.1",
+        "graphPlan.curves.1.domainStates",
+        "graphPlan.curves.2",
+        "graphPlan.curves.2.domainStates"
+      ]
+    },
+    {
+      "id": "d13s3",
+      "condition": "무교점 경계 기울기는 −1/2 및 (−3+2√2)/2",
+      "mappedTo": [
+        "graphPlan.overlays.lines.0.slope",
+        "graphPlan.overlays.lines.1.slope",
+        "graphPlan.overlays.points.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 정의역 구간별 실제 곡선과 빠진 x=2 끝점, 경계 기울기 두 직선의 교차·접함을 한 화면에서 읽는다."
+  ]
+}

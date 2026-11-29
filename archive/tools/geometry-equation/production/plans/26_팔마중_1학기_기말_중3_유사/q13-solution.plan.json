@@ -1,0 +1,62 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-5",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-5"
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "y=3x²의 꼭짓점을 아래로 5만큼 옮긴 해설용 포물선 y=3x²−5.",
+  "accessibilityDescription": "원래 계수 3이 유지되고 꼭짓점이 (0,-5)인 포물선이다. 해설에서 a+b=-2를 계산한다.",
+  "newVisualInformation": [
+    "원본 학생용 SVG 제목이 함수를 선노출하는 문제축 오류는 수정하지 않고 별도 BLOCKED로 기록한다.",
+    "해설축에만 구해진 포물선의 정확한 식을 명시한다."
+  ],
+  "sourceQuote": "다음 그림은 이차함수 $y = 3x^2$",
+  "sourceConditions": [
+    {
+      "id": "poly",
+      "condition": "계수 a=3, 평행이동 b=-5",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "평행이동 후 꼭짓점 (0,-5)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "tick",
+      "condition": "원본 y=-5 눈금",
+      "mappedTo": "graphPlan.axisTickValues.y[0]"
+    }
+  ]
+}

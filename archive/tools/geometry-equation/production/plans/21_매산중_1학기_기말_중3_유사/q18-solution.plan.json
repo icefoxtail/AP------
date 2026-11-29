@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      6,
+      -16,
+      4
+    ],
+    "curves": [
+      {
+        "id": "before",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-17/2",
+          "-3",
+          "-1/2"
+        ],
+        "domain": [
+          "-6",
+          "0"
+        ],
+        "label": "y=-(x+3)^2/2-4"
+      },
+      {
+        "id": "after",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "2",
+          "-1/2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=-(x-2)^2/2-2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-2",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "오른쪽 5·위로 2 평행이동하여 꼭짓점 (2,−2), 증가 구간 x<2이다.",
+  "accessibilityDescription": "오른쪽 5·위로 2 평행이동하여 꼭짓점 (2,−2), 증가 구간 x<2이다.",
+  "newVisualInformation": [
+    "원문 함수들의 계수·비교 관계를 각각의 실제 곡선으로 그린다."
+  ],
+  "sourceQuote": "이차함수 $y=-\\frac{1}{2}(x+3)^2-4$의 그래프를 $x$축의 방향으로 $5$만큼, $y$축의 방향으로 $2$만큼 평행이동한 그래프에서 $x$의 값이 증가할 때 $y$의 값도 증가하는 $x$의 값의 범위는? [4점]",
+  "sourceConditions": [
+    {
+      "id": "before",
+      "condition": "원곡선 y=−(x+3)²/2−4",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "after",
+      "condition": "오른쪽5 위로2",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "이동 후 꼭짓점(2,−2)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

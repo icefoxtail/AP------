@@ -1,0 +1,25 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "ratePi": "2",
+    "coefficients": ["3", "0"],
+    "phasePi": "0",
+    "absolute": true,
+    "sourceDomain": {"kind": "INTERVAL", "range": ["0", "1"], "states": ["CLOSED", "CLOSED"]},
+    "referenceLines": [{"id": "h", "y": "3/2", "intersectionCount": 4, "intersectionMarker": "OPEN"}],
+    "keyPoints": true,
+    "axisTickValues": {"x": ["1/6", "1/4", "1/3", "1/2", "2/3", "3/4", "5/6", "1"], "y": ["3/2", "3"]},
+    "displaySize": "full"
+  },
+  "caption": "절댓값 코사인 곡선의 0부터 1까지 두 주기와 높이 3/2인 기준선의 열린 교점 네 개를 나타낸다.",
+  "accessibilityDescription": "y=|3cos(2πx)|의 x축 영점은 1/4, 3/4이며, 높이 3/2인 수평선과의 교점 네 개는 엄격부등식에서 제외된다.",
+  "sourceQuote": "함수 $f(x) = |3\\cos 2\\pi x|$에 대하여",
+  "sourceConditions": [
+    {"id": "function", "condition": "f(x)=|3cos(2πx)|, 기본 주기 1/2", "mappedTo": "graphPlan.function,graphPlan.ratePi,graphPlan.absolute,graphPlan.coefficients"},
+    {"id": "domain", "condition": "0≤x≤1", "mappedTo": "graphPlan.sourceDomain"},
+    {"id": "inequality", "condition": "f(x)>3/2인 구간의 경계 네 점은 제외", "mappedTo": "graphPlan.referenceLines[0].intersectionCount,graphPlan.referenceLines[0].intersectionMarker"}
+  ],
+  "newVisualInformation": ["절댓값 코사인 그래프의 두 주기와 영점", "최댓값 3과 엄격부등식의 열린 경계 네 점"]
+}

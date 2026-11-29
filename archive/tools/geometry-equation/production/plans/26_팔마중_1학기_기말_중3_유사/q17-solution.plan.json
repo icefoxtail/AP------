@@ -1,0 +1,64 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-1/2",
+          "-2",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-5/2",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "아래로 볼록함, 축이 y축 오른쪽, 음의 y절편에서 a>0, b<0, c<0, bc>0을 판별한다.",
+  "accessibilityDescription": "위로 열린 포물선의 축과 음의 y절편을 관찰하여 계수의 부호를 비교하는 해설용 개형이다.",
+  "newVisualInformation": [
+    "원본 픽셀의 1/2 계수 대표식을 사용하지만 미지 원문 계수 전체를 확정했다고 주장하지 않는다."
+  ],
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 다음 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "poly",
+      "condition": "a>0,b<0,c<0인 대표곡선",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "v",
+      "condition": "꼭짓점이 제4사분면인 대표 위치",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ]
+}

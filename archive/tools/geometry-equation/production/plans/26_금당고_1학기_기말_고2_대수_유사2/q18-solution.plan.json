@@ -1,0 +1,51 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "ratePi": "1/10",
+    "coefficients": [
+      "4",
+      "0"
+    ],
+    "phasePi": "-1/10",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "11"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickValues": {
+      "x": [
+        "1",
+        "6",
+        "11"
+      ],
+      "y": [
+        "4",
+        "-4"
+      ]
+    },
+    "displaySize": "full"
+  },
+  "caption": "해설: x=1에서 최댓값 4, x=6에서 0, x=11에서 최솟값 -4가 되는 경계를 확인한다.",
+  "sourceQuote": "$t=\\dfrac\\pi{10}(x-1)$라 놓으면 $-\\dfrac\\pi{10}\\le t\\le\\dfrac{(n-1)\\pi}{10}$이다. $n\\ge1$이면 $t=0$이 포함되므로 $f(n)=4$이다. $1\\le n\\le6$인 경우 우단이 $\\dfrac\\pi2$ 이하이므로 코사인의 최솟값은 음수가 아니고 $f(n)-g(n)\\le4$이다. $7\\le n\\le10$이면 우단이 $\\dfrac\\pi2$보다 크고 $\\pi$보다 작으므로 최솟값 $g(n)$은 $-4<g(n)<0$이다. 따라서 $4<4-g(n)<8$이다. $n\\ge11$이면 $t=\\pi$가 구간에 포함되어 $g(n)=-4$이고 두 극값의 차가 $8$이므로 제외한다. 가능한 자연수는 $7,8,9,10$이므로 합은 $34$이다. 정답은 ①이다.",
+  "sourceConditions": [
+    {
+      "id": "C1",
+      "condition": "최종 문항에 명시된 삼각함수·구간",
+      "mappedTo": [
+        "graphPlan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "자연수 n에 따른 코사인 그래프의 최솟값 경계가 변하는 위치를 확인"
+  ]
+}

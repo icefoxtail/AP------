@@ -1,0 +1,27 @@
+{
+  "capability": "composite-panels-v1",
+  "sourceQuote": "전체집합 $U$의 부분집합 $A$, $B$에 대하여",
+  "panels": [
+    {"caption": {"text": "교집합 최소 6명"}, "plan": {"capability": "set-diagram-figure-v1", "diagram": {
+      "kind": "VENN", "universe": {"name": "U", "count": "40"},
+      "sets": [{"id": "A", "count": "28"}, {"id": "B", "count": "18"}],
+      "elements": [{"text": "22명", "in": ["A"]}, {"text": "6명", "in": ["A", "B"]}, {"text": "12명", "in": ["B"]}],
+      "shade": "A∩B"
+    }}},
+    {"caption": {"text": "그 여집합 최대 34명"}, "plan": {"capability": "set-diagram-figure-v1", "diagram": {
+      "kind": "VENN", "universe": {"name": "U", "count": "40"},
+      "sets": [{"id": "A", "count": "28"}, {"id": "B", "count": "18"}],
+      "elements": [{"text": "22명", "in": ["A"]}, {"text": "6명", "in": ["A", "B"]}, {"text": "12명", "in": ["B"]}],
+      "shade": "(A∩B)^c"
+    }}}
+  ],
+  "caption": "A와 B의 교집합을 최소 6으로 둘 때 왼쪽은 교집합 6명, 오른쪽은 그 여집합 34명을 나타낸다.",
+  "accessibilityDescription": "같은 40명과 집합 A, B의 개수에서 교집합만 강조한 그림과 교집합 밖을 강조한 그림을 나란히 비교한다.",
+  "sourceConditions": [
+    {"id": "universe", "condition": "n(U)=40", "mappedTo": ["panels[0].plan.diagram.universe.count"]},
+    {"id": "sizes", "condition": "n(A)=28, n(B)=18", "mappedTo": ["panels[0].plan.diagram.sets[0].count", "panels[0].plan.diagram.sets[1].count"]},
+    {"id": "minimum", "condition": "n(A∩B)의 최솟값 6, A-B=22, B-A=12", "mappedTo": ["panels[0].plan.diagram.elements[0].text", "panels[0].plan.diagram.elements[1].text", "panels[0].plan.diagram.elements[2].text", "panels[0].plan.diagram.shade"]},
+    {"id": "demorgan", "condition": "A^c∪B^c=(A∩B)^c", "mappedTo": ["panels[1].plan.diagram.shade"]}
+  ],
+  "newVisualInformation": ["교집합을 최소화하면 두 집합의 합집합이 U 전체를 채우며, 드모르간 법칙의 여집합이 실제로 교집합 바깥에 있음을 보인다."]
+}

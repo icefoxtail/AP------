@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"유리함수 $f(x) = \\dfrac{3x + 1}{x - k}$",
+  "graphPlan":{"family":"multi-curve","viewport":[-2,15,-4,15],"curves":[{"id":"f","kind":"RATIONAL","numerator":["1","3"],"denominator":["-11","1"],"domain":["-2","15"],"color":"BLUE","label":"f(x)"},{"id":"inv","inverseOf":"f","color":"WARM","label":"f^-1(x)"},{"id":"diagonal","kind":"LINE","coefficients":["0","1"],"domain":["-2","15"],"style":"DASHED","label":"y=x"},{"id":"distance","kind":"LINE","coefficients":["-2","1"],"domain":["-2","15"],"color":"GREEN","label":"y=x-2"}],"axisTickValues":{"x":["3","11"],"y":["3","11"]},"overlays":{"points":[{"id":"A","x":"11","y":"3"},{"id":"B","x":"3","y":"11"},{"id":"H","x":"8","y":"6"}],"segments":[{"id":"AH","from":"A","to":"H","length":true},{"id":"AB","from":"A","to":"B","length":true}]}}
+  ,"caption":"k=11에서 원함수와 역함수 점근선의 교점은 A(11,3), B(3,11)이다. 직선 y=x−2에 내린 수선 AH=3√2, 대칭점 사이 AB=8√2이다.",
+  "accessibilityDescription":"서로 대칭인 유리함수 두 그래프와 y=x, y=x−2, 점근선 중심 A B, 수선의 발 H, 선분 AH와 AB를 표시한다.",
+  "sourceConditions":[{"id":"m06s1","condition":"k=11인 f(x)=(3x+1)/(x−11)과 역함수","mappedTo":["graphPlan.curves.0","graphPlan.curves.1","graphPlan.curves.2"]},{"id":"m06s2","condition":"점근선 중심 A=(11,3), B=(3,11)","mappedTo":["graphPlan.overlays.points.0","graphPlan.overlays.points.1"]},{"id":"m06s3","condition":"y=x−2의 수선 발 H=(8,6), AH=3√2, AB=8√2","mappedTo":["graphPlan.curves.3","graphPlan.overlays.points.2","graphPlan.overlays.segments.0","graphPlan.overlays.segments.1"]}],
+  "newVisualInformation":["원함수·역함수의 점근선 중심의 y=x 대칭과 수선 거리·선분 길이를 동일 도식에 표현한다."]
+}

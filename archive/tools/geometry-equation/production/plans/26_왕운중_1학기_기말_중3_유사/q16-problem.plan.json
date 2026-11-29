@@ -1,0 +1,161 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "4",
+        "marker": "NONE"
+      },
+      {
+        "id": "G",
+        "x": "3",
+        "y": "4",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1-sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-1+sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "3-sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "3+sqrt(14)/2",
+          "y": "1/2",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D"
+        }
+      ],
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "1/2"
+        }
+      ]
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "-5",
+          "6",
+          "-1"
+        ],
+        "intersectionX": [
+          "1"
+        ]
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    },
+    "axisSqueeze": true
+  },
+  "caption": "원본 두 아래로 열린 포물선과 수평선 y=1/2, 네 교점 A,B,C,D 및 대응 선분.",
+  "accessibilityDescription": "원본 두 아래로 열린 포물선과 수평선 y=1/2, 네 교점 A,B,C,D 및 대응 선분.",
+  "newVisualInformation": [
+    "원본 SVG·본문 기하 조건을 실제 엔진 점·선·곡선 필드로 재구성; 미지 정답 라벨 없음"
+  ],
+  "sourceQuote": "그림과 같이 직선 $y = \\dfrac{1}{2}$이 이차함수 $y = -x^2 - 2x + 3$의 그래프와 만나는 두 점을 각각 $\\mathrm{A, B}$라 하고, 이차함수 $y = -x^2 + 6x - 5$의 그래프와 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "제2곡선 g의 함수식과 대응 교점",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    },
+    {
+      "id": "c4",
+      "condition": "points A의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c5",
+      "condition": "points B의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "c6",
+      "condition": "points C의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "c7",
+      "condition": "points D의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "c8",
+      "condition": "segments AC의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "c9",
+      "condition": "segments BD의 기하 사실",
+      "mappedTo": "graphPlan.overlays.segments[1]"
+    },
+    {
+      "id": "c10",
+      "condition": "lines h의 기하 사실",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    }
+  ]
+}

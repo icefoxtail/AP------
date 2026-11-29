@@ -1,0 +1,82 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-1",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        -1,
+        1
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      -1,
+      1
+    ],
+    "viewport": [
+      -1.5,
+      1.5,
+      0,
+      4
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -0.5,
+        "y": 3.25
+      },
+      {
+        "id": "E",
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "-1/2",
+        "1"
+      ],
+      "y": [
+        "1",
+        "13/4"
+      ]
+    }
+  },
+  "caption": "t=cos x, −1≤t≤1에서 g(t)=−t²−t+3의 꼭짓점과 끝점으로 최댓값·최솟값을 구한다.",
+  "accessibilityDescription": "닫힌 구간 -1부터 1의 아래로 열린 포물선 g(t)가 t=-1/2에서 13/4의 최대와 t=1에서 1의 최소를 보인다.",
+  "sourceConditions": [
+    {
+      "id": "substitution",
+      "condition": "t=cos x이므로 -1≤t≤1",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "polynomial",
+      "condition": "g(t)=−t²−t+3",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "extrema",
+      "condition": "최댓값 13/4, 최솟값 1",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각함수 합성식의 최대와 최소가 다른 t에서 결정되는 관계를 포물선으로 나타낸다."
+  ]
+}

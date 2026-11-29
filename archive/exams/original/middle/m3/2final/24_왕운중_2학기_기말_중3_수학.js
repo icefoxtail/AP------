@@ -66,7 +66,7 @@ window.questionBank = [
     "rpmL4": "삼각비의 관계",
     "primaryMethod": "단위 사분원의 가로·세로와 접선상의 비에서sin·cos·tan을 읽고 여각 관계로55°의 값을 바꿔 두 오답을 고른다.",
     "decisiveStep": "단위 사분원의 가로·세로와 접선상의 비에서sin·cos·tan을 읽고 여각 관계로55°의 값을 바꿔 두 오답을 고른다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q01.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q01-source-crop-v3.png",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q1-solution.svg",
     "solutionImageAlt": "해설 그림: 반지름 1인 사분원. 원점에서 35° 반직선이 호와 만나는 점에서 x축에 내린 수선의 가로 0.82, 세로 0.57이 표시되고, 오른쪽 x=1 위에 접선 길이 0.70, 위쪽 각 55°가 표시되어 있다.",
     "solutionImageCaption": "가로 0.82는 cos35°, 세로 0.57은 sin35°, 오른쪽 접선 0.70은 tan35°이고 55°는 35°의 여각이다. 따라서 sin35°=0.82라 한 ①과 cos35°=0.57이라 한 ⑤가 옳지 않다. 정답은 ①, ⑤이다.",
@@ -268,7 +268,7 @@ window.questionBank = [
     "rpmL4": "각을 이용한 길이",
     "primaryMethod": "비행거리를 빗변으로 보아 주어진sin15°를 곱하여 지면높이를 직접 계산한다.",
     "decisiveStep": "비행거리를 빗변으로 보아 주어진sin15°를 곱하여 지면높이를 직접 계산한다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q04-student-clean.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q04-source-crop-v2.png",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q4-solution.svg",
     "solutionImageAlt": "해설 그림: 지면 AB 위의 직각삼각형 ABC에서 비행 거리 AC=1000m, 각 A=15도이고 높이 BC를 h m로 나타냈다. h는 sin15°=h/1000으로 구한다.",
     "solutionImageCaption": "직각삼각형에서 sin15°=h/1000이므로 h=1000×sin15°=1000×0.2588=258.8m이다. 정답은 ①이다.",
@@ -374,7 +374,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "다음 그림과 같은 $\\triangle ABC$에 대한 설명 중 옳은 것을 모두 고른 것을 고르면? (4점)<br><br><div style=\"border: 1px solid #333; padding: 10px; margin: 10px 0;\">ㄱ. $\\triangle ABC$의 밑변을 $\\overline{AB}$라 할 때 높이는 $5\\sin 45^\\circ\\text{ cm}$이다.<br>ㄴ. $\\triangle ABC$의 밑변을 $\\overline{BC}$라 할 때 높이는 $5\\sin 45^\\circ\\text{ cm}$이다.<br>ㄷ. $\\triangle ABC$의 넓이는 $10\\sqrt{2}\\text{ cm}^2$이다.</div>",
+    "content": "다음 그림과 같은 $\\triangle ABC$에 대한 설명 중 옳은 것을 모두 고른 것은? (4점)<br><br><div style=\"border: 1px solid #333; padding: 10px; margin: 10px 0;\">ㄱ. $\\triangle ABC$의 밑변을 $\\overline{AB}$라 할 때 높이는 $5\\sin 135^\\circ\\text{ cm}$이다.<br>ㄴ. $\\triangle ABC$의 밑변을 $\\overline{BC}$라 할 때 높이는 $5\\sin 45^\\circ\\text{ cm}$이다.<br>ㄷ. $\\triangle ABC$의 넓이는 $10\\sqrt{2}\\text{ cm}^2$이다.</div>",
     "choices": [
       "ㄱ",
       "ㄴ",
@@ -383,7 +383,7 @@ window.questionBank = [
       "ㄴ, ㄷ"
     ],
     "answer": "④",
-    "solution": "그림에서 $\\angle B=135^\\circ$.\n밑변 AB의 높이는 $5\\sin45^\\circ$라 ㄱ은 참이고, 밑변 BC의 높이는 $8\\sin45^\\circ$라 ㄴ은 거짓이다.\n넓이는 $\\frac12\\cdot8\\cdot5\\cdot\\sin135^\\circ=10\\sqrt2$이므로 정답은 ④이다.",
+    "solution": "그림에서 $\\angle B=135^\\circ$.\n밑변 AB의 높이는 $5\\sin135^\\circ=5\\sin45^\\circ$이므로 ㄱ은 참이다. 밑변 BC의 높이는 $8\\sin45^\\circ$이므로 ㄴ은 거짓이다.\n넓이는 $\\frac12\\cdot8\\cdot5\\cdot\\sin135^\\circ=10\\sqrt2$이므로 ㄷ은 참이다. 따라서 정답은 ④이다.",
     "subUnitKey": "M3-05-TRIG_RATIO_APPLICATION",
     "subUnit": "삼각비의 활용",
     "subUnitConfidence": "candidate_evidence",
@@ -478,13 +478,16 @@ window.questionBank = [
     "rpmL4": "중심에서 현에 내린 수선",
     "primaryMethod": "중심 수선이 현을 이등분함을 이용해 반현에 피타고라스를 적용하고 두 배하여 전체현을 구한다.",
     "decisiveStep": "중심 수선이 현을 이등분함을 이용해 반현에 피타고라스를 적용하고 두 배하여 전체현을 구한다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q07-student-clean.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q7-problem.svg",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q7-solution.svg",
     "solutionImageAlt": "해설 그림: 반지름 10cm인 원 O의 현 AB와 중심에서 내린 수선 OM(6cm, M에서 직각). 직각삼각형 OAM이 파랑으로 칠해지고 AM=8cm, AM=BM(주황 눈금)이며 현 전체 AB는 x cm이다.",
     "solutionImageCaption": "직각삼각형 OAM에서 AM²=10²−6²=64이므로 AM=8cm이고 AM=BM이므로 x=AB=16cm (정답 ⑤)",
     "solutionImageSize": "medium"
   ,
-    "curriculum": "2015"
+    "curriculum": "2015",
+    "imageAlt": "원 O의 반지름은 10cm이고, 중심에서 현 AB까지의 수직 거리는 6cm이며 현 AB의 길이가 xcm로 표시되어 있다.",
+    "imageCaption": "원 O의 반지름은 10cm이고, 중심에서 현 AB까지의 수직 거리는 6cm이며 현 AB의 길이가 xcm로 표시되어 있다.",
+    "imageSize": "full"
   },
   {
     "id": 8,
@@ -544,13 +547,16 @@ window.questionBank = [
     "rpmL4": "중심거리와 현의 길이",
     "primaryMethod": "RHS 합동으로 반현 두 개가 같음을 보인 뒤 중심의 수선이 현을 이등분함을 써 전체현의 같음을 결론내린다.",
     "decisiveStep": "RHS 합동으로 반현 두 개가 같음을 보인 뒤 중심의 수선이 현을 이등분함을 써 전체현의 같음을 결론내린다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q08-student-clean.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q8-problem.svg",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q8-solution.svg",
-    "solutionImageAlt": "해설 그림: 원 O에서 OM⊥AB, ON⊥CD이고 OM=ON(파랑), OA=OC(초록)이며 합동인 직각삼각형 OAM, OCN(주황)과 AM=MB=CN=ND(분홍) 표시가 있는 그림.",
-    "solutionImageCaption": "△OAM≡△OCN(RHS 합동)이므로 AM=CN이다. 중심에서 현에 내린 수선은 현을 이등분하므로 AB=2AM, CD=2CN이다. 따라서 AB=CD이므로 (㉮)에는 AB=2AM, CD=2CN이므로 AB=CD가 들어간다. 정답 ③.",
-    "solutionImageSize": "medium"
+    "solutionImageAlt": "중심 O에서 현 AB, CD에 내린 수선 OM과 ON의 길이가 같고, OA와 OC는 반지름이므로 두 직각삼각형 OAM과 OCN이 합동이다.",
+    "solutionImageCaption": "중심 O에서 현 AB, CD에 내린 수선 OM과 ON의 길이가 같고, OA와 OC는 반지름이므로 두 직각삼각형 OAM과 OCN이 합동이다.",
+    "solutionImageSize": "full"
   ,
-    "curriculum": "2015"
+    "curriculum": "2015",
+    "imageAlt": "원 O의 두 현 AB와 CD에 내린 수선 OM, ON은 길이가 같고 반지름 OA, OC도 서로 같다.",
+    "imageCaption": "원 O의 두 현 AB와 CD에 내린 수선 OM, ON은 길이가 같고 반지름 OA, OC도 서로 같다.",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -616,13 +622,16 @@ window.questionBank = [
     "rpmL4": "중심에서 현에 내린 수선",
     "primaryMethod": "원의 반지름x에서 원주까지 남은5를 빼 중심거리x−5로 나타내고 직각삼각형에서 필요한 식을 세운다.",
     "decisiveStep": "원의 반지름x에서 원주까지 남은5를 빼 중심거리x−5로 나타내고 직각삼각형에서 필요한 식을 세운다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q09-student-clean.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q9-problem.svg",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q9-solution.svg",
-    "solutionImageAlt": "해설 그림: 원 O에서 중심 O에서 현 AB에 내린 수선의 발 M, OM의 연장선이 원과 만나는 점 C가 있다. 반지름 OA, OB는 같은 색으로 x cm, AM=8cm, MC=5cm, OM=(x−5)cm인 직각삼각형 OMA이다.",
-    "solutionImageCaption": "직각삼각형 OMA에서 OA=x, AM=8, OM=OC−MC=x−5이다. 따라서 x²=8²+(x−5)²이고 정답은 ④이다.",
-    "solutionImageSize": "medium"
+    "solutionImageAlt": "원 O의 반지름 OB는 xcm, 현의 반쪽 AM은 8cm, 중심에서 현까지 OM은 (x-5)cm이다. 삼각형 OMA는 직각삼각형이다.",
+    "solutionImageCaption": "원 O의 반지름 OB는 xcm, 현의 반쪽 AM은 8cm, 중심에서 현까지 OM은 (x-5)cm이다. 삼각형 OMA는 직각삼각형이다.",
+    "solutionImageSize": "full"
   ,
-    "curriculum": "2015"
+    "curriculum": "2015",
+    "imageAlt": "중심 O에서 현 AB에 내린 수선의 발 M을 지나 원과 만나는 점 C까지의 길이는 5cm, 반현 AM은 8cm, 반지름 OB는 xcm이다.",
+    "imageCaption": "중심 O에서 현 AB에 내린 수선의 발 M을 지나 원과 만나는 점 C까지의 길이는 5cm, 반현 AM은 8cm, 반지름 OB는 xcm이다.",
+    "imageSize": "full"
   },
   {
     "id": 10,
@@ -826,13 +835,16 @@ window.questionBank = [
     "rpmL4": "반원에 대한 원주각",
     "primaryMethod": "지름을 보는 원주각의 직각으로 삼각형의 각을 정하고 같은 반지름의 이등변삼각형 밑각을 연결해 목표각을 구한다.",
     "decisiveStep": "지름을 보는 원주각의 직각으로 삼각형의 각을 정하고 같은 반지름의 이등변삼각형 밑각을 연결해 목표각을 구한다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q12.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q12-problem.svg",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 지름 AB인 원 O에서 OA=OP=OB를 같은 색으로, ∠APB=90°, ∠AOP=70°, ∠POB=110°와 이등변삼각형 OPB의 밑각 x와 ∠OBP를 같은 색으로 표시한다.",
     "solutionImageCaption": "AB가 지름이므로 ∠APB=90°이고 △APB에서 ∠PBA=35°이다. OA=OP이므로 ∠AOP=70°, ∠POB=110°이고, OP=OB인 이등변삼각형 OPB에서 x=(180°−110°)÷2=35°이다. 정답은 ②이다.",
     "solutionImageSize": "medium"
   ,
-    "curriculum": "2015"
+    "curriculum": "2015",
+    "imageAlt": "원 O에서 AB는 지름이고 P는 원 위의 점이다. 원주각 PAB는 55도이며 P에서 반지름 PO와 현 PB가 이루는 각을 x로 표시한다.",
+    "imageCaption": "원 O에서 AB는 지름이고 P는 원 위의 점이다. 원주각 PAB는 55도이며 P에서 반지름 PO와 현 PB가 이루는 각을 x로 표시한다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -1036,7 +1048,7 @@ window.questionBank = [
     "rpmL4": "접선과 현이 이루는 각",
     "primaryMethod": "그림 속 세 경우의 설명이 접선과현의 각=해당 호의 원주각이라는 같은 성질임을 식별한다.",
     "decisiveStep": "그림 속 세 경우의 설명이 접선과현의 각=해당 호의 원주각이라는 같은 성질임을 식별한다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q15.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q15-source-crop-v2.png",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 원 O 위의 세 점 A, B, C와 접점 A에서의 접선 AT가 있다. 접선과 현 AB가 이루는 각 BAT와 호 AB를 보는 원주각 ACB가 같은 색이다(예: 크기는 임의).",
     "solutionImageCaption": "예: 접선 AT와 현 AB가 이루는 각 BAT는 그 각 안의 호 AB에 대한 원주각 ACB와 같다. 이 성질은 ④이다.",
@@ -1102,13 +1114,16 @@ window.questionBank = [
     "rpmL4": "접선과 현이 이루는 각",
     "primaryMethod": "접점의 반지름과접선이 수직이라는 성질 및 두 반지름의 이등변 밑각으로 90°에서 목표각을 뺀다. 실제 해설은 원주각·접현각 정리를 사용하지 않는다.",
     "decisiveStep": "접점의 반지름과접선이 수직이라는 성질 및 두 반지름의 이등변 밑각으로 90°에서 목표각을 뺀다. 실제 해설은 원주각·접현각 정리를 사용하지 않는다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q16-student.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/q16-problem.svg",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q16-solution.svg",
-    "solutionImageAlt": "해설 그림: 원 O의 접선 AT에서 OA는 AT에 수직이고 OA와 OC는 반지름으로 같은 색이다. 각 COA=96도이고 점 A의 각을 오른쪽에 크게 따로 그려 각 OAC=42도, 각 CAT=x, 전체 직각을 보였다.",
-    "solutionImageCaption": "삼각형 AOC는 OA=OC인 이등변삼각형이므로 ∠OAC=(180°−96°)÷2=42°이다. OA⊥AT이므로 x=90°−42°=48°이다. 정답은 ①이다.",
-    "solutionImageSize": "medium"
+    "solutionImageAlt": "OA=OC인 이등변삼각형의 밑각 OAC는 42도이고 접선의 직각 90도에서 빼면 각 CAT는 48도이다.",
+    "solutionImageCaption": "OA=OC인 이등변삼각형의 밑각 OAC는 42도이고 접선의 직각 90도에서 빼면 각 CAT는 48도이다.",
+    "solutionImageSize": "full"
   ,
-    "curriculum": "2015"
+    "curriculum": "2015",
+    "imageAlt": "원 O의 접점 A에서 접선 AT와 현 AC가 만드는 각 x와 중심각 COA 96도가 표시되어 있다.",
+    "imageCaption": "원 O의 접점 A에서 접선 AT와 현 AC가 만드는 각 x와 중심각 COA 96도가 표시되어 있다.",
+    "imageSize": "full"
   },
   {
     "id": 17,
@@ -1142,7 +1157,7 @@ window.questionBank = [
       "표"
     ],
     "wide": false,
-    "content": "다음은 학생 8명이 한 학기 동안 읽은 책의 수를 조사하여 나타낸 표이다. 이 자료의 중앙값을 구하면? (3점)<br><br><table style=\"border-collapse: collapse; width: 100%; max-width: 480px; margin: 10px auto; text-align: center; border: 1px solid #333;\"><tr style=\"border-bottom: 1px solid #333; background-color: #f9f9f9;\"><th style=\"border: 1px solid #333; padding: 6px;\">이름</th><th style=\"border: 1px solid #333; padding: 6px;\">민호</th><th style=\"border: 1px solid #333; padding: 6px;\">지혜</th><th style=\"border: 1px solid #333; padding: 6px;\">상철</th><th style=\"border: 1px solid #333; padding: 6px;\">용민</th><th style=\"border: 1px solid #333; padding: 6px;\">지민</th><th style=\"border: 1px solid #333; padding: 6px;\">민수</th><th style=\"border: 1px solid #333; padding: 6px;\">지환</th><th style=\"border: 1px solid #333; padding: 6px;\">희원</th></tr><tr><td>읽은 책의 수(권)</td><td>$6$</td><td>$5$</td><td>$9$</td><td>$8$</td><td>$4$</td><td>$6$</td><td>$2$</td><td>$6$</td></tr></table>",
+    "content": "다음은 학생 8명이 한 학기 동안 읽은 책의 수를 조사하여 나타낸 표이다. 이 자료의 중앙값을 구하면? (3점)<br><br><table style=\"border-collapse: collapse; width: 100%; max-width: 480px; margin: 10px auto; text-align: center; border: 1px solid #333;\"><tr style=\"border-bottom: 1px solid #333; background-color: #f9f9f9;\"><th style=\"border: 1px solid #333; padding: 6px;\">이름</th><th style=\"border: 1px solid #333; padding: 6px;\">민호</th><th style=\"border: 1px solid #333; padding: 6px;\">지혜</th><th style=\"border: 1px solid #333; padding: 6px;\">상철</th><th style=\"border: 1px solid #333; padding: 6px;\">용민</th><th style=\"border: 1px solid #333; padding: 6px;\">지민</th><th style=\"border: 1px solid #333; padding: 6px;\">민수</th><th style=\"border: 1px solid #333; padding: 6px;\">지환</th><th style=\"border: 1px solid #333; padding: 6px;\">희원</th></tr><tr><td>읽은 책의 수(권)</td><td>$6$</td><td>$5$</td><td>$9$</td><td>$8$</td><td>$4$</td><td>$6$</td><td>$28$</td><td>$6$</td></tr></table>",
     "choices": [
       "$3$권",
       "$5$권",
@@ -1151,7 +1166,7 @@ window.questionBank = [
       "$9$권"
     ],
     "answer": "③",
-    "solution": "표 자료를 정렬하면 2,4,5,6,6,6,8,9이다.\n중앙값은 (6+6)/2=6권이다.\n정답은 ③이다.",
+    "solution": "표 자료를 정렬하면 4,5,6,6,6,8,9,28이다.\n중앙값은 (6+6)/2=6권이다.\n정답은 ③이다.",
     "subUnitKey": "M3-07-STATISTICS_REPRESENTATIVE",
     "subUnit": "대푯값과 산포도",
     "subUnitConfidence": "candidate_evidence",
@@ -1432,7 +1447,7 @@ window.questionBank = [
     "rpmL4": "복합도형",
     "primaryMethod": "접어서 같은길이가 된 변과 피타고라스로BE를 구하고 접는 선을 수직이등분선의 좌표·기울기식으로 복원한 뒤 sin과cos를 읽는다. 목표는 삼각비 값이다.",
     "decisiveStep": "접어서 같은길이가 된 변과 피타고라스로BE를 구하고 접는 선을 수직이등분선의 좌표·기울기식으로 복원한 뒤 sin과cos를 읽는다. 목표는 삼각비 값이다.",
-    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/s01-student.png",
+    "image": "assets/images/24_왕운중_2학기_기말_중3_수학/s01-student-clean-v2.png",
     "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_수학/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 직사각형을 AF로 접었을 때 AE=AD=10cm(초록), FD=FE=10/3cm(주황)와 BE=8cm, ∠AEF=90°인 직각삼각형 AFE를 보여 준다.",
     "solutionImageCaption": "sin x=AE/AF=3/√10, cos x=EF/AF=1/√10이다.",
@@ -1466,7 +1481,7 @@ window.questionBank = [
       "도형"
     ],
     "wide": false,
-    "content": "[서술형 2] 다음 그림에서 직선 $AT$가 원 $O$의 접선이고 네 점 $A, B, C, D$가 모두 원 $O$ 위에 있다. 접선과 현 $AB$가 이루는 각 중 그림의 오른쪽 각이 $70^\\circ$이고 $\\angle DCB = 100^\\circ$일 때, $\\angle DBA = \\angle x$의 크기를 구하시오. (7점)",
+    "content": "[서술형 2] 다음 그림에서 직선 $AT$가 원 $O$의 접선이고 네 점 $A, B, C, D$가 모두 원 $O$ 위에 있다. $\\angle DCB=100^\\circ$, $\\angle BAT=70^\\circ$일 때, $\\angle DBA=\\angle x$의 크기를 구하시오. (7점)",
     "choices": [],
     "answer": "30°",
     "solution": "접선과 현 AB가 이루는 각 70°는 호 AB에 대한 원주각 ∠ADB와 같다(접선-현 정리). 따라서 ∠ADB=70°.\n\n내접사각형에서 ∠DAB=180-100=80°.\n\n삼각형 DAB에서 x=180-70-80=30°.",

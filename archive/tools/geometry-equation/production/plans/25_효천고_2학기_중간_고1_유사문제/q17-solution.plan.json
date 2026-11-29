@@ -1,0 +1,30 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "직선 $y=k(x-1)+2$를 $x$축의 방향으로 $-4$만큼",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-3"}, {"kind": "integer", "value": "7"}]}, "outputType": "POINT", "factRole": "CONCLUSION"},
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "circle", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["C"], "args": {"radius": {"kind": "expression", "op": "sqrt", "args": [{"kind": "integer", "value": "58"}]}}, "outputType": "CIRCLE", "factRole": "CONCLUSION"},
+      {"id": "L0", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "0"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "-7"}}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "L1", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "-1"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "-10"}}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "coordinateCanvas": {"width": 690, "height": 550},
+  "displayPoints": ["C", "O"],
+  "displayCircles": ["circle"],
+  "displayLines": ["L0", "L1"],
+  "coordinateLabels": ["C"],
+  "lineLabels": [{"nodeId": "L0", "form": "SLOPE_INTERCEPT"}, {"nodeId": "L1", "form": "SLOPE_INTERCEPT"}],
+  "planeMarks": {"lineColors": [{"lines": ["L0"], "color": "BLUE"}, {"lines": ["L1"], "color": "WARM"}]},
+  "caption": "예: k=0인 파란 직선과 k=1인 주황 직선은 모두 C(-3,7)를 지난다. 원의 중심도 C이므로 어느 방향에서도 원의 넓이를 이등분한다.",
+  "accessibilityDescription": "원점을 지나는 원의 중심 C(-3,7)에서 서로 다른 기울기의 두 대표 직선 y=7과 y=x+10이 교차하고, 두 직선 모두 원을 중심에서 가른다.",
+  "sourceConditions": [
+    {"id": "translated", "condition": "평행이동된 직선은 y=k(x+3)+7이어서 k에 관계없이 (-3,7)을 지난다", "mappedTo": ["mathPlan.nodes[0].args", "mathPlan.nodes[3].args", "mathPlan.nodes[4].args"]},
+    {"id": "center", "condition": "원의 중심 (-a,-b)=(-3,7), 반지름 sqrt(58)", "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[2].args.radius", "displayCircles[0]"]},
+    {"id": "examples", "condition": "k=0 및 k=1의 두 대표 직선을 표시", "mappedTo": ["displayLines[0]", "displayLines[1]", "lineLabels[0]", "lineLabels[1]"]}
+  ],
+  "newVisualInformation": ["매개변수 k가 달라져도 회전하는 모든 직선이 한 점 C에서 교차한다는 위치 관계를 두 실제 직선과 원 중심으로 보여 준다."]
+}

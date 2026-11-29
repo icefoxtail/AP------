@@ -1,117 +1,265 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "P",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 4
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "Q",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 6,
-        "y": 4
+    "nodes": [
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "T",
+          "S"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "GROUND",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "T",
+          "S"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "VERTS",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "S",
+          "GROUND"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LEVELP",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "P",
+          "GROUND"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "VERTS",
+          "LEVELP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Q",
+          "S"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "4"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
-    },
-    {
-      "id": "R",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 6,
-        "y": 7.464
+    ]
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aPtop",
+        "refs": [
+          "Q",
+          "P",
+          "R"
+        ],
+        "value": 30,
+        "label": "30",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aPlower",
+        "refs": [
+          "S",
+          "P",
+          "Q"
+        ],
+        "value": 45,
+        "label": "45",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
-    },
-    {
-      "id": "S",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 6,
-        "y": 0
+    ],
+    "expressionLabels": [
+      {
+        "id": "distanceTS",
+        "ownerSegment": "TS",
+        "text": "12",
+        "unit": "m"
       }
-    },
-    {
-      "id": "T",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
-    },
+    ]
+  },
+  "caption": "12m 떨어진 두 건물 사이에서 올려다본 각 30도와 내려다본 각 45도",
+  "displayPoints": [
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
     {
       "id": "PT",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "P",
         "T"
       ]
     },
     {
       "id": "RS",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "R",
         "S"
       ]
     },
     {
       "id": "PQ",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "P",
         "Q"
       ]
     },
     {
       "id": "PR",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "P",
         "R"
       ]
     },
     {
       "id": "PS",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "P",
+        "S"
+      ]
+    },
+    {
+      "id": "TS",
+      "refs": [
+        "T",
         "S"
       ]
     }
   ],
-  "planeMarks": {
-    "rightAngles": [
-      {
-        "vertex": "Q",
-        "ray1": "R",
-        "ray2": "P"
-      }
-    ],
-    "angleArcs": [
-      {
-        "vertex": "P",
-        "ray1": "Q",
-        "ray2": "R",
-        "label": "30°"
-      },
-      {
-        "vertex": "P",
-        "ray1": "S",
-        "ray2": "Q",
-        "label": "45°"
-      }
-    ],
-    "segmentLabels": [
-      {
-        "from": "T",
-        "to": "S",
-        "label": "12 m"
-      }
-    ]
-  },
-  "caption": "12m 떨어진 두 건물 사이에서 올려다본 각 30도와 내려다본 각 45도"
+  "rightAngles": [
+    {
+      "id": "rQ",
+      "refs": [
+        "R",
+        "Q",
+        "P"
+      ]
+    }
+  ],
+  "accessibilityDescription": "두 건물 사이 거리는 12 m이며 A 건물 옥상에서 B 건물 꼭대기와 밑부분을 보는 각은 각각 30도와 45도이다.",
+  "sourceQuote": "【서술형 2】 그림과 같이 $12\\text{ m}$ 떨어진 두 건물 $\\mathrm{A}$, $\\mathrm{B}$가 있다. $\\mathrm{A}$ 건물의 옥상에서 $\\mathrm{B}$ 건물의 꼭대기를 올려다본 각도가 $30^\\circ$이고 밑부분을 내려다본 각도가 $45^\\circ$일 때, $\\mathrm{B}$ 건물의 높이를 구하는 풀이 과정과 답을 쓰시오.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "【서술형 2】 그림과 같이 $12\\text{ m}$ 떨어진 두 건물 $\\mathrm{A}$, $\\mathrm{B}$가 있다. $\\mathrm{A}$ 건물의 옥상에서 $\\mathrm{B}$ 건물의 꼭대기를 올려다본 각도가 $30^\\circ$이고 밑부분을 내려다본 각도가 $45^\\circ$일 때, $\\mathrm{B}$ 건물의 높이를 구하는 풀이 과정과 답을 쓰시오.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "두 건물의 밑면 거리와 올려다본·내려다본 각을 나타낸다."
+  ]
 }

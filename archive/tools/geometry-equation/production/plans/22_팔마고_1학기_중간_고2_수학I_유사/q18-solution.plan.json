@@ -1,0 +1,16 @@
+{
+  "capability":"number-line-figure-v1",
+  "numberLine":{"variable":"t","rows":[
+    {"kind":"SET","label":"거리 부등식","pieces":[
+      {"lo":{"value":"2/3","state":"CLOSED"},"hi":{"value":"4/3","state":"CLOSED"}},
+      {"lo":{"value":"8/3","state":"CLOSED"},"hi":null}
+    ]}
+  ]},
+  "caption":"t=8/(1+log_3 n)>0으로 치환하면 거리 조건의 해는 [2/3,4/3] 또는 [8/3,∞)이다.",
+  "accessibilityDescription":"치환한 t에 대해 닫힌 구간 2/3부터 4/3, 그리고 8/3 이상인 두 분리된 범위를 표시한다.",
+  "sourceConditions":[
+    {"id":"substitution","condition":"t=8/(1+log_3 n)>0","mappedTo":"numberLine.variable"},
+    {"id":"distance","condition":"||t−1|−1|≥2/3 ⇔ 2/3≤t≤4/3 또는 t≥8/3","mappedTo":"numberLine.rows[0].pieces"}
+  ],
+  "newVisualInformation":["절댓값 이중 부등식이 분리된 두 닫힌 범위가 되는 모습을 수직선에 나타낸다."]
+}

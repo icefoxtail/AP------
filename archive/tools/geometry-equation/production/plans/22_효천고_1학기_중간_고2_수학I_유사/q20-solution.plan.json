@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "함숫값 범위",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "−2<x<0에서 두 지수함수의 교점 높이 조건을 만족하는 정수 n은 0부터 3까지다.",
+  "accessibilityDescription": "n의 허용 범위는 열린 구간 -1에서 4 사이이며 정수점 0, 1, 2, 3이 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "admissible-integers",
+      "condition": "교점을 제2사분면에 두게 하는 정수 n의 허용 범위",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "derived-range",
+      "condition": "n=3^(x+2)-2^(x+2)-1의 값 범위 -1<n<4",
+      "mappedTo": "numberLine.rows[0].pieces[0]"
+    },
+    {
+      "id": "integers",
+      "condition": "양 끝을 제외하고 가능한 정수 0,1,2,3",
+      "mappedTo": "numberLine.rows[0].integerPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 4개 정수의 위치와 양끝 배제를 수직선으로 확인한다."
+  ]
+}

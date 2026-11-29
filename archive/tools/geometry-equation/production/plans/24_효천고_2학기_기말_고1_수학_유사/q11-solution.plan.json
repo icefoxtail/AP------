@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"함수 $y=6\\sqrt{x}$의 그래프를",
+  "graphPlan":{"family":"multi-curve","viewport":[-10,16,-10,18],"curves":[{"id":"f","kind":"SQRT","radicand":["0","1"],"amplitude":"6","offset":"-9","domain":["0","16"],"color":"BLUE","label":"f(x)"},{"id":"inv","inverseOf":"f","color":"WARM","label":"f^-1(x)"},{"id":"diagonal","kind":"LINE","coefficients":["0","1"],"domain":["-10","16"],"style":"DASHED","label":"y=x"}],"axisTickValues":{"x":["9"],"y":["9"]},"overlays":{"points":[{"id":"T","x":"9","y":"9"}]}}
+  ,"caption":"k=−9일 때 f(x)=6√x−9와 역함수는 y=x에 대칭이며 T(9,9)에서 공통접선 y=x를 갖는다.",
+  "accessibilityDescription":"6√x−9 무리함수, 역함수 포물선 가지, 대칭축 y=x와 공동 접점 (9,9)을 그린다.",
+  "sourceConditions":[{"id":"h11s1","condition":"k=−9, f(x)=6√x−9, 역함수는 y=x 대칭","mappedTo":["graphPlan.curves.0","graphPlan.curves.1","graphPlan.curves.2"]},{"id":"h11s2","condition":"접점 T=(9,9)","mappedTo":["graphPlan.overlays.points.0"]}],
+  "newVisualInformation":["원함수와 역함수가 공통접점에서 대각선에 닿는 관계를 한 좌표계에서 보인다."]
+}

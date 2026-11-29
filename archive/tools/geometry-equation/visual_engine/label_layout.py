@@ -81,7 +81,10 @@ def reads_as_one(box,other,gap=READING_ADJACENT_PX):
     return between<gap
 
 def collision(box,obstacle,pad=6):
-    kind=obstacle['kind'];geometry=obstacle['geometry'];a=box.expand(pad)
+    return _expanded_collision(box.expand(pad),obstacle)
+
+def _expanded_collision(a,obstacle,prepared=None):
+    kind=obstacle['kind'];geometry=obstacle['geometry']
     if kind in {'label','conditionBox','tick','indicator','rectangle'}:return a.overlaps(geometry)
     if kind in {'point','circle'}:
         x,y,r=geometry
@@ -90,8 +93,71 @@ def collision(box,obstacle,pad=6):
         farthest=max(math.hypot(cx-x,cy-y) for cx in (a.x,a.right) for cy in (a.y,a.bottom))
         return nearest<=r and farthest>=r
     if kind in {'line','axis','auxiliary','leader','curve'}:
+        if prepared is not None:return _polyline_hits_box(a,prepared)
         return any(segment_hits_box(p,q,a) for p,q in zip(geometry,geometry[1:]))
     raise ValueError('UNKNOWN_COLLISION_OBSTACLE')
+
+class StaticObstacles:
+    """Coarse screen grid that only excludes obstacles with disjoint bounds."""
+    cell_size=48
+
+    def __init__(self,obstacles):
+        self.obstacles=obstacles
+        self.clear_memo={}
+        self.cells={}
+        self.large=[]
+        self.strokes={}
+        for i,o in enumerate(obstacles):
+            kind,g=o['kind'],o['geometry']
+            if kind in {'label','conditionBox','tick','indicator','rectangle'}:
+                bounds=(g.x,g.right,g.y,g.bottom)
+            elif kind in {'point','circle'}:
+                x,y,r=g
+                bounds=(x-r,x+r,y-r,y+r)
+            elif kind in {'line','axis','auxiliary','leader','curve'} and g:
+                xs,ys=zip(*g)
+                bounds=(min(xs),max(xs),min(ys),max(ys))
+                if len(g)>8:self.strokes[i]=_prep_polyline(g)
+            else:
+                self.large.append(i)
+                continue
+            xs,ys=self.cell_ranges(bounds)
+            if len(xs)*len(ys)>1024:
+                self.large.append(i)
+                continue
+            for x in xs:
+                for y in ys:self.cells.setdefault((x,y),[]).append(i)
+
+    def cell_ranges(self,bounds):
+        x0,x1,y0,y1=bounds
+        S=self.cell_size
+        return range(math.floor(x0/S),math.floor(x1/S)+1),range(math.floor(y0/S),math.floor(y1/S)+1)
+
+    def candidates(self,box):
+        xs,ys=self.cell_ranges((box.x,box.right,box.y,box.bottom))
+        if len(xs)*len(ys)>1024:return range(len(self.obstacles))
+        indices=set(self.large)
+        for x in xs:
+            for y in ys:indices.update(self.cells.get((x,y),()))
+        return sorted(indices)
+
+    def clear(self,box,normal,adjusted,label_gap):
+        key=(box,label_gap)
+        cached=self.clear_memo.get(key)
+        if cached is not None:return cached
+        broad=adjusted if label_gap>6 else normal
+        clear=not any(_expanded_collision(adjusted if self.obstacles[i]['kind']=='label' else normal,
+                                          self.obstacles[i],self.strokes.get(i))
+                      for i in self.candidates(broad))
+        if len(self.clear_memo)<16384:self.clear_memo[key]=clear
+        return clear
+
+def _clear_box(box,occupied,static,label_gap):
+    normal=box.expand(6)
+    adjusted=normal if label_gap==6 else box.expand(label_gap)
+    return static.clear(box,normal,adjusted,label_gap) and not any(
+        _expanded_collision(adjusted if obstacle['kind']=='label' else normal,obstacle)
+        for obstacle in occupied[len(static.obstacles):])
 
 def approximate_size(text,font=13.25,lines=1):
     if '\n' in text:
@@ -156,6 +222,10 @@ def leader_clear(start,end,obstacles,owner_ids,clearance=6.0,near_start=False,st
         if abs(den)<=1e-12:return []
         t=cross(q,s)/den;u=cross(q,r)/den
         return [[a[0]+t*r[0],a[1]+t*r[1]]] if -1e-9<=t<=1+1e-9 and -1e-9<=u<=1+1e-9 else []
+    # A stroke whose bounds miss the leader's clearance cannot fail the exact distance test.
+    pad=clearance+1e-9
+    x0,x1=min(start[0],end[0])-pad,max(start[0],end[0])+pad
+    y0,y1=min(start[1],end[1])-pad,max(start[1],end[1])+pad
     for obstacle in obstacles:
         kind=obstacle.get('kind');geometry=obstacle.get('geometry');owner=obstacle.get('id') in owner_ids
         if obstacle.get('id') in skip_ids:continue
@@ -174,25 +244,30 @@ def leader_clear(start,end,obstacles,owner_ids,clearance=6.0,near_start=False,st
                     # A leader may leave its source circle at the exact owner
                     # point, but it may not exit through the circle again.
                     if end_radius>radius+clearance and distance<radius-clearance:return False
+                elif start_radius<radius and end_radius<radius:
+                    # A leader inside a circle must also clear the inner edge.
+                    if radius-max(start_radius,end_radius)<=clearance:return False
                 elif away_from_circles and start_radius>radius and end_radius>=start_radius-1e-6 and distance>=start_radius-1e-6:continue   # (CL) a point beside a circle (not on it): a leader that only moves away from it
                 elif ((start_radius-radius)*(end_radius-radius)<=0 or
                       (start_radius>radius and end_radius>radius and distance<radius+clearance)):
                     return False
             continue
         if kind not in {'line','axis','auxiliary','leader','curve','tick','indicator'} or not isinstance(geometry,(list,tuple)) or len(geometry)<2:continue
-        segments=list(zip(geometry,geometry[1:]))
+        segments=zip(geometry,geometry[1:])
         if owner:
             points=[point for c,d in segments for point in intersection_points(start,end,c,d)]
             if any(math.dist(point,start)>start_tolerance for point in points):return False
             continue
+        nearby=((c,d) for c,d in segments
+                if min(c[0],d[0])<=x1 and max(c[0],d[0])>=x0 and min(c[1],d[1])<=y1 and max(c[1],d[1])>=y0)
         if near_start:
-            for c,d in segments:
+            for c,d in nearby:
                 gap=segment_segment_distance(start,end,c,d)
                 if gap>clearance:continue
                 start_gap=point_segment_distance(start,c,d)
                 if start_gap<LEADER_NEAR_START_MIN_PX or gap<start_gap-1e-6:return False
             continue
-        if any(segment_segment_distance(start,end,c,d)<=clearance for c,d in segments):return False
+        if any(segment_segment_distance(start,end,c,d)<=clearance for c,d in nearby):return False
     return True
 
 
@@ -259,6 +334,45 @@ def nearest_free_box(at,w,h,safe_area,acceptable,step=6.0):
             box=Box(x,y,w,h)
             if acceptable(box):best=(distance,box)
     return best[1] if best else None
+
+def routed_label_box(anchor,w,h,safe_area,occupied,incident,acceptable,allow_bend=True):
+    # Reuse the collision-aware route for the closest unobstructed boxes.
+    step=12.0
+    reach=min(180.0,max(84.0,3.0*max(w,h)))
+    locations=[]
+    nx=int((safe_area.width-w)//step)+1
+    ny=int((safe_area.height-h)//step)+1
+    for i in range(nx):
+        for j in range(ny):
+            x=safe_area.x+i*step
+            y=safe_area.y+j*step
+            center=(x+w/2,y+h/2)
+            distance=math.dist(anchor,center)
+            if distance<=reach:
+                locations.append((distance,x,y,center))
+    blocked=[]
+    for _,x,y,center in sorted(locations):
+        box=Box(x,y,w,h)
+        if not acceptable(box) or box.expand(12).contains(Box(*anchor,0,0)):
+            continue
+        end=owner_leader_endpoint(box,anchor,center)
+        if leader_end_visible(anchor,end,occupied,incident):
+            return box,[list(anchor),list(end)]
+        if allow_bend and len(blocked)<6:
+            blocked.append((box,center))
+    for box,center in blocked:
+        end=owner_leader_endpoint(box,anchor,center)
+        route=find_clear_leader_path(anchor,end,occupied,incident,safe_area)
+        if route is None or len(route)<3 or not leader_end_visible(anchor,route[1],occupied,incident):
+            continue
+        end=owner_leader_endpoint(box,route[-2],center)
+        if (box.contains(Box(*route[-2],0,0))
+            or any(segment_hits_box(a,b,box) for a,b in zip(route[:-2],route[1:-1]))
+            or not leader_end_visible(route[-2],end,occupied,set())
+            or sum(math.dist(a,b) for a,b in zip(route[:-1],route[1:-1]+[end]))>reach*1.4):
+            continue
+        return box,[*route[:-1],list(end)]
+    return None
 
 def crossing_leader_placement(at,w,h,occupied,acceptable,owner_ids,allow_zero=False,max_radius=None):
     """(box, leader end, number of crossings, compass direction) of the nearest free box for a point name reached by a leader that crosses the fewest thin strokes, or None.
@@ -424,9 +538,13 @@ def find_clear_leader_path(start,end,obstacles,owner_ids,safe_area,clearance=6.0
 def box_segment_distance(box,a,b,samples=32):
     """Smallest distance from the box (0 inside) to the segment a-b, sampled."""
     best=math.inf
+    x0,x1,y0,y1=box.x,box.right,box.y,box.bottom
+    dx,dy=b[0]-a[0],b[1]-a[1]
     for i in range(samples+1):
-        x=a[0]+(b[0]-a[0])*i/samples;y=a[1]+(b[1]-a[1])*i/samples
-        best=min(best,math.hypot(max(box.x-x,0,x-box.right),max(box.y-y,0,y-box.bottom)))
+        x=a[0]+dx*i/samples;y=a[1]+dy*i/samples
+        distance=math.hypot(max(x0-x,0,x-x1),max(y0-y,0,y-y1))
+        if distance==0:return 0.0
+        if distance<best:best=distance
     return best
 
 LINE_LABEL_OWN_MAX=10.0
@@ -438,10 +556,17 @@ RELAXED_LINE_LABEL_MARGIN=4.0
 
 def line_label_unambiguous(box,own,others,own_max=LINE_LABEL_OWN_MAX,margin=LINE_LABEL_OTHER_MARGIN):
     """A label box names its line without a leader only when its own drawn line is the nearest by a clear margin."""
-    pairs=lambda o:list(zip(o["geometry"],o["geometry"][1:]))
-    own_distance=min(box_segment_distance(box,c,d) for c,d in pairs(own))
+    def distances(obstacle,threshold):
+        geometry=obstacle['geometry']
+        for c,d in zip(geometry,geometry[1:]):
+            bounds=(min(c[0],d[0]),max(c[0],d[0]),min(c[1],d[1]),max(c[1],d[1]))
+            if _bounds_distance(box,bounds)<=threshold+1e-9:
+                yield box_segment_distance(box,c,d)
+
+    own_distance=min(distances(own,own_max),default=math.inf)
     if own_distance>own_max:return False
-    return all(min(box_segment_distance(box,c,d) for c,d in pairs(o))>=own_distance+margin for o in others)
+    threshold=own_distance+margin
+    return all(distance>=threshold for obstacle in others for distance in distances(obstacle,threshold))
 
 def segment_on_line(owner,c,d,tolerance=0.5):
     """True when the segment c-d lies on the (infinite) line through the drawn segment `owner`: a polygon edge or a segment drawn over the line it
@@ -468,6 +593,7 @@ def owner_incident_ids(start,owner_marker,occupied):
     """The point itself and every line, curve, circle or other label's leader through it: a leader may touch these only at the point."""
     incident={owner_marker['id']}|{o.get('id') for o in occupied if o.get('kind') in {'line','axis','auxiliary','curve','leader'}
         and isinstance(o.get('geometry'),(list,tuple)) and len(o['geometry'])>=2
+        and not (o.get('kind')=='leader' and o.get('tickOwner'))
         and any(point_segment_distance(start,c,d)<=1e-3 for c,d in zip(o['geometry'],o['geometry'][1:]))}
     incident|={o.get('id') for o in occupied if o.get('kind')=='circle' and abs(math.dist(start,o['geometry'][:2])-o['geometry'][2])<=1e-3}
     # (G18b) another dot drawn on the very same place (the end dot of a square root under a declared overlay point, say) is part of the point: the leader starts inside it
@@ -647,24 +773,70 @@ def near_box_polyline_distance(box,points):
     return min((near_box_segment_distance(box,a,b) for a,b in zip(points,points[1:])),default=math.inf)
 
 def _prep_polyline(points):
-    """(G18c) the segments of a polyline with their bounding boxes, so a distance search can skip segments that cannot beat the best one so far."""
-    return [(a,b,min(a[0],b[0]),max(a[0],b[0]),min(a[1],b[1]),max(a[1],b[1])) for a,b in zip(points,points[1:])]
+    """Group consecutive segments by bounds so distance tests can skip whole spans."""
+    segments=[(a,b,min(a[0],b[0]),max(a[0],b[0]),min(a[1],b[1]),max(a[1],b[1])) for a,b in zip(points,points[1:])]
+    if not segments:return None
 
-def _prepped_distance(box,prep):
-    """near_box_polyline_distance over a prepared polyline: the same minimum, a segment whose bounding box is already farther than the best is not measured."""
-    best=math.inf
-    for a,b,x0,x1,y0,y1 in prep:
-        if math.hypot(max(box.x-x1,0.0,x0-box.right),max(box.y-y1,0.0,y0-box.bottom))>=best:continue
-        value=near_box_segment_distance(box,a,b)
-        if value<best:best=value
-    return best
+    def group(lo,hi):
+        if hi-lo<=8:
+            rows=segments[lo:hi]
+            bounds=(min(s[2] for s in rows),max(s[3] for s in rows),min(s[4] for s in rows),max(s[5] for s in rows))
+            return bounds,rows,None
+        mid=(lo+hi)//2
+        left,right=group(lo,mid),group(mid,hi)
+        a,b=left[0],right[0]
+        return (min(a[0],b[0]),max(a[1],b[1]),min(a[2],b[2]),max(a[3],b[3])),left,right
+
+    return group(0,len(segments))
+
+def _polyline_hits_box(box,prep):
+    """Keep the same segment intersection test, skipping disjoint bounds."""
+    x0,x1,y0,y1=box.x,box.right,box.y,box.bottom
+
+    def overlaps(bounds):
+        a,b,c,d=bounds
+        return a<=x1 and b>=x0 and c<=y1 and d>=y0
+
+    def hit(node):
+        bounds,left,right=node
+        if not overlaps(bounds):return False
+        if right is None:
+            return any(overlaps(row[2:]) and segment_hits_box(row[0],row[1],box) for row in left)
+        return hit(left) or hit(right)
+
+    return hit(prep)
+
+def _bounds_distance(box,bounds):
+    x0,x1,y0,y1=bounds
+    return math.hypot(max(box.x-x1,0.0,x0-box.right),max(box.y-y1,0.0,y0-box.bottom))
+
+def _prepped_distance(box,prep,limit=math.inf,stop_at_first=False):
+    """Exact minimum below limit, or the first qualifying distance for an existence test."""
+    if prep is None or limit<=0:return limit
+
+    def search(node,bound,best):
+        # Projection and box-edge arithmetic can round on opposite sides of a touching bound.
+        if best==0 or bound>best+1e-9:return best
+        _,left,right=node
+        if right is None:
+            for a,b,x0,x1,y0,y1 in left:
+                if _bounds_distance(box,(x0,x1,y0,y1))>best+1e-9:continue
+                value=near_box_segment_distance(box,a,b)
+                if value<best:
+                    if stop_at_first or value==0:return value
+                    best=value
+            return best
+        dl,dr=_bounds_distance(box,left[0]),_bounds_distance(box,right[0])
+        if dr<dl:left,right,dl,dr=right,left,dr,dl
+        found=search(left,dl,best)
+        if stop_at_first and found<best:return found
+        return search(right,dr,found)
+
+    return search(prep,_bounds_distance(box,prep[0]),limit)
 
 def _prepped_within(box,prep,limit):
-    """True when some segment of the prepared polyline is nearer than `limit` (the same answer as near_box_polyline_distance(box,points)<limit)."""
-    for a,b,x0,x1,y0,y1 in prep:
-        if math.hypot(max(box.x-x1,0.0,x0-box.right),max(box.y-y1,0.0,y0-box.bottom))>=limit:continue
-        if near_box_segment_distance(box,a,b)<limit:return True
-    return False
+    """True when some segment of the prepared polyline is nearer than limit."""
+    return _prepped_distance(box,prep,limit,stop_at_first=True)<limit
 
 def _polyline_at(points,fraction):
     """The point at the arc-length fraction of a polyline, and the unit tangent there."""
@@ -696,12 +868,15 @@ def near_candidate_centers(label,w,h,safe=None):
     own_prep=[_prep_polyline(pts) for pts in (near['own'] if 'nearCurve' in label else [own_points])]
     others_prep=[_prep_polyline(pts) for pts in others]
     probe_cache={}
+    strokes={fraction:_polyline_at(own_points,fraction) for fraction in anchors}
+    seen=set()
     def own_distance(box):
         return min(_prepped_distance(box,prep) if prep else math.inf for prep in own_prep)
     for tier,tier_gaps in ((out,gaps),(far,far_gaps)):
+        seen.clear()
         for gap in tier_gaps:
             for fraction in anchors:
-                point,tangent=_polyline_at(own_points,fraction)
+                point,tangent=strokes[fraction]
                 normal=(-tangent[1],tangent[0])
                 if fraction not in probe_cache:probe_cache[fraction]=[(side,min((math.dist((point[0]+side*normal[0]*40,point[1]+side*normal[1]*40),q) for pts in others for q in pts),default=math.inf)) for side in (1,-1)]
                 probes=probe_cache[fraction]
@@ -711,10 +886,13 @@ def near_candidate_centers(label,w,h,safe=None):
                     cx=point[0]+side*normal[0]*(gap+extent)+tangent[0]*shift;cy=point[1]+side*normal[1]*(gap+extent)+tangent[1]*shift
                     if safe is not None:   # a box at the end of a line is slid back inside the drawing area (still beside the same stroke)
                         cx=min(max(cx,safe.x+w/2+.5),safe.right-w/2-.5);cy=min(max(cy,safe.y+h/2+.5),safe.bottom-h/2-.5)
+                    key=(cx,cy)
+                    if key in seen:continue
+                    seen.add(key)
                     if tier is out:
                         box=Box(cx-w/2,cy-h/2,w,h);mine=own_distance(box)
                         if any(_prepped_within(box,prep,mine+NEAR_OTHER_MARGIN_PX) for prep in others_prep):continue
-                    if [cx,cy] not in tier:tier.append([cx,cy])
+                    tier.append([cx,cy])
     return out+far
 
 
@@ -723,14 +901,16 @@ def near_wide_centers(near,w,h,safe=None):
     every 2 % of the branch, more slides along the stroke, the same ownership margin. Only asked for after every usual centre was refused, so labels that fit are untouched."""
     others_prep=[_prep_polyline(pts) for pts in near['others']]
     own_prep=[_prep_polyline(pts) for pts in near['own']]
-    def own_distance(box):return min(_prepped_distance(box,prep) for prep in own_prep)
+    reach_limit=math.nextafter(NEAR_CURVE_REACH_PX,math.inf)
+    def own_distance(box):return min(_prepped_distance(box,prep,reach_limit) for prep in own_prep)
     wide=[]
     for pts in sorted(near['own'],key=lambda row:-sum(math.dist(a,b) for a,b in zip(row,row[1:]))):
         line=sorted(pts,key=lambda point:point[0])
         if len(line)<2:continue
+        strokes=[_polyline_at(line,step/50) for step in range(1,50)]
+        seen=set()
         for gap in NEAR_CURVE_GAPS:
-            for step in range(1,50):
-                point,tangent=_polyline_at(line,step/50)
+            for point,tangent in strokes:
                 normal=(-tangent[1],tangent[0])
                 for side in (1,-1):
                     for slide in NEAR_WIDE_SLIDES:
@@ -738,10 +918,13 @@ def near_wide_centers(near,w,h,safe=None):
                         shift=slide*(abs(tangent[0])*w+abs(tangent[1])*h)
                         cx=point[0]+side*normal[0]*(gap+extent)+tangent[0]*shift;cy=point[1]+side*normal[1]*(gap+extent)+tangent[1]*shift
                         if safe is not None:cx=min(max(cx,safe.x+w/2+.5),safe.right-w/2-.5);cy=min(max(cy,safe.y+h/2+.5),safe.bottom-h/2-.5)
+                        key=(cx,cy)
+                        if key in seen:continue
+                        seen.add(key)
                         box=Box(cx-w/2,cy-h/2,w,h);mine=own_distance(box)
                         if mine>NEAR_CURVE_REACH_PX:continue
                         if any(_prepped_within(box,prep,mine+NEAR_OTHER_MARGIN_PX) for prep in others_prep):continue
-                        if [cx,cy] not in wide:wide.append([cx,cy])
+                        wide.append([cx,cy])
         if wide:break
     return wide
 
@@ -1341,17 +1524,21 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
     resolved at the first pass is never changed."""
     labels=respace_band_rows(labels,measurements,set(band_ids))
     order=lambda label:(label.get('priority',2),label['id'])
-    result=layout_pass(labels,obstacles,safe_area,panel,measurements,require_measurements)
+    near_cache={}
+    static=StaticObstacles(obstacles)
+    def run_pass(*args,must_place=None):
+        return layout_pass(*args,near_cache=near_cache,static=static,must_place=must_place)
+    result=run_pass(labels,obstacles,safe_area,panel,measurements,require_measurements)
     current=labels
     if any(any(label['id']==label_id and 'wedgeSearch' in label for label in labels) for label_id in result['unresolved']):
-        retry=layout_pass(copy.deepcopy(labels),obstacles,safe_area,panel,measurements,require_measurements,angle_labels_first_order)
+        retry=run_pass(copy.deepcopy(labels),obstacles,safe_area,panel,measurements,require_measurements,angle_labels_first_order)
         if len(retry['unresolved'])<len(result['unresolved']):
             if not last_resort or not retry['unresolved']:return retry
             result=retry;order=angle_labels_first_order
     if any(any(label['id']==label_id and label.get('kind')=='TICK_LABEL' for label in labels) for label_id in result['unresolved']):
         # A tick number beside a point name (the O of the origin and the tick 3 right next to it) found no room because the name took its place first
         # (equal priority, ordered by id): the second pass places the tick numbers first, so the point name moves to the free side instead.
-        retry=layout_pass(copy.deepcopy(labels),obstacles,safe_area,panel,measurements,require_measurements,tick_labels_first_order)
+        retry=run_pass(copy.deepcopy(labels),obstacles,safe_area,panel,measurements,require_measurements,tick_labels_first_order)
         if len(retry['unresolved'])<len(result['unresolved']):
             if not retry['unresolved']:return retry
             # Unresolved ticks continue to the leader fallback. Keep this order for the last-resort pass.
@@ -1361,7 +1548,7 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
     # can slide along its own stroke, so the second pass places the point names first. Only a figure with an unresolved point name gets here; it replaces the first result only when it leaves
     # fewer labels unresolved, so a layout that resolved at the first pass is never changed.
     if any(any(label['id']==label_id and label.get('kind')=='POINT_NAME' for label in labels) for label_id in result['unresolved']):
-        try:retry=layout_pass(copy.deepcopy(labels),obstacles,safe_area,panel,measurements,require_measurements,point_names_first_order)
+        try:retry=run_pass(copy.deepcopy(labels),obstacles,safe_area,panel,measurements,require_measurements,point_names_first_order)
         except ValueError:retry=None
         if retry is not None and len(retry['unresolved'])<len(result['unresolved']):
             if not retry['unresolved']:return retry
@@ -1371,7 +1558,7 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
     if any(any(label['id']==label_id and label.get('axisValue') in ('x','y') and label.get('axisAnchor') is not None for label in labels) for label_id in result['unresolved']):
         # the stuck value goes straight to its own place on the axis (its second try, axis_anchor_retry), not to the end of the queue behind the labels that took its room
         trial=[axis_anchor_retry(copy.deepcopy(label)) if label['id'] in result['unresolved'] and label.get('axisValue') in ('x','y') and label.get('axisAnchor') is not None and not label.get('_axisRetry') else copy.deepcopy(label) for label in labels]
-        try:retry=layout_pass(trial,obstacles,safe_area,panel,measurements,require_measurements,axis_values_first_order)
+        try:retry=run_pass(trial,obstacles,safe_area,panel,measurements,require_measurements,axis_values_first_order)
         except ValueError:retry=None
         if retry is not None and len(retry['unresolved'])<len(result['unresolved']):
             if not retry['unresolved']:return retry
@@ -1382,14 +1569,19 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
     pending=[label for label in labels if label['id'] in result['unresolved'] and label.get('kind')=='TICK_LABEL' and label.get('tickLabelCallout') is None]
     if pending:
         for target in pending:
+            w,h=_label_dimensions(target,measurements or {},require_measurements)
             for offset in tick_callout_offsets(target):
+                # This retry only wins if the callout itself is placed. Its box is fixed,
+                # so a collision with the immutable drawing cannot be repaired by reordering.
+                box=Box(target['at'][0]+offset[0]-w/2,target['at'][1]+offset[1]-h/2,w,h)
+                if not safe_area.contains(box) or not _clear_box(box,obstacles,static,target.get('labelGap',6)):continue
                 trial=copy.deepcopy(current)
                 for label in trial:
                     if label['id']==target['id']:
                         label['tickLabelCallout']={'schemaVersion':'TICK_LABEL_OWNER_LEADER_v1','tickId':label['tickId'],'axis':label['tickAxis'],'value':label['tickValue'],'sourceAt':list(label['at']),'offsetUser':list(offset)}
-                try:retry=layout_pass(copy.deepcopy(trial),obstacles,safe_area,panel,measurements,require_measurements,tick_labels_first_order)
+                try:retry=run_pass(copy.deepcopy(trial),obstacles,safe_area,panel,measurements,require_measurements,tick_labels_first_order,must_place=target['id'])
                 except ValueError:continue
-                if target['id'] not in retry['unresolved'] and len(retry['unresolved'])<=len(result['unresolved']):
+                if retry is not None and target['id'] not in retry['unresolved'] and len(retry['unresolved'])<=len(result['unresolved']):
                     current=trial;result=retry;order=tick_labels_first_order;break
     # (PN3) A label that is only a hair too tall for the frame (a stacked fraction under an axis: 3pi/2 stands 55.13 px high and the room under the axis held 55.12) found no place inside the
     # 12 px safe margin although the frame has room: the labels still unresolved get one more pass with the safe margin cut by SAFE_MARGIN_RELIEF_PX, every other rule unchanged. The result
@@ -1397,7 +1589,7 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
     if result['unresolved'] and safe_area.width>2*SAFE_MARGIN_RELIEF_PX and safe_area.height>2*SAFE_MARGIN_RELIEF_PX:
         relieved=Box(safe_area.x-SAFE_MARGIN_RELIEF_PX,safe_area.y-SAFE_MARGIN_RELIEF_PX,safe_area.width+2*SAFE_MARGIN_RELIEF_PX,safe_area.height+2*SAFE_MARGIN_RELIEF_PX)
         if relieved.x>=0 and relieved.y>=0:
-            try:retry=layout_pass(copy.deepcopy(current),obstacles,relieved,panel,measurements,require_measurements,order)
+            try:retry=run_pass(copy.deepcopy(current),obstacles,relieved,panel,measurements,require_measurements,order)
             except ValueError:retry=None
             if retry is not None and len(retry['unresolved'])<len(result['unresolved']):
                 if not retry['unresolved']:return retry
@@ -1406,9 +1598,22 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
     # label so those keep the places they had. A point name may take a leader that crosses a thin stroke or two (crossFallbackAllowed); a segment label whose own segment lies
     # wholly on a longer one (the radius OM on the diameter OA) no longer counts that longer segment as a competitor (collinearOwners).
     if last_resort and result['unresolved']:
+        owner_values={label['id'] for label in current if label['id'] in result['unresolved'] and
+                      (label.get('pointOwned') or label.get('lineOwned'))}
+        if owner_values:
+            # An anchored value can have fewer legal boxes than an earlier name.
+            # Try its usual places first before moving it onto a leader.
+            priority=lambda label:(label['id'] not in owner_values,*order(label))
+            try:retry=layout_pass(copy.deepcopy(current),obstacles,safe_area,panel,measurements,require_measurements,priority)
+            except ValueError:retry=None
+            if retry is not None and not retry['unresolved']:
+                return retry
+        route_names={label['id'] for label in current if label['kind']=='POINT_NAME'
+                     and 'candidateBaselines' not in label and 'leaderFrom' not in label}
         stuck_ids={label['id'] for label in current if label['id'] in result['unresolved'] and (
+            label['id'] in route_names or
             (label.get('kind')=='POINT_NAME' and not label.get('directions') and not label.get('gaps') and label.get('preferred') is None)
-            or (label.get('lineOwned') and not label.get('collinearOwners'))
+            or label.get('lineOwned') or label.get('pointOwned') or 'nearCurve' in label
             or ('wedgeSearch' in label and label.get('crossFallbackAllowed') is not True and label.get('tickLabelCallout') is None)
             or (label.get('kind')=='EQUATION_LABEL' and label.get('ringLeader') is True and label.get('leaderOnly') is True and label.get('obliqueAllowed') is not True))}
         if stuck_ids:
@@ -1418,10 +1623,18 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
                 if label['id'] in stuck_ids:
                     if 'wedgeSearch' in label:label['crossFallbackAllowed']=True          # (FC) an angle label may take a leader from its arc that crosses a thin stroke or two
                     elif label.get('kind')=='EQUATION_LABEL' and label.get('ringLeader') is True and label.get('leaderOnly') is True:label['obliqueAllowed']=True   # (OBL) a point callout may end its leader anywhere on the facing edge of its box
-                    else:label['crossFallbackAllowed' if label.get('kind')=='POINT_NAME' else 'collinearOwners']=True
-                    if label.get('lineOwned'):label['crossFallbackAllowed']=True       # (FC) a segment or line label may also take a leader that crosses a thin stroke or two
+                    elif label.get('kind')=='POINT_NAME':
+                        if not label.get('directions') and not label.get('gaps') and label.get('preferred') is None:
+                            label['crossFallbackAllowed']=True
+                        if label['id'] in route_names:
+                            label['routeOwner']=True
+                    if label.get('lineOwned') or label.get('pointOwned'):label['routeOwner']=True
+                    if 'nearCurve' in label:label['routeCurve']=True
+                    if label.get('lineOwned') and not label.get('collinearOwners'):
+                        label['collinearOwners']=True
+                        label['crossFallbackAllowed']=True       # (FC) a segment or line label may also take a leader that crosses a thin stroke or two
                 trial.append(label)
-            try:retry=layout_pass(trial,obstacles,safe_area,panel,measurements,require_measurements,lambda v:(1 if v['id'] in stuck_ids else 0,*order(v)))
+            try:retry=run_pass(trial,obstacles,safe_area,panel,measurements,require_measurements,lambda v:(1 if v['id'] in stuck_ids else 0,*order(v)))
             except ValueError:retry=None
             if retry is not None and len(retry['unresolved'])<len(result['unresolved']):result=retry
     return result
@@ -1464,7 +1677,20 @@ def tick_labels_first_order(label):
     """The tick-label retry order: at one priority the tick numbers go first (each is bound to its axis tick and may stand on two sides only), then every other label as in the first pass."""
     return (label.get('priority',2),0 if label.get('kind')=='TICK_LABEL' else 1,label['id'])
 
-def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_measurements=False,order=None):
+def _label_dimensions(label,measurements,require_measurements):
+    if require_measurements:
+        if label['id'] not in measurements:raise ValueError('BROWSER_LABEL_MEASUREMENT_REQUIRED:'+label['id'])
+        measured=measurements[label['id']]
+        if not isinstance(measured,(list,tuple)) or len(measured)!=2:raise ValueError('INVALID_BROWSER_LABEL_MEASUREMENT:'+label['id'])
+        try:w,h=finite(measured[0]),finite(measured[1])
+        except ValueError:raise ValueError('INVALID_BROWSER_LABEL_MEASUREMENT:'+label['id']) from None
+        if w<=0 or h<=0:raise ValueError('INVALID_BROWSER_LABEL_MEASUREMENT:'+label['id'])
+    else:
+        w,h=measurements.get(label['id'],approximate_size(label.get('layoutText',label['text']),label.get('font',13.25)))
+        w,h=finite(w),finite(h)
+    return w,h
+
+def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_measurements=False,order=None,*,near_cache=None,static=None,must_place=None):
     """P0..P4, 8 candidates, coordinate relocation, suppression, side panel.
 
     Unsupported further repairs are explicit suggestions, never fake PASS.
@@ -1472,6 +1698,8 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
     needed. Critical point names remain at their marker or require polishing.
     """
     if require_measurements and not isinstance(measurements,dict):raise ValueError('BROWSER_MEASUREMENTS_REQUIRED')
+    near_cache={} if near_cache is None else near_cache
+    static=StaticObstacles(obstacles) if static is None else static
     measurements=measurements or {};placed=[];suppressed=[];unresolved=[];trace=[];repairs=[];leaders=[]
     if len({v['id'] for v in labels})!=len(labels):raise ValueError('DUPLICATE_LAYOUT_LABEL')
     occupied=list(obstacles)
@@ -1504,19 +1732,14 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
             matches=[marker for marker in markers if marker.get('id')==owner_id]
             if len(matches)!=1:raise ValueError('POINT_LABEL_OWNER_MARKER_REQUIRED:'+label['id'])
             owner_marker=matches[0];competing_markers=[marker for marker in markers if marker.get('id')!=owner_id]
-        if require_measurements:
-            if label['id'] not in measurements:raise ValueError('BROWSER_LABEL_MEASUREMENT_REQUIRED:'+label['id'])
-            measured=measurements[label['id']]
-            if not isinstance(measured,(list,tuple)) or len(measured)!=2:raise ValueError('INVALID_BROWSER_LABEL_MEASUREMENT:'+label['id'])
-            try:w,h=finite(measured[0]),finite(measured[1])
-            except ValueError:raise ValueError('INVALID_BROWSER_LABEL_MEASUREMENT:'+label['id']) from None
-            if w<=0 or h<=0:raise ValueError('INVALID_BROWSER_LABEL_MEASUREMENT:'+label['id'])
-        else:
-            w,h=measurements.get(label['id'],approximate_size(label.get('layoutText',label['text']),label.get('font',13.25)))
-            w,h=finite(w),finite(h)
+        w,h=_label_dimensions(label,measurements,require_measurements)
         if 'nearCurve' in label or 'nearLine' in label:
             # (G18b) the label's own stroke decides its place: candidate centres beside it, nearest first (see near_candidate_centers)
-            label={**{k:v for k,v in label.items() if k not in ('nearCurve','nearLine')},'_nearCenters':near_candidate_centers(label,w,h,safe_area),**({'_nearData':label['nearCurve']} if 'nearCurve' in label else {}),'_nearOwn':(label['nearCurve']['own'] if 'nearCurve' in label else [list(label['nearLine']['own'])]),'_nearReach':(NEAR_CURVE_REACH_PX if 'nearCurve' in label else NEAR_LINE_REACH_PX)}
+            # Candidate geometry depends on this label and frame, never on earlier placements.
+            near_key=(label['id'],w,h,safe_area.x,safe_area.y,safe_area.width,safe_area.height)
+            cached=near_cache.setdefault(near_key,{})
+            if 'regular' not in cached:cached['regular']=near_candidate_centers(label,w,h,safe_area)
+            label={**{k:v for k,v in label.items() if k not in ('nearCurve','nearLine')},'_nearCenters':cached['regular'],**({'_nearData':label['nearCurve']} if 'nearCurve' in label else {}),'_nearOwn':(label['nearCurve']['own'] if 'nearCurve' in label else [list(label['nearLine']['own'])]),'_nearReach':(NEAR_CURVE_REACH_PX if 'nearCurve' in label else NEAR_LINE_REACH_PX)}
         chosen=None;method=None;tick_callout=label.get('tickLabelCallout');leader_fallbacks=[];far_choice=None
         if tick_callout is not None:
             if (tick_owner is None or not isinstance(tick_callout,dict)
@@ -1537,7 +1760,7 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
         leader_owned_ids=set(label.get('leaderOwned',()))
         other_sectors=label.get('wedgeSearch',{}).get('others',())
         def acceptable(box,owner_check=True):
-            return (safe_area.contains(box) and not any(collision(box,o,label['labelGap']) if o['kind']=='label' and 'labelGap' in label else collision(box,o) for o in occupied)
+            return (safe_area.contains(box) and _clear_box(box,occupied,static,label.get('labelGap',6))
                 and not any(o['kind']=='label' and reads_as_one(box,o['geometry']) for o in occupied)
                 and not (other_sectors and box_in_other_sectors(box,other_sectors))
                 and (line_owner is None or not owner_check or line_label_unambiguous(box,line_owner,other_lines,*owner_limits))
@@ -1545,11 +1768,12 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
                 and (owner_marker is None or not owner_check or not label.get('lineBarrier') or not line_between(tuple(label['at']),box,occupied,owner_incident_ids(tuple(label['at']),owner_marker,occupied),*((label['lineBarrierKinds'],) if 'lineBarrierKinds' in label else ())))
                 and (tick_owner is None or tick_callout is not None or tick_box_respects_owner(box,label['at'],label['tickAxis'],label.get('tickInk')))
                 and (not label.get('axisValue') or axis_value_box_ok(box,label)))
-        def tie_to_owner(end):
+        def tie_to_owner(end,route=None):
             leader_id=label['id']+'-owner-leader'
             dot='inner' in label.get('regionLeader',{}) and label['regionLeader']['inner'] is not None
             leaders.append({'schemaVersion':'OWNER_LABEL_LEADER_v1','id':leader_id,'from':list(label['at']),'to':end,'ownerLabelId':label['id'],'ownerId':label['target'],**({'pathLabelFallback':True} if label.get('_pathFallback') else {}),**({'dot':True} if dot else {})})
-            occupied.append({'id':leader_id,'kind':'leader','geometry':[list(label['at']),end]})
+            if route is not None and len(route)>2:leaders[-1]['route']=route
+            occupied.append({'id':leader_id,'kind':'leader','geometry':route or [list(label['at']),end]})
             if dot:occupied.append({'id':leader_id+'-dot','kind':'point','geometry':[label['at'][0],label['at'][1],REGION_LEADER_DOT_RADIUS_PX]})
         preferred=label.get('preferred');directions=((preferred,) if preferred in DIRECTIONS else ())+tuple(v for v in label.get('directions', DIRECTIONS) if v!=preferred)
         if tick_owner is not None:
@@ -1574,24 +1798,25 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
                 end=tick_leader_endpoint(box,label['at'],ink) if ink is not None else owner_leader_endpoint(box,label['at'],center)
                 owner_ids={tick_owner['id'],label['tickAxis']+'-axis'}|tick_start_circle_ids(occupied,label['at'],end)
                 # A dot drawn exactly on its own tick (a declared function value on an axis) is part of that tick, not an obstacle to its leader.
-                owner_ids|={o.get('id') for o in occupied if o.get('kind') in {'circle','point'} and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3}
+                owner_ids|={o.get('id') for o in occupied if o.get('kind') in {'circle','point'} and o['geometry'][2]<=6 and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3}
                 # A trigonometric curve (f-branch-N) is the ground of a tick only through a key dot drawn exactly on that tick (the curve's zero or extremum on the axis): the dot is part of the tick and the curve runs through the dot.
-                dot_on_tick=any(o.get('kind') in {'circle','point'} and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3 for o in occupied)
+                dot_on_tick=any(o.get('kind') in {'circle','point'} and o['geometry'][2]<=6 and math.dist((o['geometry'][0],o['geometry'][1]),label['at'])<=1e-3 for o in occupied)
                 # Likewise a dashed approach guide, or an overlay line/guide (a vertical line x=a through the tick, G5b), that passes exactly through this tick belongs to it (the leader may touch it only at its start).
                 owner_ids|={o.get('id') for o in occupied if (o.get('kind')=='line' and ('-guide-' in str(o.get('id')) or str(o.get('id','')).startswith(('overlay-line-','overlay-guide-','trig-pole-','line-'))) or o.get('kind')=='curve' and str(o.get('id','')).split('-piece-')[0] in ('f','g') or o.get('kind')=='curve' and dot_on_tick and re.fullmatch(r'[fg]-branch-[0-9]+',str(o.get('id','')))) and isinstance(o.get('geometry'),(list,tuple)) and any(point_segment_distance(label['at'],c,d)<=1e-3 for c,d in zip(o['geometry'],o['geometry'][1:]))}
-                if not leader_clear(label['at'],end,occupied,owner_ids):
+                if not leader_clear(label['at'],end,occupied,owner_ids,clearance=label.get('tickLeaderClearance',6.0)):
                     # A drawn segment or line running over the tick (the segment y=-5 over the tick -5) is the tick's own ground: its crossing at the leader's start is allowed.
                     owner_ids|=tick_ground_line_ids(occupied,label['at'])
-                if not leader_clear(label['at'],end,occupied,owner_ids):
+                if not 1e-6<math.dist(label['at'],end)<=48 or not leader_clear(label['at'],end,occupied,owner_ids,clearance=label.get('tickLeaderClearance',6.0)):
                     chosen=None;method=None
                     trace.append({'id':label['id'],'fallback':'POLISH_REQUIRED','suggestions':['OWNER_LEADER_CLEARANCE']})
+                    if label['id']==must_place:return None
                     unresolved.append(label['id'])
                     continue
                 leader_id=label['id']+'-owner-leader'
                 leaders.append({'schemaVersion':'TICK_LABEL_OWNER_LEADER_v1','id':leader_id,
                     'from':list(label['at']),'to':end,'ownerLabelId':label['id'],'tickId':tick_owner['id'],
                     'axis':label['tickAxis'],'value':label['tickValue']})
-                occupied.append({'id':leader_id,'kind':'leader','geometry':[list(label['at']),end]})
+                occupied.append({'id':leader_id,'kind':'leader','tickOwner':tick_owner['id'],'geometry':[list(label['at']),end]})
         else:
             if 'wedgeSearch' in label and not force_leader:
                 # An angle label inside its angle: slide the box out along the bisector until it clears the marks and stays within the two rays.
@@ -1731,8 +1956,8 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
                         break
                 if not near_won and '_nearData' in label:
                     # (G18c) the usual centres found no free box within reach of the stroke: the finer search (every branch, 2 % anchors, more slides) before the label is flagged as having no room
-                    _wc=near_wide_centers(label['_nearData'],w,h,safe_area)
-                    for x,y in _wc:
+                    if 'wide' not in cached:cached['wide']=near_wide_centers(label['_nearData'],w,h,safe_area)
+                    for x,y in cached['wide']:
                         box=Box(x-w/2,y-h/2,w,h)
                         if acceptable(box):chosen=box;method='NEAR_OWN_STROKE';default_gaps=();near_won=True;break
                 if not near_won and '_nearData' in label and label['_nearData'].get('id') is not None:
@@ -1741,6 +1966,23 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
                     if found is not None:
                         box,anchor,end,direction=found
                         label={**label,'at':list(anchor),'target':label['_nearData']['id']};tie_to_owner(end);chosen=box;method='OWNER_LEADER_'+direction;default_gaps=();near_won=True
+                if not near_won and label.get('routeCurve') and '_nearData' in label:
+                    near=label['_nearData']
+                    anchors=[tuple(points[round(fraction*(len(points)-1))]) for points in near['own']
+                             for fraction in NEAR_LEADER_ANCHORS if points]
+                    for anchor in sorted(set(anchors),key=lambda p:(math.dist(p,label['at']),p)):
+                        if any(point_segment_distance(anchor,a,b)<NEAR_OTHER_MARGIN_PX for other in near['others'] for a,b in zip(other,other[1:])):
+                            continue
+                        incident=owner_incident_ids(anchor,{'id':near['id']},occupied)
+                        found=routed_label_box(anchor,w,h,safe_area,occupied,incident,lambda box:acceptable(box,owner_check=False),allow_bend=False)
+                        if found is None:continue
+                        chosen,route=found
+                        label={**label,'at':list(anchor),'target':near['id']}
+                        tie_to_owner(route[-1],route)
+                        method='OWNER_LEADER_ROUTED'
+                        default_gaps=()
+                        near_won=True
+                        break
                 # no room within reach of its own stroke (a tall fraction in a small window): the label stands at the nearest free place and says so on its group, so the observer judges it by ownership and a wider reach
                 label={**{k:v for k,v in label.items() if k not in ('_nearCenters','_nearOwn','_nearReach','_nearData','nearAtFirst')},**({} if near_won else {'nearRoom':'NONE'})}
             if 'candidateCenters' in label:
@@ -1916,7 +2158,7 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
             if fallback_owner is not None:
                 fallback_others=competing_lines(fallback_owner,obstacles) if collinear_owners else [o for o in obstacles if o.get('kind')=='line' and o is not fallback_owner]
                 def acceptable_fallback(box,owner_check=True):
-                    return (safe_area.contains(box) and not any(collision(box,o,label['labelGap']) if o['kind']=='label' and 'labelGap' in label else collision(box,o) for o in occupied)
+                    return (safe_area.contains(box) and _clear_box(box,occupied,static,label.get('labelGap',6))
                         and (not owner_check or line_label_unambiguous(box,fallback_owner,fallback_others,*owner_limits)))
                 for alternate in label['alternateAt']:
                     for gap in LINE_FALLBACK_GAPS:
@@ -1936,6 +2178,28 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
             # either side of it), the nearest free box anywhere in the plot area takes it, so a long formula is never dropped. Reached only after every ordinary place failed.
             found=nearest_free_box(label['at'],w,h,safe_area,acceptable)
             if found is not None:chosen=found;method='FREE_AREA_NEAREST'
+        if chosen is None and label.get('routeOwner') and not leader_only:
+            anchors=[label['at'],*(label.get('alternateAt',()) if line_owner else ())]
+            for anchor in anchors:
+                if line_owner is not None:
+                    points=line_owner['geometry']
+                    if not any(point_segment_distance(anchor,a,b)<=1e-3 for a,b in zip(points,points[1:])):
+                        continue
+                owner_id=label['target']
+                incident=owner_incident_ids(anchor,{'id':owner_id},occupied)
+                # A vector end or intersection can locate a point with its dot hidden.
+                # A leader still needs visible geometry to attach to at the exact anchor.
+                if not any(o['id'] in incident and o['kind']!='leader' for o in obstacles):
+                    continue
+                route_result=routed_label_box(anchor,w,h,safe_area,occupied,incident,
+                                              lambda box:acceptable(box,owner_check=False),allow_bend=label['kind']!='POINT_NAME')
+                if route_result is None:
+                    continue
+                chosen,route=route_result
+                label={**label,'at':list(anchor)}
+                tie_to_owner(route[-1],route)
+                method='OWNER_LEADER_ROUTED'
+                break
         if chosen is None and line_owner is not None and label.get('crossFallbackAllowed') is True and not leader_only:
             # (FC) Last resort of a segment or line label (only layout(last_resort=True) sets crossFallbackAllowed): no box beside its line, no clear leader. The nearest free box
             # on a leader that starts on the label's own line and crosses at most CROSSING_LEADER_MAX_CROSSINGS thin strokes (an axis, a tick, a segment, a circle) at a clear angle.
@@ -2067,9 +2331,10 @@ def layout_pass(labels,obstacles,safe_area,panel=None,measurements=None,require_
         if chosen is None and label.get('axisAnchor') is not None and label.get('axisValue') in ('x','y') and not label.get('_axisRetry'):
             queue.append(axis_anchor_retry(label));continue   # after every other label: the tick numbers (required, owned) take their places first, the axis value gets what is left of its own x
         if chosen is None:
+            if label['id']==must_place:return None
             unresolved.append(label['id'])
             trace.append({'id':label['id'],'fallback':'POLISH_REQUIRED','suggestions':['LEADER_LINE','VIEWPORT_EXPANSION','PANEL_SPLIT']});continue
-        if label.get('hintNudge') is not None and chosen is not None:
+        if label.get('hintNudge') is not None and chosen is not None and method!='OWNER_LEADER_ROUTED':
             # labelHints nudge: the chosen box moved by the author's [dx,dy] when the moved place is still free; a leader of this label is drawn again to the moved box
             tied=[row for row in leaders if row.get('ownerLabelId')==label['id']]
             moved=Box(chosen.x+label['hintNudge'][0],chosen.y+label['hintNudge'][1],w,h)

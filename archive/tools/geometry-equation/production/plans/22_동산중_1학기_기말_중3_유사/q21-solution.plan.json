@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -21,
+      21
+    ],
+    "curves": [
+      {
+        "id": "down",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-3x^2"
+      },
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "5"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=5x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": []
+    }
+  },
+  "caption": "y=−3x²과 y=5x²은 위아래 방향이 다르고 |−3|<|5|이므로 첫 포물선의 폭이 더 넓다.",
+  "accessibilityDescription": "원점을 공유하는 위로 볼록한 y=−3x², 아래로 볼록한 y=5x² 두 포물선의 폭과 방향을 비교한다.",
+  "newVisualInformation": [
+    "보기②의 좁고 넓음 판정을 두 원문 그래프의 실제 계수·곡선으로 비교한다."
+  ],
+  "sourceQuote": "$y=-3x^2$의 그래프에 대한 다음 설명 중 틀린 것을 찾으면? [3점]",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "원문의 두 비교 함수 −3x²와 5x²",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[1].coefficients"
+      ]
+    }
+  ]
+}
