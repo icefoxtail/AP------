@@ -58,8 +58,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "2. 아래 그림과 같이 직사각형 $\\mathrm{ABCD}$의 가로와 세로의 길이를 각각 한 변으로 하는 정사각형을 그렸더니 그 넓이가 각각 $2$와 $5$가 되었다. 이때 직사각형 $\\mathrm{ABCD}$의 넓이는? [3.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q2-problem-visual-v2.svg\" alt=\"가운데 직사각형 ABCD의 짧은 변 BC에 넓이 2인 정사각형이 붙었고, 긴 변 CD에 넓이 5인 정사각형이 붙었다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "2. 아래 그림과 같이 직사각형 $\\mathrm{ABCD}$의 가로와 세로의 길이를 각각 한 변으로 하는 정사각형을 그렸더니 그 넓이가 각각 $2$와 $5$가 되었다. 이때 직사각형 $\\mathrm{ABCD}$의 넓이는? [3.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q2-problem-visual-v2.svg\" alt=\"가운데 직사각형 ABCD의 짧은 변 BC에 넓이 2인 정사각형이 붙었고, 긴 변 CD에 넓이 5인 정사각형이 붙었다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "2. 아래 그림과 같이 직사각형 $\\mathrm{ABCD}$의 가로와 세로의 길이를 각각 한 변으로 하는 정사각형을 그렸더니 그 넓이가 각각 $2$와 $5$가 되었다. 이때 직사각형 $\\mathrm{ABCD}$의 넓이는? [3.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q02.png\" alt=\"직사각형 ABCD의 가로와 세로의 길이를 각각 한 변으로 하는 두 정사각형의 넓이가 각각 2와 5로 표시된 그림\" width=\"300\" />",
+      "question": "2. 아래 그림과 같이 직사각형 $\\mathrm{ABCD}$의 가로와 세로의 길이를 각각 한 변으로 하는 정사각형을 그렸더니 그 넓이가 각각 $2$와 $5$가 되었다. 이때 직사각형 $\\mathrm{ABCD}$의 넓이는? [3.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q02.png\" alt=\"직사각형 ABCD의 가로와 세로의 길이를 각각 한 변으로 하는 두 정사각형의 넓이가 각각 2와 5로 표시된 그림\" width=\"300\" />",
       "choices": [
         "① $\\sqrt{7}$",
         "② $\\sqrt{10}$",
@@ -326,8 +326,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "10. 다음 그림은 한 칸의 가로와 세로의 길이가 각각 $1$인 모눈종이 위에 정사각형 $\\mathrm{ABCD}$와 수직선을 그린 것이다. $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{AP}}$일 때, 점 $\\mathrm{P}$에 대응하는 수를 $a$, 점 $\\mathrm{Q}$에 대응하는 수를 $b$라고 하자. 이때 $2a-3b$의 값을 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q10-problem-visual-v2.svg\" alt=\"모눈 위에 기울어진 정사각형이 있다. 아래 꼭짓점 A가 수직선의 2에 있다. AD와 같은 길이는 왼쪽 P, AB와 같은 길이는 오른쪽 Q까지 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "10. 다음 그림은 한 칸의 가로와 세로의 길이가 각각 $1$인 모눈종이 위에 정사각형 $\\mathrm{ABCD}$와 수직선을 그린 것이다. $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{AP}}$일 때, 점 $\\mathrm{P}$에 대응하는 수를 $a$, 점 $\\mathrm{Q}$에 대응하는 수를 $b$라고 하자. 이때 $2a-3b$의 값을 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q10-problem-visual-v2.svg\" alt=\"모눈 위에 기울어진 정사각형이 있다. 아래 꼭짓점 A가 수직선의 2에 있다. AD와 같은 길이는 왼쪽 P, AB와 같은 길이는 오른쪽 Q까지 표시했다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "10. 다음 그림은 한 칸의 가로와 세로의 길이가 각각 $1$인 모눈종이 위에 정사각형 $\\mathrm{ABCD}$와 수직선을 그린 것이다. $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{AP}}$일 때, 점 $\\mathrm{P}$에 대응하는 수를 $a$, 점 $\\mathrm{Q}$에 대응하는 수를 $b$라고 하자. 이때 $2a-3b$의 값을 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q10.png\" alt=\"모눈종이 위 정사각형 ABCD와 기준점 A에서 좌우로 원호를 내려 수직선 위에 점 P, Q를 나타낸 그림\" width=\"450\" />",
+      "question": "10. 다음 그림은 한 칸의 가로와 세로의 길이가 각각 $1$인 모눈종이 위에 정사각형 $\\mathrm{ABCD}$와 수직선을 그린 것이다. $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AQ}}$, $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{AP}}$일 때, 점 $\\mathrm{P}$에 대응하는 수를 $a$, 점 $\\mathrm{Q}$에 대응하는 수를 $b$라고 하자. 이때 $2a-3b$의 값을 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q10.png\" alt=\"모눈종이 위 정사각형 ABCD와 기준점 A에서 좌우로 원호를 내려 수직선 위에 점 P, Q를 나타낸 그림\" width=\"450\" />",
       "choices": [
         "① $-3-6\\sqrt{5}$",
         "② $-2-5\\sqrt{5}$",
@@ -493,8 +493,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "15. 다음 도형의 넓이를 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q15-problem-visual-v2.svg\" alt=\"아래 직사각형은 높이가 √2+√5이며 한쪽에서 같은 길이만큼 가로로 나와 있다. 오른쪽 위의 직사각형은 높이 2√2와 가로 √18−√5를 갖는다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "15. 다음 도형의 넓이를 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q15-problem-visual-v2.svg\" alt=\"아래 직사각형은 높이가 √2+√5이며 한쪽에서 같은 길이만큼 가로로 나와 있다. 오른쪽 위의 직사각형은 높이 2√2와 가로 √18−√5를 갖는다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "15. 다음 도형의 넓이를 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q15.png\" alt=\"각 변의 길이가 근호로 표시된 계단형 복합 평면도형 그림\" width=\"380\" />",
+      "question": "15. 다음 도형의 넓이를 구하면? [4.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q15.png\" alt=\"각 변의 길이가 근호로 표시된 계단형 복합 평면도형 그림\" width=\"380\" />",
       "choices": [
         "① $20+2\\sqrt{10}$",
         "② $22+4\\sqrt{2}$",
@@ -866,8 +866,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q26-problem-visual-v2.svg\" alt=\"윗변 A, E, D와 밑변 B, F, J, C가 차례로 놓인다. 왼쪽 접는 선은 BE, 오른쪽 위쪽 접는 선은 EH, 오른쪽 아래쪽 접는 선은 HJ이다. 중앙의 세로 EF 위에 G가 있고 G와 H는 높이가 같다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
-      "question": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q26-problem-visual-v2.svg\" alt=\"윗변 A, E, D와 밑변 B, F, J, C가 차례로 놓인다. 왼쪽 접는 선은 BE, 오른쪽 위쪽 접는 선은 EH, 오른쪽 아래쪽 접는 선은 HJ이다. 중앙의 세로 EF 위에 G가 있고 G와 H는 높이가 같다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\">",
+      "content": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q26.png\" alt=\"가로 a, 세로 b인 직사각형 모양의 종이를 세 번 연속 접어 정사각형과 직사각형 영역을 만든 전개도 그림\" width=\"500\" />",
+      "question": "26. 가로의 길이가 $a$, 세로의 길이가 $b$인 직사각형 모양의 종이가 있다. 이 종이를 다음 그림과 같이 변 $\\mathrm{AB}$는 변 $\\mathrm{BF}$에, 변 $\\mathrm{ED}$는 변 $\\mathrm{EG}$에, 변 $\\mathrm{HC}$는 변 $\\mathrm{HI}$에 완전히 겹치도록 접었을 때, $\\overline{\\mathrm{EG}}^2 - \\overline{\\mathrm{FJ}}^2$을 $a$, $b$에 관한 두 다항식의 곱으로 나타내면? (단, $3b < 2a < 4b$) [5.0점]\n\n<img src=\"assets/images/16_부산만덕중_1학기_중간_중3_수학/q26.png\" alt=\"가로 a, 세로 b인 직사각형 모양의 종이를 세 번 연속 접어 정사각형과 직사각형 영역을 만든 전개도 그림\" width=\"500\" />",
       "choices": [
         "① $(a+2b)(4a-3b)$",
         "② $(3a-4b)(-a+2b)$",
