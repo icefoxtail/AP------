@@ -163,8 +163,16 @@ function idleSuiteCommands() {
 
 // 격리(quarantined) 목록의 파일은 실패해도 막지 않고, 통과하면 FIXED 안내를 낸다. 그 밖의 실패는 그대로 실패로 센다.
 // (서명으로 알려진 실패를 허용하던 KNOWN-FAIL 장치는 2026-11-18 삭제했다: docs/agents/token-efficiency.md §12)
+// How a failed child ended (exit code, signal or timeout), for the shard result's failedDetail. Output is not captured.
+function describeExit(run, timeout) {
+  if (run.error && run.error.code === 'ETIMEDOUT') return `timeout after ${Math.round(timeout / 1000)}s`;
+  if (run.error) return `error ${run.error.code || run.error.message}`;
+  if (run.signal) return `signal ${run.signal}`;
+  return `exit ${run.status}`;
+}
+
 function runPlan({ root, plan }) {
-  const result = { passed: 0, failed: [], knownFailed: [], fixedKnown: [], durationsMs: {} };
+  const result = { passed: 0, failed: [], failedDetail: {}, knownFailed: [], fixedKnown: [], durationsMs: {} };
   for (const item of plan) {
     const startedAt = Date.now();
     const run = spawnSync(process.execPath, item.args, { cwd: root, timeout: item.timeout, stdio: 'inherit' });
@@ -176,6 +184,7 @@ function runPlan({ root, plan }) {
       result.knownFailed.push(item.failedName);
     } else {
       result.failed.push(item.failedName);
+      result.failedDetail[item.failedName] = { exit: describeExit(run, item.timeout) };
       console.error(`Test failed: ${item.shownName}`);
     }
   }
@@ -1001,14 +1010,14 @@ const fullPlan = [
 // With --shard only this share runs; the shares are disjoint and together cover fullPlan exactly.
 const plan = shard ? require('./ci/test-shard.cjs').selectShard(fullPlan.map(item => ({ ...item, name: item.failedName })), shard) : fullPlan;
 if (shard) console.log(`Shard ${shard.index}/${shard.total}: ${plan.length} of ${fullPlan.length} test commands.`);
-const { passed, failed, knownFailed, fixedKnown, durationsMs } = runPlan({ root, plan });
+const { passed, failed, failedDetail, knownFailed, fixedKnown, durationsMs } = runPlan({ root, plan });
 
 if (!includeQuarantined && quarantined.size > 0) {
   console.log(`${quarantined.size} quarantined test file(s) skipped; set APMATH_RUN_QUARANTINE=1 to include them`);
 }
 
 console.log(`PASS ${passed} / FAIL ${failed.length} / QUARANTINED-FAIL ${knownFailed.length} (total ${plan.length})${shardLabel}`);
-writeShardResult({ mode: 'full', passed, failed, knownFailed, fixedKnown, total: plan.length, fullTotal: fullPlan.length, durationsMs });
+writeShardResult({ mode: 'full', passed, failed, failedDetail, knownFailed, fixedKnown, total: plan.length, fullTotal: fullPlan.length, durationsMs });
 
 if (failed.length > 0) {
   console.error('\nBlocking failures:');
