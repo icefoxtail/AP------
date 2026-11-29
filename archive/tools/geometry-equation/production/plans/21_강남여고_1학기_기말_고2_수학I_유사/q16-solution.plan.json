@@ -1,0 +1,21 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": ["4", "1", "0"],
+    "phasePi": "0",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "5/2"], "states": ["CLOSED", "OPEN"]},
+    "domain": [0, 8],
+    "viewport": [-1, 9, -5, 5],
+    "referenceLines": [{"id": "h", "y": "1", "intersectionCount": 3}],
+    "axisTickValues": {"x": [], "y": ["1", "4"]}
+  },
+  "caption": "0≤x<5π/2에서 사인곡선 y=4sin x와 기준선 y=1이 세 번 만나며, 각 교점의 순서와 주기를 확인한다.",
+  "accessibilityDescription": "주어진 구간에서 사인파와 높이 1인 수평선의 교점 세 개를 차례로 나타낸다.",
+  "sourceConditions": [
+    {"id": "g16-curve", "condition": "4sin x=1", "mappedTo": ["graphPlan.coefficients", "graphPlan.referenceLines[0]"]},
+    {"id": "g16-domain", "condition": "0≤x<5π/2에서 실근 a,b,c가 순서대로 존재", "mappedTo": ["graphPlan.sourceDomain", "graphPlan.referenceLines[0].intersectionCount"]}
+  ],
+  "newVisualInformation": ["사인곡선의 세 교점이 첫 주기와 다음 주기에 순서대로 놓이는 관계"]
+}
