@@ -375,6 +375,24 @@ test('E8 the small class is measured and its policy is kept: a displayed font be
   assert.match(result.evidence.archiveRow.sha256,HASH);assert.equal(bytesSha(read(result.evidence.archiveRow.path)),result.evidence.archiveRow.sha256);
 });
 
+test('the selected wide display policy keeps the evidence of its own measurement',async()=>{
+  const api=await load(),runId=runIdOf('wide-selection');
+  const intrinsicSvg={width:968,height:443};
+  const measured=await api.measureArchiveTypographyPolicy({identity,sourcePath,ordinal:ORDINAL,requestedSizeClass:'full',intrinsicSvg,runId});
+  assert.equal(measured.status,'MEASURED',JSON.stringify(measured.detail));
+  const work=path.join(runRootOf(runId),examUid,'visual-engine/production');
+  assert.ok(fs.readdirSync(work).some(name=>name.startsWith('display-envelope-preflight-scale')),'the fallback path probes at least one alternative');
+  const row=JSON.parse(read(measured.evidence.archiveRow.path).toString('utf8'));
+  const envelope=row.state.displayEnvelopes.find(item=>item.id===identity.assetId);
+  assert.ok(envelope);
+  assert.equal(envelope.solutionImageScale,measured.solutionImageScale);
+  const observation={...envelope,questionUid:identity.questionUid,synthetic:false,runtime:row.runtime,browserVersion:row.browserVersion,sourceRef:sourceBefore,sourceAuthorityStatus:'MEASUREMENT_ONLY'};
+  const expected=requestedProfileTypographyPolicy({requestedSizeClass:'full',intrinsicSvg,observation,fontFloorCssPx:11,
+    ...(envelope.solutionImageScale!==undefined?{minimumBaseFontPx:api.phoneMinimumBaseFontPx(intrinsicSvg.width)}:{})});
+  assert.deepEqual(measured.policy,expected);
+  assert.equal(measured.evidence.observationSha256,objectSha(observation));
+});
+
 test('E9 a caller abort propagates as a cancellation, never as a status, and nothing is bound',async()=>{
   const c=await context(),controller=new AbortController();controller.abort();
   await assert.rejects(()=>capture(c,{signal:controller.signal,runId:runIdOf('e9')}),{code:'ARCHIVE_CAPTURE_CANCELLED'});

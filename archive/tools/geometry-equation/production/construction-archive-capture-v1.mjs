@@ -193,6 +193,9 @@ export async function measureArchiveTypographyPolicy({identity,sourcePath,ordina
       const chosen=await selectSolutionImageScale({defaultPolicy:policy,scales:solutionImageScaleCandidatesWithMaximum({intrinsicSvg,observation}),derivePolicy:async scale=>derive(await measureAt(scale),scale),isDomainCode});
       if(chosen.refusal)refusal=chosen.refusal;
       policy=chosen.policy;if(chosen.scale!==undefined)state.solutionImageScale=chosen.scale;
+      // A rejected scale probe may have replaced paths/evidence. Restore the
+      // cached raw measurement corresponding to the policy actually selected.
+      if(policy)measured=await measureAt(chosen.scale);
     }
     if(!policy)throw new Stop('ARCHIVE_POLICY_UNSUPPORTED',{message:errorText(refusal)});
     state.policy=policy;state.policySha256=objectSha(policy);state.provenance='ARCHIVE_MEASURED';
