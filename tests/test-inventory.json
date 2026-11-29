@@ -765,12 +765,12 @@
   {
    "match": "tests/archive2-unit-count-links.test.cjs",
    "local": {
-    "result": "fail",
+    "result": "pass",
     "mode": "메타 조립 후 node --test",
-    "signature": "Cannot read properties of null (reading 'L2')"
+    "signature": "단원 소속·선택·원본 복원 7개 검사 통과"
    },
-   "reason": "fails-now",
-   "detail": "조립한 테스트에서 특정 옛 도수분포 연결의 부모 범위가 비어 있었다. 공용 화면 VM 수리 이후 이 파일의 전체 재실행이 남아 있다."
+   "reason": "pending",
+   "detail": "현행 승인 메타·발문 지문으로 고친 뒤 단독 실행 7개가 통과했다. 마지막 실행이 49.8초여서 전체 목록 편입 전 실행 비용 검토가 남아 있다."
   },
   {
    "match": "tests/assessment-m1-type-source-integrity.test.js",
