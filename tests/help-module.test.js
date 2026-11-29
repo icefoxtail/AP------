@@ -155,7 +155,7 @@ test('패널 바깥 누르기: 패널 안·"?" 단추·다른 도움말 층은 �
 
 // 내용 자료의 선택자가 실제 화면 코드에 있는 이름인지(추측한 선택자 방지). 이름 조각이 화면 소스에 한 번도 없으면 결함.
 const SOURCES = {
-  archive: () => [...listFiles('archive', '.js').filter((f) => /archive2-(workspace|navigation)/.test(f)), 'archive/workspace.html'],
+  archive: () => [...listFiles('archive', '.js').filter((f) => /archive2-(workspace|navigation|clinic)/.test(f)), 'archive/workspace.html'],
   apms: () => [...listFiles('apmath/js', '.js'), 'apmath/index.html'],
   student: () => ['apmath/student/index.html', ...listFiles('apmath/student', '.js')]
 };
