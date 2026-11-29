@@ -1,0 +1,10 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","0","3"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"0","y":"0","marker":"NONE"}],"overlays":{"points":[{"id":"O","x":"0","y":"0","coordinates":false},{"id":"B","x":"-4","y":"0","coordinates":true},{"id":"A","x":"2","y":"12","coordinates":true}],"segments":[{"id":"BO","from":"B","to":"O"},{"id":"OA","from":"O","to":"A"},{"id":"AB","from":"A","to":"B"}],"polygons":[{"id":"T","points":["A","B","O"],"fill":"LIGHT"}],"guides":[{"id":"height","from":"A","axis":"x"}]},"axisTickValues":{"x":[],"y":[]}},
+  "coordinateBand":{"hide":["V"]},
+  "caption":"해설: 24=(4×12)/2이고 y=3x² 위 제1사분면 점 A=(2,12)이다.",
+  "accessibilityDescription":"A(2,12), B(−4,0), 원점 O를 연결한 삼각형 ABO에 높이를 나타내는 점선을 추가했다.",
+  "newVisualInformation":["계산된 A의 좌표와 높이 12에 대응하는 점선을 해설에만 공개한다."],
+  "sourceQuote":"$\\triangle\\mathrm{ABO}$의 넓이가 $24$일 때, 점 $\\mathrm{A}$의 좌표는?",
+  "sourceConditions":[{"id":"curve","condition":"A는 y=3x² 위","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"A","condition":"풀이로 얻은 A=(2,12)","mappedTo":"graphPlan.overlays.points[2]"},{"id":"B","condition":"B=(-4,0)","mappedTo":"graphPlan.overlays.points[1]"},{"id":"area","condition":"ABO의 넓이는 24","mappedTo":"graphPlan.overlays.polygons[0]"},{"id":"altitude","condition":"밑변 BO에 내린 높이","mappedTo":"graphPlan.overlays.guides[0]"}]
+}

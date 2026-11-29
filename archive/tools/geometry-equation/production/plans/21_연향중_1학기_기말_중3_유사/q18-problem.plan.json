@@ -1,0 +1,10 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["0","0","3"]}],"breakpoints":[],"sourceDomain":{"kind":"ALL_REALS"},"requiredPoints":[{"id":"V","x":"0","y":"0","marker":"NONE"}],"overlays":{"points":[{"id":"O","x":"0","y":"0","coordinates":false},{"id":"B","x":"-4","y":"0","coordinates":true},{"id":"A","x":"2","y":"12","coordinates":false}],"segments":[{"id":"BO","from":"B","to":"O"},{"id":"OA","from":"O","to":"A"},{"id":"AB","from":"A","to":"B"}],"polygons":[{"id":"T","points":["A","B","O"],"fill":"LIGHT"}]},"axisTickValues":{"x":[],"y":[]}},
+  "coordinateBand":{"hide":["V"]},
+  "caption":"y=3x² 위 제1사분면 점 A와 B(−4,0), 원점으로 만든 넓이 24인 삼각형. A의 좌표는 쓰지 않는다.",
+  "accessibilityDescription":"포물선 y=3x² 위의 이름만 붙은 점 A와 x축의 B(−4,0), 원점 O를 연결한 삼각형. 넓이 조건은 24이고 A의 수치 좌표는 없다.",
+  "newVisualInformation":["원문에 참조만 있고 파일이 없는 그림을 실제 함수와 삼각형 선분으로 제작하되 학생 화면의 A 좌표는 숨긴다."],
+  "sourceQuote":"이차함수 $y=3x^2$의 그래프 위에 점 $\\mathrm{A}$가 있다.",
+  "sourceConditions":[{"id":"curve","condition":"y=3x²","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"A","condition":"A는 제1사분면 곡선 위","mappedTo":"graphPlan.overlays.points[2]"},{"id":"B","condition":"B(-4,0)","mappedTo":"graphPlan.overlays.points[1]"},{"id":"triangle","condition":"삼각형 ABO의 넓이 24","mappedTo":"graphPlan.overlays.polygons[0]"}]
+}
