@@ -477,7 +477,11 @@ window.questionBank = [
     "solutionImageAlt": "연속하는 극댓값 (π/3,7), (4π/3,7)의 간격 π가 한 주기이고, 최대 7·최소 1로 진폭 3과 중심선 4를 확인한다.",
     "solutionImageCaption": "연속하는 극댓값 (π/3,7), (4π/3,7)의 간격 π가 한 주기이고, 최대 7·최소 1로 진폭 3과 중심선 4를 확인한다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "image": "assets/images/25_매산고_1학기_중간_고2_대수_유사2/q11-problem.svg",
+    "imageAlt": "가로축에 π/3, 4π/3, 세로축에 1과 7이 눈금으로 표시되어 있고, 곡선은 π/3과 4π/3에서 높이 7의 봉우리를 이룬다.",
+    "imageCaption": "사인 함수 그래프의 일부로, 최댓값 7과 최솟값 1 사이를 오가며 x=π/3, x=4π/3에서 연속하여 극대가 된다.",
+    "imageSize": "full"
   },
   {
     "id": 12,

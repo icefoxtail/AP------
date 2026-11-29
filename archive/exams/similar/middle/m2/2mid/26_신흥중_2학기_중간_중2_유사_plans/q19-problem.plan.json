@@ -1,0 +1,27 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "vessel",
+      "kind": "CONE",
+      "radius": 6,
+      "height": 12,
+      "orientation": "APEX_DOWN"
+    }
+  ],
+  "section": {
+    "solid": "vessel",
+    "kind": "LEVEL",
+    "at": "1/2"
+  },
+  "solidCaption": {
+    "text": "원뿔 그릇의 물 높이"
+  },
+  "caption": "꼭짓점이 아래인 원뿔 그릇에서 물은 전체 높이의 1/2 지점까지 차 있다.",
+  "accessibilityDescription": "위로 넓어지는 원뿔 모양 그릇의 아래쪽에서 전체 높이의 절반까지 물이 찬 부분을 옅게 표시하고 수면의 타원을 그린다.",
+  "newVisualInformation": [
+    "기존 문제 SVG에서 약 절반 높이로 보이던 물의 수면을 정확한 1/3 단면으로 낮춘다.",
+    "원본에서 물이 차 있는 아래쪽 작은 원뿔만 칠하고, 위의 빈 공간은 칠하지 않는다."
+  ]
+}

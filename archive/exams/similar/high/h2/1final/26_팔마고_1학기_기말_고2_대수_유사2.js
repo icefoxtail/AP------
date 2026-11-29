@@ -89,7 +89,11 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마고_1학기_기말_고2_대수_유사2/q2-solution.svg",
     "solutionImageAlt": "반지름 10, 대변 BC=10√2의 조건에서 사인법칙으로 얻는 A=45°를 확인한다.",
     "solutionImageCaption": "반지름 10, 대변 BC=10√2의 조건에서 사인법칙으로 얻는 A=45°를 확인한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마고_1학기_기말_고2_대수_유사2/q2-problem.svg",
+    "imageAlt": "원 위에 세 점 A, B, C가 놓여 삼각형 ABC가 그려져 있고, 원의 중심 O에서 B까지 반지름 10이, 변 BC에 길이 10√2가 표시되어 있다.",
+    "imageCaption": "원에 내접한 삼각형 ABC에서 외접원의 반지름 10과 변 BC의 길이 10√2가 주어져 있다.",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -566,7 +570,11 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마고_1학기_기말_고2_대수_유사2/q13-solution.svg",
     "solutionImageAlt": "AB=6, AC=4와 끼인각 60°로 BC²=28을 구하고 외접원에 사인법칙을 적용한다.",
     "solutionImageCaption": "AB=6, AC=4와 끼인각 60°로 BC²=28을 구하고 외접원에 사인법칙을 적용한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마고_1학기_기말_고2_대수_유사2/q13-problem.svg",
+    "imageAlt": "원 위에 세 점 A, B, C가 있고 삼각형 ABC가 그려져 있다. 점 A의 각에 60, 변 AB에 6, 변 AC에 4가 적혀 있다.",
+    "imageCaption": "원에 내접한 삼각형 ABC에서 각 A가 60°이고, 변 AB=6, AC=4이다.",
+    "imageSize": "full"
   },
   {
     "id": 14,
