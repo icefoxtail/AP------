@@ -936,7 +936,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_복성고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "포물선과 직선이 Q(-13/4,-5/8) 및 P(2,2)에서 만난다. 양의 x에서 포물선이 직선보다 위인 구간에 정수 x=1,2가 있다.",
+    "solutionImageCaption": "포물선과 직선이 Q(-13/4,-5/8) 및 P(2,2)에서 만난다. 양의 x에서 포물선이 직선보다 위인 구간에 정수 x=1,2가 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

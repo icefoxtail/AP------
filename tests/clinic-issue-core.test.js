@@ -409,6 +409,12 @@ test('재시험으로 같은 문항이 두 시험 묶음에 걸치면 반·학�
   assert.equal(cls.classWrongItems.length, 2, '같은 문항은 한 번');
   assertCommonListShape(cls.classWrongItems, '반 공통 재시험');
 
+  const apms = loadClinicPrint(clinicSrc, true, []);
+  apms.state.db = db;
+  const typeByNo = new Map(apms.clinicPrintGetScopeWrongItems('c1', classKeys, 'class')
+    .map(item => [item.questionNo, rowOf(item)]));
+  assert.deepEqual(typeByNo, byNo, '반 유형 클리닉과 반 공통 오답의 문항별 모수·정답률이 같다');
+
   // 한 묶음만 고르면 그 묶음 응시자만 모수: 첫 시험 2번은 s1·s2 중 s1이 틀림 → 1/2.
   const firstOnly = Core.getClassExamGroups(ctx, 'c1').filter(g => g.examDate === '2026-11-20').map(g => g.examKey);
   const one = Core.buildPayload(ctx, 'c1', { mode: 'class', selectedExamKeys: firstOnly, selectedStudentIds: ['s1'] });

@@ -631,21 +631,14 @@ function fixture() {
     if (!banks.has(item.sourcePath)) banks.set(item.sourcePath, []);
     const questions = banks.get(item.sourcePath);
     while (questions.length < item.sourceOrdinal) questions.push({ id: questions.length + 1, content: 'unselected' });
+    const restored = item.restoredPresentation;
     const question = { id: item.sourceOrdinal, content: `Synthetic problem ${item.key}`, choices: ['Synthetic choice'],
-      image: item.assetPath.slice('archive/'.length), imageAlt: 'Synthetic geometry', imageSize: 'full', layoutTag: 'fullwidth',
+      image: restored.assetPath.slice('archive/'.length), imageAlt: 'Synthetic geometry', imageSize: 'full', layoutTag: 'fullwidth',
       answer: 'DO_NOT_EXPORT_ANSWER', solution: 'DO_NOT_EXPORT_SOLUTION' };
     questions[item.sourceOrdinal - 1] = question;
     item.problemPayloadSha256 = checker.sha256(checker.stable({ content: question.content, choices: question.choices }));
-    item.presentationSha256 = checker.sha256(checker.stable({ imageAlt: question.imageAlt, imageSize: question.imageSize, layoutTag: question.layoutTag }));
-    if (item.key === 'E006-Q3') {
-      // Keep the pinned real v3 asset as a fixture; it contains only the problem
-      // drawing. The other synthetic assets exercise byte binding independently.
-      const svg = fs.readFileSync(path.join(__dirname, '..', item.assetPath));
-      files.set(item.assetPath, svg);
-    } else {
-      const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg"><title>${item.key}</title></svg>`);
-      files.set(item.assetPath, svg); item.assetSha256 = checker.sha256(svg);
-    }
+    restored.presentationSha256 = checker.sha256(checker.stable({ imageAlt: question.imageAlt, imageSize: question.imageSize, layoutTag: question.layoutTag }));
+    files.set(restored.assetPath, Buffer.from(`Synthetic raster bytes for ${item.key}`));
     identities.push({ sourceArchiveFile: item.sourcePath.slice('archive/exams/'.length), sourceOrdinal: item.sourceOrdinal, questionUid: item.questionUid });
   }
   const syncBanks = () => { for (const [file, questions] of banks) files.set(file, Buffer.from(`window.questionBank = ${JSON.stringify(questions)};`)); };
@@ -666,6 +659,8 @@ for (const [name, mutate] of [
   ['path traversal', x => { x.items[0].sourcePath = 'archive/exams/../secrets.js'; }],
   ['unknown raw body field', x => { x.items[0].content = 'not permitted'; }],
   ['missing mobile case', x => x.viewports.pop()],
+  ['missing restoration reference', x => { delete x.originalImageRestoreCommit; }],
+  ['different restored raster', x => { x.items[0].restoredPresentation.assetPath = x.items[0].restoredPresentation.assetPath.replace('q12.png', 'q11.png'); }],
   ['old v2 target', x => { x.items.find(row => row.key === 'E006-Q3').assetPath = 'archive/assets/images/q3-problem-visual-v2.svg'; }],
   ['different v3 bytes', x => { x.items.find(row => row.key === 'E006-Q3').assetSha256 = 'b'.repeat(64); }]
 ]) test(`UI3 manifest refuses ${name}`, () => { const x = copy(sourceManifest); mutate(x); assert.throws(() => checker.validateManifest(x)); });
@@ -674,6 +669,11 @@ test('every exact source, asset and checker trigger requires six cases', () => {
   const plan = checker.planRequired(sourceManifest, scope([]), head);
   assert.equal(plan.required, false);
   for (const file of plan.triggerPaths) assert.equal(checker.planRequired(sourceManifest, scope([file]), head).required, true, file);
+  for (const item of sourceManifest.items) {
+    for (const file of [item.assetPath, item.restoredPresentation.assetPath]) {
+      assert.deepEqual(checker.planRequired(sourceManifest, scope([file]), head).matchedPaths, [file]);
+    }
+  }
   const fontChange = checker.planRequired(sourceManifest, scope([studentFonts[0]]), head);
   assert.equal(fontChange.required, true);
   assert.deepEqual(fontChange.matchedPaths, [studentFonts[0]]);
@@ -693,11 +693,18 @@ test('source preflight yields only exact Git/hash bindings and never answer or s
   assert(!JSON.stringify(result).includes('DO_NOT_EXPORT'));
   assert(!JSON.stringify(result).includes('Synthetic problem'));
   assert(result.items.every(row => row.sourceRef.commit === head && row.assetRef.commit === head));
+  assert.equal(result.originalImageRestoreCommit, sourceManifest.originalImageRestoreCommit);
+  for (const [index, row] of result.items.entries()) {
+    const item = f.manifest.items[index];
+    assert.equal(row.assetRef.path, item.restoredPresentation.assetPath);
+    assert.deepEqual(row.reviewedSvg, { path: item.assetPath, sha256: item.assetSha256, presentationSha256: item.presentationSha256 });
+    assert.equal(row.assetChangedSinceReview, true);
+  }
 });
 
 for (const [name, mutate, error] of [
-  ['missing repaired SVG', f => f.files.delete(f.manifest.items.find(row => row.key === 'E006-Q3').assetPath), /UI_TRACKED_FILE_REQUIRED/],
-  ['stale v2 pointer', f => { const x = f.manifest.items.find(row => row.key === 'E006-Q3'); f.banks.get(x.sourcePath)[2].image = x.assetPath.slice('archive/'.length).replace('-v3.svg', '-v2.svg'); f.syncBanks(); }, /UI_IMAGE_POINTER_MISMATCH/],
+  ['missing restored PNG', f => f.files.delete(f.manifest.items.find(row => row.key === 'E006-Q3').restoredPresentation.assetPath), /UI_TRACKED_FILE_REQUIRED/],
+  ['old SVG as the active pointer', f => { const x = f.manifest.items.find(row => row.key === 'E006-Q3'); f.banks.get(x.sourcePath)[2].image = x.assetPath.slice('archive/'.length); f.syncBanks(); }, /UI_IMAGE_POINTER_MISMATCH/],
   ['changed problem text', f => { const x = f.manifest.items[0]; f.banks.get(x.sourcePath)[x.sourceOrdinal - 1].content += ' changed'; f.syncBanks(); }, /UI_PROBLEM_PAYLOAD_DRIFT/],
   ['changed choice', f => { const x = f.manifest.items[0]; f.banks.get(x.sourcePath)[x.sourceOrdinal - 1].choices.push('changed'); f.syncBanks(); }, /UI_PROBLEM_PAYLOAD_DRIFT/],
   ['changed presentation', f => { const x = f.manifest.items[0]; f.banks.get(x.sourcePath)[x.sourceOrdinal - 1].imageSize = 'small'; f.syncBanks(); }, /UI_PRESENTATION_DRIFT/],
@@ -708,11 +715,12 @@ for (const [name, mutate, error] of [
 
 test('preflight accepts a redrawn figure at the same path and reports the actual bytes', () => {
   // 2026-11-24: 그림 바이트는 승인 당시 값에 고정하지 않는다. 발문·보기·그림 포인터가 같으면 통과하고 실제 해시가 assetRef에 남는다.
-  const f = fixture(), p = f.manifest.items[0].assetPath, changed = Buffer.concat([f.files.get(p), Buffer.from('changed')]);
+  const f = fixture(), p = f.manifest.items[0].restoredPresentation.assetPath;
+  const before = checker.sha256(f.files.get(p)), changed = Buffer.concat([f.files.get(p), Buffer.from('changed')]);
   f.files.set(p, changed);
   const result = checker.preflight(f.reader, f.manifest);
   assert.equal(result.items[0].assetRef.sha256, checker.sha256(changed));
-  assert.notEqual(result.items[0].assetRef.sha256, f.manifest.items[0].assetSha256);
+  assert.notEqual(result.items[0].assetRef.sha256, before);
 });
 
 test('Git reader rejects local drift, untracked bytes, symlinks and event mismatch', t => {

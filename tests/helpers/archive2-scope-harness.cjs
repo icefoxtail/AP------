@@ -71,15 +71,15 @@ function withTestAssignments(data, records = data.records || []) {
 
 function workspace(filters = { grade: '중1' }, data = catalog) {
   data = withTestAssignments(data);
-  const listeners = {}, controls = {};
-  const window = { Archive2Core: core, Archive2Canonical: core.Canonical };
+  const listeners = {}, controls = { modal: new EventTarget() };
+  const location = new URL('https://scope.test/AP------/archive/workspace.html');
+  const window = Object.assign(new EventTarget(), { Archive2Core: core, Archive2Canonical: core.Canonical, location });
   const { loadWorkspace } = require('./archive2-workspace-source.cjs');
   loadWorkspace({
-    window, crypto,
+    window, crypto, URL, URLSearchParams, location,
     document: { addEventListener: (name, fn) => listeners[name] = fn, getElementById: id => controls[id] },
   },
-    'render = () => {}; scheduleSave = () => {}; window.scopeTest = { state, scopeOptions, renderScopes, selectedScopePaths, selectedScopeQuestionUids, taxonomyRowsForFilters, planRows, request, pool };',
-    { until: '  document.addEventListener("submit"' });
+    'render = () => {}; scheduleSave = () => {}; window.scopeTest = { state, scopeOptions, renderScopes, selectedScopePaths, selectedScopeQuestionUids, taxonomyRowsForFilters, planRows, request, pool };');
   Object.assign(window.scopeTest.state, { catalog: data, filters });
   return { ...window.scopeTest, controls, click: dataset => listeners.click({ target: { closest: () => ({ dataset }) } }) };
 }

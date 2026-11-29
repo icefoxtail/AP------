@@ -238,7 +238,8 @@ def validate(spec):
         refs=obj['refs']
         if len(refs)!=2 or len(set(refs))!=2 or any(objects.get(ref,{}).get('kind')!='POINT' for ref in refs):raise ValueError('DIMENSION_POINT_REFS_REQUIRED:'+obj['id'])
         if obj['side'] not in {'ABOVE','BELOW','LEFT','RIGHT'}:raise ValueError('DIMENSION_SIDE_INVALID:'+obj['id'])
-        if obj.get('style','BAR') not in {'BAR','ARROW','BRACE','INLINE'}:raise ValueError('DIMENSION_STYLE_INVALID:'+obj['id'])
+        if obj.get('style','BAR') not in {'BAR','ARROW','BRACE','INLINE','CURVE'}:raise ValueError('DIMENSION_STYLE_INVALID:'+obj['id'])
+        if obj.get('style')=='CURVE' and 'extension' in obj:raise ValueError('DIMENSION_CURVE_FIELD_INVALID:'+obj['id'])
         offset=obj.get('offset',1)
         if isinstance(offset,bool) or not isinstance(offset,int) or not 1<=offset<=3:raise ValueError('DIMENSION_OFFSET_INVALID:'+obj['id'])
         # E32: extension NONE draws no extension lines; offsetPx (8..120) is the distance of the first tier; style INLINE stands on the segment itself and takes neither

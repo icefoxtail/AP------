@@ -37,7 +37,25 @@ function readRef(ref){
 // 캡처 당시 바이트를 검증기에 넘겨 검증 논리만 계속 시험한다(2026-11-18 사용자 결정: 계속 바뀌는 원본의 현재 값을 과거 기록과
 // 비교해 실패시키지 않는다). 검증기 자신의 현재 바이트 대조(CURRENT_REF_BYTES)는 운영 도구 코드라 이 테스트에서 건드리지 않는다.
 function liveRef(ref){
-  const b=fs.readFileSync(safeFile(ref.path));
+  let b;
+  try { b=fs.readFileSync(safeFile(ref.path)); }
+  catch(error){
+    if(error.code!=='ENOENT')throw error;
+    // The capture also mirrored unselected questions. A retired extra asset can
+    // come from the exact capture when none of the captured exams still names it.
+    const mirrored=original.mirroredAssets.some(asset=>asset.path===ref.path);
+    const selected=technical.items.some(item=>item.assetRef.path===ref.path);
+    const sources=new Set(technical.items.map(item=>item.sourceRef.path));
+    if(!mirrored||selected)throw error;
+    const assetPath=ref.path.slice('archive/'.length);
+    const assetFolder=path.basename(path.dirname(ref.path));
+    for(const source of sources){
+      const text=fs.readFileSync(safeFile(source),'utf8');
+      if(text.includes(assetPath)||text.includes(encodeURI(assetPath))||
+        (path.basename(source,'.js')===assetFolder&&text.includes(path.basename(ref.path))))throw error;
+    }
+    return readRef(ref);
+  }
   if(b.length===ref.bytes&&hash(b)===ref.sha256&&blob(b)===ref.gitBlobSha1)return b;
   return readRef(ref);
 }
