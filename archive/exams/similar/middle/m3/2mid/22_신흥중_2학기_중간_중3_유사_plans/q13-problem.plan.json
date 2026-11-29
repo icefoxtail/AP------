@@ -1,112 +1,207 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "B",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "C",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 6.928,
-        "y": 0
+    "nodes": [
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "48"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "27"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
       }
-    },
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
     {
-      "id": "A",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "B"
-      ],
-      "args": {
-        "r": 6,
-        "deg": 150
-      }
-    },
-    {
-      "id": "D",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 4.8,
-        "y": 6.5
-      }
-    },
-    {
-      "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "id": "sAB",
+      "refs": [
         "A",
         "B"
       ]
     },
     {
-      "id": "BC",
-      "op": "SEGMENT",
-      "inputs": [
+      "id": "sBC",
+      "refs": [
         "B",
         "C"
       ]
     },
     {
-      "id": "CD",
-      "op": "SEGMENT",
-      "inputs": [
+      "id": "sCD",
+      "refs": [
         "C",
         "D"
       ]
     },
     {
-      "id": "DA",
-      "op": "SEGMENT",
-      "inputs": [
+      "id": "sDA",
+      "refs": [
         "D",
         "A"
       ]
     }
   ],
   "planeMarks": {
-    "angleArcs": [
+    "angles": [
       {
-        "vertex": "B",
-        "ray1": "C",
-        "ray2": "A",
-        "label": "150°"
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 150,
+        "label": "150",
+        "factRole": "GIVEN"
       },
       {
-        "vertex": "D",
-        "ray1": "A",
-        "ray2": "C",
-        "label": "60°"
+        "id": "aD",
+        "refs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "value": 60,
+        "label": "60",
+        "factRole": "GIVEN"
       }
     ],
-    "segmentLabels": [
+    "expressionLabels": [
       {
-        "from": "A",
-        "to": "B",
-        "label": "6 cm"
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "6",
+        "unit": "cm"
       },
       {
-        "from": "B",
-        "to": "C",
-        "label": "4√3 cm"
+        "id": "lBC",
+        "ownerSegment": "sBC",
+        "text": "2*sqrt(3)",
+        "unit": "cm"
       },
       {
-        "from": "C",
-        "to": "D",
-        "label": "8 cm"
+        "id": "lCD",
+        "ownerSegment": "sCD",
+        "text": "8",
+        "unit": "cm"
       },
       {
-        "from": "D",
-        "to": "A",
-        "label": "10 cm"
+        "id": "lDA",
+        "ownerSegment": "sDA",
+        "text": "10",
+        "unit": "cm"
       }
     ]
   },
-  "caption": "네 변과 두 대각 150도, 60도가 주어진 사각형 ABCD"
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 400
+  },
+  "caption": "네 변의 길이와 각 B, 각 D의 크기가 주어진 사각형 ABCD",
+  "accessibilityDescription": "사각형 ABCD에서 변 AB는 6 cm, 변 BC는 2√3 cm, 변 CD는 8 cm, 변 DA는 10 cm이고, 각 B는 150도, 각 D는 60도로 표시되어 있다.",
+  "newVisualInformation": [
+    "사각형 ABCD",
+    "네 변의 길이 6 cm, 2√3 cm, 8 cm, 10 cm",
+    "각 B 150도, 각 D 60도"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "사각형 ABCD에서 AB=6cm, BC=2√3cm, CD=8cm, DA=10cm, ∠B=150°, ∠D=60°일 때 넓이",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
 }
