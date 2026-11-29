@@ -3,6 +3,11 @@ window.examTitle = "기하_050_쌍곡선의정의의활용-직각삼각형사각
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q1-problem-reviewed.svg",
+    "imageAlt": "쌍곡선의 두 초점 F와 F′이 x축 위에 있고 제1사분면의 점 P를 두 초점과 이은 삼각형에서 각 FPF′는 직각이다.",
+    "imageCaption": "쌍곡선 위의 P에서 두 초점으로 그은 선분이 직각을 이루는 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q01-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -91,6 +96,11 @@ window.questionBank = [
   },
   {
     "id": 3,
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q3-problem-reviewed.svg",
+    "imageAlt": "쌍곡선의 두 초점 F와 F′이 x축 위에 있으며 제2사분면의 P와 제4사분면의 Q를 P, F′, Q, F 순서로 이어 직사각형을 이룬다.",
+    "imageCaption": "쌍곡선의 왼쪽 위 P·오른쪽 아래 Q와 두 초점이 이루는 직사각형 PF′QF",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q03-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -266,6 +276,11 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q7-problem-reviewed.svg",
+    "imageAlt": "쌍곡선 x²/9−y²/27=1 위의 점 P와 두 초점 F, F′을 이은 삼각형이다. PF에는 t, PF′에는 2t가 표시되어 있다.",
+    "imageCaption": "초점까지 거리 비가 PF′:PF=2:1인 쌍곡선의 초점 삼각형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_050_쌍곡선의정의의활용-직각삼각형사각형의넓_고2_유형은행1/q07-problem.plan.json",
     "category": "이차곡선 핵심 개념",
     "standardCourse": "기하",
     "curriculum": "2022",
