@@ -343,7 +343,7 @@ window.questionBank = [
       "응용"
     ],
     "wide": false,
-    "solution": "좌변을 전개함: $\\frac{(-3)^b y^{ab}}{2^b x^{b^2}}$\n우변의 분모 상수와 비교: $2^b = 4 \\implies b = 2$\n분모 $x$ 지수: $b^2 = d \\implies d = 4$\n분자 상수: $(-3)^2 = c \\implies c = 9$\n분자 $y$ 지수: $ab = 8 \\implies 2a = 8 \\implies a = 4$\n$\\therefore a+b+c+d = 4 + 2 + 9 + 4 = 19$",
+    "solution": "좌변을 전개함: $\\frac{(-3)^b y^{ab}}{2^b x^{3b}}$\n우변의 분모 상수와 비교: $2^b = 4 \\implies b = 2$\n분모 $x$ 지수: $3b = d \\implies d = 6$\n분자 상수: $(-3)^2 = c \\implies c = 9$\n분자 $y$ 지수: $ab = 8 \\implies 2a = 8 \\implies a = 4$\n$\\therefore a+b+c+d = 4 + 2 + 9 + 6 = 21$",
     "level": "중",
     "subUnitKey": "M2-01-EXPONENT_LAW",
     "subUnit": "지수법칙",
