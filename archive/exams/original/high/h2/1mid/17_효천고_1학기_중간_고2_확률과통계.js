@@ -42,8 +42,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -88,8 +88,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -134,8 +134,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -180,8 +180,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -228,8 +228,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -276,8 +276,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -322,8 +322,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -368,8 +368,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review",
     "solutionImage": "assets/images/17_효천고_1학기_중간_고2_확률과통계/q8-solution.svg",
     "solutionImageAlt": "해설 그림: 6개의 점을 두 개의 세로 막대가 세 구간으로 나누고 있고, 구간 아래에 x, y, z가 적혀 있다. 아래에 방정식과 조합식이 표시되어 있다.",
@@ -420,8 +420,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -438,7 +438,7 @@ window.questionBank = [
       "88"
     ],
     "answer": "①",
-    "solution": "A에서 시작해 각 교점의 경로 수를 왼쪽·아래쪽 수의 합으로 적고 P,Q는 0으로 둔다.\n아래 행부터 값은\n$1,1,1,1,1,1,1$;\n$1,2,3,4,5,6,7$;\nP를 뺀 행은 $1,3,0,4,9,15,22$;\nQ를 뺀 행은 $1,4,4,8,0,15,37$이다.\n맨 위 실제 교점에서 오른쪽으로 진행하면 B의 값은 64이다.\n따라서 정답은 ①이다.",
+    "solution": "A에서 각 교점까지 가는 최단 경로의 수를 왼쪽 점의 값과 아래쪽 점의 값을 더해 차례로 구하고, 지나지 않아야 하는 P, Q에서는 값을 0으로 둔다.\n맨 아래 줄은 $1,1,1,1,1,1,1$, 그 위 줄은 $1,2,3,4,5,6,7$이다.\nP가 있는 줄은 $1,3,0,4,9,15,22$, Q가 있는 줄은 $1,4,4,8,0,15,37$이다.\n맨 위 줄(오른쪽 5개 교점)은 왼쪽부터 $4,12,12,27,64$이므로 B에 도달하는 경로의 수는 $64$이다. 따라서 정답은 ①이다.",
     "solutionImage": "assets/images/17_효천고_1학기_중간_고2_확률과통계/q10-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 격자 모양의 길에서 출발점 A부터 각 교차점까지 가는 최단 경로의 수를 적은 그림이다.",
     "solutionImageCaption": "각 교차점에 A에서 오는 최단 경로 수를 적는다. 한 점의 수는 왼쪽 점과 아래쪽 점의 수를 더한 값이고, 지나면 안 되는 P와 Q는 0으로 두어 더하지 않으며 맨 윗줄은 왼쪽 두 점이 없다. 이렇게 채우면 B에 64가 적힌다. 따라서 최단 경로는 64가지이고 답은 ①이다.",
@@ -474,8 +474,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "present",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -523,8 +523,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "present",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -571,8 +571,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "present",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -617,8 +617,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review",
     "solutionImage": "assets/images/17_효천고_1학기_중간_고2_확률과통계/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 집합 사이의 포함 관계와 원소가 속한 영역을 벤 다이어그램으로 나타낸 그림이다.",
@@ -669,8 +669,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -715,8 +715,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "reviewed_pass",
     "itemStatus": "CLEAR_AFTER_FRESH_SCOPED_R1_R2"
   },
@@ -762,8 +762,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -810,8 +810,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -856,8 +856,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -898,8 +898,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -940,8 +940,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review",
     "solutionImage": "assets/images/17_효천고_1학기_중간_고2_확률과통계/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 여섯 개의 점이 육각형 꼭짓점으로 놓인 원탁 그림이며 점 A와 마주 보는 점 D, 점 B와 점 E, 점 C와 점 F의 마주 보는 세 쌍이 구분되어 있다.",
@@ -986,8 +986,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -1028,8 +1028,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   },
   {
@@ -1072,8 +1072,8 @@ window.questionBank = [
     "tagStatus": "manual_review",
     "sourceType": "original",
     "imageStatus": "none",
-    "answerStatus": "generated_pending",
-    "solutionStatus": "generated_pending",
+    "answerStatus": "reviewed_pass",
+    "solutionStatus": "reviewed_pass",
     "reviewStatus": "manual_review"
   }
 ];
