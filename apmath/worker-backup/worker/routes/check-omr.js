@@ -134,7 +134,12 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
   if (resource === 'check-pin' && method === 'POST') {
     const { student_id, pin } = await request.json();
     const student = await env.DB.prepare('SELECT student_pin FROM students WHERE id = ?').bind(student_id).first();
-    if (!student?.student_pin || student.student_pin === String(pin)) {
+    // An unknown student id is a failure, not a pass (this endpoint needs no login, so it must not confirm anything
+    // for an id that does not exist). A student without a PIN still passes, as before.
+    if (!student) {
+      return jsonResponse({ success: false, message: 'PIN 번호가 일치하지 않습니다.' }, 401);
+    }
+    if (!student.student_pin || student.student_pin === String(pin)) {
       return jsonResponse({ success: true });
     }
     return jsonResponse({ success: false, message: 'PIN 번호가 일치하지 않습니다.' }, 401);
@@ -163,7 +168,8 @@ export async function handleCheckOmr(request, env, teacher, path, url) {
 
     const [clsInfo, stds, sessions] = await Promise.all([
       env.DB.prepare('SELECT name FROM classes WHERE id = ?').bind(classId).first(),
-      env.DB.prepare("SELECT id, name, school_name, grade, student_pin FROM students WHERE id IN (SELECT student_id FROM class_students WHERE class_id = ?) AND status = '재원'").bind(classId).all(),
+      // No student_pin here: this endpoint is reachable without a login, and a PIN is all it takes to open a student's portal.
+      env.DB.prepare("SELECT id, name, school_name, grade FROM students WHERE id IN (SELECT student_id FROM class_students WHERE class_id = ?) AND status = '재원'").bind(classId).all(),
       env.DB.prepare("SELECT id, student_id, exam_title, exam_date, score FROM exam_sessions WHERE exam_title = ? AND exam_date = ? AND student_id IN (SELECT student_id FROM class_students WHERE class_id = ?)").bind(examTitle, targetDate, classId).all()
     ]);
 

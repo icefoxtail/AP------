@@ -1,0 +1,962 @@
+/**
+ * 클리닉 출제 공용 계산 (APMS 출력 센터와 아카이브 출제 화면이 같이 쓴다)
+ *
+ * 오답 모으기 → 시험 묶기 → 출제 payload·대상 만들기까지의 순수 계산만 둔다.
+ * DOM·전역 state·fetch를 직접 읽지 않고 모든 자료를 ctx 인자로 받는다. 출제 로직은 이 파일 한 벌이다.
+ *
+ * ctx = {
+ *   db,                       // { classes, students, class_students, exam_sessions, wrong_answers, exam_blueprints,
+ *                             //   class_exam_assignments, class_exam_assignment_exclusions,
+ *                             //   assessment_result_items, class_exam_assignment_questions }
+ *   gradeData,                // (선택) Map<classId, 학년 자료>  — APMS 학년 모드 전용
+ *   getStudentsForClass,      // (선택) classId => 학생 배열 (APMS apmsGetStudentsForClass)
+ *   getWrongAnswersForSession,// (선택) sessionId => 오답 행 배열
+ *   now                       // (선택) () => Date
+ * }
+ */
+(function (root, factory) {
+    if (typeof module === 'object' && module.exports) module.exports = factory();
+    else root.ClinicIssueCore = factory();
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+    'use strict';
+
+    const ASSIGNMENT_FROM_DATE = '2026-06-01';
+
+    function dbOf(ctx) {
+        return (ctx && ctx.db) || {};
+    }
+
+    function gradeDataOf(ctx, classId) {
+        const map = ctx && ctx.gradeData;
+        return map && typeof map.get === 'function' ? map.get(String(classId)) : undefined;
+    }
+
+    function nowOf(ctx) {
+        return ctx && typeof ctx.now === 'function' ? ctx.now() : new Date();
+    }
+
+    function normalizeArchiveFile(file) {
+        const raw = String(file || '').trim();
+        if (!raw) return '';
+        if (/^MIXED:/i.test(raw)) return raw;
+        if (/^https?:\/\//i.test(raw)) return raw;
+        let path = raw.replace(/^archive\//, '').replace(/^\.\//, '').replace(/^\//, '');
+        if (!path.endsWith('.js')) path += '.js';
+        if (!/^(exams|assets|data)\//.test(path)) path = `exams/${path}`;
+        return path;
+    }
+
+    function makeExamKey(examDate, examTitle, archiveFile, questionCount) {
+        return [
+            String(examDate || ''),
+            String(examTitle || ''),
+            normalizeArchiveFile(archiveFile || ''),
+            String(questionCount || 0)
+        ].join('|');
+    }
+
+    function parseExamKey(key) {
+        const parts = String(key || '').split('|');
+        return {
+            examDate: parts[0] || '',
+            examTitle: parts[1] || '',
+            archiveFile: parts[2] || '',
+            questionCount: Number(parts[3] || 0)
+        };
+    }
+
+    function getGradeWindow(ctx, classId) {
+        const loaded = gradeDataOf(ctx, classId);
+        if (loaded?.status === 'ready') return { from: loaded.from, to: loaded.to };
+        const to = new Date(nowOf(ctx).getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        const date = new Date(`${to}T00:00:00Z`);
+        const day = date.getUTCDate();
+        date.setUTCDate(1);
+        date.setUTCMonth(date.getUTCMonth() - 1);
+        const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() + 1, 0)).getUTCDate();
+        date.setUTCDate(Math.min(day, lastDay));
+        return { from: date.toISOString().slice(0, 10), to };
+    }
+
+    function gradeDataUnavailable(ctx, classId) {
+        const status = gradeDataOf(ctx, classId)?.status;
+        return status === 'loading' || status === 'error';
+    }
+
+    function isInGradeWindow(ctx, row, classId) {
+        const { from, to } = getGradeWindow(ctx, classId);
+        const date = String(row.exam_date || row.created_at || row.updated_at || '').slice(0, 10);
+        return !!date && date >= from && date <= to;
+    }
+
+    function getClass(ctx, classId) {
+        return (dbOf(ctx).classes || []).find(c => String(c.id) === String(classId)) || null;
+    }
+
+    function getActiveClasses(ctx) {
+        return (dbOf(ctx).classes || [])
+            .filter(cls => Number(cls.is_active ?? 1) !== 0)
+            .sort((a, b) =>
+                String(a.grade || '').localeCompare(String(b.grade || ''), 'ko') ||
+                String(a.name || '').localeCompare(String(b.name || ''), 'ko')
+            );
+    }
+
+    function getClassStudents(ctx, classId) {
+        if (ctx && typeof ctx.getStudentsForClass === 'function') {
+            return ctx.getStudentsForClass(classId)
+                .filter(student => String(student.status || '재원') === '재원')
+                .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
+        }
+
+        const db = dbOf(ctx);
+        const ids = new Set((db.class_students || [])
+            .filter(row => String(row.class_id) === String(classId))
+            .map(row => String(row.student_id)));
+
+        return (db.students || [])
+            .filter(student => ids.has(String(student.id)) && String(student.status || '재원') === '재원')
+            .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'));
+    }
+
+    function getClassGrade(ctx, classId) {
+        return String(getClass(ctx, classId)?.grade || '').trim();
+    }
+
+    function getGradeClasses(ctx, classId) {
+        if (gradeDataUnavailable(ctx, classId)) return [];
+        const grade = getClassGrade(ctx, classId);
+        if (!grade) return [];
+        const classes = gradeDataOf(ctx, classId)?.classes || getActiveClasses(ctx);
+        return classes.filter(cls => Number(cls.is_active ?? 1) !== 0 &&
+            String(cls.grade || '').replace(/\s+/g, '') === grade.replace(/\s+/g, ''));
+    }
+
+    function getGradeStudents(ctx, classId) {
+        const classes = getGradeClasses(ctx, classId);
+        const byStudent = new Map();
+        const loaded = gradeDataOf(ctx, classId);
+        const loadedStudents = loaded?.status === 'ready'
+            ? new Map(loaded.students.map(student => [String(student.id), student])) : null;
+
+        classes.forEach(cls => {
+            const students = loadedStudents
+                ? loaded.class_students.filter(row => String(row.class_id) === String(cls.id))
+                    .map(row => loadedStudents.get(String(row.student_id))).filter(Boolean)
+                : getClassStudents(ctx, cls.id);
+            students.forEach(student => {
+                if (!['재원', 'active'].includes(String(student.status || '재원'))) return;
+                const studentId = String(student.id || '');
+                if (!studentId || byStudent.has(studentId)) return;
+                byStudent.set(studentId, {
+                    ...student,
+                    classId: cls.id,
+                    className: cls.name || '',
+                    teacherName: cls.teacher_name || ''
+                });
+            });
+        });
+
+        return [...byStudent.values()]
+            .sort((a, b) =>
+                String(a.className || '').localeCompare(String(b.className || ''), 'ko') ||
+                String(a.name || '').localeCompare(String(b.name || ''), 'ko')
+            );
+    }
+
+    function getSessionArchiveFile(session) {
+        return normalizeArchiveFile(session?.archive_file || '');
+    }
+
+    function isOnOrAfterFromDate(value) {
+        const date = String(value || '').slice(0, 10);
+        if (!date) return true;
+        return date >= ASSIGNMENT_FROM_DATE;
+    }
+
+    function isAssignmentFullyExcluded(ctx, classId, assignment, gradeData = null) {
+        const assignmentId = String(assignment?.id || '').trim();
+        if (!assignmentId) return false;
+        const activeIds = gradeData?.status === 'ready' ? new Set(gradeData.students.map(row => String(row.id))) : null;
+        const studentIds = activeIds
+            ? gradeData.class_students.filter(row => String(row.class_id) === String(classId) && activeIds.has(String(row.student_id))).map(row => String(row.student_id || '')).filter(Boolean)
+            : getClassStudents(ctx, classId).map(student => String(student.id || '')).filter(Boolean);
+        if (!studentIds.length) return false;
+        const excludedIds = new Set((gradeData?.status === 'ready' ? gradeData.exclusions : (dbOf(ctx).class_exam_assignment_exclusions || []))
+            .filter(row => String(row.assignment_id || '') === assignmentId)
+            .map(row => String(row.student_id || ''))
+            .filter(Boolean));
+        return studentIds.every(studentId => excludedIds.has(studentId));
+    }
+
+    function getClassExamAssignments(ctx, classId) {
+        const db = dbOf(ctx);
+        return (db.class_exam_assignments || db.exam_assignments || [])
+            .filter(row => String(row.class_id || '') === String(classId || ''))
+            .filter(row => !isAssignmentFullyExcluded(ctx, classId, row))
+            .filter(row => isOnOrAfterFromDate(row.exam_date || row.created_at || row.updated_at));
+    }
+
+    function getGradeExamAssignments(ctx, classId) {
+        const classIds = new Set(getGradeClasses(ctx, classId).map(cls => String(cls.id)));
+        const loaded = gradeDataOf(ctx, classId);
+        const db = dbOf(ctx);
+        return (loaded?.status === 'ready' ? loaded.assignments : (db.class_exam_assignments || db.exam_assignments || []))
+            .filter(row => classIds.has(String(row.class_id || '')))
+            .filter(row => !isAssignmentFullyExcluded(ctx, row.class_id || '', row, loaded))
+            .filter(row => isInGradeWindow(ctx, row, classId));
+    }
+
+    function getMatchingExamGroup(grouped, examDate, examTitle, archiveFile, questionCount) {
+        const normalizedArchive = normalizeArchiveFile(archiveFile || '');
+        const exactKey = makeExamKey(examDate, examTitle, normalizedArchive, questionCount);
+        if (grouped[exactKey]) return grouped[exactKey];
+
+        if (normalizedArchive) {
+            const qCount = Number(questionCount || 0);
+            const archiveMatch = Object.values(grouped).find(group => {
+                const groupCount = Number(group.questionCount || 0);
+                const countsCompatible = !qCount || !groupCount || qCount === groupCount;
+                return String(group.examDate || '') === String(examDate || '') &&
+                    normalizeArchiveFile(group.archiveFile || '') === normalizedArchive &&
+                    countsCompatible;
+            });
+            if (archiveMatch) return archiveMatch;
+        }
+
+        return Object.values(grouped).find(group =>
+            String(group.examDate || '') === String(examDate || '') &&
+            String(group.examTitle || '') === String(examTitle || '') &&
+            normalizeArchiveFile(group.archiveFile || '') === normalizedArchive
+        ) || null;
+    }
+
+    function ensureExamGroup(grouped, source, options = {}) {
+        const archiveFile = normalizeArchiveFile(source.archiveFile || source.archive_file || '');
+        const questionCount = Number(source.questionCount || source.question_count || 0);
+        const examDate = source.examDate || source.exam_date || '';
+        const examTitle = source.examTitle || source.exam_title || '시험명 없음';
+        const matched = options.ignoreDate && archiveFile
+            ? Object.values(grouped).find(group => group.archiveFile === archiveFile &&
+                (!group.questionCount || !questionCount || group.questionCount === questionCount))
+            : getMatchingExamGroup(grouped, examDate, examTitle, archiveFile, questionCount);
+        if (matched) {
+            if (options.ignoreDate && String(examDate) > String(matched.examDate)) matched.examDate = examDate;
+            if (!matched.archiveFile && archiveFile) matched.archiveFile = archiveFile;
+            if (!Number(matched.questionCount || 0) && questionCount) matched.questionCount = questionCount;
+            if (source.assignment) {
+                matched.assignment = matched.assignment || source.assignment;
+                matched.assignments = matched.assignments || [];
+                if (!matched.assignments.some(row => String(row.id || '') === String(source.assignment.id || ''))) {
+                    matched.assignments.push(source.assignment);
+                }
+            }
+            const sourceClassId = String(source.classId || source.assignment?.class_id || source.session?.class_id || '').trim();
+            if (sourceClassId && !matched.sourceClassIds.includes(sourceClassId)) matched.sourceClassIds.push(sourceClassId);
+            matched.printable = !!matched.archiveFile;
+            return matched;
+        }
+
+        const key = makeExamKey(options.ignoreDate ? '' : examDate,
+            options.ignoreDate && archiveFile ? '' : examTitle, archiveFile, questionCount);
+        grouped[key] = {
+            examKey: key,
+            examTitle,
+            examDate,
+            archiveFile,
+            questionCount,
+            sessions: [],
+            wrongCount: 0,
+            printable: !!archiveFile,
+            assignment: source.assignment || null,
+            assignments: source.assignment ? [source.assignment] : [],
+            sourceClassIds: [source.classId || source.assignment?.class_id || source.session?.class_id || ''].map(String).filter(Boolean)
+        };
+        return grouped[key];
+    }
+
+    function getClassExamGroups(ctx, classId, scope = 'class') {
+        const isGradeScope = scope === 'grade';
+        const studentIds = new Set((isGradeScope ? getGradeStudents(ctx, classId) : getClassStudents(ctx, classId)).map(student => String(student.id)));
+        const grouped = {};
+
+        (isGradeScope ? getGradeExamAssignments(ctx, classId) : getClassExamAssignments(ctx, classId)).forEach(assignment => {
+            ensureExamGroup(grouped, {
+                examTitle: assignment.exam_title || '',
+                examDate: assignment.exam_date || '',
+                archiveFile: assignment.archive_file || '',
+                questionCount: Number(assignment.question_count || 0),
+                assignment,
+                classId: assignment.class_id || ''
+            }, { ignoreDate: isGradeScope });
+        });
+
+        const loaded = gradeDataOf(ctx, classId);
+        const sessions = isGradeScope && loaded?.status === 'ready' ? loaded.sessions : (dbOf(ctx).exam_sessions || []);
+        sessions.forEach(session => {
+            if (!studentIds.has(String(session.student_id))) return;
+            if (isGradeScope ? !isInGradeWindow(ctx, session, classId)
+                : !isOnOrAfterFromDate(session.exam_date || session.created_at || session.updated_at)) return;
+
+            const archiveFile = getSessionArchiveFile(session);
+            const questionCount = Number(session.question_count || 0);
+            const group = ensureExamGroup(grouped, {
+                examTitle: session.exam_title || '',
+                examDate: session.exam_date || '',
+                archiveFile,
+                questionCount,
+                session,
+                classId: session.class_id || ''
+            }, { ignoreDate: isGradeScope });
+
+            group.sessions.push(session);
+            group.wrongCount += getWrongIdsBySession(ctx, session.id, isGradeScope ? classId : null).length;
+        });
+
+        if (isGradeScope) Object.values(grouped).forEach(group => {
+            group.sessions = dedupeLatestSessionByStudent(group.sessions);
+            group.wrongCount = group.sessions.reduce((total, session) => total + getWrongIdsBySession(ctx, session.id, classId).length, 0);
+        });
+
+        return Object.values(grouped)
+            .filter(group => group.printable || group.sessions.length > 0)
+            .sort((a, b) => String(b.examDate || '').localeCompare(String(a.examDate || '')) || String(b.examTitle || '').localeCompare(String(a.examTitle || ''), 'ko'));
+    }
+
+    function getSessionsForExamGroup(ctx, classId, examGroupKey) {
+        const studentIds = new Set(getClassStudents(ctx, classId).map(student => String(student.id)));
+        const group = parseExamKey(examGroupKey);
+
+        const sessions = (dbOf(ctx).exam_sessions || []).filter(session => {
+            if (!studentIds.has(String(session.student_id))) return false;
+            if (!group.examDate && !isInGradeWindow(ctx, session, classId)) return false;
+            const key = makeExamKey(session.exam_date, session.exam_title, getSessionArchiveFile(session), Number(session.question_count || 0));
+            const sessionQuestionCount = Number(session.question_count || 0);
+            const countsCompatible = !group.questionCount || !sessionQuestionCount || sessionQuestionCount === group.questionCount;
+            return key === examGroupKey || (
+                !!group.archiveFile &&
+                (!group.examDate || String(session.exam_date || '') === group.examDate) &&
+                String(getSessionArchiveFile(session) || '') === String(group.archiveFile || '') &&
+                countsCompatible
+            );
+        });
+        return group.examDate ? sessions : dedupeLatestSessionByStudent(sessions);
+    }
+
+    function getGradeSessionsForExamGroup(ctx, classId, examGroupKey) {
+        const studentIds = new Set(getGradeStudents(ctx, classId).map(student => String(student.id)));
+        const group = parseExamKey(examGroupKey);
+        const groupArchive = normalizeArchiveFile(group.archiveFile || '');
+
+        const loaded = gradeDataOf(ctx, classId);
+        return (loaded?.status === 'ready' ? loaded.sessions : (dbOf(ctx).exam_sessions || [])).filter(session => {
+            if (!studentIds.has(String(session.student_id))) return false;
+            if (!isInGradeWindow(ctx, session, classId)) return false;
+            const sessionArchive = normalizeArchiveFile(getSessionArchiveFile(session));
+            const sessionQuestionCount = Number(session.question_count || 0);
+            const countsCompatible = !group.questionCount || !sessionQuestionCount || sessionQuestionCount === group.questionCount;
+            return !!groupArchive && sessionArchive === groupArchive && countsCompatible;
+        });
+    }
+
+    function dedupeLatestSessionByStudent(sessions) {
+        const sessionSortValue = session => String(
+            session?.updated_at ||
+            session?.created_at ||
+            session?.submitted_at ||
+            session?.completed_at ||
+            session?.exam_date ||
+            ''
+        );
+        const sorted = [...(sessions || [])].sort((a, b) =>
+            sessionSortValue(b).localeCompare(sessionSortValue(a)) ||
+            String(b.id || '').localeCompare(String(a.id || ''))
+        );
+        const byStudent = new Map();
+        sorted.forEach(session => {
+            const studentId = String(session.student_id || '');
+            if (studentId && !byStudent.has(studentId)) byStudent.set(studentId, session);
+        });
+        return [...byStudent.values()];
+    }
+
+    // 학년 단위 자료는 오답 행이 수천 건이라 세션마다 처음부터 훑으면 첫 화면이 몇 초 걸린다.
+    // 오답 배열 하나당 session_id별 묶음을 한 번만 만들어 둔다(배열이 바뀌거나 길이가 달라지면 다시 만든다).
+    const wrongIndexCache = new WeakMap();
+    function getWrongRowsIndex(wrongAnswers) {
+        const list = Array.isArray(wrongAnswers) ? wrongAnswers : [];
+        const cached = wrongIndexCache.get(list);
+        if (cached && cached.length === list.length) return cached.map;
+        const map = new Map();
+        list.forEach(row => {
+            const key = String(row.session_id);
+            const bucket = map.get(key);
+            if (bucket) bucket.push(row);
+            else map.set(key, [row]);
+        });
+        wrongIndexCache.set(list, { length: list.length, map });
+        return map;
+    }
+
+    function getWrongIdsBySession(ctx, sessionId, gradeClassId = null) {
+        const loaded = gradeClassId == null ? null : gradeDataOf(ctx, gradeClassId);
+        const rows = loaded?.status === 'ready'
+            ? (getWrongRowsIndex(loaded.wrong_answers).get(String(sessionId)) || [])
+            : ctx && typeof ctx.getWrongAnswersForSession === 'function'
+            ? ctx.getWrongAnswersForSession(sessionId)
+            : (dbOf(ctx).wrong_answers || []).filter(row => String(row.session_id) === String(sessionId));
+
+        return rows
+            .map(row => Number(row.question_id))
+            .filter(no => Number.isFinite(no) && no > 0)
+            .sort((a, b) => a - b);
+    }
+
+    function findQuestionSnapshot(ctx, session, questionNo, gradeData = null) {
+        const sessionId = String(session?.id || '');
+        const assignmentId = String(session?.assignment_id || '');
+        const db = dbOf(ctx);
+        const resultRows = gradeData?.status === 'ready'
+            ? (gradeData.result_items || [])
+            : (db.assessment_result_items || []);
+        const resultItem = resultRows.find(row => String(row.session_id || '') === sessionId &&
+            Number(row.order_no || row.question_no) === Number(questionNo)) || null;
+        const hasResultSnapshot = !!resultItem && !!(
+            resultItem.source_identity_status || resultItem.metadata_snapshot_status || resultItem.source_question_uid ||
+            resultItem.metadata_revision || resultItem.metadata_hash || resultItem.metadata_json
+        );
+        if (hasResultSnapshot) return resultItem;
+
+        const assignmentRows = gradeData?.status === 'ready'
+            ? (gradeData.assignment_questions || [])
+            : (db.class_exam_assignment_questions || []);
+        const assignmentQuestion = assignmentRows.find(row => String(row.assignment_id || '') === assignmentId &&
+            Number(row.order_no) === Number(questionNo)) || null;
+        if (assignmentQuestion) return assignmentQuestion;
+        return resultItem;
+    }
+
+    function readQuestionMetadata(snapshot) {
+        const raw = snapshot?.metadata_json || snapshot?.metadataJson;
+        if (!raw) return {};
+        try {
+            const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+            if (!parsed || typeof parsed !== 'object') return {};
+            const isSnapshotEnvelope = parsed.schemaVersion === 'apms-blueprint-meta-snapshot-v1';
+            if (isSnapshotEnvelope) {
+                return {
+                    canonicalMeta: parsed.canonicalMeta && typeof parsed.canonicalMeta === 'object' ? parsed.canonicalMeta : {},
+                    archiveMetadata: parsed.archiveMetadata && typeof parsed.archiveMetadata === 'object' ? parsed.archiveMetadata : {},
+                    authoringMeta: parsed.authoringMeta && typeof parsed.authoringMeta === 'object' ? parsed.authoringMeta : {},
+                    legacyDifficulty: parsed.legacyDifficulty ?? parsed.archiveMetadata?.difficulty ?? null,
+                    captureSource: parsed.captureSource || '',
+                    metadataRevision: parsed.metadataRevision || null,
+                    metadataHash: parsed.metadataHash || null,
+                    metadataContentHash: parsed.metadataContentHash || null,
+                    metadataSnapshotStatus: parsed.metadataSnapshotStatus || parsed.captureStatus || null
+                };
+            }
+            return {
+                canonicalMeta: {},
+                archiveMetadata: parsed.archiveMetadata && typeof parsed.archiveMetadata === 'object'
+                    ? parsed.archiveMetadata
+                    : parsed,
+                authoringMeta: parsed.authoringMeta && typeof parsed.authoringMeta === 'object' ? parsed.authoringMeta : {},
+                legacyDifficulty: parsed.legacyDifficulty ?? parsed.archiveMetadata?.difficulty ?? parsed.difficulty ?? null,
+                captureSource: parsed.captureSource || '',
+                metadataRevision: parsed.metadataRevision || null,
+                metadataHash: parsed.metadataHash || null,
+                metadataContentHash: parsed.metadataContentHash || null,
+                metadataSnapshotStatus: parsed.metadataSnapshotStatus || parsed.captureStatus || null
+            };
+        } catch (e) {
+            return {};
+        }
+    }
+
+    function readMetaContentHash(snapshot) {
+        const raw = snapshot?.metadata_json || snapshot?.metadataJson;
+        if (!raw) return '';
+        try {
+            const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+            return String(parsed?.metadataContentHash || '').trim();
+        } catch (e) {
+            return '';
+        }
+    }
+
+    // Identity comes only from the result row or the frozen assignment bridge.
+    // Display order is kept separately and is never promoted to source question no.
+    function getSourceIdentity(snapshot) {
+        const metadata = readQuestionMetadata(snapshot);
+        const archiveMetadata = metadata.archiveMetadata || {};
+        const canonicalMeta = metadata.canonicalMeta || {};
+        const legacyDifficulty = ['string', 'number'].includes(typeof metadata.legacyDifficulty)
+            ? metadata.legacyDifficulty : null;
+        const sourceArchiveFile = normalizeArchiveFile(snapshot?.source_archive_file || snapshot?.sourceArchiveFile || '') || null;
+        const sourceQuestionNoValue = Number(snapshot?.source_question_no ?? snapshot?.sourceQuestionNo);
+        const sourceQuestionOrdinalValue = Number(snapshot?.source_question_ordinal ?? snapshot?.sourceQuestionOrdinal);
+        const sourceQuestionUid = String(snapshot?.source_question_uid || snapshot?.question_uid || snapshot?.sourceQuestionUid || '').trim();
+        const sourceIdentityStatus = String(snapshot?.source_identity_status || snapshot?.resolution_status || snapshot?.sourceIdentityStatus || 'UNRESOLVED').toUpperCase();
+        const metadataRevision = snapshot?.metadata_revision || snapshot?.metadataRevision || metadata.metadataRevision || archiveMetadata.metadataRevision || canonicalMeta.metadataRevision || null;
+        const metadataHash = snapshot?.metadata_hash || snapshot?.metadataHash || metadata.metadataHash || archiveMetadata.metadataHash || canonicalMeta.metadataHash || null;
+        const metadataJson = snapshot?.metadata_json ?? snapshot?.metadataJson ?? null;
+        const metadataContentHash = readMetaContentHash(snapshot) || null;
+        const metadataSnapshotStatus = snapshot?.metadata_snapshot_status || snapshot?.metadataSnapshotStatus || metadata.metadataSnapshotStatus || archiveMetadata.metadataSnapshotStatus ||
+            (metadataRevision && metadataHash && metadataJson ? 'CAPTURED' : (metadataRevision || metadataHash || metadataJson ? 'PARTIAL' : 'UNRESOLVED'));
+        return {
+            sourceArchiveFile,
+            sourceQuestionNo: Number.isFinite(sourceQuestionNoValue) && sourceQuestionNoValue > 0 ? sourceQuestionNoValue : null,
+            sourceQuestionOrdinal: Number.isFinite(sourceQuestionOrdinalValue) && sourceQuestionOrdinalValue > 0 ? sourceQuestionOrdinalValue : null,
+            sourceQuestionUid: sourceIdentityStatus === 'UNRESOLVED' ? '' : sourceQuestionUid,
+            sourceIdentityStatus,
+            sourceFingerprint: snapshot?.source_fingerprint || snapshot?.sourceFingerprint || null,
+            metadataRevision,
+            metadataHash,
+            metadataJson,
+            metadataContentHash,
+            metadataSnapshotStatus,
+            unitKey: snapshot?.standard_unit_key || snapshot?.standardUnitKey || archiveMetadata.standardUnitKey || null,
+            unit: snapshot?.standard_unit || snapshot?.standardUnit || archiveMetadata.standardUnit || null,
+            course: snapshot?.standard_course || snapshot?.standardCourse || archiveMetadata.standardCourse || null,
+            cluster: snapshot?.concept_cluster_key || snapshot?.conceptClusterKey || archiveMetadata.conceptClusterKey || null,
+            typeKey: snapshot?.type_key || snapshot?.typeKey || archiveMetadata.typeKey || null,
+            difficulty: snapshot?.difficulty || snapshot?.difficulty_at_assignment || legacyDifficulty || archiveMetadata.difficulty || null,
+            canonicalMeta,
+            legacyDifficulty: metadata.legacyDifficulty ?? null
+        };
+    }
+
+    function buildWrongItemFromSession(ctx, session, examKey, questionNo, gradeData = null) {
+        const archiveFile = getSessionArchiveFile(session);
+        const snapshot = findQuestionSnapshot(ctx, session, questionNo, gradeData);
+        const identity = getSourceIdentity(snapshot);
+        const originRef = {
+            sessionId: String(session?.id || ''),
+            assignmentId: String(session?.assignment_id || ''),
+            orderNo: Number(questionNo),
+            examTitle: String(session?.exam_title || ''),
+            examDate: String(session?.exam_date || ''),
+            archiveFile
+        };
+        return {
+            examKey,
+            examTitle: session?.exam_title || '',
+            examDate: session?.exam_date || '',
+            archiveFile,
+            questionNo: Number(questionNo),
+            displayArchiveFile: archiveFile,
+            displayQuestionNo: Number(questionNo),
+            ...identity,
+            sourceOriginRefs: originRef.sessionId || originRef.assignmentId ? [originRef] : []
+        };
+    }
+
+    function getWrongItemSourceKey(item) {
+        const file = normalizeArchiveFile(item?.sourceArchiveFile || item?.archiveFile || '');
+        const ordinal = Number(item?.sourceQuestionOrdinal || 0);
+        const no = Number(item?.sourceQuestionNo || item?.questionNo || 0);
+        const revision = String(item?.metadataRevision || '');
+        const hash = String(item?.metadataHash || '');
+        const contentHash = String(item?.metadataContentHash || readMetaContentHash(item) || '').trim();
+        const metadataKey = contentHash ? `content:${contentHash}` : `${revision}|${hash}`;
+        const uid = String(item?.sourceQuestionUid || '').trim();
+        if (uid) return `uid:${uid}|meta:${metadataKey}`;
+        if (file && ordinal > 0 && item?.sourceIdentityStatus !== 'UNRESOLVED') return `${file}|ordinal:${ordinal}|meta:${metadataKey}`;
+        if (file && no > 0 && item?.sourceIdentityStatus && item.sourceIdentityStatus !== 'UNRESOLVED') return `${file}|source-no:${no}|meta:${metadataKey}`;
+        const origin = (item?.sourceOriginRefs || [])[0] || {};
+        if (origin.assignmentId || origin.sessionId) return `origin:${origin.assignmentId || origin.sessionId}|order:${origin.orderNo || item?.displayQuestionNo || item?.questionNo || 0}`;
+        return `legacy:${file}|${Number(item?.displayQuestionNo || item?.questionNo || 0)}`;
+    }
+
+    function dedupeWrongItemsBySource(items) {
+        const byKey = new Map();
+        (items || []).forEach(item => {
+            const key = getWrongItemSourceKey(item);
+            const existing = byKey.get(key);
+            if (!existing) byKey.set(key, { ...item, sourceOriginRefs: [...(item.sourceOriginRefs || [])] });
+            else {
+                const refs = new Map((existing.sourceOriginRefs || []).map(ref => [`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref]));
+                (item.sourceOriginRefs || []).forEach(ref => refs.set(`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref));
+                existing.sourceOriginRefs = [...refs.values()];
+            }
+        });
+        return [...byKey.values()];
+    }
+
+    function sortWrongItems(items) {
+        return items.sort((a, b) =>
+            String(b.examDate || '').localeCompare(String(a.examDate || '')) ||
+            String(a.examTitle || '').localeCompare(String(b.examTitle || ''), 'ko') ||
+            Number(a.questionNo) - Number(b.questionNo)
+        );
+    }
+
+    function buildStudentWrongItems(ctx, classId, selectedExamKeys, selectedStudentIds, options = {}) {
+        const selectedExams = new Set(selectedExamKeys || []);
+        const selectedStudents = new Set((selectedStudentIds || []).map(id => String(id)));
+        const classStudents = getClassStudents(ctx, classId);
+        const studentMap = new Map(classStudents.map(student => [String(student.id), student]));
+        const rowsByStudent = {};
+
+        selectedExams.forEach(examKey => {
+            getSessionsForExamGroup(ctx, classId, examKey).forEach(session => {
+                const studentId = String(session.student_id || '');
+                const student = studentMap.get(studentId);
+                if (!student || (selectedStudents.size && !selectedStudents.has(studentId))) return;
+
+                const archiveFile = getSessionArchiveFile(session);
+                if (!archiveFile) return;
+
+                const wrongItems = getWrongIdsBySession(ctx, session.id,
+                    parseExamKey(examKey).examDate ? null : classId).map(questionNo =>
+                    buildWrongItemFromSession(ctx, session, examKey, questionNo));
+
+                if (!wrongItems.length && options.excludeEmpty !== false) return;
+
+                if (!rowsByStudent[studentId]) {
+                    rowsByStudent[studentId] = {
+                        studentId,
+                        studentName: student.name || '이름 없음',
+                        wrongItems: []
+                    };
+                }
+                rowsByStudent[studentId].wrongItems.push(...wrongItems);
+            });
+        });
+
+        return Object.values(rowsByStudent)
+            .map(row => ({
+                ...row,
+                wrongItems: dedupeWrongItemsBySource(sortWrongItems(row.wrongItems))
+            }))
+            .filter(row => options.excludeEmpty === false || row.wrongItems.length > 0)
+            .sort((a, b) => String(a.studentName || '').localeCompare(String(b.studentName || ''), 'ko'));
+    }
+
+    function buildExamCohortCounts(ctx, classId, selectedExamKeys, selectedStudentIds) {
+        const selectedStudents = new Set((selectedStudentIds || []).map(id => String(id)));
+        const counts = {};
+
+        (selectedExamKeys || []).forEach(examKey => {
+            const studentIds = new Set();
+            getSessionsForExamGroup(ctx, classId, examKey).forEach(session => {
+                const studentId = String(session.student_id || '');
+                if (!studentId || (selectedStudents.size && !selectedStudents.has(studentId))) return;
+                studentIds.add(studentId);
+            });
+            counts[examKey] = studentIds.size;
+        });
+
+        return counts;
+    }
+
+    function buildGradeWrongSource(ctx, classId, selectedExamKeys) {
+        const gradeStudents = getGradeStudents(ctx, classId);
+        const studentMap = new Map(gradeStudents.map(student => [String(student.id), student]));
+        const rowsByStudent = {};
+        const cohortCounts = {};
+        const sourceCohorts = new Map();
+
+        (selectedExamKeys || []).forEach(examKey => {
+            const sessions = dedupeLatestSessionByStudent(getGradeSessionsForExamGroup(ctx, classId, examKey));
+            cohortCounts[examKey] = sessions.length;
+
+            // Count each student's exposure against that session's frozen question
+            // identity. Same-title reissues may carry a different Meta snapshot.
+            const gradeData = gradeDataOf(ctx, classId);
+            sessions.forEach(session => {
+                const studentId = String(session.student_id || '');
+                if (!studentId || !studentMap.has(studentId)) return;
+                const questionCount = Math.max(0, Number(session.question_count || 0));
+                for (let questionNo = 1; questionNo <= questionCount; questionNo++) {
+                    const snapshot = findQuestionSnapshot(ctx, session, questionNo, gradeData);
+                    const identity = getSourceIdentity(snapshot);
+                    const key = getWrongItemSourceKey({
+                        archiveFile: getSessionArchiveFile(session),
+                        questionNo,
+                        displayQuestionNo: questionNo,
+                        ...identity,
+                        sourceOriginRefs: [{ sessionId: session.id, assignmentId: session.assignment_id, orderNo: questionNo }]
+                    });
+                    if (!sourceCohorts.has(key)) sourceCohorts.set(key, new Set());
+                    sourceCohorts.get(key).add(studentId);
+                }
+            });
+
+            sessions.forEach(session => {
+                const studentId = String(session.student_id || '');
+                const student = studentMap.get(studentId);
+                if (!student) return;
+
+                const archiveFile = getSessionArchiveFile(session);
+                if (!archiveFile) return;
+
+                const wrongItems = getWrongIdsBySession(ctx, session.id, classId).map(questionNo =>
+                    buildWrongItemFromSession(ctx, session, examKey, questionNo, gradeDataOf(ctx, classId)));
+
+                if (!wrongItems.length) return;
+
+                if (!rowsByStudent[studentId]) {
+                    rowsByStudent[studentId] = {
+                        studentId,
+                        studentName: student.name || '이름 없음',
+                        classId: student.classId || '',
+                        className: student.className || '',
+                        wrongItems: []
+                    };
+                }
+                rowsByStudent[studentId].wrongItems.push(...wrongItems);
+            });
+        });
+
+        return {
+            cohortCounts,
+            sourceCohorts,
+            studentWrongItems: Object.values(rowsByStudent)
+                .map(row => ({
+                    ...row,
+                    wrongItems: dedupeWrongItemsBySource(sortWrongItems(row.wrongItems))
+                }))
+                .sort((a, b) =>
+                    String(a.className || '').localeCompare(String(b.className || ''), 'ko') ||
+                    String(a.studentName || '').localeCompare(String(b.studentName || ''), 'ko')
+                )
+        };
+    }
+
+    function buildClassWrongItems(studentWrongItems, examCohortCounts = {}, sourceCohorts = null) {
+        const map = {};
+
+        (studentWrongItems || []).forEach(student => {
+            (student.wrongItems || []).forEach(item => {
+                const key = getWrongItemSourceKey(item);
+                const totalCount = Number(examCohortCounts[item.examKey] || 0);
+                if (!map[key]) {
+                    map[key] = {
+                        itemKey: key,
+                        examTitle: item.examTitle || '',
+                        examDate: item.examDate || '',
+                        examKey: item.examKey || '',
+                        archiveFile: normalizeArchiveFile(item.archiveFile),
+                        questionNo: Number(item.questionNo),
+                        displayArchiveFile: item.displayArchiveFile || item.archiveFile || '',
+                        displayQuestionNo: Number(item.displayQuestionNo || item.questionNo),
+                        sourceArchiveFile: item.sourceArchiveFile || null,
+                        sourceQuestionNo: item.sourceQuestionNo || null,
+                        sourceQuestionOrdinal: item.sourceQuestionOrdinal || null,
+                        sourceQuestionUid: item.sourceQuestionUid || '',
+                        sourceIdentityStatus: item.sourceIdentityStatus || 'UNRESOLVED',
+                        sourceFingerprint: item.sourceFingerprint || null,
+                        metadataRevision: item.metadataRevision || null,
+                        metadataHash: item.metadataHash || null,
+                        metadataJson: item.metadataJson ?? null,
+                        metadataContentHash: item.metadataContentHash || null,
+                        metadataSnapshotStatus: item.metadataSnapshotStatus || 'UNRESOLVED',
+                        sourceOriginRefs: [...(item.sourceOriginRefs || [])],
+                        wrongCount: 0,
+                        totalCount,
+                        correctRate: null,
+                        wrongStudents: [],
+                        unitKey: item.unitKey || '',
+                        unit: item.unit || '',
+                        course: item.course || '',
+                        cluster: item.cluster || '',
+                        typeKey: item.typeKey || '',
+                        difficulty: item.difficulty || ''
+                    };
+                }
+
+                const originRefs = new Map((map[key].sourceOriginRefs || []).map(ref => [`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref]));
+                (item.sourceOriginRefs || []).forEach(ref => originRefs.set(`${ref.assignmentId || ''}|${ref.sessionId || ''}|${ref.orderNo || ''}`, ref));
+                map[key].sourceOriginRefs = [...originRefs.values()];
+
+                if (totalCount && totalCount > Number(map[key].totalCount || 0)) {
+                    map[key].totalCount = totalCount;
+                }
+
+                if (!map[key].wrongStudents.some(row => String(row.studentId) === String(student.studentId))) {
+                    map[key].wrongStudents.push({
+                        studentId: student.studentId,
+                        studentName: student.studentName
+                    });
+                    map[key].wrongCount += 1;
+                }
+            });
+        });
+
+        return Object.values(map).map(item => {
+            const total = sourceCohorts?.has(item.itemKey)
+                ? sourceCohorts.get(item.itemKey).size : Number(item.totalCount || 0);
+            return {
+                ...item,
+                totalCount: total,
+                correctRate: total ? Math.max(0, Math.min(100, Math.round(((total - Number(item.wrongCount || 0)) / total) * 100))) : null
+            };
+        }).sort((a, b) => {
+            const aRate = a.correctRate !== null ? a.correctRate : -1;
+            const bRate = b.correctRate !== null ? b.correctRate : -1;
+            return (bRate - aRate) ||
+                String(b.examDate || '').localeCompare(String(a.examDate || '')) ||
+                Number(a.questionNo) - Number(b.questionNo);
+        });
+    }
+
+    // config = { mode: 'student'|'class'|'grade', selectedExamKeys, selectedStudentIds, headerOptions }
+    function buildPayload(ctx, classId, config) {
+        const cls = getClass(ctx, classId);
+        const selectedExamKeys = config.selectedExamKeys || [];
+        const selectedStudentIds = config.selectedStudentIds || [];
+        const mode = config.mode || 'student';
+        const studentWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, selectedStudentIds, { excludeEmpty: true });
+
+        // 반 공통 오답 통계는 배포 대상 선택과 무관하게 반 전체 모집단 기준으로 계산한다.
+        // (선택한 학생은 "누구에게 배포할지"만 결정하며, "공통 오답이 무엇인지" 통계는 좁히지 않는다)
+        const allClassStudentIds = getClassStudents(ctx, classId).map(student => String(student.id));
+        const classCohortWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, allClassStudentIds, { excludeEmpty: true });
+        const classCohortCounts = buildExamCohortCounts(ctx, classId, selectedExamKeys, allClassStudentIds);
+        const classWrongItems = buildClassWrongItems(classCohortWrongItems, classCohortCounts);
+        const gradeSource = mode === 'grade'
+            ? buildGradeWrongSource(ctx, classId, selectedExamKeys)
+            : { cohortCounts: {}, studentWrongItems: [] };
+        const gradeWrongItems = mode === 'grade'
+            ? buildClassWrongItems(gradeSource.studentWrongItems, gradeSource.cohortCounts, gradeSource.sourceCohorts)
+            : [];
+        const examMap = new Map(getClassExamGroups(ctx, classId, mode === 'grade' ? 'grade' : 'class').map(group => [group.examKey, group]));
+        const now = nowOf(ctx);
+        const today = now.toLocaleDateString('sv-SE');
+        const gradeName = String(cls?.grade || '').trim();
+
+        return {
+            version: '1.0',
+            mode,
+            printTitle: mode === 'grade' ? `${gradeName || '학년'} 오답 클리닉` : `${cls?.name || '반'} 오답 클리닉`,
+            classId,
+            className: cls?.name || '',
+            gradeName,
+            range: {
+                type: selectedExamKeys.length > 1 ? 'multi_exam' : 'single_exam',
+                from: mode === 'grade' ? getGradeWindow(ctx, classId).from : '',
+                to: mode === 'grade' ? getGradeWindow(ctx, classId).to : ''
+            },
+            options: {
+                groupByStudent: mode === 'student',
+                groupByExam: true,
+                dedupeByQuestion: mode === 'class' || mode === 'grade',
+                showWrongStudents: true,
+                pageBreakByStudent: true,
+                includeAnswer: false,
+                includeSolution: false,
+                includeHomeworkCheckBox: true
+            },
+            headerOptions: config.headerOptions || null,
+            exams: selectedExamKeys.map(key => {
+                const group = examMap.get(key) || parseExamKey(key);
+                return {
+                    examKey: key,
+                    examTitle: group.examTitle || '',
+                    examDate: group.examDate || '',
+                    archiveFile: group.archiveFile || '',
+                    questionCount: Number(group.questionCount || 0)
+                };
+            }),
+            students: studentWrongItems,
+            classWrongItems,
+            gradeWrongItems,
+            createdAt: now.toISOString(),
+            createdDate: today
+        };
+    }
+
+    // 모드/범위와 무관하게 배포 대상은 항상 화면에서 선택한 학생으로만 제한한다.
+    // (반/학년 전체에 자동 배포되지 않도록 - 통계 모집단과 배포 대상을 분리)
+    function buildWrongClinicTargets(ctx, classId, payload, selectedStudentIds = []) {
+        const mode = payload?.mode || 'student';
+        const selected = new Set((selectedStudentIds || []).map(String));
+        const isGradeScope = mode === 'grade' || (mode === 'type' && payload.scope === 'grade');
+
+        if (isGradeScope) {
+            return getGradeStudents(ctx, classId)
+                .filter(student => selected.has(String(student.id)))
+                .map(student => ({
+                    type: 'student',
+                    student_id: student.id,
+                    student_name: student.name || '',
+                    class_id: student.classId || '',
+                    class_name: student.className || ''
+                }));
+        }
+
+        return getClassStudents(ctx, classId)
+            .filter(student => selected.has(String(student.id)))
+            .map(student => ({
+                type: 'student',
+                student_id: student.id,
+                student_name: student.name || '',
+                class_id: classId,
+                class_name: getClass(ctx, classId)?.name || ''
+            }));
+    }
+
+    // POST wrong-clinics 요청 본문. options.defaultTitle(함수)은 payload에 제목이 없을 때만 부른다.
+    function buildWrongClinicRequest(ctx, classId, payload, selectedStudentIds = [], options = {}) {
+        const cls = getClass(ctx, classId);
+        const targets = buildWrongClinicTargets(ctx, classId, payload, selectedStudentIds);
+        const defaultTitle = typeof options.defaultTitle === 'function' ? options.defaultTitle : () => options.defaultTitle;
+        return {
+            title: payload.headerOptions?.title || payload.printTitle || defaultTitle(),
+            mode: payload.mode || 'student',
+            source: {
+                scope_type: payload.mode === 'grade' || payload.scope === 'grade' ? 'grade' : 'class',
+                class_id: classId,
+                class_name: cls?.name || '',
+                grade: payload.gradeName || cls?.grade || ''
+            },
+            targets,
+            payload
+        };
+    }
+
+    return {
+        ASSIGNMENT_FROM_DATE,
+        normalizeArchiveFile,
+        makeExamKey,
+        parseExamKey,
+        getGradeWindow,
+        gradeDataUnavailable,
+        isInGradeWindow,
+        getClass,
+        getActiveClasses,
+        getClassStudents,
+        getClassGrade,
+        getGradeClasses,
+        getGradeStudents,
+        getSessionArchiveFile,
+        isOnOrAfterFromDate,
+        isAssignmentFullyExcluded,
+        getClassExamAssignments,
+        getGradeExamAssignments,
+        getMatchingExamGroup,
+        ensureExamGroup,
+        getClassExamGroups,
+        getSessionsForExamGroup,
+        getGradeSessionsForExamGroup,
+        dedupeLatestSessionByStudent,
+        getWrongRowsIndex,
+        getWrongIdsBySession,
+        findQuestionSnapshot,
+        readQuestionMetadata,
+        readMetaContentHash,
+        getSourceIdentity,
+        buildWrongItemFromSession,
+        getWrongItemSourceKey,
+        dedupeWrongItemsBySource,
+        buildStudentWrongItems,
+        buildExamCohortCounts,
+        buildGradeWrongSource,
+        buildClassWrongItems,
+        buildPayload,
+        buildWrongClinicTargets,
+        buildWrongClinicRequest
+    };
+}));

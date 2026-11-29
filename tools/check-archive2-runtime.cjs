@@ -51,23 +51,23 @@ if (!registered) {
 // Derive that isolated checkout with the official compiler before consumers
 // inspect the registry. Registered snapshots remain strictly read-only below.
 const metaFoundation = spawnSync(process.execPath, ['archive/tools/meta-foundation/compile-meta-foundation.mjs', '--write'], {
-  cwd: root, stdio: 'inherit', timeout: 120000,
+  cwd: root, stdio: 'inherit',
 });
 if (metaFoundation.error) console.error(metaFoundation.error.message);
 if (metaFoundation.status !== 0 || metaFoundation.error) process.exit(1);
 const accessibility = spawnSync(process.execPath, ['archive/tools/build-svg-accessibility-index.cjs'], {
-  cwd: root, stdio: 'inherit', timeout: 120000,
+  cwd: root, stdio: 'inherit',
 });
 if (accessibility.error) console.error(accessibility.error.message);
 if (accessibility.status !== 0 || accessibility.error) process.exit(1);
 const canonicalProjection = spawnSync(process.execPath, ['archive/tools/build-archive2-catalog.mjs'], {
-  cwd: root, stdio: 'inherit', timeout: 120000,
+  cwd: root, stdio: 'inherit',
 });
 if (canonicalProjection.error) console.error(canonicalProjection.error.message);
 if (canonicalProjection.status !== 0 || canonicalProjection.error) process.exit(1);
 // Derived, read-only index of the Generated-only extension keys (S14b); the key resolver test checks it.
 const extensionKeys = spawnSync(process.execPath, ['archive/tools/build-archive2-extension-keys.mjs'], {
-  cwd: root, stdio: 'inherit', timeout: 120000,
+  cwd: root, stdio: 'inherit',
 });
 if (extensionKeys.error) console.error(extensionKeys.error.message);
 if (extensionKeys.status !== 0 || extensionKeys.error) process.exit(1);
@@ -76,8 +76,11 @@ if (extensionKeys.status !== 0 || extensionKeys.error) process.exit(1);
 }
 // The response-time assertions must run without another test process competing
 // for CPU. The remaining independent test files can run two at a time. This
-// keeps the same file coverage, the same 500ms interaction limits, and the
-// original three-minute wall-clock ceiling for the entire runtime test suite.
+// keeps the same file coverage and the same 500ms interaction limits.
+// No wall-clock ceiling here (owner decision 2026-11-29): a three-minute limit
+// cut off runs whose tests all passed and kept the student release blocked.
+// Only a failing test stops this check; a hang is bounded by the workflow
+// step's own timeout-minutes.
 const timingFiles = new Set([
   'tests/archive2-compose-performance.test.cjs',
   'tests/archive2-key-resolver.test.js',
@@ -87,16 +90,10 @@ const testGroups = [
   { name: 'isolated response-time checks', concurrency: 1, files: files.filter((file) => timingFiles.has(file)) },
   { name: 'remaining runtime contracts', concurrency: 2, files: files.filter((file) => !timingFiles.has(file)) },
 ];
-const suiteDeadline = Date.now() + 180000;
 for (const group of testGroups) {
-  const remainingMs = suiteDeadline - Date.now();
-  if (remainingMs <= 0) {
-    console.error('ARCHIVE2_RUNTIME_SUITE_TIMEOUT: the three-minute test budget is exhausted');
-    process.exit(1);
-  }
   console.log(`Archive2 Runtime Guard: ${group.name} (${group.files.length} files)`);
   const result = spawnSync(process.execPath, ['--test', `--test-concurrency=${group.concurrency}`, ...group.files], {
-    cwd: root, stdio: 'inherit', timeout: remainingMs,
+    cwd: root, stdio: 'inherit',
   });
   if (result.error) console.error(result.error.message);
   if (result.status !== 0 || result.error) process.exit(1);

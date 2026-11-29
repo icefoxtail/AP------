@@ -27,7 +27,6 @@ window.questionBank = [
   },
   {
     "id": 2,
-    "imageSize": "large",
     "imageAlt": "원래 직사각형 ABCD의 윗변 AD는 6 cm이고 왼쪽 AB는 10 cm이다. 가로로 더 넓고 아래쪽 높이는 낮아진 직사각형의 오른쪽과 밑변이 점선이다.",
     "questionNumber": 2,
     "number": 2,
@@ -45,7 +44,7 @@ window.questionBank = [
     "answer": "④",
     "solution": "<p>$t$초 후 가로는 $(6+2t)\\,\\text{cm}$, 세로는 $(10-t)\\,\\text{cm}$이다.<br>처음 넓이는 $6\\times10=60\\,(\\text{cm}^2)$이므로 $(6+2t)(10-t)=60$이다.<br>$60+14t-2t^2=60$이므로 $2t^2-14t=0$, $2t(t-7)=0$이다.<br>$t>0$이므로 $t=7$초이다.</p>",
     "score": 4.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q2-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q02.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q2-solution.svg",
     "solutionImageAlt": "해설 그림: 시간에 따른 넓이와 처음 넓이를 나타내는 수평선을 비교한다. 출발 순간을 제외한 만남을 찾는다.",
     "solutionImageCaption": "시간에 따른 넓이와 처음 넓이를 나타내는 수평선을 비교한다. 출발 순간을 제외한 만남을 찾는다.",
@@ -117,7 +116,6 @@ window.questionBank = [
   },
   {
     "id": 6,
-    "imageSize": "large",
     "imageAlt": "위로 열린 y=x²와 같은 높이의 직선 y=9이다. y축과 이 직선이 만나는 점은 A이며 오른쪽 곡선과 만나는 점은 B이다. 그 사이에 D, C가 이 순서로 놓인다.",
     "questionNumber": 6,
     "number": 6,
@@ -135,7 +133,7 @@ window.questionBank = [
     "answer": "④",
     "solution": "<p>$y=9$와 $y=x^2$이 만나는 제1사분면의 점은 $x^2=9$에서 $x=3$이므로 $\\mathrm{B}(3,9)$이다. $\\mathrm{A}(0,9)$<br>$\\overline{\\mathrm{AB}}$의 중점 $\\mathrm{C}\\left(\\frac{3}{2},9\\right)$, $\\overline{\\mathrm{AB}}$를 $3$등분하는 점 중 $\\mathrm{A}$에 가까운 점 $\\mathrm{D}(1,9)$이다.<br>$y=ax^2$이 $\\mathrm{C}$를 지나므로 $9=a\\times\\frac{9}{4}$, $a=4$이다.<br>$y=bx^2$이 $\\mathrm{D}$를 지나므로 $9=b\\times1$, $b=9$이다.<br>$a+b=13$</p>",
     "score": 5.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q6-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q06.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q6-solution.svg",
     "solutionImageAlt": "해설 그림: 같은 높이의 수평선에서 중점 C와 삼등분점 D의 가로좌표를 읽어 각각의 이차함수에 대입한다.",
     "solutionImageCaption": "같은 높이의 수평선에서 중점 C와 삼등분점 D의 가로좌표를 읽어 각각의 이차함수에 대입한다.",
@@ -163,7 +161,6 @@ window.questionBank = [
   },
   {
     "id": 8,
-    "imageSize": "large",
     "imageAlt": "위로 열린 파란 포물선의 오른쪽 가지에 점 B와 D가 있다. 녹색 정사각형 ABCD의 네 변은 두 좌표축과 평행하고 B는 왼쪽 아래, D는 오른쪽 위이다.",
     "questionNumber": 8,
     "number": 8,
@@ -181,7 +178,7 @@ window.questionBank = [
     "answer": "①",
     "solution": "<p>점 $\\mathrm{B}$의 $x$좌표를 $t$라 하면 $\\mathrm{B}\\left(t,\\ \\frac{1}{3}t^2\\right)$, $\\mathrm{D}\\left(3t,\\ 3t^2\\right)$이다.<br>정사각형의 가로의 길이는 $3t-t=2t$이다.<br>세로의 길이는 $3t^2-\\frac{1}{3}t^2=\\frac{8}{3}t^2$이다.<br>정사각형이므로 $2t=\\frac{8}{3}t^2$, $t=\\frac{3}{4}$이다. ($t>0$)<br>한 변의 길이는 $2t=\\frac{3}{2}$이므로 둘레의 길이는 $4\\times\\frac{3}{2}=6$이다.</p>",
     "score": 5.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q8-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q08.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q8-solution.svg",
     "solutionImageAlt": "해설 그림: 곡선 위 두 꼭짓점의 가로 차와 세로 차가 같은 정사각형을 확인한다. 가로좌표의 비를 함께 사용한다.",
     "solutionImageCaption": "곡선 위 두 꼭짓점의 가로 차와 세로 차가 같은 정사각형을 확인한다. 가로좌표의 비를 함께 사용한다.",
@@ -189,7 +186,6 @@ window.questionBank = [
   },
   {
     "id": 9,
-    "imageSize": "large",
     "imageAlt": "파란 곡선은 위로 열린다. 원점을 지나고 오른쪽 아래에 꼭짓점이 있다. 오른쪽 가지가 양의 부분에서 x축을 지난다.",
     "questionNumber": 9,
     "number": 9,
@@ -207,7 +203,7 @@ window.questionBank = [
     "answer": "②",
     "solution": "<p>그래프가 아래로 볼록하므로 $a>0$이다.<br>원점을 지나므로 $c=0$이다.<br>꼭짓점이 제4사분면에 있고 축이 $y$축의 오른쪽이므로 $-\\frac{b}{2a}>0$, 즉 $b<0$이다.<br>$y=bx^2-ac=bx^2$ ($c=0$)이고 $b<0$이므로 위로 볼록하고 꼭짓점이 원점이다.<br>따라서 제3사분면, 제4사분면을 지난다.</p>",
     "score": 4.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q9-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q09.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q9-solution.svg",
     "solutionImageAlt": "해설 그림: 원본과 같은 부호를 가진 예시에서 원점을 지나는 위로 열린 곡선과 새 곡선의 방향을 비교한다. 예시의 계수 크기는 일반값이 아니다.",
     "solutionImageCaption": "원본과 같은 부호를 가진 예시에서 원점을 지나는 위로 열린 곡선과 새 곡선의 방향을 비교한다. 예시의 계수 크기는 일반값이 아니다.",
@@ -215,7 +211,6 @@ window.questionBank = [
   },
   {
     "id": 10,
-    "imageSize": "large",
     "imageAlt": "파랑과 주황 두 포물선이 원점을 공통 꼭짓점으로 한다. y=9인 가로선이 두 곡선을 A, B, C, D의 순서로 만난다. 바깥쪽 두 점은 y=x² 위에 놓인다.",
     "questionNumber": 10,
     "number": 10,
@@ -233,7 +228,7 @@ window.questionBank = [
     "answer": "⑤",
     "solution": "<p>$y=9$와 $y=x^2$의 교점은 $x=\\pm3$이므로 $\\mathrm{A}(-3,9)$, $\\mathrm{D}(3,9)$이다.<br>$\\mathrm{B},\\ \\mathrm{C}$는 $y$축에 대칭이므로 $\\mathrm{B}(-k,9)$, $\\mathrm{C}(k,9)$ ($k>0$)로 놓는다.<br>$\\overline{\\mathrm{AB}}=3-k$, $\\overline{\\mathrm{BC}}=2k$이고 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{BC}}$이므로 $3-k=2k$, $k=1$이다.<br>$\\mathrm{C}(1,9)$가 $y=ax^2$ 위에 있으므로 $9=a\\times1^2$, $a=9$이다.</p>",
     "score": 5.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q10-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q10.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q10-solution.svg",
     "solutionImageAlt": "해설 그림: 좌표평면에 아래로 볼록한 두 포물선과 수평선 y=9가 그려져 있고, 수평선 위에 왼쪽부터 네 교점 A, B, C, D가 표시되어 있다. 세 선분 AB, BC, CD가 나란히 그려져 있다.",
     "solutionImageCaption": "직선 y=9와 y=x²의 교점은 A(−3,9), D(3,9)이고, y=ax²의 교점은 B, C이다. AB=BC=CD이려면 B, C의 x좌표가 각각 −1, 1이어야 하므로 y=ax²의 그래프가 점 (1,9)를 지난다. 9=a×1²에서 a=9이다. 따라서 답은 ⑤이다.",
@@ -333,7 +328,6 @@ window.questionBank = [
   },
   {
     "id": 15,
-    "imageSize": "large",
     "imageAlt": "아래로 열린 포물선의 최고점은 (1, 5)이다. 포물선은 세로축의 3을 지난다. 두 점의 위치를 점선과 눈금으로 표시했다.",
     "questionNumber": 15,
     "number": 15,
@@ -351,7 +345,7 @@ window.questionBank = [
     "answer": "①",
     "solution": "<p>꼭짓점이 $(1,5)$이므로 $y=a(x-1)^2+5$로 놓는다.<br>점 $(0,3)$을 지나므로 $a+5=3$, $a=-2$이다.<br>$y=-2(x-1)^2+5$</p>",
     "score": 3.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q15-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q15.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 꼭짓점과 세로축의 주어진 점을 꼭짓점형에 대입하여 계수를 정한다.",
     "solutionImageCaption": "꼭짓점과 세로축의 주어진 점을 꼭짓점형에 대입하여 계수를 정한다.",
@@ -381,7 +375,6 @@ window.questionBank = [
   },
   {
     "id": 17,
-    "imageSize": "large",
     "imageAlt": "아래로 열린 곡선의 꼭짓점은 A이다. B는 세로축의 높이 6이며, C와 D는 가로축의 −2와 6에 놓인다. 네 점으로 둘러싸인 영역을 칠했다.",
     "questionNumber": 17,
     "number": 17,
@@ -399,7 +392,7 @@ window.questionBank = [
     "answer": "①",
     "solution": "<p>$x$축과 만나는 점이 $\\mathrm{C}(-2,0)$, $\\mathrm{D}(6,0)$이므로 $y=a(x+2)(x-6)$으로 놓는다.<br>$\\mathrm{B}(0,6)$을 지나므로 $6=a\\times2\\times(-6)=-12a$, $a=-\\frac{1}{2}$이다.<br>$y=-\\frac{1}{2}(x^2-4x-12)=-\\frac{1}{2}x^2+2x+6$이므로 $a=-\\frac{1}{2}$, $b=2$, $c=6$이다.<br>(확인: 꼭짓점은 $\\mathrm{A}(2,8)$이고 사각형 $\\mathrm{ABCD}$의 넓이는 $36$이다.)<br>$abc=-\\frac{1}{2}\\times2\\times6=-6$</p>",
     "score": 5.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q17-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q17.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q17-solution.svg",
     "solutionImageAlt": "해설 그림: 가로축의 두 점과 꼭짓점의 대칭 관계를 이용하고 사각형을 삼각형으로 나누어 넓이를 확인한다.",
     "solutionImageCaption": "가로축의 두 점과 꼭짓점의 대칭 관계를 이용하고 사각형을 삼각형으로 나누어 넓이를 확인한다.",
@@ -511,7 +504,6 @@ window.questionBank = [
   },
   {
     "id": 23,
-    "imageSize": "large",
     "imageAlt": "윗줄에는 세로 방향 타일 네 개가 이어 붙어 있다. 아랫줄에는 같은 타일 두 개를 가로로 돌려 왼쪽부터 붙였다. 아랫줄 오른쪽에 폭 2 cm의 빈 직사각형이 남았다.",
     "questionNumber": 23,
     "number": 23,
@@ -523,11 +515,10 @@ window.questionBank = [
     "answer": "$15\\,\\text{cm}^2$",
     "solution": "<p>타일의 짧은 변을 $a$, 긴 변을 $b$라 한다. 위쪽에는 타일 $4$개를 세워서($a$가 가로) 붙이고, 아래쪽에는 $2$개를 눕혀서($b$가 가로) 붙였다.<br>전체 가로의 길이는 같으므로 $4a=2b+2$, 즉 $b=2a-1$이다.<br>전체 높이는 $b+a$이므로 넓이는 $4a(a+b)=96$이다.<br>$a(a+b)=24$에 $b=2a-1$을 대입하면 $a(3a-1)=24$, $3a^2-a-24=0$, $(3a+8)(a-3)=0$이므로 $a=3$이다.<br>$b=5$이다.<br>타일 $1$개의 넓이는 $3\\times5=15\\,(\\text{cm}^2)$이다. (확인: 전체 $12\\times8=96$)</p>",
     "score": 4.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q23-problem-visual-v2.svg"
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q23.png"
   },
   {
     "id": 24,
-    "imageSize": "large",
     "imageAlt": "위로 열린 y=x²−4x−5가 가로축을 A와 B에서 지난다. 축 아래 꼭짓점은 C이고 세 점을 이은 녹색 삼각형이 있다.",
     "questionNumber": 24,
     "number": 24,
@@ -539,7 +530,7 @@ window.questionBank = [
     "answer": "(1) $y=(x-2)^2-9$\n(2) $\\mathrm{A}(-1,0),\\ \\mathrm{B}(5,0),\\ \\mathrm{C}(2,-9)$\n(3) $27$",
     "solution": "<p>(1) $y=x^2-4x-5=(x^2-4x+4)-4-5=(x-2)^2-9$<br>(2) 꼭짓점은 $\\mathrm{C}(2,-9)$이다.<br>$y=0$이면 $x^2-4x-5=0$, $(x-5)(x+1)=0$이므로 $x=-1$ 또는 $x=5$이다.<br>$\\mathrm{A}$의 $x$값이 음수이므로 $\\mathrm{A}(-1,0)$, $\\mathrm{B}(5,0)$이다.<br>(3) $\\overline{\\mathrm{AB}}=5-(-1)=6$, 높이는 $\\mathrm{C}$의 $y$좌표의 절댓값 $9$이다.<br>$\\triangle\\mathrm{ACB}=\\frac{1}{2}\\times6\\times9=27$</p>",
     "score": 5.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q24-problem-visual-v2.svg",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q24.png",
     "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_수학/q24-solution.svg",
     "solutionImageAlt": "해설 그림: 가로축과 만나는 두 점 사이를 밑변으로 잡고 꼭짓점에서 가로축까지의 수직 거리를 높이로 비교한다.",
     "solutionImageCaption": "가로축과 만나는 두 점 사이를 밑변으로 잡고 꼭짓점에서 가로축까지의 수직 거리를 높이로 비교한다.",
@@ -547,7 +538,6 @@ window.questionBank = [
   },
   {
     "id": 25,
-    "imageSize": "large",
     "imageAlt": "원점을 지나는 파란 포물선은 아래로 열리고 x=6인 세로 점선에 대칭이다. A와 D는 곡선 위, B와 C는 x축 위 꼭짓점이다.",
     "questionNumber": 25,
     "number": 25,
@@ -559,6 +549,6 @@ window.questionBank = [
     "answer": "(1) $b=12$\n(2) $\\overline{\\mathrm{AB}}=-a^2+12a$, $\\overline{\\mathrm{BC}}=12-2a$\n(3) $74$",
     "solution": "<p>(1) 축이 $x=6$이고 $y=-x^2+bx=-\\left(x-\\frac{b}{2}\\right)^2+\\frac{b^2}{4}$이므로 $\\frac{b}{2}=6$, $b=12$이다.<br>(2) $y=-x^2+12x$이고 $\\mathrm{B}(a,0)$이므로 $\\mathrm{A}$의 $x$좌표는 $a$이다.<br>$\\overline{\\mathrm{AB}}$는 $\\mathrm{A}$의 $y$좌표이므로 $\\overline{\\mathrm{AB}}=-a^2+12a$이다.<br>$\\mathrm{A}$와 $\\mathrm{D}$는 축 $x=6$에 대하여 대칭이므로 $\\mathrm{C}$의 $x$좌표는 $12-a$이다.<br>$\\overline{\\mathrm{BC}}=(12-a)-a=12-2a$이다.<br>(3) 둘레는 $2(\\overline{\\mathrm{AB}}+\\overline{\\mathrm{BC}})=2(-a^2+12a+12-2a)=2(-a^2+10a+12)$이다.<br>$=-2(a^2-10a)+24=-2(a-5)^2+50+24=-2(a-5)^2+74$<br>$a=5$ ($0<a<6$)일 때 둘레의 최댓값은 $74$이다.</p>",
     "score": 6.0,
-    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q25-problem-visual-v2.svg"
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_수학/q25.png"
   }
 ];

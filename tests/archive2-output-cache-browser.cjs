@@ -715,8 +715,11 @@ async function abortPendingExamImage(session, initial) {
     'verifiedIdentityMatches', 'renderedIdentityMatches'];
   for (const field of bindingFields) requireThat(initial.binding[field] === pending.binding[field],
     'PENDING_EXAM_IMAGE_CHANGED_OLD_STATE', { field });
+  // 2026-11-29: 문제 모드는 쪽당 값과 무관하게 균등 칸 엔진 한 벌로 그린다. 그 엔진은 그림을 기다리기 전에 보이지 않는 후보 루트에
+  // 칸 쪽(DOM)을 먼저 만든다(candidatePages > 0일 수 있음). 지키는 성질은 그대로다: 보이는 화면·스냅숏은 그대로이고,
+  // 그림이 받아지기 전에는 크기를 재지 않고(geometryReads 0) 수식도 조판하지 않는다.
   requireThat(observedPending.rootPreserved && observedPending.snapshotPreserved && !observedPending.unexpectedVisibleRoot &&
-    observedPending.geometryReads === 0 && observedPending.candidatePages === 0 && pending.operationMath.calls === 0 &&
+    observedPending.geometryReads === 0 && pending.operationMath.calls === 0 &&
     !observedPending.decodeReleased && !observedPending.decodeSettled && pending.binding.runtimeBusy,
     'PENDING_EXAM_IMAGE_MEASURED_OR_REPLACED_OLD_VIEW', observedPending);
   const pendingEvidence = { ...observedPending, mathCalls: pending.operationMath.calls, mode: pending.mode,

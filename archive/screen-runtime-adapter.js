@@ -504,7 +504,7 @@ function createArchiveScreenRuntime() {
             printHeaderOptions: header, qrState: qr,
             rendererMode: params.get('renderer') === 'legacy' ? 'legacy' : 'batch',
             profile: input.profile, layoutOptions: input.layoutOptions,
-            environment: { url: input.url, examAuthority: params.get('examAuthority') || 'shared', solutionAuthority: params.get('solutionAuthority') || 'shared', answerAuthority: params.get('answerAuthority') || 'shared' },
+            environment: { url: input.url, solutionAuthority: params.get('solutionAuthority') || 'shared', answerAuthority: params.get('answerAuthority') || 'shared' },
             fingerprints: { ...input.fingerprints, qrPayload: N.semanticDigest(qr), printHeader: N.semanticDigest(header), profile: N.semanticDigest(input.profile) }
         });
     }
@@ -559,7 +559,6 @@ function createArchiveScreenRuntime() {
             measurementMode: () => new URL(candidate.environment.url).searchParams.get('measurement') === 'legacy' ? 'legacy' : 'batch',
             layoutPlannerMode: () => new URL(candidate.environment.url).searchParams.get('layoutPlanner') === 'observed' ? 'observed' : 'authority',
             renderAuthorityDualRun: () => new URL(candidate.environment.url).searchParams.get('renderAuthorityDualRun') === '1',
-            renderExamPlan: input => window.APArchiveLayoutMaterializer.exam({ ...input, deps: ctx.deps }),
             renderSolutionPlan: input => window.APArchiveLayoutMaterializer.solution({ ...input, deps: ctx.deps }),
             onLayoutPlan: evidence => {
                 ctx.buildState.layoutAuthorityEvidence = evidence;

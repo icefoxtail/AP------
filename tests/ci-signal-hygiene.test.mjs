@@ -98,8 +98,9 @@ test("ci.yml: fixed event planning retains check names and never starts a derive
   const header = ci.slice(0, ci.indexOf("\njobs:\n"));
   assert.doesNotMatch(header, /^\s+workflow_run:/m);
   assert.match(header, /group: .*github\.run_id/);
-  // A superseded pull request run and a superseded branch push run are cancelled; manual runs keep a per-run group.
-  assert.match(header, /\n  cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \|\| github\.event_name == 'push' \}\}\n/);
+  // A superseded pull request run is cancelled. A main push run always finishes (its group keeps one running and
+  // only the newest waiting), so main keeps getting verdicts while merges stream in. Manual runs keep a per-run group.
+  assert.match(header, /\n  cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}\n/);
   assert.match(header, /group: .*github\.event_name == 'pull_request' && format\('ci-pr-\{0\}', github\.event\.pull_request\.number\) \|\| github\.event_name == 'push' && format\('ci-push-\{0\}', github\.ref\) \|\| format\('ci-\{0\}-\{1\}', github\.event_name, github\.run_id\)/);
   const planner = ci.slice(ci.indexOf("\n  plan:\n"), ci.indexOf("\n  test:\n"));
   assert.match(planner, /sparse-checkout: tools\/ci/);

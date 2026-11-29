@@ -1,0 +1,233 @@
+'use strict';
+// 클리닉 출제 공용 모듈(shared/clinic/clinic-issue-core.js) 검사.
+// 1) 모듈은 state·document·window 없이 db만 받아 payload를 만든다(아카이브 출제 화면이 그대로 부를 수 있다).
+// 2) APMS 출력 센터(clinic-print.js 감싸개)가 만드는 payload·POST 본문은 옮기기 전 clinic-print.js와 같다.
+//    옮기기 전 원본은 git 이력(LEGACY_COMMIT)에서 읽는다. 얕은 checkout이라 그 커밋이 없으면 그 비교만 건너뛰고,
+//    옮기기 전 원본에서 뽑아 둔 성질(학생별 packet 수·문항 식별자·순서·중복 없음)은 항상 검사한다.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+const root = path.resolve(__dirname, '..');
+const CORE_PATH = path.join(root, 'shared/clinic/clinic-issue-core.js');
+const coreSrc = fs.readFileSync(CORE_PATH, 'utf8');
+const clinicSrc = fs.readFileSync(path.join(root, 'apmath/js/clinic-print.js'), 'utf8');
+const LEGACY_COMMIT = 'f401c0478d'; // 공용 모듈로 옮기기 직전 main
+const NOW = '2026-11-29T12:00:00+09:00';
+
+function legacySource() {
+  try {
+    return execFileSync('git', ['show', `${LEGACY_COMMIT}:apmath/js/clinic-print.js`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+  } catch (error) {
+    return null;
+  }
+}
+
+const A1 = 'original/middle/m2/2mid/25_school_m2_2mid.js';
+const A2 = 'MIXED:unit-review-20261127';
+
+function fixtureDb() {
+  const q = (assignmentId, orderNo, uid, extra = {}) => ({
+    assignment_id: assignmentId, order_no: orderNo, question_uid: uid,
+    source_archive_file: A1, source_question_no: String(orderNo), source_question_ordinal: orderNo,
+    resolution_status: 'VERIFIED', metadata_revision: 'rev-1', metadata_hash: `hash-${uid}`,
+    metadata_json: JSON.stringify({ standardUnitKey: `unit-${orderNo}`, typeKey: `type-${uid}`, difficulty: 3 }), ...extra
+  });
+  return {
+    classes: [
+      { id: 'c1', name: '중2A', grade: '중2', is_active: 1 },
+      { id: 'c2', name: '중2B', grade: '중2', is_active: 1 },
+      { id: 'c3', name: '고1A', grade: '고1', is_active: 1 }
+    ],
+    students: [
+      { id: 's1', name: '김하늘', status: '재원' },
+      { id: 's2', name: '이도윤', status: '재원' },
+      { id: 's3', name: '박서준', status: '재원' },
+      { id: 's4', name: '최퇴원', status: '퇴원' },
+      { id: 's5', name: '정다른반', status: '재원' }
+    ],
+    class_students: [
+      { class_id: 'c1', student_id: 's1' }, { class_id: 'c1', student_id: 's2' }, { class_id: 'c1', student_id: 's3' },
+      { class_id: 'c1', student_id: 's4' }, { class_id: 'c2', student_id: 's5' }
+    ],
+    class_exam_assignments: [
+      { id: 'a1', class_id: 'c1', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 },
+      { id: 'a2', class_id: 'c1', exam_date: '2026-11-27', exam_title: '단원평가', archive_file: A2, question_count: 3 },
+      { id: 'a-old', class_id: 'c1', exam_date: '2026-05-10', exam_title: '옛 시험', archive_file: A1, question_count: 5 },
+      { id: 'b1', class_id: 'c2', exam_date: '2026-11-21', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 }
+    ],
+    class_exam_assignment_exclusions: [],
+    exam_sessions: [
+      { id: 'e11', assignment_id: 'a1', class_id: 'c1', student_id: 's1', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5, updated_at: '2026-11-20T10:00:00Z' },
+      { id: 'e12', assignment_id: 'a1', class_id: 'c1', student_id: 's2', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5, updated_at: '2026-11-20T10:05:00Z' },
+      { id: 'e13', assignment_id: 'a1', class_id: 'c1', student_id: 's3', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5, updated_at: '2026-11-20T10:07:00Z' },
+      { id: 'e14', assignment_id: 'a1', class_id: 'c1', student_id: 's4', exam_date: '2026-11-20', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 },
+      { id: 'e21', assignment_id: 'a2', class_id: 'c1', student_id: 's1', exam_date: '2026-11-27', exam_title: '단원평가', archive_file: A2, question_count: 3 },
+      { id: 'e22', assignment_id: 'a2', class_id: 'c1', student_id: 's2', exam_date: '2026-11-27', exam_title: '단원평가', archive_file: A2, question_count: 3 },
+      { id: 'e-old', assignment_id: 'a-old', class_id: 'c1', student_id: 's1', exam_date: '2026-05-10', exam_title: '옛 시험', archive_file: A1, question_count: 5 },
+      { id: 'e51', assignment_id: 'b1', class_id: 'c2', student_id: 's5', exam_date: '2026-11-21', exam_title: '2학기 중간 대비', archive_file: A1, question_count: 5 }
+    ],
+    wrong_answers: [
+      { session_id: 'e11', question_id: 2 }, { session_id: 'e11', question_id: 4 },
+      { session_id: 'e12', question_id: 2 }, { session_id: 'e12', question_id: 5 },
+      { session_id: 'e14', question_id: 1 },
+      // 단원평가 1번은 중간 대비 2번과 같은 원문(같은 uid·Meta)이라 학생별로 한 번만 나와야 한다.
+      { session_id: 'e21', question_id: 1 },
+      { session_id: 'e22', question_id: 1 }, { session_id: 'e22', question_id: 3 },
+      { session_id: 'e-old', question_id: 3 },
+      { session_id: 'e51', question_id: 2 }, { session_id: 'e51', question_id: 3 }
+    ],
+    class_exam_assignment_questions: [
+      ...[1, 2, 3, 4, 5].map(no => q('a1', no, `uid-a${no}`)),
+      ...[1, 2, 3, 4, 5].map(no => q('b1', no, `uid-a${no}`)),
+      q('a2', 1, 'uid-a2', { source_question_no: '2', source_question_ordinal: 2, metadata_json: JSON.stringify({ standardUnitKey: 'unit-2', typeKey: 'type-uid-a2', difficulty: 3 }) }),
+      q('a2', 2, 'uid-u2'),
+      q('a2', 3, 'uid-u3')
+    ],
+    // 응시 결과 행이 있으면 배정 문항보다 먼저 쓴다(같은 문항이라도 학생이 본 판).
+    assessment_result_items: [
+      { session_id: 'e12', assignment_id: 'a1', order_no: 5, question_no: 5, source_question_uid: 'uid-a5', source_archive_file: A1, source_question_no: '5', source_question_ordinal: 5, source_identity_status: 'VERIFIED', metadata_revision: 'rev-2', metadata_hash: 'hash-uid-a5-v2', metadata_json: '{"difficulty":4}', metadata_snapshot_status: 'CAPTURED' }
+    ],
+    exam_blueprints: []
+  };
+}
+
+function fixedDate(now) {
+  return class extends Date { constructor(...args) { super(...(args.length ? args : [now])); } static now() { return new Date(now).getTime(); } };
+}
+
+// APMS 화면 없이 clinic-print.js를 싣는다(옮기기 전/후 같은 방식).
+function loadClinicPrint(source, withCore, posts) {
+  const context = {
+    window: { addEventListener() {}, location: { href: 'https://fixture.local/apmath/index.html', origin: 'https://fixture.local' }, open() { return {}; } },
+    document: { getElementById() { return null; }, querySelector() { return null; }, querySelectorAll() { return []; } },
+    state: { db: fixtureDb(), ui: {} },
+    api: { async post(route, body) { posts.push({ route, body: JSON.parse(JSON.stringify(body)) }); return { success: true, public_set_key: 'SETKEY', packet_count: body.targets.length }; } },
+    localStorage: { getItem() { return null; }, setItem() {} },
+    sessionStorage: { setItem() {} },
+    Date: fixedDate(NOW),
+    URL, URLSearchParams, console, toast() {}
+  };
+  vm.createContext(context);
+  if (withCore) vm.runInContext(coreSrc, context, { filename: 'clinic-issue-core.js' });
+  vm.runInContext(source, context, { filename: 'clinic-print.js' });
+  return context;
+}
+
+function plain(value) { return JSON.parse(JSON.stringify(value)); }
+
+const CASES = [
+  { name: '학생별 · 학생 여러 명 · 시험 둘', mode: 'student', exams: 'both', students: ['s1', 's2', 's3'] },
+  { name: '학생별 · 학생 한 명 · 시험 하나', mode: 'student', exams: 'a1', students: ['s2'] },
+  { name: '반 공통 · 한 명에게만 배포(통계는 반 전체)', mode: 'class', exams: 'both', students: ['s1'] },
+  { name: '반 공통 · 여러 명', mode: 'class', exams: 'both', students: ['s1', 's2', 's3'] },
+  { name: '학년 공통(같은 계산을 그대로 옮겼는지)', mode: 'grade', exams: 'grade', students: ['s1', 's5'] }
+];
+
+function examKeysFor(groups, which) {
+  const a1 = groups.find(group => group.archiveFile === `exams/${A1}`);
+  const a2 = groups.find(group => group.archiveFile === A2);
+  if (which === 'a1') return [a1.examKey];
+  return [a1.examKey, a2.examKey];
+}
+
+async function runCase(c, kase) {
+  const posts = [];
+  c.api.post = async (route, body) => { posts.push({ route, body: plain(body) }); return { success: true, public_set_key: 'SETKEY', packet_count: body.targets.length }; };
+  const scope = kase.mode === 'grade' ? 'grade' : 'class';
+  const groups = c.clinicPrintGetClassExamGroups('c1', scope);
+  const selectedExamKeys = examKeysFor(groups, kase.exams);
+  const config = { mode: kase.mode, selectedExamKeys, selectedStudentIds: kase.students, headerOptions: { title: `${kase.name} 제목` } };
+  const payload = c.clinicPrintBuildPayload('c1', config);
+  const targets = c.clinicPrintBuildWrongClinicTargets('c1', payload, kase.students);
+  await c.clinicPrintSaveAndOpen('c1', payload, kase.students);
+  return { groups: plain(groups), payload: plain(payload), targets: plain(targets), posts };
+}
+
+test('모듈은 state·document·window 없이 db만으로 payload와 POST 본문을 만든다', () => {
+  const bare = { console };
+  vm.createContext(bare);
+  vm.runInContext(coreSrc, bare, { filename: 'clinic-issue-core.js' });
+  const Core = bare.ClinicIssueCore;
+  assert.ok(Core, '전역 ClinicIssueCore로 실린다');
+  assert.equal(typeof require(CORE_PATH).buildPayload, 'function', 'node require로도 실린다');
+  assert.doesNotMatch(coreSrc, /\bstate\.|\bdocument\.|\bwindow\.|\bfetch\(|localStorage|sessionStorage/, '모듈 본문은 전역 화면·저장소·네트워크를 만지지 않는다');
+
+  // 아카이브 출제 화면이 부를 모양 그대로
+  const ctx = { db: fixtureDb(), now: () => new Date(NOW) };
+  const groups = Core.getClassExamGroups(ctx, 'c1');
+  assert.deepEqual(plain(groups.map(g => g.examTitle)), ['단원평가', '2학기 중간 대비'], '6월 1일 이전 시험은 빠지고 최근 시험이 먼저');
+  const keys = examKeysFor(groups, 'both');
+  const payload = Core.buildPayload(ctx, 'c1', { mode: 'student', selectedExamKeys: keys, selectedStudentIds: ['s1', 's2', 's3'] });
+  const body = Core.buildWrongClinicRequest(ctx, 'c1', payload, ['s1', 's2', 's3']);
+
+  // 학생별 packet: 오답 없는 박서준(s3)·퇴원생(s4)은 packet 없음, 이름순
+  assert.deepEqual(plain(payload.students.map(s => s.studentName)), ['김하늘', '이도윤']);
+  const uidsOf = student => plain(student.wrongItems.map(item => item.sourceQuestionUid));
+  // 최근 시험 먼저, 같은 원문(uid-a2)은 학생마다 한 번만
+  assert.deepEqual(uidsOf(payload.students[0]), ['uid-a2', 'uid-a4']);
+  assert.deepEqual(uidsOf(payload.students[1]), ['uid-a2', 'uid-u3', 'uid-a5']);
+  payload.students.forEach(student => assert.equal(new Set(uidsOf(student)).size, student.wrongItems.length, '학생 안 중복 없음'));
+  // 같은 원문을 두 시험에서 틀리면 출처 두 개가 한 문항에 묶인다
+  assert.deepEqual(plain(payload.students[0].wrongItems[0].sourceOriginRefs.map(ref => ref.sessionId).sort()), ['e11', 'e21']);
+  // 응시 결과 행의 Meta 판이 배정 문항 판보다 먼저다
+  assert.equal(payload.students[1].wrongItems[2].metadataHash, 'hash-uid-a5-v2');
+  assert.ok(payload.students.every(s => s.wrongItems.every(item => item.sourceIdentityStatus === 'VERIFIED')));
+
+  // 반 공통: 고른 학생과 무관하게 반 전체(재원) 응시자로 센다. 같은 원문이 두 시험에 있으면 먼저(최근) 시험의 응시 수를 쓴다(옮기기 전과 같음).
+  const classItems = plain(payload.classWrongItems.map(item => [item.sourceQuestionUid, item.wrongCount, item.totalCount]));
+  assert.deepEqual(classItems.find(row => row[0] === 'uid-a2'), ['uid-a2', 2, 2]);
+  assert.deepEqual(classItems.find(row => row[0] === 'uid-a4'), ['uid-a4', 1, 3], '중간 대비만 있는 문항은 반 응시 3명 기준');
+  assert.equal(new Set(payload.classWrongItems.map(item => item.itemKey)).size, payload.classWrongItems.length, '반 공통 중복 없음');
+
+  // 대상은 고른 학생만(오답 없는 학생도 포함), 반 명단 이름순, POST 본문 모양
+  assert.deepEqual(plain(body.targets.map(t => t.student_id)), ['s1', 's3', 's2']);
+  assert.ok(body.targets.every(t => t.type === 'student' && t.class_id === 'c1' && t.class_name === '중2A'));
+  assert.deepEqual(plain(body.source), { scope_type: 'class', class_id: 'c1', class_name: '중2A', grade: '중2' });
+  assert.equal(body.title, '중2A 오답 클리닉');
+  assert.equal(body.mode, 'student');
+  assert.equal(body.payload, payload);
+  assert.equal(payload.createdAt, new Date(NOW).toISOString());
+
+  // 반 공통 모드는 한 명만 골라도 통계는 반 전체
+  const one = Core.buildPayload(ctx, 'c1', { mode: 'class', selectedExamKeys: keys, selectedStudentIds: ['s1'] });
+  assert.deepEqual(plain(one.students.map(s => s.studentId)), ['s1']);
+  assert.deepEqual(plain(one.classWrongItems), plain(payload.classWrongItems));
+  assert.equal(one.options.dedupeByQuestion, true);
+  assert.deepEqual(plain(Core.buildWrongClinicTargets(ctx, 'c1', one, ['s1']).map(t => t.student_id)), ['s1']);
+});
+
+test('APMS 감싸개는 모듈과 같은 결과를 낸다(아카이브와 APMS가 한 벌)', async () => {
+  const c = loadClinicPrint(clinicSrc, true, []);
+  const Core = c.ClinicIssueCore;
+  const ctx = { db: fixtureDb(), now: () => new Date(NOW) };
+  for (const kase of CASES.filter(k => k.mode !== 'grade')) {
+    const apms = await runCase(c, kase);
+    const keys = examKeysFor(Core.getClassExamGroups(ctx, 'c1'), kase.exams);
+    const payload = Core.buildPayload(ctx, 'c1', { mode: kase.mode, selectedExamKeys: keys, selectedStudentIds: kase.students, headerOptions: { title: `${kase.name} 제목` } });
+    assert.deepEqual(apms.payload, plain(payload), kase.name);
+    assert.deepEqual(apms.posts[0].body, plain(Core.buildWrongClinicRequest(ctx, 'c1', payload, kase.students)), kase.name);
+  }
+});
+
+test('옮기기 전 clinic-print.js와 payload·대상·POST 본문이 같다', async (t) => {
+  const legacy = legacySource();
+  if (!legacy) {
+    t.skip(`git 이력에 ${LEGACY_COMMIT}가 없어 옮기기 전 비교는 건너뜀(성질 검사는 위 테스트가 함)`);
+    return;
+  }
+  assert.ok(!legacy.includes('ClinicIssueCore'), '비교 기준은 옮기기 전 판이다');
+  for (const kase of CASES) {
+    const before = await runCase(loadClinicPrint(legacy, false, []), kase);
+    const after = await runCase(loadClinicPrint(clinicSrc, true, []), kase);
+    assert.ok(after.payload.students.length > 0 || kase.mode !== 'student', `${kase.name}: 표본에 오답이 있다`);
+    assert.deepEqual(after.groups, before.groups, `${kase.name}: 시험 묶음`);
+    assert.deepEqual(after.payload, before.payload, `${kase.name}: payload`);
+    assert.deepEqual(after.targets, before.targets, `${kase.name}: 대상`);
+    assert.equal(after.posts.length, 1);
+    assert.deepEqual(after.posts, before.posts, `${kase.name}: POST wrong-clinics 본문`);
+  }
+});

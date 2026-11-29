@@ -152,6 +152,8 @@
         .grid-container.sol-fullwidth-grid { grid-template-columns: minmax(0, 1fr); }
         .grid-container.sol-fullwidth-grid::after { display: none; }
         .grid-col { display: flex; flex-direction: column; padding: 0 12px; overflow: hidden; height: 100%; min-height: 0; }
+        /* 해설 단과 해설 상자는 잘라 숨기지 않는다(원본 열기와 같은 규칙). 넘침은 배치 단계가 고치고, 남으면 진단이 알린다. */
+        .grid-col.sol-grid-col { overflow: visible; }
         .grid-col.sol-fullwidth-column { height: auto; min-height: 0; overflow: visible; }
 
         /* [Box] Question Style */
@@ -303,7 +305,7 @@
         .fit-micro { font-size: 8.1pt !important; line-height: 1.25 !important; }
 
         /* [Solution] Styles */
-        .q-box.sol-box { flex: none; border-bottom: 0.5px solid #eee; padding-bottom: 2.2em; margin-bottom: 2.2em; }
+        .q-box.sol-box { flex: none; border-bottom: 0.5px solid #eee; padding-bottom: 2.2em; margin-bottom: 2.2em; overflow: visible; }
         .q-box.sol-box.sol-box-long { overflow: visible; padding-bottom: 1em; margin-bottom: 0; }
         .sol-meta { background: #fdfdfd; padding: 8px; border: 1px solid #eee; border-radius: 3px; margin-top: 10px; }
         .sol-ans { font-weight: bold; color: #dc2626; margin-bottom: 6px; }
@@ -452,10 +454,12 @@
     <link rel="stylesheet" href="figure-zoom.css?v=20261124-zoom-3">
     <script src="figure-zoom.js?v=20261124-zoom-3"></script>
     <script src="common-fast-runtime.js?v=20261123-engine-robust-2"></script>
-    <script src="equal-slot-engine.js?v=20261123-engine-robust-2"></script>
-    <link rel="stylesheet" href="equal-slot-engine.css?v=20261118-auto-promote-2">
+    <script src="layout-planner.js?v=20261129-layout-unify-1"></script>
+    <script src="equal-slot-engine.js?v=20261129-layout-unify-2"></script>
+    <link rel="stylesheet" href="equal-slot-engine.css?v=20261129-layout-unify-1">
     <link rel="stylesheet" href="figure-size.css?v=20261123-wide-full-1">
-    <script src="exam-render-executor.js?v=20261123-engine-robust-2"></script>
+    <script src="exam-render-executor.js?v=20261129-layout-unify-2"></script>
+    <script src="layout-materializer.js?v=20261123-engine-robust-1"></script>
     <script src="solution-render-executor.js?v=20261123-engine-robust-2"></script>
     <script src="answer-render-executor.js?v=20261029-sections-1"></script>
     <link rel="stylesheet" href="archive2-reader-controls.css?v=20261123-reader-qpp-1">
@@ -1421,72 +1425,6 @@ async function recordMixedDualRun(area) {
     }
 }
 
-async function recordMixedLayoutPromotionGate(area) {
-    if (new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : window.location.search).get('renderAuthorityDualRun') !== '1') return;
-    const authority = window.APLayoutAuthority;
-    if (!authority?.observeLegacyDomLayout || !authority?.buildExpectedLayoutMaps || !authority?.comparePromotionLayouts) return;
-    try {
-        const sectionId = `mixer:${AppState.mode}`;
-        const ledger = AppState.layoutMeasurementLedger;
-        if (AppState.mode !== 'exam' || !ledger || ledger.mode !== 'exam') {
-            (buildContext?.diagnostics || document.documentElement.dataset).apLayoutAuthorityDualRun = JSON.stringify({ source: 'mixer', mode: AppState.mode, skipped: 'STAGING_MEASUREMENT_LEDGER_UNAVAILABLE' });
-            return;
-        }
-        // A page can exist while renderExam is still appending later pages.
-        // Promotion evidence must fail closed instead of snapshotting that
-        // partial DOM and treating it as the legacy production layout.
-        const expectedQuestionCount = AppState.canonicalData.length;
-        const observedQuestionCount = area.querySelectorAll('.q-box[data-source-ref]').length;
-        if (observedQuestionCount !== expectedQuestionCount) {
-            (buildContext?.diagnostics || document.documentElement.dataset).apLayoutAuthorityDualRun = JSON.stringify({
-                source: 'mixer', mode: AppState.mode, equal: false, error: 'RENDER_INCOMPLETE',
-                expectedQuestionCount, observedQuestionCount,
-                differences: [{ field: 'renderCompleteness', observed: observedQuestionCount, expected: expectedQuestionCount }]
-            });
-            return;
-        }
-        const ledgerBySource = new Map(ledger.entries.map(entry => [entry.sourceRef, entry]));
-        const records = new Map(AppState.canonicalData.map(question => [
-            `${question.sourceRef.sourceArchiveFile}#${question.sourceRef.sourceQuestionUid}`,
-            { sectionId, sourceRef: question.sourceRef, displayNo: question.displayNo, layoutTag: window.APRenderStateNormalizer.renderLayoutTag(question.layoutTag), wide: false,
-                measurements: ledgerBySource.get(`${question.sourceRef.sourceArchiveFile}#${question.sourceRef.sourceQuestionUid}`) }
-        ]));
-        const observation = authority.observeLegacyDomLayout(area, {
-            qpp: AppState.qpp,
-            columns: 2,
-            sectionId,
-            blockGap: SE_BLOCK_GAP,
-            usableHeight: ledger.usableHeight,
-            resolveRecord: sourceRef => records.get(sourceRef) || null
-        });
-        const observedBase = authority.materializeLegacyLayoutMaps(observation.legacyInput, observation.blockMap, { sectionId });
-        const expectedBase = authority.buildExpectedLayoutMaps(observation.expectedInput, observation.blockMap, { sectionId });
-        const witness = authority.renderSharedLayoutWitness(area, expectedBase.layout, { resolveElement: blockId => observation.elementsByBlockId[blockId] || null });
-        await new Promise(resolve => setTimeout(resolve, 0));
-        const observed = {
-            ...observedBase,
-            renderedGeometry: authority.inspectRenderedLayoutGeometry(area),
-            renderedOverflow: authority.inspectRenderedOverflow(area, { tolerance: SE_PAGE_TOLERANCE })
-        };
-        const expected = {
-            ...expectedBase,
-            renderedGeometry: authority.inspectRenderedLayoutGeometry(witness),
-            renderedOverflow: authority.inspectRenderedOverflow(witness, { tolerance: SE_PAGE_TOLERANCE })
-        };
-        const comparison = authority.comparePromotionLayouts(observed, expected);
-        witness.remove();
-        (buildContext?.diagnostics || document.documentElement.dataset).apLayoutAuthorityDualRun = JSON.stringify({
-            source: 'mixer', mode: AppState.mode, equal: comparison.equal, parity: comparison.parity,
-            expectedQuestionCount, observedQuestionCount,
-            legacyGeometry: observed.renderedGeometry, sharedGeometry: expected.renderedGeometry,
-            renderGeometry: comparison.parity.renderGeometry,
-            overflowParity: comparison.parity.overflow, differences: comparison.differences.slice(0, 8)
-        });
-    } catch (error) {
-        (buildContext?.diagnostics || document.documentElement.dataset).apLayoutAuthorityDualRun = JSON.stringify({ source: 'mixer', mode: AppState.mode, error: String(error?.message || error) });
-    }
-}
-
 function prepareMixedCanonicalContent(question) {
     const raw = question.sourcePayload || {};
     const rawContentSrc = stripInlineImagesFromContent(raw.content || raw.question || question.content || '', !!question.image);
@@ -2267,269 +2205,12 @@ function makePage(area, type, pNum) {
     area.appendChild(page); return page;
 }
 
-/** [PASS] renderExam - Rulebook v1.9 + Image Field Synchronized */
-
+// 시험지 문제 모드: 배치 힌트를 렌더용 사본에서 접은 뒤(자료는 고치지 않는다) 공용 실행기 한 벌로 그린다.
+// 쪽당 문항 수·배치 태그와 무관하게 같은 계획기(layout-planner.js)가 놓는다. 원본 열기(engine.html)도 같은 실행기를 쓴다.
 async function renderExam(area, data) {
-    const slotParams = new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : window.location.search);
-    if (slotParams.get('equalSlots') === '1' && slotParams.get('slotEngine') !== 'legacy' && Number(AppState.qpp) === 4 && (!buildContext || !window.APExamRenderExecutor?.render || !window.APEqualSlotEngine)) throw Object.assign(new Error('EQUAL_SLOT_ENGINE_UNAVAILABLE'), { code: 'EQUAL_SLOT_ENGINE_UNAVAILABLE' });
+    if (!window.APExamRenderExecutor?.render) throw Object.assign(new Error('EXAM_RENDER_EXECUTOR_UNAVAILABLE'), { code: 'EXAM_RENDER_EXECUTOR_UNAVAILABLE' });
     const examData = data.map(question => question && typeof question === 'object' ? { ...window.APRenderStateNormalizer.renderQuestionLayout(question), __apExamSubjectiveSpacing: true } : question);
-    if (buildContext && new URLSearchParams(buildContext.input.url).get('executor') !== 'legacy') return APExamRenderExecutor.render({ area, data: examData, deps: mixedExecutorDeps() });
-    const staging = (buildContext?.stagingHost || document.getElementById('staging')); staging.style.width = '83mm'; staging.innerHTML = '';
-    let pNum = 1;
-
-    const items = examData.map((q, i) => {
-        const box = document.createElement('div'); box.className = 'q-box'; box.dataset.sourceRef = getMixedQuestionSourceRef(q, i);
-        if (window.APFigureSize?.choicesAreFigure(q)) box.dataset.apFigBundle = '1';
-        
-        const hasImageField = !!q.image;
-        const rawContent = stripInlineImagesFromContent(q.content || q.question || '', hasImageField);
-        const formattedContent = sanitizeProtectedSegments(
-            normalizeQuestionNotes(
-                normalizeViewBlocks(
-                    normalizeQuestionTables(
-                        formatQuestionContent(wrapLatex(rawContent), q)
-                    )
-                )
-            )
-        );
-
-        const imageHTML = renderQuestionImageHTML(q);
-        const choicesHTML = renderChoicesHTML(q);
-        
-        box.innerHTML = `${getMixedSectionHeadingHtml(q, i, 'box')}<div class="q-num">${i + 1}.</div>
-                         <div class="q-content">${formattedContent}</div>
-                         ${imageHTML}
-                         ${choicesHTML}`;
-        normalizeQuestionImageSources(box);
-        staging.appendChild(box); return { q, box, originalIndex: i };
-    });
-
-    await applyAutoImageSizeClasses(staging);
-    await typesetMath('exam-staging', [staging]); await raf();
-
-    for (const item of items) {
-        const p = {}; p.proxyHeight_raw = item.box.scrollHeight;
-        item.box.classList.add('fit-tight'); await raf();
-        p.proxyHeight_tight = item.box.scrollHeight;
-        item.box.classList.remove('fit-tight'); item.profile = p;
-    }
-
-    const tempPage = makePage(area, 'exam', 0);
-    const usablePageHeight = tempPage.body.clientHeight;
-    area.removeChild(tempPage); pageCount = 0;
-    AppState.layoutMeasurementLedger = {
-        mode: 'exam',
-        qpp: AppState.qpp,
-        usableHeight: Math.max(1, usablePageHeight),
-        entries: items.map(item => ({
-            sourceRef: getMixedQuestionSourceRef(item.q, item.originalIndex),
-            raw: item.profile.proxyHeight_raw,
-            tight: item.profile.proxyHeight_tight,
-            layoutTag: item.q.layoutTag || '',
-            wide: item.q.wide === true
-        }))
-    };
-
-    // 2up은 "별도 페이지"가 아니라 현재 문항/쪽 설정의 세로 칸을 점유한다.
-    // 예: qpp=4(2행×2열)에서 subjective-2up 1개는 한 열의 2행을 쓰고,
-    // 반대 열에는 일반 문항 2개가 들어가므로 실제 출력 문항 수는 3개다.
-    const usesSlotLayout = items.some(item => ['subjective-2up', 'subjective-4up'].includes(item.q.layoutTag || ''));
-    if (usesSlotLayout) {
-        const rowCount = Math.max(1, Math.ceil(AppState.qpp / 2));
-        const slotColumnCount = AppState.qpp === 1 ? 1 : 2;
-        const spanFor = item => {
-            const tag = item.q.layoutTag || '';
-            if (tag === 'subjective-2up') return rowCount;
-            if (tag === 'subjective-4up') return Math.max(1, Math.ceil(rowCount / 2));
-            return 1;
-        };
-        const newSlotPage = () => ({ placements: [], occupied: Array.from({ length: rowCount }, () => Array(slotColumnCount).fill(false)) });
-        const findSlot = (pageData, span) => {
-            for (let row = 0; row <= rowCount - span; row += 1) {
-                for (let col = 0; col < slotColumnCount; col += 1) {
-                    let fits = true;
-                    for (let offset = 0; offset < span; offset += 1) {
-                        if (pageData.occupied[row + offset][col]) { fits = false; break; }
-                    }
-                    if (fits) return { row, col, span };
-                }
-            }
-            return null;
-        };
-        const slotPages = [];
-        let slotPage = newSlotPage();
-        const flushSlotPage = () => {
-            if (slotPage.placements.length) slotPages.push(slotPage);
-            slotPage = newSlotPage();
-        };
-
-        for (const item of items) {
-            const tag = item.q.layoutTag || '';
-            if (tag === 'fullwidth') {
-                flushSlotPage();
-                slotPages.push({ wideItem: item });
-                continue;
-            }
-            const span = Math.min(rowCount, spanFor(item));
-            let placement = findSlot(slotPage, span);
-            // 앞의 일반 문항을 한 열에 모을 수 있으면 다른 열 전체를 2up에 내준다.
-            if (!placement && span === rowCount) {
-                const usedSpan = slotPage.placements.reduce((sum, entry) => sum + entry.span, 0);
-                if (usedSpan <= rowCount) {
-                    slotPage.occupied = Array.from({ length: rowCount }, () => Array(slotColumnCount).fill(false));
-                    let packedRow = 0;
-                    slotPage.placements.forEach(entry => {
-                        entry.row = packedRow; entry.col = 0;
-                        for (let offset = 0; offset < entry.span; offset += 1) slotPage.occupied[packedRow + offset][0] = true;
-                        packedRow += entry.span;
-                    });
-                    placement = findSlot(slotPage, span);
-                }
-            }
-            if (!placement) {
-                flushSlotPage();
-                placement = findSlot(slotPage, span);
-            }
-            for (let offset = 0; offset < span; offset += 1) slotPage.occupied[placement.row + offset][placement.col] = true;
-            slotPage.placements.push({ item, ...placement });
-        }
-        flushSlotPage();
-
-        for (const slotPageData of slotPages) {
-            const page = makePage(area, 'exam', ++pageCount);
-            if (slotPageData.wideItem) {
-                const wideCol = document.createElement('div');
-                wideCol.style.cssText = 'flex:1; display:flex; flex-direction:column; padding:0 8px; min-height:0; overflow:hidden;';
-                wideCol.appendChild(slotPageData.wideItem.box.cloneNode(true));
-                page.body.appendChild(wideCol);
-            } else {
-                const grid = document.createElement('div'); grid.className = 'grid-container'; grid.style.flex = '1 1 0';
-                const columns = [0, 1].map(() => { const col = document.createElement('div'); col.className = 'grid-col'; grid.appendChild(col); return col; });
-                page.body.appendChild(grid);
-                const hasSpecialPlacement = slotPageData.placements.some(entry => entry.span > 1);
-                if (!hasSpecialPlacement) {
-                    const ordered = slotPageData.placements.map(entry => entry.item);
-                    const split = Math.ceil(ordered.length / 2);
-                    ordered.slice(0, split).forEach(item => columns[0].appendChild(item.box.cloneNode(true)));
-                    ordered.slice(split).forEach(item => columns[1].appendChild(item.box.cloneNode(true)));
-                } else {
-                    for (let col = 0; col < 2; col += 1) {
-                        let row = 0;
-                        while (row < rowCount) {
-                            const placement = slotPageData.placements.find(entry => entry.col === col && entry.row === row);
-                            if (placement) {
-                                const clone = placement.item.box.cloneNode(true);
-                                clone.style.flex = `${placement.span} 1 0`;
-                                columns[col].appendChild(clone);
-                                row += placement.span;
-                            } else {
-                                const spacer = document.createElement('div'); spacer.style.flex = '1 1 0';
-                                columns[col].appendChild(spacer);
-                                row += 1;
-                            }
-                        }
-                    }
-                }
-            }
-            if (rendererMode() === 'legacy') await typesetMath('exam-slot-page', [page]);
-            await raf();
-            const allPageBoxes = page.querySelectorAll('.q-box');
-            allPageBoxes.forEach(box => fitQuestionBox(box));
-            if (page.body.scrollHeight > usablePageHeight + SE_PAGE_TOLERANCE) {
-                allPageBoxes.forEach(box => autoCompress(box));
-                await raf();
-                if (rendererMode() === 'legacy') await typesetMath('exam-slot-overflow', [page]);
-            }
-        }
-        return;
-    }
-
-    let pages = [];
-    let currentPage = { blocks: [], usedHeight: 0 };
-    let activeChunk = []; let currentType = null;
-
-    const flushBlock = () => {
-        if (activeChunk.length === 0) return;
-        const type = currentType; const chunk = [...activeChunk];
-        let hType = (type === 'normal') ? 'proxyHeight_tight' : 'proxyHeight_raw';
-        let blockH;
-        
-        if (type === 'wide') {
-            blockH = chunk[0].profile.proxyHeight_raw + SE_OVERHEAD_COL + SE_OVERHEAD_GRID;
-        } else {
-            const split = Math.ceil(chunk.length / 2);
-            const leftH = chunk.slice(0, split).reduce((s, it) => s + it.profile[hType], 0) + SE_OVERHEAD_COL;
-            const rightH = chunk.slice(split).reduce((s, it) => s + it.profile[hType], 0) + SE_OVERHEAD_COL;
-            blockH = Math.max(leftH, rightH) + SE_OVERHEAD_GRID;
-        }
-
-        const isNormalForceBreak = (type === 'normal' && currentPage.blocks.length > 0);
-        const gap = (currentPage.blocks.length > 0) ? SE_BLOCK_GAP : 0;
-        
-        if ((isNormalForceBreak || (currentPage.usedHeight + gap + blockH > usablePageHeight)) && currentPage.blocks.length > 0) {
-            pages.push(currentPage); currentPage = { blocks: [], usedHeight: 0 };
-        }
-        currentPage.usedHeight += (currentPage.blocks.length > 0 ? SE_BLOCK_GAP : 0) + blockH;
-        currentPage.blocks.push({ type, items: chunk, blockH }); activeChunk = [];
-    };
-
-    items.forEach(item => {
-        const lt = item.q.layoutTag || '';
-        let qType = 'normal'; let limit = AppState.qpp;
-        if (lt === 'fullwidth') { qType = 'wide'; limit = 1; }
-        else if (lt === 'subjective-2up') { qType = 'subj2'; limit = 2; }
-        else if (lt === 'subjective-4up') { qType = 'subj4'; limit = 4; }
-
-        const isSpecialType = (qType === 'subj2' || qType === 'subj4' || qType === 'wide');
-        const prevWasSpecial = (currentType === 'subj2' || currentType === 'subj4' || currentType === 'wide');
-        if ((currentType !== null && currentType !== qType) || (activeChunk.length >= limit) || ((isSpecialType || prevWasSpecial) && currentPage.blocks.length > 0)) {
-            flushBlock();
-            if (isSpecialType && currentPage.blocks.length > 0) { pages.push(currentPage); currentPage = { blocks: [], usedHeight: 0 }; }
-            currentType = qType;
-        }
-        if (currentType === null) currentType = qType;
-        activeChunk.push(item);
-    });
-    flushBlock(); if (currentPage.blocks.length > 0) pages.push(currentPage);
-
-    for (const pageData of pages) {
-        const page = makePage(area, 'exam', ++pageCount);
-        pageData.blocks.forEach((block, bIdx) => {
-            if (block.type === 'wide') {
-                const wideCol = document.createElement('div');
-                wideCol.style.cssText = 'flex:1; display:flex; flex-direction:column; padding:0 8px; min-height:0; overflow:hidden;';
-                wideCol.appendChild(block.items[0].box.cloneNode(true));
-                page.body.appendChild(wideCol);
-            } else {
-                const bGrid = document.createElement('div');
-                bGrid.className = 'grid-container';
-                bGrid.style.flex = (block.type === 'normal') ? '1 1 0' : 'none';
-                if (bIdx < pageData.blocks.length - 1) bGrid.style.marginBottom = SE_BLOCK_GAP + 'px';
-
-                const bLeft = document.createElement('div'); bLeft.className = 'grid-col';
-                const bRight = document.createElement('div'); bRight.className = 'grid-col';
-                bGrid.appendChild(bLeft);
-                bGrid.appendChild(bRight);
-                page.body.appendChild(bGrid);
-
-                const split = Math.ceil(block.items.length / 2);
-                block.items.slice(0, split).forEach(it => bLeft.appendChild(it.box.cloneNode(true)));
-                block.items.slice(split).forEach(it => bRight.appendChild(it.box.cloneNode(true)));
-            }
-        });
-
-        if (rendererMode() === 'legacy') await typesetMath('exam-page', [page]);
-        await raf();
-
-        const allPageBoxes = page.querySelectorAll('.q-box');
-        allPageBoxes.forEach(b => fitQuestionBox(b));
-
-        if (page.body.scrollHeight > usablePageHeight + SE_PAGE_TOLERANCE) {
-            allPageBoxes.forEach(b => autoCompress(b));
-            await raf();
-            if (rendererMode() === 'legacy') await typesetMath('exam-page-overflow', [page]);
-        }
-    }
+    return APExamRenderExecutor.render({ area, data: examData, deps: mixedExecutorDeps() });
 }
 
 /** [성역] renderSol - 엄격한 원본 유지 (작업 범위 통제 준수) */
@@ -2877,7 +2558,6 @@ async function renderMixedBody() {
     injectQrToLastExamPage(area);
     injectSubmitQrToLastExamPage(area);
     await window.APEqualSlotEngine?.finalize(area, { afterRelayout: () => { injectQrToLastExamPage(area); injectSubmitQrToLastExamPage(area); } });
-    await recordMixedLayoutPromotionGate(area);
     await recordMixedDualRun(area);
     if (buildContext) return;
     updateScreenFitScale();
@@ -3543,7 +3223,7 @@ if (!buildContext) window.onload = () => {
 };
 
 function mixedExecutorDeps() {
-    return { document, Node, appState: AppState, stagingHost: buildContext.stagingHost, abortSignal: buildContext.abortSignal,
+    return { document, Node, appState: AppState, stagingHost: buildContext?.stagingHost, abortSignal: buildContext?.abortSignal,
         makePage, applyAutoImageSizeClasses, typesetMath, raf,
         getArchiveQuestionSourceRef: getMixedQuestionSourceRef,
         stripInlineImagesFromContent, sanitizeProtectedSegments, normalizeQuestionNotes,
@@ -3558,11 +3238,15 @@ function mixedExecutorDeps() {
             const style = getComputedStyle(node);
             return node.getBoundingClientRect().height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
         },
-        measurementMode: () => 'batch', layoutPlannerMode: () => 'observed',
+        // 해설 배치는 원본 열기(engine.html)와 같은 길이다: 먼저 재고(layout-materializer) 순수 계획기(layout-authority)가 자리를 정한 뒤 그린다.
+        // 쪽당 문항 수와 무관하게 해설은 두 단이다(원본 열기와 같다). 주소 인자 layoutPlanner=observed 는 원본 열기와 같은 뜻의 비교용이다.
+        measurementMode: () => 'batch',
+        layoutPlannerMode: () => new URL(buildContext?.input.url || window.location.href).searchParams.get('layoutPlanner') === 'observed' ? 'observed' : 'authority',
+        renderSolutionPlan: input => window.APArchiveLayoutMaterializer.solution({ ...input, deps: mixedExecutorDeps() }),
         // Observed placement measures the real boxes. Diagnostic chunk clones
         // are only needed when explicitly comparing the old/new renderers.
-        collectSolutionDecisionDetails: new URL(buildContext.input.url).searchParams.get('renderAuthorityDualRun') === '1',
-        onSolutionProgress: progress => buildContext.feedback?.progress(progress),
+        collectSolutionDecisionDetails: new URL(buildContext?.input.url || window.location.href).searchParams.get('renderAuthorityDualRun') === '1',
+        onSolutionProgress: progress => buildContext?.feedback?.progress(progress),
         clearMath: nodes => window.MathJax?.typesetClear?.(nodes)
     };
 }
@@ -3625,7 +3309,6 @@ return { AppState,
     rendererMode,
     buildMixedCanonicalData,
     recordMixedDualRun,
-    recordMixedLayoutPromotionGate,
     prepareMixedCanonicalContent,
     prepareMixedCanonicalSolution,
     typesetMath,

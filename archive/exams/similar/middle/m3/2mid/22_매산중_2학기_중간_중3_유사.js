@@ -591,6 +591,7 @@ window.questionBank = [
   },
   {
     "id": 14,
+    "image": "assets/images/22_매산중_2학기_중간_중3_유사/q14-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",

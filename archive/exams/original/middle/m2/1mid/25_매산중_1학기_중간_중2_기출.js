@@ -752,10 +752,10 @@ window.questionBank = [
     "legacyLevelCompatibility": "STRONG_CONFLICT",
     "curriculum": "2022",
     "course": "중2 수학",
-    "solutionImage": "assets/images/25_매산중_1학기_중간_중2_기출/q19-solution-visual-v2.svg",
+    "solutionImage": "assets/images/25_매산중_1학기_중간_중2_기출/q19-solution.svg",
     "solutionImageAlt": "수직선의 −1에서 오른쪽으로 뻗는 범위이다. −1을 포함하는 닫힌 점이고 같은 경계점을 (a+4)/4로도 나타냈다.",
     "solutionImageCaption": "부등식을 풀면 x≥(a+4)/4이다. 주어진 해의 시작점 −1과 같으므로 a=−8이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "medium"
   },
   {
     "id": 20,
@@ -864,10 +864,10 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "curriculum": "2022",
     "course": "중2 수학",
-    "solutionImage": "assets/images/25_매산중_1학기_중간_중2_기출/q22-solution-visual-v2.svg",
+    "solutionImage": "assets/images/25_매산중_1학기_중간_중2_기출/q22-solution.svg",
     "solutionImageAlt": "푸른 밑면에서 앞 변은 24, 오른쪽 변은 36이다. 꼭짓점에서 밑면으로 내린 수선이 높이 h이고, 뒤쪽 윤곽은 점선으로 표시했다.",
     "solutionImageCaption": "밑면 넓이는 24×36=864이다. 부피는 864h/3이므로 높이는 5a³b²/4이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "medium"
   },
   {
     "id": 23,

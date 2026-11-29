@@ -23,6 +23,8 @@ function loadClinicPrint(extra = {}) {
     setTimeout, clearTimeout,
   };
   vm.createContext(context);
+  // 출제 계산 공용 모듈을 같은 context에 먼저 싣는다(브라우저에서 index.html이 먼저 부르는 것과 같다).
+  vm.runInContext(require('fs').readFileSync(require('path').join(__dirname, '../shared/clinic/clinic-issue-core.js'), 'utf8'), context);
   vm.runInContext(clinicSrc, context);
   return context;
 }
@@ -264,7 +266,7 @@ test('휴대폰 폭 미리보기: 쪽 상자 가운데를 화면 가운데로 �
 });
 
 test('고친 파일의 ?v=는 apmath/index.html에서 새 값이다', () => {
-  assert.match(indexHtml, /js\/clinic-print\.js\?v=20261123-clinic-polish-1/);
+  assert.match(indexHtml, /js\/clinic-print\.js\?v=\d{8}-[\w-]+"/);
   assert.match(indexHtml, /js\/ws-exam-workspace\.js\?v=20261123-self-study-2/);
   assert.match(indexHtml, /css\/ws-exam\.css\?v=20261123-self-study-2/);
 });

@@ -270,8 +270,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "8. 다음 그림에서 $1-\\sqrt{2}$에 대응하는 점을 구하면? (3점) [3.0점]\n(단, 모눈 한 칸은 한 변의 길이가 1인 정사각형이다.)\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q8-problem-visual-v2.svg\" alt=\"−2부터 2까지 1칸씩 있는 모눈에서 다섯 사선을 원호로 수직선까지 옮겼다. 교점의 글자는 왼쪽부터 A, B, C, D, E이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-      "question": "8. 다음 그림에서 $1-\\sqrt{2}$에 대응하는 점을 구하면? (3점) [3.0점]\n(단, 모눈 한 칸은 한 변의 길이가 1인 정사각형이다.)\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q8-problem-visual-v2.svg\" alt=\"−2부터 2까지 1칸씩 있는 모눈에서 다섯 사선을 원호로 수직선까지 옮겼다. 교점의 글자는 왼쪽부터 A, B, C, D, E이다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "content": "8. 다음 그림에서 $1-\\sqrt{2}$에 대응하는 점을 구하면? (3점) [3.0점]\n(단, 모눈 한 칸은 한 변의 길이가 1인 정사각형이다.)\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q08.png\" class=\"question-img\" alt=\"수직선 위의 정수 점과 한 변의 길이가 1인 직각삼각형 원호로 점 A, B, C, D, E를 나타낸 그림\"></p>",
+      "question": "8. 다음 그림에서 $1-\\sqrt{2}$에 대응하는 점을 구하면? (3점) [3.0점]\n(단, 모눈 한 칸은 한 변의 길이가 1인 정사각형이다.)\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q08.png\" class=\"question-img\" alt=\"수직선 위의 정수 점과 한 변의 길이가 1인 직각삼각형 원호로 점 A, B, C, D, E를 나타낸 그림\"></p>",
       "choices": [
         "① 점 A",
         "② 점 B",
@@ -305,8 +305,8 @@ window.examData = {
         "도형"
       ],
       "wide": false,
-      "content": "9. 오른쪽 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이다. $\\overline{AB}=\\overline{AF}, \\overline{AD}=\\overline{AE}$일 때, 다음 중 옳지 않은 것은? [4.0점]\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q9-problem-visual-v2.svg\" alt=\"점 A가 수직선에서 1에 있다. 정사각형의 변 AD의 길이는 왼쪽 E, AB의 길이는 오른쪽 F로 옮겼다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
-      "question": "9. 오른쪽 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이다. $\\overline{AB}=\\overline{AF}, \\overline{AD}=\\overline{AE}$일 때, 다음 중 옳지 않은 것은? [4.0점]\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q9-problem-visual-v2.svg\" alt=\"점 A가 수직선에서 1에 있다. 정사각형의 변 AD의 길이는 왼쪽 E, AB의 길이는 오른쪽 F로 옮겼다.\" style=\"display:block;width:min(100%,520px);height:auto;margin:0 auto;\"></p>",
+      "content": "9. 오른쪽 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이다. $\\overline{AB}=\\overline{AF}, \\overline{AD}=\\overline{AE}$일 때, 다음 중 옳지 않은 것은? [4.0점]\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q09.png\" class=\"question-img\" alt=\"수직선 위의 점 A를 한 꼭짓점으로 하는 정사각형 ABCD와 원호로 수직선 위에 점 E, F를 나타낸 그림\"></p>",
+      "question": "9. 오른쪽 그림에서 모눈 한 칸은 한 변의 길이가 1인 정사각형이다. $\\overline{AB}=\\overline{AF}, \\overline{AD}=\\overline{AE}$일 때, 다음 중 옳지 않은 것은? [4.0점]\n\n<p><img src=\"assets/images/16_왕의중_1학기_중간_중3_수학/q09.png\" class=\"question-img\" alt=\"수직선 위의 점 A를 한 꼭짓점으로 하는 정사각형 ABCD와 원호로 수직선 위에 점 E, F를 나타낸 그림\"></p>",
       "choices": [
         "① $\\square\\text{ABCD}$의 넓이는 5이다.",
         "② 점 $E$에 대응하는 수는 $-\\sqrt{5}$이다.",

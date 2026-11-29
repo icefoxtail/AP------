@@ -644,7 +644,6 @@ window.questionBank = [
   },
   {
     "id": 16,
-    "imageSize": "tall",
     "imageAlt": "오르는 파란 실선과 내리는 주황 점선은 (3,2)에서 만난다. 교점의 가로와 세로 위치를 점선으로 표시했다.",
     "level": "중",
     "category": "연립일차방정식",
@@ -664,7 +663,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "두 일차방정식 $2x-y-a=0,\\ bx+y-5=0$의 그래프가 아래의 그림과 같을 때, $a,b$의 값은? (단, $a,b$는 수) [4점]",
-    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q16-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q16.png",
     "choices": [
       "$a=4,\\ b=-1$",
       "$a=4,\\ b=1$",
@@ -793,7 +792,6 @@ window.questionBank = [
   },
   {
     "id": 19,
-    "imageSize": "tall",
     "imageAlt": "파란 직선이 오른쪽 아래로 내려가고, 세로축은 원점 위에서, 가로축은 원점 오른쪽에서 만난다.",
     "level": "중",
     "category": "일차함수의 그래프",
@@ -812,7 +810,7 @@ window.questionBank = [
       "사분면"
     ],
     "wide": false,
-    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q19-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q19.png",
     "subUnitKey": "M2-04-LINEAR_FUNCTION_BASIC",
     "subUnit": "일차함수의 뜻과 그래프",
     "subUnitConfidence": "candidate_evidence",
@@ -844,7 +842,6 @@ window.questionBank = [
   },
   {
     "id": 20,
-    "imageSize": "tall",
     "imageAlt": "파란 실선인 동생은 0분에 출발해 60분에 1200 m에 도착한다. 주황 점선인 형은 10분에 출발해 50분에 1200 m에 도착한다.",
     "level": "중",
     "category": "일차함수의 활용",
@@ -864,7 +861,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "집에서 $1200\\mathrm{m}$ 떨어진 도서관까지 가는데 동생이 먼저 출발하고, 형은 동생이 출발한 지 10분 후에 자전거를 타고 출발했다. 동생이 출발한 지 $x$분 후에 집으로부터 떨어진 거리를 $y\\mathrm{m}$라 할 때, $x$와 $y$ 사이의 관계를 그래프로 나타낸 것이다. 형과 동생이 서로 만나는 것은 형이 출발한 지 몇 분 후인가? [5점]",
-    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q20-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q20.png",
     "choices": [
       "20분 후",
       "25분 후",
@@ -960,7 +957,6 @@ window.questionBank = [
   },
   {
     "id": 23,
-    "imageSize": "tall",
     "imageAlt": "파란 직선은 세로축과 나란하고 가로축의 3에서 가로축과 만난다.",
     "level": "중",
     "category": "일차방정식의 그래프",
@@ -980,7 +976,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "서술형3. 다음 그림은 일차방정식 $3x-ay-b-5=0$의 그래프이다. 이때, 두 수 $a,b$의 값을 각각 구하시오. [5점]",
-    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q23-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q23.png",
     "choices": [],
     "answer": "$a=0,\\ b=4$",
     "solution": "[핵심] 그림의 직선은 $x=3$인 수직선이므로 식에서 $y$항이 없어져야 한다.\n[풀이] $3x-ay-b-5=0$이 수직선이 되려면 $a=0$이다. 그러면 식은 $3x-b-5=0$이다. 그림의 $x=3$을 대입하면 $9-b-5=0$이므로 $b=4$이다.\n[확인] $a=0,b=4$이면 식은 $3x-9=0$, 즉 $x=3$이다.\n[결론] $a=0,\\ b=4$이다.",
@@ -999,7 +995,6 @@ window.questionBank = [
   },
   {
     "id": 24,
-    "imageSize": "tall",
     "imageAlt": "가로 20 cm, 세로 12 cm인 직사각형이다. 오른쪽 변의 P와 A를 직선으로 잇고 사다리꼴 ABCP만 연한 청록으로 채웠다.",
     "level": "중",
     "category": "일차함수의 활용",
@@ -1019,7 +1014,7 @@ window.questionBank = [
     ],
     "wide": false,
     "content": "서술형4. 그림과 같은 직사각형 $ABCD$에서 점 $P$가 점 $C$를 출발하여 점 $D$까지 초속 $2\\mathrm{cm}$로 움직일 때, 점 $P$가 점 $C$를 출발한 지 $x$초 후에 사각형 $ABCP$의 넓이를 $y\\mathrm{cm}^2$라 하자. 이때, 다음 물음에 답하시오. (단, $0<x\\le6$)\n(1) $x$와 $y$ 사이의 관계식을 구하시오. (반드시 $\\overline{CP}$의 길이를 언급할 것)\n(2) 사각형 $ABCP$의 넓이가 $160\\mathrm{cm}^2$이 되는 것은 점 $P$가 점 $C$를 출발한 지 몇 초 후인지 구하시오.",
-    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q24-problem-visual-v2.svg",
+    "image": "assets/images/22_연향중_1학기_기말_중2_기출/q24.png",
     "choices": [],
     "answer": "(1) $y=20x+120$  (2) 2초 후",
     "solution": "(1)\n점 $P$는 초속 $2\\mathrm{cm}$로 움직이므로\n$x$초 후\n\n$CP=2x\\mathrm{cm}$이다.\n\n사각형 $ABCP$는\n평행한 두 변의 길이가\n\n$AB=12\\mathrm{cm}$,\n\n$CP=2x\\mathrm{cm}$\n\n이고 높이가\n\n$AD=20\\mathrm{cm}$\n\n인 사다리꼴이다.\n\n따라서 넓이 $y$는\n\n$y=\\dfrac12(12+2x)\\times20$\n\n$=10(12+2x)$\n\n$=120+20x$이다.\n\n따라서\n\n$y=20x+120$이다.\n\n(2)\n넓이가 $160\\mathrm{cm}^2$일 때\n\n$20x+120=160$\n\n$20x=40$\n\n$x=2$이다.\n\n따라서 점 $P$가 출발한 지 $2$초 후이다.",
