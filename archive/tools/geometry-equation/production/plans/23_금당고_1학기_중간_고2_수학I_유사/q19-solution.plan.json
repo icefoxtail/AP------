@@ -1,0 +1,29 @@
+{
+  "capability": "logarithmic-affine-spike-v1",
+  "graphPlan": {
+    "family": "logarithmic-affine",
+    "base": "2",
+    "coefficients": ["1", "1/6", "7/6", "0"],
+    "sourceDomain": {"kind": "NATURAL_LOG_AFFINE"},
+    "domain": [-4, 3],
+    "viewport": [-5, 3, -1, 7],
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "circles": [{"id": "circ", "center": ["-1/2", "3"], "radiusSquared": "37/4"}],
+      "points": [
+        {"id": "O", "x": "0", "y": "0", "coordinates": true},
+        {"id": "A", "x": "0", "y": "6", "coordinates": true},
+        {"id": "B", "curveX": "-1", "onCircle": "circ", "coordinates": true}
+      ],
+      "polygons": [{"id": "T", "points": ["O", "A", "B"], "fill": "NONE"}]
+    }
+  },
+  "caption": "t=2^a=6이면 로그곡선은 y=log₂((x+7)/6)이고 A(0,6), B(-1,0)이다. 직각삼각형 AOB의 외접원은 AB가 지름이고 R²=37/4이다.",
+  "accessibilityDescription": "지수곡선의 y절편 A는 (0,6), 로그곡선의 x절편 B는 (-1,0)이다. 원점 O에서 직각을 이루는 세 점을 한 원이 지나고 AB가 지름이다.",
+  "sourceConditions": [
+    {"id": "g19-log", "condition": "독립 검산으로 t=2^a=6이므로 로그곡선 y=log₂((x+7)/6)", "mappedTo": ["graphPlan.base", "graphPlan.coefficients"]},
+    {"id": "g19-vertices", "condition": "A(0,6), B(-1,0), O(0,0), OA⊥OB", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.polygons"]},
+    {"id": "g19-circle", "condition": "원 중심 (-1/2,3), R²=37/4, AB²=37", "mappedTo": "graphPlan.overlays.circles[0]"}
+  ],
+  "newVisualInformation": ["두 좌표축이 만드는 직각과 외접원의 지름 AB 관계", "원 넓이 37π/4가 피타고라스 식 AB²=37과 연결되는 구조"]
+}

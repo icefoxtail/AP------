@@ -1,0 +1,31 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "ratePi": "1/12",
+    "coefficients": ["6", "0"],
+    "phasePi": "3/2",
+    "sourceDomain": {"kind": "INTERVAL", "range": ["0", "12"], "states": ["CLOSED", "CLOSED"]},
+    "referenceLines": [{"id": "l", "y": "3*sqrt(2)", "intersectionCount": 2, "color": "BLUE"}],
+    "axisTickValues": {"x": ["3", "9"], "y": []},
+    "overlays": {
+      "points": [
+        {"id": "A", "x": "3", "y": "0"},
+        {"id": "B", "x": "9", "y": "0"},
+        {"id": "C", "curveX": "9"},
+        {"id": "D", "curveX": "3"}
+      ],
+      "polygons": [{"id": "R", "points": ["A", "B", "C", "D"], "fill": "LIGHT"}],
+      "segments": [{"id": "AB", "from": "A", "to": "B", "length": true}]
+    }
+  },
+  "caption": "최솟값의 경우 a=6, b=π/12, c=3π/2이다. 곡선과 l의 교점은 x=3,9이며 높이 3√2인 직사각형의 넓이는 18√2이다.",
+  "accessibilityDescription": "양의 반주기 코사인곡선이 (0,0)을 지나 위로 올라갔다가 x축으로 내려온다. x=3과 9에서 높이 3√2의 수평선과 만나 폭 6의 직사각형이 생긴다.",
+  "sourceConditions": [
+    {"id": "m20-function", "condition": "최소 abc를 주는 a=6,b=π/12,c=3π/2", "mappedTo": ["graphPlan.ratePi", "graphPlan.coefficients", "graphPlan.phasePi"]},
+    {"id": "m20-level", "condition": "l:y=3√2와 x=3,9의 두 교점", "mappedTo": ["graphPlan.referenceLines[0]", "graphPlan.overlays.points"]},
+    {"id": "m20-area", "condition": "폭 9−3=6, 높이 3√2, 면적 18√2", "mappedTo": ["graphPlan.overlays.polygons", "graphPlan.overlays.segments[0]"]}
+  ],
+  "newVisualInformation": ["최솟값을 만드는 실제 코사인 곡선과 수평선의 두 교점", "넓이 조건을 만족하는 직사각형의 실제 폭과 높이"]
+}
