@@ -1,87 +1,182 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "A",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "B",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 4.24,
-        "y": 0
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "6"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
-    },
-    {
-      "id": "C",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "A"
-      ],
-      "args": {
-        "r": 4.24,
-        "deg": 30
+    ]
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 75,
+        "label": "75",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
-    },
+    ],
+    "equalLengths": [
+      {
+        "id": "equalSides",
+        "count": 1,
+        "segments": [
+          "AB",
+          "CA"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "givenLength",
+        "ownerSegment": "AB",
+        "text": "6√2",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "AB=AC=6√2 cm, 각 B=75도인 이등변삼각형 ABC",
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
     {
       "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "A",
         "B"
       ]
     },
     {
       "id": "BC",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "B",
         "C"
       ]
     },
     {
       "id": "CA",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "A"
       ]
     }
   ],
-  "planeMarks": {
-    "angleArcs": [
-      {
-        "vertex": "B",
-        "ray1": "A",
-        "ray2": "C",
-        "label": "75°"
-      }
-    ],
-    "equalSegments": [
-      [
-        [
-          "A",
-          "B"
-        ],
-        [
-          "A",
-          "C"
-        ]
-      ]
-    ],
-    "segmentLabels": [
-      {
-        "from": "A",
-        "to": "B",
-        "label": "6√2 cm"
-      }
-    ]
-  },
-  "caption": "AB=AC=6√2 cm, 각 B=75도인 이등변삼각형 ABC"
+  "rightAngles": [],
+  "accessibilityDescription": "삼각형 ABC는 AB와 AC가 같고 밑각 B가 75도이다.",
+  "sourceQuote": "그림과 같이 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}} = 6\\sqrt{2}\\text{ cm}$, $\\angle B = 75^\\circ$인 이등변삼각형 $\\mathrm{ABC}$의 넓이는?",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "그림과 같이 $\\overline{\\mathrm{AB}} = \\overline{\\mathrm{AC}} = 6\\sqrt{2}\\text{ cm}$, $\\angle B = 75^\\circ$인 이등변삼각형 $\\mathrm{ABC}$의 넓이는?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "이등변삼각형의 같은 변과 밑각을 표시한다."
+  ]
 }

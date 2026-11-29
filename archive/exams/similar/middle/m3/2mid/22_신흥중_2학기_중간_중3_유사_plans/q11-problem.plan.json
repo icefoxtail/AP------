@@ -1,56 +1,211 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "COORDINATE_v1",
-  "mathPlan": [
-    {
-      "id": "O",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "A",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": -9,
-        "y": 0
-      }
-    },
-    {
-      "id": "B",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 6
-      }
-    },
-    {
-      "id": "L",
-      "op": "SOURCE_LINE",
-      "args": {
-        "a": -2,
-        "b": 3,
-        "c": -18
-      }
-    }
-  ],
-  "planeMarks": {
-    "angleArcs": [
+    "nodes": [
       {
-        "vertex": "A",
-        "ray1": "O",
-        "ray2": "B",
-        "label": "a°"
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
       },
       {
-        "vertex": "B",
-        "ray1": "A",
-        "ray2": "O",
-        "label": "b°"
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-18"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "XAXIS",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "YAXIS",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
-  "caption": "일차함수 y=2/3 x+6의 그래프와 x축, y축의 교점 A, B가 이루는 직각삼각형 AOB"
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "O",
+          "A",
+          "B"
+        ],
+        "value": 33.690067525979785,
+        "label": "a",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "O"
+        ],
+        "value": 56.309932474020215,
+        "label": "b",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "일차함수 y=2/3 x+6의 그래프와 x축, y축의 교점 A, B가 이루는 직각삼각형 AOB",
+  "displayPoints": [
+    "O",
+    "A",
+    "B"
+  ],
+  "displayLines": [
+    "L",
+    "XAXIS",
+    "YAXIS"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "OA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "OB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rO",
+      "refs": [
+        "B",
+        "O",
+        "A"
+      ]
+    }
+  ],
+  "accessibilityDescription": "직선 y=2/3x+6이 x축과 만나는 A와 y축과 만나는 B, 원점 O를 나타낸다.",
+  "sourceQuote": "오른쪽 그림에서 일차함수 $y = \\dfrac{2}{3}x + 6$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $\\mathrm{A, B}$라 하자. $\\angle\\mathrm{BAO} = a^\\circ$, $\\angle\\mathrm{ABO} = b^\\circ$라 할 때, $\\cos a^\\circ \\times \\sin a^\\circ \\times \\tan b^\\circ$의 값은?",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "오른쪽 그림에서 일차함수 $y = \\dfrac{2}{3}x + 6$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $\\mathrm{A, B}$라 하자. $\\angle\\mathrm{BAO} = a^\\circ$, $\\angle\\mathrm{ABO} = b^\\circ$라 할 때, $\\cos a^\\circ \\times \\sin a^\\circ \\times \\tan b^\\circ$의 값은?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "직선의 두 절편과 좌표축이 이루는 직각삼각형."
+  ]
 }

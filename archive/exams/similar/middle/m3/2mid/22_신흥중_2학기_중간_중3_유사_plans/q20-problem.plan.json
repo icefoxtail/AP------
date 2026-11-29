@@ -1,156 +1,274 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "O",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "50"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ODL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "OAL",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "TANL",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "D",
+          "ODL"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "ODL"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "OAL",
+          "TANL"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "CIRC",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
-    },
-    {
-      "id": "D",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 4,
-        "y": 0
+    ]
+  },
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcODF",
+        "circle": "CIRC",
+        "center": "O",
+        "from": "D",
+        "to": "F",
+        "side": "MINOR"
       }
-    },
-    {
-      "id": "E",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 4
+    ],
+    "angles": [
+      {
+        "id": "aO",
+        "refs": [
+          "D",
+          "O",
+          "A"
+        ],
+        "value": 50,
+        "label": "50",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
-    },
-    {
-      "id": "A",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "O"
-      ],
-      "args": {
-        "r": 4,
-        "deg": 50
-      }
-    },
-    {
-      "id": "OD_line",
-      "op": "LINE_THROUGH",
-      "inputs": [
-        "O",
-        "D"
-      ]
-    },
-    {
-      "id": "B",
-      "op": "PERPENDICULAR_FOOT",
-      "inputs": [
-        "A",
-        "OD_line"
-      ]
-    },
-    {
-      "id": "C",
-      "op": "POLAR_POINT",
-      "inputs": [
-        "O"
-      ],
-      "args": {
-        "r": 6.22,
-        "deg": 50
-      }
-    },
+    ]
+  },
+  "caption": "반지름 1인 사분원에서 중심각 50도와 반지름, 수선 및 접선의 구성을 나타낸다.",
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "CIRC"
+  ],
+  "displaySegments": [
     {
       "id": "OC",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "O",
         "C"
       ]
     },
     {
       "id": "OD",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "O",
         "D"
       ]
     },
     {
-      "id": "OE",
-      "op": "SEGMENT",
-      "inputs": [
+      "id": "OF",
+      "refs": [
         "O",
-        "E"
+        "F"
       ]
     },
     {
       "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "A",
         "B"
       ]
     },
     {
       "id": "CD",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "D"
       ]
+    },
+    {
+      "id": "OA",
+      "refs": [
+        "O",
+        "A"
+      ]
     }
   ],
-  "planeMarks": {
-    "arcs": [
-      {
-        "center": "O",
-        "radius": 4,
-        "startDeg": 0,
-        "endDeg": 90
-      }
-    ],
-    "rightAngles": [
-      {
-        "vertex": "B",
-        "ray1": "A",
-        "ray2": "O"
-      },
-      {
-        "vertex": "D",
-        "ray1": "C",
-        "ray2": "O"
-      }
-    ],
-    "angleArcs": [
-      {
-        "vertex": "O",
-        "ray1": "D",
-        "ray2": "A",
-        "label": "50°"
-      }
-    ],
-    "segmentLabels": [
-      {
-        "from": "A",
-        "to": "B",
-        "label": "0.7660"
-      },
-      {
-        "from": "O",
-        "to": "B",
-        "label": "0.6428"
-      },
-      {
-        "from": "C",
-        "to": "D",
-        "label": "1.1918"
-      }
-    ]
-  },
-  "caption": "반지름이 1인 사분원에서 중심각 50도에 대응하는 선분 AB=0.7660, OB=0.6428, CD=1.1918"
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "C",
+        "D",
+        "O"
+      ]
+    }
+  ],
+  "accessibilityDescription": "반지름이 1인 사분원에서 중심각 50도의 점 A, 중심에서 OD로 내린 수선, 점 D를 지나는 접선을 나타낸다.",
+  "sourceQuote": "【서술형 5】 오른쪽 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 삼각비의 값을 구하시오. (각 2점) (1) $\\sin 50^\\circ$ (2) $\\sin 40^\\circ$ (3) $\\tan 50^\\circ$",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "【서술형 5】 오른쪽 그림과 같이 반지름의 길이가 $1$인 사분원에서 다음 삼각비의 값을 구하시오. (각 2점) (1) $\\sin 50^\\circ$ (2) $\\sin 40^\\circ$ (3) $\\tan 50^\\circ$",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "반지름 1인 사분원에서 중심각 50도의 반지름과 두 직각 투영."
+  ]
 }

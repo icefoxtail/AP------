@@ -1,100 +1,191 @@
 {
   "capability": "construction-spike-v1",
-  "mode": "PLANE_FIGURE_v1",
-  "mathPlan": [
-    {
-      "id": "B",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 0
-      }
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
     },
-    {
-      "id": "C",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": 0,
-        "y": 2
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "8"
+              }
+            ]
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
-    },
-    {
-      "id": "D",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": -2,
-        "y": 0
+    ]
+  },
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aD",
+        "refs": [
+          "B",
+          "D",
+          "C"
+        ],
+        "value": 45,
+        "label": "45",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
-    },
-    {
-      "id": "A",
-      "op": "SOURCE_POINT",
-      "args": {
-        "x": -4.828,
-        "y": 0
+    ],
+    "equalLengths": [
+      {
+        "id": "eqADDC",
+        "count": 1,
+        "segments": [
+          "AD",
+          "CD"
+        ]
       }
-    },
+    ]
+  },
+  "caption": "각 B가 직각이고 AD=DC, 각 CDB=45도인 직각삼각형 ABC",
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
     {
-      "id": "AB",
-      "op": "SEGMENT",
-      "inputs": [
+      "id": "AD",
+      "refs": [
         "A",
+        "D"
+      ]
+    },
+    {
+      "id": "DB",
+      "refs": [
+        "D",
         "B"
       ]
     },
     {
       "id": "BC",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "B",
         "C"
       ]
     },
     {
       "id": "CA",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "A"
       ]
     },
     {
       "id": "CD",
-      "op": "SEGMENT",
-      "inputs": [
+      "refs": [
         "C",
         "D"
       ]
     }
   ],
-  "planeMarks": {
-    "rightAngles": [
-      {
-        "vertex": "B",
-        "ray1": "C",
-        "ray2": "A"
-      }
-    ],
-    "angleArcs": [
-      {
-        "vertex": "D",
-        "ray1": "B",
-        "ray2": "C",
-        "label": "45°"
-      }
-    ],
-    "equalSegments": [
-      [
-        [
-          "A",
-          "D"
-        ],
-        [
-          "D",
-          "C"
-        ]
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "C",
+        "B",
+        "A"
       ]
-    ]
-  },
-  "caption": "각 B가 직각이고 AD=DC, 각 CDB=45도인 직각삼각형 ABC"
+    }
+  ],
+  "accessibilityDescription": "직각삼각형 ABC에서 D는 AB 위에 있고 AD와 DC가 같으며, D에서 각 BDC는 45도이다.",
+  "sourceQuote": "그림은 각 $B$가 직각인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{DC}}$이고 $\\angle\\mathrm{CDB} = 45^\\circ$일 때, $\\tan 22.5^\\circ$의 값은?",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "그림은 각 $B$가 직각인 직각삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AD}} = \\overline{\\mathrm{DC}}$이고 $\\angle\\mathrm{CDB} = 45^\\circ$일 때, $\\tan 22.5^\\circ$의 값은?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "newVisualInformation": [
+    "D가 AB 위에 있고 AD=DC 및 각 BDC=45도인 직각삼각형의 주어진 조건."
+  ]
 }
