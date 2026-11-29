@@ -49,7 +49,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 1번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 작은 호 AB150°와 그 호 위의 점 P.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 01번 해설: 작은 호 AB150°와 그 호 위의 점 P",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -97,7 +101,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 2번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 길이가 4cm·8cm인 연속 호 AB·BC의 원주각.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 02번 해설: 길이가 4cm·8cm인 연속 호 AB·BC의 원주각",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -145,7 +153,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-076",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 3번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 지름 AC와 원주각 CAD25°·ABD.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 03번 해설: 지름 AC와 원주각 CAD25°·ABD",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -193,7 +205,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 4번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 교차 현 AC·BD와 호 CD가 호 AB의 두 배인 관계.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 04번 해설: 교차 현 AC·BD와 호 CD가 호 AB의 두 배인 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -242,7 +258,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 5번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 접선 AT와 등현 AB=BC, 원주각 ABC68°.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 05번 해설: 접선 AT와 등현 AB=BC, 원주각 ABC68°",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -340,7 +360,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-080",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 7번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 원 밖 P의 두 접선과 작은 호 AB 위 Q.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 07번 해설: 원 밖 P의 두 접선과 작은 호 AB 위 Q",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -390,7 +414,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-B4CD",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 8번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 지름 AB12cm와 접선 PT가 만드는 삼각형 ABT.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 08번 해설: 지름 AB12cm와 접선 PT가 만드는 삼각형 ABT",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -439,7 +467,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078-S2P-68F6",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 9번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 내접사각형의 두 외부 교점 P·Q와 각52°·34°.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 09번 해설: 내접사각형의 두 외부 교점 P·Q와 각52°·34°",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -967,7 +999,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-091",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 20번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 산의 높이·자동차 속력 등이 음의 상관인 개념.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 20번 해설: 산의 높이·자동차 속력 등이 음의 상관인 개념",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1015,7 +1051,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-092",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 21번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 20명의 1·2학기 수학 점수 순서쌍과 향상 학생.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 21번 해설: 20명의 1·2학기 수학 점수 순서쌍과 향상 학생",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1058,7 +1098,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077-S2P-E468",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 22번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 정오각형에서 호 DE와 세 꼭짓점 원주각.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 22번 해설: 정오각형에서 호 DE와 세 꼭짓점 원주각",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1101,7 +1145,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079-S2P-5150",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 23번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 지름 BC와 A의 접선 PA, 접현각 BAT64°.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 23번 해설: 지름 BC와 A의 접선 PA, 접현각 BAT64°",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1145,7 +1193,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-083-S2P-BC69",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_팔마중_2학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마중_2학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 팔마중 24번 풀이의 보조 관계와 수학적 결론을 공식 엔진으로 표현한 그림. 줄기와 잎 그림의 정확한 12개 윗몸일으키기 자료.",
+    "solutionImageCaption": "팔마중 중3 2학기 기말 24번 해설: 줄기와 잎 그림의 정확한 12개 윗몸일으키기 자료",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,

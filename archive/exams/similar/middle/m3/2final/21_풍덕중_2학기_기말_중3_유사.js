@@ -48,7 +48,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 1번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 원주각 25°에 대하여 같은 호의 중심각 x.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 01번 해설: 원주각 25°에 대하여 같은 호의 중심각 x",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -96,7 +100,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 2번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 같은 20° 원주각이 대하는 이웃한 길이 3cm의 두 원호.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 02번 해설: 같은 20° 원주각이 대하는 이웃한 길이 3cm의 두 원호",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -191,7 +199,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 4번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 원에 내접한 사각형에서 삼각형 BCD의 35°·65°와 대각.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 04번 해설: 원에 내접한 사각형에서 삼각형 BCD의 35°·65°와 대각",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -239,7 +251,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 5번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 외부 점 P의 두 접선과 원주각 65°가 정하는 접선 사이 각.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 05번 해설: 외부 점 P의 두 접선과 원주각 65°가 정하는 접선 사이 각",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -287,7 +303,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 6번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 60° 원호 8cm와 다른 원호 12cm의 길이·중심각 비.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 06번 해설: 60° 원호 8cm와 다른 원호 12cm의 길이·중심각 비",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -336,7 +356,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 7번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 내접사각형 ABCD와 C에서 그은 접선 CP의 접현각.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 07번 해설: 내접사각형 ABCD와 C에서 그은 접선 CP의 접현각",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -384,7 +408,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 8번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 지름 AB인 반원과 밖의 두 할선·중심각 DOC40°.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 08번 해설: 지름 AB인 반원과 밖의 두 할선·중심각 DOC40°",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -481,7 +509,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 10번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 외부 할선 APB30°와 원주각 PDB20°, 내부 현의 교각.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 10번 해설: 외부 할선 APB30°와 원주각 PDB20°, 내부 현의 교각",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -529,7 +561,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 11번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. BED65°가 바라보는 호 BD와 중심각 COD80°의 차.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 11번 해설: BED65°가 바라보는 호 BD와 중심각 COD80°의 차",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -768,7 +804,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 16,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 16번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 수학·과학 성적 산점도 위 A,B,C,D의 상대적 위치.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 16번 해설: 수학·과학 성적 산점도 위 A,B,C,D의 상대적 위치",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -1006,7 +1046,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 21번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. BC=반지름인 원에 내접한 사각형의 교차현과 원주각 60°.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 21번 해설: BC=반지름인 원에 내접한 사각형의 교차현과 원주각 60°",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1049,7 +1093,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 22번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 내접사각형의 서로 마주 보는 대각 x와 (4x−10)°.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 22번 해설: 내접사각형의 서로 마주 보는 대각 x와 (4x−10)°",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1180,6 +1228,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 풍덕중 25번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 지름 AB10cm·접선 CT·수선 AH8cm의 직각삼각형.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 25번 해설: 지름 AB10cm·접선 CT·수선 AH8cm의 직각삼각형",
+    "solutionImageSize": "full"
   }
 ];

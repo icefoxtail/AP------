@@ -44,7 +44,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: $y = 3x^2 + 4 = 3(x-0)^2 + 4$이므로 꼭짓점의 좌표는 $(0, 4)$이고 축의 방정식은 $x=0$($y$축)이다. 이차항의 계수 $3>0$이므로 아래로 볼록하며, 모든 $x$에 대하여 $y \\ge 4 > 0$이므로 제1, 2사분면을 지나고 $x$축보다 항상",
+    "solutionImageCaption": "해설 관계: $y = 3x^2 + 4 = 3(x-0)^2 + 4$이므로 꼭짓점의 좌표는 $(0, 4)$이고 축의 방정식은 $x=0$($y$축)이다. 이차항의 계수 $3>0$이므로 아래로 볼록하며, 모든 $x$에 대하여 $y \\ge 4 > 0$이므로 제1, 2사분면을 지나고 $x$축보다 항상",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -88,7 +92,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 이차함수 $y=-2x^2$의 그래프를 $x$축의 방향으로 $-4$만큼 평행이동한 그래프의 식은 $$y = -2(x+4)^2$$ 이므로 축의 방정식은 $x=-4$이다. 따라서 정답은 ①이다.",
+    "solutionImageCaption": "해설 관계: 이차함수 $y=-2x^2$의 그래프를 $x$축의 방향으로 $-4$만큼 평행이동한 그래프의 식은 $$y = -2(x+4)^2$$ 이므로 축의 방정식은 $x=-4$이다. 따라서 정답은 ①이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -134,7 +142,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q03-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 두 이차함수의 그래프와, 두 그래프 위에서 x좌표가 같은 두 점 A, B를 나타낸 그림이다.",
+    "solutionImageCaption": "해설 관계: 두 이차함수의 그래프와, 두 그래프 위에서 x좌표가 같은 두 점 A, B를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -225,7 +237,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 직각삼각형 ABC에서 빗변 AB가 17이고 변 BC가 8로 주어진 그림이다.",
+    "solutionImageCaption": "해설 관계: 직각삼각형 ABC에서 빗변 AB가 17이고 변 BC가 8로 주어진 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -315,7 +331,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 둔각삼각형 ABC에서 각 ACB가 135도이고 변 BC의 길이가 4루트 2 cm, 변 AC의 길이가 8 cm인 그림이다.",
+    "solutionImageCaption": "해설 관계: 둔각삼각형 ABC에서 각 ACB가 135도이고 변 BC의 길이가 4루트 2 cm, 변 AC의 길이가 8 cm인 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -360,7 +380,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 부호만 주어진 식의 대표 개형(a=-1,p=2,q=-1): 아래로 열리고 꼭짓점은 제3사분면에 있다.",
+    "solutionImageCaption": "해설 관계: 부호만 주어진 식의 대표 개형(a=-1,p=2,q=-1): 아래로 열리고 꼭짓점은 제3사분면에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -406,7 +430,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 꼭짓점이 (-3, 5)인 위로 볼록한 이차함수의 그래프가 y축과 (0, -4)에서 만나는 모습을 나타낸 그림이다.",
+    "solutionImageCaption": "해설 관계: 꼭짓점이 (-3, 5)인 위로 볼록한 이차함수의 그래프가 y축과 (0, -4)에서 만나는 모습을 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -450,7 +478,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: $x$축에 대하여 대칭인 그래프는 $y$ 대신 $-y$를 대입하여 얻으므로 $$-y = -2(x+3)^2 + 5 \\implies y = 2(x+3)^2 - 5$$ 따라서 정답은 ⑤이다.",
+    "solutionImageCaption": "해설 관계: $x$축에 대하여 대칭인 그래프는 $y$ 대신 $-y$를 대입하여 얻으므로 $$-y = -2(x+3)^2 + 5 \\implies y = 2(x+3)^2 - 5$$ 따라서 정답은 ⑤이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -496,7 +528,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{C}=90^\\circ$, $\\overline{\\text{BC}}=4$, $\\overline{\\text{AC}}=3$이므로 $$\\overline{\\text{AB}} = \\sqrt{4^2 + 3^2} = 5$$ $\\tri",
+    "solutionImageCaption": "해설 관계: 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{C}=90^\\circ$, $\\overline{\\text{BC}}=4$, $\\overline{\\text{AC}}=3$이므로 $$\\overline{\\text{AB}} = \\sqrt{4^2 + 3^2} = 5$$ $\\tri",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -542,7 +578,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 삼각형 ABC에서 꼭짓점 A에서 변 BC에 내린 수선 AH와 주어진 각, 변의 이름을 나타낸 그림이다. BH는 4이고 각 B는 60도, 각 C는 45도이며 AB를 x, AC를 y라 한다.",
+    "solutionImageCaption": "해설 관계: 삼각형 ABC에서 꼭짓점 A에서 변 BC에 내린 수선 AH와 주어진 각, 변의 이름을 나타낸 그림이다. BH는 4이고 각 B는 60도, 각 C는 45도이며 AB를 x, AC를 y라 한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -631,7 +671,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: $\\overline{\\text{OD}}=\\overline{\\text{OA}}=1$이다. 직각삼각형 $\\text{OCD}$에서 $$\\tan 52^\\circ = \\frac{\\overline{\\text{CD}}}{\\overline{\\text{OD}}} = \\frac{1.28}{1}",
+    "solutionImageCaption": "해설 관계: $\\overline{\\text{OD}}=\\overline{\\text{OA}}=1$이다. 직각삼각형 $\\text{OCD}$에서 $$\\tan 52^\\circ = \\frac{\\overline{\\text{CD}}}{\\overline{\\text{OD}}} = \\frac{1.28}{1}",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -676,7 +720,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 삼각비의 표에서 $\\cos A = 0.6428$인 각도는 $50^\\circ$이고, 이때 $\\tan 50^\\circ = 1.1918$이다. 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{C}=90^\\circ$이므로 $\\tan A = \\frac{\\overline{\\t",
+    "solutionImageCaption": "해설 관계: 삼각비의 표에서 $\\cos A = 0.6428$인 각도는 $50^\\circ$이고, 이때 $\\tan 50^\\circ = 1.1918$이다. 직각삼각형 $\\text{ABC}$에서 $\\angle\\text{C}=90^\\circ$이므로 $\\tan A = \\frac{\\overline{\\t",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -722,7 +770,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 삼각형 ABC에서 변 BC의 길이가 10 cm이고 각 B가 75도, 각 C가 45도임을 나타낸 그림이다.",
+    "solutionImageCaption": "해설 관계: 삼각형 ABC에서 변 BC의 길이가 10 cm이고 각 B가 75도, 각 C가 45도임을 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -768,7 +820,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 큰 정삼각형 $\\text{ABC}$의 넓이는 $$\\frac{1}{2} \\times 9 \\times 9 \\sin 60^\\circ = \\frac{81\\sqrt{3}}{4}\\text{ (cm}^2\\text{)}$$ $\\overline{\\text{BD}} = \\overline{\\tex",
+    "solutionImageCaption": "해설 관계: 큰 정삼각형 $\\text{ABC}$의 넓이는 $$\\frac{1}{2} \\times 9 \\times 9 \\sin 60^\\circ = \\frac{81\\sqrt{3}}{4}\\text{ (cm}^2\\text{)}$$ $\\overline{\\text{BD}} = \\overline{\\tex",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -814,7 +870,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 위로 볼록한 이차함수의 그래프가 x축과 만나는 두 점 P, Q와 꼭짓점 A를 나타내고, 세 점을 이은 삼각형 APQ를 함께 보여 준다.",
+    "solutionImageCaption": "해설 관계: 위로 볼록한 이차함수의 그래프가 x축과 만나는 두 점 P, Q와 꼭짓점 A를 나타내고, 세 점을 이은 삼각형 APQ를 함께 보여 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -860,7 +920,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: a<0,b>0이라는 부호 조건의 예시(a=-2,b=3). 위로 열린 이차함수의 꼭짓점은 제2사분면이다.",
+    "solutionImageCaption": "해설 관계: a<0,b>0이라는 부호 조건의 예시(a=-2,b=3). 위로 열린 이차함수의 꼭짓점은 제2사분면이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -904,7 +968,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: $x<2$일 때 감소하고 $x>2$일 때 증가하므로 대칭축은 $x=2$이다. $x$축과 만나는 두 점은 대칭축 $x=2$에 대하여 대칭이고 두 점 사이의 거리가 $6$이므로, 각 점은 $x=2$로부터 $\\frac{6}{2}=3$만큼 떨어져 있다. 따라서 두 교점의 $x$좌표는",
+    "solutionImageCaption": "해설 관계: $x<2$일 때 감소하고 $x>2$일 때 증가하므로 대칭축은 $x=2$이다. $x$축과 만나는 두 점은 대칭축 $x=2$에 대하여 대칭이고 두 점 사이의 거리가 $6$이므로, 각 점은 $x=2$로부터 $\\frac{6}{2}=3$만큼 떨어져 있다. 따라서 두 교점의 $x$좌표는",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -986,7 +1054,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 이차항의 계수가 $-3$이고 꼭짓점의 좌표가 $(-2, 5)$이므로 이차함수의 식은 $$y = -3(x+2)^2 + 5$$ 전개하면 $$y = -3(x^2 + 4x + 4) + 5 = -3x^2 - 12x - 7$$ 따라서 $y$축과 만나는 점은 $x=0$일 때 $y=-7$이므",
+    "solutionImageCaption": "해설 관계: 이차항의 계수가 $-3$이고 꼭짓점의 좌표가 $(-2, 5)$이므로 이차함수의 식은 $$y = -3(x+2)^2 + 5$$ 전개하면 $$y = -3(x^2 + 4x + 4) + 5 = -3x^2 - 12x - 7$$ 따라서 $y$축과 만나는 점은 $x=0$일 때 $y=-7$이므",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1026,7 +1098,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 꼭짓점이 (2, -3)이고 y축과 (0, 5)에서 만나는 이차함수의 그래프를 나타낸 그림이다.",
+    "solutionImageCaption": "해설 관계: 꼭짓점이 (2, -3)이고 y축과 (0, 5)에서 만나는 이차함수의 그래프를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1066,7 +1142,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 각 C가 직각이고 빗변 AB의 길이가 10인 직각삼각형 ABC이다.",
+    "solutionImageCaption": "해설 관계: 각 C가 직각이고 빗변 AB의 길이가 10인 직각삼각형 ABC이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 25,
@@ -1106,6 +1186,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_향림중_2학기_중간_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/21_향림중_2학기_중간_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에서 사용하는 해설 관계: 눈의 높이가 1.6 m인 사람이 전망대에서 30 m 떨어진 곳에 서서 전망대의 꼭대기 지점 C를 올려다본 그림이다. 올려다본 각은 38도이다.",
+    "solutionImageCaption": "해설 관계: 눈의 높이가 1.6 m인 사람이 전망대에서 30 m 떨어진 곳에 서서 전망대의 꼭대기 지점 C를 올려다본 그림이다. 올려다본 각은 38도이다.",
+    "solutionImageSize": "full"
   }
 ];

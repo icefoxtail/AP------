@@ -270,7 +270,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마고_1학기_중간_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 두 x절편 A(−3,0)·B(−1,0) 사이에 최솟점 V(−2,−1)가 놓여 있다.",
+    "solutionImageCaption": "f(a)=b, f(b)=a 및 a≠b로 a+b=−4, ab=3을 구하면 y=(x+3)(x+1)은 V(−2,−1)에서 최소다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -495,7 +499,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선과 직선 y=3x의 교점 P(1,3), Q(5,15)를 실제 좌표로 표시하는 해설 그래프다.",
+    "solutionImageCaption": "두 교점의 x좌표 1,5로 m=−3,n=0을 구하면 y=x²−3x+5와 y=3x는 P(1,3), Q(5,15)에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -780,7 +788,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선과 기울기 3인 직선이 y축 위의 점 T(0,4)에서 단 한 번 만나는 모습이다.",
+    "solutionImageCaption": "곡선 y=x²+3x+4와 직선 y=3x+4는 T(0,4)에서 접하므로 접선의 a=3,b=4다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -819,7 +831,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-013",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 삼각형 ABC에서 BC=a, CA=b, AB=c가 변마다 표시되고 꼭짓점 B에 직각 기호가 있다.",
+    "solutionImageCaption": "(a²+c²)²−b⁴=0에서 b²=a²+c²이므로 삼각형 ABC는 ∠B=90°인 직각삼각형이다. 3:4:5 배치는 길이가 아닌 예시 비율이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -858,7 +874,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 아래로 열린 포물선의 꼭짓점 V(3,10), 오른쪽 끝 E(6,−8), 직선 y=4x와 접하는 점 T(2,8)가 함께 나타난다.",
+    "solutionImageCaption": "해설의 a<0인 경우 f(x)=−2(x−3)²+10이고 2≤x≤6에서 V(3,10)가 최고, E(6,−8)가 최저이며 y=4x에 T(2,8)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -897,6 +917,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_팔마고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 포물선의 꼭짓점 P(1,−4)와 양쪽 x축 교점 A(−1,0), B(3,0)가 대칭으로 놓여 있다.",
+    "solutionImageCaption": "모든 a에서 지나는 점 P(1,−4)가 꼭짓점이면 a=−2이고 f(x)=(x−1)²−4이므로 x절편은 −1과 3이다.",
+    "solutionImageSize": "full"
   }
 ];

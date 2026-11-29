@@ -45,7 +45,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-112",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_2학기_기말_고1_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 유리함수의 두 가지 가지가 수직선 x=−4와 수평선 y=2에 가까워지고 두 점근선은 (−4,2)에서 만난다.",
+    "solutionImageCaption": "함수 y=3/(x+4)+2의 두 점근선 x=−4, y=2와 중심 (−4,2)를 서로 직교하는 기준으로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -360,7 +364,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-119",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_2학기_기말_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 증가하는 제곱근 곡선과 역곡선이 y=x 위 두 점 (3,3),(5,5)에서 만나고 두 점을 연결한 선분이 표시돼 있다.",
+    "solutionImageCaption": "원함수와 역함수의 교점 A(3,3),B(5,5)가 모두 y=x 위에 있어 선분 AB의 길이는 2√2, 기울기는 1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -405,7 +413,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-108",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_2학기_기말_고1_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 분수함수 양쪽 곡선이 x=3과 y=4에 가까워지고 (4,7)을 지나며 그 대칭 중심은 (3,4)다.",
+    "solutionImageCaption": "해설에서 구한 f(x)=4+3/(x−3)의 두 점근선 교점 C(3,4)와 원문 통과점 P(4,7)를 실제 곡선에 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -804,7 +816,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-119",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_2학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 위로 열린 오른쪽 반포물선과 그 좌우가 뒤바뀐 제곱근 곡선이 대각선 위 점 (4,4)에 접한다.",
+    "solutionImageCaption": "n=16인 해설의 두 곡선 y=(x²+16)/8 (x≥0), y=√(8x−16)은 대각선 y=x에서 단 하나의 접점 T(4,4)를 공유한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

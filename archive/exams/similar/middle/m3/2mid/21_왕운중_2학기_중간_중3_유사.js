@@ -46,7 +46,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 직각삼각형 ABC에서 각 C가 직각이고 두 변 AC와 BC의 길이가 주어져 있다.",
+    "solutionImageCaption": "해설 관계: 직각삼각형 ABC에서 각 C가 직각이고 두 변 AC와 BC의 길이가 주어져 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +96,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q02-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: $\\sin A = \\frac{8}{17}$일 때, $\\cos A \\times \\tan A$의 값은? (단, $0^\\circ < A < 90^\\circ$)",
+    "solutionImageCaption": "해설 관계: $\\sin A = \\frac{8}{17}$일 때, $\\cos A \\times \\tan A$의 값은? (단, $0^\\circ < A < 90^\\circ$)",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -182,7 +190,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q04-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 이차함수 $y = -\\frac{2}{3}x^2 + 4x - 10$의 그래프에 대한 설명으로 옳은 것은?",
+    "solutionImageCaption": "해설 관계: 이차함수 $y = -\\frac{2}{3}x^2 + 4x - 10$의 그래프에 대한 설명으로 옳은 것은?",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -226,7 +238,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 이차함수 $y = -3x^2 - 18x - 10$의 그래프에서 $x$의 값이 증가할 때 $y$의 값도 증가하는 $x$의 값의 범위는?",
+    "solutionImageCaption": "해설 관계: 이차함수 $y = -3x^2 - 18x - 10$의 그래프에서 $x$의 값이 증가할 때 $y$의 값도 증가하는 $x$의 값의 범위는?",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -274,7 +290,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 아래 그림과 같이 기울기가 $\\frac{1}{3}$이고 점 $(-3, 2)$를 지나는 직선이 $x$축, $y$축과 만나는 점을 각각 $\\text{A}$, $\\text{B}$라 하자. $\\angle\\text{BAO}=a^\\circ$, $\\angle\\text{ABO}=b^\\circ$라고 할 때, $\\cos",
+    "solutionImageCaption": "해설 관계: 아래 그림과 같이 기울기가 $\\frac{1}{3}$이고 점 $(-3, 2)$를 지나는 직선이 $x$축, $y$축과 만나는 점을 각각 $\\text{A}$, $\\text{B}$라 하자. $\\angle\\text{BAO}=a^\\circ$, $\\angle\\text{ABO}=b^\\circ$라고 할 때, $\\cos",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -368,7 +388,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 직각삼각형 ABC에서 각 B가 직각이고, 각 A는 44도, 빗변 AC는 100, 변 BC는 x, 변 AB는 y로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 직각삼각형 ABC에서 각 B가 직각이고, 각 A는 44도, 빗변 AC는 100, 변 BC는 x, 변 AB는 y로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -414,7 +438,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q09-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 직각삼각형 ABC에서 각 B가 직각이고 각 A는 35도, 빗변 AC는 20으로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 직각삼각형 ABC에서 각 B가 직각이고 각 A는 35도, 빗변 AC는 20으로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -555,7 +583,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 세 내각의 비가 $\\angle\\text{A} : \\angle\\text{B} : \\angle\\text{C} = 1 : 2 : 3$인 직각삼각형 $\\text{ABC}$에서 $\\sin C - \\tan B + \\cos A$의 값은?",
+    "solutionImageCaption": "해설 관계: 세 내각의 비가 $\\angle\\text{A} : \\angle\\text{B} : \\angle\\text{C} = 1 : 2 : 3$인 직각삼각형 $\\text{ABC}$에서 $\\sin C - \\tan B + \\cos A$의 값은?",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -603,7 +635,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 아래 그림과 같이 $\\angle\\text{A}=90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AD}} \\perp \\overline{\\text{BC}}$이고 $\\overline{\\text{AB}}=\\sqrt{5}$, $\\overline{\\text{AC}}=2$일 때",
+    "solutionImageCaption": "해설 관계: 아래 그림과 같이 $\\angle\\text{A}=90^\\circ$인 직각삼각형 $\\text{ABC}$에서 $\\overline{\\text{AD}} \\perp \\overline{\\text{BC}}$이고 $\\overline{\\text{AB}}=\\sqrt{5}$, $\\overline{\\text{AC}}=2$일 때",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -700,7 +736,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 지면 위 두 지점 A, B에서 열기구 C를 올려다본 각이 각각 45도와 60도이고, A와 B 사이의 거리가 120 m이며, C에서 지면에 내린 수선의 발이 D이다.",
+    "solutionImageCaption": "해설 관계: 지면 위 두 지점 A, B에서 열기구 C를 올려다본 각이 각각 45도와 60도이고, A와 B 사이의 거리가 120 m이며, C에서 지면에 내린 수선의 발이 D이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -793,7 +833,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 이차함수 $f(x) = ax^2 + bx + c$의 그래프가 다음 조건을 모두 만족시킬 때, $a+b+c$의 값은? - (가) $f(-2) = f(4)$ - (나) 꼭짓점은 직선 $y = 2x + 3$ 위에 있다. - (다) 이차함수 $y = -3x^2$의 그래프를 평행이동하여 완전히 포갤 수 있다.",
+    "solutionImageCaption": "해설 관계: 이차함수 $f(x) = ax^2 + bx + c$의 그래프가 다음 조건을 모두 만족시킬 때, $a+b+c$의 값은? - (가) $f(-2) = f(4)$ - (나) 꼭짓점은 직선 $y = 2x + 3$ 위에 있다. - (다) 이차함수 $y = -3x^2$의 그래프를 평행이동하여 완전히 포갤 수 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -842,7 +886,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 삼각형 ABC의 꼭짓점 A에서 밑변 BC에 내린 수선의 발이 H이고, 각 B는 35도, 각 C는 65도, 선분 BC의 길이는 12이다.",
+    "solutionImageCaption": "해설 관계: 삼각형 ABC의 꼭짓점 A에서 밑변 BC에 내린 수선의 발이 H이고, 각 B는 35도, 각 C는 65도, 선분 BC의 길이는 12이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -884,7 +932,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 삼각형 ABC의 무게중심 G와 변 AC 8cm, 변 BC 12cm, 각 C 60도가 표시되어 있고 삼각형 ABG가 색칠되어 있다.",
+    "solutionImageCaption": "해설 관계: 삼각형 ABC의 무게중심 G와 변 AC 8cm, 변 BC 12cm, 각 C 60도가 표시되어 있고 삼각형 ABG가 색칠되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -926,7 +978,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 그림과 같이 $80\\text{ m}$ 떨어진 두 지점 $\\text{B}$와 $\\text{C}$에서 산의 꼭대기 $\\text{A}$지점을 올려다본 각의 크기가 각각 $45^\\circ$와 $60^\\circ$이다(단, $\\text{A}$에서 지면에 내린 수선의 발 $\\text{D}$에 대해 $\\text{B}$",
+    "solutionImageCaption": "해설 관계: 그림과 같이 $80\\text{ m}$ 떨어진 두 지점 $\\text{B}$와 $\\text{C}$에서 산의 꼭대기 $\\text{A}$지점을 올려다본 각의 크기가 각각 $45^\\circ$와 $60^\\circ$이다(단, $\\text{A}$에서 지면에 내린 수선의 발 $\\text{D}$에 대해 $\\text{B}$",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -970,7 +1026,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 넓이 조건으로 결정된 k=5를 대입한 포물선과 삼각형 AOB의 관계를 나타냈다.",
+    "solutionImageCaption": "해설 관계: 넓이 조건으로 결정된 k=5를 대입한 포물선과 삼각형 AOB의 관계를 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1012,7 +1072,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 모선의 길이가 6 cm이고 모선과 밑면이 이루는 각의 크기가 60도인 원뿔을 나타낸 그림이다.",
+    "solutionImageCaption": "해설 관계: 모선의 길이가 6 cm이고 모선과 밑면이 이루는 각의 크기가 60도인 원뿔을 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1055,6 +1119,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 직각삼각형 ABC에서 점 D가 변 AC 위에 있고, AD, DC, BC가 모두 4cm이며 각 ABD가 x로 표시되어 있다.",
+    "solutionImageCaption": "해설 관계: 직각삼각형 ABC에서 점 D가 변 AC 위에 있고, AD, DC, BC가 모두 4cm이며 각 ABD가 x로 표시되어 있다.",
+    "solutionImageSize": "full"
   }
 ];
