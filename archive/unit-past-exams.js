@@ -1450,7 +1450,15 @@
   function gridBuildTree(profileId, catalog) {
     const api = treeApi();
     if (!api) return null;
-    try { return api.createTree(profileId, catalog.units); } catch (error) { console.warn('[unit-past] 중단원 목록을 만들지 못해 대단원만 보입니다.', error); return null; }
+    try {
+      // 소단원 행은 기출이 비어도 보충 문항을 고를 수 있어야 한다. 출처·난이도별 숫자는 표에서 따로 센다.
+      const units = core.getProfile(profileId).id.startsWith('h')
+        ? catalog.units.map(unit => unit.supplementRecords.length
+          ? { ...unit, selectableRecords: unit.selectableRecords.concat(unit.supplementRecords) }
+          : unit)
+        : catalog.units;
+      return api.createTree(profileId, units);
+    } catch (error) { console.warn('[unit-past] 중단원 목록을 만들지 못해 대단원만 보입니다.', error); return null; }
   }
   function gridCatalogFor(profileId) {
     let entry = G.catalogs.get(profileId);

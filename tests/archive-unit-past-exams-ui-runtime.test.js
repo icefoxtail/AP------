@@ -317,6 +317,29 @@ function createTreeRuntime(url, teacher = false) {
   return { Tree, runtime: createRuntime({ url, teacher, questionIndex, window: { Archive2UnitTree: Tree } }) };
 }
 
+test('기출이 없고 보충 문항만 있어도 고등 소단원 칸을 골라 문제지를 만들 수 있다', () => {
+  const Tree = require(path.join(archiveRoot, 'archive2-unit-tree.js'));
+  Tree.setGroups(JSON.parse(fs.readFileSync(path.join(archiveRoot, 'data', 'archive2-subunit-groups.json'), 'utf8')));
+  const runtime = createRuntime({
+    url: 'http://unit.test/archive/unit-past-exams.html?grade=h2',
+    window: { Archive2UnitTree: Tree },
+    questionIndex: [{
+      sourceFile: 'types/high/h2/geometry-coordinate-fixture.js', sourceOrdinal: 1, sourceQuestionNo: 1, id: 1,
+      grade: '고2', subject: '기하', course: '기하', standardUnitKey: 'H22-GE-04', standardUnit: '공간좌표',
+      subUnitKey: 'H22-GE-04-CORE', questionUid: 'geometry-coordinate-type', difficultyBucket: 3, generalUseEligible: true
+    }]
+  });
+  const api = runtime.window.UnitPastExams;
+  api.gridSelectGrade('h2', { course: '기하' });
+  assert.match(runtime.getElement('unit-content').innerHTML, /공간좌표 소단원 펼치기/);
+  api.gridToggleOpen('H22-GE-04');
+  const table = runtime.getElement('ug-table').innerHTML;
+  assert.match(table, /class="ug-subrow[^"]*" data-unit="H22-GE-04"/);
+  assert.match(table, /aria-label="공간좌표 › 단원 일반 3단계 기출 0문항, 기출 밖 1문항"/);
+  api.gridToggleCell('H22-GE-04', '3', 'GENERAL');
+  assert.match(runtime.getElement('ug-bar').innerHTML, /1문항 · 1권/);
+});
+
 test('단원 행을 펼치면 묶음표 이름의 소단원 행이 나오고, 소단원 칸만 골라 그 문항만 문제지가 된다', () => {
   const { Tree, runtime } = createTreeRuntime('http://unit.test/archive/unit-past-exams.html?grade=h1');
   const api = runtime.window.UnitPastExams;
