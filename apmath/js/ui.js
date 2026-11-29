@@ -487,11 +487,23 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
 const APMS_CLASS_HASH_OWNER_KEY = 'APMS_CLASS_HASH_OWNER';
 let apmsClassHashBootHadSession = null; // 첫 loadData 호출 때 로그인 세션이 있었는가(주소로 바로 연 경우와 로그인 뒤 복원을 구분)
 
+// '#clinic=<반 id>[&student=<학생 id>]' (2026-11-29): 아카이브 클리닉 란의 "새 클리닉 출제"가 연다. 반 화면 복원 길을 그대로 쓰고,
+// 반이 열린 뒤 그 반의 클리닉 출력 센터를 연다(아래 apmsClassHashRestore). 학생 id는 읽기만 하고 아직 미리 고르지 않는다.
+const apmsClinicHash = { openFor: '', loginPending: false };
+function apmsClinicHashParse() {
+    try {
+        const m = /^#clinic=([^&]+)(?:&student=([^&]+))?$/.exec(window.location.hash || '');
+        return m ? { classId: decodeURIComponent(m[1]), studentId: m[2] ? decodeURIComponent(m[2]) : '' } : null;
+    } catch (error) { return null; }
+}
+
 function apmsClassHashRead() {
     try {
         const m = /^#class=([^&]+)$/.exec(window.location.hash || '');
-        return m ? decodeURIComponent(m[1]) : '';
+        if (m) return decodeURIComponent(m[1]);
     } catch (error) { return ''; }
+    const clinic = apmsClinicHashParse();
+    return clinic ? clinic.classId : '';
 }
 
 function apmsClassHashHasStoredSession() {
@@ -523,7 +535,8 @@ function apmsClassHashClear(forgetOwner) {
 function apmsClassHashApply() {
     if (typeof window === 'undefined' || !window.history) return;
     // 로그인 화면: 세션 만료라면(해시 주인 기록이 남아 있음) 로그인 뒤 복원을 위해 해시를 그대로 둔다. 주인이 없으면(로그아웃·낯선 주소) 남은 낡은 해시를 지운다.
-    if (apmsNavLoginVisible()) { if (!apmsClassHashOwner()) apmsClassHashClear(false); return; }
+    // (#clinic= 으로 로그인 전에 열었다면 로그인 뒤 이어 열도록 해시를 남긴다.)
+    if (apmsNavLoginVisible()) { if (!apmsClassHashOwner() && !apmsClinicHash.loginPending) apmsClassHashClear(false); return; }
     const view = appHistoryState.currentView;
     if (!view || !view.type) return; // 아직 화면이 없다(부팅 중). 주소는 loadData의 복원 판단이 정한다.
     if (view.type === 'classDetail' && view.classId) {
@@ -542,6 +555,7 @@ function apmsClassHashApply() {
 function apmsClassHashNoteLoad(session) {
     if (apmsClassHashBootHadSession === null) {
         apmsClassHashBootHadSession = !!session;
+        if (!session && apmsClinicHashParse()) apmsClinicHash.loginPending = true;
         if (!session) apmsClassHashBootDone(false);
     }
 }
@@ -552,9 +566,13 @@ function apmsClassHashRestoreTarget(session) {
     if (!id) return '';
     const owner = apmsClassHashOwner();
     const sid = String(session?.id ?? '');
-    const allowed = owner ? owner === sid : apmsClassHashBootHadSession === true;
+    const clinic = apmsClinicHashParse();
+    const clinicAfterLogin = !!clinic && apmsClinicHash.loginPending;
+    apmsClinicHash.loginPending = false;
+    const allowed = owner ? owner === sid : (apmsClassHashBootHadSession === true || clinicAfterLogin);
     const accessible = allowed && typeof isClassroomClassAccessible === 'function' && isClassroomClassAccessible(id);
     if (!accessible) { apmsClassHashClear(true); return ''; }
+    apmsClinicHash.openFor = clinic ? id : '';
     return id;
 }
 
@@ -582,6 +600,12 @@ function apmsClassHashRestore(id) {
         if (state.auth.role === 'admin' && typeof renderAdminControlCenter === 'function') renderAdminControlCenter(); else renderDashboard();
     }
     apmsClassHashBootDone(opened);
+    // #clinic= 으로 왔으면 반 화면 위에 그 반의 클리닉 출력 센터를 연다(주소는 반 화면 해시 #class=로 바뀐다).
+    const wantsClinic = apmsClinicHash.openFor === String(id);
+    apmsClinicHash.openFor = '';
+    if (opened && wantsClinic && typeof openClinicCenter === 'function') {
+        try { openClinicCenter(id); } catch (error) { /* 출력 센터가 안 열려도 반 화면은 그대로 둔다 */ }
+    }
 }
 
 // 로그아웃: 앞 사용자의 반 위치를 지운다.

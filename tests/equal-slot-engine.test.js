@@ -6,18 +6,11 @@ const vm = require('node:vm');
 const file = path.join(__dirname, '../archive/equal-slot-engine.js');
 const engine = fs.existsSync(file) ? require(file) : {};
 
-test('v2 defaults only to four questions with explicit rollback', () => {
-  assert.equal(typeof engine.enabled, 'function');
-  assert.equal(engine.enabled(4, 'https://example.test/engine.html'), true);
-  assert.equal(engine.enabled('4', '?slotEngine=legacy'), false);
-  assert.equal(engine.enabled(6, '?slotEngine=v2'), false);
-});
-
-test('compatibility mode preserves special placement while strict equalSlots is explicit', () => {
-  const special = [{ layoutTag: 'subjective-2up' }, { wide: true }];
-  assert.equal(engine.enabled(4, '?slotEngine=v2', special), false);
-  assert.equal(engine.enabled(4, '?equalSlots=1', special), true);
-  assert.equal(engine.enabled(4, '?slotEngine=legacy&equalSlots=1', special), false);
+test('the engine has no on/off switch: every page count and every shell takes the same path', () => {
+  // 2026-11-29: 쪽당 문항 수·주소 인자·배치 태그로 칸 엔진을 켜고 끄던 갈림(enabled)을 없앴다. 다시 생기면 길이 둘로 갈린다.
+  assert.equal(engine.enabled, undefined);
+  assert.equal(typeof engine.render, 'function');
+  assert.equal(typeof engine.finalize, 'function');
 });
 test('four physical slots retain column-major order and final placeholders', () => {
   assert.equal(typeof engine.plan, 'function');
@@ -111,12 +104,4 @@ test('text never shrinks below the minimum scale: ineligible candidates are reje
   assert.equal(stuck.profile, 'compact');
   // 하한을 안 주면 예전 판정 그대로
   assert.equal(engine.selectFit([{ profile:'normal', width:300, height:800, cost:0 }], { width:300, height:400 }).scale, 0.5);
-});
-
-test('after the render entry strips layout hints, a paper with a forced span still uses equal slots', () => {
-  const forced = [{ layoutTag: 'subjective-2up' }, { layoutTag: '' }];
-  assert.equal(engine.enabled(4, '?slotEngine=v2', forced, true), true);
-  assert.equal(engine.enabled(4, '?slotEngine=v2', [{ layoutTag: 'subjective-4up' }], true), false);
-  assert.equal(engine.enabled(4, '?slotEngine=legacy', forced, true), false);
-  assert.equal(engine.enabled(6, '?slotEngine=v2', forced, true), false);
 });

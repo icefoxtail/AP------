@@ -26,13 +26,6 @@
     ];
     const list = (node, selector) => Array.from(node.querySelectorAll(selector));
     function failure(code, evidence) { return Object.assign(new Error(code), { code, evidence }); }
-    // allowSpan: 렌더 입구가 배치 힌트를 이미 지웠으므로(layoutForce만 subjective-2up으로 남음) 한 단 전체 문항이 있어도 균등 칸으로 간다.
-    function enabled(qpp, url = root.location?.href || '', questions = [], allowSpan = false) {
-        const params = new URL(String(url), 'https://ap.invalid/').searchParams;
-        if (Number(qpp) !== 4 || params.get('slotEngine') === 'legacy') return false;
-        const blocking = allowSpan ? ['fullwidth', 'subjective-4up'] : ['fullwidth', 'subjective-2up', 'subjective-4up'];
-        return params.get('equalSlots') === '1' || !questions.some(q => (!allowSpan && q.wide === true) || blocking.includes(q.layoutTag));
-    }
     // 칸 배정은 layout-planner.js가 한다(번호순, 단 우선). grid를 안 주면 쪽당 4(2단 x 2행)이다.
     function plan(items, spanOf = () => 1, grid = DEFAULT_GRID) {
         return planner().plan(items, { rows: grid.rows, columns: grid.columns, spanOf });
@@ -169,8 +162,14 @@
         grid.style.marginBottom = `${Math.max(0, reserve)}px`;
         page.dataset.equalSlotFooterReserve = String(Math.max(0, reserve));
     }
-    // area -> { items, deps, spans: Map(item -> 2), itemByBox } 렌더가 남긴 배치 상태. finalize가 측정 뒤 문항 하나를 한 단 전체로 올릴 때 다시 쓴다.
+    // area -> [구역 상태...]. 구역 상태 = { items, deps, grid, spans: Map(item -> 칸 수), itemByBox, pages } 렌더가 남긴 배치 상태다.
+    // 시험지는 area에 구역이 하나이고, 오답 엔진은 학생마다 한 번씩 render해 구역이 여럿이다. 칸을 더 줘 쪽을 다시 만들 때는 그 구역의 쪽만 바꾼다.
     const states = new WeakMap();
+    const liveStates = area => {
+        const live = (states.get(area) || []).filter(state => state.pages.some(page => page.isConnected !== false && area.contains(page)));
+        states.set(area, live);
+        return live;
+    };
     const spanOfItem = (state, item) => state.spans.get(item) || 1;
     const isOutside = (a, b, tolerance = 1.5) => a.left < b.left - tolerance || a.top < b.top - tolerance || a.right > b.right + tolerance || a.bottom > b.bottom + tolerance;
     const statusOf = scale => (scale < 0.75 ? 'review' : scale < 0.85 ? 'warning' : 'normal');
@@ -269,12 +268,17 @@
     function buildPages(area, state, rebuild) {
         const { items, deps } = state;
         const { rows, columns: columnCount } = state.grid;
-        if (rebuild) list(area, PAGE).forEach(page => page.remove());
+        // 다시 만들 때는 이 구역의 쪽만 지우고, 뒤 구역(다음 학생)의 첫 쪽 앞에 새 쪽을 끼운다.
+        const anchor = rebuild && state.pages.length ? state.pages[state.pages.length - 1].nextSibling : null;
+        if (rebuild) state.pages.forEach(page => page.remove());
+        state.pages = [];
         const pages = plan(items, item => spanOfItem(state, item), state.grid);
         pages.forEach((slots, index) => {
             const made = deps.makePage(area, index + 1);
             const page = made.page || made, body = made.body;
             if (!body) throw failure('EQUAL_SLOT_BODY_MISSING');
+            if (anchor && anchor.parentNode === page.parentNode) page.parentNode.insertBefore(page, anchor);
+            state.pages.push(page);
             page.classList.add('ap-equal-slot-page'); body.classList.add('ap-equal-slot-body');
             if (rows !== 2) page.dataset.equalSlotRows = String(rows);
             if (columnCount !== 2) page.dataset.equalSlotColumns = String(columnCount);
@@ -310,28 +314,27 @@
     }
     async function render({ area, items, deps }) {
         if (!area || !Array.isArray(items)) throw new TypeError('APEqualSlotEngine.render requires area and items');
-        // autoPromote: 시험지 렌더(APExamRenderExecutor.render)만 켠다. 반 합성·오답 엔진(renderComposed)은 예전 배율 선택 그대로다.
+        // autoPromote: 시험지 렌더와 반 합성(오답 엔진)이 모두 켠다. 끄면 글자 하한 없이 배율만 고른다(옛 호출부용).
         // grid: 쪽당 문항 수가 정하는 칸 격자(안 주면 쪽당 4). 작성자가 한 단 전체로 지정한 문항(layoutForce)은 처음부터 그 단의 모든 칸을 쓴다.
-        const state = { items, deps, grid: planner().gridFor(deps.qpp ?? 4), autoPromote: deps.autoPromote === true, spans: new Map(), itemByBox: new WeakMap(), forced: new Set(), promoted: [] };
+        const state = { items, deps, grid: planner().gridFor(deps.qpp ?? 4), autoPromote: deps.autoPromote === true, spans: new Map(), itemByBox: new WeakMap(), forced: new Set(), promoted: [], pages: [] };
         items.forEach(item => { if (item.q?.layoutTag === 'subjective-2up') { state.spans.set(item, state.grid.rows); state.forced.add(item); } });
-        states.set(area, state);
+        states.set(area, [...liveStates(area), state]);
         buildPages(area, state, false);
         await deps.applyAutoImageSizeClasses?.(area);
         await deps.typesetMath('exam-equal-slots', items.map(item => item.box));
         await ready(area);
         await deps.raf();
+        // settleSection: 이 구역의 쪽 수를 바로 확정한다(오답 엔진은 구역이 끝날 때 쪽 수로 빈 쪽을 끼운다). 감사는 마지막 finalize가 한다.
+        if (deps.settleSection) await settle(area, state);
         if (!deps.deferFinalize) await finalize(area);
         return area;
     }
     // hooks.afterRelayout(area): 문항에 칸을 더 줘 쪽을 다시 만든 뒤(마지막 쪽 QR처럼 쪽에 붙는 장식을 다시 달 때) 불린다.
-    async function finalize(area, hooks = {}) {
-        let pages = list(area, PAGE);
-        if (!pages.length) return { ok: true, issues: [], slots: [], pages: 0, version: VERSION };
-        await ready(area);
-        const state = states.get(area);
+    // 한 구역의 칸 수를 확정한다: 놓고 재서, 글자가 하한 밑으로 내려가는 문항에 칸을 더 주고 그 구역의 쪽만 다시 만든다(유한: 최대 MAX_PROMOTION_PASSES회).
+    async function settle(area, state, hooks = {}) {
         for (let pass = 0; ; pass += 1) {
-            const canPromote = !!state?.autoPromote && pass < MAX_PROMOTION_PASSES;
-            const { promote } = fitPages(pages, state, canPromote);
+            const canPromote = !!state.autoPromote && pass < MAX_PROMOTION_PASSES;
+            const { promote } = fitPages(state.pages, state, canPromote);
             const fresh = canPromote ? promote.filter(entry => entry.span > spanOfItem(state, entry.item)) : [];
             if (!fresh.length) break;
             fresh.forEach(entry => { state.spans.set(entry.item, entry.span); if (!state.promoted.includes(entry.item)) state.promoted.push(entry.item); });
@@ -339,14 +342,23 @@
             await hooks.afterRelayout?.(area);
             await state.deps.raf?.();
             await ready(area);
-            pages = list(area, PAGE);
         }
+    }
+    async function finalize(area, hooks = {}) {
+        if (!list(area, PAGE).length) return { ok: true, issues: [], slots: [], pages: 0, version: VERSION };
+        await ready(area);
+        const sections = liveStates(area);
+        for (const section of sections) await settle(area, section, hooks);
+        // 상태 없이 그려진 균등 칸 쪽(옛 호출부)은 예전처럼 한 번 맞추기만 한다.
+        const owned = new Set(sections.flatMap(section => section.pages));
+        const orphans = list(area, PAGE).filter(page => !owned.has(page));
+        if (orphans.length) fitPages(orphans, null, false);
         // 한 단 전체·글자 10.8px로도 안 들어가 쪽을 넘치는 문항 하나가 시험지 전체(공통 게이트 S12·인쇄 사전 점검)를 막지 않게, 그 문항만 자리 표시로 바꾼다.
         // 쪽이 넘치지 않으면 아무것도 하지 않는다. 진단 파일이 없는 화면(오답 엔진 옛 방식 등)은 예전 그대로 동작한다.
         const guarded = root.APRenderDiagnostics?.guardOverflow?.(area) || [];
         const evidence = audit(area);
         if (guarded.length) evidence.guarded = guarded.length;
-        if (state) evidence.promoted = state.promoted.map(item => item.box.dataset.sourceRef || item.originalIndex);
+        if (sections.length) evidence.promoted = sections.flatMap(section => section.promoted.map(item => item.box.dataset.sourceRef || item.originalIndex));
         evidence.layoutOverflow = evidence.warnings.filter(w => w.code === 'LAYOUT_OVERFLOW');
         evidence.layoutOverflow.forEach(w => console.warn('[archive-layout] LAYOUT_OVERFLOW: 한 단 전체에도 글자 ' + MIN_EFFECTIVE_FONT_PX + 'px로는 들어가지 않는 문항(overflowReason은 fit 참고)', w));
         area.dataset.equalSlotAudit = JSON.stringify(evidence);
@@ -454,6 +466,6 @@
             await fixContainImages(document, element);
         } });
     }
-    return Object.freeze({ VERSION, MIN_EFFECTIVE_FONT_PX, enabled, plan, selectFit, normalizeRect, render, finalize, audit, assertReady, rasterizePage });
+    return Object.freeze({ VERSION, MIN_EFFECTIVE_FONT_PX, plan, selectFit, normalizeRect, render, finalize, audit, assertReady, rasterizePage });
 });
 

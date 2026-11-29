@@ -10,7 +10,7 @@
     ],
     "curves": [
       {
-        "id": "start",
+        "id": "f0",
         "kind": "SQRT",
         "radicand": [
           "6",
@@ -23,10 +23,13 @@
           "2"
         ],
         "color": "BLUE",
-        "label": "f0"
+        "label": "f0",
+        "hideLabels": [
+          "start"
+        ]
       },
       {
-        "id": "step1",
+        "id": "f1",
         "kind": "SQRT",
         "radicand": [
           "6",
@@ -39,10 +42,13 @@
           "6"
         ],
         "color": "GREEN",
-        "label": "f1"
+        "label": "f1",
+        "hideLabels": [
+          "start"
+        ]
       },
       {
-        "id": "step2",
+        "id": "f2",
         "kind": "SQRT",
         "radicand": [
           "9",
@@ -55,10 +61,13 @@
           "5"
         ],
         "color": "VIOLET",
-        "label": "f2"
+        "label": "f2",
+        "hideLabels": [
+          "start"
+        ]
       },
       {
-        "id": "final",
+        "id": "f3",
         "kind": "SQRT",
         "radicand": [
           "9",
@@ -72,7 +81,10 @@
         ],
         "color": "WARM",
         "label": "f3",
-        "weight": "BOLD"
+        "weight": "BOLD",
+        "hideLabels": [
+          "start"
+        ]
       }
     ],
     "overlays": {
@@ -92,14 +104,8 @@
       ]
     },
     "axisTickValues": {
-      "x": [
-        "2",
-        "-3"
-      ],
-      "y": [
-        "-1",
-        "2"
-      ]
+      "x": [],
+      "y": []
     }
   },
   "caption": "곡선 f0 → f1 → f2 → f3 순으로 y축 대칭 → 왼쪽으로 1 → 위로 3을 적용한다. S는 처음 시작점, T는 최종 시작점이다.",

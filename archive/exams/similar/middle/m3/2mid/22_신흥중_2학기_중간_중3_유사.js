@@ -458,6 +458,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q11-problem-engine-repair-20261129.svg",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -646,6 +647,7 @@ window.questionBank = [
   },
   {
     "id": 15,
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q15-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -849,6 +851,7 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/22_신흥중_2학기_중간_중3_유사/q20-problem.svg",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",

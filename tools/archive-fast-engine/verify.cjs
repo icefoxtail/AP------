@@ -13,7 +13,7 @@ const hasPassingTap = name => assert.match(text(name), /# pass \d+[\s\S]*# fail 
 const branch = cp.execFileSync('git', ['branch', '--show-current'], { cwd: root, encoding: 'utf8' }).trim();
 const mainHead = cp.execFileSync('git', ['rev-parse', 'origin/main'], { cwd: root, encoding: 'utf8' }).trim();
 cp.execFileSync('git', ['merge-base', '--is-ancestor', 'origin/main', 'HEAD'], { cwd: root });
-const codeFiles = ['archive/engine.html', 'archive/layout-materializer.js', 'archive/layout-authority.js', 'archive/screen-runtime.js', 'archive/screen-runtime-adapter.js', 'archive/snapshot-contract.js', 'archive/solution-render-executor.js', 'archive/exam-render-executor.js'];
+const codeFiles = ['archive/engine.html', 'archive/layout-materializer.js', 'archive/layout-authority.js', 'archive/screen-runtime.js', 'archive/screen-runtime-adapter.js', 'archive/snapshot-contract.js', 'archive/solution-render-executor.js', 'archive/exam-render-executor.js', 'archive/layout-planner.js', 'archive/equal-slot-engine.js'];
 const codeHashes = Object.fromEntries(codeFiles.map(file => [file, crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex')]));
 
 const phase0 = readJson('phase0-seal.json');
@@ -74,6 +74,7 @@ const syntaxFiles = [
     'archive/render-state-normalizer.js', 'archive/screen-runtime.js', 'archive/screen-runtime-adapter.js',
     'archive/side-effect-ledger.js', 'archive/snapshot-contract.js', 'archive/layout-authority.js',
     'archive/layout-materializer.js', 'archive/mathjax_render_loop.js', 'archive/exam-render-executor.js',
+    'archive/layout-planner.js', 'archive/equal-slot-engine.js',
     'archive/solution-render-executor.js', 'tests/archive-layout-browser.cjs', 'tests/archive-legacy-browser.cjs'
 ];
 for (const file of syntaxFiles) cp.execFileSync(process.execPath, ['--check', file], { cwd: root });
@@ -84,11 +85,10 @@ assert.doesNotMatch(commit, /\bawait\b|requestAnimationFrame|setTimeout|\bfetch\
 assert.match(adapter, /layoutPlannerMode: \(\) => new URL\(candidate\.environment\.url\)\.searchParams\.get\('layoutPlanner'\) === 'observed' \? 'observed' : 'authority'/);
 assert.match(engine, /runtimeParams\.get\('screenRuntime'\) !== 'legacy' && runtimeParams\.get\('renderer'\) !== 'legacy'/);
 assert.match(engine, /type: 'PRINT_STALE_REBUILD'/);
-for (const script of ['mathjax_render_loop', 'layout-authority', 'layout-materializer', 'solution-render-executor', 'exam-render-executor', 'render-state-normalizer', 'side-effect-ledger', 'screen-runtime', 'snapshot-contract', 'screen-runtime-adapter']) {
-    assert.match(engine, new RegExp(`${script.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}\\.js\\?v=20260911\\.5`));
+// 화면이 각 파일을 불러오는지만 본다. ?v= 값은 정상 수정마다 바뀌므로 고정하지 않는다(2026-11-29, 고정 없음 원칙).
+for (const script of ['mathjax_render_loop', 'layout-authority', 'layout-materializer', 'solution-render-executor', 'layout-planner', 'equal-slot-engine', 'exam-render-executor', 'render-state-normalizer', 'side-effect-ledger', 'screen-runtime', 'snapshot-contract', 'screen-runtime-adapter']) {
+    assert.match(engine, new RegExp(`<script src="${script.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}\\.js\\?v=`));
 }
-assert.match(adapter, /archive-fast-phase6-20260911\.5/);
-assert.match(adapter, /measured-production-v1-20260911\.5/);
 
 const scope = readJson('execution-scope.json');
 assert.equal(scope.mergeToMain, false);

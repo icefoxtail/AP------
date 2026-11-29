@@ -20,7 +20,9 @@ on:
       - 'archive/mathjax_render_loop.js'
       - 'archive/render-diagnostics.js'
       - 'archive/question-image-readiness.js'
+      - 'archive/layout-planner.js'
       - 'archive/equal-slot-engine.js'
+      - 'archive/exam-render-executor.js'
       - 'tests/archive-render-one-item.test.js'
       - 'tests/apmath-wrong-print-render-notice.test.js'
       - 'apmath/wrong_print_engine.html'
@@ -120,7 +122,7 @@ jobs:
           tests/archive2-output-visibility-observation.test.cjs
           tests/archive-output-metadata-loader.test.cjs
           tests/archive-question-image-map-regression.test.js
-          tests/archive-exam-render-executor-slot-layout.test.cjs
+          tests/archive-layout-planner.test.js
           tests/archive-render-authority-adapter.test.js
           tests/archive2-textbook-manifest.test.js
           tests/archive2-pdf-readiness.test.cjs

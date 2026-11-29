@@ -194,9 +194,9 @@ test('both engines carry the shrink and clip rules, and the mixed engine now has
 });
 
 const capacityStart = source.indexOf('    function measuredSolutionCapacity(document, probePage) {');
-const capacityEnd = source.indexOf('\n    async function exam(', capacityStart);
+const capacityEnd = source.indexOf('\n    function continuationBox(', capacityStart);
 assert.notEqual(capacityStart, -1, 'solution capacity measurement helper exists');
-assert.notEqual(capacityEnd, -1, 'solution capacity helper ends before exam materialization');
+assert.notEqual(capacityEnd, -1, 'solution capacity helper ends before the next helper');
 const capacityContext = {};
 vm.runInNewContext(source.slice(capacityStart, capacityEnd) + '\nthis.measureSolutionCapacity = measuredSolutionCapacity;', capacityContext);
 
