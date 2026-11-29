@@ -4575,9 +4575,9 @@ MULTI_CURVE_FIELDS={'family','curves','axisTickValues','domain','viewport','plot
 # G18a: besides the two quadratic kinds a curve may be LINE (y=c0+c1*x), RATIONAL (y=(a0+a1*x)/(d0+d1*x)) or SQRT (y=offset+amplitude*sqrt(c0+c1*x)), each with
 # its own look (color, weight, style, label, hideLabels), or the inverse of another curve (inverseOf). These kinds are not bounded by their own shape, so the
 # author names the window (graphPlan.viewport = [xmin,xmax,ymin,ymax]) and a curve is clipped to the frame built around that window.
-MULTI_CURVE_KINDS=('Y_OF_X','X_OF_Y','LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE')
-MULTI_CURVE_FREE_KINDS=('LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE')
-MULTI_CURVE_KIND_KEYS={'Y_OF_X':{'coefficients','domain','branch','abs'},'X_OF_Y':{'coefficients','domain','branch'},'LINE':{'coefficients','domain','domainStates','abs'},'RATIONAL':{'numerator','denominator','domain','domainStates','abs'},'SQRT':{'radicand','amplitude','offset','domain','domainStates','abs'},'EXPONENTIAL':{'base','coefficients','shiftX','domain','domainStates'},'LOGARITHMIC':{'base','coefficients','domain'},'ABSOLUTE_VALUE':{'coefficients','domain','domainStates'}}
+MULTI_CURVE_KINDS=('Y_OF_X','X_OF_Y','LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE','EXPRESSION')
+MULTI_CURVE_FREE_KINDS=('LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE','EXPRESSION')
+MULTI_CURVE_KIND_KEYS={'EXPRESSION':{'expression','domain','domainStates'},'Y_OF_X':{'coefficients','domain','branch','abs'},'X_OF_Y':{'coefficients','domain','branch'},'LINE':{'coefficients','domain','domainStates','abs'},'RATIONAL':{'numerator','denominator','domain','domainStates','abs'},'SQRT':{'radicand','amplitude','offset','domain','domainStates','abs'},'EXPONENTIAL':{'base','coefficients','shiftX','domain','domainStates'},'LOGARITHMIC':{'base','coefficients','domain'},'ABSOLUTE_VALUE':{'coefficients','domain','domainStates'}}
 MULTI_CURVE_LOOK_KEYS={'id','kind','label','color','weight','style','hideLabel','hideLabels','inverseOf','emphasis'}
 # G18a-4: emphasis:[{from?,to?,color?,fromState?,toState?}] draws only that x stretch of the curve heavier and in a colour, with an open or closed end dot (states OPEN | CLOSED | NONE);
 # domain may be written {from,to} as well as [from,to] (the curve is then not drawn outside it).
@@ -4714,6 +4714,102 @@ def _mc_abs_flag(entry,ident):
     if entry['abs'] is not True and entry['abs'] is not False:raise ValueError('MULTI_CURVE_ABS_INVALID:'+ident)
     return entry['abs']
 
+# (EXT-20261129 unsupported) EXPRESSION: one explicit y=f(x) written in the bounded math grammar (x, exact integers, pi, e, + - * / ^ and
+# sqrt sin cos tan ln log exp abs). It covers the transcendental shapes no coefficient kind can carry (x*e^x, ln(x)/x, e^x+e^(-x),
+# 8*x/(x^2+4), 2*x*sin(x), a^|f(x)| ...). The framer samples it to frame the window and refuses a curve that is undefined or not finite anywhere
+# on its closed draw interval (a pole or a gap is two curves with their own domains); the observer re-reads the same text with sympy.
+MULTI_CURVE_EXPRESSION_SYMBOLS=('x','pi','e')
+MULTI_CURVE_EXPRESSION_SAMPLES=400
+MULTI_CURVE_EXPRESSION_LIMIT=10**6
+MULTI_CURVE_EXPRESSION_TEXT=r'[0-9a-z+*/^() -]{1,160}'
+
+def _mc_expression_tree(text,code,allow_x=True):
+    from visual_engine.math_expression import parse,FUNCTIONS
+    if not isinstance(text,str) or not re.fullmatch(MULTI_CURVE_EXPRESSION_TEXT,text):raise ValueError(code)
+    try:tree=parse(text)
+    except ValueError:raise ValueError(code) from None
+    def walk(node):
+        if node.kind=='number':return
+        if node.kind=='symbol':
+            if node.value not in MULTI_CURVE_EXPRESSION_SYMBOLS or node.value=='x' and not allow_x:raise ValueError(code)
+            return
+        if node.kind=='group' or node.kind=='unary' and node.value in ('-','+'):
+            walk(node.args[0]);return
+        if node.kind=='call' and node.args[0].kind=='symbol' and node.args[0].value in FUNCTIONS and len(node.args)==2:
+            walk(node.args[1]);return
+        if node.kind=='binary' and node.value in ('+','-','*','/','^'):
+            walk(node.args[0]);walk(node.args[1]);return
+        raise ValueError(code)   # implicit products (2x), relations, names other than x: write 2*x
+    walk(tree)
+    return tree
+
+def _mc_expression_eval(tree,x_value):
+    from visual_engine.math_expression import evaluate
+    try:value=evaluate(tree,{'x':float(x_value)})
+    except (ValueError,ZeroDivisionError,OverflowError,TypeError):return None
+    if isinstance(value,(complex,bool,tuple)):return None
+    value=float(value)
+    return value if math.isfinite(value) else None
+
+def _mc_expression_end(value,code):
+    """An end of an EXPRESSION curve's domain: an exact rational, or a constant of the same grammar (pi, 2*pi/3, ln(2), e^2, sqrt(3)) kept as the nearest fraction."""
+    try:return _mc_fraction(value,code)
+    except ValueError:pass
+    end=_mc_expression_eval(_mc_expression_tree(value,code,False),0)
+    if end is None or abs(end)>MULTI_CURVE_EXPRESSION_LIMIT:raise ValueError(code)
+    return Fraction(end).limit_denominator(10**6)
+
+def _mc_expression_interval(value,code):
+    if not isinstance(value,list) or len(value)!=2:raise ValueError(code)
+    lo,hi=(_mc_expression_end(item,code) for item in value)
+    if not lo<hi:raise ValueError(code)
+    return lo,hi
+
+def _mc_expression_domain_check(tree, interval, ident):
+    """Prove each original syntax node is defined on the closed interval.
+
+    Checking children separately preserves restrictions lost when SymPy simplifies
+    a quotient, zero product, or power. An unproved domain is not a proof of a gap.
+    """
+    from sympy.calculus.util import continuous_domain
+    x=S.Symbol('x', real=True)
+    bounds=S.Interval(*(S.Rational(v.numerator,v.denominator) for v in interval))
+    undefined='MULTI_CURVE_EXPRESSION_UNDEFINED:'+ident
+    unknown='MULTI_CURVE_EXPRESSION_DOMAIN_UNPROVEN:'+ident
+    functions={'sqrt':S.sqrt,'sin':S.sin,'cos':S.cos,'tan':S.tan,
+               'ln':S.log,'log':S.log,'exp':S.exp,'abs':S.Abs}
+    def visit(node):
+        if node.kind=='number':return S.Rational(node.value)
+        if node.kind=='symbol':return {'x':x,'pi':S.pi,'e':S.E}[node.value]
+        if node.kind=='group':return visit(node.args[0])
+        if node.kind=='unary':
+            value=visit(node.args[0]);return -value if node.value=='-' else value
+        if node.kind=='call':
+            value=functions[node.args[0].value](visit(node.args[1]))
+        else:
+            a,b=(visit(child) for child in node.args)
+            value={'+':lambda:S.Add(a,b,evaluate=False),'-':lambda:S.Add(a,-b,evaluate=False),
+                   '*':lambda:S.Mul(a,b,evaluate=False),
+                   '/':lambda:S.Mul(a,S.Pow(b,-1,evaluate=False),evaluate=False),
+                   '^':lambda:S.Pow(a,b,evaluate=False)}[node.value]()
+        try:
+            domain=continuous_domain(value,x,bounds)
+            missing=bounds-domain
+            if missing==S.EmptySet:return value
+            if missing.is_empty is False:raise ValueError(undefined)
+            raise ValueError(unknown)
+        except (NotImplementedError,TypeError,AttributeError,ZeroDivisionError):
+            raise ValueError(unknown) from None
+    visit(tree)
+
+def _mc_expression_check(curve):
+    """Every sample of the closed draw interval is defined and finite (no pole, no gap, no complex power inside it)."""
+    _mc_expression_domain_check(curve['tree'],curve['interval'],curve['id'])
+    lo,hi=(float(value) for value in curve['interval']);n=MULTI_CURVE_EXPRESSION_SAMPLES
+    for index in range(n+1):
+        y=_mc_expression_eval(curve['tree'],lo+(hi-lo)*index/n)
+        if y is None or abs(y)>MULTI_CURVE_EXPRESSION_LIMIT:raise ValueError('MULTI_CURVE_EXPRESSION_UNDEFINED:'+curve['id'])
+
 def mc_value(curve,x_value):
     """y of a free-kind curve at x as a float (None where it is not defined); |f(x)| for an abs curve."""
     kind=curve['kind']
@@ -4733,6 +4829,9 @@ def mc_value(curve,x_value):
     elif kind=='ABSOLUTE_VALUE':
         b,k,a,c=curve['coefficients']
         value=float(a)*abs(float(k*x_value+b))+float(c)
+    elif kind=='EXPRESSION':
+        value=_mc_expression_eval(curve['tree'],x_value)
+        if value is None:return None
     else:
         radicand=curve['radicand'][0]+curve['radicand'][1]*x_value
         if radicand<0:return None
@@ -4824,6 +4923,11 @@ def _mc_free_curve(entry,ident,kind,window,look):
         if coefficients[1]==0 or coefficients[2]==0:raise ValueError(code)
         if 'domain' not in entry:raise ValueError('MULTI_CURVE_DOMAIN_INVALID:'+ident)
         curve['coefficients']=coefficients
+    elif kind=='EXPRESSION':
+        raw=entry.get('expression')
+        curve['expression']=raw.strip() if isinstance(raw,str) else None
+        curve['tree']=_mc_expression_tree(curve['expression'],'MULTI_CURVE_EXPRESSION_INVALID:'+ident)
+        if 'domain' not in entry:raise ValueError('MULTI_CURVE_DOMAIN_INVALID:'+ident)
     else:
         raw=entry.get('radicand')
         if not isinstance(raw,list) or len(raw)!=2:raise ValueError('MULTI_CURVE_COEFFICIENT_INVALID:'+ident)
@@ -4837,7 +4941,8 @@ def _mc_free_curve(entry,ident,kind,window,look):
     raw_states=entry.get('domainStates',['NONE','NONE'])
     if not isinstance(raw_states,list) or len(raw_states)!=2 or any(state not in MULTI_CURVE_DOMAIN_STATES for state in raw_states):raise ValueError('MULTI_CURVE_DOMAIN_STATE_INVALID:'+ident)
     curve['domainStates']=tuple(raw_states)
-    if 'domain' in entry:curve['interval']=_mc_interval_fractions(entry['domain'],'MULTI_CURVE_DOMAIN_INVALID:'+ident)
+    if 'domain' in entry:curve['interval']=(_mc_expression_interval if kind=='EXPRESSION' else _mc_interval_fractions)(entry['domain'],'MULTI_CURVE_DOMAIN_INVALID:'+ident)
+    if kind=='EXPRESSION':_mc_expression_check(curve)
     return curve
 
 def _mc_inverse_curve(entry,ident,source,look):
@@ -4845,6 +4950,7 @@ def _mc_inverse_curve(entry,ident,source,look):
     extra=set(entry)-MULTI_CURVE_LOOK_KEYS-{'domain'}
     if extra:raise ValueError('MULTI_CURVE_CURVE_INVALID:'+ident)
     kind=source['kind'];curve={'id':ident,'look':look,'inverseOf':source['id']}
+    if kind=='EXPRESSION':raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)
     if source.get('abs'):raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)   # |f| is not one-to-one
     if kind=='RATIONAL':
         if len(source['numerator'])!=2:raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)   # the inverse of an oblique rational is not a rational
@@ -4897,7 +5003,7 @@ def multi_curve_source(plan):
             source=by_id.get(inverse_of) if isinstance(inverse_of,str) else None
             if source is None or source.get('inverseOf') is not None:raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)
             if 'kind' in entry and entry['kind'] not in MULTI_CURVE_KINDS:raise ValueError('MULTI_CURVE_KIND_INVALID:'+ident)
-            if entry.get('kind') in ('EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE'):raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)
+            if entry.get('kind') in ('EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE','EXPRESSION'):raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)
             curve=_mc_inverse_curve(entry,ident,source,_mc_look(entry,ident,True))
             curve['intervalGiven']='domain' in entry
             if 'domain' in entry:curve['interval']=_mc_interval_fractions(entry['domain'],'MULTI_CURVE_DOMAIN_INVALID:'+ident)
@@ -5021,6 +5127,11 @@ def _mc_bbox_points(curves,window=None):
                 for edge in (lo,hi):points.append((float(edge),mc_value(curve,edge)))
                 vertex=-b/k
                 if lo<vertex<hi:points.append((float(vertex),float(c)))
+            elif kind=='EXPRESSION':
+                n=MULTI_CURVE_EXPRESSION_SAMPLES
+                for index in range(n+1):
+                    x_value=float(lo)+(float(hi)-float(lo))*index/n;value=_mc_expression_eval(curve['tree'],x_value)
+                    if value is not None:points.append((x_value,value))
             else:
                 for edge in (lo,hi):
                     value=mc_value(curve,edge)
@@ -5055,6 +5166,7 @@ def _mc_row(curve):
         row['interval']=[_mc_text(value) for value in curve['interval']]
         if curve.get('domainStates',('NONE','NONE'))!=('NONE','NONE'):row['domainStates']=list(curve['domainStates'])
         if kind in ('LINE','Y_OF_X','ABSOLUTE_VALUE'):row['coefficients']=[_mc_text(value) for value in curve['coefficients']]
+        elif kind=='EXPRESSION':row['expression']=curve['expression']
         elif kind=='RATIONAL':
             row['numerator']=[_mc_text(value) for value in curve['numerator']];row['denominator']=[_mc_text(value) for value in curve['denominator']]
             pole=-curve['denominator'][0]/curve['denominator'][1]
@@ -5188,7 +5300,7 @@ def _mc_regions(plan,curves,viewport):
             names=entry['between']
             if not isinstance(names,list) or len(names)!=2 or any(not isinstance(name,str) for name in names) or names[0]==names[1]:raise ValueError('GRAPH_REGION_FIELD_INVALID:'+region_id)
         if not {'from','to'}<=set(entry):raise ValueError('GRAPH_REGION_FIELD_INVALID:'+region_id)
-        start=_mc_fraction(entry['from'],'GRAPH_REGION_DOMAIN_INVALID:'+region_id);end=_mc_fraction(entry['to'],'GRAPH_REGION_DOMAIN_INVALID:'+region_id)
+        start=_mc_expression_end(entry['from'],'GRAPH_REGION_DOMAIN_INVALID:'+region_id);end=_mc_expression_end(entry['to'],'GRAPH_REGION_DOMAIN_INVALID:'+region_id)
         if not start<end:raise ValueError('GRAPH_REGION_DOMAIN_INVALID:'+region_id)
         boundaries=[]
         for name in names:

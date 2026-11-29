@@ -415,6 +415,11 @@ def derive(plan):
             points[pid]=value;pending_points.remove(raw);progress=True
         if not progress: raise Refuse('ELLIPSE_POINT_UNKNOWN')
     if pending_points or pending_lines: raise Refuse('ELLIPSE_POINT_UNKNOWN')
+    name_leaders=plan.get('pointNameLeader',[])
+    if (not isinstance(name_leaders,list) or any(not isinstance(pid,str) for pid in name_leaders)
+        or len(set(name_leaders))!=len(name_leaders)
+        or any(not any(raw['id']==pid and raw.get('label',True) is not False and raw.get('coordinates') is not True for raw in raw_points) for pid in name_leaders)):
+        raise Refuse('CONIC_POINT_NAME_LEADER_INVALID')
     labels={raw['id']:raw.get('label',True) for raw in raw_points}
     segments=plan.get('segments',[]) or [];polygons=plan.get('polygons',[]) or []
     for raw in segments:
@@ -886,6 +891,7 @@ def audit(plan,svg):
         if pid not in feet: errors.append('CONIC_FOOT_MISMATCH:%s:rightangle-undeclared'%pid)
 
     # --- names ------------------------------------------------------------------------------------------------------------------------------
+    name_leader_ids=set(plan.get('pointNameLeader',[]))
     coordinate_ids={raw.get('id') for raw in (plan.get('points') or []) if isinstance(raw,dict) and raw.get('coordinates') is True}
     if arch_frame is not None:
         ids=Counter(element.get('id') for element in elements if element.get('id'))
@@ -893,6 +899,29 @@ def audit(plan,svg):
     label_elements={}
     for element in elements:
         if element.get('data-label-role')=='point' and element.get('data-point'): label_elements[element.get('data-point')]=element
+    # Declared name leaders must connect visible, uniquely owned labels to their own dots.
+    parents={child:parent for parent in elements for child in parent} if name_leader_ids else {}
+    def hidden_name_element(element,stroke=False):
+        current=element
+        while current is not None:
+            style={}
+            for part in (current.get('style') or '').split(';'):
+                if ':' in part:
+                    key,value=part.split(':',1);style[key.strip().lower()]=value.strip().lower().replace('!important','').strip()
+            def attr(name):return style.get(name,(current.get(name) or '').strip().lower())
+            if (current.get('hidden') is not None or attr('display')=='none' or attr('visibility') in ('hidden','collapse')
+                or attr('opacity') in ('0','0.0','0%')
+                or stroke and (attr('stroke') in ('none','transparent') or attr('stroke-opacity') in ('0','0.0','0%'))):return True
+            current=parents.get(current)
+        return False
+    if name_leader_ids and any(element.tag==NS+'style' for element in elements):errors.append('POINT_NAME_LEADER_STYLE_UNSUPPORTED')
+    for pid in name_leader_ids:
+        candidates=[element for element in elements if element.get('data-label-role')=='point' and element.get('data-point')==pid]
+        if len(candidates)!=1:errors.append('POINT_NAME_LEADER_LABEL_INVENTORY_INVALID:%s'%pid)
+        elif (candidates[0].get('data-owner')!='ellipse-point-'+pid
+              or candidates[0].get('id')!=('label-point-' if scoped_labels or arch_frame is not None else 'point-')+pid):
+            errors.append('POINT_NAME_LEADER_LABEL_OWNER_MISMATCH:%s'%pid)
+        if candidates and hidden_name_element(candidates[0]):errors.append('POINT_NAME_LEADER_HIDDEN:%s'%pid)
     for pid,wanted in labels.items():
         if not wanted: continue
         element=label_elements.get(pid)
@@ -952,7 +981,7 @@ def audit(plan,svg):
     for raw in raw_lines:
         if raw.get('label') and raw.get('id') in lines and line_label_matches(raw['label'],lines[raw['id']]) is False: errors.append('CONIC_LINE_LABEL_VALUE_MISMATCH:%s'%raw['id'])
     named_curves={cid for cid,one in pars.items() if one.get('label')}
-    allowed_leader_keys={'measure-'+sid for sid in required_leaders}|{'line-'+lid for lid in named_lines}|{'curve-'+cid for cid in named_curves}|{'point-'+pid for pid in coordinate_ids}
+    allowed_leader_keys={'measure-'+sid for sid in required_leaders}|{'line-'+lid for lid in named_lines}|{'curve-'+cid for cid in named_curves}|{'point-'+pid for pid in coordinate_ids|name_leader_ids}
     for key in leaders_by_label:
         if key not in allowed_leader_keys: errors.append('MEASURE_LEADER_UNDECLARED:%s'%key)
 
@@ -1079,10 +1108,15 @@ def audit(plan,svg):
         length=math.hypot(x2-x1,y2-y1)
         if length<8 or length>64: errors.append('CONIC_CURVE_LABEL_MISMATCH:%s:leader-length'%cid)
         leader_clear('curve-'+cid,leader,own_curve=True)
-    # a coordinate label that sits away from its point is joined to it by a leader that starts on the label box and stops just short of the dot
-    for pid in sorted(coordinate_ids):
+    # Point-name and coordinate leaders start at the label box and stop just short of their own dot.
+    for pid in sorted(coordinate_ids|name_leader_ids):
         leader=leaders_by_label.get('point-'+pid);element=label_elements.get(pid)
+        if leader is None and pid in name_leader_ids: errors.append('POINT_NAME_LEADER_MISSING:%s'%pid)
         if leader is None or element is None or pid not in points: continue
+        if pid in name_leader_ids:
+            if leader.get('data-owner-label')!=element.get('id'):errors.append('POINT_NAME_LEADER_LABEL_OWNER_MISMATCH:%s'%pid)
+            if hidden_name_element(leader,stroke=True) or leader.get('stroke') is None:
+                errors.append('POINT_NAME_LEADER_HIDDEN:%s'%pid)
         box=_box_of(element)
         if box is None: continue
         key='point-'+pid
