@@ -520,6 +520,7 @@ window.questionBank = [
     "imageAlt": "직사각형 ABCD의 가로는 20센티미터이고 세로는 8센티미터이다. 아래 변 BC의 이동점은 오른쪽 화살표 방향으로 움직인다. 왼쪽 위 꼭짓점과 이동점을 이은 선분이 사다리꼴 APCD를 구분한다.",
     "imageCaption": "가로 20cm, 세로 8cm 직사각형 ABCD와 B에서 C로 이동하는 P, 사다리꼴 APCD를 나타낸다.",
     "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q11-problem.plan.json",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,

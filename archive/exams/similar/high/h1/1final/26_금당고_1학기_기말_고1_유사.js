@@ -663,7 +663,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-186",
     "sourceQid": 12,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q12-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q12-solution.plan.json",
     "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 네 지역 A, B, C, D가 선으로 이어진 그림으로, A와 B 사이에 2, A와 D 사이에 2, B와 C 사이에 3, B와 D 사이에 1, C와 D 사이에 2가 적혀 있고 A와 C 사이에는 선이 없다.",

@@ -170,7 +170,7 @@ window.questionBank = [
     "sourceQid": 4,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q4",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q04-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q04-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q04-solution.plan.json"
   },
   {
@@ -201,10 +201,6 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "양변에 $-1$을 곱하면서 부등호 방향을 바꾸면 $\\cos x\\le-\\dfrac12$이다.<br>$0\\le x<2\\pi$에서 $\\cos x=-\\dfrac12$인 두 각은 $\\dfrac{2\\pi}3,\\dfrac{4\\pi}3$이다.<br>단위원의 가로좌표가 $-\\dfrac12$ 이하인 부분은 그 두 각 사이이고 등호가 포함된다.<br>따라서 $\\dfrac{2\\pi}3\\le x\\le\\dfrac{4\\pi}3$이며 정답은 ③이다.",
-    "image": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q5-problem.svg",
-    "imageAlt": "0 이상 2π 미만 구간에서 y=−cos x의 그래프와 y=1/2인 수평선이 두 점에서 만난다.",
-    "imageCaption": "0≤x<2π에서 y=−cos x와 y=1/2의 그래프",
-    "imageSize": "full",
     "points": 3.3,
     "problemTypeKey": "PT_H22A_04_TRIG_EQUATION",
     "templateKey": "TPL_H22A_04_TRIG_EQUATION_101",
@@ -397,7 +393,7 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q9",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q09-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q09-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q09-solution.plan.json"
   },
   {
@@ -835,7 +831,7 @@ window.questionBank = [
     "sourceQid": 19,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q19",
-    "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q19-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q19-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q19-solution.plan.json"
   },
   {
