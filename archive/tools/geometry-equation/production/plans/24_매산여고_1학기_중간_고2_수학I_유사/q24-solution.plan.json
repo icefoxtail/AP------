@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [1, 6, -29, 19],
+    "curves": [
+      {"id": "f", "kind": "EXPONENTIAL", "base": "2", "shiftX": "1", "coefficients": ["1", "1", "1"], "domain": ["2", "5"], "color": "BLUE", "label": "f"},
+      {"id": "g", "kind": "EXPONENTIAL", "base": "2", "coefficients": ["-1", "1", "11/2"], "domain": ["2", "5"], "color": "WARM", "label": "g"}
+    ],
+    "axisTickValues": {"x": ["2", "3", "4", "5"], "y": []},
+    "regions": [{"id": "band", "between": ["f", "g"], "from": "2", "to": "5", "integerColumns": true, "fill": "LIGHT"}],
+    "overlays": {"lines": [{"id": "b", "x": "2", "style": "DASHED"}, {"id": "c", "x": "5", "style": "DASHED"}]}
+  },
+  "sourceQuote": "좌표가 모두 정수인 점의 개수를 구하고",
+  "caption": "a=1, b=2, c=5일 때 두 지수곡선 사이 정수 열의 점 수는 차례로 2, 8, 20, 44개이다.",
+  "accessibilityDescription": "x=2부터 5까지 두 지수곡선 사이의 영역과 네 정수 열을 표시하고 각 열의 정수점 개수를 계산해 보여 준다.",
+  "sourceConditions": [
+    {"id": "f", "condition": "f(x)=2^(x-1)+a이며 a=1이다.", "mappedTo": "graphPlan.curves[0].coefficients"},
+    {"id": "g", "condition": "g(x)=-2^x-a/2+6이며 a=1이다.", "mappedTo": "graphPlan.curves[1].coefficients"},
+    {"id": "range", "condition": "정수 n의 최솟값 b=2와 최댓값 c=5가 세로 경계이다.", "mappedTo": "graphPlan.regions[0].from"},
+    {"id": "integers", "condition": "x와 y가 모두 정수인 점을 정수 x열마다 센다.", "mappedTo": "graphPlan.regions[0].integerColumns"}
+  ],
+  "newVisualInformation": ["두 지수곡선의 정확한 수직 범위와 경계 x=2,5", "정수점의 각 열 개수와 실제 세는 영역"]
+}

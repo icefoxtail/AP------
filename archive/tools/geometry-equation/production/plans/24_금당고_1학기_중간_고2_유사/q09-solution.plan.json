@@ -1,0 +1,20 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric", "function": "COS", "coefficients": ["1", "1", "0"], "phasePi": "0",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["0", "2"], "states": ["CLOSED", "OPEN"]},
+    "referenceLines": [{"id": "h", "y": "-1/2", "intersectionCount": 2, "color": "BLUE"}],
+    "overlays": {"points": [{"id": "A", "curveX": "0", "coordinates": true}]},
+    "keyPoints": true, "axisTickPi": true,
+    "axisTickValues": {"x": ["2/3", "4/3"], "y": ["-1/2"]}
+  },
+  "sourceQuote": "방정식 $2\\cos^2 x - \\cos x",
+  "caption": "cos x=1에서 x=0이고 cos x=-1/2에서 x=2π/3, 4π/3이다. 오른쪽 끝 2π는 제외된다.",
+  "accessibilityDescription": "0을 포함하고 2π는 제외한 코사인곡선과 높이 -1/2의 기준선, 곡선 위 원점 쪽 교점 하나를 보여 준다.",
+  "sourceConditions": [
+    {"id": "domain", "condition": "0≤x<2π이다.", "mappedTo": "graphPlan.sourceDomain.rangePi"},
+    {"id": "h", "condition": "인수분해하면 cos x=-1/2도 얻는다.", "mappedTo": "graphPlan.referenceLines[0].y"},
+    {"id": "unit", "condition": "cos x=1의 범위 내 유일한 근은 x=0이다.", "mappedTo": "graphPlan.overlays.points[0].curveX"}
+  ],
+  "newVisualInformation": ["코사인곡선과 두 내부 교점", "시작점 x=0의 해와 열린 오른쪽 끝"]
+}

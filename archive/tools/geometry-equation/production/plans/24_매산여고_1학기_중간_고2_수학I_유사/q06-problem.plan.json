@@ -1,0 +1,22 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["5", "-6", "1"]}],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "formula": "x^2-6x+5",
+    "functionName": "f",
+    "referenceLines": [{"id": "g", "slope": "1", "intercept": "-1", "intersectionX": ["1", "6"]}],
+    "requiredPoints": [{"id": "V", "x": "3", "y": "-4", "marker": "NONE"}],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "sourceQuote": "이차함수 $f(x) = (x - 3)^2 - 4$와",
+  "caption": "주어진 포물선 f와 직선 g의 위치 관계를 보여 준다. 두 그래프의 교점 수치는 표시하지 않는다.",
+  "accessibilityDescription": "좌표평면에 위로 열린 포물선과 증가하는 직선이 교차하는 개형만 보이며 부등식의 해는 표시하지 않는다.",
+  "sourceConditions": [
+    {"id": "f", "condition": "f(x)=(x-3)^2-4이다.", "mappedTo": "graphPlan.pieces[0].coefficients"},
+    {"id": "g", "condition": "g(x)=x-1이다.", "mappedTo": "graphPlan.referenceLines[0].intercept"}
+  ],
+  "newVisualInformation": ["주어진 포물선과 직선의 정확한 형태", "문제의 답을 암시하는 정수 근·음영·좌표 라벨 없음"]
+}
