@@ -298,7 +298,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_중간_고1_유사2/q6-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점은 (2,-3)이다. 꼭짓점의 왼쪽에서는 함수값이 감소하고 오른쪽에서는 증가한다. 강조된 구간의 왼쪽 끝점은 (-2,13), 오른쪽 끝점은 (1,-2)이며 이 구간의 최댓값은 13이다.",
+    "solutionImageCaption": "축이 x=2인 포물선은 구간 -2부터 1까지 감소하므로 왼쪽 끝점 (-2,13)에서 최댓값 13을 얻는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
