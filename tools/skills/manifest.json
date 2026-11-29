@@ -20,15 +20,26 @@
       "status": "active"
     },
     {
-      "name": "apmath-visual-upgrade",
-      "path": ".codex/skills/apmath-visual-upgrade",
+      "name": "apmath-svg",
+      "path": ".agents/skills/apmath-svg",
       "entrypoint": "SKILL.md",
       "requiredFiles": [
         "SKILL.md",
         "agents/openai.yaml"
       ],
-      "scope": "visual-archive",
+      "scope": "visual-svg-engine",
       "status": "active"
+    },
+    {
+      "name": "svg-engine",
+      "path": ".claude/skills/svg-engine",
+      "entrypoint": "SKILL.md",
+      "requiredFiles": [
+        "SKILL.md"
+      ],
+      "scope": "visual-svg-engine-claude-entrypoint",
+      "status": "active",
+      "canonicalName": "apmath-svg"
     },
     {
       "name": "apmath-similar-question-pipeline",

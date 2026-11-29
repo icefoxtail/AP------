@@ -1,0 +1,6 @@
+interface:
+  display_name: "APMath SVG (engine)"
+  short_description: "문제·해설 SVG를 엔진으로: plan → 렌더 → 언어 계약 → PNG → JS·PR"
+  default_prompt: "Use $apmath-svg to make or repair AP Math problem/solution figures with the repository SVG engine only: write plan.json from the current JS, render with render-plan.mjs --accept-scored 1, run the SVG language contract, inspect the PNG, then link to JS and open a data PR."
+policy:
+  allow_implicit_invocation: true
