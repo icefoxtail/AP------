@@ -2,7 +2,8 @@
 // index.html의 STUDENT_APP_VERSION, manifest.json version,
 // student-version.json version과 반드시 같은 값으로 올린다.
 // 함께 확인할 값: index.html 정적 리소스 ?v= query.
-const STUDENT_SW_VERSION = '2026.11.28.1';
+// 한 번에: node tools/bump-student-portal-version.mjs --write (기본 dry-run)
+const STUDENT_SW_VERSION = '2026.11.29.1';
 const CACHE_NAME = `apmath-student-portal-${STUDENT_SW_VERSION}`;
 
 const APP_SHELL = [
