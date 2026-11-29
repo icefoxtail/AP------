@@ -498,7 +498,7 @@
     // --- 화면이 바뀌는 것을 따라가기 ---
     function automated() { try { return !!(root.navigator && root.navigator.webdriver); } catch (e) { return false; } }
     function anotherLayerOpen() {
-      try { return !!document.querySelector("dialog[open], [role='dialog'][aria-modal='true']:not([data-aph])"); } catch (e) { return false; }
+      try { return !!document.querySelector("dialog[open]"); } catch (e) { return false; }
     }
     function scheduleAuto() {
       root.clearTimeout(state.autoTimer);

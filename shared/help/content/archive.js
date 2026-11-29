@@ -96,7 +96,7 @@
           {
             title: "여러 시험지를 함께 출제하기",
             lines: [
-              "줄 왼쪽의 **함께 출제**를 눌러 시험지를 여러 장 고르세요.",
+              "줄 왼쪽의 **체크 칸(함께 출제)**을 눌러 시험지를 여러 장 고르세요.",
               "아래에 나타나는 **한꺼번에 출제** 단추로 한 번에 보냅니다."
             ],
             action: { label: "단추 보기", targets: [{ sel: '[data-action="multi-pick"]', hint: "출제할 시험지마다 눌러 고르세요." }] }
@@ -115,7 +115,7 @@
           { sel: ".find-grade", text: "학년 단추로 시험지를 좁힐 수 있어요." },
           { sel: '[data-action="source-output-direct"][data-mode="exam"]', text: "**시험지·해설·정답**을 눌러 원본을 열어 봅니다." },
           { sel: '[data-action="source-issue"]', text: "학생에게 낼 땐 **출제**를 누르세요." },
-          { sel: '[data-action="multi-pick"]', text: "여러 시험지를 한 번에 내려면 **함께 출제**로 고르세요." }
+          { sel: '[data-action="multi-pick"]', text: "여러 시험지를 한 번에 내려면 이 **체크 칸**으로 고르세요." }
         ]
       },
       compose: {
