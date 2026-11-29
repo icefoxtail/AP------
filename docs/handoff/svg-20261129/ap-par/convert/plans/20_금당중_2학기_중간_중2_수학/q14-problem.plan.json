@@ -1,0 +1,42 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "POLAR_POINT", "inputs": ["A", "D"], "args": {"length": {"kind": "integer", "value": "5"}, "angleDeg": {"kind": "integer", "value": "126"}, "turn": "CW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "TRANSLATE_POINT", "inputs": ["B"], "args": {"dx": {"kind": "integer", "value": "9"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "X", "op": "POLAR_POINT", "inputs": ["A", "B"], "args": {"length": {"kind": "integer", "value": "2"}, "angleDeg": {"kind": "integer", "value": "180"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "X"],
+  "hiddenPointNames": ["X"],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCD", "refs": ["C", "D"]},
+    {"id": "sDA", "refs": ["D", "A"]},
+    {"id": "sAX", "refs": ["A", "X"]}
+  ],
+  "coordinateCanvas": {"width": 560, "height": 420},
+  "planeMarks": {
+    "angles": [
+      {"id": "aX", "refs": ["X", "A", "D"], "value": 54, "label": "x", "style": "ARC", "factRole": "GIVEN"},
+      {"id": "aY", "refs": ["B", "C", "D"], "value": 126, "label": "y", "style": "ARC", "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "평행사변형 ABCD에서 변 BA의 연장선과 AD가 이루는 각 x와 꼭짓점 C의 각 y",
+  "accessibilityDescription": "평행사변형 ABCD에서 변 BA를 A 너머로 연장한 선과 AD 사이의 각을 x로, 꼭짓점 C의 내각을 y로 표시했다.",
+  "sourceConditions": [
+    {"id": "src-q14", "condition": "평행사변형 ABCD, ∠DAB:∠ADC=7:3, ∠x와 ∠y", "mappedTo": "mathPlan.nodes;planeMarks.angles"},
+    {"id": "src-figure", "condition": "원본 그림: BA의 연장선과 AD 사이의 x. 아래가 잘려 y의 자리가 보이지 않아 정답(y=126°)에 맞는 꼭짓점 C의 내각에 둔다", "mappedTo": "displaySegments;planeMarks.angles"}
+  ],
+  "newVisualInformation": [
+    "잘린 B, C를 보이고 각의 비 7:3이 실제로 성립하는 평행사변형으로 그렸다. 원본에 없는 평행 표시는 넣지 않는다."
+  ]
+}

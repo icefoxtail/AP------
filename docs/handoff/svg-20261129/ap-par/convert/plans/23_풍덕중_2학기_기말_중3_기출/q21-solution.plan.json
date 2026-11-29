@@ -1,0 +1,501 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "150",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "108",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPE",
+      "refs": [
+        "P",
+        "E"
+      ]
+    },
+    {
+      "id": "sED",
+      "refs": [
+        "E",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCR",
+      "refs": [
+        "C",
+        "R"
+      ]
+    },
+    {
+      "id": "sRB",
+      "refs": [
+        "R",
+        "B"
+      ]
+    },
+    {
+      "id": "sBS",
+      "refs": [
+        "B",
+        "S"
+      ]
+    },
+    {
+      "id": "sSA",
+      "refs": [
+        "S",
+        "A"
+      ]
+    },
+    {
+      "id": "sEQ",
+      "refs": [
+        "E",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQC",
+      "refs": [
+        "Q",
+        "C"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOR",
+      "refs": [
+        "O",
+        "R"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "triCDE",
+        "fill": "LIGHT",
+        "factRole": "CONCLUSION",
+        "shapes": [
+          {
+            "polygon": [
+              "C",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "e6",
+        "count": 1,
+        "segments": [
+          "sAP",
+          "sSA",
+          "sBS",
+          "sRB"
+        ]
+      },
+      {
+        "id": "e9",
+        "count": 2,
+        "segments": [
+          "sCR",
+          "sQC"
+        ]
+      },
+      {
+        "id": "e4",
+        "count": 3,
+        "segments": [
+          "sPE",
+          "sEQ"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAP",
+        "ownerSegment": "sAP",
+        "text": "6",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lPE",
+        "ownerSegment": "sPE",
+        "text": "x",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lCR",
+        "ownerSegment": "sCR",
+        "text": "9",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lED",
+        "ownerSegment": "sED",
+        "text": "9-x",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lEQ",
+        "ownerSegment": "sEQ",
+        "text": "x",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lQC",
+        "ownerSegment": "sQC",
+        "text": "9",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOR",
+        "ownerSegment": "sOR",
+        "text": "6",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "12",
+        "side": "LEFT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "15",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "E",
+        "D",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 580
+  },
+  "caption": "한 점에서 원에 그은 두 접선의 길이가 같음을 같은 눈금으로 묶고, 직각삼각형 CDE에서 EC=x+9, ED=9-x, CD=12로 x를 구한다.",
+  "accessibilityDescription": "직사각형 ABCD(AB=12, BC=15) 안에 사다리꼴 ABCE의 네 변에 접하는 반지름 6인 원 O와 접점 P, Q, R, S. AP=AS=BS=BR=6, CR=CQ=9, PE=EQ=x, ED=9-x이고 삼각형 CDE를 칠한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본: 직사각형 ABCD, AB=12, BC=15, AD 위의 점 E, 선분 EC, 내접원과 접점 P(AE 위), Q(EC 위), R(BC 위), S(AB 위), PE=x, A·B·D의 직각.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "dAB",
+        "dBC",
+        "lPE",
+        "rA",
+        "rB",
+        "rD"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "해설: 반지름 6, AP=AS=BS=BR=6, RC=CQ=9, EQ=x, ED=9-x, 직각삼각형 CDE에서 x=4.",
+      "mappedTo": [
+        "sOP",
+        "sOR",
+        "e6",
+        "e9",
+        "e4",
+        "lAP",
+        "lCR",
+        "lQC",
+        "lEQ",
+        "lED",
+        "lOR",
+        "triCDE"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선의 길이가 같은 쌍을 눈금 개수로 구분하고, 지름이 두 평행선 사이 거리 12임을 반지름 OP, OR 점선으로 보이며, 구하는 삼각형 CDE를 옅게 칠한다."
+  ]
+}

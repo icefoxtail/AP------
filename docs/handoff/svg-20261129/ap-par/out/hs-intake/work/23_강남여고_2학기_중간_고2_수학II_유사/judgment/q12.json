@@ -1,0 +1,68 @@
+{
+  "qid": 12,
+  "itemFingerprint": "e9b53e643534462d",
+  "solveSteps": [
+    "사잇값 정리: a-9<3<a.",
+    "3<a<12, 정수 8개이므로 ②."
+  ],
+  "solvedAnswer": "②",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-02",
+  "subUnitKey": "H15-M2-02-CONTINUITY",
+  "unitEvidence": "(사잇값 정리)",
+  "rpmRecordId": "H2-M2-RPM-012",
+  "rpmReason": "f(1)=a, f(3)=a-9 가 3 을 사이에 두는 조건을 세우는 사잇값 정리 행이다. (발문·보기 수치: 10)",
+  "problemTypeKey": "PT_INTERMEDIATE_VALUE_APPLICATION",
+  "templateKey": "TPL_IVT_VALUE_EXISTENCE_INTERVAL",
+  "typeReason": "구간 [1,3] 의 끝값과 3 을 비교하는 사잇값 정리 존재 구간 템플릿이다. (발문·보기 수치: 10)",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "\"반드시\"의 뜻으로 등호를 빼는 판단과 정수 8 개 세기가 있다. (발문·보기 수치: 10)",
+  "difficultyBoundaryFlag": "B23",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "연속",
+        "src": "stem",
+        "quote": "구간 $[1,3]$에서 연속인 함수"
+      }
+    ],
+    "goal": [
+      {
+        "term": "개수",
+        "src": "stem",
+        "quote": "정수 $a$의 개수는?"
+      }
+    ],
+    "method": [
+      {
+        "term": "사잇값정리",
+        "src": "solution",
+        "quote": "(사잇값 정리)",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "정수",
+        "src": "stem",
+        "quote": "정수 $a$의 개수는?"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "3<a<12 에서 정수 8 개로 ② 를 얻었다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

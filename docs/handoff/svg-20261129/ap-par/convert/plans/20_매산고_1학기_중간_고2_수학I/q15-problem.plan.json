@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      3,
+      -1,
+      2
+    ],
+    "curves": [
+      {
+        "id": "fR",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "3",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/3",
+          "12/5"
+        ],
+        "label": "f(x)=\\left|\\log_5 3x\\right|"
+      },
+      {
+        "id": "fL",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "-1",
+          "3",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/100",
+          "1/3"
+        ],
+        "hideLabel": true
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "5",
+        "coefficients": [
+          "1",
+          "1",
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "12/5"
+        ],
+        "label": "g(x)=\\log_5(x+2)"
+      },
+      {
+        "id": "h",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "-1",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "12/5"
+        ],
+        "label": "y=2^{-x}-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "3413/5000"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "-1/2"
+        },
+        {
+          "id": "C",
+          "x": "1/3",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "두 곡선 y=f(x), y=g(x)의 교점 A, A를 지나 y축에 평행한 직선이 곡선 y=2^(-x)-1과 만나는 점 B, y=f(x)가 x축과 만나는 점 C로 삼각형 ABC를 만들었다.",
+  "accessibilityDescription": "좌표평면에 f(x)=|log_5 3x|, g(x)=log_5(x+2), y=2^(-x)-1 세 그래프가 있다. f와 g의 오른쪽 교점 A, A 바로 아래 y=2^(-x)-1 위의 점 B, f가 x축에 닿는 점 C를 이은 삼각형 ABC가 색칠되어 있다.",
+  "newVisualInformation": [
+    "원본의 세 그래프, 점 A, B, C와 색칠한 삼각형 ABC를 그대로 옮긴다. 훼손된 원본의 끊긴 선과 흰 얼룩은 옮기지 않는다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "15. 아래 그림과 같이 두 함수 $f(x)=|\\log_5 3x|$와 $g(x)=\\log_5(x+2)$가 만나서 생기는 두 교점 중 $x$좌표가 더 큰 점을 점 $\\mathrm{A}$, 점 $\\mathrm{A}$를 지나고 $y$축에 평행한 직선과 $y=2^{-x}-1$가 만나는 점을 점 $\\mathrm{B}$, $y=f(x)$가 $x$축과 만나는 점을 점 $\\mathrm{C}$라고 할 때, $\\triangle\\mathrm{ABC}$의 넓이를 구하면? [4.9점]\n<p><img src=\"assets/images/20_매산고_1학기_중간_고2_수학I/q15.png\" class=\"question-img\" alt=\"문제 15 그림\"></p>",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

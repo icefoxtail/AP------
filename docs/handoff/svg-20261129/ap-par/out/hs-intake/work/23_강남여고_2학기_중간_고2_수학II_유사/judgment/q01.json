@@ -1,0 +1,62 @@
+{
+  "qid": 1,
+  "itemFingerprint": "f180d78344a7c258",
+  "solveSteps": [
+    "x≠2 에서 (x-2) 약분, x+5.",
+    "x→2 이면 7 이므로 ⑤."
+  ],
+  "solvedAnswer": "⑤",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-01",
+  "subUnitKey": "H15-M2-01-LIMIT",
+  "unitEvidence": "공통인수 $x-2$를 약분할 수 있다.",
+  "rpmRecordId": "H2-M2-RPM-002",
+  "rpmReason": "(x-2)(x+5)/(x-2) 의 0/0 꼴을 약분해 7 을 얻는 극한값 계산 행이다.",
+  "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+  "templateKey": "TPL_LIMIT_FACTOR_CANCEL",
+  "typeReason": "공통인수 x-2 를 약분한 뒤 대입하는 인수분해·약분 극한 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 1,
+  "difficultyConfidence": "high",
+  "difficultyReason": "약분 한 번 뒤 2+5=7 대입으로 끝난다.",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "극한",
+        "src": "stem",
+        "quote": "\\lim_{x \\to 2}"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "약분",
+        "src": "solution",
+        "quote": "공통인수 $x-2$를 약분할 수 있다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "약분 후 대입으로 7 을 얻어 ⑤ 와 맞췄다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

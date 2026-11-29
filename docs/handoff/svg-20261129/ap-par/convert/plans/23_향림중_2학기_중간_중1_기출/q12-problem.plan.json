@@ -1,0 +1,102 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "길이가 20 cm인 빨대",
+  "accessibilityDescription": "가로로 놓인 곧은 빨대 하나와 그 아래 전체 길이 20 cm를 나타낸 치수선이 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "발문: 길이가 20 cm인 빨대를 접어서 삼각형을 만든다. 원본 이미지에는 20 cm 글씨만 남아 있다.",
+      "mappedTo": [
+        "displaySegments[0]",
+        "planeMarks.dimensions[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "그림이 사라진 원본 대신 발문의 빨대 한 개와 길이 20 cm만 그린다. 삼각형이나 변의 길이는 그리지 않는다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "S1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "S1",
+    "S2"
+  ],
+  "hiddenPointNames": [
+    "S1",
+    "S2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sStraw",
+      "refs": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dStraw",
+        "from": "S1",
+        "to": "S2",
+        "label": "20",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 320
+  }
+}

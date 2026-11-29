@@ -1,0 +1,69 @@
+{
+  "qid": 15,
+  "itemFingerprint": "8aa5d5e550e2cc3b",
+  "solveSteps": [
+    "세 꼭짓점 (0,0), (0,-2), (1,2).",
+    "외심 (h,-1), h^2+1=(h-1)^2+9 에서 h=9/2.",
+    "R=√85/2 이므로 ⑤."
+  ],
+  "solvedAnswer": "⑤",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-11",
+  "subUnitKey": "H15-SA-11-CIRCLE_EQUATION",
+  "unitEvidence": "삼각형의 외접원의 반지름의 길이는?",
+  "rpmRecordId": "H1-RPM-066",
+  "rpmReason": "외심 (9/2,-1) 과 반지름 √85/2 로 원의 중심과 반지름을 정하는 원의 방정식 행이다.",
+  "problemTypeKey": "PT_CIRCLE_EQUATION",
+  "templateKey": "TM_CIRCLE_CENTER_RADIUS",
+  "typeReason": "OA=OC 로 외심 (h,-1) 을 정하고 반지름 √85/2 를 구하는 중심·반지름 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "교점 세 개, 수직이등분선 y=-1, OA=OC 계산의 세 단계다.",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "직선",
+        "src": "stem",
+        "quote": "세 직선 $x=0$, $2x-y=0$, $4x-y-2=0$으로"
+      }
+    ],
+    "goal": [
+      {
+        "term": "반지름",
+        "src": "stem",
+        "quote": "외접원의 반지름의 길이는?"
+      }
+    ],
+    "method": [
+      {
+        "term": "수직이등분선",
+        "src": "solution",
+        "quote": "선분 $AB$의 수직이등분선은 $y=-1$이므로",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "외심",
+        "src": "solution",
+        "quote": "② 외심은 각 변의 수직이등분선 위에 있다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "외심을 h=9/2 로 정해 √85/2, ⑤ 를 얻었다. 원천 난이도 4 보다 한 단계 낮게 봤다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

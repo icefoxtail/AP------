@@ -1,0 +1,57 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "10"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "37", "denominator": "10"}, {"kind": "rational", "numerator": "73", "denominator": "10"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "MIDPOINT", "inputs": ["A", "B"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lAB", "op": "LINE_THROUGH", "inputs": ["A", "B"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lAC", "op": "LINE_THROUGH", "inputs": ["A", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "pD", "op": "PERPENDICULAR_THROUGH", "inputs": ["D", "lAB"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "pE", "op": "PERPENDICULAR_THROUGH", "inputs": ["E", "lBC"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P", "op": "LINE_INTERSECTION", "inputs": ["pD", "pE"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "F", "op": "PERPENDICULAR_FOOT", "inputs": ["P", "lAC"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "E", "F", "P"],
+  "displaySegments": [
+    {"id": "sAD", "refs": ["A", "D"]},
+    {"id": "sDB", "refs": ["D", "B"]},
+    {"id": "sBE", "refs": ["B", "E"]},
+    {"id": "sEC", "refs": ["E", "C"]},
+    {"id": "sAF", "refs": ["A", "F"]},
+    {"id": "sFC", "refs": ["F", "C"]},
+    {"id": "sDP", "refs": ["D", "P"]},
+    {"id": "sEP", "refs": ["E", "P"]},
+    {"id": "sFP", "refs": ["F", "P"]},
+    {"id": "sBP", "refs": ["B", "P"]}
+  ],
+  "coordinateCanvas": {"width": 560, "height": 460},
+  "planeMarks": {
+    "equalLengths": [
+      {"id": "eAB", "count": 1, "segments": ["sAD", "sDB"]},
+      {"id": "eBC", "count": 2, "segments": ["sBE", "sEC"]}
+    ]
+  },
+  "rightAngles": [
+    {"id": "rD", "refs": ["A", "D", "P"]},
+    {"id": "rE", "refs": ["B", "E", "P"]},
+    {"id": "rF", "refs": ["C", "F", "P"]}
+  ],
+  "caption": "삼각형 ABC에서 AB, BC의 수직이등분선의 교점 P와 P에서 AC에 내린 수선의 발 F",
+  "accessibilityDescription": "삼각형 ABC에서 D는 AB의 중점, E는 BC의 중점이고 PD, PE는 각 변의 수직이등분선이다. 점 P에서 AC에 내린 수선의 발이 F이고 선분 PB가 그어져 있다.",
+  "sourceConditions": [
+    {"id": "src-q06", "condition": "AB와 BC의 수직이등분선의 교점 P, P에서 AC에 내린 수선의 발 F", "mappedTo": "mathPlan.nodes;displaySegments;rightAngles"},
+    {"id": "src-figure", "condition": "원본 그림(같은 시험지 q02.png에 온전히 남은 6번 그림): AD=DB, BE=EC 눈금, D·E·F의 직각 표시, 선분 PD·PE·PF·PB", "mappedTo": "planeMarks.equalLengths;rightAngles;displaySegments"}
+  ],
+  "newVisualInformation": [
+    "q06.png는 아래가 잘려 B, C, P가 없으므로 q02.png에 온전히 찍힌 같은 그림을 기준으로 다시 그렸다. AF=CF 같은 표시는 넣지 않는다."
+  ]
+}

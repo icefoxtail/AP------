@@ -1,0 +1,594 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A0",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B0",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A0"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D0",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A0"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-2"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C0",
+        "op": "VECTOR_SUM_POINT",
+        "inputs": [
+          "A0",
+          "B0",
+          "D0"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "temp1",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B0",
+          "C0"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A1",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "temp1",
+          "C0"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B1",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "2"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D1",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "-2"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C1",
+        "op": "VECTOR_SUM_POINT",
+        "inputs": [
+          "A1",
+          "B1",
+          "D1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "temp2",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B1",
+          "C1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A2",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "temp2",
+          "C1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C2",
+        "op": "VECTOR_SUM_POINT",
+        "inputs": [
+          "A2",
+          "B2",
+          "D2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "temp3",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B2",
+          "C2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A3",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "temp3",
+          "C2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B3",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A3"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "6"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D3",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "A3"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "-6"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C3",
+        "op": "VECTOR_SUM_POINT",
+        "inputs": [
+          "A3",
+          "B3",
+          "D3"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A0",
+    "B0",
+    "C0",
+    "D0",
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "A2",
+    "B2",
+    "C2",
+    "D2",
+    "A3",
+    "B3",
+    "C3",
+    "D3"
+  ],
+  "displaySegments": [
+    {
+      "id": "sA0B0",
+      "refs": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "id": "sB0C0",
+      "refs": [
+        "B0",
+        "C0"
+      ]
+    },
+    {
+      "id": "sC0D0",
+      "refs": [
+        "C0",
+        "D0"
+      ]
+    },
+    {
+      "id": "sD0A0",
+      "refs": [
+        "D0",
+        "A0"
+      ]
+    },
+    {
+      "id": "sA1B1",
+      "refs": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "id": "sB1C1",
+      "refs": [
+        "B1",
+        "C1"
+      ]
+    },
+    {
+      "id": "sC1D1",
+      "refs": [
+        "C1",
+        "D1"
+      ]
+    },
+    {
+      "id": "sD1A1",
+      "refs": [
+        "D1",
+        "A1"
+      ]
+    },
+    {
+      "id": "sA2B2",
+      "refs": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
+      "id": "sB2C2",
+      "refs": [
+        "B2",
+        "C2"
+      ]
+    },
+    {
+      "id": "sC2D2",
+      "refs": [
+        "C2",
+        "D2"
+      ]
+    },
+    {
+      "id": "sD2A2",
+      "refs": [
+        "D2",
+        "A2"
+      ]
+    },
+    {
+      "id": "sA3B3",
+      "refs": [
+        "A3",
+        "B3"
+      ]
+    },
+    {
+      "id": "sB3C3",
+      "refs": [
+        "B3",
+        "C3"
+      ]
+    },
+    {
+      "id": "sC3D3",
+      "refs": [
+        "C3",
+        "D3"
+      ]
+    },
+    {
+      "id": "sD3A3",
+      "refs": [
+        "D3",
+        "A3"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 420
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lA0B0",
+        "ownerSegment": "sA0B0",
+        "text": "2",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "n1",
+        "at": [
+          1,
+          -1
+        ],
+        "text": "(가)",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "n2",
+        "at": [
+          3.7321,
+          -1.7321
+        ],
+        "text": "(나)",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "n3",
+        "at": [
+          8.4641,
+          -3
+        ],
+        "text": "(다)",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "n4",
+        "at": [
+          16.6603,
+          -5.1962
+        ],
+        "text": "(라)",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "pointNames": {
+    "A0": "P",
+    "B3": "Q"
+  },
+  "hiddenPointNames": [
+    "B0",
+    "C0",
+    "D0",
+    "A1",
+    "B1",
+    "C1",
+    "D1",
+    "A2",
+    "B2",
+    "C2",
+    "D2",
+    "A3",
+    "C3",
+    "D3"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "윗변을 한 직선에 맞춰 붙인 네 정사각형 (가), (나), (다), (라)와 양 끝 점 P, Q",
+  "accessibilityDescription": "네 정사각형이 윗변을 한 직선에 맞춰 왼쪽부터 (가), (나), (다), (라) 차례로 커지며 붙어 있다. 왼쪽 위 꼭짓점이 P, 오른쪽 위 꼭짓점이 Q이고 (가)의 한 변에 2가 적혀 있다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "sourceQuote": "4개의 정사각형을 붙여서 새로운 도형을 만들었다. 이웃한 두 정사각형 중 큰 정사각형의 넓이는 작은 정사각형의 넓이의 3배이고, (가)의 한 변의 길이는 2",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "base",
+      "condition": "검증된 해설 plan(production/plans/18_연향중_1학기_중간_중3_수학/q11-solution)의 작도를 그대로 쓰고 해설용 길이 라벨 2√3, 6, 6√3은 뺀다.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 뭉개진 (가)~(라), P, Q, 2를 다시 쓴다. 정사각형 크기는 넓이 3배 조건에 맞는 실제 비율이다.",
+    "(나), (다), (라)의 변 길이와 PQ의 정답은 쓰지 않는다."
+  ]
+}

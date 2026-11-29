@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -18,
+      22,
+      -6,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "0",
+          "1/16"
+        ],
+        "domain": [
+          "-16",
+          "18"
+        ],
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "12/5",
+          "3/5"
+        ],
+        "domain": [
+          "-6",
+          "20"
+        ],
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-8",
+        "-4",
+        "8",
+        "16"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "16",
+          "y": "12",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gP",
+          "from": "P",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "아래로 볼록한 이차함수 y=f(x)의 그래프는 x축과 x=-8, x=8에서 만나고, 직선 y=g(x)는 x축과 x=-4에서 만나며 두 그래프는 x=16인 점에서 만난다.",
+  "accessibilityDescription": "좌표평면에 아래로 볼록한 포물선 y=f(x)와 오른쪽 위로 올라가는 직선 y=g(x)가 있다. 포물선의 x절편은 -8과 8, 직선의 x절편은 -4이고, 두 그래프가 만나는 점에서 x축으로 내린 점선의 발은 16이다.",
+  "newVisualInformation": [
+    "포물선 y=f(x)의 x절편 -8, 8",
+    "직선 y=g(x)의 x절편 -4",
+    "두 그래프의 교점의 x좌표 16"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 그림은 이차함수 $y=f(x)$의 그래프와 일차함수 $y=g(x)$의 그래프이다. 부등식\n$$\\log_{\\frac{1}{2}} |f(x)| > \\log_{\\frac{1}{2}} |g(x)|$$\n를 만족시키는 정수 $x$의 개수는?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

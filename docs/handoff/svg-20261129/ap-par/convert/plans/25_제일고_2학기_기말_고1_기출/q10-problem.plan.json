@@ -1,0 +1,116 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      {
+        "id": "Y",
+        "name": "X",
+        "elements": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 2
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 1
+        },
+        "to": {
+          "column": 1,
+          "element": 3
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 2
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 3
+        },
+        "to": {
+          "column": 1,
+          "element": 4
+        },
+        "style": "SOLID"
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 4
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        },
+        "style": "SOLID"
+      }
+    ],
+    "arrowGroups": [
+      {
+        "name": "f",
+        "from": "X",
+        "to": "Y"
+      }
+    ]
+  },
+  "caption": "집합 X={1,2,3,4,5}에서 X로의 함수 f의 대응을 화살표로 나타낸 그림이다.",
+  "accessibilityDescription": "왼쪽 타원 X와 오른쪽 타원 X에 각각 1, 2, 3, 4, 5가 위에서부터 있고, 위쪽에 f가 쓰인 화살표 방향으로 1은 3에, 2는 4에, 3은 1에, 4는 5에, 5는 2에 대응한다.",
+  "sourceQuote": "오른쪽 함수 $f:X\to X$에서 $(fcirc f)(2)$의 값은?",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정의역·공역 X={1,2,3,4,5}",
+      "mappedTo": "diagram.columns"
+    },
+    {
+      "id": "c2",
+      "condition": "원본 대응: f(1)=3, f(2)=4, f(3)=1, f(4)=5, f(5)=2",
+      "mappedTo": [
+        "diagram.arrows",
+        "diagram.arrowGroups"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해상도가 무너진 원본의 두 타원, 원소 1~5, 화살표 다섯 개와 이름 f, X를 그대로 옮겼다.",
+    "합성값이나 강조 경로는 넣지 않았다."
+  ]
+}

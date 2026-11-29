@@ -1,0 +1,69 @@
+{
+  "qid": 21,
+  "itemFingerprint": "da996e332bae9d92",
+  "solveSteps": [
+    "두 극한은 |f| 의 좌우 미분계수.",
+    "f(a)≠0 이면 f'(a)=0, a=(9-k)/2; 근 9, -k 는 항상 포함.",
+    "(9-k)/2=2, k=5, A={-5,2,9}, 합 6 이므로 ②. (발문·보기 수치: 11)"
+  ],
+  "solvedAnswer": "②",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-04",
+  "subUnitKey": "H15-M2-04-DERIVATIVE",
+  "unitEvidence": "우미분계수와 좌미분계수이다.",
+  "rpmRecordId": "H2-M2-RPM-017",
+  "rpmReason": "|f(x)| 의 x=a 좌우 미분계수 곱 조건으로 집합 A 를 정하는 미분가능성 행이다. (발문·보기 수치: 11)",
+  "problemTypeKey": "PT_DIFFERENTIABILITY_CONDITION",
+  "templateKey": "TPL_NONDIFFERENTIABILITY_STRUCTURE",
+  "typeReason": "(x-9)(x+k) 의 절댓값 함수가 꺾이는 점 9, -k 와 f'(a)=0 인 점을 찾는 미분불가능 구조 템플릿이다. (발문·보기 수치: 11)",
+  "newKeyProposal": null,
+  "difficultyBucket": 5,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "좌우 미분계수 해석, 경우 나누기, 2∈A 로 k=5 를 정하는 고난도다. (발문·보기 수치: 11)",
+  "difficultyBoundaryFlag": "B45",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "양수",
+        "src": "stem",
+        "quote": "$k$가 양의 상수일 때"
+      }
+    ],
+    "goal": [
+      {
+        "term": "합",
+        "src": "stem",
+        "quote": "집합 $A$의 모든 원소의 합은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "미분계수",
+        "src": "solution",
+        "quote": "우미분계수와 좌미분계수이다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "실수",
+        "src": "stem",
+        "quote": "(단, $a$는 실수)"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "A={-k,(9-k)/2,9} 에서 k=5, 합 6, ② 를 얻었다. (발문·보기 수치: 11)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

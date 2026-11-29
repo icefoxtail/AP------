@@ -1,0 +1,305 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4500000",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "4345599",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "10755736",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "4345599",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "B",
+    "C",
+    "A",
+    "D",
+    "X"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sCX",
+      "refs": [
+        "C",
+        "X"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "abac",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCA"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "a_ABD",
+        "refs": [
+          "A",
+          "B",
+          "D"
+        ],
+        "value": 22,
+        "label": "22",
+        "arcs": 1,
+        "equalGroup": 1,
+        "side": "INNER",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a_DBC",
+        "refs": [
+          "D",
+          "B",
+          "C"
+        ],
+        "value": 22,
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "side": "INNER",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a_ACD",
+        "refs": [
+          "A",
+          "C",
+          "D"
+        ],
+        "value": 68,
+        "noLabel": true,
+        "arcs": 2,
+        "equalGroup": 2,
+        "side": "INNER",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a_DCX",
+        "refs": [
+          "D",
+          "C",
+          "X"
+        ],
+        "value": 68,
+        "noLabel": true,
+        "arcs": 2,
+        "equalGroup": 2,
+        "side": "INNER",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a_BDC",
+        "refs": [
+          "B",
+          "D",
+          "C"
+        ],
+        "value": 46,
+        "noLabel": true,
+        "arcs": 3,
+        "side": "INNER",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "X"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "caption": "AB=AC인 이등변삼각형 ABC에서 BD는 ∠B의 이등분선, CD는 ∠C의 외각의 이등분선이고 ∠ABD=22°이다.",
+  "accessibilityDescription": "AB=AC인 이등변삼각형 ABC에서 BD는 ∠B의 이등분선, CD는 ∠C의 외각의 이등분선이고 ∠ABD=22°이다.",
+  "sourceConditions": [
+    {
+      "id": "f1",
+      "sourceQuote": "AB=AC",
+      "condition": "AB=AC",
+      "mappedTo": "planeMarks.equalLengths[abac]"
+    },
+    {
+      "id": "f2",
+      "sourceQuote": "∠ABD=22°",
+      "condition": "∠ABD=22°",
+      "mappedTo": "planeMarks.angles[a_ABD]"
+    },
+    {
+      "id": "f3",
+      "sourceQuote": "BD는 ∠B의 이등분선",
+      "condition": "BD는 ∠B의 이등분선",
+      "mappedTo": "planeMarks.angles[a_ABD,a_DBC].equalGroup=1"
+    },
+    {
+      "id": "f4",
+      "sourceQuote": "CD는 ∠C의 외각의 이등분선",
+      "condition": "CD는 ∠C의 외각의 이등분선",
+      "mappedTo": "planeMarks.angles[a_ACD,a_DCX].equalGroup=2"
+    },
+    {
+      "id": "f5",
+      "sourceQuote": "BC의 연장선",
+      "condition": "BC의 연장선",
+      "mappedTo": "displaySegments[sCX]"
+    },
+    {
+      "id": "f6",
+      "sourceQuote": "구하는 ∠BDC 자리",
+      "condition": "구하는 ∠BDC 자리",
+      "mappedTo": "planeMarks.angles[a_BDC]"
+    }
+  ],
+  "newVisualInformation": [],
+  "sourceFile": "archive/exams/original/middle/m2/2mid/21_향림중_2학기_중간_중2_수학.js",
+  "sourceQid": "q15",
+  "targetAxis": "problem"
+}

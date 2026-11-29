@@ -1,0 +1,63 @@
+{
+  "qid": 24,
+  "itemFingerprint": "913e8df01606365c",
+  "solveSteps": [
+    "lim f(x)/x=6 이므로 f(0)=0=A.",
+    "f'(0)=lim f(x)/x=6=B, C=3/6=1/2.",
+    "A+B+C=13/2."
+  ],
+  "solvedAnswer": "\\dfrac{13}{2}",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-03",
+  "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION",
+  "unitEvidence": "② 미분계수의 정의를 쓴다.",
+  "rpmRecordId": "H2-M2-RPM-014",
+  "rpmReason": "lim f(x)/x=6 을 f'(0) 으로 읽는 미분계수 정의 행이다. (발문·보기 수치: 13)",
+  "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+  "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+  "typeReason": "f(x)/x 의 극한을 (f(x)-f(0))/(x-0) 으로 환원하는 극한 환원 템플릿이다. (발문·보기 수치: 13)",
+  "newKeyProposal": null,
+  "difficultyBucket": 2,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "f(0)=0, f'(0)=6, 비 3/6 을 차례로 구하는 세 단계다. (발문·보기 수치: 13)",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "다항함수",
+        "src": "stem",
+        "quote": "다항함수 $f(x), g(x)$에 대하여"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "$A+B+C$의 값을 구하여라."
+      }
+    ],
+    "method": [
+      {
+        "term": "미분계수",
+        "src": "solution",
+        "quote": "② 미분계수의 정의를 쓴다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "A=0, B=6, C=1/2 로 13/2 를 얻었다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

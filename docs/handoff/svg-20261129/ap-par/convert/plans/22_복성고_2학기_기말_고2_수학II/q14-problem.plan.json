@@ -1,0 +1,42 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {"coefficients": ["0", "1", "0", "0", "-1"]}
+    ],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-0.25, 1.3],
+    "viewport": [-0.3, 1.4, -0.6, 0.62],
+    "formula": "-x^4+x",
+    "referenceCurves": [
+      {"id": "g", "pieces": [{"coefficients": ["0", "0", "0", "-1", "1"]}], "formula": "x^4-x^3", "intersectionX": ["0", "1"]},
+      {"id": "h", "coefficients": ["0", "3/4", "-3/4"], "intersectionX": ["-1/2", "0", "1"]}
+    ],
+    "requiredPoints": [
+      {"id": "O", "x": 0, "y": 0},
+      {"id": "I", "x": 1, "y": 0, "marker": "NONE"},
+      {"id": "Gm", "x": "3/4", "y": "-27/256", "marker": "NONE"},
+      {"id": "Hv", "x": "1/2", "y": "3/16", "marker": "NONE"}
+    ],
+    "axisTickValues": {"x": ["1"], "y": []},
+    "overlays": {
+      "points": [
+        {"id": "Hl", "x": "6/5", "y": "-9/50", "unnamed": true}
+      ],
+      "callouts": [
+        {"id": "ch", "point": "Hl", "text": "y=ax(1-x)", "direction": "SE"}
+      ]
+    }
+  },
+  "pointNames": {"O": "O"},
+  "caption": "두 곡선 y=x^4-x^3, y=-x^4+x와 곡선 y=ax(1-x)의 그래프이다.",
+  "accessibilityDescription": "원점 O와 점 (1, 0)에서 만나는 두 곡선 y=-x^4+x(위로 볼록하게 솟음)와 y=x^4-x^3(0과 1 사이에서 x축 아래로 처짐)이 있고, 그 사이를 원점과 (1, 0)을 지나는 포물선 y=ax(1-x)가 지난다.",
+  "newVisualInformation": [
+    "원본의 세 곡선 y=-x^4+x, y=x^4-x^3, y=ax(1-x)와 식 라벨, 원점 O, x축 눈금 1을 같은 위치 관계로 옮긴다. 포물선은 a=3/4로 그리되 a 값은 쓰지 않는다."
+  ],
+  "sourceConditions": [
+    {"id": "source", "condition": "두 곡선 y=x^4-x^3, y=-x^4+x로 둘러싸인 도형의 넓이를 곡선 f(x)=ax(1-x)가 이등분한다. (단, 0<a<1)", "mappedTo": "PRESERVED_ARCHIVE_BANK"}
+  ]
+}

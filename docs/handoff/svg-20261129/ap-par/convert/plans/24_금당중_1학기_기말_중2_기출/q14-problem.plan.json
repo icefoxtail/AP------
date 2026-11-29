@@ -1,0 +1,179 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "7"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "A",
+    "op": "POLAR_POINT",
+    "inputs": [
+     "B",
+     "C"
+    ],
+    "args": {
+     "length": {
+      "kind": "integer",
+      "value": "6"
+     },
+     "angleDeg": {
+      "kind": "integer",
+      "value": "60"
+     },
+     "turn": "CCW"
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "TRANSLATE_POINT",
+    "inputs": [
+     "A"
+    ],
+    "args": {
+     "dx": {
+      "kind": "integer",
+      "value": "7"
+     },
+     "dy": {
+      "kind": "integer",
+      "value": "0"
+     }
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "displayLines": [],
+ "displayCircles": [],
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sCD",
+   "refs": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "sAD",
+   "refs": [
+    "A",
+    "D"
+   ]
+  }
+ ],
+ "planeMarks": {
+  "angles": [
+   {
+    "id": "aA",
+    "refs": [
+     "B",
+     "A",
+     "D"
+    ],
+    "value": 120,
+    "label": "120",
+    "arcs": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aB",
+    "refs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "value": 60,
+    "label": "60",
+    "arcs": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   }
+  ],
+  "expressionLabels": [
+   {
+    "id": "tAD",
+    "ownerSegment": "sAD",
+    "text": "7",
+    "unit": "cm"
+   },
+   {
+    "id": "tBC",
+    "ownerSegment": "sBC",
+    "text": "7",
+    "unit": "cm"
+   }
+  ]
+ },
+ "caption": "사각형 ABCD에서 각 A는 120도, 각 B는 60도이고 AD와 BC의 길이는 7cm이다.",
+ "accessibilityDescription": "사각형 ABCD에서 A의 각은 120도, B의 각은 60도이고 위 변 AD와 아래 변 BC에 각각 7cm가 적혀 있다.",
+ "coordinateCanvas": {
+  "width": 480,
+  "height": 320
+ }
+}

@@ -1,0 +1,648 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "BL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "BR",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "TR",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "15"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "23",
+              "denominator": "5"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "15"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "23",
+              "denominator": "5"
+            },
+            {
+              "kind": "expression",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
+            },
+            {
+              "kind": "expression",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8",
+              "denominator": "5"
+            },
+            {
+              "kind": "expression",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "8",
+                  "denominator": "5"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "15"
+                    }
+                  ]
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "8",
+                  "denominator": "5"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "15"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "TL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "15"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "BL",
+    "BR",
+    "TR",
+    "N4",
+    "N3",
+    "N2",
+    "T3",
+    "T2",
+    "T1",
+    "TL"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sBLBR",
+      "refs": [
+        "BL",
+        "BR"
+      ]
+    },
+    {
+      "id": "sBRTR",
+      "refs": [
+        "BR",
+        "TR"
+      ]
+    },
+    {
+      "id": "sTRN4",
+      "refs": [
+        "TR",
+        "N4"
+      ]
+    },
+    {
+      "id": "sN4N3",
+      "refs": [
+        "N4",
+        "N3"
+      ]
+    },
+    {
+      "id": "sN3N2",
+      "refs": [
+        "N3",
+        "N2"
+      ]
+    },
+    {
+      "id": "sN2T3",
+      "refs": [
+        "N2",
+        "T3"
+      ]
+    },
+    {
+      "id": "sT3T2",
+      "refs": [
+        "T3",
+        "T2"
+      ]
+    },
+    {
+      "id": "sT2T1",
+      "refs": [
+        "T2",
+        "T1"
+      ]
+    },
+    {
+      "id": "sT1TL",
+      "refs": [
+        "T1",
+        "TL"
+      ]
+    },
+    {
+      "id": "sTLBL",
+      "refs": [
+        "TL",
+        "BL"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "BL",
+    "BR",
+    "TR",
+    "N4",
+    "N3",
+    "N2",
+    "T3",
+    "T2",
+    "T1",
+    "TL"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "fig",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "BL",
+              "BR",
+              "TR",
+              "N4",
+              "N3",
+              "N2",
+              "T3",
+              "T2",
+              "T1",
+              "TL"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dW",
+        "from": "BL",
+        "to": "BR",
+        "label": "sqrt(3)+sqrt(15)",
+        "side": "BELOW",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dH",
+        "from": "BR",
+        "to": "TR",
+        "label": "sqrt(15)",
+        "side": "RIGHT",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "d3",
+        "from": "N2",
+        "to": "N3",
+        "label": "3",
+        "side": "BELOW",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "l5",
+        "ownerSegment": "sN4N3",
+        "text": "sqrt(5)",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l2a",
+        "ownerSegment": "sT2T1",
+        "text": "sqrt(2)",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "l2b",
+        "ownerSegment": "sT3T2",
+        "text": "sqrt(2)",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rBL",
+      "refs": [
+        "TL",
+        "BL",
+        "BR"
+      ]
+    },
+    {
+      "id": "rBR",
+      "refs": [
+        "BL",
+        "BR",
+        "TR"
+      ]
+    },
+    {
+      "id": "rTR",
+      "refs": [
+        "BR",
+        "TR",
+        "N4"
+      ]
+    },
+    {
+      "id": "rTL",
+      "refs": [
+        "T1",
+        "TL",
+        "BL"
+      ]
+    },
+    {
+      "id": "rT2",
+      "refs": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    {
+      "id": "rT3",
+      "refs": [
+        "T2",
+        "T3",
+        "N2"
+      ]
+    },
+    {
+      "id": "rN2",
+      "refs": [
+        "T3",
+        "N2",
+        "N3"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 520
+  },
+  "caption": "가로 √3+√15, 세로 √15인 직사각형의 윗변 쪽에서 폭 3, 깊이 √5인 홈을 파되 홈의 왼쪽 위 구석에 한 변이 √2인 정사각형이 남은 도형이다.",
+  "accessibilityDescription": "회색으로 칠한 도형의 아래 변은 √3+√15, 오른쪽 변은 √15이다. 위쪽에 파인 홈은 바닥 3, 오른쪽 벽 √5이고, 홈의 왼쪽 위에 남은 작은 정사각형의 두 변에 √2가 적혀 있다. 꺾이는 모서리에는 직각 표시가 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 그림의 변 길이 √3+√15, √15, 3, √5, √2, √2와 직각",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.dimensions",
+        "planeMarks.expressionLabels",
+        "rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 위쪽 모서리를 온전히 그린다. 홈의 가로 위치(왼쪽 벽까지 8/5)는 원본 모양을 따른 예시이고 넓이에는 영향이 없다. 정답 √17은 쓰지 않는다."
+  ]
+}

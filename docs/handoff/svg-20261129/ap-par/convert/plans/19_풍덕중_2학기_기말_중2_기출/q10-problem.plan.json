@@ -1,0 +1,27 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-2, 6, -1, 4],
+    "curves": [
+      {"id": "g1", "kind": "LINE", "coefficients": ["2", "-1/2"], "domain": ["-2", "6"]},
+      {"id": "g2", "kind": "LINE", "coefficients": ["1/2", "1/4"], "domain": ["-2", "6"]}
+    ],
+    "axisTickValues": {"x": ["2"], "y": ["1"]},
+    "overlays": {
+      "points": [
+        {"id": "P", "x": "2", "y": "1", "coordinates": false, "unnamed": true}
+      ],
+      "guides": [
+        {"id": "gP", "from": "P", "axis": "BOTH"}
+      ]
+    }
+  },
+  "caption": "좌표평면의 두 직선이 한 점에서 만나고 그 교점에서 x축의 2와 y축의 1로 점선이 이어진 그림",
+  "sourceConditions": [
+    {"id": "intersect", "condition": "원본 그림: 오른쪽 아래로 내려가는 직선과 오른쪽 위로 올라가는 직선이 만나고, 교점에서 x축 눈금 2와 y축 눈금 1로 점선이 내려와 있다.", "mappedTo": ["graphPlan.curves", "graphPlan.axisTickValues", "graphPlan.overlays"]}
+  ],
+  "newVisualInformation": [
+    "원본의 두 직선 방향·절편 위치와 교점 점선만 옮기고, 직선의 식이나 a, b 값은 쓰지 않는다. 문제 그림이라 색 없이 검정으로 그린다."
+  ]
+}

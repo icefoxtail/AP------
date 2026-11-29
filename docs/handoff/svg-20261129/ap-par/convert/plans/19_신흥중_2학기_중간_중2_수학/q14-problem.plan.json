@@ -1,0 +1,52 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "6"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "POLAR_POINT", "inputs": ["B", "C"], "args": {"length": {"kind": "integer", "value": "4"}, "angleDeg": {"kind": "integer", "value": "72"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "6"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "MIDPOINT", "inputs": ["A", "D"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lBE", "op": "LINE_THROUGH", "inputs": ["B", "E"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "F", "op": "PERPENDICULAR_FOOT", "inputs": ["C", "lBE"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "E", "F"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCD", "refs": ["C", "D"]},
+    {"id": "sAE", "refs": ["A", "E"]},
+    {"id": "sED", "refs": ["E", "D"]},
+    {"id": "sBF", "refs": ["B", "F"]},
+    {"id": "sFE", "refs": ["F", "E"]},
+    {"id": "sCF", "refs": ["C", "F"]},
+    {"id": "sDF", "refs": ["D", "F"]}
+  ],
+  "coordinateCanvas": {"width": 560, "height": 400},
+  "planeMarks": {
+    "expressionLabels": [
+      {"id": "lAB", "ownerSegment": "sAB", "text": "4", "unit": "cm"},
+      {"id": "lBC", "ownerSegment": "sBC", "text": "6", "unit": "cm"}
+    ],
+    "equalLengths": [
+      {"id": "eAE", "count": 1, "segments": ["sAE", "sED"]}
+    ]
+  },
+  "rightAngles": [
+    {"id": "rF", "refs": ["B", "F", "C"]}
+  ],
+  "caption": "평행사변형 ABCD에서 변 AD의 중점 E와 점 C에서 선분 BE에 내린 수선의 발 F",
+  "accessibilityDescription": "평행사변형 ABCD에서 AB는 4cm, BC는 6cm이고 E는 AD의 중점이다. 점 C에서 선분 BE에 내린 수선의 발이 F이고 선분 CF, DF가 그어져 있다.",
+  "sourceConditions": [
+    {"id": "src-q14", "condition": "AB=4cm, BC=6cm인 평행사변형 ABCD, AD의 중점 E, 점 C에서 BE에 내린 수선의 발 F, 선분 DF", "mappedTo": "mathPlan.nodes;displaySegments;planeMarks;rightAngles"},
+    {"id": "src-figure", "condition": "원본 그림: AE=ED 눈금, F의 직각 표시, 변 AB 4cm, 변 BC 6cm 라벨", "mappedTo": "planeMarks.equalLengths;planeMarks.expressionLabels;rightAngles"}
+  ],
+  "newVisualInformation": [
+    "원본의 잘림·흐림을 없애고 E를 실제 AD의 중점, F를 실제 수선의 발로 정확히 작도했다."
+  ]
+}

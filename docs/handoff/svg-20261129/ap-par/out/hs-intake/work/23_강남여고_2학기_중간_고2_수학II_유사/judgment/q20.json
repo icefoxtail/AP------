@@ -1,0 +1,63 @@
+{
+  "qid": 20,
+  "itemFingerprint": "d065b82a9588e738",
+  "solveSteps": [
+    "수직선 y-(3t+6)=-(x-t)/3, Q(0,10t/3+6).",
+    "AP^2=10(t+2)^2, AQ^2=4+(10t/3+6)^2.",
+    "극한 10/(100/9)=9/10 이므로 ③."
+  ],
+  "solvedAnswer": "③",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-01",
+  "subUnitKey": "H15-M2-01-LIMIT",
+  "unitEvidence": "④ 분자·분모를 $t^2$으로 나누어 극한을 구한다.",
+  "rpmRecordId": "H2-M2-RPM-005",
+  "rpmReason": "AP^2/AQ^2 의 t→∞ 극한을 최고차항으로 구하는 ∞/∞ 극한 행이다.",
+  "problemTypeKey": "PT_LIMIT_VALUE_CALC",
+  "templateKey": "TPL_LIMIT_GEOMETRY_PARAMETERIZATION",
+  "typeReason": "점 P(t,3t+6), Q 를 t 의 식으로 나타내 극한을 구하는 도형 조건 극한 템플릿이다. (발문·보기 수치: AP)",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "수직선 세우기, Q 좌표, 거리 제곱, 극한의 네 단계다. (발문·보기 수치: AP)",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "직선",
+        "src": "stem",
+        "quote": "직선 $y=3x+6$ 위에 두 점"
+      }
+    ],
+    "goal": [
+      {
+        "term": "극한값",
+        "src": "stem",
+        "quote": "의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "수직",
+        "src": "solution",
+        "quote": "① 직선 $y=3x+6$에 수직인 직선의 기울기는",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "Q(0,10t/3+6) 로 비 9/10, ③ 을 확인했다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      12,
+      -20,
+      20
+    ],
+    "curves": [
+      {
+        "id": "C1",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "-10",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "11"
+        ],
+        "label": "C1"
+      },
+      {
+        "id": "C2",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "17/2"
+        ],
+        "label": "C2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "-9"
+        },
+        {
+          "id": "P",
+          "x": "9/2",
+          "y": "-71/4"
+        },
+        {
+          "id": "Q",
+          "x": "9/2",
+          "y": "55/4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AQ",
+          "from": "A",
+          "to": "Q"
+        },
+        {
+          "id": "QB",
+          "from": "Q",
+          "to": "B"
+        },
+        {
+          "id": "BP",
+          "from": "B",
+          "to": "P"
+        },
+        {
+          "id": "PA",
+          "from": "P",
+          "to": "A"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선 C1, C2가 두 점 A, B에서 만나고, A와 B 사이에서 y축에 평행한 직선이 C1, C2와 만나는 점이 각각 P, Q이다. 사각형 APBQ가 그려져 있다.",
+  "accessibilityDescription": "아래로 볼록한 포물선 C1과 위로 볼록한 포물선 C2가 y축 위의 A와 오른쪽 아래의 B에서 만난다. 두 교점 사이의 세로선 위에 아래쪽 P(C1 위)와 위쪽 Q(C2 위)가 있고, 선분 AQ, QB, BP, PA와 세로 선분 PQ가 그려져 있다.",
+  "sourceQuote": "두 포물선 $C_1:y=x^2-10x+7$, $C_2:y=-x^2+6x+7$이 두 점 $A,B$에서 만난다. $y$축에 평행하고 두 점 $A,B$ 사이를 지나는 직선을 그어 두 포물선 $C_1,C_2$와 만나는 점을 각각 $P,Q$라 할 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "C1: y=x^2-10x+7, C2: y=-x^2+6x+7, A(0,7), B(8,-9), P와 Q는 x=t (0<t<8) 위 (그림의 한 예: t=9/2, 원본 배치와 같음)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 원본을 다시 그렸다. 곡선 이름 C1, C2, 점 이름 A, B, P, Q, 사각형 APBQ와 대각선 PQ를 원본대로 옮겼고 좌표·눈금은 쓰지 않았다."
+  ]
+}

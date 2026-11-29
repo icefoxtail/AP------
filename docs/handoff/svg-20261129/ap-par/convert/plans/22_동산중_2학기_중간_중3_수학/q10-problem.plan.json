@@ -1,0 +1,160 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "ta",
+        "ownerSegment": "sCB",
+        "text": "a",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tb",
+        "ownerSegment": "sAC",
+        "text": "b",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tc",
+        "ownerSegment": "sAB",
+        "text": "c",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 460
+  },
+  "caption": "∠C=90°인 직각삼각형 ABC, BC=a, CA=b, AB=c",
+  "accessibilityDescription": "왼쪽 아래 A, 오른쪽 아래 직각 C, 오른쪽 위 B인 직각삼각형에서 밑변 b, 세로 변 a, 빗변 c",
+  "sourceQuote": "∠C=90°인 직각삼각형에서 ∠A, ∠B, ∠C의 대변의 길이를 각각 a, b, c",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "∠C=90°",
+      "mappedTo": [
+        "rC"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "BC=a(세로 변), CA=b(밑변), AB=c(빗변)",
+      "mappedTo": [
+        "ta",
+        "tb",
+        "tc"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본(왼쪽·위 잘림)과 같이 밑변 b, 오른쪽 세로 변 a, C의 직각을 옮긴다."
+  ]
+}

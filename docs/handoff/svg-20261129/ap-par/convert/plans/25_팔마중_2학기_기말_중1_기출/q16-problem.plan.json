@@ -1,0 +1,50 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "30",
+      "35",
+      "40",
+      "45",
+      "50",
+      "55"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          3,
+          6,
+          null,
+          5,
+          2
+        ]
+      }
+    ],
+    "total": 25,
+    "unknownLabels": [
+      {
+        "class": 2,
+        "label": "?"
+      }
+    ],
+    "xTitle": "기록(m)",
+    "yTitle": "학생 수(명)",
+    "grid": true
+  },
+  "caption": "학생 25명의 멀리 던지기 기록을 나타낸 히스토그램으로, 40 m 이상 45 m 미만 계급의 막대가 찢어져 보이지 않는다.",
+  "accessibilityDescription": "계급이 30 m부터 55 m까지 5 m 간격인 히스토그램이다. 막대 높이는 차례로 3, 6, 찢어진 계급, 5, 2이고 40 m 이상 45 m 미만 계급은 물음표가 쓰인 점선 윤곽으로만 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 히스토그램의 보이는 막대 도수는 3, 6, 5, 2이고 40~45 m 계급이 찢어져 있다(해설과 일치).",
+      "mappedTo": [
+        "chart.series[0].frequencies",
+        "chart.unknownLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "찢어진 윗부분 대신 찢어진 계급만 점선 윤곽과 물음표로 표시한다. 찢어진 계급의 도수(답)는 쓰지 않는다."
+  ]
+}

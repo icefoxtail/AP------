@@ -1,0 +1,295 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 560
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sHC",
+      "refs": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAO",
+        "from": "A",
+        "to": "O",
+        "label": "5",
+        "side": "LEFT",
+        "style": "BRACE",
+        "offset": "AUTO",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dOH",
+        "from": "O",
+        "to": "H",
+        "label": "4",
+        "side": "LEFT",
+        "style": "BRACE",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dAH",
+        "from": "A",
+        "to": "H",
+        "label": "9",
+        "side": "LEFT",
+        "style": "BRACE",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "tAC",
+        "ownerSegment": "sAC",
+        "text": "3sqrt(10)",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tOC",
+        "ownerSegment": "sOC",
+        "text": "5",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "tHC",
+        "ownerSegment": "sHC",
+        "text": "3",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "k",
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  "caption": "반지름 5인 구에 내접하는 원뿔을 꼭짓점 A와 구의 중심 O를 지나는 평면으로 자른 단면",
+  "accessibilityDescription": "원 O(반지름 5) 위의 A가 원뿔의 꼭짓점이고 B, C는 밑면 지름의 양 끝이다. 밑면의 중심 H에서 AH⊥BC이고 AO=5, OH=4, AH=9, OC=5, HC=3, 모선 AC=3√10이다.",
+  "sourceQuote": "반지름의 길이가 5인 구에 모선의 길이가 3√10인 원뿔이 내접할 때",
+  "sourceConditions": [
+    {
+      "id": "figure",
+      "condition": "원본: 구(원) 위 A가 원뿔의 꼭짓점, 밑면 끝 B, C가 구 위, 중심 O, AO=5, AC=3√10.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solve",
+      "condition": "해설: 밑면 중심 H, r²+h²=90, r²+(h−5)²=25에서 h=9, r=3이다.",
+      "mappedTo": [
+        "rightAngles",
+        "planeMarks.dimensions",
+        "planeMarks.expressionLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "얼룩이 심해 값이 읽기 어려운 원본 대신 축 단면을 정확한 비율(높이 9, 밑면 반지름 3)로 다시 그린다.",
+    "엔진이 구 안의 원뿔 입체를 그리지 못해(내접 입체는 원기둥 안만 지원) 원본의 밑면 타원은 지름 BC로 나타냈다. 해설은 축 단면으로 풀기 때문에 학생이 식을 세우는 데 필요한 정보는 모두 보인다.",
+    "해설 그림이므로 밑면 중심 H, 직각, OH=4, AH=9, OC=5, HC=3을 더한다."
+  ]
+}

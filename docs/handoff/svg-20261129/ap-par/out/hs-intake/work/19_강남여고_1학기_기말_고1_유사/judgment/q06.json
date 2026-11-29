@@ -1,0 +1,69 @@
+{
+  "qid": 6,
+  "itemFingerprint": "f6f7eb792c9861cd",
+  "solveSteps": [
+    "AB 기울기 (a+2)/2, BC 기울기 -a/6, 곱 -1.",
+    "a^2+2a-12=0, 판별식 13>0.",
+    "두 근의 합 -2 이므로 ①."
+  ],
+  "solvedAnswer": "①",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-10",
+  "subUnitKey": "H15-SA-10-PARALLEL_PERPENDICULAR",
+  "unitEvidence": "$\\angle B=90^{\\circ}$인 직각삼각형일 때",
+  "rpmRecordId": "H1-RPM-062",
+  "rpmReason": "AB⊥BC 에서 기울기의 곱 -1 로 a^2+2a-12=0 을 세우는 수직 조건 행이다.",
+  "problemTypeKey": "PT_LINE_RELATION",
+  "templateKey": "TPL_RELATION_PERPENDICULAR_PARAMETER",
+  "typeReason": "수직 조건 (a+2)/2·(-a/6)=-1 로 매개변수 a 를 정하는 수직 매개변수 템플릿이다. (발문·보기 수치: ABC)",
+  "newKeyProposal": null,
+  "difficultyBucket": 2,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "기울기 곱 -1 과 근과 계수의 관계 합 -2 를 잇는 두 단계다. (발문·보기 수치: ABC)",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "직각삼각형",
+        "src": "stem",
+        "quote": "인 직각삼각형일 때"
+      }
+    ],
+    "goal": [
+      {
+        "term": "합",
+        "src": "stem",
+        "quote": "모든 상수 $a$의 값의 합은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "수직",
+        "src": "solution",
+        "quote": "수직인 두 직선의 기울기의 곱은 $-1$이다.",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "근과계수의관계",
+        "src": "solution",
+        "quote": "근과 계수의 관계에 의하여 두 근의 합은 $-2$이다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "기울기 곱으로 이차방정식을 얻고 근의 합 -2 로 ① 을 골랐다. (발문·보기 수치: ABC)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

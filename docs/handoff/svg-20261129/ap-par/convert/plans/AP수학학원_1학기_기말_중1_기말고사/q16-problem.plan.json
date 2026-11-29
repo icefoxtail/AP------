@@ -1,0 +1,292 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Px",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Py",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "P",
+    "Px",
+    "Py",
+    "K1",
+    "K2"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "P",
+    "Px",
+    "Py",
+    "K1",
+    "K2"
+  ],
+  "unmarkedPointNames": [
+    "Px",
+    "Py",
+    "K1",
+    "K2"
+  ],
+  "axisTickValues": {
+    "x": [
+      -4,
+      -2,
+      2,
+      4
+    ],
+    "y": [
+      -4,
+      -2,
+      2,
+      4
+    ]
+  },
+  "displaySegments": [
+    {
+      "id": "sPPx",
+      "refs": [
+        "P",
+        "Px"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPPy",
+      "refs": [
+        "P",
+        "Py"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rPx",
+      "refs": [
+        "O",
+        "Px",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "tP",
+        "at": "P",
+        "text": "P(a,b)",
+        "labelKind": "MATH",
+        "anchor": "NE"
+      },
+      {
+        "id": "ta",
+        "at": "Px",
+        "text": "a",
+        "labelKind": "MATH",
+        "anchor": "S"
+      },
+      {
+        "id": "tb",
+        "at": "Py",
+        "text": "b",
+        "labelKind": "MATH",
+        "anchor": "W"
+      },
+      {
+        "id": "tO",
+        "at": [
+          -1.6,
+          0.9
+        ],
+        "text": "원점",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tx",
+        "at": [
+          1.8,
+          0.9
+        ],
+        "text": "x축",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "ty",
+        "at": [
+          -0.9,
+          3.6
+        ],
+        "text": "y축",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 520
+  },
+  "caption": "좌표평면 위의 점 A와 좌표가 (a, b)인 점, 원점과 x축, y축을 나타낸 그림이다.",
+  "accessibilityDescription": "눈금 -4부터 4까지인 좌표평면에 점 A가 x좌표 -2, y좌표 -2인 곳에 있고, 좌표가 (a,b)인 점에서 x축과 y축에 점선 수선을 그어 x축에 a, y축에 b를 표시했다. 원점, x축, y축 이름이 적혀 있다.",
+  "sourceQuote": "다음은 좌표와 좌표평면에 대한 설명이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "원본 왼쪽 패널의 점 A(-2,-2)와 눈금, 원점·x축·y축 이름; 오른쪽 패널의 P(a,b)와 점선 수선, 눈금 a, b",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "tP",
+        "ta",
+        "tb",
+        "tO",
+        "tx",
+        "ty",
+        "sPPx",
+        "sPPy",
+        "rPx"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "저해상도 콜라주의 두 좌표평면을 한 좌표평면으로 합쳐 다시 그린다. 원본 왼쪽 위의 다른 그림 조각(곡선)은 이 문항과 관계없어 빼고, 보기의 참·거짓(정답)은 표시하지 않는다."
+  ]
+}

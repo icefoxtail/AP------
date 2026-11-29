@@ -1,0 +1,43 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "8"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "8"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "8"}, {"kind": "integer", "value": "8"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "2464543859858", "denominator": "1000000000000"}, {"kind": "rational", "numerator": "5535456140142", "denominator": "1000000000000"}]}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "E"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCD", "refs": ["C", "D"]},
+    {"id": "sDA", "refs": ["D", "A"]},
+    {"id": "sAE", "refs": ["A", "E"]},
+    {"id": "sEC", "refs": ["E", "C"]},
+    {"id": "sBE", "refs": ["B", "E"]},
+    {"id": "sDE", "refs": ["D", "E"]}
+  ],
+  "coordinateCanvas": {"width": 520, "height": 460},
+  "planeMarks": {
+    "angles": [
+      {"id": "aBEC", "refs": ["B", "E", "C"], "value": 69, "label": "69", "style": "ARC", "factRole": "GIVEN"},
+      {"id": "aEDA", "refs": ["E", "D", "A"], "value": 24, "noLabel": true, "style": "ARC", "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "정사각형 ABCD의 대각선 AC 위의 점 E와 선분 BE, DE",
+  "accessibilityDescription": "정사각형 ABCD에서 대각선 AC 위에 점 E가 있고 선분 BE와 DE가 그어져 있다. ∠BEC는 69°이고 ∠EDA에 값 없는 각 표시가 있다.",
+  "sourceConditions": [
+    {"id": "src-q20", "condition": "정사각형 ABCD, 대각선 AC 위의 점 E, ∠BEC=69°, 구하는 각 ∠EDA", "mappedTo": "mathPlan.nodes;planeMarks.angles"},
+    {"id": "src-figure", "condition": "원본 그림: 대각선 AC, 선분 BE·DE, E의 69°(흐림), D의 각 표시(값 없음)", "mappedTo": "displaySegments;planeMarks.angles"}
+  ],
+  "newVisualInformation": [
+    "아래가 잘린 B, C와 흐린 69° 라벨을 또렷이 보이고 E를 ∠BEC=69°가 되는 대각선 위 자리에 놓았다."
+  ]
+}

@@ -1,0 +1,12 @@
+function edit(file,id,upd,img){const f=base+file;let t=fs.readFileSync(f,'utf8');
+ global.window={};eval(t);const q=window.questionBank.find(q=>q.id==id);
+ const m0=new RegExp('\n( +)"id": '+id+',\n').exec(t);const ind=m0[1];
+ const nx=new RegExp('\n'+ind+'"id": '+(id+1)+',\n').exec(t);const a=m0.index,b=nx?nx.index:t.length;
+ let blk=t.slice(a,b);
+ for(const [k,v] of Object.entries(upd)){
+  const oldS='"'+k+'": '+JSON.stringify(q[k],null,2).split('\n').join('\n'+ind);
+  const n=blk.split(oldS).length-1; if(n!==1)throw new Error(file+' '+k+' matches '+n);
+  blk=blk.replace(oldS,()=>'"'+k+'": '+JSON.stringify(v,null,2).split('\n').join('\n'+ind));}
+ if(img&&!q.image){blk=blk.replace(m0[0],'\n'+ind+'"id": '+id+',\n'+ind+'"image": "'+img+'",\n');}
+ t=t.slice(0,a)+blk+t.slice(b);
+ fs.writeFileSync(f,t);global.window={};eval(t);const q2=window.questionBank.find(q=>q.id==id);console.log(file,id,'ok',q2.answer,q2.image,window.questionBank.length);}

@@ -1,0 +1,326 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "LY",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LD",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "K",
+          "LY"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C2",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "K",
+          "LD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k0",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "K"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "10"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "10"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C2"
+        ],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "10"
+              }
+            ]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "C2",
+          "C1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "Q",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "C1",
+          "C2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "K",
+    "C1",
+    "C2",
+    "P",
+    "Q"
+  ],
+  "hiddenPointNames": [
+    "K"
+  ],
+  "pointNames": {
+    "C1": "C_1",
+    "C2": "C_2",
+    "P": "P'",
+    "Q": "Q'"
+  },
+  "coordinateLabels": [
+    "C1",
+    "C2",
+    "P",
+    "Q"
+  ],
+  "displayLines": [
+    "LD"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "LD",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "displayCircles": [
+    "k0",
+    "k1",
+    "k2"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPC1",
+      "refs": [
+        "P",
+        "C1"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sC1C2",
+      "refs": [
+        "C1",
+        "C2"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sC2Q",
+      "refs": [
+        "C2",
+        "Q"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "e1",
+        "count": 1,
+        "segments": [
+          "sPC1",
+          "sC1C2",
+          "sC2Q"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 560
+  },
+  "caption": "원 (x-1)²+(y+2)²=10을 y축, 직선 y=x에 대칭이동한 두 원의 중심 C₁, C₂와, 두 중심을 지나는 직선 위에서 거리가 가장 먼 P′, Q′을 나타낸다.",
+  "accessibilityDescription": "원래 원(중심 (1,-2), y축과 1, -5에서 만남)과, 이를 y축에 대칭이동한 원(중심 C₁(-1,-2)), 직선 y=x에 대칭이동한 원(중심 C₂(-2,1))이 반지름 √10으로 그려져 있다. P′(0,-5), C₁, C₂, Q′(-3,4)이 한 직선 위에 있고 세 구간에 같은 길이 표시가 있다.",
+  "sourceQuote": "원 $(x-1)^2+(y+2)^2=10$ 위를 움직이는 두 점 $P$, $Q$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 (x-1)^2+(y+2)^2=10, 중심 (1,-2), 반지름 √10",
+      "mappedTo": [
+        "K",
+        "k0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P′의 자취: y축 대칭인 원, 중심 C₁(-1,-2)",
+      "mappedTo": [
+        "C1",
+        "k1",
+        "LY"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "Q′의 자취: y=x 대칭인 원, 중심 C₂(-2,1)",
+      "mappedTo": [
+        "C2",
+        "k2",
+        "LD"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "P′Q′의 최댓값 = 반지름 + C₁C₂ + 반지름 = 3√10",
+      "mappedTo": [
+        "P",
+        "Q",
+        "sPC1",
+        "sC1C2",
+        "sC2Q",
+        "e1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 원과 y절편(1, -5)을 옮기고, 해설의 두 자취 원, 대칭축 y=x, 최대 거리를 이루는 P′, Q′과 같은 길이 세 구간을 더했다."
+  ]
+}

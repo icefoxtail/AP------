@@ -1,0 +1,63 @@
+{
+  "qid": 15,
+  "itemFingerprint": "b607f51895a950ce",
+  "solveSteps": [
+    "(가)와 연속성으로 f(2)=3.",
+    "분자를 f(2+3h){f(2+h/3)-f(2)} 로 묶어 3·(1/3)f'(2)=5.",
+    "f'(2)=5 이므로 ①."
+  ],
+  "solvedAnswer": "①",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-03",
+  "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION",
+  "unitEvidence": "③ 미분계수의 정의 꼴로 바꾼다.",
+  "rpmRecordId": "H2-M2-RPM-014",
+  "rpmReason": "f(2+h/3)-f(2) 를 h/3 으로 맞춰 미분계수로 바꾸는 미분계수 정의 행이다.",
+  "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+  "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+  "typeReason": "분자를 f(2+3h) 로 묶어 (1/3)f'(2) 로 환원하는 극한 환원 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "f(2)=3 확인, 묶기, 1/3 보정의 세 단계다.",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "다항함수",
+        "src": "stem",
+        "quote": "다항함수 $f(x)$가 다음 조건을 만족시킬 때"
+      }
+    ],
+    "goal": [
+      {
+        "term": "미분계수",
+        "src": "stem",
+        "quote": "$f'(2)$의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "미분계수",
+        "src": "solution",
+        "quote": "③ 미분계수의 정의 꼴로 바꾼다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "3·(1/3)f'(2)=5 에서 f'(2)=5, ① 을 얻었다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "qid": 24,
+  "itemFingerprint": "8933ec62e8c37dfb",
+  "solveSteps": [
+    "a>0 이고 D/4=9-a(a-8)<0.",
+    "(a-9)(a+1)>0 에서 a<-1 또는 a>9.",
+    "공통 범위 a>9. (발문·보기 수치: ax)"
+  ],
+  "solvedAnswer": "a>9",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-08",
+  "subUnitKey": "H15-SA-08-QUADRATIC_INEQUALITY",
+  "unitEvidence": "이차부등식 $ax^2+6x+a-8>0$이 모든 실수 $x$에 대하여 성립할 때",
+  "rpmRecordId": "H1-RPM-047",
+  "rpmReason": "모든 실수 x 에서 ax^2+6x+a-8>0 이 성립하는 조건 a>0, D<0 을 쓰는 절대부등식 행이다.",
+  "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+  "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_GLOBAL_PARAMETER",
+  "typeReason": "항상 성립 조건 a>0, (a-9)(a+1)>0 으로 a>9 를 정하는 항상 성립 매개변수 템플릿이다. (발문·보기 수치: ax)",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "두 조건 a>0, D<0 을 세우고 공통 범위 a>9 를 고르는 문항이다. (발문·보기 수치: ax)",
+  "difficultyBoundaryFlag": "B23",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "이차부등식",
+        "src": "stem",
+        "quote": "이차부등식 $ax^2+6x+a-8>0$이"
+      }
+    ],
+    "goal": [
+      {
+        "term": "범위",
+        "src": "stem",
+        "quote": "실수 $a$의 값의 범위를 구하시오."
+      }
+    ],
+    "method": [
+      {
+        "term": "판별식",
+        "src": "solution",
+        "quote": "② 판별식 조건을 푼다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "실수",
+        "src": "stem",
+        "quote": "모든 실수 $x$에 대하여"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "판별식 조건을 풀어 a>9 를 얻었다. (발문·보기 수치: ax)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

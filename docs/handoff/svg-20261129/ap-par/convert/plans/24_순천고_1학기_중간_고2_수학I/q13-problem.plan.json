@@ -1,0 +1,323 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "semi",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "E",
+    "M",
+    "T"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "OA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "OT",
+      "refs": [
+        "O",
+        "T"
+      ]
+    },
+    {
+      "id": "TB",
+      "refs": [
+        "T",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcAB",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "arcAE",
+        "circle": "semi",
+        "center": "M",
+        "from": "A",
+        "to": "E",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "angles": [
+      {
+        "id": "AOB",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 30,
+        "label": "pi/6",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dOB",
+        "from": "O",
+        "to": "B",
+        "label": "6",
+        "side": "ABOVE",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "nameC",
+        "at": [
+          5.25,
+          2.15
+        ],
+        "text": "C",
+        "labelKind": "MATH"
+      }
+    ],
+    "regions": [
+      {
+        "id": "hatched",
+        "fill": "LIGHT",
+        "pattern": "HATCH",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "loop": {
+              "start": "O",
+              "steps": [
+                {
+                  "to": "T"
+                },
+                {
+                  "to": "A",
+                  "arc": {
+                    "center": "M",
+                    "side": "MINOR"
+                  }
+                },
+                {
+                  "to": "O"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 360
+  },
+  "hiddenPointNames": [
+    "M",
+    "T"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "반지름이 6이고 중심각이 π/6인 부채꼴 OAB 안에, 선분 OA 위의 점 E와 A를 지름의 양 끝으로 하고 선분 OB에 접하는 반원 C가 있다. 선분 OA, 선분 OB의 접점까지, 반원 C의 호로 둘러싸인 부분에 빗금이 그어져 있다.",
+  "accessibilityDescription": "중심 O, 반지름 6, 중심각 π/6인 부채꼴 OAB가 있다. 선분 OA 위의 점 E에서 A까지를 지름으로 하는 반원 C가 위쪽으로 그려져 선분 OB에 접한다. 점 O에서 OB를 따라 접점까지, 접점에서 반원의 호를 따라 A까지, 다시 A에서 O까지 둘러싸인 부분에 빗금이 그어져 있고, 반원의 왼쪽 호(E에서 접점까지)는 빗금 안에 선으로 보인다.",
+  "newVisualInformation": [
+    "부채꼴 OAB(반지름 6, 중심각 π/6)",
+    "선분 EA를 지름으로 하고 OB에 접하는 반원 C",
+    "원본과 같은 빗금 영역: O-접점-반원 호-A로 둘러싸인 부분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "그림과 같이 반지름의 길이가 $6$이고 중심각의 크기가 $\\frac{\\pi}{6}$인 부채꼴 $\\mathrm{OAB}$가 있다. 선분 $\\mathrm{OA}$ 위의 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{EA}$를 지름으로 하고 선분 $\\mathrm{OB}$에 접하는 반원을 $\\mathrm{C}$라고 할 때, 부채꼴 $\\mathrm{OAB}$의 넓이를 $T_1$, 색칠된 부분의 넓이를 $T_2$라 할 때, $T_1-T_2$의 값을 구하시오.\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_수학I/q13.png\" width=\"320\" /></div>",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

@@ -1,0 +1,499 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "90"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "128"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "S1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "24"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q1",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "S1"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "128"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "18"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "S2"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "24"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q2",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "S2"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S3",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "128"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "306"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c3",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "S3"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "24"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q3",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "S3"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S4",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "128"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "234"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c4",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "S4"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "24"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q4",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "S4"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S5",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "128"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "162"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c5",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "S5"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "24"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q5",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "S5"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "S1",
+    "Q1",
+    "S2",
+    "Q2",
+    "S3",
+    "Q3",
+    "S4",
+    "Q4",
+    "S5",
+    "Q5"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+  ],
+  "displaySegments": [],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "rS1",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "Q1",
+              "steps": [
+                {
+                  "to": "Q1",
+                  "arc": {
+                    "center": "S1",
+                    "side": "FULL"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rS2",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "Q2",
+              "steps": [
+                {
+                  "to": "Q2",
+                  "arc": {
+                    "center": "S2",
+                    "side": "FULL"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rS3",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "Q3",
+              "steps": [
+                {
+                  "to": "Q3",
+                  "arc": {
+                    "center": "S3",
+                    "side": "FULL"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rS4",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "Q4",
+              "steps": [
+                {
+                  "to": "Q4",
+                  "arc": {
+                    "center": "S4",
+                    "side": "FULL"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "rS5",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "Q5",
+              "steps": [
+                {
+                  "to": "Q5",
+                  "arc": {
+                    "center": "S5",
+                    "side": "FULL"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 420,
+    "height": 420
+  },
+  "hiddenPointNames": [
+    "O",
+    "S1",
+    "Q1",
+    "S2",
+    "Q2",
+    "S3",
+    "Q3",
+    "S4",
+    "Q4",
+    "S5",
+    "Q5"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "원 모양의 탁자 둘레에 자리 5개가 같은 간격으로 놓여 있다.",
+  "accessibilityDescription": "원 모양의 탁자 바깥쪽에 회색 원으로 나타낸 자리 5개가 같은 간격으로 둘러 놓여 있고, 그중 하나는 맨 위에 있다.",
+  "newVisualInformation": [
+    "원 모양 탁자",
+    "같은 간격으로 놓인 자리 5개"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다섯 명이 둘러앉을 수 있는 원 모양의 탁자와 두 학생 $\\mathrm{A}, \\mathrm{B}$를 포함한 7명의 학생이 있다. 7명의 학생 중에서 $\\mathrm{A}, \\mathrm{B}$를 포함하여 5명을 선택하고 이 5명의 학생 모두를 일정한 간격으로 탁자에 둘러앉게 할 때, $\\mathrm{A}$와 $\\mathrm{B}$가 이웃하게 되는 경우의 수는? (단, 회전하여 일치하는 것은 같은 것으로 본다.)\n\n<div class=\"diagram-box\"><img src=\"assets/images/24_순천고_1학기_중간_고2_확률과통계/q09.png\" width=\"260\" /></div>",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -1,
+   9,
+   -2,
+   18
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "kind": "Y_OF_X",
+    "coefficients": [
+     "0",
+     "8",
+     "-1"
+    ],
+    "domain": [
+     "0",
+     "8"
+    ],
+    "label": "y=-x^2+bx"
+   }
+  ],
+  "axisTickValues": {
+   "x": [],
+   "y": []
+  },
+  "overlays": {
+   "lines": [
+    {
+     "id": "sym",
+     "x": "4",
+     "label": "x=4",
+     "style": "DASHED"
+    }
+   ],
+   "points": [
+    {
+     "id": "A",
+     "x": "2",
+     "y": "12"
+    },
+    {
+     "id": "B",
+     "x": "2",
+     "y": "0"
+    },
+    {
+     "id": "C",
+     "x": "6",
+     "y": "0"
+    },
+    {
+     "id": "D",
+     "x": "6",
+     "y": "12"
+    }
+   ],
+   "segments": [
+    {
+     "id": "AB",
+     "from": "A",
+     "to": "B"
+    },
+    {
+     "id": "BC",
+     "from": "B",
+     "to": "C"
+    },
+    {
+     "id": "CD",
+     "from": "C",
+     "to": "D"
+    },
+    {
+     "id": "DA",
+     "from": "D",
+     "to": "A"
+    }
+   ]
+  }
+ },
+ "caption": "직선 x=4를 축으로 하는 포물선과 직사각형 ABCD이다.",
+ "accessibilityDescription": "좌표평면에 위로 볼록한 포물선과 대칭축 x=4가 그려져 있고, 포물선과 x축 사이에 직사각형 ABCD가 놓여 있다.",
+ "newVisualInformation": [
+  "대칭축 x=4",
+  "포물선과 x축 사이에 내접하는 직사각형 ABCD"
+ ],
+ "sourceConditions": [
+  {
+   "id": "source",
+   "condition": "아래 그림과 같이 두 점 $\\text{A}, \\text{D}$는 직선 $x = 4$를 축으로 하는 이차함수 $y = -x^2 + bx$의 그래프 위에 있고, 두 점 $\\text{B}, \\text{C}$는 $x$축 위에 있다. 이때 직사각형 $\\text{ABCD}$의 둘레의 길이가 최대일 때, $\\overline{\\text{AB}}$의 길이는 얼마인가? [5점]",
+   "mappedTo": "PRESERVED_ARCHIVE_BANK"
+  }
+ ],
+ "coordinateCanvas": {
+  "width": 720,
+  "height": 600
+ }
+}

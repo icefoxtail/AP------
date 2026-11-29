@@ -1,0 +1,420 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "평행한 두 직선 l, m 사이에서 두 번 꺾인 선에 30°, x-10°, x+20°, x가 표시되어 있다.",
+  "accessibilityDescription": "위에 직선 l, 아래에 직선 m이 가로로 평행하다. 왼쪽 위에서 l을 지나 오른쪽 아래로 내려온 선이 오른쪽에서 꺾여 왼쪽 아래로, 다시 왼쪽에서 꺾여 오른쪽 아래로 내려가 m을 지난다. l과 첫 선분 사이에 30°, 오른쪽 꺾인 점에 x-10°, 왼쪽 꺾인 점에 x+20°, m과 마지막 선분 사이 왼쪽 위에 x가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "l∥m이고 꺾인 선이 l 위의 점에서 시작해 오른쪽, 왼쪽에서 한 번씩 꺾여 m과 만난다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원본 각: l과 첫 선분 30°, 오른쪽 꺾인 점 x-10°, 왼쪽 꺾인 점 x+20°, m과 마지막 선분이 이루는 왼쪽 위의 각 x.",
+      "mappedTo": [
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "겹쳐 있던 x-10°와 x+20° 라벨을 각자 자기 꼭짓점에 떼어 놓고 각 표시를 제자리에 둔다. x의 값은 쓰지 않는다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P",
+          "L2"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "R",
+          "P"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "50"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "S",
+          "R"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "80"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineSQ",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "S",
+          "Q1"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineM",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "M1",
+          "M2"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lineSQ",
+          "lineM"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "P",
+          "R"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "6",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Q",
+          "S"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "4",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "R",
+    "S",
+    "Q",
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "T",
+    "U"
+  ],
+  "hiddenPointNames": [
+    "P",
+    "R",
+    "S",
+    "Q",
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "T",
+    "U"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sL",
+      "refs": [
+        "L1",
+        "L2"
+      ]
+    },
+    {
+      "id": "sM",
+      "refs": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "id": "sTP",
+      "refs": [
+        "T",
+        "P"
+      ]
+    },
+    {
+      "id": "sPR",
+      "refs": [
+        "P",
+        "R"
+      ]
+    },
+    {
+      "id": "sRS",
+      "refs": [
+        "R",
+        "S"
+      ]
+    },
+    {
+      "id": "sSQ",
+      "refs": [
+        "S",
+        "Q"
+      ]
+    },
+    {
+      "id": "sQU",
+      "refs": [
+        "Q",
+        "U"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a30",
+        "refs": [
+          "L2",
+          "P",
+          "R"
+        ],
+        "value": 30,
+        "label": "30",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aR",
+        "refs": [
+          "P",
+          "R",
+          "S"
+        ],
+        "value": 50,
+        "label": "x-10",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aS",
+        "refs": [
+          "R",
+          "S",
+          "Q"
+        ],
+        "value": 80,
+        "label": "x+20",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aQ",
+        "refs": [
+          "S",
+          "Q",
+          "M1"
+        ],
+        "value": 60,
+        "label": "x",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "nameL",
+        "at": [
+          8,
+          10.6
+        ],
+        "text": "l",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "nameM",
+        "at": [
+          8,
+          0.6
+        ],
+        "text": "m",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 460
+  }
+}

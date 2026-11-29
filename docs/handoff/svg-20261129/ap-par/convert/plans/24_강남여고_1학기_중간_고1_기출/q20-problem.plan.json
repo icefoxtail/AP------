@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2.5,
+      -1,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "31/50",
+          "-7/10",
+          "3"
+        ],
+        "domain": [
+          "-7/5",
+          "8/5"
+        ],
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "7/2",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "-4/5": "α",
+        "6/5": "β"
+      }
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "m",
+          "x": "1/5",
+          "label": "x=(α+β)/2"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-4/5",
+          "y": "31/10"
+        },
+        {
+          "id": "B",
+          "x": "6/5",
+          "y": "41/10"
+        },
+        {
+          "id": "C",
+          "x": "-4/5",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "6/5",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "1/5",
+          "y": "3/5"
+        },
+        {
+          "id": "Q",
+          "x": "1/5",
+          "y": "18/5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C",
+          "dashed": true
+        },
+        {
+          "id": "BD",
+          "from": "B",
+          "to": "D",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "포물선 y=f(x)와 직선 y=g(x)가 두 점 A(α, f(α)), B(β, f(β))에서 만나고, 직선 x=(α+β)/2가 두 그래프와 만나는 점이 P, Q이다. A, B에서 x축에 내린 점선의 발이 C, D이다.",
+  "accessibilityDescription": "아래로 볼록한 포물선 y=f(x)와 오른쪽 위로 완만하게 올라가는 직선 y=g(x)가 왼쪽의 A와 오른쪽의 B에서 만난다. A, B에서 x축으로 점선이 내려와 C(α), D(β)에 닿는다. y축 바로 오른쪽의 세로선 x=(α+β)/2가 포물선과 P, 직선과 Q에서 만나며 Q가 P보다 위에 있다.",
+  "sourceQuote": "이차식 $f(x)=3x^2+px+q$와 일차식 $g(x)$에 대하여 그림과 같이 이 두 함수 $y=f(x)$와 $y=g(x)$의 그래프가 두 점 $A(\\alpha,f(\\alpha))$, $B(\\beta,f(\\beta))$에서 만나고, 직선 $x=\\frac{\\alpha+\\beta}{2}$가 두 그래프와 만나는 점을 각각 $P,Q$라 하자.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)=3x^2+px+q, g(x)는 일차식, f-g=3(x-α)(x-β), PQ=3 (그림의 한 예: α=-4/5, β=6/5, g(x)=x/2+7/2, f(x)=3x^2-7x/10+31/50)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays",
+        "graphPlan.axisTickLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "거친 스캔 원본을 다시 그렸다. 식 라벨 y=f(x), y=g(x), x=(α+β)/2, 점 이름 A, B, C, D, P, Q, 문자 눈금 α, β, 점선 AC, BD를 원본대로 옮겼고 수치 눈금·좌표는 쓰지 않았다."
+  ]
+}

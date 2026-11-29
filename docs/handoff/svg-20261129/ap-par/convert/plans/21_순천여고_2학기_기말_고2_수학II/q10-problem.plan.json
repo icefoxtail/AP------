@@ -1,0 +1,36 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {"coefficients": ["3", "-4", "1"]}
+    ],
+    "sourceDomain": {"kind": "INTERVAL", "range": ["0", "21/5"], "states": ["CLOSED", "CLOSED"]},
+    "requiredPoints": [
+      {"id": "V", "x": "2", "y": "-1", "marker": "NONE"}
+    ],
+    "axisScale": {"x": 1, "y": "1/2"},
+    "axisTitles": {"x": "t", "y": "x(t)"},
+    "axisTickValues": {"x": [], "y": []},
+    "axisTickLabels": {"x": {"1": "a", "3": "b", "21/5": "c"}},
+    "overlays": {
+      "points": [
+        {"id": "O", "x": "0", "y": "0"},
+        {"id": "C", "axis": "x", "value": "21/5", "unnamed": true},
+        {"id": "P", "curveX": "21/5", "unnamed": true}
+      ],
+      "segments": [
+        {"id": "sCP", "from": "C", "to": "P", "dashed": true}
+      ]
+    }
+  },
+  "pointNames": {"O": "O"},
+  "caption": "수직선 위를 움직이는 점 P의 시각 t에서의 위치 x(t)의 그래프이다.",
+  "accessibilityDescription": "가로축은 t, 세로축은 x(t)이고 원점 O가 표시되어 있다. 양수에서 시작해 내려오는 아래로 볼록한 곡선이 t축과 a에서 만나고, a와 b 사이에서 가장 낮아진 뒤 b에서 다시 t축과 만나 c까지 올라가며, t가 c인 곳에서 곡선까지 점선 수선이 그어져 있다.",
+  "newVisualInformation": [
+    "원본처럼 x(0)>0에서 시작해 t=a, t=b에서 t축과 만나고 a와 b 사이에 가장 낮은 점이 하나 있으며, t=c에서 곡선까지 점선이 그어진 그래프이다."
+  ],
+  "sourceConditions": [
+    {"id": "source", "condition": "수직선 위를 움직이는 점 P의 시각 t에서의 위치 x(t)의 그래프가 오른쪽 그림과 같다. ㄱ. 0<t<c에서 원점을 두 번 지난다. ㄴ. a<t<b에서 한 방향으로만 움직인다. ㄷ. 0<t<c에서 운동 방향이 두 번 바뀐다.", "mappedTo": "PRESERVED_ARCHIVE_BANK"}
+  ]
+}

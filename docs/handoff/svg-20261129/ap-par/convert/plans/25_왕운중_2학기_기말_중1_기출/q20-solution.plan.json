@@ -1,0 +1,83 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "series": [
+      {
+        "name": "A학교",
+        "relativeFrequencies": [
+          "0.12",
+          "0.24",
+          "0.36",
+          "0.24",
+          "0.04"
+        ]
+      },
+      {
+        "name": "B학교",
+        "relativeFrequencies": [
+          "0.10",
+          "0.16",
+          "0.22",
+          "0.38",
+          "0.14"
+        ]
+      }
+    ],
+    "xTitle": "독서량(권)",
+    "yTitle": "상대도수",
+    "grid": true,
+    "highlightClasses": [
+      {
+        "class": 1,
+        "tone": 1
+      }
+    ],
+    "highlightPoints": [
+      {
+        "series": 0,
+        "class": 2,
+        "tone": 2,
+        "showValue": true
+      }
+    ]
+  },
+  "caption": "A학교의 찢어진 4권 이상 5권 미만 상대도수는 1-(0.12+0.24+0.24+0.04)=0.36이다. 3권 이상 4권 미만은 A학교 100×0.24=24명, B학교 200×0.16=32명이다.",
+  "accessibilityDescription": "A학교(실선)와 B학교(점선)의 독서량 상대도수 다각형이다. A학교는 0.12, 0.24, 0.36, 0.24, 0.04이고 B학교는 0.10, 0.16, 0.22, 0.38, 0.14이다. 3권 이상 4권 미만 계급의 두 점과 복원한 A학교의 0.36 점이 강조되어 있다.",
+  "sourceQuote": "다음 그래프는 A학교 학생 100명과 B학교 학생 200명의 일주일 평균 독서량에 대한 상대도수의 분포를 도수분포다각형으로 나타낸 것인데",
+  "sourceConditions": [
+    {
+      "id": "A",
+      "condition": "A학교 상대도수 0.12, 0.24, (찢어짐 0.36), 0.24, 0.04",
+      "mappedTo": [
+        "chart.series[0]",
+        "chart.highlightPoints"
+      ]
+    },
+    {
+      "id": "B",
+      "condition": "B학교 상대도수 0.10, 0.16, 0.22, 0.38, 0.14",
+      "mappedTo": [
+        "chart.series[1]"
+      ]
+    },
+    {
+      "id": "compare",
+      "condition": "해설 ①: 3권 이상 4권 미만 계급 비교",
+      "mappedTo": [
+        "chart.highlightClasses"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "검은 얼룩으로 깨진 원본 다각형을 다시 그리고, 상대도수의 합이 1인 조건으로 복원한 A학교 0.36과 비교 계급을 강조한다."
+  ]
+}

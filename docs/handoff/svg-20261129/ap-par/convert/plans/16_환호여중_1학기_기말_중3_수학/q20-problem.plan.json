@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-2",
+          "-1"
+        ],
+        "domain": [
+          "-33/10",
+          "13/10"
+        ]
+      }
+    ],
+    "viewport": [
+      -4,
+      2,
+      -2,
+      5
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "1"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "두 점 (-3, 0), (1, 0)을 지나는 위로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "그래프가 두 점 (1, 0), (-3, 0)을 지난다",
+      "mappedTo": [
+        "f",
+        "axisTickValues.x"
+      ]
+    },
+    {
+      "id": "shape",
+      "condition": "원본처럼 위로 볼록하고 y절편이 양수이다",
+      "mappedTo": [
+        "f"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 잘린 발문 조각과 아래 잘림을 없앤다. 곡선은 예(a=-1)로 그리고 식 글자는 쓰지 않는다."
+  ],
+  "sourceQuote": "이차함수 $y=ax^2+bx+c$의 그래프가 아래 그림과 같이 두 점 $(1, 0)$, $(-3, 0)$을 지날 때"
+}

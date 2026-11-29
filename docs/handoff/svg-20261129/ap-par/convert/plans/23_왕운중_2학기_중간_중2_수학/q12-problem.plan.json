@@ -1,0 +1,336 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bd",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "68"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Cd",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "68"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "Bd"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "Cd"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lB",
+          "lC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bB",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bC",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "B",
+          "C",
+          "A"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bB",
+          "bC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bB2",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "I",
+          "B",
+          "C"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bC2",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "B",
+          "C",
+          "I"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Ip",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bB2",
+          "bC2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "I",
+    "Ip"
+  ],
+  "pointNames": {
+    "Ip": "I'"
+  },
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sBI",
+      "refs": [
+        "B",
+        "I"
+      ]
+    },
+    {
+      "id": "sIC",
+      "refs": [
+        "I",
+        "C"
+      ]
+    },
+    {
+      "id": "sBIp",
+      "refs": [
+        "B",
+        "Ip"
+      ]
+    },
+    {
+      "id": "sIpC",
+      "refs": [
+        "Ip",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aX",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 44,
+        "label": "x",
+        "style": "ARC",
+        "arcs": 1
+      },
+      {
+        "id": "a146",
+        "refs": [
+          "B",
+          "Ip",
+          "C"
+        ],
+        "value": 146,
+        "label": "146",
+        "style": "ARC",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 560
+  },
+  "caption": "삼각형 ABC의 내심 I와 삼각형 IBC의 내심 I′을 B, C와 이었고, ∠BI′C=146°, ∠A=x이다.",
+  "accessibilityDescription": "꼭짓점 A가 위에 있는 삼각형 ABC 안에 내심 I가 있고, 그 아래에 삼각형 IBC의 내심 I'이 있다. B와 C를 I, I'과 각각 이었다. A의 각에는 x, I'에서 B와 C를 바라보는 각에는 146도가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "incenter",
+      "condition": "I는 △ABC의 내심(∠B, ∠C 이등분선의 교점)",
+      "mappedTo": [
+        "bB",
+        "bC",
+        "I",
+        "sBI",
+        "sIC"
+      ]
+    },
+    {
+      "id": "incenter2",
+      "condition": "I'은 △IBC의 내심",
+      "mappedTo": [
+        "bB2",
+        "bC2",
+        "Ip",
+        "sBIp",
+        "sIpC"
+      ]
+    },
+    {
+      "id": "angles",
+      "condition": "∠BI'C=146°이고 ∠A=x (대표 배치는 이등변, ∠A=44°이므로 ∠BI'C가 정확히 146°)",
+      "mappedTo": [
+        "a146",
+        "aX"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 원본의 x, 146° 표식과 I, I′ 위치를 정확한 내심 작도로 다시 그린다. 정답 44°는 쓰지 않는다."
+  ],
+  "sourceQuote": "점 $I$는 $\\triangle ABC$의 내심이고, 점 $I'$은 $\\triangle IBC$의 내심이다."
+}

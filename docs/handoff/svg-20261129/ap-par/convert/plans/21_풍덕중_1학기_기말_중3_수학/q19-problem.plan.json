@@ -1,0 +1,91 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-7",
+      "-6",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1.4,
+      7.5
+    ],
+    "viewport": [
+      -2.2,
+      8.6,
+      -17.6,
+      5.4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "curveX": "0"
+        },
+        {
+          "id": "B",
+          "curveX": "3"
+        },
+        {
+          "id": "C",
+          "curveX": "7"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "OABC",
+          "points": [
+            "O",
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O",
+    "A": "A",
+    "B": "B",
+    "C": "C"
+  },
+  "caption": "이차함수 y=x²-6x-7의 그래프와 y축 교점 A, 꼭짓점 B, x축의 양의 부분과의 교점 C로 만든 사각형 OABC",
+  "accessibilityDescription": "아래로 볼록한 포물선이 y축과 점 A에서, x축의 양의 부분과 점 C에서 만나고 꼭짓점은 B이다. 원점 O와 A, B, C를 차례로 이은 사각형이 그려져 있다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "sourceQuote": "이차함수 y = x^2 - 6x - 7의 그래프",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "points",
+      "sourceQuote": "y축과 만나는 점 A, 꼭짓점 B, x축의 양의 부분과 만나는 점 C(7,0)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "quad",
+      "sourceQuote": "□OABC",
+      "mappedTo": "graphPlan.overlays.polygons"
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 위·왼쪽과 흐린 점 이름 O, A, B, C를 다시 그린다.",
+    "A, B의 좌표와 넓이 정답은 쓰지 않는다."
+  ]
+}

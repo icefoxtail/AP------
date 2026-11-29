@@ -1,0 +1,68 @@
+{
+  "qid": 17,
+  "itemFingerprint": "df85796e4131638a",
+  "solveSteps": [
+    "두 접선이 수직이면 CT1PT2 는 정사각형, CP^2=2r^2.",
+    "CP^2=25+25=50, r^2=25, r=5 이므로 ④."
+  ],
+  "solvedAnswer": "④",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "SELF_CONTAINED",
+  "figureEvidence": "좌표평면에 원 $(x-2)^2+(y-1)^2=r^2$과",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-11",
+  "subUnitKey": "H15-SA-11-TANGENT",
+  "unitEvidence": "점 $P$에서 이 원에 그은 두 접선이 서로 수직일 때",
+  "rpmRecordId": "H1-RPM-071",
+  "rpmReason": "원 밖의 점 P(7,6) 에서 그은 두 접선 조건으로 r=5 를 구하는 접선 행이다. (발문·보기 수치: 4.5)",
+  "problemTypeKey": "PT_CIRCLE_TANGENT",
+  "templateKey": "TPL_CIRCLE_TANGENT_RIGHT_TRIANGLE",
+  "typeReason": "접점에서의 직각 ∠CT1P=90° 로 정사각형을 만들어 CP^2=2r^2=50 을 쓰는 접점 직각 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "정사각형 구조를 보는 아이디어 하나와 50=2r^2 계산이다.",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "원",
+        "src": "stem",
+        "quote": "좌표평면에 원 $(x-2)^2+(y-1)^2=r^2$과"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "양수 $r$의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "정사각형",
+        "src": "solution",
+        "quote": "한 변이 $r$인 정사각형이다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "양수",
+        "src": "stem",
+        "quote": "양수 $r$의 값은?"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "정사각형에서 CP^2=2r^2 로 r=5, ④ 를 얻었다. 원천 4 보다 한 단계 낮게 봤다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

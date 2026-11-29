@@ -1,0 +1,46 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Bx", "op": "TRANSLATE_POINT", "inputs": ["B"], "args": {"dx": {"kind": "integer", "value": "1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "A", "op": "POLAR_POINT", "inputs": ["B", "Bx"], "args": {"length": {"kind": "integer", "value": "3"}, "angleDeg": {"kind": "integer", "value": "76"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Ax", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "C", "op": "POLAR_POINT", "inputs": ["A", "Ax"], "args": {"length": {"kind": "integer", "value": "5"}, "angleDeg": {"kind": "rational", "numerator": "71", "denominator": "2"}, "turn": "CW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "7"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Ex", "op": "TRANSLATE_POINT", "inputs": ["E"], "args": {"dx": {"kind": "integer", "value": "1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "POLAR_POINT", "inputs": ["E", "Ex"], "args": {"length": {"kind": "integer", "value": "3"}, "angleDeg": {"kind": "integer", "value": "76"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Dx", "op": "TRANSLATE_POINT", "inputs": ["D"], "args": {"dx": {"kind": "integer", "value": "1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "F", "op": "POLAR_POINT", "inputs": ["D", "Dx"], "args": {"length": {"kind": "integer", "value": "5"}, "angleDeg": {"kind": "rational", "numerator": "71", "denominator": "2"}, "turn": "CW"}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E", "F"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]},
+    {"id": "sDE", "refs": ["D", "E"]},
+    {"id": "sEF", "refs": ["E", "F"]},
+    {"id": "sFD", "refs": ["F", "D"]}
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {"id": "dAB", "from": "A", "to": "B", "label": "3", "unit": "cm", "side": "LEFT", "style": "BRACE"},
+      {"id": "dAC", "from": "A", "to": "C", "label": "5", "unit": "cm", "side": "ABOVE", "style": "BRACE"},
+      {"id": "dDE", "from": "D", "to": "E", "label": "3", "unit": "cm", "side": "LEFT", "style": "BRACE"},
+      {"id": "dDF", "from": "D", "to": "F", "label": "5", "unit": "cm", "side": "ABOVE", "style": "BRACE"}
+    ]
+  },
+  "caption": "두 삼각형 ABC와 DEF에서 AB=DE=3cm, AC=DF=5cm로 표시되어 있다.",
+  "sourceConditions": [
+    {"id": "c1", "condition": "AB=DE=3cm, AC=DF=5cm", "mappedTo": ["mathPlan.nodes", "planeMarks.dimensions", "caption"]}
+  ],
+  "newVisualInformation": [],
+  "coordinateCanvas": {"width": 680, "height": 340},
+  "sourceQuote": "다음 그림과 같은 두 삼각형에서 AB=DE=3cm, AC=DF=5cm일 때",
+  "accessibilityDescription": "왼쪽 삼각형 ABC는 꼭짓점 A가 위, B와 C가 아래에 있고 AB에 3cm, AC에 5cm가 적혀 있다. 오른쪽 삼각형 DEF는 꼭짓점 D가 위, E와 F가 아래에 있고 DE에 3cm, DF에 5cm가 적혀 있다."
+}

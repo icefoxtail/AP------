@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3/2",
+          "11/2"
+        ],
+        "label": "y=x^2-4x-5"
+      }
+    ],
+    "viewport": [
+      -2,
+      6,
+      -10,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-5"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-9"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "y=x^2-4x-5의 그래프와 꼭짓점 C, x축과 만나는 점 A, y축과 만나는 점 B로 이루어진 삼각형 ABC이다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이차함수 y=x^2-4x-5의 그래프",
+      "mappedTo": [
+        "f"
+      ]
+    },
+    {
+      "id": "pts",
+      "condition": "꼭짓점 C, x축과 만나는 점 A(원본처럼 오른쪽), y축과 만나는 점 B",
+      "mappedTo": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "tri",
+      "condition": "삼각형 ABC",
+      "mappedTo": [
+        "AB",
+        "BC",
+        "CA"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 아래가 잘려 안 보이던 꼭짓점 C와 점 B, 삼각형 ABC를 발문대로 보인다.",
+    "좌표와 넓이(정답)는 쓰지 않는다."
+  ],
+  "sourceQuote": "다음 그림은 이차함수 $y=x^2-4x-5$의 그래프이다. 이 그래프의 꼭짓점을 $C$, 포물선이 $x$축과 만나는 점을 $A$라 하고 $y$축과 만나는 점을 $B$라 할 때"
+}

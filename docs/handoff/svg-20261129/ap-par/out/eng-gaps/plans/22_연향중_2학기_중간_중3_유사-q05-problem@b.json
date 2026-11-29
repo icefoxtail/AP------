@@ -1,0 +1,312 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "1"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "F",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "1"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "POLAR_POINT",
+    "inputs": [
+     "A",
+     "D"
+    ],
+    "args": {
+     "length": {
+      "kind": "integer",
+      "value": "1"
+     },
+     "angleDeg": {
+      "kind": "integer",
+      "value": "50"
+     },
+     "turn": "CCW"
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "ADL",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "A",
+     "D"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "ACL",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "A",
+     "C"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "TANL",
+    "op": "PERPENDICULAR_THROUGH",
+    "inputs": [
+     "D",
+     "ADL"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "B",
+    "op": "PERPENDICULAR_FOOT",
+    "inputs": [
+     "C",
+     "ADL"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "E",
+    "op": "LINE_INTERSECTION",
+    "inputs": [
+     "ACL",
+     "TANL"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "CIRC",
+    "op": "CIRCLE_CENTER_RADIUS",
+    "inputs": [
+     "A"
+    ],
+    "args": {
+     "radius": {
+      "kind": "integer",
+      "value": "1"
+     }
+    },
+    "outputType": "CIRCLE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ]
+ },
+ "planeMarks": {
+  "arcs": [
+   {
+    "id": "arcADF",
+    "circle": "CIRC",
+    "center": "A",
+    "from": "D",
+    "to": "F",
+    "side": "MINOR"
+   }
+  ],
+  "angles": [
+   {
+    "id": "ax",
+    "refs": [
+     "D",
+     "A",
+     "C"
+    ],
+    "value": 50,
+    "label": "x",
+    "arcs": 1,
+    "factRole": "GIVEN",
+    "labelKind": "MATH"
+   },
+   {
+    "id": "ay",
+    "refs": [
+     "A",
+     "C",
+     "B"
+    ],
+    "value": 40,
+    "label": "y",
+    "arcs": 1,
+    "factRole": "GIVEN",
+    "labelKind": "MATH"
+   },
+   {
+    "id": "az",
+    "refs": [
+     "A",
+     "E",
+     "D"
+    ],
+    "value": 40,
+    "label": "z",
+    "arcs": 1,
+    "factRole": "GIVEN",
+    "labelKind": "MATH"
+   }
+  ]
+ },
+ "caption": "반지름이 1인 사분원 A에서 각 x, y, z와 선분 BC, AB, DE",
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "displayLines": [],
+ "displayCircles": [
+  "CIRC"
+ ],
+ "displaySegments": [
+  {
+   "id": "AE",
+   "refs": [
+    "A",
+    "E"
+   ]
+  },
+  {
+   "id": "AD",
+   "refs": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "id": "AF",
+   "refs": [
+    "A",
+    "F"
+   ]
+  },
+  {
+   "id": "BC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "DE",
+   "refs": [
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "CA",
+   "refs": [
+    "C",
+    "A"
+   ]
+  }
+ ],
+ "rightAngles": [
+  {
+   "id": "rB",
+   "refs": [
+    "C",
+    "B",
+    "A"
+   ]
+  },
+  {
+   "id": "rD",
+   "refs": [
+    "E",
+    "D",
+    "A"
+   ]
+  }
+ ],
+ "accessibilityDescription": "반지름이 1인 사분원에서 C의 반지름과 수선 B, 접선 위 교점 E로 x, y, z를 나타낸다.",
+ "sourceQuote": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\angle\\mathrm{CAB} = x$, $\\angle\\mathrm{ACB} = y$, $\\angle\\mathrm{AED} = z$일 때, 다음 중 옳지 않은 것은?",
+ "sourceConditions": [
+  {
+   "id": "source",
+   "condition": "아래 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\angle\\mathrm{CAB} = x$, $\\angle\\mathrm{ACB} = y$, $\\angle\\mathrm{AED} = z$일 때, 다음 중 옳지 않은 것은?",
+   "mappedTo": "PRESERVED_ARCHIVE_BANK"
+  },
+  {
+   "id": "figure-layout",
+   "condition": "C의 50도 방향은 레거시 플랜의 도형 배치값이며 문제의 주어진 각으로 표시하지 않는다.",
+   "mappedTo": "mathPlan.nodes[C]; planeMarks.angles[ax]"
+  },
+  {
+   "id": "layout-choice",
+   "condition": "C의 50도 방사 위치는 기호각 x를 그리기 위한 기존 도식 배치이며, 원문에서 각의 크기로 주어진 조건이 아니다. 그림에 35도를 수치로 표기하지 않는다.",
+   "mappedTo": "mathPlan.nodes[C]"
+  }
+ ],
+ "newVisualInformation": [
+  "반지름이 1인 사분원에서 접선과 반지름 방향을 이용해 x, y, z를 나타낸다.",
+  "C의 방사 위치는 도식 배치용이며 수치 각도로 표시하지 않는다."
+ ]
+}

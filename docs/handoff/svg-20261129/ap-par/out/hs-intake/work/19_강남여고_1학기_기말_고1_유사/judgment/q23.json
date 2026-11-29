@@ -1,0 +1,69 @@
+{
+  "qid": 23,
+  "itemFingerprint": "02b56938727867e5",
+  "solveSteps": [
+    "내분점 D=((14+6)/5,(-18+3)/5)=(4,-3).",
+    "외분점 E=((14-6)/(-1),(-18-3)/(-1))=(-8,21).",
+    "중점 (-2,9)."
+  ],
+  "solvedAnswer": "(-2,9)",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-09",
+  "subUnitKey": "H15-SA-09-GEOMETRY_APPLICATION",
+  "unitEvidence": "$2:3$으로 내분하는 점과 외분하는 점을",
+  "rpmRecordId": "H1-RPM-055",
+  "rpmReason": "2:3 내분점 (4,-3) 과 외분점 (-8,21) 을 구하는 내분·외분 행이다.",
+  "problemTypeKey": "PT_COORD_SECTION",
+  "templateKey": "TPL_SECTION_INTERNAL",
+  "typeReason": "선분 AB 를 2:3 으로 내분·외분하는 공식을 그대로 쓰는 내분점 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 2,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "내분·외분 공식과 중점 (-2,9) 을 차례로 쓰는 공식 적용 문항이다. (발문·보기 수치: AB)",
+  "difficultyBoundaryFlag": "B23",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "선분",
+        "src": "stem",
+        "quote": "선분 $AB$를 $2:3$으로"
+      }
+    ],
+    "goal": [
+      {
+        "term": "중점",
+        "src": "stem",
+        "quote": "선분의 중점의 좌표를 구하시오."
+      }
+    ],
+    "method": [
+      {
+        "term": "내분점",
+        "src": "solution",
+        "quote": "① $2:3$으로 내분하는 점 $D$를 구한다.",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "외분점",
+        "src": "solution",
+        "quote": "② $2:3$으로 외분하는 점 $E$를 구한다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "D(4,-3), E(-8,21) 의 중점 (-2,9) 로 정답과 맞췄다. 원천 3 보다 낮게 봤다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

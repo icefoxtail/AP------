@@ -1,0 +1,58 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "1/2",
+    "coefficients": [
+      "16",
+      "1",
+      "-4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      5
+    ],
+    "viewport": [
+      -1,
+      6,
+      -6,
+      13
+    ],
+    "hideLabels": [
+      "formula"
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "지수함수 y=f(x)의 그래프가 가로축의 눈금 2를 지나고 직선 y=-4에 한없이 가까워지는 모습을 보여 준다.",
+  "accessibilityDescription": "가로축 눈금 2와 세로축 눈금 -4가 있으며, 오른쪽으로 갈수록 y=-4에 가까워지는 지수 곡선이 점 (2, 0)을 지나는 모양이 보인다.",
+  "newVisualInformation": [
+    "곡선이 점 (2, 0)을 지난다",
+    "직선 y = -4에 점근하는 모양이 표시된다"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[서답형2(단답형2)]  \n함수 $y=\\log_{\\frac{1}{2}} kx$ ($k$는 양의 실수)의 그래프를 $x$축의 방향으로 $m$만큼 평행이동한 후 직선 $y=x$에 대하여 대칭이동시킨 함수를 $y=f(x)$라 하자. 함수 $y=f(x)$의 그래프가 점 $(2, 0)$을 지나고 점근선이 직선 $y=-4$일 때, $k+m$의 값을 구하시오.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

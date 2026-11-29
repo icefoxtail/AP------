@@ -1,0 +1,62 @@
+{
+  "qid": 9,
+  "itemFingerprint": "2ce3e912a484addf",
+  "solveSteps": [
+    "f(x)=(x-1)(x-3)Q(x)+5x+2.",
+    "f(3x) 를 x-1 로 나눈 나머지는 f(3)=17 이므로 ④."
+  ],
+  "solvedAnswer": "④",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-02",
+  "subUnitKey": "H15-SA-02-REMAINDER_FACTOR",
+  "unitEvidence": "나머지정리에 의하여 $x=1$을 넣은 값이다.",
+  "rpmRecordId": "H1-RPM-010",
+  "rpmReason": "(x-1)(x-3) 으로 나눈 나머지 5x+2 에서 f(3)=17 을 얻는 고차식 조건 행이다.",
+  "problemTypeKey": "PT_H1_REMAINDER_THEOREM",
+  "templateKey": "TPL_H1_REMAINDER_COMPOSITE_DIVISOR",
+  "typeReason": "f(3x) 의 나머지를 f(3) 으로 바꾸고 (x-1)(x-3) 나눗셈식에서 17 을 얻는 합성 제수 나머지 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 2,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "f(3x) 를 f(3) 으로 바꾸는 한 번의 전환이 있는 두 단계 문항이다. (발문·보기 수치: 3.5)",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "다항식",
+        "src": "stem",
+        "quote": "다항식 $f(x)$를"
+      }
+    ],
+    "goal": [
+      {
+        "term": "나머지",
+        "src": "stem",
+        "quote": "$x-1$로 나눈 나머지는?"
+      }
+    ],
+    "method": [
+      {
+        "term": "나머지정리",
+        "src": "solution",
+        "quote": "나머지정리에 의하여 $x=1$을 넣은 값이다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "f(3)=15+2=17 로 ④ 를 확인했다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

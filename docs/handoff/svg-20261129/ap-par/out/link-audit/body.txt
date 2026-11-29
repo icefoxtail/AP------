@@ -1,0 +1,7 @@
+## 내용
+- 교재(백발백중 공통수학2) 16개 파일의 해설/문제 SVG 651개가 저장소 루트 `assets/images`에 오배치되어 JS 참조가 끊겨 있었음 -> `archive/assets/images`로 이동(기존 파일 덮어쓰기 없음).
+- plan과 SVG 자산은 있는데 JS가 가리키지 않던 95칸(엔진 SVG, EXEMPT/UNSUPPORTED/비엔진 제외)을 `image`/`solutionImage` + Alt/Caption/Size로 연결.
+- 확인: 연결 95/95 파싱·경로 존재, 표본 PNG 10장 육안 확인, archive-inline-image-readiness/archive-solution-image 테스트 통과.
+- 남음: 루트 assets/images 잔여(구판 중복 256개 중 203개는 내용이 다름) 정리는 보류.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

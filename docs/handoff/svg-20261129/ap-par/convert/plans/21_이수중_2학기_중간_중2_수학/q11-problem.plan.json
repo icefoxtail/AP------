@@ -1,0 +1,302 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "10"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "vB",
+    "op": "POLAR_POINT",
+    "inputs": [
+     "B",
+     "C"
+    ],
+    "args": {
+     "length": {
+      "kind": "integer",
+      "value": "1"
+     },
+     "angleDeg": {
+      "kind": "integer",
+      "value": "55"
+     },
+     "turn": "CCW"
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "vC",
+    "op": "POLAR_POINT",
+    "inputs": [
+     "C",
+     "B"
+    ],
+    "args": {
+     "length": {
+      "kind": "integer",
+      "value": "1"
+     },
+     "angleDeg": {
+      "kind": "integer",
+      "value": "65"
+     },
+     "turn": "CW"
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lB",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "B",
+     "vB"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lC",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "C",
+     "vC"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "A",
+    "op": "LINE_INTERSECTION",
+    "inputs": [
+     "lB",
+     "lC"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "M1",
+    "op": "MIDPOINT",
+    "inputs": [
+     "B",
+     "C"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "M2",
+    "op": "MIDPOINT",
+    "inputs": [
+     "A",
+     "B"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lBC",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "B",
+     "C"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lAB",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "A",
+     "B"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "p1",
+    "op": "PERPENDICULAR_THROUGH",
+    "inputs": [
+     "M1",
+     "lBC"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "p2",
+    "op": "PERPENDICULAR_THROUGH",
+    "inputs": [
+     "M2",
+     "lAB"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "O",
+    "op": "LINE_INTERSECTION",
+    "inputs": [
+     "p1",
+     "p2"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "O"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sCA",
+   "refs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "id": "sOA",
+   "refs": [
+    "O",
+    "A"
+   ]
+  },
+  {
+   "id": "sOB",
+   "refs": [
+    "O",
+    "B"
+   ]
+  },
+  {
+   "id": "sOC",
+   "refs": [
+    "O",
+    "C"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "planeMarks": {
+  "angles": [
+   {
+    "id": "a25",
+    "refs": [
+     "B",
+     "A",
+     "O"
+    ],
+    "value": 25,
+    "label": "25",
+    "arcs": 1,
+    "style": "ARC",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "a30",
+    "refs": [
+     "O",
+     "B",
+     "C"
+    ],
+    "value": 30,
+    "label": "30",
+    "arcs": 1,
+    "style": "ARC",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "coordinateCanvas": {
+  "width": 480,
+  "height": 420
+ },
+ "caption": "삼각형 ABC의 외심 O와 세 꼭짓점을 이은 선분",
+ "accessibilityDescription": "외심 O를 세 꼭짓점과 잇고, ∠BAO=25°, ∠OBC=30°를 표시한다.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "점 O는 △ABC의 외심이고 ∠BAO=25°, ∠OBC=30°일 때, ∠OAC의 크기는?",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본 얼룩을 제거하고 25°·30°가 정확히 성립하는 삼각형(∠A=60°, ∠B=55°, ∠C=65°)으로 작도.",
+  "기존 plan의 OA=OB=OC 눈금과 x 표시는 원본에 없어 뺐다."
+ ]
+}

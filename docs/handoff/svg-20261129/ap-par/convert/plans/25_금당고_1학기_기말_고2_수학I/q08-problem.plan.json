@@ -1,0 +1,103 @@
+{
+  "capability": "solid-figure-v1",
+  "sourceQuote": "높이가 9인 원기둥의 윗면의 원의 둘레에 세 점 $A, B, C$를 잡아 삼각형 $ABC$를 만들었더니 $c=5$, $A=70^{\\circ}$, $B=50^{\\circ}$",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 2.886751,
+      "height": 9
+    }
+  ],
+  "space": {
+    "points": [
+      {
+        "id": "A",
+        "at": [
+          -1.355248,
+          2.54885,
+          9
+        ]
+      },
+      {
+        "id": "B",
+        "at": [
+          -1.529745,
+          -2.448104,
+          9
+        ]
+      },
+      {
+        "id": "C",
+        "at": [
+          2.745464,
+          0.892055,
+          9
+        ]
+      }
+    ],
+    "segments": [
+      {
+        "from": "A",
+        "to": "B"
+      },
+      {
+        "from": "B",
+        "to": "C"
+      },
+      {
+        "from": "C",
+        "to": "A"
+      }
+    ]
+  },
+  "marks": {
+    "angles": [
+      {
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "arcs": 1,
+        "label": "70^\\circ"
+      },
+      {
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "arcs": 1,
+        "label": "50^\\circ"
+      }
+    ]
+  },
+  "dims": [
+    {
+      "from": "A",
+      "to": "B",
+      "label": "5"
+    },
+    {
+      "height": true,
+      "label": "9"
+    }
+  ],
+  "caption": "높이가 9인 원기둥의 윗면 원 위에 세 점 A, B, C를 잡은 삼각형 ABC에서 AB=5, 각 A는 70°, 각 B는 50°이다.",
+  "accessibilityDescription": "세워 놓은 원기둥의 윗면 타원 둘레에 뒤쪽 A, 왼쪽 앞 B, 오른쪽 C가 있고 삼각형 ABC가 그려져 있다. AB에 5, 각 A에 70°, 각 B에 50°, 원기둥 높이에 9가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "높이가 9인 원기둥이 있다. 윗면의 원의 둘레에 세 점 $A, B, C$를 잡아 삼각형 $ABC$를 만들었더니 $c=5$, $A=70^{\\circ}$, $B=50^{\\circ}$ 였다. 원기둥의 부피는?",
+      "mappedTo": [
+        "solids",
+        "space",
+        "marks",
+        "dims"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 원기둥(숨은 아랫면 점선), 윗면 원 위의 A·B·C와 삼각형, 길이 5·높이 9, 각 70°·50°를 옮겼다. 세 점은 반지름 5/√3인 윗면 원 위의 실제 위치(중심각 AB 120°, BC 140°, CA 100°)이고 반지름 값은 적지 않는다."
+  ]
+}

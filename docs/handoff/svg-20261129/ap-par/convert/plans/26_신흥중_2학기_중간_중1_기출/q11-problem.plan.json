@@ -1,0 +1,41 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "13"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "M", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "29", "denominator": "2"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "N", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "33", "denominator": "2"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "18"}, {"kind": "rational", "numerator": "-3", "denominator": "2"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Q", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "19"}, {"kind": "integer", "value": "2"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "S", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "45", "denominator": "2"}, {"kind": "rational", "numerator": "-3", "denominator": "2"}]}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayPoints": ["A", "B", "M", "N", "P", "Q", "S"],
+  "hiddenPointNames": ["A", "B", "M", "N", "P", "Q", "S"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"], "emphasis": "BOLD"},
+    {"id": "sMN", "refs": ["M", "N"], "arrow": "END"},
+    {"id": "sPQ", "refs": ["P", "Q"], "emphasis": "BOLD"},
+    {"id": "sQS", "refs": ["Q", "S"], "emphasis": "BOLD"},
+    {"id": "sSP", "refs": ["S", "P"], "emphasis": "BOLD"}
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {"id": "dAB", "from": "A", "to": "B", "label": "13", "unit": "cm", "side": "ABOVE", "style": "BRACE"}
+    ]
+  },
+  "caption": "길이가 13cm인 철사(왼쪽)를 구부려 삼각형(오른쪽)을 만드는 모습이다. 삼각형의 변의 길이는 적혀 있지 않다.",
+  "sourceConditions": [
+    {"id": "c1", "condition": "길이 13cm인 철사를 구부려 삼각형을 만든다", "mappedTo": ["mathPlan.nodes", "displaySegments", "planeMarks.dimensions", "caption"]}
+  ],
+  "newVisualInformation": [],
+  "coordinateCanvas": {"width": 720, "height": 320},
+  "sourceQuote": "다음 그림과 같이 길이가 $13\\mathrm{cm}$인 철사를 구부려 삼각형을 만들려고 한다.",
+  "accessibilityDescription": "왼쪽에 길이 13cm인 곧은 철사가 있고, 화살표 오른쪽에 그 철사를 구부려 만든 삼각형이 있다."
+}

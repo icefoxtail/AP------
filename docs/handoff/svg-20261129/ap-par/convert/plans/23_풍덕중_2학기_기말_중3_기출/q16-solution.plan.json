@@ -1,0 +1,273 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "C",
+    "A",
+    "B",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sHB",
+      "refs": [
+        "H",
+        "B"
+      ]
+    },
+    {
+      "id": "sCH",
+      "refs": [
+        "C",
+        "H"
+      ]
+    },
+    {
+      "id": "sOH",
+      "refs": [
+        "O",
+        "H"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eAB",
+        "count": 1,
+        "segments": [
+          "sAH",
+          "sHB"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAH",
+        "ownerSegment": "sAH",
+        "text": "4",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCH",
+        "ownerSegment": "sCH",
+        "text": "2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lOH",
+        "ownerSegment": "sOH",
+        "text": "R-2",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOA",
+        "ownerSegment": "sOA",
+        "text": "R",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "pathLabels": [
+      {
+        "id": "pAB",
+        "points": [
+          "A",
+          "H",
+          "B"
+        ],
+        "label": "8",
+        "anchor": 0.75,
+        "side": "RIGHT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "O"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 560
+  },
+  "caption": "깨진 유리창을 원으로 복원하고 반지름을 R로 두어 직각삼각형 OHA에서 피타고라스 정리를 쓴다.",
+  "accessibilityDescription": "원 O 위의 현 AB=8과 그 수직이등분선 위의 점 C, H(HC=2). 반지름 OA=R, OH=R-2, AH=4와 H의 직각을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본: 현 AB=8, AH=HB 눈금, CH=2, CH⊥AB, 점 A, B, C, H.",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "H",
+        "eAB",
+        "lCH",
+        "pAB",
+        "rH"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "해설: 반지름 R, AH=4, OH=R-2인 직각삼각형 OHA.",
+      "mappedTo": [
+        "O",
+        "k",
+        "sOA",
+        "sOH",
+        "lOA",
+        "lOH",
+        "lAH"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "깨진 유리 조각 윤곽 대신 원 전체와 중심 O를 그리고 반지름 OA=R, OH=R-2를 점선으로 더한다."
+  ]
+}

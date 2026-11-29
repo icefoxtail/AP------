@@ -1,0 +1,69 @@
+{
+  "qid": 21,
+  "itemFingerprint": "48b8da846e706de5",
+  "solveSteps": [
+    "메뚜기 (-12+4t,0), 개미 (0,-8+2t).",
+    "d^2=20t^2-128t+208≤16, (5t-12)(t-4)≤0.",
+    "12/5≤t≤4 이므로 ③."
+  ],
+  "solvedAnswer": "③",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-09",
+  "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
+  "unitEvidence": "두 곤충 사이의 거리를 $d\\text{cm}$라 하자",
+  "rpmRecordId": "H1-RPM-054",
+  "rpmReason": "t 분 후 두 점 사이 거리 d^2=20t^2-128t+208 을 세우는 좌표와 거리 행이다.",
+  "problemTypeKey": "PT_COORD_DISTANCE",
+  "templateKey": "TPL_DISTANCE_UNKNOWN",
+  "typeReason": "거리 조건 d^2≤16 으로 미지수 t 의 범위 12/5≤t≤4 를 구하는 거리 조건 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "좌표 설정, 전개, 이차부등식 (5t-12)(t-4)≤0 풀이의 세 단계다.",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "직선",
+        "src": "stem",
+        "quote": "수직으로 만나는 두 직선 도로의"
+      }
+    ],
+    "goal": [
+      {
+        "term": "범위",
+        "src": "stem",
+        "quote": "$t$의 값의 범위는?"
+      }
+    ],
+    "method": [
+      {
+        "term": "거리",
+        "src": "solution",
+        "quote": "② 두 점 사이의 거리의 제곱을 구한다.",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "인수분해",
+        "src": "solution",
+        "quote": "$(5t-12)(t-4)\\le 0$",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "좌표로 거리 제곱을 세워 이차부등식을 풀어 ③ 을 얻었다. (발문·보기 수치: 12)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

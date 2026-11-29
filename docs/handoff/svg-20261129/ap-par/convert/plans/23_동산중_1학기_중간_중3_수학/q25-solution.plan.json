@@ -1,0 +1,486 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "J",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBF",
+      "refs": [
+        "B",
+        "F"
+      ]
+    },
+    {
+      "id": "sFC",
+      "refs": [
+        "F",
+        "C"
+      ]
+    },
+    {
+      "id": "sCG",
+      "refs": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "sGD",
+      "refs": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "sDI",
+      "refs": [
+        "D",
+        "I"
+      ]
+    },
+    {
+      "id": "sIJ",
+      "refs": [
+        "I",
+        "J"
+      ]
+    },
+    {
+      "id": "sJA",
+      "refs": [
+        "J",
+        "A"
+      ]
+    },
+    {
+      "id": "sJE",
+      "refs": [
+        "J",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sEH",
+      "refs": [
+        "E",
+        "H"
+      ]
+    },
+    {
+      "id": "sHG",
+      "refs": [
+        "H",
+        "G"
+      ]
+    },
+    {
+      "id": "sIH",
+      "refs": [
+        "I",
+        "H"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "rABFJ",
+        "fill": "BLUE",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "F",
+              "E",
+              "J"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "rEFCG",
+        "fill": "GREEN",
+        "shapes": [
+          {
+            "polygon": [
+              "E",
+              "F",
+              "C",
+              "G",
+              "H"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "rJEHI",
+        "fill": "VIOLET",
+        "shapes": [
+          {
+            "polygon": [
+              "J",
+              "E",
+              "H",
+              "I"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "rIHGD",
+        "fill": "WARM",
+        "shapes": [
+          {
+            "polygon": [
+              "I",
+              "H",
+              "G",
+              "D"
+            ]
+          }
+        ],
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAD",
+        "from": "A",
+        "to": "D",
+        "label": "a",
+        "side": "ABOVE",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAB",
+        "from": "B",
+        "to": "A",
+        "label": "b",
+        "side": "LEFT",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBF",
+        "from": "B",
+        "to": "F",
+        "label": "b",
+        "side": "BELOW",
+        "style": "BRACE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dFC",
+        "from": "F",
+        "to": "C",
+        "label": "a-b",
+        "side": "BELOW",
+        "style": "BRACE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lEF",
+        "ownerSegment": "sEF",
+        "text": "a-b",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lJE",
+        "ownerSegment": "sJE",
+        "text": "2b-a",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lIH",
+        "ownerSegment": "sIH",
+        "text": "2b-a",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "lHG",
+        "ownerSegment": "sHG",
+        "text": "2a-3b",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "sJE",
+          "sIH"
+        ],
+        "color": "VIOLET"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "F"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "JF=b, EF=FC=a-b이므로 JE=b-(a-b)=2b-a이고 IH=JE=2b-a이다. H의 가로 위치는 b+(2b-a)=3b-a이므로 HG=|2a-3b|이고, 그림은 3b/2<a<2b인 경우이다. 넓이는 (2b-a)|2a-3b|이다.",
+  "accessibilityDescription": "직사각형 ABCD의 왼쪽에 파란 정사각형 ABFJ, 오른쪽 아래에 초록 정사각형 EFCG, 그 위에 보라 정사각형 JEHI, 오른쪽 위 구석에 주황 직사각형 IHGD가 있다. 윗변 a, 왼쪽 변 b, 아래 BF=b, FC=a-b, EF=a-b, JE=IH=2b-a, HG=2a-3b가 적혀 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가로 a, 세로 b인 직사각형 ABCD, b<a<2b",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "□ABFJ, □EFCG, □JEHI는 정사각형",
+      "mappedTo": [
+        "planeMarks.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 해설 그림에서 잘린 A, B, F, E, I, H를 모두 살리고 세 정사각형과 IHGD를 색으로 구분한다.",
+    "JE=IH=2b-a, HG=2a-3b를 변에 적는다(a=8, b=5 비율의 예시)."
+  ]
+}

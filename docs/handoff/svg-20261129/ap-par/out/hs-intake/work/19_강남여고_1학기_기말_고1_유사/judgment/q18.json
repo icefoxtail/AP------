@@ -1,0 +1,69 @@
+{
+  "qid": 18,
+  "itemFingerprint": "c608044ecea2426a",
+  "solveSteps": [
+    "(a-2)x+b≥-2 가 모든 x 에서 성립하려면 a=2.",
+    "b≤x^2+x+2 의 최솟값 7/4, -2≤b≤7/4.",
+    "길이 15/4 이므로 ④."
+  ],
+  "solvedAnswer": "④",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "SELF_CONTAINED",
+  "figureEvidence": "점 $(a,b)$가 나타내는 도형의 길이는?",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-08",
+  "subUnitKey": "H15-SA-08-QUADRATIC_INEQUALITY",
+  "unitEvidence": "모든 실수 $x$에 대하여 부등식",
+  "rpmRecordId": "H1-RPM-047",
+  "rpmReason": "모든 실수 x 에서 성립하는 조건으로 a=2, b≤7/4 를 정하는 절대부등식 행이다. (발문·보기 수치: 4.5)",
+  "problemTypeKey": "PT_H1_QUADRATIC_INEQUALITY",
+  "templateKey": "TPL_H1_QUADRATIC_INEQUALITY_GLOBAL_PARAMETER",
+  "typeReason": "항상 성립 조건으로 매개변수 a=2, -2≤b≤7/4 를 정하는 항상 성립 매개변수 템플릿이다. (발문·보기 수치: 4.5)",
+  "newKeyProposal": null,
+  "difficultyBucket": 4,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "일차식 항상 성립 판단과 x^2+x+2 최솟값 7/4 를 합치는 문항이다. (발문·보기 수치: 4.5)",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "부등식",
+        "src": "stem",
+        "quote": "부등식 $-2\\le (a-2)x+b\\le x^2+x+2$가 성립할 때"
+      }
+    ],
+    "goal": [
+      {
+        "term": "길이",
+        "src": "stem",
+        "quote": "나타내는 도형의 길이는?"
+      }
+    ],
+    "method": [
+      {
+        "term": "완전제곱식",
+        "src": "solution",
+        "quote": "$x^2+x+2=\\left(x+\\dfrac{1}{2}\\right)^2+\\dfrac{7}{4}\\ge\\dfrac{7}{4}$",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "최솟값",
+        "src": "solution",
+        "quote": "$b$는 $x^2+x+2$의 최솟값 이하여야 한다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "a=2 와 b 의 범위로 길이 15/4, ④ 를 얻었다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

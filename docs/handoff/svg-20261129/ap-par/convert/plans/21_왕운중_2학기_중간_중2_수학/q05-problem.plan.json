@@ -1,0 +1,281 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "expression",
+       "op": "mul",
+       "args": [
+        {
+         "kind": "integer",
+         "value": "4"
+        },
+        {
+         "kind": "expression",
+         "op": "sqrt",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "3"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "12"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "TRANSLATE_POINT",
+    "inputs": [
+     "C"
+    ],
+    "args": {
+     "dx": {
+      "kind": "expression",
+      "op": "mul",
+      "args": [
+       {
+        "kind": "integer",
+        "value": "4"
+       },
+       {
+        "kind": "expression",
+        "op": "sqrt",
+        "args": [
+         {
+          "kind": "integer",
+          "value": "3"
+         }
+        ]
+       }
+      ]
+     },
+     "dy": {
+      "kind": "integer",
+      "value": "0"
+     }
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "E",
+    "op": "TRANSLATE_POINT",
+    "inputs": [
+     "D"
+    ],
+    "args": {
+     "dx": {
+      "kind": "integer",
+      "value": "0"
+     },
+     "dy": {
+      "kind": "integer",
+      "value": "12"
+     }
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sCD",
+   "refs": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "sDE",
+   "refs": [
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "sEA",
+   "refs": [
+    "E",
+    "A"
+   ]
+  },
+  {
+   "id": "sAC",
+   "refs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "id": "sCE",
+   "refs": [
+    "C",
+    "E"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "rightAngles": [
+  {
+   "id": "ra0",
+   "refs": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "ra1",
+   "refs": [
+    "C",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "ra2",
+   "refs": [
+    "A",
+    "C",
+    "E"
+   ]
+  }
+ ],
+ "planeMarks": {
+  "equalLengths": [
+   {
+    "id": "eACCE",
+    "count": 1,
+    "segments": [
+     "sAC",
+     "sCE"
+    ]
+   }
+  ],
+  "angles": [
+   {
+    "id": "aE",
+    "refs": [
+     "C",
+     "E",
+     "D"
+    ],
+    "value": 30,
+    "label": "30",
+    "arcs": 1,
+    "style": "ARC"
+   }
+  ],
+  "expressionLabels": [
+   {
+    "id": "lAB",
+    "ownerSegment": "sAB",
+    "text": "8"
+   },
+   {
+    "id": "lDE",
+    "ownerSegment": "sDE",
+    "text": "12"
+   }
+  ]
+ },
+ "coordinateCanvas": {
+  "width": 520,
+  "height": 400
+ },
+ "caption": "직각삼각형 ABC와 CDE로 이루어진 사각형 ABDE",
+ "accessibilityDescription": "B, C, D가 한 직선 위에 있고 B와 D에서 직각, AC=CE이고 ∠ACE=90°. ∠CED=30°, AB=8, DE=12.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "오른쪽 그림의 사각형에서 AB=8, DE=12, ∠CED=30°일 때, ∠ACB의 크기와 □ABDE의 넓이를 차례로 구하면?",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본에서 뭉개진 B·D·C의 직각 표시와 AC=CE 눈금, 점 C 이름을 또렷하게 복원.",
+  "원문 수치(8, 12, 30°)는 서로 정확히 맞지 않아 30°와 합동 관계가 정확한 대표 배치로 그리고 길이는 라벨로만 적었다."
+ ]
+}

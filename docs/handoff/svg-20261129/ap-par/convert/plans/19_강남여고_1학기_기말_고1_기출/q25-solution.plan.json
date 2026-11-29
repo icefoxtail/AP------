@@ -1,0 +1,267 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P1",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "H"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "P2",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "P1",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "H",
+    "P1",
+    "P2"
+  ],
+  "pointNames": {
+    "P1": "P_1",
+    "P2": "P_2"
+  },
+  "coordinateLabels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sAP1",
+      "refs": [
+        "A",
+        "P1"
+      ]
+    },
+    {
+      "id": "sBP1",
+      "refs": [
+        "B",
+        "P1"
+      ]
+    },
+    {
+      "id": "sAP2",
+      "refs": [
+        "A",
+        "P2"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBP2",
+      "refs": [
+        "B",
+        "P2"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sP2H",
+      "refs": [
+        "P2",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "C",
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 520
+  },
+  "caption": "원의 중심 C(2,1)에서 직선 AB에 내린 수선의 발 H와, 직선 AB에 가장 가까운 점 P₁, 가장 먼 점 P₂를 나타낸다.",
+  "accessibilityDescription": "중심 C(2,1), 반지름 1인 원이 x축에 접하고, A(4,0), B(0,-3)을 잇는 선분 AB가 굵게 그려져 있다. C에서 AB에 내린 수선 위에 원과 만나는 두 점 P₁(가까운 점), P₂(먼 점)가 있고 각각 A, B와 이어져 두 삼각형을 만든다.",
+  "sourceQuote": "원 $(x-2)^2+(y-1)^2=1$ 위를 움직이는 점 $P$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 (x-2)^2+(y-1)^2=1, 중심 C(2,1), 반지름 1",
+      "mappedTo": [
+        "C",
+        "k"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 점 A(4,0), B(0,-3)",
+      "mappedTo": [
+        "A",
+        "B",
+        "sAB"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "중심에서 직선 AB까지의 거리 2, 원 위의 점까지의 거리는 1(최소)과 3(최대)",
+      "mappedTo": [
+        "H",
+        "P1",
+        "P2",
+        "sP2H",
+        "rH"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 원, A(4,0), B(0,-3)과 삼각형 ABP를 옮기고, 넓이가 최소·최대인 P₁, P₂의 두 삼각형과 수선 CH를 더했다."
+  ]
+}

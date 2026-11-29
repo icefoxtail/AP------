@@ -1,0 +1,52 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-3"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "3"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "rB", "op": "POLAR_POINT", "inputs": ["B", "C"], "args": {"length": {"kind": "integer", "value": "1"}, "angleDeg": {"kind": "integer", "value": "70"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "rC", "op": "POLAR_POINT", "inputs": ["C", "B"], "args": {"length": {"kind": "integer", "value": "1"}, "angleDeg": {"kind": "integer", "value": "70"}, "turn": "CW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lB", "op": "LINE_THROUGH", "inputs": ["B", "rB"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lC", "op": "LINE_THROUGH", "inputs": ["C", "rC"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "A", "op": "LINE_INTERSECTION", "inputs": ["lB", "lC"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "bB", "op": "ANGLE_BISECTOR", "inputs": ["A", "B", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "bC", "op": "ANGLE_BISECTOR", "inputs": ["B", "C", "A"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "I", "op": "LINE_INTERSECTION", "inputs": ["bB", "bC"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lAB", "op": "LINE_THROUGH", "inputs": ["A", "B"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "M", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "N", "op": "MIDPOINT", "inputs": ["A", "B"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "pM", "op": "PERPENDICULAR_THROUGH", "inputs": ["M", "lBC"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "pN", "op": "PERPENDICULAR_THROUGH", "inputs": ["N", "lAB"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "O", "op": "LINE_INTERSECTION", "inputs": ["pM", "pN"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "O", "I"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]},
+    {"id": "sBO", "refs": ["B", "O"]},
+    {"id": "sCO", "refs": ["C", "O"]},
+    {"id": "sBI", "refs": ["B", "I"]},
+    {"id": "sCI", "refs": ["C", "I"]}
+  ],
+  "coordinateCanvas": {"width": 520, "height": 480},
+  "planeMarks": {
+    "equalLengths": [{"id": "eAB", "count": 1, "segments": ["sAB", "sCA"]}],
+    "angles": [{"id": "aA", "refs": ["B", "A", "C"], "value": 40, "label": "40", "style": "ARC", "factRole": "GIVEN"}]
+  },
+  "caption": "AB=AC인 이등변삼각형 ABC와 외심 O, 내심 I",
+  "accessibilityDescription": "AB=AC인 이등변삼각형 ABC에서 꼭지각 A는 40°이다. 외심 O와 내심 I가 삼각형 안에 있고 O, I를 각각 B, C와 이었다.",
+  "sourceConditions": [
+    {"id": "src-q22", "condition": "AB=AC인 이등변삼각형 ABC, ∠A=40°, 외심 O, 내심 I", "mappedTo": "mathPlan.nodes;planeMarks"},
+    {"id": "src-figure", "condition": "원본 그림: AB·AC의 같은 길이 눈금, 꼭짓점 A의 40° 표시, O와 I에서 B·C로 이은 선분", "mappedTo": "displaySegments;planeMarks.equalLengths;planeMarks.angles"}
+  ],
+  "newVisualInformation": [
+    "원본 아래쪽이 잘려 보이지 않던 B, C, I를 각의 이등분선·수직이등분선 교점으로 정확히 작도해 보여 준다."
+  ]
+}

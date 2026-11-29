@@ -1,0 +1,77 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -3,
+   5,
+   -5,
+   4
+  ],
+  "curves": [
+   {
+    "id": "f1",
+    "kind": "LINE",
+    "coefficients": [
+     "-2",
+     "-1"
+    ],
+    "domain": [
+     "-3",
+     "3"
+    ],
+    "label": "y=-x-2"
+   },
+   {
+    "id": "f2",
+    "kind": "LINE",
+    "coefficients": [
+     "0",
+     "-1/2"
+    ],
+    "domain": [
+     "-3",
+     "5"
+    ],
+    "label": "y=-x/2"
+   },
+   {
+    "id": "f3",
+    "kind": "LINE",
+    "coefficients": [
+     "-5",
+     "2"
+    ],
+    "domain": [
+     "0",
+     "9/2"
+    ],
+    "hideLabel": true
+   }
+  ],
+  "axisTickValues": {
+   "x": [
+    "-2",
+    "2",
+    "4"
+   ],
+   "y": [
+    "-4",
+    "-2",
+    "2"
+   ]
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "P1",
+     "x": "2",
+     "y": "-1",
+     "unnamed": true
+    }
+   ]
+  }
+ },
+ "caption": "세 직선 y=-x-2, y=-x/2와 오르막 직선을 같은 좌표평면에 그린 원본 그래프.",
+ "accessibilityDescription": "원점을 지나는 완만한 내리막 y=-x/2, 내리막 y=-x-2, 그리고 y축의 -5에서 시작하는 가파른 오르막 직선이 한 좌표평면에 있다."
+}

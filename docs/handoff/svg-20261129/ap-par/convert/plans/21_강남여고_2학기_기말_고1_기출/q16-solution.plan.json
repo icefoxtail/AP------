@@ -1,0 +1,61 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "Lt", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Lb", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "-3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Ot", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "12" }, { "kind": "integer", "value": "3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Ob", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "12" }, { "kind": "integer", "value": "-3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "F", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-4" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Fg", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-4" }, { "kind": "integer", "value": "-3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "It", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-6" }, { "kind": "rational", "numerator": "3", "denominator": "2" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Ib", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-6" }, { "kind": "rational", "numerator": "-3", "denominator": "2" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Gi", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-6" }, { "kind": "integer", "value": "-3" }] }, "outputType": "POINT", "factRole": "GIVEN" }
+    ]
+  },
+  "displayPoints": ["Lt", "Lb", "Ot", "Ob", "F", "Fg", "It", "Ib", "Gi"],
+  "hiddenPointNames": ["Lt", "Lb", "Ot", "Ob", "F", "Fg", "It", "Ib", "Gi"],
+  "unmarkedPointNames": ["Lt", "Lb", "Ot", "Ob", "Fg", "It", "Ib", "Gi"],
+  "displaySegments": [
+    { "id": "sLens", "refs": ["Lb", "Lt"], "emphasis": "BOLD" },
+    { "id": "sObj", "refs": ["Ob", "Ot"], "arrow": "END" },
+    { "id": "sImg", "refs": ["It", "Ib"], "arrow": "END" },
+    { "id": "rTop", "refs": ["Ot", "Lt"], "dashed": true },
+    { "id": "rBot", "refs": ["Ob", "Lb"], "dashed": true },
+    { "id": "rTopF", "refs": ["Lt", "Ib"], "dashed": true },
+    { "id": "rBotF", "refs": ["Lb", "It"], "dashed": true },
+    { "id": "sStick", "refs": ["F", "Fg"], "dashed": true },
+    { "id": "sImgDrop", "refs": ["Ib", "Gi"], "dashed": true }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": { "width": 700, "height": 420 },
+  "planeMarks": {
+    "dimensions": [
+      { "id": "dF", "from": "Fg", "to": "Lb", "label": "4", "side": "BELOW", "style": "ARROW", "offset": "AUTO", "factRole": "GIVEN" },
+      { "id": "dX", "from": "Gi", "to": "Lb", "label": "x", "side": "BELOW", "style": "ARROW", "offset": "AUTO", "factRole": "GIVEN" },
+      { "id": "dY", "from": "Lb", "to": "Ob", "label": "y", "side": "BELOW", "style": "ARROW", "offset": "AUTO", "factRole": "GIVEN" }
+    ],
+    "textLabels": [
+      { "id": "tLens", "at": "Lt", "anchor": "N", "text": "렌즈", "labelKind": "TEXT", "factRole": "GIVEN" },
+      { "id": "tObj", "at": "Ot", "anchor": "N", "text": "물체", "labelKind": "TEXT", "factRole": "GIVEN" },
+      { "id": "tImg", "at": "It", "anchor": "N", "text": "상", "labelKind": "TEXT", "factRole": "GIVEN" },
+      { "id": "tF", "at": "F", "anchor": "NW", "text": "초점", "labelKind": "TEXT", "factRole": "GIVEN" }
+    ]
+  },
+  "caption": "초점거리가 4인 렌즈에서 렌즈와 상 사이의 거리 x, 렌즈와 물체 사이의 거리 y를 나타낸 그림이다.",
+  "accessibilityDescription": "가운데 굵은 세로선이 렌즈이고 오른쪽 위로 향한 화살표가 물체, 왼쪽 아래로 향한 화살표가 뒤집힌 상이다. 물체의 위·아래 끝에서 렌즈까지 수평 점선이 오고, 렌즈의 위·아래 끝에서 초점을 지나 상의 반대쪽 끝으로 점선이 이어진다. 아래쪽 치수선에 상에서 렌즈까지 x, 초점에서 렌즈까지 4, 렌즈에서 물체까지 y가 쓰여 있다.",
+  "sourceQuote": "렌즈에서 상이 생긴 지점까지 거리를 $x$라 하고",
+  "sourceConditions": [
+    { "id": "c1", "condition": "초점거리 4: 초점에서 렌즈까지의 거리", "mappedTo": ["mathPlan.nodes.F", "planeMarks.dimensions.dF"] },
+    { "id": "c2", "condition": "렌즈에서 상까지 거리 x", "mappedTo": ["planeMarks.dimensions.dX", "displaySegments.sImg"] },
+    { "id": "c3", "condition": "렌즈에서 물체까지 거리 y", "mappedTo": ["planeMarks.dimensions.dY", "displaySegments.sObj"] },
+    { "id": "c4", "condition": "원본 그림의 광선 점선: 물체 끝에서 렌즈까지 수평, 렌즈 끝에서 초점을 지나 상까지", "mappedTo": ["displaySegments.rTop", "displaySegments.rBot", "displaySegments.rTopF", "displaySegments.rBotF"] }
+  ],
+  "newVisualInformation": [
+    "얼룩진 원본의 나무 그림(물체·뒤집힌 상)을 위·아래 방향 화살표로, 초점 막대를 초점 점과 점선으로 바꾸어 치수 x, 4, y가 또렷하게 읽히게 했다.",
+    "광선 점선은 원본처럼 렌즈 끝에서 초점을 정확히 지나도록 놓았고, 거리 비 x=6, y=12는 1/x+1/y=1/4를 만족하는 예시 배치이다(값은 그림에 쓰지 않는다)."
+  ]
+}

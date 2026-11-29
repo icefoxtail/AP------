@@ -1,0 +1,386 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Y1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "U"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Pt",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "U"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "58"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lx",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ly",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lx1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOP",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "Pt"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Tq",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lOP",
+          "lx1"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X1",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Tq",
+          "lx"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Fx",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Pt",
+          "lx"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Fy",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Pt",
+          "ly"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Ty",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "Tq",
+          "ly"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cO",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [
+      0.5299,
+      1
+    ],
+    "y": [
+      0.848,
+      1,
+      1.6003
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "O",
+    "X1",
+    "Y1",
+    "Pt",
+    "Tq",
+    "Fx",
+    "Fy",
+    "Ty"
+  ],
+  "hiddenPointNames": [
+    "X1",
+    "Y1",
+    "Pt",
+    "Tq",
+    "Fx",
+    "Fy",
+    "Ty"
+  ],
+  "unmarkedPointNames": [
+    "X1",
+    "Y1",
+    "Tq",
+    "Fx",
+    "Fy",
+    "Ty"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOT",
+      "refs": [
+        "O",
+        "Tq"
+      ]
+    },
+    {
+      "id": "sXT",
+      "refs": [
+        "X1",
+        "Tq"
+      ]
+    },
+    {
+      "id": "sTyT",
+      "refs": [
+        "Ty",
+        "Tq"
+      ]
+    },
+    {
+      "id": "sFyP",
+      "refs": [
+        "Fy",
+        "Pt"
+      ]
+    },
+    {
+      "id": "sPFx",
+      "refs": [
+        "Pt",
+        "Fx"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rFx",
+      "refs": [
+        "O",
+        "Fx",
+        "Pt"
+      ]
+    },
+    {
+      "id": "rX1",
+      "refs": [
+        "O",
+        "X1",
+        "Tq"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aO",
+        "refs": [
+          "X1",
+          "O",
+          "Pt"
+        ],
+        "value": 58,
+        "label": "58",
+        "factRole": "GIVEN"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcQuarter",
+        "circle": "cO",
+        "center": "O",
+        "from": "Y1",
+        "to": "X1",
+        "side": "MINOR"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 600
+  },
+  "caption": "반지름이 1인 사분원에서 58°의 동경과 눈금 0.5299, 0.848, 1, 1.6003",
+  "accessibilityDescription": "원점 O를 중심으로 반지름 1인 사분원, x축과 58°를 이루는 선분이 사분원과 만나는 점에서 x축·y축으로 수선을 긋고, x=1인 세로선과 만나는 높이 1.6003까지 이어진 그림",
+  "sourceQuote": "반지름이 1인 사분원에서 삼각비의 값",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름 1인 사분원",
+      "mappedTo": [
+        "arcQuarter",
+        "cO"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "동경과 x축이 이루는 각 58°",
+      "mappedTo": [
+        "aO",
+        "sOT"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "사분원 위의 점에서 x축(0.5299)·y축(0.848)으로 그은 선분과 직각",
+      "mappedTo": [
+        "sPFx",
+        "sFyP",
+        "rFx"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "x=1의 세로선과 동경의 연장이 만나는 높이 1.6003, 위쪽 가로선",
+      "mappedTo": [
+        "sXT",
+        "sTyT",
+        "rX1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본(왼쪽 잘림)의 사분원·선분·직각·58°·축 눈금 0.5299, 1, 0.848(원본 0.8480), 1, 1.6003을 옮긴다."
+  ]
+}

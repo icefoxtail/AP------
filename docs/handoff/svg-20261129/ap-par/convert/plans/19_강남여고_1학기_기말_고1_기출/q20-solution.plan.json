@@ -1,0 +1,383 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LX",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "LY",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-14"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V6",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-6"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "VM2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "L",
+          "V6"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "L",
+          "VM2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "Q",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "FA",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "LX"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "GA",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "LY"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "FB",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "B",
+          "LX"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "GB",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "B",
+          "LY"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P",
+    "Q",
+    "FA",
+    "GA",
+    "FB",
+    "GB"
+  ],
+  "hiddenPointNames": [
+    "FA",
+    "GA",
+    "FB",
+    "GB"
+  ],
+  "unmarkedPointNames": [
+    "FA",
+    "GA",
+    "FB",
+    "GB"
+  ],
+  "coordinateLabels": [
+    "A",
+    "B",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBQ",
+      "refs": [
+        "B",
+        "Q"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "gAx",
+      "refs": [
+        "A",
+        "FA"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gAy",
+      "refs": [
+        "A",
+        "GA"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gBx",
+      "refs": [
+        "B",
+        "FB"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "gBy",
+      "refs": [
+        "B",
+        "GB"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 480
+  },
+  "caption": "직선 x+4y-14=0 위의 A(6,2), B(-2,4)와 원점 O, OA의 중점 P와 OB의 연장선 위의 점 Q, 직선 PQ를 나타낸다.",
+  "accessibilityDescription": "원점 O와 A(6,2), B(-2,4)로 이루어진 삼각형 OAB가 있고, A와 B에서 두 축으로 점선이 내려진다. OA의 중점 P(3,1), OB를 B 너머로 연장한 선 위의 Q(-3,6)를 잇는 선분 PQ가 굵게 그려져 있다.",
+  "sourceQuote": "직선 $x+4y-14=0$과 $x=6$, $x=-2$와의 교점을 각각 $A$, $B$라 하고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 x+4y-14=0과 x=6, x=-2의 교점 A(6,2), B(-2,4)",
+      "mappedTo": [
+        "L",
+        "V6",
+        "VM2",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "삼각형 OPB 넓이가 OAB의 1/2이므로 P는 OA의 중점 (3,1)",
+      "mappedTo": [
+        "P",
+        "sPB"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 OPQ 넓이가 OPB의 3/2배이므로 OQ=3/2·OB, Q(-3,6)",
+      "mappedTo": [
+        "Q",
+        "sBQ"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 삼각형 OAB, 눈금 -2, 6, 2, 4를 좌표 라벨과 점선 보조선으로 옮겼다.",
+    "해설의 P(3,1), Q(-3,6), 직선 PQ와 보조 선분 PB를 더했다."
+  ]
+}

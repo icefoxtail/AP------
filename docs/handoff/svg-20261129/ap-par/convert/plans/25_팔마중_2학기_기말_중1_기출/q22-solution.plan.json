@@ -1,0 +1,78 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "반지름 3 cm인 구"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "id": "s1",
+            "kind": "SPHERE",
+            "radius": 3
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s1",
+            "radius": "center",
+            "label": "3"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "세 번 자른 조각 하나(8개 중)"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "id": "s1",
+            "kind": "SPHERE",
+            "radius": 3,
+            "cut": {
+              "kind": "OCTANT",
+              "facing": "CUT"
+            }
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s1",
+            "radius": "center",
+            "label": "3"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "반지름 3 cm인 구를 중심을 지나는 서로 수직인 평면으로 3번 자르면 8조각이 되고, 한 조각에는 반지름 3 cm인 4분원 단면이 3개 생긴다.",
+  "accessibilityDescription": "왼쪽은 반지름 3 cm인 구이고, 오른쪽은 그 구를 중심을 지나는 서로 수직인 세 평면으로 잘라 생긴 8조각 중 한 조각으로 반지름 3 cm인 4분원 단면 세 개가 보인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 그림은 반지름 3 cm인 구에 중심을 지나는 서로 수직인 세 절단면의 둘레(대원 셋)를 그린 것이다.",
+      "mappedTo": [
+        "panels[0]",
+        "panels[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "해설: 한 번 자를 때마다 반지름 3 cm인 원판 두 면이 새로 생긴다.",
+      "mappedTo": [
+        "panels[1]",
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "스캔 얼룩으로 뭉개진 원본 구 그림을 대신해, 구 전체와 세 번 자른 뒤의 한 조각(4분원 단면 3개)을 나란히 보인다. 엔진이 구 위의 세로 대원 두 개를 그리지 못해 원본의 세 대원은 조각의 세 단면으로 보인다."
+  ]
+}

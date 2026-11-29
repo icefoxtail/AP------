@@ -1,0 +1,69 @@
+{
+  "qid": 20,
+  "itemFingerprint": "5c579b77f892f7f1",
+  "solveSteps": [
+    "A(8,2), B(-4,6).",
+    "OP=OA/2 에서 P(4,1), OQ=3/2·OB 에서 Q(-6,9).",
+    "PQ: 4x+5y-21=0, d=21/√41, √41d=21 이므로 ②."
+  ],
+  "solvedAnswer": "②",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "SELF_CONTAINED",
+  "figureEvidence": "직선 $OA$ 위의 점 $P$와 직선 $OB$ 위의 점 $Q$가",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-10",
+  "subUnitKey": "H15-SA-10-DISTANCE_ANGLE",
+  "unitEvidence": "원점에서 직선 $PQ$까지의 거리를 $d$라 하면",
+  "rpmRecordId": "H1-RPM-065",
+  "rpmReason": "넓이 비로 P(4,1), Q(-6,9) 를 정한 뒤 원점과 4x+5y-21=0 사이 거리를 구하는 거리 활용 행이다.",
+  "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+  "templateKey": "TPL_DISTANCE_AREA_APPLICATION",
+  "typeReason": "넓이 조건으로 점을 정하고 d=21/√41 을 구하므로 점과 직선 사이 거리의 넓이 활용 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 4,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "넓이 비를 길이 비로 바꾸는 두 번의 판단과 거리 21/√41 계산이 있다.",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "넓이",
+        "src": "stem",
+        "quote": "(\\triangle OPB\\text{의 넓이})"
+      }
+    ],
+    "goal": [
+      {
+        "term": "거리",
+        "src": "stem",
+        "quote": "원점에서 직선 $PQ$까지의 거리를 $d$라 하면"
+      }
+    ],
+    "method": [
+      {
+        "term": "점과직선사이의거리",
+        "src": "solution",
+        "quote": "⑤ 원점에서 직선 $PQ$까지의 거리를 구한다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "사분면",
+        "src": "stem",
+        "quote": "점 $P$는 제1사분면"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "넓이 비로 P, Q 를 정하고 거리 공식으로 21, ② 를 얻었다. 결정 단계가 거리라 무게중심 유형 대신 거리 유형으로 골랐다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

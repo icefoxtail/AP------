@@ -1,0 +1,76 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "8",
+      "2",
+      "-1"
+    ],
+    "domain": [
+      -4,
+      6
+    ],
+    "viewport": [
+      -4,
+      6,
+      -3,
+      11
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 9
+      },
+      {
+        "id": "R1",
+        "x": -2,
+        "y": 0
+      },
+      {
+        "id": "R2",
+        "x": 4,
+        "y": 0
+      }
+    ],
+    "exactCoordinates": {},
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "callouts": [
+        {
+          "id": "c_eq",
+          "point": "V",
+          "text": "y=ax^2+bx+c",
+          "direction": "NE"
+        }
+      ]
+    }
+  },
+  "caption": "x축과 두 점 -2, 4에서 만나는 위로 볼록한 포물선이다.",
+  "accessibilityDescription": "좌표평면에 위로 볼록한 포물선이 그려져 있고, x축과 만나는 두 점에 각각 -2와 4가 표시되어 있다.",
+  "newVisualInformation": [
+    "포물선이 x축과 -2, 4에서 만난다",
+    "위로 볼록한 포물선"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "이차함수 $y = ax^2 + bx + c$의 그래프가 오른쪽 그림과 같을 때, 다음 중 옳은 것은? [4.0점]",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

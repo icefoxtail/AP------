@@ -1,0 +1,261 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "반지름이 6 cm인 두 원 O, O'이 서로의 중심을 지나고, 원 O'의 지름 AB와 O'을 중심으로 하는 부채꼴이 색칠되어 있다.",
+  "accessibilityDescription": "중심 O와 O' 사이의 거리가 6 cm이고 반지름이 6 cm인 두 원이 겹쳐 있다. 아래쪽 교점 A에서 O'을 지나 원 O' 위의 점 B까지 지름 AB가 그어져 있고, O와 위쪽 교점, 위쪽 교점과 O'을 잇는 선분이 있다. O'을 꼭짓점으로 하고 O'에서 위쪽 교점과 B까지의 두 반지름과 그 사이 호로 둘러싸인 부채꼴이 색칠되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "반지름 6 cm인 두 원 O, O'이 서로의 중심을 지난다(OO'=6 cm).",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "planeMarks.expressionLabels[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A는 두 원의 아래쪽 교점이고 AB는 원 O'의 지름이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "원본 그림의 색칠한 부분은 O'을 중심으로 위쪽 교점과 B 사이의 부채꼴이다(해설: 반지름 두 개와 중심각 60°의 호).",
+      "mappedTo": [
+        "planeMarks.regions[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 잘린 윗부분·B 점과 얼룩을 걷어 내고 같은 위치 관계로 다시 그린다. 원본에 없는 각의 크기나 호의 길이는 쓰지 않는다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Op",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Op"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "Op"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "Op",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circO",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circOp",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "Op"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "Op",
+    "A",
+    "B",
+    "P"
+  ],
+  "pointNames": {
+    "Op": "O'"
+  },
+  "hiddenPointNames": [
+    "P"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": [
+    "circO",
+    "circOp"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAOp",
+      "refs": [
+        "A",
+        "Op"
+      ]
+    },
+    {
+      "id": "sOpB",
+      "refs": [
+        "Op",
+        "B"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sPOp",
+      "refs": [
+        "P",
+        "Op"
+      ]
+    },
+    {
+      "id": "sOOp",
+      "refs": [
+        "O",
+        "Op"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lOOp",
+        "ownerSegment": "sOOp",
+        "text": "6",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "shaded",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "sector": {
+              "center": "Op",
+              "from": "B",
+              "to": "P",
+              "side": "CCW"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 440
+  }
+}

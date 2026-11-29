@@ -1,0 +1,497 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "base",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "X"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cdLine",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "c6",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hitsA",
+        "op": "INTERSECTION",
+        "inputs": [
+          "base",
+          "c6"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hitsA"
+        ],
+        "args": {},
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "D"
+          ],
+          "sign": -1
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c3",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hitsB",
+        "op": "INTERSECTION",
+        "inputs": [
+          "base",
+          "c3"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hitsB"
+        ],
+        "args": {},
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "C",
+            "D"
+          ],
+          "sign": 1
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Mab",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Mbc",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bcLine",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisAB",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "Mab",
+          "base"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisBC",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "Mbc",
+          "bcLine"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bisAB",
+          "bisBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "C",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "conditionAudits": [
+      {
+        "id": "checkAC12",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "A",
+          "C"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "12"
+        },
+        "sourceConditionId": "triangle"
+      },
+      {
+        "id": "checkBC6",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "B",
+          "C"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "6"
+        },
+        "sourceConditionId": "triangle"
+      },
+      {
+        "id": "checkCD4",
+        "kind": "DISTANCE_EQUALS",
+        "refs": [
+          "C",
+          "D"
+        ],
+        "expected": {
+          "kind": "integer",
+          "value": "4"
+        },
+        "sourceConditionId": "triangle"
+      },
+      {
+        "id": "checkAltitude",
+        "kind": "PERPENDICULAR",
+        "refs": [
+          "base",
+          "cdLine"
+        ],
+        "sourceConditionId": "triangle"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "O"
+  ],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sEB",
+      "refs": [
+        "E",
+        "B"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "atD",
+      "refs": [
+        "C",
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "atB",
+      "refs": [
+        "C",
+        "B",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lenAC",
+        "ownerSegment": "sAC",
+        "text": "12cm"
+      },
+      {
+        "id": "lenCB",
+        "ownerSegment": "sCB",
+        "text": "6cm"
+      },
+      {
+        "id": "lenCD",
+        "ownerSegment": "sCD",
+        "text": "4cm"
+      },
+      {
+        "id": "diameterCE",
+        "ownerSegment": "sCE",
+        "text": "18cm"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aCAD",
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "value": 19.47,
+        "noLabel": true,
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aCEB",
+        "refs": [
+          "C",
+          "E",
+          "B"
+        ],
+        "value": 19.47,
+        "noLabel": true,
+        "color": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 580
+  },
+  "caption": "지름 CE를 그으면 같은 호 CB에 대한 원주각이 같아 삼각형 ACD와 CEB가 닮음이고, AC:CE=CD:CB에서 지름 CE=18cm, 반지름은 그 절반이다.",
+  "accessibilityDescription": "원 위 A, B, C와 현 AB에 내린 수선의 발 D. AC=12cm, BC=6cm, CD=4cm이고 점 C를 지나는 지름 CE=18cm를 점선으로 그린다. D와 B에 직각, ∠CAD와 ∠CEB를 같은 색으로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "triangle",
+      "condition": "원본 측정 AC=12cm, BC=6cm, CD=4cm, D는 AB 위, CD⊥AB",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "base",
+        "c6",
+        "c3",
+        "sAC",
+        "sCB",
+        "sCD",
+        "lenAC",
+        "lenCB",
+        "lenCD",
+        "atD"
+      ]
+    },
+    {
+      "id": "reconstruct",
+      "condition": "해설: 점 C를 지나는 지름 CE, ∠CBE=90°, ∠CAB=∠CEB(같은 호 CB의 원주각)",
+      "mappedTo": [
+        "k",
+        "O",
+        "E",
+        "sCE",
+        "sEB",
+        "atB",
+        "aCAD",
+        "aCEB"
+      ]
+    },
+    {
+      "id": "diameter",
+      "condition": "AC:CE=CD:CB → 12:CE=4:6, CE=18cm, 반지름 9cm",
+      "mappedTo": [
+        "diameterCE",
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "깨진 접시 윤곽 대신 복원한 원을 그리고 실측 12·6·4cm, 보조 지름 18cm, 두 직각과 같은 원주각을 담는다."
+  ]
+}

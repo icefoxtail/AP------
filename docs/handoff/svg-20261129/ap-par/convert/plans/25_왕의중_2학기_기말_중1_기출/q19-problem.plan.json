@@ -1,0 +1,60 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "5",
+      "10",
+      "15",
+      "20",
+      "25",
+      "30",
+      "35"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          3,
+          5,
+          6,
+          11,
+          null,
+          5
+        ]
+      }
+    ],
+    "total": 40,
+    "xTitle": "등교 시간(분)",
+    "yTitle": "학생 수(명)",
+    "grid": true
+  },
+  "caption": "수정이네 반 학생 40명의 등교 시간을 나타낸 히스토그램으로 25분 이상 30분 미만 계급이 찢어져 보이지 않는다.",
+  "accessibilityDescription": "계급의 크기가 5분인 히스토그램이다. 5~10분 3명, 10~15분 5명, 15~20분 6명, 20~25분 11명, 30~35분 5명이고 25~30분 계급은 찢어져 보이지 않는다.",
+  "sourceQuote": "다음 히스토그램은 수정이네 반 학생 40명의 등교 시간을 조사하여 나타낸 것인데 일부가 찢어져 보이지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "bars",
+      "condition": "원본 막대: 5~10분 3, 10~15분 5, 15~20분 6, 20~25분 11, 30~35분 5",
+      "mappedTo": [
+        "chart.series[0].frequencies"
+      ]
+    },
+    {
+      "id": "torn",
+      "condition": "25~30분 계급은 찢어져 높이를 알 수 없다",
+      "mappedTo": [
+        "chart.series[0].frequencies[4]"
+      ]
+    },
+    {
+      "id": "total",
+      "condition": "발문: 전체 40명",
+      "mappedTo": [
+        "chart.total"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "찢김 얼룩과 끊긴 격자 대신 보이는 막대만 또렷하게 그리고 찢어진 계급은 비워 둔다."
+  ]
+}

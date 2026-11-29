@@ -1,0 +1,490 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "수준별 1-①"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "2226143426543",
+                    "denominator": "1000000000000"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "11691306063589",
+                    "denominator": "1000000000000"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "5205304828231",
+                    "denominator": "1000000000000"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "14"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Pd",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "B",
+                "D"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "23"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "mode": "EXTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Qe",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "31",
+                    "denominator": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 440,
+          "height": 330
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "Pd",
+          "Qe"
+        ],
+        "displaySegments": [
+          {
+            "id": "sBA",
+            "refs": [
+              "B",
+              "A"
+            ]
+          },
+          {
+            "id": "sAD",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "sDP",
+            "refs": [
+              "D",
+              "Pd"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          },
+          {
+            "id": "sEQ",
+            "refs": [
+              "E",
+              "Qe"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "Pd",
+          "Qe"
+        ],
+        "hiddenPointStyle": "NONE",
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "sameThree",
+              "count": 1,
+              "segments": [
+                "sBA",
+                "sAC",
+                "sCD"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "aB",
+              "refs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "value": 24,
+              "label": "24",
+              "style": "ARC"
+            },
+            {
+              "id": "aDCE",
+              "refs": [
+                "E",
+                "C",
+                "D"
+              ],
+              "value": 72,
+              "noLabel": true,
+              "style": "ARC"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수준별 1-②"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "11230183869521",
+                    "denominator": "1000000000000"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "MIDPOINT",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "8736191374662",
+                    "denominator": "1000000000000"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "2838560647688",
+                    "denominator": "1000000000000"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 420,
+          "height": 380
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAD",
+            "refs": [
+              "A",
+              "D"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "sDB",
+            "refs": [
+              "D",
+              "B"
+            ]
+          },
+          {
+            "id": "sAE",
+            "refs": [
+              "A",
+              "E"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "sEC",
+            "refs": [
+              "E",
+              "C"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "sBE",
+            "refs": [
+              "B",
+              "E"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aEBC",
+              "refs": [
+                "E",
+                "B",
+                "C"
+              ],
+              "value": 18,
+              "label": "18",
+              "style": "ARC"
+            },
+            {
+              "id": "aA",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "value": 48,
+              "noLabel": true,
+              "style": "ARC"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "서답형 1의 두 그림: AB=AC=CD인 외각 그림과, A를 B에 겹치도록 DE로 접은 이등변삼각형",
+  "accessibilityDescription": "첫 그림은 AB, AC, CD에 같은 길이 눈금이 있고 B의 각이 24도이며, B-A-D와 B-C-E가 각각 일직선으로 더 뻗어 있다. C에서 CE와 CD 사이 각에 호가 있다. 둘째 그림은 이등변삼각형 ABC를 접는 선 DE로 접어 A가 B에 겹치는 그림으로, AD와 AE는 점선, 각 EBC는 18도, A의 각에는 호만 있다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "① AB=AC=CD, B·A·D 일직선, B·C·E 일직선, ∠B=24°, 구하는 ∠DCE에 호",
+      "mappedTo": "panels:0"
+    },
+    {
+      "id": "second",
+      "condition": "② AB=AC, 접는 선 DE로 A와 B가 겹침, ∠EBC=18°, 구하는 ∠A에 호",
+      "mappedTo": "panels:1"
+    }
+  ],
+  "newVisualInformation": [
+    "잘린 두 그림과 섞인 글 조각을 빼고 두 그림을 나란히 다시 그린다. 원본의 구하는 각 호(∠DCE, ∠A)는 값 없이 남긴다."
+  ]
+}

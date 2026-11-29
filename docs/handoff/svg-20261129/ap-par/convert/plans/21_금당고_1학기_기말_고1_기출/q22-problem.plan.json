@@ -1,0 +1,349 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "14",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "7",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lOD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCE",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "E"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lOD",
+          "lCE"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X1",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "11"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X2",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "D",
+          "O"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "11"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X3",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "C",
+          "E"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X4",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "E",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "11"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "EXTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "X1",
+    "X2",
+    "X3",
+    "X4"
+  ],
+  "hiddenPointNames": [
+    "X1",
+    "X2",
+    "X3",
+    "X4"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "X2",
+        "X1"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "X4",
+        "X3"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 520
+  },
+  "caption": "직사각형 OABC의 변 AB 위의 두 점 D, E와, 직선 OD와 직선 CE의 교점 F를 나타낸다.",
+  "accessibilityDescription": "원점 O, A, B, C가 직사각형을 이루고 변 AB 위에 위쪽부터 D, E가 있다. O와 D를 지나는 직선과 C와 E를 지나는 직선이 직사각형 안의 점 F에서 만난다.",
+  "sourceQuote": "직선 $OD$와 직선 $CE$가 만나는 점을 $F(a,b)$라 하면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "O(0,0), A(4,0), B(4,5), C(0,5)",
+      "mappedTo": [
+        "O",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "선분 BA 위의 서로 다른 두 점 D, E",
+      "mappedTo": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "직선 OD와 직선 CE의 교점 F",
+      "mappedTo": [
+        "F",
+        "sOD",
+        "sCE"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "잘린 B, C 이름과 흐린 선을 다시 그렸다. 원본처럼 좌표 값과 F의 좌표는 쓰지 않았다."
+  ]
+}

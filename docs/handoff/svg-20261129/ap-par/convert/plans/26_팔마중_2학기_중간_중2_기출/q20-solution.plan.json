@@ -1,0 +1,315 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "수면 위는 빈 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "id": "s1",
+            "kind": "CONE",
+            "radius": 2.8,
+            "height": 9.6
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "2/5",
+          "fill": "BOTTOM"
+        },
+        "dims": [
+          {
+            "solid": "s1",
+            "slant": "top",
+            "label": "6"
+          },
+          {
+            "solid": "s1",
+            "slant": "bottom",
+            "label": "4"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "단면: 닮음비 6:10=3:5"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "T",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "48",
+                    "denominator": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "14",
+                    "denominator": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "T",
+                "B"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "T",
+                "A"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "T",
+          "C",
+          "D",
+          "A",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sTC",
+            "refs": [
+              "T",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sTD",
+            "refs": [
+              "T",
+              "D"
+            ]
+          },
+          {
+            "id": "sDB",
+            "refs": [
+              "D",
+              "B"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "T",
+              "C",
+              "D"
+            ],
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "rA",
+            "refs": [
+              "T",
+              "A",
+              "B"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "parallels": [
+            {
+              "id": "pCDAB",
+              "count": 1,
+              "segments": [
+                "sCD",
+                "sAB"
+              ]
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "lTD",
+              "ownerSegment": "sTD",
+              "text": "6"
+            },
+            {
+              "id": "lDB",
+              "ownerSegment": "sDB",
+              "text": "4"
+            }
+          ],
+          "segmentColors": [
+            {
+              "segments": [
+                "sTD"
+              ],
+              "color": "WARM"
+            },
+            {
+              "segments": [
+                "sDB"
+              ],
+              "color": "BLUE"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 420,
+          "height": 520
+        },
+        "caption": "원뿔의 축을 지나는 단면의 오른쪽 절반: 삼각형 TCD와 TAB는 닮음이다.",
+        "sourceConditions": [
+          {
+            "id": "sec",
+            "condition": "T는 꼭짓점, C·A는 수면과 밑면의 중심, D·B는 모선 위의 점이고 TD=6, DB=4이다.",
+            "mappedTo": [
+              "T",
+              "C",
+              "D",
+              "A",
+              "B",
+              "lTD",
+              "lDB",
+              "pCDAB"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "수면 CD와 밑면 반지름 AB가 평행해 두 직각삼각형이 닮음임을 보인다."
+        ]
+      }
+    }
+  ],
+  "caption": "원뿔 그릇에서 수면 위의 빈 작은 원뿔과 전체 원뿔은 닮음이고 모선의 길이가 6과 10이므로 닮음비는 3:5, 부피의 비는 27:125이다. 따라서 빈 부분과 물이 채워진 부분의 부피의 비는 27:(125-27)=27:98이다.",
+  "accessibilityDescription": "왼쪽은 꼭짓점이 위에 있는 원뿔에 수면 아래 원뿔대 부분이 칠해져 있고 모선의 위쪽 6, 아래쪽 4가 적혀 있다. 오른쪽은 축 TA, 수면 반지름 CD, 밑면 반지름 AB와 모선 TB로 이루어진 단면 직각삼각형이며 C와 A에 직각 표시, CD와 AB에 평행 표시, TD=6, DB=4가 적혀 있다.",
+  "sourceConditions": [
+    {
+      "id": "src",
+      "condition": "원뿔 모양 그릇에 물이 아래쪽에 채워져 있고 TD=6 cm, DB=4 cm이다.",
+      "mappedTo": [
+        "panels"
+      ]
+    },
+    {
+      "id": "names",
+      "condition": "원본 그림의 점 T, C, D, A, B와 선분 TA, CD, AB를 단면 패널에 옮긴다.",
+      "mappedTo": [
+        "panels[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 흐린 입체 그림을 엔진 입체 그림으로 다시 그리고, 해설의 닮음비 3:5를 단면 패널로 보인다."
+  ],
+  "sourceQuote": "그림은 원뿔 모양의 그릇에 위에서부터 물을 부어 채워진 모습을 나타낸 것이다. $overline{TD}=6,mathrm{cm}$, $overline{DB}=4,mathrm{cm}$일 때"
+}

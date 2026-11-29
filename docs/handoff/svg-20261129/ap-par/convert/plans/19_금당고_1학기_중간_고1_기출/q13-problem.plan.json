@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "parabola",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "-1/2",
+          "22/5"
+        ],
+        "label": "y=x^2+mx+3"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "-1/4",
+          "5"
+        ],
+        "label": "y=2x+n"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "4"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "P4",
+          "x": "4",
+          "y": "7",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "P1",
+          "axis": "x"
+        },
+        {
+          "id": "g4",
+          "from": "P4",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "이차함수 y=x^2+mx+3의 그래프와 직선 y=2x+n이 x좌표가 1, 4인 두 점에서 만나는 그림이다.",
+  "accessibilityDescription": "위로 열린 포물선과 오른쪽 위로 올라가는 직선이 두 점에서 만나고, 두 교점에서 x축으로 내린 점선의 발에 눈금 1과 4가 있다. 곡선 옆에 y=x^2+mx+3, 직선 옆에 y=2x+n이 적혀 있다.",
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "원본 그림의 식 라벨 y=x^2+mx+3을 그대로 쓰고, 두 교점 조건을 만족하는 m=-3으로 곡선을 그린다(m 값은 그림에 쓰지 않음)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "line",
+      "condition": "원본 그림의 식 라벨 y=2x+n을 그대로 쓰고, n=-1로 직선을 그린다(n 값은 그림에 쓰지 않음)",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "abscissas",
+      "condition": "원본처럼 두 교점의 x좌표 1, 4를 점선 보조선과 눈금으로만 표시",
+      "mappedTo": [
+        "graphPlan.overlays",
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 스캔 그래프(회색 배경)를 같은 구성의 깨끗한 그래프로 다시 그린다. 교점 y좌표·m·n 값은 쓰지 않는다."
+  ]
+}

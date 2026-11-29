@@ -1,0 +1,75 @@
+{
+  "qid": 22,
+  "itemFingerprint": "e9ca434ffbbacc66",
+  "solveSteps": [
+    "f(1)=a+b+3=9 에서 a+b=6.",
+    "f'(-1)=-2a+b=0 에서 b=2a, a=2, b=4.",
+    "3a+b=10."
+  ],
+  "solvedAnswer": "10",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-04",
+  "subUnitKey": "H15-M2-04-DERIVATIVE",
+  "unitEvidence": "② $f'(x)=2ax+b$이므로",
+  "rpmRecordId": "H2-M2-RPM-016",
+  "rpmReason": "f(1)=9, f'(-1)=0 두 조건을 도함수로 세우는 도함수 계산 행이다. (발문·보기 수치: ax)",
+  "problemTypeKey": "PT_DERIVATIVE_RULE_EVALUATION",
+  "templateKey": "TPL_DERIVATIVE_RULE_CALCULATION",
+  "typeReason": "f(x)=ax^2+bx+3 을 미분해 f'(-1)=0 과 연립하는 도함수 계산 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 1,
+  "difficultyConfidence": "high",
+  "difficultyReason": "미분과 연립 a+b=6, b=2a 로 끝나는 기본 서술형이다. (발문·보기 수치: ax)",
+  "difficultyBoundaryFlag": "B12",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "함수",
+        "src": "stem",
+        "quote": "함수 $f(x)=ax^2+bx+3$에서"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "$3a+b$의 값을 구하여라."
+      }
+    ],
+    "method": [
+      {
+        "term": "미분",
+        "src": "solution",
+        "quote": "② $f'(x)=2ax+b$이므로",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "연립방정식",
+        "src": "solution",
+        "quote": "③ 두 식을 연립한다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "상수",
+        "src": "stem",
+        "quote": "상수 $a, b$에 대하여"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "a=2, b=4 로 3a+b=10 을 얻었다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

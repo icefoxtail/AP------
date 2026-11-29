@@ -1,0 +1,66 @@
+{
+ "capability": "logarithmic-affine-spike-v1",
+ "graphPlan": {
+  "family": "logarithmic-affine",
+  "base": "2",
+  "coefficients": [
+   "1",
+   "1",
+   "4",
+   "3"
+  ],
+  "sourceDomain": {
+   "kind": "NATURAL_LOG_AFFINE"
+  },
+  "domain": [
+   -3.9,
+   5
+  ],
+  "viewport": [
+   -6,
+   6,
+   -2,
+   8
+  ],
+  "hideLabels": [
+   "formula",
+   "reference"
+  ],
+  "axisTickValues": {
+   "x": [
+    "-4"
+   ],
+   "y": [
+    "5"
+   ]
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "I",
+     "x": "0",
+     "y": "5",
+     "unnamed": true
+    },
+    {
+     "id": "O",
+     "x": "0",
+     "y": "0"
+    }
+   ]
+  }
+ },
+ "caption": "로그함수의 그래프와 세로 점근선 x = -4가 점선으로 나타나 있고, y축과 만나는 점에 눈금 5가 표시되어 있다.",
+ "accessibilityDescription": "좌표평면에 세로 점선으로 된 점근선 x = -4와 오른쪽 위로 증가하는 로그 곡선이 그려져 있고, y축 위의 점 5와 원점 O가 보인다.",
+ "newVisualInformation": [
+  "세로 점선 점근선 x = -4가 표시된다",
+  "y축 위의 점에 눈금 5가 표시된다"
+ ],
+ "sourceConditions": [
+  {
+   "id": "source",
+   "condition": "함수 $y = \\log_2(x + a) + b$의 그래프의 점근선이 직선 $x = -4$이고 $y$절편이 $5$일 때, 두 상수 $a, b$에 대하여 $a + b$의 값은? [4점]",
+   "mappedTo": "PRESERVED_ARCHIVE_BANK"
+  }
+ ]
+}

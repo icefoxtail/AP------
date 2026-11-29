@@ -1,0 +1,39 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "name": "A"
+      },
+      {
+        "id": "B",
+        "name": "B"
+      }
+    ],
+    "subset": [
+      "A",
+      "B"
+    ]
+  },
+  "caption": "전체집합 U 안에서 집합 A가 집합 B 안에 완전히 들어 있는 벤다이어그램이다.",
+  "accessibilityDescription": "U가 쓰인 직사각형 안에 큰 원 B가 있고, 그 안에 작은 원 A가 B의 경계에 닿지 않고 완전히 들어 있다. 색칠한 영역과 원소는 없다.",
+  "sourceQuote": "집합 사이의 포함관계가 오른쪽 벤다이어그램과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체집합 U와 두 부분집합 A, B",
+      "mappedTo": "diagram.sets"
+    },
+    {
+      "id": "c2",
+      "condition": "원본 그림에서 A의 원이 B의 원 안에 있다.",
+      "mappedTo": "diagram.subset"
+    }
+  ],
+  "newVisualInformation": [
+    "저해상도로 뭉개진 원본의 U 테두리, 바깥 원 B, 안쪽 원 A를 같은 포함관계로 다시 그렸다.",
+    "원본에 없는 색칠·원소는 넣지 않았다."
+  ]
+}

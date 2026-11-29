@@ -1,0 +1,480 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L1a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L1b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L3a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L3b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LXa",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LXb",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L4a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L4b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L5a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L5b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LYa",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LYb",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "L1a",
+    "L1b",
+    "L2a",
+    "L2b",
+    "L3a",
+    "L3b",
+    "LXa",
+    "LXb",
+    "L4a",
+    "L4b",
+    "L5a",
+    "L5b",
+    "LYa",
+    "LYb"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sL1",
+      "refs": [
+        "L1a",
+        "L1b"
+      ]
+    },
+    {
+      "id": "sL2",
+      "refs": [
+        "L2a",
+        "L2b"
+      ]
+    },
+    {
+      "id": "sL3",
+      "refs": [
+        "L3a",
+        "L3b"
+      ]
+    },
+    {
+      "id": "sLX",
+      "refs": [
+        "LXa",
+        "LXb"
+      ]
+    },
+    {
+      "id": "sL4",
+      "refs": [
+        "L4a",
+        "L4b"
+      ]
+    },
+    {
+      "id": "sL5",
+      "refs": [
+        "L5a",
+        "L5b"
+      ]
+    },
+    {
+      "id": "sLY",
+      "refs": [
+        "LYa",
+        "LYb"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "L1a",
+    "L1b",
+    "L2a",
+    "L2b",
+    "L3a",
+    "L3b",
+    "LXa",
+    "LXb",
+    "L4a",
+    "L4b",
+    "L5a",
+    "L5b",
+    "LYa",
+    "LYb"
+  ],
+  "hiddenPointStyle": "NONE",
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateLabels": [],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "tL1",
+        "at": "L1a",
+        "text": "①",
+        "labelKind": "TEXT",
+        "anchor": "E",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tL2",
+        "at": "L2a",
+        "text": "②",
+        "labelKind": "TEXT",
+        "anchor": "E",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tL3",
+        "at": "L3a",
+        "text": "③",
+        "labelKind": "TEXT",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tLX",
+        "at": "LXa",
+        "text": "y=x",
+        "labelKind": "MATH",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tL4",
+        "at": "L4a",
+        "text": "④",
+        "labelKind": "TEXT",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tL5",
+        "at": "L5a",
+        "text": "⑤",
+        "labelKind": "TEXT",
+        "anchor": "W",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tLY",
+        "at": "LYa",
+        "text": "y=-x",
+        "labelKind": "MATH",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 520
+  },
+  "caption": "원점을 지나는 일곱 직선 y=x, y=-x, ①~⑤",
+  "accessibilityDescription": "눈금 없는 좌표평면에서 일곱 직선이 모두 원점 O를 지난다. 제1사분면 쪽에는 기울기가 작은 순서로 ①, ②, y=x, ③이 있고, 제2사분면 쪽에는 ⑤, y=-x, ④가 있다.",
+  "sourceQuote": "다음 그림에서 정비례 관계 $y=\\dfrac{3}{2}x$의 그래프는?",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본처럼 모든 직선은 원점을 지나고, ①·②는 y=x보다 완만한 양의 기울기, ③은 y=x보다 가파른 양의 기울기, ④는 y=-x보다 가파른 음의 기울기, ⑤는 y=-x보다 완만한 음의 기울기이다. ③의 기울기는 3/2로 그렸다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원본의 직선 이름 ①~⑤, y=x, y=-x를 직선 위쪽 끝에 쓴다. 눈금은 원본처럼 없다.",
+      "mappedTo": [
+        "planeMarks.textLabels",
+        "axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점의 얼룩과 뭉개진 라벨을 정리했다. 기울기 값이나 정답 표시는 넣지 않는다."
+  ]
+}

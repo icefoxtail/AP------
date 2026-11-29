@@ -1,0 +1,106 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -10,
+   10,
+   -9,
+   10
+  ],
+  "curves": [
+   {
+    "id": "g1",
+    "kind": "LINE",
+    "coefficients": [
+     "3",
+     "1"
+    ],
+    "domain": [
+     "-8",
+     "13/2"
+    ],
+    "label": "(1)"
+   },
+   {
+    "id": "g0",
+    "kind": "LINE",
+    "coefficients": [
+     "0",
+     "1"
+    ],
+    "domain": [
+     "-7",
+     "15/2"
+    ],
+    "label": "y=x"
+   }
+  ],
+  "axisTickValues": {
+   "x": [],
+   "y": []
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "Pa",
+     "x": "-5",
+     "y": "-5",
+     "unnamed": true
+    },
+    {
+     "id": "Pb",
+     "x": "-5",
+     "y": "-2",
+     "unnamed": true
+    },
+    {
+     "id": "Qa",
+     "x": "0",
+     "y": "0",
+     "unnamed": true
+    },
+    {
+     "id": "Qb",
+     "x": "0",
+     "y": "3",
+     "unnamed": true
+    },
+    {
+     "id": "Ra",
+     "x": "3",
+     "y": "3",
+     "unnamed": true
+    },
+    {
+     "id": "Rb",
+     "x": "3",
+     "y": "6",
+     "unnamed": true
+    }
+   ],
+   "segments": [
+    {
+     "id": "sP",
+     "from": "Pa",
+     "to": "Pb",
+     "length": true
+    },
+    {
+     "id": "sQ",
+     "from": "Qa",
+     "to": "Qb",
+     "length": true
+    },
+    {
+     "id": "sR",
+     "from": "Ra",
+     "to": "Rb",
+     "length": true
+    }
+   ]
+  }
+ },
+ "caption": "y=x의 그래프와 이를 y축 방향으로 평행이동한 직선 (1). 세로 선분이 두 직선 사이의 간격 3을 나타낸다.",
+ "accessibilityDescription": "평행한 두 직선 중 아래는 y=x이고 위는 (1)번 직선이다. 세 곳에 y=x 위의 점에서 (1)번 직선까지 위로 그은 세로 선분이 있고 각각 길이 3이 적혀 있다."
+}

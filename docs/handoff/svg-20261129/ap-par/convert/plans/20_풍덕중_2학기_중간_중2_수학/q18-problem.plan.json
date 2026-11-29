@@ -1,0 +1,266 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "10"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "-7",
+       "denominator": "5"
+      },
+      {
+       "kind": "integer",
+       "value": "7"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "47",
+       "denominator": "5"
+      },
+      {
+       "kind": "integer",
+       "value": "3"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "lAC",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "A",
+     "C"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lBD",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "B",
+     "D"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "F",
+    "op": "LINE_INTERSECTION",
+    "inputs": [
+     "lAC",
+     "lBD"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "E",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "7"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAE",
+   "refs": [
+    "A",
+    "E"
+   ]
+  },
+  {
+   "id": "sEB",
+   "refs": [
+    "E",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sDA",
+   "refs": [
+    "D",
+    "A"
+   ]
+  },
+  {
+   "id": "sAC",
+   "refs": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "id": "sDB",
+   "refs": [
+    "D",
+    "B"
+   ]
+  },
+  {
+   "id": "sEF",
+   "refs": [
+    "E",
+    "F"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "planeMarks": {
+  "expressionLabels": [
+   {
+    "id": "lEF",
+    "ownerSegment": "sEF",
+    "text": "x"
+   }
+  ],
+  "dimensions": [
+   {
+    "id": "dDA",
+    "from": "D",
+    "to": "A",
+    "label": "7",
+    "unit": "cm",
+    "side": "LEFT"
+   },
+   {
+    "id": "dBC",
+    "from": "B",
+    "to": "C",
+    "label": "3",
+    "unit": "cm",
+    "side": "RIGHT"
+   },
+   {
+    "id": "dAE",
+    "from": "A",
+    "to": "E",
+    "label": "y",
+    "unit": "cm",
+    "side": "BELOW",
+    "offset": "AUTO"
+   },
+   {
+    "id": "dAB",
+    "from": "A",
+    "to": "B",
+    "label": "10",
+    "unit": "cm",
+    "side": "BELOW",
+    "offset": "AUTO"
+   }
+  ]
+ },
+ "coordinateCanvas": {
+  "width": 560,
+  "height": 420
+ },
+ "caption": "AD, EF, BC가 평행하고 AC와 BD의 교점이 F인 그림",
+ "accessibilityDescription": "왼쪽 위 D, 왼쪽 아래 A, 오른쪽 아래 B, 오른쪽 위 C. 선분 DB와 AC가 F에서 만나고 F에서 AB 위의 E로 선분 EF. AD=7cm, BC=3cm, AB=10cm, AE=y cm, EF=x.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "다음 그림에서 AD∥EF∥BC일 때, x+y의 값은?",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본처럼 AD·BC를 비스듬히 두고 위쪽 변 DC는 그리지 않았다(원본에 없음). 기존 plan의 세로 변·DC 선분은 원본과 달라 고쳤다.",
+  "원본의 점선 길이 호는 치수선으로, 잘린 3 cm·10 cm 값을 복원했다. F는 두 대각선의 교점으로 작도, E는 EF∥AD가 되는 AB 위의 점(AE=7)."
+ ]
+}

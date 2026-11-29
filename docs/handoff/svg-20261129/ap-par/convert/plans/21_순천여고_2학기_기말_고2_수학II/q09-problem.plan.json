@@ -1,0 +1,45 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "0"}, "dy": {"kind": "integer", "value": "5"}}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "5"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "TRANSLATE_POINT", "inputs": ["D"], "args": {"dx": {"kind": "integer", "value": "0"}, "dy": {"kind": "integer", "value": "2"}}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "ground", "op": "LINE_THROUGH", "inputs": ["A", "D"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "ray", "op": "LINE_THROUGH", "inputs": ["B", "E"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "C", "op": "LINE_INTERSECTION", "inputs": ["ground", "ray"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sAC", "refs": ["A", "C"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sDE", "refs": ["D", "E"]}
+  ],
+  "hiddenPointNames": ["A", "B", "C", "D", "E"],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [
+    {"id": "rA", "refs": ["B", "A", "C"]},
+    {"id": "rD", "refs": ["E", "D", "C"]}
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {"id": "dAB", "from": "A", "to": "B", "label": "5", "unit": "m", "side": "LEFT", "style": "ARROW", "factRole": "GIVEN"},
+      {"id": "dDE", "from": "D", "to": "E", "label": "2", "unit": "m", "side": "LEFT", "style": "ARROW", "factRole": "GIVEN"},
+      {"id": "dAC", "from": "A", "to": "C", "label": "x", "unit": "m", "side": "BELOW", "style": "ARROW", "factRole": "GIVEN"}
+    ]
+  },
+  "coordinateCanvas": {"width": 600, "height": 400},
+  "caption": "높이 5 m인 가로등과 키 2 m인 진우, 가로등 바로 밑에서 그림자 끝까지의 거리 x m를 나타낸 그림이다.",
+  "accessibilityDescription": "왼쪽에 지면과 수직인 높이 5 m의 가로등이 있고, 오른쪽에 키 2 m인 사람이 지면에 수직으로 서 있다. 가로등 꼭대기에서 사람의 머리를 지나는 직선이 지면과 만나는 곳이 그림자 끝이며, 가로등 밑에서 그림자 끝까지의 거리가 x m로 표시되어 있다.",
+  "newVisualInformation": [
+    "원본의 가로등 높이 5 m, 사람 키 2 m, 가로등 밑에서 그림자 끝까지의 거리 x m, 지면과의 두 직각 표시를 그대로 옮긴다."
+  ],
+  "sourceConditions": [
+    {"id": "source", "condition": "키가 2 m인 진우가 높이 5 m인 가로등 바로 밑에서 출발하여 일직선으로 초속 1.5 m로 걷는다. 가로등 바로 밑에서 그림자 끝까지의 거리를 x m라 한다.", "mappedTo": "PRESERVED_ARCHIVE_BANK"}
+  ]
+}

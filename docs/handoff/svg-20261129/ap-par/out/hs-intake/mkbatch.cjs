@@ -1,0 +1,20 @@
+const fs=require('fs');
+const mine=['19_강남여고_1학기_기말_고1_유사','24_제일고_1학기_중간_고1_유사','23_강남여고_2학기_중간_고2_수학II_유사'];
+const keep=fs.readFileSync('keep.txt','utf8').split(/\n/).filter(Boolean).map(l=>l.split('\t')[0]);
+const op=fs.readFileSync('orig-paths.txt','utf8').split(/\n/).filter(p=>p.endsWith('.js'));
+const fol={'1학기_중간':'1mid','1학기_기말':'1final','2학기_중간':'2mid','2학기_기말':'2final'};
+const row=k=>{const m=k.match(/^(\d\d)_([^_]+)_(\d학기)_(중간|기말)_(고\d)(?:_(.+?))?_유사\d*$/);
+ const f=fol[m[3]+'_'+m[4]];const subj=m[6]||'';
+ const drive=`G:/내 드라이브/AP_유사시험지_마크다운/${f}/20${m[1]}/${m[5]}/${subj?subj+'/':''}${k}_일체형.md.gdoc`;
+ const pre=`${m[1]}_${m[2]}_${m[3]}_${m[4]}_${m[5]}`;
+ let c=op.filter(p=>p.split('/').pop().startsWith(pre));
+ if(subj){const s=c.filter(p=>p.includes(subj)); if(s.length)c=s; else c=c.filter(p=>p.split('/').pop().replace(/\.js$/,'').split('_').length>5);}
+ else c=c.filter(p=>{const n=p.split('/').pop().replace(/\.js$/,'').replace(/_기출c?$/,'');return n.split('_').length===5||/공통수학/.test(n)});
+ return [k,drive,c.join(',')||'ORIGINAL_NOT_FOUND'].join('\t');};
+const rest=keep.filter(k=>!mine.includes(k)).sort((a,b)=>b.slice(0,2)-a.slice(0,2)||a.localeCompare(b));
+const B=Array.from({length:8},()=>[]);rest.forEach((k,i)=>B[i%8].push(row(k)));
+B.forEach((b,i)=>fs.writeFileSync(`D:/AP-par/hs/batch-${i+1}.txt`,b.join('\n')+'\n'));
+fs.writeFileSync('D:/AP-par/hs/batch-0-hs-intake.txt',mine.map(row).join('\n')+'\n');
+console.log(rest.length,B.map(b=>b.length).join(' '));
+console.log(fs.readFileSync('D:/AP-par/hs/batch-0-hs-intake.txt','utf8'));
+const nf=B.flat().filter(r=>/NOT_FOUND|,/.test(r.split('\t')[2]));console.log('ambig',nf.length);console.log(nf.slice(0,8).join('\n'));

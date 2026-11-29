@@ -1,0 +1,69 @@
+{
+  "qid": 13,
+  "itemFingerprint": "c783da8fac12f3e9",
+  "solveSteps": [
+    "a^3+b^3+c^3-3abc=0, 양수이므로 a=b=c=t.",
+    "t^2=t+1, t^3=2t+1, t^4=3t+2.",
+    "t^4+t^3-5t-1=2 이므로 ③."
+  ],
+  "solvedAnswer": "③",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-03",
+  "subUnitKey": "H15-SA-03-FACTORIZATION",
+  "unitEvidence": "$a^3+b^3+c^3=3abc$",
+  "rpmRecordId": "H1-RPM-020",
+  "rpmReason": "a^3+b^3+c^3-3abc 인수분해로 a=b=c 를 얻는 인수분해 활용 행이다.",
+  "problemTypeKey": "PT_H1_POLY_FACTORIZATION",
+  "templateKey": "TPL_H1_FACTORIZATION_APPLICATION",
+  "typeReason": "a^3+b^3+c^3-3abc 인수분해에서 a=b=c 를 끌어내 값 2 를 구하는 인수분해 활용 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 4,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "a=b=c 판단 뒤 t^2=t+1 로 차수를 낮춰 t^4+t^3-5t-1=2 를 얻는 다단계 문항이다. (발문·보기 수치: abc)",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "양수",
+        "src": "stem",
+        "quote": "세 양수 $a, b, c$가"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "$a^2bc+ab^2-5c-1$의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "인수분해",
+        "src": "solution",
+        "quote": "① 인수분해 공식을 쓴다.",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "차수",
+        "src": "solution",
+        "quote": "④ 차수를 낮춘다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "인수분해로 a=b=c 를 얻고 차수 낮추기로 2, ③ 을 확인했다. (발문·보기 수치: abc)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

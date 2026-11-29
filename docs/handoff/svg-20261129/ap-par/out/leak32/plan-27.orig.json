@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "l1",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-4/3"
+        ],
+        "domain": [
+          "-1",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=-4/3x+8"
+      },
+      {
+        "id": "l2",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3/4"
+        ],
+        "domain": [
+          "0",
+          "96/25"
+        ],
+        "color": "WARM",
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        }
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "6",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "8"
+        },
+        {
+          "id": "C",
+          "x": "96/25",
+          "y": "72/25"
+        }
+      ]
+    }
+  },
+  "caption": "좌표평면 위에 일차방정식 4x+3y-24=0의 그래프와 점 A, B 및 원점 O에서 내린 수선의 발 C가 표시되어 있다.",
+  "accessibilityDescription": "좌표평면의 제1사분면에 직선 y=-4/3x+8이 지나며 x축과 점 A, y축과 점 B에서 만난다. 원점 O와 직선 위의 점 C를 잇는 선분 OC가 그려져 있다.",
+  "newVisualInformation": [
+    "직선과 좌표축의 교점 A, B와 원점 O에서 선분 AB에 내린 선분 OC의 배치"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[서술형 1] 일차방정식 $4x+3y-24=0$의 그래프가 $x$축, $y$축과 만나는 점을 각각 $A, B$라 하고, 원점 $O$에서 선분 $\\overline{AB}$에 내린 수선의 발을 $C$라 하자. 다음 물음에 답하시오. [7점] (1) 세 선분 $\\overline{OA}, \\overline{OB}, \\overline{AB}$의 길이를 각각 구하시오. [4점] (2) 선분 $\\overline{OC}$의 길이를 구하고, 그 과정을 서술하시오. [3점]",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

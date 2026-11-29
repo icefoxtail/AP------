@@ -1,0 +1,232 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sPO",
+      "refs": [
+        "P",
+        "O"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPD",
+      "refs": [
+        "P",
+        "D"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 480,
+    "height": 520
+  },
+  "caption": "삼각형 OAB의 내부의 점 P와, AP의 연장선이 OB와 만나는 점 C, BP의 연장선이 OA와 만나는 점 D를 나타낸다.",
+  "accessibilityDescription": "원점 O, A(2,8), B(6,3)을 꼭짓점으로 하는 삼각형 내부에 점 P가 있고 P에서 세 꼭짓점으로 선분이 그어져 있다. AP를 연장한 점선이 변 OB 위의 C에, BP를 연장한 점선이 변 OA 위의 D에 닿는다.",
+  "sourceQuote": "세 점 $O(0,0), A(2,8), B(6,3)$이 꼭짓점인 $\\triangle OAB$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 점 O(0,0), A(2,8), B(6,3)",
+      "mappedTo": [
+        "O",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "△PBA:△PAO:△POB=1:2:3이 되는 내부의 점 P",
+      "mappedTo": [
+        "P",
+        "sPA",
+        "sPB",
+        "sPO"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "AP의 연장선과 OB의 교점 C, BP의 연장선과 OA의 교점 D",
+      "mappedTo": [
+        "C",
+        "D",
+        "sPC",
+        "sPD"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본과 같은 배치를 깨끗한 선으로 다시 그렸다. P의 좌표는 쓰지 않았다."
+  ]
+}

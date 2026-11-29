@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.9,
+      4.2,
+      -1.2,
+      3.8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-3/4",
+          "18/5"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "1": "a",
+        "3": "b"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "pa",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "pb",
+          "x": "3",
+          "y": "3",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "ga",
+          "from": "pa",
+          "axis": "x"
+        },
+        {
+          "id": "gb",
+          "from": "pb",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "증가하면서 위로 볼록한 함수 y=f(x)의 그래프와 x=a, x=b에서 x축에 내린 점선",
+  "accessibilityDescription": "제3사분면 아래쪽에서 올라와 x축의 음의 부분을 지나고 y축의 양의 부분을 지나 오른쪽 위로 완만해지는 곡선 y=f(x)가 있다. x축 위의 a, b(0<a<b)에서 곡선 위의 점까지 세로 점선이 그어져 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선은 증가하고 위로 볼록하며 f(0)>0, x<0에서 x축과 만난다(예시 곡선 y=log_2(x+1)+1, a=1, b=3).",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "x축 위의 0<a<b와 곡선 위의 두 점까지의 점선",
+      "mappedTo": "axisTickLabels, overlays"
+    }
+  ],
+  "newVisualInformation": []
+}

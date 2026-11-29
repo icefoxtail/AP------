@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "6",
+          "0",
+          "-2/3"
+        ],
+        "domain": [
+          "-7/2",
+          "7/2"
+        ]
+      }
+    ],
+    "viewport": [
+      -4,
+      4,
+      -3,
+      7
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": [
+        "6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "꼭짓점이 y축 위의 (0, 6)이고 x축과 -3, 3에서 만나는 위로 볼록한 포물선이다.",
+  "sourceConditions": [
+    {
+      "id": "vertex",
+      "condition": "그래프의 꼭짓점은 (0, 6)이다(해설).",
+      "mappedTo": [
+        "f",
+        "axisTickValues.y"
+      ]
+    },
+    {
+      "id": "root",
+      "condition": "그래프는 x축 위의 점 (3, 0)을 지나고 y축에 대칭이므로 (-3, 0)도 지난다.",
+      "mappedTo": [
+        "f",
+        "axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 이미지에는 발문 조각과 y축 끝만 잘려 들어가 그래프가 없으므로, 발문·해설이 읽는 꼭짓점 6과 x절편 -3, 3만 눈금으로 보인다. 식(정답)은 쓰지 않는다."
+  ],
+  "sourceQuote": "이차함수 $y=ax^2+bx+c$의 그래프가 다음과 같을 때 이 이차함수의 식을 구하면?"
+}

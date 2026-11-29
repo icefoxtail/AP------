@@ -1,0 +1,635 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "a1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-36"
+            },
+            {
+              "kind": "integer",
+              "value": "14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "b1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-36"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "b2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-20"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-36"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "c2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "761",
+              "denominator": "48"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "rational",
+                  "numerator": "1",
+                  "denominator": "48"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "436943"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ls",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Le",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "31"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kBa",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "24"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kBc",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "21"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kCb",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "16"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "u1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "u2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "v1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "21"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "v2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "21"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "w1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "16"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "w2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "16"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "14"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "a1",
+    "a2",
+    "b1",
+    "b2",
+    "c1",
+    "c2",
+    "Ls",
+    "Le",
+    "u1",
+    "u2",
+    "v1",
+    "v2",
+    "w1",
+    "w2"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "a1",
+    "a2",
+    "b1",
+    "b2",
+    "c1",
+    "c2",
+    "Ls",
+    "Le",
+    "u1",
+    "u2",
+    "v1",
+    "v2",
+    "w1",
+    "w2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sa1a2",
+      "refs": [
+        "a1",
+        "a2"
+      ]
+    },
+    {
+      "id": "sb1b2",
+      "refs": [
+        "b1",
+        "b2"
+      ]
+    },
+    {
+      "id": "sc1c2",
+      "refs": [
+        "c1",
+        "c2"
+      ]
+    },
+    {
+      "id": "sLsLe",
+      "refs": [
+        "Ls",
+        "Le"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "da",
+        "from": "a1",
+        "to": "a2",
+        "label": "a",
+        "side": "BELOW",
+        "style": "BRACE"
+      },
+      {
+        "id": "db",
+        "from": "b1",
+        "to": "b2",
+        "label": "b",
+        "side": "BELOW",
+        "style": "BRACE"
+      },
+      {
+        "id": "dc",
+        "from": "c1",
+        "to": "c2",
+        "label": "c",
+        "side": "BELOW",
+        "style": "BRACE"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "a",
+        "side": "BELOW",
+        "style": "BRACE"
+      },
+      {
+        "id": "dAB",
+        "from": "B",
+        "to": "A",
+        "label": "c",
+        "side": "LEFT",
+        "style": "BRACE"
+      },
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "b",
+        "side": "RIGHT",
+        "style": "BRACE"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arc1",
+        "circle": "kBa",
+        "center": "B",
+        "from": "u2",
+        "to": "u1",
+        "side": "MINOR",
+        "label": "①",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "arc2",
+        "circle": "kBc",
+        "center": "B",
+        "from": "v2",
+        "to": "v1",
+        "side": "MINOR",
+        "label": "②",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "arc3",
+        "circle": "kCb",
+        "center": "C",
+        "from": "w1",
+        "to": "w2",
+        "side": "MINOR",
+        "label": "③",
+        "labelKind": "TEXT"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tl",
+        "at": "Le",
+        "text": "l",
+        "labelKind": "MATH",
+        "anchor": "E",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t4a",
+        "at": [
+          9.5,
+          5.2
+        ],
+        "text": "④",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "t4b",
+        "at": [
+          17.3,
+          4.6
+        ],
+        "text": "④",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 400
+  },
+  "caption": "길이가 a, b, c인 세 선분과 직선 l 위에서 세 변으로 삼각형 ABC를 작도하는 과정 ①~④",
+  "accessibilityDescription": "왼쪽에 길이 a, b, c인 선분 세 개가 있다. 오른쪽 직선 l 위에 BC=a가 되도록 B를 중심으로 한 호 ①이 C를 정하고, B를 중심으로 한 호 ②와 C를 중심으로 한 호 ③이 A에서 만난다. AB=c, AC=b이고 두 변 AB, AC 안쪽에 ④가 적혀 있다.",
+  "sourceQuote": "다음 과정 ①~④는 길이가 각각 $a$, $b$, $c$인 선분을 세 변으로 하는 삼각형을 작도하는 과정이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 비율대로 a=24, b=16, c=21로 두고 BC=a, AB=c, AC=b가 되도록 A를 두 원의 교점에 정확히 놓는다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원본의 원문자 ①(C를 정하는 호), ②·③(A에서 만나는 두 호), ④(AB, AC 긋기) 자리를 옮긴다.",
+      "mappedTo": [
+        "planeMarks.arcs",
+        "planeMarks.textLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "뭉개진 원문자 라벨을 또렷하게 다시 썼다. 빈칸 (가)~(마)의 답은 그림에 쓰지 않는다."
+  ]
+}

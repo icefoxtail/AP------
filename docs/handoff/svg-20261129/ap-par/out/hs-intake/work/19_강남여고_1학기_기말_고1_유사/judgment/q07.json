@@ -1,0 +1,63 @@
+{
+  "qid": 7,
+  "itemFingerprint": "0f647b0a70f51a17",
+  "solveSteps": [
+    "직선 2x-y-6=0.",
+    "거리 |-a|/√5=√5 에서 |a|=5.",
+    "곱 -25 이므로 ③."
+  ],
+  "solvedAnswer": "③",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-10",
+  "subUnitKey": "H15-SA-10-DISTANCE_ANGLE",
+  "unitEvidence": "점 $(3,a)$ 사이의 거리가 $\\sqrt{5}$일 때",
+  "rpmRecordId": "H1-RPM-064",
+  "rpmReason": "점 (3,a) 와 2x-y-6=0 사이 거리 √5 로 |a|=5 를 얻는 점과 직선 거리 행이다. (발문·보기 수치: 36)",
+  "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+  "templateKey": "TPL_POINT_LINE_DISTANCE_DIRECT",
+  "typeReason": "|2·3-a-6|/√5=√5 를 바로 쓰는 점과 직선 사이 거리 직접 템플릿이다. (발문·보기 수치: 36)",
+  "newKeyProposal": null,
+  "difficultyBucket": 2,
+  "difficultyConfidence": "high",
+  "difficultyReason": "절편식으로 직선을 세우고 거리 공식으로 |a|=5 를 얻는 두 단계다. (발문·보기 수치: 36)",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "절편",
+        "src": "stem",
+        "quote": "$y$절편이 $-6$인 직선"
+      }
+    ],
+    "goal": [
+      {
+        "term": "곱",
+        "src": "stem",
+        "quote": "모든 $a$의 값의 곱은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "점과직선사이의거리",
+        "src": "solution",
+        "quote": "② 점과 직선 사이의 거리 공식을 쓴다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "2x-y-6=0 에 거리 공식을 써 a=±5, 곱 -25 로 ③ 을 확인했다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

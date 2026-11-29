@@ -1,0 +1,60 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "S1", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "S2", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "6" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "S3", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "6" }, { "kind": "integer", "value": "6" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "S4", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "6" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "M1", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "3" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "M2", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "6" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "M3", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "3" }, { "kind": "integer", "value": "6" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "M4", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "c1", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["S1"], "args": { "radius": { "kind": "integer", "value": "3" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "c2", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["S2"], "args": { "radius": { "kind": "integer", "value": "3" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "c3", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["S3"], "args": { "radius": { "kind": "integer", "value": "3" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "c4", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["S4"], "args": { "radius": { "kind": "integer", "value": "3" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["S1", "S2", "S3", "S4", "M1", "M2", "M3", "M4"],
+  "displaySegments": [
+    { "id": "sBot1", "refs": ["S1", "M1"] },
+    { "id": "sBot2", "refs": ["M1", "S2"] },
+    { "id": "sRight1", "refs": ["S2", "M2"] },
+    { "id": "sRight2", "refs": ["M2", "S3"] },
+    { "id": "sTop1", "refs": ["S3", "M3"] },
+    { "id": "sTop2", "refs": ["M3", "S4"] },
+    { "id": "sLeft1", "refs": ["S4", "M4"] },
+    { "id": "sLeft2", "refs": ["M4", "S1"] }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": { "x": [], "y": [] },
+  "coordinateCanvas": { "width": 480, "height": 440 },
+  "caption": "정사각형의 네 꼭짓점을 중심으로 하는 네 사분원과 색칠한 부분",
+  "accessibilityDescription": "정사각형의 네 꼭짓점을 각각 중심으로 하고 각 변의 중점을 지나는 사분원 네 개가 그려져 있고, 네 호로 둘러싸인 가운데 별 모양 부분이 색칠되어 있다. 왼쪽 변의 아래쪽 절반과 아래 변의 왼쪽 절반에 각각 3 cm가 적혀 있다.",
+  "planeMarks": {
+    "arcs": [
+      { "id": "a1", "circle": "c1", "center": "S1", "from": "M1", "to": "M4", "side": "MINOR" },
+      { "id": "a2", "circle": "c2", "center": "S2", "from": "M2", "to": "M1", "side": "MINOR" },
+      { "id": "a3", "circle": "c3", "center": "S3", "from": "M3", "to": "M2", "side": "MINOR" },
+      { "id": "a4", "circle": "c4", "center": "S4", "from": "M4", "to": "M3", "side": "MINOR" }
+    ],
+    "regions": [
+      { "id": "star", "fill": "LIGHT", "factRole": "GIVEN", "shapes": [ { "loop": { "start": "M1", "steps": [
+        { "to": "M2", "arc": { "center": "S2", "side": "MINOR" } },
+        { "to": "M3", "arc": { "center": "S3", "side": "MINOR" } },
+        { "to": "M4", "arc": { "center": "S4", "side": "MINOR" } },
+        { "to": "M1", "arc": { "center": "S1", "side": "MINOR" } }
+      ] } } ] }
+    ],
+    "dimensions": [
+      { "id": "dLeft", "from": "S1", "to": "M4", "label": "3", "unit": "cm", "value": 3, "side": "LEFT", "style": "ARROW", "factRole": "GIVEN" },
+      { "id": "dBottom", "from": "S1", "to": "M1", "label": "3", "unit": "cm", "value": 3, "side": "BELOW", "style": "ARROW", "factRole": "GIVEN" }
+    ]
+  },
+  "hiddenPointNames": ["S1", "S2", "S3", "S4", "M1", "M2", "M3", "M4"],
+  "hiddenPointStyle": "NONE"
+}

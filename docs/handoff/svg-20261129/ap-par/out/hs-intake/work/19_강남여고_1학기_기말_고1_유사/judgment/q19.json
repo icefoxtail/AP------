@@ -1,0 +1,69 @@
+{
+  "qid": 19,
+  "itemFingerprint": "05503b96e61ef9ae",
+  "solveSteps": [
+    "AB 변화량 (3,-4), 길이 5, 수직 변화량 (4,3).",
+    "D(4,7), C(7,3), CD 기울기 -4/3.",
+    "x절편 37/4 이므로 ①."
+  ],
+  "solvedAnswer": "①",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-09",
+  "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
+  "unitEvidence": "정사각형 $ABCD$에서 $A(0,4)$, $B(3,0)$이고",
+  "rpmRecordId": "H1-RPM-054",
+  "rpmReason": "AB=5 와 수직 방향 (4,3) 으로 C, D 좌표를 구하는 좌표와 거리 행이다.",
+  "problemTypeKey": "PT_COORD_DISTANCE",
+  "templateKey": "TPL_COORD_DISTANCE_DIRECT",
+  "typeReason": "두 점 사이 거리 √(3^2+4^2)=5 로 정사각형의 꼭짓점 C(7,3), D(4,7) 를 정하는 거리 템플릿(원본 같은 번호 유형)이다. (발문·보기 수치: ABCD)",
+  "newKeyProposal": null,
+  "difficultyBucket": 4,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "수직 변화량 (4,3) 을 찾는 아이디어와 직선 CD, x절편 37/4 계산이 이어진다.",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "정사각형",
+        "src": "stem",
+        "quote": "정사각형 $ABCD$에서"
+      }
+    ],
+    "goal": [
+      {
+        "term": "x절편",
+        "src": "stem",
+        "quote": "두 점 $C, D$를 지나는 직선의 $x$절편은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "수직",
+        "src": "solution",
+        "quote": "$AD\\perp AB$, $\\overline{AD}=5$이고",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "기울기",
+        "src": "solution",
+        "quote": "③ 직선 $CD$의 기울기는",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "C, D 를 구하고 직선 CD 에서 x절편 37/4, ① 을 확인했다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

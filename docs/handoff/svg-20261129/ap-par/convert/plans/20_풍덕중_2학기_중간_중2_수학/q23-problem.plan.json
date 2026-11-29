@@ -1,0 +1,214 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "9"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "16"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "21",
+       "denominator": "2"
+      },
+      {
+       "kind": "expression",
+       "op": "mul",
+       "args": [
+        {
+         "kind": "rational",
+         "numerator": "3",
+         "denominator": "2"
+        },
+        {
+         "kind": "expression",
+         "op": "sqrt",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "15"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBD",
+   "refs": [
+    "B",
+    "D"
+   ]
+  },
+  {
+   "id": "sDC",
+   "refs": [
+    "D",
+    "C"
+   ]
+  },
+  {
+   "id": "sCA",
+   "refs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "id": "sAD",
+   "refs": [
+    "A",
+    "D"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "planeMarks": {
+  "expressionLabels": [
+   {
+    "id": "lAD",
+    "ownerSegment": "sAD",
+    "text": "x"
+   }
+  ],
+  "dimensions": [
+   {
+    "id": "dAB",
+    "from": "B",
+    "to": "A",
+    "label": "12",
+    "unit": "cm",
+    "side": "ABOVE"
+   },
+   {
+    "id": "dAC",
+    "from": "A",
+    "to": "C",
+    "label": "8",
+    "unit": "cm",
+    "side": "ABOVE"
+   },
+   {
+    "id": "dBD",
+    "from": "B",
+    "to": "D",
+    "label": "9",
+    "unit": "cm",
+    "side": "BELOW",
+    "offset": "AUTO"
+   },
+   {
+    "id": "dDC",
+    "from": "D",
+    "to": "C",
+    "label": "7",
+    "unit": "cm",
+    "side": "BELOW",
+    "offset": "AUTO"
+   }
+  ]
+ },
+ "coordinateCanvas": {
+  "width": 560,
+  "height": 400
+ },
+ "caption": "삼각형 ABC와 변 BC 위의 점 D, 선분 AD",
+ "accessibilityDescription": "삼각형 ABC에서 변 BC 위의 점 D와 A를 잇는다. AB=12cm, AC=8cm, BD=9cm, DC=7cm, AD=x cm.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "삼각형의 닮음 조건을 이용하여 AD의 길이를 구하려고 한다. 닮은 삼각형과 닮음 조건, AD의 길이를 구하시오.",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본에서 잘린 C 꼭짓점과 8 cm 값을 복원. 길이 12·8·9·7이 정확히 성립하는 좌표.",
+  "기존 plan에서 빠졌던 AD의 x 라벨을 넣고, 원본의 점선 길이 호를 치수선(cm)으로 옮겼다."
+ ]
+}

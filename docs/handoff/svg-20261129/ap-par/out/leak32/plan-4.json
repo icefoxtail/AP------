@@ -1,0 +1,95 @@
+{
+ "capability": "polynomial-spike-v1",
+ "graphPlan": {
+  "family": "polynomial",
+  "functionName": "f",
+  "coefficients": [
+   "0",
+   "0",
+   "3"
+  ],
+  "domain": [
+   -3,
+   3
+  ],
+  "viewport": [
+   -3.5,
+   3.5,
+   -2,
+   30
+  ],
+  "sourceDomain": {
+   "kind": "ALL_REALS"
+  },
+  "requiredPoints": [],
+  "axisTitles": {
+   "x": "x",
+   "y": "y"
+  },
+  "axisTickValues": {
+   "x": [],
+   "y": []
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "A",
+     "x": "-2",
+     "y": "0"
+    },
+    {
+     "id": "B",
+     "x": "2",
+     "y": "0"
+    },
+    {
+     "id": "C",
+     "curveX": "2"
+    },
+    {
+     "id": "D",
+     "curveX": "-2"
+    }
+   ],
+   "segments": [
+    {
+     "id": "AB",
+     "from": "A",
+     "to": "B"
+    },
+    {
+     "id": "BC",
+     "from": "B",
+     "to": "C"
+    },
+    {
+     "id": "CD",
+     "from": "C",
+     "to": "D"
+    },
+    {
+     "id": "DA",
+     "from": "D",
+     "to": "A"
+    }
+   ],
+   "polygons": [
+    {
+     "id": "R",
+     "points": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ],
+     "fill": "WARM"
+    }
+   ]
+  }
+ },
+ "caption": "좌표평면 위에 이차함수 y=3x^2의 그래프가 있고, 두 꼭짓점 C, D가 그래프 위에, 두 꼭짓점 A, B가 x축 위에 있는 직사각형 ABCD가 그려져 있다.",
+ "accessibilityDescription": "좌표평면에 위로 볼록하지 않고 아래로 볼록한 포물선이 있고, 포물선 위의 두 점 C, D와 x축 위의 두 점 A, B를 꼭짓점으로 하는 직사각형 ABCD가 색칠되어 있다.",
+ "newVisualInformation": [
+  "포물선 위의 두 꼭짓점과 x축 위의 두 꼭짓점을 가진 직사각형"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {"coefficients": ["0", "-180", "120", "-10"]}
+    ],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "functionName": "f",
+    "domain": [-1.2, 9.6],
+    "viewport": [-1.6, 10.2, -320, 1320],
+    "axisScale": {"x": 1, "y": "1/200"},
+    "referenceLines": [
+      {"id": "g", "slope": "-180", "intercept": "0", "intersectionX": ["0", "12"], "hideLabel": true}
+    ],
+    "requiredPoints": [
+      {"id": "O", "x": 0, "y": 0},
+      {"id": "Mn", "x": "4-sqrt(10)", "y": "560-200*sqrt(10)", "marker": "NONE"},
+      {"id": "Mx", "x": "4+sqrt(10)", "y": "560+200*sqrt(10)", "marker": "NONE"}
+    ],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "pointNames": {"O": "O"},
+  "caption": "삼차함수 y=f(x)의 그래프와 곡선 위의 점 (0, 0)에서의 접선 y=g(x)를 나타낸 그림이다.",
+  "accessibilityDescription": "원점 O에서 곡선 y=f(x)에 접하는 오른쪽 아래로 내려가는 접선이 있다. 곡선은 왼쪽 위에서 접선보다 가파르게 내려와 원점에서 접선에 닿고, 원점 바로 오른쪽에서 조금 내려갔다가 다시 크게 올라 극대를 지난 뒤 내려간다.",
+  "newVisualInformation": [
+    "원본의 삼차함수 곡선과 이름 y=f(x), 점 (0, 0)에서의 접선을 같은 모양으로 옮기고, 접점이 원점임을 좌표축과 O로 보인다. 눈금과 값은 쓰지 않는다."
+  ],
+  "sourceConditions": [
+    {"id": "source", "condition": "삼차함수 f(x)의 곡선 y=f(x) 위의 점 (0, 0)에서의 접선의 방정식을 y=g(x)라 한다. f(x)=ax^3+bx^2+cx이다.", "mappedTo": "PRESERVED_ARCHIVE_BANK"}
+  ]
+}

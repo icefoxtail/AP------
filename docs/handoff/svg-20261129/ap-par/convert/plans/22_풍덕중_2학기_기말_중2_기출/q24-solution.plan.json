@@ -1,0 +1,169 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "W",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "44",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-63",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "W",
+    "S",
+    "P"
+  ],
+  "hiddenPointNames": [
+    "W",
+    "S",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "PS",
+      "refs": [
+        "P",
+        "S"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "SW",
+      "refs": [
+        "S",
+        "W"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "displayCircles": [],
+  "displayLines": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lPS",
+        "ownerSegment": "PS",
+        "text": "x=1.6",
+        "unit": "km",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "lSW",
+        "ownerSegment": "SW",
+        "text": "y=0.6",
+        "unit": "km",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "pathLabels": [
+      {
+        "id": "pTot",
+        "points": [
+          "P",
+          "S",
+          "W"
+        ],
+        "label": "2.2",
+        "unit": "km",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tW",
+        "at": "W",
+        "text": "아랫장",
+        "anchor": "W",
+        "labelWeight": "MATH"
+      },
+      {
+        "id": "tS",
+        "at": "S",
+        "text": "순천역",
+        "anchor": "NE",
+        "labelWeight": "MATH"
+      },
+      {
+        "id": "tP",
+        "at": "P",
+        "text": "풍덕중학교",
+        "anchor": "E",
+        "labelWeight": "MATH"
+      }
+    ]
+  },
+  "caption": "풍덕중학교에서 순천역까지 x km(시속 3 km), 순천역에서 아랫장까지 y km(시속 2 km)이고 전체 2.2 km이다. x+y=2.2, x/3+y/2=5/6을 풀면 x=1.6, y=0.6이다.",
+  "accessibilityDescription": "풍덕중학교에서 순천역을 거쳐 아랫장으로 가는 꺾인 경로이다. 앞 구간에 x=1.6 km, 뒤 구간에 y=0.6 km, 전체 경로에 2.2 km가 적혀 있다.",
+  "newVisualInformation": [
+    "흐린 지도 대신 세 장소와 두 구간만 남긴 경로 그림",
+    "구간 거리 x=1.6 km, y=0.6 km와 전체 2.2 km"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[서술형 4] 풍덕중학교에서 순천역을 경유하여 아랫장까지의 거리는 $2.2\\rm\\,km$이다. 예진이가 풍덕중학교에서 순천역까지 시속 $3\\rm\\,km$로 달리고 순천역에서 아랫장까지 시속 $2\\rm\\,km$로 걸었더니 총 $50$분 걸려서 도착하였다.\n1) 풍덕중학교에서 순천역까지의 거리를 $x\\rm\\,km$, 순천역에서 아랫장까지의 거리를 $y\\rm\\,km$라고 할 때, 식을 세우기 위한 두 가지 조건을 문제상황에서 찾아 서술하고 연립방정식을 세우시오. (풀이과정 서술) [3점]\n2) 예진이가 풍덕중학교에서 순천역까지 이동한 거리와 순천역에서 아랫장까지 이동한 거리를 각각 구하시오. (풀이과정 서술) [3점]",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

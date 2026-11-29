@@ -1,0 +1,52 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "9" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "rational", "numerator": "9", "denominator": "2" }, { "kind": "expression", "op": "mul", "args": [ { "kind": "rational", "numerator": "9", "denominator": "2" }, { "kind": "expression", "op": "sqrt", "args": [ { "kind": "integer", "value": "3" } ] } ] } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "rational", "numerator": "27", "denominator": "2" }, { "kind": "expression", "op": "mul", "args": [ { "kind": "rational", "numerator": "-9", "denominator": "2" }, { "kind": "expression", "op": "sqrt", "args": [ { "kind": "integer", "value": "3" } ] } ] } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "E", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "rational", "numerator": "27", "denominator": "2" }, { "kind": "expression", "op": "mul", "args": [ { "kind": "rational", "numerator": "27", "denominator": "2" }, { "kind": "expression", "op": "sqrt", "args": [ { "kind": "integer", "value": "3" } ] } ] } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "F", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "-27" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "kP", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["A"], "args": { "radius": { "kind": "integer", "value": "9" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "kQ", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["B"], "args": { "radius": { "kind": "integer", "value": "18" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "kR", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["C"], "args": { "radius": { "kind": "integer", "value": "27" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E", "F"],
+  "displaySegments": [
+    { "id": "sCA", "refs": ["C", "A"] },
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sBC", "refs": ["B", "C"] },
+    { "id": "sAD", "refs": ["A", "D"] },
+    { "id": "sBE", "refs": ["B", "E"] },
+    { "id": "sCF", "refs": ["C", "F"] }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": { "x": [], "y": [] },
+  "coordinateCanvas": { "width": 640, "height": 520 },
+  "caption": "정삼각형의 세 꼭짓점을 중심으로 차례로 이어 그린 세 부채꼴",
+  "accessibilityDescription": "정삼각형 ABC가 있고, A를 중심으로 C에서 시작하는 부채꼴 P, B를 중심으로 이어지는 부채꼴 Q, C를 중심으로 E에서 F까지 이어지는 부채꼴 R이 소용돌이 모양으로 연결되어 색칠되어 있다. 정삼각형 안은 칠하지 않았다.",
+  "planeMarks": {
+    "arcs": [
+      { "id": "arcP", "circle": "kP", "center": "A", "from": "C", "to": "D", "side": "CCW" },
+      { "id": "arcQ", "circle": "kQ", "center": "B", "from": "D", "to": "E", "side": "CCW" },
+      { "id": "arcR", "circle": "kR", "center": "C", "from": "E", "to": "F", "side": "CCW" }
+    ],
+    "regions": [
+      { "id": "rgP", "fill": "LIGHT", "factRole": "GIVEN", "shapes": [ { "loop": { "start": "A", "steps": [ { "to": "C" }, { "to": "D", "arc": { "center": "A", "side": "CCW" } }, { "to": "A" } ] } } ] },
+      { "id": "rgQ", "fill": "LIGHT", "factRole": "GIVEN", "shapes": [ { "loop": { "start": "B", "steps": [ { "to": "A" }, { "to": "D" }, { "to": "E", "arc": { "center": "B", "side": "CCW" } }, { "to": "B" } ] } } ] },
+      { "id": "rgR", "fill": "LIGHT", "factRole": "GIVEN", "shapes": [ { "loop": { "start": "C", "steps": [ { "to": "B" }, { "to": "E" }, { "to": "F", "arc": { "center": "C", "side": "CCW" } }, { "to": "C" } ] } } ] }
+    ],
+    "textLabels": [
+      { "id": "tP", "at": [6.5, -4.3], "text": "P", "labelKind": "MATH", "factRole": "GIVEN" },
+      { "id": "tQ", "at": [15, 7.8], "text": "Q", "labelKind": "MATH", "factRole": "GIVEN" },
+      { "id": "tR", "at": [-6, 13], "text": "R", "labelKind": "MATH", "factRole": "GIVEN" }
+    ]
+  },
+  "hiddenPointNames": ["D"],
+  "hiddenPointStyle": "NONE"
+}

@@ -1,0 +1,43 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "10"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "5"}, {"kind": "integer", "value": "8"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "bA", "op": "ANGLE_BISECTOR", "inputs": ["B", "A", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "LINE_INTERSECTION", "inputs": ["bA", "lBC"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBD", "refs": ["B", "D"]},
+    {"id": "sDC", "refs": ["D", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]},
+    {"id": "sAD", "refs": ["A", "D"]}
+  ],
+  "coordinateCanvas": {"width": 520, "height": 440},
+  "planeMarks": {
+    "angles": [
+      {"id": "aB", "refs": ["A", "B", "C"], "value": 57.99, "noLabel": true, "arcs": 1, "equalGroup": 1, "factRole": "GIVEN"},
+      {"id": "aC", "refs": ["B", "C", "A"], "value": 57.99, "noLabel": true, "arcs": 1, "equalGroup": 1, "factRole": "GIVEN"},
+      {"id": "aBAD", "refs": ["B", "A", "D"], "value": 32.01, "noLabel": true, "arcs": 2, "equalGroup": 2, "factRole": "GIVEN"},
+      {"id": "aDAC", "refs": ["D", "A", "C"], "value": 32.01, "noLabel": true, "arcs": 2, "equalGroup": 2, "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "∠B=∠C인 삼각형 ABC와 ∠A의 이등분선 AD",
+  "accessibilityDescription": "삼각형 ABC에서 두 밑각 B와 C에 같은 각 표시가 있고, 꼭짓점 A의 이등분선이 변 BC와 점 D에서 만난다. 각 BAD와 각 DAC에 같은 각 표시가 있다.",
+  "sourceConditions": [
+    {"id": "src-q03", "condition": "∠B=∠C인 삼각형 ABC, ∠A의 이등분선과 BC의 교점 D", "mappedTo": "mathPlan.nodes;planeMarks.angles"},
+    {"id": "src-asset", "condition": "원본은 GeoGebra 화면 캡처가 잘리고 흐려 꼭짓점 A 부근만 보인다. 발문·보기 상자의 조건으로 삼각형을 다시 그린다", "mappedTo": "mathPlan.nodes;displaySegments"}
+  ],
+  "newVisualInformation": [
+    "프로그램 화면(메뉴·도구 막대)은 빼고 문제에 필요한 삼각형과 이등분선만 그렸다. 빈칸의 답(합동 조건)이나 직각 표시는 넣지 않는다."
+  ]
+}

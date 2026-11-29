@@ -1,0 +1,60 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "3/2"
+        ]
+      }
+    ],
+    "domain": [
+      -1.2,
+      3.4
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "viewport": [
+      -3,
+      4,
+      -5,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-3"
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "I1",
+        "x": "2",
+        "y": "0"
+      },
+      {
+        "id": "I2",
+        "x": "0",
+        "y": "-3"
+      }
+    ]
+  },
+  "caption": "x축과 2에서, y축과 -3에서 만나는 직선이다.",
+  "accessibilityDescription": "좌표평면에 왼쪽 아래에서 오른쪽 위로 올라가는 직선이 있고, 가로축 눈금 2와 세로축 눈금 -3에서 두 축과 만난다.",
+  "newVisualInformation": [
+    "원본 그래프에 섞여 들어간 다른 보기 글자(로, ③식)를 빼고 직선과 눈금 2, -3만 다시 그린다.",
+    "두 절편 자리에 이름 없는 점을 찍는다(엔진 틀 잡기용, 값은 원본 눈금 2, -3과 같다)."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "오른쪽 그림과 같은 직선을 그래프로 하는 직선의 방정식을 구하면? (원본 그림: x절편 2, y절편 -3)",
+      "mappedTo": "graphPlan"
+    }
+  ]
+}

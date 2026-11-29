@@ -1,0 +1,312 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "39",
+       "denominator": "4"
+      },
+      {
+       "kind": "expression",
+       "op": "mul",
+       "args": [
+        {
+         "kind": "rational",
+         "numerator": "1",
+         "denominator": "4"
+        },
+        {
+         "kind": "expression",
+         "op": "sqrt",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "2079"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "27",
+       "denominator": "2"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "13",
+       "denominator": "4"
+      },
+      {
+       "kind": "expression",
+       "op": "mul",
+       "args": [
+        {
+         "kind": "rational",
+         "numerator": "1",
+         "denominator": "12"
+        },
+        {
+         "kind": "expression",
+         "op": "sqrt",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "2079"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "E",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "49",
+       "denominator": "4"
+      },
+      {
+       "kind": "expression",
+       "op": "mul",
+       "args": [
+        {
+         "kind": "rational",
+         "numerator": "1",
+         "denominator": "12"
+        },
+        {
+         "kind": "expression",
+         "op": "sqrt",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "2079"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "I",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "33",
+       "denominator": "4"
+      },
+      {
+       "kind": "expression",
+       "op": "mul",
+       "args": [
+        {
+         "kind": "rational",
+         "numerator": "1",
+         "denominator": "12"
+        },
+        {
+         "kind": "expression",
+         "op": "sqrt",
+         "args": [
+          {
+           "kind": "integer",
+           "value": "2079"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "I"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAD",
+   "refs": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "id": "sDB",
+   "refs": [
+    "D",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sCE",
+   "refs": [
+    "C",
+    "E"
+   ]
+  },
+  {
+   "id": "sEA",
+   "refs": [
+    "E",
+    "A"
+   ]
+  },
+  {
+   "id": "sDI",
+   "refs": [
+    "D",
+    "I"
+   ]
+  },
+  {
+   "id": "sIE",
+   "refs": [
+    "I",
+    "E"
+   ]
+  },
+  {
+   "id": "sBI",
+   "refs": [
+    "B",
+    "I"
+   ]
+  },
+  {
+   "id": "sIC",
+   "refs": [
+    "I",
+    "C"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "planeMarks": {
+  "dimensions": [
+   {
+    "id": "dBD",
+    "from": "B",
+    "to": "D",
+    "label": "5",
+    "unit": "cm",
+    "side": "LEFT"
+   },
+   {
+    "id": "dCE",
+    "from": "C",
+    "to": "E",
+    "label": "4",
+    "unit": "cm",
+    "side": "RIGHT"
+   }
+  ]
+ },
+ "coordinateCanvas": {
+  "width": 500,
+  "height": 460
+ },
+ "caption": "삼각형 ABC의 내심 I를 지나는 선분 DE",
+ "accessibilityDescription": "내심 I를 지나고 BC에 평행한 선분 DE가 AB, AC와 D, E에서 만난다. I를 B, C와 잇는다. BD=5cm, CE=4cm.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "점 I는 △ABC의 내심이고 I를 지나고 BC에 평행한 직선과 AB, AC의 교점을 D, E라 하자. BD=5cm, CE=4cm일 때 DE의 길이는?",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본 하단이 잘려 B, C와 선분 BI, CI를 복원. AB=15, AC=12, BC=13.5에서 I가 정확한 내심이고 BD=5, CE=4가 성립하는 좌표.",
+  "원본에 없는 평행 표시는 넣지 않았다."
+ ]
+}

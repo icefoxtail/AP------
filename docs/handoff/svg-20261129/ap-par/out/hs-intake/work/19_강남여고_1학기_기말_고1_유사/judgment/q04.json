@@ -1,0 +1,69 @@
+{
+  "qid": 4,
+  "itemFingerprint": "eed83e53c4a2e134",
+  "solveSteps": [
+    "원래 원의 중심 (-a/2,-b/2), 원점 대칭 후 (a/2,b/2)=(-2,4) 에서 a=-4, b=8.",
+    "반지름 제곱 (16+64)/4-c=7 에서 c=13.",
+    "a+b+c=17 이므로 ④."
+  ],
+  "solvedAnswer": "④",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "SELF_CONTAINED",
+  "figureEvidence": "대칭이동한 도형의 방정식이",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-12",
+  "subUnitKey": "H15-SA-12-REFLECTION",
+  "unitEvidence": "원점에 대하여 대칭이동한 도형의 방정식이",
+  "rpmRecordId": "H1-RPM-076",
+  "rpmReason": "중심 (a/2,b/2)=(-2,4) 를 원점 대칭으로 비교하는 점의 원점 대칭 행이다. (발문·보기 수치: ax)",
+  "problemTypeKey": "PT_MOVE_POINT_REFLECTION",
+  "templateKey": "TT_POINT_REFLECTION_BASIC",
+  "typeReason": "원점 대칭으로 중심이 (-2,4) 가 되는 조건에서 a=-4, b=8 을 얻는 대칭이동 기본 템플릿이다. (발문·보기 수치: ax)",
+  "newKeyProposal": null,
+  "difficultyBucket": 2,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "중심 대칭과 반지름 조건 20-c=7 두 단계를 묶는 문항이다.",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "원",
+        "src": "stem",
+        "quote": "원 $x^2+y^2+ax+by+c=0$을"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "$a+b+c$의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "대칭이동",
+        "src": "solution",
+        "quote": "원점에 대하여 대칭이동하면 중심은",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "상수",
+        "src": "stem",
+        "quote": "상수 $a, b, c$에 대하여"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "중심 비교로 a, b 를, 반지름 7 로 c=13 을 구해 17 을 얻었다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

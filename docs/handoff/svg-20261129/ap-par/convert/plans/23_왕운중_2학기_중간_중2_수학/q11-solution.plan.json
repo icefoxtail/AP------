@@ -1,0 +1,330 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "sFA",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sBF",
+      "refs": [
+        "B",
+        "F"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBAE",
+        "refs": [
+          "B",
+          "A",
+          "E"
+        ],
+        "arcs": 1,
+        "equalGroup": 1,
+        "noLabel": true,
+        "style": "ARC"
+      },
+      {
+        "id": "aEAF",
+        "refs": [
+          "E",
+          "A",
+          "F"
+        ],
+        "arcs": 1,
+        "equalGroup": 1,
+        "noLabel": true,
+        "style": "ARC"
+      },
+      {
+        "id": "aABF",
+        "refs": [
+          "A",
+          "B",
+          "F"
+        ],
+        "arcs": 2,
+        "equalGroup": 2,
+        "noLabel": true,
+        "style": "ARC"
+      },
+      {
+        "id": "aFBE",
+        "refs": [
+          "F",
+          "B",
+          "E"
+        ],
+        "arcs": 2,
+        "equalGroup": 2,
+        "noLabel": true,
+        "style": "ARC"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "rhombusSides",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sBE",
+          "sEF",
+          "sFA"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "adBcParallel",
+        "count": 1,
+        "segments": [
+          "sFA",
+          "sBE"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "base12",
+        "from": "B",
+        "to": "C",
+        "label": "12",
+        "unit": "cm",
+        "side": "BELOW"
+      },
+      {
+        "id": "side10",
+        "from": "C",
+        "to": "D",
+        "label": "10",
+        "unit": "cm",
+        "side": "RIGHT"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "각의 이등분선으로 만들어진 사각형 ABEF의 네 변은 각각 10 cm이다.",
+  "accessibilityDescription": "평행사변형 ABCD에서 A의 이등분선 AE와 B의 이등분선 BF를 그렸다. A와 B의 나뉜 두 각에 같은 각 표시가 있고, 사각형 ABEF의 네 변에 같은 길이 눈금이 있다. BC는 12 cm, CD는 10 cm이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "BC=12 cm, CD=10 cm인 평행사변형 ABCD (AB=CD=10)",
+      "mappedTo": [
+        "base12",
+        "side10"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "AE는 ∠A의 이등분선, BF는 ∠B의 이등분선 (원본의 점·× 표식)",
+      "mappedTo": [
+        "aBAE",
+        "aEAF",
+        "aABF",
+        "aFBE"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "AB=BE=EF=FA=10 cm, AF∥BE",
+      "mappedTo": [
+        "rhombusSides",
+        "adBcParallel"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 두 각의 이등분 표식을 같은 각 호로 옮기고, 해설의 네 변 같은 길이와 평행을 함께 표시한다."
+  ],
+  "sourceQuote": "$\\angle A$, $\\angle B$의 이등분선이 $BC$, $AD$와 만나는 점을 각각 $E,F$라고 하자."
+}

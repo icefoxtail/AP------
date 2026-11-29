@@ -1,0 +1,86 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "7/2",
+      "3",
+      "-1/2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1.5,
+      7.6
+    ],
+    "viewport": [
+      -2.2,
+      8.6,
+      -2.2,
+      9.6
+    ],
+    "axisTickValues": {
+      "x": [
+        "3",
+        "7"
+      ],
+      "y": [
+        "8"
+      ]
+    },
+    "requiredPoints": [],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "curveX": "3",
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "X7",
+          "axis": "x",
+          "value": "7",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "gV",
+          "from": "V",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O"
+  },
+  "caption": "가장 높은 점에서 두 축으로 점선을 내린 위로 볼록한 포물선, x축 눈금 3과 7, y축 눈금 8",
+  "accessibilityDescription": "위로 볼록한 포물선의 가장 높은 점에서 x축의 3과 y축의 8로 점선이 내려와 있다. 포물선은 x축의 7을 지나고, y축의 양의 부분과 만난다.",
+  "sourceConditions": [
+    {
+      "id": "src",
+      "condition": "원본 눈금: y축 8, x축 3, 7; 가장 높은 점에서 축까지 점선",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.guides"
+      ]
+    },
+    {
+      "id": "curve",
+      "condition": "꼭짓점 (3,8), x절편 7 → y=-1/2(x-3)^2+8 (그리기용 정확식, 그림에는 쓰지 않음)",
+      "mappedTo": "graphPlan.coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 y축 위쪽과 흐린 눈금 8·3·7을 다시 그린다.",
+    "꼭짓점 좌표 (3,8)·축의 방정식은 좌표 라벨로 쓰지 않고 원본처럼 눈금과 점선만 둔다.",
+    "x절편 7에 이름 없는 점을 찍어 엔진 창이 눈금 7까지 담게 한다(원본 그래프가 7을 지나는 것과 같은 정보)."
+  ]
+}

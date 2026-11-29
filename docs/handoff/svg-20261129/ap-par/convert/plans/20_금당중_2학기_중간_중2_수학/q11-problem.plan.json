@@ -1,0 +1,50 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "51", "denominator": "10"}, {"kind": "rational", "numerator": "6241304663260", "denominator": "1000000000000"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "bA", "op": "ANGLE_BISECTOR", "inputs": ["B", "A", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "bB", "op": "ANGLE_BISECTOR", "inputs": ["A", "B", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "I", "op": "LINE_INTERSECTION", "inputs": ["bA", "bB"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lCA", "op": "LINE_THROUGH", "inputs": ["C", "A"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "LINE_INTERSECTION", "inputs": ["bA", "lBC"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "LINE_INTERSECTION", "inputs": ["bB", "lCA"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "I", "D", "E"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBD", "refs": ["B", "D"]},
+    {"id": "sDC", "refs": ["D", "C"]},
+    {"id": "sCE", "refs": ["C", "E"]},
+    {"id": "sEA", "refs": ["E", "A"]},
+    {"id": "sAI", "refs": ["A", "I"], "dashed": true},
+    {"id": "sID", "refs": ["I", "D"], "dashed": true},
+    {"id": "sBI", "refs": ["B", "I"]},
+    {"id": "sIE", "refs": ["I", "E"]}
+  ],
+  "coordinateCanvas": {"width": 520, "height": 440},
+  "planeMarks": {
+    "angles": [
+      {"id": "aC", "refs": ["B", "C", "A"], "value": 58, "label": "58", "style": "ARC", "factRole": "GIVEN"},
+      {"id": "aAEB", "refs": ["A", "E", "B"], "value": 83.37, "noLabel": true, "style": "ARC", "factRole": "GIVEN"},
+      {"id": "aADB", "refs": ["A", "D", "B"], "value": 93.63, "noLabel": true, "style": "ARC", "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "내심 I를 지나는 AD, BE와 ∠C=58°인 삼각형 ABC",
+  "accessibilityDescription": "삼각형 ABC의 내심 I를 지나도록 AI의 연장선이 BC와 D에서, BI의 연장선이 AC와 E에서 만난다. ∠C는 58°이고 ∠AEB와 ∠ADB에 값 없는 각 표시가 있다.",
+  "sourceConditions": [
+    {"id": "src-q11", "condition": "점 I는 삼각형 ABC의 내심, AI·BI의 연장선이 BC·AC와 만나는 점 D·E, ∠C=58°", "mappedTo": "mathPlan.nodes;displaySegments;planeMarks.angles"},
+    {"id": "src-figure", "condition": "원본 그림: AD는 점선, BE는 실선, E와 D의 각 표시(∠AEB, ∠ADB), C의 58°", "mappedTo": "displaySegments;planeMarks.angles"}
+  ],
+  "newVisualInformation": [
+    "원본처럼 A가 BC 위 가운데보다 오른쪽에 있는 모양으로 두고, 잘린 B, C와 D의 각 표시를 온전히 보인다."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-2, 6, -3, 5],
+    "curves": [
+      { "id": "f", "kind": "RATIONAL", "numerator": ["-1", "1"], "denominator": ["-2", "1"], "domain": ["-2", "6"], "label": "y=f(x)" }
+    ],
+    "axisTickValues": { "x": ["1", "2"], "y": ["1"] }
+  },
+  "caption": "y=f(x)의 그래프는 점근선이 x=2, y=1이고 점 (1,0)을 지난다.",
+  "accessibilityDescription": "좌표평면에 점선 점근선 x=2와 y=1이 있다. 오른쪽 가지는 x=2 오른쪽에서 위로 솟았다가 y=1에 가까워지고, 왼쪽 가지는 왼쪽에서 y=1 아래로 내려오며 y축을 지나 x축의 1에서 x축과 만난 뒤 x=2를 따라 아래로 내려간다. 오른쪽 위 가지 곁에 y=f(x)가 쓰여 있다.",
+  "sourceQuote": "그림에서 $f$의 점근선은 $x=2$, $y=1$이고 $f(1)=0$이다.",
+  "sourceConditions": [
+    { "id": "c1", "condition": "f의 점근선 x=2, y=1 (원본 그림의 점선과 눈금 2, 1)", "mappedTo": ["graphPlan.curves.f.denominator", "graphPlan.curves.f.numerator", "graphPlan.axisTickValues"] },
+    { "id": "c2", "condition": "f(1)=0: 곡선이 x축의 1에서 만난다.", "mappedTo": ["graphPlan.curves.f", "graphPlan.axisTickValues.x"] },
+    { "id": "c3", "condition": "원본 그림의 곡선 이름 y=f(x)", "mappedTo": "graphPlan.curves.f.label" }
+  ],
+  "newVisualInformation": [
+    "판독이 안 되던 원본의 눈금(1, 2)과 곡선 이름 y=f(x)를 또렷하게 다시 그렸다.",
+    "해설이 쓰는 x절편 1을 x축 눈금으로 보였다. 식 f(x)=(x-1)/(x-2)는 그래프를 정확히 그리기 위한 것이고 그림에는 이름만 쓴다."
+  ]
+}

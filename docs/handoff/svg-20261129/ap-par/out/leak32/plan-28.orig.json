@@ -1,0 +1,67 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "functionName": "f",
+    "coefficients": [
+      "5",
+      "-4",
+      "-2",
+      "4",
+      "-1"
+    ],
+    "domain": [
+      -1,
+      1
+    ],
+    "viewport": [
+      -1.2,
+      1.2,
+      0,
+      7
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": []
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "curveX": "-1",
+          "unnamed": true,
+          "coordinates": false
+        },
+        {
+          "id": "R",
+          "curveX": "1",
+          "unnamed": true,
+          "coordinates": false
+        }
+      ]
+    }
+  },
+  "caption": "좌표평면 위에 닫힌구간 [-1, 1]에서 정의된 함수 f(x)의 그래프가 나타나 있다.",
+  "accessibilityDescription": "가로축은 x축, 세로축은 y축인 좌표평면이다. x의 범위 마이너스 1부터 1까지 정의된 곡선이 위로 볼록하게 올라갔다가 내려오는 개형으로 그려져 있다. x축 위에 마이너스 1과 1의 눈금이 표시되어 있다.",
+  "newVisualInformation": [
+    "닫힌구간 [-1, 1]에서 정의된 함수의 그래프와 양 끝점이 곡선 위에 나타나 있다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$-1\\le x\\le 1$에서 함수 $y=-(x^2-2x)^2+2(x^2-2x)+5$의 최댓값을 $M$, 최솟값을 $m$이라 할 때, $M+m$의 값은?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

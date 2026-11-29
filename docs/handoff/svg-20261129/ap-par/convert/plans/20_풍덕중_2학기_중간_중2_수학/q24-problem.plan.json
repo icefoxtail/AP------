@@ -1,0 +1,228 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "6"
+      },
+      {
+       "kind": "integer",
+       "value": "10"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "10"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "MIDPOINT",
+    "inputs": [
+     "B",
+     "C"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "E",
+    "op": "MIDPOINT",
+    "inputs": [
+     "A",
+     "C"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "F",
+    "op": "MIDPOINT",
+    "inputs": [
+     "A",
+     "B"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "G",
+    "op": "CENTROID",
+    "inputs": [
+     "A",
+     "B",
+     "C"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lAD",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "A",
+     "D"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lFE",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "F",
+     "E"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "P",
+    "op": "LINE_INTERSECTION",
+    "inputs": [
+     "lAD",
+     "lFE"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "P"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sCA",
+   "refs": [
+    "C",
+    "A"
+   ]
+  },
+  {
+   "id": "sAD",
+   "refs": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "id": "sBE",
+   "refs": [
+    "B",
+    "E"
+   ]
+  },
+  {
+   "id": "sCF",
+   "refs": [
+    "C",
+    "F"
+   ]
+  },
+  {
+   "id": "sFE",
+   "refs": [
+    "F",
+    "E"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "coordinateCanvas": {
+  "width": 520,
+  "height": 460
+ },
+ "caption": "삼각형 ABC의 세 중선과 무게중심 G, 선분 EF와 AD의 교점 P",
+ "accessibilityDescription": "삼각형 ABC에서 세 중선 AD, BE, CF가 G에서 만나고, 선분 FE가 AD와 P에서 만난다. A, P, G, D 순서.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "그림에서 G는 무게중심이다. 선분 AD, EF의 교점을 P라고 할 때 AP, AG, PG와 AD의 관계, AP:PG:GD, GD=4cm일 때 AP를 구하시오.",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본에서 잘린 B, C, D를 복원(D, E, F는 각 변의 중점으로 작도, G는 무게중심).",
+  "기존 plan의 같은 길이 눈금·평행 표시는 원본에 없고 풀이 단서라 뺐다."
+ ]
+}

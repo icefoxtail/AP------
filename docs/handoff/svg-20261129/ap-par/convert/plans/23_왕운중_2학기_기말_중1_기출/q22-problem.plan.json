@@ -1,0 +1,33 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "-10" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "A", "op": "POLAR_POINT", "inputs": ["O", "B"], "args": { "length": { "kind": "integer", "value": "10" }, "angleDeg": { "kind": "integer", "value": "60" }, "turn": "CW" }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "POLAR_POINT", "inputs": ["O", "B"], "args": { "length": { "kind": "integer", "value": "10" }, "angleDeg": { "kind": "integer", "value": "36" }, "turn": "CCW" }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "POLAR_POINT", "inputs": ["O", "B"], "args": { "length": { "kind": "integer", "value": "10" }, "angleDeg": { "kind": "integer", "value": "54" }, "turn": "CCW" }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "k", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": { "kind": "integer", "value": "10" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["O", "A", "B", "C", "D"],
+  "displaySegments": [
+    { "id": "sOA", "refs": ["O", "A"] },
+    { "id": "sOB", "refs": ["O", "B"], "dashed": true },
+    { "id": "sOC", "refs": ["O", "C"] },
+    { "id": "sOD", "refs": ["O", "D"] }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": { "x": [], "y": [] },
+  "coordinateCanvas": { "width": 560, "height": 380 },
+  "caption": "점 O에 매달린 추가 움직이는 호 AD와 그 위의 점 B, C",
+  "accessibilityDescription": "점 O를 중심으로 하는 원의 호 위에 왼쪽부터 A, B, C, D가 차례로 있고, O에서 A, C, D로 선분이 그어져 있으며 O에서 바로 아래의 B까지는 점선이다. A에서 D까지 호가 이어진다.",
+  "planeMarks": {
+    "arcs": [
+      { "id": "arcAD", "circle": "k", "center": "O", "from": "A", "to": "D", "side": "CCW", "dashed": true }
+    ]
+  }
+}

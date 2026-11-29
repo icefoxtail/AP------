@@ -1,0 +1,59 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "10"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "67", "denominator": "10"}, {"kind": "integer", "value": "8"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "bA", "op": "ANGLE_BISECTOR", "inputs": ["B", "A", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "bB", "op": "ANGLE_BISECTOR", "inputs": ["A", "B", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "I", "op": "LINE_INTERSECTION", "inputs": ["bA", "bB"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lAB", "op": "LINE_THROUGH", "inputs": ["A", "B"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lCA", "op": "LINE_THROUGH", "inputs": ["C", "A"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "PERPENDICULAR_FOOT", "inputs": ["I", "lAB"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "PERPENDICULAR_FOOT", "inputs": ["I", "lBC"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "F", "op": "PERPENDICULAR_FOOT", "inputs": ["I", "lCA"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "I", "D", "E", "F"],
+  "displaySegments": [
+    {"id": "sAD", "refs": ["A", "D"]},
+    {"id": "sDB", "refs": ["D", "B"]},
+    {"id": "sBE", "refs": ["B", "E"]},
+    {"id": "sEC", "refs": ["E", "C"]},
+    {"id": "sCF", "refs": ["C", "F"]},
+    {"id": "sFA", "refs": ["F", "A"]},
+    {"id": "sAI", "refs": ["A", "I"]},
+    {"id": "sBI", "refs": ["B", "I"]},
+    {"id": "sCI", "refs": ["C", "I"]},
+    {"id": "sID", "refs": ["I", "D"]},
+    {"id": "sIE", "refs": ["I", "E"]},
+    {"id": "sIF", "refs": ["I", "F"]}
+  ],
+  "coordinateCanvas": {"width": 560, "height": 460},
+  "rightAngles": [
+    {"id": "rD", "refs": ["B", "D", "I"]},
+    {"id": "rE", "refs": ["C", "E", "I"]},
+    {"id": "rF", "refs": ["C", "F", "I"]}
+  ],
+  "planeMarks": {
+    "angles": [
+      {"id": "aDAI", "refs": ["D", "A", "I"], "value": 31.18, "noLabel": true, "arcs": 1, "equalGroup": 1, "style": "ARC", "factRole": "GIVEN"},
+      {"id": "aIAF", "refs": ["I", "A", "F"], "value": 31.18, "noLabel": true, "arcs": 1, "equalGroup": 1, "style": "ARC", "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "삼각형 ABC의 내심 I에서 세 변에 내린 수선의 발 D, E, F",
+  "accessibilityDescription": "삼각형 ABC의 내심 I를 세 꼭짓점과 잇고, I에서 변 AB, BC, CA에 내린 수선의 발을 각각 D, E, F로 나타냈다. 세 발에 직각 표시가 있다.",
+  "sourceConditions": [
+    {"id": "src-q05", "condition": "점 I는 삼각형 ABC의 내심, D·E·F는 I에서 AB·BC·CA에 내린 수선의 발", "mappedTo": "mathPlan.nodes;displaySegments;rightAngles"},
+    {"id": "src-figure", "condition": "원본 그림: AI·BI·CI, ID·IE·IF, D·E·F의 직각 표시, 꼭짓점 A의 각 표시", "mappedTo": "displaySegments;rightAngles;planeMarks.angles"}
+  ],
+  "newVisualInformation": [
+    "원본처럼 부등변삼각형으로 두고 I를 실제 내심, D·E·F를 실제 수선의 발로 작도했다."
+  ]
+}

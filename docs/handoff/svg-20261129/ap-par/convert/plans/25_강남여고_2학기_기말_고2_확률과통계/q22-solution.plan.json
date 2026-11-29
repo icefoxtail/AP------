@@ -1,0 +1,19 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [{"id": "Y", "mean": "200", "sd": "9", "label": "Y"}],
+    "ticks": ["191", "200"],
+    "zAxis": true,
+    "shades": [{"from": "191", "to": "200"}, {"from": "200", "to": null}],
+    "areaLabels": [{"shade": 0, "text": "0.3413"}, {"shade": 1, "text": "0.5"}]
+  },
+  "caption": "Y=3X-100은 정규분포 N(200, 9²)을 따르고, Y=191은 z=-1에 대응하므로 P(Y≥191)=0.3413+0.5=0.8413이다.",
+  "accessibilityDescription": "평균 200, 표준편차 9인 정규분포 Y의 종 모양 곡선 아래에서 191부터 200까지(넓이 0.3413)와 200보다 오른쪽(넓이 0.5)이 칠해져 있고, 아래 z 눈금 줄에 191은 -1, 200은 0으로 표시되어 있다.",
+  "newVisualInformation": [
+    "원본 해설 그림 자리는 비어 있어 해설 풀이대로 Y~N(200, 9²)의 곡선, 191과 200의 눈금, z 대응(-1, 0), P(Y≥191)을 이루는 두 넓이 0.3413과 0.5를 그린다."
+  ],
+  "sourceConditions": [
+    {"id": "N22", "condition": "X~N(100, 9), Y=3X-100에서 E(Y)=200, σ(Y)=9이고 P(Y≥191)=P(Z≥-1)=0.5+0.3413=0.8413이다.", "mappedTo": "chart.curves,chart.ticks,chart.shades,chart.areaLabels"}
+  ]
+}

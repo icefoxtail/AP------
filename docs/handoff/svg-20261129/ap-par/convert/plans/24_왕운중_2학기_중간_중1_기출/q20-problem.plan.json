@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          2,
+          3,
+          13,
+          null,
+          12,
+          1
+        ]
+      }
+    ],
+    "total": 50,
+    "xTitle": "저축 금액(만 원)",
+    "yTitle": "학생 수(명)",
+    "grid": true
+  },
+  "caption": "학생 50명이 1년 동안 저축한 금액을 나타낸 도수분포다각형으로, 4만 원 이상 5만 원 미만 계급의 점이 찢어져 보이지 않는다.",
+  "accessibilityDescription": "계급이 1만 원부터 7만 원까지 1만 원 간격인 도수분포다각형이다. 도수는 차례로 2, 3, 13, 찢어짐, 12, 1이고 양 끝은 도수 0인 점으로 가로축에 닿는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 그래프의 점: 0.5만 원 0, 1.5만 원 2, 2.5만 원 3, 3.5만 원 13, 5.5만 원 12, 6.5만 원 1, 7.5만 원 0명이고 4~5만 원 계급의 점이 찢어져 있다.",
+      "mappedTo": [
+        "chart.series[0].frequencies"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "찢어진 윗부분과 곡선 얼룩을 걷어 내고 찢어진 계급만 비워 둔다. 찢어진 계급의 도수는 쓰지 않는다."
+  ]
+}

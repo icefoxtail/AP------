@@ -1,0 +1,11 @@
+fix(svg-engine): curve equation without a near rule falls back beside its own curve
+
+A graph curve equation (curve-<id>-equation) with no nearCurve of its own had
+only the 40 boxes around its anchor and was left unresolved
+(LAYOUT_INVENTORY_INCOMPLETE) when they were all taken. The engine now builds
+that curve's near data beside the labels, and the layout gives a still-unresolved
+curve equation the near-own-stroke search (then a short leader from its own
+curve) after every other label kept its place. A layout that resolved is
+unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

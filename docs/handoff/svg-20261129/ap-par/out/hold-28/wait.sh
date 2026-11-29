@@ -1,0 +1,1 @@
+for i in 1 2; do sleep 1200; echo "try $i"; cat out/qfix/result.tsv | grep -E "기하_101_|기하_109_|기하_110_"; for p in $(cat out/hold-28.paths); do :; done; bash tools/claim.sh hold-28 "archive/exams/types/high/h2/기하_101_벡터의평행_고2_유형은행1.js" | head -1; done

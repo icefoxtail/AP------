@@ -1,0 +1,40 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Ah", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "3"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Ar", "op": "POLAR_POINT", "inputs": ["A", "Ah"], "args": {"length": {"kind": "rational", "numerator": "16", "denominator": "5"}, "angleDeg": {"kind": "integer", "value": "47"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "37", "denominator": "5"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Bh", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "21", "denominator": "5"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Br", "op": "POLAR_POINT", "inputs": ["B", "Bh"], "args": {"length": {"kind": "rational", "numerator": "17", "denominator": "5"}, "angleDeg": {"kind": "integer", "value": "61"}, "turn": "CW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A", "Ah", "Ar", "B", "Bh", "Br"],
+  "hiddenPointNames": ["Ah", "Ar", "Bh", "Br"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id": "sAh", "refs": ["A", "Ah"]},
+    {"id": "sAr", "refs": ["A", "Ar"]},
+    {"id": "sBh", "refs": ["B", "Bh"]},
+    {"id": "sBr", "refs": ["B", "Br"]}
+  ],
+  "planeMarks": {
+    "angles": [
+      {"id": "aA", "refs": ["Ah", "A", "Ar"], "value": 47, "factRole": "GIVEN"},
+      {"id": "aB", "refs": ["Br", "B", "Bh"], "value": 61, "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "왼쪽은 꼭짓점이 A인 주어진 각 ∠A, 오른쪽은 꼭짓점이 B인 주어진 각 ∠B이다.",
+  "sourceConditions": [
+    {"id": "c1", "condition": "작도에 쓰는 주어진 두 각 ∠A, ∠B (크기 값은 주어지지 않음)", "mappedTo": ["mathPlan.nodes", "planeMarks.angles", "caption"]}
+  ],
+  "newVisualInformation": [],
+  "coordinateCanvas": {"width": 600, "height": 320},
+  "sourceQuote": "다음 그림과 같이 AB와 ∠A, ∠B가 주어졌을 때",
+  "accessibilityDescription": "왼쪽에 꼭짓점 A에서 오른쪽 가로 반직선과 오른쪽 위 반직선이 이루는 각, 오른쪽에 꼭짓점 B에서 왼쪽 가로 반직선과 왼쪽 위 반직선이 이루는 각이 호로 표시되어 있다."
+}

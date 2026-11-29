@@ -1,0 +1,312 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "48"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "40"
+            },
+            {
+              "kind": "integer",
+              "value": "96"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "90"
+            },
+            {
+              "kind": "integer",
+              "value": "216"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-120"
+            },
+            {
+              "kind": "integer",
+              "value": "50"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "160"
+            },
+            {
+              "kind": "integer",
+              "value": "46"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEM",
+      "refs": [
+        "E",
+        "M"
+      ]
+    },
+    {
+      "id": "sMD",
+      "refs": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rD",
+      "refs": [
+        "B",
+        "D",
+        "M"
+      ]
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "C",
+        "E",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqBM",
+        "count": 2,
+        "segments": [
+          "sBM",
+          "sMC"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "tBD",
+        "ownerSegment": "sBD",
+        "text": "10",
+        "unit": "cm"
+      },
+      {
+        "id": "tMD",
+        "ownerSegment": "sMD",
+        "text": "4",
+        "unit": "cm"
+      }
+    ],
+    "pathLabels": [
+      {
+        "id": "pAD",
+        "points": [
+          "A",
+          "E",
+          "M",
+          "D"
+        ],
+        "label": "AD=18",
+        "unit": "cm",
+        "side": "LEFT"
+      }
+    ],
+    "regions": [
+      {
+        "id": "rACE",
+        "fill": "MEDIUM",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "C",
+              "E"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 470
+  },
+  "caption": "삼각형 ABC에서 BC의 중점 M, B에서 AM의 연장선에 내린 수선의 발 D, C에서 AM에 내린 수선의 발 E와 색칠한 삼각형 ACE",
+  "accessibilityDescription": "선분 AD 위에 위에서부터 A, E, M, D가 놓이고 BD와 CE는 AD에 수직이다. BM과 MC에 같은 길이 표시가 있고 BD=10 cm, DM=4 cm, AD=18 cm가 적혀 있다. 삼각형 ACE가 색칠되어 있다.",
+  "sourceQuote": "$BC$의 중점을 $M$, 점 $B$에서 $AM$의 연장선에 내린 수선의 발을 $D$, 점 $C$에서 $AM$에 내린 수선의 발을 $E$라 하자. $BD=10\\,\\mathrm{cm}$, $DM=4\\,\\mathrm{cm}$, $AD=18\\,\\mathrm{cm}$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "M은 BC의 중점(BM=MC 눈금 두 개), D·E는 수선의 발(직각 표시)이다. 좌표는 BD=10, DM=4, AD=18의 비율을 그대로 따른다(1 cm=13).",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "rightAngles",
+        "planeMarks.equalLengths"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원본의 18 cm(A에서 D까지), 10 cm(BD), 4 cm(DM) 길이 표기를 옮긴다. A~D 괄호는 BC를 가로지르므로 경로 라벨 AD=18 cm로 쓴다.",
+      "mappedTo": [
+        "planeMarks.pathLabels",
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "원본처럼 삼각형 ACE를 색칠한다(넓이를 묻는 도형).",
+      "mappedTo": [
+        "planeMarks.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 점 B의 이름을 되살렸다. CE=10, EM=4 같은 풀이 값은 넣지 않는다."
+  ]
+}

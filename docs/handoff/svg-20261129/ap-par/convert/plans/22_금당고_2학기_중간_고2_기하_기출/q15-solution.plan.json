@@ -1,0 +1,29 @@
+{
+  "capability": "ellipse-figure-v1",
+  "sourceQuote": "포물선 $y^2=8x$의 초점을 $F$라 하자. 제1사분면에 있는 포물선 위의 점 $A$와 제4사분면에 있는 포물선 위의 점 $B$에 대하여 AF=10, BF=4",
+  "conic": {"kind": "PARABOLA", "vertex": ["0", "0"], "p": "2", "axis": "X", "label": "y^2=8x"},
+  "points": [
+    {"id": "O", "kind": "ORIGIN"},
+    {"id": "F", "kind": "FOCUS", "coordinates": true},
+    {"id": "A", "kind": "ON_CONIC", "x": "8", "branch": "POS", "coordinates": true},
+    {"id": "B", "kind": "ON_CONIC", "x": "2", "branch": "NEG", "coordinates": true}
+  ],
+  "lines": [
+    {"id": "l", "role": "DIRECTRIX", "label": "x=-2"}
+  ],
+  "segments": [
+    {"id": "sAF", "from": "A", "to": "F", "label": "10"},
+    {"id": "sBF", "from": "B", "to": "F", "label": "4"},
+    {"id": "sOA", "from": "O", "to": "A"},
+    {"id": "sOB", "from": "O", "to": "B"},
+    {"id": "sAB", "from": "A", "to": "B"}
+  ],
+  "polygons": [
+    {"id": "tAOB", "points": ["A", "O", "B"], "fill": "LIGHT"}
+  ],
+  "caption": "초점 F(2, 0), 준선 x=-2에서 AF=10이면 A(8, 8), BF=4이면 B(2, -4)이므로 삼각형 AOB의 넓이는 |8×(-4)-8×2|÷2=24이다.",
+  "accessibilityDescription": "오른쪽으로 열린 포물선 y²=8x와 준선 x=-2가 있고, 초점 F(2, 0)에서 제1사분면의 점 A(8, 8)까지 길이 10, 제4사분면의 점 B(2, -4)까지 길이 4인 선분이 그려져 있다. 원점 O와 A, B를 꼭짓점으로 하는 삼각형 AOB가 칠해져 있다.",
+  "newVisualInformation": [
+    "원본 해설 그림의 포물선, 원점 O, 초점 F, 점 A, B, 선분 AF, BF와 삼각형 AOB를 옮기고, 풀이가 쓰는 준선 x=-2, 길이 10과 4, 좌표 A(8, 8), B(2, -4), F(2, 0)을 함께 보인다."
+  ]
+}

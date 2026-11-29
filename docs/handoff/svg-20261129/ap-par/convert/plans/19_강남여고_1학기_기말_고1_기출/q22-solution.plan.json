@@ -1,0 +1,193 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "lAB",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "11"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-50"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B"
+  ],
+  "coordinateLabels": [
+    "A",
+    "B"
+  ],
+  "displayLines": [
+    "lAB"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "lAB",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rO",
+      "refs": [
+        "A",
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lOA",
+        "ownerSegment": "sOA",
+        "text": "5",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOB",
+        "ownerSegment": "sOB",
+        "text": "10",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 600
+  },
+  "caption": "직각삼각형 AOB에서 A(4,3), OA=5, OB=10이고 B(6,-8)이며 직선 AB는 y=-11/2x+25이다.",
+  "accessibilityDescription": "원점 O에서 A(4,3)과 제4사분면의 B(6,-8)로 선분이 그어지고 O에 직각 표시가 있다. OA=5, OB=10이고 A와 B를 지나는 직선이 그려져 있다.",
+  "sourceQuote": "직각삼각형 $AOB$의 꼭짓점 $A$의 좌표가 $(4,3)$이고, $OA\\perp OB$, $OA:OB=1:2$일 때, 직선 $AB$의 방정식",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A(4,3), OA=5",
+      "mappedTo": [
+        "A",
+        "sOA",
+        "lOA"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "OA⊥OB, OB=10, B는 제4사분면: B(6,-8)",
+      "mappedTo": [
+        "B",
+        "sOB",
+        "rO",
+        "lOB"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "직선 AB: y=-11/2x+25",
+      "mappedTo": [
+        "lAB"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 삼각형 AOB, A(4,3), O의 직각을 옮겼다.",
+    "해설의 B(6,-8), OA=5, OB=10, 직선 AB의 식을 더했다."
+  ]
+}

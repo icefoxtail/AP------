@@ -1,0 +1,283 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "rational",
+              "numerator": "15",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "M",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "M",
+          "lAC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "D",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "sMD",
+      "refs": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "id": "sME",
+      "refs": [
+        "M",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rightD",
+      "refs": [
+        "A",
+        "D",
+        "M"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rightE",
+      "refs": [
+        "A",
+        "E",
+        "M"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "perpendiculars",
+        "count": 1,
+        "segments": [
+          "sMD",
+          "sME"
+        ]
+      },
+      {
+        "id": "midpoint",
+        "count": 2,
+        "segments": [
+          "sBM",
+          "sMC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "givenB",
+        "refs": [
+          "A",
+          "B",
+          "M"
+        ],
+        "value": 32,
+        "label": "32",
+        "style": "ARC",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "targetA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "noLabel": true,
+        "style": "ARC",
+        "arcs": 1
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 400
+  },
+  "caption": "M은 BC의 중점이고 MD⊥AB, ME⊥AC, MD=ME이며 ∠B=32°이다.",
+  "accessibilityDescription": "납작한 삼각형 ABC에서 BC의 중점 M으로부터 AB, AC에 수선 MD, ME를 내려 D, E에 직각 표시를 했다. MD와 ME에는 같은 길이 눈금 하나씩, BM과 MC에는 눈금 둘씩이 있다. B의 각은 32도이고 A의 각에는 값 없이 호만 있다.",
+  "sourceConditions": [
+    {
+      "id": "midpoint",
+      "condition": "M은 BC의 중점 (원본 BM, MC의 두 줄 눈금)",
+      "mappedTo": [
+        "M",
+        "midpoint"
+      ]
+    },
+    {
+      "id": "feet",
+      "condition": "MD⊥AB, ME⊥AC, MD=ME (원본 MD, ME의 한 줄 눈금)",
+      "mappedTo": [
+        "D",
+        "E",
+        "rightD",
+        "rightE",
+        "perpendiculars"
+      ]
+    },
+    {
+      "id": "angle",
+      "condition": "∠B=32° (대표 배치 약 32.0°), 구하는 ∠A에는 호만",
+      "mappedTo": [
+        "givenB",
+        "targetA"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "잘린 A 꼭짓점 위를 다시 그리고 원본 눈금 개수(MD=ME 한 줄, BM=MC 두 줄)를 그대로 따른다. 정답 116°는 쓰지 않는다."
+  ],
+  "sourceQuote": "점 $M$에서 두 변 $AB$, $AC$에 내린 수선의 발을 각각 $D$, $E$라 하자."
+}

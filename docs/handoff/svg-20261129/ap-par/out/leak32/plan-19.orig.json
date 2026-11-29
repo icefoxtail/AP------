@@ -1,0 +1,78 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-3",
+      "4",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      "-3",
+      "1"
+    ],
+    "viewport": [
+      -4,
+      2,
+      -6,
+      2
+    ],
+    "functionName": "f",
+    "axisTickValues": {
+      "x": [
+        "-1"
+      ],
+      "y": [
+        "-5",
+        "-3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "curveX": "-1"
+        },
+        {
+          "id": "Vx",
+          "axis": "x",
+          "value": "-1"
+        },
+        {
+          "id": "Vy",
+          "axis": "y",
+          "value": "-5"
+        }
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "from": "V",
+          "to": "Vx",
+          "dashed": true
+        },
+        {
+          "id": "s2",
+          "from": "V",
+          "to": "Vy",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "좌표평면에 아래로 볼록한 이차함수 f의 그래프가 있고, 꼭짓점의 위치와 세로축과의 교점이 눈금으로 표시되어 있다.",
+  "accessibilityDescription": "가로축과 세로축이 있는 좌표평면에 아래로 볼록한 포물선이 그려져 있고, 꼭짓점에서 가로축의 -1과 세로축의 -5로 점선이 이어져 있으며 세로축과 -3에서 만난다.",
+  "newVisualInformation": [
+    "아래로 볼록한 포물선의 꼭짓점 수선의 발 눈금과 y절편"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "이차함수 $y = ax^2 + bx + c$의 그래프가 그림과 같을 때, $a + b + c$의 값은?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

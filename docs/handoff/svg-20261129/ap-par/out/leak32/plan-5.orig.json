@@ -1,0 +1,56 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "domain": [
+      -2,
+      4
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "P0",
+        "x": "-1",
+        "y": "-3"
+      },
+      {
+        "id": "P1",
+        "x": "0",
+        "y": "-2"
+      },
+      {
+        "id": "P2",
+        "x": "2",
+        "y": "0"
+      },
+      {
+        "id": "P3",
+        "x": "3",
+        "y": "1"
+      }
+    ],
+    "formula": "x - 2"
+  },
+  "caption": "좌표평면에 일차함수 y=ax+b의 그래프를 나타낸 것이다.",
+  "accessibilityDescription": "가로축 x와 세로축 y가 있는 좌표평면에 일차함수 직선 그래프가 그려져 있다.",
+  "newVisualInformation": [
+    "좌표평면에 그려진 일차함수 직선 그래프"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$ab < 0,\\ a - b > 0$일 때, 다음 중 일차함수 $y = ax + b$의 그래프가 지나는 사분면을 모두 고른 것은?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

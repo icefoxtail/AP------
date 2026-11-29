@@ -1,0 +1,73 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "-x^2-4*x+5",
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-2",
+        "y": "9"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "-5",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "curveX": "1",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "curveX": "0",
+          "coordinates": false
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "위로 볼록한 이차함수의 그래프가 x축과 만나는 두 점 A, B와 y축과 만나는 점 C를 이은 삼각형 ABC를 나타낸 그림이다.",
+  "accessibilityDescription": "좌표평면에 위로 볼록한 포물선이 x축과 두 점 A, B에서 만나고 y축과 점 C에서 만나며, 세 점을 이은 삼각형이 색칠되어 있다.",
+  "newVisualInformation": [
+    "이차함수 그래프와 두 축의 교점 A, B, C로 만든 삼각형"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 그림에서 이차함수 $y=-x^2-4x+5$의 그래프와 $x$축과의 교점을 각각 $\\text{A}$, $\\text{B}$, $y$축과의 교점을 $\\text{C}$라 할 때, $\\triangle\\text{ABC}$의 넓이는?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

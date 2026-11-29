@@ -1,0 +1,388 @@
+{
+  "capability": "composite-panels-v1",
+  "caption": "사다리꼴의 빗변을 축 l까지 연장하면 모선 10cm, 높이 8cm인 큰 원뿔이 되고, 회전체 원뿔대의 전개도는 반지름 6cm, 3cm인 두 원과 바깥반지름 10cm, 안쪽반지름 5cm, 중심각 216°인 고리 모양 부채꼴이다.",
+  "accessibilityDescription": "왼쪽 패널에는 오른쪽 변이 회전축 l 위에 있는 사다리꼴(윗변 3cm, 아랫변 6cm, 높이 4cm, 빗변 5cm)과, 빗변을 축까지 점선으로 연장한 5cm, 축 위의 4cm가 표시되어 있다. 오른쪽 패널에는 원뿔대의 전개도인 두 원과 고리 모양 부채꼴이 있다.",
+  "sourceQuote": "다음 그림의 사다리꼴을 직선 $l$을 회전축으로 하여 $1$회전 시킬 때 생기는 회전체의 전개도",
+  "panels": [
+    {
+      "caption": {
+        "text": "① 사다리꼴과 연장선"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-3"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "T",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "8"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "W",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "-15",
+                    "denominator": "10"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "U",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "95",
+                    "denominator": "10"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "T",
+          "W",
+          "U"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sAD",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "sAT",
+            "refs": [
+              "A",
+              "T"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "l",
+            "refs": [
+              "W",
+              "U"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "T",
+          "W",
+          "U"
+        ],
+        "hiddenPointStyle": "NONE",
+        "rightAngles": [
+          {
+            "id": "rD",
+            "refs": [
+              "A",
+              "D",
+              "C"
+            ]
+          },
+          {
+            "id": "rC",
+            "refs": [
+              "D",
+              "C",
+              "B"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "tAB",
+              "ownerSegment": "sAB",
+              "text": "5",
+              "unit": "cm",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "tAD",
+              "ownerSegment": "sAD",
+              "text": "3",
+              "unit": "cm",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "tBC",
+              "ownerSegment": "sBC",
+              "text": "6",
+              "unit": "cm",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "tAT",
+              "ownerSegment": "sAT",
+              "text": "5",
+              "unit": "cm",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "tl",
+              "ownerSegment": "l",
+              "text": "l",
+              "labelAt": "END"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dCD",
+              "from": "C",
+              "to": "D",
+              "label": "4",
+              "unit": "cm",
+              "side": "RIGHT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dDT",
+              "from": "D",
+              "to": "T",
+              "label": "4",
+              "unit": "cm",
+              "side": "RIGHT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ],
+          "regions": [
+            {
+              "id": "rTrap",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "polygon": [
+                    "A",
+                    "B",
+                    "C",
+                    "D"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 460,
+          "height": 560
+        },
+        "caption": "축 l 위에 오른쪽 변이 놓인 사다리꼴과 빗변의 연장선"
+      }
+    },
+    {
+      "caption": {
+        "text": "② 회전체(원뿔대)의 전개도"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "net": {
+          "kind": "CONE_FRUSTUM",
+          "radius": 6,
+          "topRadius": 3,
+          "slant": 5,
+          "dims": [
+            {
+              "part": "slant"
+            },
+            {
+              "part": "radius-large"
+            },
+            {
+              "part": "radius-small"
+            },
+            {
+              "part": "arc-outer"
+            },
+            {
+              "part": "arc-inner"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "trapezoid",
+      "condition": "원본 사다리꼴: 윗변 3cm, 아랫변 6cm, 축 l 위의 높이 4cm, 빗변 5cm, 두 직각",
+      "mappedTo": [
+        "panels[0].plan.displaySegments",
+        "panels[0].plan.rightAngles",
+        "panels[0].plan.planeMarks.expressionLabels",
+        "panels[0].plan.planeMarks.dimensions[0]"
+      ]
+    },
+    {
+      "id": "extension",
+      "condition": "원본의 점선 연장: 빗변을 축까지 늘인 5cm와 축 위의 4cm",
+      "mappedTo": [
+        "panels[0].plan.displaySegments[4]",
+        "panels[0].plan.planeMarks.expressionLabels[3]",
+        "panels[0].plan.planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "net",
+      "condition": "해설: 원뿔대 전개도는 반지름 6cm, 3cm인 두 원과 모선 5cm의 고리 모양 부채꼴",
+      "mappedTo": [
+        "panels[1].plan.net"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위쪽이 잘리고 얼룩진 원본의 사다리꼴·연장선·길이를 또렷하게 다시 그린다.",
+    "해설이 설명하는 원뿔대 전개도를 옆 패널에 함께 보인다."
+  ]
+}

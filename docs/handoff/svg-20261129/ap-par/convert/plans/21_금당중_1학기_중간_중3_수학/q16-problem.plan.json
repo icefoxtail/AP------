@@ -1,0 +1,297 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "X1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "13",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "13",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4"
+  ],
+  "displaySegments": [
+    {
+      "id": "sX1X2",
+      "refs": [
+        "X1",
+        "X2"
+      ]
+    },
+    {
+      "id": "sX2X3",
+      "refs": [
+        "X2",
+        "X3"
+      ]
+    },
+    {
+      "id": "sX3X4",
+      "refs": [
+        "X3",
+        "X4"
+      ]
+    },
+    {
+      "id": "sX4X1",
+      "refs": [
+        "X4",
+        "X1"
+      ]
+    },
+    {
+      "id": "sY1Y2",
+      "refs": [
+        "Y1",
+        "Y2"
+      ]
+    },
+    {
+      "id": "sY2Y3",
+      "refs": [
+        "Y2",
+        "Y3"
+      ]
+    },
+    {
+      "id": "sY3Y4",
+      "refs": [
+        "Y3",
+        "Y4"
+      ]
+    },
+    {
+      "id": "sY4Y1",
+      "refs": [
+        "Y4",
+        "Y1"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 340
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dx",
+        "from": "X1",
+        "to": "X4",
+        "label": "x",
+        "side": "LEFT",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dy",
+        "from": "Y1",
+        "to": "Y4",
+        "label": "y",
+        "side": "LEFT",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "한 변의 길이가 각각 x, y인 두 정사각형",
+  "accessibilityDescription": "왼쪽에 큰 정사각형, 오른쪽에 작은 정사각형이 떨어져 놓여 있고, 왼쪽 세로 변 옆에 각각 x와 y가 적혀 있다.",
+  "sourceConditions": [
+    {
+      "id": "src",
+      "sourceQuote": "한변이 길이가 각각 x, y인 두 정사각형",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.dimensions"
+      ]
+    },
+    {
+      "id": "sample",
+      "condition": "원본 비율(큰 쪽:작은 쪽 ≈ 3:2, 밑변 맞춤)로 그린다. x, y의 실제 값은 그림에 쓰지 않는다.",
+      "mappedTo": "mathPlan.nodes"
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 오른쪽이 잘린 한 변 y인 정사각형을 온전히 그린다.",
+    "두 정사각형 넓이의 합(정답)은 쓰지 않는다."
+  ]
+}

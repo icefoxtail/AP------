@@ -1,0 +1,372 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q1",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q2",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P1",
+    "P2",
+    "Q1",
+    "Q2"
+  ],
+  "pointNames": {
+    "P1": "P_1",
+    "P2": "P_2",
+    "Q1": "Q_1",
+    "Q2": "Q_2"
+  },
+  "displaySegments": [
+    {
+      "id": "sAP1",
+      "refs": [
+        "A",
+        "P1"
+      ]
+    },
+    {
+      "id": "sP1P2",
+      "refs": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "sP2D",
+      "refs": [
+        "P2",
+        "D"
+      ]
+    },
+    {
+      "id": "sDQ1",
+      "refs": [
+        "D",
+        "Q1"
+      ]
+    },
+    {
+      "id": "sQ1Q2",
+      "refs": [
+        "Q1",
+        "Q2"
+      ]
+    },
+    {
+      "id": "sQ2C",
+      "refs": [
+        "Q2",
+        "C"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sBA",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "sP1B",
+      "refs": [
+        "P1",
+        "B"
+      ]
+    },
+    {
+      "id": "sP1C",
+      "refs": [
+        "P1",
+        "C"
+      ]
+    },
+    {
+      "id": "sP1Q2",
+      "refs": [
+        "P1",
+        "Q2"
+      ]
+    },
+    {
+      "id": "sP2Q1",
+      "refs": [
+        "P2",
+        "Q1"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eAD",
+        "count": 1,
+        "segments": [
+          "sAP1",
+          "sP1P2",
+          "sP2D"
+        ]
+      },
+      {
+        "id": "eDC",
+        "count": 2,
+        "segments": [
+          "sDQ1",
+          "sQ1Q2",
+          "sQ2C"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "fill": "LIGHT",
+        "label": "S_1",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "B",
+              "C",
+              "P1"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "fill": "LIGHT",
+        "label": "S_2",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "P1",
+              "Q2",
+              "Q1",
+              "P2"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 660,
+    "height": 480
+  },
+  "caption": "직사각형 ABCD의 변 AD와 DC의 삼등분점과, 색칠한 삼각형 넓이 S₁, 사각형 넓이 S₂를 나타낸다.",
+  "accessibilityDescription": "가로가 긴 직사각형의 윗변 AD가 P₁, P₂로, 오른쪽 변 DC가 Q₁, Q₂로 삼등분되어 같은 길이 표시가 있다. P₁에서 B, C, Q₂로, P₂에서 Q₁로 선분이 그어져 있고 삼각형 BCP₁(S₁)과 사각형 P₁Q₂Q₁P₂(S₂)가 칠해져 있다.",
+  "sourceQuote": "삼각형 $BCP_1$의 넓이 $S_1$, 사각형 $P_1Q_2Q_1P_2$의 넓이 $S_2$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AD가 AB보다 6 긴 직사각형 ABCD",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "AD의 삼등분점 P₁(A쪽), P₂(D쪽), DC의 삼등분점 Q₁(D쪽), Q₂(C쪽)",
+      "mappedTo": [
+        "P1",
+        "P2",
+        "Q1",
+        "Q2",
+        "eAD",
+        "eDC"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 BCP₁의 넓이 S₁, 사각형 P₁Q₂Q₁P₂의 넓이 S₂",
+      "mappedTo": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 원본의 점 이름과 S₁, S₂를 또렷하게 다시 쓰고, 삼등분을 같은 길이 표시로 보였다. 길이 값은 쓰지 않았다."
+  ]
+}

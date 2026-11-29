@@ -1,0 +1,356 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "5",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lAC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O",
+    "D",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "sFC",
+      "refs": [
+        "F",
+        "C"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sOE",
+      "refs": [
+        "O",
+        "E"
+      ]
+    },
+    {
+      "id": "sOF",
+      "refs": [
+        "O",
+        "F"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rightD",
+      "refs": [
+        "A",
+        "D",
+        "O"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rightE",
+      "refs": [
+        "C",
+        "E",
+        "O"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rightF",
+      "refs": [
+        "C",
+        "F",
+        "O"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "radii",
+        "count": 1,
+        "segments": [
+          "sOA",
+          "sOB",
+          "sOC"
+        ]
+      },
+      {
+        "id": "halfAC",
+        "count": 2,
+        "segments": [
+          "sAF",
+          "sFC"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "rOFA",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "F",
+              "A"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rOFC",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "F",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 540
+  },
+  "caption": "외심 O에서 세 꼭짓점까지의 거리는 같고(OA=OB=OC), OF가 AC를 수직이등분하므로 △OFA≡△OFC이다.",
+  "accessibilityDescription": "삼각형 ABC 안의 외심 O를 세 꼭짓점과 잇고, O에서 AB, BC, CA에 내린 수선의 발 D, E, F에 직각 표시를 했다. OA, OB, OC에 같은 길이 눈금 하나씩, AF와 FC에 같은 길이 눈금 둘씩이 있고, 두 삼각형 OFA와 OFC가 옅게 칠해져 있다. OD, OE, OF는 길이가 서로 다르게 보인다.",
+  "sourceConditions": [
+    {
+      "id": "circumcenter",
+      "condition": "O는 △ABC의 외심. 대표 배치 A=(6,8), B=(0,0), C=(10,0), O=(5,5/2)에서 OA²=OB²=OC²=125/4",
+      "mappedTo": [
+        "O",
+        "radii"
+      ]
+    },
+    {
+      "id": "feet",
+      "condition": "D, E, F는 O에서 AB, BC, CA에 내린 수선의 발",
+      "mappedTo": [
+        "D",
+        "E",
+        "F",
+        "rightD",
+        "rightE",
+        "rightF"
+      ]
+    },
+    {
+      "id": "congruent",
+      "condition": "OF는 AC를 이등분하므로 AF=FC, △OFA≡△OFC (보기 ㄹ)",
+      "mappedTo": [
+        "halfAC",
+        "rOFA",
+        "rOFC"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설 그림: 원본의 외심 그림에 OA=OB=OC 눈금, AF=FC 눈금, 합동인 두 삼각형 음영을 더한다. 원본처럼 부등변 삼각형으로 두어 OD, OE, OF가 다름이 보이게 한다."
+  ],
+  "sourceQuote": "그림에서 점 $O$가 $\\triangle ABC$의 외심일 때"
+}

@@ -1,0 +1,18 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-8, 5, -7, 3],
+    "curves": [
+      {"id": "f", "kind": "LINE", "coefficients": ["-3", "-3/4"], "domain": ["-15/2", "19/4"], "label": "ax+by+6=0"}
+    ],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "caption": "일차방정식 ax+by+6=0의 그래프는 x절편과 y절편이 모두 음수이고 오른쪽 아래로 내려가는 직선이다.",
+  "sourceConditions": [
+    {"id": "c1", "condition": "x절편, y절편이 모두 음수이고 제2, 3, 4사분면을 지나는 직선 (절편 값은 그림에 적혀 있지 않음)", "mappedTo": ["graphPlan.curves", "caption"]}
+  ],
+  "newVisualInformation": ["원본에는 직선 옆 글자가 없지만, 엔진이 읽을 글자를 요구하므로 발문의 식 ax+by+6=0을 직선 이름으로 붙인다(부호 정보는 주지 않는다)."],
+  "sourceQuote": "일차방정식 $ax+by+6=0$의 그래프가 다음 그림과 같을 때, $a$, $b$의 부호는?",
+  "accessibilityDescription": "좌표평면에 x축의 음의 부분과 y축의 음의 부분을 지나며 오른쪽 아래로 내려가는 직선 ax+by+6=0이 있다. 눈금 값은 적혀 있지 않다."
+}

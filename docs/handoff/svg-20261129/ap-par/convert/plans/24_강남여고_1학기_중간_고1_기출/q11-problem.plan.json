@@ -1,0 +1,69 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -11,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5/2",
+          "-11/2",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7/2",
+          "-15/2",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "17/2"
+        ],
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "5": "β",
+        "7": "γ",
+        "1/2": "α"
+      }
+    }
+  },
+  "caption": "이차항의 계수가 1인 두 함수 f(x), g(x)의 그래프가 x축 위의 α에서 함께 만나고, f(x)는 β, g(x)는 γ에서 다시 x축과 만난다.",
+  "accessibilityDescription": "아래로 볼록한 두 포물선 f(x), g(x)가 x축 위의 점 α에서 함께 지나고, f(x)는 β에서, g(x)는 그보다 오른쪽 γ에서 x축과 다시 만난다. g(x)의 꼭짓점이 f(x)보다 아래에 있다.",
+  "sourceQuote": "이차항의 계수가 1인 두 함수 $f(x)$, $g(x)$의 그래프가 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)=(x-α)(x-β), g(x)=(x-α)(x-γ), 0<α<β<γ (그림의 한 예: α=1/2, β=5, γ=7)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickLabels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "잘리고 흐린 원본을 다시 그렸다. α, β, γ는 문자 눈금으로만 쓰고 수치는 쓰지 않았다."
+  ]
+}

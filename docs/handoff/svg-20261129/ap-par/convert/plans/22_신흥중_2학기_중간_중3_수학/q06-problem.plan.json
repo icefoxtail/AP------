@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      4,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "3/2",
+          "1/2"
+        ],
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "label": "y=ax^2+bx+c"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "O": "O"
+  },
+  "caption": "아래로 볼록한 포물선 y=ax^2+bx+c의 그래프로, 꼭짓점은 y축 왼쪽·x축 아래에 있고 y축과 원점 아래에서 만난다.",
+  "sourceQuote": "이차함수 y=ax^2+bx+c의 그래프가 아래 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 포물선 개형(두 x절편이 원점 양쪽, 왼쪽이 더 멂)",
+      "mappedTo": [
+        "f"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원점 O",
+      "mappedTo": [
+        "O"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에 없던 점 V, Y 이름을 빼고 원본 개형 비율로 계수를 고쳤다(구체 수치는 모양용)."
+  ]
+}

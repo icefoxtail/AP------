@@ -1,0 +1,441 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "Lt",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bt",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Lb",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-11"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "Lt",
+    "T",
+    "O1",
+    "L1",
+    "O2",
+    "L2",
+    "Bt",
+    "Lb"
+  ],
+  "displaySegments": [
+    {
+      "id": "ax1",
+      "refs": [
+        "Lt",
+        "T"
+      ]
+    },
+    {
+      "id": "ax2",
+      "refs": [
+        "T",
+        "O1"
+      ]
+    },
+    {
+      "id": "ax3",
+      "refs": [
+        "O1",
+        "O2"
+      ]
+    },
+    {
+      "id": "ax4",
+      "refs": [
+        "O2",
+        "Bt"
+      ]
+    },
+    {
+      "id": "ax5",
+      "refs": [
+        "Bt",
+        "Lb"
+      ]
+    },
+    {
+      "id": "sSlant1",
+      "refs": [
+        "L1",
+        "L2"
+      ]
+    },
+    {
+      "id": "sSlant2",
+      "refs": [
+        "L2",
+        "Bt"
+      ]
+    },
+    {
+      "id": "sR6",
+      "refs": [
+        "O1",
+        "L1"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sR3",
+      "refs": [
+        "L2",
+        "O2"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 440,
+    "height": 600
+  },
+  "caption": "직선 l을 회전축으로 하는 평면도형: 사분원, 사다리꼴, 직각삼각형을 이어 붙인 모양",
+  "accessibilityDescription": "세로 직선 l의 왼쪽에 평면도형이 있다. 위쪽은 반지름 6 cm인 사분원(축 위 반지름 6 cm, 가로 반지름 6 cm 점선), 가운데는 위 변 6 cm, 아래 변 3 cm, 높이 4 cm, 빗변 5 cm인 사다리꼴, 아래는 밑변 3 cm, 높이 4 cm, 빗변 5 cm인 직각삼각형이다. 가로 점선 두 개가 축과 직각으로 만난다.",
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcTop",
+        "circle": "k",
+        "center": "O1",
+        "from": "T",
+        "to": "L1",
+        "side": "CCW"
+      }
+    ],
+    "regions": [
+      {
+        "id": "shape",
+        "fill": "LIGHT",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "loop": {
+              "start": "T",
+              "steps": [
+                {
+                  "to": "L1",
+                  "arc": {
+                    "center": "O1",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "L2"
+                },
+                {
+                  "to": "Bt"
+                },
+                {
+                  "to": "O2"
+                },
+                {
+                  "to": "O1"
+                },
+                {
+                  "to": "T"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dTop",
+        "from": "O1",
+        "to": "T",
+        "label": "6",
+        "unit": "cm",
+        "value": 6,
+        "side": "RIGHT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dR6",
+        "from": "L1",
+        "to": "O1",
+        "label": "6",
+        "unit": "cm",
+        "value": 6,
+        "side": "ABOVE",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dS1",
+        "from": "L1",
+        "to": "L2",
+        "label": "5",
+        "unit": "cm",
+        "value": 5,
+        "side": "LEFT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dH1",
+        "from": "O2",
+        "to": "O1",
+        "label": "4",
+        "unit": "cm",
+        "value": 4,
+        "side": "RIGHT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dR3",
+        "from": "L2",
+        "to": "O2",
+        "label": "3",
+        "unit": "cm",
+        "value": 3,
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dS2",
+        "from": "L2",
+        "to": "Bt",
+        "label": "5",
+        "unit": "cm",
+        "value": 5,
+        "side": "LEFT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dH2",
+        "from": "Bt",
+        "to": "O2",
+        "label": "4",
+        "unit": "cm",
+        "value": 4,
+        "side": "RIGHT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tl",
+        "at": [
+          0.7,
+          8.6
+        ],
+        "text": "l",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rO1",
+      "refs": [
+        "L1",
+        "O1",
+        "T"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rO2",
+      "refs": [
+        "L2",
+        "O2",
+        "O1"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "hiddenPointNames": [
+    "Lt",
+    "T",
+    "O1",
+    "L1",
+    "O2",
+    "L2",
+    "Bt",
+    "Lb"
+  ],
+  "hiddenPointStyle": "NONE"
+}

@@ -1,0 +1,62 @@
+{
+  "qid": 11,
+  "itemFingerprint": "13e3f6ef46592413",
+  "solveSteps": [
+    "D=2B-A=(8,-3), E=2C-B=(7,9), F=2A-C=(-9,-2).",
+    "G=(2,4/3), a+b=10/3 이므로 ②."
+  ],
+  "solvedAnswer": "②",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-09",
+  "subUnitKey": "H15-SA-09-TRIANGLE_CENTROID_AREA",
+  "unitEvidence": "삼각형 $DEF$의 무게중심 $G$의 좌표를",
+  "rpmRecordId": "H1-RPM-058",
+  "rpmReason": "외분점 D(8,-3), E(7,9), F(-9,-2) 의 무게중심을 구하는 무게중심 행이다. (발문·보기 수치: ABC)",
+  "problemTypeKey": "PT_COORD_CENTROID",
+  "templateKey": "TPL_CENTROID_APPLICATION",
+  "typeReason": "세 외분점의 무게중심 (2,4/3) 을 구하는 무게중심 활용 템플릿이다. (발문·보기 수치: ABC)",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "외분점 세 개 계산 뒤 평균으로 10/3 을 얻는 계산량이 있는 문항이다.",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "외분",
+        "src": "stem",
+        "quote": "$2:1$로 외분하는 점을"
+      }
+    ],
+    "goal": [
+      {
+        "term": "무게중심",
+        "src": "stem",
+        "quote": "무게중심 $G$의 좌표를"
+      }
+    ],
+    "method": [
+      {
+        "term": "외분점",
+        "src": "solution",
+        "quote": "① $2:1$로 외분하는 점은",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "2B-A 꼴로 세 외분점을 구하고 평균을 내 ② 를 확인했다. (발문·보기 수치: ABC)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

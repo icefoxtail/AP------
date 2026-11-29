@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "11/5"
+        ],
+        "label": "y=2x^2"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=ax+4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "8"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "2"
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "-1",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T1",
+          "points": [
+            "A",
+            "O",
+            "C"
+          ],
+          "fill": "LIGHT",
+          "label": "S_1"
+        },
+        {
+          "id": "T2",
+          "points": [
+            "D",
+            "O",
+            "B"
+          ],
+          "fill": "LIGHT",
+          "label": "S_2"
+        }
+      ]
+    }
+  },
+  "caption": "포물선 y=2x^2과 직선 y=ax+4가 제1사분면의 점 A, 제2사분면의 점 B에서 만나고, A, B에서 x축에 내린 수선의 발이 C, D이다. 삼각형 AOC의 넓이가 S_1, 삼각형 DOB의 넓이가 S_2이다.",
+  "accessibilityDescription": "원점을 꼭짓점으로 하는 포물선과 오른쪽 위로 올라가는 직선이 오른쪽 위의 A와 왼쪽의 B에서 만난다. A에서 x축으로 내린 선분의 발이 C, B에서 내린 선분의 발이 D이다. 삼각형 AOC 안에 S_1, 삼각형 DOB 안에 S_2가 적혀 있고 두 삼각형이 연하게 칠해져 있다.",
+  "sourceQuote": "이차함수 $y=2x^2$의 그래프와 직선 $y=ax+4$가 만나는 두 점을 각각 $A$, $B$라 하고, 점 $A$와 $B$에서 $x$축에 내린 수선의 발을 $C$, $D$라 하자. 삼각형 $AOC$의 넓이를 $S_1$, 삼각형 $DOB$의 넓이를 $S_2$라 할 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=2x^2와 y=ax+4의 교점 A(제1사분면), B(제2사분면), 수선의 발 C, D, 삼각형 AOC=S_1, DOB=S_2",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 원본을 다시 그렸다. 곡선·직선 식 라벨, 점 이름, S_1, S_2와 칠한 두 삼각형을 원본대로 옮겼다. 눈금과 좌표는 쓰지 않았다(a 값이 드러나지 않게)."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "caption": "가로등 밝기 히스토그램: 16~18럭스와 20~22럭스 계급이 찢어져 보이지 않는다.",
+  "accessibilityDescription": "12럭스부터 24럭스까지 2럭스 간격의 히스토그램이다. 12~14 계급은 4개, 14~16 계급은 6개, 18~20 계급은 5개, 22~24 계급은 2개이고, 16~18 계급과 20~22 계급은 찢어져 막대가 보이지 않는다.",
+  "sourceConditions": [
+    { "id": "c1", "condition": "계급 경계는 12, 14, 16, 18, 20, 22, 24 럭스이다.", "mappedTo": "chart.boundaries" },
+    { "id": "c2", "condition": "원본에서 읽히는 도수는 4, 6, (찢어짐), 5, (찢어짐), 2이다.", "mappedTo": "chart.series[0].frequencies" }
+  ],
+  "newVisualInformation": [],
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": ["12", "14", "16", "18", "20", "22", "24"],
+    "series": [ { "frequencies": [4, 6, null, 5, null, 2] } ],
+    "total": 50,
+    "xTitle": "(럭스)",
+    "yTitle": "(개)",
+    "grid": true,
+    "unknownLabels": [
+      { "class": 2, "label": "?" },
+      { "class": 4, "label": "?" }
+    ]
+  }
+}

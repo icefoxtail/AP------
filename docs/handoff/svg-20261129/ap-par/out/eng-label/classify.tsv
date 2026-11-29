@@ -1,0 +1,12 @@
+class	labels(full1 81건/123라벨)	원인(표본 근거)	단계	수리	표본 전/후
+CURVE_EQUATION_NO_NEAR_RULE	7 (curve-*-equation)	near 규칙 없는 곡선 식 라벨은 기준점 주위 40칸만 시도, 다 막히면 대체 단계 없음	layout_pass 일반 후보	고침(NCF): 자기 곡선 옆 탐색→짧은 지시선 재시도	0/6 → 5/6 통과(21_향림중 q3 problem은 남음)
+OTHER_GRAPH_EQUATION	6 (overlay-line-*-equation, log-domain, overlay-name 등)	같은 계열로 보이나 곡선이 아니라 선·주석이 주인	layout_pass	미수리(같은 방식을 선 주인에 넓히면 닿음)	-
+TICK_ON_NON_FG_CURVE	27 중 표본 2/2 (P148-Q11 arc1, 미래엔 q7 f-target-branch-0)	눈금점을 지나는 곡선 id가 f-/g- 패턴이 아니어서 지시선이 시작점에서 곡선에 닿으면 최종 검증기도 LEADER_NEAR_GEOMETRY로 거부; 상자는 곡선·원에 막힘	tick callout 재시도	미수리: 검증기 owner 패턴 확장이 필요(검사 완화로 보여 보류, 메인 결정)	-
+TICK_LABEL_OWNER_LEADER_CLEARANCE_FAIL	27건(장부)	#3582·#3583로 해결	-	없음(이미 풀림)	표본 2/2 현재 main 통과(d044, d055)
+GRID_AS_SOLID_SEGMENTS	벡터 라벨 등(기하_099 q4·q5, 기하_096 q3 약 7)	격자를 실선 displaySegments 12개로 그려 43x45 벡터 라벨이 칸 사이에 안 들어감	상자 충돌	plan 수리(격자 간격·canvas 또는 안내선)	-
+CROWDED_PLANE_POINT_NAME	POINT_NAME 약 30	원·치수선·여러 선분이 점에 모여 상자·지시선 모두 막힘(last_resort crossing까지 실패)	last_resort	미수리(viewport/plan 수리 후보)	-
+CROWDED_LINE_OWNED_LENGTH	EQUATION 약 25(l2,l5~l8, dXX-label, length*)	115x43 등 큰 길이 라벨이 선분 옆 어디에도 안 들어감(상자 충돌만)	wide line search	미수리(라벨 크기·canvas)	-
+COORD_PANEL_EQUATION	lbl*, length*(21_팔마중·향림중·풍덕중)	좌표 그림에 짧은 값 라벨 다수가 밀집	layout_pass	미수리	-
+GRAPH_ANNOTATION	2	축 이름·곡선 이름	-	미분류	-
+PREFLIGHT_기하_050(7)	q1~q7	content/solution에 $ 없이 원시 TeX(문항당 44~106개)와 [그림:] 자리표시 → 수식 미조판. 시험지 글 결함	원문	source-errors.tsv 기록	-
+PREFLIGHT_22_향림중_기말(20)	q3~q22	수식은 $로 조판 완료(원시 TeX 0). 문제 그림이 q*.png 원본 이미지 → 엔진/표시 측정 문제로 보임(원문 결함 아님)	envelope preflight	미조사	-

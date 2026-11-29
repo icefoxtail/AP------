@@ -1,0 +1,94 @@
+{
+ "capability": "trigonometric-spike-v1",
+ "graphPlan": {
+  "family": "trigonometric",
+  "function": "SIN",
+  "ratePi": "1/8",
+  "coefficients": [
+   "4",
+   "0"
+  ],
+  "phasePi": "0",
+  "sourceDomain": {
+   "kind": "INTERVAL",
+   "range": [
+    "0",
+    "8"
+   ],
+   "states": [
+    "CLOSED",
+    "CLOSED"
+   ]
+  },
+  "domain": [
+   0,
+   8
+  ],
+  "viewport": [
+   -0.8,
+   8.8,
+   -1,
+   5
+  ],
+  "hideLabels": [
+   "formula",
+   "reference"
+  ],
+  "axisTickValues": {
+   "x": [],
+   "y": []
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "O",
+     "x": "0",
+     "y": "0"
+    },
+    {
+     "id": "A",
+     "x": "4",
+     "y": "4"
+    },
+    {
+     "id": "B",
+     "x": "8",
+     "y": "0"
+    }
+   ],
+   "polygons": [
+    {
+     "id": "tri",
+     "points": [
+      "O",
+      "A",
+      "B"
+     ],
+     "fill": "LIGHT"
+    }
+   ],
+   "lines": [
+    {
+     "id": "top",
+     "slope": "0",
+     "intercept": "4",
+     "style": "SOLID"
+    }
+   ]
+  }
+ },
+ "caption": "사인 곡선이 최고점 A에서 수평선과 만나고 x축의 점 B에서 끝난다. 세 점 O, A, B를 이은 삼각형이 함께 그려져 있다.",
+ "accessibilityDescription": "원점 O에서 시작한 사인 곡선이 가장 높은 점 A를 지나 x축의 점 B에서 끝나고, A를 지나는 수평선과 삼각형 OAB가 보인다.",
+ "newVisualInformation": [
+  "사인 곡선과 수평선이 만나는 최고점 A",
+  "곡선이 x축과 만나는 점 B",
+  "삼각형 OAB의 세 변과 위치"
+ ],
+ "sourceConditions": [
+  {
+   "id": "source",
+   "condition": "[주관식2 (단답형)] 두 양수 $a, b$에 대하여 함수 $f(x) = a\\sin bx$ ($0 \\le x \\le \\frac{\\pi}{b}$)의 그래프가 직선 $y = a$와 만나는 점을 $\\mathrm{A}$, $x$축과 만나는 점 중에서 원점 $\\mathrm{O}$가 아닌 점을 $\\mathrm{B}$라 하자. $\\angle\\mathrm{OAB} = \\frac{\\pi}{2}$인 삼각형 $\\mathrm{OAB}$의 넓이가 $16$일 때, $a + b$의 값을 구하시오.",
+   "mappedTo": "PRESERVED_ARCHIVE_BANK"
+  }
+ ]
+}

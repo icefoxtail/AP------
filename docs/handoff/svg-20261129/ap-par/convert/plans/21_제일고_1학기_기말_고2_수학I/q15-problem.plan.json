@@ -1,0 +1,72 @@
+{
+  "capability": "solid-figure-v1",
+  "sourceQuote": "한 변의 길이가 2인 정육면체 $\\mathrm{ABCD-EFGH}$에서 변 $\\mathrm{EF}$의 중점을 $\\mathrm{I}$라 할 때",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 2,
+        "depth": 2
+      },
+      "height": 2,
+      "names": "EFGHABCD",
+      "points": [
+        {
+          "id": "I",
+          "at": {
+            "midpoint": [
+              "E",
+              "F"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "I",
+      "style": "AUTO",
+      "role": "REF"
+    },
+    {
+      "from": "I",
+      "to": "G",
+      "style": "AUTO",
+      "role": "REF"
+    },
+    {
+      "from": "A",
+      "to": "G",
+      "style": "AUTO",
+      "role": "REF"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "A",
+        "I",
+        "G"
+      ]
+    }
+  ],
+  "caption": "정육면체 ABCD-EFGH에서 모서리 EF의 중점 I와 삼각형 AIG를 나타낸 그림이다.",
+  "accessibilityDescription": "위 밑면 ABCD, 아래 밑면 EFGH인 정육면체에서 앞쪽 아래 모서리 EF의 중점 I를 잡고, A와 I, I와 G, A와 G를 이어 삼각형 AIG를 칠했다. 보이지 않는 모서리는 점선이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "한 변의 길이가 2인 정육면체 $ABCD-EFGH$에서 변 $EF$의 중점을 $I$라 할 때, $\\cos(\\angle AIG)$의 값은?",
+      "mappedTo": [
+        "solids",
+        "segments",
+        "highlights"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 꼭짓점 이름 A~H, 중점 I, 선분 AI·IG·AG와 칠한 삼각형 AIG, 숨은 모서리 점선을 옮겼다. 원본에 길이 라벨이 없으므로 2는 적지 않는다."
+  ]
+}

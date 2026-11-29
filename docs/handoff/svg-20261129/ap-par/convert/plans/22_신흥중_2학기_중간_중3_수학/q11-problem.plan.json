@@ -1,0 +1,309 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-10"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "XL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "XR",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "YB",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "YT",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "A",
+    "O",
+    "B",
+    "L1",
+    "L2",
+    "XL",
+    "XR",
+    "YB",
+    "YT"
+  ],
+  "displaySegments": [
+    {
+      "id": "sX",
+      "refs": [
+        "XL",
+        "XR"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sY",
+      "refs": [
+        "YB",
+        "YT"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sL",
+      "refs": [
+        "L1",
+        "L2"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBAO",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 26.565051,
+        "label": "a",
+        "style": "ARC",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aABO",
+        "refs": [
+          "A",
+          "B",
+          "O"
+        ],
+        "value": 63.434949,
+        "label": "b",
+        "style": "ARC",
+        "arcs": 2,
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tx",
+        "at": "XR",
+        "text": "x",
+        "labelKind": "MATH",
+        "anchor": "E"
+      },
+      {
+        "id": "ty",
+        "at": "YT",
+        "text": "y",
+        "labelKind": "MATH",
+        "anchor": "N"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "L1",
+    "L2",
+    "XL",
+    "XR",
+    "YB",
+    "YT"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 440
+  },
+  "caption": "일차함수의 그래프가 x축과 A, y축과 B에서 만나고, ∠BAO=a°, ∠ABO=b°를 나타낸다.",
+  "sourceQuote": "y=1/2x+4의 그래프가 x축, y축과 만나는 점 A, B; ∠BAO=a°, ∠ABO=b°",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "좌표축과 직선 y=1/2x+4",
+      "mappedTo": [
+        "sX",
+        "sY",
+        "sL"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "∠BAO=a°, ∠ABO=b°",
+      "mappedTo": [
+        "aBAO",
+        "aABO"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에 없던 길이 8, 4와 직각 표시를 빼고, 잘린 위쪽(B, y축)을 복원한다. 두 각은 호 개수로 구별한다."
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-60",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M1",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M2",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "S",
+    "T",
+    "A",
+    "B",
+    "C",
+    "M1",
+    "M2",
+    "Q1",
+    "Q2"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAM1",
+      "refs": [
+        "A",
+        "M1"
+      ]
+    },
+    {
+      "id": "sM1B",
+      "refs": [
+        "M1",
+        "B"
+      ]
+    },
+    {
+      "id": "sBM2",
+      "refs": [
+        "B",
+        "M2"
+      ]
+    },
+    {
+      "id": "sM2C",
+      "refs": [
+        "M2",
+        "C"
+      ]
+    },
+    {
+      "id": "sM1Q1",
+      "refs": [
+        "M1",
+        "Q1"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sM2Q2",
+      "refs": [
+        "M2",
+        "Q2"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "r1",
+      "refs": [
+        "A",
+        "M1",
+        "Q1"
+      ]
+    },
+    {
+      "id": "r2",
+      "refs": [
+        "C",
+        "M2",
+        "Q2"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcGiven",
+        "circle": "k",
+        "center": "O",
+        "from": "S",
+        "to": "T",
+        "side": "MINOR"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eAB",
+        "count": 1,
+        "segments": [
+          "sAM1",
+          "sM1B"
+        ]
+      },
+      {
+        "id": "eBC",
+        "count": 2,
+        "segments": [
+          "sBM2",
+          "sM2C"
+        ]
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "S",
+    "T",
+    "M1",
+    "M2",
+    "Q1",
+    "Q2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 560
+  },
+  "caption": "호 위 세 점 A, B, C로 두 현을 긋고, 두 현의 수직이등분선의 교점 O를 원의 중심으로 찾는다.",
+  "accessibilityDescription": "왼쪽 위에서 아래를 돌아 오른쪽 아래까지 이어진 원호 위에 세 점 A, B, C가 있다. 현 AB와 현 BC의 중점에서 직각으로 그은 점선 두 개가 점 O에서 만난다. 각 현의 두 반쪽에는 같은 길이 눈금이 있다.",
+  "sourceConditions": [
+    {
+      "id": "arc",
+      "condition": "원본 그림은 원의 일부(호)만 남아 있다. 중심 O, 반지름 5인 원의 약 166° 호로 옮긴다.",
+      "mappedTo": [
+        "arcGiven",
+        "S",
+        "T"
+      ]
+    },
+    {
+      "id": "chords",
+      "condition": "호 위의 세 점 A, B, C로 현 AB, BC를 긋는다.",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "sAM1",
+        "sM1B",
+        "sBM2",
+        "sM2C"
+      ]
+    },
+    {
+      "id": "bisectors",
+      "condition": "두 현의 수직이등분선은 원의 중심을 지나고 그 교점이 O이다.",
+      "mappedTo": [
+        "M1",
+        "M2",
+        "sM1Q1",
+        "sM2Q2",
+        "r1",
+        "r2",
+        "eAB",
+        "eBC",
+        "O"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설 그림: 원본 호에 세 점, 두 현, 두 수직이등분선과 교점 O를 더한다."
+  ],
+  "sourceQuote": "원의 중심을 찾는 방법을 수학적 근거를 들어 설명하시오."
+}

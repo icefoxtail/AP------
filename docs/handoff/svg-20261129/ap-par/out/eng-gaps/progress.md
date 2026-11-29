@@ -1,0 +1,11 @@
+# eng-gaps 진행 (2026-11-29)
+- 작업 폴더 D:/AP-par/eng-gaps-wt (svg-engine/gap-fixes-20261129, origin/main aaed74338c)
+- 기준 렌더(현 main 엔진): 16-q21은 이미 통과(단 문제 그림에 y=-(x-4)^2+16·V(4,16) 노출), 나머지 4건 기존 코드로 실패 재현
+- 17-q12: plan 수정(axisTitles x/y 제거, 기본 축 글자와 같음) → PASS
+- 23-q15: plan 수정(piecewise+callout → multi-curve 두 곡선 label·regions between·x=1 선) → PASS
+- 16-q21: plan 수정(multi-curve 한 곡선 label y=-x^2+bx, 꼭짓점 좌표 제거로 b 노출 없앰) → PASS
+- 26-q10: plan 수정(top-level axisTickValues {x:[],y:[]}로 자동 눈금 제거; -5 눈금이 OA=5를 드러내고 A와 겹치던 것) → PASS
+- 24-q15(중2): plan 수정(작은 원 반지름 30→34로 약간 키움, 안쪽 면채움 제거, (나) textLabel [0,-17]) → PASS. 정확한 1:3(반지름 30)에서는 (나) 자리 못 찾음(엔진 쪽 원 내부 자유 라벨 여유 문제로 보임, 후속 과제). 그림은 약 1:2.5로 보임 — 메인 판단 필요
+- b041 22_연향중 q05: aeabcea825 이관 plan 기반 plan 수정(C 배치각 35→50, 각 라벨 MATH(° 제거), 원 전체 대신 사분원 호만) → PASS (main의 _plans/q05-problem.plan.json 자리에 넣을 것)
+- b038/b043: 엔진 공백 아님. plan이 엔진 스키마가 아닌 옛 형식(mathPlan 배열, mode, angleArcs, segmentLabels, 소수 좌표)이라 UNSUPPORTED_GRAPH_SCHEMA. 원문 모순(qfix 몫)이 풀린 뒤 construction-spike-v1로 다시 쓰면 됨. 엔진 수정 불필요
+- engine-gaps.tsv: 비어 있음(다른 라인 추가 행 없음)

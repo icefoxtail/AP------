@@ -1,0 +1,63 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "series": [
+      {
+        "name": "배우",
+        "frequencies": [
+          1,
+          12,
+          11,
+          4,
+          2
+        ]
+      }
+    ],
+    "total": 30,
+    "xTitle": "나이(세)",
+    "yTitle": "배우 수(명)",
+    "grid": true,
+    "showValues": true,
+    "highlightClasses": [
+      {
+        "classes": [
+          1,
+          2
+        ],
+        "tone": 1
+      }
+    ]
+  },
+  "caption": "20세 이상 30세 미만은 30×0.4=12명이고, 1+12+x+4+2=30에서 30세 이상 40세 미만은 11명이다.",
+  "accessibilityDescription": "배우 30명의 나이를 나타낸 도수분포다각형으로 찢어졌던 20~30세와 30~40세 계급의 점을 복원해 강조했다. 계급별 도수는 1, 12, 11, 4, 2명이다.",
+  "sourceQuote": "$20$세 이상 $30$세 미만인 배우 수가 전체의 $40\\%$일 때",
+  "sourceConditions": [
+    {
+      "id": "visible",
+      "condition": "원본에서 보이는 도수: 10~20세 1명, 40~50세 4명, 50~60세 2명, 양 끝 0",
+      "mappedTo": [
+        "chart.series[0].frequencies"
+      ]
+    },
+    {
+      "id": "restored",
+      "condition": "해설: 20~30세 12명(40%), 30~40세 11명",
+      "mappedTo": [
+        "chart.series[0].frequencies",
+        "chart.highlightClasses"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "검은 얼룩으로 깨진 원본 다각형을 다시 그리고, 해설이 구한 20~30세·30~40세 계급의 점을 복원해 강조한다."
+  ]
+}

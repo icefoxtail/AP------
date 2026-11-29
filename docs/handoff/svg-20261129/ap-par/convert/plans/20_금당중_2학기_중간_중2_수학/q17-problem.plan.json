@@ -1,0 +1,44 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "10"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "POLAR_POINT", "inputs": ["B", "C"], "args": {"length": {"kind": "integer", "value": "6"}, "angleDeg": {"kind": "integer", "value": "74"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "10"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "M", "op": "MIDPOINT", "inputs": ["A", "B"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "N", "op": "MIDPOINT", "inputs": ["C", "D"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "M", "N"],
+  "displaySegments": [
+    {"id": "sAM", "refs": ["A", "M"]},
+    {"id": "sMB", "refs": ["M", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCN", "refs": ["C", "N"]},
+    {"id": "sND", "refs": ["N", "D"]},
+    {"id": "sDA", "refs": ["D", "A"]},
+    {"id": "sMD", "refs": ["M", "D"]},
+    {"id": "sBN", "refs": ["B", "N"]}
+  ],
+  "coordinateCanvas": {"width": 580, "height": 420},
+  "planeMarks": {
+    "equalLengths": [
+      {"id": "eAM", "count": 1, "segments": ["sAM", "sMB"]},
+      {"id": "eDN", "count": 2, "segments": ["sND", "sCN"]}
+    ]
+  },
+  "caption": "평행사변형 ABCD에서 AB, CD의 중점 M, N과 선분 MD, BN",
+  "accessibilityDescription": "평행사변형 ABCD에서 M은 AB의 중점, N은 CD의 중점이고 선분 MD와 BN이 그어져 있다. AM=MB, CN=ND에 같은 길이 표시가 있다.",
+  "sourceConditions": [
+    {"id": "src-q17", "condition": "평행사변형 ABCD, AB·CD의 중점 M·N, 사각형 MBND", "mappedTo": "mathPlan.nodes;displaySegments"},
+    {"id": "src-figure", "condition": "원본 그림: AM·MB의 눈금 1개, DN·NC의 눈금 2개, 선분 MD (아래쪽 B, C, BN은 잘림)", "mappedTo": "planeMarks.equalLengths;displaySegments"}
+  ],
+  "newVisualInformation": [
+    "아래가 잘린 B, C와 선분 BN을 보이고 M, N을 실제 중점에 놓았다."
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      7,
+      -10,
+      20
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-43/10",
+          "63/10"
+        ],
+        "label": "y=x^2+(2-a)x-2a"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-2"
+        ],
+        "domain": [
+          "-9/2",
+          "6"
+        ],
+        "label": "y=-2x+b"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-16",
+          "-8"
+        ],
+        "domain": [
+          "-4",
+          "-2"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "S1",
+        "under": "g",
+        "from": "0",
+        "to": "4",
+        "fill": "LIGHT",
+        "label": "S_1"
+      },
+      {
+        "id": "S2",
+        "under": "g",
+        "from": "-2",
+        "to": "0",
+        "fill": "MEDIUM",
+        "label": "S_2"
+      },
+      {
+        "id": "S2b",
+        "between": [
+          "g",
+          "h"
+        ],
+        "from": "-4",
+        "to": "-2",
+        "fill": "MEDIUM"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "-4",
+          "y": "16"
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "8"
+        }
+      ]
+    }
+  },
+  "caption": "이차함수와 직선이 A, C에서 만나고, 포물선의 다른 x절편 B, 직선의 y절편 D와 원점으로 삼각형 S₁, 사각형 S₂를 이룬다(사각형의 변 CB는 선분).",
+  "accessibilityDescription": "아래로 볼록한 포물선이 x축과 B(왼쪽), A(오른쪽)에서 만나고, 오른쪽 아래로 내려가는 직선이 A와 왼쪽 위 C에서 포물선과 만난다. 직선의 y절편 D, 원점과 A로 된 삼각형 S₁은 연하게, B, 원점, D, C로 된 사각형 S₂(변 CB는 포물선 안쪽의 선분)는 진하게 칠해져 있다.",
+  "sourceQuote": "삼각형 $AOD$의 넓이를 $S_1$, 사각형 $BODC$의 넓이를 $S_2$라 할 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=x^2+(2-a)x-2a와 y=-2x+b가 A(a,0), C에서 만남 (그림은 한 예의 위치)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "포물선의 다른 x절편 B, 직선의 y절편 D",
+      "mappedTo": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 AOD의 넓이 S₁, 사각형 BODC의 넓이 S₂",
+      "mappedTo": [
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "잘린 두 식을 문자식 그대로 온전히 쓰고 다시 그렸다. 눈금 값과 a, b의 값은 쓰지 않았다."
+  ]
+}

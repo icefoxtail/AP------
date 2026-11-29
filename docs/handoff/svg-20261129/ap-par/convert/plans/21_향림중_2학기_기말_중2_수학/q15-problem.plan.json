@@ -1,0 +1,47 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "2"}, {"kind": "integer", "value": "11"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "14"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "M", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "N", "op": "MIDPOINT", "inputs": ["A", "B"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "G", "op": "CENTROID", "inputs": ["A", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "M", "N", "G"],
+  "displaySegments": [
+    {"id": "sAN", "refs": ["A", "N"]},
+    {"id": "sNB", "refs": ["N", "B"]},
+    {"id": "sBM", "refs": ["B", "M"]},
+    {"id": "sMC", "refs": ["M", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]},
+    {"id": "sAG", "refs": ["A", "G"]},
+    {"id": "sGM", "refs": ["G", "M"]},
+    {"id": "sNG", "refs": ["N", "G"]},
+    {"id": "sGC", "refs": ["G", "C"]}
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {"id": "lNG", "ownerSegment": "sNG", "text": "x", "unit": "cm", "ownership": "NEAREST", "factRole": "GIVEN"},
+      {"id": "lGC", "ownerSegment": "sGC", "text": "10", "unit": "cm", "ownership": "NEAREST", "factRole": "GIVEN"}
+    ],
+    "dimensions": [
+      {"id": "dBM", "from": "B", "to": "M", "label": "y", "unit": "cm", "side": "BELOW", "style": "BRACE", "offset": "AUTO"},
+      {"id": "dBC", "from": "B", "to": "C", "label": "14", "unit": "cm", "side": "BELOW", "style": "BRACE", "offset": "AUTO"}
+    ]
+  },
+  "coordinateCanvas": {"width": 520, "height": 460},
+  "caption": "삼각형 ABC의 두 중선 AM과 CN이 점 G에서 만나는 그림",
+  "sourceConditions": [
+    {"id": "src", "condition": "원본 그림: 삼각형 ABC, AB 위의 N, BC 위의 M, AM과 CN의 교점 G, NG=x cm, GC=10 cm, BM=y cm, BC=14 cm.", "mappedTo": ["mathPlan.nodes", "displaySegments", "planeMarks.expressionLabels", "planeMarks.dimensions"]}
+  ],
+  "newVisualInformation": [
+    "잘린 꼭짓점 A를 되살렸다. 원본에 없는 같은 길이 표시와 x, y 값은 넣지 않는다."
+  ]
+}

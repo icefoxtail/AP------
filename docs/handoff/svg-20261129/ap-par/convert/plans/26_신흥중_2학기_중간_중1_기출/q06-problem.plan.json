@@ -1,0 +1,45 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "R", "op": "TRANSLATE_POINT", "inputs": ["O"], "args": {"dx": {"kind": "integer", "value": "1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "c", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "5"}}, "outputType": "CIRCLE", "factRole": "GIVEN"},
+      {"id": "Pa", "op": "POLAR_POINT", "inputs": ["O", "R"], "args": {"length": {"kind": "integer", "value": "5"}, "angleDeg": {"kind": "rational", "numerator": "315", "denominator": "2"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Pb", "op": "POLAR_POINT", "inputs": ["O", "R"], "args": {"length": {"kind": "integer", "value": "5"}, "angleDeg": {"kind": "rational", "numerator": "405", "denominator": "2"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Pc", "op": "POLAR_POINT", "inputs": ["O", "R"], "args": {"length": {"kind": "integer", "value": "5"}, "angleDeg": {"kind": "rational", "numerator": "135", "denominator": "2"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Pd", "op": "POLAR_POINT", "inputs": ["O", "R"], "args": {"length": {"kind": "integer", "value": "5"}, "angleDeg": {"kind": "rational", "numerator": "585", "denominator": "2"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O", "Pa", "Pb", "Pc", "Pd"],
+  "hiddenPointNames": ["Pa", "Pb", "Pc", "Pd"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": ["c"],
+  "displaySegments": [
+    {"id": "sOa", "refs": ["O", "Pa"]},
+    {"id": "sOb", "refs": ["O", "Pb"]},
+    {"id": "sOc", "refs": ["O", "Pc"]},
+    {"id": "sOd", "refs": ["O", "Pd"]}
+  ],
+  "planeMarks": {
+    "angles": [
+      {"id": "aL", "refs": ["Pa", "O", "Pb"], "value": 45, "label": "45", "factRole": "GIVEN"},
+      {"id": "aR", "refs": ["Pd", "O", "Pc"], "value": 135, "label": "135", "factRole": "GIVEN"}
+    ],
+    "arcs": [
+      {"id": "arcS", "circle": "c", "center": "O", "from": "Pa", "to": "Pb", "side": "MINOR", "label": "3", "unit": "cm"},
+      {"id": "arcX", "circle": "c", "center": "O", "from": "Pd", "to": "Pc", "side": "MINOR", "label": "x", "unit": "cm"}
+    ]
+  },
+  "caption": "원 O에서 왼쪽 부채꼴은 중심각 45°, 호의 길이 3cm이고, 오른쪽 부채꼴은 중심각 135°, 호의 길이 x cm이다.",
+  "sourceConditions": [
+    {"id": "c1", "condition": "원 O에서 중심각 45°인 호의 길이 3cm, 중심각 135°인 호의 길이 x cm", "mappedTo": ["mathPlan.nodes", "planeMarks", "caption"]}
+  ],
+  "newVisualInformation": [],
+  "coordinateCanvas": {"width": 480, "height": 380},
+  "sourceQuote": "다음 원 $O$에서 $x$의 값은? (3점)",
+  "accessibilityDescription": "원 O의 왼쪽에 중심각 45°이고 호의 길이가 3cm인 부채꼴, 오른쪽에 중심각 135°이고 호의 길이가 x cm인 부채꼴이 있다."
+}

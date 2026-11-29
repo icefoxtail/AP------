@@ -1,0 +1,104 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "functionName": "f",
+    "coefficients": [
+      "0",
+      "8",
+      "-1"
+    ],
+    "domain": [
+      0,
+      8
+    ],
+    "viewport": [
+      0,
+      8,
+      -1,
+      17
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "exactCoordinates": {},
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "2"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "curveX": "6"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "좌표평면 위에 위로 볼록한 이차함수 f(x)의 그래프가 있고, 두 꼭짓점 A, D가 그래프 위에, 두 꼭짓점 B, C가 x축 위에 있는 직사각형 ABCD가 그려져 있다.",
+  "accessibilityDescription": "좌표평면에 위로 볼록한 포물선이 그려져 있고 그 위의 두 점 A, D와 x축 위의 두 점 B, C를 꼭짓점으로 하는 직사각형 ABCD가 색칠되어 있다. 점 A는 점 D의 왼쪽에 있다.",
+  "newVisualInformation": [
+    "위로 볼록한 이차함수 그래프",
+    "포물선 위의 두 점 A, D와 x축 위의 두 점 B, C로 만든 직사각형 ABCD"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "오른쪽 그림과 같이 직사각형 $\\mathrm{ABCD}$의 두 꼭짓점 $\\mathrm{A, D}$가 이차함수 $y = -x^2 + 8x$의 그래프 위에 있고 두 꼭짓점 $\\mathrm{B, C}$가 $x$축 위에 있다. 직사각형 $\\mathrm{ABCD}$의 둘레의 길이가 $32$일 때, 점 $\\mathrm{A}$의 좌표를 구하면? (단, 점 $\\mathrm{A}$는 점 $\\mathrm{D}$의 왼쪽에 있다.) [5점]",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

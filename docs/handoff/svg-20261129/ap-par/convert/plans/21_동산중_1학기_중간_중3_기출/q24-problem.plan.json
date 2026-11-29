@@ -1,0 +1,148 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "constructions": [
+      {
+        "id": "cB",
+        "center": "B",
+        "radius": {
+          "value": "sqrt(5)"
+        },
+        "arc": {
+          "side": "LEFT"
+        },
+        "hits": [
+          {
+            "id": "P",
+            "branch": "LEFT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            -2,
+            0
+          ],
+          "to": [
+            -4,
+            1
+          ],
+          "toName": "A"
+        }
+      },
+      {
+        "id": "cC",
+        "center": "C",
+        "radius": {
+          "value": "sqrt(10)"
+        },
+        "arc": {
+          "side": "RIGHT"
+        },
+        "hits": [
+          {
+            "id": "Q",
+            "branch": "RIGHT"
+          }
+        ],
+        "source": {
+          "grid": true,
+          "from": [
+            4,
+            0
+          ],
+          "to": [
+            7,
+            1
+          ],
+          "toName": "D"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "kind": "POINTS",
+        "band": false,
+        "points": [
+          {
+            "id": "P",
+            "value": "-2-sqrt(5)",
+            "showValue": false
+          },
+          {
+            "id": "m4",
+            "value": "-4",
+            "hideName": true,
+            "style": "TICK"
+          },
+          {
+            "id": "B",
+            "value": "-2"
+          },
+          {
+            "id": "t0",
+            "value": "0",
+            "hideName": true,
+            "style": "TICK"
+          },
+          {
+            "id": "t2",
+            "value": "2",
+            "hideName": true,
+            "style": "TICK"
+          },
+          {
+            "id": "C",
+            "value": "4"
+          },
+          {
+            "id": "t6",
+            "value": "6",
+            "hideName": true,
+            "style": "TICK"
+          },
+          {
+            "id": "Q",
+            "value": "4+sqrt(10)",
+            "showValue": false
+          },
+          {
+            "id": "t8",
+            "value": "8",
+            "hideName": true,
+            "style": "TICK"
+          },
+          {
+            "id": "t10",
+            "value": "10",
+            "hideName": true,
+            "style": "TICK"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "한 칸이 1인 모눈 위 수직선에서 B(-2)를 중심으로 반지름이 AB인 호가 왼쪽의 P에서, C(4)를 중심으로 반지름이 CD인 호가 오른쪽의 Q에서 수직선과 만난다.",
+  "accessibilityDescription": "모눈 위 수직선에 -4, -2, 0, 2, 4, 6, 8, 10의 눈금이 있다. 선분 AB는 B에서 왼쪽으로 2칸, 위로 1칸인 점 A까지, 선분 CD는 C에서 오른쪽으로 3칸, 위로 1칸인 점 D까지 그어져 있고, 두 호가 각각 P와 Q에서 수직선과 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=PB, CD=CQ",
+      "mappedTo": [
+        "numberLine.constructions"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원본 모눈: B=-2, A는 B에서 왼쪽 2칸·위 1칸, C=4, D는 C에서 오른쪽 3칸·위 1칸",
+      "mappedTo": [
+        "numberLine.constructions",
+        "numberLine.rows"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 수직선 그림을 모눈·선분 AB, CD·두 호로 다시 그린다. 묻는 P, Q의 값은 쓰지 않는다."
+  ]
+}

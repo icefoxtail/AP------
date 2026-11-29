@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "l1",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "label": "l1"
+      },
+      {
+        "id": "l2",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "l2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "R1",
+          "x": "1/4",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R2",
+          "x": "5/2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "R3",
+          "x": "5/2",
+          "y": "3/2",
+          "unnamed": true
+        },
+        {
+          "id": "R4",
+          "x": "1/4",
+          "y": "3/2",
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "R1",
+            "R2",
+            "R3",
+            "R4"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "caption": "두 직선 l1, l2와 x축으로 둘러싸인 삼각형 안에, 한 변이 x축 위에 있고 위의 두 꼭짓점이 각각 l1, l2 위에 있는 직사각형이 있다.",
+  "accessibilityDescription": "좌표평면에 오른쪽 위로 올라가는 직선 l1과 오른쪽 아래로 내려가는 직선 l2가 있고, 두 직선과 x축 사이에 밑변이 x축 위에 놓인 직사각형이 그려져 있다.",
+  "sourceQuote": "그림과 같이 두 직선 $l_1:2x-y+1=0$, $l_2:x+y-4=0$과 $x$축으로 둘러싸인 부분에 직사각형이 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "l1: y=2x+1, l2: y=4-x, 직사각형의 한 변은 x축 위, 위의 두 꼭짓점은 각각 l1, l2 위 (그림의 한 예: 높이 3/2, 원본 배치와 같음)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 원본을 다시 그렸다. 원본처럼 직선 이름 l1, l2만 쓰고 식·눈금·꼭짓점 이름은 쓰지 않았다."
+  ]
+}

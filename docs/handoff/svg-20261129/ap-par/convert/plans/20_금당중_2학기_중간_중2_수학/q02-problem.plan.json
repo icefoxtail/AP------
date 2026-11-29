@@ -1,0 +1,50 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "10"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "POLAR_POINT", "inputs": ["C", "B"], "args": {"length": {"kind": "integer", "value": "10"}, "angleDeg": {"kind": "integer", "value": "20"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lCB", "op": "LINE_THROUGH", "inputs": ["C", "B"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lCA", "op": "LINE_THROUGH", "inputs": ["C", "A"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "mA", "op": "PERPENDICULAR_THROUGH", "inputs": ["A", "lCB"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "LINE_REFLECTION", "inputs": ["B", "mA"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "mD", "op": "PERPENDICULAR_THROUGH", "inputs": ["D", "lCA"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "E", "op": "LINE_REFLECTION", "inputs": ["A", "mD"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "mE", "op": "PERPENDICULAR_THROUGH", "inputs": ["E", "lCB"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "F", "op": "LINE_REFLECTION", "inputs": ["D", "mE"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "E", "F"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sCF", "refs": ["C", "F"]},
+    {"id": "sFD", "refs": ["F", "D"]},
+    {"id": "sDB", "refs": ["D", "B"]},
+    {"id": "sCE", "refs": ["C", "E"]},
+    {"id": "sEA", "refs": ["E", "A"]},
+    {"id": "sAD", "refs": ["A", "D"]},
+    {"id": "sDE", "refs": ["D", "E"]},
+    {"id": "sEF", "refs": ["E", "F"]}
+  ],
+  "coordinateCanvas": {"width": 640, "height": 380},
+  "planeMarks": {
+    "equalLengths": [
+      {"id": "eCA", "count": 1, "segments": [{"path": ["sCE", "sEA"]}, {"path": ["sCF", "sFD", "sDB"]}]},
+      {"id": "eAB", "count": 2, "segments": ["sAB", "sAD", "sDE", "sEF", "sCF"]}
+    ]
+  },
+  "caption": "AC=BC인 이등변삼각형 ABC 안에서 A, D, E, F, C를 같은 길이의 선분으로 번갈아 이은 그림",
+  "accessibilityDescription": "AC=BC인 이등변삼각형 ABC에서 D와 F는 변 BC 위, E는 변 AC 위의 점이다. 선분 AB, AD, DE, EF, FC의 길이가 모두 같다.",
+  "sourceConditions": [
+    {"id": "src-q02", "condition": "AC=BC인 이등변삼각형 ABC, AB=AD=DE=EF=FC", "mappedTo": "mathPlan.nodes;displaySegments;planeMarks.equalLengths"},
+    {"id": "src-asset", "condition": "원본 q02.png는 6번 문항 그림이 잘못 들어간 캡처라 발문 조건으로 그림을 다시 만든다", "mappedTo": "mathPlan.nodes"}
+  ],
+  "newVisualInformation": [
+    "원본 에셋이 다른 문항(6번) 그림이므로 발문의 조건만으로 그렸다. 구하는 ∠B에는 값·문자를 쓰지 않는다."
+  ]
+}

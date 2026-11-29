@@ -1,0 +1,68 @@
+{
+  "qid": 16,
+  "itemFingerprint": "442fc3180a0370f6",
+  "solveSteps": [
+    "(11,15)→(11,12)→(11,9)→(8,11)→(8,8).",
+    "n=4, a=b=8, 합 20 이므로 ②."
+  ],
+  "solvedAnswer": "②",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "SELF_CONTAINED",
+  "figureEvidence": "좌표평면 위에서 점 $P(x,y)$가",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-12",
+  "subUnitKey": "H15-SA-12-COMPOSITE_TRANSFORMATION",
+  "unitEvidence": "직선 $y=x$에 대하여 대칭이동한 후",
+  "rpmRecordId": "H1-RPM-078",
+  "rpmReason": "점 (11,15) 를 규칙대로 4회 이동해 (8,8) 에 이르는 연속 이동 행이다.",
+  "problemTypeKey": "PT_MOVE_COMPOSITE",
+  "templateKey": "TT_COMPOSITE_POINT",
+  "typeReason": "y=x 대칭과 평행이동을 번갈아 적용해 (8,8) 에 도착하는 점의 연속 이동 템플릿이다. (발문·보기 수치: 11)",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "규칙 판정을 4번 반복하며 (9,11)→(8,11) 처리에 주의하는 문항이다.",
+  "difficultyBoundaryFlag": "B23",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "좌표",
+        "src": "stem",
+        "quote": "점 $P$가 점 $(11,15)$에서 출발하여"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "$n+a+b$의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "대칭이동",
+        "src": "solution",
+        "quote": "$y=x$ 대칭으로 $(9,11)$",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "평행이동",
+        "src": "solution",
+        "quote": "$x$축 방향 $-1$ 이동으로 $(8,11)$",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "네 번의 이동을 따라가 n+a+b=20, ② 를 확인했다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

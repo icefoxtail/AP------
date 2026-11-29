@@ -1,0 +1,235 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "10"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "12"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "12"
+      },
+      {
+       "kind": "integer",
+       "value": "10"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "F",
+    "op": "DIVISION_POINT",
+    "inputs": [
+     "D",
+     "C"
+    ],
+    "args": {
+     "m": {
+      "kind": "integer",
+      "value": "3"
+     },
+     "n": {
+      "kind": "integer",
+      "value": "2"
+     },
+     "mode": "INTERNAL"
+    },
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lAF",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "A",
+     "F"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "lBC",
+    "op": "LINE_THROUGH",
+    "inputs": [
+     "B",
+     "C"
+    ],
+    "args": {},
+    "outputType": "LINE",
+    "factRole": "DERIVED_INTERMEDIATE"
+   },
+   {
+    "id": "E",
+    "op": "LINE_INTERSECTION",
+    "inputs": [
+     "lAF",
+     "lBC"
+    ],
+    "args": {},
+    "outputType": "POINT",
+    "factRole": "DERIVED_INTERMEDIATE"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sCE",
+   "refs": [
+    "C",
+    "E"
+   ]
+  },
+  {
+   "id": "sDF",
+   "refs": [
+    "D",
+    "F"
+   ]
+  },
+  {
+   "id": "sFC",
+   "refs": [
+    "F",
+    "C"
+   ]
+  },
+  {
+   "id": "sDA",
+   "refs": [
+    "D",
+    "A"
+   ]
+  },
+  {
+   "id": "sAF",
+   "refs": [
+    "A",
+    "F"
+   ]
+  },
+  {
+   "id": "sFE",
+   "refs": [
+    "F",
+    "E"
+   ]
+  },
+  {
+   "id": "sDE",
+   "refs": [
+    "D",
+    "E"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "coordinateCanvas": {
+  "width": 580,
+  "height": 380
+ },
+ "caption": "직사각형 ABCD와 AF의 연장선이 BC의 연장선과 만나는 점 E",
+ "accessibilityDescription": "직사각형 ABCD의 변 DC 위의 점 F를 지나는 직선 AF가 BC의 연장선과 E에서 만나고, D와 E를 잇는다.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "직사각형 ABCD의 변 DC 위에 2DF=3FC가 되도록 점 F를 잡고 AF의 연장선과 BC의 연장선의 교점을 E라 할 때, □ABCD의 넓이가 120cm²이면 △DFE의 넓이는?",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본 이미지는 발문 조각과 A·D 근처만 남아 그림 전체를 발문 조건(DF:FC=3:2, E는 AF와 BC 연장선의 교점)으로 복원했다.",
+  "구하는 △DFE가 보이도록 선분 DE를 그었다. 수치·넓이는 그림에 적지 않는다."
+ ]
+}

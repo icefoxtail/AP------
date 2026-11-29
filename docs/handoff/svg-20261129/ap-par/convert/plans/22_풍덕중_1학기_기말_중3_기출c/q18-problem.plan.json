@@ -1,0 +1,97 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "6"
+    ],
+    "p": "2",
+    "axis": "Y"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "P",
+      "kind": "VERTEX"
+    },
+    {
+      "id": "Q",
+      "kind": "POINT",
+      "x": "4",
+      "y": "0"
+    },
+    {
+      "id": "R",
+      "kind": "ON_CONIC",
+      "x": "4"
+    },
+    {
+      "id": "S",
+      "kind": "POINT",
+      "x": "8",
+      "y": "0"
+    },
+    {
+      "id": "T",
+      "kind": "ON_CONIC",
+      "x": "8"
+    }
+  ],
+  "segments": [
+    {
+      "id": "sOP",
+      "from": "O",
+      "to": "P",
+      "label": "6 m"
+    },
+    {
+      "id": "sQR",
+      "from": "Q",
+      "to": "R",
+      "label": "8 m"
+    },
+    {
+      "id": "sST",
+      "from": "S",
+      "to": "T"
+    },
+    {
+      "id": "sOQ",
+      "from": "O",
+      "to": "Q",
+      "label": "4 m"
+    },
+    {
+      "id": "sQS",
+      "from": "Q",
+      "to": "S",
+      "label": "4 m"
+    }
+  ],
+  "caption": "포물선 모양 레일의 꼭짓점 P와 레일 위의 점 R, T에서 지면의 O, Q, S로 내린 기둥",
+  "accessibilityDescription": "지면(가로축) 위에 O, Q, S가 4 m 간격으로 있고, O에서 레일의 꼭짓점 P까지 6 m, Q에서 레일 위의 R까지 8 m인 세로 기둥이 있다. S에서 레일 위의 T까지 세로 기둥이 있으며 그 높이는 적혀 있지 않다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "sourceQuote": "O에서 P까지 높이 6m, O에서 4m 떨어진 Q에서 R까지 높이 8m, O에서 8m 떨어진 S, P는 포물선의 꼭짓점",
+      "mappedTo": [
+        "conic",
+        "points",
+        "segments"
+      ]
+    },
+    {
+      "id": "curve",
+      "condition": "꼭짓점 (0,6), (4,8)을 지남 → x^2=8(y-6), p=2 (그리기용, 그림에 식은 쓰지 않음)",
+      "mappedTo": "conic"
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 놀이 기구 장식(차량·철골)은 빼고 레일 곡선, 기둥 OP·QR·ST, 지면 위 간격 4 m·4 m, 높이 6 m·8 m만 옮긴다.",
+    "지면은 엔진이 그리는 가로축이 대신한다(원본 글자 \"지면\"은 그리지 않음). 구하는 ST의 높이는 쓰지 않는다."
+  ]
+}

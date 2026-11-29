@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -3,
+      20
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": "1/4"
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "16",
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-43/20",
+          "83/20"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "18"
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABC",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "O": "O"
+  },
+  "caption": "이차함수 y=-2x²+4x+16의 그래프와 꼭짓점 A, x축과의 교점 B, C로 만든 삼각형 ABC",
+  "accessibilityDescription": "위로 볼록한 포물선의 꼭짓점 A와 x축과 만나는 두 점 B, C를 이은 삼각형 ABC",
+  "sourceQuote": "이차함수 y=-2x²+4x+16의 그래프. 꼭짓점을 A, x축과의 교점을 B, C",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=-2x²+4x+16",
+      "mappedTo": [
+        "f"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "꼭짓점 A, x축과의 교점 B, C, 삼각형 ABC",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "ABC"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본(왼쪽 잘림)처럼 세로를 줄인 포물선과 삼각형 ABC를 옮긴다. 좌표값·높이 보조선은 넣지 않는다."
+  ]
+}

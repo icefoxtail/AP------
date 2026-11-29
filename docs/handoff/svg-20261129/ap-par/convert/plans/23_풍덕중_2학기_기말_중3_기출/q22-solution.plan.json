@@ -1,0 +1,623 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "해설 그림"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "X",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "P",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Q",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "-10"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "X"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "230"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "X"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "290"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "k",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "10"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "P",
+          "Q",
+          "A",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "k"
+        ],
+        "displaySegments": [
+          {
+            "id": "sQO",
+            "refs": [
+              "Q",
+              "O"
+            ]
+          },
+          {
+            "id": "sOP",
+            "refs": [
+              "O",
+              "P"
+            ]
+          },
+          {
+            "id": "sAP",
+            "refs": [
+              "A",
+              "P"
+            ]
+          },
+          {
+            "id": "sBP",
+            "refs": [
+              "B",
+              "P"
+            ]
+          },
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aQPA",
+              "refs": [
+                "Q",
+                "P",
+                "A"
+              ],
+              "value": 25,
+              "label": "a",
+              "color": "ROSE",
+              "ring": 1,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aAPB",
+              "refs": [
+                "A",
+                "P",
+                "B"
+              ],
+              "value": 30,
+              "label": "x",
+              "color": "VIOLET",
+              "ring": 1,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aQPB",
+              "refs": [
+                "Q",
+                "P",
+                "B"
+              ],
+              "value": 55,
+              "label": "b",
+              "color": "BLUE",
+              "over": [
+                "aQPA",
+                "aAPB"
+              ],
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aOAP",
+              "refs": [
+                "O",
+                "A",
+                "P"
+              ],
+              "value": 25,
+              "label": "a",
+              "color": "ROSE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aOBP",
+              "refs": [
+                "O",
+                "B",
+                "P"
+              ],
+              "value": 55,
+              "label": "b",
+              "color": "BLUE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aQOA",
+              "refs": [
+                "Q",
+                "O",
+                "A"
+              ],
+              "value": 50,
+              "label": "2a",
+              "color": "GREEN",
+              "ring": 1,
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aAOB",
+              "refs": [
+                "A",
+                "O",
+                "B"
+              ],
+              "value": 60,
+              "label": "2x",
+              "color": "WARM",
+              "ring": 1,
+              "factRole": "CONCLUSION"
+            },
+            {
+              "id": "aQOB",
+              "refs": [
+                "Q",
+                "O",
+                "B"
+              ],
+              "value": 110,
+              "label": "2b",
+              "over": [
+                "aQOA",
+                "aAOB"
+              ],
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ],
+          "equalLengths": [
+            {
+              "id": "eR",
+              "count": 1,
+              "segments": [
+                "sOA",
+                "sOB",
+                "sOP"
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 560,
+          "height": 520
+        },
+        "caption": "반지름 OA=OP=OB로 이등변삼각형 두 개를 만들면 중심각 ∠QOA=2a, ∠QOB=2b이므로 ∠AOB=2(b-a)=2x이다.",
+        "sourceConditions": [
+          {
+            "id": "c1",
+            "condition": "원본: 원 O, 지름 QP, 원주 위의 A, B, 선분 PA, PB, OA, OB, ∠QPA=a, ∠QPB=b, ∠APB=x.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "aQPA",
+              "aQPB",
+              "aAPB"
+            ]
+          },
+          {
+            "id": "c2",
+            "condition": "해설: ∠OAP=a, ∠OBP=b, ∠QOA=2a, ∠QOB=2b, ∠AOB=2x.",
+            "mappedTo": [
+              "aOAP",
+              "aOBP",
+              "aQOA",
+              "aQOB",
+              "aAOB",
+              "eR"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "두 이등변삼각형의 밑각과 중심각을 a는 a끼리, b는 b끼리 같은 색으로 묶고 중심각은 따로 색을 준다."
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "[사실] 지름을 이용한 원주각과 중심각"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "Fo",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "Fx",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "Fo"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Fr",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "Fo"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Fl",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "Fo"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "-10"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "0"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Fw",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "Fo",
+                "Fx"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "225"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "fk",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "Fo"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "10"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "Fo",
+          "Fr",
+          "Fl",
+          "Fw"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "fk"
+        ],
+        "displaySegments": [
+          {
+            "id": "fLO",
+            "refs": [
+              "Fl",
+              "Fo"
+            ]
+          },
+          {
+            "id": "fOR",
+            "refs": [
+              "Fo",
+              "Fr"
+            ]
+          },
+          {
+            "id": "fRW",
+            "refs": [
+              "Fr",
+              "Fw"
+            ]
+          },
+          {
+            "id": "fOW",
+            "refs": [
+              "Fo",
+              "Fw"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "fyR",
+              "refs": [
+                "Fo",
+                "Fr",
+                "Fw"
+              ],
+              "value": 22.5,
+              "label": "y",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "fyW",
+              "refs": [
+                "Fo",
+                "Fw",
+                "Fr"
+              ],
+              "value": 22.5,
+              "label": "y",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "f2y",
+              "refs": [
+                "Fl",
+                "Fo",
+                "Fw"
+              ],
+              "value": 45,
+              "label": "2y",
+              "factRole": "GIVEN"
+            }
+          ],
+          "equalLengths": [
+            {
+              "id": "fe",
+              "count": 1,
+              "segments": [
+                "fOR",
+                "fOW"
+              ]
+            }
+          ]
+        },
+        "hiddenPointNames": [
+          "Fo",
+          "Fr",
+          "Fl",
+          "Fw"
+        ],
+        "hiddenPointStyle": "NONE",
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 440
+        },
+        "caption": "지름의 한 끝에서 그은 원주각 y와 그 호에 대한 중심각 2y",
+        "sourceConditions": [
+          {
+            "id": "f1",
+            "condition": "원본 [사실] 그림: 지름의 한 끝에서 그은 현과 반지름이 이등변삼각형을 이루고, 원주각 y, 밑각 y, 중심각 2y를 표시한다.",
+            "mappedTo": [
+              "mathPlan.nodes",
+              "displaySegments",
+              "planeMarks"
+            ]
+          }
+        ],
+        "newVisualInformation": [
+          "원본 오른쪽 [사실] 그림을 그대로 옮긴다."
+        ]
+      }
+    }
+  ],
+  "caption": "반지름으로 생긴 이등변삼각형의 밑각과 외각으로 중심각이 원주각의 2배임을 보인다.",
+  "accessibilityDescription": "왼쪽: 원 O의 지름 QP와 원 위의 점 A, B, 각 a, b, x와 중심각 2a, 2b, 2x. 오른쪽: 지름을 이용한 원주각 y와 중심각 2y.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본은 문제 그림과 [사실] 그림 두 개로 이루어진다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 쓴 밑각과 중심각을 문제 그림 위에 더하고 [사실] 그림을 옆 패널로 둔다."
+  ]
+}

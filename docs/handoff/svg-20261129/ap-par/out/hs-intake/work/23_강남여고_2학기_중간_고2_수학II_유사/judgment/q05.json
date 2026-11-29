@@ -1,0 +1,68 @@
+{
+  "qid": 5,
+  "itemFingerprint": "f10623df75c579cb",
+  "solveSteps": [
+    "f(1)=5+a, f(-1)=5-a.",
+    "(2a)/2=a=4 이므로 ②. (발문·보기 수치: ax)"
+  ],
+  "solvedAnswer": "②",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-03",
+  "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION",
+  "unitEvidence": "① 평균변화율의 정의를 쓴다.",
+  "rpmRecordId": "H2-M2-RPM-013",
+  "rpmReason": "x 가 -1 에서 1 까지 변할 때의 평균변화율 4 로 a 를 정하는 평균변화율 행이다. (발문·보기 수치: ax)",
+  "problemTypeKey": "PT_DERIVATIVE_RATE_RELATION",
+  "templateKey": "TPL_AVERAGE_RATE_DERIVATIVE_LINK",
+  "typeReason": "(f(1)-f(-1))/2=4 를 세우는 평균변화율 템플릿이다. (발문·보기 수치: ax)",
+  "newKeyProposal": null,
+  "difficultyBucket": 1,
+  "difficultyConfidence": "high",
+  "difficultyReason": "평균변화율 정의에 3x^2+ax+2 를 넣으면 a=4 가 바로 나온다.",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "함수",
+        "src": "stem",
+        "quote": "함수 $f(x)=3x^2+ax+2$에서"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "상수 $a$의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "평균변화율",
+        "src": "solution",
+        "quote": "① 평균변화율의 정의를 쓴다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "상수",
+        "src": "stem",
+        "quote": "상수 $a$의 값은?"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "평균변화율이 a 로 정리되어 a=4, ② 를 얻었다. (발문·보기 수치: ax)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

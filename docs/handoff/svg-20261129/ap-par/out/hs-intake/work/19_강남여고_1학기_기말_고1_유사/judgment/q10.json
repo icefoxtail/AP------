@@ -1,0 +1,69 @@
+{
+  "qid": 10,
+  "itemFingerprint": "96f43b804bcca98f",
+  "solveSteps": [
+    "두 근 -2k, -k, 2k^2=18 에서 k=3, a=9.",
+    "x^2+21x+54=(x+3)(x+18), 근 -3, -18.",
+    "비 1:6 이므로 b=6, ⑤."
+  ],
+  "solvedAnswer": "⑤",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-06",
+  "subUnitKey": "H15-SA-06-ROOT_COEFFICIENT_RELATION",
+  "unitEvidence": "두 근의 비가 $2:1$이고",
+  "rpmRecordId": "H1-RPM-029",
+  "rpmReason": "두 근의 비 2:1 과 곱 18 로 a=9 를 정하는 근과 계수의 관계 행이다.",
+  "problemTypeKey": "PT_H1_ROOT_COEFFICIENT_RELATION",
+  "templateKey": "TPL_H1_VIETA_SYMMETRIC_VALUE",
+  "typeReason": "근을 -2k, -k 로 두고 곱 2k^2=18 을 쓰는 근과 계수의 관계 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "근의 부호 판단, k=3, 둘째 방정식 인수분해 (x+3)(x+18) 까지 세 단계다.",
+  "difficultyBoundaryFlag": "B23",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "이차방정식",
+        "src": "stem",
+        "quote": "이차방정식 $x^2+ax+18=0$의"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "자연수 $b$의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "인수분해",
+        "src": "solution",
+        "quote": "$(x+3)(x+18)=0$",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "양수",
+        "src": "stem",
+        "quote": "양수 $a$에 대하여"
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "a=9 를 구해 둘째 방정식의 근 비 1:6 에서 b=6 을 얻었다. (발문·보기 수치: ax)",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

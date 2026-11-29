@@ -1,0 +1,456 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8485281",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "13485281",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bl",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1757359",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-1757359",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Cl",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2485281",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bt",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ct",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "16485281",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "L1",
+    "R1",
+    "L2",
+    "R2",
+    "Bl",
+    "Cl",
+    "Bt",
+    "Ct"
+  ],
+  "hiddenPointNames": [
+    "L1",
+    "R1",
+    "L2",
+    "R2",
+    "Bl",
+    "Cl",
+    "Bt",
+    "Ct"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sL1B",
+      "refs": [
+        "L1",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCR1",
+      "refs": [
+        "C",
+        "R1"
+      ]
+    },
+    {
+      "id": "sL2A",
+      "refs": [
+        "L2",
+        "A"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDR2",
+      "refs": [
+        "D",
+        "R2"
+      ]
+    },
+    {
+      "id": "sR1R2",
+      "refs": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "sBlB",
+      "refs": [
+        "Bl",
+        "B"
+      ]
+    },
+    {
+      "id": "sBA",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "sABt",
+      "refs": [
+        "A",
+        "Bt"
+      ]
+    },
+    {
+      "id": "sClC",
+      "refs": [
+        "Cl",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDCt",
+      "refs": [
+        "D",
+        "Ct"
+      ]
+    },
+    {
+      "id": "sBlCl",
+      "refs": [
+        "Bl",
+        "Cl"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "C",
+          "B",
+          "A"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dW5",
+        "from": "R1",
+        "to": "R2",
+        "label": "5",
+        "side": "RIGHT",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dW6",
+        "from": "Bl",
+        "to": "Cl",
+        "label": "6",
+        "side": "BELOW",
+        "style": "BRACE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 480
+  },
+  "caption": "폭이 5, 6인 두 종이 테이프가 45°로 겹쳐 생긴 사각형 ABCD",
+  "accessibilityDescription": "가로로 놓인 폭 5의 테이프와 45° 기울어진 폭 6의 테이프가 겹쳐 사각형 ABCD를 이룬다. B에서 두 테이프의 경계가 이루는 각이 45°이다.",
+  "sourceQuote": "폭이 각각 5, 6으로 일정한 두 종이 테이프를 45°로 겹쳐져 있을 때, 겹쳐진 사각형 ABCD",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가로 테이프의 폭 5(평행한 두 경계와 끝)",
+      "mappedTo": [
+        "sL1B",
+        "sBC",
+        "sCR1",
+        "sL2A",
+        "sAD",
+        "sDR2",
+        "sR1R2",
+        "dW5"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "기울어진 테이프의 폭 6(평행한 두 경계와 끝)",
+      "mappedTo": [
+        "sBlB",
+        "sBA",
+        "sABt",
+        "sClC",
+        "sCD",
+        "sDCt",
+        "sBlCl",
+        "dW6"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "두 테이프가 이루는 각 45°",
+      "mappedTo": [
+        "aB"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본(왼쪽·위 잘림)의 두 테이프 경계·끝선, 점 A·B·C·D, 45°를 옮기고 폭 5, 6을 각 테이프 끝선에 괄호로 표시한다."
+  ]
+}

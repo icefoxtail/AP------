@@ -1,0 +1,296 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "서로 교차하는 여섯 선분으로 이루어진 도형에 45°, 40°, 25°, 55°와 ∠x, ∠y가 표시되어 있다.",
+  "accessibilityDescription": "세로 선분의 위 끝에서 25°, 아래 끝에서 55°가 표시되어 있다. 왼쪽 꼭짓점에 45°, 왼쪽 아래 꼭짓점에 40°, 오른쪽 위 꼭짓점에 x, 오른쪽 아래 꼭짓점에 y가 표시되어 있다. 여섯 선분이 차례로 이어져 닫힌 꺾은선을 이루며 안쪽에서 서로 교차한다.",
+  "sourceConditions": [
+    {
+      "id": "path",
+      "condition": "원본은 왼쪽 꼭짓점→오른쪽 위(x)→오른쪽 아래(y)→왼쪽 아래(40°)→위(25°)→아래 가운데(55°)→왼쪽 꼭짓점으로 이어진 교차하는 닫힌 꺾은선이고 점 이름은 없다. 위(25°)와 아래 가운데(55°)를 잇는 선은 세로이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "angles",
+      "condition": "원본 각: 왼쪽 45°, 왼쪽 아래 40°, 위 25°, 아래 가운데 55°, 오른쪽 위 x, 오른쪽 아래 y.",
+      "mappedTo": [
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "잘린 위 꼭짓점과 손낙서를 걷어 내고 원본과 같은 비율로 다시 그린다. x, y의 값은 쓰지 않는다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "T",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "44",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "25"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "T"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "83",
+            "denominator": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "55"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Y",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "T"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "36",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "40"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "L",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "44",
+            "denominator": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "45"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L",
+    "X",
+    "Y",
+    "C",
+    "T",
+    "B"
+  ],
+  "hiddenPointNames": [
+    "L",
+    "X",
+    "Y",
+    "C",
+    "T",
+    "B"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sLX",
+      "refs": [
+        "L",
+        "X"
+      ]
+    },
+    {
+      "id": "sXY",
+      "refs": [
+        "X",
+        "Y"
+      ]
+    },
+    {
+      "id": "sYC",
+      "refs": [
+        "Y",
+        "C"
+      ]
+    },
+    {
+      "id": "sCT",
+      "refs": [
+        "C",
+        "T"
+      ]
+    },
+    {
+      "id": "sTB",
+      "refs": [
+        "T",
+        "B"
+      ]
+    },
+    {
+      "id": "sBL",
+      "refs": [
+        "B",
+        "L"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aL",
+        "refs": [
+          "X",
+          "L",
+          "B"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aC",
+        "refs": [
+          "Y",
+          "C",
+          "T"
+        ],
+        "value": 40,
+        "label": "40",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aT",
+        "refs": [
+          "C",
+          "T",
+          "B"
+        ],
+        "value": 25,
+        "label": "25",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aB",
+        "refs": [
+          "T",
+          "B",
+          "L"
+        ],
+        "value": 55,
+        "label": "55",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aX",
+        "refs": [
+          "L",
+          "X",
+          "Y"
+        ],
+        "value": 96.25103914822033,
+        "label": "x",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aY",
+        "refs": [
+          "X",
+          "Y",
+          "C"
+        ],
+        "value": 98.74896085177967,
+        "label": "y",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 480
+  }
+}

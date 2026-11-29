@@ -1,0 +1,69 @@
+{
+  "qid": 22,
+  "itemFingerprint": "62373d9cb2f763f5",
+  "solveSteps": [
+    "OA=5, OB=10, OB 기울기 -3/4.",
+    "B(8,-6), AB 기울기 -2.",
+    "y=-2x+10 이므로 ④."
+  ],
+  "solvedAnswer": "④",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "SELF_CONTAINED",
+  "figureEvidence": "좌표평면 위의 직각삼각형 $AOB$에서",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-10",
+  "subUnitKey": "H15-SA-10-LINE_EQUATION",
+  "unitEvidence": "직선 $AB$의 방정식은?",
+  "rpmRecordId": "H1-RPM-060",
+  "rpmReason": "A(3,4), B(8,-6) 두 점을 지나는 직선 y=-2x+10 을 세우는 두 점 직선 행이다.",
+  "problemTypeKey": "PT_LINE_EQUATION",
+  "templateKey": "TPL_LINE_TWO_POINTS",
+  "typeReason": "수직과 길이 10 으로 B(8,-6) 를 정한 뒤 두 점을 지나는 직선을 쓰는 두 점 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "수직 기울기 -3/4, 길이 10 으로 B 를 찾고 직선을 세우는 세 단계다.",
+  "difficultyBoundaryFlag": "NONE",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "직각삼각형",
+        "src": "stem",
+        "quote": "직각삼각형 $AOB$에서"
+      }
+    ],
+    "goal": [
+      {
+        "term": "직선의방정식",
+        "src": "stem",
+        "quote": "직선 $AB$의 방정식은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "수직",
+        "src": "solution",
+        "quote": "$OA\\perp OB$이므로 $OB$의 기울기는",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": [
+      {
+        "term": "사분면",
+        "src": "stem",
+        "quote": "제4사분면 위의 점이다."
+      }
+    ]
+  },
+  "slotReasons": {},
+  "how": "B(8,-6) 를 구해 AB 를 y=-2x+10 으로 세워 ④ 와 맞췄다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "10"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "POLAR_POINT", "inputs": ["B", "C"], "args": {"length": {"kind": "rational", "numerator": "19", "denominator": "2"}, "angleDeg": {"kind": "integer", "value": "50"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lAC", "op": "LINE_THROUGH", "inputs": ["A", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "M", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "N", "op": "MIDPOINT", "inputs": ["A", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "pM", "op": "PERPENDICULAR_THROUGH", "inputs": ["M", "lBC"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "pN", "op": "PERPENDICULAR_THROUGH", "inputs": ["N", "lAC"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "O", "op": "LINE_INTERSECTION", "inputs": ["pM", "pN"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "O"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]},
+    {"id": "sOA", "refs": ["O", "A"]},
+    {"id": "sOC", "refs": ["O", "C"]}
+  ],
+  "coordinateCanvas": {"width": 520, "height": 440},
+  "planeMarks": {
+    "angles": [
+      {"id": "aB", "refs": ["A", "B", "C"], "value": 50, "label": "50", "style": "ARC", "factRole": "GIVEN"},
+      {"id": "aAOC", "refs": ["A", "O", "C"], "value": 100, "noLabel": true, "style": "ARC", "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "외심 O를 꼭짓점 A, C와 이은 삼각형 ABC",
+  "accessibilityDescription": "삼각형 ABC의 외심 O가 삼각형 안에 있고 선분 OA, OC가 그어져 있다. 꼭짓점 B의 각은 50°이고 각 AOC에 값 없는 각 표시가 있다.",
+  "sourceConditions": [
+    {"id": "src-q09", "condition": "점 O는 삼각형 ABC의 외심, ∠B=50°, 구하는 각 ∠AOC", "mappedTo": "mathPlan.nodes;planeMarks.angles"},
+    {"id": "src-figure", "condition": "원본 그림: B의 50°, 선분 OA·OC, O의 각 표시(값 없음). 외접원과 선분 OB는 원본에 없다", "mappedTo": "displaySegments;planeMarks.angles"}
+  ],
+  "newVisualInformation": [
+    "아래가 잘린 B, C를 보이고 O를 실제 외심 위치에 놓았다. 왼쪽의 연필 낙서는 옮기지 않는다."
+  ]
+}

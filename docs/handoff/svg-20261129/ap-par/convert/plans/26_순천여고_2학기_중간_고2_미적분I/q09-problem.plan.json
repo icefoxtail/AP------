@@ -1,0 +1,186 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.6,
+      7.8,
+      -1.8,
+      3.8
+    ],
+    "curves": [
+      {
+        "id": "p1",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ]
+      },
+      {
+        "id": "p2",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "99",
+          "-40",
+          "4"
+        ],
+        "domain": [
+          "4",
+          "5"
+        ]
+      },
+      {
+        "id": "p3",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "24",
+          "-10",
+          "1"
+        ],
+        "domain": [
+          "5",
+          "6"
+        ]
+      },
+      {
+        "id": "p4",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-46",
+          "14",
+          "-1"
+        ],
+        "domain": [
+          "6",
+          "7"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "e0",
+          "x": "0",
+          "y": "3",
+          "unnamed": true,
+          "marker": "OPEN"
+        },
+        {
+          "id": "h2",
+          "x": "2",
+          "y": "-1",
+          "unnamed": true,
+          "marker": "OPEN"
+        },
+        {
+          "id": "v2",
+          "x": "2",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "k4",
+          "x": "4",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "m5",
+          "x": "5",
+          "y": "-1",
+          "unnamed": true
+        },
+        {
+          "id": "h6",
+          "x": "6",
+          "y": "0",
+          "unnamed": true,
+          "marker": "OPEN"
+        },
+        {
+          "id": "v6",
+          "x": "6",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "e7",
+          "x": "7",
+          "y": "3",
+          "unnamed": true,
+          "marker": "OPEN"
+        }
+      ],
+      "guides": [
+        {
+          "id": "g4",
+          "from": "k4",
+          "axis": "x"
+        },
+        {
+          "id": "g5",
+          "from": "m5",
+          "axis": "x"
+        },
+        {
+          "id": "g7",
+          "from": "e7",
+          "axis": "x"
+        }
+      ],
+      "segments": [
+        {
+          "id": "s2",
+          "from": "v2",
+          "to": "h2",
+          "dashed": true
+        },
+        {
+          "id": "s6",
+          "from": "v6",
+          "to": "h6",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "0<x<7에서 정의된 함수 y=f(x)의 그래프: x=2에서 함숫값만 다르고, x=4에서 뾰족하며, x=6에서 끊어진다.",
+  "accessibilityDescription": "x=0의 빈 점(높이 3)에서 내려와 x=1을 지나 x=2에서 빈 점(높이 -1)을 지나고, 함숫값 f(2)=0은 x축 위의 찬 점이다. 다시 올라가 x=3을 지나 x=4에서 뾰족한 꼭대기(높이 3)를 이룬 뒤 내려와 x=5에서 매끈한 최솟점(높이 -1)을 지나 x=6에서 x축 위의 빈 점에 닿는다. x=6의 찬 점(높이 2)에서 다시 시작해 x=7의 빈 점(높이 3)까지 올라간다. x=2, 4, 5, 6, 7에 x축까지 점선이 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정의역 0<x<7, 양 끝은 빈 점",
+      "mappedTo": "overlays.points e0, e7"
+    },
+    {
+      "id": "c2",
+      "condition": "x=2: 곡선은 빈 점, 함숫값은 x축 위 찬 점",
+      "mappedTo": "overlays.points h2, v2"
+    },
+    {
+      "id": "c3",
+      "condition": "x=4 뾰족점, x=5 매끈한 극솟점, x=6 왼쪽 극한 0(빈 점)·함숫값 찬 점",
+      "mappedTo": "curves p1~p4, overlays.points"
+    }
+  ],
+  "newVisualInformation": []
+}

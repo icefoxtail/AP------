@@ -1,0 +1,68 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "small",
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 3
+      },
+      "height": 4,
+      "names": "........"
+    },
+    {
+      "id": "large",
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 8,
+        "depth": 6
+      },
+      "height": 8,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "small#b1",
+        "small#t1"
+      ]
+    },
+    {
+      "edge": [
+        "large#b1",
+        "large#t1"
+      ]
+    }
+  ],
+  "solidCaption": {
+    "text": "왼쪽 (가), 오른쪽 (나)"
+  },
+  "caption": "서로 닮은 두 사각기둥 (가), (나)의 대응하는 높이가 4 cm, 8 cm이다.",
+  "accessibilityDescription": "서로 닮은 두 사각기둥 (가), (나)의 대응하는 높이가 4 cm, 8 cm이다.",
+  "sourceConditions": [
+    {
+      "id": "f1",
+      "sourceQuote": "(가) 높이 4 cm",
+      "condition": "(가) 높이 4 cm",
+      "mappedTo": "dims[0]"
+    },
+    {
+      "id": "f2",
+      "sourceQuote": "(나) 높이 8 cm",
+      "condition": "(나) 높이 8 cm",
+      "mappedTo": "dims[1]"
+    },
+    {
+      "id": "f3",
+      "sourceQuote": "(가)∽(나)",
+      "condition": "(가)∽(나)",
+      "mappedTo": "solids"
+    }
+  ],
+  "newVisualInformation": []
+}

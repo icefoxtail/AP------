@@ -1,0 +1,89 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "1/2",
+      "-1",
+      "1/2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3.6,
+      5.6
+    ],
+    "viewport": [
+      -4.6,
+      6.6,
+      -1.2,
+      11.2
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "8"
+      ]
+    },
+    "requiredPoints": [],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1"
+        },
+        {
+          "id": "B",
+          "curveX": "-3"
+        },
+        {
+          "id": "C",
+          "curveX": "5"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "ABC",
+          "points": [
+            "B",
+            "A",
+            "C"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C"
+  },
+  "caption": "꼭짓점이 x축 위의 점 A인 포물선과 y좌표가 8인 포물선 위의 두 점 B, C로 만든 삼각형 ABC",
+  "accessibilityDescription": "아래로 볼록한 포물선의 꼭짓점 A는 x축 위에 있다. 포물선 위의 두 점 B, C는 높이 8인 같은 가로선 위에 있고, B는 y축 왼쪽, C는 오른쪽이다. 세 점 A, B, C를 이은 삼각형이 그려져 있다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=a(x-p)^2, 꼭짓점 A(1,0), B·C의 y좌표 8, 넓이 32 → BC=8, B(-3,8), C(5,8), a=1/2 (그리기용 정확값)",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "tri",
+      "condition": "삼각형 ABC (원본: B·C를 잇는 가로선, A에서 B·C로 가는 두 선분)",
+      "mappedTo": "graphPlan.overlays.polygons"
+    },
+    {
+      "id": "tick",
+      "condition": "원본 y축 눈금 8",
+      "mappedTo": "graphPlan.axisTickValues"
+    }
+  ],
+  "newVisualInformation": [
+    "원본에 보이는 y축 눈금 8, 점 이름 B·C와 삼각형을 그대로 옮기고, 발문에 나온 꼭짓점 이름 A를 붙인다.",
+    "B, C의 x좌표, a·p 값, 정답 ap는 그림에 쓰지 않는다."
+  ]
+}

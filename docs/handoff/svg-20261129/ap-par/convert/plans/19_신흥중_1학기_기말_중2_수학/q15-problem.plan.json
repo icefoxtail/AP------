@@ -1,0 +1,86 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -3,
+   6,
+   -2,
+   3
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "kind": "LINE",
+    "coefficients": [
+     "1",
+     "-1/2"
+    ],
+    "domain": [
+     "-3",
+     "11/2"
+    ],
+    "hideLabel": true
+   }
+  ],
+  "axisTickValues": {
+   "x": [
+    "-2",
+    "4"
+   ],
+   "y": [
+    "2",
+    "-1"
+   ]
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "P",
+     "x": "-2",
+     "y": "2",
+     "unnamed": true
+    },
+    {
+     "id": "Q",
+     "x": "4",
+     "y": "-1",
+     "unnamed": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "gP",
+     "from": "P",
+     "axis": "BOTH"
+    },
+    {
+     "id": "gQ",
+     "from": "Q",
+     "axis": "BOTH"
+    }
+   ]
+  },
+  "axisTickLabels": {
+   "y": {
+    "1": "k"
+   }
+  }
+ },
+ "caption": "점 (-2, 2)와 점 (4, -1)을 지나는 직선이 y축과 만나는 점의 y좌표가 k로 표시되어 있다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "직선이 x=-2일 때 y=2, x=4일 때 y=-1인 점을 지나고(점선 보조선과 눈금 -2, 2, 4, -1), y절편이 k",
+   "mappedTo": [
+    "graphPlan.curves",
+    "graphPlan.overlays",
+    "graphPlan.axisTickValues",
+    "graphPlan.axisTickLabels"
+   ]
+  }
+ ],
+ "newVisualInformation": [],
+ "sourceQuote": "다음 그림과 같은 직선에서 $k$의 값은?",
+ "accessibilityDescription": "오른쪽 아래로 내려가는 직선이 점 (-2, 2)와 점 (4, -1)을 지나며, 두 점에서 두 축으로 점선이 그어져 있고 눈금 -2, 2, 4, -1이 적혀 있다. 직선이 y축과 만나는 점에 k가 적혀 있다."
+}

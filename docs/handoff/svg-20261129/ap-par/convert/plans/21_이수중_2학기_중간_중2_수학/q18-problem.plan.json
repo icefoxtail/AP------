@@ -1,0 +1,232 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "18"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "5"
+      },
+      {
+       "kind": "integer",
+       "value": "12"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "23"
+      },
+      {
+       "kind": "integer",
+       "value": "12"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "E",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "18"
+      },
+      {
+       "kind": "integer",
+       "value": "12"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "F",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "5"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBF",
+   "refs": [
+    "B",
+    "F"
+   ]
+  },
+  {
+   "id": "sFC",
+   "refs": [
+    "F",
+    "C"
+   ]
+  },
+  {
+   "id": "sCD",
+   "refs": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "sDE",
+   "refs": [
+    "D",
+    "E"
+   ]
+  },
+  {
+   "id": "sEA",
+   "refs": [
+    "E",
+    "A"
+   ]
+  },
+  {
+   "id": "sBE",
+   "refs": [
+    "B",
+    "E"
+   ]
+  },
+  {
+   "id": "sDF",
+   "refs": [
+    "D",
+    "F"
+   ]
+  }
+ ],
+ "displayLines": [],
+ "displayCircles": [],
+ "planeMarks": {
+  "dimensions": [
+   {
+    "id": "dBC",
+    "from": "B",
+    "to": "C",
+    "label": "18",
+    "unit": "cm",
+    "side": "BELOW"
+   },
+   {
+    "id": "dCD",
+    "from": "C",
+    "to": "D",
+    "label": "13",
+    "unit": "cm",
+    "side": "RIGHT"
+   }
+  ]
+ },
+ "coordinateCanvas": {
+  "width": 580,
+  "height": 420
+ },
+ "caption": "평행사변형 ABCD에서 ∠B, ∠D의 이등분선과 AD, BC의 교점 E, F",
+ "accessibilityDescription": "평행사변형 ABCD에서 ∠B의 이등분선 BE가 AD와 E에서, ∠D의 이등분선 DF가 BC와 F에서 만난다. BC=18cm, CD=13cm.",
+ "sourceConditions": [
+  {
+   "id": "original_statement",
+   "condition": "평행사변형 ABCD에서 ∠B, ∠D의 이등분선이 AD, BC와 만나는 점을 E, F라 하자. 넓이가 108cm², CD=13cm, BC=18cm일 때 □EBFD의 넓이는?",
+   "mappedTo": "mathPlan; displaySegments; planeMarks; caption"
+  }
+ ],
+ "newVisualInformation": [
+  "원본처럼 기울기가 가파른 평행사변형(AB=13, AD=18, AE=CF=13이 정확)으로 그렸다. 넓이 108은 그림 축척과 무관하게 라벨 없이 둔다.",
+  "원본에 없는 색칠은 넣지 않았다. 잘린 B, C, F와 BC=18 cm를 발문으로 복원."
+ ]
+}

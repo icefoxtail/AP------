@@ -1,0 +1,63 @@
+{
+  "qid": 25,
+  "itemFingerprint": "52f9944de01f3e1a",
+  "solveSteps": [
+    "AB=10, 직선 3x-4y-24=0.",
+    "중심 (1,2) 에서 거리 29/5, 반지름 2.",
+    "M=39, m=19, M-m=20."
+  ],
+  "solvedAnswer": "20",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-SA-10",
+  "subUnitKey": "H15-SA-10-DISTANCE_ANGLE",
+  "unitEvidence": "$\\triangle ABP$의 넓이의 최댓값을 $M$",
+  "rpmRecordId": "H1-RPM-065",
+  "rpmReason": "원 위의 점과 직선 3x-4y-24=0 사이 거리 29/5±2 로 넓이를 구하는 거리 활용 행이다.",
+  "problemTypeKey": "PT_POINT_LINE_DISTANCE",
+  "templateKey": "TPL_DISTANCE_AREA_APPLICATION",
+  "typeReason": "거리의 최대 39/5·최소 19/5 로 넓이 39, 19 를 구하는 점과 직선 사이 거리의 넓이 활용 템플릿이다.",
+  "newKeyProposal": null,
+  "difficultyBucket": 4,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "중심 거리 29/5 에 반지름 2 를 더하고 빼는 판단과 넓이 39, 19 계산이 이어진다.",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "원",
+        "src": "stem",
+        "quote": "원 $(x-1)^2+(y-2)^2=4$ 위를 움직이는 점 $P$와"
+      }
+    ],
+    "goal": [
+      {
+        "term": "넓이",
+        "src": "stem",
+        "quote": "넓이의 최댓값을 $M$"
+      }
+    ],
+    "method": [
+      {
+        "term": "점과직선사이의거리",
+        "src": "solution",
+        "quote": "② 원의 중심 $C(1,2)$에서 직선 $AB$까지의 거리를 구한다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "d±r 로 높이의 최대·최소를 정해 M-m=20 을 얻었다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

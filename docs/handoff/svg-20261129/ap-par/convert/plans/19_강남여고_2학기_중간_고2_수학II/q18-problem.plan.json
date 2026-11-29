@@ -1,0 +1,31 @@
+{
+  "capability": "sqrt-affine-spike-v1",
+  "graphPlan": {
+    "family": "sqrt-affine",
+    "radicand": ["0", "2"],
+    "sourceDomain": {"kind": "NATURAL_SQRT_AFFINE"},
+    "domain": [0, 5],
+    "viewport": [-2, 5.5, -1, 4],
+    "overlays": {
+      "points": [
+        {"id": "O", "x": "0", "y": "0"},
+        {"id": "A", "curveX": "2"},
+        {"id": "P", "curveX": "1/2"},
+        {"id": "Q", "x": "-1", "y": "0"}
+      ],
+      "lines": [
+        {"id": "d", "slope": "1", "intercept": "0", "label": "y=x", "labelAt": "END"},
+        {"id": "m", "slope": "2/3", "intercept": "2/3"}
+      ]
+    }
+  },
+  "pointNames": {"O": "O", "A": "A", "P": "P", "Q": "Q"},
+  "caption": "곡선 y=√(2x)와 직선 y=x의 교점 A, 곡선 위의 점 P, 직선 AP가 x축과 만나는 점 Q를 나타낸 그림이다.",
+  "accessibilityDescription": "원점에서 시작해 오른쪽 위로 완만하게 오르는 곡선 y=√(2x)와 원점을 지나는 직선 y=x가 점 A에서 만난다. 곡선 위 원점과 A 사이의 점 P와 A를 지나는 직선이 x축의 음의 부분에 있는 점 Q에서 x축과 만난다.",
+  "newVisualInformation": [
+    "원본의 곡선 y=√(2x), 직선 y=x, 교점 A, 곡선 위의 점 P, 직선 AP와 x축의 교점 Q, 원점 O를 같은 위치 관계로 옮긴다."
+  ],
+  "sourceConditions": [
+    {"id": "source", "condition": "곡선 y=√(2x)와 직선 y=x가 만나는 점 중에서 원점이 아닌 점을 A라 하자. 곡선 위의 원점이 아닌 점 P(t, √(2t))에 대하여 두 점 A와 P를 지나는 직선이 x축과 만나는 점을 Q라 한다.", "mappedTo": "PRESERVED_ARCHIVE_BANK"}
+  ]
+}

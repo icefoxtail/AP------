@@ -1,0 +1,69 @@
+{
+  "qid": 17,
+  "itemFingerprint": "aa6053b39fbccda0",
+  "solveSteps": [
+    "x=y=0: f(0)=5f(0)^2, f(0)=1/5.",
+    "f'(x)=5f(x)·lim (f(h)-f(0))/h=5f(x)f'(0)=30f(x).",
+    "f'(x)/f(x)=30 이므로 ③."
+  ],
+  "solvedAnswer": "③",
+  "answerMatches": true,
+  "answerIssue": "",
+  "figureNeed": "NONE",
+  "figureEvidence": "",
+  "solutionFigureNeed": "NONE",
+  "solutionFigureEvidence": "",
+  "standardUnitKey": "H15-M2-03",
+  "subUnitKey": "H15-M2-03-DERIVATIVE_DEFINITION",
+  "unitEvidence": "② 도함수의 정의를 쓴다.",
+  "rpmRecordId": "H2-M2-RPM-014",
+  "rpmReason": "f(x+y)=5f(x)f(y) 를 도함수 정의에 넣어 5f(x)f'(0) 로 환원하는 미분계수 정의 행이다. (발문·보기 수치: 20)",
+  "problemTypeKey": "PT_DERIVATIVE_DEFINITION",
+  "templateKey": "TPL_DERIVATIVE_LIMIT_REDUCTION",
+  "typeReason": "도함수의 정의 극한을 f'(0)=6 으로 환원해 30 을 얻는 극한 환원 템플릿이다(도함수 계산 템플릿이 아니라 고쳤다).",
+  "newKeyProposal": null,
+  "difficultyBucket": 3,
+  "difficultyConfidence": "medium",
+  "difficultyReason": "f(0)=1/5 구하기와 도함수 정의 환원의 두 아이디어가 있다. (발문·보기 수치: 20)",
+  "difficultyBoundaryFlag": "B34",
+  "format": "",
+  "slots": {
+    "given": [
+      {
+        "term": "양수",
+        "src": "stem",
+        "quote": "함숫값이 항상 양수이고"
+      }
+    ],
+    "goal": [
+      {
+        "term": "값",
+        "src": "stem",
+        "quote": "의 값은?"
+      }
+    ],
+    "method": [
+      {
+        "term": "도함수",
+        "src": "solution",
+        "quote": "② 도함수의 정의를 쓴다.",
+        "evidenceType": "NAMED"
+      },
+      {
+        "term": "대입",
+        "src": "solution",
+        "quote": "① $x=y=0$을 대입한다.",
+        "evidenceType": "NAMED"
+      }
+    ],
+    "condition": []
+  },
+  "slotReasons": {},
+  "how": "f(0)=1/5 를 써 f'(x)=30f(x) 로 ③ 을 확인했다.",
+  "review": {
+    "reviewerSolvedAnswer": "",
+    "verdict": "",
+    "fixes": [],
+    "note": ""
+  }
+}

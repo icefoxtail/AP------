@@ -1,0 +1,51 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 4,
+        "depth": 3
+      },
+      "height": 4,
+      "names": "EFGHAB.D"
+    }
+  ],
+  "segments": [
+    {
+      "from": "B",
+      "to": "D",
+      "style": "SOLID",
+      "role": "REF"
+    },
+    {
+      "from": "B",
+      "to": "G",
+      "style": "SOLID",
+      "role": "REF"
+    },
+    {
+      "from": "G",
+      "to": "D",
+      "style": "SOLID",
+      "role": "REF"
+    }
+  ],
+  "caption": "직육면체와 세 면의 대각선으로 이루어진 삼각형 BGD를 나타낸다.",
+  "accessibilityDescription": "직육면체의 윗면에 A, B, D, 아랫면에 E, F, G, H가 있고 숨은 모서리는 점선이다. 윗면의 대각선 BD, 앞면의 대각선 BG, 옆면의 대각선 GD가 삼각형 BGD를 이룬다.",
+  "sourceQuote": "삼각형 $BGD$의 세 변의 길이의 제곱의 합이 76일 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직육면체와 서로 다른 세 면의 대각선으로 된 삼각형 BGD",
+      "mappedTo": [
+        "solids",
+        "segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "얼룩과 잘린 꼭짓점 이름을 다시 그렸다. 원본처럼 길이는 쓰지 않았고, 원본에 이름이 없는 꼭짓점은 비워 두었다."
+  ]
+}

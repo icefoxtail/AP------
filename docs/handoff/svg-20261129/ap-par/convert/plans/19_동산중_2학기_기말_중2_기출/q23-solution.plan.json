@@ -1,0 +1,56 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "24"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "6"}, {"kind": "integer", "value": "18"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "E", "op": "MIDPOINT", "inputs": ["A", "B"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "M", "op": "MIDPOINT", "inputs": ["B", "D"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "G", "op": "CENTROID", "inputs": ["A", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "E", "G", "M"],
+  "displaySegments": [
+    {"id": "sAE", "refs": ["A", "E"]},
+    {"id": "sEB", "refs": ["E", "B"]},
+    {"id": "sBM", "refs": ["B", "M"]},
+    {"id": "sMD", "refs": ["M", "D"]},
+    {"id": "sDC", "refs": ["D", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]},
+    {"id": "sAG", "refs": ["A", "G"]},
+    {"id": "sGD", "refs": ["G", "D"]},
+    {"id": "sCG", "refs": ["C", "G"]},
+    {"id": "sGE", "refs": ["G", "E"]},
+    {"id": "sEM", "refs": ["E", "M"]}
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {"id": "eBM", "count": 1, "segments": ["sBM", "sMD"]},
+      {"id": "eAE", "count": 2, "segments": ["sAE", "sEB"]}
+    ],
+    "parallels": [
+      {"id": "pEM", "count": 1, "segments": ["sEM", "sGD"]}
+    ],
+    "expressionLabels": [
+      {"id": "lAG", "ownerSegment": "sAG", "text": "10", "unit": "cm", "ownership": "NEAREST", "factRole": "GIVEN"},
+      {"id": "lGD", "ownerSegment": "sGD", "text": "5", "unit": "cm", "ownership": "NEAREST", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lEM", "ownerSegment": "sEM", "text": "7.5", "unit": "cm", "ownership": "NEAREST", "factRole": "CONCLUSION"}
+    ]
+  },
+  "coordinateCanvas": {"width": 520, "height": 420},
+  "caption": "무게중심 G가 중선 AD를 10 cm와 5 cm로 나누고, 중점을 이은 EM이 AD와 평행하여 EM=7.5 cm인 그림",
+  "accessibilityDescription": "삼각형 ABC에서 중선 AD와 CE가 무게중심 G에서 만난다. E는 AB의 중점, M은 BD의 중점이다. AG=10 cm, GD=5 cm이고 EM은 AD와 평행하며 길이는 7.5 cm이다.",
+  "sourceConditions": [
+    {"id": "src", "condition": "원본 그림: 삼각형 ABC, 중선 AD와 CE의 교점 G, BD의 중점 M(BM=MD 표시), 선분 EM, AG=10 cm.", "mappedTo": ["mathPlan.nodes", "displaySegments", "planeMarks.equalLengths", "planeMarks.expressionLabels"]},
+    {"id": "sol", "condition": "해설: E는 AB의 중점, AG:GD=2:1이므로 GD=5 cm, AD=15 cm. EM∥AD이고 삼각형 ABD와 EBM의 닮음비가 2:1이므로 EM=7.5 cm.", "mappedTo": ["planeMarks.equalLengths", "planeMarks.parallels", "planeMarks.expressionLabels"]}
+  ],
+  "newVisualInformation": [
+    "원본의 손글씨 낙서를 지우고 AE=EB 표시, EM과 AD의 평행 표시, GD=5 cm, EM=7.5 cm를 해설대로 더했다."
+  ]
+}

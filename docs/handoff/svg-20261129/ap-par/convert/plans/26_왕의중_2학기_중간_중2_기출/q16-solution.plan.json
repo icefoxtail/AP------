@@ -1,0 +1,445 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "7",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ap",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Bp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "31",
+              "denominator": "2"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Cp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Vp",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "65",
+              "denominator": "4"
+            },
+            {
+              "kind": "rational",
+              "numerator": "27",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "V",
+    "Ap",
+    "Bp",
+    "Cp",
+    "Vp"
+  ],
+  "pointNames": {
+    "Ap": "A'",
+    "Bp": "B'",
+    "Cp": "C'",
+    "Vp": "V'"
+  },
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sAV",
+      "refs": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "sBV",
+      "refs": [
+        "B",
+        "V"
+      ]
+    },
+    {
+      "id": "sCV",
+      "refs": [
+        "C",
+        "V"
+      ]
+    },
+    {
+      "id": "sApBp",
+      "refs": [
+        "Ap",
+        "Bp"
+      ]
+    },
+    {
+      "id": "sBpCp",
+      "refs": [
+        "Bp",
+        "Cp"
+      ]
+    },
+    {
+      "id": "sApCp",
+      "refs": [
+        "Ap",
+        "Cp"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sApVp",
+      "refs": [
+        "Ap",
+        "Vp"
+      ]
+    },
+    {
+      "id": "sBpVp",
+      "refs": [
+        "Bp",
+        "Vp"
+      ]
+    },
+    {
+      "id": "sCpVp",
+      "refs": [
+        "Cp",
+        "Vp"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle55",
+        "refs": [
+          "V",
+          "A",
+          "C"
+        ],
+        "value": 55.008,
+        "label": "55",
+        "style": "ARC",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "angleY",
+        "refs": [
+          "Vp",
+          "Ap",
+          "Cp"
+        ],
+        "value": 55.008,
+        "label": "y=55",
+        "style": "ARC",
+        "arcs": 1
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "lengthAB",
+        "from": "A",
+        "to": "B",
+        "label": "6",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lengthBC",
+        "from": "B",
+        "to": "C",
+        "label": "z=4",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "BAR"
+      },
+      {
+        "id": "lengthVC",
+        "from": "V",
+        "to": "C",
+        "label": "x=10",
+        "unit": "cm",
+        "side": "RIGHT",
+        "style": "BAR"
+      },
+      {
+        "id": "lengthApBp",
+        "from": "Ap",
+        "to": "Bp",
+        "label": "9",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lengthBpCp",
+        "from": "Bp",
+        "to": "Cp",
+        "label": "6",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lengthVpCp",
+        "from": "Vp",
+        "to": "Cp",
+        "label": "15",
+        "unit": "cm",
+        "side": "RIGHT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ],
+    "regions": [
+      {
+        "id": "faceSmall",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "V",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "faceBig",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "Vp",
+              "Bp",
+              "Cp"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "caption": "닮음비 AB:A′B′=6:9=2:3이므로 x=10, z=4이고, 대응각은 같아 y=55이다.",
+  "accessibilityDescription": "왼쪽 작은 삼각뿔 VABC와 오른쪽 큰 삼각뿔 V'A'B'C'이 대응하게 놓여 있고, 보이지 않는 모서리 AC, A'C'은 점선이다. 작은 삼각뿔은 AB 6 cm, BC z=4 cm, VC x=10 cm, A의 각 55도이고, 큰 삼각뿔은 A'B' 9 cm, B'C' 6 cm, V'C' 15 cm, A'의 각 y=55도이다. 두 삼각뿔의 VBC, V'B'C' 옆면이 옅게 칠해져 있다.",
+  "sourceConditions": [
+    {
+      "id": "tetrahedra",
+      "condition": "두 삼각뿔은 닮음이고 큰 것은 작은 것의 3/2배 개형으로 같은 방향에 놓는다.",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "V",
+        "Ap",
+        "Bp",
+        "Cp",
+        "Vp"
+      ]
+    },
+    {
+      "id": "given",
+      "condition": "AB=6 cm, A′B′=9 cm, B′C′=6 cm, V′C′=15 cm, ∠A=55°",
+      "mappedTo": [
+        "lengthAB",
+        "lengthApBp",
+        "lengthBpCp",
+        "lengthVpCp",
+        "angle55"
+      ]
+    },
+    {
+      "id": "answers",
+      "condition": "해설: 닮음비 2:3에서 x=10, z=4, y=55",
+      "mappedTo": [
+        "lengthVC",
+        "lengthBC",
+        "angleY"
+      ]
+    },
+    {
+      "id": "shade",
+      "condition": "원본의 두 삼각뿔 옆면 VBC, V′B′C′ 음영",
+      "mappedTo": [
+        "faceSmall",
+        "faceBig"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설 그림: 원본 두 삼각뿔에 해설에서 구한 x=10, z=4, y=55를 그 자리에 적는다."
+  ],
+  "sourceQuote": "다음 그림의 두 삼각뿔이 서로 닮은 도형이고 $\\overline{AB}$에 대응하는 모서리가 $\\overline{A\\prime B\\prime}$일 때"
+}

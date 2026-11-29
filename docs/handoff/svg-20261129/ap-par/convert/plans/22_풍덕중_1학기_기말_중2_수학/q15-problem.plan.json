@@ -1,0 +1,361 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "8"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "7",
+       "denominator": "5"
+      },
+      {
+       "kind": "rational",
+       "numerator": "24",
+       "denominator": "5"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "47",
+       "denominator": "5"
+      },
+      {
+       "kind": "rational",
+       "numerator": "24",
+       "denominator": "5"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "E",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "16",
+       "denominator": "5"
+      },
+      {
+       "kind": "rational",
+       "numerator": "12",
+       "denominator": "5"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "H",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "128",
+       "denominator": "25"
+      },
+      {
+       "kind": "rational",
+       "numerator": "96",
+       "denominator": "25"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "G",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "31",
+       "denominator": "5"
+      },
+      {
+       "kind": "rational",
+       "numerator": "12",
+       "denominator": "5"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "F",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "107",
+       "denominator": "25"
+      },
+      {
+       "kind": "rational",
+       "numerator": "24",
+       "denominator": "25"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "displayLines": [],
+ "displayCircles": [],
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBC",
+   "refs": [
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "sCD",
+   "refs": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "sDA",
+   "refs": [
+    "D",
+    "A"
+   ]
+  },
+  {
+   "id": "sAF",
+   "refs": [
+    "A",
+    "F"
+   ]
+  },
+  {
+   "id": "sBH",
+   "refs": [
+    "B",
+    "H"
+   ]
+  },
+  {
+   "id": "sCH",
+   "refs": [
+    "C",
+    "H"
+   ]
+  },
+  {
+   "id": "sDF",
+   "refs": [
+    "D",
+    "F"
+   ]
+  }
+ ],
+ "planeMarks": {
+  "angles": [
+   {
+    "id": "aA1",
+    "refs": [
+     "B",
+     "A",
+     "F"
+    ],
+    "value": 53,
+    "arcs": 1,
+    "equalGroup": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aA2",
+    "refs": [
+     "F",
+     "A",
+     "D"
+    ],
+    "value": 53,
+    "arcs": 1,
+    "equalGroup": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aC1",
+    "refs": [
+     "B",
+     "C",
+     "H"
+    ],
+    "value": 53,
+    "arcs": 1,
+    "equalGroup": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aC2",
+    "refs": [
+     "H",
+     "C",
+     "D"
+    ],
+    "value": 53,
+    "arcs": 1,
+    "equalGroup": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aB1",
+    "refs": [
+     "A",
+     "B",
+     "H"
+    ],
+    "value": 37,
+    "arcs": 2,
+    "equalGroup": 2,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aB2",
+    "refs": [
+     "H",
+     "B",
+     "C"
+    ],
+    "value": 37,
+    "arcs": 2,
+    "equalGroup": 2,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aD1",
+    "refs": [
+     "A",
+     "D",
+     "F"
+    ],
+    "value": 37,
+    "arcs": 2,
+    "equalGroup": 2,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aD2",
+    "refs": [
+     "F",
+     "D",
+     "C"
+    ],
+    "value": 37,
+    "arcs": 2,
+    "equalGroup": 2,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "caption": "평행사변형 ABCD의 네 내각의 이등분선이 만나 사각형 EFGH를 이룬다.",
+ "accessibilityDescription": "평행사변형의 각 꼭짓점에서 내각을 둘로 나눈 선이 그어져 있고, 네 선이 가운데에서 만나 작은 사각형 EFGH를 이룬다. 같은 크기로 나뉜 각에 같은 호 표시가 있다.",
+ "coordinateCanvas": {
+  "width": 520,
+  "height": 360
+ }
+}

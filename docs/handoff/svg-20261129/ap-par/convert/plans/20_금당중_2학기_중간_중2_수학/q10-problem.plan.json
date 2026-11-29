@@ -1,0 +1,57 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "10"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "6736481776669", "denominator": "1000000000000"}, {"kind": "rational", "numerator": "5652579374236", "denominator": "1000000000000"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "bA", "op": "ANGLE_BISECTOR", "inputs": ["B", "A", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "bB", "op": "ANGLE_BISECTOR", "inputs": ["A", "B", "C"], "args": {"mode": "INTERNAL"}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "I", "op": "LINE_INTERSECTION", "inputs": ["bA", "bB"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "lAB", "op": "LINE_THROUGH", "inputs": ["A", "B"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "PERPENDICULAR_FOOT", "inputs": ["I", "lAB"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "PERPENDICULAR_FOOT", "inputs": ["I", "lBC"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "I", "D", "E"],
+  "displaySegments": [
+    {"id": "sAD", "refs": ["A", "D"]},
+    {"id": "sDB", "refs": ["D", "B"]},
+    {"id": "sBE", "refs": ["B", "E"]},
+    {"id": "sEC", "refs": ["E", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]},
+    {"id": "sIA", "refs": ["I", "A"]},
+    {"id": "sIB", "refs": ["I", "B"]},
+    {"id": "sIC", "refs": ["I", "C"]},
+    {"id": "sID", "refs": ["I", "D"]},
+    {"id": "sIE", "refs": ["I", "E"]}
+  ],
+  "coordinateCanvas": {"width": 560, "height": 440},
+  "planeMarks": {
+    "angles": [
+      {"id": "aA", "refs": ["B", "A", "C"], "value": 80, "label": "80", "style": "ARC", "factRole": "GIVEN"},
+      {"id": "aICB", "refs": ["B", "C", "I"], "value": 30, "label": "30", "style": "ARC", "factRole": "GIVEN"}
+    ],
+    "expressionLabels": [
+      {"id": "lDB", "ownerSegment": "sDB", "text": "4", "unit": "cm"}
+    ]
+  },
+  "rightAngles": [
+    {"id": "rD", "refs": ["A", "D", "I"]},
+    {"id": "rE", "refs": ["C", "E", "I"]}
+  ],
+  "caption": "내심 I에서 변 AB, BC에 내린 수선의 발 D, E가 있는 삼각형 ABC",
+  "accessibilityDescription": "삼각형 ABC의 내심 I를 세 꼭짓점과 잇고, I에서 AB와 BC에 내린 수선의 발을 D, E로 나타냈다. ∠A는 80°, ∠ICB는 30°이고 BD는 4cm이다.",
+  "sourceConditions": [
+    {"id": "src-q10", "condition": "점 I는 삼각형 ABC의 내심, 그림의 ∠A=80°, C의 30°, 4cm, D의 직각", "mappedTo": "mathPlan.nodes;planeMarks;rightAngles"},
+    {"id": "src-figure", "condition": "원본은 아래가 잘려 C의 30°가 반쯤 보인다. 정답(①, ②: ∠IBE=20°)에 맞게 30°는 ∠ICB로 두어 ∠B=40°, ∠C=60°가 되게 했다. 4cm는 D 근처 라벨이며, IE=4cm(④)가 오답이 되도록 BD의 길이로 둔다", "mappedTo": "planeMarks.angles;planeMarks.expressionLabels"}
+  ],
+  "newVisualInformation": [
+    "잘린 B, C, E와 30° 라벨을 온전히 보인다. 원본에 없던 ∠B=40° 라벨은 넣지 않는다."
+  ]
+}

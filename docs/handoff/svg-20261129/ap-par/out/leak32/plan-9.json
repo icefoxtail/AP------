@@ -1,0 +1,100 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -3.5,
+   5.5,
+   -11,
+   3
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "kind": "Y_OF_X",
+    "coefficients": [
+     "-8",
+     "-2",
+     "1"
+    ],
+    "domain": [
+     "-5/2",
+     "9/2"
+    ],
+    "label": {
+     "hidden": true,
+     "reason": "ANSWER",
+     "name": "f"
+    }
+   }
+  ],
+  "axisTickValues": {
+   "x": [],
+   "y": []
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "A",
+     "x": "-2",
+     "y": "0",
+     "coordinates": true
+    },
+    {
+     "id": "B",
+     "x": "1",
+     "y": "-9",
+     "coordinates": false
+    },
+    {
+     "id": "C",
+     "x": "4",
+     "y": "0",
+     "coordinates": true
+    },
+    {
+     "id": "E",
+     "x": "0",
+     "y": "-8",
+     "coordinates": true,
+     "unnamed": true
+    }
+   ],
+   "segments": [
+    {
+     "id": "AB",
+     "from": "A",
+     "to": "B"
+    },
+    {
+     "id": "BC",
+     "from": "B",
+     "to": "C"
+    },
+    {
+     "id": "CA",
+     "from": "C",
+     "to": "A"
+    }
+   ],
+   "polygons": [
+    {
+     "id": "T",
+     "points": [
+      "A",
+      "B",
+      "C"
+     ],
+     "fill": "LIGHT"
+    }
+   ]
+  }
+ },
+ "caption": "이차함수의 그래프가 x축과 두 점 A(-2, 0), C(4, 0)에서 만나고 y축과 점 (0, -8)에서 만나며, 꼭짓점 B와 두 점 A, C를 이은 삼각형 ABC가 그려져 있다.",
+ "accessibilityDescription": "아래로 볼록한 포물선이 x축과 두 점 A, C에서 만나고 y축과 점 (0, -8)을 지나며, 꼭짓점 B와 A, C를 이은 삼각형이 색칠되어 있다.",
+ "newVisualInformation": [
+  "x축 위의 두 점 A(-2, 0), C(4, 0)",
+  "y절편 (0, -8)",
+  "꼭짓점 B와 삼각형 ABC"
+ ]
+}

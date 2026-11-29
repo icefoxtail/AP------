@@ -1,0 +1,54 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "U", "op": "NORMALIZATION_AXIS", "inputs": [], "args": {"length": {"kind": "integer", "value": "1"}}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "v1", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "1"}, "b": {"kind": "integer", "value": "0"}, "c": {"kind": "integer", "value": "-2"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "v2", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "2"}, "b": {"kind": "integer", "value": "0"}, "c": {"kind": "integer", "value": "3"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "h1", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "0"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "3"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "h2", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "0"}, "b": {"kind": "integer", "value": "-3"}, "c": {"kind": "integer", "value": "6"}}, "outputType": "LINE", "factRole": "GIVEN"},
+      {"id": "P", "op": "LINE_INTERSECTION", "inputs": ["v2", "h2"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Q", "op": "LINE_INTERSECTION", "inputs": ["v1", "h2"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "R", "op": "LINE_INTERSECTION", "inputs": ["v1", "h1"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "S", "op": "LINE_INTERSECTION", "inputs": ["v2", "h1"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "F1", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-5"}, {"kind": "integer", "value": "-5"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "F2", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "5"}, {"kind": "integer", "value": "5"}]}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": ["v1", "v2", "h1", "h2"],
+  "displayCircles": [],
+  "displayPoints": ["O", "P", "Q", "R", "S", "F1", "F2"],
+  "displaySegments": [
+    {"id": "sPQ", "refs": ["P", "Q"]},
+    {"id": "sQR", "refs": ["Q", "R"]}
+  ],
+  "lineLabels": [
+    {"nodeId": "v1", "text": "x=2"},
+    {"nodeId": "v2", "text": "x=-3/2"},
+    {"nodeId": "h1", "text": "y=-3"},
+    {"nodeId": "h2", "text": "y=2"}
+  ],
+  "planeMarks": {
+    "regions": [
+      {"id": "rect", "fill": "BLUE", "shapes": [{"polygon": ["P", "Q", "R", "S"]}], "factRole": "CONCLUSION"}
+    ],
+    "expressionLabels": [
+      {"id": "lPQ", "ownerSegment": "sPQ", "text": "7/2", "ownership": "NEAREST", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lQR", "ownerSegment": "sQR", "text": "5", "ownership": "NEAREST", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "hiddenPointNames": ["P", "Q", "R", "S", "F1", "F2"],
+  "unmarkedPointNames": ["F1", "F2"],
+  "coordinateCanvas": {"width": 520, "height": 520},
+  "caption": "네 직선 x=2, x=-3/2, y=-3, y=2로 둘러싸인 가로 7/2, 세로 5인 직사각형",
+  "accessibilityDescription": "좌표평면에 세로선 x=2와 x=-3/2, 가로선 y=-3과 y=2를 그리고 네 직선이 만드는 직사각형을 파란색으로 칠했다. 가로 길이는 7/2, 세로 길이는 5이다.",
+  "sourceConditions": [
+    {"id": "src", "condition": "원본: 가로·세로 같은 간격의 빈 좌표평면. 해설: x-2=0, 2x+3=0, y+3=0, 6-3y=0을 정리한 x=2, x=-3/2, y=-3, y=2의 그래프와 둘러싸인 직사각형(가로 2-(-3/2)=7/2, 세로 2-(-3)=5).", "mappedTo": ["mathPlan.nodes", "displayLines", "lineLabels", "planeMarks.regions", "planeMarks.expressionLabels"]}
+  ],
+  "newVisualInformation": [
+    "빈 좌표평면 위에 네 일차방정식의 그래프와 둘러싸인 직사각형(파란색), 가로·세로 길이를 해설대로 그렸다. 좌표평면 범위는 원본처럼 -5부터 5까지 보이게 숨은 틀 점을 둔다."
+  ]
+}

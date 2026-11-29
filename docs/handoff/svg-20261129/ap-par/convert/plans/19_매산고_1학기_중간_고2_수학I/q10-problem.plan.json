@@ -1,0 +1,51 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "4",
+      "1/4",
+      "0"
+    ],
+    "phasePi": "-3/4",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1",
+      "21/2"
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1",
+        "9"
+      ],
+      "y": [
+        "4",
+        "-4"
+      ]
+    },
+    "displayGuides": {
+      "y": [
+        "4",
+        "-4"
+      ]
+    },
+    "showOriginLabel": true,
+    "displaySize": "full"
+  },
+  "caption": "최댓값 4, 최솟값 -4인 코사인 곡선이 x=π와 x=9π에서 아래에서 위로 x축을 지난다.",
+  "accessibilityDescription": "코사인 모양 곡선이 높이 4와 -4 사이를 오르내린다. 곡선은 π에서 x축을 위로 지나 높이 4까지 올라갔다가 -4까지 내려온 뒤 9π에서 다시 x축을 위로 지난다. 4와 -4 높이에 점선이 있다.",
+  "newVisualInformation": [
+    "원본의 눈금 4, -4, π, 9π와 높이 4, -4의 점선을 그대로 옮긴다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "함수 $f(x)=a\\cos(bx-c\\pi)+d$의 그래프가 아래쪽 그림과 같을 때, 상수 $a, b, c, d$의 합을 구하면? (단, $a>0$, $b>0$, $0<c<1$) [4.5점]<br><br><img src=\"assets/images/19_매산고_1학기_중간_고2_수학I/q10.png\" class=\"question-img\">",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

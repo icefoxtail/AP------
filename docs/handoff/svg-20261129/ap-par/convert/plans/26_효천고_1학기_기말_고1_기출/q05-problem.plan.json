@@ -1,0 +1,128 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "두 이차함수 $y=f(x)$, $y=g(x)$의 그래프가 다음 그림과 같을 때",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-6",
+          "1",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "domain": [
+      -3.4,
+      2.3
+    ],
+    "viewport": [
+      -4.6,
+      3,
+      -7,
+      2.8
+    ],
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "pieces": [
+          {
+            "coefficients": [
+              "-3/2",
+              "-2",
+              "-1/2"
+            ]
+          }
+        ],
+        "intersectionX": [
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3,
+        -1,
+        1,
+        2
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1",
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "GA",
+          "from": "A",
+          "axis": "x"
+        }
+      ]
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -0.5,
+        "y": -6.25
+      },
+      {
+        "id": "W",
+        "x": -2,
+        "y": 0.5
+      }
+    ],
+    "exactCoordinates": {
+      "V": [
+        "-1/2",
+        "-25/4"
+      ],
+      "W": [
+        "-2",
+        "1/2"
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V",
+        "W"
+      ]
+    }
+  },
+  "hiddenPointNames": [
+    "V",
+    "W"
+  ],
+  "coordinatePlacement": "PANEL",
+  "caption": "아래로 볼록한 y=f(x)는 x축과 x=-3, 2에서, 위로 볼록한 y=g(x)는 x축과 x=-3, -1에서 만나고, 두 그래프는 x=-3, x=1에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "q05-S1",
+      "condition": "y=f(x)는 아래로 볼록하고 x축과 -3, 2에서 만난다",
+      "mappedTo": "graphPlan.pieces, graphPlan.axisTickValues.x"
+    },
+    {
+      "id": "q05-S2",
+      "condition": "y=g(x)는 위로 볼록하고 x축과 -3, -1에서 만난다",
+      "mappedTo": "graphPlan.referenceCurves, graphPlan.axisTickValues.x"
+    },
+    {
+      "id": "q05-S3",
+      "condition": "두 그래프는 x=-3, x=1에서 만나고 x=1인 교점에서 x축까지 점선",
+      "mappedTo": "graphPlan.referenceCurves.intersectionX, graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [
+    "원본 그림의 두 그래프 모양, x축 눈금 -3, -1, 1, 2, x=1인 교점에서 내린 점선을 그대로 옮겼다."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5/2",
+          "5/4"
+        ]
+      }
+    ],
+    "domain": [
+      -2.4,
+      5.6
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "viewport": [
+      -3,
+      6,
+      -6,
+      5
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "I1",
+        "x": "2",
+        "y": "0"
+      },
+      {
+        "id": "I2",
+        "x": "0",
+        "y": "-5/2"
+      }
+    ]
+  },
+  "caption": "오른쪽 위로 올라가며 y절편은 음수, x절편은 양수인 직선이다. 눈금은 없다.",
+  "accessibilityDescription": "좌표평면에 왼쪽 아래에서 오른쪽 위로 올라가는 직선이 원점 아래에서 세로축과, 원점 오른쪽에서 가로축과 만난다. 좌표 눈금은 없다.",
+  "newVisualInformation": [
+    "원본 저해상도 그래프와 섞인 보기 글자 조각을 빼고, 기울기 양수·y절편 음수·x절편 양수인 개형만 다시 그린다. 수치 눈금은 원본에 없으므로 넣지 않는다.",
+    "두 절편 자리에 이름 없는 점을 찍는다(엔진 틀 잡기용, 값은 쓰지 않는다)."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "일차함수 y=-(2/a)x+1/b의 그래프가 오른쪽 그림과 같을 때, 일차함수 y=abx+b/a의 그래프가 지나지 않는 사분면은?",
+      "mappedTo": "graphPlan"
+    }
+  ]
+}

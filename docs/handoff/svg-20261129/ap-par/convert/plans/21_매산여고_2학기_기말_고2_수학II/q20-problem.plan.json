@@ -1,0 +1,23 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {"kind": "CONE", "radius": 8, "height": 12, "names": {"center": ".", "apex": "."}},
+    {"kind": "PRISM", "base": {"kind": "RECT", "width": "4*sqrt(2)", "depth": "4*sqrt(2)"}, "height": 6, "names": "........", "inside": "s1", "insideFit": "INSCRIBED_TOP_CORNERS_ON_SURFACE"}
+  ],
+  "dims": [
+    {"solid": "s1", "height": true, "label": "12"},
+    {"solid": "s1", "radius": "bottom", "label": "8"}
+  ],
+  "solidCaption": {"text": "원뿔에 내접한 직육면체"},
+  "caption": "밑면의 반지름의 길이가 8, 높이가 12인 원뿔의 내부에 밑면이 정사각형인 직육면체가 내접한 그림이다.",
+  "accessibilityDescription": "꼭짓점이 위에 있는 원뿔의 높이 12가 축을 따라 점선으로, 밑면의 반지름 8이 밑면 위에 표시되어 있다. 원뿔 안에는 밑면이 정사각형인 직육면체가 원뿔의 밑면 위에 같은 축으로 놓여 있고, 윗면의 네 꼭짓점이 원뿔의 옆면에 닿는다. 가려진 모서리는 점선이다.",
+  "newVisualInformation": [
+    "원본의 원뿔(높이 12, 밑면 반지름 8), 원뿔의 밑면 위에 같은 축으로 놓이고 윗면 네 꼭짓점이 옆면에 닿는 정사각기둥, 가려진 모서리 점선을 옮긴다. 직육면체의 크기는 예시(밑면 한 변 4√2, 높이 6)이고 길이는 쓰지 않는다."
+  ],
+  "sourceConditions": [
+    {"id": "c1", "condition": "밑면의 반지름의 길이가 8, 높이가 12인 원뿔", "mappedTo": "solids[0];dims"},
+    {"id": "c2", "condition": "원뿔 내부에 밑면이 정사각형인 직육면체를 내접시킨다(밑면은 원뿔의 밑면 위, 윗면 네 꼭짓점은 원뿔의 옆면 위). 예시: 윗면의 반대각선 4, 높이 12(1-4/8)=6", "mappedTo": "solids[1]"},
+    {"id": "c3", "condition": "원뿔 안에 같은 축으로 정사각기둥을 놓는 기능", "mappedTo": "ENGINE_CAPABILITY_PENDING: CONE_INSCRIBED_SQUARE_PRISM: 현재 inside는 원기둥 안의 원뿔·원뿔대·공만 받는다. 원뿔 s1 안에 같은 축으로 정사각기둥을 놓고(밑면은 원뿔 밑면 위) 윗면 꼭짓점이 옆면 위인지 엔진이 확인하며, 원뿔 옆면에 가려진 기둥 모서리를 점선으로 그리는 기능이 필요하다."}
+  ],
+  "sourceQuote": "그림과 같이 밑면의 반지름의 길이가 $8$, 높이가 $12$인 원뿔의 내부에 밑면이 정사각형인 직육면체를 내접시킬 때"
+}

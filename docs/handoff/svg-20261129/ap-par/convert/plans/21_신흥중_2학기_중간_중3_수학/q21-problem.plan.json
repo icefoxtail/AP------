@@ -1,0 +1,174 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "100"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "100"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1349",
+              "denominator": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "B",
+    "H",
+    "A"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sHA",
+      "refs": [
+        "H",
+        "A"
+      ]
+    },
+    {
+      "id": "sBA",
+      "refs": [
+        "B",
+        "A"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "B",
+        "H",
+        "A"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "H"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "tBH",
+        "ownerSegment": "sBH",
+        "text": "100",
+        "unit": "m",
+        "factRole": "GIVEN"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "H"
+        ],
+        "value": 34,
+        "label": "34",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 460
+  },
+  "caption": "탑에서 100 m 떨어진 지점 B에서 탑의 꼭대기 A를 올려다본 각 34°",
+  "accessibilityDescription": "지면 위의 점 B와 탑의 밑까지 100 m, B에서 탑의 꼭대기 A를 올려다본 각이 34°인 직각삼각형 그림",
+  "sourceQuote": "탑으로부터 100 m 떨어진 지점에서 탑의 꼭대기를 올려다본 각이 34°일 때, 탑의 높이를 구하시오.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수평 거리 100 m",
+      "mappedTo": [
+        "sBH",
+        "tBH"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "올려본각 34°",
+      "mappedTo": [
+        "aB"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "탑은 지면에 수직",
+      "mappedTo": [
+        "sHA",
+        "rH"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 탑 그림(아래·오른쪽 잘림) 대신 탑을 수직 선분으로 그린 직각삼각형으로 옮긴다. 탑의 높이 값은 쓰지 않는다."
+  ]
+}

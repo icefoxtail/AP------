@@ -1,0 +1,53 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": [
+      "5/2",
+      "1",
+      "3/2"
+    ],
+    "phasePi": "-1",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "displayWindowPi": [
+      "-1/6",
+      "8/3"
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "displayGuides": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "4"
+      ]
+    },
+    "showOriginLabel": true,
+    "displaySize": "full"
+  },
+  "caption": "함수 y=a cos(x-π)+b의 그래프로, x=π에서 최댓값 4를 갖고 x=0, 2π에서 최솟값을 갖는다.",
+  "accessibilityDescription": "코사인 곡선이 x=0과 x=2π에서 x축 아래의 최솟값을, x=π에서 최댓값 4를 갖는다. 높이 4의 수평 점선, x=π와 x=2π의 세로 점선이 있다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "함수 $y=a\\cos(x-\\pi)+b$의 그래프가 다음 그림과 같을 때, 두 양수 $a, b$의 합 $a+b$의 값은?",
+      "mappedTo": "graphPlan"
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 왼쪽 축과 원점 O를 살리고 눈금 4, π, 2π와 점선(최댓값 높이 4, x=π, x=2π)을 옮겼다. 곡선은 a+b=4를 만족하는 한 표본(a=5/2, b=3/2)으로 그렸고 최솟값 눈금은 원본에 없으므로 적지 않는다."
+  ]
+}

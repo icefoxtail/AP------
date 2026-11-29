@@ -1,0 +1,29 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {"coefficients": ["1"]},
+      {"coefficients": ["1", "0", "-3", "2"]},
+      {"coefficients": ["0"]}
+    ],
+    "breakpoints": [{"x": "0", "y": "1"}, {"x": "1", "y": "0"}],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-2, 3],
+    "viewport": [-2.3, 3.3, -0.8, 1.8],
+    "requiredPoints": [
+      {"id": "A", "x": "0", "y": "1"},
+      {"id": "B", "x": "1", "y": "0"}
+    ],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "pointNames": {"A": "A", "B": "B"},
+  "caption": "A(0, 1), B(1, 0)에서 수평선과 매끄럽게 이어지려면 f(0)=1, f'(0)=0, f(1)=0, f'(1)=0이어야 하므로 f(x)=2x³-3x²+1이고 f(2)=5이다.",
+  "accessibilityDescription": "x≤0에서는 수평선 y=1이 점 A(0, 1)까지 오고, A에서 B(1, 0)까지는 삼차함수 y=2x³-3x²+1의 곡선이 기울기 0으로 부드럽게 이어지며, x≥1에서는 x축 위의 수평선 y=0이 이어진다.",
+  "newVisualInformation": [
+    "원본 해설 그림의 수평선 y=1(왼쪽), 수평선 y=0(오른쪽), 그 사이를 잇는 곡선, 점 A, B를 옮기고 좌표 A(0, 1), B(1, 0)와 삼차함수 2x³-3x²+1로 이어진 모양을 보인다."
+  ],
+  "sourceConditions": [
+    {"id": "source", "condition": "함수 y=1과 y=0의 그래프의 일부를 두 점 A, B 사이에서 삼차함수 y=f(x)로 연결한 함수가 모든 실수에서 미분가능하다. A(0, 1), B(1, 0)이고 f(x)=2x³-3x²+1이다.", "mappedTo": "PRESERVED_ARCHIVE_BANK"}
+  ]
+}

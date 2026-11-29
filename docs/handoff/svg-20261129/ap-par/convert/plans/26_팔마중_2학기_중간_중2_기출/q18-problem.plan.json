@@ -1,0 +1,354 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "66"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "P1"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "P2"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBA",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "mAC",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "mDC",
+        "op": "MIDPOINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "pAC",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "mAC",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "pDC",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "mDC",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "pAC",
+          "pDC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "C",
+          "B",
+          "A"
+        ],
+        "value": 66,
+        "label": "66°",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aACE",
+        "refs": [
+          "A",
+          "C",
+          "E"
+        ],
+        "value": 42,
+        "label": "x",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 480
+  },
+  "caption": "∠A=90°인 직각삼각형 ABC와 빗변 BC 위의 외심 D, 삼각형 ACD의 외심 E를 나타낸 그림이다.",
+  "accessibilityDescription": "B는 왼쪽 아래, C는 오른쪽 아래이고 BC는 수평이다. A는 BC 위쪽 왼편에 있고 A에 직각 표시가 있다. D는 BC의 가운데 점이고 AD를 잇는다. E는 오른쪽 위에 있으며 AE와 EC를 잇는다. B의 각에 66°, C에서 CA와 CE 사이 각에 x를 쓴다.",
+  "sourceConditions": [
+    {
+      "id": "right",
+      "condition": "삼각형 ABC는 ∠A=90°인 직각삼각형이고 ∠B=66°이다.",
+      "mappedTo": [
+        "A",
+        "B",
+        "C",
+        "rA",
+        "aB",
+        "sAB",
+        "sAC",
+        "sBD",
+        "sDC"
+      ]
+    },
+    {
+      "id": "circumD",
+      "condition": "D는 직각삼각형 ABC의 외심이므로 빗변 BC의 중점이다.",
+      "mappedTo": [
+        "D",
+        "sAD"
+      ]
+    },
+    {
+      "id": "circumE",
+      "condition": "E는 삼각형 ACD의 외심(AC·DC의 수직이등분선의 교점)이다.",
+      "mappedTo": [
+        "E",
+        "sAE",
+        "sEC"
+      ]
+    },
+    {
+      "id": "ask",
+      "condition": "구하는 각 ∠ACE를 원본처럼 x로 표시한다.",
+      "mappedTo": [
+        "aACE"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본(잘린 E 라벨, 섞인 다른 그림 조각)을 같은 배치의 엔진 그림으로 다시 그린다.",
+    "x의 값(42°)과 해설용 이등변 표식은 문제 그림에 넣지 않는다."
+  ],
+  "sourceQuote": "그림에서 점 $D$가 직각삼각형 $ABC$의 외심, 점 $E$가 삼각형 $ACD$의 외심이고 $angle B=66^circ$일 때, $angle ACE$의 크기는?"
+}

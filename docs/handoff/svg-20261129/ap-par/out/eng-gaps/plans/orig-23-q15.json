@@ -1,0 +1,145 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "16",
+          "-8",
+          "1"
+        ],
+        "intersectionX": [
+          "4"
+        ]
+      }
+    ],
+    "domain": [
+      -3,
+      8
+    ],
+    "viewport": [
+      -3,
+      8,
+      -16,
+      13
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": 1,
+        "y": -9
+      },
+      {
+        "id": "Q",
+        "x": 4,
+        "y": 0
+      }
+    ],
+    "regions": [
+      {
+        "id": "S",
+        "upper": "g",
+        "lower": "f",
+        "from": "1",
+        "to": "4",
+        "fill": "LIGHT"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L1",
+          "x": "1",
+          "y": "-12",
+          "unnamed": true
+        },
+        {
+          "id": "L2",
+          "x": "1",
+          "y": "11",
+          "unnamed": true
+        },
+        {
+          "id": "Cf",
+          "x": "-1",
+          "y": "-5",
+          "unnamed": true
+        },
+        {
+          "id": "Cg",
+          "x": "6",
+          "y": "4",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "segX1",
+          "from": "L1",
+          "to": "L2"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "c1",
+          "point": "Cf",
+          "text": "y=x^2-2x-8",
+          "direction": "W"
+        },
+        {
+          "id": "c2",
+          "point": "Cg",
+          "text": "y=x^2-8x+16",
+          "direction": "NE"
+        },
+        {
+          "id": "cL",
+          "point": "L1",
+          "text": "x=1",
+          "direction": "S"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "P": "P",
+    "Q": "Q"
+  },
+  "caption": "두 이차함수와 직선 x=1로 둘러싸인 색칠한 영역을 나타낸 그림이다.",
+  "accessibilityDescription": "좌표평면에 두 포물선이 그려져 있다. 왼쪽 포물선의 꼭짓점은 P이고, 오른쪽 포물선의 꼭짓점은 Q이며 x축 위에 있다. 두 포물선과 직선 x=1로 둘러싸인 영역이 색칠되어 있다.",
+  "newVisualInformation": [
+    "색칠한 영역은 직선 x=1과 두 이차함수의 그래프로 둘러싸여 있다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 이차함수 $y=x^2-2x-8$, $y=x^2-8x+16$의 그래프가 다음과 같고 두 그래프의 꼭짓점을 각각 $P$, $Q$라 할 때, 두 그래프와 선분 $PQ$ 및 직선 $x=1$로 둘러싸인 색칠한 부분의 넓이는?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  }
+}

@@ -1,0 +1,8 @@
+fix(svg-engine): build the curve-equation near fallback in build()
+
+The fallback data was computed in prepare(), out of reach of the layout call in
+build() (NameError in the worker). It is now a helper called from build().
+Sample re-render: 5 of 6 curve-equation figures that were
+LAYOUT_INVENTORY_INCOMPLETE now bind.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

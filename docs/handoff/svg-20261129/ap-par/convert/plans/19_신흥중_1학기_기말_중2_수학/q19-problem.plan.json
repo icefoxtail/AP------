@@ -1,0 +1,113 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   0,
+   70,
+   0,
+   7
+  ],
+  "curves": [
+   {
+    "id": "young",
+    "kind": "LINE",
+    "coefficients": [
+     "0",
+     "1/10"
+    ],
+    "domain": [
+     "0",
+     "60"
+    ],
+    "hideLabel": true
+   },
+   {
+    "id": "old",
+    "kind": "LINE",
+    "coefficients": [
+     "-6",
+     "3/10"
+    ],
+    "domain": [
+     "20",
+     "40"
+    ],
+    "hideLabel": true
+   }
+  ],
+  "axisTickValues": {
+   "x": [
+    "20",
+    "40",
+    "60"
+   ],
+   "y": [
+    "6"
+   ]
+  },
+  "axisTitles": {
+   "x": "x(분)",
+   "y": "y(km)"
+  },
+  "axisScale": {
+   "x": 1,
+   "y": 8
+  },
+  "overlays": {
+   "points": [
+    {
+     "id": "T",
+     "x": "60",
+     "y": "6",
+     "unnamed": true
+    },
+    {
+     "id": "S",
+     "x": "40",
+     "y": "6",
+     "unnamed": true
+    }
+   ],
+   "guides": [
+    {
+     "id": "gT",
+     "from": "T",
+     "axis": "BOTH"
+    }
+   ],
+   "callouts": [
+    {
+     "id": "cT",
+     "point": "T",
+     "text": "동생",
+     "direction": "NE",
+     "labelKind": "TEXT"
+    },
+    {
+     "id": "cS",
+     "point": "S",
+     "text": "형",
+     "direction": "NW",
+     "labelKind": "TEXT"
+    }
+   ]
+  }
+ },
+ "caption": "동생의 그래프는 (0, 0)에서 (60, 6)까지, 형의 그래프는 (20, 0)에서 (40, 6)까지 이어진 선분이고, y=6과 x=60에 점선이 있다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "동생: 0분에 출발해 60분에 6km, 형: 20분에 출발해 40분에 6km (눈금 20, 40, 60분, 6km)",
+   "mappedTo": [
+    "graphPlan.curves",
+    "graphPlan.axisTickValues",
+    "graphPlan.overlays",
+    "graphPlan.overlays.callouts"
+   ]
+  }
+ ],
+ "newVisualInformation": [],
+ "sourceQuote": "동생이 출발한 지 $x$분 후에 동생과 형이 집으로부터 떨어진 거리를 $y\\text{ km}$라 할 때, $x$와 $y$ 사이의 관계를 각각 그래프로 나타내면 다음 그림과 같다.",
+ "accessibilityDescription": "가로축은 x(분)으로 20, 40, 60, 세로축은 y(km)로 6이 적혀 있다. 동생의 그래프는 원점에서 (60, 6)까지 올라가는 선분, 형의 그래프는 (20, 0)에서 (40, 6)까지 더 가파르게 올라가는 선분이며 두 선분은 한 점에서 만난다."
+}

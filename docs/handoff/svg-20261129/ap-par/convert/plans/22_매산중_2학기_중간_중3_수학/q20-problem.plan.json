@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -9,
+      3,
+      -4,
+      26
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-11/2",
+          "3/2"
+        ],
+        "label": "y=2(x+2)^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-32",
+          "-20",
+          "-2"
+        ],
+        "domain": [
+          "-33/4",
+          "-7/4"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5",
+          "y": "18"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "18"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "O": "O"
+  },
+  "caption": "이차함수 y=2(x+2)^2의 그래프와 위로 볼록한 포물선이 서로의 꼭짓점을 지나고, 꼭짓점 A에서 x축에 평행한 선분이 B에서 만난다.",
+  "sourceQuote": "두 이차함수 y=2(x+2)^2, y=a(x-p)^2+q의 그래프가 서로의 꼭짓점을 지난다; A에서 x축과 평행한 직선이 만나는 점 B",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y=2(x+2)^2",
+      "mappedTo": [
+        "f"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "꼭짓점 A인 다른 포물선(식은 숨김)",
+      "mappedTo": [
+        "g",
+        "A"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "A를 지나 x축에 평행, B에서 만남",
+      "mappedTo": [
+        "AB",
+        "B"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "잘린 원본의 오른쪽을 복원한다. 둘째 포물선의 식과 선분 길이는 쓰지 않는다."
+  ]
+}

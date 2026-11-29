@@ -1,0 +1,205 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5099771",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "8487445",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2771547",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aOBC",
+        "refs": [
+          "O",
+          "B",
+          "C"
+        ],
+        "value": 29,
+        "label": "29",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aOCA",
+        "refs": [
+          "O",
+          "C",
+          "A"
+        ],
+        "value": 31,
+        "label": "31",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBAO",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 30,
+        "label": "x",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 460
+  },
+  "caption": "외심 O와 삼각형 ABC의 세 꼭짓점을 이은 그림",
+  "accessibilityDescription": "삼각형 ABC의 외심 O를 세 꼭짓점과 이었다. 꼭짓점 B의 각 OBC는 29°, 꼭짓점 C의 각 OCA는 31°이고 꼭짓점 A의 각 BAO를 x로 표시했다.",
+  "newVisualInformation": [
+    "잘린 B, C와 31° 라벨을 온전히 보이고 O를 실제 외심(OA=OB=OC) 위치에 놓았다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "src-q07",
+      "condition": "점 O는 삼각형 ABC의 외심, 그림의 각 29°(B), 31°(C), x(A)",
+      "mappedTo": "mathPlan.nodes;planeMarks.angles"
+    },
+    {
+      "id": "src-figure",
+      "condition": "원본은 아래가 잘려 B, C와 31° 일부가 안 보인다. 정답(x=30°)과 해설(x+29°+31°=90°)에 맞게 29°는 ∠OBC, 31°는 ∠OCA로 둔다",
+      "mappedTo": "planeMarks.angles"
+    }
+  ]
+}

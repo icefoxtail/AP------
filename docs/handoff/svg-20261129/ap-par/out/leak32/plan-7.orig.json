@@ -1,0 +1,68 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-9",
+      "0",
+      "1"
+    ],
+    "functionName": "f",
+    "domain": [
+      -4,
+      4
+    ],
+    "viewport": [
+      -5,
+      5,
+      -11,
+      8
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": -9
+      },
+      {
+        "id": "A",
+        "x": -3,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 3,
+        "y": 0
+      }
+    ],
+    "exactCoordinates": {},
+    "axisTickValues": {
+      "x": [
+        "-3",
+        "3"
+      ],
+      "y": [
+        "-9"
+      ]
+    }
+  },
+  "caption": "x축과의 교점이 -3과 3이고, y절편이 -9인 이차함수 y=f(x)의 그래프이다.",
+  "accessibilityDescription": "좌표평면 위에 아래로 볼록한 포물선 y=f(x)가 그려져 있다. 포물선은 x축 위의 점 -3과 3을 지나고, y축과는 -9에서 만난다. 원점 O가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "아래 그림과 같은 그래프를 나타내는 이차함수의 식을 $y = f(x)$라 할 때, $f(4)$의 값은? [4점]",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "c1",
+      "condition": "x축과의 교점 (-3,0), (3,0)과 y축과의 교점 (0,-9)를 지나는 포물선"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 x절편과 y절편"
+  ]
+}

@@ -1,0 +1,12 @@
+# render-farm HANDOFF (11-29 21:45 KST)
+- 렌더 처리 927건: PASS 779, FAIL 148. 게시(연결) 698장. 아직 렌더 안 한 해설 약 1320건(items-sol.json 기준).
+- 결과 위치: D:/AP-par/out/farm/results/<tag>/RESULT.tsv (PASS|FAIL, 키, 코드, svg, plan, kind). 실패 목록 fail.tsv. 게시 장부 published.tsv, PR 목록 prs.tsv.
+- 게시한 PR: 3634(29시험지·261장), 3664(36·318), 3670(9·119). 병합 대기열 등록됨. 병합 뒤 claim release 필요: prs.tsv의 js 목록을 bash D:/AP-par/tools/release.sh render-farm <js> 로 풀 것.
+- 실패 상위 코드: {"LAYOUT_INVENTORY_INCOMPLETE":112,"SET_COUNT_LABEL_NO_ROOM":1,"SET_ELEMENT_NO_ROOM":1,"NUMBER_LINE_LABEL_TOO_LARGE":3,"DIMENSION_CROSSES_STROKE":3,"COORDINATE_PANEL_TOO_TALL":3,"NON_CANONICAL_NUMBER":2,"AXIS_VALUE_LABEL_NO_PLACE":5,"WORKER_TIMEOUT":4,"SEGMENT_LABEL_AMBIGUOUS_OWNER":1,"REALIZATION_RECIPE_REQUIRED":1,"SOLID_LABELS_NO_ROOM":2,"TARGET_HORIZONTAL_OVERFLOW":2,"DIMENSION_LABEL_AMBIGUOUS_OWNER":1,"ARCHIVE_DISPLAY_SCALE_MISMATCH":1,"POLICY_PROVENANCE_MISMATCH":1,"STAT_LABEL_OUT_OF_BOUNDS":2,"SOLID_ANGLE_LABEL_OFF_SIDE":1,"RIGHT_ANGLE_RAY_OWNER_MISMATCH":1,"AXIS_FOLD_TOO_CLOSE":1}
+- 대상: 실대상은 8,820이 아니라 3,633(해설 2,247, 문제 1,386). plan 4,867개는 EXEMPT(그림 불필요 결정), 158 UNSUPPORTED, 162 GPT 장부는 제외. select.mjs 로 다시 만들 수 있음.
+- 이어 돌리기(렌더): cd D:/AP-par/out/farm && node farm.mjs --items items-sol.json --slots 2 --batch 24 --tag sol2   (이미 RESULT에 있는 키는 자동 건너뜀. 문제는 --items items-prob.json, 엔진 통합 병합 뒤)
+- 이어 게시: node publish.mjs --exams 45 --branch work/render-farm-sol-04 → PNG 표본(node png.mjs out.png <svg...>) 확인 → node ship.mjs "(해설 4차)". JS는 claim.sh로 선점(TAKEN_BY면 건너뜀).
+- 도구: farm-wt(렌더, 최신 main 필요시 git -C D:/AP-par/farm-wt checkout --detach origin/main), farm-pub-wt(게시).
+- 처리량: 약 4.5건/분(슬롯 2, CPU 경합 포함), 통과율 약 84%.
+- 문제 그림 게시 전: 정답 노출 검사(autopub.mjs의 answerLeaks/curveLeaks) 아직 publish.mjs에 없음. 문제 단계에서 추가해야 함.
+- 같은 문항에 plan이 두 벌(production/plans, _plans/*.followup)이면 먼저 PASS한 것만 연결(나머지는 건너뜀).

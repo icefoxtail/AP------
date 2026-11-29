@@ -1,0 +1,47 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "polygon": true,
+    "boundaries": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          1,
+          5,
+          8,
+          null,
+          null,
+          5,
+          2
+        ]
+      }
+    ],
+    "xTitle": "이용 시간(시간)",
+    "yTitle": "학생 수(명)",
+    "grid": true
+  },
+  "caption": "일주일 간 인터넷 이용 시간을 나타낸 히스토그램과 도수분포다각형으로, 13시간 이상 15시간 미만의 두 계급이 지워져 있다.",
+  "accessibilityDescription": "계급이 10시간부터 17시간까지 1시간 간격인 히스토그램과 도수분포다각형이다. 도수는 차례로 1, 5, 8, 지워짐, 지워짐, 5, 2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 그래프의 보이는 도수는 10~11시간 1, 11~12시간 5, 12~13시간 8, 15~16시간 5, 16~17시간 2이고 13~15시간 두 계급이 지워져 있다(해설과 일치).",
+      "mappedTo": [
+        "chart.series[0].frequencies"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "찢긴 윗부분과 얼룩을 걷어 내고 지워진 두 계급만 비워 둔다. 지워진 도수(답)와 전체 학생 수는 쓰지 않는다."
+  ]
+}

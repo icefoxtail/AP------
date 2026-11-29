@@ -1,0 +1,55 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "axisTitles": {
+      "x": "t",
+      "y": "y"
+    },
+    "viewport": [
+      -3,
+      2,
+      -7,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-2",
+          "-2"
+        ],
+        "domain": [
+          "-14/5",
+          "9/5"
+        ],
+        "label": "y=f(t)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "1"
+      ],
+      "y": []
+    }
+  },
+  "caption": "최고차항의 계수가 -2이고 t축과 -2, 1에서 만나는 이차함수 y=f(t)의 그래프이다.",
+  "accessibilityDescription": "위로 볼록한 포물선 y=f(t)가 가로축 t와 -2, 1에서 만나고 꼭짓점은 세로축 왼쪽에 있다.",
+  "sourceQuote": "최고차항의 계수가 $-2$인 이차함수 $y=f(t)$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "최고차항의 계수 -2, t축 교점 -2, 1 (정답 ③과 맞는 눈금)",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 눈금을 -2, 1로 또렷하게 다시 썼다(정답 ③과 일치하는 값). 최댓값은 쓰지 않았다."
+  ]
+}

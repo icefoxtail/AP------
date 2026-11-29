@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -2,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "2/5",
+          "7/2"
+        ],
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "-10",
+          "2"
+        ],
+        "domain": [
+          "8/5",
+          "17/5"
+        ],
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "axisTickLabels": {
+      "x": {
+        "1": "α",
+        "3": "β"
+      }
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "-1"
+        }
+      ],
+      "guides": [
+        {
+          "id": "gP",
+          "from": "P",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "이차항의 계수가 1인 포물선 y=f(x)는 x축과 α, β에서 만나고 꼭짓점이 P이다. 포물선 y=g(x)는 P에서 x축에 내린 점선의 발과 β에서 x축과 만난다.",
+  "accessibilityDescription": "아래로 볼록한 두 포물선이 있다. y=f(x)는 x축의 α와 β를 지나고 꼭짓점 P에서 x축으로 점선이 올라간다. 더 좁은 y=g(x)는 그 점선의 발과 β를 지나며 두 포물선은 β에서 함께 만난다.",
+  "sourceQuote": "두 이차함수 $y=f(x)$, $y=g(x)$의 그래프가 오른쪽 그림과 같을 때, 방정식 $f(x)+g(x)=0$의 $\\beta$ 이외의 근은? (단, 점 $P$는 포물선 $y=f(x)$의 꼭짓점이고, $f(x),g(x)$의 이차항의 계수는 각각 $1,2$이다.)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)=(x-α)(x-β), g(x)=2(x-(α+β)/2)(x-β) (그림의 한 예: α=1, β=3)",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.axisTickLabels",
+        "graphPlan.overlays"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 원본을 다시 그렸다. α, β는 문자 눈금으로만 쓰고 수치는 쓰지 않았다. 꼭짓점 P에서 x축까지의 점선을 원본대로 옮겼다."
+  ]
+}

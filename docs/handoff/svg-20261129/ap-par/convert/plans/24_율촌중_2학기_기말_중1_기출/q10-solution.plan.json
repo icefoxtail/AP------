@@ -1,0 +1,108 @@
+{
+  "capability": "composite-panels-v1",
+  "caption": "원뿔대 비행체는 밑면 반지름 4m, 높이 6m인 큰 원뿔에서 밑면 반지름 2m, 높이 3m인 작은 원뿔을 잘라 낸 것이다.",
+  "accessibilityDescription": "왼쪽 패널은 반지름 4m, 높이 10m인 원기둥 추진체 위에 아래 반지름 4m, 위 반지름 2m, 높이 3m인 원뿔대 비행체가 얹힌 우주선이다. 오른쪽 패널은 반지름 4m, 높이 6m인 원뿔을 높이의 절반에서 잘라 위쪽 작은 원뿔(반지름 2m)을 칠한 그림이다.",
+  "sourceQuote": "이때 원뿔대 모양의 비행체의 부피는?",
+  "panels": [
+    {
+      "caption": {
+        "text": "① 우주선"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "m",
+        "solids": [
+          {
+            "id": "s1",
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 10
+          },
+          {
+            "id": "s2",
+            "kind": "CONE_FRUSTUM",
+            "radius": 4,
+            "topRadius": 2,
+            "height": 3,
+            "on": "s1"
+          }
+        ],
+        "dims": [
+          {
+            "solid": "s2",
+            "radius": "top"
+          },
+          {
+            "solid": "s2",
+            "radius": "bottom"
+          },
+          {
+            "solid": "s2",
+            "height": true
+          },
+          {
+            "solid": "s1",
+            "height": true
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "② 큰 원뿔 − 작은 원뿔"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "m",
+        "solids": [
+          {
+            "id": "s1",
+            "kind": "CONE",
+            "radius": 4,
+            "height": 6
+          }
+        ],
+        "section": {
+          "kind": "LEVEL",
+          "at": "1/2",
+          "fill": "TOP"
+        },
+        "dims": [
+          {
+            "solid": "s1",
+            "radius": "bottom"
+          },
+          {
+            "solid": "s1",
+            "radius": "level"
+          },
+          {
+            "solid": "s1",
+            "height": true
+          }
+        ]
+      }
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "rocket",
+      "condition": "원본: 원기둥 추진체 반지름 4m·높이 10m, 원뿔대 비행체 위 반지름 2m·높이 3m, 점선 연장 꼭짓점까지 3m",
+      "mappedTo": [
+        "panels[0].plan.solids",
+        "panels[0].plan.dims"
+      ]
+    },
+    {
+      "id": "cones",
+      "condition": "해설: 큰 원뿔(반지름 4m, 높이 6m)에서 작은 원뿔(반지름 2m, 높이 3m)을 뺀다",
+      "mappedTo": [
+        "panels[1].plan"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽 3m·10m 값이 잘린 원본을 온전히 다시 그린다.",
+    "원본의 점선 연장(꼭짓점까지 3m)을 해설의 큰 원뿔·작은 원뿔 패널로 보인다."
+  ]
+}

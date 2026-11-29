@@ -1,0 +1,92 @@
+{
+ "capability": "multi-curve-figure-v1",
+ "graphPlan": {
+  "family": "multi-curve",
+  "viewport": [
+   -4,
+   9,
+   -11,
+   17
+  ],
+  "curves": [
+   {
+    "id": "f",
+    "kind": "Y_OF_X",
+    "coefficients": [
+     "-8",
+     "-2",
+     "1"
+    ],
+    "domain": [
+     "-3",
+     "5"
+    ],
+    "color": "BLUE",
+    "label": "y=x^2-2x-8"
+   },
+   {
+    "id": "g",
+    "kind": "Y_OF_X",
+    "coefficients": [
+     "16",
+     "-8",
+     "1"
+    ],
+    "domain": [
+     "0",
+     "8"
+    ],
+    "color": "WARM",
+    "label": "y=x^2-8x+16"
+   }
+  ],
+  "axisTickValues": {
+   "x": [],
+   "y": []
+  },
+  "regions": [
+   {
+    "id": "S",
+    "between": [
+     "f",
+     "g"
+    ],
+    "from": "1",
+    "to": "4"
+   }
+  ],
+  "overlays": {
+   "lines": [
+    {
+     "id": "x1",
+     "x": "1",
+     "label": "x=1"
+    }
+   ],
+   "points": [
+    {
+     "id": "P",
+     "x": "1",
+     "y": "-9"
+    },
+    {
+     "id": "Q",
+     "x": "4",
+     "y": "0"
+    }
+   ]
+  }
+ },
+ "caption": "두 이차함수와 직선 x=1로 둘러싸인 색칠한 영역을 나타낸 그림이다.",
+ "accessibilityDescription": "좌표평면에 두 포물선이 그려져 있다. 왼쪽 포물선의 꼭짓점은 P이고, 오른쪽 포물선의 꼭짓점은 Q이며 x축 위에 있다. 두 포물선과 직선 x=1로 둘러싸인 영역이 색칠되어 있다.",
+ "newVisualInformation": [
+  "색칠한 영역은 직선 x=1과 두 이차함수의 그래프로 둘러싸여 있다."
+ ],
+ "sourceConditions": [
+  {
+   "id": "source",
+   "condition": "두 이차함수 $y=x^2-2x-8$, $y=x^2-8x+16$의 그래프가 다음과 같고 두 그래프의 꼭짓점을 각각 $P$, $Q$라 할 때, 두 그래프와 선분 $PQ$ 및 직선 $x=1$로 둘러싸인 색칠한 부분의 넓이는?",
+   "mappedTo": "PRESERVED_ARCHIVE_BANK"
+  }
+ ]
+}

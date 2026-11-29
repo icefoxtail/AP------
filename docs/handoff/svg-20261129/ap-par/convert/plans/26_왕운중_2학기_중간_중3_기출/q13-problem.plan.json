@@ -1,0 +1,328 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "7",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Gr",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "G"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "51"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "51"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ground",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "G",
+          "Gr"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "L",
+          "ground"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "swing",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "3"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "C",
+    "G",
+    "L",
+    "R",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "A",
+    "C",
+    "G",
+    "L",
+    "R",
+    "F"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sAL",
+      "refs": [
+        "A",
+        "L"
+      ]
+    },
+    {
+      "id": "sAR",
+      "refs": [
+        "A",
+        "R"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sCG",
+      "refs": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "sGround",
+      "refs": [
+        "F",
+        "G"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "swingArc",
+        "circle": "swing",
+        "center": "A",
+        "from": "L",
+        "to": "R",
+        "side": "MINOR",
+        "dashed": true,
+        "factRole": "GIVEN"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aL",
+        "refs": [
+          "L",
+          "A",
+          "C"
+        ],
+        "value": 51,
+        "label": "51",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aR",
+        "refs": [
+          "C",
+          "A",
+          "R"
+        ],
+        "value": 51,
+        "label": "51",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAL",
+        "ownerSegment": "sAL",
+        "text": "3",
+        "unit": "m",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lAR",
+        "ownerSegment": "sAR",
+        "text": "3",
+        "unit": "m",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dh",
+        "from": "F",
+        "to": "L",
+        "label": "h",
+        "side": "LEFT",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "d05",
+        "from": "G",
+        "to": "C",
+        "label": "0.5",
+        "unit": "m",
+        "side": "RIGHT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 460
+  },
+  "caption": "한 점에 묶인 길이 3m인 두 끈이 수직선과 각각 51°를 이루고, 매달린 곳의 높이가 h인 그림이다.",
+  "accessibilityDescription": "위쪽 한 점에서 양쪽으로 길이 3m인 두 끈이 수직선과 51°씩 벌어져 있고, 수직선은 3m 아래에서 지면 위 0.5m인 곳에 닿는다. 끈 끝이 그리는 호는 점선이며 왼쪽 끈 끝의 지면에서의 높이가 h이다.",
+  "sourceQuote": "오디세우스 일행이 매달려 있는 곳의 높이 $h$는 얼마일까?",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "끈 3m, 수직선과 51°, 수직 3m 아래 지점은 지면 위 0.5m, 매달린 곳 높이 h (원본 PNG)",
+      "mappedTo": [
+        "lAL",
+        "lAR",
+        "aL",
+        "aR",
+        "swingArc",
+        "d05",
+        "dh"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "배경 그림(양·거인)과 심한 잡음이 섞인 원본에서 수학 요소만 엔진 그림으로 옮긴다. h의 값(정답 1.61m)과 cos 계산값은 그리지 않는다."
+  ]
+}

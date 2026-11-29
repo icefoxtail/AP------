@@ -1,0 +1,14 @@
+const fs=require('fs');
+const f='D:/AP-par/data-wt/archive/exams/original/middle/m2/2final/20_왕의중_2학기_기말_중2_기출.js';
+let s=fs.readFileSync(f,'utf8');
+const i=s.indexOf('    "id": 11,\n'); const n=s.indexOf('    "id": 12,\n');
+let b=s.slice(i,n);
+const rep=(a,c)=>{ if(!b.includes(a)) throw a.slice(0,30); b=b.replace(a,()=>c); };
+const m=b.match(/    "answer": "①",\n    "solution": "[^\n]*",\n/); if(!m) throw 'ans';
+const sol="평행한 세 직선 l, m, n이 두 직선과 만날 때, 대응하는 선분의 길이의 비는 같다.\n그림에서 왼쪽 직선은 l과 m 사이가 4 cm, m과 n 사이가 12 cm이다.\n오른쪽 직선은 l과 m 사이가 6 cm, m과 n 사이가 x cm이다.\n따라서 4:12=6:x이다.\n4x=72\nx=18\n정답은 ⑤이다.";
+b=b.replace(m[0],()=>'    "answer": "⑤",\n    "solution": '+JSON.stringify(sol)+',\n');
+rep(/"decisiveStep": "[^"]*"/.exec(b)[0],'"decisiveStep": "왼쪽 l~m 4와 m~n 12의 비를 오른쪽 l~m 6과 m~n x의 비에 대응시켜 4:12=6:x를 세운다."');
+const alt="해설 그림: 왼쪽에는 서로 평행한 세 직선 l, m, n과 이 세 직선을 지나는 두 직선이 있다. 왼쪽 직선에서 l과 m 사이는 4 cm, m과 n 사이는 12 cm이고 오른쪽 직선에서 l과 m 사이는 6 cm, m과 n 사이는 x cm이다. 오른쪽 그림은 같은 그림에서 l과 m 사이의 두 선분을 파란색, m과 n 사이의 두 선분을 주황색으로 나타냈다.";
+const cap="평행선 사이에서 대응하는 선분의 길이의 비는 같다. 파란색 선분은 4 cm와 6 cm, 주황색 선분은 12 cm와 x cm이므로 4:12=6:x이다. 따라서 x=18이고 정답은 ⑤이다.";
+b=b.replace(/    "imageSize": "full"\n/,()=>'    "imageSize": "full",\n    "solutionImage": "assets/images/20_왕의중_2학기_기말_중2_기출/q11-solution.svg",\n    "solutionImageAlt": '+JSON.stringify(alt)+',\n    "solutionImageCaption": '+JSON.stringify(cap)+',\n    "solutionImageSize": "full"\n');
+s=s.slice(0,i)+b+s.slice(n); fs.writeFileSync(f,s);

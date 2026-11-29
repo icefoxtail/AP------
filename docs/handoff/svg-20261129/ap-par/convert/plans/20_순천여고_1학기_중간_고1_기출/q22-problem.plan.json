@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -5,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "-1",
+          "1/2"
+        ],
+        "domain": [
+          "-13/5",
+          "23/5"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "-4"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "ax",
+          "x": "1",
+          "style": "DASHED",
+          "label": "x=1",
+          "labelAt": "END"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-4"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "C",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "C": "C"
+  },
+  "caption": "이차함수 y=f(x)의 그래프가 x축과 두 점 A, B에서, y축과 점 C(0,-4)에서 만나고 축이 x=1이며 삼각형 ACB가 색칠된 그림이다.",
+  "accessibilityDescription": "위로 열린 포물선 y=f(x)가 x축의 A(왼쪽), B(오른쪽), y축의 C를 지난다. 점선 x=1이 대칭축이고, y축 눈금 -4가 C 옆에 있으며 삼각형 ACB가 색칠되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "발문 조건(C(0,-4), 축 x=1, 넓이 12)을 만족하는 곡선으로 그리되 식과 A, B의 좌표는 원본처럼 쓰지 않음",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "axis",
+      "condition": "원본의 점선 x=1과 눈금 1",
+      "mappedTo": [
+        "graphPlan.overlays.lines",
+        "graphPlan.axisTickValues.x"
+      ]
+    },
+    {
+      "id": "C",
+      "condition": "원본의 C와 y축 눈금 -4",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]",
+        "graphPlan.axisTickValues.y"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "원본의 색칠한 삼각형 ACB(선분 AC, CB 포함)",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 거친 스캔 그래프를 같은 구성의 깨끗한 그래프로 다시 그린다. A, B 좌표와 f(x)의 식은 쓰지 않는다."
+  ]
+}

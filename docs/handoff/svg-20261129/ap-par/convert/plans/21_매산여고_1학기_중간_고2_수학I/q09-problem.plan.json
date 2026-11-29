@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      3,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-9/4",
+          "3"
+        ],
+        "label": "y=3^{-x}+1"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "89/9"
+        ],
+        "domain": [
+          "-6",
+          "1"
+        ],
+        "label": "y=3^x+\\frac{a}{9}"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "10"
+        },
+        {
+          "id": "B",
+          "x": "-9/2",
+          "y": "0"
+        },
+        {
+          "id": "C",
+          "x": "1/2",
+          "y": "0"
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "두 곡선 y=3^(-x)+1, y=3^x+a/9의 교점 A와 x축 위의 두 점 B, C로 삼각형 ABC를 만들었다.",
+  "accessibilityDescription": "왼쪽에서 오른쪽으로 내려가는 곡선 y=3^(-x)+1과 오른쪽으로 올라가는 곡선 y=3^x+a/9가 점 A에서 만난다. x축 위의 B, C와 A를 이은 삼각형 ABC가 색칠되어 있고 원점 O는 B와 C 사이에 있다.",
+  "newVisualInformation": [
+    "원본의 두 곡선, 교점 A, x축 위 B, O, C와 색칠한 삼각형 ABC를 그대로 옮긴다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "그림과 같이 두 곡선 $y=3^{-x}+1$, $y=3^x+\\frac{a}{9}$의 교점을 $A$라 하자. 삼각형 $ABC$의 높이가 밑변의 길이의 2배일 때, 삼각형 $ABC$의 넓이가 25가 되도록 하는 양수 $a$의 값을 구하면? (단, $O$는 원점이고, 점 $B$와 점 $C$는 $x$축 위의 점이다.) [4.1점]<br><img src=\"assets/images/21_매산여고_1학기_중간_고2_수학I/q09.png\" class=\"exam-img\" data-archive-mobile-figure=\"true\" alt=\"두 곡선 y=3^(−x)+1과 y=3^x+a/9가 A에서 만난다. B와 C는 x축 위에 있고, 삼각형 ABC의 내부와 A에서 x축까지의 높이를 표시한다.\">",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

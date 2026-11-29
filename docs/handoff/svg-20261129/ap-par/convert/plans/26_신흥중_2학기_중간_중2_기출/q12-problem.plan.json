@@ -1,0 +1,324 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Xr",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "Xr"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "25"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "130"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "80"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Qe",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "27",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Pa",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "Xr"
+        ],
+        "args": {
+          "length": {
+            "kind": "rational",
+            "numerator": "25",
+            "denominator": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "25"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "Pa",
+    "Qe"
+  ],
+  "displaySegments": [
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sBA",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "Pa"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEQ",
+      "refs": [
+        "E",
+        "Qe"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "Pa",
+    "Qe"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eq",
+        "count": 1,
+        "segments": [
+          "sCB",
+          "sBD",
+          "sDA"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aC",
+        "refs": [
+          "D",
+          "C",
+          "B"
+        ],
+        "value": 25,
+        "noLabel": true,
+        "style": "ARC"
+      },
+      {
+        "id": "aADE",
+        "refs": [
+          "E",
+          "D",
+          "A"
+        ],
+        "value": 75,
+        "label": "75",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 400
+  },
+  "caption": "C, B, A가 한 직선 위에, C, D, E가 다른 한 직선 위에 있고 AD=DB=BC, ∠ADE=75°이다.",
+  "accessibilityDescription": "왼쪽 점 C에서 오른쪽 위로 뻗은 직선 위에 B, A가 차례로 있고, C에서 오른쪽으로 뻗은 직선 위에 D, E가 차례로 있다. 선분 BD, DA를 그었고 CB, BD, DA에 같은 길이 눈금이 있다. D에서 DE와 DA 사이 각은 75도이고 C의 각에는 호만 있다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "C, B, A는 한 직선 위, C, D, E는 한 직선 위 (두 직선은 A, E 너머로 뻗음)",
+      "mappedTo": [
+        "sCB",
+        "sBA",
+        "sAP",
+        "sCD",
+        "sDE",
+        "sEQ"
+      ]
+    },
+    {
+      "id": "equal",
+      "condition": "AD=DB=BC",
+      "mappedTo": [
+        "eq"
+      ]
+    },
+    {
+      "id": "angle",
+      "condition": "∠ADE=75°, 구하는 ∠ACD에는 호만 (대표 배치 ∠ACD=25°)",
+      "mappedTo": [
+        "aADE",
+        "aC"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위쪽이 잘리고 각 값이 잘린 원본을 75° 값과 같은 길이 눈금이 모두 보이게 다시 그린다. 정답 25°는 쓰지 않는다."
+  ],
+  "sourceQuote": "$\\overline{AD}=\\overline{DB}=\\overline{BC}$이고 $\\angle ADE=75^\\circ$일 때"
+}

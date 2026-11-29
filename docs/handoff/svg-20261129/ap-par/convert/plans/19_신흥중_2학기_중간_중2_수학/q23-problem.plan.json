@@ -1,0 +1,46 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "12"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "POLAR_POINT", "inputs": ["C", "B"], "args": {"length": {"kind": "integer", "value": "8"}, "angleDeg": {"kind": "integer", "value": "65"}, "turn": "CW"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "DIVISION_POINT", "inputs": ["A", "C"], "args": {"m": {"kind": "integer", "value": "1"}, "n": {"kind": "integer", "value": "3"}, "mode": "INTERNAL"}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "DIVISION_POINT", "inputs": ["B", "C"], "args": {"m": {"kind": "integer", "value": "2"}, "n": {"kind": "integer", "value": "1"}, "mode": "INTERNAL"}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": ["A", "B", "C", "D", "E"],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBE", "refs": ["B", "E"]},
+    {"id": "sEC", "refs": ["E", "C"]},
+    {"id": "sAD", "refs": ["A", "D"]},
+    {"id": "sDC", "refs": ["D", "C"]},
+    {"id": "sDE", "refs": ["D", "E"]}
+  ],
+  "coordinateCanvas": {"width": 600, "height": 460},
+  "planeMarks": {
+    "dimensions": [
+      {"id": "dAD", "from": "A", "to": "D", "label": "2", "unit": "cm", "side": "RIGHT", "style": "BRACE", "offset": "AUTO"},
+      {"id": "dDC", "from": "D", "to": "C", "label": "6", "unit": "cm", "side": "RIGHT", "style": "BRACE", "offset": "AUTO"},
+      {"id": "dEC", "from": "E", "to": "C", "label": "4", "unit": "cm", "side": "BELOW", "style": "BRACE"}
+    ],
+    "angles": [
+      {"id": "aA", "refs": ["B", "A", "C"], "value": 74.93, "noLabel": true, "arcs": 1, "equalGroup": 1, "factRole": "GIVEN"},
+      {"id": "aE", "refs": ["D", "E", "C"], "value": 74.93, "noLabel": true, "arcs": 1, "equalGroup": 1, "factRole": "GIVEN"}
+    ]
+  },
+  "caption": "삼각형 ABC에서 변 AC 위의 점 D와 변 BC 위의 점 E를 이은 선분 DE",
+  "accessibilityDescription": "삼각형 ABC에서 D는 변 AC 위, E는 변 BC 위의 점이고 선분 DE를 그었다. 각 A와 각 DEC에 같은 각 표시가 있고 AD는 2cm, DC는 6cm, EC는 4cm이다.",
+  "sourceConditions": [
+    {"id": "src-q23", "condition": "삼각형 ABC에서 ∠A=∠DEC, AD=2cm, DC=6cm, EC=4cm", "mappedTo": "mathPlan.nodes;planeMarks.angles;planeMarks.dimensions"},
+    {"id": "src-figure", "condition": "원본 그림: 꼭짓점 A와 E에 같은 각 점 표시, AC 위 2cm·6cm 곡선 치수, 선분 DE", "mappedTo": "displaySegments;planeMarks"}
+  ],
+  "newVisualInformation": [
+    "원본에서 같은 각을 점으로 표시한 것을 같은 모양의 각 표시로 바꾸고, 잘린 EC=4cm 라벨을 보인다. 원본에 없는 선분 BD와 문자 x는 넣지 않는다."
+  ]
+}

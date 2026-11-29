@@ -1,0 +1,273 @@
+{
+ "capability": "construction-spike-v1",
+ "mathPlan": {
+  "schemaVersion": "construction-spike-v1",
+  "realization": {
+   "recipeId": "PLANE_FIGURE_v1",
+   "unit": "source-length",
+   "reflectionEquivalent": false
+  },
+  "nodes": [
+   {
+    "id": "B",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "0"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "C",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "7"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "A",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "7",
+       "denominator": "5"
+      },
+      {
+       "kind": "rational",
+       "numerator": "24",
+       "denominator": "5"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "D",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "rational",
+       "numerator": "42",
+       "denominator": "5"
+      },
+      {
+       "kind": "rational",
+       "numerator": "24",
+       "denominator": "5"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "E",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "5"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "F",
+    "op": "SOURCE_POINT",
+    "inputs": [],
+    "args": {
+     "coordinates": [
+      {
+       "kind": "integer",
+       "value": "2"
+      },
+      {
+       "kind": "integer",
+       "value": "0"
+      }
+     ]
+    },
+    "outputType": "POINT",
+    "factRole": "GIVEN"
+   }
+  ]
+ },
+ "displayLines": [],
+ "displayCircles": [],
+ "displayPoints": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "displaySegments": [
+  {
+   "id": "sAB",
+   "refs": [
+    "A",
+    "B"
+   ]
+  },
+  {
+   "id": "sBF",
+   "refs": [
+    "B",
+    "F"
+   ]
+  },
+  {
+   "id": "sFE",
+   "refs": [
+    "F",
+    "E"
+   ]
+  },
+  {
+   "id": "sEC",
+   "refs": [
+    "E",
+    "C"
+   ]
+  },
+  {
+   "id": "sCD",
+   "refs": [
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "sAD",
+   "refs": [
+    "A",
+    "D"
+   ]
+  },
+  {
+   "id": "sAE",
+   "refs": [
+    "A",
+    "E"
+   ]
+  },
+  {
+   "id": "sDF",
+   "refs": [
+    "D",
+    "F"
+   ]
+  }
+ ],
+ "planeMarks": {
+  "angles": [
+   {
+    "id": "aA1",
+    "refs": [
+     "B",
+     "A",
+     "E"
+    ],
+    "value": 53,
+    "arcs": 1,
+    "equalGroup": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aA2",
+    "refs": [
+     "E",
+     "A",
+     "D"
+    ],
+    "value": 53,
+    "arcs": 1,
+    "equalGroup": 1,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aD1",
+    "refs": [
+     "A",
+     "D",
+     "F"
+    ],
+    "value": 37,
+    "arcs": 2,
+    "equalGroup": 2,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   },
+   {
+    "id": "aD2",
+    "refs": [
+     "F",
+     "D",
+     "C"
+    ],
+    "value": 37,
+    "arcs": 2,
+    "equalGroup": 2,
+    "side": "INNER",
+    "factRole": "GIVEN"
+   }
+  ],
+  "expressionLabels": [
+   {
+    "id": "tAB",
+    "ownerSegment": "sAB",
+    "text": "x"
+   },
+   {
+    "id": "tAD",
+    "ownerSegment": "sAD",
+    "text": "y"
+   }
+  ]
+ },
+ "caption": "평행사변형 ABCD에서 각 A와 각 D의 이등분선이 변 BC와 만나는 점 E, F.",
+ "accessibilityDescription": "평행사변형 ABCD에서 변 AB의 길이는 x, 변 AD의 길이는 y이다. A에서 그은 각의 이등분선은 E에서, D에서 그은 각의 이등분선은 F에서 변 BC와 만나고, 아래 변 위의 점은 왼쪽부터 B, F, E, C 순서이다.",
+ "coordinateCanvas": {
+  "width": 480,
+  "height": 340
+ }
+}

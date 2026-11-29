@@ -1,0 +1,58 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "L1", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "4"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "L2", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "9"}, {"kind": "integer", "value": "4"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "M1", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "M2", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "15", "denominator": "2"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "E", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "6", "denominator": "5"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "rational", "numerator": "6", "denominator": "5"}, {"kind": "integer", "value": "4"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Cx", "op": "TRANSLATE_POINT", "inputs": ["C"], "args": {"dx": {"kind": "integer", "value": "-1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Ca", "op": "POLAR_POINT", "inputs": ["C", "Cx"], "args": {"length": {"kind": "integer", "value": "1"}, "angleDeg": {"kind": "integer", "value": "54"}, "turn": "CW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lL", "op": "LINE_THROUGH", "inputs": ["L1", "L2"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lCA", "op": "LINE_THROUGH", "inputs": ["C", "Ca"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "A", "op": "LINE_INTERSECTION", "inputs": ["lL", "lCA"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "Ax", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": {"dx": {"kind": "integer", "value": "-1"}, "dy": {"kind": "integer", "value": "0"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Ab", "op": "POLAR_POINT", "inputs": ["A", "Ax"], "args": {"length": {"kind": "integer", "value": "1"}, "angleDeg": {"kind": "integer", "value": "42"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Cb", "op": "POLAR_POINT", "inputs": ["C", "Cx"], "args": {"length": {"kind": "integer", "value": "1"}, "angleDeg": {"kind": "integer", "value": "18"}, "turn": "CW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lAB", "op": "LINE_THROUGH", "inputs": ["A", "Ab"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "lCB", "op": "LINE_THROUGH", "inputs": ["C", "Cb"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "B", "op": "LINE_INTERSECTION", "inputs": ["lAB", "lCB"], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "T1", "op": "POLAR_POINT", "inputs": ["A", "C"], "args": {"length": {"kind": "rational", "numerator": "3", "denominator": "2"}, "angleDeg": {"kind": "integer", "value": "180"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "T2", "op": "POLAR_POINT", "inputs": ["C", "A"], "args": {"length": {"kind": "rational", "numerator": "3", "denominator": "2"}, "angleDeg": {"kind": "integer", "value": "180"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E", "L1", "L2", "M1", "M2", "T1", "T2"],
+  "hiddenPointNames": ["L1", "L2", "M1", "M2", "T1", "T2"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id": "sL", "refs": ["L1", "L2"]},
+    {"id": "sM", "refs": ["M1", "M2"]},
+    {"id": "sT", "refs": ["T1", "T2"]},
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]}
+  ],
+  "planeMarks": {
+    "angles": [
+      {"id": "aB", "refs": ["A", "B", "C"], "value": 60, "factRole": "CONCLUSION"}
+    ],
+    "textLabels": [
+      {"id": "tl", "at": [9.5, 4], "text": "l"},
+      {"id": "tm", "at": [9.5, 0], "text": "m"}
+    ]
+  },
+  "caption": "평행한 두 직선 l, m 위에 각각 점 D, A와 점 E, C가 있고, 직선 AC 왼쪽의 점 B가 A, C와 이어져 있으며 ∠ABC에 호가 표시되어 있다.",
+  "sourceConditions": [
+    {"id": "c1", "condition": "l∥m, ∠DAC:∠DAB=3:1, ∠ACE:∠BCE=3:1 (비율은 발문 조건, 그림에는 각 값을 적지 않음)", "mappedTo": ["mathPlan.nodes", "displaySegments", "planeMarks", "caption"]}
+  ],
+  "newVisualInformation": [],
+  "coordinateCanvas": {"width": 560, "height": 400},
+  "sourceQuote": "다음 그림에서 l∥ m이고 ∠DAC:∠DAB=3:1, ∠ACE:∠BCE=3:1일 때, ∠ABC의 크기는?",
+  "accessibilityDescription": "위쪽 직선 l 위에 왼쪽부터 점 D, A가 있고 아래쪽 직선 m 위에 왼쪽부터 점 E, C가 있다. 직선 AC가 두 평행선을 비스듬히 가로지르고, 두 직선 사이 왼쪽의 점 B가 A, C와 선분으로 이어져 있으며 ∠ABC에 각 표시가 있다."
+}

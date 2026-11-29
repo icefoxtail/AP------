@@ -1,0 +1,1 @@
+for(const f of process.argv.slice(2)){global.window={};eval(require("fs").readFileSync(f,"utf8"));for(const q of window.examData.questions.filter(q=>q.answer))console.log(f.slice(-20),q.id,q.answer,"\n",q.solution)}

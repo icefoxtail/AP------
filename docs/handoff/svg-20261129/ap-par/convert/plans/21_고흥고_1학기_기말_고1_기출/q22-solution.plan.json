@@ -1,0 +1,345 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P1",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "P",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P2",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "P1",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lPP2",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "P",
+          "P2"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lPP2",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "lTP1",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "T",
+          "P1"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lTP1",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P",
+    "T",
+    "U",
+    "P1",
+    "P2"
+  ],
+  "pointNames": {
+    "P1": "P_1",
+    "P2": "P_2"
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sPT",
+      "refs": [
+        "P",
+        "T"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sTU",
+      "refs": [
+        "T",
+        "U"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sUP",
+      "refs": [
+        "U",
+        "P"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sTP2",
+      "refs": [
+        "T",
+        "P2"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sUP1",
+      "refs": [
+        "U",
+        "P1"
+      ],
+      "dashed": true
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "C",
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eP",
+        "count": 1,
+        "segments": [
+          "sAP",
+          "sPB"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lenCA",
+        "ownerSegment": "sCA",
+        "text": "6",
+        "unit": "m",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "6",
+        "unit": "m",
+        "side": "RIGHT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 560
+  },
+  "caption": "P를 CA, BC에 차례로 대칭이동한 P₁, P₂를 이용하면 최단 경로 P→T→U→P의 길이는 PP₂=3√10 m이다.",
+  "accessibilityDescription": "직각을 낀 두 변 CA, AB가 6m인 직각이등변삼각형에서 AB의 중점 P를 출발해 BC 위의 T, CA 위의 U를 지나 P로 돌아오는 경로가 굵게 그려져 있다. P를 CA에 대칭이동한 P1과 그 점을 BC에 대칭이동한 P2로 이어지는 점선이 경로를 펼쳐 보인다.",
+  "sourceQuote": "직각을 낀 두 변의 길이가 $6\\text{ m}$인 직각이등변삼각형이 있다. 변 $AB$의 중점 $P$에서 출발하여 변 $BC$와 변 $CA$ 위의 한 점을 지나 다시 $P$ 지점에 돌아올 때",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본: 직각이등변삼각형 ABC, CA=AB=6m, A가 직각, P는 AB의 중점",
+      "mappedTo": [
+        "C",
+        "A",
+        "B",
+        "P",
+        "rA",
+        "eP",
+        "lenCA",
+        "dAB"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "해설: P를 CA에 대칭이동한 P₁(6,-3), P₁을 BC에 대칭이동한 P₂(-3,6)",
+      "mappedTo": [
+        "P1",
+        "P2",
+        "sUP1",
+        "sTP2"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "최단 경로 P→T(15/4,15/4)→U(5,0)→P, 길이 PP₂=3√10",
+      "mappedTo": [
+        "T",
+        "U",
+        "sPT",
+        "sTU",
+        "sUP"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 삼각형, 6m 표시, P의 같은 길이 표시와 점선 경로를 옮겼다.",
+    "해설의 대칭점 P₁, P₂와 펼친 직선, 실제 접점 T, U를 더했다."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-3",
+      "3",
+      "-3/4"
+    ],
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -5,
+      3
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-3"
+      ]
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "y"
+    }
+  },
+  "caption": "좌표평면 위에 위로 볼록한 포물선이 그려져 있다.",
+  "accessibilityDescription": "좌표평면 위에 위로 볼록한 포물선 f(x)가 그려져 있다. 포물선의 꼭짓점은 x축 위의 2이고, y축과는 -3에서 만난다. 원점 O가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "아래 그림은 이차함수 $y = ax^2$의 그래프를 $x$축의 방향으로 평행이동한 그래프이다. 상수 $a$의 값은? [4점]",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "c1",
+      "condition": "y=ax^2를 x축 방향으로 평행이동하여 꼭짓점이 (2,0), y절편이 (0,-3)인 포물선"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점의 x좌표 2",
+    "포물선이 y축과 만나는 점의 y좌표 -3"
+  ]
+}

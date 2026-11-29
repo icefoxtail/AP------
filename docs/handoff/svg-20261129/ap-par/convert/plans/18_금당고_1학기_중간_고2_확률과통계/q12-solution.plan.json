@@ -1,0 +1,49 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 6,
+      "rows": 3
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        6,
+        3
+      ],
+      "P": [
+        4,
+        1
+      ],
+      "Q": [
+        4,
+        2
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "forbidden": [
+      [
+        "P",
+        "Q"
+      ]
+    ],
+    "counts": true
+  },
+  "caption": "구간 PQ를 끊어 놓고 A에서 각 교차점까지 가는 최단 경로의 수를 적었다. 전체 84가지 중 PQ를 지나는 5×3=15가지를 빼면 B에는 69가 적히고 정답은 ②이다.",
+  "accessibilityDescription": "가로 6칸, 세로 3칸의 도로망에서 왼쪽 아래 A, 오른쪽 위 B가 있고, 세로 도로 PQ가 점선으로 끊겨 있으며 교차점마다 A에서 오는 최단 경로의 수가 적혀 있다.",
+  "newVisualInformation": [
+    "끊긴 구간 PQ를 점선으로 표시",
+    "교차점별 최단 경로의 수"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "오른쪽 그림은 두 지점 $A, B$ 사이에 같은 간격으로 이루어진 도로망을 나타낸 것이다. $A$에서 $\\overline{PQ}$를 지나지 않고 $B$로 가는 최단 경로의 수를 구하여라. (4점)<br><img src=\"assets/images/18_금당고_1학기_중간_고2_확률과통계/q12.png\" class=\"question-img\" alt=\"문제 12 그림\">",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

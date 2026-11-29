@@ -1,0 +1,254 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "533",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "113",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "226",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "589",
+              "denominator": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1559",
+              "denominator": "10"
+            },
+            {
+              "kind": "rational",
+              "numerator": "569",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1559",
+              "denominator": "20"
+            },
+            {
+              "kind": "rational",
+              "numerator": "569",
+              "denominator": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "M",
+    "P1",
+    "P2"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "P1",
+    "P2"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sAP1",
+      "refs": [
+        "A",
+        "P1"
+      ]
+    },
+    {
+      "id": "sP1P2",
+      "refs": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "sP2B",
+      "refs": [
+        "P2",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "193",
+        "unit": "m",
+        "side": "ABOVE",
+        "style": "ARROW",
+        "offset": 2
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tP1",
+        "at": "P1",
+        "text": "105.9 m",
+        "labelKind": "TEXT",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tP2",
+        "at": "P2",
+        "text": "181.7 m",
+        "labelKind": "TEXT",
+        "anchor": "SW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tB",
+        "at": "B",
+        "text": "총거리 305.0 m",
+        "labelKind": "TEXT",
+        "anchor": "E",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tB2",
+        "at": [
+          196,
+          101
+        ],
+        "text": "도보 4분, 자전거 1분",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tA",
+        "at": "A",
+        "text": "풍덕중학교",
+        "labelKind": "TEXT",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 500
+  },
+  "caption": "풍덕중학교 입구 A에서 홈플러스 입구 B까지의 직선 거리 193 m, 중점 M, 도로를 따라가는 경로",
+  "accessibilityDescription": "A와 B를 잇는 굵은 선분 위에 중점 M이 있고, 선분 바깥쪽 치수선에 193 m가 적혀 있다. A에서 오른쪽 점(105.9 m), 왼쪽 위 점(181.7 m)을 거쳐 B로 가는 꺾인 도로 경로가 있고 B 옆에 총거리 305.0 m, 도보 4분, 자전거 1분이 적혀 있다.",
+  "sourceQuote": "풍덕중학교 입구 $(A)$에서 홈플러스 입구 $(B)$까지 거리에 관한 그림이다. 점 $M$은 선분 $AB$의 중점",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원본 지도 캡처의 A, M, B와 직선 거리 193 m 치수선, 길 찾기 경로의 두 꺾인 점과 누적 거리 105.9 m, 181.7 m, 총거리 305.0 m(도보 4분, 자전거 1분)를 원본 위치·축척대로 옮긴다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.dimensions",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "M은 AB의 중점이다. BM=96.5 m는 보기 판단 대상이라 쓰지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes.M"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "뭉개진 지도 배경·읽히지 않는 지명은 빼고, 읽히는 학교 이름과 거리 정보만 또렷하게 옮겼다."
+  ]
+}

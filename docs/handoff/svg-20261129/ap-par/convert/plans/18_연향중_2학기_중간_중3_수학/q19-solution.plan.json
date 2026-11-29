@@ -1,0 +1,373 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "정육면체의 BMN"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "unit": "cm",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 8,
+              "depth": 8
+            },
+            "height": 8,
+            "names": "FGHEBCDA",
+            "points": [
+              {
+                "id": "M",
+                "at": {
+                  "edge": [
+                    "C",
+                    "G"
+                  ],
+                  "t": "1/2"
+                }
+              },
+              {
+                "id": "N",
+                "at": {
+                  "edge": [
+                    "C",
+                    "D"
+                  ],
+                  "t": "1/2"
+                }
+              },
+              {
+                "id": "K",
+                "at": {
+                  "midpoint": [
+                    "M",
+                    "N"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "from": "B",
+            "to": "M",
+            "style": "AUTO",
+            "role": "REF"
+          },
+          {
+            "from": "B",
+            "to": "N",
+            "style": "AUTO",
+            "role": "REF"
+          },
+          {
+            "from": "M",
+            "to": "N",
+            "style": "AUTO",
+            "role": "REF"
+          },
+          {
+            "from": "B",
+            "to": "K",
+            "style": "AUTO",
+            "role": "REF"
+          },
+          {
+            "from": "K",
+            "to": "M",
+            "style": "AUTO",
+            "role": "REF"
+          }
+        ],
+        "dims": [
+          {
+            "edge": "FG"
+          },
+          {
+            "from": "M",
+            "to": "N"
+          },
+          {
+            "from": "B",
+            "to": "K"
+          }
+        ],
+        "marks": {
+          "rightAngles": [
+            {
+              "at": "K",
+              "refs": [
+                "B",
+                "M"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "삼각형 BMN의 높이"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "M",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "N",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "4"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "K",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "2"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "6"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "B",
+          "M",
+          "N",
+          "K"
+        ],
+        "displayLines": [],
+        "displaySegments": [
+          {
+            "id": "sBM",
+            "refs": [
+              "B",
+              "M"
+            ]
+          },
+          {
+            "id": "sBN",
+            "refs": [
+              "B",
+              "N"
+            ]
+          },
+          {
+            "id": "sMN",
+            "refs": [
+              "M",
+              "N"
+            ]
+          },
+          {
+            "id": "sBK",
+            "refs": [
+              "B",
+              "K"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rK",
+            "refs": [
+              "B",
+              "K",
+              "M"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "equalBM",
+              "count": 1,
+              "segments": [
+                "sBM",
+                "sBN"
+              ]
+            }
+          ],
+          "expressionLabels": [
+            {
+              "id": "lenBM",
+              "ownerSegment": "sBM",
+              "text": "4√5"
+            },
+            {
+              "id": "lenMN",
+              "ownerSegment": "sMN",
+              "text": "4√2"
+            },
+            {
+              "id": "lenBK",
+              "ownerSegment": "sBK",
+              "text": "6√2"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 500,
+          "height": 430
+        }
+      }
+    }
+  ],
+  "caption": "정육면체의 중점 M,N으로 만든 삼각형과 수선 BK의 실측 관계로 넓이 24cm²를 구한다.",
+  "sourceQuote": "삼각형 BMN의 넓이는 (1/2)×4√2×6√2=24cm²이다.",
+  "sourceConditions": [
+    {
+      "id": "solid",
+      "condition": "CG와 CD의 중점 M,N 및 정육면체 BMN을 실선·점선으로 표시한다.",
+      "mappedTo": [
+        "panels"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "별도 평면 패널에서 BM=BN=4√5, MN=4√2, BK=6√2, BK⊥MN을 보인다.",
+      "mappedTo": [
+        "panels"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "노이즈로 도형이 불분명한 원본 대신 엔진으로 다시 그린다. 꼭짓점 이름은 원본과 같다(윗면 A·B·C·D, 아랫면 E·F·G·H, M은 CG의 중점, N은 CD의 중점, FG=8cm).",
+    "해설 그림이므로 MN의 중점 K와 높이 BK, 길이 4√5, 4√2, 6√2를 둘째 패널에 보인다."
+  ]
+}

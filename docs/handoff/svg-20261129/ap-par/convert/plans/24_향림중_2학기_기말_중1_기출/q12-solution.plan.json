@@ -1,0 +1,105 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 12,
+        "depth": 8
+      },
+      "height": 3,
+      "names": "........"
+    }
+  ],
+  "segments": [
+    {
+      "from": "#b1",
+      "to": "#b3",
+      "style": "AUTO",
+      "role": "REF"
+    },
+    {
+      "from": "#t0",
+      "to": "#b1",
+      "style": "AUTO",
+      "role": "REF"
+    },
+    {
+      "from": "#t0",
+      "to": "#b3",
+      "style": "AUTO",
+      "role": "REF"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "#t0",
+        "#b1",
+        "#b3"
+      ]
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "label": "12"
+    },
+    {
+      "edge": [
+        "#b0",
+        "#b3"
+      ],
+      "label": "8"
+    },
+    {
+      "edge": [
+        "#b0",
+        "#t0"
+      ],
+      "label": "3"
+    }
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "#b0",
+        "refs": [
+          "#b1",
+          "#b3"
+        ]
+      }
+    ]
+  },
+  "caption": "가로 12cm, 세로 8cm, 높이 3cm인 직육면체 그릇에 남은 물은 직각을 낀 두 변이 12cm, 8cm인 직각삼각형을 밑면으로 하고 높이가 3cm인 삼각뿔이다.",
+  "accessibilityDescription": "직육면체 그릇의 한 꼭짓점에서 만나는 세 모서리 12cm, 8cm, 3cm가 표시되어 있고, 그 꼭짓점을 포함하는 삼각뿔 모양의 남은 물의 윗면이 칠해져 있다.",
+  "sourceQuote": "그릇을 기울여 물을 흘려보냈더니 오른쪽 그림과 같이 물이 남았다.",
+  "sourceConditions": [
+    {
+      "id": "box",
+      "condition": "원본 직육면체: 한 꼭짓점의 세 모서리 8cm, 12cm, 3cm",
+      "mappedTo": [
+        "solids",
+        "dims"
+      ]
+    },
+    {
+      "id": "water",
+      "condition": "원본의 색칠한 남은 물: 그 꼭짓점을 포함하는 삼각뿔",
+      "mappedTo": [
+        "segments",
+        "highlights",
+        "marks"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "위쪽이 잘린 원본 대신 그릇 전체와 남은 물(삼각뿔)을 함께 그려 밑면의 직각과 높이를 보인다."
+  ]
+}

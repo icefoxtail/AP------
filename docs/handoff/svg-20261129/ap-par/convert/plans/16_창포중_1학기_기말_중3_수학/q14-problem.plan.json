@@ -1,0 +1,122 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-1/2",
+          "5/2"
+        ],
+        "label": "y=-2x+4"
+      }
+    ],
+    "viewport": [
+      -1,
+      3,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "2"
+        },
+        {
+          "id": "Q",
+          "x": "1",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "PR",
+          "from": "P",
+          "to": "R"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "P",
+            "Q",
+            "O",
+            "R"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "R",
+          "from": [
+            "O",
+            "P"
+          ]
+        },
+        {
+          "at": "Q",
+          "from": [
+            "O",
+            "P"
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "직선 y=-2x+4 위의 점 P와 x축 위의 Q, y축 위의 R로 만든 직사각형 PQOR이다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "P는 일차함수 y=-2x+4의 그래프 위의 점",
+      "mappedTo": [
+        "l",
+        "P"
+      ]
+    },
+    {
+      "id": "rect",
+      "condition": "Q는 P와 x좌표가 같은 x축 위의 점, R은 P와 y좌표가 같은 y축 위의 점, PQOR은 직사각형",
+      "mappedTo": [
+        "Q",
+        "R",
+        "PQ",
+        "PR",
+        "rect"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본에서 잘린 O, Q 이름을 다시 보이고 원본의 두 직각 표시와 직사각형 음영을 그대로 옮긴다.",
+    "P의 좌표와 둘레(정답)는 쓰지 않는다."
+  ],
+  "sourceQuote": "점 $P$는 일차함수 $y=-2x+4$의 그래프 위의 점이고, $P$와 $Q$의 $x$좌표는 같고 $Q$는 $x$축 위의 점이며 $P$와 $R$의 $y$좌표는 같고 $R$은 $y$축 위의 점이다."
+}

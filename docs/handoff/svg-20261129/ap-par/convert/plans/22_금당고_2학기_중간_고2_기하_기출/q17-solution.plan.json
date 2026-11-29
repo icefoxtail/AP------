@@ -1,0 +1,25 @@
+{
+  "capability": "ellipse-figure-v1",
+  "sourceQuote": "쌍곡선 $4x^2-y^2=15$ 위의 점 $(2,1)$에서 그은 접선이 두 점근선과 만나는 점을 각각 $A,B$라고 할 때, 삼각형 $OAB$의 무게중심",
+  "conic": {"kind": "HYPERBOLA", "center": ["0", "0"], "aSquared": "15/4", "bSquared": "15", "transverse": "X", "label": "4x^2-y^2=15"},
+  "points": [
+    {"id": "O", "kind": "ORIGIN"},
+    {"id": "P", "kind": "ON_CONIC", "x": "2", "sign": "POS", "coordinates": true},
+    {"id": "A", "kind": "LINE_LINE", "lines": ["k1", "s2"], "coordinates": true},
+    {"id": "B", "kind": "LINE_LINE", "lines": ["k1", "s1"], "coordinates": true},
+    {"id": "G", "kind": "POINT", "x": "4/3", "y": "2/3", "coordinates": true}
+  ],
+  "lines": [
+    {"id": "s1", "role": "ASYMPTOTE", "sign": 1, "dashed": true, "label": "y=2x"},
+    {"id": "s2", "role": "ASYMPTOTE", "sign": -1, "dashed": true, "label": "y=-2x"},
+    {"id": "k1", "slope": "8", "intercept": "-15", "tangent": true, "label": "8x-y=15"}
+  ],
+  "polygons": [
+    {"id": "tri", "points": ["O", "A", "B"], "fill": "LIGHT"}
+  ],
+  "caption": "점 (2, 1)에서의 접선 8x-y=15가 점근선 y=-2x, y=2x와 만나는 점은 A(3/2, -3), B(5/2, 5)이고, 삼각형 OAB의 무게중심은 G(4/3, 2/3)이다.",
+  "accessibilityDescription": "좌우로 열린 쌍곡선 4x²-y²=15와 점선 점근선 y=2x, y=-2x가 있고, 오른쪽 가지 위의 점 P(2, 1)에서의 접선 8x-y=15가 아래 점근선과 A(3/2, -3), 위 점근선과 B(5/2, 5)에서 만난다. 원점 O, A, B로 이루어진 삼각형이 칠해져 있고 그 무게중심 G(4/3, 2/3)이 표시되어 있다.",
+  "newVisualInformation": [
+    "원본 해설 그림의 쌍곡선과 식 라벨, 점선 점근선, 점 (2, 1)에서의 접선, 교점 A, B, 원점 O를 옮기고, 풀이가 쓰는 접선의 식, 점근선의 식, A, B의 좌표, 삼각형 OAB와 무게중심 G(4/3, 2/3)을 함께 보인다."
+  ]
+}

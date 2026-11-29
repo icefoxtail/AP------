@@ -1,0 +1,361 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "평행한 두 직선 l, m이 한 직선과 만나서 생기는 여덟 개의 각 a, b, c, d, e, f, g, h를 나타낸 그림이다.",
+  "accessibilityDescription": "가로로 평행한 두 직선 l(위)과 m(아래)을 오른쪽 위로 기운 직선 하나가 지난다. 위 교점에서 오른쪽 위가 a, 왼쪽 위가 b, 왼쪽 아래가 c, 오른쪽 아래가 d이고, 아래 교점에서 오른쪽 위가 e, 왼쪽 위가 f, 왼쪽 아래가 g, 오른쪽 아래가 h이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "l∥m이고 한 직선이 두 직선과 만난다. 직선 이름 l, m은 오른쪽 끝에 있다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.textLabels"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "원본 위 교점의 각 a(오른쪽 위), c(왼쪽 아래), d(오른쪽 아래)와 잘려 보이지 않는 b(왼쪽 위), 아래 교점의 f(왼쪽 위), e(오른쪽 위), g(왼쪽 아래), h(오른쪽 아래).",
+      "mappedTo": [
+        "planeMarks.angles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 윗부분이 잘려 가려진 a와 b의 이름을 원본 배치대로 다시 보인다. 각의 크기는 쓰지 않는다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "10"
+            },
+            {
+              "kind": "rational",
+              "numerator": "6",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-21",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-28",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "T1",
+    "T2"
+  ],
+  "hiddenPointNames": [
+    "P",
+    "Q",
+    "L1",
+    "L2",
+    "M1",
+    "M2",
+    "T1",
+    "T2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sL",
+      "refs": [
+        "L1",
+        "L2"
+      ]
+    },
+    {
+      "id": "sM",
+      "refs": [
+        "M1",
+        "M2"
+      ]
+    },
+    {
+      "id": "sT",
+      "refs": [
+        "T2",
+        "T1"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "L2",
+          "P",
+          "T1"
+        ],
+        "value": 53.13010235415598,
+        "label": "a",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aB",
+        "refs": [
+          "T1",
+          "P",
+          "L1"
+        ],
+        "value": 126.86989764584402,
+        "label": "b",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aC",
+        "refs": [
+          "L1",
+          "P",
+          "Q"
+        ],
+        "value": 53.13010235415598,
+        "label": "c",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aD",
+        "refs": [
+          "Q",
+          "P",
+          "L2"
+        ],
+        "value": 126.86989764584402,
+        "label": "d",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aE",
+        "refs": [
+          "M2",
+          "Q",
+          "P"
+        ],
+        "value": 53.13010235415598,
+        "label": "e",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aF",
+        "refs": [
+          "P",
+          "Q",
+          "M1"
+        ],
+        "value": 126.86989764584402,
+        "label": "f",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aG",
+        "refs": [
+          "M1",
+          "Q",
+          "T2"
+        ],
+        "value": 53.13010235415598,
+        "label": "g",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aH",
+        "refs": [
+          "T2",
+          "Q",
+          "M2"
+        ],
+        "value": 126.86989764584402,
+        "label": "h",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "nameL",
+        "at": [
+          3.6,
+          0.25
+        ],
+        "text": "l",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "nameM",
+        "at": [
+          3.6,
+          -3.75
+        ],
+        "text": "m",
+        "labelKind": "MATH",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 480
+  }
+}

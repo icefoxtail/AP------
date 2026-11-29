@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const body='D:/AP-par/eng-mono-wt/archive/tools/geometry-equation/production/author-guide-body.md';
+let s=fs.readFileSync(body,'utf8');
+const h='### 3-9-색. 같은 것은 같은 색으로: 색 묶음 (`fill`·`color`·`equalAreas`·`equalAngles`·`segmentColors`)\n';
+if(!s.includes(h))throw Error('h');
+s=s.replace(h,h+'\n**문제 그림은 검정이다 (2026-11-29 원장님: "문제 SVG는 기본 검정색. 색이 아니라 선 굵기나 실선/점선으로 구분.").** 엔진은 문제 그림(렌더 이름에 `problem`이 든 키·plan 파일, `render-problem-figures.mjs`, 또는 plan `figureRole:"problem"`)을 캡처 직전에 무채색으로 바꾼다(`production/problem-mono.mjs`). 색 선·글자·점은 검정(#111), 색 묶음은 선 종류로 갈린다: 가장 굵은 색 선이 실선, 다음부터 긴 점선 → 일점쇄선 → 점선 → 이점쇄선(이미 검정 실선 곡선이 있으면 긴 점선부터, 원래 점선은 그대로, 점선이 된 가는 선은 1.6 이상). 밝은 색 칠은 연회색 → 빗금 → 진회색 → 겹빗금 순이다. plan의 `color`·`fill`은 그대로 써도 된다(같은 색 = 같은 선 종류·같은 음영). 해설 그림은 색을 유지한다. 문제 그림에 꼭 색이 필요하면 plan 최상위 `keepProblemColor:true` 하나만 쓴다. 이유: 시험지는 흑백 인쇄하고, 색 있는 가는 선은 휴대폰에서 안 보였다.\n');
+fs.writeFileSync(body,s);
+const vs='D:/AP-par/eng-mono-wt/docs/agents/visual-svg.md';
+let v=fs.readFileSync(vs,'utf8');
+const old='- 색은 관계를 구분하는 데만 쓴다. 중요한 선은 실선·점선·굵기나 직접 라벨로,';
+if(!v.includes(old))throw Error('v');
+v=v.replace(old,'- **문제 그림은 검정·회색이다 (2026-11-29 원장님).** 선·곡선은 색 대신 굵기와 실선·점선·일점쇄선으로, 영역은 회색 농도·빗금으로 구분한다. 엔진(`problem-mono.mjs`)이 문제 그림을 자동으로 바꾸고 해설 그림은 색을 유지한다. 예외는 plan `keepProblemColor:true` 하나다(AUTHOR_GUIDE 3-9-색). 이유: 흑백 인쇄, 휴대폰에서 색 가는 선이 안 보였다.\n- 색은 해설 그림에서 관계를 구분하는 데만 쓴다. 중요한 선은 실선·점선·굵기나 직접 라벨로,');
+fs.writeFileSync(vs,v);

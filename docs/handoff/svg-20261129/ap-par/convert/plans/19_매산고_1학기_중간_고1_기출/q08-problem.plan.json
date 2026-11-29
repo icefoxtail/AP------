@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -6,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5/2",
+          "-2",
+          "1/2"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "y=f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "callouts": [
+        {
+          "id": "ca",
+          "point": "A",
+          "text": "α",
+          "direction": "SW",
+          "labelKind": "MATH"
+        },
+        {
+          "id": "cb",
+          "point": "B",
+          "text": "β",
+          "direction": "SE",
+          "labelKind": "MATH"
+        }
+      ]
+    }
+  },
+  "caption": "이차함수 y=f(x)의 그래프가 x축과 두 점에서 만나고, 두 x절편을 α, β로 나타낸 그림이다.",
+  "accessibilityDescription": "위로 열린 포물선 y=f(x)가 원점의 왼쪽 α와 오른쪽 β에서 x축과 만나며, y축과는 x축 아래에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원본처럼 아래로 볼록, α<0<β, y절편은 음수. 발문의 α+β=4를 만족하도록 α=-1, β=5인 예시 곡선 f(x)=(x+1)(x-5)/2로 그린다(원본 스캔은 꼭짓점이 y축 왼쪽이라 α+β=4와 어긋나 수학 조건을 따름)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "roots",
+      "condition": "두 x절편에 α, β 이름만 표시하고 수치는 쓰지 않음",
+      "mappedTo": "graphPlan.overlays"
+    }
+  ],
+  "newVisualInformation": [
+    "원본 스캔(회색 배경)을 깨끗한 그래프로 다시 그리고, 그림의 꼭짓점 위치를 발문의 α+β=4와 맞춘다."
+  ]
+}

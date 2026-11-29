@@ -1,0 +1,10 @@
+import {createRequire} from 'module';
+import fs from 'fs';
+const require=createRequire(process.env.GEOMETRY_NODE_MODULES+'/');
+const {chromium}=require('playwright');
+const [,, svg, png]=process.argv;
+const s=fs.readFileSync(svg,'utf8');
+const b=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--disable-gpu']});
+const p=await b.newPage({viewport:{width:1000,height:700}});
+await p.setContent('<body style="margin:0;background:#fff">'+s+'</body>');
+await p.screenshot({path:png,timeout:90000,animations:'disabled',caret:'initial'}); await b.close();
