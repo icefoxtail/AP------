@@ -108,9 +108,9 @@ window.questionBank = [
     "content": "세 점 $\\mathrm{A}(4, 2), \\mathrm{B}(-1, 1), \\mathrm{C}(2, 4)$에 대하여 $\\vec{\\mathrm{PA}} + \\vec{\\mathrm{PB}} + \\vec{\\mathrm{PC}} = \\vec{\\mathrm{CA}}$를 만족시키는 점 $\\mathrm{P}$에 대하여 $|\\vec{\\mathrm{OP}}|$의 값은? (단, $\\mathrm{O}$는 원점)",
     "choices": [
       "3",
-      "\\sqrt{10}",
-      "2\\sqrt{3}",
-      "\\sqrt{13}",
+      "$\\sqrt{10}$",
+      "$2\\sqrt{3}$",
+      "$\\sqrt{13}$",
       "4"
     ],
     "answer": "②",

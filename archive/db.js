@@ -40743,6 +40743,37 @@ window.mainDB = {
       "primaryStandardCourse": "수학(상)"
     },
     {
+      "file": "similar/high/h1/1final/19_강남여고_1학기_기말_고1_유사.js",
+      "school": "강남여고",
+      "topic": "",
+      "grade": "고1",
+      "year": 2019,
+      "semester": "1",
+      "examType": "final",
+      "subject": "수학(상)",
+      "contentType": "유형",
+      "qCount": 25,
+      "rangeStartUnitKey": "H15-SA-02",
+      "rangeStartUnit": "항등식과 나머지정리",
+      "rangeStartUnitOrder": 2,
+      "rangeEndUnitKey": "H15-SA-12",
+      "rangeEndUnit": "도형의 이동",
+      "rangeEndUnitOrder": 12,
+      "courseRanges": [
+        {
+          "standardCourse": "수학(상)",
+          "courseCode": "H15-SA",
+          "rangeStartUnitKey": "H15-SA-02",
+          "rangeStartUnit": "항등식과 나머지정리",
+          "rangeStartUnitOrder": 2,
+          "rangeEndUnitKey": "H15-SA-12",
+          "rangeEndUnit": "도형의 이동",
+          "rangeEndUnitOrder": 12
+        }
+      ],
+      "primaryStandardCourse": "수학(상)"
+    },
+    {
       "file": "similar/high/h1/1mid/19_강남여고_1학기_중간_고1_유사.js",
       "school": "강남여고",
       "topic": "",

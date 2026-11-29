@@ -84,6 +84,9 @@ const context = {
 
 vm.createContext(context);
 context.window = context;
+// apEscapeHtml은 core.js 한 벌(index.html에서 core.js가 먼저 로드된다).
+const coreSource = fs.readFileSync(path.join(root, 'apmath', 'js', 'core.js'), 'utf8');
+vm.runInContext(coreSource.match(/^function apEscapeHtml\([^)]*\) \{[\s\S]*?\n\}/m)[0], context, { filename: 'core.js' });
 vm.runInContext(dashboardSource, context, { filename: 'dashboard.js' });
 vm.runInContext(adminSource, context, { filename: 'dashboard-admin.js' });
 

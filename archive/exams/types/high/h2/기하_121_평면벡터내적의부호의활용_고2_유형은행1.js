@@ -23,11 +23,11 @@ window.questionBank = [
     "wide": false,
     "content": "두 점 $\\mathrm{A}(4, 0), \\mathrm{B}(0, 4)$에 대하여 좌표평면 위의 점 $\\mathrm{P}$가\n$$-4 \\le \\vec{\\mathrm{PA}}\\cdot\\vec{\\mathrm{PB}} \\le 0$$\n을 만족시킬 때, 점 $\\mathrm{P}$가 나타내는 영역의 넓이는?",
     "choices": [
-      "\\pi",
-      "2\\pi",
-      "3\\pi",
-      "4\\pi",
-      "5\\pi"
+      "$\\pi$",
+      "$2\\pi$",
+      "$3\\pi$",
+      "$4\\pi$",
+      "$5\\pi$"
     ],
     "answer": "④",
     "solution": "[선분의 중점을 시점으로 변환] 선분 $\\mathrm{AB}$의 중점을 $\\mathrm{M}$이라 하면 $\\mathrm{M}\\left(\\frac{4+0}{2}, \\frac{0+4}{2}\\right) = (2, 2)$이다.\n[벡터의 분해] 점 $\\mathrm{P}$에 대하여 $\\vec{\\mathrm{PA}} = \\vec{\\mathrm{PM}} + \\vec{\\mathrm{MA}}$, $\\vec{\\mathrm{PB}} = \\vec{\\mathrm{PM}} + \\vec{\\mathrm{MB}}$로 나타낼 수 있다.\n[중점의 성질 이용] $\\mathrm{M}$이 선분 $\\mathrm{AB}$의 중점이므로 $\\vec{\\mathrm{MB}} = -\\vec{\\mathrm{MA}}$이다.\n[내적의 곱셈 공식 전개] $\\vec{\\mathrm{PA}}\\cdot\\vec{\\mathrm{PB}} = (\\vec{\\mathrm{PM}} + \\vec{\\mathrm{MA}})\\cdot(\\vec{\\mathrm{PM}} - \\vec{\\mathrm{MA}}) = |\\vec{\\mathrm{PM}}|^2 - |\\vec{\\mathrm{MA}}|^2$이다.\n[선분 길이의 제곱 계산] $|\\vec{\\mathrm{MA}}|^2 = (4-2)^2 + (0-2)^2 = 2^2 + (-2)^2 = 4 + 4 = 8$이다.\n[부등식에 대입 및 정리] 주어진 부등식에 대입하면 $-4 \\le |\\vec{\\mathrm{PM}}|^2 - 8 \\le 0$이다.\n[거리의 범위 도출] 각 변에 $8$을 더하면 $4 \\le |\\vec{\\mathrm{PM}}|^2 \\le 8$이므로, 거리 $|\\vec{\\mathrm{PM}}|$의 범위는 $2 \\le |\\vec{\\mathrm{PM}}| \\le 2\\sqrt{2}$이다.\n[영역의 기하학적 형태] 점 $\\mathrm{P}$가 나타내는 영역은 중심이 $\\mathrm{M}(2, 2)$이고 반지름의 길이가 $2$ 이상 $2\\sqrt{2}$ 이하인 두 동심원 사이의 원환 영역이다.\n[원환의 넓이 계산] 구하는 영역의 넓이 $S$는 큰 원의 넓이에서 작은 원의 넓이를 뺀 것이므로 $S = \\pi \\times (2\\sqrt{2})^2 - \\pi \\times 2^2 = 8\\pi - 4\\pi = 4\\pi$이다.\n따라서 정답은 ④이다.",

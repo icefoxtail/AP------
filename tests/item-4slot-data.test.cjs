@@ -3,6 +3,8 @@
 //            goal·method 비어 있음, 문항 번호 중복/시험지 문항과 불일치.
 // 시험지가 그사이 수정되어 blob가 달라진 것은 실패가 아니다(다른 세션의 정상 수정이 해시 고정값을 깨서 main CI가 막힌 전례가 있다).
 // 그런 파일은 STALE 안내만 출력한다. 재검 방법: docs/operations/JS_Archive_4Slot_Review_and_Main_Import_CURRENT_v1.md §7.
+// evidence·reviewedBy(또는 evidence.branch/commit/path)가 없는 파일은 검수 전 초안 등급이다(docs/agents/metadata.md "단일 모델 초안 등급").
+// 실패가 아니라 DRAFT 안내와 건수만 출력하고 검수 값으로 세지 않는다. 형식·사전·문항 결함은 그대로 실패한다.
 'use strict';
 const assert = require('assert');
 const crypto = require('crypto');
@@ -66,18 +68,40 @@ function gitBlob(file) {
 
 const problems = [];
 const stale = [];
+const drafts = [];
+// 등록 여부는 등록기가 만든 4칸 색인으로 가른다. 색인 files에 있으나 records(화면에 쓰이는 등록 문항)가 하나도 없는
+// 파일은 등록 전(등록기가 pending으로 뺀) 초안이라 그 흠은 실패가 아니라 OPEN으로 출력한다(원장 2026-11-29 "항상 경고나 오픈을 해놓고 병합은 성공하게").
+// 등록된 문항이 하나라도 있거나 색인에 없어 등록 여부를 모르는 파일의 흠은 실패한다.
+const openItems = [];
+const indexPath = path.join(root, 'archive/data/item-4slot-index.json');
+const index4 = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, 'utf8')) : { files: [], records: [] };
+const indexedFiles = new Set((index4.files || []).map(f => f.path));
+const registeredFiles = new Set((index4.records || []).map(r => r.compactPath));
+const OPEN_KINDS = [
+  ['format value not in list', /bad format /],
+  ['term name string instead of dictionary id', /has non-integer id /],
+  ['RETIRED term id', /is RETIRED$/],
+  ['non-compact schema (v0) / ordinal missing', /schemaVersion |ordinal is not an integer|missing field /],
+  ['other', /./]
+];
 let files = [];
 if (fs.existsSync(dataDir)) files = walk(dataDir);
 
 for (const file of files) {
   const rel = path.relative(root, file).split(path.sep).join('/');
-  const bad = msg => problems.push(`${rel}: ${msg}`);
+  const unregistered = indexedFiles.has(rel) && !registeredFiles.has(rel);
+  const bad = msg => (unregistered ? openItems : problems).push(`${rel}: ${msg}`);
   if (!rel.endsWith('.4slot.json')) { bad('unexpected file (only *.4slot.json allowed)'); continue; }
   let d;
   try { d = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { bad('JSON parse error ' + e.message); continue; }
   if (d.schemaVersion !== SCHEMA) bad(`schemaVersion ${d.schemaVersion} != ${SCHEMA}`);
-  for (const k of ['sourceArchiveFile', 'sourceGitBlobSha', 'dictionaryVersion', 'evidence', 'reviewedBy', 'items']) if (!(k in d)) bad('missing field ' + k);
-  if (!partial.hasScope(d) && d.evidence) for (const k of ['branch', 'commit', 'path']) if (!d.evidence[k] || typeof d.evidence[k] !== 'string') bad('evidence.' + k + ' missing');
+  for (const k of ['sourceArchiveFile', 'sourceGitBlobSha', 'dictionaryVersion', 'items']) if (!(k in d)) bad('missing field ' + k);
+  const draftWhy = ['evidence', 'reviewedBy'].filter(k => !(k in d)).map(k => 'no ' + k);
+  if (!partial.hasScope(d) && d.evidence) {
+    const gaps = ['branch', 'commit', 'path'].filter(k => !d.evidence[k] || typeof d.evidence[k] !== 'string');
+    if (gaps.length) draftWhy.push('evidence without ' + gaps.join('/'));
+  }
+  if (draftWhy.length) drafts.push(`${rel}: ${draftWhy.join(', ')}`);
   if (d.reviewedBy) {
     if (!d.reviewedBy.agent || typeof d.reviewedBy.agent !== 'string') bad('reviewedBy.agent missing');
     if (!d.reviewedBy.at) bad('reviewedBy.at missing');
@@ -162,10 +186,27 @@ if (stale.length) {
   for (const s of stale.slice(0, 20)) console.log('  STALE ' + s);
   if (stale.length > 20) console.log(`  ... and ${stale.length - 20} more`);
 }
+if (drafts.length) {
+  console.log(`DRAFT notice (not a failure): ${drafts.length} compact file(s) have no review/evidence reference (draft grade, not counted as reviewed).`);
+  for (const s of drafts.slice(0, 20)) console.log('  DRAFT ' + s);
+  if (drafts.length > 20) console.log(`  ... and ${drafts.length - 20} more`);
+}
+if (openItems.length) {
+  const openFiles = new Set(openItems.map(s => s.slice(0, s.indexOf('.4slot.json:') + 11)));
+  console.log(`OPEN notice (not a failure): ${openItems.length} defect(s) in ${openFiles.size} unregistered compact file(s) (registrar keeps them pending; fix the data, then they register).`);
+  for (const [kind, re] of OPEN_KINDS) {
+    const hit = openItems.filter(s => OPEN_KINDS.find(([, r]) => r.test(s))[1] === re);
+    if (!hit.length) continue;
+    const byFile = new Map();
+    for (const s of hit) { const f = s.slice(0, s.indexOf('.4slot.json:') + 11); byFile.set(f, (byFile.get(f) || 0) + 1); }
+    console.log(`  OPEN ${kind}: ${hit.length} in ${byFile.size} file(s)`);
+    for (const [f, n] of byFile) console.log(`    ${n}  ${f}`);
+  }
+}
 if (problems.length) {
   console.error(`item-4slot-data: ${problems.length} defect(s)`);
   for (const p of problems.slice(0, 50)) console.error('  FAIL ' + p);
   if (problems.length > 50) console.error(`  ... and ${problems.length - 50} more`);
 }
 assert.strictEqual(problems.length, 0, 'item-4slot data defects found');
-console.log(`item-4slot-data: ${files.length} file(s) checked, 0 defects` + (stale.length ? `, ${stale.length} STALE` : ''));
+console.log(`item-4slot-data: ${files.length} file(s) checked, 0 defects` + (stale.length ? `, ${stale.length} STALE` : '') + (drafts.length ? `, ${drafts.length} DRAFT` : '') + (openItems.length ? `, ${openItems.length} OPEN` : ''));

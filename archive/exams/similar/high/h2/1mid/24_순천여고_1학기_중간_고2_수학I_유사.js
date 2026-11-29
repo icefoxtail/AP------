@@ -276,6 +276,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/24_순천여고_1학기_중간_고2_수학I_유사/q07-problem.svg",
     "category": "로그함수의 그래프",
     "standardCourse": "수학I",
     "curriculum": "2015",

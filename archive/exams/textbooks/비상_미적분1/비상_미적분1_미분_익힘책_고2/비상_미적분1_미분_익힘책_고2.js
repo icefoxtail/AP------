@@ -673,7 +673,11 @@ window.questionBank = [
     "image": "assets/images/비상_미적분1_미분_익힘책_고2/q23-problem.svg",
     "imageAlt": "포물선 y=x²−5와 중심 (6,−2), 반지름 1인 원 위에 P와 Q를 표시하고 원 중심의 좌표를 점선으로 안내한다.",
     "imageCaption": "포물선 y=x²−5와 중심 (6,−2), 반지름 1인 원 위에 P와 Q를 표시하고 원 중심의 좌표를 점선으로 안내한다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/비상_미적분1_미분_익힘책_고2/q23-solution.svg",
+    "solutionImageAlt": "가장 가까운 P=(2,−1), 원 중심 C=(6,−2), 원 위 Q가 일직선에 놓이고 PC=√17, CQ=1로 PQ=√17−1이다.",
+    "solutionImageCaption": "가장 가까운 P=(2,−1), 원 중심 C=(6,−2), 원 위 Q가 일직선에 놓이고 PC=√17, CQ=1로 PQ=√17−1이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,

@@ -1,30 +1,76 @@
 {
-  "target": "x절편이 -3, 1이고 y절편이 6인 포물선",
-  "type": "coordinate_parabola",
-  "axes": {
-    "x": [
-      -4,
-      2
-    ],
-    "y": [
-      -2,
-      9
-    ],
-    "origin": "O"
+ "capability": "piecewise-polynomial-spike-v1",
+ "graphPlan": {
+  "family": "piecewise-polynomial",
+  "pieces": [
+   {
+    "coefficients": [
+     "6",
+     "-4",
+     "-2"
+    ]
+   }
+  ],
+  "breakpoints": [],
+  "sourceDomain": {
+   "kind": "ALL_REALS"
   },
-  "parabola": {
-    "x_intercepts": [
-      -3,
-      1
-    ],
-    "y_intercept": [
-      0,
-      6
-    ],
-    "vertex": [
-      -1,
-      8
-    ],
-    "eq": "y=-2(x+3)(x-1)"
-  }
+  "requiredPoints": [
+   {
+    "id": "VX",
+    "x": "-1",
+    "y": "8"
+   }
+  ],
+  "axisTickValues": {
+   "x": [],
+   "y": []
+  },
+  "viewport": [
+   -4,
+   2,
+   -6,
+   10
+  ],
+  "overlays": {
+   "points": [
+    {
+     "id": "A",
+     "x": "-3",
+     "y": "0",
+     "coordinates": true,
+     "unnamed": true
+    },
+    {
+     "id": "B",
+     "x": "1",
+     "y": "0",
+     "coordinates": true,
+     "unnamed": true
+    },
+    {
+     "id": "C",
+     "x": "0",
+     "y": "6",
+     "coordinates": true,
+     "unnamed": true
+    }
+   ]
+  },
+  "functionName": "f",
+  "coordinateBand": {
+   "hide": [
+    "VX"
+   ]
+  },
+  "domain": [
+   -4,
+   2
+  ]
+ },
+ "caption": "이차함수 f의 그래프가 x축과 두 점 (-3, 0), (1, 0)에서 만나고 y축과 점 (0, 6)에서 만나는 모습이다.",
+ "accessibilityDescription": "좌표평면에 위로 볼록한 포물선 f가 x축과 두 점 (-3, 0), (1, 0)에서 만나고 y축과 점 (0, 6)에서 만나며, 세 점의 좌표가 표시되어 있다.",
+ "newVisualInformation": [
+  "세 교점 (-3, 0), (1, 0), (0, 6)을 지나는 위로 볼록한 포물선 f"
+ ]
 }

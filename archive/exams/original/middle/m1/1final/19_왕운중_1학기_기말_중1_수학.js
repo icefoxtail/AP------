@@ -209,8 +209,8 @@ window.examData = {
         "$\\frac{a+b}{2}$",
         "$a^2+b^2$"
       ],
-      "answer": "",
-      "solution": ""
+      "answer": "3",
+      "solution": "마름모의 넓이는 (한 대각선의 길이)$\\times$(다른 대각선의 길이)$\\times\\dfrac{1}{2}$이다.\n두 대각선의 길이가 $a$, $b$이므로 넓이는 $\\dfrac{1}{2}\\times a\\times b=\\dfrac{ab}{2}$이다.\n따라서 정답은 ③이다."
     },
     {
       "id": "Q13",

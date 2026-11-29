@@ -200,7 +200,12 @@ window.questionBank = [
     "solutionImageAlt": "해설에서 구한 h=10cm일 때의 직사각형 넓이 S(a)=60a-6a². 세로 a=5에서 최대 넓이 150cm²를 갖는다.",
     "solutionImageCaption": "해설에서 구한 h=10cm일 때의 직사각형 넓이 S(a)=60a-6a². 세로 a=5에서 최대 넓이 150cm²를 갖는다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 85
+    "solutionImageScale": 85,
+    "image": "assets/images/25_효천고_1학기_기말_고1_유사2/q7-problem.svg",
+    "imageAlt": "직각을 낀 두 변이 h cm와 60 cm인 삼각형 안에 세로가 a cm인 직사각형을 넣은 개념도. 실제 h와 a의 값은 아직 표시하지 않는다.",
+    "imageCaption": "직각을 낀 두 변이 h cm와 60 cm인 삼각형 안에 세로가 a cm인 직사각형을 넣은 개념도. 실제 h와 a의 값은 아직 표시하지 않는다.",
+    "imageSize": "full",
+    "imageScale": 85
   },
   {
     "id": 8,

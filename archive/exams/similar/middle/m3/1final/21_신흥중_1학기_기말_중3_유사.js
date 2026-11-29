@@ -810,6 +810,7 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "image": "assets/images/21_신흥중_1학기_기말_중3_유사/q19-problem.svg",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",

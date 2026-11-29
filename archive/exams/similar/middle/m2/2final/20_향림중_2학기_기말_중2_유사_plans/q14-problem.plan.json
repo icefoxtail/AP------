@@ -1,0 +1,406 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "Ll",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Lm",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ln",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "19",
+              "denominator": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Rl",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Rm",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "123",
+              "denominator": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Rn",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "87",
+              "denominator": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Ml",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Mm",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Mn",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Nl",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Nm",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Nn",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "Ll",
+    "Lm",
+    "Ln",
+    "Rl",
+    "Rm",
+    "Rn",
+    "Ml",
+    "Mm",
+    "Mn",
+    "Nl",
+    "Nm",
+    "Nn"
+  ],
+  "displaySegments": [
+    {
+      "id": "sl",
+      "refs": [
+        "Ll",
+        "Nl"
+      ]
+    },
+    {
+      "id": "sm",
+      "refs": [
+        "Lm",
+        "Nm"
+      ]
+    },
+    {
+      "id": "sn",
+      "refs": [
+        "Ln",
+        "Nn"
+      ]
+    },
+    {
+      "id": "lt",
+      "refs": [
+        "Ll",
+        "Ln"
+      ]
+    },
+    {
+      "id": "rt",
+      "refs": [
+        "Rl",
+        "Rn"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pp",
+        "count": 1,
+        "segments": [
+          "sl",
+          "sm",
+          "sn"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "d27",
+        "from": "Ll",
+        "to": "Ln",
+        "label": "24",
+        "side": "LEFT",
+        "style": "ARROW",
+        "offset": "AUTO",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tl",
+        "at": [
+          11.1,
+          8
+        ],
+        "text": "l",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "tm",
+        "at": [
+          11.1,
+          3
+        ],
+        "text": "m",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "tn",
+        "at": [
+          11.1,
+          0
+        ],
+        "text": "n",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "n12",
+        "at": [
+          2.5,
+          1.5
+        ],
+        "text": "9",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "n20",
+        "at": [
+          7.6,
+          5.6
+        ],
+        "text": "10",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "nx",
+        "at": [
+          8.9,
+          1.5
+        ],
+        "text": "x",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "caption": "세 평행선 l, m, n과 두 직선. 첫 번째 직선에서 l과 n 사이 24, m과 n 사이 9, 두 번째 직선에서 l과 m 사이 10, m과 n 사이 x이다.",
+  "coordinateCanvas": {
+    "width": 420,
+    "height": 360
+  },
+  "hiddenPointNames": [
+    "Ll",
+    "Lm",
+    "Ln",
+    "Rl",
+    "Rm",
+    "Rn",
+    "Ml",
+    "Mm",
+    "Mn",
+    "Nl",
+    "Nm",
+    "Nn"
+  ],
+  "hiddenPointStyle": "NONE",
+  "accessibilityDescription": "세 평행선 l, m, n과 두 직선. 첫 번째 직선에서 l과 n 사이 24, m과 n 사이 9, 두 번째 직선에서 l과 m 사이 10, m과 n 사이 x이다."
+}

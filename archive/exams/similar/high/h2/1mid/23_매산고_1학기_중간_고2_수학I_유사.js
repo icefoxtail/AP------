@@ -620,7 +620,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_매산고_1학기_중간_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 0에서 4와 1/2까지 사인곡선과 높이 3/5의 수평선이 다섯 점에서 만난다. 한 주기 2에 따라 같은 교점 두 개가 반복된다.",
+    "solutionImageCaption": "y=sin(πx)의 주기 2마다 수평선 y=3/5와 두 번 만나므로 첫 다섯 교점은 α, 1−α, 2+α, 3−α, 4+α 형태다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -854,6 +858,10 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_매산고_1학기_중간_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 양의 반주기 코사인곡선이 (0,0)을 지나 위로 올라갔다가 x축으로 내려온다. x=3과 9에서 높이 3√2의 수평선과 만나 폭 6의 직사각형이 생긴다.",
+    "solutionImageCaption": "최솟값의 경우 a=6, b=π/12, c=3π/2이다. 곡선과 l의 교점은 x=3,9이며 높이 3√2인 직사각형의 넓이는 18√2이다.",
+    "solutionImageSize": "full"
   }
 ];

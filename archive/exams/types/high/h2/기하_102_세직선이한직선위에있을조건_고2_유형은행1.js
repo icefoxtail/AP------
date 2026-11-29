@@ -271,6 +271,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_102_세직선이한직선위에있을조건_고2_유형은행1/q6-problem.svg",
+    "imageAlt": "평행사변형 ABCD에서 AB의 1:3 내분점 P 및 PC∩BD인 Q",
+    "imageCaption": "평행사변형 ABCD에서 AB의 1:3 내분점 P 및 PC∩BD인 Q",
+    "imageSize": "full",
+    "imageScale": 90
   }
 ];

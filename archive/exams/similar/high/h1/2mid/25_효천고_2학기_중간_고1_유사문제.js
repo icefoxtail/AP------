@@ -31,7 +31,11 @@ window.questionBank = [
     "subUnitKey": "H22-C2-01-COORDINATE_METRIC",
     "subUnit": "평면좌표와 거리",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_2학기_중간_고1_유사문제/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: A와 B 사이를 직선으로 이은 빗변과 가로 6, 세로 8인 직각삼각형을 표시하고, 직각의 꼭짓점을 H로 나타낸다.",
+    "solutionImageCaption": "A(1,-3)와 B(-5,5)를 잇는 선분의 가로 이동량은 6, 세로 이동량은 8이고, 직각삼각형의 빗변 AB는 10이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -232,7 +236,11 @@ window.questionBank = [
     "subUnitKey": "H22-C2-02-RELATION",
     "subUnit": "두 직선의 관계",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_2학기_중간_고1_유사문제/q07-solution.svg",
+    "solutionImageAlt": "해설 그림: 서로 평행한 두 직선 3x+4y-2=0과 3x+4y+8=0 사이에 길이 2인 수선 BH를 표시해 평행선 사이 거리를 보여 준다.",
+    "solutionImageCaption": "예: k=8이면 두 직선은 평행하고, B에서 첫 직선에 내린 수선 BH의 길이는 2이다. k=-12도 같은 거리 조건을 만족한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -604,7 +612,11 @@ window.questionBank = [
     "subUnitKey": "H22-C2-04-CORE",
     "subUnit": "도형의 이동 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_효천고_2학기_중간_고1_유사문제/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점을 지나는 원의 중심 C(-3,7)에서 서로 다른 기울기의 두 대표 직선 y=7과 y=x+10이 교차하고, 두 직선 모두 원을 중심에서 가른다.",
+    "solutionImageCaption": "예: k=0인 파란 직선과 k=1인 주황 직선은 모두 C(-3,7)를 지난다. 원의 중심도 C이므로 어느 방향에서도 원의 넓이를 이등분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -639,7 +651,11 @@ window.questionBank = [
     "subUnitKey": "H22-C2-04-CORE",
     "subUnit": "도형의 이동 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_효천고_2학기_중간_고1_유사문제/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 직사각형 OABC의 안쪽에 P와 Q가 있고 바깥쪽 네 방향에 P의 대칭점 네 개가 있다. 네 대칭점에서 Q까지 이어진 선분에 같은 길이 표식이 있다.",
+    "solutionImageCaption": "P를 직사각형의 네 변에 대칭이동한 P₁~P₄에서 Q(-12,8)까지의 거리는 모두 √221로 같다. 각 반사 경로의 두 구간 길이 합도 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

@@ -119,11 +119,11 @@ window.questionBank = [
     "wide": false,
     "content": "그림과 같이 $\\angle \\mathrm{A}$가 직각이고 $\\overline{\\mathrm{AB}}=6$, $\\overline{\\mathrm{AC}}=8$인 직각삼각형 $\\mathrm{ABC}$가 있다. 변 $\\mathrm{BC}$의 중점을 $\\mathrm{M}$, 두 벡터 $\\vec{\\mathrm{AM}}, \\vec{\\mathrm{AC}}$가 이루는 각의 크기를 $x^\\circ$라 하고 $\\vec{\\mathrm{AM}} \\cdot \\vec{\\mathrm{AC}}=32$일 때, $\\cos x^\\circ$의 값은?\n[그림: $\\angle \\mathrm{A}=90^\\circ$인 직각삼각형 $\\mathrm{ABC}$, $\\overline{\\mathrm{AB}}=6$, $\\overline{\\mathrm{AC}}=8$, 빗변 $\\mathrm{BC}$의 중점 $\\mathrm{M}$, 선분 $\\mathrm{AM}$, $\\angle \\mathrm{MAC}=x^\\circ$]",
     "choices": [
-      "\\frac{3}{5}",
-      "\\frac{4}{5}",
-      "\\frac{5}{6}",
-      "\\frac{6}{7}",
-      "\\frac{7}{8}"
+      "$\\frac{3}{5}$",
+      "$\\frac{4}{5}$",
+      "$\\frac{5}{6}$",
+      "$\\frac{6}{7}$",
+      "$\\frac{7}{8}$"
     ],
     "answer": "②",
     "solution": "점 $\\mathrm{M}$이 선분 $\\mathrm{BC}$의 중점이므로 벡터 표현으로 $\\vec{\\mathrm{AM}} = \\frac{1}{2}\\vec{\\mathrm{AB}} + \\frac{1}{2}\\vec{\\mathrm{AC}}$이다.\n$\\angle \\mathrm{A}=90^\\circ$이므로 $\\vec{\\mathrm{AB}} \\perp \\vec{\\mathrm{AC}}$이고 $\\vec{\\mathrm{AB}} \\cdot \\vec{\\mathrm{AC}} = 0$이다.\n내적을 전개하면 $\\vec{\\mathrm{AM}} \\cdot \\vec{\\mathrm{AC}} = \\left(\\frac{1}{2}\\vec{\\mathrm{AB}} + \\frac{1}{2}\\vec{\\mathrm{AC}}\\right) \\cdot \\vec{\\mathrm{AC}} = \\frac{1}{2}(\\vec{\\mathrm{AB}} \\cdot \\vec{\\mathrm{AC}}) + \\frac{1}{2}|\\vec{\\mathrm{AC}}|^2 = 0 + \\frac{1}{2} \\times 8^2 = 32$이다.\n피타고라스 정리에 의해 빗변의 길이는 $\\overline{\\mathrm{BC}} = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = 10$이다.\n직각삼각형의 외심의 성질에 의해 빗변의 중점 $\\mathrm{M}$까지의 거리는 외접원의 반지름과 같으므로 $|\\vec{\\mathrm{AM}}| = \\frac{1}{2}\\overline{\\mathrm{BC}} = 5$이다.\n내적의 정의 $\\vec{\\mathrm{AM}} \\cdot \\vec{\\mathrm{AC}} = |\\vec{\\mathrm{AM}}||\\vec{\\mathrm{AC}}|\\cos x^\\circ$에 대입하면 $32 = 5 \\times 8 \\times \\cos x^\\circ = 40\\cos x^\\circ$이다.\n양변을 $40$으로 나누면 $\\cos x^\\circ = \\frac{32}{40} = \\frac{4}{5}$이다.\n따라서 정답은 ②이다.",
@@ -212,11 +212,11 @@ window.questionBank = [
     "wide": false,
     "content": "그림과 같이 원 $C: (x-3)^2 + (y-4)^2 = 1$의 중심을 $\\mathrm{C}$라 하고, 선분 $\\mathrm{OC}$가 원 $C$와 만나는 점을 $\\mathrm{A}$라 하자. 점 $\\mathrm{O}$에서 그은 한 접선의 접점을 $\\mathrm{B}$라 할 때, $\\vec{\\mathrm{OA}} \\cdot \\vec{\\mathrm{OB}}$의 값은? (단, $\\mathrm{O}$는 원점이다.)\n[그림: 좌표평면 위의 원점 $\\mathrm{O}$, 중심 $\\mathrm{C}(3, 4)$, 반지름이 $1$인 원 $C$, 선분 $\\mathrm{OC}$와 원의 교점 $\\mathrm{A}$, 원점 $\\mathrm{O}$에서 원에 그은 접선의 접점 $\\mathrm{B}$]",
     "choices": [
-      "\\frac{96}{5}",
-      "\\frac{98}{5}",
+      "$\\frac{96}{5}$",
+      "$\\frac{98}{5}$",
       "20",
-      "\\frac{102}{5}",
-      "\\frac{104}{5}"
+      "$\\frac{102}{5}$",
+      "$\\frac{104}{5}$"
     ],
     "answer": "①",
     "solution": "원의 중심은 $\\mathrm{C}(3, 4)$이므로 원점과 중심 사이의 거리는 $\\overline{\\mathrm{OC}} = \\sqrt{3^2 + 4^2} = 5$이다.\n원의 반지름의 길이는 $r=1$이고 점 $\\mathrm{A}$는 선분 $\\mathrm{OC}$ 위의 점이므로 $|\\vec{\\mathrm{OA}}| = \\overline{\\mathrm{OC}} - r = 5 - 1 = 4$이다.\n접선 $\\mathrm{OB}$와 반지름 $\\mathrm{BC}$는 수직이므로 $\\angle \\mathrm{OBC} = 90^\\circ$이다. 피타고라스 정리에 의해 $|\\vec{\\mathrm{OB}}| = \\sqrt{\\overline{\\mathrm{OC}}^2 - \\overline{\\mathrm{BC}}^2} = \\sqrt{5^2 - 1^2} = \\sqrt{24} = 2\\sqrt{6}$이다.\n점 $\\mathrm{A}$가 선분 $\\mathrm{OC}$ 위에 있으므로 $\\vec{\\mathrm{OA}}$와 $\\vec{\\mathrm{OB}}$가 이루는 각은 $\\angle \\mathrm{BOC}$와 같다. 직각삼각형 $\\mathrm{OBC}$에서 $\\cos(\\angle \\mathrm{BOC}) = \\frac{\\overline{\\mathrm{OB}}}{\\overline{\\mathrm{OC}}} = \\frac{\\sqrt{24}}{5}$이다.\n내적의 정의에 대입하면 $\\vec{\\mathrm{OA}} \\cdot \\vec{\\mathrm{OB}} = |\\vec{\\mathrm{OA}}||\\vec{\\mathrm{OB}}|\\cos(\\angle \\mathrm{BOC}) = 4 \\times \\sqrt{24} \\times \\frac{\\sqrt{24}}{5} = 4 \\times \\frac{24}{5} = \\frac{96}{5}$이다.\n따라서 정답은 ①이다.",
@@ -261,10 +261,10 @@ window.questionBank = [
     "wide": false,
     "content": "세 점 $\\mathrm{O}, \\mathrm{A}, \\mathrm{B}$에 대하여 두 벡터 $\\vec{a}=\\vec{\\mathrm{OA}}, \\vec{b}=\\vec{\\mathrm{OB}}$가 다음 조건을 만족시킨다.\n(가) $\\vec{a} \\cdot \\vec{b} = 6$\n(나) $|\\vec{a}|=3, |\\vec{b}|=4$\n점 $\\mathrm{B}$에서 선분 $\\mathrm{OA}$에 내린 수선의 발을 $\\mathrm{H}$라 할 때, $|\\vec{\\mathrm{BH}}|$의 값은?",
     "choices": [
-      "\\sqrt{3}",
+      "$\\sqrt{3}$",
       "2",
-      "\\sqrt{6}",
-      "2\\sqrt{3}",
+      "$\\sqrt{6}$",
+      "$2\\sqrt{3}$",
       "4"
     ],
     "answer": "④",

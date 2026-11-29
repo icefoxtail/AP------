@@ -180,6 +180,7 @@ window.questionBank = [
   },
   {
     "id": 5,
+    "image": "assets/images/25_효천고_1학기_중간_고2_대수_유사/q05-problem.svg",
     "category": "지수함수",
     "standardCourse": "대수",
     "curriculum": "2022",

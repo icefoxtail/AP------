@@ -72,3 +72,22 @@ test('?v= 가 붙은 시험지 요청도 같은 규칙, 그림 같은 다른 정
   assert.equal(await w.ask(IMAGE), 'IMG1', '그림은 이전처럼 캐시 먼저');
   assert.equal(w.net.calls.length, before, '그림은 네트워크를 부르지 않는다');
 });
+
+// 빌드 자료(archive/data/*.json)도 시험지 파일과 같은 부류: 다시 게시되면 바로 새 내용, 오프라인이면 마지막 사본.
+const DATA_FILES = [
+  'https://school.test/AP------/archive/data/archive2-catalog-shards-v1/student-type/index.json',
+  'https://school.test/AP------/archive/data/similar-links-v1.json',
+  'https://school.test/AP------/archive/data/student-svg-refresh-v1/h1.json',
+];
+
+test('빌드 자료 JSON(유형 색인·유사 지도·그림 갱신 색인)은 네트워크 먼저, 오프라인이면 캐시', async () => {
+  for (const url of DATA_FILES) {
+    const w = makeWorker();
+    w.net.bodies.set(url, 'D1');
+    assert.equal(await w.ask(url), 'D1');
+    w.net.bodies.set(url, 'D2'); // 빌드가 새로 게시됨
+    assert.equal(await w.ask(url), 'D2', `${url}: 다시 게시된 자료가 바로 보인다`);
+    w.net.offline = true;
+    assert.equal(await w.ask(url), 'D2', `${url}: 오프라인이면 마지막으로 받은 사본`);
+  }
+});

@@ -83,7 +83,7 @@ test('annotate는 더 안쪽에서 아는 값을 덮어쓰지 않는다', () => 
 test('시험지 제목이 있으면 제목, 없으면 파일명에서 확장자와 밑줄을 정리한 이름을 쓴다', () => {
   assert.equal(ED.fileLabel('a/b/세미_자료.js'), '세미 자료');
   assert.equal(ED.fileLabel('a/b/세미_자료.js', '내가 붙인 제목'), '내가 붙인 제목');
-  assert.equal(ED.fileLabel('MIXED:abc123'), '단원별 문제지');
+  assert.equal(ED.fileLabel('MIXED:abc123'), '단원별 기출 문제지');
   assert.equal(ED.fileLabel('exams/25_금당고_2학기_중간_고1_기출.js'), '2025 금당고 고1 2학기 중간');
 });
 

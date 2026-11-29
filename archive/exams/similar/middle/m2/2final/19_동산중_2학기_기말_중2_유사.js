@@ -494,7 +494,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/19_동산중_2학기_기말_중2_유사/q11-problem.svg",
+    "imageAlt": "삼각형 ABC에서 F, E는 각각 변 AB, AC의 중점이고 G는 무게중심이다. 삼각형 FGE와 삼각형 CBG가 색칠되어 있다.",
+    "imageCaption": "삼각형 ABC에서 F, E는 각각 변 AB, AC의 중점이고 G는 무게중심이다. 삼각형 FGE와 삼각형 CBG가 색칠되어 있다.",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -583,7 +587,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-105",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/19_동산중_2학기_기말_중2_유사/q13-problem.svg",
+    "imageAlt": "∠A=90°인 직각삼각형 ABC의 세 변을 지름으로 하는 반원을 그리고, 두 직각변 위 반원의 바깥쪽 초승달 모양 두 부분을 색칠했다. AB=6cm, BC=10cm이다.",
+    "imageCaption": "∠A=90°인 직각삼각형 ABC의 세 변을 지름으로 하는 반원을 그리고, 두 직각변 위 반원의 바깥쪽 초승달 모양 두 부분을 색칠했다. AB=6cm, BC=10cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 14,

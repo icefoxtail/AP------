@@ -154,6 +154,8 @@
           rpmParentResolution: core.resolveRpmParent(found, ''),
           // 카탈로그가 승인된 유형으로 싣는 단원 힌트. 원본·정본 판정이 없는 문항을 채울 때만 읽는다(unit-past-exams-core.js fillUnclassifiedRecord).
           metaHintUnit: String(found.metaHintUnit || '').trim(),
+          // 카탈로그의 난이도(1~5). 메타 사이드카가 없는 유사·유형은행·교재 문항도 단계 칸에 들어가게 한다(문항 값이 있으면 그것이 먼저).
+          difficultyBucket: found.difficultyBucket, questionUid: String(found.questionUid || '').trim(),
           facets: typeof archive2.metaFacetsOf === 'function' ? archive2.metaFacetsOf(found) : null };
       }
     };
@@ -185,7 +187,9 @@
         ? generalUse.check(core.getQuestionUid(meta || {}) || core.getQuestionUid(record), file, record.sourceOrdinal)
         : null;
       const useFields = useGate ? { generalUseEligible: useGate.ok, generalUseReasons: useGate.reasons,
-        rpmParentResolution: useGate.rpmParentResolution, metaHintUnit: useGate.metaHintUnit } : {};
+        rpmParentResolution: useGate.rpmParentResolution, metaHintUnit: useGate.metaHintUnit,
+        ...(!file.startsWith('original/') && !record.difficultyBucket && useGate.difficultyBucket ? { difficultyBucket: useGate.difficultyBucket } : {}),
+        ...(!file.startsWith('original/') && !core.getQuestionUid(record) && useGate.questionUid ? { questionUid: useGate.questionUid } : {}) } : {};
       // S14: with the final catalog, concept/type/template come ONLY from its content-bound
       // usable-meta lane (never from a sidecar row that may describe older question bytes), with
       // their own 승인 / 검토 대기 status. Without a catalog the sidecar join below is unchanged.
@@ -212,7 +216,7 @@
       return {
         ...record,
         ...useFields,
-        questionUid: core.getQuestionUid(meta) || core.getQuestionUid(record),
+        questionUid: core.getQuestionUid(meta) || core.getQuestionUid(record) || useFields.questionUid || '',
         subUnitParentKey: validSubUnit ? metadataParentKey : core.getSubUnitParentKey(record),
         subUnitKey: validSubUnit ? metadataSubUnitKey : core.getSubUnitKey(record),
         subUnit: mergedSubUnit,
@@ -221,7 +225,7 @@
         L3: String(meta.L3 || record.L3 || '').trim(),
         L4: String(meta.L4 || record.L4 || '').trim(),
         ...facetFields,
-        difficultyBucket: meta.difficultyBucket || record.difficultyBucket || '',
+        difficultyBucket: meta.difficultyBucket || record.difficultyBucket || useFields.difficultyBucket || '',
         // User decision 2026-10-29: neither metadata approval (defaultSelectable) nor the source
         // hold annotations are usage gates; usage is decided by generalUseEligible above. The
         // approval value stays truthful and only orders the selection (approved metadata first).
@@ -1042,10 +1046,10 @@
       ['단계별 문항', stepText],
       ...(filterText ? [['유형', filterText]] : []),
       ['문항 수', `${paper.count}문항`],
-      ['원본 시험지', `${paper.sourceCount}개`]
+      [gridSourceMixText(paper.bySource) ? '출처 파일' : '원본 시험지', `${paper.sourceCount}개`]
     ].map(([label, value]) => `<div class="unit-summary-row"><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
     const pager = state.generatedPapers.length > 1 ? `<div class="unit-preview-pager"><button class="unit-btn" type="button" aria-label="이전 문제지" onclick="UnitPastExams.selectPreviewPaper(${state.previewPaperPosition - 1})"${state.previewPaperPosition <= 0 ? ' disabled' : ''}>이전</button><span>${state.previewPaperPosition + 1} / ${state.generatedPapers.length}</span><button class="unit-btn" type="button" aria-label="다음 문제지" onclick="UnitPastExams.selectPreviewPaper(${state.previewPaperPosition + 1})"${state.previewPaperPosition >= state.generatedPapers.length - 1 ? ' disabled' : ''}>다음</button></div>` : '';
-    root.innerHTML = `<section class="unit-workflow"><div class="unit-edit-head"><button type="button" class="ug-btn" onclick="UnitPastExams.gridLeaveEdit()">권 목록으로</button><div class="unit-edit-title"><h2>${escapeHtml(paper.title)}</h2>${renderContextStrip(unit, paper.count)}</div></div><div class="unit-confirmation"><div class="unit-preview-pane"><div class="unit-preview-toolbar"><div class="unit-preview-title"><strong>미리보기</strong><span>${paper.count}문항 · 원본 시험지 ${paper.sourceCount}개</span></div></div><div class="unit-preview-frame" id="unit-preview-frame"><div class="unit-preview-loading"><span>실제 문제지를 준비하는 중입니다.</span></div></div>${pager}</div><aside class="unit-confirm-pane"><h2>이 권의 조건</h2><dl class="unit-summary-list">${rows}</dl><section class="unit-print-header-editor" aria-labelledby="unit-print-header-title"><h3 id="unit-print-header-title">시험지 헤더</h3><div class="unit-print-header-fields"><label>제목<input id="unit-print-header-title-input" type="text" maxlength="80" value="${escapeHtml(printHeaderOptions.title)}" oninput="UnitPastExams.updatePrintHeaderOption('title', this.value)"></label><label>우측 문구<input type="text" maxlength="60" value="${escapeHtml(printHeaderOptions.metaRight)}" oninput="UnitPastExams.updatePrintHeaderOption('metaRight', this.value)"></label><label>보조 문구<input type="text" maxlength="120" value="${escapeHtml(printHeaderOptions.subtitle)}" oninput="UnitPastExams.updatePrintHeaderOption('subtitle', this.value)"></label></div><div class="unit-print-header-checks"><label><input type="checkbox"${printHeaderOptions.showNameLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showNameLine', this.checked)"> 이름칸</label><label><input type="checkbox"${printHeaderOptions.showScoreLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showScoreLine', this.checked)"> 점수칸</label></div></section><div class="unit-confirm-actions"><button type="button" class="unit-btn" onclick="UnitPastExams.printPaper('${unit.key}', '${paper.index}', this)">일반 출력</button><button type="button" class="unit-btn primary" onclick="UnitPastExams.assignPaper('${unit.key}', '${paper.index}', this)">학생에게 출제</button></div></aside></div></section>`;
+    root.innerHTML = `<section class="unit-workflow"><div class="unit-edit-head"><button type="button" class="ug-btn" onclick="UnitPastExams.gridLeaveEdit()">권 목록으로</button><div class="unit-edit-title"><h2>${escapeHtml(paper.title)}</h2>${renderContextStrip(unit, paper.count)}</div></div><div class="unit-confirmation"><div class="unit-preview-pane"><div class="unit-preview-toolbar"><div class="unit-preview-title"><strong>미리보기</strong><span>${paper.count}문항 · ${gridSourceMixText(paper.bySource) ? '출처 파일' : '원본 시험지'} ${paper.sourceCount}개</span></div></div><div class="unit-preview-frame" id="unit-preview-frame"><div class="unit-preview-loading"><span>실제 문제지를 준비하는 중입니다.</span></div></div>${pager}</div><aside class="unit-confirm-pane"><h2>이 권의 조건</h2><dl class="unit-summary-list">${rows}</dl><section class="unit-print-header-editor" aria-labelledby="unit-print-header-title"><h3 id="unit-print-header-title">시험지 헤더</h3><div class="unit-print-header-fields"><label>제목<input id="unit-print-header-title-input" type="text" maxlength="80" value="${escapeHtml(printHeaderOptions.title)}" oninput="UnitPastExams.updatePrintHeaderOption('title', this.value)"></label><label>우측 문구<input type="text" maxlength="60" value="${escapeHtml(printHeaderOptions.metaRight)}" oninput="UnitPastExams.updatePrintHeaderOption('metaRight', this.value)"></label><label>보조 문구<input type="text" maxlength="120" value="${escapeHtml(printHeaderOptions.subtitle)}" oninput="UnitPastExams.updatePrintHeaderOption('subtitle', this.value)"></label></div><div class="unit-print-header-checks"><label><input type="checkbox"${printHeaderOptions.showNameLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showNameLine', this.checked)"> 이름칸</label><label><input type="checkbox"${printHeaderOptions.showScoreLine ? ' checked' : ''} onchange="UnitPastExams.updatePrintHeaderOption('showScoreLine', this.checked)"> 점수칸</label></div></section><div class="unit-confirm-actions"><button type="button" class="unit-btn" onclick="UnitPastExams.printPaper('${unit.key}', '${paper.index}', this)">일반 출력</button><button type="button" class="unit-btn primary" onclick="UnitPastExams.assignPaper('${unit.key}', '${paper.index}', this)">학생에게 출제</button></div></aside></div></section>`;
     const headerEditor = root.querySelector('.unit-print-header-editor');
     headerEditor?.insertAdjacentHTML('afterend', `${renderQuestionEditToggle()}${renderQuestionReplacementPanel(unit, paper)}`);
     loadPreviewPaper(state.previewPaperPosition);
@@ -1121,7 +1125,7 @@
     const app = document.getElementById('unit-content');
     if (!app) return;
     setStatus('');
-    app.innerHTML = `<div class="unit-error unit-fallback"><strong>단원별 출제 도구를 불러오지 못했습니다.</strong><br>${escapeHtml(message || '일시적인 로딩 오류입니다.')}<div class="unit-fallback-actions"><button type="button" class="unit-btn primary" onclick="location.reload()">다시 시도</button></div></div>`;
+    app.innerHTML = `<div class="unit-error unit-fallback"><strong>단원별 기출을 불러오지 못했습니다.</strong><br>${escapeHtml(message || '일시적인 로딩 오류입니다.')}<div class="unit-fallback-actions"><button type="button" class="unit-btn primary" onclick="location.reload()">다시 시도</button></div></div>`;
   }
   // 표가 이 페이지의 유일한 화면이다. 처음 보이는 순간부터 새 틀(메뉴·머리글)이고, 큰 자료(question-index.js, 메타·카탈로그)는
   // 학년 버튼·탭 뼈대를 그려 화면에 올린 뒤에 해석한다(archive2-boot.js의 firstPaint 문). 이유: 해석이 끝나기 전에 옛 화면이 비쳤다.
@@ -1152,6 +1156,18 @@
     const loader = shardLoader();
     const scope = core.getProfile(profileId).scope;
     return loader.keysFor({ exams: loader.examFiles().filter(file => core.isInScope({ sourceFile: file }, scope)) }).keys;
+  }
+  // 보충 등급(유사·유형은행·교재) 샤드: 그 학년 파일이 든 샤드 중 그 학년 보기에 쓰이는 것(browseGrades)만, 아직 안 받은 것만.
+  // 첫 화면에서는 받지 않는다(기출 샤드만 = 이전과 같은 양). 기출이 모자랄 때만 gridEnsureSupplements가 받는다.
+  function shardSupplementKeysOfProfile(profileId) {
+    const loader = shardLoader();
+    // 같은 학년 보기에 쓰이는 샤드(browseGrades) 중 그 학년 과목 묶음만. 고1 공통수학 샤드(약 15MB)는 고2·고3에 받지 않는다: 그 안의 고2 폴더 유형·유사 약 50문항은 기출이 넉넉한 대수 단원에만 들어가 아낄 것이 없다.
+    const profile = core.getProfile(profileId);
+    const family = key => (/^high1-/.test(key) ? 'h1' : /^m[123]/.test(key) ? key.slice(0, 2) : 'h23');
+    const want = core.isHighSemanticProfile(profile) ? 'h23' : profile.id;
+    const own = new Set(loader.keysFor({ grades: core.getProfileGrades(profile) }).keys.filter(key => family(key) === want));
+    return loader.keysFor({ exams: loader.examFiles().filter(file => core.isSupplementFileInScope(file, profileId)) }).keys
+      .filter(key => own.has(key) && !shard.joined.has(key));
   }
   function shardProfileMissing(profileId) {
     if (!shard.tried || !shardsOn()) return false;
@@ -1307,6 +1323,8 @@
   const G = {
     profileId: '', course: '', cells: new Set(), checked: new Set(), open: new Set(), typeOff: new Set(), tree: null, entry: null, typeRows: [],
     amount: 'all', perCell: 10, order: 'recent',
+    // 출처 등급: fill = 기출 먼저, 모자란 만큼만 켠 등급 차례로 / mix = 켠 등급을 기출과 섞어 고르기. 켠 등급이 없으면 기출만.
+    pool: { mode: 'fill', tiers: new Set(['similar', 'types', 'workbook', 'textbook']) },
     src: gridDefaultSrc(), sourceFilter: null, schoolQuery: '', schoolEdit: false, schoolRows: [], schoolLabels: new Map(), condOpen: false,
     view: 'grid', counts: {}, showNone: false, result: null, catalogs: new Map(), saved: new Map(), papersPushed: false, editing: '', editPushed: false,
     // 대상(반·학생)과 "이미 준 문항 빼기": 대상을 안 고르면 전부 비어 있고 뽑기는 이전과 같다.
@@ -1332,7 +1350,7 @@
     try {
       localStorage.setItem(GRID_STORAGE_KEY, JSON.stringify({
         v: 3, profileId: G.profileId, course: G.course, cells: [...G.cells], checked: [...G.checked], open: [...G.open], typeOff: [...G.typeOff],
-        amount: G.amount, perCell: G.perCell, order: G.order, src: G.src
+        amount: G.amount, perCell: G.perCell, order: G.order, src: G.src, pool: { mode: G.pool.mode, tiers: [...G.pool.tiers] }
       }));
     } catch (error) { /* 기억하지 못해도 화면은 정상 동작한다 */ }
   }
@@ -1399,6 +1417,10 @@
     const per = Math.floor(Number(stored.perCell));
     if (Number.isFinite(per) && per >= 1) G.perCell = Math.min(GRID_PER_CELL_MAX, per);
     if (GRID_ORDERS.some(([id]) => id === stored.order)) G.order = stored.order;
+    if (stored.pool && typeof stored.pool === 'object') {
+      G.pool.mode = stored.pool.mode === 'mix' ? 'mix' : 'fill';
+      if (Array.isArray(stored.pool.tiers)) G.pool.tiers = new Set(GRID_POOL_TIERS.filter(tier => stored.pool.tiers.includes(tier)));
+    }
   }
   // 저장·주소에서 읽은 칸: 없어졌거나 문항이 0인 칸·중단원은 버린다. 단원 전체 칸이 있는 단계의 중단원 칸은 이미 들어 있으므로 뺀다.
   function gridApplyStoredSelection(stored) {
@@ -1437,7 +1459,7 @@
       const tree = gridBuildTree(profileId, catalog);
       // universe: 학교·연도 조건의 기준이 되는 그 학년 문항 전부. 조건·유형이 같으면 숫자를 한 번만 센다(countCache).
       entry = {
-        catalog, tree, all: core.countGrid(catalog.units, gridCountOptions(tree)), countCache: new Map(), sourceFilters: new Map(), schoolOptions: new Map(),
+        catalog, tree, all: core.countGrid(catalog.units, gridCountOptions(tree)), allPoolKey: gridPoolKey(), countCache: new Map(), sourceFilters: new Map(), schoolOptions: new Map(),
         universe: catalog.units.flatMap(unit => unit.selectableRecords || []), years: null
       };
       G.catalogs.set(profileId, entry);
@@ -1445,8 +1467,17 @@
     return entry;
   }
   function gridChildOf(tree) { return tree ? (record, unit) => tree.childKeyOf(unit.key, record) : undefined; }
+  const GRID_POOL_TIERS = ['similar', 'types', 'workbook', 'textbook'];
+  const GRID_TIER_LABELS = { original: '기출', similar: '유사', types: '유형', workbook: '문제집', textbook: '교과서' };
+  // 단원 기출이 이보다 적으면 단원 줄에 "기출 부족"을 보인다(문제지 한 권 기준).
+  const GRID_SHORT_ORIGINALS = 20;
+  const GRID_FILL_TO = 20; // 기출 먼저 + 있는 만큼 전부: 한 권을 이만큼까지 채운다(core POOL_FILL_TO_DEFAULT와 같다)
+  function gridPoolOptions() { return G.pool.tiers.size ? { mode: G.pool.mode, tiers: GRID_POOL_TIERS.filter(tier => G.pool.tiers.has(tier)) } : null; }
+  function gridPoolKey() { const pool = gridPoolOptions(); return pool ? `${pool.mode}:${pool.tiers.join(',')}` : 'original'; }
   function gridCountOptions(tree, excluded, sourceFilter) {
     const options = {};
+    const pool = gridPoolOptions();
+    if (pool) options.pool = pool;
     if (tree) options.childOf = gridChildOf(tree);
     if (excluded && excluded.length) options.excludedTypeKeys = excluded;
     if (sourceFilter && sourceFilter.active) options.sourceFilter = sourceFilter;
@@ -1479,8 +1510,9 @@
     G.sourceFilter = gridMakeSourceFilter();
     const excluded = core.normalizeExcludedTypeKeys(G.typeOff);
     const sourceKey = G.sourceFilter && G.sourceFilter.active ? G.sourceFilter.key : '';
-    if (!excluded.length && !sourceKey) { G.counts = entry.all; return; }
-    const key = `${sourceKey}#${excluded.join('|')}`;
+    const poolKey = gridPoolKey();
+    if (!excluded.length && !sourceKey && poolKey === entry.allPoolKey) { G.counts = entry.all; return; }
+    const key = `${sourceKey}#${excluded.join('|')}#${poolKey}`;
     let counts = entry.countCache.get(key);
     if (!counts) {
       counts = core.countGrid(entry.catalog.units, gridCountOptions(entry.tree, excluded, G.sourceFilter));
@@ -1522,6 +1554,8 @@
     }
     if (G.typeOff.size) options.excludedTypeKeys = [...G.typeOff];
     if (G.sourceFilter && G.sourceFilter.active) options.sourceFilter = G.sourceFilter;
+    const pool = gridPoolOptions();
+    if (pool) options.pool = pool;
     const given = gridGivenSet();
     if (given) options.givenUids = given;
     return options;
@@ -1533,6 +1567,30 @@
     G.resultVersion = G.givenVersion;
     if (!gridHasPapers()) G.view = 'grid';
     gridWriteStore();
+    gridEnsureSupplements();
+  }
+  // 기출이 모자랄 때만 보충 등급 샤드를 받는다: 지금 과목에 기출 20문항 미만 단원이 있거나, 고른 칸이 모자라거나(칸마다 N),
+  // "전부"인데 한 권(20문항)에 못 미칠 때. 받는 동안 칸의 "+m"은 비어 있다가 받은 뒤 같은 선택으로 다시 그린다.
+  const supplementAsked = new Set();
+  function gridNeedsSupplements() {
+    if (!G.pool.tiers.size || !state.catalog) return false;
+    if (state.catalog.units.some(unit => unit.course === G.course && (unit.selectableCount || 0) < GRID_SHORT_ORIGINALS)) return true;
+    const result = G.result;
+    if (!result || !G.cells.size) return false;
+    if (result.shortages && result.shortages.length) return true;
+    return G.amount !== 'each' && result.total < GRID_FILL_TO;
+  }
+  function gridEnsureSupplements() {
+    const profileId = G.profileId;
+    if (!profileId || supplementAsked.has(profileId) || !shard.tried || !shardsOn() || !gridNeedsSupplements()) return;
+    let keys;
+    try { keys = shardSupplementKeysOfProfile(profileId); } catch (error) { return; }
+    supplementAsked.add(profileId);
+    if (!keys.length) return;
+    shardLoadKeys(keys).then(() => {
+      G.catalogs.delete(profileId);
+      if (G.profileId === profileId && !state.busyKey && G.view !== 'edit') gridSelectGrade(profileId, { fromPopstate: true, course: G.course, view: G.view });
+    }, error => { supplementAsked.delete(profileId); console.warn('[unit-past] 보충 자료를 받지 못해 기출만 씁니다.', error); });
   }
   // 옛 3단계 화면이 쓰던 주소 값. 옛 즐겨찾기로 열려도 표 화면이 이 값을 주소에서 지운다(grade·course·unit만 이어받는다).
   const LEGACY_URL_PARAMS = [
@@ -1708,13 +1766,51 @@
     const each = own && G.amount === 'each' && report;
     const take = each ? report.got : total;
     const short = Boolean(each && report.got < (report.wanted || G.perCell));
-    const shown = each ? `<span class="ug-n">${take}</span><span class="ug-of">/${total}</span>` : `<span class="ug-n">${total}</span>`;
-    let label = `${name} ${stepName} ${total}문항`;
+    // 기출이 아닌 문항(켠 등급)은 "+m"으로 따로 보인다: 큰 숫자는 기출 수다.
+    const extra = gridCountsOf(unit.key, childKey)?.extra?.[token] || 0;
+    const plus = extra ? `<span class="ug-plus" title="기출 밖 ${extra}문항(유사·유형·문제집·교과서)">+${extra}</span>` : '';
+    const shown = each ? `<span class="ug-n">${take}</span><span class="ug-of">/${total}</span>` : `<span class="ug-n">${total - extra}</span>${plus}`;
+    let label = `${name} ${stepName} ${extra ? `기출 ${total - extra}문항, 기출 밖 ${extra}문항` : `${total}문항`}`;
     if (on) label += each ? `, ${take}문항 뽑음${short ? ', 모자라서 있는 만큼만' : ''}` : covered ? ', 단원 전체에 들어 있어 선택됨' : ', 선택됨';
     else if (part) label += ', 일부 중단원만 선택됨';
     const click = child ? `UnitPastExams.gridToggleCell('${unit.key}','${token}','${childKey}')` : `UnitPastExams.gridToggleCell('${unit.key}','${token}')`;
     const pressed = on ? 'true' : part ? 'mixed' : 'false';
     return `<button type="button" class="ug-cell${on ? ' is-on' : ''}${covered ? ' is-covered' : ''}${part ? ' is-part' : ''}${short ? ' is-short' : ''}" data-focus="c:${key}" aria-pressed="${pressed}" aria-label="${escapeHtml(label)}" onclick="${click}">${shown}<span class="ug-cap">${caption}</span></button>`;
+  }
+  // 단원 줄 아래 작은 글씨: "기출 6 · 유형 151 · 기출 부족". 등급을 모두 끄면 기출 수와 부족 표시만.
+  function gridUnitSourceHtml(unit) {
+    const row = G.counts[unit.key];
+    if (!row) return '';
+    const bySource = row.bySource || { original: row.total };
+    const originals = bySource.original || 0;
+    const parts = [`기출 ${originals.toLocaleString()}`];
+    for (const tier of GRID_POOL_TIERS) if (bySource[tier]) parts.push(`${GRID_TIER_LABELS[tier]} ${bySource[tier].toLocaleString()}`);
+    const short = originals < GRID_SHORT_ORIGINALS;
+    const years = gridYearCounts([unit]).map(([year, count]) => `${year ? `${String(year).slice(2)}년` : '연도 미상'} ${count}`).join(', ');
+    return `<div class="ug-unit-src${short ? ' is-short' : ''}"${years ? ` title="연도별 기출: ${escapeHtml(years)}"` : ''}>${parts.map(part => `<span class="ug-src-part">${escapeHtml(part)}</span>`).join('')}${short ? '<span class="ug-short-tag">기출 부족</span>' : ''}</div>`;
+  }
+  // "기출 6 · 유형 14": 기출 밖 문항이 섞였을 때만(기출만이면 빈 글자).
+  function gridSourceMixText(bySource) {
+    if (!bySource) return '';
+    const keys = Object.keys(bySource).filter(key => bySource[key] > 0);
+    if (!keys.some(key => key !== 'original')) return '';
+    return ['original', ...GRID_POOL_TIERS].filter(key => bySource[key]).map(key => `${GRID_TIER_LABELS[key] || key} ${bySource[key]}`).join(' · ');
+  }
+  // 연도별 기출 문항 수(최신 연도부터): 지금 과목의 단원 전부. 한 해로 쏠렸는지 한눈에 보이게 한다.
+  function gridYearCounts(units) {
+    const counts = new Map();
+    for (const unit of units) for (const record of unit.selectableRecords || []) {
+      const year = core.getExamYear(record);
+      const key = year >= 1900 && year <= 2200 ? year : 0;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => (b[0] || -1) - (a[0] || -1));
+  }
+  function gridYearStripHtml(units) {
+    const list = gridYearCounts(units);
+    if (!list.length) return '';
+    const chips = list.map(([year, count]) => `<span class="ug-year"><b>${year ? `${String(year).slice(2)}년` : '연도 미상'}</b> ${count.toLocaleString()}</span>`).join('');
+    return `<div class="ug-years" aria-label="연도별 기출 문항 수"><span class="ug-years-title">연도별 기출</span>${chips}</div>`;
   }
   function gridUnitKindName() { return String(G.profileId).startsWith('m') ? '중단원' : '소단원'; }
   function gridUnitRowHtml(unit, tokens, reports, partial) {
@@ -1724,7 +1820,7 @@
     const toggle = children.length
       ? `<button type="button" class="ug-expand" data-focus="x:${unit.key}" aria-expanded="${open ? 'true' : 'false'}" aria-label="${escapeHtml(unit.name)} ${gridUnitKindName()} ${open ? '접기' : '펼치기'}" title="${gridUnitKindName()} ${children.length}개" onclick="UnitPastExams.gridToggleOpen('${unit.key}')"></button>`
       : '<span class="ug-expand-gap" aria-hidden="true"></span>';
-    const head = `<tr class="ug-row${checked ? ' is-checked' : ''}" data-unit="${unit.key}"><th scope="row" class="ug-unit"><div class="ug-unit-line">${toggle}<label class="ug-check"><input type="checkbox" data-focus="k:${unit.key}"${checked ? ' checked' : ''} onchange="UnitPastExams.gridToggleUnit('${unit.key}')"><span>${escapeHtml(unit.name)}</span></label></div></th>${tokens.map(token => `<td class="ug-td">${gridCellHtml(unit, token, reports, null, partial)}</td>`).join('')}</tr>`;
+    const head = `<tr class="ug-row${checked ? ' is-checked' : ''}" data-unit="${unit.key}"><th scope="row" class="ug-unit"><div class="ug-unit-line">${toggle}<label class="ug-check"><input type="checkbox" data-focus="k:${unit.key}"${checked ? ' checked' : ''} onchange="UnitPastExams.gridToggleUnit('${unit.key}')"><span>${escapeHtml(unit.name)}</span></label></div>${gridUnitSourceHtml(unit)}</th>${tokens.map(token => `<td class="ug-td">${gridCellHtml(unit, token, reports, null, partial)}</td>`).join('')}</tr>`;
     if (!open) return head;
     return head + children.map(child => {
       const empty = !(gridCountsOf(unit.key, child.key)?.total);
@@ -1745,7 +1841,7 @@
     const head = `<tr class="ug-head-row"><th scope="col" class="ug-unit-head"><span class="ug-head-title">단원</span><span class="ug-head-hint">${scopeText}</span></th>${GRID_STEPS.map(token => `<th scope="col" class="ug-step-head">${stepButton(token)}</th>`).join('')}${G.showNone ? '<th scope="col" class="ug-step-head ug-none-head">미지정</th>' : ''}</tr>`;
     const rows = units.map(unit => gridUnitRowHtml(unit, tokens, reports, partial)).join('');
     const allbar = `<div class="ug-allbar" role="group" aria-label="체크한 단원 전체에 단계 적용"><span class="ug-allbar-label">${checkedCount ? `체크한 ${checkedCount}개 단원 전체에` : '보이는 모든 단원에'}</span>${GRID_STEPS.map(token => stepButton(token, 'b')).join('')}</div>`;
-    return `${allbar}<table class="ug-table" style="--ug-cols:${tokens.length}"><thead>${head}</thead><tbody>${rows || '<tr><td class="ug-empty-row">이 과목에는 단원 정보가 없습니다.</td></tr>'}</tbody></table>`;
+    return `${allbar}${gridYearStripHtml(units)}<table class="ug-table" style="--ug-cols:${tokens.length}"><thead>${head}</thead><tbody>${rows || '<tr><td class="ug-empty-row">이 과목에는 단원 정보가 없습니다.</td></tr>'}</tbody></table>`;
   }
   // 표의 한 줄(단원 하나 또는 단원의 중단원 하나)의 이름: "평면도형" 또는 "평면도형 › 원과 부채꼴".
   function gridScopeLabel(unitKey, childKey) {
@@ -1787,7 +1883,8 @@
   }
   function gridOptionsNow() {
     const group = G.src.mode === 'school' && G.src.schools.length >= 2 ? ` · ${(GRID_GROUPS.find(([id]) => id === G.src.group) || GRID_GROUPS[0])[1]}` : '';
-    return `${G.amount === 'each' ? `칸마다 ${G.perCell}문항씩` : '있는 만큼 전부'} · ${(GRID_ORDERS.find(([id]) => id === G.order) || GRID_ORDERS[0])[1]}${group}`;
+    const pool = !G.pool.tiers.size ? '기출만' : G.pool.mode === 'mix' ? '기출과 섞어서' : '기출 먼저';
+    return `${G.amount === 'each' ? `칸마다 ${G.perCell}문항씩` : '있는 만큼 전부'} · ${pool} · ${(GRID_ORDERS.find(([id]) => id === G.order) || GRID_ORDERS[0])[1]}${group}`;
   }
   // 위 머리·요약·권 목록 머리가 같은 말을 쓴다: 학교·연도·시험 조건 · 단원 · 단계.
   function gridResultTitle(result) { return [result.sourceLabel, result.unitLabel, result.stepLabel].filter(Boolean).join(' · '); }
@@ -1799,7 +1896,14 @@
   }
   function gridSelectedTotal() {
     let sum = 0;
-    for (const key of G.cells) { const parsed = gridParseKey(key); sum += gridCountsOf(parsed.unitKey, parsed.childKey)?.[parsed.step] || 0; }
+    // 기출 먼저(fill)면 칸의 기출 밖 수(extra)는 모자랄 때만 쓰므로 "전부"에 넣지 않는다(실제 문항 수는 뽑은 결과가 정한다).
+    const fill = G.pool.tiers.size && G.pool.mode !== 'mix';
+    for (const key of G.cells) {
+      const parsed = gridParseKey(key);
+      const row = gridCountsOf(parsed.unitKey, parsed.childKey);
+      sum += (row?.[parsed.step] || 0) - (fill ? row?.extra?.[parsed.step] || 0 : 0);
+    }
+    if (fill && G.result && G.result.total > sum) return G.result.total;
     return sum;
   }
 
@@ -2320,7 +2424,7 @@
     return `<div class="ug-courses" role="group" aria-label="과목">${courses.map((course, index) => `<button type="button" class="ug-seg${course === G.course ? ' is-on' : ''}${gridCourseTotal(course) ? '' : ' is-quiet'}" data-focus="s:${index}" aria-pressed="${course === G.course ? 'true' : 'false'}" onclick="UnitPastExams.gridSetCourse(${index})">${escapeHtml(course)}</button>`).join('')}</div>`;
   }
   function gridTabsHtml() {
-    return '<div class="ug-tabs" role="tablist" aria-label="자료 종류"><button type="button" role="tab" class="ug-tab is-on" aria-selected="true">기출</button><button type="button" role="tab" class="ug-tab is-soon" aria-selected="false" aria-disabled="true" aria-describedby="ug-soon-note" tabindex="-1">유사문제</button><button type="button" role="tab" class="ug-tab is-soon" aria-selected="false" aria-disabled="true" aria-describedby="ug-soon-note" tabindex="-1">유사문제 먼저, 기출 다음</button><span class="ug-soon-note" id="ug-soon-note">유사문제 단계 작업이 끝나면 열립니다</span></div>';
+    return '<div class="ug-tabs" role="tablist" aria-label="자료 종류"><button type="button" role="tab" class="ug-tab is-on" aria-selected="true">기출</button><span class="ug-soon-note" id="ug-soon-note">기출이 모자란 단원은 유사·유형·문제집·교과서에서 채웁니다. 켜고 끄기·섞어 출제는 \'문항 수 · 출처\' 칸에서 합니다.</span></div>';
   }
   // 자료를 해석하는 동안 보이는 표 뼈대: 학년 버튼·탭은 바로 쓸 수 있고, 칸 숫자는 자료가 준비된 뒤에만 채운다(가짜 숫자 없음).
   function renderGridLoading(root) {
@@ -2355,11 +2459,11 @@
     // 권 목록에서 인쇄·다시 뽑기·기록 갱신으로 이미 준 문항이 바뀌었으면 표로 돌아올 때 같은 선택을 다시 뽑는다.
     if (G.resultVersion !== G.givenVersion) gridRecompute();
     const amount =`<fieldset class="ug-amount"><legend>문항 수</legend><label class="ug-radio"><input type="radio" name="ug-amount" value="all"${G.amount === 'all' ? ' checked' : ''} onchange="UnitPastExams.gridSetAmount('all')"><span>있는 만큼 전부 <span class="ug-all-count" id="ug-all-count">${gridSelectedTotal() ? `(${gridSelectedTotal().toLocaleString()}문항)` : ''}</span></span></label><label class="ug-radio ug-radio-each"><input type="radio" name="ug-amount" value="each"${G.amount === 'each' ? ' checked' : ''} onchange="UnitPastExams.gridSetAmount('each')"><span>칸마다</span><span class="ug-stepper"><button type="button" class="ug-step-btn is-minus" aria-label="한 문항 줄이기" onclick="UnitPastExams.gridStepPer(-1)"></button><input id="ug-per" class="ug-per" type="number" inputmode="numeric" min="1" max="${GRID_PER_CELL_MAX}" value="${G.perCell}" aria-label="칸마다 뽑을 문항 수" oninput="UnitPastExams.gridSetPer(this.value)" onfocus="UnitPastExams.gridSetAmount('each', true)"><button type="button" class="ug-step-btn is-plus" aria-label="한 문항 늘리기" onclick="UnitPastExams.gridStepPer(1)"></button></span><span>문항씩</span></label><p class="ug-amount-help">모자란 칸은 막지 않고 있는 만큼만 넣습니다.</p></fieldset>`;
-    const options = `<details class="ug-options" id="ug-opts"${wide || (G.src.mode === 'school' && G.src.schools.length >= 2) ? ' open' : ''}><summary><span class="ug-options-title">문항 수 · 정리 순서</span><span class="ug-options-now" id="ug-opt-now">${escapeHtml(gridOptionsNow())}</span></summary>${amount}<div class="ug-order"><span class="ug-order-title" id="ug-order-title">정리 순서</span><div class="ug-orders" id="ug-orders" role="group" aria-labelledby="ug-order-title">${gridOrdersHtml()}</div></div><div id="ug-group">${gridGroupHtml(false)}</div></details>`;
+    const options = `<details class="ug-options" id="ug-opts"${wide || (G.src.mode === 'school' && G.src.schools.length >= 2) ? ' open' : ''}><summary><span class="ug-options-title">문항 수 · 출처 · 정리 순서</span><span class="ug-options-now" id="ug-opt-now">${escapeHtml(gridOptionsNow())}</span></summary>${amount}<div id="ug-pool">${gridPoolHtml()}</div><div class="ug-order"><span class="ug-order-title" id="ug-order-title">정리 순서</span><div class="ug-orders" id="ug-orders" role="group" aria-labelledby="ug-order-title">${gridOrdersHtml()}</div></div><div id="ug-group">${gridGroupHtml(false)}</div></details>`;
     const hasChildren = (state.catalog?.units || []).some(unit => gridChildren(unit.key).length);
     const childHelp = hasChildren ? ` 단원 이름 옆 화살표를 누르면 ${gridUnitKindName()}이 펼쳐져 ${gridUnitKindName()}만 골라 만들 수도 있습니다.` : '';
     const types = `<details class="ug-options ug-types" id="ug-types"><summary><span class="ug-options-title">유형</span><span class="ug-options-now" id="ug-types-now">${escapeHtml(gridTypesNowText())}</span></summary><div class="ug-types-body" id="ug-types-body">${gridTypesBodyHtml()}</div></details>`;
-    root.innerHTML = `<section class="ug">${gridTabsHtml()}${picker}<section class="ug-cond" id="ug-cond" aria-label="기출 조건">${gridCondHtml()}</section><p class="ug-help">단원 이름 앞 칸을 체크하고 단계 버튼을 누르면 체크한 단원 전체에 한 번에 적용됩니다. 칸을 따로 눌러 단원마다 다르게 고를 수도 있습니다.${childHelp} 칸의 숫자는 기출 문항 수입니다.</p><div class="ug-main"><section class="ug-table-wrap" aria-label="단원과 난이도 단계"><div class="ug-tools"><span class="ug-filter-note" id="ug-filter-note">${escapeHtml(gridFilterNoteHtml())}</span><button type="button" class="ug-link-btn" id="ug-clear" onclick="UnitPastExams.gridClear()"${G.cells.size || G.checked.size ? '' : ' disabled'}>선택 지우기</button></div><div id="ug-table" class="ug-table-box">${gridTableHtml()}</div><p class="ug-legend">검은 칸이 고른 칸입니다. 칸마다 문항 수를 정하면 ‘뽑는 수/있는 수’로 보이고, 주홍 테두리는 문항이 모자라 있는 만큼만 넣은 칸입니다. 점선 칸은 펼친 줄 일부만 고른 단원입니다.</p></section><aside class="ug-panel" aria-label="만들어진 문제지"><div class="ug-sum" id="ug-sum">${gridSummaryHtml()}</div>${gridTargetHtml(false)}${options}${types}<div class="ug-go"><button type="button" class="ug-primary" id="ug-go" onclick="UnitPastExams.gridShowPapers()"${gridHasPapers() ? '' : ' disabled'}>문제지 보기</button></div></aside></div></section><div class="ug-bar" id="ug-bar" role="region" aria-label="만들어진 문제지 요약" aria-live="polite">${gridBarHtml()}</div>`;
+    root.innerHTML = `<section class="ug">${gridTabsHtml()}${picker}<section class="ug-cond" id="ug-cond" aria-label="기출 조건">${gridCondHtml()}</section><p class="ug-help">단원 이름 앞 칸을 체크하고 단계 버튼을 누르면 체크한 단원 전체에 한 번에 적용됩니다. 칸을 따로 눌러 단원마다 다르게 고를 수도 있습니다.${childHelp} 칸의 숫자는 기출 문항 수이고, +숫자는 기출이 모자랄 때 채울 수 있는 유사·유형·문제집·교과서 문항 수입니다.</p><div class="ug-main"><section class="ug-table-wrap" aria-label="단원과 난이도 단계"><div class="ug-tools"><span class="ug-filter-note" id="ug-filter-note">${escapeHtml(gridFilterNoteHtml())}</span><button type="button" class="ug-link-btn" id="ug-clear" onclick="UnitPastExams.gridClear()"${G.cells.size || G.checked.size ? '' : ' disabled'}>선택 지우기</button></div><div id="ug-table" class="ug-table-box">${gridTableHtml()}</div><p class="ug-legend">검은 칸이 고른 칸입니다. 칸마다 문항 수를 정하면 ‘뽑는 수/있는 수’로 보이고, 주홍 테두리는 문항이 모자라 있는 만큼만 넣은 칸입니다. 점선 칸은 펼친 줄 일부만 고른 단원입니다.</p></section><aside class="ug-panel" aria-label="만들어진 문제지"><div class="ug-sum" id="ug-sum">${gridSummaryHtml()}</div>${gridTargetHtml(false)}${options}${types}<div class="ug-go"><button type="button" class="ug-primary" id="ug-go" onclick="UnitPastExams.gridShowPapers()"${gridHasPapers() ? '' : ' disabled'}>문제지 보기</button></div></aside></div></section><div class="ug-bar" id="ug-bar" role="region" aria-label="만들어진 문제지 요약" aria-live="polite">${gridBarHtml()}</div>`;
     setStatusKeepSummary();
     // 대상 선택은 열려 있을 때만 반 목록을 받는다(열지 않는 교사에게는 요청이 늘지 않는다). 복원된 대상은 기록을 다시 확인한다.
     const targetBox = document.getElementById('ug-target');
@@ -2372,8 +2476,11 @@
 
   // ---- 권 목록 ----
   function gridYearText(paper) {
-    if (!paper.yearMax) return '연도 미상';
-    return paper.yearMax === paper.yearMin ? `${paper.yearMax}년` : `${paper.yearMax}~${paper.yearMin}년`;
+    // 기출 밖 문항(유형은행·교재는 연도가 없다)이 섞인 권은 연도 뒤에 "기출 밖 n문항"을 붙여 한 해 시험처럼 보이지 않게 한다.
+    const outside = paper.bySource ? Object.keys(paper.bySource).filter(key => key !== 'original').reduce((sum, key) => sum + paper.bySource[key], 0) : 0;
+    const tail = outside ? ` · 기출 밖 ${outside}문항` : '';
+    if (!paper.yearMax) return outside ? `기출 밖 ${outside}문항` : '연도 미상';
+    return (paper.yearMax === paper.yearMin ? `${paper.yearMax}년` : `${paper.yearMax}~${paper.yearMin}년`) + tail;
   }
   function renderGridPapers(root) {
     const result = G.result;
@@ -2386,8 +2493,10 @@
     const cards = result.papers.map(paper => {
       const composition = describeStepComposition(paper.stepSummary);
       const label = gridPaperLabel(paper, result.order, result);
-      const facts = [`${paper.count}문항`, `원본 시험지 ${paper.sourceCount}개${gridPaperSourceText(paper, result)}`];
+      const facts = [`${paper.count}문항`, `${gridSourceMixText(paper.bySource) ? '출처 파일' : '원본 시험지'} ${paper.sourceCount}개${gridPaperSourceText(paper, result)}`];
       if (paper.givenCount) facts.push(`이미 준 문항 ${paper.givenCount}개 포함`);
+      const mix = gridSourceMixText(paper.bySource);
+      if (mix) facts.push(mix);
       if (result.order !== 'recent') facts.push(gridYearText(paper));
       const paperScopes = paper.scopeNames && paper.scopeNames.length ? paper.scopeNames : paper.unitNames;
       const units = ((result.scopes || []).length > 1 || result.unitKeys.length > 1) && result.order !== 'unit' ? `<p class="ug-paper-units">${escapeHtml(paperScopes.join(' · '))}</p>` : '';
@@ -2497,6 +2606,32 @@
     G.cells.clear();
     G.checked.clear();
     gridRefresh();
+  }
+  // 출처: 기출 먼저(모자라면 채우기) / 섞어서, 그리고 쓸 등급 칩.
+  function gridPoolHtml() {
+    const mode = G.pool.mode;
+    const radio = (value, text) => `<label class="ug-radio"><input type="radio" name="ug-pool-mode" value="${value}"${mode === value ? ' checked' : ''} onchange="UnitPastExams.gridSetPoolMode('${value}')"><span>${text}</span></label>`;
+    const chips = GRID_POOL_TIERS.map(tier => `<button type="button" class="ug-tier${G.pool.tiers.has(tier) ? ' is-on' : ''}" aria-pressed="${G.pool.tiers.has(tier) ? 'true' : 'false'}" onclick="UnitPastExams.gridTogglePoolTier('${tier}')">${GRID_TIER_LABELS[tier]}</button>`).join('');
+    const help = !G.pool.tiers.size ? '기출만 씁니다.' : mode === 'mix'
+      ? '켠 출처를 기출과 섞어 고릅니다. 같은 유형은 겹치지 않게, 원본과 그 유사 문항은 한 문제지에 같이 넣지 않습니다.'
+      : '기출을 먼저 쓰고, 모자란 만큼만 켠 출처에서 차례로 채웁니다(칸마다 N문항이면 칸마다, 전부면 한 권 20문항까지).';
+    return `<fieldset class="ug-amount ug-pool"><legend>출처</legend>${radio('fill', '기출 먼저')}${radio('mix', '섞어서')}<div class="ug-tiers" role="group" aria-label="기출 밖 출처"><span class="ug-tier is-on is-fixed">기출</span>${chips}</div><p class="ug-amount-help">${help}</p></fieldset>`;
+  }
+  function gridPoolChanged() {
+    gridApplyCounts();
+    gridPatch('ug-pool', gridPoolHtml());
+    gridRefresh();
+  }
+  function gridSetPoolMode(mode) {
+    const next = mode === 'mix' ? 'mix' : 'fill';
+    if (G.pool.mode === next) return;
+    G.pool.mode = next;
+    gridPoolChanged();
+  }
+  function gridTogglePoolTier(tier) {
+    if (!GRID_POOL_TIERS.includes(tier)) return;
+    if (G.pool.tiers.has(tier)) G.pool.tiers.delete(tier); else G.pool.tiers.add(tier);
+    gridPoolChanged();
   }
   function gridSetAmount(mode, fromFocus) {
     const next = mode === 'each' ? 'each' : 'all';
@@ -2629,6 +2764,6 @@
     if (window.Archive2Assign && typeof window.Archive2Assign.handlePopState === 'function' && window.Archive2Assign.handlePopState()) return;
     if (state.ready) gridRestoreFromUrl();
   });
-  window.UnitPastExams = { init, renderSafeFallback, renderGrid, gridRestoreFromUrl, gridPickGradeEarly, gridOpenEdit, gridLeaveEdit, gridSelectGrade, gridClearGrade, gridSetCourse, gridSetSrc, gridSetRange, gridSchoolQuery, gridSchoolKey, gridAddSchool, gridRemoveSchool, gridSchoolEdit, gridCondOpen, gridCondClose, gridCondReset, gridTypesOffAll, gridToggleCell, gridToggleOpen, gridToggleType, gridResetTypes, gridToggleUnit, gridApplyStep, gridClear, gridSetAmount, gridSetPer, gridStepPer, gridSetOrder, gridShowPapers, gridBack, gridTargetClass, gridTargetStudent, gridTargetExclude, gridTargetRetry, gridTargetOpened, gridTargetForget, gridPickNext, selectPreviewPaper, tunePreviewFrame, updatePrintHeaderOption, toggleQuestionEditMode, selectPreviewQuestion, setReplacementFilter, setReplacementCandidatePage, quickReplaceSelectedQuestion, replaceSelectedQuestion, undoLastQuestionReplacement, printPaper, assignPaper, assignAllPapers, openPaperInCompose, composeEntryUrl };
+  window.UnitPastExams = { init, renderSafeFallback, renderGrid, gridRestoreFromUrl, gridPickGradeEarly, gridOpenEdit, gridLeaveEdit, gridSelectGrade, gridClearGrade, gridSetCourse, gridSetSrc, gridSetRange, gridSchoolQuery, gridSchoolKey, gridAddSchool, gridRemoveSchool, gridSchoolEdit, gridCondOpen, gridCondClose, gridCondReset, gridTypesOffAll, gridToggleCell, gridToggleOpen, gridToggleType, gridResetTypes, gridToggleUnit, gridApplyStep, gridClear, gridSetAmount, gridSetPoolMode, gridTogglePoolTier, gridSetPer, gridStepPer, gridSetOrder, gridShowPapers, gridBack, gridTargetClass, gridTargetStudent, gridTargetExclude, gridTargetRetry, gridTargetOpened, gridTargetForget, gridPickNext, selectPreviewPaper, tunePreviewFrame, updatePrintHeaderOption, toggleQuestionEditMode, selectPreviewQuestion, setReplacementFilter, setReplacementCandidatePage, quickReplaceSelectedQuestion, replaceSelectedQuestion, undoLastQuestionReplacement, printPaper, assignPaper, assignAllPapers, openPaperInCompose, composeEntryUrl };
   window.High1UnitPastExams = window.UnitPastExams;
 })();

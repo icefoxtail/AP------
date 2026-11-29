@@ -213,10 +213,10 @@
     "explicitL4Hold": 20,
     "routeOut": 7,
     "difficultyHold": 781,
-    "defaultSelectable": 1103,
+    "defaultSelectable": 1105,
     "supplementary": 0,
     "sourceHold": 0,
-    "automaticEligibleExpected": 1011,
+    "automaticEligibleExpected": 1013,
     "catalogUidDirectJoin": 1594,
     "catalogSourceIdentityRepairJoin": 0,
     "taxonomyRows": 159
@@ -1605,7 +1605,7 @@
       "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": false,
-      "supportingItemCount": 18
+      "supportingItemCount": 17
     },
     {
       "curriculumKey": "2015",
@@ -1618,7 +1618,7 @@
       "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": false,
-      "supportingItemCount": 21
+      "supportingItemCount": 20
     },
     {
       "curriculumKey": "2015",
@@ -1644,7 +1644,7 @@
       "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
       "curriculumApplicability": "DEFAULT_SCOPE",
       "defaultSelectable": true,
-      "supportingItemCount": 2
+      "supportingItemCount": 4
     },
     {
       "curriculumKey": "2015",
@@ -70464,48 +70464,107 @@
       "sourceOrdinal": 13,
       "sourceQuestionNo": "13",
       "sourceFingerprint": "0a1a9e55c7b54cc31bc9fd82e52a6a5fbf742e95fa427206f15b38b350f60d0a",
-      "rawQuestionHash": "e95071985a20e0a48ad94a20330478e1616ed08cf138da200773976b9926b860",
-      "approvedSourceFingerprint": "0a1a9e55c7b54cc31bc9fd82e52a6a5fbf742e95fa427206f15b38b350f60d0a",
-      "curriculumKey": "2015",
-      "courseKey": "중2 수학",
+      "contentFingerprint": "91d82d17455fdec96a7aebc391ce025278eb84d7a5b1b21c457e95a77eb0708c",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-06",
       "standardUnit": "도형의 닮음",
       "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
       "subUnit": "평행선 사이의 선분의 길이의 비",
-      "L1": "도형의 닮음",
-      "L2": "평행선 사이의 선분의 길이의 비",
-      "L3": "평행선과 선분의 길이의 비",
-      "L4": "일반 도형의 평행선과 선분의 비",
-      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
-      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+      "conceptClusterKey": "M2-06-PARALLEL_LENGTH_RATIO",
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "difficultyBucket": 3,
+      "tagConfidence": "rule_inferred",
+      "tagStatus": "approved_subunit_concept_partial",
+      "metadataStatus": "approved_partial_with_explicit_holds",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-8b84cb8330e0b70a-4c27ca0be2e873f94e1f2b90",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "B34",
+      "legacyLevelCompatibility": "BORDERLINE_ACCEPTABLE",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-a53188423f5c-583d65fa",
+        "judge": "dots",
+        "rationale": "AD∥BM와 AD:BM2:1에서 APD와 MPB의 닮음을 세워 AP:PM2:1을 얻고 ABM넓이12의2/3으로8을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "1d65374314e9f83ef8a660672c9e0c7c87483d3d883428c9062d1896f074f4fb",
+        "judgedContentFingerprint": "b08f63b4b2e6c5fa72d9830c8da9bbc17f60845e1fcb5483103b82adb6f49501",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "b4b8641793c64497fb11cd024a07cb03184593edab2595d0b09ce5ef13440202",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-a53188423f5c-583d65fa.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+          "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
       "crossConceptKeys": [
-        "CC_SIMILARITY",
-        "CC_TRIANGLE_AREA"
+        "CC_QUADRILATERAL_PROPERTIES",
+        "CC_AREA_RATIO"
       ],
       "conditionKeys": [],
-      "integrationPattern": "NONE",
-      "contentHash": "002f1d51046c55d7d8118addfdc1b421f21cd8faa07acfc7afc87fa70a132d10",
-      "solutionHash": "05dd9f658652ad0246884ac14c0f17b05045a117ea62d93ee58783aceb198d98",
-      "inputBundleSha": "8116a3f4b26ad91740209b51ba9182eb688d783e46947a3fa7ea1653fa7dfddc",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "상",
-      "legacyLevelCompatibility": "BORDERLINE_REVIEW",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "integrationPattern": "SEQUENTIAL",
+      "level": "상",
+      "primaryMethod": "평행사변형 교점비를 공통 높이 넓이에 전달",
+      "decisiveStep": "대변과 중점에서2:1을 얻고 교차 닮음의 AP:PM을 삼각형ABM의 넓이 분할에 사용한다.",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "평행선과 선분의 길이의 비",
+      "L3": "삼각형의 닮음",
+      "L4": "삼각형 닮음의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-8b84cb8330e0b70a-4c27ca0be2e873f94e1f2b90.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/23_신흥중_2학기_기말_중2_기출.js#13",
+      "approvedSourceFingerprint": "0a1a9e55c7b54cc31bc9fd82e52a6a5fbf742e95fa427206f15b38b350f60d0a",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_8c2f1c37ae92a5f8d9c4248d0b4488395355b22592f7956c514c7af797045a3e",
@@ -129251,47 +129310,106 @@
       "sourceOrdinal": 6,
       "sourceQuestionNo": "6",
       "sourceFingerprint": "52193ae49da966bbab8b723012d897707db93749ee133bec8ff764b3855b49cc",
-      "rawQuestionHash": "ee3e05933bcbfa7ce96f6e01d1d0059eb20ebc3de4b71b3b54308ed31efc5d42",
-      "approvedSourceFingerprint": "52193ae49da966bbab8b723012d897707db93749ee133bec8ff764b3855b49cc",
-      "curriculumKey": "2015",
-      "courseKey": "중2 수학",
+      "contentFingerprint": "2ec77587f563b19344610edff74955b0cc391ca934bdda559613db005ba07954",
       "standardCourse": "중2 수학",
       "standardUnitKey": "M2-06",
       "standardUnit": "도형의 닮음",
       "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
       "subUnit": "평행선 사이의 선분의 길이의 비",
-      "L1": "도형의 닮음",
-      "L2": "평행선 사이의 선분의 길이의 비",
-      "L3": "평행선과 선분의 길이의 비",
-      "L4": "삼각형에서 평행선과 선분의 비",
-      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
-      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+      "conceptClusterKey": "M2-06-PARALLEL_LENGTH_RATIO",
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "difficultyBucket": 4,
+      "tagConfidence": "rule_inferred",
+      "tagStatus": "approved_subunit_concept_partial",
+      "metadataStatus": "approved_partial_with_explicit_holds",
+      "fieldStatus": {
+        "standardUnit": "approved_source",
+        "subUnit": "approved_source",
+        "concept": "approved_classification",
+        "problemType": "approved_direct_judgment",
+        "template": "approved_direct_judgment",
+        "difficulty": "approved_source"
+      },
+      "metadataRevision": "archive-main-merge-meta-v1:main-fbe1585c663bd4f0-630be22b3662dca773c2b475",
+      "approvalEvidence": [
+        "archive/_generated/intelligence/phase3/complete-subunit-classification/archive-complete-subunit-classification-v1.json"
+      ],
+      "difficultyConfidence": "medium",
+      "difficultyBoundaryFlag": "NONE",
+      "legacyLevelCompatibility": "NORMAL",
+      "typeApproval": {
+        "schemaVersion": "archive-type-direct-judgment-approval-v1",
+        "approvalType": "DIRECT_JUDGMENT",
+        "reviewPassCount": 1,
+        "requestId": "td-2120af99feef-44bee41a",
+        "judge": "dots",
+        "rationale": "BCE의 중점연결로 DF∥BE와 길이비1:2를 세워 교차삼각형 닮음으로 BP:PF2:1을 얻고 BEF넓이12의2/3과 ABE넓이12를 더해20을 구한다.",
+        "scope": {
+          "curriculum": "2015",
+          "standardCourse": "중2 수학",
+          "curriculumSource": "request"
+        },
+        "judgedSourceFingerprint": "4d1deae2814c10f00eb27bd91f96c6a0b65952a5120e535fec2f115f17707106",
+        "judgedContentFingerprint": "d51484d009b69a39cc78222cd65c441ae04f3d4af635ba1bc6621e26d207e501",
+        "rowBinding": "stale",
+        "textBindingFingerprint": "1878bd7dc3c20f26bf11745b272cec715cfcae26e3e444f931e7b1d229110ed2",
+        "resultSource": {
+          "branch": "data/type-judgment-c-20261116",
+          "commit": "52d2699b5ce8463fa9446e87a811863a275a3ab8",
+          "file": "docs/plans/archive-one-route-upgrade/type-results-c/m2-2final.jsonl"
+        },
+        "decisionRef": {
+          "document": "docs/agents/metadata.md",
+          "section": "CURRENT — 유형(PT/TPL) 판정은 직접 판정 결과를 정본으로 받는다 (2026-11-17, 사용자 결정)"
+        },
+        "receipt": "archive/data/meta-foundation/evidence/reviewed-exam-meta/v1/td-2120af99feef-44bee41a.json",
+        "examEmbeddedType": {
+          "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+          "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+          "matchesRegistered": false
+        },
+        "priorType": {
+          "problemTypeKey": "",
+          "templateKey": "",
+          "problemTypeStatus": "manual_review_pending",
+          "templateStatus": "manual_review_pending"
+        }
+      },
       "crossConceptKeys": [
-        "CC_TRIANGLE_AREA"
+        "CC_AREA_RATIO"
       ],
       "conditionKeys": [],
       "integrationPattern": "SEQUENTIAL",
-      "contentHash": "79d432808ce6ceb8a91500e49004dc3b3d41670109e25d296e7ec9b3416854d2",
-      "solutionHash": "b5472e0e7c2d31033ac7eb552192b97dd8ef4472baba88cf9bac4899730487a2",
-      "inputBundleSha": "fe73fbc91b8bf22e8a3573ea7f3dd909da24120ee2a1d0da806538ae07b688a5",
-      "difficultyBucket": 3,
-      "difficultyConfidence": "high",
-      "difficultyBoundaryFlag": "NONE",
-      "legacyLevel": "상",
-      "legacyLevelCompatibility": "BORDERLINE_REVIEW",
-      "difficultyReviewStatus": "manual_review",
-      "difficultyRecheckDisposition": "HOLD_RECHECK_PENDING",
-      "metaFoundationDifficultyStatus": "HOLD_RECHECK_PENDING",
-      "metaFoundationL3Status": "FINAL",
-      "metaFoundationL4Status": "FINAL",
-      "curriculumApplicability": "DEFAULT_SCOPE",
-      "defaultSelectable": false,
-      "reviewStatus": "manual_review",
-      "metadataStatus": "DIFFICULTY_RECHECK_HOLD",
-      "metaFoundationStatus": "DIFFICULTY_RECHECK_HOLD",
+      "level": "상",
+      "primaryMethod": "중점연결과 교차 닮음의 부분 넓이",
+      "decisiveStep": "중점연결의 평행선으로 교차 닮음비를 얻고 같은 높이의 넓이비를 필요한 두 영역에 쓴다.",
+      "curriculum": "2015",
+      "curriculumKey": "2015",
+      "courseKey": "중2 수학",
+      "L1": "도형의 닮음과 피타고라스 정리",
+      "L2": "평행선과 선분의 길이의 비",
+      "L3": "삼각형의 닮음",
+      "L4": "삼각형 닮음의 활용",
+      "foundationTaxonomyStatus": "CONFIRMED",
+      "projectionStatus": "REUSE",
+      "metaFoundationStatus": "ACTIVE",
       "metaFoundationPackId": "MIDDLE_GEOMETRY",
-      "metaFoundationPackVersion": "1.0.0",
-      "metadataRevision": "meta-foundation:MIDDLE_GEOMETRY@1.0.0"
+      "metaFoundationPackVersion": "1.0.16",
+      "metadataRegistrationStatus": "REGISTERED",
+      "metadataRegistrationBasis": "MAIN_MERGED_EXPLICIT_METADATA",
+      "independentMathReviewStatus": "NOT_PERFORMED_BY_AUTO_REGISTRAR",
+      "l3Disposition": "ASSIGNED",
+      "l4Disposition": "ASSIGNED",
+      "curriculumApplicability": "DEFAULT_SCOPE",
+      "defaultSelectable": true,
+      "registrationEvidence": [
+        ".archive-meta-register/auto/receipts/main-fbe1585c663bd4f0-630be22b3662dca773c2b475.json"
+      ],
+      "sourceIdentity": "original/middle/m2/2final/23_매산중_2학기_기말_중2_기출.js#6",
+      "approvedSourceFingerprint": "52193ae49da966bbab8b723012d897707db93749ee133bec8ff764b3855b49cc",
+      "legacyLevel": "상",
+      "runtimeSelectable": true
     },
     {
       "questionUid": "qid_v1_fc14d651d9f0b7a54f59560ba0b936c466c1085a3362e914a9d21c5818757157",
@@ -132777,7 +132895,7 @@
       },
       {
         "key": "PT_PARALLEL_SEGMENT_RATIO",
-        "count": 56,
+        "count": 54,
         "questionUids": [
           "qid_v1_004d1eb22fad0b7fb92d787a4579f21cec4c84c51da6951aa71cecfc0de0850f",
           "qid_v1_02838721674952fe74d57f1e53fcd946cd5b3548b35e1b903d115e3a759e177a",
@@ -132813,7 +132931,6 @@
           "qid_v1_8243e350842dd62efc02a3b7d538b561e52f79637a96cf514b893cb67d22f5a8",
           "qid_v1_826a35829c515296d28c799f17e8610d2ece6e8ea45c812778822d082b9efee1",
           "qid_v1_836d281e4e8291b7278ba035721f6d0279387bd213f3b0cf70980e9e1ecaa42b",
-          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
           "qid_v1_947212c2f30df03661aae75fb862dba4ae61b8a755875f586a23a9f98841e2bd",
           "qid_v1_9f84d23896f6cc1dd2e908e8c9d749b6aec821b15604beff803e4a8f57672e7e",
           "qid_v1_a274d67956f69f6cf75d5274ad19905483d2b463863737a03a59f67de9bdca30",
@@ -132832,7 +132949,6 @@
           "qid_v1_f1ddbf57a4d17f4d8bb30c857fc401d30a193945bb24f8c684dd8086e322d7d2",
           "qid_v1_fa2fa6b4ef0a78013104779fc845a6a792f1769a44caa5e8726a563d4ac6c060",
           "qid_v1_fbae14e2287971182c1de9f55a230c9231bad8abf6c81c4982951639503f2fa7",
-          "qid_v1_fbe1585c663bd4f0ea45dfd2a68eb09ca0771d24334dc1f126b3d8e85faed417",
           "qid_v1_ff68809eae1dff65f2a6e7a8443c3d42f3fed9f299ae5417e5e1b876014baaa5",
           "qid_v1_ffd1817a98a2cdc42cbfba5f3eda1946e70474632aadaa62c9522a8e2b2ffae3"
         ]
@@ -133181,7 +133297,7 @@
       },
       {
         "key": "PT_TRIANGLE_SIMILARITY",
-        "count": 42,
+        "count": 44,
         "questionUids": [
           "qid_v1_00cf896406a0e6c00ebf391bc7fd24dc3c56103c673c4fee847994ba20fba5c0",
           "qid_v1_149693b41bb7c7d07f61089bf7e98ff1b5505ac01e2164e1f5b9cae121172453",
@@ -133202,6 +133318,7 @@
           "qid_v1_7d1571b986962c1d131481898b66de1a5f13030e0a5c19a4435ccda48b68f1ad",
           "qid_v1_81b6dca47a2640a0e30775446f80877a7300902a47642ee28cb062a20d770e9b",
           "qid_v1_8816278d03ba533549c076149c15a7d7349754434514d94e93dda3d0dc907e60",
+          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
           "qid_v1_8de9cb0748edf18969af54bdff060c95d18955b2c222b49c67d3ff6a33c7b716",
           "qid_v1_934643f2f1a0267dceff561827bf4442393a4686adb8e04d06225826ebfb9b51",
           "qid_v1_9484d043f81b1656008d720515835c722bc55356d927de9833796572470fb14b",
@@ -133224,7 +133341,8 @@
           "qid_v1_e7c98995a1e9b0978afac9b256a22b1c3a15c0cae2676cab82fc1d55b7acdfda",
           "qid_v1_e8cf38e9a17b419579c8a3a7041d51c952a1fb5228bd31d3e519558889f6b9f6",
           "qid_v1_ea8f9602a6a276cbaafa321190b673abbc47deafe5eae964c6d3caf81a3bfdb7",
-          "qid_v1_f609573d96834aca9d5a21693e0ac6150be59ed77721e3cccc0005ed5f6e89fa"
+          "qid_v1_f609573d96834aca9d5a21693e0ac6150be59ed77721e3cccc0005ed5f6e89fa",
+          "qid_v1_fbe1585c663bd4f0ea45dfd2a68eb09ca0771d24334dc1f126b3d8e85faed417"
         ]
       },
       {
@@ -134645,7 +134763,7 @@
       },
       {
         "key": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
-        "count": 30,
+        "count": 29,
         "questionUids": [
           "qid_v1_004d1eb22fad0b7fb92d787a4579f21cec4c84c51da6951aa71cecfc0de0850f",
           "qid_v1_02838721674952fe74d57f1e53fcd946cd5b3548b35e1b903d115e3a759e177a",
@@ -134665,7 +134783,6 @@
           "qid_v1_6c62d76b472a6ad0d1ba98aa2e7f70156abaefbe317edd7a9ffe19cc7300b123",
           "qid_v1_719b8a04d235330a9ca882111843faea2883ae2932453f4554354f6f2d549a78",
           "qid_v1_79cc43cf9b5046297eff59f6cf68624a64876449c126f6454ea9a716ea5112d0",
-          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
           "qid_v1_a274d67956f69f6cf75d5274ad19905483d2b463863737a03a59f67de9bdca30",
           "qid_v1_a9ae09608eb4d5b6a031c3fb54affa375839c4d212591f9f9b2f69fe9531a86f",
           "qid_v1_cabeb01d604c16c39e86b56cb545700147864caafc640dfef6d4b2782d418f0a",
@@ -134681,7 +134798,7 @@
       },
       {
         "key": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
-        "count": 26,
+        "count": 25,
         "questionUids": [
           "qid_v1_13b90c50a9b5071100a262047b2e8cdbde652bf003e85e9e718012a12485b303",
           "qid_v1_1cb3ac2b2df5ba6073493ee60b4fb037873bdee8d19bd1b95a6aa03e47bd1219",
@@ -134707,8 +134824,7 @@
           "qid_v1_d92b55d7318b8e8f359c2261548c4332b8440a17cd9119378a716bffd2a24550",
           "qid_v1_da8b30f15b81ef1e6c1e003f3c02685c497fd4c8e78107f7a416249c24a3b04d",
           "qid_v1_e2c219bac2ff8bfe4c27b99067e43e408c75cfa9599891a55c6a7cec3b584851",
-          "qid_v1_fa2fa6b4ef0a78013104779fc845a6a792f1769a44caa5e8726a563d4ac6c060",
-          "qid_v1_fbe1585c663bd4f0ea45dfd2a68eb09ca0771d24334dc1f126b3d8e85faed417"
+          "qid_v1_fa2fa6b4ef0a78013104779fc845a6a792f1769a44caa5e8726a563d4ac6c060"
         ]
       },
       {
@@ -135100,7 +135216,7 @@
       },
       {
         "key": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
-        "count": 24,
+        "count": 26,
         "questionUids": [
           "qid_v1_214cbb7253ddc80447ac27c0576660965f48ee534bcd03ff9b61a1ce1d8fcf98",
           "qid_v1_69bbc373b1677316a8864d62757b03e7077f405c35b6cb1360bb6dc703792fe9",
@@ -135109,6 +135225,7 @@
           "qid_v1_72a3b3e9242cbec2023b594136eda4c2c36b66955ad8ffefb3fff0107a910a9e",
           "qid_v1_77bdb41803d8e38bf819ade572a121911b9ef1bf783541203c671df15ec0985f",
           "qid_v1_8816278d03ba533549c076149c15a7d7349754434514d94e93dda3d0dc907e60",
+          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
           "qid_v1_8de9cb0748edf18969af54bdff060c95d18955b2c222b49c67d3ff6a33c7b716",
           "qid_v1_934643f2f1a0267dceff561827bf4442393a4686adb8e04d06225826ebfb9b51",
           "qid_v1_9484d043f81b1656008d720515835c722bc55356d927de9833796572470fb14b",
@@ -135125,7 +135242,8 @@
           "qid_v1_e384a4d310ce0eb3484b0a0ea791dbd848e6c18aa03c046f1527863934ce6bec",
           "qid_v1_e7c98995a1e9b0978afac9b256a22b1c3a15c0cae2676cab82fc1d55b7acdfda",
           "qid_v1_e8cf38e9a17b419579c8a3a7041d51c952a1fb5228bd31d3e519558889f6b9f6",
-          "qid_v1_f609573d96834aca9d5a21693e0ac6150be59ed77721e3cccc0005ed5f6e89fa"
+          "qid_v1_f609573d96834aca9d5a21693e0ac6150be59ed77721e3cccc0005ed5f6e89fa",
+          "qid_v1_fbe1585c663bd4f0ea45dfd2a68eb09ca0771d24334dc1f126b3d8e85faed417"
         ]
       },
       {
@@ -135824,11 +135942,13 @@
       },
       {
         "key": "CC_AREA_RATIO",
-        "count": 5,
+        "count": 7,
         "questionUids": [
           "qid_v1_085a854b8850b01eb5b710662491bd973033a97f256669e1e91bcadd6d64bb82",
           "qid_v1_194e8edb2ae2a0b15f830140a90c540952aed44c9a82eba60a6a82bdcb63c892",
           "qid_v1_3b04294258c4b0f7ae456e5fcccb100fa7bc4b83d554603410b84b4b19053c2d",
+          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
+          "qid_v1_fbe1585c663bd4f0ea45dfd2a68eb09ca0771d24334dc1f126b3d8e85faed417",
           "qid_v1_ff9f4324b5d06f255c852bac1f2dbb88641ebba07809cd76ce3d0ee2dca85c41",
           "qid_v1_ffd1817a98a2cdc42cbfba5f3eda1946e70474632aadaa62c9522a8e2b2ffae3"
         ]
@@ -136838,12 +136958,13 @@
       },
       {
         "key": "CC_QUADRILATERAL_PROPERTIES",
-        "count": 5,
+        "count": 6,
         "questionUids": [
           "qid_v1_004d1eb22fad0b7fb92d787a4579f21cec4c84c51da6951aa71cecfc0de0850f",
           "qid_v1_0e47687841db96160bfff4231d85301a3bbd520a7ce64c77ba05835a78694201",
           "qid_v1_23395ed63df72bb131b2d8af13d18c5563a0452b37996fc33161c4e34972ab9e",
           "qid_v1_79cc43cf9b5046297eff59f6cf68624a64876449c126f6454ea9a716ea5112d0",
+          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
           "qid_v1_8ee1cd8663adcbfb43e38ac836e5a2329acddaa21b83c1a54687cc8a40716a09"
         ]
       },
@@ -137033,7 +137154,7 @@
       },
       {
         "key": "CC_SIMILARITY",
-        "count": 13,
+        "count": 12,
         "questionUids": [
           "qid_v1_0a9c48e55c5a0d94082e2fe352c1a9d450ad0c16db0baccd66889876f74c34e6",
           "qid_v1_207a3ceb971ccdc2f23334ba528ac7c6b6c7dd348a9369452753e726ebbf4869",
@@ -137042,7 +137163,6 @@
           "qid_v1_826a35829c515296d28c799f17e8610d2ece6e8ea45c812778822d082b9efee1",
           "qid_v1_836d281e4e8291b7278ba035721f6d0279387bd213f3b0cf70980e9e1ecaa42b",
           "qid_v1_842210b8cb13f092a4ba105fecf209695b6d507a286dd0cb01e9a7c7fcf9de0f",
-          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
           "qid_v1_8cb17e84b83a3fe5882540582b3d52c6fd82d57489d10ff15e7a17af49605a96",
           "qid_v1_92ed29b514280561d03d1b87b6b494055a1bb98b10e6d74a8769779099db8f3c",
           "qid_v1_bc22c829da7ecd8043ae570e69908ce564a80dbbc4120ebc091453bd2e21bf41",
@@ -137315,7 +137435,7 @@
       },
       {
         "key": "CC_TRIANGLE_AREA",
-        "count": 113,
+        "count": 111,
         "questionUids": [
           "qid_v1_05daec14579c8b0ad326ad3ba39d161c8ff6564afc7d2ba08840126422e57601",
           "qid_v1_0a9c48e55c5a0d94082e2fe352c1a9d450ad0c16db0baccd66889876f74c34e6",
@@ -137374,7 +137494,6 @@
           "qid_v1_846c8162364ffd88edddd234d6cbc1ef676717a26cb6ead216e53683d7551e90",
           "qid_v1_861c4adf5ccda2b04d1f2b53a995f023a6f6cba1ae3e87eee366099e647fb26d",
           "qid_v1_8b5f4eefcea6be04066923235f2898bf46c052a4994adbd1161554f69511b5e4",
-          "qid_v1_8b84cb8330e0b70a74975b204c53a6a1f49e907b57205bcb72755db857993904",
           "qid_v1_8cb17e84b83a3fe5882540582b3d52c6fd82d57489d10ff15e7a17af49605a96",
           "qid_v1_8de9cb0748edf18969af54bdff060c95d18955b2c222b49c67d3ff6a33c7b716",
           "qid_v1_8ff3dfe897385c93112cbbb140d74f9d8f2a218a9e76c18a923b24a9c6b112b8",
@@ -137427,7 +137546,6 @@
           "qid_v1_f576f0fba9d5fe82129f295aa2bbd265d66926ef480f68b387df0bb6842669e6",
           "qid_v1_f6ba276aa54d160612353a780681f341dec48a239c8bacaefc57df78aef71add",
           "qid_v1_f833211db4f6db8cac467cef0f4b06390519b0c18d9f4002b84baebb2066d552",
-          "qid_v1_fbe1585c663bd4f0ea45dfd2a68eb09ca0771d24334dc1f126b3d8e85faed417",
           "qid_v1_fc4b845acbedac9832b4dd132457352095c2e7487b04cde5f1e71b02d8d03f9e",
           "qid_v1_ff9f4324b5d06f255c852bac1f2dbb88641ebba07809cd76ce3d0ee2dca85c41"
         ]

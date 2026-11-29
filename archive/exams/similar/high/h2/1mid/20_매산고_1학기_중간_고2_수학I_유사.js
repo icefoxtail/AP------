@@ -268,6 +268,7 @@ window.questionBank = [
   },
   {
     "id": 7,
+    "image": "assets/images/20_매산고_1학기_중간_고2_수학I_유사/q07-problem.svg",
     "category": "삼각함수의 그래프",
     "standardCourse": "",
     "curriculum": "2015",

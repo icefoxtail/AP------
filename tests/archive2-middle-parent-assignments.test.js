@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const { pathToFileURL } = require('node:url');
 
 // 문항별 중단원 지정표: 지정표(정본) -> 카탈로그 reviewedMiddleParentKey(파생) -> 단원 표의 중단원 칸.
@@ -143,9 +144,24 @@ test('지정표 파일: 모든 키가 정본 중단원이고 모든 문항이 �
   assert.deepEqual(result.errors, [], '지정표 결함');
   const assignments = indexAssignments(doc);
   assert.ok(assignments.size > 0);
-  // 파생 일관성: 지문이 같으면 카탈로그 필드가 있고 값이 같으며, 지문이 다르거나 지정이 없으면 필드가 없다
+  // 파생 일관성: 지문이 같거나 재결속 기록(text-binding-rebinds.v1.json)이 "지정 당시 지문이 가리키던 발문·보기가 지금과 같다"고 하면
+  // 카탈로그 필드가 있고 값이 같으며, 그 밖에(지문이 다르고 기록도 없음, 지정 없음) 필드가 없다. 빌더(build-archive2-catalog.mjs)와 같은 규칙이다.
+  const { loadRebinds, rebindHolds, textFingerprint } = await import(pathToFileURL(path.join(archiveRoot, 'tools', 'meta-foundation', 'text-binding-lib.mjs')).href);
+  const rebinds = loadRebinds(path.join(archiveRoot, '..'));
+  const banks = new Map();
+  const questionOf = (record) => {
+    if (!banks.has(record.sourceFile)) {
+      const ctx = { window: {}, console: { log() {}, warn() {}, error() {} } };
+      vm.runInNewContext(fs.readFileSync(path.join(archiveRoot, 'exams', record.sourceFile), 'utf8'), ctx, { timeout: 5000 });
+      banks.set(record.sourceFile, ctx.window.questionBank || ctx.window.questions || ctx.questions || ctx.questionBank || ctx.window.examData?.questions);
+    }
+    return banks.get(record.sourceFile)[Number(record.sourceOrdinal) - 1];
+  };
   for (const record of catalog.records) {
-    const applied = applyAssignment(assignments.get(record.questionUid), record, toc);
+    const assigned = assignments.get(record.questionUid);
+    const textBound = Boolean(assigned && record.assignmentFingerprint && assigned.assignmentFingerprint !== record.assignmentFingerprint &&
+      rebindHolds(rebinds, record.questionUid, assigned.assignmentFingerprint, textFingerprint(questionOf(record))));
+    const applied = applyAssignment(assigned, record, toc, { textBound });
     const expected = applied && applied.key ? applied.key : undefined;
     assert.equal(record.reviewedMiddleParentKey, expected, `${record.questionUid} 카탈로그 필드가 지정표와 다르다`);
   }
