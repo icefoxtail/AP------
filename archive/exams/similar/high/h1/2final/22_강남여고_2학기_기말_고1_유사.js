@@ -980,7 +980,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_강남여고_2학기_기말_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_강남여고_2학기_기말_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/22_강남여고_2학기_기말_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점에서 만나는 증가 무리함수와 역포물선의 두 시작점 (−12,−6),(−6,−12)가 대각선에 대해 서로 교환되며 역함수는 x가 −6 이상이다.",
+    "solutionImageCaption": "a=36에서 원곡선 f(x)=√(3x+36)−6의 시작점 (−12,−6), 역곡선 f⁻¹(x)=x²/3+4x의 시작점 (−6,−12), 두 곡선의 원점이 y=x 대칭임을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

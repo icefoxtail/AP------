@@ -906,7 +906,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_향림중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_향림중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_향림중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: AB=10, 두 정사각형 넓이 합 58에서 AP=7, PB=3이다.",
+    "solutionImageCaption": "AB=10, 두 정사각형 넓이 합 58에서 AP=7, PB=3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

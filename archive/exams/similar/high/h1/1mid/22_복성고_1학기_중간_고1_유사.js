@@ -45,7 +45,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-053",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q01-solution.svg",
+    "solutionImageAlt": "해설 그림: A와 B를 이은 빗변 AB의 아래쪽에 수선의 발 H가 있으며 AH 4, HB 3, AB 5와 H의 직각 표식이 있는 삼각형이다.",
+    "solutionImageCaption": "A(2,−1), B(−2,2)와 수선의 발 H(−2,−1): AH=4, HB=3, AB=5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -226,7 +230,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-059",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 점 A(2,−3)과 B(4,3)를 지나는 우상향 직선 y=3x−9를 그린다.",
+    "solutionImageCaption": "기울기 3으로 점 (2,−3)을 지나는 직선은 y=3x−9이고, x=4에서 y=3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -361,7 +369,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-055",
     "sourceQid": 8,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q08-solution.svg",
+    "solutionImageAlt": "해설 그림: 한 직선에 E, A, I, B가 순서대로 있고 EA의 길이 6, AI 4, IB 2가 적혀 있어 외분점과 내분점의 차이를 보인다.",
+    "solutionImageCaption": "AB=6의 대표 배치에서 2:1 내분점 I는 A와 B 사이, 1:2 외분점 E는 A의 왼쪽에 놓인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -543,7 +555,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-064",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 기울기가 같은 세 평행선과 기준선에서 양쪽 평행선까지 내린 길이 2의 수선 두 개이다.",
+    "solutionImageCaption": "기준선 5x+12y−3=0에서 수직거리 2만큼 양쪽으로 떨어진 평행선은 k=−29와 k=23이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -634,7 +650,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-055",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 기울기 3인 평행한 세 직선 위의 점 P R Q가 한 수직선 위에서 1대2의 비를 만든다.",
+    "solutionImageCaption": "a=b=0인 대표 단면에서 P(0,−2), Q(0,4)의 1:2 내분점 R(0,0)은 y=3x 위에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -815,7 +835,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-055",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 포물선 위의 두 점 P R을 잇는 수평 밑변과 Q에서 내린 점선 높이, 접선 PQ가 표시되어 있다.",
+    "solutionImageCaption": "t=2√3에서 P(2√3,6), Q(√3,0), R(−2√3,6)이므로 RP=4√3, 높이 QH=6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -894,7 +918,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-055",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 같은 직선 위에 A P B Q가 차례로 놓이고 AP 3, PB 1, BQ 2의 비율이 각 구간 옆에 적혀 있다.",
+    "solutionImageCaption": "AB의 3:1 내분점 P와 3:1 외분점 Q는 A−P−B−Q 순서이며 PB:BQ=1:2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -934,7 +962,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-064",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_복성고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 원점 O에서 수직인 두 변 OA OB에 같은 길이 표식이 붙고, 세 직선의 방정식이 각 변 옆에 있다.",
+    "solutionImageCaption": "m=1/3에서 A(18/5,36/5), B(−36/5,18/5)이고 OA=OB, ∠AOB=90°인 직각이등변삼각형이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

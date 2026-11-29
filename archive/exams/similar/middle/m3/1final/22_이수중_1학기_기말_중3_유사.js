@@ -470,7 +470,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: h(t)=40t−5t²에서 높이 75m가 되는 시각은 3초와 5초이며 최고점은 (4,80)이다.",
+    "solutionImageCaption": "h(t)=40t−5t²에서 높이 75m가 되는 시각은 3초와 5초이며 최고점은 (4,80)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -568,7 +572,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 계수가 음수이고 절댓값이 1보다 작은 a=−2/5의 포물선은 y=−x²보다 폭이 넓다.",
+    "solutionImageCaption": "계수가 음수이고 절댓값이 1보다 작은 a=−2/5의 포물선은 y=−x²보다 폭이 넓다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -707,7 +715,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 그림: 점 (2,−8)을 대입하면 a=−2, 따라서 b=−2이고 ab=4이다.",
+    "solutionImageCaption": "점 (2,−8)을 대입하면 a=−2, 따라서 b=−2이고 ab=4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -754,7 +766,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 그림: 평행이동한 그래프 y=−x²/2+q가 (−4,3)을 지나므로 q=11이다.",
+    "solutionImageCaption": "평행이동한 그래프 y=−x²/2+q가 (−4,3)을 지나므로 q=11이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -800,7 +816,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−(x−4)²은 아래로 열린 포물선이며 꼭짓점은 (4,0)이다.",
+    "solutionImageCaption": "y=−(x−4)²은 아래로 열린 포물선이며 꼭짓점은 (4,0)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -848,7 +868,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: y=a(x−2)²−3에 (0,5)를 넣으면 a=2이고 y=2x²−8x+5이다.",
+    "solutionImageCaption": "y=a(x−2)²−3에 (0,5)를 넣으면 a=2이고 y=2x²−8x+5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -895,7 +919,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 그림: (1,0)에서 a=5, (−2,b)에서 b=−9이므로 a−b=14이다.",
+    "solutionImageCaption": "(1,0)에서 a=5, (−2,b)에서 b=−9이므로 a−b=14이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1072,7 +1100,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 그림: 폭 3m의 세로·가로 길을 제외한 남은 직사각형은 (24−3)(18−3)=315m²이다. 원문 교차 도로를 면적 동치 재배치한 풀이도이다.",
+    "solutionImageCaption": "폭 3m의 세로·가로 길을 제외한 남은 직사각형은 (24−3)(18−3)=315m²이다. 원문 교차 도로를 면적 동치 재배치한 풀이도이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1113,6 +1145,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_이수중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/22_이수중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−2x²을 오른쪽 4, 위쪽 3 이동하면 y=−2(x−4)²+3=−2x²+16x−29, a+b+c=−15.",
+    "solutionImageCaption": "y=−2x²을 오른쪽 4, 위쪽 3 이동하면 y=−2(x−4)²+3=−2x²+16x−29, a+b+c=−15.",
+    "solutionImageSize": "full"
   }
 ];

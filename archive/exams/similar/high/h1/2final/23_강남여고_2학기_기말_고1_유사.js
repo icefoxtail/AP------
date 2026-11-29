@@ -225,7 +225,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-108",
     "sourceQid": 5,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/23_강남여고_2학기_기말_고1_유사/q05-solution.svg",
+    "solutionImageAlt": "해설 그림: 음의 상수를 x로 나눈 유리함수의 두 가지가 제2사분면과 제4사분면에 놓이며 x축과 y축에 가까워진다.",
+    "solutionImageCaption": "k<0인 반비례함수의 예로 k=−2를 택한 개형이다. 두 가지는 제2·4사분면에 있고 두 좌표축이 점근선이며 원문에서 k값이 정해진 것은 아니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -270,7 +274,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/23_강남여고_2학기_기말_고1_유사/q06-solution.svg",
+    "solutionImageAlt": "해설 그림: 시작점 A(2,4)에서 오른쪽 아래로 휘어지는 음의 제곱근 곡선이다. x가 2보다 작은 영역에는 그래프가 없다.",
+    "solutionImageCaption": "무리함수는 (2,4)에서 시작하여 오른쪽으로 진행할수록 감소하므로 x≥2, y≤4이고 제2사분면에는 나타나지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -902,7 +910,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_강남여고_2학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 그림: 오른쪽으로 세 칸 평행이동한 두 유리곡선과 위쪽 수평 선분 AB, 아래쪽 수평 선분 CD, 수직 보조선 BC, 네 교점을 표시한다.",
+    "solutionImageCaption": "해설의 t=4에서 A(3,4), B(6,4), C(6,2), D(9,2)이다. 두 곡선은 수평으로 3만큼 평행이동한 관계이며 위아래 높이는 2여서 둘러싸인 넓이가 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -980,7 +992,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_강남여고_2학기_기말_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 오른쪽으로 갈수록 증가하는 제곱근 곡선에 정의된 구간의 왼쪽 끝점 L(2,−1)과 오른쪽 끝점 U(8,1)이 표시되어 있다.",
+    "solutionImageCaption": "점근선과 원점 통과 조건으로 구한 a=2, b=0, c=−3을 대입한 y=√(2x)−3의 증가 그래프이다. 구간 [2,8] 양 끝의 최솟값 −1과 최댓값 1을 실제 곡선 위 점 L,U로 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

@@ -630,7 +630,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-023",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_효천고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_효천고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_효천고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 그림: 윗줄은 −2 이상 3 미만 구간의 정수 다섯 점을, 아랫줄은 2 이상 4 이하 구간의 정수 세 점을 표시한 두 수직선.",
+    "solutionImageCaption": "(가)의 정수 x는 −2부터 2까지 다섯 개이고 (나)의 정수 y는 2부터 4까지 세 개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -798,7 +802,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-023",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_효천고_1학기_중간_고1_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_효천고_1학기_중간_고1_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_효천고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 그림: 복소평면 원점 O를 중심으로 반지름 2인 원과 허수축 위 두 점 P(0,2), Q(0,-2), 반지름 OP와 OQ를 표시한다. 실수축 위 두 교점은 허수의 범위에서 제외된다.",
+    "solutionImageCaption": "허수 z에 대해 z+4/z가 실수이면 z·z̄=|z|²=4이므로 복소평면에서 원점으로부터 거리가 2이다. 다만 실수축 위 두 점 z=±2는 허수 조건에 의해 제외된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -954,6 +962,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-029",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_효천고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_효천고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/22_효천고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 수직선에서 α=−2가 원점 왼쪽, β=2/5가 오른쪽에 있으며 원점에서 두 근까지의 거리를 각각 2, 2/5로 표시한다.",
+    "solutionImageCaption": "해설에서 p=8/5, q=−4/5가 확정되면 5x²+8x−4=(x+2)(5x−2)이고 두 근은 −2와 2/5이다. 수직선에서 부호가 다른 근의 절댓값을 각각 원점까지의 거리로 확인한다.",
+    "solutionImageSize": "full"
   }
 ];
