@@ -160,7 +160,14 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       if(capture?.solutionImageScale!==undefined)row.solutionImageScale=capture.solutionImageScale;
       let packet;
       if(packetDir)packet=await obs.prepareInverseObservationPacket({capture,packetDir:path.join(packetDir,`packet-${name}-${tag}`)});
-      write(`${name}-state.json`,JSON.stringify({meta,identity,plan,model,composed,capture,packetDir:packet?.packetDir,packetSha256:packet?.packetSha256},null,1));
+      // Evidence only, outside the student SVG: retain the original coloured composed record and audits for later readback.
+      let monoSourceArtifact;
+      if(composed.problemMonoSource){
+        const file=`${name}-mono-source.json`,bytes=JSON.stringify(composed.problemMonoSource,null,1)+'\n';
+        write(file,bytes);
+        monoSourceArtifact={file,sha256:'sha256:'+crypto.createHash('sha256').update(bytes,'utf8').digest('hex')};
+      }
+      write(`${name}-state.json`,JSON.stringify({meta,identity,plan,model,composed,capture,...(monoSourceArtifact?{monoSourceArtifact}:{}),packetDir:packet?.packetDir,packetSha256:packet?.packetSha256},null,1));
       write(`${name}-solution.svg`,composed.svg);
     };
     // Standalone figure kinds (set diagram, stat chart, container fill, lattice path, ellipse): one table row each (standalone-kinds.mjs), one shared runner.

@@ -167,7 +167,8 @@ export function monoComposed(composed){
   let svg=composed.svg.replace(PANEL_IMAGE,(_m,head,panel,b64,tail)=>{
     const bytes=Buffer.from(monoSvg(Buffer.from(b64,'base64').toString('utf8')),'utf8');
     panelShas.push(h(bytes));
-    return head+bytes.toString('base64')+tail;
+    const boundHead=head.replace(/(\sdata-panel-svg-sha=")[^"]*(")/,(_whole,a,b)=>a+h(bytes)+b);
+    return boundHead+bytes.toString('base64')+tail;
   });
   svg=monoSvg(svg);
   const lineage=composed.lineage&&typeof composed.lineage==='object'?{...composed.lineage}:composed.lineage;
@@ -178,5 +179,29 @@ export function monoComposed(composed){
   const next={...composed,svg,lineage,problemMono:true};
   if(typeof composed.outputSha256==='string')next.outputSha256=h(svg);
   if(typeof composed.svgSha256==='string')next.svgSha256=h(svg);
+  // Keep pre-mono evidence in memory only: never embed original coloured SVG in the student asset.
+  if(composed.schemaVersion==='composite-candidate-svg-v1')Object.defineProperty(next,'problemMonoSource',{value:structuredClone(composed),enumerable:false});
   return next;
+}
+
+/** The callback must run the existing composed, panel and repair-policy checks on the original.
+ * The non-enumerable source intentionally does not survive JSON serialization: missing evidence fails closed. */
+export function validateMonoCompositeDerivation(candidate,validateOriginal){
+  if(candidate?.schemaVersion!=='composite-candidate-svg-v1'||candidate.problemMono!==true||typeof validateOriginal!=='function')throw Error('MONO_COMPOSITE_INVALID');
+  const source=candidate.problemMonoSource;
+  if(!source||source.problemMono===true||source.schemaVersion!=='composite-candidate-svg-v1')throw Error('MONO_COMPOSITE_SOURCE_MISSING');
+  validateOriginal(source); // existing checks remain authoritative, including original layout repairs
+  const checkEmbedded=record=>{
+    const tags=[...record.svg.matchAll(/<image id="p(\d+)-panel"[^>]*>/g)];
+    const hashes=record.lineage?.panelSvgSha256s;
+    if(!Array.isArray(hashes)||!hashes.length||tags.length!==hashes.length)throw Error('MONO_COMPOSITE_PANEL_COUNT_MISMATCH');
+    tags.forEach((match,i)=>{
+      const tag=match[0],data=/\shref="data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)"/.exec(tag),bound=/\sdata-panel-svg-sha="([^"]+)"/.exec(tag);
+      if(Number(match[1])!==i+1||!data||!bound||sha(Buffer.from(data[1],'base64'))!==hashes[i]||bound[1]!==hashes[i])throw Error('MONO_COMPOSITE_PANEL_BINDING_MISMATCH');
+    });
+  };
+  checkEmbedded(source);checkEmbedded(candidate);
+  const expected=monoComposed(source);
+  if(JSON.stringify(expected)!==JSON.stringify(candidate))throw Error('MONO_COMPOSITE_DERIVATION_MISMATCH');
+  return true;
 }

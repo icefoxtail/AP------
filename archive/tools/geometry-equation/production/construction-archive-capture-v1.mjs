@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {objectSha,bytesSha,canonicalJson,fileRef,readBoundFile} from '../../pipeline-core/canonical.mjs';
 import {compositePanelBytes} from './composite-candidate-svg-v1.mjs';
+import {validateMonoCompositeDerivation} from './problem-mono.mjs';
 import {acceptArchiveViolations,scoredAcceptanceEnabled} from './score-candidate.mjs';
 import {parseQuestionUidV2,SOURCE_QUESTION_ID_PATTERN} from '../../pipeline-core/question-uid.mjs';
 import {loadBank,bankAliasSuffix} from '../build-visual-render-matrix.mjs';
@@ -395,7 +396,19 @@ async function captureCore({composed,identity,sourcePath,ordinal,requestedSizeCl
     if(!intrinsic)throw new Stop('COMPOSED_INPUT_INVALID',{reason:'SVG_INTRINSIC_UNREADABLE'});
     checkSvgReferences(composed.svg);
     if(HASH.test(measuredPolicy?.policySha256))lineage.policySha256=measuredPolicy.policySha256;
-    checkMeasuredPolicy({measuredPolicy,composed,identity,sourceRef:input.sourceRef,engineRef,intrinsic});
+    if(composed.schemaVersion==='composite-candidate-svg-v1'&&composed.problemMono===true){
+      try{
+        validateMonoCompositeDerivation(composed,source=>{
+          checkComposed(source,{});
+          if(!same(svgIntrinsic(source.svg),intrinsic))throw new Stop('POLICY_PROVENANCE_MISMATCH',{reason:'MONO_COMPOSITE_INTRINSIC_MISMATCH'});
+          checkSvgReferences(source.svg);
+          checkMeasuredPolicy({measuredPolicy,composed:source,identity,sourceRef:input.sourceRef,engineRef,intrinsic});
+        });
+      }catch(error){
+        if(error instanceof Stop)throw error;
+        throw new Stop('POLICY_PROVENANCE_MISMATCH',{reason:String(error?.message||'MONO_COMPOSITE_DERIVATION_INVALID')});
+      }
+    }else checkMeasuredPolicy({measuredPolicy,composed,identity,sourceRef:input.sourceRef,engineRef,intrinsic});
     lineage.engineSha256=engineRef.sha256;
     const assetId=identity.assetId,policy=measuredPolicy.policy,svgSha256=composed.lineage.svgSha256;
 
