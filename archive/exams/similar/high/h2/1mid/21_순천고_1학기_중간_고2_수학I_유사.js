@@ -768,6 +768,10 @@ window.questionBank = [
   },
   {
     "id": 18,
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "cos θ>0, tan θ=−3/4이므로 동경은 제4사분면, 반지름이 5인 원과의 교점은 A(4,−3)이다.",
+    "solutionImageCaption": "cos θ>0, tan θ=−3/4이므로 동경은 제4사분면, 반지름이 5인 원과의 교점은 A(4,−3)이다.",
+    "solutionImageSize": "full",
     "category": "지수함수의 그래프",
     "standardCourse": "",
     "curriculum": "2015",

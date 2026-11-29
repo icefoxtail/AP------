@@ -23,6 +23,8 @@
     host: null, ctx: null, message: "", notice: "",
     // 출제 단계(?issue=1). 자료는 반마다 exam-sessions/by-class 한 번(issueData), 고른 값은 반을 바꾸면 비운다.
     issue: false, issuePushed: false, issueData: new Map(),
+    // 학년 공통: 반마다 exam-sessions/by-grade 한 번(기간 창이 바뀌면 다시). { status, from, to, more, kind, ...응답 }
+    gradeData: new Map(),
     pick: null, // { classId, students:Set, exams:Set, mode, showMore, title, titleEdited, previewId, previewOpen, busy, error }
   };
   const Core = () => window.ClinicIssueCore;
@@ -233,7 +235,7 @@
   function newPick(classId) {
     return {
       classId, students: new Set(), exams: new Set(), mode: "student", showMore: false,
-      title: "", titleEdited: false, previewId: "", previewOpen: false, busy: false, error: "",
+      title: "", titleEdited: false, previewId: "", previewOpen: false, busy: false, error: "", examFiles: null,
     };
   }
   function pick() {
@@ -259,50 +261,136 @@
     if (S.ctx?.active?.() && S.classId === classId && S.issue) draw();
   }
 
-  const issueCtx = (entry) => ({ db: entry.db, now: () => new Date() });
+  // 학년 자료(by-grade). 기간은 출제 시험 목록 창(기본 1달, 더 보기면 45일)과 같고, 창이 바뀌면 다시 받는다.
+  // 주소 모양·응답 검사는 APMS clinicPrintRefreshGradeClinicData와 같다(Model.gradeRoute/buildGradeData).
+  async function loadGradeData(classId, more, force = false) {
+    const have = S.gradeData.get(classId);
+    if (!force && have && have.more === Boolean(more) && (have.status === "loading" || have.status === "ready")) return;
+    const cls = S.classes.find((item) => item.id === classId);
+    const range = Model.examWindow(Model.todayKst(), Boolean(more));
+    const entry = { status: "loading", more: Boolean(more), kind: "", ...range };
+    S.gradeData.set(classId, entry);
+    draw();
+    if (!cls?.grade) {
+      Object.assign(entry, { status: "error", kind: "no-grade" });
+    } else {
+      try {
+        const res = await request(Model.gradeRoute(classId, cls.grade, range), "GET", { timeoutMs: 60000 });
+        if (S.gradeData.get(classId) !== entry) return;
+        S.gradeData.set(classId, { ...Model.buildGradeData(res, range), more: Boolean(more), kind: "" });
+      } catch (error) {
+        if (S.gradeData.get(classId) !== entry) return;
+        Object.assign(entry, { status: "error", kind: error?.badResponse ? "failed" : Model.errorKind(error) });
+      }
+    }
+    if (S.ctx?.active?.() && S.classId === classId && S.issue) draw();
+  }
+  function ensureGradeData() {
+    const p = pick();
+    if (p.mode === "grade" && S.classId) loadGradeData(S.classId, p.showMore);
+  }
+  const gradeEntry = () => {
+    const g = S.gradeData.get(S.classId);
+    return g && g.more === Boolean(pick().showMore) ? g : null;
+  };
+
+  // 학생별·반 공통은 반 자료만, 학년 공통은 학년 자료를 ctx.gradeData에 얹는다(APMS 출력 센터가 공용 모듈에 주는 모양과 같다).
+  function issueCtx(entry) {
+    if (pick().mode !== "grade") return { db: entry.db, now: () => new Date() };
+    const g = gradeEntry() || { status: "loading" };
+    return { db: Model.withGradeClasses(entry.db, g, S.classId), gradeData: new Map([[S.classId, g]]), now: () => new Date() };
+  }
 
   // 고른 값 -> 화면에 필요한 것 전부(시험 목록, 학생별 오답 수, 출제 요약). 그릴 때마다 한 번 계산한다.
   function issueView(entry) {
     const core = Core(), p = pick(), ctx = issueCtx(entry);
     const cls = S.classes.find((item) => item.id === S.classId);
     const today = Model.todayKst();
-    const groups = core.getClassExamGroups(ctx, S.classId);
-    const valid = new Set(groups.map((g) => g.examKey));
-    for (const key of [...p.exams]) if (!valid.has(key)) p.exams.delete(key);
-    const students = core.getClassStudents(ctx, S.classId).map((s) => ({ id: String(s.id), name: String(s.name || "이름 없음") }));
-    const known = new Set(students.map((s) => s.id));
-    for (const id of [...p.students]) if (!known.has(id)) p.students.delete(id);
+    const grade = p.mode === "grade";
+    const gradeReady = !grade || ctx.gradeData.get(S.classId)?.status === "ready";
+    const groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
+    const students = (gradeReady ? (grade ? core.getGradeStudents(ctx, S.classId) : core.getClassStudents(ctx, S.classId)) : [])
+      .map((s) => ({ id: String(s.id), name: String(s.name || "이름 없음"), classId: String(s.classId || S.classId), className: String(s.className || cls?.name || "") }));
+    // 기준을 바꾸면 시험 열쇠 모양이 달라진다(학년은 날짜 없이 파일로 묶음). 같은 문제 파일의 시험을 이어서 고른다.
+    if (gradeReady && p.examFiles) {
+      p.exams = new Set(groups.filter((g) => g.archiveFile && p.examFiles.has(g.archiveFile)).map((g) => g.examKey));
+      p.examFiles = null;
+    }
+    // 학년 자료를 받는 중에는 고른 값을 지우지 않는다(받고 나면 다시 맞춘다).
+    if (gradeReady) {
+      const valid = new Set(groups.map((g) => g.examKey));
+      for (const key of [...p.exams]) if (!valid.has(key)) p.exams.delete(key);
+      const known = new Set(students.map((s) => s.id));
+      for (const id of [...p.students]) if (!known.has(id)) p.students.delete(id);
+    }
     const examKeys = groups.filter((g) => p.exams.has(g.examKey)).map((g) => g.examKey);
-    const wrongBy = new Map(examKeys.length
-      ? core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true }).map((row) => [String(row.studentId), row.wrongItems.length])
-      : []);
-    if (!p.titleEdited) p.title = Model.defaultIssueTitle(cls?.name, today);
+    const wrongRows = !examKeys.length ? []
+      : grade ? core.buildGradeWrongSource(ctx, S.classId, examKeys).studentWrongItems
+        : core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true });
+    const wrongBy = new Map(wrongRows.map((row) => [String(row.studentId), row.wrongItems.length]));
+    const gradeName = grade ? core.getClassGrade(ctx, S.classId) || cls?.grade || "" : "";
+    if (!p.titleEdited) p.title = Model.defaultIssueTitle(grade ? `${gradeName || "학년"} 학년` : cls?.name, today);
     const plan = Model.issuePlan(core, ctx, S.classId, {
       mode: p.mode, examKeys, studentIds: students.filter((s) => p.students.has(s.id)).map((s) => s.id), title: p.title,
     });
     if (!plan.recipients.includes(p.previewId)) p.previewId = plan.recipients[0] || "";
-    return { cls, groups, recent: Model.recentExams(groups, { today, showMore: p.showMore }), students, wrongBy, examKeys, plan };
+    const byClass = grade && plan.canIssue ? Model.gradeRecipientsByClass(core, ctx, S.classId, plan.recipients) : [];
+    const gradeClassCount = grade && gradeReady ? core.getGradeClasses(ctx, S.classId).length : 0;
+    return { cls, groups, recent: Model.recentExams(groups, { today, showMore: p.showMore }), students, wrongBy, examKeys, plan,
+      grade, gradeState: grade ? ctx.gradeData.get(S.classId) : null, gradeName, gradeClassCount, byClass };
+  }
+
+  function gradeProblem(view) {
+    const g = view.gradeState;
+    if (!view.grade || g?.status === "ready") return "";
+    if (g?.status === "error") {
+      const why = g.kind === "no-grade" ? Model.issueReasonText("no-grade")
+        : g.kind === "login" ? "학년 자료를 받지 못했습니다 · 로그인이 풀렸습니다. 다시 로그인한 뒤 다시 시도해 주세요."
+          : g.kind === "forbidden" ? "학년 자료를 받지 못했습니다 · 이 반의 학년 자료를 볼 권한이 없습니다."
+            : "학년 자료를 받지 못했습니다.";
+      return `<div class="cl-state" role="alert" data-cl-grade-state="error"><p>${esc(why)}</p>${g.kind === "no-grade" ? "" : '<p><button type="button" data-cl="issue-grade-retry">다시 시도</button></p>'}</div>`;
+    }
+    return '<p class="muted cl-note" role="status" data-cl-grade-state="loading">학년 자료를 받는 중…</p>';
   }
 
   function issueStudents(view) {
     const p = pick();
-    if (!view.students.length) return '<div class="cl-empty">이 반에 재원 학생이 없습니다.</div>';
-    const pills = view.students.map((s) => {
+    const problem = gradeProblem(view);
+    if (problem) return problem;
+    if (!view.students.length) return `<div class="cl-empty">${view.grade ? "이 학년에 재원 학생이 없습니다." : "이 반에 재원 학생이 없습니다."}</div>`;
+    const pill = (s) => {
       const n = view.wrongBy.get(s.id) || 0;
       const on = p.students.has(s.id);
       return `<button type="button" class="cl-pick" data-cl="issue-student" data-id="${esc(s.id)}" aria-pressed="${on}">
         <span class="cl-pick-mark" aria-hidden="true">${on ? "✓" : ""}</span><span>${esc(s.name)}</span>${view.examKeys.length ? `<span class="cl-count${n ? " warn" : ""}">오답 ${n}</span>` : ""}</button>`;
-    }).join("");
+    };
+    let pills;
+    if (view.grade) {
+      // 학년 공통: 반마다 한 줄(반 이름 · 고른 수/전체). 우리 반이 맨 위.
+      const classes = new Map();
+      for (const s of view.students) {
+        if (!classes.has(s.classId)) classes.set(s.classId, { id: s.classId, name: s.className || "반", rows: [] });
+        classes.get(s.classId).rows.push(s);
+      }
+      const ordered = [...classes.values()].sort((a, b) => (a.id === S.classId ? -1 : b.id === S.classId ? 1 : a.name.localeCompare(b.name, "ko")));
+      pills = ordered.map((c) => `<div class="cl-grade-class" data-cl-grade-class="${esc(c.id)}"><p class="cl-grade-class-head">${esc(c.name)}${c.id === S.classId ? " (이 반)" : ""} <span class="cl-count">${c.rows.filter((s) => p.students.has(s.id)).length}/${c.rows.length}</span></p>
+        <div class="cl-picks" role="group" aria-label="${esc(c.name)} 학생">${c.rows.map(pill).join("")}</div></div>`).join("");
+      pills = `<p class="cl-note" data-cl-grade-target>대상 학년 <b>${esc(view.gradeName || "학년")}</b> · 반 ${view.gradeClassCount}개 · 재원 ${view.students.length}명</p>${pills}`;
+    } else {
+      pills = `<div class="cl-picks" role="group" aria-label="받을 학생">${view.students.map(pill).join("")}</div>`;
+    }
     return `<div class="cl-tabs cl-tight" role="group" aria-label="학생 한꺼번에 고르기">
-        <button type="button" class="small" data-cl="issue-students-all">전원</button>
+        <button type="button" class="small" data-cl="issue-students-all">${view.grade ? "학년 전원" : "전원"}</button>
+        ${view.grade ? '<button type="button" class="small" data-cl="issue-students-own">이 반만</button>' : ""}
         <button type="button" class="small" data-cl="issue-students-wrong" ${view.examKeys.length ? "" : "disabled"}>오답 있는 학생만</button>
         <button type="button" class="small" data-cl="issue-students-none" ${p.students.size ? "" : "disabled"}>모두 해제</button></div>
-      <div class="cl-picks" role="group" aria-label="받을 학생">${pills}</div>
+      ${pills}
       ${view.examKeys.length ? "" : '<p class="muted cl-note">시험을 고르면 학생마다 그 시험의 오답 수가 보입니다.</p>'}`;
   }
 
   function issueExams(view) {
     const p = pick();
+    if (view.grade && view.gradeState?.status !== "ready") return gradeProblem(view);
     const { rows, moreCount } = view.recent;
     const list = rows.length ? rows.map((g) => {
       const on = p.exams.has(g.examKey);
@@ -314,7 +402,9 @@
     const span = p.showMore ? "최근 1달 반" : "최근 1달";
     const more = p.showMore
       ? ` · <button type="button" class="small cl-link" data-cl="issue-exams-more">1달만 보기</button>`
-      : moreCount ? ` · <button type="button" class="small cl-link" data-cl="issue-exams-more">더 보기(1달 반까지 ${moreCount}개)</button>` : "";
+      : moreCount ? ` · <button type="button" class="small cl-link" data-cl="issue-exams-more">더 보기(1달 반까지 ${moreCount}개)</button>`
+        // 학년 자료는 창만큼만 받으므로 몇 개가 더 있는지 미리 모른다. 누르면 45일 창으로 다시 받는다.
+        : view.grade ? ' · <button type="button" class="small cl-link" data-cl="issue-exams-more">더 보기(1달 반까지)</button>' : "";
     return `<p class="muted cl-note" data-cl-exam-span>${span} 시험${more}</p><div class="cl-exams">${list}</div>`;
   }
 
@@ -324,10 +414,14 @@
     const skipped = plan.skipped.length
       ? `<p class="cl-note cl-skip" data-cl-skipped>오답이 없어 빠지는 학생 ${plan.skipped.length}명: ${plan.skipped.map((s) => esc(s.name)).join(", ")}</p>` : "";
     const per = plan.perStudent.length && plan.mode === "student"
-      ? `<ul class="cl-per">${plan.perStudent.map((s) => `<li><span>${esc(s.name)}</span><span class="cl-count">${s.count}문항</span></li>`).join("")}</ul>` : "";
-    const head = plan.canIssue
-      ? `<p class="cl-sum" data-cl-sum data-students="${plan.recipients.length}" data-items="${plan.itemCount}"><b>학생 ${plan.recipients.length}명</b> · ${plan.mode === "student" ? `문항 합계 ${plan.itemCount}개` : `공통 문항 ${plan.itemCount}개`}</p>`
-      : `<p class="cl-note" data-cl-sum data-reason="${esc(plan.reason)}">${esc(Model.issueReasonText(plan.reason))}</p>`;
+      ? `<ul class="cl-per">${plan.perStudent.map((s) => `<li><span>${esc(s.name)}</span><span class="cl-count">${s.count}문항</span></li>`).join("")}</ul>`
+      : plan.mode === "grade" && view.byClass.length
+        ? `<ul class="cl-per" data-cl-by-class>${view.byClass.map((c) => `<li><span>${esc(c.className)}</span><span class="cl-count">${c.count}명</span></li>`).join("")}</ul>` : "";
+    const head = !plan.canIssue
+      ? `<p class="cl-note" data-cl-sum data-reason="${esc(plan.reason)}">${esc(Model.issueReasonText(plan.reason))}</p>`
+      : plan.mode === "grade"
+        ? `<p class="cl-sum" data-cl-sum data-students="${plan.recipients.length}" data-classes="${plan.classCount}" data-items="${plan.itemCount}"><b>${esc(view.gradeName || "학년")} ${plan.classCount}개 반 · 학생 ${plan.recipients.length}명</b>에게 갑니다 · 학년 공통 문항 ${plan.itemCount}개(중복 뺀 수)</p>`
+        : `<p class="cl-sum" data-cl-sum data-students="${plan.recipients.length}" data-items="${plan.itemCount}"><b>학생 ${plan.recipients.length}명</b> · ${plan.mode === "student" ? `문항 합계 ${plan.itemCount}개` : `공통 문항 ${plan.itemCount}개`}</p>`;
     const err = p.error ? `<p class="callout danger" role="alert" data-cl-issue-error>${esc(p.error)}</p>` : "";
     return `${head}${skipped}${per}${err}`;
   }
@@ -394,7 +488,7 @@
   function drawIssue(host, tabs) {
     const entry = S.issueData.get(S.classId);
     const cls = S.classes.find((item) => item.id === S.classId);
-    const head = `<div class="intro cl-intro"><div><h1>클리닉 · 출제</h1><p class="muted">받을 학생과 시험을 고르면 학생마다 자기 오답(또는 반 공통 오답)으로 클리닉을 냅니다. 학생 포털 "클리닉"에 바로 보입니다.</p></div><div class="actions"><button type="button" data-cl="issue-close">보기로 돌아가기</button></div></div>`;
+    const head = `<div class="intro cl-intro"><div><h1>클리닉 · 출제</h1><p class="muted">받을 학생과 시험을 고르면 학생마다 자기 오답(또는 반·학년 공통 오답)으로 클리닉을 냅니다. 학생 포털 "클리닉"에 바로 보입니다.</p></div><div class="actions"><button type="button" data-cl="issue-close">보기로 돌아가기</button></div></div>`;
     const shell = (body) => `<div class="clinic-surface" data-cl-surface>${tabs}${head}<section class="panel cl-panel" aria-label="클리닉 출제">${classChips()}<h2 class="cl-class-title">${esc(cls?.name || "반을 고르세요")}</h2>${body}</section></div>`;
     if (!Core()) { host.innerHTML = shell('<div class="cl-state" role="alert"><p>출제 계산 파일을 받지 못했습니다. 새로고침해 주세요.</p></div>'); return; }
     if (S.classesState !== "ready") { host.innerHTML = shell(""); return; }
@@ -405,13 +499,14 @@
     if (!root || root.dataset.cls !== S.classId) {
       host.innerHTML = shell(`<div class="cl-issue" data-cl-issue-root data-cls="${esc(S.classId)}">
         <div class="cl-issue-form">
-          <section class="cl-step"><h3><span class="cl-step-no">1</span>받을 학생 <span class="cl-step-val" data-cl-part="count-students"></span></h3><div data-cl-part="students"></div></section>
-          <section class="cl-step"><h3><span class="cl-step-no">2</span>어느 시험의 오답 <span class="cl-step-val" data-cl-part="count-exams"></span></h3><div data-cl-part="exams"></div></section>
-          <section class="cl-step"><h3><span class="cl-step-no">3</span>무엇을</h3>
+          <section class="cl-step"><h3><span class="cl-step-no">1</span>무엇을</h3>
             <div class="cl-tabs" role="group" aria-label="출제 기준">
               <button type="button" class="cl-tab" data-cl="issue-mode" data-cl-mode="student">학생별 오답</button>
-              <button type="button" class="cl-tab" data-cl="issue-mode" data-cl-mode="class">반 공통 오답</button></div>
-            <p class="muted cl-note">학생별: 학생마다 자기가 틀린 문항. 반 공통: 반 전체에서 틀린 문항을 모아 고른 학생 모두 같은 문항.</p></section>
+              <button type="button" class="cl-tab" data-cl="issue-mode" data-cl-mode="class">반 공통 오답</button>
+              <button type="button" class="cl-tab" data-cl="issue-mode" data-cl-mode="grade">학년 공통 오답</button></div>
+            <p class="muted cl-note">학생별: 학생마다 자기가 틀린 문항. 반 공통: 반 전체에서 틀린 문항을 모아 고른 학생 모두 같은 문항. 학년 공통: 같은 학년 모든 반에서 틀린 문항을 모아 고른 학생 모두 같은 문항.</p></section>
+          <section class="cl-step"><h3><span class="cl-step-no">2</span>받을 학생 <span class="cl-step-val" data-cl-part="count-students"></span></h3><div data-cl-part="students"></div></section>
+          <section class="cl-step"><h3><span class="cl-step-no">3</span>어느 시험의 오답 <span class="cl-step-val" data-cl-part="count-exams"></span></h3><div data-cl-part="exams"></div></section>
           <section class="cl-step"><h3><span class="cl-step-no">4</span>제목과 요약</h3>
             <label class="cl-title-field">제목 <input type="text" data-cl-title maxlength="80" autocomplete="off"></label>
             <div data-cl-part="summary" aria-live="polite"></div></section>
@@ -436,7 +531,7 @@
     if (S.by === "student" && S.studentId && !p.students.size) p.students.add(S.studentId);
     p.error = "";
     S.issue = true; S.issuePushed = true; S.notice = "";
-    pushUrl(); draw(); loadIssueData(S.classId);
+    pushUrl(); draw(); loadIssueData(S.classId); ensureGradeData();
     window.scrollTo(0, 0);
   }
   function closeIssue() {
@@ -453,7 +548,10 @@
     if (!plan.canIssue || !plan.request) { draw(); return; }
     const total = plan.mode === "student" ? `문항 합계 ${plan.itemCount}개` : `공통 문항 ${plan.itemCount}개`;
     const skipped = plan.skipped.length ? `\n오답이 없어 빠지는 학생 ${plan.skipped.length}명` : "";
-    if (!window.confirm(`${view.cls?.name || "이 반"} 학생 ${plan.recipients.length}명에게 출제할까요?\n${Model.scopeLabel(plan.mode)} · ${total}${skipped}\n학생 포털에 바로 보입니다.`)) return;
+    const who = plan.mode === "grade"
+      ? `${view.gradeName || "학년"} ${plan.classCount}개 반 학생 ${plan.recipients.length}명`
+      : `${view.cls?.name || "이 반"} 학생 ${plan.recipients.length}명`;
+    if (!window.confirm(`${who}에게 출제할까요?\n${Model.scopeLabel(plan.mode)} · ${total}${skipped}\n학생 포털에 바로 보입니다.`)) return;
     p.busy = true; p.error = "";
     draw();
     const classId = S.classId;
@@ -495,6 +593,13 @@
     onIssueInput.timer = setTimeout(draw, 300);
   }
 
+  function rememberExamFiles(view) {
+    const p = pick();
+    if (p.examFiles || !view) return; // 받는 중에 또 바꾸면 처음 기억한 것을 그대로 둔다
+    const files = view.groups.filter((g) => p.exams.has(g.examKey) && g.archiveFile).map((g) => g.archiveFile);
+    p.examFiles = files.length ? new Set(files) : null;
+  }
+
   function onIssueClick(act, el) {
     const p = pick();
     const entry = S.issueData.get(S.classId);
@@ -508,10 +613,18 @@
       if (p.students.has(id)) p.students.delete(id); else p.students.add(id);
       draw();
     } else if (act === "issue-students-all" && view) { view.students.forEach((s) => p.students.add(s.id)); draw(); }
+    else if (act === "issue-students-own" && view) { p.students = new Set(view.students.filter((s) => s.classId === S.classId).map((s) => s.id)); draw(); }
     else if (act === "issue-students-wrong" && view) { p.students = new Set(view.students.filter((s) => view.wrongBy.get(s.id)).map((s) => s.id)); draw(); }
     else if (act === "issue-students-none") { p.students.clear(); draw(); }
-    else if (act === "issue-exams-more") { p.showMore = !p.showMore; draw(); }
-    else if (act === "issue-mode") { p.mode = el.dataset.clMode === "class" ? "class" : "student"; draw(); }
+    else if (act === "issue-exams-more") { if (p.mode === "grade") rememberExamFiles(view); p.showMore = !p.showMore; draw(); ensureGradeData(); }
+    else if (act === "issue-grade-retry") { loadGradeData(S.classId, p.showMore, true); }
+    else if (act === "issue-mode") {
+      const next = ["class", "grade"].includes(el.dataset.clMode) ? el.dataset.clMode : "student";
+      if (next === p.mode) return true;
+      // 학년 ↔ 반 사이는 시험 묶는 방식이 달라 열쇠가 바뀐다. 고른 시험의 문제 파일을 기억해 두고 이어서 고른다.
+      if ((next === "grade") !== (p.mode === "grade")) rememberExamFiles(view);
+      p.mode = next; draw(); ensureGradeData();
+    }
     else if (act === "issue-preview") { p.previewOpen = true; draw(); }
     else if (act === "issue-submit") submitIssue();
     else return false;
@@ -624,5 +737,5 @@
     ensureClassData();
   }
 
-  window.Archive2Clinic = { render, routeParams, state: S, submitIssue };
+  window.Archive2Clinic = { render, routeParams, state: S, submitIssue, loadGradeData };
 })();
