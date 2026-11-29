@@ -105,6 +105,14 @@ body[data-archive-view="clinic"] .clinic-surface { max-width: 1160px; margin-inl
 .clinic-surface .cl-exam .cl-meta { margin-top: 4px; }
 .clinic-surface .cl-title-field { display: grid; gap: 6px; font-size: .85rem; color: var(--ink-2); }
 .clinic-surface .cl-title-field input { min-height: 44px; width: 100%; box-sizing: border-box; font-size: 1rem; }
+.clinic-surface .cl-rec-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.clinic-surface .cl-rec-mode, .clinic-surface .cl-rec-quantity, .clinic-surface .cl-rec-custom { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .85rem; color: var(--ink-2); }
+.clinic-surface .cl-rec-box select, .clinic-surface .cl-rec-box input { min-height: 40px; max-width: 100%; }
+.clinic-surface .cl-rec-custom input { width: 96px; }
+.clinic-surface .cl-rec-box [data-cl-rec-status] { flex-basis: 100%; margin: 0; }
+.clinic-surface .cl-rec-advanced { flex-basis: 100%; font-size: .82rem; color: var(--muted); }
+.clinic-surface .cl-rec-advanced summary { width: fit-content; cursor: pointer; }
+.clinic-surface .cl-rec-advanced label { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--ink-2); }
 .clinic-surface .cl-sum { margin: 12px 0 6px; font-size: 1rem; }
 .clinic-surface .cl-skip { color: var(--warn); }
 .clinic-surface .cl-per { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
