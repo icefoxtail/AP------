@@ -59,10 +59,10 @@ window.questionBank = [
     "wide": false,
     "content": "곡선 $y = \\frac{2}{3}x\\sqrt{x}\\;(0 \\le x \\le 3)$의 길이는?",
     "choices": [
-      "\\frac{14}{3}",
+      "$\\frac{14}{3}$",
       "5",
-      "\\frac{16}{3}",
-      "\\frac{17}{3}",
+      "$\\frac{16}{3}$",
+      "$\\frac{17}{3}$",
       "6"
     ],
     "answer": "①",
@@ -97,11 +97,11 @@ window.questionBank = [
     "wide": false,
     "content": "곡선 $y = \\frac{1}{6}(x^2+4)^{\\frac{3}{2}};(0 \\le x \\le 3)$의 길이는?",
     "choices": [
-      "\\frac{15}{2}",
+      "$\\frac{15}{2}$",
       "8",
-      "\\frac{17}{2}",
+      "$\\frac{17}{2}$",
       "9",
-      "\\frac{19}{2}"
+      "$\\frac{19}{2}$"
     ],
     "answer": "①",
     "solution": "합성함수의 미분법: $y'=\\frac{1}{6}\\cdot\\frac{3}{2}(x^2+4)^{1/2}\\cdot 2x=\\frac{1}{2}x\\sqrt{x^2+4}$이다.\n도함수의 제곱: $(y')^2=\\frac{1}{4}x^2(x^2+4)=\\frac{1}{4}x^4+x^2$이다.\n완전제곱식 변형: $1+(y')^2=\\frac{1}{4}(x^4+4x^2+4)=\\frac{1}{4}(x^2+2)^2=\\left(\\frac{x^2+2}{2}\\right)^2$이다.\n근호 벗기기: $0\\le x\\le 3$에서 $\\frac{x^2+2}{2}>0$이므로 $\\sqrt{1+(y')^2}=\\frac{x^2+2}{2}$이다.\n곡선의 길이 공식: $L=\\int_0^3\\frac{x^2+2}{2}\\,dx$이다.\n정적분 계산: $L=\\left[\\frac{x^3}{6}+x\\right]_0^3=\\frac{27}{6}+3=\\frac{9}{2}+3=\\frac{15}{2}$이다.\n따라서 정답은 ①이다.",
@@ -135,11 +135,11 @@ window.questionBank = [
     "wide": false,
     "content": "곡선 $f(x) = \\frac{1}{2}(e^x + e^{-x})$의 $x=0$에서 $x=2$까지의 길이는?",
     "choices": [
-      "\\frac{1}{2}\\left(e - \\frac{1}{e}\\right)",
-      "e - \\frac{1}{e}",
-      "\\frac{1}{2}(e^2 - 1)",
-      "\\frac{1}{2}\\left(e^2 - \\frac{1}{e^2}\\right)",
-      "\\frac{1}{2}\\left(e^2 + \\frac{1}{e^2}\\right)"
+      "$\\frac{1}{2}\\left(e - \\frac{1}{e}\\right)$",
+      "$e - \\frac{1}{e}$",
+      "$\\frac{1}{2}(e^2 - 1)$",
+      "$\\frac{1}{2}\\left(e^2 - \\frac{1}{e^2}\\right)$",
+      "$\\frac{1}{2}\\left(e^2 + \\frac{1}{e^2}\\right)$"
     ],
     "answer": "④",
     "solution": "도함수 계산: 지수함수의 미분법에 의해 $f'(x)=\\frac{1}{2}(e^x-e^{-x})$이다.\n제곱 전개: $\\{f'(x)\\}^2=\\frac{1}{4}(e^{2x}-2+e^{-2x})$이다.\n완전제곱식 변형: $1+\\{f'(x)\\}^2=\\frac{1}{4}(e^{2x}+2+e^{-2x})=\\left(\\frac{e^x+e^{-x}}{2}\\right)^2$이다.\n근호 벗기기: 모든 실수 $x$에서 $\\frac{e^x+e^{-x}}{2}>0$이므로 $\\sqrt{1+\\{f'(x)\\}^2}=\\frac{e^x+e^{-x}}{2}$이다.\n곡선의 길이 공식: $L=\\int_0^2\\frac{e^x+e^{-x}}{2}\\,dx$이다.\n정적분 계산: $L=\\left[\\frac{e^x-e^{-x}}{2}\\right]_0^2=\\frac{e^2-e^{-2}}{2}-0=\\frac{1}{2}\\left(e^2-\\frac{1}{e^2}\\right)$이다.\n따라서 정답은 ④이다.",
@@ -212,11 +212,11 @@ window.questionBank = [
     "wide": false,
     "content": "곡선 $y = \\frac{1}{2}x^2 - \\frac{1}{4}\\ln x\\;(1 \\le x \\le e)$의 길이는?",
     "choices": [
-      "\\frac{1}{2}e^2 - \\frac{1}{2}",
-      "\\frac{1}{2}e^2 - \\frac{1}{4}",
-      "\\frac{1}{2}e^2",
-      "\\frac{1}{2}e^2 + \\frac{1}{4}",
-      "\\frac{1}{2}e^2 + \\frac{1}{2}"
+      "$\\frac{1}{2}e^2 - \\frac{1}{2}$",
+      "$\\frac{1}{2}e^2 - \\frac{1}{4}$",
+      "$\\frac{1}{2}e^2$",
+      "$\\frac{1}{2}e^2 + \\frac{1}{4}$",
+      "$\\frac{1}{2}e^2 + \\frac{1}{2}$"
     ],
     "answer": "②",
     "solution": "도함수 계산: $y'=x-\\frac{1}{4x}$이다.\n제곱 전개: $(y')^2=x^2-2\\cdot x\\cdot\\frac{1}{4x}+\\frac{1}{16x^2}=x^2-\\frac{1}{2}+\\frac{1}{16x^2}$이다.\n완전제곱식 변형: $1+(y')^2=x^2+\\frac{1}{2}+\\frac{1}{16x^2}=\\left(x+\\frac{1}{4x}\\right)^2$이다.\n근호 벗기기: $1\\le x\\le e$에서 $x+\\frac{1}{4x}>0$이므로 $\\sqrt{1+(y')^2}=x+\\frac{1}{4x}$이다.\n곡선의 길이 공식: $L=\\int_1^e\\left(x+\\frac{1}{4x}\\right)dx$이다.\n정적분 계산: $L=\\left[\\frac{x^2}{2}+\\frac{\\ln x}{4}\\right]_1^e=\\left(\\frac{e^2}{2}+\\frac{1}{4}\\right)-\\frac{1}{2}=\\frac{e^2}{2}-\\frac{1}{4}$이다.\n따라서 정답은 ②이다.",
@@ -250,11 +250,11 @@ window.questionBank = [
     "wide": false,
     "content": "곡선 $f(x) = \\frac{1}{8}x^2 - \\ln x$의 $x=1$에서 $x=3$까지의 길이는?",
     "choices": [
-      "\\frac{1}{2} + \\ln 3",
-      "\\frac{3}{4} + \\ln 3",
-      "1 + \\ln 3",
-      "\\frac{5}{4} + \\ln 3",
-      "\\frac{3}{2} + \\ln 3"
+      "$\\frac{1}{2} + \\ln 3$",
+      "$\\frac{3}{4} + \\ln 3$",
+      "$1 + \\ln 3$",
+      "$\\frac{5}{4} + \\ln 3$",
+      "$\\frac{3}{2} + \\ln 3$"
     ],
     "answer": "③",
     "solution": "도함수 계산: $f'(x)=\\frac{x}{4}-\\frac{1}{x}$이다.\n제곱 전개: $\\{f'(x)\\}^2=\\frac{x^2}{16}-2\\cdot\\frac{x}{4}\\cdot\\frac{1}{x}+\\frac{1}{x^2}=\\frac{x^2}{16}-\\frac{1}{2}+\\frac{1}{x^2}$이다.\n완전제곱식 변형: $1+\\{f'(x)\\}^2=\\frac{x^2}{16}+\\frac{1}{2}+\\frac{1}{x^2}=\\left(\\frac{x}{4}+\\frac{1}{x}\\right)^2$이다.\n근호 벗기기: $1\\le x\\le 3$에서 $\\frac{x}{4}+\\frac{1}{x}>0$이므로 $\\sqrt{1+\\{f'(x)\\}^2}=\\frac{x}{4}+\\frac{1}{x}$이다.\n곡선의 길이 공식: $L=\\int_1^3\\left(\\frac{x}{4}+\\frac{1}{x}\\right)dx$이다.\n정적분 계산: $L=\\left[\\frac{x^2}{8}+\\ln x\\right]_1^3=\\left(\\frac{9}{8}+\\ln 3\\right)-\\frac{1}{8}=1+\\ln 3$이다.\n따라서 정답은 ③이다.",
@@ -288,11 +288,11 @@ window.questionBank = [
     "wide": false,
     "content": "좌표평면 위의 곡선 $y = \\ln(1-x^2)$에 대하여 $x=0$에서 $x=\\frac{1}{3}$까지의 곡선의 길이는?",
     "choices": [
-      "\\ln 2 - \\frac{1}{2}",
-      "\\ln 2 - \\frac{1}{3}",
-      "\\ln 2",
-      "\\ln 2 + \\frac{1}{3}",
-      "\\ln 2 + \\frac{1}{2}"
+      "$\\ln 2 - \\frac{1}{2}$",
+      "$\\ln 2 - \\frac{1}{3}$",
+      "$\\ln 2$",
+      "$\\ln 2 + \\frac{1}{3}$",
+      "$\\ln 2 + \\frac{1}{2}$"
     ],
     "answer": "②",
     "solution": "합성함수의 미분법: $y'=\\frac{-2x}{1-x^2}$이다.\n통분하여 정리: $1+(y')^2=\\frac{(1-x^2)^2+4x^2}{(1-x^2)^2}=\\frac{x^4+2x^2+1}{(1-x^2)^2}=\\frac{(1+x^2)^2}{(1-x^2)^2}$이다.\n근호 벗기기: $0\\le x\\le\\frac{1}{3}$에서 $1-x^2>0$, $1+x^2>0$이므로 $\\sqrt{1+(y')^2}=\\frac{1+x^2}{1-x^2}$이다.\n부분분수 분해: $\\frac{1+x^2}{1-x^2}=-1+\\frac{2}{1-x^2}=-1+\\frac{1}{1-x}+\\frac{1}{1+x}$이다.\n적분 계산: $\\int\\left(-1+\\frac{1}{1-x}+\\frac{1}{1+x}\\right)dx=-x-\\ln|1-x|+\\ln|1+x|$이다.\n주의: $\\int\\frac{1}{1-x}dx=-\\ln|1-x|$로 부호가 음(-)이 됨을 놓치지 않는다.\n곡선의 길이 정적분: $L=\\left[-x+\\ln\\frac{1+x}{1-x}\\right]_0^{1/3}$이다.\n값 대입: $L=\\left(-\\frac{1}{3}+\\ln\\frac{4/3}{2/3}\\right)-0=-\\frac{1}{3}+\\ln 2$이다.\n따라서 정답은 ②이다.",
@@ -327,9 +327,9 @@ window.questionBank = [
     "content": "곡선 $y = \\int_0^x \\sqrt{4\\sec^4 t - 1}\\,dt$에 대하여 $x=-\\frac{\\pi}{4}$에서 $x=\\frac{\\pi}{4}$까지의 곡선의 길이는?",
     "choices": [
       "1",
-      "\\sqrt{2}",
+      "$\\sqrt{2}$",
       "2",
-      "2\\sqrt{2}",
+      "$2\\sqrt{2}$",
       "4"
     ],
     "answer": "⑤",
@@ -365,11 +365,11 @@ window.questionBank = [
     "wide": false,
     "content": "$x \\ge 0$에서 정의된 미분가능한 함수 $f(x)$에 대하여 곡선 $y=f(x)$ 위의 점 $(0, f(0))$에서 곡선 위의 임의의 점 $(x, y)$까지의 곡선의 길이가 $\\frac{3}{2}x^2 + y + 2$일 때, $f'(1)$의 값은?",
     "choices": [
-      "-\\frac{4}{3}",
+      "$-\\frac{4}{3}$",
       "-1",
       "0",
-      "\\frac{3}{4}",
-      "\\frac{4}{3}"
+      "$\\frac{3}{4}$",
+      "$\\frac{4}{3}$"
     ],
     "answer": "①",
     "solution": "곡선의 길이를 적분으로 표현: 점 $(0,f(0))$에서 $(x,y)$까지의 길이는 $s(x)=\\int_0^x\\sqrt{1+\\{f'(t)\\}^2}\\,dt$이다.\n조건식 정리: $y=f(x)$이므로 $s(x)=\\frac{3}{2}x^2+f(x)+2$이다.\n양변 미분: $s'(x)=\\sqrt{1+\\{f'(x)\\}^2}$이고 우변은 $3x+f'(x)$이다.\n식 세우기: $\\sqrt{1+\\{f'(x)\\}^2}=3x+f'(x)$이다.\n양변 제곱: $1+\\{f'(x)\\}^2=9x^2+6xf'(x)+\\{f'(x)\\}^2$이다.\n동류항 정리: $1-9x^2=6xf'(x)$이므로 $f'(x)=\\frac{1-9x^2}{6x}$ ($x>0$)이다.\n$x=1$ 대입: $f'(1)=\\frac{1-9}{6}=-\\frac{8}{6}=-\\frac{4}{3}$이다.\n근호 조건 확인: $3x+f'(x)=3x+\\frac{1-9x^2}{6x}=\\frac{9x^2+1}{6x}>0$이므로 제곱 전의 식을 만족한다.\n따라서 정답은 ①이다.",

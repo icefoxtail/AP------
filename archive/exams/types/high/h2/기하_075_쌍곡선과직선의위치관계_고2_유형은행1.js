@@ -107,11 +107,11 @@ window.questionBank = [
     "wide": false,
     "content": "직선 $y = \\frac{1}{2}x + 1$이 쌍곡선 $\\frac{x^2}{4} - \\frac{y^2}{a} = -1$에 접할 때, 쌍곡선의 주축의 길이는? (단, $a > 0$)",
     "choices": [
-      "2\\sqrt{2}",
-      "2\\sqrt{3}",
+      "$2\\sqrt{2}$",
+      "$2\\sqrt{3}$",
       "4",
-      "2\\sqrt{5}",
-      "2\\sqrt{6}"
+      "$2\\sqrt{5}$",
+      "$2\\sqrt{6}$"
     ],
     "answer": "①",
     "solution": "쌍곡선 $\\dfrac{x^2}{4} - \\dfrac{y^2}{a} = -1$은 우변이 $-1$이므로 꼭짓점과 주축이 $y$축 위에 위치한다.\n기울기가 $m$인 쌍곡선 $\\dfrac{x^2}{b^2} - \\dfrac{y^2}{a^2} = -1$의 접선의 방정식 공식은 $y = mx \\pm \\sqrt{a^2 - b^2 m^2}$이다.\n$m = \\dfrac{1}{2}, b^2 = 4, a^2 = a$를 대입하면 $y = \\dfrac{1}{2}x \\pm \\sqrt{a - 4 \\times \\left(\\dfrac{1}{2}\\right)^2} = \\dfrac{1}{2}x \\pm \\sqrt{a - 1}$이다.\n직선 $y = \\dfrac{1}{2}x + 1$과 일치해야 하므로 $y$절편을 비교하면 $\\sqrt{a - 1} = 1$이다.\n양변을 제곱하면 $a - 1 = 1 \\implies a = 2$이다.\n쌍곡선의 꼭짓점의 좌표는 $(0, \\sqrt{a}), (0, -\\sqrt{a})$ 즉 $(0, \\sqrt{2}), (0, -\\sqrt{2})$이다.\n따라서 주축의 길이는 두 꼭짓점 사이의 거리인 $2\\sqrt{a} = 2\\sqrt{2}$이다.\n따라서 정답은 ①이다.",

@@ -191,11 +191,11 @@ window.questionBank = [
     "wide": false,
     "content": "평면 위의 네 점 $\\mathrm{O, A, B, C}$에 대하여\n$$|\\vec{\\mathrm{OA}}|=2,\\; |\\vec{\\mathrm{OB}}|=3,\\; |\\vec{\\mathrm{OC}}|=3$$\n이고 $\\vec{\\mathrm{OA}}+2\\vec{\\mathrm{OB}}-2\\vec{\\mathrm{OC}}=\\vec{0}$일 때, $|\\vec{\\mathrm{AB}}|$의 값은?",
     "choices": [
-      "\\sqrt{7}",
-      "\\sqrt{10}",
-      "\\sqrt{13}",
-      "\\sqrt{15}",
-      "\\sqrt{17}"
+      "$\\sqrt{7}$",
+      "$\\sqrt{10}$",
+      "$\\sqrt{13}$",
+      "$\\sqrt{15}$",
+      "$\\sqrt{17}$"
     ],
     "answer": "④",
     "solution": "1단계: 주어진 벡터 방정식에서 내적 $\\vec{\\mathrm{OA}}\\cdot\\vec{\\mathrm{OB}}$를 구하기 위해 $2\\vec{\\mathrm{OC}}$ 항을 우변으로 이항한다.\n$\\vec{\\mathrm{OA}} + 2\\vec{\\mathrm{OB}} = 2\\vec{\\mathrm{OC}}$\n2단계: 양변의 크기의 제곱을 전개한다.\n$|\\vec{\\mathrm{OA}} + 2\\vec{\\mathrm{OB}}|^2 = |2\\vec{\\mathrm{OC}}|^2$\n$|\\vec{\\mathrm{OA}}|^2 + 4(\\vec{\\mathrm{OA}}\\cdot\\vec{\\mathrm{OB}}) + 4|\\vec{\\mathrm{OB}}|^2 = 4|\\vec{\\mathrm{OC}}|^2$\n3단계: 주어진 크기 $|\\vec{\\mathrm{OA}}|=2, |\\vec{\\mathrm{OB}}|=3, |\\vec{\\mathrm{OC}}|=3$을 대입하여 내적을 구한다.\n$2^2 + 4(\\vec{\\mathrm{OA}}\\cdot\\vec{\\mathrm{OB}}) + 4 \\times 3^2 = 4 \\times 3^2$\n$4 + 4(\\vec{\\mathrm{OA}}\\cdot\\vec{\\mathrm{OB}}) + 36 = 36$\n$4(\\vec{\\mathrm{OA}}\\cdot\\vec{\\mathrm{OB}}) = -4$이므로 $\\vec{\\mathrm{OA}}\\cdot\\vec{\\mathrm{OB}} = -1$\n4단계: 선분 $\\mathrm{AB}$의 길이를 구하기 위해 $\\vec{\\mathrm{AB}} = \\vec{\\mathrm{OB}} - \\vec{\\mathrm{OA}}$로 나타내고 제곱한다.\n$|\\vec{\\mathrm{AB}}|^2 = |\\vec{\\mathrm{OB}} - \\vec{\\mathrm{OA}}|^2 = |\\vec{\\mathrm{OB}}|^2 - 2(\\vec{\\mathrm{OA}}\\cdot\\vec{\\mathrm{OB}}) + |\\vec{\\mathrm{OA}}|^2$\n5단계: 구한 값들을 대입하여 계산한다.\n$|\\vec{\\mathrm{AB}}|^2 = 3^2 - 2(-1) + 2^2 = 9 + 2 + 4 = 15$\n6단계: 길이 $|\\vec{\\mathrm{AB}}| > 0$이므로 양의 제곱근을 취한다.\n$|\\vec{\\mathrm{AB}}| = \\sqrt{15}$\n따라서 정답은 ④이다.",
@@ -232,11 +232,11 @@ window.questionBank = [
     "wide": false,
     "content": "영벡터가 아닌 두 평면벡터 $\\vec{a}, \\vec{b}$에 대하여\n$$|\\vec{a}-\\vec{b}|=|\\vec{a}|+|\\vec{b}|$$\n가 성립하기 위한 필요충분조건은? (단, $k>0$인 실수)",
     "choices": [
-      "\\vec{a}\\cdot\\vec{b}=0",
-      "\\vec{a}=k\\vec{b}",
-      "\\vec{a}=-k\\vec{b}",
-      "|\\vec{a}|=|\\vec{b}|",
-      "\\vec{a}\\cdot\\vec{b}=1"
+      "$\\vec{a}\\cdot\\vec{b}=0$",
+      "$\\vec{a}=k\\vec{b}$",
+      "$\\vec{a}=-k\\vec{b}$",
+      "$|\\vec{a}|=|\\vec{b}|$",
+      "$\\vec{a}\\cdot\\vec{b}=1$"
     ],
     "answer": "③",
     "solution": "1단계: 양변이 모두 양수이므로 주어진 식의 양변을 제곱한다.\n$|\\vec{a}-\\vec{b}|^2 = (|\\vec{a}|+|\\vec{b}|)^2$\n2단계: 내적의 연산법칙과 완전제곱식을 이용하여 양변을 각각 전개한다.\n좌변: $|\\vec{a}|^2 - 2(\\vec{a}\\cdot\\vec{b}) + |\\vec{b}|^2$\n우변: $|\\vec{a}|^2 + 2|\\vec{a}||\\vec{b}| + |\\vec{b}|^2$\n3단계: 양변에서 $|\\vec{a}|^2 + |\\vec{b}|^2$을 소거하고 양변을 $-2$로 나눈다.\n$-2(\\vec{a}\\cdot\\vec{b}) = 2|\\vec{a}||\\vec{b}|$이므로 $\\vec{a}\\cdot\\vec{b} = -|\\vec{a}||\\vec{b}|$\n4단계: 두 벡터가 이루는 각의 크기를 $\\theta$ ($0 \\le \\theta \\le \\pi$)라 할 때, 내적의 정의를 대입한다.\n$|\\vec{a}||\\vec{b}|\\cos\\theta = -|\\vec{a}||\\vec{b}|$\n5단계: $\\vec{a} \\ne \\vec{0}, \\vec{b} \\ne \\vec{0}$이므로 $|\\vec{a}||\\vec{b}| > 0$으로 양변을 나눈다.\n$\\cos\\theta = -1$이므로 $\\theta = \\pi$\n6단계: 두 벡터가 이루는 각이 $\\pi$이므로 두 벡터는 방향이 반대이고 평행하다.\n따라서 양의 실수 $k>0$에 대하여 $\\vec{a} = -k\\vec{b}$이다.\n주의: 같은 방향으로 평행할 때는 $\\vec{a}=k\\vec{b}$이고 반대 방향으로 평행할 때는 $\\vec{a}=-k\\vec{b}$이다.\n따라서 정답은 ③이다.",
