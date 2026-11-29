@@ -13,6 +13,12 @@ async function fixture(t){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'bounded-renderer-writer-')),root=path.join(dir,'repo'),work=path.join(dir,'work');fs.mkdirSync(root);t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
  const write=(p,v)=>{const f=path.join(root,p);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,typeof v==='string'?v:JSON.stringify(v)+'\n');};
  seedSourceQualityHoldFixture(root);
+ const assessmentSource='original/middle/m1/2final/00_assessment_fixture.js';
+ const assessmentQuestion={id:1,content:'Invented assessment source'};
+ const assessmentPack={id:'synthetic-assessment-pack',questions:[{...assessmentQuestion,_sourceFile:assessmentSource,_sourceQuestionNo:1}]};
+ write('archive/exams/'+assessmentSource,'window.questionBank='+JSON.stringify([assessmentQuestion])+';\n');
+ write('archive/assessment/assessment-packs-1sem.generated.js','window.APMATH_ASSESSMENT_PACKS_1SEM='+JSON.stringify({packs:[assessmentPack]})+';\n');
+ write('archive/assessment/assessment-packs-2sem-final-mock.generated.js','window.APMATH_ASSESSMENT_PACKS_MOCK_2SEM_FINAL='+JSON.stringify({packs:[assessmentPack]})+';\n');
  for(const p of ['tools/ci/archive-pages-registration.paths','tools/ci/archive-meta-register-commit.paths','tools/ci/archive-meta-register-trigger-paths.txt'])write(p,'out/fixture.json\n');
  write('archive/data/svg-accessibility-index.js','globalThis.APSvgAccessibilityIndex={buildScope:{baseRef:"'+ 'a'.repeat(40)+'"}};\n');
  write('archive/data/item-4slot-index.json',{synthetic:true});write('out/barrier.json',{synthetic:true});
