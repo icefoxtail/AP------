@@ -12,12 +12,43 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
+const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const FAULT = 'exams/test-fixtures/render-one-item-fault.js';
 const CLEAN_FILE = 'tests/fixtures/wrong-print-overflow-bank.js';
 const MIME = { '.html': 'text/html;charset=utf-8', '.js': 'text/javascript;charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.otf': 'font/otf' };
+
+test('오답 해설의 여러 줄 TeX를 분해하지 않고 일반 문장만 줄바꿈한다', () => {
+  const source = read('apmath/wrong_print_engine.html');
+  const start = source.indexOf('function wrapLatex(text)');
+  const end = source.indexOf('// 백그라운드 탭', start);
+  assert.ok(start >= 0 && end > start, 'wrapLatex source exists');
+  const wrapLatex = vm.runInNewContext(source.slice(start, end) + '\nwrapLatex');
+
+  assert.equal(
+    wrapLatex('$2\\pi r\\cdot\\dfrac{240}{360}\n=\\dfrac{4\\pi r}{3}$이다.'),
+    '$2\\pi r\\cdot\\dfrac{240}{360} =\\dfrac{4\\pi r}{3}$이다.'
+  );
+  assert.equal(
+    wrapLatex('$\\angle AED\n=180^\\circ-\\alpha-\\dfrac{\\beta-\\alpha}{2}\n=118^\\circ$이다.'),
+    '$\\angle AED =180^\\circ-\\alpha-\\dfrac{\\beta-\\alpha}{2} =118^\\circ$이다.'
+  );
+  assert.equal(wrapLatex('$a=b$\n다음 줄'), '$a=b$<br>다음 줄');
+  assert.equal(
+    wrapLatex('$$\\begin{aligned}a&=b\\\\\nc&=d\\end{aligned}$$'),
+    '$$\\begin{aligned}a&=b\\\\ c&=d\\end{aligned}$$'
+  );
+
+  const bank = {};
+  vm.runInNewContext(read('archive/exams/original/middle/m3/2final/25_왕운중_2학기_기말_중3_기출.js'), { window: bank });
+  for (const id of [10, 23]) {
+    const rendered = wrapLatex(bank.questionBank.find(q => q.id === id).solution);
+    assert.ok(!rendered.includes('$$\\angle$'), `q${id}: broken angle markup`);
+    assert.ok(!rendered.includes('$2$\\pi$'), `q${id}: broken pi markup`);
+  }
+});
 
 test('오답 엔진이 engine.html·mixed_engine.html과 같은 진단 파일을 같은 ?v=로 불러온다', () => {
   const wrong = read('apmath/wrong_print_engine.html');
