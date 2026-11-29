@@ -1,0 +1,136 @@
+{
+ "capability": "ellipse-figure-v1",
+ "conic": {
+  "kind": "HYPERBOLA",
+  "center": [
+   "0",
+   "0"
+  ],
+  "aSquared": "16",
+  "bSquared": "9",
+  "transverse": "X"
+ },
+ "points": [
+  {
+   "id": "F",
+   "kind": "FOCUS",
+   "side": 1
+  },
+  {
+   "id": "V",
+   "kind": "POINT",
+   "x": "0",
+   "y": "-5",
+   "label": false
+  },
+  {
+   "id": "A",
+   "kind": "LINE_CONIC",
+   "line": "r",
+   "which": 1
+  },
+  {
+   "id": "B",
+   "kind": "LINE_CONIC",
+   "line": "r",
+   "which": 2
+  },
+  {
+   "id": "C",
+   "kind": "LINE_CONIC",
+   "line": "q",
+   "which": 2
+  },
+  {
+   "id": "D",
+   "kind": "LINE_CONIC",
+   "line": "q",
+   "which": 1
+  }
+ ],
+ "lines": [
+  {
+   "id": "r",
+   "slope": "1",
+   "intercept": "-5",
+   "hidden": true
+  },
+  {
+   "id": "q",
+   "slope": "-1",
+   "intercept": "-5",
+   "hidden": true
+  }
+ ],
+ "segments": [
+  {
+   "id": "vB",
+   "from": "V",
+   "to": "B"
+  },
+  {
+   "id": "vD",
+   "from": "V",
+   "to": "D"
+  },
+  {
+   "id": "sAB",
+   "from": "A",
+   "to": "B"
+  },
+  {
+   "id": "sCF",
+   "from": "C",
+   "to": "F"
+  },
+  {
+   "id": "sDF",
+   "from": "D",
+   "to": "F"
+  }
+ ],
+ "caption": "쌍곡선과 y=|x|+k의 그래프가 만나는 네 점",
+ "accessibilityDescription": "쌍곡선 x²/16-y²/9=1과 V자 그래프 y=|x|+k가 x>0에서 A, B, x<0에서 C, D에서 만나고 직선 AB가 초점 F(5,0)을 지나며 선분 CF, DF가 그어져 있다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "쌍곡선 x²/16-y²/9=1, 초점 F(5,0)",
+   "mappedTo": [
+    "conic",
+    "F"
+   ]
+  },
+  {
+   "id": "c2",
+   "condition": "y=|x|+k의 두 반직선(F를 지나므로 k=-5인 꼴)",
+   "mappedTo": [
+    "vB",
+    "vD",
+    "r",
+    "q"
+   ]
+  },
+  {
+   "id": "c3",
+   "condition": "교점 A, B(x>0), C, D(x<0), AB=10",
+   "mappedTo": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "sAB"
+   ]
+  },
+  {
+   "id": "c4",
+   "condition": "선분 CF, DF",
+   "mappedTo": [
+    "sCF",
+    "sDF"
+   ]
+  }
+ ],
+ "newVisualInformation": [
+  "V자 그래프는 꼭짓점에서 교점까지의 선분으로 그림"
+ ]
+}
