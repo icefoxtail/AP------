@@ -39,7 +39,7 @@ from ellipse_figure import exact_scalar,_value,_text,MODEL_VERSION,CAPABILITY,PO
 
 LINE_ID=re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,7}$")
 TOP_KEYS={'capability','conic','conics','points','segments','polygons','lines','caption',
-          'sourceConditions','newVisualInformation','sourceQuote','arch','accessibilityDescription'}
+          'sourceConditions','newVisualInformation','sourceQuote','arch','accessibilityDescription','pointNameLeader'}
 CONIC_KEYS={'kind','vertex','p','axis'}
 HYPERBOLA_KEYS={'kind','center','aSquared','bSquared','transverse'}
 CIRCLE_KEYS={'kind','center','rSquared'}
@@ -552,6 +552,11 @@ def produce(plan):
             if raw.get('which') not in (1,2) or isinstance(raw.get('which'),bool): _fail('CONIC_INTERSECTION_INDEX_INVALID')
             if raw.get('from')==pid or raw.get('from') not in [r.get('id') for r in raw_points if isinstance(r,dict)]:
                 _fail('ELLIPSE_POINT_UNKNOWN')
+    name_leaders=plan.get('pointNameLeader',[])
+    if (not isinstance(name_leaders,list) or any(not isinstance(pid,str) for pid in name_leaders)
+        or len(set(name_leaders))!=len(name_leaders)
+        or any(not any(raw['id']==pid and raw.get('label',True) is not False and raw.get('coordinates') is not True for raw in raw_points) for pid in name_leaders)):
+        _fail('CONIC_POINT_NAME_LEADER_INVALID')
     line_roles={};line_ids=[]
     for raw in raw_lines:
         role=_check_line_shape(raw,curves)
@@ -768,6 +773,7 @@ def produce(plan):
     bbox={'minX':float(min(xs).evalf(17)),'maxX':float(max(xs).evalf(17)),
           'minY':float(min(ys).evalf(17)),'maxY':float(max(ys).evalf(17))}
     model={'modelVersion':MODEL_VERSION,'capability':CAPABILITY,'mode':'CONIC'}
+    if name_leaders: model['pointNameLeader']=name_leaders
     if multi: model['conics']=[dict(_conic_public(one),id=cid) for cid,one in curves.items()]
     else: model['conic']=_conic_public(par)
     model.update({'points':points,'segments':segments,'polygons':polygons,'lines':lines_public,'bbox':bbox})
