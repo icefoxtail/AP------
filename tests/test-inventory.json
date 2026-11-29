@@ -698,12 +698,12 @@
   {
    "match": "tests/archive2-basic-scope-display.test.cjs",
    "local": {
-    "result": "fail",
+    "result": "pass",
     "mode": "메타 조립 후 node --test",
-    "signature": "URLSearchParams is not defined; runtime pack count 16 !== 10"
+    "signature": "화면 범위 및 부모 링크 6개 검사 통과"
    },
-   "reason": "fails-now",
-   "detail": "메타 조립 후 공식 부모 링크 검사 통과. 화면 VM에 URLSearchParams가 없고 활성 팩 수를 10으로 고정한 검사는 실패한다."
+   "reason": "pending",
+   "detail": "화면 VM과 등록 팩 대조를 갱신한 뒤 전부 통과했다. 부모 링크 확인 자체가 33.9초여서 전체 실행 편입 전 실행 비용 검토가 남아 있다."
   },
   {
    "match": "tests/archive2-bokseong-b01-b02-consumer.test.cjs",
@@ -767,10 +767,10 @@
    "local": {
     "result": "fail",
     "mode": "메타 조립 후 node --test",
-    "signature": "URLSearchParams is not defined; Cannot read properties of null (reading 'L2')"
+    "signature": "Cannot read properties of null (reading 'L2')"
    },
    "reason": "fails-now",
-   "detail": "메타 조립 후에도 화면 VM에 URLSearchParams가 없고, 특정 옛 도수분포 연결을 찾는 검사에서 부모 범위가 비어 있다."
+   "detail": "조립한 테스트에서 특정 옛 도수분포 연결의 부모 범위가 비어 있었다. 공용 화면 VM 수리 이후 이 파일의 전체 재실행이 남아 있다."
   },
   {
    "match": "tests/assessment-m1-type-source-integrity.test.js",

@@ -1,9 +1,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 const { core, catalog, workspace, productionCatalog, filterCases } = require('./helpers/archive2-scope-harness.cjs');
 const root = path.resolve(__dirname, '..');
+let production;
+const liveCatalog = () => (production ||= productionCatalog());
 
 const normalized = value => String(value || '').replace(/\s+/g, '');
 const parentKey = row => [core.normalizeCourseIdentity(row.courseKey), normalized(row.L1), normalized(row.L2)].join('|');
@@ -66,8 +69,18 @@ test('every grade displays only current canonical parents with selectable record
 });
 
 test('live runtime packs preserve master parent authority and add only separately validated taxonomy rows', async () => {
-  const { data, runtime } = await productionCatalog();
-  assert.equal(runtime.packs.length, 10);
+  const { data, runtime } = await liveCatalog();
+  const archive = path.join(root, 'archive');
+  const read = file => JSON.parse(fs.readFileSync(path.join(archive, file), 'utf8'));
+  const manifest = read('data/archive2-canonical-input-manifest.json');
+  // This bridge supplies source lookup authority and does not contribute runtime overlay rows.
+  const sourceOnly = 'data/meta-foundation/runtime/h1-original-source-v1.json';
+  const expected = manifest.files
+    .filter(row => row.path.startsWith('data/meta-foundation/runtime/') && row.path !== sourceOnly)
+    .map(row => read(row.path));
+  const identity = pack => `${pack.packId}@${pack.packVersion}:${pack.runtimeVersion}`;
+  assert.ok(expected.length > 0 && expected.every(pack => pack.status === 'ACTIVE'));
+  assert.deepEqual(Array.from(runtime.packs, identity).sort(), expected.map(identity).sort());
   const canonical = new Set(data.basicTaxonomy.map(parentKey));
   assert.ok(canonical.size > 0);
   assert.ok(data.taxonomy.some(row => row.L3 || row.L4), 'runtime taxonomy carries separately validated advanced paths');
@@ -82,7 +95,7 @@ test('live runtime packs preserve master parent authority and add only separatel
 });
 
 test('all grade, subject, semester and curriculum filters keep counts equal to canonical selectable UID pools', async () => {
-  const { data: completeCatalog } = await productionCatalog();
+  const { data: completeCatalog } = await liveCatalog();
   const cases = filterCases();
   assert.equal(cases.length, 72);
   const representativeUids = new Set();
