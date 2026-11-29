@@ -804,6 +804,10 @@ window.questionBank = [
   },
   {
     "id": 19,
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고1_유사2/q19-solution.svg",
+    "solutionImageAlt": "x>2에서 원래 식은 y=x+9/(x−2)로 같다. t=x−2>0이면 y=t+9/t+2≥8이고, t=3에서 등호가 성립하므로 그래프의 최솟값은 M(5,8)이다.",
+    "solutionImageCaption": "x>2에서 원래 식은 y=x+9/(x−2)로 같다. t=x−2>0이면 y=t+9/t+2≥8이고, t=3에서 등호가 성립하므로 그래프의 최솟값은 M(5,8)이다.",
+    "solutionImageSize": "full",
     "category": "명제 핵심 개념",
     "standardCourse": "공통수학2",
     "curriculum": "2022",

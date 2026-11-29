@@ -317,6 +317,10 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "solutionImage": "assets/images/비상_미적분1_함수의극한과연속_대단원학습평가_고2/q12-solution-engine-20261129.svg",
+    "solutionImageAlt": "a=1일 때 g(x)=(x-1)f(x)는 왼쪽에서 x²-1, 오른쪽에서 x-1로서 (1,0)에서 연속이다.",
+    "solutionImageCaption": "a=1일 때 g(x)=(x-1)f(x)는 왼쪽에서 x²-1, 오른쪽에서 x-1로서 (1,0)에서 연속이다.",
+    "solutionImageSize": "full",
     "displayNo": 12,
     "setKey": "비상_미적분1_함수의극한과연속_대단원학습평가_고2",
     "sourceQuestionNo": 12,

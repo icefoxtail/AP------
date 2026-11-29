@@ -532,6 +532,7 @@ window.questionBank = [
   },
   {
     "id": "BV-BAKBAL-H-COM2-P94-Q04-T1-R2",
+    "image": "assets/images/백발백중_공통수학2_도형의이동_P94-97_20261023_유사50/d045-problem.svg",
     "generatedUid": "BV-BAKBAL-H-COM2-P94-Q04-T1-R2",
     "sourceLocationId": "2022-BAKBAL-H-COM2-PART1-BODY-V1-S22-P94-Q04",
     "variantRole": "T1",
