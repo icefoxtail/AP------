@@ -282,7 +282,6 @@ window.questionBank = [
   },
   {
     "id": 13,
-    "imageSize": "large",
     "imageAlt": "①과 ④는 꼭짓점이 x축의 양쪽 중 오른쪽에 있고 아래로 열리는 같은 모양이다. ②는 x축 음의 부분에 닿으며 위로 열리고, ③은 x축 양의 부분에 닿으며 위로 열린다. ⑤는 x축 음의 부분에 닿으며 아래로 열린다.",
     "questionNumber": 13,
     "number": 13,
@@ -300,7 +299,7 @@ window.questionBank = [
     "answer": "②",
     "solution": "<p>점 $\\mathrm{P}(a,b)$가 제4사분면에 있으므로 $a>0$, $b<0$이다.<br>$y=a(x-b)^2$은 $a>0$이므로 아래로 볼록하다.<br>꼭짓점은 $(b,0)$이고 $b<0$이므로 $x$축 위에서 $y$축의 왼쪽에 있다.<br>따라서 아래로 볼록하고 꼭짓점이 $y$축 왼쪽의 $x$축 위에 있는 ②이다.</p>",
     "score": 4.0,
-    "image": "assets/images/17_경북환호여중_1학기_기말_중3_수학/q13-problem-visual-v2.svg"
+    "image": "assets/images/17_경북환호여중_1학기_기말_중3_수학/q13.png"
   },
   {
     "id": 14,
@@ -511,7 +510,6 @@ window.questionBank = [
   },
   {
     "id": 23,
-    "imageSize": "large",
     "imageAlt": "위로 열린 파란 포물선의 꼭짓점은 (2, −3)이다. 포물선이 세로축의 1을 지나는 곳과 꼭짓점을 표시했다.",
     "questionNumber": 23,
     "number": 23,
@@ -523,7 +521,7 @@ window.questionBank = [
     "answer": "$y=x^2-4x+1$",
     "solution": "<p>그래프에서 꼭짓점이 $(2,-3)$이므로 $y=a(x-2)^2-3$으로 놓는다.<br>$y$절편이 $1$이므로 $(0,1)$을 대입하면 $4a-3=1$, $a=1$이다.<br>$y=(x-2)^2-3=x^2-4x+4-3=x^2-4x+1$</p>",
     "score": 4.0,
-    "image": "assets/images/17_경북환호여중_1학기_기말_중3_수학/q23-problem-visual-v2.svg"
+    "image": "assets/images/17_경북환호여중_1학기_기말_중3_수학/q23.png"
   },
   {
     "id": 24,

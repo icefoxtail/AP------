@@ -88,13 +88,12 @@ assert(
 );
 
 assert(
+  // 2026-11-29: 오답 엔진의 문제 배치는 아카이브와 같은 실행기 한 벌로 간다. HTML 안에 옛 측정·배치 사본이 다시 생기면 길이 둘로 갈린다.
   wrongEngine.includes('async function renderMeasuredExamPages') &&
-    wrongEngine.includes("document.getElementById('staging')") &&
-    wrongEngine.includes('profile.proxyHeight_raw = item.box.scrollHeight') &&
-    wrongEngine.includes('const usablePageHeight = tempPage.body.clientHeight') &&
-    wrongEngine.includes('grid.style.flex = block.type ===') &&
-    wrongEngine.includes('fitQuestionBox(box)'),
-  'clinic wrong print engine should use the mixed-engine staging/measurement layout path'
+    wrongEngine.includes('APExamRenderExecutor.renderComposed({ area, items, deps: wrongExamDeps(pageMeta) })') &&
+    !wrongEngine.includes('profile.proxyHeight_raw = item.box.scrollHeight') &&
+    !wrongEngine.includes('const usablePageHeight = tempPage.body.clientHeight'),
+  'clinic wrong print engine should place exam pages through the shared exam executor, with no in-HTML copy of the old layout'
 );
 
 assert(

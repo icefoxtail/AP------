@@ -881,10 +881,10 @@ window.questionBank = [
     "subUnit": "일차함수와 일차방정식의 관계",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
-    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_기출/q24-solution-visual-v2.svg",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_기출/q24-solution-v2.svg",
     "solutionImageAlt": "모든 그림에서 기존 두 직선은 파란 실선과 주황 점선이다. 청록 짧은 점선은 세로축의 3을 지나는 세 번째 직선이다. 첫째는 파란 직선과 평행, 둘째는 주황 직선과 평행, 셋째는 세 직선이 한 점에서 만나는 경우이다.",
     "solutionImageCaption": "세 번째 직선 y=ax+3이 첫째 직선과 평행하면 a=1이고 둘째와 평행하면 a=−3이다. 기존 두 직선의 교점 (−2, 2)를 지나면 2=−2a+3이므로 a=1/2이다. 삼각형을 만들지 않는 a는 −3, 1/2, 1이다.",
-    "solutionImageSize": "full",
+    "solutionImageSize": "medium",
     "imageCaption": "두 방정식 −x+y−4=0과 3x+y+4=0의 직선을 모두 실선으로 그린다. 세 번째 미지의 직선이나 세 직선의 공통점은 문제 그림에 표시하지 않는다."
   }
 ];

@@ -152,6 +152,8 @@
         .grid-container.sol-fullwidth-grid { grid-template-columns: minmax(0, 1fr); }
         .grid-container.sol-fullwidth-grid::after { display: none; }
         .grid-col { display: flex; flex-direction: column; padding: 0 12px; overflow: hidden; height: 100%; min-height: 0; }
+        /* 해설 단과 해설 상자는 잘라 숨기지 않는다(원본 열기와 같은 규칙). 넘침은 배치 단계가 고치고, 남으면 진단이 알린다. */
+        .grid-col.sol-grid-col { overflow: visible; }
         .grid-col.sol-fullwidth-column { height: auto; min-height: 0; overflow: visible; }
 
         /* [Box] Question Style */
@@ -303,7 +305,7 @@
         .fit-micro { font-size: 8.1pt !important; line-height: 1.25 !important; }
 
         /* [Solution] Styles */
-        .q-box.sol-box { flex: none; border-bottom: 0.5px solid #eee; padding-bottom: 2.2em; margin-bottom: 2.2em; }
+        .q-box.sol-box { flex: none; border-bottom: 0.5px solid #eee; padding-bottom: 2.2em; margin-bottom: 2.2em; overflow: visible; }
         .q-box.sol-box.sol-box-long { overflow: visible; padding-bottom: 1em; margin-bottom: 0; }
         .sol-meta { background: #fdfdfd; padding: 8px; border: 1px solid #eee; border-radius: 3px; margin-top: 10px; }
         .sol-ans { font-weight: bold; color: #dc2626; margin-bottom: 6px; }
@@ -453,10 +455,11 @@
     <script src="figure-zoom.js?v=20261124-zoom-3"></script>
     <script src="common-fast-runtime.js?v=20261123-engine-robust-2"></script>
     <script src="layout-planner.js?v=20261129-layout-unify-1"></script>
-    <script src="equal-slot-engine.js?v=20261129-layout-unify-1"></script>
+    <script src="equal-slot-engine.js?v=20261129-layout-unify-2"></script>
     <link rel="stylesheet" href="equal-slot-engine.css?v=20261129-layout-unify-1">
     <link rel="stylesheet" href="figure-size.css?v=20261123-wide-full-1">
-    <script src="exam-render-executor.js?v=20261129-layout-unify-1"></script>
+    <script src="exam-render-executor.js?v=20261129-layout-unify-2"></script>
+    <script src="layout-materializer.js?v=20261123-engine-robust-1"></script>
     <script src="solution-render-executor.js?v=20261123-engine-robust-2"></script>
     <script src="answer-render-executor.js?v=20261029-sections-1"></script>
     <link rel="stylesheet" href="archive2-reader-controls.css?v=20261123-reader-qpp-1">
@@ -3235,7 +3238,11 @@ function mixedExecutorDeps() {
             const style = getComputedStyle(node);
             return node.getBoundingClientRect().height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
         },
-        measurementMode: () => 'batch', layoutPlannerMode: () => 'observed',
+        // 해설 배치는 원본 열기(engine.html)와 같은 길이다: 먼저 재고(layout-materializer) 순수 계획기(layout-authority)가 자리를 정한 뒤 그린다.
+        // 쪽당 문항 수와 무관하게 해설은 두 단이다(원본 열기와 같다). 주소 인자 layoutPlanner=observed 는 원본 열기와 같은 뜻의 비교용이다.
+        measurementMode: () => 'batch',
+        layoutPlannerMode: () => new URL(buildContext?.input.url || window.location.href).searchParams.get('layoutPlanner') === 'observed' ? 'observed' : 'authority',
+        renderSolutionPlan: input => window.APArchiveLayoutMaterializer.solution({ ...input, deps: mixedExecutorDeps() }),
         // Observed placement measures the real boxes. Diagnostic chunk clones
         // are only needed when explicitly comparing the old/new renderers.
         collectSolutionDecisionDetails: new URL(buildContext?.input.url || window.location.href).searchParams.get('renderAuthorityDualRun') === '1',

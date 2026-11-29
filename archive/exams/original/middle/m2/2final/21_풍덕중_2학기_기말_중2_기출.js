@@ -511,7 +511,7 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "metaNullReason": "NO_EXACT_ACTIVE_M2_PROBLEM_TYPE_AND_TEMPLATE_IN_CURRENT_TAXONOMY",
     "sourceMode": "ORIGINAL",
-    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중2_기출/q8-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중2_기출/q8-solution.svg",
     "solutionImageAlt": "검은 직선은 주어진 2x−3y−11=0의 그래프다. 청록색 점선은 (0,2)를 지나고 검은 직선과 나란하다.",
     "solutionImageCaption": "두 직선의 기울기는 모두 2/3이고 지나야 할 점이 (0,2)이므로 구하는 식은 y=(2/3)x+2이다. 정답은 ⑤이다.",
     "solutionImageSize": "full"
@@ -1356,7 +1356,7 @@ window.questionBank = [
     ],
     "content": "서술형 2. 세 직선 $y=2x-2$, $y=x-2$, $x=2$로 둘러싸인 삼각형의 넓이를 구하려고 한다. 다음 물음에 서술하시오.\n(1) 개략적인 그래프를 그리시오. (교점좌표 표시) (4점)\n(2) 세 직선에 의해 둘러싸인 삼각형의 넓이를 구하시오. (단답형) (2점)",
     "choices": [],
-    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중2_기출/q22-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중2_기출/q22-solution-v2.svg",
     "answer": "2",
     "solution": "두 직선의 교점은 $2x-2=x-2$에서 $x=0$, $y=-2$이므로 $(0,-2)$이다.\n$x=2$와 $y=2x-2$의 교점은 $(2,2)$이다.\n$x=2$와 $y=x-2$의 교점은 $(2,0)$이다.\n세 꼭짓점은 $(0,-2),(2,2),(2,0)$이다.\n세로 변의 길이는 $2$, 반대 꼭짓점에서 $x=2$까지의 수평 거리는 $2$이다.\n넓이는 $\\dfrac12\\times2\\times2=2$이다.",
     "level": "중",

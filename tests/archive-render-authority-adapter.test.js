@@ -119,9 +119,10 @@ test('Archive answer executor is a mechanical DOM extraction with explicit legac
 test('Archive exam executor is a mechanical DOM extraction with explicit legacy rollback', () => {
   assert.match(examExecutor, /APExamRenderExecutor/);
   assert.match(examExecutor, /async function render\(\{ area, data, deps \}\)/);
-  assert.match(examExecutor, /subjective-2up/);
-  assert.match(examExecutor, /subjective-4up/);
-  assert.match(examExecutor, /fitQuestionBox/);
+  // 2026-11-29: 실행기는 배치를 직접 하지 않는다. 시험지(render)와 오답·반 합성(renderComposed) 모두 균등 칸 엔진에 넘기고, 엔진이 없으면 옛 사본으로 가지 않고 오류로 끝난다.
+  assert.equal(examExecutor.split('APEqualSlotEngine.render(').length - 1, 2);
+  assert.match(examExecutor, /EQUAL_SLOT_ENGINE_UNAVAILABLE/);
+  assert.doesNotMatch(examExecutor, /fitQuestionBox|subjective-4up/);
   assert.match(examExecutor, /renderQuestionImageHTML/);
   assert.match(examExecutor, /renderChoicesHTML/);
   const api = require('../archive/exam-render-executor.js');
