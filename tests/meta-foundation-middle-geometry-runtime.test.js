@@ -20,6 +20,7 @@ const { loadBank, nativeReviewReceipt, planQuestion, activeBindingContext, sourc
 const { loadActiveMetaRegistry, validateActiveMetaFields } = await import("../archive/tools/meta-foundation/active-registry.mjs");
 const { judgeLockedMaster, RPM_MASTER_PATH } = await import("../archive/tools/meta-foundation/rpm-master-add-only.mjs");
 const { isUnambiguousLegacySourceUidAlias } = await import("../archive/tools/intelligence/question-identity-contract.mjs");
+const { loadRebinds, classifyMetaBinding, contentFingerprint: textBindingContentFingerprint } = await import("../archive/tools/meta-foundation/text-binding-lib.mjs");
 const root = path.resolve(__dirname, "..");
 const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), "utf8"));
 const sourceKey = (file, ordinal) => Archive2Core.normalizeFile(file) + "#" + Number(ordinal);
@@ -251,8 +252,50 @@ function rememberReviewedState(input, state) {
   if (!nativeInputs.some(value => value.current.questionUid === uid)) nativeInputs.push(input);
 }
 
+// 등록기(auto-register-merged-source.mjs)가 원본 정상 수정 뒤 다시 등록한 과거 행(2026-11-29).
+// 시험지는 바뀔 수 있으므로 과거 행이 바뀐 것 자체는 실패가 아니다. 대신 등록 영수증의 무결성만 본다:
+// 메타 개정 문자열 ↔ 영수증 경로·requestId·inputHash, 영수증 상태·문항·원본 위치, 영수증 값 = 현재 메타 = 런타임 행.
+// 하나라도 어긋나면(영수증 누락·변조, 행·메타 불일치) 실패다. 원본 파일 바이트·해설·그림은 보지 않는다.
+// 발문·보기(text-v1, docs/agents/metadata.md)가 등록 당시와 달라졌거나 등록기가 핵심 변경(coreChanged)으로 내린 행은
+// 실패가 아니라 "재판정 필요"로 센다.
+const REGISTRAR_VERSION = "archive-main-merge-meta-v1";
+const REGISTRAR_RECEIPTS = ".archive-meta-register/auto/receipts/";
+const textRebinds = loadRebinds(root);
+const registrarVerifiedUids = new Set();
+function assertRegistrarTransition(metadata, row, uid, readReceipt = ref => readJson(ref)) {
+  const revision = String(metadata.metadataRevision || "");
+  const requestId = revision.slice(REGISTRAR_VERSION.length + 1);
+  assert(revision.startsWith(REGISTRAR_VERSION + ":") && /^main-[a-f0-9]{16}-[a-f0-9]{24}$/.test(requestId), uid + ": not a registrar revision");
+  assert.strictEqual(requestId.slice(5, 21), uid.slice(7, 23), uid + ": registrar requestId belongs to another question");
+  assert.strictEqual(row.metadataRevision, revision, uid + ": runtime revision differs from metadata");
+  const receiptPath = REGISTRAR_RECEIPTS + requestId + ".json";
+  assert((metadata.registrationEvidence || []).includes(receiptPath), uid + ": registrar receipt not in registrationEvidence");
+  const receipt = readReceipt(receiptPath);
+  assert.strictEqual(receipt.schemaVersion, REGISTRAR_VERSION, uid);
+  assert.strictEqual(receipt.requestId, requestId, uid);
+  assert.strictEqual(receipt.questionUid, uid, uid);
+  assert.strictEqual(receipt.metadataRegistrationStatus, "REGISTERED", uid);
+  assert(String(receipt.inputHash || "").startsWith(requestId.slice(-24)), uid + ": receipt inputHash differs from its requestId");
+  for (const value of [metadata, row]) {
+    assert.strictEqual(value.sourceArchiveFile, receipt.sourceArchiveFile, uid);
+    assert.strictEqual(Number(value.sourceOrdinal), Number(receipt.sourceOrdinal), uid);
+  }
+  const identity = identityByUid.get(uid);
+  assert(identity && sourceKey(identity.sourceArchiveFile, identity.sourceOrdinal) === sourceKey(row.sourceArchiveFile, row.sourceOrdinal), uid);
+  assert(receipt.values && typeof receipt.values === "object" && Object.keys(receipt.values).length, uid);
+  for (const [key, value] of Object.entries(receipt.values)) {
+    assert.strictEqual(stable(metadata[key] ?? null), stable(value ?? null), uid + ": metadata " + key + " differs from receipt");
+    assert.strictEqual(stable(row[key] ?? null), stable(value ?? null), uid + ": runtime " + key + " differs from receipt");
+  }
+  const { question } = nativeInput(metadata, row);
+  const textBound = classifyMetaBinding({ meta: metadata, question, assignmentFingerprint: textBindingContentFingerprint(question), rebinds: textRebinds }) === "row";
+  registrarVerifiedUids.add(uid);
+  return { needsRejudge: receipt.coreChanged === true || !textBound };
+}
+
 function verifyHistoricalCohorts(index, remember = false) {
   let unchanged = 0, reviewedTransitions = 0, currentNativeReady = 0, staleSource = 0, operationalBlock = 0;
+  let registrarTransitions = 0, registrarNeedsRejudge = 0;
   for (const [uid, baseline] of historicalByUid) {
     const entries = index.get(uid) || [];
     assert.strictEqual(entries.length, 1, "historical runtime UID missing/duplicated: " + uid);
@@ -268,28 +311,43 @@ function verifyHistoricalCohorts(index, remember = false) {
     // requires immutable issued receipt/evidence and exact current MD/ID/runtime;
     // it is counted separately and never grants current source reuse.
     const metadata = currentQuestionMetadata.get(uid);
+    assert(metadata, uid);
+    if (!["FINAL_QA", "REVIEW2", "META_PIPELINE_AUDIT"].includes(metadata.metadataApprovalType)) {
+      // 검토 승인이 없는 과거 행은 공식 등록기 재등록으로만 바뀔 수 있다(그 밖의 승인 종류·빈 값은 실패).
+      const state = assertRegistrarTransition(metadata, row, uid);
+      registrarTransitions += 1;
+      if (state.needsRejudge) registrarNeedsRejudge += 1;
+      continue;
+    }
     // The production verifier also supports exact preservation of an existing
     // META_PIPELINE_AUDIT. It replays the immutable prior audit and reviewed D5
     // receipt; the approval kind alone never authorizes a historical transition.
-    assert(metadata && ["FINAL_QA", "REVIEW2", "META_PIPELINE_AUDIT"].includes(metadata.metadataApprovalType), uid);
     const input = nativeInput(metadata, row, entry);
     const state = assertReviewedState(input, "historical reviewed transition: " + uid);
     if (remember) rememberReviewedState(input, state);
     if (state.staleSource) staleSource += 1; else if (state.operationalBlock) operationalBlock += 1; else currentNativeReady += 1;
     reviewedTransitions += 1;
   }
-  assert.strictEqual(unchanged + reviewedTransitions, historicalByUid.size);
+  assert.strictEqual(unchanged + reviewedTransitions + registrarTransitions, historicalByUid.size);
   assert.strictEqual(currentNativeReady + staleSource + operationalBlock, reviewedTransitions);
-  return { unchanged, reviewedTransitions, currentNativeReady, staleSource, operationalBlock };
+  return { unchanged, reviewedTransitions, currentNativeReady, staleSource, operationalBlock, registrarTransitions, registrarNeedsRejudge };
 }
 // Approval kinds an additional runtime row may carry besides FINAL_QA/REVIEW2 (handled by the
 // native reviewed-state path): an explicit set, anything else (unknown or empty) fails.
 // META_PIPELINE_AUDIT keeps its existing requirements. For MAIN_MERGE only check that the
 // runtime row and the canonical metadata agree on the approval type and the same question.
 // MAIN_MERGE의 상태·영수증 계약은 등록기(auto-register-merged-source.mjs)가 강제한다. 여기서 다시 조이지 않는다(2026-11-18 사용자 결정: 값이 있으면 쓴다, 막는 것은 실제 결함뿐).
+// 승인 종류가 비어 있는 행은 등록기가 검토 승인 없이 기존 값을 보존해 등록한 행일 때만 받고, 그 등록 영수증 무결성을 본다(2026-11-29).
+let additionalRegistrarRows = 0, additionalRegistrarNeedsRejudge = 0;
 function assertAdditionalRowApproval(metadata, row) {
   const uid = row.questionUid;
   const type = metadata.metadataApprovalType;
+  if (type === undefined || type === null) {
+    const state = assertRegistrarTransition(metadata, row, uid);
+    additionalRegistrarRows += 1;
+    if (state.needsRejudge) additionalRegistrarNeedsRejudge += 1;
+    return;
+  }
   assert(["META_PIPELINE_AUDIT", "MAIN_MERGE"].includes(type), "unsupported additional-row approval type " + type + ": " + uid);
   if (type === "META_PIPELINE_AUDIT") {
     assert.strictEqual(metadata.metadataStatus, "approved_semantic_review", uid);
@@ -329,6 +387,7 @@ for (const entry of [...currentReviewedRows, ...additionalReviewedRows]) {
 }
 
 console.log(`REREGISTRATION_PENDING source-edited=${staleSourceUids.size} receipt-verified-but-native-refused=${operationalBlockUids.size}`);
+console.log(`REJUDGE_NEEDED additional registrar rows whose stem/choices changed: ${additionalRegistrarNeedsRejudge} of ${additionalRegistrarRows}`);
 // 음성 사례는 영수증이 현재 원본과 맞는(재등록 대기가 아닌) 문항으로 건다. 재등록 대기 문항은 분류가 거절되지 않는다.
 const historicalUid = nativeInputs.map(input => input.current.questionUid).find(uid => historicalByUid.has(uid) &&
   historical.cohorts["1.0.0"].some(row => row[0] === uid) && sha256(stable(activeRuntimeByUid.get(uid)[0].row)) !== historicalByUid.get(uid).digest) || historical.cohorts["1.0.0"][0][0];
@@ -344,7 +403,33 @@ for (const [label, entries] of invalidCohortCases) {
   const invalid = new Map(activeRuntimeByUid).set(historicalUid, entries);
   assert.throws(() => verifyHistoricalCohorts(invalid), { name: "AssertionError" }, label);
 }
-console.log(`PASS historical cohorts 904/47/24: ${preservedCohorts.unchanged} unchanged, ${preservedCohorts.reviewedTransitions} issued transitions (${preservedCohorts.currentNativeReady} current Native READY, ${preservedCohorts.staleSource} awaiting re-registration after a source edit, ${preservedCohorts.operationalBlock} receipt-verified but refused by the production Native verifier); ${invalidCohortCases.length} rejected corruptions`);
+// 등록기 재등록 행의 음성 사례: 행·영수증 어긋남과 영수증 변조는 실패해야 한다.
+const registrarUid = [...historicalByUid.keys()].find(uid => {
+  const metadata = currentQuestionMetadata.get(uid);
+  return metadata && !["FINAL_QA", "REVIEW2", "META_PIPELINE_AUDIT"].includes(metadata.metadataApprovalType) &&
+    String(metadata.metadataRevision || "").startsWith(REGISTRAR_VERSION + ":");
+});
+let registrarRejections = 0;
+if (registrarUid) {
+  const entry = activeRuntimeByUid.get(registrarUid)[0], metadata = currentQuestionMetadata.get(registrarUid);
+  const realReceipt = ref => readJson(ref);
+  assertRegistrarTransition(metadata, entry.row, registrarUid, realReceipt);
+  const tampered = change => ref => ({ ...realReceipt(ref), ...change(realReceipt(ref)) });
+  const registrarCases = [
+    ["registrar runtime row differs from receipt", { ...entry.row, templateKey: "TPL_UNREVIEWED_COHORT_CHANGE" }, realReceipt],
+    ["registrar runtime revision differs from metadata", { ...entry.row, metadataRevision: REGISTRAR_VERSION + ":main-" + registrarUid.slice(7, 23) + "-" + "0".repeat(24) }, realReceipt],
+    ["registrar receipt inputHash tampered", entry.row, tampered(() => ({ inputHash: "f".repeat(64) }))],
+    ["registrar receipt values tampered", entry.row, tampered(receipt => ({ values: { ...receipt.values, problemTypeKey: "PT_TAMPERED_RECEIPT" } }))],
+    ["registrar receipt not registered", entry.row, tampered(() => ({ metadataRegistrationStatus: "REFUSED" }))],
+    ["registrar receipt for another question", entry.row, tampered(() => ({ questionUid: "qid_v1_" + "0".repeat(64) }))],
+  ];
+  for (const [label, row, readReceipt] of registrarCases) {
+    assert.throws(() => assertRegistrarTransition(metadata, row, registrarUid, readReceipt), { name: "AssertionError" }, label);
+    registrarRejections += 1;
+  }
+}
+console.log(`REJUDGE_NEEDED registrar-reregistered historical rows whose stem/choices changed: ${preservedCohorts.registrarNeedsRejudge} of ${preservedCohorts.registrarTransitions}; ${registrarRejections} rejected registrar corruptions`);
+console.log(`PASS historical cohorts 904/47/24: ${preservedCohorts.unchanged} unchanged, ${preservedCohorts.reviewedTransitions} issued transitions (${preservedCohorts.currentNativeReady} current Native READY, ${preservedCohorts.staleSource} awaiting re-registration after a source edit, ${preservedCohorts.operationalBlock} receipt-verified but refused by the production Native verifier), ${preservedCohorts.registrarTransitions} registrar re-registrations; ${invalidCohortCases.length} rejected corruptions`);
 
 const reviewedInput = nativeInputs.find(input => ["FINAL_QA", "REVIEW2"].includes(input.current.metadataApprovalType));
 assert(reviewedInput, "at least one current Native FINAL_QA/REVIEW2 positive is required; re-registration-pending rows cannot substitute");
@@ -482,7 +567,7 @@ for (const row of runtime.records) {
   } else {
     assert(["1.0.2", "1.0.3"].includes(row.metaFoundationPackVersion) ||
       ["META_PIPELINE_AUDIT", "MAIN_MERGE"].includes(currentQuestionMetadata.get(row.questionUid)?.metadataApprovalType) ||
-      issuedApprovals.has(row.questionUid) || staleSourceUids.has(row.questionUid), row.questionUid);
+      issuedApprovals.has(row.questionUid) || staleSourceUids.has(row.questionUid) || registrarVerifiedUids.has(row.questionUid), row.questionUid);
     assert.strictEqual(row.l4Disposition, "ASSIGNED", row.questionUid);
     assert(activeTemplates.has(row.templateKey), row.templateKey);
     }
