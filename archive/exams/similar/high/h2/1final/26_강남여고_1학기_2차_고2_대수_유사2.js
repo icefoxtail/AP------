@@ -518,7 +518,11 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_강남여고_1학기_2차_고2_대수.js#q12",
     "problemPlanRef": "archive/exams/similar/high/h2/1final/26_강남여고_1학기_2차_고2_대수_유사2_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_강남여고_1학기_2차_고2_대수_유사2_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_강남여고_1학기_2차_고2_대수_유사2_plans/q12-solution.plan.json",
+    "solutionImage": "assets/images/26_강남여고_1학기_2차_고2_대수_유사2/q12-solution.svg",
+    "solutionImageAlt": "원에 내접하는 사각형 ABCD에서 AC=13이면 삼각형 ACD는 정삼각형이고 각 B=120도, 각 D=60도이다.",
+    "solutionImageCaption": "원에 내접하는 사각형 ABCD에서 AC=13이면 삼각형 ACD는 정삼각형이고 각 B=120도, 각 D=60도이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
