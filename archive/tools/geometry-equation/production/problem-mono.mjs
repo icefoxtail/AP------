@@ -14,7 +14,8 @@
 import {createHash} from 'node:crypto';
 
 export const INK='#111';
-export const DASH_CYCLE=[null,'9 4','10 3 2 3','2 3','12 3 2 3 2 3','14 4 5 4'];
+// Leave space for the inherited round caps so the gaps survive at the Archive column width.
+export const DASH_CYCLE=[null,'18 9','18 8 3 8','3 9','18 8 3 8 3 8','16 8 8 8'];
 export const DASHED_MIN_WIDTH=1.6;
 const FILL_GREYS=['#cfcfcf','#a8a8a8','#8a8a8a','#6e6e6e'];
 const PROBLEM_NAME=/(?:^|[-_./\\])problem(?:$|[-_./\\])/i;
