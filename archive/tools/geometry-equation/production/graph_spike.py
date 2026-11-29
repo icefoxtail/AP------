@@ -476,6 +476,7 @@ def _mc_plain_expression(curve):
     if curve['kind']=='ABSOLUTE_VALUE':
         b,k,a,c=curve['coefficients']
         return '('+c+')+('+a+')*abs('+_polynomial_text([b,k])+')'
+    if curve['kind']=='EXPRESSION':return curve['expression']   # (EXT-20261129) the author's own y=f(x) text, already the sampler's grammar
     return '('+curve['offset']+')+('+curve['amplitude']+')*sqrt('+_polynomial_text(curve['radicand'])+')'
 
 def _mc_free_expression(curve):
@@ -585,6 +586,9 @@ def _mc_row_y(row,x_value):
     elif kind=='EXPONENTIAL':
         amplitude,rate,offset=map(pp_exact_float,row['coefficients'])
         value=offset+amplitude*float(Fraction(row['base']))**(rate*(x_value-pp_exact_float(row['shiftX'])))
+    elif kind=='EXPRESSION':
+        from visual_engine.math_expression import parse,evaluate
+        value=float(evaluate(parse(row['expression']),{'x':float(x_value)}))
     elif kind=='SQRT':
         r=[pp_exact_float(value) for value in row['radicand']]
         value=pp_exact_float(row.get('offset','0'))+pp_exact_float(row.get('amplitude','1'))*math.sqrt(max(0.0,r[0]+r[1]*x_value))
@@ -633,7 +637,7 @@ def _produce_multi_curve(plan,vp):
     region_fills,region_labels=_mc_region_parts(features,vp)
     for curve in features['curves']:
         ident=curve.get('id');stroke,look=_mc_look_attrs(curve)
-        if curve.get('kind') in ('Y_OF_X','LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE'):
+        if curve.get('kind') in ('Y_OF_X','LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE','EXPRESSION'):
             intervals=curve.get('branches') or []
             if curve['kind']=='Y_OF_X' and len(intervals)!=1:raise ValueError('MULTI_CURVE_BRANCH_INVENTORY_REQUIRED:'+str(ident))
             for branch in intervals:

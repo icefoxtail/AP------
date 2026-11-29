@@ -14,7 +14,7 @@ OWNER_BOUND_POINT_LABELS={'POINT_NAME','COORDINATE_LABEL'}
 POINT_OWNER_DISTANCE_TOLERANCE_PX2=1e-6
 MEASURED_OWNER_REPAIR_GAPS=(64,80,96,128)
 LEADER_ONLY_MIN_PX=14.0
-TICK_ROOT_CURVE_PX=0.6   # (PN6) a curve passing within this of a tick point crosses the axis at that tick (the verifier's own tolerance is 1 css px)
+TICK_ROOT_CURVE_PX=0.6 # (PN6) a curve passing within this of a tick point crosses the axis at that tick (the verifier's own tolerance is 1 css px)
 SAFE_MARGIN_RELIEF_PX=4.0   # (PN3) how far the 12 px safe margin may be cut for a label that found no place inside it (the label stays at least 8 px inside the frame)
 LEADER_MAY_CROSS_ASYMPTOTE=re.compile(r'(?:.*-)?asymptote(?:-|$)|rational-asymptote-')   # (EXT-20261109-e) a point callout's leader may cross a dashed asymptote like an axis, tick or guide (never a curve or a line)
 RING_LABEL_OWN_REACH_PX=60.0   # the independent observer refuses a leaderless overlay coordinate label farther than this from its own dot
@@ -1518,7 +1518,7 @@ def respace_band_rows(labels,measurements,band_ids):
         moved.append(label)
     return moved
 
-def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measurements=False,last_resort=False,band_ids=()):
+def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measurements=False,last_resort=False,band_ids=(),near_fallbacks=None):
     """The placement pass, and - only when some angle label found no place in it - a second pass that places the angle labels narrowest angle first
     (a vertex with several nested angles); the second result replaces the first only when it leaves fewer labels unresolved, so a layout that
     resolved at the first pass is never changed."""
@@ -1594,6 +1594,21 @@ def layout(labels,obstacles,safe_area,panel=None,measurements=None,require_measu
             if retry is not None and len(retry['unresolved'])<len(result['unresolved']):
                 if not retry['unresolved']:return retry
                 result=retry
+    # (NCF) The equation of a drawn curve that has no near rule of its own (near_fallbacks, built by the engine from that curve's own strokes) found none of its usual places free:
+    # it gets the search the near-curve labels use (beside its own stroke nearest first, the finer search, then a short leader that starts on its own curve), after every other
+    # label kept its place. Replaces the result only when it leaves fewer labels unresolved, so a layout that resolved is never changed.
+    stuck_near=[label['id'] for label in current if near_fallbacks and label['id'] in near_fallbacks and label['id'] in result['unresolved'] and 'nearCurve' not in label]
+    if stuck_near:
+        trial=[]
+        for label in current:
+            label=copy.deepcopy(label)
+            if label['id'] in stuck_near:label['nearCurve']=copy.deepcopy(near_fallbacks[label['id']])
+            trial.append(label)
+        try:retry=run_pass(trial,obstacles,safe_area,panel,measurements,require_measurements,lambda v:(1 if v['id'] in stuck_near else 0,*order(v)))
+        except ValueError:retry=None
+        if retry is not None and len(retry['unresolved'])<len(result['unresolved']):
+            if not retry['unresolved']:return retry
+            result=retry;current=trial
     # (CL) Last resort (the caller asks for it only after every other way to compose the figure failed): the labels still unresolved get one more pass, placed after every other
     # label so those keep the places they had. A point name may take a leader that crosses a thin stroke or two (crossFallbackAllowed); a segment label whose own segment lies
     # wholly on a longer one (the radius OM on the diameter OA) no longer counts that longer segment as a competitor (collinearOwners).

@@ -566,4 +566,29 @@ class ObliqueCalloutLeader(unittest.TestCase):
                 if point_segment_distance((200,400),c,d)<=1e-3:self.assertFalse(leader_hides_along((200,400),end,c,d))
 
 
+class CurveEquationNearFallbackTests(unittest.TestCase):
+    # (NCF) a curve equation with no near rule of its own whose usual places are all taken is placed beside its own curve instead of left unresolved
+    def setUp(self):
+        self.safe=Box(0,0,400,400)
+        self.curve={'id':'f-f-branch-0','kind':'curve','geometry':[[20,300],[380,300]]}
+        self.fallbacks={'curve-f-equation':{'own':[[(20,300),(380,300)]],'others':[],'end':False,'id':'f'}}
+        self.measure={'curve-f-equation':[60,20]}
+    def equation(self,at):return label('curve-f-equation',at,'y=x',kind='EQUATION_LABEL',priority=0)
+    def test_blocked_usual_places_fall_back_beside_own_curve(self):
+        wall={'id':'wall','kind':'rectangle','geometry':Box(0,0,400,200)}
+        obstacles=[self.curve,wall]
+        plain=layout([self.equation([200,100])],obstacles,self.safe,measurements=self.measure)
+        self.assertEqual(plain['unresolved'],['curve-f-equation'])
+        result=layout([self.equation([200,100])],obstacles,self.safe,measurements=self.measure,near_fallbacks=self.fallbacks)
+        self.assertEqual(result['unresolved'],[])
+        box=result['labels'][0]['box']
+        self.assertGreaterEqual(box['y'],200)
+        self.assertLessEqual(min(abs(box['y']-300),abs(box['y']+box['height']-300)),NEAR_CURVE_REACH_PX+6)
+    def test_resolved_layout_is_unchanged_by_fallback(self):
+        obstacles=[self.curve]
+        plain=layout([self.equation([200,100])],obstacles,self.safe,measurements=self.measure)
+        result=layout([self.equation([200,100])],obstacles,self.safe,measurements=self.measure,near_fallbacks=self.fallbacks)
+        self.assertEqual(plain,result)
+
+
 if __name__=='__main__':unittest.main()
