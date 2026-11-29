@@ -1568,25 +1568,6 @@ def prepare(spec):
                 others=[[tuple(row['from']),tuple(row['to'])] for row in asymptote_rows if row is not own]   # an asymptote value belongs to the nearest dashed line; the curves have the layout's own clearance
                 label['nearLine']={'own':[tuple(own['from']),tuple(own['to'])],'others':others,'end':label.get('nearEnd','END')}
             label.pop('nearEnd',None)
-    # (NCF) The equation of a drawn curve (curve-<id>-equation) that carries no near rule of its own keeps its usual places; only when the layout finds none of them free does it
-    # get the near-own-stroke search of the labels that carry one (beside its own curve, then a short leader from it). The data is kept beside the labels, never on them, so a
-    # figure that resolved its first way is byte for byte the same.
-    near_fallbacks={}
-    for label in labels:
-        match=re.fullmatch(r'curve-(.+)-equation',str(label.get('id','')))
-        if match is None or label.get('kind')!='EQUATION_LABEL' or 'nearCurve' in label or 'nearLine' in label or label.get('target') is not None:continue
-        ident=match.group(1)
-        rows=[row for row in primitives if row.get('role')=='curve' and row.get('kind')=='polyline' and len(row['points'])>1]
-        def owns_fallback(row_id,ident=ident):return re.fullmatch(r'(?:(?:f|curve)-)?'+re.escape(ident)+r'(?:-left|-right|-positive|-negative)?-branch-\d+',row_id) is not None
-        own=[row['points'] for row in rows if owns_fallback(row['id'])]
-        if not own:continue
-        def thin_points(points):
-            kept=[tuple(points[0])]
-            for point in points[1:-1]:
-                if math.dist(point,kept[-1])>=4.0:kept.append(tuple(point))
-            kept.append(tuple(points[-1]));return kept
-        others=[thin_points(row['points']) for row in rows if not owns_fallback(row['id']) and re.fullmatch(r'e-.+-\d+-branch-\d+',row['id']) is None]
-        near_fallbacks[label['id']]={'own':[thin_points(points) for points in own],'others':others,'end':False,'id':ident}
     equation_centers=spec['displayFacts'].get('equationLabelCenters',{})
     if not isinstance(equation_centers,dict):raise ValueError('INVALID_EQUATION_LABEL_CENTERS')
     for label_id,center in equation_centers.items():
@@ -1600,6 +1581,27 @@ def prepare(spec):
         from .publication import decorate
         decorate(prepared, labels, obstacles, vp, semantic)
     return prepared,labels,obstacles,vp,semantic,sampling
+
+def curve_equation_near_fallbacks(labels,primitives):
+    """(NCF) The equation of a drawn curve (curve-<id>-equation) that carries no near rule of its own keeps its usual places; only when the layout finds none of them free
+    does it get the near-own-stroke search of the labels that carry one (beside its own curve, then a short leader from it). The data is kept beside the labels, never on
+    them, so a figure that resolved its first way is byte for byte the same."""
+    rows=[row for row in primitives if row.get('role')=='curve' and row.get('kind')=='polyline' and len(row.get('points') or ())>1]
+    def thin(points):
+        kept=[tuple(points[0])]
+        for point in points[1:-1]:
+            if math.dist(point,kept[-1])>=4.0:kept.append(tuple(point))
+        kept.append(tuple(points[-1]));return kept
+    fallbacks={}
+    for label in labels:
+        match=re.fullmatch(r'curve-(.+)-equation',str(label.get('id','')))
+        if match is None or label.get('kind')!='EQUATION_LABEL' or 'nearCurve' in label or 'nearLine' in label or label.get('target') is not None:continue
+        pattern=re.compile(r'(?:(?:f|curve)-)?'+re.escape(match.group(1))+r'(?:-left|-right|-positive|-negative)?-branch-\d+')
+        own=[thin(row['points']) for row in rows if pattern.fullmatch(row['id'])]
+        if not own:continue
+        others=[thin(row['points']) for row in rows if not pattern.fullmatch(row['id']) and re.fullmatch(r'e-.+-\d+-branch-\d+',row['id']) is None]
+        fallbacks[label['id']]={'own':own,'others':others,'end':False,'id':match.group(1)}
+    return fallbacks
 
 def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,last_resort=False,tick_leader_clearance=6.0):
     if not isinstance(tick_leader_clearance,(int,float)) or not math.isfinite(tick_leader_clearance) or tick_leader_clearance<6:
@@ -1651,7 +1653,7 @@ def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,
     safe=Box(label_margin,label_margin,vp.width-2*label_margin,vp.height-2*label_margin)
     panel=Box(vp.width-vp.margin-vp.panel,vp.margin,vp.panel,vp.height-2*vp.margin)
     if spec['displayFacts'].get('labelHints') is not None:apply_label_hints(labels,spec['displayFacts']['labelHints'])
-    result=layout(labels,obstacles,safe,panel,measurements,require_measurements=strict_measured_fragments,last_resort=last_resort,band_ids=tuple((spec['displayFacts'].get('equationLabelCenters') or {})),near_fallbacks=near_fallbacks)
+    result=layout(labels,obstacles,safe,panel,measurements,require_measurements=strict_measured_fragments,last_resort=last_resort,band_ids=tuple((spec['displayFacts'].get('equationLabelCenters') or {})),near_fallbacks=curve_equation_near_fallbacks(labels,prepared['primitives']))
     for row in result.get('labels',[])+result.get('suppressed',[]):
         if isinstance(row,dict):
             row.pop('tickLeaderClearance',None)
