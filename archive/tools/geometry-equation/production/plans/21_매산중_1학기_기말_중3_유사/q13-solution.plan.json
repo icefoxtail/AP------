@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -1,
+      35
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "5"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=5x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "양의 이차계수 5는 3보다 커서 포물선의 폭이 더 좁다.",
+  "accessibilityDescription": "양의 이차계수 5는 3보다 커서 포물선의 폭이 더 좁다.",
+  "newVisualInformation": [
+    "원문 함수들의 계수·비교 관계를 각각의 실제 곡선으로 그린다."
+  ],
+  "sourceQuote": "다음 중 이차함수 $y=5x^2$의 그래프에 대한 설명으로 옳지 **않은** 것은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "y=5x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "y=3x²",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    }
+  ]
+}

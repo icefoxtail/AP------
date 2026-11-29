@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      3,
+      -26,
+      8
+    ],
+    "curves": [
+      {
+        "id": "original",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x^2"
+      },
+      {
+        "id": "moved",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-6",
+          "-3"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "label": "y=-3(x+1)^2+4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "4",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "y=−3x²를 왼쪽으로 1, 위로 4 이동하면 꼭짓점 (−1,4)이고 x<−1에서 증가한다.",
+  "accessibilityDescription": "y=−3x²를 왼쪽으로 1, 위로 4 이동하면 꼭짓점 (−1,4)이고 x<−1에서 증가한다.",
+  "newVisualInformation": [
+    "원문 함수들의 계수·비교 관계를 각각의 실제 곡선으로 그린다."
+  ],
+  "sourceQuote": "다음 중 이차함수 $y=-3x^2$의 그래프를 $x$축의 방향으로 $-1$만큼, $y$축의 방향으로 $4$만큼 평행이동한 그래프에 대한 설명으로 옳은 것은? [5점]",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "원본 y=−3x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "moved",
+      "condition": "왼쪽1 위4 이동",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (−1,4)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

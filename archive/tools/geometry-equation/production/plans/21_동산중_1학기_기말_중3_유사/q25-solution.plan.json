@@ -1,0 +1,121 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "14",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "P5",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Q5",
+          "x": "5",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "R5",
+          "x": "0",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "P9",
+          "x": "9",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Q9",
+          "x": "9",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "R9",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "lines": [],
+      "segments": [],
+      "polygons": [
+        {
+          "id": "area5",
+          "points": [
+            "O",
+            "P5",
+            "Q5",
+            "R5"
+          ],
+          "fill": "BLUE"
+        },
+        {
+          "id": "area9",
+          "points": [
+            "O",
+            "P9",
+            "Q9",
+            "R9"
+          ],
+          "fill": "WARM"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "직선 y=−x+14에서 면적 45인 두 직사각형: P=(5,0) 및 P=(9,0).",
+  "accessibilityDescription": "직선 y=−x+14에서 면적 45인 두 직사각형: P=(5,0) 및 P=(9,0).",
+  "newVisualInformation": [
+    "그래프의 다항식 계수와 점의 좌표를 엔진 소비 필드로 결속한다."
+  ],
+  "sourceQuote": "[서답형 3] 그림과 같이 점 $Q$는 점 $A$를 출발하여 점 $B$까지 일차함수 $y=-x+14$의 그래프를 따라 움직이고 있다. 점 $Q$에서 $x$축, $y$축에 내린 수선의 발을 각각 $P, R$라고 할 때, $\\square OPQR$의 넓이가 $45$가 되게",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "일차함수 y=−x+14",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "first",
+      "condition": "P=(5,0), Q=(5,9)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "second",
+      "condition": "P=(9,0), Q=(9,5)",
+      "mappedTo": "graphPlan.overlays.points[4]"
+    },
+    {
+      "id": "area",
+      "condition": "넓이 5×9=9×5=45",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    }
+  ]
+}
