@@ -1,0 +1,29 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"B","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"6"},"angleDeg":{"kind":"rational","numerator":"11459155902616465","denominator":"100000000000000"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"circ","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O","A","B"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [{"id":"OA","refs":["O","A"]},{"id":"OB","refs":["O","B"]}],
+  "rightAngles": [],
+  "planeMarks": {
+    "arcs": [{"id":"arc","circle":"circ","center":"O","from":"A","to":"B","side":"CCW","label":"l","labelKind":"MATH"}],
+    "expressionLabels": [{"id":"radius","ownerSegment":"OA","text":"r"}]
+  },
+  "hiddenPointNames": ["O","A","B"],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {"width":420,"height":420},
+  "caption": "둘레 24인 부채꼴에서 반지름 r과 호의 길이 l의 위치를 나타낸다.",
+  "accessibilityDescription": "두 반지름과 한 호로 둘러싸인 부채꼴의 변에 r, 호에 l만 표시되며 수치와 최댓값은 쓰지 않는다.",
+  "sourceConditions": [{"id":"perimeter","condition":"부채꼴의 둘레 2r+l=24","mappedTo":["mathPlan.nodes","planeMarks.arcs","planeMarks.expressionLabels"]}],
+  "newVisualInformation": ["반지름 두 변과 원호 한 개로 이루어진 부채꼴의 구성만 표시한다."]
+}

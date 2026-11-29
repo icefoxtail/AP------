@@ -1,0 +1,25 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [{
+      "kind": "POINTS", "label": "수평선 위 세 점",
+      "points": [
+        {"id":"A","value":"-3/5","showValue":true,"style":"FILLED"},
+        {"id":"C","value":"0","showValue":true,"style":"FILLED"},
+        {"id":"B","value":"9/5","showValue":true,"style":"FILLED"}
+      ],
+      "spans": [
+        {"from":"A","to":"C","label":"1","style":"BRACE","side":"BELOW"},
+        {"from":"C","to":"B","label":"3","style":"BRACE","side":"BELOW"}
+      ]
+    }]
+  },
+  "caption": "같은 높이의 세 교점 A, C, B의 수평거리 비가 1 대 3인 해설 수직선이다.",
+  "accessibilityDescription": "A는 -3/5, C는 0, B는 9/5에 순서대로 놓이고 AC 대 CB의 비율은 1 대 3이다.",
+  "sourceConditions": [
+    {"id":"order","condition":"x_A<0=x_C<x_B","mappedTo":"numberLine.rows[0].points"},
+    {"id":"ratio","condition":"AC:CB=1:3","mappedTo":"numberLine.rows[0].spans"}
+  ],
+  "newVisualInformation": ["수평선의 실제 좌표 간격은 3/5 대 9/5로 정확히 1 대 3이다."]
+}

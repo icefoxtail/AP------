@@ -1,0 +1,19 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {"kind":"SET","label":"로그 조건","pieces":[{"lo":{"value":"1/3","state":"CLOSED"},"hi":{"value":"27","state":"CLOSED"}}]},
+      {"kind":"SET","label":"지수 조건","pieces":[{"lo":null,"hi":{"value":"0","state":"CLOSED"}},{"lo":{"value":"2","state":"CLOSED"},"hi":null}]},
+      {"kind":"RESULT","label":"공통 범위"}
+    ]
+  },
+  "caption": "로그 조건과 지수 조건의 공통 범위에서 자연수 2부터 27까지가 허용된다.",
+  "accessibilityDescription": "로그 조건은 [1/3,27], 지수 부등식은 음수부터 0까지와 2 이상의 구간, 공통 범위는 [2,27]이다.",
+  "sourceConditions": [
+    {"id":"log","condition":"1/3≤x≤27","mappedTo":"numberLine.rows[0].pieces"},
+    {"id":"exponential","condition":"3^x≤1 또는 3^x≥9","mappedTo":"numberLine.rows[1].pieces"},
+    {"id":"intersection","condition":"두 부등식의 공통 정수","mappedTo":"numberLine.rows[2]"}
+  ],
+  "newVisualInformation": ["로그와 지수 조건을 독립 수직선에서 겹쳐 경계와 공통범위를 보여 준다."]
+}
