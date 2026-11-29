@@ -137,10 +137,12 @@ test('canonical/current authority resolves opaque UID without filename search an
     assert.throws(()=>resolveQuestion(root,{questionUid:row.questionUidV2,sourceRegistryRef:write({...row,sourceSha256:objectSha('wrong')})}),/STALE_SOURCE_AUTHORITY/);
   }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
-test('Cindy refuses unsafe integer/rational and a manufactured double delta-zero PASS',()=>{
+test('Cindy projects in-range rationals and refuses out-of-range scalars or a forged zero delta',()=>{
   const huge={kind:'integer',value:'9007199254740993'};
   assert.throws(()=>scalar(huge),/UNSUPPORTED_CINDY/);
-  assert.throws(()=>scalar({kind:'rational',numerator:'9007199254740993',denominator:'9007199254740992'}),/UNSUPPORTED_CINDY/);
+  assert.throws(()=>scalar({kind:'rational',numerator:huge.value,denominator:'1'}),/UNSUPPORTED_CINDY_NUMERIC_ENVELOPE/);
+  assert.equal(scalar({kind:'rational',numerator:huge.value,denominator:'9007199254740992'}),1);
+  assert.equal(scalar({kind:'rational',numerator:'9007199254740995',denominator:'9007199254740992'}),1+2*Number.EPSILON);
   assert.throws(()=>scalar({kind:'rational',numerator:'1',denominator:'1000000000000000000'}),/UNSUPPORTED_CINDY/);
   assert.throws(()=>scalar({kind:'expression',op:'sub',args:[{kind:'integer',value:'1'},{kind:'rational',numerator:'999999999',denominator:'1000000000'}]}),/UNSUPPORTED_CINDY/);
   assert.equal(scalar({kind:'rational',numerator:'1',denominator:'3'}),1/3);
