@@ -48,7 +48,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q01-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 각 B가 직각이다. 빗변 AC의 길이는 13, BC의 길이는 5이고, 피타고라스 정리로 구한 AB의 길이는 12이다.",
+    "solutionImageCaption": "삼산중 1번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -143,7 +147,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q03-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "원 O의 현 AB 전체 길이는 16cm이다. 중심 O에서 현 AB에 내린 수선의 발 M은 현의 중점이므로 AM은 8cm이고, OM은 6cm이다. 반지름 OA는 10cm이다.",
+    "solutionImageCaption": "삼산중 3번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -287,7 +295,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q06-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "사각형 ABCD에 대각선 BD가 그려져 있다. 각 BAD는 30도, 각 BCD는 45도이고 각 ABD와 각 BDC는 직각이다. DC의 길이는 2이고 직각이등변삼각형 BCD에서 구한 BD의 길이도 2이다.",
+    "solutionImageCaption": "삼산중 6번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -428,7 +440,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "바닥과 수직인 오른쪽 벽의 B는 바닥에서 3m, 천장은 바닥에서 4m 높이에 있다. 바닥의 A에서 벽의 B로 가는 입사 광선은 바닥과 30도를 이룬다. B를 지나는 수평 점선은 벽의 법선이고, 입사 광선과 반사 광선 BC가 이 법선과 이루는 두 각은 각각 30도로 같다. 반사 광선은 천장의 C에 닿으며 A에서 벽까지의 수평거리는 3루트3m이다.",
+    "solutionImageCaption": "입사각과 반사각이 같을 때 벽에서 반사된 빛의 경로와 수평거리를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -475,7 +491,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "지면에서 A와 D까지의 높이는 각각 3m와 2m이다. AD는 수평선과 30도를 이루고 길이가 2m이며, DB는 수평선과 45도를 이루고 길이가 2√2m이다.",
+    "solutionImageCaption": "높이 차와 경로의 각으로 AD=2m, DB=2√2m를 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -571,7 +591,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q12-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 대각선 AC와 BD가 O에서 만난다. BC=10cm, CD=6cm, 각 A=45도이며 삼각형 OAB와 OCD가 색칠되어 있다.",
+    "solutionImageCaption": "대각선이 나눈 네 삼각형 중 색칠한 두 부분은 전체 넓이의 절반이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -618,7 +642,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q13-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "사각형 ABCD에서 AB와 AD는 각각 2√2, BC는 2√3, CD는 3√2−√6이다. 각 A는 120도, 각 C는 135도이며 점선 대각선 BD는 2√6이다.",
+    "solutionImageCaption": "대각선 BD로 사각형을 두 삼각형으로 나누고 각 변의 길이와 두 각을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -668,7 +696,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원 O의 현 AB 전체의 길이는 12cm이다. 현과 반지름 OC가 만나는 점 M에서 직각을 이루며 OM과 MC의 길이가 같다. 반지름 OA의 길이는 4√3cm이다.",
+    "solutionImageCaption": "현 AB와 반지름 OC는 M에서 수직으로 만나고 OM=MC이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -718,7 +750,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원 O에서 현 AB와 CD는 길이가 같고 중심 O에서 각각 M과 N으로 내린 선분은 현에 수직이다. 반지름 OD는 10cm, OM은 8cm, 현 CD 전체의 길이는 12cm이다.",
+    "solutionImageCaption": "같은 길이의 두 현 AB, CD와 중심 O에서 내린 수선을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
