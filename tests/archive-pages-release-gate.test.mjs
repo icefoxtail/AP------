@@ -63,6 +63,11 @@ test("gate CLI exits 1 on a failed required step, 0 on success, 1 on unreadable 
     assert.match(warn.stdout, /::warning title=Advisory verification failed \(deploy continues\)::step w outcome=failure/);
     assert.match(warn.stdout, /^OPEN advisory w: outcome=failure/m);
     assert.match(fs.readFileSync(summary, "utf8"), /OPEN advisory warnings[\s\S]*- OPEN advisory w: outcome=failure/);
+    assert.match(warn.stdout, /^OPEN advisory w: outcome=failure; deploy continued,/m);
+    const both = run(JSON.stringify({ x: { outcome: "success" }, y: { outcome: "failure" }, w: { outcome: "failure" } }), ["--advisory", "w"]);
+    assert.equal(both.status, 1);
+    assert.match(both.stdout, /^OPEN advisory w: outcome=failure; deploy blocked by the required step\(s\) above,/m);
+    assert.doesNotMatch(both.stdout, /deploy continue/, "a blocked gate never says the deploy continued");
     assert.equal(run("not json").status, 1);
     assert.equal(spawnSync(process.execPath, [gateScript], { env: { ...process.env, STEPS_JSON: "{}" }, encoding: "utf8" }).status, 1, "no --required list is refused");
     const text = fs.readFileSync(evidence, "utf8");
