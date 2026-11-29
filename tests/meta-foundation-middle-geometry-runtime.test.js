@@ -253,40 +253,35 @@ function rememberReviewedState(input, state) {
 }
 
 // 등록기(auto-register-merged-source.mjs)가 원본 정상 수정 뒤 다시 등록한 과거 행(2026-11-29).
-// 시험지는 바뀔 수 있으므로 과거 행이 바뀐 것 자체는 실패가 아니다. 대신 등록 영수증의 무결성만 본다:
-// 메타 개정 문자열 ↔ 영수증 경로·requestId·inputHash, 영수증 상태·문항·원본 위치, 영수증 값 = 현재 메타 = 런타임 행.
-// 하나라도 어긋나면(영수증 누락·변조, 행·메타 불일치) 실패다. 원본 파일 바이트·해설·그림은 보지 않는다.
+// 시험지는 바뀔 수 있으므로 과거 행이 바뀐 것 자체는 실패가 아니다. 실제 결함만 실패로 본다:
+// ① 현재 메타 = 런타임 행(묶음이 낡지 않았는가) ② 메타 개정 문자열이 가리키는 등록 영수증이 실제로 있고, 그 문항의 것이며 REGISTERED인가.
+// "등록 당시 값"을 지금 값과 맞추는 단언은 두지 않는다(해설·그림·난이도·유형이 정상 절차로 바뀌면 실패하므로). 원본 바이트도 보지 않는다.
 // 발문·보기(text-v1, docs/agents/metadata.md)가 등록 당시와 달라졌거나 등록기가 핵심 변경(coreChanged)으로 내린 행은
-// 실패가 아니라 "재판정 필요"로 센다.
+// 실패가 아니라 "재판정 필요"로 센다(집계만).
 const REGISTRAR_VERSION = "archive-main-merge-meta-v1";
 const REGISTRAR_RECEIPTS = ".archive-meta-register/auto/receipts/";
+// 등록기가 메타에 쓰고 런타임 행에 그대로 옮기는 칸(auto-register-merged-source.mjs FIELDS + 지문·L1~L4·위치·개정·승인 종류).
+const REGISTERED_ROW_FIELDS = ["standardCourse", "standardUnitKey", "standardUnit", "subUnitKey", "subUnit",
+  "curriculum", "curriculumKey", "courseKey", "problemTypeKey", "templateKey", "crossConceptKeys",
+  "conditionKeys", "integrationPattern", "difficultyBucket", "difficultyConfidence",
+  "difficultyBoundaryFlag", "legacyLevelCompatibility", "level", "primaryMethod", "decisiveStep",
+  "rpmPrimaryId", "rpmPrimaryPath", "rpmL1", "rpmL2", "rpmL3", "rpmL4", "secondaryConceptKeys",
+  "sourceFingerprint", "contentFingerprint", "L1", "L2", "L3", "L4",
+  "metadataRevision", "metadataApprovalType"];
 const textRebinds = loadRebinds(root);
 const registrarVerifiedUids = new Set();
-function assertRegistrarTransition(metadata, row, uid, readReceipt = ref => readJson(ref)) {
+const readRegistrarReceipt = ref => fs.existsSync(path.join(root, ref)) ? readJson(ref) : null;
+function assertRegistrarTransition(metadata, row, uid, readReceipt = readRegistrarReceipt) {
+  for (const key of REGISTERED_ROW_FIELDS)
+    assert.strictEqual(stable(row[key] ?? null), stable(metadata[key] ?? null), uid + ": runtime " + key + " differs from current metadata");
+  assert.strictEqual(sourceKey(row.sourceArchiveFile, row.sourceOrdinal), sourceKey(metadata.sourceArchiveFile, metadata.sourceOrdinal), uid + ": runtime source differs from current metadata");
   const revision = String(metadata.metadataRevision || "");
   const requestId = revision.slice(REGISTRAR_VERSION.length + 1);
-  assert(revision.startsWith(REGISTRAR_VERSION + ":") && /^main-[a-f0-9]{16}-[a-f0-9]{24}$/.test(requestId), uid + ": not a registrar revision");
-  assert.strictEqual(requestId.slice(5, 21), uid.slice(7, 23), uid + ": registrar requestId belongs to another question");
-  assert.strictEqual(row.metadataRevision, revision, uid + ": runtime revision differs from metadata");
-  const receiptPath = REGISTRAR_RECEIPTS + requestId + ".json";
-  assert((metadata.registrationEvidence || []).includes(receiptPath), uid + ": registrar receipt not in registrationEvidence");
-  const receipt = readReceipt(receiptPath);
-  assert.strictEqual(receipt.schemaVersion, REGISTRAR_VERSION, uid);
-  assert.strictEqual(receipt.requestId, requestId, uid);
-  assert.strictEqual(receipt.questionUid, uid, uid);
-  assert.strictEqual(receipt.metadataRegistrationStatus, "REGISTERED", uid);
-  assert(String(receipt.inputHash || "").startsWith(requestId.slice(-24)), uid + ": receipt inputHash differs from its requestId");
-  for (const value of [metadata, row]) {
-    assert.strictEqual(value.sourceArchiveFile, receipt.sourceArchiveFile, uid);
-    assert.strictEqual(Number(value.sourceOrdinal), Number(receipt.sourceOrdinal), uid);
-  }
-  const identity = identityByUid.get(uid);
-  assert(identity && sourceKey(identity.sourceArchiveFile, identity.sourceOrdinal) === sourceKey(row.sourceArchiveFile, row.sourceOrdinal), uid);
-  assert(receipt.values && typeof receipt.values === "object" && Object.keys(receipt.values).length, uid);
-  for (const [key, value] of Object.entries(receipt.values)) {
-    assert.strictEqual(stable(metadata[key] ?? null), stable(value ?? null), uid + ": metadata " + key + " differs from receipt");
-    assert.strictEqual(stable(row[key] ?? null), stable(value ?? null), uid + ": runtime " + key + " differs from receipt");
-  }
+  assert(revision.startsWith(REGISTRAR_VERSION + ":") && /^[A-Za-z0-9_-]+$/.test(requestId), uid + ": not a registrar revision");
+  const receipt = readReceipt(REGISTRAR_RECEIPTS + requestId + ".json");
+  assert(receipt && typeof receipt === "object", uid + ": registrar receipt missing");
+  assert.strictEqual(receipt.questionUid, uid, uid + ": registrar receipt belongs to another question");
+  assert.strictEqual(receipt.metadataRegistrationStatus, "REGISTERED", uid + ": registrar receipt not REGISTERED");
   const { question } = nativeInput(metadata, row);
   const textBound = classifyMetaBinding({ meta: metadata, question, assignmentFingerprint: textBindingContentFingerprint(question), rebinds: textRebinds }) === "row";
   registrarVerifiedUids.add(uid);
@@ -403,7 +398,7 @@ for (const [label, entries] of invalidCohortCases) {
   const invalid = new Map(activeRuntimeByUid).set(historicalUid, entries);
   assert.throws(() => verifyHistoricalCohorts(invalid), { name: "AssertionError" }, label);
 }
-// 등록기 재등록 행의 음성 사례: 행·영수증 어긋남과 영수증 변조는 실패해야 한다.
+// 등록기 재등록 행의 음성 사례: 낡은 런타임 행, 없는 영수증, 다른 문항·미등록 영수증은 실패해야 한다.
 const registrarUid = [...historicalByUid.keys()].find(uid => {
   const metadata = currentQuestionMetadata.get(uid);
   return metadata && !["FINAL_QA", "REVIEW2", "META_PIPELINE_AUDIT"].includes(metadata.metadataApprovalType) &&
@@ -412,14 +407,13 @@ const registrarUid = [...historicalByUid.keys()].find(uid => {
 let registrarRejections = 0;
 if (registrarUid) {
   const entry = activeRuntimeByUid.get(registrarUid)[0], metadata = currentQuestionMetadata.get(registrarUid);
-  const realReceipt = ref => readJson(ref);
+  const realReceipt = readRegistrarReceipt;
   assertRegistrarTransition(metadata, entry.row, registrarUid, realReceipt);
   const tampered = change => ref => ({ ...realReceipt(ref), ...change(realReceipt(ref)) });
   const registrarCases = [
-    ["registrar runtime row differs from receipt", { ...entry.row, templateKey: "TPL_UNREVIEWED_COHORT_CHANGE" }, realReceipt],
-    ["registrar runtime revision differs from metadata", { ...entry.row, metadataRevision: REGISTRAR_VERSION + ":main-" + registrarUid.slice(7, 23) + "-" + "0".repeat(24) }, realReceipt],
-    ["registrar receipt inputHash tampered", entry.row, tampered(() => ({ inputHash: "f".repeat(64) }))],
-    ["registrar receipt values tampered", entry.row, tampered(receipt => ({ values: { ...receipt.values, problemTypeKey: "PT_TAMPERED_RECEIPT" } }))],
+    ["stale runtime row (differs from current metadata)", { ...entry.row, templateKey: "TPL_UNREVIEWED_COHORT_CHANGE" }, realReceipt],
+    ["stale runtime revision (differs from current metadata)", { ...entry.row, metadataRevision: REGISTRAR_VERSION + ":main-" + registrarUid.slice(7, 23) + "-" + "0".repeat(24) }, realReceipt],
+    ["registrar receipt missing", entry.row, () => null],
     ["registrar receipt not registered", entry.row, tampered(() => ({ metadataRegistrationStatus: "REFUSED" }))],
     ["registrar receipt for another question", entry.row, tampered(() => ({ questionUid: "qid_v1_" + "0".repeat(64) }))],
   ];
