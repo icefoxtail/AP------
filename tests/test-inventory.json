@@ -7,9 +7,11 @@
  },
  "run": {
   "auto": [
-   "tests/*.test.js"
+   "tests/*.test.js",
+   "tests/*.test.mjs",
+   "tests/*.test.cjs"
   ],
-  "autoNote": "tools/run-tests.js의 collectTests()가 tests/ 바로 아래 *.test.js를 이름순으로 자동 수집(quarantined 제외). 이 규칙에 맞는 새 파일은 이 목록을 고치지 않아도 됨.",
+  "autoNote": "tools/run-tests.js가 tests/ 바로 아래 *.test.js(collectTests, quarantined 제외)와 *.test.mjs·*.test.cjs(collectAutoModuleCommands: 손으로 적은 명령이 이미 돌리는 것과 이 목록의 notRun·elsewhere는 제외, `node --test`)를 이름순으로 자동 수집. 이 규칙에 맞는 새 파일은 이 목록을 고치지 않아도 됨. 이 목록에는 여기서 돌리지 않는 것(notRun·elsewhere)과 tests/ 밖·하위 폴더의 테스트만 적는다.",
   "explicit": "tools/run-tests.js의 requiredCommands(손으로 적은 명령). 목록 검사는 실행기에서 직접 읽으므로 여기에 다시 적지 않음."
  },
  "elsewhere": [
