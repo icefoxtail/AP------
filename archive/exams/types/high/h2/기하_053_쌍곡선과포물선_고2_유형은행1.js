@@ -185,6 +185,10 @@ window.questionBank = [
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_053_쌍곡선과포물선_고2_유형은행1/q4-problem.svg",
+    "imageAlt": "두 점 F, F′을 초점으로 하는 쌍곡선과 꼭짓점 A, 초점 F인 오른쪽으로 열린 포물선이 있고 쌍곡선 위의 점 P와 두 초점을 잇는 선분이 있다.",
+    "imageCaption": "초점 F를 공유하는 쌍곡선과 포물선",
+    "imageSize": "full"
   }
 ];

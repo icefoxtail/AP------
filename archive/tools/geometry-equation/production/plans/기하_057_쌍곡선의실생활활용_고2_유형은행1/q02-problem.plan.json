@@ -1,0 +1,85 @@
+{
+ "capability": "ellipse-figure-v1",
+ "conic": {
+  "kind": "HYPERBOLA",
+  "center": [
+   "0",
+   "0"
+  ],
+  "aSquared": "1",
+  "bSquared": "8",
+  "transverse": "X"
+ },
+ "points": [
+  {
+   "id": "A",
+   "kind": "FOCUS",
+   "side": 1
+  },
+  {
+   "id": "B",
+   "kind": "FOCUS",
+   "side": -1
+  },
+  {
+   "id": "O",
+   "kind": "ORIGIN"
+  },
+  {
+   "id": "P",
+   "kind": "ON_CONIC",
+   "x": "3",
+   "sign": "POS"
+  }
+ ],
+ "segments": [
+  {
+   "id": "sAB",
+   "from": "B",
+   "to": "A"
+  },
+  {
+   "id": "sPA",
+   "from": "P",
+   "to": "A"
+  },
+  {
+   "id": "sPB",
+   "from": "P",
+   "to": "B"
+  }
+ ],
+ "caption": "두 기지와 거리의 차가 일정한 배",
+ "accessibilityDescription": "두 기지 A(30,0), B(-30,0) 사이가 60 km이고 거리의 차가 20 km인 곡선 위의 배 P에서 기지 A로 그은 선분 PA가 x축에 수직이다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "AB=60 km, 중점 O",
+   "mappedTo": [
+    "A",
+    "B",
+    "O",
+    "sAB"
+   ]
+  },
+  {
+   "id": "c2",
+   "condition": "거리의 차 20 km인 배의 경로",
+   "mappedTo": [
+    "conic",
+    "sPB"
+   ]
+  },
+  {
+   "id": "c3",
+   "condition": "PA가 x축에 수직, P의 y좌표 양수",
+   "mappedTo": [
+    "P",
+    "sPA"
+   ]
+  }
+ ],
+ "newVisualInformation": [
+  "P의 좌표는 적지 않음"
+ ]
+}

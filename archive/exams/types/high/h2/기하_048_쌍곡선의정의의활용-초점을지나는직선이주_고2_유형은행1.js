@@ -186,7 +186,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_048_쌍곡선의정의의활용-초점을지나는직선이주_고2_유형은행1/q4-problem.svg",
+    "imageAlt": "쌍곡선 x²/16-y²/9=1과 V자 그래프 y=|x|+k가 x>0에서 A, B, x<0에서 C, D에서 만나고 직선 AB가 초점 F(5,0)을 지나며 선분 CF, DF가 그어져 있다.",
+    "imageCaption": "쌍곡선과 y=|x|+k의 그래프가 만나는 네 점",
+    "imageSize": "full"
   },
   {
     "id": 5,

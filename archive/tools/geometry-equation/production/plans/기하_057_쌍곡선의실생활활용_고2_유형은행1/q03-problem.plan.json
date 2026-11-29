@@ -1,0 +1,60 @@
+{
+ "capability": "ellipse-figure-v1",
+ "conic": {
+  "kind": "HYPERBOLA",
+  "center": [
+   "0",
+   "0"
+  ],
+  "aSquared": "9",
+  "bSquared": "27",
+  "transverse": "X"
+ },
+ "points": [
+  {
+   "id": "A",
+   "kind": "FOCUS",
+   "side": 1
+  },
+  {
+   "id": "B",
+   "kind": "FOCUS",
+   "side": -1
+  },
+  {
+   "id": "O",
+   "kind": "ORIGIN"
+  }
+ ],
+ "segments": [
+  {
+   "id": "sAB",
+   "from": "B",
+   "to": "A"
+  }
+ ],
+ "caption": "두 기지로부터 거리의 차가 일정한 배의 경로",
+ "accessibilityDescription": "x축 위 두 기지 A, B 사이가 120 km이고 중점이 원점 O이며 두 기지까지 거리의 차가 일정한 배의 경로가 곡선으로 그려져 있다.",
+ "sourceConditions": [
+  {
+   "id": "c1",
+   "condition": "AB=120 km, 중점 O",
+   "mappedTo": [
+    "A",
+    "B",
+    "O",
+    "sAB"
+   ]
+  },
+  {
+   "id": "c2",
+   "condition": "거리의 차가 일정한 배의 경로",
+   "mappedTo": [
+    "conic"
+   ]
+  }
+ ],
+ "newVisualInformation": [
+  "곡선의 식은 적지 않음(정답)"
+ ]
+}
