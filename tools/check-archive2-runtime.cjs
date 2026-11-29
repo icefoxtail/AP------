@@ -86,8 +86,13 @@ const timingFiles = new Set([
   'tests/archive2-key-resolver.test.js',
   'tests/archive2-quick-pools.test.js',
 ]);
+// --timing-advisory (Pages release only, owner decision 2026-11-29): the 500ms
+// response limits move with runner load and are not a broken student screen, so
+// a failed timing group is a WARN/OPEN line and the remaining contracts still
+// run. Without the flag the timing group stops the check exactly as before.
+const timingAdvisory = process.argv.includes('--timing-advisory');
 const testGroups = [
-  { name: 'isolated response-time checks', concurrency: 1, files: files.filter((file) => timingFiles.has(file)) },
+  { name: 'isolated response-time checks', concurrency: 1, files: files.filter((file) => timingFiles.has(file)), advisory: timingAdvisory },
   { name: 'remaining runtime contracts', concurrency: 2, files: files.filter((file) => !timingFiles.has(file)) },
 ];
 for (const group of testGroups) {
@@ -96,6 +101,16 @@ for (const group of testGroups) {
     cwd: root, stdio: 'inherit',
   });
   if (result.error) console.error(result.error.message);
-  if (result.status !== 0 || result.error) process.exit(1);
+  if (result.status !== 0 || result.error) {
+    if (!group.advisory) process.exit(1);
+    const open = `OPEN archive2_runtime timing: ${group.name} failed (status=${result.status}${result.error ? `, ${result.error.message}` : ''}); response-time limits are advisory for the Pages release, see the test output above`;
+    console.log(`WARN archive2_runtime timing: ${group.name} not successful; continuing with the remaining runtime contracts`);
+    console.log(open);
+    console.log(`::warning title=Archive2 response-time checks (advisory)::${open}`);
+    const summary = process.env && process.env.GITHUB_STEP_SUMMARY;
+    if (summary) {
+      try { require('node:fs').appendFileSync(summary, `- ${open}\n`); } catch (error) { console.error(error.message); }
+    }
+  }
 }
 process.exit(0);
