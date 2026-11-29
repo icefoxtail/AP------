@@ -1,6 +1,8 @@
 // Runner demand: a validating run that a newer commit has superseded is cancelled - a pull request's older run,
 // and (since 2026-11-24) a branch push's older run, so only the newest main commit keeps a verdict. Forty merges
 // in one day queued 100+ runs and the student release waited 40-50 minutes for a runner.
+// Exception (2026-11-29): the full test run (ci.yml) is not cancelled by a newer main push. Its group still keeps
+// one run going and only the newest one waiting, so demand stays bounded, but main gets a finished verdict.
 // Registration writers, Pages and Worker deploys must never be cancelled: a running writer is never cut off half way.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -26,6 +28,9 @@ const PR_ONLY_CANCEL = new Map([
   ['svg-engine-tests.yml', 'svg-engine-tests'],
 ]);
 
+// Of those, the workflows whose main-push run must finish: only a pull request run is cancelled there.
+const MAIN_PUSH_FINISHES = new Set(['ci.yml']);
+
 // Workflows that write to main, register data or deploy. They must never be cancelled.
 const NEVER_CANCELLED = [
   'archive-main-auto-meta.yml', 'archive-pages-release.yml', 'archive-reviewed-apply.yml',
@@ -46,8 +51,13 @@ test('a pull request run is replaced by a newer push to the same PR, in every PR
     assert.equal(group,
       `\${{ github.event_name == 'pull_request' && format('${prefix}-pr-{0}', github.event.pull_request.number) || github.event_name == 'push' && format('${prefix}-push-{0}', github.ref) || format('${prefix}-{0}-{1}', github.event_name, github.run_id) }}`,
       `${file}: one group per PR number, one group per pushed branch, one group per run for every other event`);
-    assert.match(block, /^  cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \|\| github\.event_name == 'push' \}\}$/m,
-      `${file}: pull_request and push events cancel their own older run; manual runs never`);
+    if (MAIN_PUSH_FINISHES.has(file)) {
+      assert.match(block, /^  cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}$/m,
+        `${file}: only a pull_request run is cancelled; a main push run finishes and at most the newest one waits`);
+    } else {
+      assert.match(block, /^  cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \|\| github\.event_name == 'push' \}\}$/m,
+        `${file}: pull_request and push events cancel their own older run; manual runs never`);
+    }
     assert.doesNotMatch(block, /cancel-in-progress: true/, `${file}: never an unconditional cancel`);
   }
 });
