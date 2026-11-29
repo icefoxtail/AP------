@@ -458,6 +458,25 @@ PATH_LABEL_CLEAR_PX=28.0                                       # an anchor farth
 DIM_INLINE_TIP_INSET_PX=5.0        # style INLINE: the arrowheads' tips stand this far inside the two points (clear of their dots)
 DIM_INLINE_LABEL_GAPS=(6,10,16,24)  # style INLINE: the label's nearest edge stands this far beside the segment
 DIM_AUTO_LABEL_GAPS=(8,12,18,26,9,10,11,14,16,22)   # offset AUTO: dimensions stacked in tiers leave a label only the 44 px between two lines, so finer gaps are tried after the usual ones
+DIM_CURVE_MIN_RATIO=0.12           # style CURVE (length curve): the bulge is the tier distance, but at least this fraction of the length
+DIM_CURVE_MAX_RATIO=0.3            # and at most this fraction (a short side never becomes a half circle)
+DIM_CURVE_END_GAP_PX=5.0           # the arc stops this far (along it) short of each point, clear of the point's dot
+DIM_CURVE_SAMPLES=48               # an even count: the middle sample is the apex
+DIM_CURVE_DASH='5 4'
+
+def dimension_curve_sagitta(dist,length):
+    return min(max(dist,DIM_CURVE_MIN_RATIO*length),DIM_CURVE_MAX_RATIO*length)
+
+def dimension_curve_points(p,q,n,h,trim=DIM_CURVE_END_GAP_PX,samples=DIM_CURVE_SAMPLES):
+    """The length curve from p to q: a circular arc bulging along the unit normal n by the sagitta h (its apex over the middle of p-q), trimmed by `trim` px
+    of arc at both ends, as samples+1 points from the p end to the q end."""
+    length=math.dist(p,q);R=(length*length/4+h*h)/(2*h);mid=((p[0]+q[0])/2,(p[1]+q[1])/2);c=(mid[0]-n[0]*(R-h),mid[1]-n[1]*(R-h))
+    wrap=lambda x:math.atan2(math.sin(x),math.cos(x))
+    t0=math.atan2(p[1]-c[1],p[0]-c[0]);apex=math.atan2(mid[1]+n[1]*h-c[1],mid[0]+n[0]*h-c[0])
+    sweep=wrap(math.atan2(q[1]-c[1],q[0]-c[0])-t0)
+    if abs(wrap(t0+sweep/2-apex))>1e-6:sweep-=math.copysign(2*math.pi,sweep)
+    cut=math.copysign(min(trim/R,abs(sweep)/4),sweep);start=t0+cut;span=sweep-2*cut
+    return [(c[0]+R*math.cos(start+span*i/samples),c[1]+R*math.sin(start+span*i/samples)) for i in range(samples+1)]
 
 def dimension_frame(p,q,side,offset,oid,first=DIM_FIRST_PX,inline=False):
     """(length, unit direction p->q, outward unit normal, distance of the dimension line from p-q) in screen px. The normal is the one of the two
@@ -1263,6 +1282,7 @@ def prepare(spec):
             inline=style=='INLINE';extension=obj.get('extension','FULL')
             length,d,n,dist=dimension_frame(p,q,obj['side'],obj.get('offset',1),oid,obj.get('offsetPx',DIM_FIRST_PX),inline)
             if length<DIM_MIN_LENGTH_PX:raise ValueError('DIMENSION_TOO_SHORT:'+oid)
+            if style=='CURVE':dist=dimension_curve_sagitta(dist,length)
             at=lambda base,u,v:(base[0]+d[0]*u+n[0]*v,base[1]+d[1]*u+n[1]*v)
             def dim_primitive(part,shape,token,**fields):
                 primitive({'id':oid+'-'+part,'kind':shape,'token':token,'layer':52,'role':'indicator','mark':'dimension','markId':oid,'markPart':part,**fields},'curve')
@@ -1272,6 +1292,9 @@ def prepare(spec):
                 for part,base,out in (('arrow-from',p,(-d[0],-d[1])),('arrow-to',q,d)):
                     tip=(base[0]-out[0]*DIM_INLINE_TIP_INSET_PX,base[1]-out[1]*DIM_INLINE_TIP_INSET_PX);back=(tip[0]-out[0]*DIM_ARROW_LENGTH_PX,tip[1]-out[1]*DIM_ARROW_LENGTH_PX)
                     dim_primitive(part,'polygon','indicator',points=[tip,(back[0]-out[1]*DIM_ARROW_HALF_WIDTH_PX,back[1]+out[0]*DIM_ARROW_HALF_WIDTH_PX),(back[0]+out[1]*DIM_ARROW_HALF_WIDTH_PX,back[1]-out[0]*DIM_ARROW_HALF_WIDTH_PX)],fill='#111')
+            elif style=='CURVE':
+                # a length curve: one thin dashed arc from near p to near q bulging out by `dist`; the label stands beyond its apex
+                dim_primitive('curve','polyline','auxiliary',points=dimension_curve_points(p,q,n,dist),dash=DIM_CURVE_DASH)
             elif style=='BRACE':
                 start=dist-2*DIM_BRACE_RADIUS_PX
                 if start<DIM_EXT_GAP_PX+2:raise ValueError('DIMENSION_BRACE_TOO_NEAR:'+oid)

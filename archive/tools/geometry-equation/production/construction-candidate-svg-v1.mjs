@@ -9,7 +9,7 @@ import {launchBrowser} from '../visual-browser-runtime.mjs';
 import {captureAtDisplaySize,analyzeRenderedLayout} from '../verify-rendered-layout.mjs';
 import {bindMeasuredOwnerSafeLabelRepair} from './layout-repair.mjs';
 import {auditMeasuredOwnerSafeLabelRepair} from './layout-repair-audit.mjs';
-import {unmarkedPointIds,isPlaneFigure} from './plane-marks.mjs';
+import {unmarkedPointIds,isPlaneFigure,hasAutoDimensionSide,resolveDimensionSides} from './plane-marks.mjs';
 import {calloutPointIds} from './plane-callouts.mjs';
 import {noteCandidate} from './score-candidate.mjs';
 import {classify as scoreClassify} from '../ops/score/score.mjs';
@@ -277,7 +277,7 @@ export async function composeConstructionCandidate({plan,model,identity,typograp
     // runPhase2 715: graphs also need the graph observer on the final SVG at the intrinsic scale.
     const graphAudit=graph?await call(pythonWorker,'graphAudit',{graphPlan:plan.graphPlan,svg,transform:{...observerFrame(witness.coordinateModel),displayScale:1}},{script:GRAPH_OBSERVER_SCRIPT,timeoutMs:120000}):null;
     // The plane-marks observer recomputes every stated angle, length, parallel and arc fact from the Cindy peer's points and the drawn primitives.
-    const planeAudit=!graph&&usesPlaneMarks(plan)?await call(pythonWorker,'planeMarksAudit',{svg,points:peer.points,marks:plan.planeMarks||{},hiddenPointNames:plan.hiddenPointNames||[],pointNames:plan.pointNames||{},unmarkedPoints:unmarkedPointIds(plan),segments:plan.displaySegments||[],rightAngles:plan.rightAngles||[],transform:witness.coordinateModel,...(Array.isArray(spec.displayFacts.axisBounds)?{axisBounds:spec.displayFacts.axisBounds}:{})},{script:PLANE_MARKS_OBSERVER_SCRIPT}):null;
+    const planeAudit=!graph&&usesPlaneMarks(plan)?await call(pythonWorker,'planeMarksAudit',{svg,points:peer.points,marks:(hasAutoDimensionSide(plan)?resolveDimensionSides(plan,displayGeometryInventory(plan,model).points,model).planeMarks:plan.planeMarks)||{},hiddenPointNames:plan.hiddenPointNames||[],pointNames:plan.pointNames||{},unmarkedPoints:unmarkedPointIds(plan),segments:plan.displaySegments||[],rightAngles:plan.rightAngles||[],transform:witness.coordinateModel,...(Array.isArray(spec.displayFacts.axisBounds)?{axisBounds:spec.displayFacts.axisBounds}:{})},{script:PLANE_MARKS_OBSERVER_SCRIPT}):null;
     lineage.staticAuditSha256=digest(graph?{primitive:audit,graph:graphAudit}:planeAudit?{primitive:audit,planeMarks:planeAudit}:audit,'staticAudit','OUTPUT_NOT_CANONICAL');
     let softStop=null;const softViolations=[];
     const auditErrors=Array.isArray(audit.errors)?[...audit.errors]:[];
