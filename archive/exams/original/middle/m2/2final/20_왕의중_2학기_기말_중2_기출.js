@@ -670,8 +670,8 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_rule",
     "layoutTag": "grid",
     "wide": false,
-    "answer": "①",
-    "solution": "평행한 세 직선이 두 직선과 만날 때, 두 교점 사이의 대응하는 선분의 길이의 비는 같다.\n왼쪽 직선에서 l과 m 사이의 길이는 4 cm, l과 n 사이의 전체 길이는 12 cm이므로 m과 n 사이의 길이는 12-4=8 cm이다.\n오른쪽 직선에서는 각각 6 cm와 x cm이므로\n4:8=6:x\n4x=48\nx=12\n정답은 ①이다.",
+    "answer": "⑤",
+    "solution": "평행한 세 직선 l, m, n이 두 직선과 만날 때, 대응하는 선분의 길이의 비는 같다.\n그림에서 왼쪽 직선은 l과 m 사이가 4 cm, m과 n 사이가 12 cm이다.\n오른쪽 직선은 l과 m 사이가 6 cm, m과 n 사이가 x cm이다.\n따라서 4:12=6:x이다.\n4x=72\nx=18\n정답은 ⑤이다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
     "integrationPattern": "NONE",
@@ -693,14 +693,18 @@ window.questionBank = [
       "l4": "여러 평행선"
     },
     "primaryMethod": "세평행선의 전체·부분 구간비",
-    "decisiveStep": "실제 그림은 왼쪽 l~n전체12와 l~m부분4를 보여주므로 남은구간8을 먼저 정해야 한다.",
+    "decisiveStep": "왼쪽 l~m 4와 m~n 12의 비를 오른쪽 l~m 6과 m~n x의 비에 대응시켜 4:12=6:x를 세운다.",
     "courseKey": "M2-2",
     "reviewStatus": "reviewed_pass",
     "tagStatus": "reviewed_pass",
     "tagConfidence": "approved_final_qa",
     "imageAlt": "2020 왕의중 중2 2학기 기말 11번 문제 조건도",
     "imageCaption": "2020 왕의중 중2 2학기 기말 11번 문제 조건도",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/20_왕의중_2학기_기말_중2_기출/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 왼쪽에는 서로 평행한 세 직선 l, m, n과 이 세 직선을 지나는 두 직선이 있다. 왼쪽 직선에서 l과 m 사이는 4 cm, m과 n 사이는 12 cm이고 오른쪽 직선에서 l과 m 사이는 6 cm, m과 n 사이는 x cm이다. 오른쪽 그림은 같은 그림에서 l과 m 사이의 두 선분을 파란색, m과 n 사이의 두 선분을 주황색으로 나타냈다.",
+    "solutionImageCaption": "평행선 사이에서 대응하는 선분의 길이의 비는 같다. 파란색 선분은 4 cm와 6 cm, 주황색 선분은 12 cm와 x cm이므로 4:12=6:x이다. 따라서 x=18이고 정답은 ⑤이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
