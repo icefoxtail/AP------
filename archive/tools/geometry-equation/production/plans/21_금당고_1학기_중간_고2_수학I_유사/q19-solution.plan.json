@@ -1,0 +1,29 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {"coefficients":["2","1"]},
+      {"coefficients":["1"]},
+      {"coefficients":["2","-1"]}
+    ],
+    "breakpoints": [{"x":"-1","y":"1"},{"x":"1","y":"1"}],
+    "sourceDomain":{"kind":"INTERVAL","range":["-2","2"]},
+    "functionName":"f",
+    "requiredPoints":[
+      {"id":"A","x":"-2","y":"0"},
+      {"id":"B","x":"-1","y":"1"},
+      {"id":"C","x":"1","y":"1"},
+      {"id":"D","x":"2","y":"0"}
+    ],
+    "axisTickValues":{"x":["-2","-1","1","2"],"y":["1"]}
+  },
+  "caption":"해설용: f(x)의 최솟값은 양 끝에서, 최댓값은 가운데 평평한 구간에서 생긴다",
+  "accessibilityDescription":"함수 f는 x=−2와 x=2에서 0, −1≤x≤1에서 1이며 나머지 구간에서 직선으로 이어진다. 지수함수 a의 f제곱은 a가 1보다 큰지 작은지에 따라 최댓값과 최솟값 위치가 바뀐다.",
+  "sourceQuote":"함수 $g(x) = a^{f(x)}$",
+  "sourceConditions":[
+    {"id":"range","condition":"f의 치역은 [0,1]이고 최대 1·최소 0을 실제로 가짐","mappedTo":["graphPlan.requiredPoints","graphPlan.pieces"]},
+    {"id":"sign","condition":"0<a<1과 a>1에서 지수함수의 증감 방향이 달라짐","mappedTo":"EXPLANATORY_TEXT_ONLY"}
+  ],
+  "newVisualInformation":["f의 두 극값이 달성되는 정확한 위치와 구간을 해설을 위해 확인"]
+}

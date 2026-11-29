@@ -1,0 +1,24 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[1,9,-1,2],
+    "curves":[
+      {"id":"f0","kind":"Y_OF_X","coefficients":["4","-4","1"],"domain":["1","3"],"label":"y=f(x)"},
+      {"id":"f1","kind":"Y_OF_X","coefficients":["16","-8","1"],"domain":["3","5"]},
+      {"id":"f2","kind":"Y_OF_X","coefficients":["36","-12","1"],"domain":["5","7"]},
+      {"id":"f3","kind":"Y_OF_X","coefficients":["64","-16","1"],"domain":["7","9"]},
+      {"id":"g","kind":"LOGARITHMIC","base":"8","coefficients":["1","1","-1","0"],"domain":["9/8","9"],"color":"BLUE","label":"y=g(x)"}
+    ],
+    "axisTickValues":{"x":["2","3","4","5","6","7","8","9"],"y":["1"]}
+  },
+  "caption":"해설의 n=4 사례: 주기 2의 포물선 조각과 밑 8 로그곡선의 교점",
+  "accessibilityDescription":"x=2,4,6,8에서 y=0이 되는 네 개의 이차 조각을 주기적으로 이어 그렸다. 증가하는 로그곡선 y=log₈(x−1)이 이 조각들과 만나는 모습을 보여 준다.",
+  "sourceQuote":"아래와 같이 정의되는 함수 $f(x)$와 로그함수",
+  "sourceConditions":[
+    {"id":"wave","condition":"f(x)=x² (−1≤x≤1), f(x+2)=f(x)","mappedTo":"graphPlan.curves[f0..f3]"},
+    {"id":"log","condition":"n=4인 해설 예시에서 y=log₈(x−1)","mappedTo":"graphPlan.curves[g]"},
+    {"id":"window","condition":"주기 조각과 로그의 비교 구간은 1<x≤9","mappedTo":"graphPlan.viewport"}
+  ],
+  "newVisualInformation":["주기마다 0과 1을 반복하는 정확한 네 이차 조각","n=4일 때의 로그곡선과 교차 패턴"]
+}
