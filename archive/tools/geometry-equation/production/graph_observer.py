@@ -5130,7 +5130,38 @@ def trigonometric_period_v2_audit(plan,svg,transform):
         return {'status':status,'errors':sorted(set(errors+unsupported)),'features':features,'curvePoints':len(points),'mathMethod':'EXACT_RATIONAL_PARAMETERS_AND_INDEPENDENT_EVALUATION'}
     except (ValueError,KeyError,TypeError,ZeroDivisionError,OverflowError) as error:return {'status':'UNSUPPORTED','errors':[str(error) if isinstance(error,ValueError) else 'TRIGONOMETRIC_SOURCE_SCHEMA_INVALID']}
 
-MC_FREE_KINDS=('LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE')
+MC_FREE_KINDS=('LINE','RATIONAL','SQRT','EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE','EXPRESSION')
+# (EXT-20261129) an EXPRESSION curve is read again here with sympy (not the engine's own grammar): only x, integers, pi, e, + - * / ^ and
+# sqrt sin cos tan ln log exp abs are accepted; the observer's own float function is compared with the drawn points.
+MC_EXPRESSION_TEXT=r'[0-9a-z+*/^() -]{1,160}'
+MC_EXPRESSION_WORDS=('x','pi','e','sqrt','sin','cos','tan','ln','log','exp','abs')
+
+def _mc_obs_expression(text,code,allow_x=True):
+    if not isinstance(text,str) or not re.fullmatch(MC_EXPRESSION_TEXT,text.strip()):raise ValueError(code)
+    words=re.findall(r'[a-z]+',text)
+    if any(word not in MC_EXPRESSION_WORDS for word in words) or (not allow_x and 'x' in words):raise ValueError(code)
+    if re.search(r'\d\s*[a-z(]|\)\s*[a-z0-9(]|\bx\s*[a-z0-9(]',text):raise ValueError(code)   # implicit products (2x, (x+1)(x-1), x(x+1)) are written with *
+    x=S.Symbol('x',real=True)
+    names={'x':x,'pi':S.pi,'e':S.E,'sqrt':S.sqrt,'sin':S.sin,'cos':S.cos,'tan':S.tan,'ln':S.log,'log':S.log,'exp':S.exp,'abs':S.Abs}
+    try:expression=S.sympify(text.replace('^','**'),locals=names,rational=True)
+    except (S.SympifyError,SyntaxError,TypeError,ValueError):raise ValueError(code) from None
+    if expression.free_symbols-{x}:raise ValueError(code)
+    return expression,S.lambdify(x,expression,'math')
+
+def _mc_obs_expression_value(function,x_value):
+    try:value=function(float(x_value))
+    except (ValueError,ZeroDivisionError,OverflowError,TypeError):return None
+    if isinstance(value,complex):return None
+    value=float(value)
+    return value if math.isfinite(value) else None
+
+def _mc_obs_expression_end(value,code):
+    try:return _mc_obs_fraction(value,code)
+    except ValueError:pass
+    expression,_=_mc_obs_expression(value,code,False)
+    end=float(S.N(expression))
+    if not math.isfinite(end):raise ValueError(code)
+    return Fraction(end).limit_denominator(10**6)
 MC_EXACT_PATTERN=r'-?\d+(?:/\d+)?'
 
 def _mc_obs_fraction(value,code):
@@ -5184,6 +5215,10 @@ def _mc_obs_free(entry,ident):
         if not isinstance(raw,list) or len(raw)!=4:raise ValueError(code)
         curve['c']=[_mc_obs_fraction(value,code) for value in raw]
         if curve['c'][1]==0 or curve['c'][2]==0:raise ValueError(code)
+    elif kind=='EXPRESSION':
+        if 'abs' in entry:raise ValueError('MULTI_CURVE_CURVE_INVALID:'+ident)
+        curve['text']=entry.get('expression').strip() if isinstance(entry.get('expression'),str) else None
+        _,curve['fn']=_mc_obs_expression(curve['text'],'MULTI_CURVE_EXPRESSION_INVALID:'+ident)
     else:
         curve['r']=_mc_obs_pair(entry,'radicand',code)
         if curve['r'][1]==0:raise ValueError(code)
@@ -5203,7 +5238,8 @@ def _mc_obs_domain(entry,ident):
         states=entry.get('domainStates',['NONE','NONE'])
     if not isinstance(states,list) or len(states)!=2 or any(state not in ('NONE','OPEN','CLOSED') for state in states):raise ValueError('MULTI_CURVE_DOMAIN_STATE_INVALID:'+ident)
     if not isinstance(domain,list) or len(domain)!=2:raise ValueError('MULTI_CURVE_DOMAIN_INVALID:'+ident)
-    lo,hi=(_mc_obs_fraction(value,'MULTI_CURVE_DOMAIN_INVALID:'+ident) for value in domain)
+    read=_mc_obs_expression_end if entry.get('kind')=='EXPRESSION' and entry.get('inverseOf') is None else _mc_obs_fraction
+    lo,hi=(read(value,'MULTI_CURVE_DOMAIN_INVALID:'+ident) for value in domain)
     if not lo<hi:raise ValueError('MULTI_CURVE_DOMAIN_INVALID:'+ident)
     return (lo,hi),tuple(states)
 
@@ -5237,6 +5273,7 @@ def _mc_obs_y_plain(curve,x_value):
     if kind=='ABSOLUTE_VALUE':
         b,k,a,c=curve['c']
         return float(c)+float(a)*abs(float(k*x_value+b))
+    if kind=='EXPRESSION':return _mc_obs_expression_value(curve['fn'],x_value)
     f0,f1,f2=curve['f']
     return f0+f1*x_value+f2*x_value*x_value
 
@@ -5289,7 +5326,7 @@ def _mc_region_expected(plan,entry,by_id,viewport):
         return ('HALF_PLANE',[x0,x1,y0,y1])
     names=[entry['under'],'axis'] if shapes[0]=='under' else entry['between']
     if not isinstance(names,list) or len(names)!=2 or names[0]==names[1] or any(not isinstance(name,str) for name in names):raise ValueError('GRAPH_REGION_FIELD_INVALID:'+str(region_id))
-    start=_mc_obs_fraction(entry.get('from'),'GRAPH_REGION_DOMAIN_INVALID:'+str(region_id));end=_mc_obs_fraction(entry.get('to'),'GRAPH_REGION_DOMAIN_INVALID:'+str(region_id))
+    start=_mc_obs_expression_end(entry.get('from'),'GRAPH_REGION_DOMAIN_INVALID:'+str(region_id));end=_mc_obs_expression_end(entry.get('to'),'GRAPH_REGION_DOMAIN_INVALID:'+str(region_id))
     if not start<end:raise ValueError('GRAPH_REGION_DOMAIN_INVALID:'+str(region_id))
     boundaries=[]
     for name in names:
@@ -5613,7 +5650,7 @@ def multi_curve_audit(plan,svg,transform,model=False):
             if entry.get('inverseOf') is not None:
                 source=by_id.get(entry['inverseOf'])
                 if source is None or source.get('inverse') or source.get('abs'):raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)
-                if kind in ('EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE'):raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)
+                if kind in ('EXPONENTIAL','LOGARITHMIC','ABSOLUTE_VALUE','EXPRESSION') or source['kind']=='EXPRESSION':raise ValueError('MULTI_CURVE_INVERSE_UNSUPPORTED:'+ident)
                 definition=_mc_obs_inverse_definition(source,ident) if source['kind'] in MC_FREE_KINDS else None
                 if definition is None:
                     # a quadratic half: its inverse is a square root (own derivation, exact)
@@ -5645,6 +5682,10 @@ def multi_curve_audit(plan,svg,transform,model=False):
                         raise ValueError('MULTI_CURVE_EXPONENTIAL_NUMERIC_SCOPE:'+ident)
                     if any(abs(_mc_obs_y_plain(curve,x))>10**8 for x in (lo,hi)):
                         raise ValueError('MULTI_CURVE_EXPONENTIAL_NUMERIC_SCOPE:'+ident)
+                if kind=='EXPRESSION':
+                    for index in range(401):
+                        value=_mc_obs_y_plain(curve,float(lo)+(float(hi)-float(lo))*index/400)
+                        if value is None or abs(value)>10**6:raise ValueError('MULTI_CURVE_EXPRESSION_UNDEFINED:'+ident)
                 if kind=='LOGARITHMIC':
                     _,k,b,_=curve['c']
                     if any(k*x+b<=0 for x in (lo,hi)):raise ValueError('MULTI_CURVE_DOMAIN_INVALID:'+ident)
@@ -5717,6 +5758,8 @@ def multi_curve_audit(plan,svg,transform,model=False):
                 if not list_same(row.get('coefficients'),wanted):same=False
             elif kind in ('LINE','ABSOLUTE_VALUE'):
                 if not list_same(row.get('coefficients'),curve['c']):same=False
+            elif kind=='EXPRESSION':
+                if row.get('expression')!=curve['text']:same=False
             elif kind=='RATIONAL':
                 if not list_same(row.get('numerator'),curve['n']) or not list_same(row.get('denominator'),curve['d']):same=False
             elif kind=='EXPONENTIAL':
@@ -5788,7 +5831,7 @@ def multi_curve_audit(plan,svg,transform,model=False):
                 widths[tag]=(width_value if width_value is not None else 0.0,look.get('weight')=='BOLD')
                 if any(right[0]<=left[0] for left,right in zip(points,points[1:])):errors.append('MULTI_CURVE_CURVE_NOT_INCREASING_X:'+tag)
                 if any(px<start-x_tol or px>end+x_tol for px,_ in points):errors.append('MULTI_CURVE_CURVE_CROSSES_INTERVAL:'+tag)
-                clipped_ok=kind in ('LINE','RATIONAL','SQRT','ABSOLUTE_VALUE') or curve.get('inverse')   # a LINE, RATIONAL, SQRT, ABSOLUTE_VALUE or an inverse may be cut off by the frame; a quadratic arc never is
+                clipped_ok=kind in ('LINE','RATIONAL','SQRT','ABSOLUTE_VALUE','EXPRESSION') or curve.get('inverse')   # a LINE, RATIONAL, SQRT, ABSOLUTE_VALUE or an inverse may be cut off by the frame; a quadratic arc never is
                 # coverage: each end is at the interval end, or (a free curve) where the frame cuts it off
                 for end_point,want in ((points[0],start),(points[-1],end)):
                     at_end=abs(end_point[0]-want)<=x_tol
