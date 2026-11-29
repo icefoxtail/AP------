@@ -56,7 +56,7 @@ function load() {
     Archive2History: require("../archive/archive2-history.js"),
     Archive2Source: require("../archive/archive2-source.js"),
     Archive2Similar: Similar,
-    Archive2Assign: { open: (o) => opened.push(o), useLegacy: () => false, isOpen: () => false },
+    Archive2Assign: { open: (o) => opened.push(o), isOpen: () => false },
   };
   context.window = context;
   const ctx = vm.createContext(context);

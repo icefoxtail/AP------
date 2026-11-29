@@ -353,7 +353,6 @@
   function routeUrl() {
     const url = new URL("workspace.html", location.href);
     url.searchParams.set("view", state.view);
-    if (state.assignLegacy) url.searchParams.set("assign", "legacy");
     if (state.view === "compose" && state.assessmentRecipe)
       url.searchParams.set("recipe", state.assessmentRecipe);
     if (isQuickAssessmentView()) {
@@ -482,7 +481,6 @@
     let url;
     try { url = new URL(String(target), location.href); } catch { return false; }
     if (url.origin !== location.origin || url.pathname !== location.pathname) return false;
-    if (state.assignLegacy && !url.searchParams.has("assign")) url.searchParams.set("assign", "legacy");
     rememberCurrentHistoryEntry();
     history.pushState({ archive2ScrollY: 0 }, "", url.href);
     readUrl();
