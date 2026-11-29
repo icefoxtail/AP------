@@ -382,7 +382,7 @@ class LayoutTests(unittest.TestCase):
         self.assertFalse(any('tickLabelKnockout' in row for row in result['labels']+result['trace']))
     def test_tick_label_requires_exact_axis_and_value_binding(self):
         axis={'id':'x-axis','kind':'axis','role':'axis','axis':'x','geometry':[(0,100),(200,100)]}
-        tick={'id':'tick-x-1','kind':'line','role':'tick','axis':'x','value':2,'geometry':(100,96,100,104)}
+        tick={'id':'tick-x-1','kind':'line','role':'tick','axis':'x','value':2,'geometry':[(100,96),(100,104)]}
         item=label('tick-label',(100,100),'2','TICK_LABEL',0,tickId='tick-x-1',tickAxis='x',tickValue=1,tickDisplayValue='2')
         with self.assertRaisesRegex(ValueError,'TICK_LABEL_OWNER_TICK_REQUIRED'):
             layout([item],[axis,tick],Box(0,0,200,200),measurements={item['id']:(10,12)},require_measurements=True)
