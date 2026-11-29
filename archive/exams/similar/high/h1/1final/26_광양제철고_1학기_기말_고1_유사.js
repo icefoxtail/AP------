@@ -58,7 +58,11 @@ window.questionBank = [
     "sourceQid": 1,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q01-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q01-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q01-solution.plan.json",
+    "solutionImage": "assets/images/26_광양제철고_1학기_기말_고1_유사/q1-solution.svg",
+    "solutionImageAlt": "두 일차부등식의 공통 범위는 -4<x≤-1이며, 정수해는 −3, −2, −1의 세 개이다.",
+    "solutionImageCaption": "두 일차부등식의 공통 범위는 -4<x≤-1이며, 정수해는 −3, −2, −1의 세 개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -827,7 +831,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사_plans/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_광양제철고_1학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD는 7×11이고 대각선의 길이는 √170이다. 가로를 4 줄이고 세로를 4 늘린 직사각형 A′B′C′D′는 3×15이므로 넓이는 45이다.",
+    "solutionImageCaption": "직사각형 ABCD는 7×11이고 대각선의 길이는 √170이다. 가로를 4 줄이고 세로를 4 늘린 직사각형 A′B′C′D′는 3×15이므로 넓이는 45이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

@@ -955,7 +955,11 @@ window.questionBank = [
     "variationType": "ADVANCED",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_강남여고_1학기_2차_고2_대수.js#q22",
     "problemPlanRef": "archive/exams/similar/high/h2/1final/26_강남여고_1학기_2차_고2_대수_유사2_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_강남여고_1학기_2차_고2_대수_유사2_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h2/1final/26_강남여고_1학기_2차_고2_대수_유사2_plans/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_강남여고_1학기_2차_고2_대수_유사2/q22-solution.svg",
+    "solutionImageAlt": "해설: 사인법칙·코사인법칙 관계는 B가 직각임을 의미하고 가장 긴 변은 AC이다.",
+    "solutionImageCaption": "해설: 사인법칙·코사인법칙 관계는 B가 직각임을 의미하고 가장 긴 변은 AC이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
