@@ -334,6 +334,10 @@ window.questionBank = [
     "conditionKeys": [
       "COND_INTEGER"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/미적분II_114_도형에서삼각함수의극한_고2_유형은행1/q08-problem.svg",
+    "imageAlt": "P=(t,2 sin t)가 중심인 원이 x축 Q에 접하고, OP 위 R이 원과 만나는 대표 배치를 그린다.",
+    "imageCaption": "P=(t,2 sin t)가 중심인 원이 x축 Q에 접하고, OP 위 R이 원과 만나는 대표 배치를 그린다.",
+    "imageSize": "full"
   }
 ];

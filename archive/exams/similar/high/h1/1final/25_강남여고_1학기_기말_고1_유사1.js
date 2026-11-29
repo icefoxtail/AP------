@@ -535,14 +535,14 @@ window.questionBank = [
       "7"
     ],
     "answer": "③",
-    "solution": "[JS 기준 풀이] 절댓값의 경계점을 기준으로 구간을 나누어 부등식을 풀고, 문제에서 요구한 정수·구간 조건을 적용한다. 계산 결과는 ③이다.",
+    "solution": "1단계: 네 점의 좌표 구하기\n포물선과 직선의 교점에서는 $x^2-2x=x+4$이므로 $(x+1)(x-4)=0$이다. 따라서 $A(-1,3)$, $B(4,8)$이다. 포물선의 대칭축은 $x=1$이다. A와 C, B와 D는 각각 같은 높이에 있으므로 대칭성을 이용하면 $C(3,3)$, $D(-2,8)$이다.\n2단계: 두 삼각형의 넓이의 비 구하기\n$\\triangle ABD$의 밑변 $BD$의 길이는 6, $\\triangle ABC$의 밑변 $AC$의 길이는 4이다. 두 밑변은 수평이고, 각 삼각형의 높이는 $8-3=5$로 같다. 따라서 $S:T=6:4=3:2$이다.\n3단계: 구하는 값 확인하기\n$a=3$, $b=2$이므로 $a+b=5$이다. 정답은 ③이다.",
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
     "subUnitClassificationDepth": "complete_category",
-    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q18-solution.svg",
-    "solutionImageAlt": "해설 그림: A(−1,3), B(4,8), C(3,3), D(−2,8), AC=4, BD=6, S:T=3:2",
-    "solutionImageCaption": "A(−1,3), B(4,8), C(3,3), D(−2,8), AC=4, BD=6, S:T=3:2",
+    "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q18-solution.svg?v=20261130-ko1",
+    "solutionImageAlt": "포물선과 직선의 교점은 A와 B이다. 두 점을 지나는 수평선이 포물선과 각각 C와 D에서 다시 만난다. AC와 BD의 길이는 각각 4와 6이고 두 삼각형의 높이는 5로 같다.",
+    "solutionImageCaption": "두 삼각형의 밑변 길이와 넓이의 비",
     "solutionImageSize": "full"
   },
   {

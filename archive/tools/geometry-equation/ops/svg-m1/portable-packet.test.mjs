@@ -24,11 +24,20 @@ test('examData question alias and exact legacy image paths retain complete sourc
       for(const key of ['choices','answer','solution']) assert.equal(JSON.stringify(item[key]),JSON.stringify(q[key]));
     }
     const item=packet.items[0];assert.equal(item.questionImageSource,bank[0].image);
-    // the figure file is the Archive one (archive/<image>) or the exam-local legacy copy, whichever exists: an existing file at one of the two exact references
-    assert.ok([path.join(root,'archive',bank[0].image),path.join(path.dirname(path.join(root,source)),bank[0].image)].includes(item.questionImage),item.questionImage);
-    assert.ok(fs.statSync(item.questionImage).isFile());
-    assert.equal(item.inlineImages[0].src,bank[0].image);assert.equal(item.inlineImages[0].path,item.questionImage);
+    const assertLocalImage = (ref, resolved) => {
+      const clean = ref.split(/[?#]/, 1)[0];
+      const locations = [path.join(root, 'archive', clean), path.join(path.dirname(path.join(root, source)), clean)];
+      assert.ok(locations.includes(resolved), resolved);
+      assert.ok(fs.statSync(resolved).isFile());
+    };
+    assertLocalImage(bank[0].image, item.questionImage);
+    // The structured image and embedded figures are independent source references.
+    const inlineSources = [...(bank[0].content || bank[0].question).matchAll(/<img\b[^>]*?\bsrc\s*=\s*(['"])([^'"]+)\1/gi)].map(match => match[2]);
+    assert.ok(inlineSources.length > 0);
+    assert.deepEqual(item.inlineImages.map(image => image.src), inlineSources);
+    for (const image of item.inlineImages) assertLocalImage(image.src, image.path);
     fs.writeFileSync(output,'sentinel');
+    fs.mkdirSync(path.dirname(local), { recursive: true });
     fs.writeFileSync(local,'window.questionBank=[{id:1,question:""}]');
     assert.notEqual(run(local).status,0);assert.equal(fs.readFileSync(output,'utf8'),'sentinel');
   }finally{fs.rmSync(local,{force:true});fs.rmSync(temp,{recursive:true,force:true});}
