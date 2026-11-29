@@ -133,7 +133,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/21_이수중_2학기_기말_중2_유사/q3-problem.svg",
+    "imageAlt": "밑면의 반지름이 9cm인 원뿔을 밑면에 평행한 평면으로 잘라 만든 원뿔대.",
+    "imageCaption": "밑면의 반지름이 9cm인 원뿔을 밑면에 평행한 평면으로 잘라 만든 원뿔대.",
+    "imageSize": "full"
   },
   {
     "id": 4,
