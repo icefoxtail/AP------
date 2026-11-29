@@ -206,7 +206,6 @@ window.questionBank = [
   },
   {
     "id": 4,
-    "solutionImageSize": "full",
     "solutionImageCaption": "두 밑변의 차는 14−6=8 cm이다. 높이는 √(17²−8²)=15 cm이므로 둘레는 17+6+15+14=52 cm이고 정답은 ④이다.",
     "solutionImageAlt": "사다리꼴의 윗변 AD는 6 cm, 아랫변 BC는 14 cm, 기울어진 변 AB는 17 cm이다. A에서 H로 수선을 내려 왼쪽 ABH만 칠했다. BH는 8 cm, 높이는 15 cm이다.",
     "imageSize": "full",
@@ -228,7 +227,7 @@ window.questionBank = [
     "image": "assets/images/21_신흥중_2학기_기말_중2_기출/q4-problem-visual-v2.svg",
     "answer": "④",
     "solution": "윗변과 아랫변이 평행하고 $AD=6\\text{ cm}$, $BC=14\\text{ cm}$이다. 두 밑변의 차는 왼쪽 직각삼각형의 가로 길이가 된다.\n\n$BC-AD=14-6=8\\text{ cm}$\n\n왼쪽 직각삼각형의 빗변은 $AB=17\\text{ cm}$이다. 높이를 $h$라 하면\n$h^2+8^2=17^2$\n$h^2=289-64=225$\n$h=15\\text{ cm}$\n\n따라서 사다리꼴의 둘레는\n$17+6+15+14=52\\text{ cm}$이다. 정답은 ④이다.",
-    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_기출/q4-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_기출/q04-solution.svg",
     "level": "중",
     "category": "피타고라스 정리",
     "originalCategory": "피타고라스 정리",
@@ -276,10 +275,8 @@ window.questionBank = [
   },
   {
     "id": 5,
-    "solutionImageSize": "full",
     "solutionImageCaption": "△G′BD는 △GBC의 1/6이고 △GBC는 △ABC의 1/3이다. 전체 넓이는 6×18=108 cm², △AGC는 그 1/3인 36 cm²이다. 정답은 ②이다.",
     "solutionImageAlt": "A에서 밑변의 중점 D로 내린 중선에 G와 G′가 있다. G는 삼각형 ABC의 무게중심이고 G′는 삼각형 GBC의 무게중심이다. 주어진 G′BD와 구하려는 AGC를 서로 다른 색으로 칠했다.",
-    "imageSize": "tall",
     "imageAlt": "A에서 밑변의 중점 D로 내린 중선에 G와 G′가 있다. G는 삼각형 ABC의 무게중심이고 G′는 삼각형 GBC의 무게중심이다.",
     "questionType": "객관식",
     "tags": [
@@ -295,10 +292,10 @@ window.questionBank = [
       "$72\\text{ cm}^2$",
       "$108\\text{ cm}^2$"
     ],
-    "image": "assets/images/21_신흥중_2학기_기말_중2_기출/q5-problem-visual-v2.svg",
+    "image": "assets/images/21_신흥중_2학기_기말_중2_기출/q05-r2.png",
     "answer": "②",
     "solution": "삼각형의 넓이를 $[XYZ]$로 나타내자.\n삼각형 $ABC$의 넓이를 $S$라 하자. 무게중심 $G$는 중선 $AD$ 위에서 $AG:GD=2:1$이다.\n\n$[GBC]=\\dfrac13S$\n\n$G'$는 삼각형 $GBC$의 무게중심이고 $D$는 $BC$의 중점이다. 따라서 $G'$는 중선 $GD$를 $G$부터 $2:1$로 나누므로 $G'D=\\dfrac13GD$이고, $G'$에서 $BC$까지의 높이는 $G$에서 $BC$까지의 높이의 $\\dfrac13$이다. 또 $BD=\\dfrac12BC$이므로\n\n$[G'BD]=\\dfrac12\\cdot\\dfrac13\\cdot[GBC]$\n$=\\dfrac16\\cdot\\dfrac13S$\n$=\\dfrac1{18}S$\n\n$6=\\dfrac1{18}S$이므로 $S=108\\text{ cm}^2$이다. 무게중심은 삼각형을 넓이가 같은 세 부분으로 나누므로\n\n$[AGC]=\\dfrac13S=36\\text{ cm}^2$이다. 따라서 정답은 ②이다.",
-    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_기출/q5-solution-visual-v2.svg",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_기출/q05-solution.svg",
     "level": "상",
     "category": "도형의 성질",
     "originalCategory": "도형의 성질",
@@ -745,7 +742,6 @@ window.questionBank = [
   },
   {
     "id": 12,
-    "imageSize": "tall",
     "imageAlt": "집과 학교를 연결하는 길 두 개는 검정이고, 학교와 도서관을 연결하는 길 네 개는 청록이다. 학교에서만 두 구간이 이어진다.",
     "questionType": "객관식",
     "tags": [
@@ -759,7 +755,7 @@ window.questionBank = [
       "6",
       "8"
     ],
-    "image": "assets/images/21_신흥중_2학기_기말_중2_기출/q12-problem-visual-v2.svg",
+    "image": "assets/images/21_신흥중_2학기_기말_중2_기출/q12.png",
     "answer": "⑤",
     "solution": "집에서 학교까지 가는 길을 하나 고른 뒤, 학교에서 도서관까지 가는 길을 하나 고른다. 같은 지점을 두 번 지나지 않는 각 구간의 길 선택은 서로 연결된다.\n\n$2\\times4=8$\n\n따라서 모든 경우의 수는 8이고 정답은 ⑤이다.",
     "level": "하",
