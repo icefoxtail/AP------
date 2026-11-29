@@ -178,7 +178,7 @@ const scriptOrder = (html, names) => names.map(name => html.search(new RegExp(`<
 
 test('두 화면이 같은 길: 문제 모드는 APExamRenderExecutor.render 하나만 부르고 옛 사본·authority 갈림이 없다', () => {
   const executor = require('../archive/exam-render-executor.js');
-  assert.deepEqual(Object.keys(executor).sort(), ['measureProfiles', 'render', 'renderComposed'], '실행기는 render·renderComposed·measureProfiles만 내보낸다');
+  assert.deepEqual(Object.keys(executor).sort(), ['render', 'renderComposed'], '실행기는 render·renderComposed만 내보낸다(둘 다 균등 칸 엔진으로 간다)');
   const executorSource = read('archive/exam-render-executor.js');
   for (const gone of ['buildSlotPages', 'fallbackLadder', 'renderExamPlan']) assert.doesNotMatch(executorSource, new RegExp(`\\b${gone}\\b`), `실행기에 ${gone}가 남지 않는다`);
   const render = functionBody(executorSource, 'async function render(');
