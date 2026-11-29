@@ -89,7 +89,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/20_신흥중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_중간_중3_유사/q02-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "세 포물선은 모두 원점을 지난다. y=x²은 위로 열리고 y=-x²/3과 y=-x²/5는 아래로 열린다. 원점을 제외하면 y=-x²/5는 나머지 두 포물선 사이에 있다.",
+    "solutionImageCaption": "세 포물선 y=x², y=-x²/3, y=-x²/5의 위치 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -133,7 +138,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_중간_중3_유사/q03-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "포물선 y=-x²은 원점이 꼭짓점이고 y축을 대칭축으로 하며 아래로 열린다. x가 증가할 때 x가 0보다 작은 구간에서는 함수값이 증가하고 0보다 큰 구간에서는 감소한다.",
+    "solutionImageCaption": "원점을 꼭짓점으로 하고 y축에 대칭인 포물선 y=-x²",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
