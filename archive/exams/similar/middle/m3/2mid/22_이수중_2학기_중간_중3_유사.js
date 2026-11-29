@@ -322,6 +322,7 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/22_이수중_2학기_중간_중3_유사/q08-problem-engine-repair-20261129.svg",
     "category": "삼각비",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -369,6 +370,7 @@ window.questionBank = [
   },
   {
     "id": 9,
+    "image": "assets/images/22_이수중_2학기_중간_중3_유사/q09-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -465,6 +467,7 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "image": "assets/images/22_이수중_2학기_중간_중3_유사/q11-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -929,6 +932,7 @@ window.questionBank = [
   },
   {
     "id": 21,
+    "image": "assets/images/22_이수중_2학기_중간_중3_유사/q21-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -970,6 +974,7 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "image": "assets/images/22_이수중_2학기_중간_중3_유사/q22-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -1011,6 +1016,7 @@ window.questionBank = [
   },
   {
     "id": 23,
+    "image": "assets/images/22_이수중_2학기_중간_중3_유사/q23-problem-engine-repair-20261129.svg",
     "category": "삼각비의 활용",
     "standardCourse": "중3",
     "curriculum": "2015",
