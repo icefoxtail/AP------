@@ -74,7 +74,7 @@ function validateAccessibleName(plan){
   if(!plan.arch&&!validText(plan.caption))bad('PLAN_CAPTION_REQUIRED');
 }
 
-// --- conic (parabola, hyperbola, circle, ellipse; one `conic` or one or two `conics`) plans: a root `conic` field; the plan shape is checked here, every value in conic_figure.py -------------------------------
+// --- conic (parabola, hyperbola, circle, ellipse; one `conic` or a `conics` list of up to four) plans: a root `conic` field; the plan shape is checked here, every value in conic_figure.py -------------------------------
 const CONIC_TOP_KEYS=['capability','conic','conics','points','segments','polygons','lines','caption','sourceConditions','newVisualInformation','sourceQuote','arch','accessibilityDescription','pointNameLeader'];
 const CONIC_POINT_KEYS={ORIGIN:['id','kind','label','coordinates'],FOCUS:['id','kind','label','coordinates','side','curve'],VERTEX:['id','kind','label','coordinates','side','curve'],
   CENTER:['id','kind','label','coordinates','curve'],POINT:['id','kind','x','y','label','coordinates'],
@@ -83,7 +83,7 @@ const CONIC_POINT_KEYS={ORIGIN:['id','kind','label','coordinates'],FOCUS:['id','
 const CONIC_KEYS_BY_KIND={PARABOLA:['kind','vertex','p','axis'],HYPERBOLA:['kind','center','aSquared','bSquared','transverse'],
   CIRCLE:['kind','center','rSquared'],ELLIPSE:['kind','center','aSquared','bSquared','major']};
 const CONIC_LINE_KEYS=['id','role','label','dashed','hidden','x','y','slope','intercept','through','sign','tangent','at','curve'];
-const MAX_CONIC_CURVES=2;
+const MAX_CONIC_CURVES=4;
 const LINE_ID=/^[A-Za-z][A-Za-z0-9_]{0,7}$/;
 
 export function validateConicPlan(plan){
