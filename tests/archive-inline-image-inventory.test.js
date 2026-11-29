@@ -10,7 +10,7 @@ const root = path.join(__dirname, '..');
 test('archive/exams questionBank inline image inventory validates production image references', async () => {
   // Original exams use the student-facing assets/images contract. Textbook
   // source folders keep qNN image files beside their source JS.
-  const { buildInlineImageInventoryReport } = await import('../archive/tools/build-inline-image-inventory.mjs');
+  const { archiveRelativeImagePath, buildInlineImageInventoryReport } = await import('../archive/tools/build-inline-image-inventory.mjs');
   // 2026-10-30 user decision: this test validates defect invariants only. It
   // no longer pins snapshot totals (production/extension/qImage counts) and no
   // longer requires docs/reports/archive-inline-image-inventory-20260915.json to
@@ -64,12 +64,14 @@ test('archive/exams questionBank inline image inventory validates production ima
     { window: correctedWindow }, { filename: correctedExamPath, timeout: 5000 });
   for (const questionId of [12, 16, 20, 23]) {
     const question = correctedWindow.questionBank.find(row => row.id === questionId);
-    const expectedImage = `assets/images/24_순천여고_1학기_중간_고2_확률과통계/q${questionId}_source-correction.png`;
-    assert.equal(question?.image, expectedImage, `q${questionId} keeps its source-corrected question image`);
-    assert.equal(/<img\b/i.test(question?.content || ''), false,
-      `q${questionId} uses the image field instead of duplicating it in inline content`);
-    assert.equal(fs.existsSync(path.join(root, 'archive', expectedImage)), true,
-      `q${questionId} source-corrected image exists`);
+    assert.ok(question, `q${questionId} is in the current source`);
+    const inline = generated.records.filter(row => row.file === correctedExamPath && row.questionId === questionId);
+    const fieldPath = question.image ? archiveRelativeImagePath(question.image) : null;
+    // Q12's corrected text contains all of its own conditions. The other sample questions still need a figure.
+    if (questionId !== 12) assert.ok(question.image || inline.length, `q${questionId} has a question image`);
+    if (!question.image) continue;
+    assert.ok(fieldPath && fs.statSync(fieldPath).isFile(), `q${questionId} question image exists`);
+    assert.ok(inline.every(row => archiveRelativeImagePath(row.src) !== fieldPath), `q${questionId} does not duplicate its image in the stem`);
   }
 
   const q8 = generated.records.find(record => record.file === 'original/high/h2/1mid/24_순천고_1학기_중간_고2_확률과통계.js'
@@ -80,7 +82,6 @@ test('archive/exams questionBank inline image inventory validates production ima
   assert.ok(generated.records.filter(record => record.qImagePresent).every(record => record.relativePathValid));
 
   // 반입 도구가 쓴 `archive/assets/images/…`도 화면이 같은 주소로 푸므로(tests/archive-asset-base.test.js) 같은 그림으로 센다.
-  const { archiveRelativeImagePath } = await import('../archive/tools/build-inline-image-inventory.mjs');
   const sample = '24_순천고_1학기_중간_고2_확률과통계/q08-source-correction.png';
   assert.equal(archiveRelativeImagePath(`archive/assets/images/${sample}`), archiveRelativeImagePath(`assets/images/${sample}`));
   assert.ok(archiveRelativeImagePath(`assets/images/${sample}`));

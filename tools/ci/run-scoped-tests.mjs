@@ -207,8 +207,8 @@ export function shardScopedCommands(commands, shard, durations) {
   return [...(shard.index === 1 ? syntax : []), ...(mine.length ? packages : []), ...mine];
 }
 
-export function runScopedTests({ root, scopeFile, availableCommands, run = spawnSync, shard = null, onResult = () => {} }) {
-  const scope = readScope(scopeFile, root);
+export function runScopedTests({ root, scopeFile, expectedEventName, availableCommands, run = spawnSync, shard = null, onResult = () => {} }) {
+  const scope = readScope(scopeFile, root, expectedEventName);
   let commands = commandsForScope(scope, availableCommands, root);
   console.log(`CI scope: ${scope.mode}; ${scope.reason}. Excluded suites are NOT_APPLICABLE, not verified PASS.`);
   if (commands === null) return false;

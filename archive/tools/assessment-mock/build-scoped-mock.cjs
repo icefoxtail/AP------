@@ -394,6 +394,7 @@ function buildScopedPacks(helpers, options = {}) {
     const idPrefix = `MOCK_2026_2SEM_FINAL_${scope.gradeKey.toUpperCase()}_${scope.idKey}_`;
     // 새로 고침에서도 아직 팩이 없는 범위(새로 더한 학교·범위)는 일반 조립으로 만든다.
     const existing = refreshPacks ? refreshPacks.filter((p) => p.id.startsWith(idPrefix)).sort((a, b) => (a.id < b.id ? -1 : 1)) : [];
+    if (!existing.length && options.existingOnly) continue;
     let stats = null;
     let selected;
     if (existing.length) {

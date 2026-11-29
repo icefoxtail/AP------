@@ -9,7 +9,7 @@ import { loadSource } from '../archive/tools/verify-archive-content-scope.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const [flag, file] = process.argv.slice(2);
 if (flag !== '--scope' || !file) throw new Error('usage: check-archive-content-browser.mjs --scope <plan>');
-const scope = readScope(file, root);
+const scope = readScope(file, root, process.env.GITHUB_EVENT_NAME);
 if (scope.mode !== 'archive-content' || !scope.sources.length) throw new Error('Archive content scope required');
 const results = [];
 let failed = false;

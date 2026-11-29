@@ -327,7 +327,8 @@ async function behaviorSuite(browser, base, check) {
     await page.locator('#omr-submit-btn').click();
     await page.waitForFunction(()=>document.querySelector('#omr-submit-btn')?.disabled===false);
     assert.equal(await page.locator('.omr-no').nth(4).getAttribute('aria-pressed'),'true');
-    assert.match(await page.locator('#toast').innerText(),/실패/);
+    assert.equal((await page.locator('#toast').innerText()).trim(), '연결이 불안정합니다. 잠시 뒤 다시 시도해 주세요.');
+    assert.equal(state.requests.filter(r=>r.endpoint==='student-portal/omr-submit'&&r.method==='POST').length,1);
     await capture(page,'submit-failure-390');
     state.rejectSubmit=false;
     await page.locator('#omr-submit-btn').click();
