@@ -14,6 +14,7 @@ import vm from 'node:vm';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {checkStagedRegistrationWhitespace} from './archive-registration-whitespace.mjs';
+import assessmentPacks from './refresh-archive-assessment-packs.cjs';
 
 export const VERSION = 'archive-registration-writer-v1';
 export const STATE = '.archive-meta-register/auto/writer-state.json';
@@ -230,6 +231,9 @@ export function nativeLanes(root) {
       parameters:{accessibilityBase},
       commands:[cmd('node','archive/tools/build-svg-accessibility-index.cjs','--base',accessibilityBase),
         cmd('node','archive/tools/build-archive2-extension-keys.mjs')]},
+    {id:'assessmentPacks',inputs:assessmentPacks.assessmentPackInputs(root),outputs:assessmentPacks.ASSESSMENT_PACK_OUTPUTS,required:true,
+      commands:[cmd('node','tools/ci/refresh-archive-assessment-packs.cjs'),
+        cmd('node','tools/ci/refresh-archive-assessment-packs.cjs','--check')]},
     {id:'fourSlot',inputs:[...BOUNDED_RENDERER_UI_INPUTS,'archive/exams/','archive/data/question_identity_map.json','archive/data/item-4slot/',
       '.archive-meta-register/4slot-existing-vector-continuity/',
       '.archive-meta-register/4slot-renderer-continuity/','archive/data/question-metadata/v1/',
