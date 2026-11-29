@@ -260,20 +260,29 @@ function rememberReviewedState(input, state) {
 // 실패가 아니라 "재판정 필요"로 센다(집계만).
 const REGISTRAR_VERSION = "archive-main-merge-meta-v1";
 const REGISTRAR_RECEIPTS = ".archive-meta-register/auto/receipts/";
-// 등록기가 메타에 쓰고 런타임 행에 그대로 옮기는 칸(auto-register-merged-source.mjs FIELDS + 지문·L1~L4·위치·개정·승인 종류).
-const REGISTERED_ROW_FIELDS = ["standardCourse", "standardUnitKey", "standardUnit", "subUnitKey", "subUnit",
+// 런타임 묶음이 낡았는지 보여 주는 칸만 단언한다. 등록기는 다시 등록할 때마다 개정 문자열을 새로 쓰므로
+// 이 칸들로 "등록기가 다시 등록했는데 런타임이 옛것"을 잡는다.
+const REGISTERED_ROW_FIELDS = ["metadataRevision", "sourceFingerprint", "contentFingerprint", "metadataApprovalType"];
+// 난이도·유형 등록기(register-difficulty5.mjs, register-type-judgment.mjs)는 메타에만 쓴다(런타임 행을 만들지 않음).
+// 그래서 아래 칸이 메타와 다른 것은 정상 절차일 수 있다: 실패가 아니라 안내(NOTICE)로 모아 끝에 한 줄로 출력한다.
+const META_ONLY_FIELDS = ["standardCourse", "standardUnitKey", "standardUnit", "subUnitKey", "subUnit",
   "curriculum", "curriculumKey", "courseKey", "problemTypeKey", "templateKey", "crossConceptKeys",
   "conditionKeys", "integrationPattern", "difficultyBucket", "difficultyConfidence",
   "difficultyBoundaryFlag", "legacyLevelCompatibility", "level", "primaryMethod", "decisiveStep",
   "rpmPrimaryId", "rpmPrimaryPath", "rpmL1", "rpmL2", "rpmL3", "rpmL4", "secondaryConceptKeys",
-  "sourceFingerprint", "contentFingerprint", "L1", "L2", "L3", "L4",
-  "metadataRevision", "metadataApprovalType"];
+  "L1", "L2", "L3", "L4"];
+const metaNewerThanRuntime = new Map();
+function noteMetaOnlyDrift(metadata, row, uid, fields = META_ONLY_FIELDS) {
+  const drift = fields.filter(key => stable(row[key] ?? null) !== stable(metadata[key] ?? null));
+  if (drift.length) metaNewerThanRuntime.set(uid, [...new Set([...(metaNewerThanRuntime.get(uid) || []), ...drift])]);
+}
 const textRebinds = loadRebinds(root);
 const registrarVerifiedUids = new Set();
 const readRegistrarReceipt = ref => fs.existsSync(path.join(root, ref)) ? readJson(ref) : null;
 function assertRegistrarTransition(metadata, row, uid, readReceipt = readRegistrarReceipt) {
   for (const key of REGISTERED_ROW_FIELDS)
     assert.strictEqual(stable(row[key] ?? null), stable(metadata[key] ?? null), uid + ": runtime " + key + " differs from current metadata");
+  noteMetaOnlyDrift(metadata, row, uid);
   assert.strictEqual(sourceKey(row.sourceArchiveFile, row.sourceOrdinal), sourceKey(metadata.sourceArchiveFile, metadata.sourceOrdinal), uid + ": runtime source differs from current metadata");
   const revision = String(metadata.metadataRevision || "");
   const requestId = revision.slice(REGISTRAR_VERSION.length + 1);
@@ -375,10 +384,8 @@ for (const entry of [...currentReviewedRows, ...additionalReviewedRows]) {
   assert.strictEqual(row.sourceFingerprint, row.approvedSourceFingerprint, row.questionUid);
   assert.strictEqual(metadata.l3Disposition, row.l3Disposition, row.questionUid);
   assert.strictEqual(metadata.l4Disposition, row.l4Disposition, row.questionUid);
-  assert.strictEqual(metadata.problemTypeKey, row.problemTypeKey, row.questionUid);
-  assert.strictEqual(metadata.templateKey, row.templateKey, row.questionUid);
-  assert.deepStrictEqual(metadata.crossConceptKeys, row.crossConceptKeys);
-  assert.deepStrictEqual(metadata.conditionKeys, row.conditionKeys);
+  // 유형 등록기(register-type-judgment.mjs)는 PT/TPL을 메타에만 쓴다: 어긋남은 안내로 센다. 낡은 묶음은 위 개정·지문 단언이 잡는다.
+  noteMetaOnlyDrift(metadata, row, row.questionUid, ["problemTypeKey", "templateKey", "crossConceptKeys", "conditionKeys"]);
 }
 
 console.log(`REREGISTRATION_PENDING source-edited=${staleSourceUids.size} receipt-verified-but-native-refused=${operationalBlockUids.size}`);
@@ -411,7 +418,7 @@ if (registrarUid) {
   assertRegistrarTransition(metadata, entry.row, registrarUid, realReceipt);
   const tampered = change => ref => ({ ...realReceipt(ref), ...change(realReceipt(ref)) });
   const registrarCases = [
-    ["stale runtime row (differs from current metadata)", { ...entry.row, templateKey: "TPL_UNREVIEWED_COHORT_CHANGE" }, realReceipt],
+    ["stale runtime row (source fingerprint differs from current metadata)", { ...entry.row, sourceFingerprint: "0".repeat(64) }, realReceipt],
     ["stale runtime revision (differs from current metadata)", { ...entry.row, metadataRevision: REGISTRAR_VERSION + ":main-" + registrarUid.slice(7, 23) + "-" + "0".repeat(24) }, realReceipt],
     ["registrar receipt missing", entry.row, () => null],
     ["registrar receipt not registered", entry.row, tampered(() => ({ metadataRegistrationStatus: "REFUSED" }))],
@@ -623,6 +630,9 @@ console.log("PASS Middle Geometry retained runtime approval, canonical joins, HO
   }
   assert.strictEqual(overlaid.records.filter((row) => String(row.sourceFile).includes("25_매산여고_2학기_중간_고1_기출.js")).length, 23);
   console.log(`PASS live Meta Foundation bridge preserves ${runtime.records.length} runtime overlays and joins`);
+  const noticeRows = [...metaNewerThanRuntime].slice(0, 5).map(([uid, fields]) => uid.slice(0, 22) + "[" + fields.join(",") + "]");
+  console.log(`NOTICE (not a failure): ${metaNewerThanRuntime.size} row(s) have metadata newer than the runtime pack (meta-only registration)` +
+    (noticeRows.length ? ": " + noticeRows.join(" ") : ""));
 }
 
 main().catch((error) => {
