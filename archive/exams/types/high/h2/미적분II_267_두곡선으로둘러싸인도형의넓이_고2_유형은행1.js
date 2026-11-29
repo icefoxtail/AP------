@@ -290,6 +290,11 @@ window.questionBank = [
   },
   {
     "id": 8,
+    "image": "assets/images/미적분II_267_두곡선으로둘러싸인도형의넓이_고2_유형은행1/q8-problem-reviewed.svg",
+    "imageAlt": "곡선과 직선 y=x가 원점과 (−2,−2), (2,2)에서 만난다. 두 교점 사이의 양쪽 영역이 표시되어 있다.",
+    "imageCaption": "곡선과 직선으로 둘러싸인 두 영역",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_267_두곡선으로둘러싸인도형의넓이_고2_유형은행1/q08-problem.plan.json",
     "category": "정적분의 활용",
     "standardCourse": "미적분II",
     "curriculum": "2022",
