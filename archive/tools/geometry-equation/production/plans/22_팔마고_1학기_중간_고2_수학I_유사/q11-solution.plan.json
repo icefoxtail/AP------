@@ -1,0 +1,16 @@
+{
+  "capability":"exp-log-pair-spike-v1",
+  "graphPlan":{"family":"exp-log-pair","curves":[
+    {"id":"f","family":"exponential-affine","base":"3","shiftX":"2","coefficients":["1","1","1"],"sourceDomain":{"kind":"ALL_REALS"},"referenceLabelPoint":"T"},
+    {"id":"g","family":"logarithmic-affine","base":"3","coefficients":["1","1","-1","2"],"sourceDomain":{"kind":"NATURAL_LOG_AFFINE"},"referenceLabelPoint":"T"}
+  ],"identityLine":true,"overlays":{"points":[{"id":"T","x":"2","y":"2","coordinates":true}]}},
+  "caption":"y=3^(x−2)+1과 그 역함수 y=log_3(x−1)+2는 직선 y=x를 기준으로 대칭이다.",
+  "accessibilityDescription":"밑 3인 지수곡선과 역함수 로그곡선 및 대칭축 y=x가 함께 그려진다.",
+  "sourceConditions":[
+    {"id":"function","condition":"y=3^(x−2)+1","mappedTo":"graphPlan.curves[0]"},
+    {"id":"inverse","condition":"y=log_3(x−1)+2","mappedTo":"graphPlan.curves[1]"},
+    {"id":"symmetry","condition":"서로 역함수이므로 y=x 대칭","mappedTo":"graphPlan.identityLine"},
+    {"id":"shared","condition":"두 곡선이 모두 (2,2)를 지남","mappedTo":"graphPlan.overlays.points[0]"}
+  ],
+  "newVisualInformation":["지수·로그 그래프의 역함수 대칭과 양쪽 점근선을 곡선으로 비교한다."]
+}

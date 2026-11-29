@@ -1,0 +1,23 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 8, -1, 4],
+    "curves": [
+      {"id":"f0","kind":"ABSOLUTE_VALUE","coefficients":["-1","1","-3","3"],"domain":["0","2"],"label":"y=f(x)"},
+      {"id":"f1","kind":"ABSOLUTE_VALUE","coefficients":["-3","1","-3","3"],"domain":["2","4"]},
+      {"id":"f2","kind":"ABSOLUTE_VALUE","coefficients":["-5","1","-3","3"],"domain":["4","6"]},
+      {"id":"f3","kind":"ABSOLUTE_VALUE","coefficients":["-7","1","-3","3"],"domain":["6","8"]},
+      {"id":"g","kind":"LOGARITHMIC","base":"4","coefficients":["1","1","0","0"],"domain":["1","8"],"color":"BLUE"}
+    ],
+    "axisTickValues": {"x":["1","2","3","4","5","6","7","8"],"y":["3"]}
+  },
+  "caption":"해설에서 구한 밑 n=4의 처음 네 주기를 확대한 그림. 63개 교점 중 이 창에 들어오는 것만 표시한다.",
+  "accessibilityDescription":"f는 짝수 정수에서 0, 홀수 정수에서 3인 주기 2의 삼각형 모양 그래프이고 log_4 x는 x=1에서 0을 지나 증가한다.",
+  "sourceConditions":[
+    {"id":"period","condition":"f(x)=3|x| (−1≤x<1), f(x+2)=f(x)","mappedTo":"graphPlan.curves[0],graphPlan.curves[1],graphPlan.curves[2],graphPlan.curves[3]"},
+    {"id":"range","condition":"f(2k)=0, f(2k+1)=3","mappedTo":"graphPlan.curves"},
+    {"id":"base","condition":"교점 수 63에서 해설이 산출한 n=4","mappedTo":"graphPlan.curves[4].base"}
+  ],
+  "newVisualInformation":["처음 네 주기의 꺾임과 로그 곡선의 상대 위치가 실제 곡선으로 나타난다."]
+}

@@ -1,0 +1,20 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{
+    "family":"polynomial","coefficients":["1","10","-1"],
+    "sourceDomain":{"kind":"ALL_REALS"},"domain":[-1,11],"viewport":[-1,11,-5,31],
+    "lines":[
+      {"id":"l3","slope":"0","intercept":"3"},
+      {"id":"l9","slope":"0","intercept":"9"},
+      {"id":"l27","slope":"0","intercept":"27"}
+    ],"axisTickValues":{"x":[],"y":[]}
+  },
+  "caption":"해설의 허용값 a=5를 예로 들면 포물선 최대는 26이며 y=3과 9는 각각 두 번, y=27은 만나지 않는다.",
+  "accessibilityDescription":"a=5인 아래로 열린 포물선은 꼭짓점 (5,26)을 가지며 수평선 3·9·27과의 교점 개수는 각각 2·2·0이다.",
+  "sourceConditions":[
+    {"id":"parabola","condition":"f(x)=−x²+2ax+1, a=5는 해설의 허용 자연수","mappedTo":"graphPlan.coefficients"},
+    {"id":"levels","condition":"log_3 f(x)가 자연수이면 f(x)=3,9,27,...","mappedTo":"graphPlan.lines"},
+    {"id":"count","condition":"a=5에서 9<a²+1=26<27로 총 네 실근","mappedTo":"graphPlan.coefficients,graphPlan.lines"}
+  ],
+  "newVisualInformation":["수평선 높이 3·9가 각각 두 교점을 갖는 반면 27에는 닿지 않는 허용 사례를 비교한다."]
+}
