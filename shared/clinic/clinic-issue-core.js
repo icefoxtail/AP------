@@ -527,6 +527,32 @@
         };
     }
 
+    // 문항 결과 기록(result_items·assignment_questions)에 UID가 없는 응시는 시험 파일 + 문항 번호로
+    // exam_blueprints의 source_question_uid를 찾아 "같은 문항인지" 집계 키에만 쓴다.
+    // 문항의 출처 기록(sourceQuestionUid 등)은 얼린 결과만 쓰는 계약 그대로 두고 바꾸지 않는다.
+    function getBlueprintIndex(ctx) {
+        const rows = dbOf(ctx).exam_blueprints || [];
+        const cache = getBlueprintIndex.cache || (getBlueprintIndex.cache = new WeakMap());
+        if (rows && typeof rows === 'object' && cache.has(rows)) return cache.get(rows);
+        const index = new Map();
+        (Array.isArray(rows) ? rows : []).forEach(row => {
+            const uid = String(row?.source_question_uid || '').trim();
+            const file = normalizeArchiveFile(row?.archive_file || '');
+            const no = Number(row?.question_no);
+            if (uid && file && no > 0) index.set(`${file}#${no}`, uid);
+        });
+        if (rows && typeof rows === 'object') cache.set(rows, index);
+        return index;
+    }
+
+    function getAggregateUid(item, ctx) {
+        const uid = String(item?.sourceQuestionUid || '').trim();
+        if (uid || !ctx) return uid;
+        const file = normalizeArchiveFile(item?.archiveFile || item?.displayArchiveFile || '');
+        const no = Number(item?.questionNo || item?.displayQuestionNo || 0);
+        return file && no > 0 ? (getBlueprintIndex(ctx).get(`${file}#${no}`) || '') : '';
+    }
+
     function buildWrongItemFromSession(ctx, session, examKey, questionNo, gradeData = null) {
         const archiveFile = getSessionArchiveFile(session);
         const snapshot = findQuestionSnapshot(ctx, session, questionNo, gradeData);
@@ -552,27 +578,27 @@
         };
     }
 
-    function getWrongItemSourceKey(item) {
-        const file = normalizeArchiveFile(item?.sourceArchiveFile || item?.archiveFile || '');
+    // 같은 문항인지는 문항 UID로 정한다(메타 해시·응시·배정과 무관). UID를 끝내 못 구한 문항도 버리지 않고
+    // 원본 위치(파일+순번/번호) → 시험 파일+번호 → 시험 이름·날짜+번호로 하나로 센다.
+    function getWrongItemSourceKey(item, ctx = null) {
+        const uid = getAggregateUid(item, ctx);
+        if (uid) return `uid:${uid}`;
+        const resolved = item?.sourceIdentityStatus && item.sourceIdentityStatus !== 'UNRESOLVED';
+        const sourceFile = normalizeArchiveFile(item?.sourceArchiveFile || '');
         const ordinal = Number(item?.sourceQuestionOrdinal || 0);
-        const no = Number(item?.sourceQuestionNo || item?.questionNo || 0);
-        const revision = String(item?.metadataRevision || '');
-        const hash = String(item?.metadataHash || '');
-        const contentHash = String(item?.metadataContentHash || readMetaContentHash(item) || '').trim();
-        const metadataKey = contentHash ? `content:${contentHash}` : `${revision}|${hash}`;
-        const uid = String(item?.sourceQuestionUid || '').trim();
-        if (uid) return `uid:${uid}|meta:${metadataKey}`;
-        if (file && ordinal > 0 && item?.sourceIdentityStatus !== 'UNRESOLVED') return `${file}|ordinal:${ordinal}|meta:${metadataKey}`;
-        if (file && no > 0 && item?.sourceIdentityStatus && item.sourceIdentityStatus !== 'UNRESOLVED') return `${file}|source-no:${no}|meta:${metadataKey}`;
-        const origin = (item?.sourceOriginRefs || [])[0] || {};
-        if (origin.assignmentId || origin.sessionId) return `origin:${origin.assignmentId || origin.sessionId}|order:${origin.orderNo || item?.displayQuestionNo || item?.questionNo || 0}`;
-        return `legacy:${file}|${Number(item?.displayQuestionNo || item?.questionNo || 0)}`;
+        const sourceNo = Number(item?.sourceQuestionNo || 0);
+        if (resolved && sourceFile && ordinal > 0) return `${sourceFile}|ordinal:${ordinal}`;
+        if (resolved && sourceFile && sourceNo > 0) return `${sourceFile}|source-no:${sourceNo}`;
+        const file = normalizeArchiveFile(item?.archiveFile || item?.displayArchiveFile || '');
+        const no = Number(item?.questionNo || item?.displayQuestionNo || 0);
+        if (file) return `file:${file}|no:${no}`;
+        return `exam:${String(item?.examTitle || '')}|${String(item?.examDate || '')}|no:${no}`;
     }
 
-    function dedupeWrongItemsBySource(items) {
+    function dedupeWrongItemsBySource(items, ctx = null) {
         const byKey = new Map();
         (items || []).forEach(item => {
-            const key = getWrongItemSourceKey(item);
+            const key = getWrongItemSourceKey(item, ctx);
             const existing = byKey.get(key);
             if (!existing) byKey.set(key, { ...item, sourceOriginRefs: [...(item.sourceOriginRefs || [])] });
             else {
@@ -628,7 +654,7 @@
         return Object.values(rowsByStudent)
             .map(row => ({
                 ...row,
-                wrongItems: dedupeWrongItemsBySource(sortWrongItems(row.wrongItems))
+                wrongItems: dedupeWrongItemsBySource(sortWrongItems(row.wrongItems), ctx)
             }))
             .filter(row => options.excludeEmpty === false || row.wrongItems.length > 0)
             .sort((a, b) => String(a.studentName || '').localeCompare(String(b.studentName || ''), 'ko'));
@@ -677,8 +703,9 @@
                         questionNo,
                         displayQuestionNo: questionNo,
                         ...identity,
-                        sourceOriginRefs: [{ sessionId: session.id, assignmentId: session.assignment_id, orderNo: questionNo }]
-                    });
+                        examTitle: session.exam_title || '',
+                        examDate: session.exam_date || ''
+                    }, ctx);
                     if (!sourceCohorts.has(key)) sourceCohorts.set(key, new Set());
                     sourceCohorts.get(key).add(studentId);
                 }
@@ -716,7 +743,7 @@
             studentWrongItems: Object.values(rowsByStudent)
                 .map(row => ({
                     ...row,
-                    wrongItems: dedupeWrongItemsBySource(sortWrongItems(row.wrongItems))
+                    wrongItems: dedupeWrongItemsBySource(sortWrongItems(row.wrongItems), ctx)
                 }))
                 .sort((a, b) =>
                     String(a.className || '').localeCompare(String(b.className || ''), 'ko') ||
@@ -725,12 +752,12 @@
         };
     }
 
-    function buildClassWrongItems(studentWrongItems, examCohortCounts = {}, sourceCohorts = null) {
+    function buildClassWrongItems(studentWrongItems, examCohortCounts = {}, sourceCohorts = null, ctx = null) {
         const map = {};
 
         (studentWrongItems || []).forEach(student => {
             (student.wrongItems || []).forEach(item => {
-                const key = getWrongItemSourceKey(item);
+                const key = getWrongItemSourceKey(item, ctx);
                 const totalCount = Number(examCohortCounts[item.examKey] || 0);
                 if (!map[key]) {
                     map[key] = {
@@ -815,12 +842,12 @@
         const allClassStudentIds = getClassStudents(ctx, classId).map(student => String(student.id));
         const classCohortWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, allClassStudentIds, { excludeEmpty: true });
         const classCohortCounts = buildExamCohortCounts(ctx, classId, selectedExamKeys, allClassStudentIds);
-        const classWrongItems = buildClassWrongItems(classCohortWrongItems, classCohortCounts);
+        const classWrongItems = buildClassWrongItems(classCohortWrongItems, classCohortCounts, null, ctx);
         const gradeSource = mode === 'grade'
             ? buildGradeWrongSource(ctx, classId, selectedExamKeys)
             : { cohortCounts: {}, studentWrongItems: [] };
         const gradeWrongItems = mode === 'grade'
-            ? buildClassWrongItems(gradeSource.studentWrongItems, gradeSource.cohortCounts, gradeSource.sourceCohorts)
+            ? buildClassWrongItems(gradeSource.studentWrongItems, gradeSource.cohortCounts, gradeSource.sourceCohorts, ctx)
             : [];
         const examMap = new Map(getClassExamGroups(ctx, classId, mode === 'grade' ? 'grade' : 'class').map(group => [group.examKey, group]));
         const now = nowOf(ctx);
