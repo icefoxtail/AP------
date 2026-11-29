@@ -152,8 +152,8 @@ window.examData = {
       "$30\\text{cm}^2$",
       "$48\\text{cm}^2$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "③",
+    "solution": "[키포인트] 각의 이등분선 위의 점에서 양 변에 내린 수선의 길이는 같다. 또는 각의 이등분선 정리로 BC를 구한다.\n그림에서 $\\angle C=90^\\circ$, $AC=6$, $AB=10$이므로 피타고라스 정리에서 $BC=\\sqrt{10^2-6^2}=8$이다.\n$\\overline{AD}$가 $\\angle A$의 이등분선이므로 $\\overline{BD}:\\overline{DC}=\\overline{AB}:\\overline{AC}=10:6$이다. $DC=3$이면 $BD=5$이고 $BC=3+5=8$로 앞의 값과 일치한다.\n직각삼각형이므로 $\\triangle ABC=\\dfrac12\\times BC\\times AC=\\dfrac12\\times8\\times6=24\\,(\\text{cm}^2)$이다.\n따라서 정답은 ③이다.",
     "curriculum": "2015",
     "standardCourse": "중2 수학",
     "problemTypeKey": "PT_TRIANGLE_ANGLE_BISECTOR",
@@ -651,8 +651,8 @@ window.examData = {
       "평행사변형의 중점을 차례로 연결한 사각형은 평행사변형이다.",
       "마름모의 중점을 차례로 연결한 사각형은 직사각형이다."
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "①",
+    "solution": "[키포인트] 특수한 사각형의 판별 조건과 중점연결 사각형의 성질을 하나씩 확인한다.\n① 두 대각선이 서로 다른 것을 수직이등분하는 사각형은 마름모이다. 직사각형은 대각선의 길이가 같아야 하므로 옳지 않다.\n② 두 대각선이 서로 다른 것을 이등분하는 사각형은 평행사변형이다. (옳다)\n③ 직사각형의 각 변의 중점을 차례로 연결하면 네 변의 길이가 모두 대각선의 절반이므로 마름모이다. (옳다)\n④ 평행사변형의 각 변의 중점을 차례로 연결하면 두 쌍의 대변이 각각 대각선에 평행하고 길이가 같으므로 평행사변형이다. (옳다)\n⑤ 마름모의 각 변의 중점을 차례로 연결하면 대각선이 수직이므로 이웃한 변이 수직인 직사각형이다. (옳다)\n따라서 옳지 않은 것은 ①이다.",
     "curriculum": "2015",
     "standardCourse": "중2 수학",
     "problemTypeKey": "PT_QUADRILATERAL_PROPERTIES",
@@ -789,8 +789,8 @@ window.examData = {
       "$6\\text{cm}$",
       "$7.5\\text{cm}$"
     ],
-    "answer": "",
-    "solution": "",
+    "answer": "①",
+    "solution": "[키포인트] 닮은 도형에서 대응하는 변의 길이의 비는 일정하다.\n$\\triangle ABC\\sim\\triangle DFE$이므로 $A\\to D$, $B\\to F$, $C\\to E$가 대응한다. 따라서 $AB:DF=BC:FE=2:4=3:6=1:2$이다(닮음비 $1:2$).\n$AC$와 대응하는 변은 $DE$이므로 $AC:DE=1:2$에서 $1.5:x=1:2$이다. 따라서 $x=1.5\\times2=3\\,(\\text{cm})$이다.\n따라서 정답은 ①이다.",
     "curriculum": "2015",
     "standardCourse": "중2 수학",
     "problemTypeKey": "PT_SIMILAR_FIGURES",
