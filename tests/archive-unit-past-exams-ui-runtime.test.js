@@ -81,9 +81,9 @@ test('단원 x 단계 표 한 화면에서 칸을 눌러 바로 문제지를 만
   const html = runtime.getElement('unit-content').innerHTML;
   assert.match(html, /class="ug-table"/);
   assert.match(html, /role="tablist"/);
-  assert.match(html, /유사문제 먼저, 기출 다음/);
-  assert.match(html, /aria-disabled="true"/, '유사문제 탭은 자리만 있고 누를 수 없다');
-  assert.match(html, /유사문제 단계 작업이 끝나면 열립니다/);
+  // 유사·유형 등은 출처 칸에서 켜고 끈다(2026-11-29): 비활성 탭 대신 지금 동작을 한 줄로 알린다.
+  assert.match(html, /기출이 모자란 단원은 유사·유형·문제집·교과서에서 채웁니다/);
+  assert.match(html, /id="ug-pool"/);
   assert.match(html, /aria-label="다항식의 연산 단계 미지정 1문항"/);
   assert.match(html, /있는 만큼 전부/);
   assert.doesNotMatch(html, /세분 출제|unit-ready-paper|previewExistingPaper|fa-(solid|regular)|ug-fine/);
