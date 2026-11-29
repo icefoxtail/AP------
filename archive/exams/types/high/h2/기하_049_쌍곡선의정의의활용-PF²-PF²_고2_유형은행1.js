@@ -42,8 +42,8 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "image": "assets/images/기하_049_쌍곡선의정의의활용-PF²-PF²_고2_유형은행1/q01-problem.svg",
-    "imageAlt": "쌍곡선 x²/25−y²/11=1의 초점 F′(-6,0),F(6,0)와 제1사분면의 P를 잇는 삼각형 PF′F가 있다. 주어진 삼각형 둘레는 32이고 구하는 제곱 거리의 차는 보이지 않는다.",
-    "imageCaption": "쌍곡선 x²/25−y²/11=1의 초점 F′(-6,0),F(6,0)와 제1사분면의 P를 잇는 삼각형 PF′F가 있다. 주어진 삼각형 둘레는 32이고 구하는 제곱 거리의 차는 보이지 않는다.",
+    "imageAlt": "쌍곡선의 두 초점 F′와 F 및 제1사분면의 점 P가 삼각형을 이룬다. 삼각형의 둘레는 32이다.",
+    "imageCaption": "쌍곡선의 두 초점 F′와 F 및 제1사분면의 점 P가 삼각형을 이룬다. 삼각형의 둘레는 32이다.",
     "imageSize": "full"
   },
   {

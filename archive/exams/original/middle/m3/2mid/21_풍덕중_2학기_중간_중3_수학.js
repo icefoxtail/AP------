@@ -864,8 +864,8 @@ window.examData = {
       "solutionImageCaption": "BC=BD+DC=2+√3이고 AC=1이므로 tan15°=1/(2+√3)=2−√3이다.",
       "solutionImageSize": "full",
       "image": "assets/images/21_풍덕중_2학기_중간_중3_수학/q22-problem.svg",
-      "imageAlt": "서술형 15° 삼각비 그림: BD=2, D의 30°, C의 직각을 유지한다",
-      "imageCaption": "서술형 15° 삼각비 그림: BD=2, D의 30°, C의 직각을 유지한다",
+      "imageAlt": "삼각형에서 B의 각은 15°, BD의 길이는 2이고, D의 30°와 C의 직각이 표시되어 있다.",
+      "imageCaption": "삼각형에서 B의 각은 15°, BD의 길이는 2이고, D의 30°와 C의 직각이 표시되어 있다.",
       "imageSize": "full"
     ,
     "standardCourse": "중3 수학",

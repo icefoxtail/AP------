@@ -39,11 +39,7 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL",
-    "image": "assets/images/미적분II_097_배각공식tan2θ_고2_유형은행1/q01-problem.svg",
-    "imageAlt": "y=(3/4)x와 양의 x축 사이에서 y=mx가 두 인접각을 이등분.",
-    "imageCaption": "y=(3/4)x와 양의 x축 사이에서 y=mx가 두 인접각을 이등분.",
-    "imageSize": "full"
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 2,
@@ -124,10 +120,6 @@ window.questionBank = [
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "REINTERPRETATION",
-    "image": "assets/images/미적분II_097_배각공식tan2θ_고2_유형은행1/q03-problem.svg",
-    "imageAlt": "원 x²+y²=25의 A(5,0),B(3,4), 큰 호 위 P와 PA,PB,OA,OB.",
-    "imageCaption": "원 x²+y²=25의 A(5,0),B(3,4), 큰 호 위 P와 PA,PB,OA,OB.",
-    "imageSize": "full"
+    "integrationPattern": "REINTERPRETATION"
   }
 ];
