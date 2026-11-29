@@ -185,7 +185,7 @@ test('로그인이 없거나 자료가 없으면 새 모양의 안내가 나오�
   // loadScript never resolves in this fake DOM, so show the failure path directly: the message and the retry button.
   noIndex.window.UnitPastExams.renderSafeFallback('시험용 오류');
   const fallback = noIndex.getElement('unit-content').innerHTML;
-  assert.match(fallback, /단원별 출제 도구를 불러오지 못했습니다/);
+  assert.match(fallback, /단원별 기출을 불러오지 못했습니다/);
   assert.match(fallback, /시험용 오류/);
   assert.match(fallback, /onclick="location\.reload\(\)">다시 시도<\/button>/);
   assert.doesNotMatch(fallback, /index\.html|mixer\.html|기존 아카이브|기존 믹서/);
