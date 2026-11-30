@@ -150,6 +150,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Restore source roster for the solution-image pilot
+        if: vars.ARCHIVE_UID_IMAGE_MODE == 'shadow' || vars.ARCHIVE_UID_IMAGE_MODE == 'incremental'
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/uid-image-roster.json
+          key: uid-image-roster-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: uid-image-roster-v1-${{ runner.os }}-
+      - name: Configure the solution-image pilot
+        if: vars.ARCHIVE_UID_IMAGE_MODE == 'shadow' || vars.ARCHIVE_UID_IMAGE_MODE == 'incremental'
+        env:
+          PILOT_MODE: ${{ vars.ARCHIVE_UID_IMAGE_MODE }}
+        run: |
+          echo "ARCHIVE_UID_IMAGE_CACHE=$RUNNER_TEMP/uid-image-roster.json" >> "$GITHUB_ENV"
+          echo "ARCHIVE_UID_IMAGE_MODE=$PILOT_MODE" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/uid-image-roster.json.updated"
       - name: Assemble question metadata (git holds its shards)
         run: if [ -d archive/data/question-metadata/v1 ]; then node archive/tools/meta-foundation/question-metadata-format.mjs assemble; fi
       - uses: actions/setup-python@v5
@@ -261,6 +276,16 @@ jobs:
           fi
           echo '::error::Required registration remains incomplete; verified independent lanes were persisted, and the existing student site remains live. See per-lane evidence; hourly reconciliation resumes the remaining inputs.'
           exit 1
+      - name: Save the verified source roster
+        if: success() && env.ARCHIVE_UID_IMAGE_MODE != ''
+        id: roster
+        run: |
+          if test -f "$ARCHIVE_UID_IMAGE_CACHE.updated"; then echo 'updated=true' >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache/save@v4
+        if: steps.roster.outputs.updated == 'true'
+        with:
+          path: ${{ runner.temp }}/uid-image-roster.json
+          key: uid-image-roster-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload registration evidence including isolated failures and no-op decisions
         if: always()
         uses: actions/upload-artifact@v4
