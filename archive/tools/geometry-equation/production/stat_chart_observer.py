@@ -396,6 +396,26 @@ def check_frequency_marker(doc, marker, series, owner):
         doc.err('SC_SERIES_MARKER_STROKE:' + owner)
 
 
+def derive_frequency_y_grid(chart, y_kind, peak):
+    """Opt-in subdivisions use the ordinary relative axis ceiling, independently derived."""
+    raw = chart['yGrid']
+    code = 'STAT_Y_GRID_INVALID'
+    if chart['kind'] != 'FREQUENCY_POLYGON' or y_kind != 'RELATIVE' or chart.get('grid') is not True:
+        fail(code)
+    if not isinstance(raw, dict) or set(raw) != {'minorStep', 'majorStep'}:
+        fail(code)
+    minor, major = (frac(raw[key], code) for key in ('minorStep', 'majorStep'))
+    if not 0 < minor < major or major % minor:
+        fail(code)
+    automatic_steps = map(Fraction, ('0.01', '0.02', '0.05', '0.1', '0.2', '0.5', '1'))
+    automatic_step = next(step for step in automatic_steps if math.ceil(peak / step) <= 8)
+    ceiling = (peak // automatic_step + 1) * automatic_step
+    major_count, minor_count = ceiling // major, ceiling // minor
+    if not 2 <= major_count <= 8 or minor_count > 24:
+        fail(code)
+    return ceiling, [major * i for i in range(1, major_count + 1)], [minor * i for i in range(1, minor_count + 1)]
+
+
 def audit_freq(chart, doc):
     b, width, mids, series, polygon, y_kind = derive_freq(chart)
     tones, marks, restored, hide, sums = derive_marks(chart, series, polygon)
@@ -428,7 +448,6 @@ def audit_freq(chart, doc):
         doc.err('SC_SERIES_MARKERS_TOO_CLOSE')
     if set(xvals) != set(b): doc.err('SC_X_TICKS_NOT_BOUNDARIES')
     top = max(v for s in series for v in s['values'] if v is not None)
-    if max(yvals) <= top: doc.err('SC_Y_AXIS_DOES_NOT_REACH_DATA')
     steps = {yvals[i + 1] - yvals[i] for i in range(len(yvals) - 1)}
     if len(steps) > 1 or (yvals and yvals[0] != min(steps or {yvals[0]})): doc.err('SC_Y_TICKS_NOT_EVEN')
     x_axis, y_axis = doc.by_id.get('x-axis'), doc.by_id.get('y-axis')
@@ -436,6 +455,16 @@ def audit_freq(chart, doc):
     base = fy(Fraction(0))
     doc.near(num(x_axis, 'y1'), base, 'SC_X_AXIS_NOT_AT_ZERO')
     doc.near(num(y_axis, 'y1'), base, 'SC_Y_AXIS_START')
+    if 'yGrid' in chart:
+        ceiling, expected_ticks, horizontal_values = derive_frequency_y_grid(chart, y_kind, top)
+        if yvals != expected_ticks: doc.err('SC_Y_GRID_MAJOR_TICKS')
+        # The plot starts 10 units below the upper endpoint of the straight axis, leaving room for the arrow.
+        plot_top = num(y_axis, 'y2') + 10
+        doc.near(base - plot_top, 210, 'SC_Y_GRID_PLOT_HEIGHT')
+        doc.near(plot_top, fy(ceiling), 'SC_Y_GRID_PLOT_TOP')
+    else:
+        if max(yvals) <= top: doc.err('SC_Y_AXIS_DOES_NOT_REACH_DATA')
+        horizontal_values = yvals
     if b[0] == 0: doc.near(num(y_axis, 'x1'), fx(Fraction(0)), 'SC_Y_AXIS_NOT_AT_ORIGIN')
     elif num(y_axis, 'x1') >= fx(min(b[0], mids[0] - width if polygon else b[0])): doc.err('SC_Y_AXIS_NOT_LEFT_OF_DATA')
     breaks = [e for e in doc.role('line', 'axis-break') if e.get('data-axis') == 'x']
@@ -695,7 +724,7 @@ def audit_freq(chart, doc):
         # a grid line may be cut into pieces around labels: compare the set of line positions
         horizontal = {round(num(g, 'y1'), 1) for g in grids if abs(num(g, 'y1') - num(g, 'y2')) < TOL}
         vertical = {round(num(g, 'x1'), 1) for g in grids if abs(num(g, 'x1') - num(g, 'x2')) < TOL}
-        if horizontal != {round(fy(v), 1) for v in yvals}: doc.err('SC_GRID_HORIZONTAL')
+        if horizontal != {round(fy(v), 1) for v in horizontal_values}: doc.err('SC_GRID_HORIZONTAL')
         if vertical != {round(fx(v), 1) for v in b[1:]}: doc.err('SC_GRID_VERTICAL')
     elif grids: doc.err('SC_GRID_UNEXPECTED')
     observed = {'classes': n, 'yKind': y_kind, 'polygon': polygon, 'totals': [sum(v for v in s['values'] if v is not None) for s in series].__repr__()}

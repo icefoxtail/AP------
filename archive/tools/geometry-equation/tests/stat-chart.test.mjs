@@ -18,6 +18,11 @@ const plan=chart=>({capability:FIGURE_CAPABILITY,chart,caption:'c',sourceConditi
 const hist={kind:'HISTOGRAM',polygon:true,boundaries:['20','25','30','35','40','45','50'],series:[{frequencies:[2,5,6,12,10,5],total:40}],xTitle:'기록(회)',yTitle:'도수(명)',grid:true};
 // 25 풍덕중 2학기 기말 중1 19: two relative-frequency polygons
 const two={kind:'FREQUENCY_POLYGON',yKind:'RELATIVE',boundaries:['130','140','150','160','170','180'],series:[{name:'A',relativeFrequencies:['0.15','0.2','0.3','0.25','0.1']},{name:'B',relativeFrequencies:['0.05','0.2','0.25','0.35','0.15']}],xTitle:'키(cm)',yTitle:'상대도수'};
+// The 0.02 guides in 24 연향중 2학기 기말 중1 Q18 are part of the data-reading scale.
+const readingChart={kind:'FREQUENCY_POLYGON',grid:true,boundaries:['1','3','5','7','9','11','13','15'],
+  series:[{name:'남학생',relativeFrequencies:['0.06','0.24','0.30','0.20','0.10','0.06','0.04']},
+    {name:'여학생',relativeFrequencies:['0.02','0.08','0.20','0.24','0.18','0.16','0.12']}],xTitle:'시간'};
+const readingGrid={minorStep:'0.02',majorStep:'0.1'};
 const stem={kind:'STEM_LEAF',title:'이모티콘 사용 건수',unitText:'건',values:[10,11,12,13,21,24,26,26,28,29,31,33,38,38,38,40,43,45,53,57],marks:[{median:true}]};
 const stemTwo={kind:'STEM_LEAF',groups:[{name:'A반',values:[52,67,71,74,75,88,91]},{name:'B반',values:[61,63,72,72,85,89,90,93]}],unitText:'점',marks:[{group:0,ranks:[4]},{group:1,median:true}]};
 const box={kind:'BOX_PLOT',xTitle:'점수(점)',series:[{name:'A반',values:[52,58,60,63,67,70,74,75,81,88,91]},{name:'B반',summary:{min:'45',q1:'60',median:'72',q3:'85',max:'96'}}]};
@@ -44,6 +49,24 @@ test('the engine derives midpoints, polygon vertices with the zero end classes, 
   assert.deepEqual([disc.cx,disc.cy],[ring.cx,ring.cy]);
   assert.ok(disc.layer>ring.layer);
 });
+test('relative polygon reading guides subdivide the unchanged plot and label only the major ticks',()=>{
+  const chart={...readingChart,yGrid:readingGrid};
+  const ordinary=solveStatChart(readingChart),subdivided=solveStatChart(chart);
+  assert.equal(subdivided.y.top,ordinary.y.top);
+  assert.deepEqual(subdivided.y.ticks,['0.1','0.2','0.3']);
+  assert.deepEqual([subdivided.y.guides.length,subdivided.y.guides[2],subdivided.y.guides[11],subdivided.y.guides.at(-1)],[17,'0.06','0.24','0.34']);
+  const baseSpec=statChartSpec(plan(readingChart),ordinary,{});
+  const gridSpec=statChartSpec(plan(chart),subdivided,{});
+  assert.deepEqual(gridSpec.size,baseSpec.size);
+  const geometry=spec=>spec.prims.filter(p=>p.role!=='grid'&&p.role!=='y-tick');
+  assert.deepEqual(geometry(gridSpec),geometry(baseSpec));
+  for(const yGrid of [{minorStep:'0.01',majorStep:'0.1'},{minorStep:'0.02',majorStep:'0.09'},{minorStep:'0',majorStep:'0.1'},{minorStep:'0.02',majorStep:'0.2'}]){
+    refuse({...readingChart,yGrid},'STAT_Y_GRID_INVALID');
+  }
+  refuse({...chart,grid:false},'STAT_Y_GRID_INVALID');
+  refuse({...hist,yKind:'RELATIVE',yGrid:readingGrid},'STAT_Y_GRID_INVALID');
+});
+
 test('quartiles follow the curriculum: the median of each half, the middle value left out when n is odd',()=>{
   const five=values=>solveStatChart({kind:'BOX_PLOT',series:[{values}]}).series[0].five;
   assert.deepEqual(five([2,4,5,7,8,10,12]),{min:'2',q1:'4',median:'7',q3:'10',max:'12'});
@@ -150,6 +173,15 @@ test('every chart composes, the independent observer passes it, and it catches a
     assert.ok(has(await audit(distinct,withMarkers.replace(/(id="vertex-s1-2"[^>]*fill=")#fff/,'$1#111')),'SC_SERIES_MARKER_STYLE:1:2'));
     assert.ok(has(await audit(distinct,withMarkers.replace('id="vertex-s0-2"','id="vertex-s0-2" opacity="0"')),'SC_SERIES_MARKER_PRESENTATION:0:2'));
     assert.ok(has(await audit(distinct,bump(withMarkers,'legend-marker-1','cy',9)),'SC_SERIES_MARKER_LEGEND_Y:1'));
+    const reading={...readingChart,yGrid:readingGrid};
+    const readingSvg=await compose(reading,23);
+    const guide=/<line id="grid-y-0\.06(?:~\d+)?"[^>]*\/>/g;
+    const missingGuide=readingSvg.replace(guide,'');
+    assert.notEqual(missingGuide,readingSvg);
+    assert.ok(has(await audit(reading,missingGuide),'SC_GRID_HORIZONTAL'));
+    const movedGuide=readingSvg.replace(guide,line=>line.replace(/ y[12]="([^"]+)"/g,(attr,y)=>attr.replace(y,String(Number(y)+3))));
+    assert.ok(has(await audit(reading,movedGuide),'SC_GRID_HORIZONTAL'));
+    assert.ok(has(await audit(reading,bump(readingSvg,'y-axis','y2',3)),'SC_Y_GRID_PLOT_HEIGHT'));
     // stem and leaf, back to back
     svg=await compose(stem,3);
     assert.equal((await audit(stem,svg)).status,'PASS');

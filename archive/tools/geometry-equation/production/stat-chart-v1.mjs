@@ -118,7 +118,7 @@ export function solveStatChart(chart,opts={}){
 //  - a classSums label that is not a plain number (6명, 합계) is a stated fact: it is written as given and checked only where the engine can sum the bracket exactly.
 const FREQUENCY_PLOT_HEIGHT=210;
 function solveFreq(c){
-  onlyKeys(c,['kind','boundaries','series','yKind','polygon','xTitle','yTitle','grid','showValues','highlightClasses','total','highlightPoints','classSums','restoredClasses','showRestoredValues','hideValues','unknownLabels','showEndValues','distinctSeriesMarkers'],'STAT_CHART_PLAN_INVALID');
+  onlyKeys(c,['kind','boundaries','series','yKind','polygon','xTitle','yTitle','grid','showValues','highlightClasses','total','highlightPoints','classSums','restoredClasses','showRestoredValues','hideValues','unknownLabels','showEndValues','distinctSeriesMarkers','yGrid'],'STAT_CHART_PLAN_INVALID');
   const polygonKind=c.kind==='FREQUENCY_POLYGON';
   if(!Array.isArray(c.boundaries)||c.boundaries.length<3||c.boundaries.length>13)bad('STAT_BOUNDARIES_INVALID');
   const b=c.boundaries.map(x=>parseQ(x,'STAT_BOUNDARIES_INVALID'));
@@ -322,7 +322,20 @@ function solveFreq(c){
     const gap=Math.abs(N(qstr(qdiv(qsub(a,b),top))))*FREQUENCY_PLOT_HEIGHT;
     return gap<11;
   }))bad('STAT_SERIES_MARKERS_TOO_CLOSE');
-  const ticks=[];for(let t=step;qcmp(t,top)<=0;t=qadd(t,step))ticks.push(qstr(t));
+  let tickStep=step,guideStep=null;
+  if(c.yGrid!==undefined){
+    const code='STAT_Y_GRID_INVALID';
+    if(!polygonKind||yKind!=='RELATIVE'||c.grid!==true)bad(code);
+    onlyKeys(c.yGrid,['minorStep','majorStep'],code);
+    guideStep=parseQ(c.yGrid.minorStep,code);
+    tickStep=parseQ(c.yGrid.majorStep,code);
+    if(qcmp(guideStep,ZERO)<=0||qcmp(tickStep,guideStep)<=0||qdiv(tickStep,guideStep)[1]!==1n)bad(code);
+    const majorCount=qfloor(qdiv(top,tickStep)),guideCount=qfloor(qdiv(top,guideStep));
+    if(majorCount<2n||majorCount>8n||guideCount>24n)bad(code);
+  }
+  const ticks=[];for(let t=tickStep;qcmp(t,top)<=0;t=qadd(t,tickStep))ticks.push(qstr(t));
+  const guides=[];
+  if(guideStep)for(let t=guideStep;qcmp(t,top)<=0;t=qadd(t,guideStep))guides.push(qstr(t));
   return {schemaVersion:MODEL_VERSION,kind:c.kind,yKind,polygon,grid:c.grid===true,showValues:c.showValues===true,highlight,
     ...(c.distinctSeriesMarkers===true?{distinctSeriesMarkers:true}:{}),
     ...(tone2.length?{highlightTone2:tone2}:{}),...(marks.length?{marks}:{}),...(restored.length?{restored,showRestoredValues:c.showRestoredValues===true}:{}),...(hidden.length?{hideValues:hidden}:{}),...(sums.length?{classSums:sums}:{}),...(unknown.length?{unknown:unknown.map(u=>({class:u.class,label:u.label,...(u.rel!==null?{relHeight:qstr(u.rel)}:{})}))}:{}),...(c.showEndValues===true?{showEndValues:true}:{}),
@@ -331,7 +344,7 @@ function solveFreq(c){
     series:series.map(s=>({name:s.name,frequencies:s.frequencies,total:s.total,values:s.values.map(v=>v===null?null:qstr(v)),
       vertices:[[qstr(qsub(classes[0].mid,width)),'0'],...classes.map((k,i)=>s.values[i]===null?null:[qstr(k.mid),qstr(s.values[i])]),[qstr(qadd(classes[n-1].mid,width)),'0']],
       ...(s.hiddenSum!==null?{hiddenSum:qstr(s.hiddenSum)}:{})})),
-    y:{step:qstr(step),top:qstr(top),ticks}};
+    y:{step:qstr(tickStep),top:qstr(top),ticks,...(guides.length?{guides}:{})}};
 }
 // A stem-and-leaf leaf is a whole number 0..999 (stem = tens, leaf = ones) or a letter leaf {symbol:'a',stem:1,order:3}: a value the problem names with a letter
 // instead of giving it. The engine never invents the letter's value; the author fixes only its place in the row (order = 1-based position among that stem's leaves
@@ -1172,7 +1185,10 @@ function freqSpec(m,ctx){
   const ys=m.y.ticks.map(t=>({t,v:N(t)}));
   if(m.grid){
     const gx2=px(bn+(poly?.5*w:0));
-    for(const {t,v} of ys)prims.push(L(`grid-y-${t}`,'grid','grid',yAxisPx,py(v),gx2,py(v),{value:t},20));
+    for(const t of m.y.guides??m.y.ticks){
+      const y=py(N(t));
+      prims.push(L(`grid-y-${t.replace('/','_')}`,'grid','grid',yAxisPx,y,gx2,y,{value:t},20));
+    }
     for(const [i,bb] of m.boundaries.entries())if(i>0)prims.push(L(`grid-x-${i}`,'grid','grid',px(N(bb)),BASE,px(N(bb)),PT,{value:bb},20));
   }
   if(m.kind==='HISTOGRAM')for(const [i,k] of m.classes.entries()){
