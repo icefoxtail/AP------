@@ -730,7 +730,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고2_미적분I_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고2_미적분I_유사/q17-solution.svg",
+    "solutionImageAlt": "x=0의 (0,10)에서 만나는 두 위로 열린 포물선 가지. 왼쪽 꼭짓점 (-2,6)과 오른쪽 꼭짓점 (3,1), 세 수평선 y=1,6,10을 표시해 수평선과의 교점 개수가 달라지는 과정을 설명한다.",
+    "solutionImageCaption": "a=5, b=5일 때 g(x)는 왼쪽 (x+2)^2+6, 오른쪽 (x-3)^2+1이며 x=0에서 이어진다. 교점 개수가 변하는 높이 1,6,10을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
