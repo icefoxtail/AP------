@@ -1,0 +1,90 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-5",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "-9",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "2",
+          "y": "-9",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "sampleNote": "a=1"
+  },
+  "caption": "a=1인 예에서 x절편 -1과 5는 축 x=2에서 각각 거리 3이고 꼭짓점은 (2,-9)이다.",
+  "accessibilityDescription": "a=1일 때 이차함수의 두 x절편이 -1과 5이고 꼭짓점이 (2,-9)인 예시 해설 그림.",
+  "sourceQuote": "그래프의 꼭짓점의 좌표가 $(2, n)$이고",
+  "sourceConditions": [
+    {
+      "id": "family",
+      "condition": "일반형 y=a(x+1)(x-5), 표본 a=1",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "roots",
+      "condition": "x절편 거리 6인 A(-1,0), B(5,0)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "distance",
+      "condition": "AB=6",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "표본 꼭짓점 (2,-9)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "a=1 예시임을 밝혀 두 근의 대칭 배치와 밑변 길이를 표시한다."
+  ]
+}
