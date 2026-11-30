@@ -1,0 +1,42 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "10"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "G", "op": "CENTROID", "inputs": ["A", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "G2", "op": "CENTROID", "inputs": ["G", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "G", "G2"],
+  "pointNames": {"G2": "G'"},
+  "displayLines": [], "displayCircles": [],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]}, {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]}, {"id": "sAD", "refs": ["A", "D"]},
+    {"id": "sGB", "refs": ["G", "B"]}, {"id": "sGC", "refs": ["G", "C"]},
+    {"id": "sG2B", "refs": ["G2", "B"]}, {"id": "sG2C", "refs": ["G2", "C"]},
+    {"id": "sG2D", "refs": ["G2", "D"]}
+  ],
+  "planeMarks": {
+    "regions": [{"id": "smallArea", "fill": "LIGHT", "label": "5", "unit": "cm^2", "factRole": "GIVEN", "shapes": [{"polygon": ["G2", "B", "D"]}]}]
+  },
+  "coordinateCanvas": {"width": 680, "height": 480},
+  "caption": "G'BD의 넓이 5에서 G'BC는 10, GBC는 30, ABC는 90으로 세 단계 확대해 계산한다. 좌표는 넓이비를 설명하기 위한 예이다.",
+  "accessibilityDescription": "삼각형 ABC의 중선 AD 위에 무게중심 G와 G'이 있으며 작은 삼각형 G'BD의 넓이 5제곱센티미터를 표시한다. 두 번의 무게중심 성질로 원래 삼각형의 넓이를 90으로 얻는다.",
+  "sourceQuote": "$\\triangle ABC$의 무게중심을 $G$",
+  "sourceConditions": [
+    {"id": "midpoint", "condition": "D는 BC의 중점", "mappedTo": "mathPlan.nodes[3]"},
+    {"id": "centroid-one", "condition": "G는 ABC의 무게중심", "mappedTo": "mathPlan.nodes[4]"},
+    {"id": "centroid-two", "condition": "G'는 GBC의 무게중심", "mappedTo": "mathPlan.nodes[5]"},
+    {"id": "area-given", "condition": "삼각형 G'BD의 넓이는 5", "mappedTo": "planeMarks.regions[0]"}
+  ],
+  "newVisualInformation": [
+    "중점 D가 BC를 반으로 나누어 G'BD와 G'DC의 넓이가 각각 5임을 보인다.",
+    "두 무게중심 G와 G'이 중선에 놓인 위치를 통해 넓이가 10→30→90으로 확대되는 근거를 보인다."
+  ]
+}

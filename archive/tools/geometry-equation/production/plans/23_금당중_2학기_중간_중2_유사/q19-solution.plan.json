@@ -1,0 +1,45 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "27"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "G", "op": "CENTROID", "inputs": ["A", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "G2", "op": "CENTROID", "inputs": ["G", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "G", "G2"],
+  "pointNames": {"G2": "G'"},
+  "displayLines": [], "displayCircles": [],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]}, {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]}, {"id": "sAG", "refs": ["A", "G"], "emphasis": "BOLD"},
+    {"id": "sGG2", "refs": ["G", "G2"], "emphasis": "BOLD"},
+    {"id": "sG2D", "refs": ["G2", "D"]}
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {"id": "lg", "ownerSegment": "sGG2", "text": "6"},
+      {"id": "ld", "ownerSegment": "sG2D", "text": "3"},
+      {"id": "la", "ownerSegment": "sAG", "text": "18"}
+    ]
+  },
+  "coordinateCanvas": {"width": 680, "height": 520},
+  "caption": "같은 중선 A-G-G'-D에서 GG'=6, G'D=3, AG=18이므로 AD=27이다. 좌표는 길이비를 나타내기 위한 예이다.",
+  "accessibilityDescription": "삼각형 ABC의 중선 AD에 무게중심 G와 G'가 놓이고, 선분 GG'은 6, G'D는 3, AG는 18로 표시되어 AD의 길이 27을 구한다.",
+  "sourceQuote": "$\\overline{GG'}=6\\text{ cm}$일 때",
+  "sourceConditions": [
+    {"id": "centroid-one", "condition": "G는 ABC의 무게중심", "mappedTo": "mathPlan.nodes[4]"},
+    {"id": "centroid-two", "condition": "G'는 GBC의 무게중심", "mappedTo": "mathPlan.nodes[5]"},
+    {"id": "length-given", "condition": "GG'=6", "mappedTo": "planeMarks.expressionLabels[0]"},
+    {"id": "length-derived", "condition": "G'D=3, AG=18", "mappedTo": ["planeMarks.expressionLabels[1]", "planeMarks.expressionLabels[2]"]}
+  ],
+  "newVisualInformation": [
+    "무게중심 G'이 선분 GD를 2:1로 분할하므로 G'D=3, GD=9가 됨을 보여 준다.",
+    "G가 AD를 2:1로 분할하므로 AG=18, AD=27이라는 두 단계 길이 관계를 보여 준다."
+  ]
+}

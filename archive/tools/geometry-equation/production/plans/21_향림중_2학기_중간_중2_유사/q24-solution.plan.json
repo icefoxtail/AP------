@@ -1,0 +1,32 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 5, -6, 16],
+    "curves": [
+      {"id": "throughA", "kind": "LINE", "coefficients": ["4", "2"], "domain": ["0", "5"], "color": "BLUE", "label": "y=2x+4"},
+      {"id": "throughB", "kind": "LINE", "coefficients": ["-5", "2"], "domain": ["0", "5"], "color": "WARM", "label": "y=2x-5"},
+      {"id": "edge", "kind": "LINE", "coefficients": ["7", "-1"], "domain": ["1", "4"], "color": "GREEN", "label": "y=-x+7"}
+    ],
+    "axisTickValues": {"x": ["1", "4"], "y": ["-5", "3", "4", "6"]},
+    "overlays": {
+      "points": [
+        {"id": "A", "x": "1", "y": "6", "coordinates": true, "labelDirection": "NW"},
+        {"id": "B", "x": "4", "y": "3", "coordinates": true, "labelDirection": "SE"}
+      ]
+    }
+  },
+  "caption": "기울기 2인 직선이 선분 AB에 닿는 경계는 A에서 b=4, B에서 b=-5이다. 두 경계 사이이므로 -5≤b≤4이다.",
+  "accessibilityDescription": "A(1,6)와 B(4,3)를 잇는 선분이 있고, 두 점을 각각 통과하는 기울기 2의 평행선 y=2x+4와 y=2x-5가 경계로 표시되어 있다.",
+  "sourceQuote": "일차함수 $y=2x+b$의 그래프가 선분 $AB$",
+  "sourceConditions": [
+    {"id": "point-A", "condition": "A(1,6)", "mappedTo": "graphPlan.overlays.points[0]"},
+    {"id": "point-B", "condition": "B(4,3)", "mappedTo": "graphPlan.overlays.points[1]"},
+    {"id": "slope", "condition": "움직이는 직선의 기울기 2", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "edge", "condition": "선분 AB", "mappedTo": "graphPlan.curves[2]"}
+  ],
+  "newVisualInformation": [
+    "기울기 2를 유지한 평행선의 두 경계가 각각 A와 B에 닿는 것을 보여 준다.",
+    "두 끝점에서 b=4와 b=-5가 결정되는 공간적 순서를 보여 준다."
+  ]
+}
