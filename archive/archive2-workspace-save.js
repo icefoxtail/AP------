@@ -232,6 +232,7 @@
       "saveResultState",
       "derivationSource",
       "derive",
+      "clinicReuse",
       "composeShortage",
     ];
     return {
@@ -373,6 +374,7 @@
         ["same", "different"].includes(v.typeMode) && ["same", "up-some", "up-one"].includes(v.level) &&
         isStr(v.baseTitle, 200) && isStr(v.source, 40) && isStr(v.publisher, 200) && isStr(v.seed, 200) &&
         isStr(v.text, 2000) && isStr(v.levelText, 2000) && Array.isArray(v.notes) && v.notes.length <= 12 && v.notes.every((note) => isStr(note, 2000))),
+      clinicReuse: (v) => typeof v === "boolean",
       composeShortage: (v) => Array.isArray(v) && v.length <= 200 && v.every((item) => isObj(item) &&
         isStr(item.label, 500) && isBuckets(item.difficultyBuckets) && isInt(item.requested, 0, 100000) && isInt(item.got, 0, 100000)),
       pins: (v) => isStrArr(v, 5000),
@@ -398,6 +400,10 @@
     return out;
   }
   function applyDraft(data) {
+    const labels = data?.studentLabels;
+    // A prior clinic draft could store the empty student list as an object.
+    if (labels && typeof labels === "object" && !Array.isArray(labels) && Object.keys(labels).length === 0)
+      data = { ...data, studentLabels: [] };
     validateDraftTypes(data);
     data = normalizeDraftNumbers(data);
     if (
@@ -531,6 +537,7 @@
       if (data[key] !== undefined) state[key] = data[key];
     state.derivationSource = data.derivationSource || null;
     state.derive = data.derive || null;
+    state.clinicReuse = data.clinicReuse === true;
     // 모자라게 뽑은 문제지는 모자람 안내도 함께 복원한다(결과가 없으면 안내할 것도 없다).
     state.composeShortage = data.selected.length && Array.isArray(data.composeShortage)
       ? data.composeShortage.map((item) => ({ label: item.label, difficultyBuckets: item.difficultyBuckets, requested: item.requested, got: item.got }))
@@ -1500,6 +1507,10 @@
     delete state.filters.L4;
     for (const key of META_FACET_FILTERS) state.filters[key] = "";
     Object.assign(state, {
+      clinicReuse: false,
+      classId: "",
+      studentIds: [],
+      studentLabels: [],
       draftId: crypto.randomUUID(),
       composeShortage: [],
       composeStale: false,

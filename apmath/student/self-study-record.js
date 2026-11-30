@@ -395,11 +395,98 @@
     };
   }
 
+  function createPracticeRecorder({ round, storage, storageKey, write, status = () => {} }) {
+    const keyOf = no => `n:${no}`;
+    const synced = () => JSON.stringify(round.items);
+    const items = new Map(round.items.map(item => [keyOf(item.no), item]));
+    let timer;
+    let jobs = Promise.resolve();
+    let frozen = false;
+    let conflicted = false;
+    let notice = '';
+    let target;
+    const flushOnLeave = () => { void send('save'); };
+    const snapshot = () => [...items.values()].sort((a, b) => a.no - b.no);
+    try {
+      const pending = JSON.parse(storage?.getItem(storageKey) || 'null');
+      if (pending?.version === round.version && Array.isArray(pending.items)) {
+        items.clear();
+        for (const item of pending.items) {
+          if (Number.isInteger(item?.no) && item.no >= 1 && item.no <= round.count &&
+              ['c', 'w', 'u'].includes(item.r))
+            items.set(keyOf(item.no), { no: item.no, r: item.r, p: typeof item.p === 'string' ? item.p.slice(0, 24) : null });
+        }
+      } else if (pending && JSON.stringify(pending.items) !== synced()) {
+        notice = '다른 기기에서 저장된 최신 기록을 열었습니다. 이전 기기의 미전송 기록은 합치지 않았습니다.';
+      }
+    } catch { /* A storage restriction must not prevent online practice. */ }
+
+    function remember() {
+      try {
+        const current = snapshot();
+        if (JSON.stringify(current) === synced()) storage?.removeItem(storageKey);
+        else storage?.setItem(storageKey, JSON.stringify({ version: round.version, items: current }));
+      } catch { /* The in-memory answers can still be sent. */ }
+    }
+    function send(action) {
+      clearTimeout(timer);
+      jobs = jobs.then(async () => {
+        if (conflicted) return false;
+        const current = snapshot();
+        if (action === 'save' && (round.completedAt || JSON.stringify(current) === synced())) return true;
+        try {
+          const next = await write({ action, round: round.number, version: round.version, items: current });
+          if (!next || next.number !== round.number || !Array.isArray(next.items)) throw Error('연습 저장을 확인하지 못했어요.');
+          round = next;
+          remember();
+          status('포털에 연습 기록을 저장했어요.');
+          return true;
+        } catch (error) {
+          conflicted = error?.code === 'ROUND_CONFLICT';
+          status(error?.message || '연습 기록을 저장하지 못했어요. 다시 시도해 주세요.', error?.code);
+          return false;
+        }
+      });
+      return jobs;
+    }
+    return {
+      get: key => items.get(key),
+      summary: () => summarize(snapshot(), round.count),
+      record(key, patch) {
+        if (frozen || conflicted || !['c', 'w', 'u'].includes(patch.r)) return;
+        const no = Number(String(key).slice(2));
+        if (!Number.isInteger(no) || no < 1 || no > round.count) return;
+        items.set(key, { no, r: patch.r, p: patch.p == null ? null : String(patch.p).slice(0, 24) });
+        remember();
+        clearTimeout(timer);
+        timer = setTimeout(() => { void send('save'); }, 350);
+      },
+      start(_doc, win) {
+        target = win;
+        target?.addEventListener('pagehide', flushOnLeave);
+        if (notice) status(notice);
+        if (JSON.stringify(snapshot()) !== synced()) void send('save');
+      },
+      stop() {
+        target?.removeEventListener('pagehide', flushOnLeave);
+        target = null;
+        return send('save');
+      },
+      async finish() {
+        if (frozen || items.size !== round.count) return false;
+        frozen = true;
+        const ok = await send('finish');
+        if (!ok) frozen = false;
+        return ok;
+      }
+    };
+  }
+
   return {
     WHY_CODES, WHY_LABELS, DEBOUNCE_MS,
     hasChoices, answerIndex, questionMode, choiceCountOf, judge,
     uidOf, wrongKey, similarKey, uniqueKeys,
-    cleanItem, wireItem, mergeItems, summarize, progressSentence, progressText,
+    cleanItem, wireItem, mergeItems, summarize, progressSentence, progressText, createPracticeRecorder,
     localKey, readLocal, writeLocal, readLocalSummary,
     normalizeSet, extractSets, parseAggregate, pickProgress, createRecorder
   };

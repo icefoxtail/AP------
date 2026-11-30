@@ -1721,6 +1721,9 @@
     return `${top}<div class="cz-result-body" ${unknown ? "inert" : ""}>${renderResultSummary(r)}${renderPaper()}${renderOutputSettings()}${renderResultFinish(r)}</div>`;
   }
   function renderConditions() {
+    if (state.clinicReuse) {
+      return `<div class="cz-block"><h2>공통 오답 복습</h2><p>가져온 문항 ${state.selected.length}개를 미리보고, 문항 순서를 바꾸거나 뺀 뒤 저장할 수 있습니다.</p></div>`;
+    }
     if (state.derivationSource) return `<div class="cz-block">${renderDerivedComposition()}</div>`;
     const receiptNote = state.receipts.length
       ? '<p class="callout" role="status">이미 출제한 문제지가 있어 조건은 바꿀 수 없습니다. 남은 문제지의 문항을 교체하거나 새 작업을 시작하세요.</p>'
