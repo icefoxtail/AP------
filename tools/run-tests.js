@@ -54,6 +54,7 @@ function idleSuiteCommands() {
     'archive/tools/pipeline-core/tests/authority-repair.test.mjs',
     'archive/tools/pipeline-core/tests/capability-registry.test.mjs',
     'archive/tools/pipeline-core/tests/execution-recovery.test.mjs',
+    'archive/tools/pipeline-core/tests/generator.test.mjs',
     'archive/tools/pipeline-core/tests/gold-contract.test.mjs',
     'archive/tools/pipeline-core/tests/integration.test.mjs',
     'archive/tools/pipeline-core/tests/gold-work-batch.test.mjs',
