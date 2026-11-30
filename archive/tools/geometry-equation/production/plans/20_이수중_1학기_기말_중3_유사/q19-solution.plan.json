@@ -1,0 +1,48 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1", "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"13"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"13"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"15"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"15"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"13"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"13"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints":["A","B","C","D","E","F","G","H","I","J","K","L"],
+  "hiddenPointNames":["A","B","C","D","E","F","G","H","I","J","K","L"],"hiddenPointStyle":"NONE",
+  "displaySegments":[
+    {"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},
+    {"id":"sDE","refs":["D","E"]},{"id":"sEF","refs":["E","F"]},{"id":"sFG","refs":["F","G"]},
+    {"id":"sGH","refs":["G","H"]},{"id":"sHI","refs":["H","I"]},{"id":"sIJ","refs":["I","J"]},
+    {"id":"sJK","refs":["J","K"]},{"id":"sKL","refs":["K","L"]},{"id":"sLA","refs":["L","A"]},
+    {"id":"foldBE","refs":["B","E"],"dashed":true},
+    {"id":"foldKH","refs":["K","H"],"dashed":true},
+    {"id":"foldBK","refs":["B","K"],"dashed":true},
+    {"id":"foldEH","refs":["E","H"],"dashed":true}
+  ],
+  "displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":680,"height":440},
+  "planeMarks":{"dimensions":[
+    {"id":"dCut","from":"A","to":"B","label":"2","unit":"cm","side":"ABOVE","factRole":"GIVEN"},
+    {"id":"dWidth","from":"J","to":"I","label":"y+2","unit":"cm","side":"ABOVE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"dHeight","from":"F","to":"G","label":"y-4","unit":"cm","side":"RIGHT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "caption":"해설: 네 귀퉁이에서 2cm를 잘라낸 종이 전개도의 밑면 변은 y+2와 y−4, 상자 높이는 2cm.",
+  "accessibilityDescription":"원래 세로 y, 가로 y+6인 직사각형에서 네 귀퉁이 2센티미터 정사각형을 제거한 전개도다. 모서리 네 접는 선은 점선이다. 남은 밑면의 가로는 y+2, 세로는 y-4로 치수선에 표시하고 접는 높이는 2센티미터이다.",
+  "sourceQuote":"네 모퉁이에서 한 변이 $2\\text{ cm}$인 정사각형을 잘라내어 부피가 $110\\text{ cm}^3$인 직육면체를 만들었다.",
+  "sourceConditions":[
+    {"id":"cut","condition":"네 귀퉁이 한 변 2cm 정사각형 제거", "mappedTo":["displaySegments[0]","displaySegments[11]","planeMarks.dimensions[0]"]},
+    {"id":"base","condition":"남은 밑면의 가로 y+2, 세로 y-4", "mappedTo":["planeMarks.dimensions[1]","planeMarks.dimensions[2]"]},
+    {"id":"fold","condition":"접은 네 선과 높이 2", "mappedTo":["displaySegments[12]","displaySegments[13]","displaySegments[14]","displaySegments[15]"]},
+    {"id":"volume","condition":"부피는 2(y-4)(y+2)=110", "mappedTo":["caption"]}
+  ],
+  "newVisualInformation":["해설에서 설정한 y=9의 대표 좌표로 네 귀퉁이 절단부·접는 점선 네 개와 밑면 두 변을 표시한다.","원래 종이의 가로가 세로보다 6 크다는 관계는 대표 외곽 15×9로도 검산된다."]
+}

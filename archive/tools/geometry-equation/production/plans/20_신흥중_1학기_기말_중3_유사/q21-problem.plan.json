@@ -1,0 +1,36 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "expression", "op": "add", "args": [{"kind": "expression", "op": "sqrt", "args": [{"kind": "integer", "value": "12"}]}, {"kind": "integer", "value": "2"}]}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "expression", "op": "add", "args": [{"kind": "expression", "op": "sqrt", "args": [{"kind": "integer", "value": "12"}]}, {"kind": "integer", "value": "2"}]}, {"kind": "expression", "op": "sqrt", "args": [{"kind": "integer", "value": "6"}]}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "4"}, {"kind": "expression", "op": "sqrt", "args": [{"kind": "integer", "value": "6"}]}]}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D"],
+  "hiddenPointNames": ["A", "B", "C", "D"],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]}, {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCD", "refs": ["C", "D"]}, {"id": "sDA", "refs": ["D", "A"]}
+  ],
+  "displayLines": [], "displayCircles": [],
+  "coordinateCanvas": {"width": 640, "height": 400},
+  "planeMarks": {"dimensions": [
+    {"id": "dUpper", "from": "D", "to": "C", "label": "sqrt(12)-2", "side": "ABOVE", "factRole": "GIVEN"},
+    {"id": "dLower", "from": "A", "to": "B", "label": "sqrt(12)+2", "side": "BELOW", "factRole": "GIVEN"},
+    {"id": "dHeight", "from": "B", "to": "C", "label": "sqrt(6)", "side": "RIGHT", "factRole": "GIVEN"}
+  ]},
+  "caption": "두 평행한 밑변과 높이에 무리수 길이가 표시된 사다리꼴.",
+  "accessibilityDescription": "아랫변이 오른쪽으로 긴 사다리꼴이다. 윗변의 길이는 루트 12 빼기 2, 아랫변은 루트 12 더하기 2, 오른쪽 수직 높이는 루트 6으로 실제 치수선에 표시했다. 넓이의 값은 표시하지 않았다.",
+  "sourceQuote": "윗변의 길이가 $\\sqrt{12} - 2$, 아랫변의 길이가 $\\sqrt{12} + 2$, 높이가 $\\sqrt{6}$인 사다리꼴",
+  "sourceConditions": [
+    {"id": "upper", "condition": "윗변 √12−2", "mappedTo": ["mathPlan.nodes[2]", "mathPlan.nodes[3]", "planeMarks.dimensions[0]"]},
+    {"id": "lower", "condition": "아랫변 √12+2", "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "planeMarks.dimensions[1]"]},
+    {"id": "height", "condition": "두 밑변 사이의 수직 높이 √6", "mappedTo": ["displaySegments[1]", "planeMarks.dimensions[2]"]}
+  ],
+  "newVisualInformation": ["윗변·아랫변·높이를 각각 독립 치수선으로 나타낸다.", "모든 좌표는 발문 치수와 일치하며 넓이는 그림에 공개하지 않는다."]
+}
