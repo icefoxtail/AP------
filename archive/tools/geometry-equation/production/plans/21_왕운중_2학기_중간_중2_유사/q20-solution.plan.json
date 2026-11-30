@@ -1,0 +1,26 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"rational","numerator":"-15","denominator":"2"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints":["A","B","C","D","E","F"],
+  "displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]},{"id":"sAF","refs":["A","F"]},{"id":"sFE","refs":["F","E"]},{"id":"sCE","refs":["C","E"]},{"id":"sDF","refs":["D","F"]},{"id":"sFC","refs":["F","C"]}],
+  "rightAngles":[{"id":"rD","refs":["A","D","F"]},{"id":"rC","refs":["D","C","B"]}],
+  "planeMarks":{"expressionLabels":[{"id":"lDF","ownerSegment":"sDF","text":"8"},{"id":"lFC","ownerSegment":"sFC","text":"6"},{"id":"lCE","ownerSegment":"sCE","text":"15/2"}]},
+  "coordinateCanvas":{"width":680,"height":480},
+  "caption":"직사각형의 밑변은 4:3으로 분할되고 두 평행한 높이에서 닮음비 3:4를 읽는다.",
+  "accessibilityDescription":"직사각형 ABCD에서 F는 DC를 8과 6으로 나눈다. A,F,E가 일직선, E는 BC의 연장선 위에 있으며 CE는 15/2이다.",
+  "sourceQuote":"직사각형 $ABCD$의 넓이가",
+  "sourceConditions":[{"id":"area","condition":"직사각형 ABCD의 넓이 140","mappedTo":"mathPlan.nodes[1]"},{"id":"ratio","condition":"DF:FC=4:3","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"extended","condition":"AF와 BC의 연장선은 E에서 교차","mappedTo":"displaySegments[5]"},{"id":"height","condition":"닮음으로 CE:AD=3:4","mappedTo":"planeMarks.expressionLabels[2]"}],
+  "newVisualInformation":["A-F-E의 일직선과 평행 높이 AD, CE가 닮은 두 직각삼각형을 만든다.","DF=8, FC=6으로 분할하고 CE=15/2를 표시하여 DFE의 밑변·높이 관계를 확인한다."]
+}

@@ -1,0 +1,20 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"24"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"18"},{"kind":"integer","value":"24"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"24"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"72","denominator":"5"},{"kind":"rational","numerator":"96","denominator":"5"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","E"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCA","refs":["C","A"]},{"id":"sDE","refs":["D","E"]},{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sBD","refs":["B","D"]}],
+  "rightAngles":[{"id":"rA","refs":["C","A","B"]},{"id":"rE","refs":["D","E","B"]}],
+  "planeMarks":{"expressionLabels":[{"id":"lAB","ownerSegment":"sAB","text":"18"},{"id":"lAC","ownerSegment":"sCA","text":"24"},{"id":"lDE","ownerSegment":"sDE","text":"8"},{"id":"lBE","ownerSegment":"sBE","text":"6"},{"id":"lBD","ownerSegment":"sBD","text":"10"}]},
+  "coordinateCanvas":{"width":650,"height":480},
+  "caption":"빗변을 6과 24로 나누고 그 빗변에 수직인 8의 선분으로 6-8-10 삼각형을 얻는다.",
+  "accessibilityDescription":"큰 직각삼각형 ABC는 AB=18, AC=24, BC=30이다. 빗변 위 점 E에서 BE=6, DE=8이며 DE는 BE에 수직이므로 BD=10이다.",
+  "sourceQuote":"직각삼각형 $ABC$에서 피타고라스 정리에 의해",
+  "sourceConditions":[{"id":"leg","condition":"AB=18","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"leg2","condition":"AC=24","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"perp","condition":"DE와 BC가 수직","mappedTo":"rightAngles[1]"},{"id":"small","condition":"DE=8","mappedTo":"planeMarks.expressionLabels[2]"}],
+  "newVisualInformation":["BC=30, EC=24로부터 BE=6인 빗변 분할을 표시한다.","작은 직각삼각형 BDE의 두 직각변 6과 8을 보여 BD=10을 검산할 수 있다."]
+}

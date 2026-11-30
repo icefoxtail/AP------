@@ -1,0 +1,20 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"20"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","E","F"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]},{"id":"sAF","refs":["A","F"]},{"id":"sDE","refs":["D","E"]},{"id":"sBE","refs":["B","E"]},{"id":"sEF","refs":["E","F"]},{"id":"sFC","refs":["F","C"]}],
+  "planeMarks":{"expressionLabels":[{"id":"lAB","ownerSegment":"sAB","text":"10"},{"id":"lAD","ownerSegment":"sDA","text":"14"},{"id":"lBE","ownerSegment":"sBE","text":"4"},{"id":"lEF","ownerSegment":"sEF","text":"6"},{"id":"lFC","ownerSegment":"sFC","text":"4"}]},
+  "coordinateCanvas":{"width":700,"height":420},
+  "caption":"평행사변형에서 두 각의 이등분선이 윗변을 각각 길이 10의 구간으로 나누며 가운데 6이 남는다.",
+  "accessibilityDescription":"평행사변형 ABCD에서 A의 이등분선은 BC의 점 F, D의 이등분선은 점 E에 닿는다. B-E-F-C 순서이고 BE=4, EF=6, FC=4이다.",
+  "sourceQuote":"인 평행사변형 $ABCD$에서",
+  "sourceConditions":[{"id":"edge","condition":"AB=10","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"base","condition":"AD=14","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"bisectorA","condition":"A에서 BC로 향하는 각의 이등분선 AF","mappedTo":"displaySegments[4]"},{"id":"bisectorD","condition":"D에서 BC로 향하는 각의 이등분선 DE","mappedTo":"displaySegments[5]"}],
+  "newVisualInformation":["A·D에서 그은 이등분선의 교점이 BC 위에서 B-E-F-C 순서가 되는 것을 확인한다.","BE=4, EF=6, FC=4로 BC=14가 보존되는 분할을 나타낸다."]
+}
