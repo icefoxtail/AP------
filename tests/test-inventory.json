@@ -51,6 +51,7 @@
   {
    "job": ".github/workflows/archive-stage-validator.yml",
    "match": [
+    "archive/tools/archive-stage-validator-artifact-v2.test.mjs",
     "tests/archive-codex-closeout-v2.test.mjs",
     "tests/archive-gpt-closeout-v2.test.mjs",
     "tests/archive-repair-alive-v2.test.mjs",
@@ -300,16 +301,6 @@
    },
    "reason": "pending",
    "detail": "통과하지만 켜지 않음 — 실행 시간이 30초를 넘음(50.7초, 두 번째 26.6초)"
-  },
-  {
-   "match": "archive/tools/archive-stage-validator-artifact-v2.test.mjs",
-   "local": {
-    "result": "pass",
-    "mode": "메타 조립 후 node --test",
-    "signature": "16개 검사 통과"
-   },
-   "reason": "pending",
-   "detail": "메타 조립 후 16개 통과. 전체 실행에 넣기 전에 Stage Validator 워크플로와의 중복 및 실행 소요 시간을 확인한다."
   },
   {
    "match": "archive/tools/meta-foundation/rpm-primary-high-school-semantic-regression.test.mjs",
