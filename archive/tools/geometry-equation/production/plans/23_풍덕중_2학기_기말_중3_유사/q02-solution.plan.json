@@ -1,0 +1,225 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "직각삼각형에서 PB=√(13²−5²)=12.",
+  "accessibilityDescription": "제2번 풀이. 직각삼각형에서 PB=√(13²−5²)=12.",
+  "newVisualInformation": [
+    "반지름 5와 OP 13, 접점 A, B, 직각 표시, PB를 x로 둔 라벨",
+    "풀이의 결정적인 도형 정보 (expressionLabels[2].text)를 강조한다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "60",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "25",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-60",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lOA",
+        "ownerSegment": "sOA",
+        "text": "5"
+      },
+      {
+        "id": "lOP",
+        "ownerSegment": "sOP",
+        "text": "13"
+      },
+      {
+        "id": "lPB",
+        "ownerSegment": "sPB",
+        "text": "12"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "sOP"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "O",
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "rB",
+      "refs": [
+        "O",
+        "B",
+        "P"
+      ]
+    }
+  ],
+  "sourceConditions": [
+    {
+      "id": "given-figure",
+      "condition": "원 밖의 한 점 $P$에서 원 $O$에 그은 두 접선의 접점을 각각 $A, B$라고 하자. 원 $O$의 반지름의 길이가 $5$, $\\overline{OP} = 13$일 때, 선분 $\\overline{PB}$의 길이는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "solved-relation",
+      "condition": "원의 접선은 접점을 지나는 반지름과 수직이므로 $\\angle OAP = 90^\\circ$이다. 직각삼각형 $OAP$에서 피타고라스 정리에 의하여 $$\\overline{PA} = \\sqrt{\\overline{OP}^2 - \\overline{OA}^2} = \\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = \\sqrt{144} = 12$$ 원 밖의 한 점에서 그은 두 접선의 길이는 같으므로 $$\\overline{PB} = \\overline{PA} = 12$$",
+      "mappedTo": [
+        "planeMarks.expressionLabels[2].text",
+        "caption"
+      ]
+    }
+  ],
+  "sourceQuote": "원의 접선은 접점을 지나는 반지름과 수직이므로 $\\angl"
+}
