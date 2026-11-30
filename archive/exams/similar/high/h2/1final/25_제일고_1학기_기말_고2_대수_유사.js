@@ -677,7 +677,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-101",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q15-solution.svg",
+    "solutionImageAlt": "t=x/π로 정규화한 수직선에 1/6<t<5/6과 1/4<t<7/4인 두 열린 구간이 각각 표시되고, 두 구간의 공통 부분 1/4<t<5/6이 마지막 줄에 표시되어 있다.",
+    "solutionImageCaption": "t=x/π로 바꾼 사인 부등식과 코사인 부등식의 해를 함께 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -946,7 +951,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q21-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선이 변수 t의 −1≤t≤1 구간에 그려져 있고 꼭짓점과 양 끝점이 표시되어 있다.",
+    "solutionImageCaption": "해설의 치환함수 g(t)=−t²+t를 −1≤t≤1에서 그려 최대·최소 위치를 보였다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
