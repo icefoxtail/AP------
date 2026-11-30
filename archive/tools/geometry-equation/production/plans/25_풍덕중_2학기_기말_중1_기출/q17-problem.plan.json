@@ -1,0 +1,49 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "polygon": true,
+    "boundaries": [
+      "20",
+      "25",
+      "30",
+      "35",
+      "40",
+      "45",
+      "50"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          2,
+          5,
+          6,
+          12,
+          10,
+          5
+        ]
+      }
+    ],
+    "xTitle": "기록(회)",
+    "yTitle": "도수(명)",
+    "grid": true
+  },
+  "caption": "풍덕중 배구부의 1분 동안 팔굽혀 펴기 기록",
+  "accessibilityDescription": "가로축은 1분 동안 팔굽혀 펴기 횟수(회), 세로축은 도수(명)이다. 계급 경계는 20, 25, 30, 35, 40, 45, 50회이다. 계급 순서대로 도수는 2명, 5명, 6명, 12명, 10명, 5명이며, 각 계급의 가운데 점을 선으로 이었다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "풍덕중 배구부의 1분 동안 팔굽혀 펴기 계급 경계는 20, 25, 30, 35, 40, 45, 50회이다.",
+      "mappedTo": "chart.boundaries"
+    },
+    {
+      "id": "c2",
+      "condition": "계급 순서대로 도수는 2, 5, 6, 12, 10, 5명이다.",
+      "mappedTo": "chart.series[0].frequencies"
+    }
+  ],
+  "newVisualInformation": [
+    "각 막대는 주어진 계급 구간에 놓고 도수분포다각형의 점은 계급 가운데에 놓는다.",
+    "문제용 그림에는 수치 라벨이나 구하는 값의 강조를 추가하지 않는다."
+  ]
+}
