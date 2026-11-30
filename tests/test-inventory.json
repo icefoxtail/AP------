@@ -603,18 +603,6 @@
    "detail": "Windows URL 경로 변환을 수리하고 명시 루트로 50개 검사 통과. 순차 실행 263초로 일반 CI 편입 전에 중복과 실행 비용을 확인한다."
   },
   {
-   "match": "tests/archive-m3-06-circle-subunits.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 455,
-    "mode": "node --test",
-    "signature": "ENOENT: no such file or directory, open 'archive/data/question_metadata.json'",
-    "envFactor": "입력 자료 없음(저장소에 없는 파일)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 입력 자료 없음) — ENOENT: no such file or directory, open 'archive/data/question_metadata.json'"
-  },
-  {
    "match": "tests/archive-question-metadata-consistency.test.mjs",
    "local": {
     "result": "fail",
