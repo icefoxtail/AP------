@@ -1,0 +1,61 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": { "text": "a=11/10: 네 변과 교점" },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [-0.5, 4.5, -0.5, 4.5],
+          "curves": [
+            { "id": "r1", "kind": "RATIONAL", "numerator": ["-21/100", "11/10"], "denominator": ["-11/10", "1"], "domain": ["-1/2", "9/2"], "color": "BLUE" }
+          ],
+          "axisTickValues": { "x": ["4"], "y": ["4"] },
+          "overlays": {
+            "points": [
+              { "id": "O", "x": "0", "y": "0" }, { "id": "A", "x": "4", "y": "0" },
+              { "id": "B", "x": "4", "y": "4" }, { "id": "C", "x": "0", "y": "4" }
+            ],
+            "segments": [
+              { "id": "OA", "from": "O", "to": "A" }, { "id": "AB", "from": "A", "to": "B" },
+              { "id": "BC", "from": "B", "to": "C" }, { "id": "CO", "from": "C", "to": "O" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": { "text": "a=49/10: 윗변과 오른쪽 변만" },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [-0.5, 4.5, -0.5, 4.5],
+          "curves": [
+            { "id": "r2", "kind": "RATIONAL", "numerator": ["-2301/100", "49/10"], "denominator": ["-49/10", "1"], "domain": ["-1/2", "9/2"], "color": "WARM" }
+          ],
+          "axisTickValues": { "x": ["4"], "y": ["4"] },
+          "overlays": {
+            "points": [
+              { "id": "O", "x": "0", "y": "0" }, { "id": "A", "x": "4", "y": "0" },
+              { "id": "B", "x": "4", "y": "4" }, { "id": "C", "x": "0", "y": "4" }
+            ],
+            "segments": [
+              { "id": "OA", "from": "O", "to": "A" }, { "id": "AB", "from": "A", "to": "B" },
+              { "id": "BC", "from": "B", "to": "C" }, { "id": "CO", "from": "C", "to": "O" }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "caption": "a가 1보다 조금 클 때 네 변에서 각각 한 점, 5보다 조금 작을 때 윗변과 오른쪽 변에서만 한 점씩 만난다.",
+  "accessibilityDescription": "정사각형 OABC의 둘레와 유리함수의 교점을 대표 매개변수 a=11/10과 a=49/10에서 나란히 비교하는 두 그래프이다.",
+  "sourceConditions": [
+    { "id": "square", "sourceQuote": "정사각형 $\\mathrm{OABC}$의 둘레와 만나는 점의 개수", "condition": "정사각형 O(0,0), A(4,0), B(4,4), C(0,4)", "mappedTo": ["panels[0].plan.graphPlan.overlays.segments", "panels[1].plan.graphPlan.overlays.segments"] },
+    { "id": "near1", "condition": "a=11/10은 a→1+의 대표값이며 y=1/(x-a)+a와 경계 네 변에서 만나야 한다", "mappedTo": ["panels[0].plan.graphPlan.curves"] },
+    { "id": "near5", "condition": "a=49/10은 a→5-의 대표값이며 y=1/(x-a)+a와 x=4,y=4만 만나야 한다", "mappedTo": ["panels[1].plan.graphPlan.curves"] }
+  ],
+  "newVisualInformation": ["매개변수의 두 극한에서 교점 수가 각각 4와 2인 경계 교차를 정사각형의 네 변과 직접 비교한다"]
+}

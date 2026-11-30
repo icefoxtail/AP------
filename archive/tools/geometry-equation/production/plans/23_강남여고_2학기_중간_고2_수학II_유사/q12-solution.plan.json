@@ -1,0 +1,24 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "a의 범위",
+        "integerPoints": true,
+        "pieces": [
+          { "lo": { "value": "3", "state": "OPEN" }, "hi": { "value": "12", "state": "OPEN" } }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "사잇값 정리의 엄격한 경계" },
+  "caption": "3<a<12이며 경계 3과 12는 빠진다. 조건을 만족하는 정수는 4부터 11까지 8개다.",
+  "accessibilityDescription": "수직선에서 3과 12가 열린 경계로 표시되고 그 사이 정수 4부터 11까지가 강조된다.",
+  "sourceConditions": [
+    { "id": "bounds", "sourceQuote": "끝값이 $3$과 같으면 근이 끝점에만 있을 수 있으므로", "condition": "모든 연속함수에 대해 열린구간 내부의 근을 보장하려면 a-9<3<a", "mappedTo": ["numberLine.rows[0].pieces"] },
+    { "id": "integers", "condition": "a는 4,5,6,7,8,9,10,11 중 하나", "mappedTo": ["numberLine.rows[0].integerPoints"] }
+  ],
+  "newVisualInformation": ["끝점의 등호를 제외하고 정확히 여덟 개의 정수점만 남는 위치 관계"]
+}
