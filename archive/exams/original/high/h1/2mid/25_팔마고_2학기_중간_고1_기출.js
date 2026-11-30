@@ -996,7 +996,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_2학기_중간_고1_기출/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_2학기_중간_고1_기출/q21-solution.svg",
+    "solutionImageAlt": "세 수직선에 조건 p와 q에서 얻은 집합 P, Q와 p의 부정에 해당하는 집합 R을 나타내고, Q가 R의 한 부분에 포함되는 관계를 비교한다.",
+    "solutionImageCaption": "조건 p, q와 관련 집합의 포함 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

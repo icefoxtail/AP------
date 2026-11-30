@@ -27,7 +27,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q1-solution.svg",
+    "solutionImageAlt": "연립부등식의 해 -2≤x<4에서 a=-2, b=4이다.",
+    "solutionImageCaption": "연립부등식의 해 -2≤x<4에서 a=-2, b=4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -195,7 +200,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q07-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q7-solution.svg",
+    "solutionImageAlt": "공통해 0<x≤6에서 정수 1부터 6까지가 포함된다.",
+    "solutionImageCaption": "공통해 0<x≤6에서 정수 1부터 6까지가 포함된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -223,7 +233,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q8-solution.svg",
+    "solutionImageAlt": "y=x²−4x+8의 그래프에서 꼭짓점 V(2,4)와 수평선 y=4를 표시하여 모든 실수에서 성립하는 경계 관계를 나타낸다.",
+    "solutionImageCaption": "y=x²-4x+8=(x-2)²+4는 (2,4)에서 최솟값 4이므로 a≤4이다. 다른 쪽의 (x+2)²+b-12≥0은 b≥12를 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -279,7 +294,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-04-CORE",
     "subUnit": "도형의 이동 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q10-solution.svg",
+    "solutionImageAlt": "세 변의 길이가 x, 8, 10인 삼각형이 예각삼각형이 되도록 하는 정수 x의 위치를 수직선에 표시한다.",
+    "solutionImageCaption": "세 변 길이 x, 8, 10인 삼각형의 예각 조건",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -447,7 +467,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q16-solution.svg",
+    "solutionImageAlt": "두 이차부등식의 해집합을 각각 수직선에 나타내고, 두 해집합의 공통 범위를 표시한다.",
+    "solutionImageCaption": "두 이차부등식의 해집합과 공통 범위",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -557,7 +582,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q20-solution.svg",
+    "solutionImageAlt": "k의 양수 해는 4이며, -(x-2)²+4-b<0이 모든 실수에서 성립하려면 b>4이다. 최소 정수 b=5.",
+    "solutionImageCaption": "k의 양수 해는 4이며, -(x-2)²+4-b<0이 모든 실수에서 성립하려면 b>4이다. 최소 정수 b=5.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -581,7 +611,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q21-solution.svg",
+    "solutionImageAlt": "|x−3|+|2x−1|≤8의 해 구간을 수직선에 나타내고, 그 안의 정수 점을 표시한다.",
+    "solutionImageCaption": "절댓값 부등식의 해 구간과 정수 점",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

@@ -55,7 +55,13 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q02-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q2-solution.svg",
+    "solutionImageAlt": "이차부등식 (x-2)(x-6)≤0의 부호와 해집합을 포물선과 수직선에 나타내고, 그 안의 정수 후보를 함께 표시하는 해설 그림이다.",
+    "solutionImageCaption": "k=6에서 (x-2)(x-6)≤0의 정수해는 2,3,4,5,6로 다섯 개이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 3,
@@ -223,7 +229,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q8-solution.svg",
+    "solutionImageAlt": "모든 실수 조건에서 정해지는 매개변수 b의 가능한 닫힌 구간을 수직선에 표시하는 해설 그림이다.",
+    "solutionImageCaption": "모든 실수에서 두 부등식이 성립하려면 a=2, -1≤b≤3이고 a+b의 최댓값은 5이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -251,7 +262,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q9-solution.svg",
+    "solutionImageAlt": "f(1-x)=(x-2)(x+2)≥0의 두 바깥 해구간과 자연수 조건을 수직선에 나타내는 해설 그림이다.",
+    "solutionImageCaption": "f(1-x)=(x-2)(x+2)≥0의 해는 x≤-2 또는 x≥2이고 자연수 최솟값은 2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -279,7 +295,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-04-CORE",
     "subUnit": "도형의 이동 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q10-solution.svg",
+    "solutionImageAlt": "삼각형 조건 x>4와 둔각 조건 x<8을 결합하면 정수 x는 5,6,7이다.",
+    "solutionImageCaption": "삼각형 조건 x>4와 둔각 조건 x<8을 결합하면 정수 x는 5,6,7이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -447,7 +468,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q16-solution.svg",
+    "solutionImageAlt": "n=m일 때 (2x+3)(x-2)≥0과 x≥0의 두 해집합을 수직선에 나란히 표시하고, 공통 범위를 비교하는 해설 그림이다.",
+    "solutionImageCaption": "n=m에서 첫 부등식은 (2x+3)(x-2)≥0, 둘째는 x≥0이다. 공통해는 x≥2이므로 k=2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -557,7 +583,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q20-solution.svg",
+    "solutionImageAlt": "k=3에서 상수 4>0이고, k>3이면 최솟값 7-k>0이므로 가능한 정수 k는 3,4,5,6이다.",
+    "solutionImageCaption": "k=3에서 상수 4>0이고, k>3이면 최솟값 7-k>0이므로 가능한 정수 k는 3,4,5,6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -581,7 +612,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q21-solution.svg",
+    "solutionImageAlt": "정수해가 정확히 -2,-1,0,1,2일 조건은 6<a≤9이므로 자연수 a는 7,8,9이다.",
+    "solutionImageCaption": "정수해가 정확히 -2,-1,0,1,2일 조건은 6<a≤9이므로 자연수 a는 7,8,9이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

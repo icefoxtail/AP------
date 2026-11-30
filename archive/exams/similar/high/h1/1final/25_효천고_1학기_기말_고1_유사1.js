@@ -27,7 +27,13 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-QUADRATIC_FUNCTION_GRAPH",
     "subUnit": "quadratic function graph",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q1-solution.svg",
+    "solutionImageAlt": "k=0 또는 k=1에서 두 포물선이 각각 x축에 접한다.",
+    "solutionImageCaption": "k=0 또는 k=1에서 두 포물선이 각각 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 2,
@@ -55,7 +61,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q02-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q2-solution.svg",
+    "solutionImageAlt": "삼차방정식이 서로 다른 세 실근을 갖는 조건에 해당하는 자연수 m의 구간과 정수 위치를 수직선에서 확인한다.",
+    "solutionImageCaption": "삼차방정식이 서로 다른 세 실근을 갖는 자연수 m의 조건을 수직선에 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -139,7 +150,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q05-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q5-solution.svg",
+    "solutionImageAlt": "절댓값 부등식 |2x-1|≤x+1의 해는 0≤x≤2이다.",
+    "solutionImageCaption": "절댓값 부등식 |2x-1|≤x+1의 해는 0≤x≤2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
