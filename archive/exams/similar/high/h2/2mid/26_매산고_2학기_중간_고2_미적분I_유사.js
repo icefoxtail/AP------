@@ -178,7 +178,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_매산고_2학기_중간_고2_미적분I_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_매산고_2학기_중간_고2_미적분I_유사_plans/q04-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q4-solution.svg",
+    "solutionImageAlt": "x=0의 두 접근 화살표와 x=2의 왼쪽 접근 화살표가 각각 빈 점 (0,1), (2,2)로 다가간다. 채운 점 (0,-2), (2,1)과 차이가 보인다.",
+    "solutionImageCaption": "x=0에서는 양쪽 극한이 1이지만 함수값은 -2다. x=2에서는 좌극한이 2지만 함수값은 1이고, (1,3)에서 최솟값 1을 갖는다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 5,
@@ -316,7 +321,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q7-solution.svg",
+    "solutionImageAlt": "포물선 y=x제곱-6x+11은 (3,2)에서 가장 낮고 x=1, x=5의 두 끝점에서 높이 6으로 같다.",
+    "solutionImageCaption": "구간 [1,5]에서 포물선의 꼭짓점 (3,2)가 최솟값이고 양 끝 (1,6), (5,6)이 최댓값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
