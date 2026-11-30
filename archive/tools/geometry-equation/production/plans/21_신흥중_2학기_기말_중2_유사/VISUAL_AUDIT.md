@@ -1,0 +1,43 @@
+# 신흥중 — 중2 2학기 기말 유사 P/S 독립 Visual 감사 (PLAN_ONLY)
+
+- 감사 기준: `main` 337bb668eae79b307755c23076ccd1f7dabc73ae, 2026-12-01 KST. 현행 JS·정답·해설과 원격 연결 SVG를 분리해 읽었다.
+- 축: 24문항 × 문제 P·해설 S = 48축. 전체 점수 100점, `standardCourse` 전 문항 `중2`. 문제 SVG 11개, 해설 SVG 0개.
+- 현행 SVG 원격 fetch 11개: 루트 `<svg>`, 닫힘 태그, `title`, `desc`, Git blob SHA 존재를 확인했다. **XML 파서 검증·픽셀/화면 의미 패리티는 NOT_RUN.** 단, 실제 내용 의미의 불일치는 행별 기록.
+- 판정: `KEEP`(현행 그림 보존), `EXEMPT`(문장·표·식이 정보를 충분히 전달), `PLAN`(이 Draft에 신규 제작용 S plan), `PLAN_PENDING`(수학적 시각 가치 확인, 공식 plan 미완료), `SOURCE_*`/`CONDITION_GAP`(근거 부채), `MISMATCH_EXISTING`(기존 그림이 발문과 다름). `PLAN_PENDING`은 완료가 아니다.
+- 레거시 JS 옆 `_plans`와 `.4slot.json`·`.meta-*.json`은 이 공식 제작 완료 수에 넣지 않는다. 새 공식 plan은 `archive/tools/geometry-equation/production/plans/<stem>/`에만 둔다.
+
+| 번호 | 문제 P 판정 | 해설 S 판정 | 원시 조건에서 독립 검산·구조 판정 |
+|---|---|---|---|
+| q01 | KEEP | PLAN_PENDING | AD=15 → AG=10, GD=5 → 2AG+GD=25; 해설 중선 2:1 시각화 필요 |
+| q02 | KEEP | EXEMPT | 17²−15²=64 → x=8; 기존 직각삼각형으로 충분 |
+| q03 | EXEMPT | EXEMPT | ①②③⑤ 피타고라스 성립, ④ 8²+15²=289≠18²=324 |
+| q04 | KEEP | PLAN_PENDING | 밑변 차 5, 높이 12, 둘레 13+13+12+8=46; 해설 수선 발 H 필요 |
+| q05 | KEEP | PLAN_PENDING | GBC=ABC/3, G′BD=GBC/6=ABC/18=4, AGC=24; 이중 무게중심의 넓이 분할 |
+| q06 | EXEMPT | EXEMPT | 13이 빗변이면 x²=25, x가 빗변이면 x²=313, 차 288 |
+| q07 | KEEP | PLAN_PENDING | 두 합동 직각삼각형의 빗변 13, ∠ACE=90° → 169/2; 대응 도형 전개 도움 |
+| q08 | KEEP | PLAN_PENDING | GD=4 → AD=12=외접 반지름, 넓이=144π |
+| q09 | KEEP | PLAN_PENDING | r=h/3 및 r=S/s → BC=(15+9)/2=12, DE=2BC/3=8; 내심·무게중심 동높이 |
+| q10 | EXEMPT | EXEMPT | 1부터 15까지 홀수는 8개 |
+| q11 | EXEMPT | EXEMPT | 서로 다른 학년에서 대표 1명: 5+6=11 |
+| q12 | KEEP_ABSTRACT | SOURCE_CONDITION_DEBT | 3×5=15는 경로 연결·반복 방문 없음이 전제; 기존 SVG는 3가지→5가지 추상 대응도이고 교차·중복 제한을 검증할 도로망 없음 |
+| q13 | EXEMPT | PLAN | 눈 차 1은 10칸, 차 4는 4칸 → 14/36칸(경우의 수 14) |
+| q14 | EXEMPT | EXEMPT | 10의 약수 중 주사위 눈은 1,2,5 → 확률 1/2 |
+| q15 | EXEMPT | EXEMPT | MATHEMATICS 11글자 중 A,A,E,I 총 4개 → 4/11 |
+| q16 | EXEMPT | EXEMPT | 볼펜 15자루 중 검정 6·초록 0 → 2/5 |
+| q17 | EXEMPT | EXEMPT | 서로 다른 두 주머니 4/10×5/8=1/4 |
+| q18 | EXEMPT | EXEMPT | 복원추출 여사건 1−(3/4)²=7/16 |
+| q19 | MISMATCH_EXISTING | PLAN | 정오각형 A→D는 시계 3칸; 두 눈 합 3(2가지)·8(5가지) → 7/36. 기존 그림은 A,B,C,D 네 원소 대응도: E·오각형·순환 이동이 없다 |
+| q20 | EXEMPT | PLAN | x+y≤6, |x−y|≤1인 (x,y) 7개 → 7/36 |
+| q21 | KEEP | PLAN_PENDING | 두 정사각형의 변 7·8, BE=15·EF=8 → BF=17; 해설 빗변 보조선 |
+| q22 | EXEMPT | EXEMPT | 포도맛 0개이므로 q=0, pq=0 |
+| q23 | EXEMPT | EXEMPT | 서로 다른 두 카드 조합 15개; 큰 수 짝수 2·4·6별 1+3+5=9 → 3/5 |
+| q24 | KEEP | PLAN_PENDING | 넓이48·밑변16 → 높이6, 반밑변8, 같은 변 AB=10; 해설 수선 |
+
+## 공식 제작용 plan과 이후 조치
+
+- `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q13-solution.plan.json`: 통계 6×6 경우 표, 정답지의 조건을 직접 전수 열거하여 강조칸을 계산했다.
+- `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q19-solution.plan.json`: 통계 6×6 경우 표, 정답지의 조건을 직접 전수 열거하여 강조칸을 계산했다.
+- `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q20-solution.plan.json`: 통계 6×6 경우 표, 정답지의 조건을 직접 전수 열거하여 강조칸을 계산했다.
+- `PLAN_PENDING` 각 S축은 현재 JS의 결정적 기하 관계로 별도 작성·공식 shallow/full lint가 필요하다. 이번 실행에서는 로컬 executor 연결 중단 때문에 그 단계가 미완료이고 출고 완료로 보고하지 않는다.
+- 문제 그림 오류·조건 부족은 기존 JS/SVG를 이번 범위에서 조용히 교체하지 않고 위 표에 남겼다. 해결은 해당 문항의 최소 수정 프로토콜 소유자에게 연결한다.
+- PLAN_ONLY 경계: 실제 렌더, 렌더 복구, 신규 SVG/PNG, 학생 PC·390px·A4·인쇄, 픽셀 패리티 및 게시·등록·배포는 모두 **NOT_RUN**.
