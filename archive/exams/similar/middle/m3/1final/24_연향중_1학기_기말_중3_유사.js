@@ -710,7 +710,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "이차함수 y=(x-4)²-2의 꼭짓점 (4,-2)을 표시한 해설 그림.",
+    "solutionImageCaption": "y=(x-4)²-2로 완전제곱하면 꼭짓점은 (4,-2)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -804,7 +809,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "이동 전 원점과 이동 후 꼭짓점 (3,-7)을 점선으로 연결한 포물선 해설 그림.",
+    "solutionImageCaption": "원점의 꼭짓점이 오른쪽 3, 아래로 7만큼 이동하여 (3,-7)이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -945,7 +955,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 두 x절편 (2,0), (6,0)과 점 (5,-3)을 표시한 해설 그림.",
+    "solutionImageCaption": "두 x절편 2,6으로 정한 y=(x-2)(x-6)은 점 (5,-3)을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1074,6 +1089,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "a=1일 때 이차함수의 두 x절편이 -1과 5이고 꼭짓점이 (2,-9)인 예시 해설 그림.",
+    "solutionImageCaption": "a=1인 예에서 x절편 -1과 5는 축 x=2에서 각각 거리 3이고 꼭짓점은 (2,-9)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중3_유사/q23-solution.plan.json"
   }
 ];
