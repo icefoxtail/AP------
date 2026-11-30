@@ -554,5 +554,5 @@ test("catalog shards: when they cannot be built the package, its identity and th
   assert.equal(report.catalogShards.status, "SKIPPED");
   assert.equal(report.inventory.some(entry => entry.path.startsWith("archive/data/archive2-catalog-shards-v1/")), false);
   assert.equal(warnings.length, 2, "one warning from the identity probe, one from the build");
-  assert.match(warnings[0], /^::warning title=Catalog shards skipped::/);
+  assert.match(warnings[0], /^::warning title=Optional catalog shards skipped::/);
 });
