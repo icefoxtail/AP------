@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -2,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=-(x-3)^2+9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "5",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "s2",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "s3",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "문제: 최적이 아닌 예시 직사각형 ABCD와 포물선. 최대값 비노출.",
+  "accessibilityDescription": "최적이 아닌 예시 직사각형 ABCD와 포물선. 최대값 비노출.",
+  "sourceQuote": "$\\square\\mathrm{ABCD}$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-(x-3)^2+9의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "문제에 주어진 점과 도형의 상대적 위치(미지 좌표·정답은 가림)",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최적이 아닌 예시 직사각형 ABCD와 포물선. 최대값 비노출"
+  ]
+}
