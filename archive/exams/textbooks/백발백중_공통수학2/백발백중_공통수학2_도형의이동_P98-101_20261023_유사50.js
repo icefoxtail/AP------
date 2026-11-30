@@ -3333,7 +3333,7 @@ window.questionBank = [
       "도형의 이동 P98~101"
     ],
     "wide": false,
-    "content": "좌표평면 위의 두 점 $A(-2, 1), B(3, 4)$와 직선 $y = x$ 위의 점 $P_0$에 대하여 $\\\\overline{AP_0} + \\\\overline{BP_0}$이 최소일 때, 직선 $AP_0$을 직선 $y = x$에 대하여 대칭이동한 직선이 점 $(k, 7)$을 지난다. 실수 $k$의 값은?",
+    "content": "좌표평면 위의 두 점 $A(-2, 1), B(3, 4)$와 직선 $y = x$ 위의 점 $P_0$에 대하여 $\\overline{AP_0} + \\overline{BP_0}$이 최소일 때, 직선 $AP_0$을 직선 $y = x$에 대하여 대칭이동한 직선이 점 $(k, 7)$을 지난다. 실수 $k$의 값은?",
     "choices": [
       "$1$",
       "$2$",
@@ -3342,7 +3342,7 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "④",
-    "solution": "[1단계: 조건] 좌표평면 위의 두 점 $A(-2, 1), B(3, 4)$와 직선 $y = x$ 위의 점 $P_0$에 대하여 $\\\\overline{AP_0} + \\\\overline{BP_0}$이 최소일 때, 직선 $AP_0$을 직선 $y = x$에 대하여 대칭이동한 직선이 점 $(k, 7)$을 지난다. 실수 $k$의 값은?\n[2단계: 핵심 개념] 반사 직선과 미정계수. $A(-2,1)$을 $y=x$에 대칭하면 $A\\prime(1,-2)$이다.\n[3단계: 계산] $A\\prime B$의 기울기는 $\\frac{4+2}{(3-1)}=3$, 직선은 $y=3x-5$. $y=x$와 $P_0(\\frac{5}{2},\\frac{5}{2})$에서 만나고 선분 내부이다. $7=3k-5$에서 $k=4$.\n[4단계: 보기·오답 경로] 반사한 직선의 기울기는 3이며 $P_0$가 실제 최단 경로 위에 있다. 다섯 선지 중 $4$과 같은 것은 ④ 하나뿐이다.\n[5단계: 결론] 정답 ④ $4$.",
+    "solution": "[1단계: 조건] 좌표평면 위의 두 점 $A(-2, 1), B(3, 4)$와 직선 $y = x$ 위의 점 $P_0$에 대하여 $\\overline{AP_0} + \\overline{BP_0}$이 최소일 때, 직선 $AP_0$을 직선 $y = x$에 대하여 대칭이동한 직선이 점 $(k, 7)$을 지난다. 실수 $k$의 값은?\n[2단계: 핵심 개념] 반사 직선과 미정계수. $A(-2,1)$을 $y=x$에 대칭하면 $A\\prime(1,-2)$이다.\n[3단계: 계산] $A\\prime B$의 기울기는 $\\frac{4+2}{(3-1)}=3$, 직선은 $y=3x-5$. $y=x$와 $P_0(\\frac{5}{2},\\frac{5}{2})$에서 만나고 선분 내부이다. $7=3k-5$에서 $k=4$.\n[4단계: 보기·오답 경로] 반사한 직선의 기울기는 3이며 $P_0$가 실제 최단 경로 위에 있다. 다섯 선지 중 $4$과 같은 것은 ④ 하나뿐이다.\n[5단계: 결론] 정답 ④ $4$.",
     "difficultyBucket": 3,
     "L1": "공통수학2",
     "L2": "도형의 방정식",
@@ -3384,9 +3384,11 @@ window.questionBank = [
     "problemImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P101-Q18-T1-R2-problem.svg",
     "problemImageAlt": "문제 도형",
     "problemImageSize": "large",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P101-Q18-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/q45-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P101-Q18-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "A(-2,1)를 y=x에 대하여 대칭한 A′(1,-2)과 B(3,4)를 잇는 직선이 y=x와 만나는 최소 경로의 점 P는 (5/2,5/2)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "A를 y=x에 대칭한 점과 B를 이어, 최단 거리에서의 점 P를 구한다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P101-Q18-S1-R2",
