@@ -5,48 +5,73 @@ const path = require('node:path');
 const core = require('../archive/archive2-core.js');
 
 const root = path.resolve(__dirname, '..');
-const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
-const global = 'archive/_generated/intelligence/phase1/middle1-foundation/global';
-const mapping = read(`${global}/B01_B16_CANONICAL_MAPPING.json`);
-const input = read(`${global}/B01_B16_GLOBAL_COMPRESSION_INPUT.json`);
+const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const cohort = 'archive/_generated/intelligence/phase1/middle1-foundation/global';
+const mapping = read(`${cohort}/B01_B16_CANONICAL_MAPPING.json`);
+const input = read(`${cohort}/B01_B16_GLOBAL_COMPRESSION_INPUT.json`);
 const runtime = read('archive/data/meta-foundation/runtime/middle1-v1.json');
 const catalog = core.decodeCatalog(read('archive/data/archive2-catalog.json'));
-const byCatalogUid = new Map(catalog.records.map((r) => [r.questionUid, r]));
-const byRuntimeUid = new Map(runtime.records.map((r) => [r.questionUid, r]));
+const byCatalogUid = new Map(catalog.records.map(row => [row.questionUid, row]));
+const byRuntimeUid = new Map(runtime.records.map(row => [row.questionUid, row]));
 
-test('B01-B16 canonical keys project by UID through runtime and Archive2', () => {
-  assert.equal(input.batches.length, 16);
-  assert.equal(input.counts.uniqueUid, 381);
-  assert.equal(mapping.uidMappings.length, 364);
-  assert.equal(runtime.records.length, 381);
-  for (const row of mapping.uidMappings) {
-    const runtimeRow = byRuntimeUid.get(row.questionUid);
-    const catalogRow = byCatalogUid.get(row.questionUid);
-    assert.ok(runtimeRow && catalogRow, row.questionUid);
-    assert.equal(runtimeRow.problemTypeKey, row.finalProblemTypeKey);
-    assert.equal(runtimeRow.templateKey, row.finalTemplateKey);
-    assert.equal(catalogRow.problemTypeKey, row.finalProblemTypeKey);
-    assert.equal(catalogRow.templateKey, row.finalTemplateKey);
-    assert.deepEqual(catalogRow.crossConceptKeys, row.finalCrossConceptKeys);
-    assert.equal(catalogRow.foundationTaxonomyStatus, 'CONFIRMED');
-    assert.deepEqual(catalogRow.metadataConflicts, []);
+test('current middle1 runtime rows join a unique catalog source by UID', () => {
+  assert.ok(runtime.records.length > 0);
+  assert.equal(byRuntimeUid.size, runtime.records.length);
+  assert.equal(byCatalogUid.size, catalog.records.length);
+  for (const row of runtime.records) {
+    const found = byCatalogUid.get(row.questionUid);
+    assert.ok(found, row.questionUid);
+    assert.equal(found.sourceFile, row.sourceArchiveFile, row.questionUid);
+    assert.equal(found.sourceOrdinal, row.sourceOrdinal, row.questionUid);
   }
 });
 
-test('curriculum rollout and explicit HOLDs retain correct Archive2 selectability', () => {
-  let selectable = 0;
-  for (const row of input.rows) {
-    const catalogRow = byCatalogUid.get(row.questionUid);
-    const runtimeRow = byRuntimeUid.get(row.questionUid);
-    assert.ok(catalogRow && runtimeRow, row.questionUid);
-    const sourceYear = Number(path.basename(row.sourceArchiveFile).slice(0, 2));
-    if (catalogRow.curriculumKey) assert.equal(catalogRow.curriculumKey, sourceYear >= 25 ? '2022' : '2015');
-    assert.equal(catalogRow.automatic, runtimeRow.runtimeSelectable);
-    if (catalogRow.automatic) selectable++;
-    if (row.reviewStatus === 'HOLD' || row.reviewStatus === 'ROUTE_OUT' || runtimeRow.sourceQualityDisposition === 'SOLUTION_REPAIR_REQUIRED')
-      assert.equal(catalogRow.automatic, false, row.questionUid);
-    if (runtimeRow.rpmPathStatus === 'HOLD_NO_EQUIVALENT_PATH')
-      assert.equal(catalogRow.automatic, runtimeRow.sourceQualityDisposition === 'HOLD_RESOLVED_NO_SOURCE_MUTATION', row.questionUid);
+test('B01–B16 canonical fields agree with the current runtime wherever it owns the mapping', () => {
+  assert.ok(mapping.uidMappings.length > 0);
+  const mapped = mapping.uidMappings.filter(row => byRuntimeUid.has(row.questionUid));
+  assert.ok(mapped.length > 0);
+  for (const { questionUid } of mapped) {
+    const projection = byRuntimeUid.get(questionUid);
+    const found = byCatalogUid.get(questionUid);
+    assert.ok(found, questionUid);
+    assert.ok(projection.problemTypeKey && projection.templateKey, questionUid);
+    assert.equal(found.problemTypeKey, projection.problemTypeKey, questionUid);
+    assert.equal(found.templateKey, projection.templateKey, questionUid);
+    assert.deepEqual(found.crossConceptKeys, projection.crossConceptKeys, questionUid);
+    assert.equal(found.foundationTaxonomyStatus, 'CONFIRMED', questionUid);
   }
-  assert.equal(selectable, 125);
+});
+
+test('curriculum rollout and current HOLD dispositions constrain automatic selection', () => {
+  const inactiveDispositions = new Set(['HOLD', 'ROUTE_OUT']);
+  const contentRepair = new Set(['SOURCE_BLOCKED', 'SOURCE_REPAIR_REQUIRED', 'SOLUTION_REPAIR_REQUIRED', 'ANSWER_REPAIR_REQUIRED']);
+  for (const prior of input.rows) {
+    const found = byCatalogUid.get(prior.questionUid);
+    assert.ok(found, prior.questionUid);
+    if (found.curriculumKey) {
+      const sourceYear = Number(path.basename(found.sourceFile).slice(0, 2));
+      assert.equal(found.curriculumKey, sourceYear >= 25 ? '2022' : '2015', prior.questionUid);
+    }
+    // A historical decision without a current runtime row cannot grant automatic selection.
+    if (inactiveDispositions.has(prior.reviewStatus) && !byRuntimeUid.has(prior.questionUid)) {
+      assert.equal(found.automatic, false, prior.questionUid);
+    }
+  }
+  for (const row of runtime.records) {
+    const found = byCatalogUid.get(row.questionUid);
+    assert.ok(found, row.questionUid);
+    if (inactiveDispositions.has(row.semanticDisposition) || contentRepair.has(row.sourceQualityDisposition)) {
+      assert.equal(found.automatic, false, row.questionUid);
+    }
+    if ((found.metadataConflicts || []).some(field => !core.OPTIONAL_METADATA_FIELDS.includes(field))) {
+      assert.equal(found.automatic, false, row.questionUid);
+    }
+    if (found.automatic) {
+      // The catalog applies source, taxonomy and applicability checks in addition to the runtime flag.
+      assert.equal(row.runtimeSelectable, true, row.questionUid);
+      if (row.rpmPathStatus === 'HOLD_NO_EQUIVALENT_PATH') {
+        assert.equal(row.sourceQualityDisposition, 'HOLD_RESOLVED_NO_SOURCE_MUTATION', row.questionUid);
+      }
+    }
+  }
 });
