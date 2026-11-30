@@ -1,0 +1,46 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" } ] },
+        "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [ { "kind": "integer", "value": "3" }, { "kind": "integer", "value": "4" } ] },
+        "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k5", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["C"],
+        "args": { "radius": { "kind": "integer", "value": "5" } },
+        "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["O", "C"],
+  "displayLines": [],
+  "displayCircles": ["k5"],
+  "displaySegments": [ { "id": "sCO", "refs": ["C", "O"] } ],
+  "coordinateLabels": ["O", "C"],
+  "coordinateCanvas": { "width": 600, "height": 480 },
+  "caption": "제외 경계 k=5에서 중심 C(3,4)인 원이 원점 O를 지나 두 좌표축의 교점이 중복된다.",
+  "accessibilityDescription": "x축, y축과 중심 C(3,4), 반지름 5인 원을 표시한다. 원점 O(0,0)는 원 위에 있으며 두 축이 공유하는 교점이므로 별개의 교점으로 두 번 셀 수 없다.",
+  "sourceQuote": "원점이 원 위에 있는 조건은",
+  "sourceConditions": [
+    { "id": "circle_equation", "condition": "원의 방정식 (x-3)^2+(y-4)^2=k^2, k>0은 중심 (3,4)와 반지름 k로 표현된다.", "mappedTo": ["mathPlan.nodes[1].args.coordinates", "mathPlan.nodes[2].inputs", "mathPlan.nodes[2].args.radius"] },
+    { "id": "origin_boundary", "condition": "원점에서의 중심 거리 sqrt(3^2+4^2)=5이므로 k=5에서 원점 O가 원 위에 놓인다.", "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[2]", "displayCircles", "displaySegments[0]"] },
+    { "id": "axes_overlap", "condition": "이 경계 그림의 k=5 원에서 O는 x축과 y축의 공통점이자 원 위의 점이므로 두 축과의 교점을 합칠 때 O를 두 번 세지 않는다.", "mappedTo": ["mathPlan.realization.recipeId", "displayPoints", "coordinateLabels", "displayCircles"] }
+  ],
+  "newVisualInformation": [
+    "기존 k=6 일반 사례의 해설 SVG와 달리 제외해야 하는 k=5의 원을 실제 CIRCLE_CENTER_RADIUS로 구성한다.",
+    "두 축의 공통점 O(0,0)가 반지름 CO=5인 원 위에 놓이는 경계를 실제 도형과 선분으로 보인다."
+  ]
+}
