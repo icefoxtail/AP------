@@ -1,0 +1,43 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 정수",
+        "pieces": [
+          {
+            "lo": { "value": "-8", "state": "OPEN" },
+            "hi": { "value": "1", "state": "OPEN" }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "서로 다른 두 근이 모두 2 미만" },
+  "caption": "서로 다른 두 실근이 모두 2보다 작을 조건은 -8<a<1이다. 양 끝을 제외한 정수 a는 -7부터 0까지 여덟 개이다.",
+  "accessibilityDescription": "수직선에서 마이너스 8과 1은 열린 끝점이고 그 사이의 정수 마이너스 7부터 0까지 여덟 개가 해집합 안에 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "distinct-real-roots",
+      "condition": "D=4-4a>0이므로 서로 다른 두 실근을 갖는 조건은 a<1",
+      "mappedTo": ["numberLine.rows[0].pieces[0].hi", "numberLine.rows[0].pieces[0].hi.state"]
+    },
+    {
+      "id": "both-roots-below-two",
+      "condition": "축 x=-1<2이고 f(2)=8+a>0이므로 두 실근이 모두 2보다 작으려면 a>-8",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].lo.state"]
+    },
+    {
+      "id": "integer-count",
+      "condition": "-8<a<1 안의 정수는 -7,-6,-5,-4,-3,-2,-1,0의 여덟 개",
+      "mappedTo": ["numberLine.rows[0].integerPoints", "numberLine.rows[0].pieces[0]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG가 보여 주는 포물선의 경계 사례와 별개로, 매개변수 a의 가능한 구간을 하나의 수직선에 나타낸다.",
+    "-8과 1의 열린 끝점 및 그 사이 정수 여덟 개를 같은 눈금에서 직접 확인하게 한다."
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "9"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "sub",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "9"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lineBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lineBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sHC",
+      "refs": [
+        "H",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aC",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "value": 60,
+        "label": "60",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "6",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "h",
+        "ownerSegment": "sAH",
+        "text": "h"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 360
+  },
+  "rightAngles": [
+    {
+      "id": "rAH",
+      "refs": [
+        "A",
+        "H",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "caption": "해설 그림: 꼭짓점 A에서 BC로 내린 수선 AH가 만든 두 직각삼각형과 높이 h를 보여 준다.",
+  "accessibilityDescription": "꼭짓점 A에서 BC로 내린 수선 AH가 만든 두 직각삼각형과 높이 h를 보여 준다.",
+  "newVisualInformation": [
+    "꼭짓점 A에서 BC로 내린 수선 AH가 만든 두 직각삼각형과 높이 h를 보여 준다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "삼각형 $ABC$에서 $\\angle B = 45^\\circ, \\angle C = 60^\\circ, \\overline{BC} = 6\\text{ cm}$일 때, 선분 $\\overline{AB}$의 길이는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "꼭짓점 $A$에서 변 $BC$에 내린 수선의 발을 $H$라 하고, 수선의 길이를 $\\overline{AH} = h\\text{ cm}$라 하자. 직각삼각형 $ABH$에서 $\\angle B = 45^\\circ$이므로 직각이등변삼각형이다. $$\\overline{BH} = h$$ 직각삼각형 $ACH$에서 $\\angle C = 60^\\circ$이므로 $$\\overline{CH} = \\dfrac{h}{\\tan 60^\\circ} = \\dfrac{h}{\\sqrt{3}}$$ 선분 $\\overline{BC} = \\overline{BH} + \\overline{CH} = 6$이므로 $$h + \\dfrac{h}{\\sqrt{3}} = 6$$ 양변에 $\\sqrt{3}$을 곱하면 $$(\\sqrt{3} + 1)h = 6\\sqrt{3}$$ $$h = \\dfrac{6\\sqrt{3}}{\\sqrt{3} + 1} = \\dfrac{6\\sqrt{3}(\\sqrt{3} - 1)}{2} = 3(3 - \\sqrt{3}) = 9 - 3\\sqrt{3}\\text{ cm}$$ 직각삼각형 $ABH$에서 $\\overline{AB}$는 빗변이므로 $$\\overline{AB} = \\sqrt{2}h = \\sqrt{2}(9 - 3\\sqrt{3}) = 9\\sqrt{2} - 3\\sqrt{6}\\text{ cm}$$ 따라서 정답은 ③이다.",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "sourceQuote": "꼭짓점 $A$에서 변 $BC$에 내린 수선의 발을 $H$라"
+}

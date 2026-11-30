@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -2,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=-x^2+6x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "12",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": false
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "s2",
+          "from": "O",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "문제: 삼각형 ABO의 경계와 포물선. 넓이 답 비노출.",
+  "accessibilityDescription": "삼각형 ABO의 경계와 포물선. 넓이 답 비노출.",
+  "sourceQuote": "$y = -x^2 + 6x + 3$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-x^2+6x+3의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "문제에 주어진 점과 도형의 상대적 위치(미지 좌표·정답은 가림)",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 ABO의 경계와 포물선. 넓이 답 비노출"
+  ]
+}

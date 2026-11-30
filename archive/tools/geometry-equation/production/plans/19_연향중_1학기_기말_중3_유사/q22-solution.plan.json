@@ -1,0 +1,15 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-3,5,-7,13],
+    "curves":[
+      {"id":"f","kind":"Y_OF_X","coefficients":["8","0","-1"],"domain":["-3","15/4"],"label":"y=-x^2+8"},
+      {"id":"g","kind":"Y_OF_X","coefficients":["2","-4","1"],"domain":["-3/2","5"],"label":"y=x^2-4x+2"},
+      {"id":"line","kind":"LINE","coefficients":["5","-2"],"domain":["-2","4"],"label":"y=-2x+5"}
+    ],"axisTickValues":{"x":[],"y":[]},
+    "overlays":{"points":[{"id":"A","x":"-1","y":"7","coordinates":true},{"id":"B","x":"3","y":"-1","coordinates":true}]}},
+  "caption":"해설: 두 포물선의 교점 (-1,7), (3,-1)은 모두 직선 y=-2x+5 위에 있다.",
+  "accessibilityDescription":"두 포물선과 직선 한 개가 동일한 두 교점 A와 B를 지나도록 그려진 그래프이다.",
+  "sourceQuote":"두 교점이 직선 $y = -2x + 5$ 위에 있을 때",
+  "sourceConditions":[{"id":"intersections","condition":"연립해 (-1,7)과 (3,-1), 이에 맞춘 a=1,b=-4","mappedTo":["graphPlan.curves","graphPlan.overlays.points"]}],
+  "newVisualInformation":["직선과 두 포물선이 공유하는 두 교점"]
+}

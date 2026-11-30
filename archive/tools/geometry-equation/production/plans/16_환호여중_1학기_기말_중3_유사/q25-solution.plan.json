@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -6,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=-x^2+4x+3"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-6",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=3x^2-6x+1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "M",
+          "x": "2",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "m",
+          "x": "1",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "한 그래프의 최댓값 7과 다른 그래프의 최솟값 −2를 같은 좌표평면에서 읽는다.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점은 (2,7), 위로 열린 포물선의 꼭짓점은 (1,−2)이다.",
+  "sourceQuote": "서술형4. 이차함수 $y = -x^2 + 4x + 3$의 최댓값을 $M$, 이차함수 $y = 3x^2 - 6x + 1$의 최솟값을",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-x^2+4x+3",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=3x^2-6x+1",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "한 그래프의 최댓값 7과 다른 그래프의 최솟값 −2를 같은 좌표평면에서 읽는다."
+  ]
+}

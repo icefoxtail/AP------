@@ -21,11 +21,11 @@
     { "id": "q1", "points": ["R", "Q", "P", "S"], "fill": "NONE" }
   ],
   "caption": "네 점 P, Q, R, S에서 만나는 포물선 C₁과 쌍곡선 C₂ 및 한 직선 위의 세 점 S, F, Q.",
-  "accessibilityDescription": "포물선 C₁과 두 초점 F, F'을 갖는 쌍곡선 C₂가 네 점 P, Q, R, S에서 만나고, 세 점 S, F, Q가 한 직선 위에 있으며 사각형 RQPS의 내부가 칠해져 있다.",
-  "sourceQuote": "포물선 C1과 쌍곡선 C2가 서로 다른 네 점에서 만나고... 세 점 S, F, Q가 한 직선 위에 있고... 사각형 RQPS",
+  "accessibilityDescription": "포물선 C₁과 두 초점 F, F'을 갖는 쌍곡선 C₂가 네 점 P, Q, R, S에서 만나고, 세 점 S, F, Q가 한 직선 위에 있으며 사각형 RQPS의 윤곽선만 표시된다.",
+  "sourceQuote": "포물선 $C_1$과 두 초점이 $F(c,0)$",
   "sourceConditions": [
-    { "id": "c1", "condition": "포물선 C1과 쌍곡선 C2가 네 점 P, Q, R, S에서 만나며 세 점 S, F, Q가 일직선이다.", "mappedTo": ["conics", "P", "Q", "R", "S", "l"] },
-    { "id": "c2", "condition": "사각형 RQPS", "mappedTo": ["q1"] }
+    { "id": "c1", "condition": "포물선 C1과 쌍곡선 C2가 네 점 P, Q, R, S에서 만나며 세 점 S, F, Q가 일직선이다.", "mappedTo": ["conics","points","lines","polygons"] },
+    { "id": "c2", "condition": "사각형 RQPS", "mappedTo": ["conics","points","lines","polygons"] }
   ],
   "newVisualInformation": ["주어진 조건을 만족하는 포물선 C₁, 쌍곡선 C₂와 등변사다리꼴 RQPS의 위치를 나타낸 문제 그림이다."]
 }

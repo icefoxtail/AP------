@@ -1,0 +1,29 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [48, 56, 52, 60, 64, 45, 54, 50],
+    "xTitle": "몸무게(kg)",
+    "marks": {
+      "medianLine": { "value": "53", "label": "중앙값" }
+    }
+  },
+  "caption": "8명의 몸무게를 점으로 나타내어 가운데 두 값 52와 54 사이에 중앙값 53kg을 표시한 해설 그림",
+  "accessibilityDescription": "8명의 몸무게를 작은 값부터 정렬해 점으로 나타낸다. 가운데 두 값 52와 54 사이에 중앙값 53의 세로선이 있다.",
+  "sourceConditions": [
+    { "id": "source_count", "condition": "몸무게 자료 8개", "mappedTo": "chart.values" },
+    { "id": "source_45", "condition": "45kg", "mappedTo": "chart.values[5]" },
+    { "id": "source_48", "condition": "48kg", "mappedTo": "chart.values[0]" },
+    { "id": "source_50", "condition": "50kg", "mappedTo": "chart.values[7]" },
+    { "id": "source_52", "condition": "52kg", "mappedTo": "chart.values[2]" },
+    { "id": "source_54", "condition": "54kg", "mappedTo": "chart.values[6]" },
+    { "id": "source_56", "condition": "56kg", "mappedTo": "chart.values[1]" },
+    { "id": "source_60", "condition": "60kg", "mappedTo": "chart.values[3]" },
+    { "id": "source_64", "condition": "64kg", "mappedTo": "chart.values[4]" },
+    { "id": "derived_median", "condition": "중앙값 (52+54)/2=53", "mappedTo": "chart.marks.medianLine" }
+  ],
+  "newVisualInformation": [
+    "8개 몸무게 각각의 순서와 값 사이 간격을 점 하나당 학생 한 명으로 보여 준다.",
+    "자료가 짝수 개일 때 중앙값이 4번째와 5번째 값 사이에 있음을 선으로 보여 준다."
+  ]
+}

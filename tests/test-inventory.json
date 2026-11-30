@@ -51,6 +51,7 @@
   {
    "job": ".github/workflows/archive-stage-validator.yml",
    "match": [
+    "archive/tools/archive-stage-validator-artifact-v2.test.mjs",
     "tests/archive-codex-closeout-v2.test.mjs",
     "tests/archive-gpt-closeout-v2.test.mjs",
     "tests/archive-repair-alive-v2.test.mjs",
@@ -185,8 +186,10 @@
    "match": [
     "tests/generated-meta-backfill.test.cjs",
     "tests/generated-meta-browse-aliases.test.cjs",
+    "tests/meta-foundation-middle1-b01-b16-promotion.test.cjs",
     "tests/problem-bank-meta-consumers.test.cjs",
-    "tests/problem-bank-meta.test.cjs"
+    "tests/problem-bank-meta.test.cjs",
+    "tests/sealed-crosswalk-digest-registry.test.cjs"
    ]
   },
   {
@@ -302,16 +305,6 @@
    "detail": "통과하지만 켜지 않음 — 실행 시간이 30초를 넘음(50.7초, 두 번째 26.6초)"
   },
   {
-   "match": "archive/tools/archive-stage-validator-artifact-v2.test.mjs",
-   "local": {
-    "result": "pass",
-    "mode": "메타 조립 후 node --test",
-    "signature": "16개 검사 통과"
-   },
-   "reason": "pending",
-   "detail": "메타 조립 후 16개 통과. 전체 실행에 넣기 전에 Stage Validator 워크플로와의 중복 및 실행 소요 시간을 확인한다."
-  },
-  {
    "match": "archive/tools/meta-foundation/rpm-primary-high-school-semantic-regression.test.mjs",
    "local": {
     "result": "fail",
@@ -389,17 +382,6 @@
    "detail": "지금 돌리면 실패(분류: 환경 요인 추정(python)) — ✖ Python deterministic numeric generation: quantifier-negation (752.1407ms)"
   },
   {
-   "match": "archive/tools/pipeline-core/tests/gold-work-batch.test.mjs",
-   "local": {
-    "result": "pass",
-    "ms": 9600,
-    "mode": "node --test",
-    "signature": "Error: Command failed: git rev-parse refs/heads/main"
-   },
-   "reason": "fails-now",
-   "detail": "PC에서는 통과하지만 CI에서는 실패(분류: 환경 요인) — Command failed: git rev-parse refs/heads/main (PR 체크아웃에는 로컬 main 브랜치가 없다). 2026-11-24에 켰다가 되돌림."
-  },
-  {
    "match": "archive/tools/pipeline-core/tests/integration.test.mjs",
    "local": {
     "result": "fail",
@@ -444,18 +426,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 시간 초과(분류: 시간 초과) — 120초 제한 초과"
-  },
-  {
-   "match": "tests/apmath-scheduled-routing.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 512,
-    "mode": "node --test",
-    "signature": "Cannot find package '@cloudflare/puppeteer'",
-    "envFactor": "의존 패키지 없음(이 PC 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find package '@cloudflare/puppeteer'"
   },
   {
    "match": "tests/archive-adjacent-math-readability.test.mjs",
@@ -538,17 +508,6 @@
    },
    "reason": "fails-now",
    "detail": "메타 조립 후에도 미분류 행이 시험 fixture에만 있다는 이전 Phase 3 가정에 실패한다."
-  },
-  {
-   "match": "tests/archive-hierarchical-classification-v1.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 379,
-    "mode": "node --test",
-    "signature": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
   },
   {
    "match": "tests/archive-hyocheon-2026-1final-matrix-regression.test.mjs",
@@ -657,17 +616,6 @@
    "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find module 'playwright'"
   },
   {
-   "match": "tests/archive-wangun-q16-layout.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 284,
-    "mode": "node --test",
-    "signature": "✖ 2025 왕운중 중2 2학기 중간 16번은 half 도형 크기를 사용한다 (4.6174ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ 2025 왕운중 중2 2학기 중간 16번은 half 도형 크기를 사용한다 (4.6174ms)"
-  },
-  {
    "match": "tests/archive2-basic-scope-display.test.cjs",
    "local": {
     "result": "pass",
@@ -676,18 +624,6 @@
    },
    "reason": "pending",
    "detail": "화면 VM과 등록 팩 대조를 갱신한 뒤 전부 통과했다. 부모 링크 확인 자체가 33.9초여서 전체 실행 편입 전 실행 비용 검토가 남아 있다."
-  },
-  {
-   "match": "tests/archive2-entry-qpp.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 373,
-    "mode": "node --test",
-    "signature": "ERR_MODULE_NOT_FOUND]: Cannot find package '@cloudflare/puppeteer' imported from apmath/worker-backup/worker/routes/exam-pdf.js",
-    "envFactor": "의존 패키지 또는 Windows 경로 문제(이 PC의 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — ERR_MODULE_NOT_FOUND]: Cannot find package '@cloudflare/puppeteer' imported from apmath/worker-backup/worker/routes/exam-pdf.js"
   },
   {
    "match": "tests/archive2-preview-responsive.test.cjs",
@@ -733,18 +669,6 @@
    "detail": "통과하지만 켜지 않음 — 2026-10-11 실행 기록 하나(커밋·run id 고정)에 대한 일회성 검사, 진단 파일이 없으면 건너뜀"
   },
   {
-   "match": "tests/clinic-grade-recent-month-worker.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 436,
-    "mode": "node --test",
-    "signature": "Cannot find module 'miniflare'",
-    "envFactor": "의존 패키지 또는 Windows 경로 문제(이 PC의 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find module 'miniflare'"
-  },
-  {
    "match": "tests/assessment-m1-diagnostic-packs.test.js",
    "local": {
     "result": "pass",
@@ -775,52 +699,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ frozen legacy projections stay valid when crosswalk rows they do not depend on are added or changed (427.6148ms)"
-  },
-  {
-   "match": "tests/meta-foundation-middle1-b01-b16-promotion.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 1873,
-    "mode": "node --test",
-    "signature": "✖ B01-B16 canonical keys project by UID through runtime and Archive2 (1.8507ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ B01-B16 canonical keys project by UID through runtime and Archive2 (1.8507ms)"
-  },
-  {
-   "match": "tests/report-cohort-stats-worker.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 470,
-    "mode": "node --test",
-    "signature": "Cannot find package '@cloudflare/puppeteer'",
-    "envFactor": "의존 패키지 없음(이 PC 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find package '@cloudflare/puppeteer'"
-  },
-  {
-   "match": "tests/sealed-crosswalk-digest-registry.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 18442,
-    "mode": "node --test",
-    "signature": "✖ the committed registry is valid and seals the current digest of every crosswalk file (435.3312ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ the committed registry is valid and seals the current digest of every crosswalk file (435.3312ms)"
-  },
-  {
-   "match": "tests/student-portal-accessibility-auth.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 988,
-    "mode": "node --test",
-    "signature": "Cannot find module 'esbuild'",
-    "envFactor": "의존 패키지 또는 Windows 경로 문제(이 PC의 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find module 'esbuild'"
   },
   {
    "match": "tests/test_build_db_qcount.py",

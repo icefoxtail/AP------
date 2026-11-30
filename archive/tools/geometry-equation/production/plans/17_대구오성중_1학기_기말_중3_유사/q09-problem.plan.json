@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      10,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3/4"
+        ],
+        "domain": [
+          "-1",
+          "10"
+        ],
+        "label": "y=3/4x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "8",
+          "y": "9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "8",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "PB",
+          "from": "P",
+          "to": "B"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "주어진 직선 위의 P와 x축의 A, y절편 B로 만든 사다리꼴 PBOA.",
+  "accessibilityDescription": "기울기 3/4, y절편 3인 직선 위의 P와 수선의 발 A, y축 점 B 및 원점 O가 사다리꼴을 이룬다. P의 미지 좌표는 표시하지 않는다.",
+  "sourceQuote": "아래 그림과 같이 직선 $y = \\dfrac{3}{4}x + 3$ 위",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "발문에 제시된 직선 y=(3/4)x+3",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "P는 직선 위이고 A는 P에서 x축에 내린 수선의 발이며 B는 y절편, 내부 배치는 면적 48 조건을 만족한다",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "P-B-O-A 경계를 이루고 AP가 수직",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "면적을 구할 사다리꼴의 두 평행변 BO·AP와 그 간격 OA를 시각화, 미지 P 좌표 미표시"
+  ]
+}

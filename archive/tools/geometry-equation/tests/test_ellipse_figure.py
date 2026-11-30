@@ -719,7 +719,7 @@ class G2cProduceTest(unittest.TestCase):
         check(mix_plan(points=[{'id':'P','kind':'CONIC_CONIC','curves':['c1','c2'],'which':3}],lines=[]),'CONIC_INTERSECTION_INDEX_INVALID')
         check(g2c_plan(conics=[MIX_CURVES[0],{'id':'c2','kind':'CIRCLE','center':['10','10'],'rSquared':'1'}],
                        points=[{'id':'P','kind':'CONIC_CONIC','curves':['c1','c2'],'which':1}]),'CONIC_INTERSECTION_INDEX_INVALID')
-        check(g2c_plan(conics=MIX_CURVES+[{'id':'c3','kind':'CIRCLE','center':['0','0'],'rSquared':'1'}]),'CONIC_TOO_MANY_CURVES')
+        check(g2c_plan(conics=MIX_CURVES+[{'id':f'c{i}','kind':'CIRCLE','center':['0','0'],'rSquared':str(i)} for i in (3,4,5)]),'CONIC_TOO_MANY_CURVES')
         check(mix_plan(conic=MIX_CURVES[0]),'CONIC_PLAN_CONFLICT')
         check(mix_plan(ellipse={'center':['0','0']}),'CONIC_PLAN_CONFLICT')
         check(mix_plan(points=[{'id':'F','kind':'FOCUS','side':1}],lines=[]),'CONIC_CURVE_REQUIRED')
@@ -772,7 +772,7 @@ class G2cObserverTest(unittest.TestCase):
         self.assertEqual(CO.definition_errors(par,points),['CONIC_DEFINITION_MISMATCH:P'])
 
     def test_the_observer_refuses_the_same_plans_the_producer_does(self):
-        for value,code in ((g2c_plan(conics=MIX_CURVES+[{'id':'c3','kind':'CIRCLE','center':['0','0'],'rSquared':'1'}]),'CONIC_TOO_MANY_CURVES'),
+        for value,code in ((g2c_plan(conics=MIX_CURVES+[{'id':f'c{i}','kind':'CIRCLE','center':['0','0'],'rSquared':str(i)} for i in (3,4,5)]),'CONIC_TOO_MANY_CURVES'),
                            (mix_plan(conic=MIX_CURVES[0]),'CONIC_PLAN_CONFLICT'),
                            (mix_plan(points=[{'id':'F','kind':'FOCUS','side':1}],lines=[]),'CONIC_CURVE_REQUIRED'),
                            (circle_plan(points=[{'id':'Q','kind':'POINT','x':'1','y':'1'},{'id':'A','kind':'TANGENT_FROM','from':'Q','which':1}],lines=[]),'CONIC_TANGENT_FROM_INVALID'),

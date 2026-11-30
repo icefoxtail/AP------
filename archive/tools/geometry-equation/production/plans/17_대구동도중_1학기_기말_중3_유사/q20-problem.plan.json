@@ -1,0 +1,131 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -4,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=ax^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4/3",
+          "y": "8/9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "4/3",
+          "y": "8/9",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "4/3",
+          "y": "-16/9",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "-4/3",
+          "y": "-16/9",
+          "coordinates": false
+        },
+        {
+          "id": "E",
+          "x": "-4/3",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "두 포물선 사이에 ABCD 정사각형이 놓이고 E가 AD와 x축의 교점이다.",
+  "accessibilityDescription": "위쪽 두 꼭짓점 A,B는 y=ax², 아래쪽 C,D는 y=-x² 위에 있고 세로변 AD는 E에서 x축을 지난다.",
+  "sourceQuote": "그림과 같이 점 $\\mathrm{A, B}$는 이차함수 $",
+  "sourceConditions": [
+    {
+      "id": "upper",
+      "condition": "윗꼭짓점 A,B는 y=ax²에 있다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "lower",
+      "condition": "아랫꼭짓점 C,D는 y=−x²에 있다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "locations",
+      "condition": "A,B,C,D의 정사각형 조건과 E의 AE:ED=1:2 내분 관계",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "edges",
+      "condition": "네 변 AB,BC,CD,DA의 길이가 같다.",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "정사각형과 위·아래 포물선의 관계, E의 내분 위치(좌표와 계수는 미표시)"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "30",
+      "-16",
+      "4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -2,
+      6,
+      0,
+      55
+    ],
+    "axisVariable": "t",
+    "requiredPoints": [
+      {
+        "id": "M",
+        "x": 2,
+        "y": 14
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "$=4(t-2)^2+14$이다.",
+  "caption": "P=(t,t+1)일 때 AP²+BP²=4t²−16t+30=4(t−2)²+14이다. 포물선의 꼭짓점 M(2,14)가 최솟값이며, t=2일 때 P=(2,3)이다.",
+  "accessibilityDescription": "가로축 t에 대한 거리의 제곱합이 위로 열린 포물선을 이루며 꼭짓점 M(2,14)에서 최소가 된다. 기존 해설 좌표 그림과 별도로 최소점을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "squareSum",
+      "condition": "P=(t,t+1)이므로 AP²+BP²=4t²−16t+30이다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.axisVariable"
+      ]
+    },
+    {
+      "id": "vertexMinimum",
+      "condition": "제곱완성하면 4(t−2)²+14이므로 t=2에서 최솟값 14이다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 좌표 SVG가 제시한 점 A, B와 직선 y=x+1 이외에, 거리 제곱합 자체의 포물선과 최소 꼭짓점 M(2,14)을 제시한다.",
+    "꼭짓점의 가로좌표 t=2가 문제에서 구하는 P의 x좌표임을 표시한다."
+  ]
+}

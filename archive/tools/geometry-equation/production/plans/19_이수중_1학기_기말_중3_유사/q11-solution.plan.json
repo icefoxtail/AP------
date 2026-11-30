@@ -1,0 +1,73 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-3",
+      "-1",
+      "1/4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      7
+    ],
+    "viewport": [
+      -3,
+      7,
+      -5,
+      4
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": -4
+      },
+      {
+        "id": "A",
+        "x": -2,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": -3
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: 축은 x=2, 꼭짓점은 (2,-4), x절편은 -2와 6이다.",
+  "accessibilityDescription": "위로 열린 포물선에 꼭짓점, 두 x절편, y절편이 표시된다.",
+  "sourceQuote": "그래프에 대한 설명으로 올바르지 않은 것을",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=x²/4-x-3",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "V(2,-4), A(-2,0), B(6,0), C(0,-3)",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대칭축 x=2 및 절편·꼭짓점의 상대적 위치"
+  ]
+}

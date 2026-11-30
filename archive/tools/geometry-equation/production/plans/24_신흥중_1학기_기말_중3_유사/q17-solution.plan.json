@@ -1,0 +1,71 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "4",
+          "-2/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "6",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "sampleNote": "a=-2/3"
+  },
+  "caption": "경계 a=-2/3에서 그래프는 (0,0)을 지나고 x<0에서는 x축 아래에 있다.",
+  "accessibilityDescription": "경계 a=-2/3인 아래로 열린 포물선과 원점, 오른쪽 x절편을 나타낸 해설 그림.",
+  "sourceQuote": "이차함수 $y=a(x-3)^2+6$의 그래프가",
+  "sourceConditions": [
+    {
+      "id": "boundary",
+      "condition": "a=-2/3일 때 y절편 0",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "origin",
+      "condition": "경계에서 (0,0)을 지남",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점은 (3,6)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "제2사분면을 피하는 경계 포물선의 축과 절편을 보인다."
+  ]
+}

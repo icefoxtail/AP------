@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      1,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "label": "y=(x+2)^2-3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 x=−2 오른쪽에서 x가 증가하면 y도 증가한다.",
+  "accessibilityDescription": "꼭짓점 (-2,-3)과 y절편 (0,1)을 가진 위로 열린 포물선.",
+  "sourceQuote": "이차함수 $y = (x + 2)^2 - 3$의 그래프에 대",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "주어진 y=(x+2)²−3",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (-2,−3)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "intercept",
+      "condition": "y절편 (0,1)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 양쪽 가지의 증가·감소와 y절편 위치"
+  ]
+}

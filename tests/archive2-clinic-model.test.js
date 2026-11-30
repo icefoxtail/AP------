@@ -5,7 +5,7 @@ const Model = require("../archive/archive2-clinic-model.js");
 
 const clinics = () => [
   { // 반 전체에 낸 것(오늘)
-    set_id: "s1", title: "11월 오답", mode: "class", created_at: "2026-11-29 10:00:00",
+    set_id: "s1", public_set_key: "SET 공통", title: "11월 오답", mode: "class", created_at: "2026-11-29 10:00:00",
     student_packets: [
       { packet_id: "p1", packet_key: "PKT-1", student_id: "a", student_name: "가나", item_count: 5, is_submitted: 1, review_wrong_count: 2 },
       { packet_id: "p2", packet_key: "PKT-2", student_id: "b", student_name: "다라", item_count: 5, is_submitted: 0, review_wrong_count: 0 },
@@ -185,4 +185,13 @@ test('incomplete or contradictory exact result entries never fall back to the le
     assert.equal(result.scopeError, true);
     assert.deepEqual(result.examKeys, []);
   }
+});
+
+test("반 공통 인쇄는 학생별 패킷 대신 출제 묶음의 공통 사본을 연다", () => {
+  const rows = Model.flatten(clinics());
+  const [group] = Model.groupBySet(rows);
+  assert.equal(Model.commonPrintUrl(group), "../apmath/wrong_print_engine.html?set=SET%20%EA%B3%B5%ED%86%B5&mode=exam&commonCopy=1");
+  assert.equal(Model.commonPrintUrl(rows[0], "sol"), "../apmath/wrong_print_engine.html?set=SET%20%EA%B3%B5%ED%86%B5&mode=sol&commonCopy=1");
+  assert.equal(Model.commonPrintUrl(rows.find(row => row.mode === "student")), "");
+  assert.equal(Model.commonPrintUrl({ mode: "class" }), "");
 });

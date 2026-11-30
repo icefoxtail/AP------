@@ -1,0 +1,40 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "-16" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "8" }, { "kind": "expression", "op": "neg", "args": [{ "kind": "expression", "op": "mul", "args": [{ "kind": "integer", "value": "8" }, { "kind": "expression", "op": "sqrt", "args": [{ "kind": "integer", "value": "3" }] }] }] }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "H", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "expression", "op": "neg", "args": [{ "kind": "expression", "op": "mul", "args": [{ "kind": "integer", "value": "8" }, { "kind": "expression", "op": "sqrt", "args": [{ "kind": "integer", "value": "3" }] }] }] }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displaySegments": [
+    { "id": "sOA", "refs": ["O", "A"] },
+    { "id": "sOB", "refs": ["O", "B"] },
+    { "id": "sBH", "refs": ["B", "H"], "dashed": true }
+  ],
+  "displayPoints": ["O", "A", "B", "H"],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "angles": [{ "id": "aO", "refs": ["A", "O", "B"], "value": 30, "label": "30", "style": "ARC", "factRole": "GIVEN" }],
+    "expressionLabels": [
+      { "id": "lengthOA", "ownerSegment": "sOA", "text": "16", "unit": "cm", "factRole": "GIVEN" },
+      { "id": "lengthOB", "ownerSegment": "sOB", "text": "16", "unit": "cm", "factRole": "GIVEN" },
+      { "id": "height", "ownerSegment": "sOA", "text": "16-8sqrt(3)", "unit": "cm", "factRole": "CONCLUSION" }
+    ]
+  },
+  "rightAngles": [{ "id": "rH", "refs": ["O", "H", "B"] }],
+  "coordinateCanvas": { "width": 580, "height": 440 },
+  "sourceQuote": "이 추를 $30^\\circ$만큼 옆으로 잡아당겨 $B$ 지점에 오도록 했을 때",
+  "sourceConditions": [
+    { "id": "rope", "condition": "실의 길이가 $16\\text{ cm}$로 일정하므로", "mappedTo": ["mathPlan.nodes[1].args.coordinates", "mathPlan.nodes[2].args.coordinates", "planeMarks.expressionLabels[0].text"] },
+    { "id": "angle", "condition": "\\angle HOB = 30^\\circ", "mappedTo": ["planeMarks.angles[0].value"] },
+    { "id": "height", "condition": "\\overline{OH} = \\overline{OB} \\cos 30^\\circ", "mappedTo": ["mathPlan.nodes[3].args.coordinates", "planeMarks.expressionLabels[2].text"] }
+  ],
+  "newVisualInformation": ["주어진 진자 그림에 없는 B의 수평 수선 BH와 발 H, 높이 차 AH를 추가하고 OH=8√3 및 AH=16−8√3의 관계를 추적할 수 있게 한다."],
+  "caption": "추의 30도 이동에서 수선 BH를 내리면 수직 높이 차는 AH=16−8√3 센티미터이다.",
+  "accessibilityDescription": "고정점 O에서 연직 아래로 A, 오른쪽 아래로 B가 있고 OA와 OB는 각각 16센티미터이다. B에서 OA로 내린 수선의 발 H는 O와 A 사이에 있으며 각 AOB는 30도이다."
+}

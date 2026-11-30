@@ -57,6 +57,7 @@
         rows.push({
           packetId: text(packet?.packet_id),
           packetKey: text(packet?.packet_key),
+          setKey: text(clinic.public_set_key),
           setId,
           title: text(clinic.title) || "오답 클리닉",
           mode: text(clinic.mode) || "student",
@@ -133,7 +134,7 @@
     for (const row of rows || []) {
       if (!sets.has(row.setId)) {
         sets.set(row.setId, {
-          setId: row.setId, title: row.title, mode: row.mode, createdAt: row.createdAt, date: row.date,
+          setId: row.setId, setKey: row.setKey, title: row.title, mode: row.mode, createdAt: row.createdAt, date: row.date,
           targetCount: 0, submittedCount: 0, students: [],
         });
       }
@@ -148,6 +149,12 @@
 
   const packetUrl = (key, mode, base = "../apmath/") =>
     `${base}wrong_print_engine.html?packet=${encodeURIComponent(text(key))}&mode=${["exam", "ans", "sol"].includes(mode) ? mode : "exam"}`;
+
+  function commonPrintUrl(set, mode = "exam", base = "../apmath/") {
+    if (set?.mode !== "class" || !text(set.setKey)) return "";
+    const outputMode = ["exam", "ans", "sol"].includes(mode) ? mode : "exam";
+    return `${base}wrong_print_engine.html?set=${encodeURIComponent(text(set.setKey))}&mode=${outputMode}&commonCopy=1`;
+  }
 
   // APMS 출력 센터를 그 반(과 학생)으로 여는 주소. APMS가 #clinic=<반>&student=<학생>을 읽는다.
   function newClinicUrl(classId, studentId, base = "../apmath/") {
@@ -394,7 +401,7 @@
 
   return {
     issueDate, monthAgo, isOld, todayKst, scopeLabel, flatten, filterByPeriod,
-    summarizeStudents, studentRows, groupBySet, packetUrl, newClinicUrl, errorKind,
+    summarizeStudents, studentRows, groupBySet, packetUrl, commonPrintUrl, newClinicUrl, errorKind,
     buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, resolveIssuePrefill, examTakers, defaultIssueTitle, issuePlan, appendIssueRecommendations,
     gradeRoute, buildGradeData, withGradeClasses, gradeRecipientsByClass, previewPayload, issueReasonText, issueFailureText,
   };

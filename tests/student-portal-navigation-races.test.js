@@ -320,7 +320,7 @@ test('the actual service worker controller-change handler defers reload for off-
   let reloads = 0;
   let notices = 0;
   h.context.navigator = { serviceWorker: {
-    controller: {}, addEventListener: (name, callback) => listeners.set(name, callback)
+    controller: { scriptURL: 'https://student.example/apmath/student/sw.js?v=old' }, addEventListener: (name, callback) => listeners.set(name, callback)
   } };
   h.context.document.addEventListener = () => {};
   h.context.window.setInterval = () => 1;

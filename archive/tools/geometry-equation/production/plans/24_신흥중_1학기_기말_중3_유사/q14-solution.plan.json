@@ -1,0 +1,59 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-4",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-4",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "8",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=3x²-4의 꼭짓점은 (0,-4)이고 주어진 점 (2,8)을 지난다.",
+  "accessibilityDescription": "아래로 4만큼 이동한 포물선과 그 위의 점 (2,8)을 표시한 해설 그림.",
+  "sourceQuote": "이차함수 $y=ax^2$의 그래프를 $y$축의 방향으로",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "y=ax²을 아래로 4만큼 이동",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "pass",
+      "condition": "주어진 점 (2,8)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 점과 평행이동 후 꼭짓점을 같은 그래프에 놓는다."
+  ]
+}

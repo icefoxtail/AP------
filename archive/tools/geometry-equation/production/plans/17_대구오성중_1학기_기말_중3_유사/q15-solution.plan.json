@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      3,
+      -10,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "2",
+          "1/2"
+        ],
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "label": "y=1/2x^2+2x-6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "-8",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "-6",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "축 x=-2와 점 (2,0)을 이용한 그래프.",
+  "accessibilityDescription": "y=(x+2)²/2-8의 꼭짓점은 (-2,-8)이고 (2,0)을 지나며 y절편은 -6이다.",
+  "sourceQuote": "이차함수 $y = \\dfrac{1}{2}x^2 + bx + c$의 그",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "축 x=-2, 점 (2,0) 만족",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "y=(x+2)²/2-8의 꼭짓점은 (-2,-8)이고 (2,0)을 지나며 y절편은 -6이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "축·지나는 점·y절편의 위치를 통해 b=2,c=-6 계산 설명"
+  ]
+}

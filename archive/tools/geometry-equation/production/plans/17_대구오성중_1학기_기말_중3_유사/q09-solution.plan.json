@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      10,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3/4"
+        ],
+        "domain": [
+          "-1",
+          "10"
+        ],
+        "label": "y=3/4x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "8",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "8",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PB",
+          "from": "P",
+          "to": "B"
+        },
+        {
+          "id": "BO",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "사다리꼴의 높이 OA=8, 평행변 BO=3과 AP=9.",
+  "accessibilityDescription": "P(8,9), A(8,0), B(0,3), O(0,0)이 이루는 사다리꼴로 (3+9)×8/2=48을 확인한다.",
+  "sourceQuote": "아래 그림과 같이 직선 $y = \\dfrac{3}{4}x + 3$ 위",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "y=3/4x+3 위에서 P를 구함",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "P(8,9), A(8,0), B(0,3), O(0,0)이 이루는 사다리꼴로 (3+9)×8/2=48을 확인한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "P(8,9), A(8,0), B(0,3), O(0,0)이 이루는 사다리꼴로 (3+9)×8/2=48을 확인한다.",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "BO=3, AP=9, OA=8을 위치와 좌표로 확인하고 면적 48의 사다리꼴을 재구성"
+  ]
+}

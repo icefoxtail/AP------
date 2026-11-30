@@ -1,0 +1,14 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"problem",
+  "graphPlan":{"family":"multi-curve","viewport":[-3,8,-7,22],
+    "curves":[{"id":"f","kind":"Y_OF_X","coefficients":["5","-6","1"],"domain":["-2","7"],"label":"y=ax^2+bx+c"}],
+    "axisTickValues":{"x":["3"],"y":["-4","5"]},
+    "overlays":{"points":[{"id":"V","x":"3","y":"-4","coordinates":false},{"id":"I","x":"0","y":"5","coordinates":false}]}},
+  "caption":"문제: 축과 눈금에서 꼭짓점과 y절편을 읽는 포물선. 계수와 소문항 답은 표기하지 않는다.",
+  "accessibilityDescription":"위로 열린 포물선의 꼭짓점과 y절편은 축의 눈금으로 읽을 수 있으며 계수와 소문항 답은 표기하지 않았다.",
+  "sourceQuote":"아래의 이차함수 $y = ax^2 + bx + c$의 그래프를 보고",
+  "sourceConditions":[
+    {"id":"picture","condition":"기존 레거시 q20 plan의 꼭짓점 (3,-4), y절편 (0,5); 현행 JS의 그림 링크는 부재","mappedTo":["graphPlan.curves[0]","graphPlan.axisTickValues","graphPlan.overlays.points"]}
+  ],
+  "newVisualInformation":["문제에서 읽도록 요구하는 포물선의 개형과 눈금; a,b,c와 소문항 정답 라벨 없음"]
+}

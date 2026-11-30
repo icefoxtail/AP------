@@ -377,8 +377,8 @@
             probe.remove();
         }
     }
-    async function fitAnswerPages(area, render, typeset) {
-        for (const perPage of [32, 24, 16]) {
+    async function fitAnswerPages(area, render, typeset, pageSizes = [32, 24, 16]) {
+        for (const perPage of pageSizes) {
             const overflows = Array.from(area.querySelectorAll('.page .page-body')).some(body =>
                 body.scrollHeight > body.clientHeight + 2);
             if (!overflows) return;

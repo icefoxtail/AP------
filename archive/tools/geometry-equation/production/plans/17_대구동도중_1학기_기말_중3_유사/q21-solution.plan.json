@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      9,
+      -9,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9/2",
+          "3",
+          "-1/2"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "label": "y=-(x-3)^2/2+9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "9/2",
+          "coordinates": true
+        }
+      ],
+      "quadrants": [
+        {
+          "id": "q2",
+          "quadrant": 2,
+          "label": "제2사분면"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "예: a=−1/2이면 y절편이 9/2>0이고 포물선이 모든 사분면을 지난다.",
+  "accessibilityDescription": "a=-1/2을 대표로 한 아래로 열린 포물선, 꼭짓점 (3,9)과 양의 y절편, 제2사분면.",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$는 $x = 3",
+  "sourceConditions": [
+    {
+      "id": "representative",
+      "condition": "−1<a<0을 만족하는 대표 예 a=−1/2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "maximum",
+      "condition": "최댓값 9를 갖는 꼭짓점 (3,9)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "yintercept",
+      "condition": "y절편 9a+9=9/2는 양수다.",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "quadrant",
+      "condition": "제2사분면을 지나야 모든 사분면에 걸친다.",
+      "mappedTo": "graphPlan.overlays.quadrants[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "경계값 a=−1과 0 사이의 대표 예에서 제2사분면 통과 조건"
+  ]
+}

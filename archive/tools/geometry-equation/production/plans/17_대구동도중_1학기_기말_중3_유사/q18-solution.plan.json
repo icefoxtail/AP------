@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -7,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=2x^2-8x+3"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=x^2-4x-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "두 포물선은 이차항 계수가 다르지만 꼭짓점 (2,−5)을 공유한다.",
+  "accessibilityDescription": "폭이 다른 두 위로 열린 포물선이 같은 꼭짓점 V(2,-5)을 지난다.",
+  "sourceQuote": "이차함수 $y = 2x^2 - 8x + 3$의 그래프와 $",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫 함수 y=2x²−8x+3",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "second",
+      "condition": "둘째 함수 y=x²−4x−1",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "common",
+      "condition": "공통 꼭짓점 (2,−5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 이차함수의 공통 꼭짓점과 서로 다른 개구 폭"
+  ]
+}
