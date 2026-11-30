@@ -55,7 +55,7 @@
 
 ## 2026-11-30 후속 1사이클 — Draft #3362 유지
 
-- 기준: 최신 `main` `0b72f84573fec401a46f5c1d21d15a6d525d9a6d`, 기존 Draft #3362 선행 head `ec5c7c519cf037133b12a3d4786f6fda0097b975`. 병합 #3917은 독립 감사서만 반영했으며 Draft의 10개 생산 plan을 완료로 간주하지 않는다. #3873 병합과 #3342의 별도 미완료 Draft는 작업 범위에서 제외했다.
+- 기준: 최초 비교 시점 `main` `0b72f84573fec401a46f5c1d21d15a6d525d9a6d`, 기존 Draft #3362 선행 head `ec5c7c519cf037133b12a3d4786f6fda0097b975`. 후속 확인 중 `main`이 `923d6f92c8335a6344ed81fff8128b0da305ccb8`(#3923 고1 별도 시험지)로 전진했으며, 추가 변경 5개 파일이 대상과 겹치지 않음을 재대조했다. 병합 #3917은 독립 감사서만 반영했으며 Draft의 10개 생산 plan을 완료로 간주하지 않는다. #3873 병합과 #3342의 별도 미완료 Draft는 작업 범위에서 제외했다.
 - 원문 JS에서 길이 12–40자의 **정확한 발췌**로 이 파일군 일반 plan **4개**의 `sourceQuote` 불일치를 바로잡았다. 두 시험지 일반 plan 합계 20/20 원문 exact-match; 수직선 plan 2개는 예외. 감사 지적 `mappedTo`의 q12-S, q21-S를 실제 곡선·점·선 배열로 대응시켰다. `newVisualInformation` 누락 q03-S, q05-S, q16-S에는 각 시각 정보와 이를 정당화하는 `sourceConditions`를 추가했다.
 - 공식 `plan-lint.cjs`: `q*.plan.json` 22개를 명시하여 shallow **22 OK/0 FAIL/0 SKIP**, full **22 OK/0 FAIL/0 SKIP**. 기존에 full OK였어도 원문 `sourceQuote`/의미적 `mappedTo` 부채가 있었으므로 lint 통과와 실제 시각 패리티는 구분해야 한다. 잠금 글꼴 NotoSansKR.ttf SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252` 확인.
 - 공식 `render-plan.mjs`: 첫 시도인 상대 시험지 강남 q05-S에서 Chromium 142 `socket() failed: Operation not permitted (1)`로 stage=`measure`, `ARCHIVE_PREFLIGHT_FAIL`. **실제 시도 1개 FAIL, 미시도 21개 NOT_RUN**. 금당 이 파일군 10개는 전부 렌더 **NOT_RUN**, PC/390px/A4 문제·해설 화면 및 학생용 정답 선공개 픽셀 확인도 **NOT_RUN**. q08-P는 수치 해답 3·5를 가시 축 라벨이 아닌 내부 좌표로만 갖는지 정적으로 확인했을 뿐 화면 PASS가 아니다.
