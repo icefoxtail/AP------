@@ -1,0 +1,24 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[-1.6,1.6,-1,11],
+    "curves":[
+      {"id":"outerL","kind":"EXPONENTIAL","base":"5","coefficients":["1","-1","-5"],"domain":["-8/5","-1"],"color":"BLUE","hideLabel":true},
+      {"id":"innerL","kind":"EXPONENTIAL","base":"5","coefficients":["-1","-1","5"],"domain":["-1","0"],"color":"BLUE","hideLabel":true},
+      {"id":"innerR","kind":"EXPONENTIAL","base":"5","coefficients":["-1","1","5"],"domain":["0","1"],"color":"BLUE","hideLabel":true},
+      {"id":"outerR","kind":"EXPONENTIAL","base":"5","coefficients":["1","1","-5"],"domain":["1","8/5"],"color":"BLUE","hideLabel":true},
+      {"id":"level","kind":"LINE","coefficients":["4","0"],"domain":["-8/5","8/5"],"style":"DASHED","label":"y=4"}
+    ],
+    "axisTickValues":{"x":["-1","1"],"y":["4"]}
+  },
+  "caption":"y=|5^|x|−5|의 양쪽 대칭 가지가 x=±1에서 0이 되고, 수평선 y=4는 x=0을 포함해 세 곳에서 만난다.",
+  "accessibilityDescription":"x축에 대해 값이 음수가 없는 좌우 대칭 지수 절댓값 그래프가 양옆의 두 골짜기와 가운데 높이 4를 가지며 y=4 점선과 세 차례 만난다.",
+  "sourceQuote":"방정식 $f(x) = k$가 서로 다른 세 실근을 가질 때",
+  "sourceConditions":[
+    {"id":"even","condition":"f(x)=|5^|x|−5|는 y축 대칭","mappedTo":"graphPlan.curves"},
+    {"id":"min","condition":"x=±1에서 f=0","mappedTo":["graphPlan.curves[0].domain","graphPlan.curves[3].domain"]},
+    {"id":"level","condition":"f(0)=4에서 k=4일 때 세 교점","mappedTo":"graphPlan.curves[4]"}
+  ],
+  "newVisualInformation":["좌우 각 두 조각으로 이어진 대칭 절댓값 지수곡선","높이 4 수평선과의 세 교점"]
+}
