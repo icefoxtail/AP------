@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q01-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q1-solution.svg",
+    "solutionImageAlt": "왼쪽 수평선은 x=-2의 열린 점으로 끝난다. 다른 높이의 채워진 점에서 V자 선분이 시작되어 x=-1에서 꺾이고 x=0의 채워진 점으로 끝난다. x=0의 오른쪽 가지는 열린 점에서 시작하고 x=1의 열린 점에서 끝나며, x=1의 채워진 점에서 오른쪽으로 수평선이 이어진다.",
+    "solutionImageCaption": "해설: x=-2의 점프, -1의 꺾임, x=0·x=1의 열린 점과 채운 점을 구별한 구간별 함수.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 2,
@@ -845,7 +850,13 @@ window.questionBank = [
     "image": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q19-problem.svg",
     "imageAlt": "곡선 y=x²-3과 직선 y=tx의 교점 P₁, P₂ 및 각 점에서 직선에 수직인 직선의 y절편 Q₁, Q₂.",
     "imageSize": "full",
-    "imageScale": 90
+    "imageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q19-solution.svg",
+    "solutionImageAlt": "포물선 y=x^2-3과 원점을 지나며 y가 t와 x의 곱인 직선이 제1사분면의 P_1과 제3사분면의 P_2에서 만난다. 각 교점에서 그 직선에 수직으로 그은 선분이 y축과 만나는 점은 Q_1, Q_2이며, 두 교점에 직각 표시가 있다.",
+    "solutionImageCaption": "해설: 곡선 y=x²-3과 직선 y=tx의 교점 P₁, P₂ 및 각 점에서 직선에 수직인 직선의 y절편 Q₁, Q₂.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 20,

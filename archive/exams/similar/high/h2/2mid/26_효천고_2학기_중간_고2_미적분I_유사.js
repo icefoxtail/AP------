@@ -396,7 +396,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q9-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 닫힌 구간 [-1,4] 양끝과 꼭짓점을 표시한다. 왼쪽 끝 (-1,-5)가 가장 낮고 꼭짓점 (2,4)가 가장 높다.",
+    "solutionImageCaption": "[-1,4]에서 f(x)=-(x-2)^2+4는 꼭짓점 (2,4)에서 최댓값 4, 왼쪽 끝 (-1,-5)에서 최솟값 -5를 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
