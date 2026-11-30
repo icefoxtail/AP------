@@ -499,17 +499,6 @@
    "detail": "지금 돌리면 시간 초과(분류: 시간 초과) — 120초 제한 초과"
   },
   {
-   "match": "tests/archive-complete-subunit-classification-v1.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 8399,
-    "mode": "메타 조립 후 node --test",
-    "signature": "emptyClassificationRecords.every(record => record.sourceArchiveFile.startsWith(testFixturePrefix))"
-   },
-   "reason": "fails-now",
-   "detail": "메타 조립 후에도 미분류 행이 시험 fixture에만 있다는 이전 Phase 3 가정에 실패한다."
-  },
-  {
    "match": "tests/archive-hyocheon-2026-1final-matrix-regression.test.mjs",
    "local": {
     "result": "pass",
@@ -518,17 +507,6 @@
    },
    "reason": "pending",
    "detail": "통과하지만 켜지 않음 — 효천고 2026 1학기 기말 한 시험지의 문항 내용(Q17 행렬·정답)을 고정하는 검사"
-  },
-  {
-   "match": "tests/archive-image-4q-layout-regression.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 782,
-    "mode": "node --test",
-    "signature": "✖ 4-question image candidates have a fitting image or 2up layout override (155.0739ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ 4-question image candidates have a fitting image or 2up layout override (155.0739ms)"
   },
   {
    "match": "tests/archive-latex-escapes.test.js",
@@ -562,16 +540,6 @@
    "detail": "Windows URL 경로 변환을 수리하고 명시 루트로 50개 검사 통과. 순차 실행 263초로 일반 CI 편입 전에 중복과 실행 비용을 확인한다."
   },
   {
-   "match": "tests/archive-question-metadata-consistency.test.mjs",
-   "local": {
-    "result": "fail",
-    "mode": "메타 조립 후 node --test",
-    "signature": "sidecar label overwrote production: original/high/h1/1final/22_제일고_1학기_기말_고1_기출.js#6"
-   },
-   "reason": "fails-now",
-   "detail": "메타 조립 후 Phase 1B의 원본 소단원 표기 일치 조건이 실패한다. 런타임 병합 충돌 기록 검사는 통과했다."
-  },
-  {
    "match": "tests/archive-reviewed-pack-version-lineage-companions.test.mjs",
    "local": {
     "result": "timeout",
@@ -591,17 +559,6 @@
    },
    "reason": "pending",
    "detail": "통과하지만 켜지 않음 — 학교 지문 프리셋 개수(23)를 고정하는 단언이라 프리셋이 늘면 깨짐"
-  },
-  {
-   "match": "tests/archive-school-fingerprint.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 62894,
-    "mode": "node --test",
-    "signature": "✖ checked-in fingerprint matches a freshly generated build (55211.5128ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ checked-in fingerprint matches a freshly generated build (55211.5128ms)"
   },
   {
    "match": "tests/archive-solution-svg-size.test.cjs",
