@@ -650,7 +650,11 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
     "image": "assets/images/26_왕운중_1학기_기말_중3_유사/q14-problem.svg",
     "imageAlt": "꼭짓점이 x축 위 2에 있고 y축과 -3에서 만나는 위로 볼록한 포물선의 그래프.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "꼭짓점이 (2,0)인 포물선이 (0,−3)을 지나므로 이차항의 계수는 −3/4이다.",
+    "solutionImageCaption": "꼭짓점이 (2,0)인 포물선이 (0,−3)을 지나므로 이차항의 계수는 −3/4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

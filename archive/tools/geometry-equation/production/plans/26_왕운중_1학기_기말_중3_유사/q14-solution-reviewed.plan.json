@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "3",
+          "-3/4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "-3"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "꼭짓점이 (2,0)인 포물선이 (0,−3)을 지나므로 이차항의 계수는 −3/4이다.",
+  "accessibilityDescription": "꼭짓점이 (2,0)인 아래로 열린 포물선은 (0,−3)을 지난다.",
+  "newVisualInformation": [
+    "문제축 작도 위에 독립 풀이의 중간 좌표·관계 표시"
+  ],
+  "sourceQuote": "아래 그림은 이차함수 $y = ax^2$의 그래프를 $x$축의 방향으로 평행이동한 그래프이다. 상수 $a$의 값은? [4점]",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원문의 포물선 다항식·계수 조건을 엔진 그래프 계수에 연결",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "점 V의 그래프 위 수학 좌표",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "points Y의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "points A의 기하 사실",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ]
+}
