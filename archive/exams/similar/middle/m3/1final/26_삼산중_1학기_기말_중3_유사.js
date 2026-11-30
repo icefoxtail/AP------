@@ -786,7 +786,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 17,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "작은 정사각형 넓이36, 전체 (x+6)²=121이므로 양수 x=5.",
+    "solutionImageCaption": "작은 정사각형 넓이36, 전체 (x+6)²=121이므로 양수 x=5.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1004,7 +1009,7 @@ window.questionBank = [
     "content": "세로의 길이가 가로의 길이보다 $4$ 더 긴 직사각형 모양의 종이에서 네 귀퉁이를 한 변의 길이가 $3$인 정사각형 모양으로 잘라내어 뚜껑 없는 상자를 만들었더니 상자의 부피가 $420$이 되었다. 이때 처음 종이의 세로 길이를 구하고, 그 과정을 서술하시오. [5점]",
     "choices": [],
     "answer": "$20$",
-    "solution": "처음 종이의 가로의 길이를 $x$라 하면 세로의 길이는 $x+4$이다. 상자 밑면의 가로는 $x-6$, 세로는 $(x+4)-6 = x-2$, 높이는 $3$이므로 ($x > 6$) $$\\begin{aligned} 3(x-6)(x-2) &= 420 \\ (x-6)(x-2) &= 140 \\ x^2 - 8x + 12 - 140 &= 0 \\ x^2 - 8x - 128 &= 0 \\ (x-16)(x+8) &= 0 \\end{aligned}$$ $x > 6$이므로 $x = 16$이고, 처음 종이의 세로의 길이는 $16 + 4 = 20$이다.",
+    "solution": "처음 종이의 가로의 길이를 $x$라 하면 세로의 길이는 $x+4$이다. 상자 밑면의 가로는 $x-6$, 세로는 $(x+4)-6 = x-2$, 높이는 $3$이므로 ($x > 6$) \n\n$3(x-6)(x-2)=420$\n\n$(x-6)(x-2)=140$\n\n$x^2-8x+12-140=0$\n\n$x^2-8x-128=0$\n\n$(x-16)(x+8)=0$\n\n $x > 6$이므로 $x = 16$이고, 처음 종이의 세로의 길이는 $16 + 4 = 20$이다.",
     "score": 5,
     "points": 5,
     "difficultyBucket": 2,
@@ -1020,7 +1025,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "밑면 (x-6)(x-2), 높이3, 3(x-6)(x-2)=420에서 x=16, 세로20.",
+    "solutionImageCaption": "밑면 (x-6)(x-2), 높이3, 3(x-6)(x-2)=420에서 x=16, 세로20.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1062,7 +1072,12 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
     "image": "assets/images/26_삼산중_1학기_기말_중3_유사/q23-problem.svg",
     "imageAlt": "x축과 -2, 2에서 만나고 y축과 8에서 만나는 위로 볼록한 포물선의 그래프.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "포물선은 x축과 마이너스 2와 2에서 만나고 y축과 8에서 만난다. 이 세 점을 지나는 이차함수는 y는 마이너스 2 곱하기 x의 제곱 더하기 8이다.",
+    "solutionImageCaption": "두 x절편과 y절편을 지나는 아래로 열린 포물선",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
