@@ -1,0 +1,38 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": { "name": "U", "count": "200", "countUnit": "명" },
+    "sets": [
+      { "id": "A", "count": "90", "countUnit": "명" },
+      { "id": "B", "count": "50", "countUnit": "명" }
+    ],
+    "disjoint": [["A", "B"]],
+    "elements": [
+      { "text": "60명", "in": [] }
+    ]
+  },
+  "caption": "A만 신청한 수가 최대일 때 두 집합이 서로소인 경우",
+  "accessibilityDescription": "전체 200명 중 신청 집합 A는 90명, B는 50명으로 서로 겹치지 않고, 둘 다 신청하지 않은 학생은 60명인 경우를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "total",
+      "condition": "전체 학생 수는 200명이다.",
+      "mappedTo": "diagram.universe.count"
+    },
+    {
+      "id": "difference",
+      "condition": "A 신청자가 B 신청자보다 40명 더 많다.",
+      "mappedTo": "diagram.sets"
+    },
+    {
+      "id": "nonparticipants",
+      "condition": "미신청자 수는 한 활동 이상 신청한 사람 수보다 80명 적다.",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "newVisualInformation": [
+    "전체 200명과 신청자 140명·미신청자 60명의 관계를 개수와 영역으로 보여 준다.",
+    "A만 신청한 사람 수의 최댓값을 만드는 교집합 0명의 경계 경우를 서로소 원으로 보여 준다."
+  ]
+}
