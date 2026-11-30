@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { classifyPaths, planCiScope, readScope, scopeChecks, TECHNICAL_INPUTS } from '../tools/ci/archive-ci-scope.mjs';
+import { classifyPaths, planCiScope, readScope, scopeChecks, isAuditOnlyGuardScope, TECHNICAL_INPUTS } from '../tools/ci/archive-ci-scope.mjs';
 import { commandsForScope, selectTechnicalCommands, runScopedTests, packageShardsReady } from '../tools/ci/run-scoped-tests.mjs';
 
 const source = 'archive/exams/original/high/example.js';
@@ -471,41 +471,49 @@ test('a later code-only main snapshot with pending requests prepares registratio
 });
 
 
-test('runtime guard excludes only standalone plan visual audits, preserving mixed and actual exam changes', () => {
-  const yaml = read('.github/workflows/archive2-runtime-guard.yml');
-  const onBlock = yaml.slice(yaml.indexOf('on:\n'), yaml.indexOf('\n# A newer push'));
-  const blocks = Object.fromEntries(['push', 'pull_request'].map((event) => {
-    const match = new RegExp(`\\n  ${event}:\\n[\\s\\S]*?    paths:\\n([\\s\\S]*?)(?=\\n  [a-z_]+:)`).exec(onBlock);
-    assert.ok(match, `${event} paths must exist`);
-    const patterns = [...match[1].matchAll(/^      - '([^']+)'$/gm)].map(row => row[1]);
-    assert.equal(patterns.at(-1), '!archive/tools/geometry-equation/production/plans/**/VISUAL_AUDIT.md');
-    assert.equal(patterns.filter(p => p.startsWith('!')).length, 1);
-    return [event, patterns];
-  }));
-  assert.deepEqual(blocks.push, blocks.pull_request);
-  assert.match(onBlock, /\n  workflow_dispatch:\n/);
-  // Small, explicit glob subset sufficient for the checked workflow; not a GitHub event simulator.
-  const regex = pattern => {
-    let out = '^';
-    for (let i = 0; i < pattern.length; i++) {
-      const c = pattern[i];
-      if (c === '*' && pattern[i+1] === '*') { i++; if (pattern[i+1] === '/') {i++; out += '(?:.*/)?';} else out += '.*'; }
-      else if (c === '*') out += '[^/]*';
-      else out += c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }
-    return new RegExp(out + '$');
-  };
-  const matches = (patterns, files) => files.some(file => patterns.reduce((hit, p) => {
-    const negative = p.startsWith('!'); return regex(negative ? p.slice(1) : p).test(file) ? !negative : hit;
-  }, false));
-  const prefix = 'archive/tools/geometry-equation/production/plans/';
-  for (const patterns of Object.values(blocks)) {
-    for (const name of ['26_효천고_1학기_기말_고2_대수_유사', '26_강남여고_1학기_중간_고2_대수_유사', '26_효천고_1학기_기말_고2_대수_유사2'])
-      assert.equal(matches(patterns, [prefix + name + '/VISUAL_AUDIT.md']), false);
-    assert.equal(matches(patterns, ['docs/operations/m3-2final-wangui15-sinheung16-svg-plan-audit-20261130.md']), false);
-    assert.equal(matches(patterns, [prefix+'24_강남여고_1학기_중간_고1_기출/VISUAL_AUDIT.md', prefix+'24_강남여고_1학기_중간_고1_기출/q13-solution.plan.json']), true);
-    assert.equal(matches(patterns, ['archive/assets/images/중1_1학기_문자의사용/q46-problem.svg', 'archive/exams/types/middle/m1/중1_1학기_문자의사용.js']), true);
-    for (const file of ['archive/engine.html', 'archive/tools/geometry-equation/production/plans/x/q1.plan.json', 'AGENTS.md', '.github/workflows/archive2-runtime-guard.yml'])
-      assert.equal(matches(patterns, [prefix+'x/VISUAL_AUDIT.md', file]), true, file);
-  }
+test('runtime guard audit-only decision uses verified no-rename Git changes and fails closed', t => {
+  const audit = 'archive/tools/geometry-equation/production/plans/x/VISUAL_AUDIT.md';
+  const f = fixture(t, { [audit]: 'audit' });
+  const plan = f.plan();
+  const exists = file => fs.existsSync(path.join(f.root, file));
+  assert.equal(isAuditOnlyGuardScope(plan, exists), true, 'only the existing audit is eligible');
+  assert.equal(isAuditOnlyGuardScope({...plan, eventName: 'workflow_dispatch'}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, baseSha: '0'.repeat(40)}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: null}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, pendingRequestPaths: ['pending.json']}, exists), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: [audit, 'archive/tools/geometry-equation/production/plans/x/q1.plan.json']}, () => true), false);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: [audit, 'archive/engine.html']}, () => true), false);
+  assert.equal(isAuditOnlyGuardScope(plan, () => false), false, 'deleted audit is not eligible');
+  const renamed = f.git('diff', '--name-only', '--no-renames', f.baseSha, f.headSha, '--').split('\n');
+  assert.deepEqual(renamed, [audit]);
+  const auditHead = f.headSha;
+  const planFile = 'archive/tools/geometry-equation/production/plans/x/q1.plan.json';
+  f.write(planFile, '{}'); f.git('add', '.'); f.git('commit', '-qm', 'add plan');
+  const mixed = f.git('diff', '--name-only', '--no-renames', f.baseSha, 'HEAD', '--').split('\n');
+  assert.ok(mixed.includes(audit) && mixed.includes(planFile));
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: mixed}, exists), false);
+  fs.unlinkSync(path.join(f.root, planFile)); f.git('add', '-A'); f.git('commit', '-qm', 'remove plan');
+  fs.unlinkSync(path.join(f.root, audit)); f.git('add', '-A'); f.git('commit', '-qm', 'remove audit');
+  const deleted = f.git('diff', '--name-only', '--no-renames', auditHead, 'HEAD', '--').split('\n');
+  assert.deepEqual(deleted, [audit]);
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: deleted}, exists), false);
+  f.write(audit, 'audit'); f.git('add', '.'); f.git('commit', '-qm', 'restore audit');
+  // A tracked engine moved to audit appears under both names with --no-renames.
+  f.write('archive/engine.html', 'engine'); f.git('add', '.'); f.git('commit', '-qm', 'engine');
+  const before = f.git('rev-parse', 'HEAD');
+  fs.unlinkSync(path.join(f.root, audit));
+  fs.renameSync(path.join(f.root, 'archive/engine.html'), path.join(f.root, audit));
+  f.git('add', '-A'); f.git('commit', '-qm', 'move engine to audit');
+  const changed = f.git('diff', '--name-only', '--no-renames', before, 'HEAD', '--').split('\n');
+  assert.ok(changed.includes('archive/engine.html') && changed.includes(audit));
+  assert.equal(isAuditOnlyGuardScope({...plan, changedFiles: changed}, exists), false);
+  const workflow = read('.github/workflows/archive2-runtime-guard.yml');
+  assert.match(workflow, /readScope\(process\.env\.RUNNER_TEMP/);
+  assert.match(workflow, /isAuditOnlyGuardScope\(scope/);
+  assert.ok(workflow.indexOf('id: plan') < workflow.indexOf('id: audit_only'));
+  assert.match(workflow, /steps\.plan\.outcome == 'success' && steps\.plan\.outputs\.required == 'false'/);
+  assert.match(workflow, /!\(steps\.audit_only\.outcome == 'success' && steps\.audit_only\.outputs\.skip == 'true'\)/);
+  assert.match(workflow, /id: ui_six_cases\n\s+if: \$\{\{ !cancelled\(\) && steps\.plan\.outputs\.required == 'true' \}\}/);
+  assert.match(workflow, /name: Upload only problem screenshots[\s\S]*?if: always\(\) && steps\.plan\.outputs\.required == 'true'/);
+  assert.match(workflow, /id: ui_contract[\s\S]*?steps\.scope\.outcome == 'success'/);
 });
