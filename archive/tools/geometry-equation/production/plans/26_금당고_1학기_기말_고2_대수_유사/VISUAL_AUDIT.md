@@ -58,7 +58,9 @@
 3. 렌더 전후 기능 불일치·라벨 오류는 `ENGINE_CAPABILITY_PENDING`으로 qid/정확한 누락 기능을 기록한다. 검증 전엔 시각 PASS나 게시 완료를 선언하지 않는다.
 4. 정상 검증 후에만 draft 해제·병합·두 공식 폴더 원격 전체 Git blob SHA 일치를 확인한다.
 
-## 재개 실행 검증 (2026-11-30, 최신 main `e8d4f23b123c7f9e5be83ca14d1e276904181d15`)
+## 재개 실행 검증 (2026-11-30, 실행 기준 main `e8d4f23b123c7f9e5be83ca14d1e276904181d15`)
+
+- 후속 최신 main `8d084988c804f1f7917947018d87adfb48aee8d8`까지 `git diff --name-status` 재확인: 본 시험지 JS·기존 plan·지침 및 본 PR 3개 경로 변경 **0건**. 추가된 파일들은 다른 학년·시험지 소유다.
 
 - 앞의 `ENV_BLOCKED / NOT_RUN`은 **PR 최초 제출 당시 이력**이다. 후속 실행에서는 20GB `/workspace`가 여전히 가득 찼지만, 별도의 `/tmp`에 원격 filtered/sparse checkout을 만들고 `production/setup-spikes.mjs`로 공식 잠금 Node·Python·NotoSansKR 의존성을 정상 설치했다. 엔진·JS·이미지·Windows 큐는 바꾸지 않았다.
 - 신규 `q05-solution.plan.json`: 공식 `node archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs --shallow <해당 plan>` **OK 1 / FAIL 0 / SKIP 0**. 동일 명령에서 `--shallow`를 제거한 공식 **full OK 1 / FAIL 0 / SKIP 0**. 이것은 추정 PASS가 아니라 후속 환경에서 실제 실행한 결과다.
