@@ -515,7 +515,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "두 변 AB와 AC의 길이가 각각 10 cm, 두 밑각이 75°인 이등변삼각형.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -607,7 +612,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q13-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "원의 중심 O는 현 AB의 수직이등분선 위에 있으며 수선의 발 M은 현의 중점이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -699,7 +709,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원 위의 세 점 A, B, C를 이은 삼각형이 있고, 아래쪽 꼭짓점 B에 65도의 각 표시가 있다. 원의 중심 O가 표시되어 있다.",
+    "solutionImageCaption": "원 O에 삼각형 ABC가 내접하고 있고, 꼭짓점 B의 각이 65도로 표시되어 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -747,7 +762,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "원 O의 두 같은 길이 현 AB와 CD, 중심에서 내린 수선 OM, ON을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -841,7 +861,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "원 O의 외부에 점 P가 있고, P에서 원에 그은 두 접선이 점 A와 B에서 원에 닿는다. 선분 PA, PB, 현 AB, 반지름 OA가 그려져 있으며 PA는 12 cm, OA는 5 cm로 표시되어 있다.",
+    "solutionImageCaption": "원 O의 외부 점 P에서 그은 두 접선 PA, PB와 두 접점 A, B를 잇는 현 AB를 나타낸 그림이다. 선분 PA와 반지름 OA의 길이는 각각 12 cm, 5 cm로 주어져 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
