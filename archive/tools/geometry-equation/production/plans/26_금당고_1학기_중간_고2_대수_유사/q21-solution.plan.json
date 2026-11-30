@@ -22,10 +22,14 @@
     "family": "multi-curve",
     "viewport": [
       -4,
-      1,
       -1,
-      6
+      -0.25,
+      1.25
     ],
+    "axisScale": {
+      "x": 1,
+      "y": 16
+    },
     "curves": [
       {
         "id": "f",
@@ -38,7 +42,7 @@
         ],
         "domain": [
           "-4",
-          "1"
+          "-1"
         ],
         "color": "BLUE",
         "label": "y=f(x)"
@@ -54,16 +58,14 @@
         ],
         "domain": [
           "-4",
-          "1"
+          "-1"
         ],
         "color": "WARM",
         "label": "y=g(x)"
       }
     ],
     "axisTickValues": {
-      "x": [
-        "-3"
-      ],
+      "x": [],
       "y": []
     },
     "overlays": {
@@ -90,8 +92,15 @@
         {
           "id": "ab",
           "from": "A",
-          "to": "B",
-          "length": true
+          "to": "B"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "length",
+          "point": "A",
+          "text": "5/32",
+          "direction": "SW"
         }
       ]
     }
