@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "원의 조건",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": { "value": "5", "state": "OPEN" }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "반지름 제곱의 양수 조건" },
+  "caption": "(x-1)²+(y+2)²=5-k가 반지름이 양수인 원을 나타내려면 5-k>0, 즉 k<5이다. k=5는 반지름 0인 점으로 원이 아니므로 열린 끝점이다.",
+  "accessibilityDescription": "k의 수직선에서 5는 열린 점이고 그 왼쪽 모든 실수가 가능함을 표시한다. 기존 해설의 원 예시가 나타내지 못한 퇴화 경계를 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "완전제곱으로 정리한 반지름 제곱은 5-k이고 양수여야 하므로 k<5이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0]"]
+    },
+    {
+      "id": "s2",
+      "condition": "k=5는 반지름이 0으로 원이 아닌 점이어서 구간의 오른쪽 끝을 제외한다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].hi"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 q10 해설 SVG의 하나의 원 예시와 달리 실수 k 전체의 반직선 범위를 나타낸다.",
+    "k=5에서 실제 원이 퇴화하므로 열린 경계라는 점을 도형의 끝점 상태로 보여 준다."
+  ]
+}
