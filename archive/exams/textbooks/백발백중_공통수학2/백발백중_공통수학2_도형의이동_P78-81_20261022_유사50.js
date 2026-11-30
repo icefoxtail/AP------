@@ -1191,7 +1191,7 @@ window.questionBank = [
       "$(5, -1)$"
     ],
     "answer": "①",
-    "solution": "[1단계: 조건] 구할 대상과 변환 조건 확인: 점 $P(1, 4)$를 직선 $y = x - 1$에 대하여 대칭이동한 점 $Q$의 좌표는?\n[2단계: 핵심] 직선 $y=x-1$에 대한 반사 변환은 $(x,y)\\mapsto(y--1,x+(-1))$.\n[3단계: 계산] $P(1, 4)\\longrightarrow Q(5, 0)$. 두 점의 중점 $M((1+(5))/2,(4+(0))/2)$은 $y=x-1$ 위에 있고 $PQ$는 대칭축에 수직이다.\n[4단계: 선지·오답] 중점이 대칭축 위에 있는지와 두 점을 잇는 선분이 수직인지 동시 확인했다. 다른 4개 좌표는 적어도 하나를 만족하지 않는다.\n[5단계: 결론] 따라서 정답은 ① (5, 0)이다.",
+    "solution": "[1단계: 조건] 구할 대상과 변환 조건 확인: 점 $P(1, 4)$를 직선 $y = x - 1$에 대하여 대칭이동한 점 $Q$의 좌표는?\n[2단계: 핵심] 직선 $y=x-1$에 대한 반사 변환은 $(x,y)\\mapsto(y+1,x+(-1))$.\n[3단계: 계산] $P(1, 4)\\longrightarrow Q(5, 0)$. 두 점의 중점 $M((1+(5))/2,(4+(0))/2)$은 $y=x-1$ 위에 있고 $PQ$는 대칭축에 수직이다.\n[4단계: 선지·오답] 중점이 대칭축 위에 있는지와 두 점을 잇는 선분이 수직인지 동시 확인했다. 다른 4개 좌표는 적어도 하나를 만족하지 않는다.\n[5단계: 결론] 따라서 정답은 ① (5, 0)이다.",
     "difficultyBucket": 2,
     "L1": "도형의 방정식",
     "L2": "도형의 이동",
@@ -1204,9 +1204,11 @@ window.questionBank = [
     ],
     "integrationPattern": "CONCEPT_CALCULATION",
     "metaRationale": "기울기 1인 직선에 대한 점의 대칭; 변형 난이도 중, bucket 2. 개념·조건·풀이 구조 및 정답 유일성에 근거한 분류.",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q08-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q08-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "P와 대칭점 Q를 이은 선분은 대칭축에 수직이고 중점 M은 대칭축 위에 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "대칭축과 두 대칭점 P, Q의 중점 M"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P79-Q08-S2-R2",
