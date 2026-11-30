@@ -1183,17 +1183,18 @@
       ? '<button type="button" class="primary" data-cl="issue-open" data-cl-new>새 클리닉 출제</button>'
       : '<span class="muted cl-note">반을 고르면 새 클리닉을 낼 수 있습니다.</span>';
     const hint = cls ? `${esc(cls.name)}` : "반을 고르세요";
+    const assessmentButton = cls
+      ? '<button type="button" data-cl="assessment-results">보충시험 결과 보기</button>' : "";
     host.innerHTML = `<div class="clinic-surface" data-cl-surface>${tabs}
-      <div class="intro cl-intro"><div><h1>클리닉</h1><p class="muted">반을 고르면 학생별로, 또는 출제별로 낸 오답 클리닉과 푼 상태를 봅니다.</p></div><div class="actions">${newButton}</div></div>
+      <div class="intro cl-intro"><div><h1>클리닉</h1><p class="muted">반의 오답 클리닉 진행과 보충시험 결과를 확인합니다.</p></div><div class="actions">${assessmentButton}${newButton}</div></div>
+      ${cls && assessmentPanels.has(S.classId) ? `<section class="panel cl-panel" aria-label="보충시험 결과">
+        <h2>보충시험 결과</h2><div data-cl-assessment-panel></div></section>` : ""}
       <section class="panel cl-panel" aria-label="클리닉 목록">
         ${classChips()}
         <h2 class="cl-class-title">${hint}</h2>
         ${S.classId && S.classesState === "ready" ? classBody() : (S.classesState === "ready" ? '<div class="cl-empty">위에서 반을 고르세요.</div>' : "")}
       </section>
-      ${cls && S.classesState === "ready" ? `<section class="panel cl-panel" aria-label="보충시험 결과">
-        <h2>보충시험 결과</h2>
-        ${assessmentPanels.has(S.classId) ? "" : '<button type="button" class="small" data-cl="assessment-results">보충시험 결과 보기</button>'}
-        <div data-cl-assessment-panel></div></section>` : ""}
+
       </div>`;
     mountAssessment(host);
     if (S.message) S.host.querySelector(".cl-class-title")?.insertAdjacentHTML("afterend", `<p class="callout danger" role="alert">${esc(S.message)}</p>`);
