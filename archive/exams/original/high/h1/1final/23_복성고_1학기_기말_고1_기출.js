@@ -753,7 +753,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-07-EQUATION_APPLICATION",
     "subUnit": "방정식과 부등식의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고1_기출/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고1_기출/q21-solution.svg",
+    "solutionImageAlt": "가로 12 cm, 세로 5 cm인 직사각형의 대각선은 13 cm이고, 직각 표시가 있는 삼각형의 변 길이가 모두 나타나 있다.",
+    "solutionImageCaption": "2(x+y)=34와 x²+y²=169를 만족하는 이웃한 변의 길이는 12 cm, 5 cm이며 대각선은 13 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
