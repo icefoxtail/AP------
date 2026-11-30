@@ -547,7 +547,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q12-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "12번 해설의 직각삼각형 ABC에서 전체 빗변 BC를 B부터 C까지 한 선분으로 치수 표시하고, 수선 AD와 주어진 AC=5m를 함께 표시한 그림이다.",
+    "solutionImageCaption": "직각 A, 각 B=30°, 수선 AD와 AC=5m인 삼각형에서 전체 빗변 BC=10m를 나타낸 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
