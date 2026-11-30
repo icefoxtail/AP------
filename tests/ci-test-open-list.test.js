@@ -95,3 +95,21 @@ test('CLI writes open-list.json, warns only for new failures, and exits 0 even o
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+
+test('only exact current-run shard jobs produce links; absent or ambiguous metadata preserves the report', async () => {
+  const { shardJobLinks, buildOpenList, compareOpenLists, renderMarkdown } = await load();
+  const ctx = { server: 'https://github.com', repository: 'owner/repo', runId: '123' };
+  const job = { name: 'test (shard 1/5)', id: 99, run_id: 123, status: 'completed', html_url: 'https://github.com/owner/repo/actions/runs/123/job/99' };
+  const links = shardJobLinks({total_count: 1, jobs: [job]}, ctx);
+  assert.strictEqual(shardJobLinks({total_count: 4, jobs: [job, null, 42, 'invalid']}, ctx).get(1), job.html_url);
+  assert.strictEqual(shardJobLinks({total_count: 2, jobs: [null, 42]}, ctx).size, 0);
+  const current = buildOpenList({ results: [shard(1, ['tests/a.test.js'])] });
+  assert.match(renderMarkdown(compareOpenLists(current, null), {jobLinks: links}), /\[1\]\(https:\/\/github\.com\/owner\/repo\/actions\/runs\/123\/job\/99\)/);
+  for (const bad of [null, {total_count: 2, jobs: [job]}, {total_count: 2, jobs: [job, job]},
+    {total_count: 1, jobs: [{...job, html_url: 'https://evil.invalid/owner/repo/actions/runs/123/job/99'}]},
+    {total_count: 1, jobs: [{...job, run_id: 124}]}, {total_count: 1, jobs: [{...job, name: 'Test (shard 1/5)'}]}]) {
+    assert.strictEqual(shardJobLinks(bad, ctx).size, 0);
+  }
+  assert.match(renderMarkdown(compareOpenLists(current, null), {jobLinks: shardJobLinks(null, ctx)}), /\| 1 \|/);
+});
