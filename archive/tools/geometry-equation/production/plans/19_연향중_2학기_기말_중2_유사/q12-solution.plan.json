@@ -1,0 +1,22 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "PAIR",
+    "colVar": "x",
+    "rowVar": "y",
+    "highlightGroups": [
+      {"cells": [[6,5],[4,6],[5,6],[6,6]], "tone": 2}
+    ]
+  },
+  "caption": "전체 36칸 중 x+2y가 15보다 큰 네 칸을 강조한 여사건 표이다. 따라서 x+2y가 15 이하인 경우는 나머지 32칸이다.",
+  "accessibilityDescription": "첫째 주사위 x와 둘째 주사위 y의 36개 순서쌍 중 부등식 x+2y가 15보다 커서 제외되는 네 칸만 진하게 표시한 경우의 수 표이다.",
+  "sourceConditions": [
+    {"id":"dice", "condition":"첫째 눈 x와 둘째 눈 y는 1부터 6까지", "mappedTo":["chart.faces","chart.colVar","chart.rowVar"]},
+    {"id":"complement", "condition":"x+2y≤15의 여사건 x+2y>15는 (6,5),(4,6),(5,6),(6,6)", "mappedTo":"chart.highlightGroups[0].cells"}
+  ],
+  "newVisualInformation": [
+    "조건을 만족하지 않는 네 칸이 표의 오른쪽 아래에만 있음을 보여 나머지 32칸의 수를 설명한다."
+  ]
+}
