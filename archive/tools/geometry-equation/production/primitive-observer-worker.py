@@ -154,7 +154,28 @@ def audit(p):
             offset=[target[i]-v[i] for i in range(2)]
             if abs(offset[0]*ray[1]-offset[1]*ray[0])>1e-8 or sum(offset[i]*ray[i] for i in range(2))<=0:errors.append('RIGHT_ANGLE_RAY_OWNER_MISMATCH')
         if math.dist(coords[1],[coords[0][i]+coords[2][i]-v[i] for i in range(2)])>1e-8:errors.append('RIGHT_ANGLE_CORNER_MISMATCH')
-        observations.append({'id':angle['id'],'ownerPoints':angle['refs'],'observedMarkPoints':coords})
+        observation={'id':angle['id'],'ownerPoints':angle['refs'],'observedMarkPoints':coords}
+        if 'markerSize' in angle:
+            marker_size=angle['markerSize']
+            ident=angle['id']
+            if not isinstance(marker_size,int) or isinstance(marker_size,bool) or not 14<=marker_size<=28:
+                errors.append('RIGHT_ANGLE_MARKER_SIZE_INVALID:'+ident)
+            else:
+                raw=[values[i:i+2] for i in range(0,6,2)]
+                lengths=[math.dist(raw[0],raw[1]),math.dist(raw[1],raw[2])]
+                if any(not math.isfinite(length) or abs(length-marker_size)>1e-6 for length in lengths):
+                    errors.append('RIGHT_ANGLE_MARKER_SIZE_MISMATCH:'+ident)
+                screen_lengths=[math.hypot(sx*ray[0],sy*ray[1]) for ray in (u,w)]
+                if min(screen_lengths)+1e-6<marker_size:
+                    errors.append('RIGHT_ANGLE_MARKER_RAY_TOO_SHORT:'+ident)
+                invisible_stroke=any(opacity is not None and opacity<=0
+                                     for opacity in (numeric_value(presentation_value(node,'stroke-opacity')) for node in chain(n)))
+                if (n.get('data-role')!='indicator' or n.get('stroke')!='#111' or n.get('stroke-width')!='1.6'
+                        or n.get('fill')!='none' or invisible_stroke
+                        or any(n.get(key) is not None for key in ('stroke-dasharray','style','transform'))):
+                    errors.append('RIGHT_ANGLE_MARKER_STROKE_MISMATCH:'+ident)
+                observation.update({'observedMarkerLegsPx':lengths,'observedMarkerStroke':n.get('stroke-width')})
+        observations.append(observation)
     # ---- line labels (E31): the equation written beside a displayed SOURCE_LINE, read back from the final XML. The plan's own rows say which line owns which label, where
     # along the line it was asked to stand (labelAt) and, for a free text, which glyphs it must show; nothing here comes from the producer.
     line_label_rows=p.get('lineLabels') or []

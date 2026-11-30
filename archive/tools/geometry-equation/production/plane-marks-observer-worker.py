@@ -8,6 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 from worker import read_request,VERSION
 from plane_regions_observer import audit_regions,PALETTE_FILLS,drawn_fill
+from plane_detail_observer import observe_detail
 
 ANGLE_TOLERANCE=0.5          # degrees: a drawn angle against its stated value
 RAY_TOLERANCE=0.05           # degrees: an arc end against the ray it should start on
@@ -299,6 +300,9 @@ def expand_callouts(p,elements,inverse,errors,observations):
         cid=str(row.get('id'));prefix=cid+CALLOUT_SEP;kind=row.get('kind')
         if cid in taken:errors.append('CALLOUT_ID_DUPLICATE:'+cid);continue
         taken.add(cid)
+        if kind=='DETAIL':
+            expected_guides.add(observe_detail(row,p,elements,inverse,errors,observations))
+            continue
         if kind not in ('SEGMENT','ANGLE'):errors.append('CALLOUT_KIND_INVALID:'+cid);continue
         if kind=='SEGMENT' and row.get('arcScale') is not None:errors.append('CALLOUT_ARC_SCALE_INVALID:'+cid)
         if kind=='SEGMENT' and row.get('angleDimension') is not None:errors.append('CALLOUT_ANGLE_DIMENSION_INVALID:'+cid)

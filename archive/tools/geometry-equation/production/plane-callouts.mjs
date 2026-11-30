@@ -11,11 +11,12 @@
 // The copies are real points of the picture named `<callout id>__<point id>`; its marks are the ordinary plane marks, written on the copies and checked by the same code
 // (planeMarkSpec) and by the independent observer, which also reads the copies back against the main figure's own points.
 import {vectorArrows} from './plane-vectors.mjs';
+import {detailCalloutEntry} from './plane-detail-callout.mjs';
 import {planeMarkSpec,dimensionSites,PLANE_RECIPE,isPlaneFigure,isCoordinateFigure,unmarkedPointIds} from './plane-marks.mjs';
-export const CALLOUT_KINDS=['SEGMENT','ANGLE'];
+export const CALLOUT_KINDS=['SEGMENT','ANGLE','DETAIL'];
 export const CALLOUT_SIDES=['RIGHT','LEFT','ABOVE','BELOW'];
 export const CALLOUT_ORIENTATIONS=['HORIZONTAL','VERTICAL'];
-export const CALLOUT_LINKS={SEGMENT:['NONE','ENDS'],ANGLE:['NONE','VERTEX']};
+export const CALLOUT_LINKS={SEGMENT:['NONE','ENDS'],ANGLE:['NONE','VERTEX'],DETAIL:['VERTEX']};
 export const CALLOUT_MAX=3,CALLOUT_PATH_MAX=6,CALLOUT_RAYS_MAX=5;
 export const CALLOUT_RAY_MIN_DEGREES=0.5;   // two rays of one fan closer than this are one ray
 export const CALLOUT_SCALE_MIN=0.5,CALLOUT_SCALE_MAX=4;
@@ -24,7 +25,7 @@ export const CALLOUT_DIM_FACTOR_MIN=0.6,CALLOUT_DIM_FACTOR_MAX=1.5,CALLOUT_DIM_F
 export const CALLOUT_ANGLE_DIM_ID='angDim';
 export const CALLOUT_SEP='__';
 export const CALLOUT_ID=/^[A-Za-z][A-Za-z0-9]{0,7}$/;
-const KEYS={SEGMENT:['id','kind','path','at','scale','gap','orientation','link','dimensions','marks','nameMode'],ANGLE:['id','kind','vertex','rays','at','radius','gap','link','angles','marks','arcScale','angleDimension'],marks:['equalLengths','expressionLabels']};
+const KEYS={SEGMENT:['id','kind','path','at','scale','gap','orientation','link','dimensions','marks','nameMode'],ANGLE:['id','kind','vertex','rays','at','radius','gap','link','angles','marks','arcScale','angleDimension'],DETAIL:['id','kind','focus','segments','rightAngle','window','scale','at','gap'],marks:['equalLengths','expressionLabels']};
 const bad=code=>{throw Error(code);};
 const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]];
 const norm=v=>Math.hypot(v[0],v[1]);
@@ -35,7 +36,11 @@ const MARK_ID_KEYS=['angles','equalLengths','parallels','expressionLabels','arcs
 /** The callout rows of a plan ([] without any). */
 export const calloutRows=plan=>Array.isArray(plan?.planeMarks?.callouts)?plan.planeMarks.callouts:[];
 /** The main points a callout row draws again, from the row alone: a SEGMENT's path, an ANGLE's vertex and rays. */
-export const calloutRowPoints=row=>!isObject(row)?[]:(row.kind==='ANGLE'?[row.vertex,...(Array.isArray(row.rays)?row.rays:[])]:Array.isArray(row.path)?row.path:[]).filter(id=>typeof id==='string');
+export function calloutRowPoints(row){
+  if(!isObject(row))return [];
+  const points=row.kind==='ANGLE'?[row.vertex,...(Array.isArray(row.rays)?row.rays:[])]:row.kind==='DETAIL'?row.focus:row.path;
+  return Array.isArray(points)?points.filter(id=>typeof id==='string'):[];
+}
 /** The copies a plan's callouts draw, from the plan alone: [{id:'<callout id>__<point id>',point:'<point id>'}]. */
 export const calloutCopies=plan=>calloutRows(plan).flatMap(row=>isObject(row)&&typeof row.id==='string'?calloutRowPoints(row).map(point=>({id:row.id+CALLOUT_SEP+point,point})):[]);
 /** The point ids a plan's callouts draw (their copies), from the plan alone: `<callout id>__<point id>`. */
@@ -67,6 +72,7 @@ export function calloutEntries(plan,points,bounds,hidden=new Set(),model=undefin
   const taken=new Set([...(plan.displaySegments||[]).map(s=>s.id),...(plan.rightAngles||[]).map(s=>s.id),...plan.mathPlan.nodes.map(n=>n.id)]);
   for(const key of MARK_ID_KEYS)for(const row of Array.isArray(plan.planeMarks[key])?plan.planeMarks[key]:[])if(row&&typeof row.id==='string')taken.add(row.id);
   const seen=new Set();
+  if(rows.filter(row=>row?.kind==='DETAIL').length>1)bad('DETAIL_CALLOUT_COUNT_INVALID');
   return rows.map((row,rowIndex)=>{
     // the code names the JSON path of the bad row so the plan author does not have to guess which callout it is
     if(!isObject(row)||typeof row.id!=='string'||!CALLOUT_ID.test(row.id))bad('CALLOUT_ID_INVALID:planeMarks.callouts['+rowIndex+'].id');
@@ -80,7 +86,7 @@ export function calloutEntries(plan,points,bounds,hidden=new Set(),model=undefin
     for(const key of Object.keys(row))if(!KEYS[row.kind].includes(key))bad('CALLOUT_FIELD_INVALID:'+cid+'.'+key);
     const at=row.at??'RIGHT';
     if(!CALLOUT_SIDES.includes(at))bad('CALLOUT_AT_INVALID:'+cid);
-    const link=row.link??'NONE';
+    const link=row.link??(row.kind==='DETAIL'?'VERTEX':'NONE');
     if(!CALLOUT_LINKS[row.kind].includes(link))bad('CALLOUT_LINK_INVALID:'+cid);
     if(row.nameMode!==undefined&&!['HIDDEN','SOURCE'].includes(row.nameMode))bad('CALLOUT_NAME_MODE_INVALID:'+cid);
     if(['HIDDEN','SOURCE'].includes(row.nameMode)&&link!=='ENDS')bad('CALLOUT_UNNAMED_NEEDS_LINK:'+cid);
@@ -98,6 +104,10 @@ export function calloutEntries(plan,points,bounds,hidden=new Set(),model=undefin
     if(gap===null||!(gap>0)||gap>10*span)bad('CALLOUT_GAP_INVALID:'+cid);
     const entry={id:cid,kind:row.kind,row,prefix,at,link,local:{},order:[],pieces:[],guides:[],...(row.nameMode==='SOURCE'?{hiddenNames:new Set(hidden)}:{})};
     // ---- the geometry of the copies
+    if(row.kind==='DETAIL'){
+      if(!isPlaneFigure(plan))bad('DETAIL_CALLOUT_REQUIRES_PLANE_FIGURE');
+      return detailCalloutEntry(row,{plan,points,entry,bounds,span,gap,place,hidden,unmarked});
+    }
     if(row.kind==='SEGMENT'){
       const path=row.path;
       if(!Array.isArray(path)||path.length<2||path.length>CALLOUT_PATH_MAX||path.some(id=>typeof id!=='string')||new Set(path).size!==path.length)bad('CALLOUT_PATH_INVALID:'+cid);
@@ -226,6 +236,7 @@ export function calloutEntries(plan,points,bounds,hidden=new Set(),model=undefin
 
 /** The model points the copies stand at, for the plane frame. */
 export const calloutExtentPoints=entries=>entries.flatMap(entry=>{
+  if(entry.extent)return entry.extent;
   const out=Object.values(entry.local).map(at=>[at[0],at[1]]);
   if(entry.angleDim){
     // (G11) the dimension arc stands at `factor` times the rays, its label a little beyond: sample the arc and one point past its middle
@@ -237,7 +248,7 @@ export const calloutExtentPoints=entries=>entries.flatMap(entry=>{
 });
 
 /** The dimension sites of every callout's own dimension lines (the frame leaves room for them like for the main figure's). */
-export const calloutDimensionSites=entries=>entries.flatMap(entry=>dimensionSites(entry.subPlan,entry.subPoints));
+export const calloutDimensionSites=entries=>entries.flatMap(entry=>entry.subPlan?dimensionSites(entry.subPlan,entry.subPoints):[]);
 
 /**
  * The spec objects of the callouts: the copies (a point with the main point's display name, so the picture shows the same name), the pieces, the guide lines, and the marks
@@ -255,6 +266,7 @@ export function calloutSpec(plan,model,entries,pointNames){
     }
     for(const piece of entry.pieces)objects.push({id:prefix+piece.id,kind:'SEGMENT',from:[...entry.local[piece.from]],to:[...entry.local[piece.to]]});
     for(const guide of entry.guides)objects.push({id:prefix+guide.id,kind:'SEGMENT',from:[...guide.mainAt],to:[...entry.local[guide.mainPoint]],guide:true});
+    if(entry.detailObjects){objects.push(...entry.detailObjects);continue;}
     const built=planeMarkSpec(entry.subPlan,model,entry.subPoints,entry.segmentIds);
     objects.push(...built.objects);Object.assign(factRolesByLabel,built.factRolesByLabel);
   }
