@@ -1,0 +1,31 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "8"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "8"}, {"kind": "integer", "value": "4"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "D", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "4"}]}, "outputType": "POINT", "factRole": "GIVEN"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D"], "hiddenPointNames": ["A", "B", "C", "D"], "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]}, {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCD", "refs": ["C", "D"]}, {"id": "sDA", "refs": ["D", "A"]}
+  ],
+  "displayLines": [], "displayCircles": [], "coordinateCanvas": {"width": 540, "height": 340},
+  "planeMarks": {"dimensions": [
+    {"id": "dWidth", "from": "A", "to": "B", "label": "3a+1", "side": "BELOW", "factRole": "GIVEN"}
+  ]},
+  "caption": "교실 평면도의 가로 길이 3a+1이 주어진 직사각형.",
+  "accessibilityDescription": "직사각형 교실 평면도 아래에 가로 길이 3a+1의 치수선이 있다. 넓이 6a²+17a+5는 발문에 주어지고, 구해야 하는 세로 길이는 그림에 제시하지 않았다.",
+  "sourceQuote": "넓이가 $6a^2 + 17a + 5$이고 가로의 길이가 $3a + 1$인 직사각형 모양",
+  "sourceConditions": [
+    {"id": "room", "condition": "교실 평면도는 직사각형이며 넓이는 발문에 제시", "mappedTo": ["displaySegments", "caption"]},
+    {"id": "width", "condition": "가로는 3a+1", "mappedTo": ["planeMarks.dimensions[0]"]},
+    {"id": "unknown", "condition": "세로는 구해야 하는 길이", "mappedTo": ["displaySegments[1]", "newVisualInformation[0]"]}
+  ],
+  "newVisualInformation": ["가로 치수선만 그리고, 구해야 할 세로의 식은 공개하지 않는다.", "좌표 8×4는 미지수 a를 대입한 실측치가 아닌 직사각형의 위치 관계 예시다."]
+}

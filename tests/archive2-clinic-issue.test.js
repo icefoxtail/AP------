@@ -130,14 +130,14 @@ test('issuePlan 유사 포함: VERIFIED 원본만 중복 제거해 더하고 학
   const record = {
     sourceFile: FILE, sourceOrdinal: 7, sourceQuestionNo: '7', questionUid: uid,
     identityStatus: 'VERIFIED', sourceIntegrityStatus: 'VERIFIED', sourceStatus: 'VERIFIED', sourceFingerprint: 'source-fingerprint',
-    currentSourceJsSha256: 'source-js-sha', canonicalProjectionVersion: 'projection-v1',
+    currentSourceJsSha256: 'source-js-sha',
   };
   const candidate = { sourceArchiveFile: FILE, sourceQuestionOrdinal: 7, sourceQuestionNo: '7', sourceQuestionUid: uid, sourceFingerprint: 'source-fingerprint' };
   const sameAsWrong = { ...candidate, sourceQuestionUid: 'qid_v1_2', sourceQuestionOrdinal: 2, sourceQuestionNo: '2' };
   const rejected = { ...candidate, sourceQuestionUid: `qid_v1_${'b'.repeat(64)}` };
   const verifiedByKey = {
-    [JSON.stringify(['s1', uid])]: { status: 'VERIFIED', record },
-    [JSON.stringify(['s1', 'qid_v1_2'])]: { status: 'VERIFIED', record: { ...record, sourceOrdinal: 2, sourceQuestionNo: '2', questionUid: 'qid_v1_2' } },
+    [JSON.stringify(['s1', uid])]: { status: 'VERIFIED', record, projectionVersion: 'projection-v1' },
+    [JSON.stringify(['s1', 'qid_v1_2'])]: { status: 'VERIFIED', record: { ...record, sourceOrdinal: 2, sourceQuestionNo: '2', questionUid: 'qid_v1_2' }, projectionVersion: 'projection-v1' },
     [JSON.stringify(['s1', rejected.sourceQuestionUid])]: { status: 'FAILED', record },
   };
   const added = Model.appendIssueRecommendations(Core, ctx, 'c1', plan, {
@@ -149,7 +149,10 @@ test('issuePlan 유사 포함: VERIFIED 원본만 중복 제거해 더하고 학
   assert.deepEqual(plan.perStudent.map((row) => [row.id, row.wrongCount, row.similarCount, row.count]), [['s1', 2, 1, 3], ['s2', 1, 0, 1]]);
   assert.equal(plan.itemCount, 4);
   assert.equal(plan.request.payload.students.reduce((sum, student) => sum + student.wrongItems.length, 0), 4);
-  assert.equal(plan.request.payload.students[0].wrongItems.at(-1).sourceContentVerificationStatus, 'VERIFIED');
+  const recommendation = plan.request.payload.students[0].wrongItems.at(-1);
+  assert.equal(recommendation.sourceContentVerificationStatus, 'VERIFIED');
+  assert.equal(recommendation.canonicalProjectionVersion, 'projection-v1');
+  assert.equal(recommendation.sourceVerification.canonicalProjectionVersion, 'projection-v1');
   assert.deepEqual(plan.request.payload.students[1].wrongItems.map((item) => item.sourceQuestionUid), ['qid_v1_2']);
 });
 

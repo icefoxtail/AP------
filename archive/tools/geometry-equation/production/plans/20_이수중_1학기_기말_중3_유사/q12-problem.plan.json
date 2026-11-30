@@ -1,0 +1,47 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1", "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"7"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"7"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"11"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"1"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"11"},{"kind":"integer","value":"1"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D","E","F","G","H","I","J","K","L"],
+  "hiddenPointNames": ["A","B","C","D","E","F","G","H","I","J","K","L"], "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]},
+    {"id":"sEF","refs":["E","F"]},{"id":"sFG","refs":["F","G"]},{"id":"sGH","refs":["G","H"]},{"id":"sHE","refs":["H","E"]},
+    {"id":"sIJ","refs":["I","J"]},{"id":"sJK","refs":["J","K"]},{"id":"sKL","refs":["K","L"]},{"id":"sLI","refs":["L","I"]}
+  ],
+  "displayLines": [], "displayCircles": [], "coordinateCanvas": {"width": 700, "height": 350},
+  "planeMarks": {"textLabels": [
+    {"id":"bigX1","at":[2,4.5],"text":"x","labelKind":"MATH","factRole":"GIVEN"},
+    {"id":"bigX2","at":[-0.6,2],"text":"x","labelKind":"MATH","factRole":"GIVEN"},
+    {"id":"tallX","at":[6.4,2],"text":"x","labelKind":"MATH","factRole":"GIVEN"},
+    {"id":"tallOne","at":[7.5,0.8],"text":"1","labelKind":"MATH","factRole":"GIVEN"},
+    {"id":"smallOne","at":[11.5,1.45],"text":"1","labelKind":"MATH","factRole":"GIVEN"},
+    {"id":"cntBig","at":[2,-0.9],"text":"1개","labelKind":"TEXT","factRole":"GIVEN"},
+    {"id":"cntTall","at":[7.5,-0.9],"text":"?개","labelKind":"TEXT","factRole":"GIVEN"},
+    {"id":"cntSmall","at":[11.5,-0.9],"text":"24개","labelKind":"TEXT","factRole":"GIVEN"}
+  ]},
+  "caption": "넓이 x²인 정사각형 1개, 넓이 x인 직사각형 미지 개수, 넓이 1인 정사각형 24개.",
+  "accessibilityDescription": "왼쪽에는 한 변 x인 큰 정사각형 1개, 가운데에는 가로 1 세로 x인 가는 직사각형의 개수 물음표, 오른쪽에는 한 변 1인 작은 정사각형 24개를 나타낸다. 미지 타일 개수는 계산해 쓰지 않았다.",
+  "sourceQuote": "한 변이 $x$인 정사각형 타일 $1$개, 한 변이 $1$인 정사각형 타일 $24$개, 가로가 $1$이고 세로가 $x$인 직사각형 타일을 사용하여",
+  "sourceConditions": [
+    {"id":"large","condition":"한 변 x인 정사각형 타일 한 개","mappedTo":["displaySegments[0]","planeMarks.textLabels[0]","planeMarks.textLabels[5]"]},
+    {"id":"middle","condition":"가로 1, 세로 x의 직사각형 타일 개수는 미지수","mappedTo":["displaySegments[4]","planeMarks.textLabels[2]","planeMarks.textLabels[3]","planeMarks.textLabels[6]"]},
+    {"id":"unit","condition":"한 변 1인 정사각형 타일 24개","mappedTo":["displaySegments[8]","planeMarks.textLabels[4]","planeMarks.textLabels[7]"]}
+  ],
+  "newVisualInformation": ["세 종류의 타일 모양과 주어진 두 개수 및 미지 개수를 텍스트 필드로 표시한다.", "x의 임의 대표 길이는 비율 예시일 뿐, 정답인 최소 타일 개수는 드러내지 않는다."]
+}

@@ -1,0 +1,51 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1", "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints":["A","B","C","D","E","F","G","H","I"],
+  "hiddenPointNames":["A","B","C","D","E","F","G","H","I"], "hiddenPointStyle":"NONE",
+  "displaySegments":[
+    {"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},
+    {"id":"sCD","refs":["C","D"]},{"id":"sDE","refs":["D","E"]},
+    {"id":"sEF","refs":["E","F"]},{"id":"sFG","refs":["F","G"]},
+    {"id":"sGH","refs":["G","H"]},{"id":"sHA","refs":["H","A"]},
+    {"id":"sBI","refs":["B","I"]},{"id":"sIF","refs":["I","F"]},
+    {"id":"sHI","refs":["H","I"]},{"id":"sID","refs":["I","D"]}
+  ],
+  "displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":560,"height":480},
+  "planeMarks":{
+    "regions":[
+      {"id":"rgX2","fill":"LIGHT","label":"x^2","factRole":"GIVEN","shapes":[{"polygon":["A","B","I","H"]}]},
+      {"id":"rg4x","fill":"BLUE","label":"4x","factRole":"DERIVED_INTERMEDIATE","shapes":[{"polygon":["B","C","D","I"]}]},
+      {"id":"rg6x","fill":"WARM","label":"6x","factRole":"DERIVED_INTERMEDIATE","shapes":[{"polygon":["H","I","F","G"]}]},
+      {"id":"rg24","fill":"LIGHT","label":"24","factRole":"GIVEN","shapes":[{"polygon":["I","D","E","F"]}]}
+    ],
+    "dimensions":[
+      {"id":"dx1","from":"A","to":"B","label":"x","side":"BELOW","factRole":"GIVEN"},
+      {"id":"dx2","from":"B","to":"C","label":"4","side":"BELOW","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"dy1","from":"A","to":"H","label":"x","side":"LEFT","factRole":"GIVEN"},
+      {"id":"dy2","from":"H","to":"G","label":"6","side":"LEFT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "caption":"해설: 24를 4×6으로 나누면 직사각형은 (x+4)(x+6)이고 넓이 x인 타일은 4+6개이다.",
+  "accessibilityDescription":"큰 직사각형을 x 제곱인 영역, 4x인 영역, 6x인 영역, 24인 영역으로 나눴다. 가로는 x와 4, 세로는 x와 6으로 나뉘고, 넓이가 x인 두 영역의 타일 개수는 각각 4와 6이다.",
+  "sourceQuote":"넓이가 $x$인 타일을 가능한 적게 사용하려고 한다.",
+  "sourceConditions":[
+    {"id":"big","condition":"한 변 x인 정사각형 한 개","mappedTo":["planeMarks.regions[0]","planeMarks.dimensions[0]","planeMarks.dimensions[2]"]},
+    {"id":"unit","condition":"면적 1인 정사각형 24개는 4×6 배열로 묶음","mappedTo":["planeMarks.regions[3]","planeMarks.dimensions[1]","planeMarks.dimensions[3]"]},
+    {"id":"min","condition":"인수쌍 (4,6)이 가능한 m+n을 최소화","mappedTo":["planeMarks.regions[1]","planeMarks.regions[2]","caption"]}
+  ],
+  "newVisualInformation":["넓이 x²+10x+24를 4영역으로 실제 분할하고 24개 단위타일의 최적 4×6 배열을 보여 준다.", "문제 P축과 달리 해설에서는 4+6이라는 풀이 결과를 공개한다."]
+}

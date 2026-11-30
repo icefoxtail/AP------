@@ -1,0 +1,86 @@
+{
+  "capability": "logarithmic-affine-spike-v1",
+  "graphPlan": {
+    "family": "logarithmic-affine",
+    "base": "2",
+    "coefficients": [
+      "1",
+      "1",
+      "4",
+      "3"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_LOG_AFFINE"
+    },
+    "domain": [
+      -3.9,
+      5
+    ],
+    "viewport": [
+      -6,
+      6,
+      -2,
+      8
+    ],
+    "hideLabels": [
+      "formula",
+      "reference"
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4"
+      ],
+      "y": [
+        "5"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "0",
+          "y": "5",
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        }
+      ]
+    }
+  },
+  "caption": "밑 2인 로그곡선의 주어진 수직 점근선 x=−4와 y축과 만나는 높이 5를 도식화한다. 미지 상수와 구하는 합은 표기하지 않는다.",
+  "accessibilityDescription": "로그곡선이 점선 x=−4의 오른쪽에 있으며 y축의 높이 5에서 만난다. 상수 a, b와 그 합은 적혀 있지 않다.",
+  "newVisualInformation": [
+    "세로 점선 점근선 x = -4가 표시된다",
+    "y축 위의 점에 눈금 5가 표시된다"
+  ],
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 밑 2의 로그 곡선 개형(미지 a,b의 최종값은 화면 미표시)",
+      "mappedTo": [
+        "graphPlan.base",
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "asymptote",
+      "condition": "주어진 점근선 x=−4",
+      "mappedTo": [
+        "graphPlan.coefficients[2]",
+        "graphPlan.axisTickValues.x"
+      ]
+    },
+    {
+      "id": "y-intercept",
+      "condition": "주어진 y절편 5를 (0,5)로 표시",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.axisTickValues.y"
+      ]
+    }
+  ],
+  "sourceQuote": "점근선이 직선 $x = -4$이고 $y$절편이 $5$"
+}

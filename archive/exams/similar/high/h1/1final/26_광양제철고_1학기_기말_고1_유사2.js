@@ -210,7 +210,11 @@ window.questionBank = [
     "sourceQid": 4,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q04-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q04-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q04-solution.plan.json",
+    "solutionImage": "assets/images/26_광양제철고_1학기_기말_고1_유사2/q4-solution.svg",
+    "solutionImageAlt": "서로 다른 세 숫자 L<M<R가 등간격이면 L+R=2M이다. 가능한 숫자 집합 12개에 배열 6가지를 곱한다.",
+    "solutionImageCaption": "서로 다른 세 숫자 L<M<R가 등간격이면 L+R=2M이다. 가능한 숫자 집합 12개에 배열 6가지를 곱한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -429,7 +433,11 @@ window.questionBank = [
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q08-solution.plan.json",
+    "solutionImage": "assets/images/26_광양제철고_1학기_기말_고1_유사2/q8-solution.svg",
+    "solutionImageAlt": "최고차항 계수가 음수인 경우 부등식이 해를 갖지 않으려면 a²+6a+4≤0이다. 양 끝은 포함되며 정수 a는 −5, −4, −3, −2, −1의 5개이다.",
+    "solutionImageCaption": "최고차항 계수가 음수인 경우 부등식이 해를 갖지 않으려면 a²+6a+4≤0이다. 양 끝은 포함되며 정수 a는 −5, −4, −3, −2, −1의 5개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,

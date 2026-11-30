@@ -7,7 +7,8 @@
   // 시험지 본문·해설·보기·정답 문자열을 화면용 HTML로 바꾸는 순수 함수 모음.
   // engine.html(원본 시험지)과 mixed_engine.html(문제지 만들기·단원별 기출)이 이 파일 하나를 같이 쓴다.
   // 두 HTML에 같은 이름 함수를 따로 복사해 두면 한쪽만 고쳐져 같은 문항이 화면마다 다르게 나온다(tests/archive-render-text-shared.test.js가 막는다).
-  // DOM·window·MathJax에 닿지 않는다. 표 엔진(ApTableEngine)만 globalThis에서 읽고, 시험에서는 setTableEngine으로 바꿀 수 있다.
+  // 해설 조각의 HTML 파싱과 일반 글자 직렬화는 호출자가 넘긴 함수에 위임한다.
+  // 표 엔진(ApTableEngine)은 globalThis에서 읽고, 시험에서는 setTableEngine으로 바꿀 수 있다.
   let tableEngineOverride = null;
   function tableEngine() { return tableEngineOverride || (typeof globalThis !== "undefined" ? globalThis.ApTableEngine : null) || null; }
   function setTableEngine(engine) { tableEngineOverride = engine || null; }
@@ -561,6 +562,75 @@
       return wrapLatex(value);
   }
 
+  function solutionTextParts(source) {
+      const parts = [];
+      // Keep complete TeX segments together, including those longer than a page chunk.
+      const mathOrEscape = /(\$\$(?:\\[\s\S]|(?!\$\$)[^\\])*?\$\$|\$(?:\\[\s\S]|[^\\$])*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])|\\[\s\S]/g;
+      let cursor = 0;
+      for (const match of source.matchAll(mathOrEscape)) {
+          if (!match[1]) continue;
+          parts.push(...source.slice(cursor, match.index).split(/(\s+)/), match[1]);
+          cursor = match.index + match[1].length;
+      }
+      parts.push(...source.slice(cursor).split(/(\s+)/));
+      return parts;
+  }
+
+  function makeSolutionHtmlChunks(html, { parse, wrapText }, { isolateMath = false } = {}) {
+      const displayMathBlocks = [];
+      // Mixed papers already isolate each math segment. Protect display math
+      // before parsing so a legacy BR inside the delimiters does not split it.
+      const displayMath = /__AP_SOLUTION_DISPLAY_MATH_(\d+)__/g;
+      const source = isolateMath
+          ? String(html || '').replace(/\$\$[\s\S]*?\$\$/g, block => {
+              const index = displayMathBlocks.push(block.replace(/<br\s*\/?>/gi, ' ')) - 1;
+              return '__AP_SOLUTION_DISPLAY_MATH_' + index + '__';
+          })
+          : html || '';
+
+      const chunks = [];
+      function pushTextChunks(text) {
+          const parts = isolateMath
+              ? text.split(/(__AP_SOLUTION_DISPLAY_MATH_\d+__|\$[^$\n]*?\$|\s+)/g)
+              : solutionTextParts(text);
+          let buffer = '';
+          function flush() {
+              if (!buffer) return;
+              chunks.push(wrapText(buffer));
+              buffer = '';
+          }
+
+          for (const part of parts) {
+              if (isolateMath) {
+                  const token = /^__AP_SOLUTION_DISPLAY_MATH_(\d+)__$/.exec(part);
+                  if (token || /^\$[^$\n]*?\$$/.test(part)) {
+                      flush();
+                      // A text node decodes entities. Escape them before
+                      // reinserting an inline formula as HTML.
+                      chunks.push(token ? displayMathBlocks[Number(token[1])]
+                          : part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+                      continue;
+                  }
+              }
+              if (buffer.length + part.length > 260 && buffer.trim()) flush();
+              buffer += part;
+          }
+          flush();
+      }
+
+      parse(source).forEach(node => {
+          if (node.nodeType === 3) {
+              pushTextChunks(node.textContent || '');
+          } else if (node.nodeType === 1) {
+              if (node.tagName === 'BR') chunks.push('<br>');
+              else chunks.push(isolateMath
+                  ? node.outerHTML.replace(displayMath, (_, index) => displayMathBlocks[Number(index)] || '')
+                  : node.outerHTML);
+          }
+      });
+      return chunks.length ? chunks : [''];
+  }
+
   // 원본 시험지 본문 일부는 "15. 다음 …"처럼 문항 번호로 시작한다. 엔진이 q-num으로 번호를 따로 붙이므로 그대로 그리면
   // 화면·인쇄에 "15. 15. 다음 …"이 되고, 문제지 만들기·진단평가로 순서가 바뀌면 "3. 15. 다음 …"처럼 엉뚱한 번호가 남는다.
   // 원본 파일은 고치지 않고(공유 데이터 고정값) 그리는 단계에서 렌더 사본의 앞 번호만 뗀다. 저장·지문 경로는 이 함수를 거치지 않는다.
@@ -591,6 +661,7 @@
     normalizeConditionMarkerBreaks,
     normalizeViewBlocks,
     formatGridAnswer,
+    makeSolutionHtmlChunks,
     setTableEngine
   };
 });

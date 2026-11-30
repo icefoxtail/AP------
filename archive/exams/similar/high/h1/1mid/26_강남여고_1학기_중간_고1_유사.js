@@ -1376,6 +1376,10 @@ window.questionBank = [
       "variationType": "STRICT_VARIANT",
       "provenance": "SIMILAR_OF:archive/exams/original/high/h1/1mid/26_강남여고_1학기_중간_고1_기출.js#q24",
       "problemPlanRef": "archive/exams/similar/high/h1/1mid/26_강남여고_1학기_중간_고1_유사_plans/q24-problem.plan.json",
-      "solutionPlanRef": "archive/exams/similar/high/h1/1mid/26_강남여고_1학기_중간_고1_유사_plans/q24-solution.plan.json"
+      "solutionPlanRef": "archive/exams/similar/high/h1/1mid/26_강남여고_1학기_중간_고1_유사_plans/q24-solution.plan.json",
+      "solutionImage": "assets/images/26_강남여고_1학기_중간_고1_유사/q24-solution.svg",
+      "solutionImageAlt": "C가 직각이다. 두 직각변 길이의 곱이 30이므로 삼각형의 넓이는 15이다.",
+      "solutionImageCaption": "a²+b²=c²이므로 C가 직각이고, ab=30이므로 삼각형 넓이는 15이다.",
+      "solutionImageSize": "full"
     }
   ];

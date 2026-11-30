@@ -248,11 +248,11 @@ window.questionBank = [
     "wide": false,
     "content": "그림과 같이 타원 $\\frac{x^2}{9} + \\frac{y^2}{2} = 1$의 두 초점 중 $x$좌표가 양수인 점을 $\\mathrm{F}$, 음수인 점을 $\\mathrm{F'}$이라 하자. 이 타원 위를 움직이는 제 1사분면 위의 점 $\\mathrm{P}$와 삼각형 $\\mathrm{PFQ}$가 정삼각형이 되도록 하는 점 $\\mathrm{Q}$에 대하여 선분 $\\mathrm{QF'}$의 길이가 최대일 때, 삼각형 $\\mathrm{PF'F}$의 넓이는? (단, $\\overline{\\mathrm{PF'}} < \\overline{\\mathrm{QF'}}$이고, 점 $\\mathrm{Q}$는 제 1사분면에 있다.)\n[그림: 타원 $\\frac{x^2}{9} + \\frac{y^2}{2} = 1$과 두 초점 $\\mathrm{F', F}$, 제 1사분면 위의 점 $\\mathrm{P}$, 정삼각형 $\\mathrm{PFQ}$ 및 선분 $\\mathrm{QF'}$이 표시되어 있음]",
     "choices": [
-      "\\frac{\\sqrt{3}}{2}",
-      "\\sqrt{3}",
-      "\\frac{3\\sqrt{3}}{2}",
-      "2\\sqrt{3}",
-      "3\\sqrt{3}"
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$\\sqrt{3}$",
+      "$\\frac{3\\sqrt{3}}{2}$",
+      "$2\\sqrt{3}$",
+      "$3\\sqrt{3}$"
     ],
     "answer": "④",
     "solution": "타원의 기본 정보 및 초점 간 거리 계산: 타원 $\\frac{x^2}{9} + \\frac{y^2}{2} = 1$에서 $a^2 = 9 \\implies a = 3, 2a = 6$이고 $b^2 = 2$이다. 초점 거리 공식에 의해 $c^2 = a^2 - b^2 = 9 - 2 = 7$이므로 $\\overline{\\mathrm{F'F}}^2 = (2c)^2 = 4 \\times 7 = 28$이다.\n삼각부등식 적용: 삼각형 $\\mathrm{PF'Q}$에서 $\\overline{\\mathrm{QF'}} \\le \\overline{\\mathrm{PF'}} + \\overline{\\mathrm{PQ}}$이다.\n정삼각형 조건과 타원의 정의 대입: 삼각형 $\\mathrm{PFQ}$가 정삼각형이므로 $\\overline{\\mathrm{PQ}} = \\overline{\\mathrm{PF}}$이다. 따라서 $\\overline{\\mathrm{QF'}} \\le \\overline{\\mathrm{PF'}} + \\overline{\\mathrm{PF}} = 2a = 6$이다.\n선분 길이 최대 조건과 사잇각 계산: $\\overline{\\mathrm{QF'}}$이 최대가 될 때는 등호가 성립하여 세 점 $\\mathrm{F', P, Q}$가 일직선 위에 있을 때이다. 이때 정삼각형의 한 내각 $\\angle \\mathrm{QPF} = 60^\\circ$이므로 $\\angle \\mathrm{F'PF} = 180^\\circ - 60^\\circ = 120^\\circ$이다.\n코사인법칙 적용: $\\overline{\\mathrm{PF'}} = x, \\overline{\\mathrm{PF}} = y$라 하면 타원의 정의에 의해 $x + y = 6$이다. 삼각형 $\\mathrm{PF'F}$에서 코사인법칙을 적용하면 $\\overline{\\mathrm{F'F}}^2 = x^2 + y^2 - 2xy\\cos 120^\\circ$이다.\n곱 $xy$의 값 계산: $\\cos 120^\\circ = -\\frac{1}{2}$이므로 $\\overline{\\mathrm{F'F}}^2 = (x+y)^2 - xy$이다. $28 = 6^2 - xy \\implies xy = 36 - 28 = 8$이다.\n삼각형의 넓이 공식 적용: $\\triangle \\mathrm{PF'F} = \\frac{1}{2} xy \\sin 120^\\circ = \\frac{1}{2} \\times 8 \\times \\frac{\\sqrt{3}}{2} = 2\\sqrt{3}$이다.\n실제 점 $\\mathrm{P}$의 존재성 확인: $t^2 - 6t + 8 = 0$의 두 근은 $t = 2, 4$이므로 제 1사분면에서 $\\overline{\\mathrm{PF'}} = 4, \\overline{\\mathrm{PF}} = 2$인 점 $\\mathrm{P}$가 타원 위에 실제로 존재한다.\n따라서 정답은 ④이다.",

@@ -1,0 +1,43 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "2" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": { "dx": { "kind": "integer", "value": "3" }, "dy": { "kind": "integer", "value": "-4" } }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "H", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": { "dx": { "kind": "integer", "value": "3" }, "dy": { "kind": "integer", "value": "0" } }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["A", "B", "H"],
+  "hiddenPointNames": ["H"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sAH", "refs": ["A", "H"], "dashed": true },
+    { "id": "sHB", "refs": ["H", "B"], "dashed": true }
+  ],
+  "rightAngles": [ { "id": "raH", "refs": ["A", "H", "B"] } ],
+  "planeMarks": {
+    "dimensions": [
+      { "id": "dAH", "from": "A", "to": "H", "label": "3", "value": "3", "style": "CURVE", "side": "ABOVE" },
+      { "id": "dHB", "from": "H", "to": "B", "label": "4", "value": "4", "style": "CURVE", "side": "RIGHT" },
+      { "id": "dAB", "from": "A", "to": "B", "label": "5", "value": "5", "style": "CURVE", "side": "LEFT" }
+    ]
+  },
+  "coordinateCanvas": { "width": 520, "height": 380 },
+  "caption": "양수 조건에서 B(5,-1)이므로 가로 차 3, 세로 차 4, 거리 5인 직각삼각형으로 확인한다.",
+  "accessibilityDescription": "점 A와 B를 잇는 빗변의 길이는 5이고, 수평 보조선은 3, 수직 보조선은 4이며 두 보조선은 직각이다.",
+  "sourceQuote": "$(a-2)^2+16=25$",
+  "sourceConditions": [
+    { "id": "A_given", "condition": "점 A의 좌표는 (2,3)이다.", "mappedTo": ["mathPlan.nodes[0].args.coordinates", "displayPoints[0]"] },
+    { "id": "B_positive", "condition": "(a-2)^2=9이고 a>0이므로 a=5, B=(5,-1); A에서 (3,-4) 평행이동해 B를 얻는다.", "mappedTo": ["mathPlan.nodes[1].inputs", "mathPlan.nodes[1].args.dx", "mathPlan.nodes[1].args.dy", "displaySegments[0]"] },
+    { "id": "distance_triangle", "condition": "수평 차 3, 수직 차 4, 거리 5로 직각삼각형이 된다.", "mappedTo": ["mathPlan.nodes[2]", "displaySegments[1]", "displaySegments[2]", "rightAngles[0]", "planeMarks.dimensions[0]", "planeMarks.dimensions[1]", "planeMarks.dimensions[2]"] }
+  ],
+  "newVisualInformation": [
+    "a=5를 결정한 뒤 A에서 B까지의 이동을 수평 길이 3과 수직 길이 4의 점선 보조선으로 실제 표현한다.",
+    "직각 표시와 빗변 5의 길이 곡선을 그려 거리 공식의 3-4-5 관계를 보인다."
+  ]
+}
