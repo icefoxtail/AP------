@@ -10,7 +10,7 @@ import fs from 'node:fs';import path from 'node:path';import crypto from 'node:c
 import {pythonWorker,closeWorkers} from './worker.mjs';
 import {enableBrowserReuse,closeSharedBrowser} from '../visual-browser-runtime.mjs';
 import {assetIdentity} from './contracts.mjs';
-import {specFor,ROOM_PADS} from './phase2.mjs';
+import {specFor,ROOM_PADS,MULTI_CURVE_PLOT_HEIGHT_MAX} from './phase2.mjs';
 import {isPlaneFigure,inferNestedAngleOver,defaultHangulLabelKinds} from './plane-marks.mjs';
 import {composeConstructionCandidate} from './construction-candidate-svg-v1.mjs';
 import * as cap from './construction-archive-capture-v1.mjs';
@@ -363,6 +363,33 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
         row.fallback.push({from:clip(composed.detail),to:'COORDINATE_PANEL'});
         const {coordinatePanel,labelDirections,...rest}=plan;plan={...rest,coordinatePlacement:'PANEL'};
         ({size,measured,composed}=await attempt(plan,'-panel2'));
+      }
+    }
+    // A full-size multi-curve plot can use the existing taller profile if only
+    // curve equation labels ran out of room. Recompute the model and measure
+    // the new canvas before accepting the placement.
+    const graph=plan.graphPlan,unplaced=composed.detail?.unresolved;
+    if(composed.status==='LAYOUT_INVENTORY_INCOMPLETE'&&plan.capability==='multi-curve-figure-v1'&&graph?.axisRatio===1&&
+      graph.plotHeightLimit===undefined&&authored.graphPlan?.axisScale===undefined&&Number.isSafeInteger(graph.plotCanvas?.height)&&
+      graph.plotCanvas.height<MULTI_CURVE_PLOT_HEIGHT_MAX&&unplaced?.length&&
+      unplaced.every(id=>/^curve-[-A-Za-z0-9_]+-equation$/.test(id))&&!composed.detail.suppressed?.length){
+      const height=Math.min(graph.plotCanvas.height+96,MULTI_CURVE_PLOT_HEIGHT_MAX);
+      const tallerGraph={...graph,plotCanvas:{...graph.plotCanvas,height}};
+      const previousModel=model,previousCandidate=takeCandidate();
+      const rebuilt=await pythonWorker({action:'graph',graphPlan:tallerGraph});
+      if(rebuilt.status==='OK'){
+        const tallerPlan={...plan,graphPlan:tallerGraph};
+        model=rebuilt.result;
+        let tried;
+        try{tried=await attempt(tallerPlan,'-curve-label-room');}catch{tried=null;}
+        if(tried?.composed.status==='COMPOSED'){
+          (row.fallback??=[]).push({from:clip(composed.detail),to:'CURVE_LABEL_TALLER_PLOT',height});
+          plan=tallerPlan;({size,measured,composed}=tried);
+        }else{
+          model=previousModel;
+          where.plan=plan;
+          restoreCandidate(previousCandidate);
+        }
       }
     }
     // Fallback 3 (quadratic graphs): still no room at one scale -> re-frame with y squeezed (at most halved) and compose once more.
