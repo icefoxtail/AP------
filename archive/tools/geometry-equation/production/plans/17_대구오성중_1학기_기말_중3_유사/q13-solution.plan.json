@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -7,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "0",
+          "-3/4"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=-3/4x^2+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "점 (-2,2)를 지나는 포물선과 꼭짓점 (0,5).",
+  "accessibilityDescription": "y=-3x²/4+5는 (-2,2)를 지나고 꼭짓점 V(0,5)를 갖는다.",
+  "sourceQuote": "이차함수 $y = -\\dfrac{3}{4}x^2 + q$의 그래프가 ",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "점 (-2,2)를 통해 q=5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "y=-3x²/4+5는 (-2,2)를 지나고 꼭짓점 V(0,5)를 갖는다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 점을 대입해 얻은 꼭짓점 (0,5) 시각화"
+  ]
+}

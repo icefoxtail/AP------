@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -15,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-12",
+          "12",
+          "-3"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=-3(x-2)^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "-12",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 (2,0)과 실제 y절편 (0,-12).",
+  "accessibilityDescription": "y=-3(x-2)²의 꼭짓점은 (2,0)이고 y축과 (0,-12)에서 만난다. 보기의 (0,-3)과 다르다.",
+  "sourceQuote": "이차함수 $y = -3(x - 2)^2$의 그래프에 대한 설명으로 옳",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "제시된 y=-3(x-2)²",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "y=-3(x-2)²의 꼭짓점은 (2,0)이고 y축과 (0,-12)에서 만난다. 보기의 (0,-3)과 다르다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "그래프의 y절편 -12를 표시해 보기 ④의 오류 판단"
+  ]
+}

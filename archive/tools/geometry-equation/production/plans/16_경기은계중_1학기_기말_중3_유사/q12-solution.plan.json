@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      3,
+      -6,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "1",
+          "1/2"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "label": "y=1/2x^2+x-4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "-9/2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "두 x절편과 y절편으로 결정되는 포물선.",
+  "accessibilityDescription": "(-4,0), (2,0), (0,-4)를 지나는 곡선 y=x²/2+x-4와 꼭짓점 (-1,-9/2).",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 $x$축과 두",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "근 -4,2와 y절편 -4를 갖는 곡선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "(-4,0), (2,0), (0,-4)를 지나는 곡선 y=x²/2+x-4와 꼭짓점 (-1,-9/2).",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "세 교점으로 계수 1/2을 구한 뒤 꼭짓점까지 검산"
+  ]
+}
