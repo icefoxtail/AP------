@@ -1,0 +1,63 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -25,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-6"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-6x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/6"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-x^2/6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: 절댓값이 큰 계수 -6의 포물선이 더 좁다.",
+  "accessibilityDescription": "같은 꼭짓점에서 아래로 열리지만 폭이 다른 두 포물선을 비교한다.",
+  "sourceQuote": "그래프의 폭이 가장 좁은 것을",
+  "sourceConditions": [
+    {
+      "id": "width",
+      "condition": "|-6|>|-1/6| 이므로 -6의 포물선이 좁음",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "계수 절댓값에 따른 포물선 폭 비교"
+  ]
+}

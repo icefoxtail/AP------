@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -20,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=-x^2+6x-5"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-7",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=-x^2+4x-7"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "W",
+          "x": "2",
+          "y": "-3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: 원래 꼭짓점 (3,4)를 (-1,-7)만큼 옮기면 (2,-3)이다.",
+  "accessibilityDescription": "아래로 열리는 포물선 두 개의 꼭짓점과 평행이동 전후 위치를 보인다.",
+  "sourceQuote": "평행이동하면",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "원함수와 평행이동 결과",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "꼭짓점 (3,4)에서 (2,-3) 이동",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선의 x방향 -1, y방향 -7 이동"
+  ]
+}
