@@ -1,0 +1,22 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"96","denominator":"17"},{"kind":"rational","numerator":"75","denominator":"17"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","I","D","E","F"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAD","refs":["A","D"]},{"id":"sDB","refs":["D","B"]},{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sCF","refs":["C","F"]},{"id":"sFA","refs":["F","A"]},{"id":"sID","refs":["I","D"]},{"id":"sIE","refs":["I","E"]},{"id":"sIF","refs":["I","F"]}],
+  "rightAngles":[{"id":"rC","refs":["A","C","B"]},{"id":"rD","refs":["I","D","A"]},{"id":"rE","refs":["I","E","C"]},{"id":"rF","refs":["I","F","C"]}],
+  "planeMarks":{"equalLengths":[{"id":"radii","count":1,"segments":["sID","sIE","sIF"]},{"id":"tangentA","count":2,"segments":["sAD","sFA"]},{"id":"tangentB","count":3,"segments":["sDB","sBE"]}],"expressionLabels":[{"id":"labAF","ownerSegment":"sFA","text":"5","factRole":"DERIVED_INTERMEDIATE"},{"id":"labBE","ownerSegment":"sBE","text":"12","factRole":"DERIVED_INTERMEDIATE"},{"id":"labIE","ownerSegment":"sIE","text":"3","factRole":"DERIVED_INTERMEDIATE"}],"dimensions":[{"id":"dAB","from":"A","to":"B","label":"17","unit":"cm","style":"CURVE"},{"id":"dBC","from":"B","to":"C","label":"15","unit":"cm","style":"CURVE"},{"id":"dCA","from":"C","to":"A","label":"8","unit":"cm","style":"CURVE"}]},
+  "coordinateCanvas":{"width":710,"height":560},
+  "caption":"직각삼각형의 내접원 접선 길이가 같아 AD=AF=5, BD=BE=12, 반지름은 ID=IE=IF=3이다.",
+  "accessibilityDescription":"변의 길이가 8, 15, 17인 직각삼각형의 세 접점 D, E, F와 내심 I가 표시된다. 각 접점의 반지름은 직각이고 3, 접선 구간 AF는 5, BE는 12이다.",
+  "sourceQuote":"17 = (8 - r) + (15 - r)",
+  "sourceConditions":[{"id":"c1","condition":"AB=17","mappedTo":"planeMarks.dimensions[0]"},{"id":"c2","condition":"BC=15","mappedTo":"planeMarks.dimensions[1]"},{"id":"c3","condition":"CA=8","mappedTo":"planeMarks.dimensions[2]"},{"id":"c4","condition":"접점 D에서 직각","mappedTo":"rightAngles[1]"},{"id":"c5","condition":"접점 E에서 직각","mappedTo":"rightAngles[2]"},{"id":"c6","condition":"접점 F에서 직각","mappedTo":"rightAngles[3]"},{"id":"c7","condition":"ID=IE=IF","mappedTo":"planeMarks.equalLengths[0]"},{"id":"c8","condition":"AD=AF=5","mappedTo":"planeMarks.equalLengths[1]"},{"id":"c9","condition":"BD=BE=12","mappedTo":"planeMarks.equalLengths[2]"},{"id":"c10","condition":"r=3","mappedTo":"planeMarks.expressionLabels[2]"}],
+  "newVisualInformation":["세 접선 길이의 짝과 세 접점에서 내심으로 내린 직각을 함께 보여 준다.","17=5+12, 8=5+3, 15=12+3의 구간 분해를 실제 삼각형 변에 표시한다."]
+}
