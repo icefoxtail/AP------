@@ -7,6 +7,13 @@ on:
       - 'archive/tools/meta-foundation/rpm-active-resolver.mjs'
       - 'archive/tools/meta-foundation/rpm-active-resolver.test.mjs'
       - 'archive/tools/meta-foundation/rpm-primary-high-school-semantic-regression.test.mjs'
+      - 'archive/tools/meta-foundation/rpm-primary-m3-normalization.test.mjs'
+      - 'archive/tools/meta-foundation/normalize-rpm-primary-m3.mjs'
+      - 'archive/tools/meta-foundation/normalize-rpm-primary-m1-m2.mjs'
+      - 'archive/tools/meta-foundation/active-registry.mjs'
+      - 'archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle[123].json'
+      - 'archive/data/meta-foundation/evidence/rpm-primary-v1.0/m3-normalization/**'
+      - 'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/*/MIDDLE/*.md'
       - 'archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high*.json'
       - 'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json'
       - 'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/*/HIGH/*.md'
@@ -20,6 +27,13 @@ on:
       - 'archive/tools/meta-foundation/rpm-active-resolver.mjs'
       - 'archive/tools/meta-foundation/rpm-active-resolver.test.mjs'
       - 'archive/tools/meta-foundation/rpm-primary-high-school-semantic-regression.test.mjs'
+      - 'archive/tools/meta-foundation/rpm-primary-m3-normalization.test.mjs'
+      - 'archive/tools/meta-foundation/normalize-rpm-primary-m3.mjs'
+      - 'archive/tools/meta-foundation/normalize-rpm-primary-m1-m2.mjs'
+      - 'archive/tools/meta-foundation/active-registry.mjs'
+      - 'archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle[123].json'
+      - 'archive/data/meta-foundation/evidence/rpm-primary-v1.0/m3-normalization/**'
+      - 'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/*/MIDDLE/*.md'
       - 'archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high*.json'
       - 'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json'
       - 'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/*/HIGH/*.md'
@@ -86,4 +100,34 @@ jobs:
           else
             echo 'EVIDENCE_DEBT RPM_HIGH: the full row audit did not produce its result.' >> "$GITHUB_STEP_SUMMARY"
             echo '::warning title=Incomplete RPM crosswalk audit::See the audit step status and logs.'
+          fi
+
+      - name: Audit current middle-3 RPM crosswalk and review evidence
+        id: rpm_m3_audit
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 3
+        shell: bash
+        run: node --test --test-reporter=tap archive/tools/meta-foundation/rpm-primary-m3-normalization.test.mjs | tee "$RUNNER_TEMP/rpm-m3-audit.tap"
+      - name: Record middle-3 RPM findings and audit coverage
+        if: always()
+        shell: bash
+        env:
+          AUDIT_OUTCOME: ${{ steps.rpm_m3_audit.outcome }}
+        run: |
+          report="$RUNNER_TEMP/rpm-m3-audit.tap"
+          {
+            echo '### Middle-3 RPM crosswalk and approval evidence audit'
+            if [[ -f "$report" ]]; then
+              grep -E '^# (RPM_M3_(STRUCTURE|REVIEW|RESOLVER) |(OPEN|EVIDENCE_DEBT) RPM_M3 )' "$report" || true
+            fi
+            for section in STRUCTURE REVIEW RESOLVER; do
+              if [[ ! -f "$report" ]] || ! grep -q "^# RPM_M3_$section " "$report"; then
+                echo "EVIDENCE_DEBT RPM_M3: $section did not produce its full result. See the audit step log."
+              fi
+            done
+            printf "Audit step outcome: %s\n" "$AUDIT_OUTCOME"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$AUDIT_OUTCOME" != success ]]; then
+            echo '::warning title=Middle-3 RPM audit::See OPEN findings and execution status in this run summary.'
           fi
