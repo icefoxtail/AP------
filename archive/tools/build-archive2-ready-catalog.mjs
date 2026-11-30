@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import projection from '../../tools/lib/archive-test-projection.js';
 
 // Registration uses a full catalog. The shared CI preparation still defaults to two minutes.
-const catalogTimeoutMs = 5 * 60_000;
+const catalogTimeoutMs = 10 * 60_000;
 
 export function buildReadyCatalog({root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),...options}={}) {
   if(!fs.statSync(root).isDirectory())throw Error('Archive projection requires a repository directory');
