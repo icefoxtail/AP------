@@ -1,0 +1,26 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [{
+      "kind": "POINTS", "band": false,
+      "points": [
+        { "id": "A", "value": "0", "showValue": false },
+        { "id": "Q", "value": "6", "showValue": false },
+        { "id": "P", "value": "20", "showValue": false },
+        { "id": "B", "value": "30", "showValue": false },
+        { "id": "R", "value": "45", "showValue": false }
+      ]
+    }]
+  },
+  "numberLineCaption": { "text": "예시 배치: A<Q<P<B<R" },
+  "caption": "예: a=0, b=30을 대입한 대표 배치이다. 일반적으로 d=b−a>0일 때 Q=a+d/5, P=a+2d/3, R=a+3d/2이므로 Q<P<R이다.",
+  "accessibilityDescription": "정답을 구하기 위한 예시 배치로, 수직선에 A, Q, P, B, R이 차례로 놓인다. 실제 문제에서는 a와 b의 값이 정해져 있지 않고 a가 b보다 작다는 조건만 주어진다.",
+  "sourceConditions": [
+    { "id": "order", "condition": "a<b이므로 d=b−a>0이다. 예시 a=0, b=30은 주어진 값이 아니라 순서만 보이는 대표 좌표다.", "mappedTo": ["numberLine.rows[0].points[0].value", "numberLine.rows[0].points[3].value", "numberLineCaption.text"] },
+    { "id": "q", "condition": "x2=a+d/5이므로 예시에서 Q=6이며 P보다 왼쪽이다.", "mappedTo": ["numberLine.rows[0].points[1].value"] },
+    { "id": "p", "condition": "x1=a+2d/3이므로 예시에서 P=20이다.", "mappedTo": ["numberLine.rows[0].points[2].value"] },
+    { "id": "r", "condition": "x3=a+3d/2이므로 예시에서 R=45이며 P보다 오른쪽이다.", "mappedTo": ["numberLine.rows[0].points[4].value"] }
+  ],
+  "newVisualInformation": ["실제 수치가 주어지지 않은 a<b 상황의 대표 배치에서 Q, P, R의 순서를 비교한다.", "1/5<2/3<3/2라는 무차원 계수의 순서가 수직선에서 어떻게 보이는지 나타낸다."]
+}
