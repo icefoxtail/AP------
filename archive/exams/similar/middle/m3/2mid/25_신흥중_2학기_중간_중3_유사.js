@@ -275,7 +275,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에 전체 선분 AB=12 cm와 전체 선분 BC=6√3 cm가 표시되고, C·D·E에서 이어지는 선분들이 차례로 직각을 이룬다. ∠ABC=30°, BD=9의 보조 관계와 세 직각 표식이 보인다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 AB와 BC의 전체 길이, 그리고 C, D, E에서 이어지는 세 수선과 직각 표식을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -669,7 +674,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원 O에 세 현 AB, BC, CA가 있고, 중심 O에서 각 현에 내린 수선 OD, OE, OF와 세 직각 표식이 보인다. OD=OE=OF의 동거리 표식, BC=6√3 cm, 보조 반지름 OB=6이 표시된다.",
+    "solutionImageCaption": "원 O의 세 현 AB, BC, CA와 중심에서 각 현에 내린 수선 OD, OE, OF, 그리고 동거리 표식을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
