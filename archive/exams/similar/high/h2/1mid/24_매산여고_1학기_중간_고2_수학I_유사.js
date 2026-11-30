@@ -220,7 +220,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q05-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q5-solution.svg",
+    "solutionImageAlt": "원점 O를 지나는 감소 지수곡선과 아래쪽 수평 점근선을 보여 주어 세 번째 사분면에 들어가지 않음을 확인한다.",
+    "solutionImageCaption": "k=-4일 때 감소 지수곡선은 원점을 통과하고, x가 음수인 구간에서는 x축 위쪽에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
