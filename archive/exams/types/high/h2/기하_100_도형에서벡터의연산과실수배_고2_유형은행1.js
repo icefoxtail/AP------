@@ -3,6 +3,11 @@ window.examTitle = "기하_100_도형에서벡터의연산과실수배_고2_유�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q1-problem-reviewed.svg",
+    "imageAlt": "평행사변형 ABCD에서 점 P는 AB를 4:1로 내분하고, 점 Q는 BD를 1:5로 내분한다. P, Q, C는 한 직선 위에 있다.",
+    "imageCaption": "평행사변형 ABCD에서 AB의 4:1 내분점 P와 BD의 1:5 내분점 Q, 직선 P-Q-C",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q01-problem.plan.json",
     "category": "벡터의 성분",
     "standardCourse": "기하",
     "curriculum": "2022",
@@ -238,6 +243,11 @@ window.questionBank = [
   },
   {
     "id": 6,
+    "image": "assets/images/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q6-problem-reviewed.svg",
+    "imageAlt": "사각형 ABCD에서 M은 AB를 1:2로, N은 DC를 1:2로 내분한다. A에서 D로 향하는 벡터는 a, B에서 C로 향하는 벡터는 b이며, M에서 N으로 향하는 벡터가 표시되어 있다.",
+    "imageCaption": "사각형 ABCD의 AB·DC 각 1:2 내분점 M·N, AD·BC·MN 벡터",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q06-problem.plan.json",
     "category": "벡터의 성분",
     "standardCourse": "기하",
     "curriculum": "2022",
