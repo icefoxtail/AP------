@@ -1,0 +1,323 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "20",
+              "denominator": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "100",
+              "denominator": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "72",
+              "denominator": "13"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "O",
+    "P",
+    "R",
+    "Q"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sOR",
+      "refs": [
+        "O",
+        "R"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "O",
+    "R",
+    "Q"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "ab",
+        "from": "A",
+        "to": "B",
+        "label": "8",
+        "side": "LEFT"
+      },
+      {
+        "id": "bc",
+        "from": "B",
+        "to": "C",
+        "label": "10",
+        "side": "BELOW"
+      },
+      {
+        "id": "pe",
+        "from": "P",
+        "to": "E",
+        "label": "8/3",
+        "side": "ABOVE"
+      }
+    ]
+  },
+  "caption": "접선 길이 PE=8/3, ED=10/3이므로 삼각형 넓이 40/3.",
+  "accessibilityDescription": "제21번 풀이. 접선 길이 PE=8/3, ED=10/3이므로 삼각형 넓이 40/3.",
+  "newVisualInformation": [
+    "풀이의 결정적인 도형 정보 (dimensions[2].label)를 강조한다."
+  ],
+  "sourceQuote": "직사각형 $ABCD$에서 $\\overline{AB} = \\",
+  "sourceConditions": [
+    {
+      "id": "given-figure",
+      "condition": "[서술형 1] 직사각형 $ABCD$ 내부의 사다리꼴 $ABCE$에서 $\\overline{AB} = 8$, $\\overline{BC} = 10$이고, 변 $AE, BC$와 선분 $CE$에 동시에 접하는 원이 있다. 선분 $CE$가 원과 접하는 점을 기준으로 생기는 선분 $\\overline{PE} = x$라 할 때, 직각삼각형 $CDE$의 넓이를 구하는 과정을 서술하시오. (단, $\\overline{AD} \\parallel \\overline{BC}$)",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "solved-relation",
+      "condition": "직사각형 $ABCD$에서 $\\overline{AB} = \\overline{CD} = 8$, $\\overline{BC} = \\overline{AD} = 10$이다. 원이 평행한 두 변 $AE, BC$에 접하므로 원의 지름은 두 변 사이의 거리인 $8$이고 반지름은 $4$이다. 접선의 성질에 의하여 $$\\overline{AP} = 4,\\quad \\overline{BR} = 4 \\implies \\overline{RC} = 10 - 4 = 6$$ 점 $E$에서 원에 그은 두 접선의 길이가 같으므로 $\\overline{EQ} = \\overline{PE} = x$이고, 점 $C$에서 원에 그은 두 접선의 길이가 같으므로 $\\overline{CQ} = \\overline{CR} = 6$이다. 따라서 선분 $\\overline{CE} = x + 6$이다. 한편 $\\overline{AE} = 4 + x$이므로 $\\overline{ED} = 10 - (4 + x) = 6 - x$이다. 직각삼각형 $CDE$에서 피타고라스 정리에 의하여 $$\\overline{CE}^2 = \\overline{CD}^2 + \\overline{ED}^2$$ $$(x + 6)^2 = 8^2 + (6 - x)^2$$ $$x^2 + 12x + 36 = 64 + 36 - 12x + x^2$$ $$24x = 64 \\implies x = \\dfrac{64}{24} = \\dfrac{8}{3}$$ 따라서 선분 $\\overline{ED} = 6 - \\dfrac{8}{3} = \\dfrac{10}{3}$이므로 $$\\triangle CDE = \\dfrac{1}{2} \\times \\overline{ED} \\times \\overline{CD} = \\dfrac{1}{2} \\times \\dfrac{10}{3} \\times 8 = \\dfrac{40}{3}$$",
+      "mappedTo": [
+        "planeMarks.dimensions[2].label",
+        "caption"
+      ]
+    }
+  ]
+}
