@@ -1,0 +1,29 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 8, -1, 9],
+    "curves": [
+      {"id": "f", "kind": "EXPONENTIAL", "base": "2", "shiftX": "1", "coefficients": ["1", "1", "0"], "domain": ["-1", "4"], "color": "BLUE", "label": "y=2^(x-1)"},
+      {"id": "g", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["1", "1", "-1", "0"], "domain": ["9/8", "8"], "color": "WARM"},
+      {"id": "secant", "kind": "LINE", "coefficients": ["7", "-1"], "domain": ["0", "8"], "label": "y=-x+7"},
+      {"id": "axis", "kind": "LINE", "coefficients": ["-1", "1"], "domain": ["0", "8"], "style": "DASHED", "label": "y=x-1"}
+    ],
+    "axisTickValues": {"x": ["3", "4", "5"], "y": ["3", "4", "7"]},
+    "overlays": {"points": [
+      {"id": "A", "x": "3", "y": "4", "coordinates": true},
+      {"id": "B", "x": "5", "y": "2", "coordinates": true},
+      {"id": "C", "x": "0", "y": "7", "coordinates": true},
+      {"id": "M", "x": "4", "y": "3", "coordinates": true}
+    ]}
+  },
+  "caption": "해설에서 얻은 a=2를 대입하면 A(3,4), B(5,2)의 중점 M(4,3)이 대칭축 y=x−1과 직선 y=−x+7의 교점이다.",
+  "accessibilityDescription": "지수·로그 두 곡선과 감소하는 직선, 대칭축이 보이고 A와 B의 중점 M 및 y절편 C가 좌표로 표시된다.",
+  "sourceQuote": "직선 $y = -x + 7$의 교점을 각각 $A, B$라 하고",
+  "sourceConditions": [
+    {"id": "pair", "condition": "a=2의 검산: y=2^(x−1), y=log₂(x−1)", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "secant", "condition": "y=−x+7, C=(0,7)", "mappedTo": ["graphPlan.curves[2]", "graphPlan.overlays.points[2]"]},
+    {"id": "midpoint", "condition": "대칭축 y=x−1과 교점 M=(4,3), A=(3,4), B=(5,2)", "mappedTo": ["graphPlan.curves[3]", "graphPlan.overlays.points"]}
+  ],
+  "newVisualInformation": ["두 역함수 곡선과 대칭축·내림직선의 관계", "중점 M과 A·B·C의 정확한 좌표 위치"]
+}
