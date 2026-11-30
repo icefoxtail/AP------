@@ -1005,7 +1005,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "점 A, M, B가 한 직선 위에 순서대로 놓이고 전체 선분 AB가 AM과 MB로 나뉜다. 왼쪽 부분 AM에는 2 cm, 오른쪽 부분 MB에는 x cm가 표시된다.",
+    "solutionImageCaption": "한 직선 위의 A−M−B 선분을 M에서 나누고, AM=2 cm와 MB=x cm를 표시한 비례 구조를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
