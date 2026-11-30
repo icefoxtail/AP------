@@ -467,17 +467,6 @@
    "detail": "실행기(tools/run-tests.js)의 quarantined 목록에 있어 기본 실행에서 제외됨. 사유는 그 목록에 적혀 있음."
   },
   {
-   "match": "tests/generated-meta-backfill-crosswalk-freeze.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 3745,
-    "mode": "node --test",
-    "signature": "✖ frozen legacy projections stay valid when crosswalk rows they do not depend on are added or changed (427.6148ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ frozen legacy projections stay valid when crosswalk rows they do not depend on are added or changed (427.6148ms)"
-  },
-  {
    "match": "tests/test_build_db_qcount.py",
    "local": {
     "result": "pass",
