@@ -8,18 +8,14 @@
 // 2022 courses of one subject in one shard, from archive/data/meta-foundation/course-aliases.v1.json). A shard that is
 // still too big is split by semester, then by year. An exam is never split across shards.
 //
-// STAGE 1 (this file): the shards are built, shipped and checked; no screen reads them yet. Nothing here changes what the
-// screens do today. Like archive/data/exam-list-v1.json (tools/lib/build-exam-list.mjs) and the question-metadata browser
+// Like archive/data/exam-list-v1.json (tools/lib/build-exam-list.mjs) and the question-metadata browser
 // copy (tools/lib/build-question-metadata-browser.mjs) the output is a release-build projection: it is not in git and it is
 // not an authority. The authority stays archive2-catalog.json + the canonical input manifest; the index carries the same
 // projection version string the screens send to the server as index_version, so a shard set always names the inputs it
 // was built from.
 //
-// WHY THE BUILD MAY FAIL WITHOUT STOPPING THE RELEASE: the question-metadata browser copy (#2778) stops the build when it
-// cannot be made, because a screen already reads it. No screen reads the shards yet, so a shard failure must not keep a
-// student-site release from going out: tools/build-archive-pages-site.mjs `addCatalogShards` catches the failure, prints a
-// warning and ships the site without shards (the release identity is computed with the same function, so it agrees).
-// Make it a hard failure in the same change that makes a screen read the shards.
+// The student portal needs the small student-type projection even when the full catalog group cannot be included.
+// The Pages package and release identity use the same selection in addCatalogShards.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,10 +25,11 @@ import { fileURLToPath } from 'node:url';
 import { UNIT_PAST_SCHEMA, unitPastExtras } from './build-archive2-unit-past-part.mjs';
 import { examMetaExtras, projectExamMeta } from './build-archive2-exam-meta-part.mjs';
 import { svgAltExtras, projectSvgAlt } from './build-archive2-svg-alt-part.mjs';
-import { studentTypeExtras, projectStudentType } from './build-archive2-student-type-part.mjs';
+import { STUDENT_TYPE_DIR, studentTypeExtras, projectStudentType } from './build-archive2-student-type-part.mjs';
 
 export const CATALOG_SHARDS_DIR = 'archive/data/archive2-catalog-shards-v1';
 export const CATALOG_SHARDS_INDEX_PATH = `${CATALOG_SHARDS_DIR}/index.json`;
+export const STUDENT_TYPE_SHARDS_PREFIX = `${CATALOG_SHARDS_DIR}/${STUDENT_TYPE_DIR}/`;
 export const CATALOG_SHARDS_INDEX_SCHEMA = 'archive2-catalog-shards-v1';
 export const CATALOG_SHARD_FILE_SCHEMA = 'archive2-catalog-shard-v2'; // v2 (stage 2-1): an optional `authority` part after `records`
 // Registered files the shards are derived from (the release identity checks they are in the registered snapshot). The other
@@ -50,6 +47,10 @@ export const CATALOG_SHARDS_INPUTS = Object.freeze([
 ]);
 export const COURSE_ALIASES_PATH = 'archive/data/meta-foundation/course-aliases.v1.json';
 export const CANONICAL_JS_PATH = 'archive/archive2-canonical.js';
+const STUDENT_TYPE_INPUTS = Object.freeze([
+  'archive/data/archive2-catalog.json', 'archive/data/archive2-canonical-input-manifest.json', CANONICAL_JS_PATH,
+  'archive/archive2-core.js', 'archive/archive2-unified-units.js', 'archive/archive2-derive.js', 'apmath/js/clinic-recommendations.js',
+]);
 
 // A shard whose records serialize to more than this many bytes (before compression) is split. Measured: the catalog's records
 // compress 10.5:1 to 12:1 (worst shard 0.095), so 18 MB is at most about 1.7 MB gzip, under the 2 MB target for one shard
@@ -479,6 +480,19 @@ function readJsonFile(root, relative) {
   return JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 }
 
+const STUDENT_TYPE_REASON = 'same-type question lookup of the student portal (type keys and exam positions only, no question text), derived from the catalog records';
+
+export async function buildStudentTypeShards(root) {
+  const { catalog } = await loadResolvedCatalog(root);
+  const indexVersion = String(catalog.indexVersion || catalog.canonicalProjectionVersion || '');
+  const studentType = projectStudentType(studentTypeExtras(root, catalog), indexVersion);
+  const entries = Array.from(studentType.files, ([rel, content]) => ({
+    path: `${CATALOG_SHARDS_DIR}/${rel}`, content, bytes: content.length, sourceBytes: 0,
+    reasons: [STUDENT_TYPE_REASON], catalogShardInputs: [...STUDENT_TYPE_INPUTS],
+  }));
+  return { entries, indexVersion };
+}
+
 export async function buildCatalogShards(root, { limit = SHARD_RAW_LIMIT_BYTES } = {}) {
   for (const input of CATALOG_SHARDS_INPUTS) {
     if (!fs.statSync(path.join(root, input), { throwIfNoEntry: false })?.isFile()) throw new Error(`catalog shards input is missing: ${input}`);
@@ -499,18 +513,19 @@ export async function buildCatalogShards(root, { limit = SHARD_RAW_LIMIT_BYTES }
     reasons: ['catalog shard index (derived from the registered catalog and canonical input manifest)'], catalogShardInputs: [...CATALOG_SHARDS_INPUTS],
   }];
   for (const [rel, content] of [...projection.files.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const isStudentType = rel.startsWith(`${STUDENT_TYPE_DIR}/`);
     const reason = rel === CATALOG_COMMON_PATH
       ? 'catalog common tables (authority tables and catalog-level lists that do not depend on a question)'
       : rel.startsWith('svg-alt/')
         ? 'alternative texts of the figures of one exam (original-exam and problem-sheet windows), the records of the svg accessibility index for that exam'
-      : rel.startsWith('student-type/')
-        ? 'same-type question lookup of the student portal (type keys and exam positions only, no question text), derived from the catalog records'
+      : isStudentType
+        ? STUDENT_TYPE_REASON
       : rel.startsWith('exam-meta/')
         ? 'approved question metadata of one exam (original-exam window, class registration), the records of the browser copy for that exam'
         : 'catalog shard (resolved question records of one grade or subject, without screen-unused columns, with the authority part of its questions)';
     entries.push({
       path: `${CATALOG_SHARDS_DIR}/${rel}`, content, bytes: content.length, sourceBytes: 0,
-      reasons: [reason], catalogShardInputs: [...CATALOG_SHARDS_INPUTS],
+      reasons: [reason], catalogShardInputs: [...(isStudentType ? STUDENT_TYPE_INPUTS : CATALOG_SHARDS_INPUTS)],
     });
   }
   return { entries, index: projection.index, files: projection.files, catalog, bundle, canonical };

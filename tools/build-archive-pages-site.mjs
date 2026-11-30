@@ -8,7 +8,8 @@ import { buildStudentSvgRefresh } from './lib/build-student-svg-refresh.mjs';
 import { buildSimilarLinks } from './lib/build-similar-links.mjs';
 import { buildExamList } from './lib/build-exam-list.mjs';
 import { buildQuestionMetadataBrowser } from './lib/build-question-metadata-browser.mjs';
-import { buildCatalogShards } from './lib/build-archive2-catalog-shards.mjs';
+import { buildCatalogShards, buildStudentTypeShards, STUDENT_TYPE_SHARDS_PREFIX } from './lib/build-archive2-catalog-shards.mjs';
+import { STUDENT_TYPE_SCHEMA } from './lib/build-archive2-student-type-part.mjs';
 import { loadSourceQualityHolds } from '../archive/tools/source-quality-holds.mjs';
 import { stampHtmlVersions, textDigest } from './lib/stamp-html-versions.mjs';
 import { PUBLIC_ASSETS } from './ci/student-portal-public-release.mjs';
@@ -728,38 +729,64 @@ export function planPagesSite({
 // here, not inside the synchronous planPagesSite; the release identity calls this same function, so the identity and the
 // staged site always agree on the package.
 //
-// A shard failure NEVER stops the release: no screen reads the shards yet (stage 1), so a student-site deploy must not wait
-// for them. The failure is printed as a workflow warning and the site is packaged without them. (The question-metadata
-// browser copy above does stop the build, because a screen already reads that file. Change this the day a screen reads the
-// shards.) Returns a new plan; `catalogShards` says what happened.
-export async function addCatalogShards(plan, { manifest, log = (line) => console.warn(line) } = {}) {
-  if (manifest?.catalogShards !== true) return { ...plan, catalogShards: { status: 'OFF' } };
-  const skipped = (reason) => {
-    log(`::warning title=Catalog shards skipped::${String(reason).replace(/\s+/g, ' ').slice(0, 300)} (the site is released without catalog shards; no screen reads them yet)`);
-    return { ...plan, catalogShards: { status: 'SKIPPED', reason: String(reason).slice(0, 300) } };
+// Only the small student lookup uses its own files without a legacy catalog fallback.
+export async function addCatalogShards(plan, {
+  manifest, log = (line) => console.warn(line), buildAll = buildCatalogShards, buildStudent = buildStudentTypeShards,
+} = {}) {
+  const taken = new Set(plan.entries.map((entry) => entry.path));
+  const studentRequired = taken.has('apmath/student/self-study-type.js');
+  if (manifest?.catalogShards !== true) {
+    if (studentRequired) fail('student-type shards must be enabled when packaging the student lookup');
+    return { ...plan, catalogShards: { status: 'OFF' } };
+  }
+  const extend = (added, catalogShards) => {
+    const entries = [...plan.entries, ...added];
+    const totalBytes = plan.totalBytes + added.reduce((sum, entry) => sum + entry.bytes, 0);
+    return { ...plan, entries, totalBytes, sizeSummary: summarizePackageSize(entries, plan.maxBytes), catalogShards };
+  };
+  const studentEntries = (entries) => entries.filter((entry) => entry.path.startsWith(STUDENT_TYPE_SHARDS_PREFIX));
+  const validateStudent = (entries, indexVersion) => {
+    const byPath = new Map(entries.map((entry) => [entry.path, entry]));
+    const indexEntry = byPath.get(`${STUDENT_TYPE_SHARDS_PREFIX}index.json`);
+    if (!indexEntry) fail('required student-type index is missing');
+    const index = JSON.parse(indexEntry.content);
+    if (!/^archive2-canonical-v1:[a-f0-9]{64}$/.test(indexVersion) || index.schemaVersion !== STUDENT_TYPE_SCHEMA || index.indexVersion !== indexVersion ||
+      !Array.isArray(index.shards) || !index.shards.length || !Object.keys(index.files ?? {}).length) {
+      fail('required student-type index is invalid for this catalog');
+    }
+    for (const { path: shard, ck, items } of index.shards) {
+      const entry = shard !== 'index.json' && /^[a-z0-9][a-z0-9_-]*\.json$/.test(shard) && byPath.get(`${STUDENT_TYPE_SHARDS_PREFIX}${shard}`);
+      if (!entry) fail(`required student-type shard is missing: ${shard}`);
+      const data = JSON.parse(entry.content);
+      if (data.schemaVersion !== STUDENT_TYPE_SCHEMA || data.indexVersion !== indexVersion || data.ck !== ck ||
+        !Array.isArray(data.items) || !items || data.items.length !== items) fail(`required student-type shard is invalid for this catalog: ${shard}`);
+    }
+    const conflict = entries.find((entry) => taken.has(entry.path));
+    if (conflict) fail(`required student-type shard conflicts with a packaged file: ${conflict.path}`);
+    return index.shards.length;
+  };
+  const retainStudent = async (reason, complete) => {
+    const detail = String(reason).replace(/\s+/g, ' ').slice(0, 300);
+    log(`::warning title=Optional catalog shards skipped::${detail}`);
+    if (!studentRequired) return { ...plan, catalogShards: { status: 'SKIPPED', reason: detail } };
+    const student = complete ?? await buildStudent(plan.root);
+    const shardCount = validateStudent(student.entries, student.indexVersion);
+    const partial = extend(student.entries, { status: 'STUDENT_ONLY', reason: detail, indexVersion: student.indexVersion, studentTypeShardCount: shardCount });
+    if (partial.totalBytes >= plan.maxBytes) fail(`required student-type shards would take the site to ${partial.totalBytes} bytes (limit ${plan.maxBytes})`);
+    return partial;
   };
   let built;
-  try { built = await buildCatalogShards(plan.root); }
-  catch (error) { return skipped(error?.message || error); }
-  const taken = new Set(plan.entries.map((entry) => entry.path));
+  try { built = await buildAll(plan.root); }
+  catch (error) { return retainStudent(error?.message || error); }
+  const student = { entries: studentEntries(built.entries), indexVersion: built.index.indexVersion };
   const conflict = built.entries.find((entry) => taken.has(entry.path));
-  if (conflict) return skipped(`catalog shard path conflicts with a packaged file: ${conflict.path}`);
-  const entries = [...plan.entries, ...built.entries];
-  const totalBytes = entries.reduce((sum, entry) => sum + entry.bytes, 0);
-  if (totalBytes >= plan.maxBytes) return skipped(`catalog shards would take the site to ${totalBytes} bytes (limit ${plan.maxBytes})`);
-  return {
-    ...plan,
-    entries,
-    totalBytes,
-    sizeSummary: summarizePackageSize(entries, plan.maxBytes),
-    catalogShards: {
-      status: 'BUILT',
-      indexVersion: built.index.indexVersion,
-      shardCount: built.index.shards.length,
-      recordCount: built.index.recordCount,
-      bytes: built.entries.reduce((sum, entry) => sum + entry.bytes, 0),
-    },
-  };
+  if (conflict) return retainStudent(`catalog shard path conflicts with a packaged file: ${conflict.path}`, student);
+  const bytes = built.entries.reduce((sum, entry) => sum + entry.bytes, 0);
+  const totalBytes = plan.totalBytes + bytes;
+  if (totalBytes >= plan.maxBytes) return retainStudent(`catalog shards would take the site to ${totalBytes} bytes (limit ${plan.maxBytes})`, student);
+  const studentTypeShardCount = studentRequired ? validateStudent(student.entries, student.indexVersion) : undefined;
+  return extend(built.entries, { status: 'BUILT', indexVersion: built.index.indexVersion,
+    shardCount: built.index.shards.length, recordCount: built.index.recordCount, bytes, studentTypeShardCount });
 }
 
 export async function planPagesSiteWithShards({ manifest: suppliedManifest = null, manifestPath = DEFAULT_MANIFEST, ...options } = {}) {
