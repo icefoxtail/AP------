@@ -1,0 +1,32 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [{ "lo": { "value": "-1", "state": "OPEN" }, "hi": { "value": "1", "state": "OPEN" } }],
+        "integerPoints": true,
+        "label": "허근 조건"
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "두 판별식의 정수 조건" },
+  "caption": "첫 방정식의 판별식 k(5k-4)≥0은 모든 정수 k에서 성립한다. 둘째 방정식의 판별식 12(k-1)(k+1)<0은 -1<k<1이며, 이차항 k+2≠0도 만족하는 정수는 k=0뿐이다.",
+  "accessibilityDescription": "k 수직선에서 -1과 1은 열린 끝점이고 그 사이의 정수 0 하나만 강조되어 있다. 첫 판별식의 정수 조건과 이차항 조건은 글로 설명한다.",
+  "sourceConditions": [
+    {
+      "id": "nonreal-roots-interval",
+      "condition": "둘째 이차방정식의 판별식 12(k-1)(k+1)<0은 -1<k<1이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "one-integer",
+      "condition": "첫 조건과 이차항 계수를 검사한 뒤 남는 정수는 k=0 하나이다.",
+      "mappedTo": ["numberLine.rows[0].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "두 열린 경계 -1과 1 사이에 정수가 0만 존재함을 눈금과 점으로 명시한다."
+  ]
+}
