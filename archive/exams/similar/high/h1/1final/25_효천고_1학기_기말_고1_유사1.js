@@ -470,7 +470,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-FUNCTION_BASIC",
     "subUnit": "함수의 뜻과 그래프",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q16-solution.svg",
+    "solutionImageAlt": "포물선 h(x)의 제한 구간 [-3,1]과 V·L·R·Z 네 표시점의 좌표 라벨이 보인다.",
+    "solutionImageCaption": "h(x)=x(x+4)의 제한 구간 [-3,1]에서 최솟값 -4와 최댓값 5.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -498,7 +503,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q17-solution.svg",
+    "solutionImageAlt": "b=4일 때 둘째 부등식의 해는 x<1 또는 x>3이며 첫째와 공통인 3<x<4에는 정수가 없다.",
+    "solutionImageCaption": "b=4일 때 둘째 부등식의 해는 x<1 또는 x>3이며 첫째와 공통인 3<x<4에는 정수가 없다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -578,7 +588,13 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q20-solution.svg",
+    "solutionImageAlt": "정의역 [-3,1]에 그려진 포물선과 V·L·Z 세 표시점의 좌표 라벨이 보인다.",
+    "solutionImageCaption": "y=3(x-1)²-2의 정의역 [-3,1]에서 최솟값 -2는 오른쪽 끝점 (1,-2)에 있다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 21,
@@ -626,7 +642,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q22-solution.svg",
+    "solutionImageAlt": "수직선에 등호를 포함한 닫힌 구간 [-1,3]과 그 안에 놓인 정수점들이 표시되어 있다.",
+    "solutionImageCaption": "이차부등식의 등호를 포함한 해 [-1,3]의 정수는 다섯 개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
