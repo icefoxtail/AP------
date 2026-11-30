@@ -1,0 +1,60 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-2",
+          "0",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "-2",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "sampleNote": "a=-1 p=-2"
+  },
+  "caption": "a<0, p<0의 대표 예에서 y=ax²+p는 위로 볼록하며 꼭짓점이 y축 음의 부분에 있다.",
+  "accessibilityDescription": "a=-1, p=-2의 예시로 아래를 향해 열린 포물선의 꼭짓점을 (0,-2)에 표시한 해설 그림.",
+  "sourceQuote": "이차함수 $y=a(x+p)^2$의 그래프가 아래 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "example",
+      "condition": "원본 그림의 부호를 만족하는 a=-1,p=-2 표본",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (0,p)의 예시 (0,-2)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "부호만 정해진 함수를 대표값으로 그리되 수치가 원문 값이 아님을 표시한다."
+  ]
+}

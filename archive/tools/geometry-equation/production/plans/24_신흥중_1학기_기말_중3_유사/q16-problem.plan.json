@@ -1,0 +1,55 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "2",
+          "coordinates": false
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "기울기가 음수이고 y절편이 양수인 일차함수의 개형이다.",
+  "accessibilityDescription": "오른쪽으로 내려가고 세로축의 양의 부분과 만나는 직선을 보여 주는 문제 그림.",
+  "sourceQuote": "일차함수 $y=ax+b$의 그래프가 오른쪽 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "slope",
+      "condition": "오른쪽으로 갈수록 내려가는 직선이므로 a<0",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "intercept",
+      "condition": "y축의 양의 부분과 만나는 직선이므로 b>0",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "intercept-marker",
+      "condition": "대표 위치의 Y는 양의 y축 위에 있으며 실제 b의 수치값을 뜻하지 않음",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "누락된 문제 그림의 방향과 양의 y절편을 대표 직선과 이름만 있는 Y점으로 제시하며 수치는 숨긴다."
+  ]
+}

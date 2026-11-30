@@ -1,0 +1,71 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "2",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-1",
+          "y": "2",
+          "coordinates": true
+        }
+      ],
+      "quadrants": [
+        {
+          "id": "Q2",
+          "quadrant": 2,
+          "label": "제2사분면"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "a<0이고 b>0이면 y=(x-a)²+b의 꼭짓점 (a,b)는 제2사분면에 있다. 예시 a=-1, b=2이다.",
+  "accessibilityDescription": "위로 열리고 꼭짓점이 제2사분면에 있는 대표 포물선의 해설 그림.",
+  "sourceQuote": "일차함수 $y=ax+b$의 그래프가 오른쪽 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "shape",
+      "condition": "a=-1, b=2인 대표 포물선 y=(x+1)²+2",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (a,b)의 예시 (-1,2)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "quadrant",
+      "condition": "꼭짓점이 제2사분면에 있음",
+      "mappedTo": "graphPlan.overlays.quadrants[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "대표값의 포물선 꼭짓점과 사분면을 함께 표시한다."
+  ]
+}
