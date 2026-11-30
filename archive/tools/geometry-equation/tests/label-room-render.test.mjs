@@ -101,9 +101,9 @@ test('best place: a figure the steps do not rescue is still drawn, never bound, 
 // ---- the plane construction figure (R2): the ladder of render-plan after every older fallback, end to end (Chrome + python observers) ----------------------------------------------------
 // Each plan below failed with LAYOUT_INVENTORY_INCOMPLETE as DeepSeek wrote it (a label without a place); the render rescues it, records the step in row.fallback, and the observers still pass (ARCHIVE_BOUND).
 test('construction: a region value that does not fit inside its region goes out on a leader; a dimension line moves out for a label between it and the figure; the frame grows when nothing else helps', {timeout: 1800000}, async () => {
-  const run = async (file, name) => {
+  const run = async (file, name, sourcePath = 'archive/exams/original/high/h2/1final/22_효천고_1학기_기말_고2_확률과통계.js', ordinal = 22, figureRole) => {
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'label-room-'));
-    const result = await renderPlan({item: {sourcePath: 'archive/exams/original/high/h2/1final/22_효천고_1학기_기말_고2_확률과통계.js', ordinal: 22, dir: name}, plan: fileURLToPath(new URL(`./label-room-plans/${file}.json`, import.meta.url)), outDir: out});
+    const result = await renderPlan({item: {sourcePath, ordinal, dir: name, figureRole}, plan: fileURLToPath(new URL(`./label-room-plans/${file}.json`, import.meta.url)), outDir: out});
     return result;
   };
   const roomStep = result => (result.fallback ?? []).find(f => /^ROOM_/.test(f.to));
@@ -112,10 +112,14 @@ test('construction: a region value that does not fit inside its region goes out 
   assert.equal(roomStep(region)?.to, 'ROOM_LEADER');
   assert.match(roomStep(region).from, /rABC-label/, 'the label that had no place is recorded');
   assert.deepEqual(roomStep(region).target.labels, ['rABC']);
-  const dim = await run('construction-dimension-offset', 'dim');
+  // The source-bound q21 plan is observed to require a dimension offset after last-resort layout; keep the old plan in the republish test below.
+  const dim = await run('construction-dimension-offset-verified', 'dim', 'archive/exams/original/middle/m2/2mid/18_동산중_2학기_중간_중2_수학.js', 21, 'problem');
   assert.equal(dim.status, 'ARCHIVE_BOUND', JSON.stringify(dim).slice(0, 600));
   assert.equal(roomStep(dim)?.to, 'ROOM_MARGIN');
   assert.ok(roomStep(dim).target.dimensionOffsetPx >= 40);
+  assert.equal(roomStep(dim).target.lastResort, true);
+  assert.match(roomStep(dim).from, /A-name/);
+  assert.match(roomStep(dim).from, /lAD/);
   const pad = await run('construction-frame-pad', 'pad');
   assert.equal(pad.status, 'ARCHIVE_BOUND', JSON.stringify(pad).slice(0, 600));
   assert.equal(roomStep(pad)?.to, 'ROOM_MARGIN');
