@@ -1,0 +1,326 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "30"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 500
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOE",
+      "refs": [
+        "O",
+        "E"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 45,
+        "label": "45",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBOC",
+        "refs": [
+          "B",
+          "O",
+          "C"
+        ],
+        "value": 90,
+        "label": "90",
+        "style": "ARC",
+        "ring": 3,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aCOD",
+        "refs": [
+          "C",
+          "O",
+          "D"
+        ],
+        "value": 60,
+        "label": "60",
+        "style": "ARC",
+        "ring": 2,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aCOE",
+        "refs": [
+          "C",
+          "O",
+          "E"
+        ],
+        "value": 30,
+        "label": "30",
+        "style": "ARC",
+        "ring": 1,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "semi",
+        "circle": "k",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW",
+        "highlight": false
+      }
+    ]
+  },
+  "caption": "호 BC의 중심각 90°, 호 CD의 중심각 60°, 호 CE의 중심각 30°를 보조 반지름과 각호로 나타낸 해설 그림이다.",
+  "accessibilityDescription": "지름 AB의 위쪽 반원에 B, D, E, C 순서로 점이 있고 중심 O에서 C, D, E에 점선 반지름을 그었다. 중심각 BOC는 90도, COD는 60도, COE는 30도이다.",
+  "sourceConditions": [
+    {
+      "id": "diameter",
+      "condition": "AB는 반원의 지름이고 C,D,E는 반원호 위에 있음",
+      "mappedTo": "mathPlan.nodes[A,B,O,C,D,E,k];planeMarks.arcs[semi]"
+    },
+    {
+      "id": "giv_angle",
+      "condition": "∠BAC=π/4",
+      "mappedTo": "planeMarks.angles[aA]"
+    },
+    {
+      "id": "central_bc",
+      "condition": "호 BC의 중심각 ∠BOC=90°",
+      "mappedTo": "displaySegments[sOC];planeMarks.angles[aBOC]"
+    },
+    {
+      "id": "central_cd",
+      "condition": "D는 호 BC의 삼등분점이며 ∠COD=60°",
+      "mappedTo": "displaySegments[sOD];planeMarks.angles[aCOD]"
+    },
+    {
+      "id": "central_ce",
+      "condition": "E는 호 CD의 이등분점이며 ∠COE=30°",
+      "mappedTo": "displaySegments[sOE];planeMarks.angles[aCOE]"
+    },
+    {
+      "id": "chords",
+      "condition": "CD²−CE²=8√3−8로 반지름의 제곱을 검산",
+      "mappedTo": "displaySegments[sCD,sCE];mathPlan.nodes[k]"
+    }
+  ],
+  "newVisualInformation": [
+    "90°·60°·30°의 중심각 관계가 실제 각호와 세 보조 반지름으로 그려지며, BC·CD·CE 현은 같은 반원 위에 유지된다. 반지름 수치와 구하는 BC²는 원문 해설의 식으로 확인한다."
+  ],
+  "sourceQuote": "선분 $AB$를 지름으로 하는 반원의 호 $AB$ 위의 "
+}
