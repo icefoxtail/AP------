@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      20,
+      0,
+      110
+    ],
+    "curves": [
+      {
+        "id": "area",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "20",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "20"
+        ],
+        "color": "BLUE",
+        "label": "S(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "10",
+        "20"
+      ],
+      "y": [
+        "100"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "M",
+          "x": "10",
+          "y": "100",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "둘레 40에서 S(x)=−x²+20x=−(x−10)²+100이므로 0<x<20에서 x=10일 때 넓이가 최대 100이다.",
+  "accessibilityDescription": "넓이의 이차함수 그래프가 x=10에서 정점 (10,100)을 가지며 양끝 x=0,20에서 높이 0인 관계를 보여 준다.",
+  "sourceQuote": "$AC=x$일 때 색칠한 부분의 넓이의 최댓값을 구하시오.",
+  "sourceConditions": [
+    {
+      "id": "perimeter",
+      "condition": "(R+r)θ+2x=40이므로 (R+r)θ=40−2x",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "area",
+      "condition": "S=x(40−2x)/2=−x²+20x",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "max",
+      "condition": "x=10, S=100",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "둘레 조건이 결정하는 정확한 넓이 포물선",
+    "정점 x=10의 최대 넓이 100을 시각적으로 확인"
+  ]
+}

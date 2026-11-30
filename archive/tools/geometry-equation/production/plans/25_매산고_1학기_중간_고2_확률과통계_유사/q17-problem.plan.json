@@ -1,0 +1,47 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 6,
+      "rows": 4
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        6,
+        4
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "hideTargetCount": true
+  },
+  "caption": "가로 6칸 세로 4칸의 직사각 격자, 왼쪽 아래 A와 오른쪽 위 B를 나타낸다. 큰 길의 별도 굵기 표시는 현행 엔진에서 아직 지원되지 않는다.",
+  "accessibilityDescription": "가로 여섯 칸, 세로 네 칸의 격자 도로망에서 A는 왼쪽 아래, B는 오른쪽 위에 있다. 테두리 큰 길의 별도 굵기 표시는 구현 대기이다.",
+  "sourceQuote": "테두리의 굵은 선은 큰 길, 테두리 안의 가는 선은 작은 길을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "grid",
+      "condition": "가로 여섯 칸·세로 네 칸",
+      "mappedTo": "lattice.grid"
+    },
+    {
+      "id": "endpoints",
+      "condition": "A=(0,0), B=(6,4)",
+      "mappedTo": "lattice.points"
+    },
+    {
+      "id": "target-hidden",
+      "condition": "문제에서는 경로 수를 보이지 않음",
+      "mappedTo": "lattice.hideTargetCount"
+    }
+  ],
+  "newVisualInformation": [
+    "정확한 6×4 격자와 A·B 위치",
+    "현행 lattice-path-figure-v1의 테두리 전체 굵게 표시 기능 없음: 필수 큰 길/작은 길 구분 STATIC_PARITY_PARTIAL",
+    "큰 길 3구간 통과 조건은 그리지 않고 발문 텍스트에만 존재"
+  ]
+}
