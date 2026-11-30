@@ -53,7 +53,7 @@
 - #3355 소유 13개: `q03-S`, `q06-S`, `q09-S`, `q10-S`, `q11-S`, `q12-S`, `q14-P/S`, `q15-S`, `q17-P/S`, `q22-P/S`. 모든 파일에 `sourceConditions`·`newVisualInformation`가 있으며, 현행 `mappedTo` 경로는 실제 필드 또는 `mathPlan.nodes`의 id에 대응한다.
 - **sourceQuote: 13/13 MISSING.** P는 정확한 `content` 일부, S는 `solution`의 결정적 12~40자 일부를 인용해야 한다. 이 감사는 원 PR JSON을 고치지 않는다.
 - **ENGINE_CAPABILITY_PENDING**: `q10-solution.plan.json`에서 tan 곡선 위 점 `x=7π/6`, `x=8π/3`을 정확한 π의 유리수배 `graphPlan.overlays.points.curveX`로 표시하는 기능(`TRIG_OVERLAY_PI_X_POINT`)이 필요하다. 현재 plan은 점근선·π 눈금은 표현하나 두 점 표식을 빠뜨린다. 소수 근사 금지. 엔진 공용 코드 수정은 이 감사의 범위 밖.
-- #3355의 이전 기록: shallow/full lint **23/23 PASS(이전 PR 실행 결과)**. 이번 검증 세션에서 13개 전체의 공식 lint 재실행은 환경 종료로 **NOT_RUN**이며 과거 PASS를 현재 PASS로 바꿔 쓰지 않는다.
+- #3355의 이전 기록: shallow/full lint **23/23 PASS(이전 PR 실행 결과)**. 이번 검증 세션에서 13개 전체의 공식 lint 재실행은 시작했으나 환경 종료로 **결과 미확인(EVIDENCE_DEBT)**이며 과거 PASS를 현재 PASS로 바꿔 쓰지 않는다.
 - **실물 렌더·생성 SVG·DRAWN_FEATURE_PARITY·학생 화면/PC/390px/A4: NOT_RUN.** Chromium 배포 바이너리 부재, 공식 `render-plan.mjs`의 `measure/ARCHIVE_PREFLIGHT_FAIL` 상태. 기존 원본의 눈검사만으로 신규 plan 시각 패리티를 합격시키지 않는다.
 
 ## 인계
