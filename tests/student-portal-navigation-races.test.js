@@ -82,6 +82,7 @@ function harness() {
     console, URL, URLSearchParams, encodeURIComponent,
     STUDENT_APP_VERSION: 'fixture-version',
     isTeacherPreview: false, exactOmrAssignmentId: '',
+    previewParams: new URLSearchParams(),
     session: { student_id: 'student-A', student_token: 'synthetic-token-A' },
     studentRequestGeneration: 0, studentRequestSequences: Object.create(null),
     studentViewGeneration: 1, currentStudentView: 'home',
@@ -114,6 +115,7 @@ function harness() {
     getVisibleOmrExams: () => Array.from(exams.values()),
     renderOmrExamBrowser: () => '<div>exam browser</div>',
     loadOmrExams: async () => {},
+    loadSimilarLinks: async () => {},
     apiGet: (url, token) => { calls.gets.push({ url, token }); return get(url, token); },
     apiPost: (url, body) => { calls.posts.push({ url, body }); return post(url, body); }
   });
