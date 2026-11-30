@@ -456,6 +456,7 @@
         // uses the equivalent paint transform; no paged-media fragmentation occurs
         // on canvas, and the live snapshot stays byte-for-byte untouched.
         return root.html2canvas(page, { ...options, async onclone(document, element) {
+            document.documentElement.classList.add('ap-h2c-clone');
             await options.onclone?.(document, element);
             if (equalSlot) list(document, '[data-layout-overflow]').forEach(node => node.removeAttribute('data-layout-overflow')); // 교사 화면용 경고 표시는 인쇄 이미지에 넣지 않는다
             if (equalSlot) for (const content of list(element, '.ap-equal-slot > .ap-slot-content')) {
