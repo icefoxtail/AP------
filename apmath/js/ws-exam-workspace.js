@@ -52,6 +52,10 @@ function wsxSelectedExam() {
     return wsxView().find(e => e.key === wsx.selKey) || null;
 }
 
+function wsxAssignmentId(exam) {
+    return String(exam?.assignment?.id || exam?.unresolvedAssignmentId || '').trim();
+}
+
 function wsxDetail() {
     const exam = wsxSelectedExam();
     return exam && wsx.source ? wsExamBuildDetail(wsx.source, exam) : null;
@@ -579,16 +583,26 @@ async function wsxLoadClass(cid, opts = {}) {
 function wsxFindExam(select) {
     if (!select) return null;
     const view = wsxView();
+    const assignmentId = String(select.assignmentId || '').trim();
+    if (assignmentId) return view.find(exam => wsxAssignmentId(exam) === assignmentId) || null;
+    const sameDate = view.filter(exam => String(exam.date) === String(select.date || ''));
     const archive = normalizeClassroomArchiveFile(select.archive || '');
-    return view.find(e => String(e.date) === String(select.date || '') && archive && normalizeClassroomArchiveFile(e.archiveFile || '') === archive)
-        || view.find(e => String(e.date) === String(select.date || '') && String(e.title) === String(select.title || ''))
-        || null;
+    if (archive) {
+        const matchingArchive = sameDate.filter(exam => normalizeClassroomArchiveFile(exam.archiveFile || '') === archive);
+        if (matchingArchive.length) return matchingArchive.length === 1 ? matchingArchive[0] : null;
+    }
+    const matchingTitle = sameDate.filter(exam => String(exam.title) === String(select.title || ''));
+    return matchingTitle.length === 1 ? matchingTitle[0] : null;
 }
 
 function wsxApplyOpenOptions(opts) {
     const found = wsxFindExam(opts.select);
     if (found) {
         wsx.selKey = found.key;
+    } else if (opts.select?.assignmentId) {
+        wsx.selKey = '';
+        toast('요청한 출제 건을 찾지 못했습니다.', 'warn');
+        return;
     } else if (opts.newExam) {
         // 같은 이름·날짜의 시험이 이미 있으면 새로 만들지 않고 그 시험에서 입력한다.
         const existing = wsxFindExam({ title: opts.newExam.title, date: opts.newExam.date || wsxToday() });
@@ -637,10 +651,12 @@ function wsxRebuild(preferSessionId = '') {
     wsx.exams = wsExamBuildExams(wsx.source);
     let found = null;
     if (preferSessionId) found = wsx.exams.find(e => e.sessions.some(s => String(s.id) === String(preferSessionId))) || null;
+    const previousAssignmentId = wsxAssignmentId(prev);
     if (!found && prev && !prev.isDraft) {
-        found = wsx.exams.find(e => e.key === prev.key)
-            || wsx.exams.find(e => String(e.date) === String(prev.date) && String(e.title) === String(prev.title)) || null;
-        if (!found) {
+        found = wsx.exams.find(e => e.key === prev.key) || (previousAssignmentId
+            ? wsxFindExam({ assignmentId: previousAssignmentId })
+            : wsxFindExam({ title: prev.title, date: prev.date, archive: prev.archiveFile }));
+        if (!found && !previousAssignmentId) {
             const draft = wsExamMakeDraft({ title: prev.title, date: prev.date, questionCount: prev.qCount, seq: ++wsx.draftSeq });
             wsx.drafts.unshift(draft);
             found = draft;
@@ -648,7 +664,7 @@ function wsxRebuild(preferSessionId = '') {
     }
     if (found && preferSessionId) wsx.drafts = wsx.drafts.filter(d => !(String(d.date) === String(found.date) && String(d.title) === String(found.title)));
     if (!found && wsx.selKey) found = wsxView().find(e => e.key === wsx.selKey) || null;
-    wsx.selKey = found ? found.key : (wsxView()[0]?.key || '');
+    wsx.selKey = found?.key || (previousAssignmentId ? '' : (wsxView()[0]?.key || ''));
 }
 
 // ───────────── 목록·표 조작 ─────────────
@@ -756,15 +772,17 @@ async function wsxOpenPanel(sid, options = {}) {
     let ctx;
     try {
         ctx = await resolveOmrContext(row.sid, exam.title, detail.qCount, wsx.classId, row.sessionId || '',
-            row.session?.archive_file || detail.archiveFile || '', 'examDetail', exam.date, '',
+            row.session?.archive_file || detail.archiveFile || '', 'examDetail', exam.date, wsxAssignmentId(exam),
             row.session ? { session: row.session, wrongIds: row.wrongs } : {});
     } catch (e) {
+        if (wsxStale(req) || wsx.panelReq !== mine || wsx.selKey !== exam.key || wsx.newForm) return;
         console.warn('[wsx] OMR context failed', e);
         toast('입력 칸을 열지 못했습니다.', 'warn');
-        if (!wsxStale(req) && wsx.panelReq === mine) { wsx.panel = null; wsxPaint(['detail', 'actions']); }
+        wsx.panel = null;
+        wsxPaint(['detail', 'actions']);
         return;
     }
-    if (wsxStale(req) || wsx.panelReq !== mine) return;
+    if (wsxStale(req) || wsx.panelReq !== mine || wsx.selKey !== exam.key || wsx.newForm) return;
     wsx.panel = {
         sid: row.sid, loading: false, name: row.name, title: ctx.defaultTitle, examDate: ctx.defaultExamDate,
         archiveFile: ctx.defaultArchiveFile, classId: ctx.classId || wsx.classId, sessionId: ctx.presetSessionId || '',
@@ -1019,8 +1037,15 @@ async function openExamWorkspaceForOmr(sid, title, questionCount, classId, sessi
     const examTitle = session?.exam_title || title || '';
     const examDate = session?.exam_date || date || '';
     const examArchive = session?.archive_file || archive || '';
-    if (session || (sessionId && examTitle && examDate)) {
-        await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive }, studentId: sid });
+    const requestedAssignmentId = String(assignmentId || '').trim();
+    const sessionAssignmentId = String(session?.assignment_id || '').trim();
+    if (requestedAssignmentId && sessionAssignmentId && requestedAssignmentId !== sessionAssignmentId) {
+        toast('요청한 출제 건과 저장된 결과가 일치하지 않습니다.', 'warn');
+        return true;
+    }
+    const exactAssignmentId = requestedAssignmentId || sessionAssignmentId;
+    if (exactAssignmentId || session || (sessionId && examTitle && examDate)) {
+        await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive, assignmentId: exactAssignmentId }, studentId: sid });
     } else if (sid && examTitle && examDate && examArchive) {
         await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive }, studentId: sid, newExam: { title: examTitle, date: examDate, count: questionCount } });
     } else {

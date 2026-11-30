@@ -38,7 +38,22 @@ function wsExamBuildSource(classId, res) {
     return { classId: wsExamIdText(classId), ids, sessions: sessions.slice(), wrongAnswers, assignments: assignments.slice(), exclusions: exclusions.slice() };
 }
 
-/** 같은 시험으로 묶는 규칙(통합 전 openExamGradeView와 같다). 반환: 날짜 내림차순 시험 배열. */
+// ID가 있으면 해당 ID만 신뢰한다. 옛 기록은 날짜·문항 수·파일(또는 제목) 후보가 딱 하나일 때만 연결한다.
+function wsExamAssignmentForSession(assignments, session) {
+    const id = wsExamIdText(session.assignment_id);
+    if (id) return assignments.find(a => wsExamIdText(a.id) === id) || null;
+    const archive = normalizeClassroomArchiveFile(session.archive_file || '');
+    const candidates = assignments.filter(a => {
+        const aq = Number(a.question_count || 0), rq = Number(session.question_count || 0);
+        if (wsExamIdText(a.exam_date) !== wsExamIdText(session.exam_date) || (aq && rq && aq !== rq)) return false;
+        return archive ? normalizeClassroomArchiveFile(a.archive_file || '') === archive
+            : wsExamIdText(a.exam_title) === wsExamIdText(session.exam_title);
+    });
+    return candidates.length === 1 ? candidates[0] : null;
+}
+function wsExamAssignmentKey(id) { return 'assignment:' + JSON.stringify(wsExamIdText(id)); }
+
+/** 날짜 내림차순 시험 배열. 서로 다른 배정 ID는 별도 항목이다. */
 function wsExamBuildExams(source) {
     const classId = source.classId;
     const ids = source.ids;
@@ -58,35 +73,9 @@ function wsExamBuildExams(source) {
     });
 
     const grouped = {};
-    const assignmentById = new Map(assignments.map(a => [wsExamIdText(a.id), a]).filter(([id]) => id));
-    const isQuestionCountCompatible = function(a, row) {
-        const aq = Number(a?.question_count || 0);
-        const rq = Number(row?.question_count || 0);
-        return !aq || !rq || aq === rq;
-    };
-    const findMatchingAssignmentForSession = function(session) {
-        const byAssignmentId = assignmentById.get(wsExamIdText(session.assignment_id));
-        if (byAssignmentId) return byAssignmentId;
-
-        const sessionDate = wsExamIdText(session.exam_date);
-        const sessionArchive = normalizeClassroomArchiveFile(session.archive_file || '');
-        const candidates = assignments.filter(a =>
-            wsExamIdText(a.exam_date) === sessionDate &&
-            isQuestionCountCompatible(a, session)
-        );
-
-        if (sessionArchive) {
-            return candidates.find(a => normalizeClassroomArchiveFile(a.archive_file || '') === sessionArchive) || null;
-        }
-
-        const archivedCandidates = candidates.filter(a => normalizeClassroomArchiveFile(a.archive_file || ''));
-        if (archivedCandidates.length === 1) return archivedCandidates[0];
-
-        return candidates.find(a => wsExamIdText(a.exam_title) === wsExamIdText(session.exam_title)) || null;
-    };
 
     assignments.forEach(a => {
-        const key = makeExamListKey(a.exam_title, a.exam_date, a.archive_file || '');
+        const key = wsExamIdText(a.id) ? wsExamAssignmentKey(a.id) : makeExamListKey(a.exam_title, a.exam_date, a.archive_file || '');
         if (!grouped[key]) grouped[key] = { title: a.exam_title, displayTitle: getClassroomExamDisplayTitle(a), date: a.exam_date, archiveFile: a.archive_file || '', sessions: [], questionCount: a.question_count || 0, assignment: a };
         else {
             grouped[key].assignment = a;
@@ -97,10 +86,13 @@ function wsExamBuildExams(source) {
     });
 
     sessions.forEach(s => {
-        const matchedAssignment = findMatchingAssignmentForSession(s);
+        const matchedAssignment = wsExamAssignmentForSession(assignments, s);
         const resolvedArchiveFile = matchedAssignment?.archive_file || s.archive_file || '';
-        const key = makeExamListKey(s.exam_title, s.exam_date, resolvedArchiveFile);
-        if (!grouped[key]) grouped[key] = { title: s.exam_title, displayTitle: getClassroomExamDisplayTitle({ ...s, archiveFile: resolvedArchiveFile }), date: s.exam_date, archiveFile: resolvedArchiveFile, sessions: [], questionCount: s.question_count || matchedAssignment?.question_count || 0, assignment: matchedAssignment || null };
+        const sessionAssignmentId = wsExamIdText(s.assignment_id);
+        const key = matchedAssignment?.id || sessionAssignmentId
+            ? wsExamAssignmentKey(matchedAssignment?.id || sessionAssignmentId)
+            : makeExamListKey(s.exam_title, s.exam_date, resolvedArchiveFile);
+        if (!grouped[key]) grouped[key] = { title: s.exam_title, displayTitle: getClassroomExamDisplayTitle({ ...s, archiveFile: resolvedArchiveFile }), date: s.exam_date, archiveFile: resolvedArchiveFile, sessions: [], questionCount: s.question_count || matchedAssignment?.question_count || 0, assignment: matchedAssignment || null, unresolvedAssignmentId: !matchedAssignment ? sessionAssignmentId : '' };
         grouped[key].sessions.push(s);
         if (!grouped[key].questionCount && s.question_count) grouped[key].questionCount = s.question_count;
         if (!grouped[key].archiveFile && resolvedArchiveFile) grouped[key].archiveFile = resolvedArchiveFile;
@@ -140,36 +132,24 @@ function wsExamBuildDetail(source, exam) {
     const examDate = exam.date;
     const archiveFilter = normalizeClassroomArchiveFile(exam.archiveFile || '');
     const assignmentSource = source.assignments;
-    const assignmentById = new Map(assignmentSource.map(a => [wsExamIdText(a.id), a]).filter(([id]) => id));
+    const selectedId = wsExamIdText(exam.assignment?.id);
+    const unresolvedId = wsExamIdText(exam.unresolvedAssignmentId);
+    const matchedAssignment = selectedId
+        ? assignmentSource.find(a => wsExamIdText(a.id) === selectedId) || exam.assignment
+        : null;
     const matchesExamIdentity = function(row) {
+        const rowId = wsExamIdText(row.assignment_id);
+        if (selectedId) {
+            if (rowId) return rowId === selectedId;
+            return wsExamIdText(wsExamAssignmentForSession(assignmentSource, row)?.id) === selectedId;
+        }
+        if (unresolvedId) return rowId === unresolvedId;
+        // 미결 옛 기록은 선택한 단독 항목에 그대로 남기고, 다른 배정에는 붙이지 않는다.
+        if (rowId || wsExamAssignmentForSession(assignmentSource, row)) return false;
         if (wsExamIdText(row.exam_date) !== wsExamIdText(examDate)) return false;
         const rowArchive = normalizeClassroomArchiveFile(row.archive_file || '');
-        const assignmentCandidates = assignmentSource.filter(a => {
-            const aq = Number(a?.question_count || 0);
-            const rq = Number(row?.question_count || 0);
-            return wsExamIdText(a.exam_date) === wsExamIdText(row.exam_date) && (!aq || !rq || aq === rq);
-        });
-        const linkedAssignment = assignmentById.get(wsExamIdText(row.assignment_id)) ||
-            (rowArchive
-                ? assignmentCandidates.find(a => normalizeClassroomArchiveFile(a.archive_file || '') === rowArchive)
-                : (assignmentCandidates.filter(a => normalizeClassroomArchiveFile(a.archive_file || '')).length === 1
-                    ? assignmentCandidates.filter(a => normalizeClassroomArchiveFile(a.archive_file || ''))[0]
-                    : assignmentCandidates.find(a => wsExamIdText(a.exam_title) === wsExamIdText(row.exam_title))));
-        if (linkedAssignment) {
-            if (archiveFilter && normalizeClassroomArchiveFile(linkedAssignment.archive_file || '') === archiveFilter) return true;
-            if (!archiveFilter && wsExamIdText(linkedAssignment.exam_title) === wsExamIdText(examTitle)) return true;
-        }
-        if (archiveFilter) {
-            if (rowArchive) return rowArchive === archiveFilter;
-            return false;
-        }
-        return wsExamIdText(row.exam_title) === wsExamIdText(examTitle);
+        return archiveFilter ? rowArchive === archiveFilter : wsExamIdText(row.exam_title) === wsExamIdText(examTitle);
     };
-    const matchedAssignment = assignmentSource.find(a => {
-        if (wsExamIdText(a.exam_date) !== wsExamIdText(examDate)) return false;
-        if (archiveFilter) return normalizeClassroomArchiveFile(a.archive_file || '') === archiveFilter;
-        return wsExamIdText(a.exam_title) === wsExamIdText(examTitle);
-    }) || null;
     const excludedStudentIds = new Set(
         source.exclusions
             .filter(ex => matchedAssignment?.id && wsExamIdText(ex.assignment_id) === wsExamIdText(matchedAssignment.id))
