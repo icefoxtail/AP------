@@ -49,6 +49,7 @@ function idleSuiteCommands() {
     'archive/tools/geometry-equation/tests/verification-replay-invalidation.test.mjs',
     'archive/tools/js-bank-cleanup/tests/advanced-meta-audit.test.mjs',
     'archive/tools/meta-foundation/semantic-authority-guard.test.mjs',
+    'archive/tools/meta-foundation/rpm-primary-m1-m2-crosswalk.test.mjs',
     'archive/tools/prepare-target-registration-candidate.test.mjs',
     'archive/tools/pipeline-core/tests/authority-repair.test.mjs',
     'archive/tools/pipeline-core/tests/capability-registry.test.mjs',
