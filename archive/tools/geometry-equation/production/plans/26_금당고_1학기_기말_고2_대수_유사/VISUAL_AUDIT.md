@@ -77,3 +77,10 @@
 | q19 S | `원 $O$에 내접하는 사각형 $ABCD$` |
 
 - **병합 판단:** 공식 lint·수학 정적 검사는 PASS, **Chromium 실물 렌더 및 DRAWN_FEATURE_PARITY 미완료**로 #3873은 Draft 유지. #3342의 누락 인용도 별도 원 PR 보완 대상이다. 병합 SHA·원격 `main` blob SHA는 아직 존재하지 않으며 PASS로 기록하지 않는다.
+
+## 추가 독립 검증 (2026-11-30, `main` 187c0e7853b2e15c42d2bfc122811636b0aaa5d5)
+
+- 같은 `q05-solution.plan.json`을 별도 sparse Git checkout에서 **공식 `plan-lint.cjs --shallow` 1/1 OK, full 1/1 OK**로 재검증했다. `dependency-lock.json`에 지정된 NotoSansKR.ttf의 실제 SHA-256은 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`로 잠금 값과 일치한다. Node의 잠금 의존성도 엔진 로더의 해시 검사를 사용했다. 검사 기준 완화·폰트 대체 없음.
+- Google Chrome for Testing `142.0.7444.175` 실행 파일을 새로 확보하고 버전 출력을 확인했다. 단독 `--headless --no-sandbox` 실행에서 `chrome/browser/process_singleton_posix.cc:292: socket() failed: Operation not permitted (1)`로 종료됐다. 이는 이전의 `Chrome executable missing`과 구별되는 **실행 환경 권한 차단**이다.
+- 실제 공식 `production/render-plan.mjs --item .tmp/q05-item.json --plan <q05-S> --out .tmp/q05-render-retry`도 위 바이너리를 `GEOMETRY_BROWSER_EXECUTABLE`로 지정하여 재시도했다. 결과는 **FAILED / measure / ARCHIVE_PREFLIGHT_FAIL**; `figure-result.json`의 Chrome stderr에 같은 `socket(): Operation not permitted (1)`와 `SIGABRT`가 기록되었다. 결과 SVG·PNG가 없으므로 **DRAWN_FEATURE_PARITY, PC·390px·A4·인쇄는 NOT_RUN**이다. 실행 가능한 Chrome과 실제 화면 관측이 복구될 때까지 정상 병합 금지.
+- 현재 `q05-S`의 원문 인용·mappedTo 4/4·엄격부등식 해 구간 검산은 변함없이 정적 PASS. #3342의 기존 plan 13개는 읽기 전용 대조만 했고 `sourceQuote` 누락 **13/13**을 직접 재확인했다. 이 PR에서 #3342의 파일을 수정하지 않는다.
