@@ -101,11 +101,16 @@
 | 제일 q10-solution.plan.json | 반지름의 길이가 $4$인 원에 내접하고 | `mathPlan.nodes`, `displayCircles`, `displaySegments`, `planeMarks.expressionLabels`, `planeMarks.regions` | FULL / factRole REVIEW |
 | 제일 q20-solution.plan.json | 함수 $y = 4\|\sin 3x\| - 2$의 주기 | `graphPlan.function`, `graphPlan.coefficients`, `graphPlan.absolute`, `graphPlan.axisTickValues` | FULL |
 
+## 원격 반영 후 파일 무결성 확인
+
+- 브랜치 원격 재조회: 수정 plan 14개와 신규 운영 감사서 1개, **파일 내용 exact 15/15 MATCH**. 각 Git blob SHA도 조회해 확인했다.
+- GitHub compare 기준 변경 경로 **정확히 15개**(기존 plan 14, 감사서 1), 그 외 JS·SVG/PNG·엔진·WIP 변경 0. 비교 상태 `ahead`, 15 커밋, 0 behind. 이 비교는 정규 로컬 `git diff --check` 및 `--cached --check`의 대체가 아니다.
+
 ## 보존·검증 경계
 
 | 항목 | 현 실행 판정 |
 | --- | --- |
-| 원격 plan 14개의 JSON.parse·quote 정확성·mappedTo 존재·렌더 데이터 불변 | **사전 정적 PASS 14/14** — 원격 반영 후 readback 별도 |
+| 원격 plan 14개의 JSON.parse·quote 정확성·mappedTo 존재·렌더 데이터 불변 | **사전 정적 PASS 14/14** 및 원격 exact readback 15/15 PASS |
 | 공식 `ops/claude-batch/plan-lint.cjs` shallow/full | **ENV_BLOCKED / NOT_RUN** — 인증된 Git checkout 없음 |
 | Node 비렌더 회귀 테스트·공식 독립 엔진 관측 | **NOT_RUN** — checkout 없음 |
 | 정규 `git diff --check`, `git diff --cached --check` | **NOT_RUN** — Git checkout 없음; 원격 파일 비교는 대체 불가 |
