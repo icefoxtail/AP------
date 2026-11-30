@@ -1,0 +1,77 @@
+{
+  "capability": "logarithmic-affine-spike-v1",
+  "graphPlan": {
+    "family": "logarithmic-affine",
+    "base": "2",
+    "coefficients": [
+      "3",
+      "1",
+      "0",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "NATURAL_LOG_AFFINE"
+    },
+    "domain": [
+      0.25,
+      4
+    ],
+    "viewport": [
+      -0.5,
+      4.4,
+      -5,
+      6
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "-1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "1",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "curveX": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "y=3log₂x−1은 x>0에서 증가하고, 점 (1,−1)과 (2,2)를 지나며 x=0이 수직점근선이다.",
+  "accessibilityDescription": "x축의 양의 방향으로 증가하는 로그 곡선에 두 정확한 좌표와 수직점근선이 보인다.",
+  "sourceQuote": "함수 $f(x)=3\\log_2x-1$에 대한 설명으로 옳은 것은?",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "f(x)=3log₂x−1",
+      "mappedTo": [
+        "graphPlan.base",
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "domain",
+      "condition": "x>0",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "value",
+      "condition": "f(1)=−1, f(2)=2",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "밑 2의 로그함수의 증가 방향과 x=0의 수직점근선",
+    "정의역 안 두 점 (1,−1),(2,2)의 그래프 위치"
+  ]
+}
