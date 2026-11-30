@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": { "text": "k=5/3: 근 1과 3" },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": ["3", "-4", "1"],
+          "sourceDomain": { "kind": "ALL_REALS" },
+          "requiredPoints": [
+            { "id": "A", "x": 1, "y": 0 },
+            { "id": "V", "x": 2, "y": -1 },
+            { "id": "B", "x": 3, "y": 0 }
+          ],
+          "overlays": { "lines": [{ "id": "l", "x": "1" }] },
+          "axisTickValues": { "x": [1, 2, 3], "y": [] }
+        }
+      }
+    },
+    {
+      "caption": { "text": "k=2: 중근 2" },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": ["4", "-4", "1"],
+          "sourceDomain": { "kind": "ALL_REALS" },
+          "requiredPoints": [
+            { "id": "T", "x": 2, "y": 0 }
+          ],
+          "overlays": { "lines": [{ "id": "l", "x": "1" }] },
+          "axisTickValues": { "x": [1, 2], "y": [] }
+        }
+      }
+    }
+  ],
+  "caption": "두 근이 모두 1보다 클 조건의 양끝: k=5/3에서는 근 1을 제외하고, k=2에서는 2가 중근으로 포함된다.",
+  "accessibilityDescription": "왼쪽 패널은 k=5/3에서 x=1과 x=3을 지나는 포물선이며 x=1 경계가 제외됨을 보인다. 오른쪽은 k=2에서 x=2에 접하는 포물선으로 두 근 모두 1보다 크다.",
+  "sourceQuote": "두 근이 모두 $1$보다 크도록 하는 실수 $k$의 범위",
+  "sourceConditions": [
+    {
+      "id": "lower_boundary",
+      "condition": "k=5/3이면 x²−4x+3=(x−1)(x−3)이므로 x=1이 근이어서 제외한다.",
+      "mappedTo": ["panels[0].plan.graphPlan.coefficients", "panels[0].plan.graphPlan.requiredPoints"]
+    },
+    {
+      "id": "upper_boundary",
+      "condition": "k=2이면 x²−4x+4=(x−2)²이고 중근 x=2는 1보다 크므로 포함한다.",
+      "mappedTo": ["panels[1].plan.graphPlan.coefficients", "panels[1].plan.graphPlan.requiredPoints"]
+    },
+    {
+      "id": "threshold",
+      "condition": "두 경우 모두 비교 기준인 x=1을 수직선으로 표시한다.",
+      "mappedTo": ["panels[0].plan.graphPlan.overlays.lines", "panels[1].plan.graphPlan.overlays.lines"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=7/4 내부 사례 그림에 없는 왼쪽 경계 k=5/3을 보여 주어 x=1이 근으로 등장해 제외되는 이유를 설명한다.",
+    "오른쪽 경계 k=2에서는 x=2 중근이 1보다 커 포함됨을 나란히 대비한다."
+  ]
+}
