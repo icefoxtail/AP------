@@ -1549,9 +1549,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q10-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q28-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q10-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "두 원의 중심은 C₁(1,4), C₂(2,3)이고 반지름은 각각 5이다. 중점 M(3/2,7/2)을 지나는 수직이등분선은 y=x+2이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "두 원의 중심을 잇는 선분의 수직이등분선이 대칭축이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P87-Q10-S1-R2",

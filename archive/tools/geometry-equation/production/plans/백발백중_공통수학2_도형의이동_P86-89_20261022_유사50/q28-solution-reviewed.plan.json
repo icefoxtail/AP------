@@ -1,0 +1,200 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k1",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C1"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k2",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C2"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C1",
+          "C2"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "t",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C1",
+    "C2",
+    "M"
+  ],
+  "displayCircles": [
+    "k1",
+    "k2"
+  ],
+  "displayLines": [
+    "t"
+  ],
+  "displaySegments": [
+    {
+      "id": "centers",
+      "refs": [
+        "C1",
+        "C2"
+      ],
+      "dashed": true
+    }
+  ],
+  "coordinateLabels": [
+    "C1",
+    "C2",
+    "M"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 460
+  },
+  "pointNames": {
+    "C1": "C_1",
+    "C2": "C_2"
+  },
+  "caption": "두 원의 중심을 잇는 선분의 수직이등분선이 대칭축이다.",
+  "accessibilityDescription": "두 원의 중심은 C₁(1,4), C₂(2,3)이고 반지름은 각각 5이다. 중점 M(3/2,7/2)을 지나는 수직이등분선은 y=x+2이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "두 원의 중심 C1=(1,4), C2=(2,3), 같은 반지름 5",
+      "mappedTo": [
+        "C1",
+        "C2",
+        "k1",
+        "k2"
+      ]
+    },
+    {
+      "id": "s2",
+      "condition": "두 중심의 중점 M을 지나고 연결선에 수직인 대칭축은 y=x+2이다.",
+      "mappedTo": [
+        "M",
+        "centers",
+        "t"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 원과 두 중심, 중점 및 대칭축을 표시한다."
+  ],
+  "coordinatePlacement": "PANEL"
+}
