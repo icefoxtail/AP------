@@ -422,6 +422,10 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "difficultyBucket": 3,
     "rpmPrimaryRecordId": "H2-M1-RPM-080",
+    "solutionImage": "assets/images/26_강남여고_1학기_중간_고2_대수_유사2/q08-solution-area-followup.svg",
+    "solutionImageAlt": "해설용 좌표 교환 그래프: 가로축 u=y, 세로축 v=x에서 두 로그 곡선 사이의 음영 영역. u=1부터 9까지 세로 간격이 3이다.",
+    "solutionImageCaption": "해설 보완: (u,v)=(y,x)로 좌표를 교환한 넓이 그림이다. 두 곡선 v=log₂u, v=log₂u−3 사이의 높이는 3, 폭은 9−1=8이므로 넓이는 24이다.",
+    "solutionImageSize": "full",
     "sourceQid": 8,
     "variationType": "EXAM_FOLLOWUP",
     "provenance": {
