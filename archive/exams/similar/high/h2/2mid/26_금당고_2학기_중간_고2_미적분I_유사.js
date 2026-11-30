@@ -633,7 +633,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q14-solution.svg",
+    "solutionImageAlt": "왼쪽 곡선 y=x제곱+9가 (3,18)에 닿고 오른쪽 직선 y=6x이 그 점에서 같은 방향으로 이어진다. x=3과 y=18의 눈금이 표시된다.",
+    "solutionImageCaption": "x=3에서 왼쪽 f(x)=x^2+9와 오른쪽 f(x)=6x는 값 18, 접선 기울기 6으로 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

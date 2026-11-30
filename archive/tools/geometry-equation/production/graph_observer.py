@@ -2188,6 +2188,22 @@ def graph_region_audit(plan,svg,transform,pieces,intervals,refs,features,root):
                 if found:break
     return sorted(set(errors)),observations
 
+def _pp_expected_frame_edge(poly,key_x,edge_x,ymin,ymax):
+    """Independently intersect the outer polynomial with the visible rectangle."""
+    edge = S.Rational(str(edge_x))
+    edge_y = _pp_eval_poly(poly,edge)
+    if ymin<=edge_y<=ymax:
+        return float(edge),float(edge_y)
+    level = ymin if edge_y<ymin else ymax
+    roots = _pp_real_roots(poly-S.Poly(S.Rational(str(level)),x))
+    low,high=sorted((edge,S.Rational(str(key_x))))
+    visible=[root for root in (roots or []) if low<=root<=high]
+    if not visible:
+        raise ValueError('PIECEWISE_POLY_FRAME_EDGE_UNRESOLVED')
+    root=min(visible,key=lambda candidate:abs(candidate-key_x))
+    return float(root),float(level)
+
+
 def piecewise_polynomial_audit(plan,svg,transform):
     """Independent: the pieces, continuity, breakpoint claims, vertices, every crossing with each horizontal line and the display formula are
     recomputed from the source fields; then the drawn pieces, key points, lines, crossing dots and interval end dots are read from the SVG."""
@@ -2214,6 +2230,12 @@ def piecewise_polynomial_audit(plan,svg,transform):
             lo,hi=(_pp_rational(v if isinstance(v,(str,int)) else str(v)) for v in source['range']);states=source.get('states',['CLOSED','CLOSED'])
             if not lo<hi or states[0] not in INTERVAL_STATE_FILLS or states[1] not in INTERVAL_STATE_FILLS or any(not lo<b<hi for b,_ in breaks):raise ValueError('PIECEWISE_POLY_SOURCE_INVALID')
         else:raise ValueError('PIECEWISE_POLY_SOURCE_INVALID')
+        outer_arms=plan.get('outerArms')
+        if 'outerArms' in plan:
+            if outer_arms!='FRAME_EDGE':
+                raise ValueError('PIECEWISE_POLY_OUTER_ARMS_INVALID')
+            if lo is not None or refs or plan.get('regions') or any(poly.degree()>2 for poly in pieces):
+                raise ValueError('PIECEWISE_POLY_FRAME_EDGE_UNSUPPORTED')
         rational=lambda value:S.sympify(value)
         cuts=[lo,*[b for b,_ in breaks],hi];intervals=list(zip(cuts,cuts[1:]))
         for index,(bx,by) in enumerate(breaks):
@@ -2355,6 +2377,17 @@ def piecewise_polynomial_audit(plan,svg,transform):
         key_x=[float(fx) for fx,_,_ in corners_exact+extrema_exact]+[p['x'] for p in required]+[v for _,_,xs,_,_,_ in expected_rows for v in xs]+[v for _,_,xs,_,_ in curve_rows for v in xs]+[float(fx) for fx,_,_ in ref_vertices]+[float(at) for ref in refs if ref['source'][0] is not None and ref['kind']=='piecewise' for at in (ref['source'][0],ref['source'][1])]
         if lo is None and key_x and (min(key_x)-domain[0])*sx*display<8 or lo is None and key_x and (domain[1]-max(key_x))*sx*display<8:errors.append('PIECEWISE_POLY_ARM_TOO_SHORT')
         root=ET.fromstring(svg);xmin,xmax,ymin,ymax=plan['viewport']
+        frame_edges={}
+        if outer_arms=='FRAME_EDGE':
+            for side,index,key_x_value,edge_x in (
+                    ('LEFT',0,min(key_x,default=0.0),xmin),
+                    ('RIGHT',-1,max(key_x,default=0.0),xmax)):
+                expected_end=_pp_expected_frame_edge(pieces[index],key_x_value,edge_x,ymin,ymax)
+                frame_edges[side]=expected_end
+                if abs(domain[index]-expected_end[0])>x_tol:
+                    errors.append('PIECEWISE_POLY_FRAME_EDGE_DOMAIN_MISMATCH:'+side)
+            if any(node.get('data-role')=='interval-endpoint' or (node.get('id') or '').startswith('interval-endpoint-') for node in root.iter()):
+                errors.append('PIECEWISE_POLY_FRAME_EDGE_ENDPOINT_MARKER')
         to_model=lambda px,py:((px-transform['originX'])/sx,(transform['originY']-py)/sy)
         curves=[node for node in root.iter() if node.tag.split('}')[-1]=='polyline' and node.get('data-role')=='curve']
         by_piece={};by_ref={}
@@ -2369,6 +2402,11 @@ def piecewise_polynomial_audit(plan,svg,transform):
             points=[to_model(values[i],values[i+1]) for i in range(0,len(values),2)]
             if any(b[0]<=a[0] for a,b in zip(points,points[1:])):errors.append('PIECEWISE_POLY_PIECE_NOT_INCREASING_X:'+str(index))
             if abs(points[0][0]-start)>x_tol or abs(points[-1][0]-end)>x_tol:errors.append('PIECEWISE_POLY_PIECE_COVERAGE_FAIL:'+str(index))
+            for side,edge_index,actual in (('LEFT',1,points[0]),('RIGHT',len(pieces),points[-1])):
+                if side in frame_edges and index==edge_index:
+                    ex,ey=frame_edges[side]
+                    if math.hypot((actual[0]-ex)*sx,(actual[1]-ey)*sy)*display>.35:
+                        errors.append('PIECEWISE_POLY_FRAME_EDGE_MISSING:'+side)
             if any(px<start-x_tol or px>end+x_tol for px,_ in points):errors.append('PIECEWISE_POLY_PIECE_CROSSES_ITS_INTERVAL:'+str(index))
             worst=0.0
             evaluate=lambda value:_pp_eval_poly(poly,value)

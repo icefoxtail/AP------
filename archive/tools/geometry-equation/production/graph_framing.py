@@ -2127,7 +2127,7 @@ def _fit_trigonometric_overview(plan):
 # ---- piecewise polynomial: one continuous y=g(x) of up to three pieces (degree <= 2 each) plus up to three horizontal lines y=c ----------
 # The plan claims the breakpoint values, marks every corner and every vertex inside a piece as a requiredPoint, and lists the exact x of every
 # intersection with each line. All of it is recomputed here exactly (Fractions, SymPy surds) and a disagreement refuses the plan.
-PIECEWISE_POLY_FIELDS={'axisFold','nameVariable','family','pieces','breakpoints','sourceDomain','formula','referenceLines','requiredPoints','exactCoordinates','axisTickValues','domain','viewport','axisSqueeze','axisScale','plotHeightLimit','referenceCurves','functionName','sampleNote','overlays','overlayAnchors','regions','axisTitles','axisTickLabels','coordinateBand','curveColor'}
+PIECEWISE_POLY_FIELDS={'axisFold','nameVariable','family','pieces','breakpoints','sourceDomain','formula','referenceLines','requiredPoints','exactCoordinates','axisTickValues','domain','viewport','axisSqueeze','axisScale','plotHeightLimit','referenceCurves','functionName','sampleNote','overlays','overlayAnchors','regions','axisTitles','axisTickLabels','coordinateBand','curveColor','outerArms'}
 PIECEWISE_POLY_MIN_ARM_PX=12
 PIECEWISE_POLY_MIN_FEATURE_GAP_PX=4
 # Four pieces cover the two-piecewise exam items (f and g both piecewise); a fifth piece is refused.
@@ -2637,6 +2637,22 @@ def piecewise_polynomial_regions(plan,pieces,intervals,refs,line_specs):
                      'lowerRows':[{'coefficients':[_pp_text(value) for value in coefficients],'interval':[_pp_text(interval[0]),_pp_text(interval[1])]} for coefficients,interval in lower]})
     return rows
 
+def _pp_arm_frame_edge(evaluate, inward, outward, ymin, ymax):
+    """The visible end beyond the last critical point of an unbounded arm."""
+    def in_view(x):
+        return ymin <= evaluate(x) <= ymax
+
+    if in_view(outward):
+        return outward
+    for _ in range(60):
+        middle = (inward + outward) / 2
+        if in_view(middle):
+            inward = middle
+        else:
+            outward = middle
+    return inward
+
+
 def fit_piecewise_polynomial(plan):
     if 'curveColor' in plan:curve_color_name(plan['curveColor'])
     if 'functionName' in plan and not (isinstance(plan['functionName'],str) and re.fullmatch(r'[a-hj-wz]',plan['functionName'])):raise ValueError('PIECEWISE_POLY_FUNCTION_NAME_INVALID')
@@ -2645,6 +2661,12 @@ def fit_piecewise_polynomial(plan):
     if 'sampleNote' in plan and (not isinstance(plan['sampleNote'],str) or not re.fullmatch(r'[0-9A-Za-z=+\-*/(). ]{1,32}',plan['sampleNote']) or not plan['sampleNote'].strip()):raise ValueError('PIECEWISE_POLY_SAMPLE_NOTE_INVALID')
     pieces,breaks,source,intervals=piecewise_polynomial_source(plan)
     lo,hi,states=source
+    outer_arms=plan.get('outerArms')
+    if 'outerArms' in plan:
+        if outer_arms!='FRAME_EDGE':
+            raise ValueError('PIECEWISE_POLY_OUTER_ARMS_INVALID')
+        if lo is not None or plan.get('referenceCurves') or plan.get('regions') or any(len(piece)>3 for piece in pieces):
+            raise ValueError('PIECEWISE_POLY_FRAME_EDGE_UNSUPPORTED')
     refs=piecewise_reference_curves(plan,pieces,breaks,source,intervals)
     def ref_value(row,x_value):
         """The exact value of a reference curve at x, or None when x is outside its own domain (open ends excluded)."""
@@ -2879,6 +2901,11 @@ def fit_piecewise_polynomial(plan):
         for bx,by in marks[index+1:]:
             if math.hypot((ax-bx)*scale,(ay-by)*scale*ratio)<PIECEWISE_POLY_MIN_FEATURE_GAP_PX:raise ValueError('PIECEWISE_POLY_FEATURES_BELOW_RESOLUTION')
     draw=[ends[0][0],ends[1][0]]
+    if outer_arms=='FRAME_EDGE':
+        xmin,xmax,ymin,ymax=viewport
+        # Keep the fitted frame. Moving the framing points would recreate the inner gap.
+        draw=[_pp_arm_frame_edge(g_float,draw[0],xmin,ymin,ymax),
+              _pp_arm_frame_edge(g_float,draw[1],xmax,ymin,ymax)]
     piece_rows=[]
     for coefficients,(a,b) in zip(pieces,intervals):
         start=draw[0] if a is None else float(a);end=draw[1] if b is None else float(b)

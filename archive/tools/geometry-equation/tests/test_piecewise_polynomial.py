@@ -3,6 +3,7 @@ import copy
 import re
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'production'))
 from graph_framing import fit_overview,PIECEWISE_POLY_MAX_COEFFICIENTS
@@ -40,6 +41,73 @@ def refused(plan):
     try:fit_overview(plan)
     except ValueError as error:return str(error)
     return None
+
+class OuterFrameEdges(unittest.TestCase):
+    BASE={'family':'piecewise-polynomial','sourceDomain':{'kind':'ALL_REALS'}}
+    PARABOLA_LINE={**BASE,'pieces':[{'coefficients':['9','0','1']},{'coefficients':['0','6']}],
+                   'breakpoints':[{'x':'3','y':'18'}],
+                   'requiredPoints':[{'id':'V','x':0,'y':9},{'id':'T','x':3,'y':18},
+                                     {'id':'U','x':6,'y':36,'marker':'NONE'}],
+                   'axisTickValues':{'x':['3','6'],'y':['9','18']},'axisSqueeze':True}
+    TWO_PARABOLAS={**BASE,'pieces':[{'coefficients':['1','-2','1']},{'coefficients':['49','-14','1']}],
+                   'breakpoints':[{'x':'4','y':'9'}],
+                   'requiredPoints':[{'id':'A','x':1,'y':0},{'id':'B','x':7,'y':0},{'id':'T','x':4,'y':9}],
+                   'axisTickValues':{'x':['1','4','7'],'y':['9']}}
+
+    def test_outer_arms_reach_side_or_top_without_reframing(self):
+        for plan,right_is_top in ((self.PARABOLA_LINE,True),(self.TWO_PARABOLAS,False)):
+            with self.subTest(right_is_top=right_is_top):
+                original=fit_overview(plan)['graphPlan']
+                framed=fit_overview({**plan,'outerArms':'FRAME_EDGE'})['graphPlan']
+                self.assertEqual(framed['viewport'],original['viewport'])
+                self.assertEqual(framed['plotCanvas'],original['plotCanvas'])
+                self.assertEqual(framed['requiredPoints'],original['requiredPoints'])
+                self.assertEqual(framed['sourceDomain'],original['sourceDomain'])
+                self.assertEqual(framed['axisTickValues'],original['axisTickValues'])
+                xmin,xmax,_,ymax=framed['viewport']
+                left,right=framed['piecewisePolynomialFeatures']['pieces']
+                self.assertEqual(left['drawInterval'][1],right['drawInterval'][0])
+                self.assertEqual(left['drawInterval'][0],xmin)
+                self.assertAlmostEqual(right['drawInterval'][1],ymax/6 if right_is_top else xmax)
+                self.assertNotIn('intervalFeatures',framed)
+                artifact=produce(framed)
+                checked=audit(framed,artifact['svg'],artifact['transform'])
+                self.assertEqual(checked['status'],'PASS',checked['errors'])
+
+    def test_observer_rejects_shortened_missing_and_falsely_marked_outer_arm(self):
+        framed=fit_overview({**self.TWO_PARABOLAS,'outerArms':'FRAME_EDGE'})['graphPlan']
+        artifact=produce(framed)
+        for mode,reason in (
+                ('SHORTEN','PIECEWISE_POLY_FRAME_EDGE_MISSING:LEFT'),
+                ('REMOVE','PIECEWISE_POLY_PIECE_PRIMITIVE_INVENTORY_MISMATCH'),
+                ('MARK','PIECEWISE_POLY_FRAME_EDGE_ENDPOINT_MARKER')):
+            with self.subTest(mode=mode):
+                root=ET.fromstring(artifact['svg'])
+                for group in root.iter():
+                    branch=next((node for node in group if node.get('data-branch')=='PIECE_1'),None)
+                    if branch is not None:
+                        break
+                self.assertIsNotNone(branch)
+                if mode=='SHORTEN':
+                    branch.set('points',' '.join(branch.get('points').split()[5:]))
+                elif mode=='REMOVE':
+                    group.remove(branch)
+                else:
+                    ET.SubElement(root,'circle',{'data-role':'interval-endpoint','id':'interval-endpoint-START'})
+                checked=audit(framed,ET.tostring(root,encoding='unicode'),artifact['transform'])
+                self.assertIn(reason,checked['errors'])
+        legacy=fit_overview(self.TWO_PARABOLAS)['graphPlan']
+        legacy_artifact=produce(legacy)
+        # Matching forged interval metadata cannot make the shorter raw path reach the frame.
+        claimed={**legacy,'outerArms':'FRAME_EDGE'}
+        errors=audit(claimed,legacy_artifact['svg'],legacy_artifact['transform'])['errors']
+        self.assertIn('PIECEWISE_POLY_FRAME_EDGE_DOMAIN_MISMATCH:LEFT',errors)
+        self.assertIn('PIECEWISE_POLY_FRAME_EDGE_MISSING:RIGHT',errors)
+
+    def test_outer_arm_mode_refuses_other_values_and_finite_sources(self):
+        self.assertEqual(refused({**self.TWO_PARABOLAS,'outerArms':'OTHER'}),'PIECEWISE_POLY_OUTER_ARMS_INVALID')
+        self.assertEqual(refused({**INTERVAL,'outerArms':'FRAME_EDGE'}),'PIECEWISE_POLY_FRAME_EDGE_UNSUPPORTED')
+
 
 class Framing(unittest.TestCase):
     def test_reference_case_inventory(self):
