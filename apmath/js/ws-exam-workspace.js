@@ -188,8 +188,10 @@ function wsxOpenClinic(sid) {
         return;
     }
     if (!wsxConfirmLeave()) return;
+    const assignmentId = wsxAssignmentId(detail.exam) || String(session.assignment_id || '').trim();
     openClinicForStudentExam(wsx.classId, row.sid, {
         sessionId: session.id,
+        ...(assignmentId ? { assignmentId } : {}),
         examDate: session.exam_date || detail.exam.date,
         examTitle: session.exam_title || detail.exam.title,
         archiveFile: session.archive_file || detail.exam.archiveFile || '',
@@ -234,8 +236,10 @@ function wsxOpenClassClinic() {
     if (!wsxConfirmLeave()) return;
     const session = rows[0].session;
     const targetCount = Number(wsx.classClinicTarget) >= 1 ? Number(wsx.classClinicTarget) : 0;
+    const assignmentId = wsxAssignmentId(detail.exam) || String(session.assignment_id || '').trim();
     openClinicForClassExams(wsx.classId, [{
         sessionId: session.id,
+        ...(assignmentId ? { assignmentId } : {}),
         examDate: session.exam_date || detail.exam.date,
         examTitle: session.exam_title || detail.exam.title,
         archiveFile: session.archive_file || detail.exam.archiveFile || '',

@@ -391,6 +391,14 @@ test('시험 결과 화면: 틀린 문항이 있는 제출 학생에만 "오답 
     assert.equal(opened[0].classId, 'c1');
     assert.equal(opened[0].studentId, 's1');
     assert.equal(opened[0].exam.sessionId, 'sess-1');
+    assert.equal(opened[0].exam.assignmentId, 'a1');
+    const batch = [];
+    ctx.openClinicForClassExams = (classId, exams) => { batch.push({ classId, exams }); return true; };
+    ctx.wsxOpenClassClinic();
+    assert.equal(batch.length, 1);
+    assert.equal(batch[0].classId, 'c1');
+    assert.equal(batch[0].exams[0].sessionId, 'sess-1');
+    assert.equal(batch[0].exams[0].assignmentId, 'a1');
     assert.equal(opened[0].exam.examTitle, '단원평가');
     assert.equal(opened[0].exam.examDate, '2026-10-30');
     assert.equal(opened[0].exam.questionCount, 20);
