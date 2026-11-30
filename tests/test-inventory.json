@@ -426,18 +426,6 @@
    "detail": "지금 돌리면 시간 초과(분류: 시간 초과) — 120초 제한 초과"
   },
   {
-   "match": "tests/apmath-scheduled-routing.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 512,
-    "mode": "node --test",
-    "signature": "Cannot find package '@cloudflare/puppeteer'",
-    "envFactor": "의존 패키지 없음(이 PC 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find package '@cloudflare/puppeteer'"
-  },
-  {
    "match": "tests/archive-adjacent-math-readability.test.mjs",
    "local": {
     "result": "pass",
@@ -518,17 +506,6 @@
    },
    "reason": "fails-now",
    "detail": "메타 조립 후에도 미분류 행이 시험 fixture에만 있다는 이전 Phase 3 가정에 실패한다."
-  },
-  {
-   "match": "tests/archive-hierarchical-classification-v1.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 379,
-    "mode": "node --test",
-    "signature": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:"
   },
   {
    "match": "tests/archive-hyocheon-2026-1final-matrix-regression.test.mjs",
@@ -647,18 +624,6 @@
    "detail": "화면 VM과 등록 팩 대조를 갱신한 뒤 전부 통과했다. 부모 링크 확인 자체가 33.9초여서 전체 실행 편입 전 실행 비용 검토가 남아 있다."
   },
   {
-   "match": "tests/archive2-entry-qpp.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 373,
-    "mode": "node --test",
-    "signature": "ERR_MODULE_NOT_FOUND]: Cannot find package '@cloudflare/puppeteer' imported from apmath/worker-backup/worker/routes/exam-pdf.js",
-    "envFactor": "의존 패키지 또는 Windows 경로 문제(이 PC의 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — ERR_MODULE_NOT_FOUND]: Cannot find package '@cloudflare/puppeteer' imported from apmath/worker-backup/worker/routes/exam-pdf.js"
-  },
-  {
    "match": "tests/archive2-preview-responsive.test.cjs",
    "local": {
     "result": "fail",
@@ -702,18 +667,6 @@
    "detail": "통과하지만 켜지 않음 — 2026-10-11 실행 기록 하나(커밋·run id 고정)에 대한 일회성 검사, 진단 파일이 없으면 건너뜀"
   },
   {
-   "match": "tests/clinic-grade-recent-month-worker.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 436,
-    "mode": "node --test",
-    "signature": "Cannot find module 'miniflare'",
-    "envFactor": "의존 패키지 또는 Windows 경로 문제(이 PC의 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find module 'miniflare'"
-  },
-  {
    "match": "tests/assessment-m1-diagnostic-packs.test.js",
    "local": {
     "result": "pass",
@@ -755,30 +708,6 @@
    },
    "reason": "fails-now",
    "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ B01-B16 canonical keys project by UID through runtime and Archive2 (1.8507ms)"
-  },
-  {
-   "match": "tests/report-cohort-stats-worker.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 470,
-    "mode": "node --test",
-    "signature": "Cannot find package '@cloudflare/puppeteer'",
-    "envFactor": "의존 패키지 없음(이 PC 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find package '@cloudflare/puppeteer'"
-  },
-  {
-   "match": "tests/student-portal-accessibility-auth.test.cjs",
-   "local": {
-    "result": "fail",
-    "ms": 988,
-    "mode": "node --test",
-    "signature": "Cannot find module 'esbuild'",
-    "envFactor": "의존 패키지 또는 Windows 경로 문제(이 PC의 작업 폴더에 node_modules 없음)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 환경 요인) — Cannot find module 'esbuild'"
   },
   {
    "match": "tests/test_build_db_qcount.py",
