@@ -1,0 +1,62 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "둘째 조건",
+        "color": "BLUE",
+        "pieces": [
+          { "lo": { "value": "-5/3", "state": "OPEN" }, "hi": null }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "첫째 조건",
+        "color": "WARM",
+        "pieces": [
+          { "lo": null, "hi": { "value": "13/12", "state": "OPEN" } }
+        ]
+      },
+      { "kind": "RESULT", "label": "공통 범위" },
+      {
+        "kind": "POINTS",
+        "label": "자연수 k",
+        "band": false,
+        "within": 3,
+        "points": [
+          { "id": "K", "value": "1", "hideName": true }
+        ]
+      }
+    ]
+  },
+  "caption": "두 교점 조건에서 k>−5/3과 k<13/12를 얻는다. 열린 양 끝의 공통 범위 안에 자연수 1만 있다.",
+  "accessibilityDescription": "첫 조건과 둘째 조건의 해집합을 수직선에 별도 색으로 나타낸 뒤 그 교집합과 포함되는 자연수 1을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "no-second-intersection",
+      "condition": "둘째 이차함수와 교점이 없는 조건 D₂=−12k−20<0은 k>−5/3이다.",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo"
+    },
+    {
+      "id": "two-first-intersections",
+      "condition": "첫째 이차함수와 서로 다른 두 점에서 만나는 조건 D₁=13−12k>0은 k<13/12이다.",
+      "mappedTo": "numberLine.rows[1].pieces[0].hi"
+    },
+    {
+      "id": "intersection",
+      "condition": "두 범위를 동시에 만족하는 k는 −5/3<k<13/12이다.",
+      "mappedTo": "numberLine.rows[2]"
+    },
+    {
+      "id": "natural-k",
+      "condition": "교집합에 속하는 자연수 k는 1뿐이다.",
+      "mappedTo": "numberLine.rows[3].points[0].value"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 판별식 부등식이 허용하는 양쪽 열린 범위와 그 겹침을 같은 눈금 위 네 줄로 분리한다.",
+    "공통 구간 내부에 유일한 자연수 1의 점을 실제 점 표식으로 표시한다."
+  ]
+}
