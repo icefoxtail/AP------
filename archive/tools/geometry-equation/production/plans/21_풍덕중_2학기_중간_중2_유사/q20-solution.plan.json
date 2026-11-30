@@ -1,0 +1,215 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "18"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G2",
+        "op": "CENTROID",
+        "inputs": [
+          "G",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G",
+    "G2"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sGG2",
+      "refs": [
+        "G",
+        "G2"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sG2D",
+      "refs": [
+        "G2",
+        "D"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "두 삼각형의 무게중심이 같은 중선 위에서 차례로 2대1로 나누는 길이를 비교한다.",
+  "sourceQuote": "두 점 $G$와 $G'$은 각각",
+  "sourceConditions": [
+    {
+      "id": "d",
+      "condition": "D는 BC의 중점",
+      "mappedTo": "mathPlan.nodes[3]"
+    },
+    {
+      "id": "g",
+      "condition": "G는 ABC의 무게중심",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "g2",
+      "condition": "G'은 GBC의 무게중심",
+      "mappedTo": "mathPlan.nodes[5]"
+    },
+    {
+      "id": "gg2",
+      "condition": "GG'=4",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "G'은 GD를 2:1로 나눠 G'D=2, GD=6이 된다.",
+    "G는 AD를 2:1로 나눠 AG=12, AD=18이 된다."
+  ],
+  "pointNames": {
+    "G2": "G'"
+  },
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lGG2",
+        "ownerSegment": "sGG2",
+        "text": "4"
+      },
+      {
+        "id": "lG2D",
+        "ownerSegment": "sG2D",
+        "text": "2"
+      },
+      {
+        "id": "lAG",
+        "ownerSegment": "sAG",
+        "text": "12"
+      }
+    ]
+  },
+  "accessibilityDescription": "A,G,G',D가 같은 중선 위에 있고 G와 G'은 각각 삼각형 ABC와 GBC의 무게중심이다. GG'은 4, G'D는 2이다."
+}
