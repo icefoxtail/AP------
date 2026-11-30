@@ -124,7 +124,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "[조건] $X$는 평균 $18$, 표준편차 $4$인 정규분포를 따르고 표에는 $P(0\\le Z\\le z)$가 제시되어 있다.\n\n[구할 것] $P(14\\le X\\le26)$을 구한다.\n\n[풀이 아이디어] 양 끝값을 표준화하고 평균 기준 대칭성으로 표의 두 확률을 더한다.\n\n[개념 확인] 표준정규분포는 0을 기준으로 좌우 대칭이므로 $P(-a\\le Z\\le0)=P(0\\le Z\\le a)$이다.\n\n[풀이 과정]\n1. 양 끝값 표준화\n   $z_1=\\frac{14-18}{4}=-1$, $z_2=\\frac{26-18}{4}=2$\n   이유: 정규분포의 값을 표준정규분포의 값으로 바꾼다.\n2. 구간 나누기\n   $P(-1\\le Z\\le2)=P(-1\\le Z\\le0)+P(0\\le Z\\le2)$\n   이유: 표가 0부터 양의 z까지의 넓이를 주므로 0을 경계로 나눈다.\n3. 표의 값 대입\n   $0.3413+0.4772=0.8185$\n   이유: 대칭성과 표의 z=1.0, 2.0 행을 사용한다.\n\n[검산] $0.3413+0.4772=0.8185$는 표준화된 구간 $[-1,2]$의 확률이다.\n\n[자주 하는 실수]\n- $P(0\\le Z\\le2)$만 사용해 하한 쪽을 빠뜨리는 것\n- 표준화할 때 표준편차 4로 나누지 않는 것\n\n따라서 정답은 ⑤이다.",
-    "imageSize": "tall"
+    "imageSize": "tall",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_중간_고2_확률과통계_유사/q04-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_중간_고2_확률과통계_유사/q4-solution.svg",
+    "solutionImageAlt": "평균 18인 정규분포 곡선 아래 14부터 18까지와 18부터 26까지가 서로 다른 색으로 칠해져 있고 각 구간의 표 확률이 적혀 있다.",
+    "solutionImageCaption": "평균 18, 표준편차 4에서 14와 26의 z점수는 -1, 2이다. 구간을 평균을 기준으로 나누면 표의 두 넓이를 더해 0.8185이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
