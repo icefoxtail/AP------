@@ -204,20 +204,26 @@ test('반 전체 자동 추천: classBatch가 아니면(학생 상세 경로) �
 });
 
 // ---------- 입구와 연결 ----------
-test('입구: 반 전체 열기는 학생을 고르지 않고 시험만 넘기며, 목표(20·30)가 있을 때만 classBatch 추천 설정이 붙는다', () => {
+test('입구: 아카이브 반 전체 출제에 배정과 응시를 넘기고 설정한 목표를 유지한다', () => {
   const opened = [];
-  const c = loadClinicPrint();
-  c.openClinicPrintCenter = (classId, options) => { opened.push([classId, options]); return true; };
-  const exam = { sessionId: 's1', examDate: '2026-11-10', examTitle: 'T', archiveFile: 'exams/a.js', questionCount: 20 };
+  const c = loadClinicPrint({ window: { location: {
+    href: 'http://127.0.0.1/apmath/index.html',
+    assign: href => opened.push(new URL(href)),
+  } } });
+  const exam = { sessionId: 's1', assignmentId: 'a1', examDate: '2026-11-10', examTitle: 'T', archiveFile: 'exams/a.js', questionCount: 20 };
   c.openClinicForClassExams('c1', [exam], {});
   c.openClinicForClassExams('c1', [exam], { targetCount: 30 });
-  const plain = JSON.parse(JSON.stringify(opened[0][1]));
-  assert.equal(plain.preselect.studentId, '', '학생 한 명을 고르지 않는다(오답 있는 학생 전원)');
-  assert.ok(!('recommendation' in plain), '목표를 안 고르면 지금 단추와 같은 동작(틀린 문항만)');
-  const withTarget = JSON.parse(JSON.stringify(opened[1][1]));
-  assert.equal(withTarget.recommendation.targetCount, 30);
-  assert.equal(withTarget.recommendation.classBatch, true);
-  assert.equal(withTarget.recommendation.selectionBasis, 'wrong_type');
+  for (const url of opened) {
+    assert.equal(url.pathname, '/archive/workspace.html');
+    assert.equal(url.searchParams.get('clinic_class'), 'c1');
+    assert.equal(url.searchParams.get('issue'), '1');
+    assert.equal(url.searchParams.has('clinic_student'), false);
+    assert.equal(url.searchParams.get('clinic_all'), '1');
+    assert.deepEqual(url.searchParams.getAll('clinic_assignments'), ['a1']);
+    assert.deepEqual(url.searchParams.getAll('clinic_sessions'), ['s1']);
+  }
+  assert.equal(opened[0].searchParams.has('clinic_target'), false);
+  assert.equal(opened[1].searchParams.get('clinic_target'), '30');
   const toasts = [];
   c.toast = (message) => toasts.push(message);
   assert.equal(c.openClinicForClassExams('', [exam]), false);

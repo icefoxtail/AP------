@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 const clinicPrint = read('apmath/js/clinic-print.js');
 const core = read('apmath/js/core.js');
+const classroom = read('apmath/js/classroom.js');
 const shell = read('apmath/js/ws-clinic-shell.js');
 const similar = read('apmath/js/ws-clinic-similar.js');
 const wsCss = read('apmath/css/ws-clinic.css');
@@ -38,13 +39,17 @@ check('작업 화면 구간에 모달 연쇄(showModalStep·replaceModalStep) 0,
 });
 
 check('옛 진입점은 얇은 래퍼로 남아 같은 작업 화면을 연다(2버튼 메뉴·반 고르기 모달 없음)', () => {
-    assert.match(functionBody(clinicPrint, 'function openClinicCenter('), /wsClinicOpen\(classId\)/);
+    assert.match(functionBody(clinicPrint, 'function openClinicCenter('), /openArchiveClinic\(classId, options\)/);
     assert.match(functionBody(clinicPrint, 'function openClinicClassPicker('), /openClinicCenter\(''\)/);
     assert.match(functionBody(core, 'async function openClinicSimilarForClass('), /wsClinicOpenSimilar\(classId\)/);
     for (const name of ['openClinicCenter', 'openClinicClassPicker', 'openClinicSimilarForClass', 'openClinicPrintCenter']) {
         assert.ok(clinicPrint.includes(`function ${name}`) || core.includes(`function ${name}`), `${name} 가 지워지면 호출처가 깨진다`);
     }
     assert.equal(/clinic-print-menu-|clinic-print-class-/.test(clinicPrint + printCss), false, '쓰지 않는 메뉴·반 고르기 마크업/CSS 가 남아 있다');
+});
+
+check('월간 오답 목록은 아카이브 출제별 진행 상황을 연다', () => {
+    assert.match(classroom, /ap-classroom-monthly-row--exam[^\n]*openClinicCenter\([^\n]*progress: true/);
 });
 
 check('출력 센터는 모달을 먼저 열고(자리에서 로딩) 늦게 온 응답이 다른 반 화면을 덮지 못한다', () => {

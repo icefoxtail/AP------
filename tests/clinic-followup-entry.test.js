@@ -77,7 +77,7 @@ function followUpInput(extra = {}) {
 // 화면 어댑터(clinic-print.js)를 가짜 window로 돌려 진짜 archive2-derive와 연결한다.
 function loadClinicPrint(stateDb = {}) {
   const win = {
-    addEventListener() {}, Archive2Core: core, Archive2Derive: Derive, ClinicRecommendations: Recs,
+    addEventListener() {}, location: { href: 'https://example.test/apmath/', assign(url) { this.href = url; } }, Archive2Core: core, Archive2Derive: Derive, ClinicRecommendations: Recs,
     Archive2UnifiedUnits: {
       buildIndex(records) {
         const byUid = new Map();
@@ -257,17 +257,18 @@ test('입구: 시험 묶음에 없으면(원문 미연결 등) null을 돌려 �
   assert.equal(c.clinicPrintResolvePreselect('c1', {}), null, '선택 요청이 없으면 아무것도 하지 않는다');
 });
 
-test('입구: openClinicForStudentExam은 기존 출력 센터를 그 시험·학생 선택 값과 함께 연다', async () => {
+test('한 시험 입구는 학생과 시험을 아카이브 출제에 전달한다', () => {
   const { c } = entryApp();
-  const calls = [];
-  c.openClinicPrintCenter = async (classId, options) => { calls.push([classId, options]); return true; };
-  const out = vm.runInContext(`openClinicForStudentExam('c1', 's1', { sessionId: 'e1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: 'original/high/h1/1mid/25_school_h1_mid_math1.js', questionCount: 4 })`, c);
-  await out;
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0][0], 'c1');
-  assert.equal(calls[0][1].preselect.studentId, 's1');
-  assert.equal(calls[0][1].preselect.sessionId, 'e1');
-  assert.match(calls[0][1].preselect.examKey, /^2026-11-20\|중간고사\|.*25_school_h1_mid_math1\.js\|4$/);
+  c.openClinicForStudentExam('c1', 's1', { sessionId: 'e1', assignmentId: 'a1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: MID, questionCount: 4 });
+  const url = new URL(c.window.location.href);
+  assert.equal(url.pathname, '/archive/workspace.html');
+  assert.equal(url.searchParams.get('view'), 'clinic');
+  assert.equal(url.searchParams.get('clinic_class'), 'c1');
+  assert.equal(url.searchParams.get('clinic_student'), 's1');
+  assert.equal(url.searchParams.get('issue'), '1');
+  assert.deepEqual(url.searchParams.getAll('clinic_sessions'), ['e1']);
+  assert.deepEqual(url.searchParams.getAll('clinic_assignments'), ['a1']);
+  assert.match(url.searchParams.get('clinic_exams'), /^2026-11-20\|중간고사\|.*\|4$/);
 });
 
 test('입구: 시험·학생 첫 그리기만 선택을 쓰고 그 뒤에는 비운다(직접 연 클리닉은 그대로)', () => {
@@ -293,33 +294,41 @@ function multiExamApp() {
 const MID = 'original/high/h1/1mid/25_school_h1_mid_math1.js';
 const QUIZ = 'original/high/h1/1mid/25_school_h1_mid_quiz.js';
 
-test('여러 시험 입구: 기존 출력 센터를 시험 여러 개·학생 한 명 선택 값과 함께 연다(새 센터 없음)', async () => {
+test('여러 시험과 목표, 반 전체 전달은 아카이브 주소에서 순서를 지킨다', () => {
   const { c } = multiExamApp();
-  const calls = [];
-  c.openClinicPrintCenter = async (classId, options) => { calls.push([classId, options]); return true; };
-  await vm.runInContext(`openClinicForStudentExams('c1', 's1', [
-    { sessionId: 'o1', examDate: '2026-11-10', examTitle: '쪽지시험', archiveFile: '${QUIZ}', questionCount: 3 },
-    { sessionId: 'e1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: '${MID}', questionCount: 4 }])`, c);
-  assert.equal(calls.length, 1);
-  const pre = calls[0][1].preselect;
-  assert.equal(pre.studentId, 's1');
-  assert.deepEqual([...pre.sessionIds], ['o1', 'e1']);
-  assert.equal(pre.examKeys.length, 2);
-  assert.equal(calls[0][1].recommendation, undefined, '목표를 안 골랐으면 추천 입력은 건드리지 않는다');
-  assert.equal(vm.runInContext(`openClinicForStudentExams('c1', 's1', [])`, c), false, '시험이 0개면 열지 않는다');
+  c.openClinicForStudentExams('c1', 's1', [
+    { sessionId: '', examDate: '2026-11-10', examTitle: '쪽지시험', archiveFile: QUIZ, questionCount: 3 },
+    { sessionId: 'e1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: MID, questionCount: 4 }
+  ], { targetCount: 20 });
+  let url = new URL(c.window.location.href);
+  assert.deepEqual(url.searchParams.getAll('clinic_sessions'), ['', 'e1']);
+  assert.equal(url.searchParams.has('clinic_assignments'), false);
+  assert.equal(url.searchParams.getAll('clinic_exams').length, 2);
+  assert.match(url.searchParams.getAll('clinic_exams')[0], /쪽지시험/);
+  assert.equal(url.searchParams.get('clinic_target'), '20');
+  assert.equal(url.searchParams.get('clinic_student'), 's1');
+  c.window.location.href = 'https://example.test/apmath/';
+  c.openClinicForClassExams('c1', [{ sessionId: 'e1' }], { targetCount: 30 });
+  url = new URL(c.window.location.href);
+  assert.equal(url.searchParams.get('clinic_all'), '1');
+  assert.equal(url.searchParams.get('clinic_target'), '30');
+  assert.equal(url.searchParams.has('clinic_student'), false);
+  assert.equal(c.openClinicForStudentExams('c1', 's1', []), false);
   assert.equal(c.__toasts.length, 1);
 });
 
-test('여러 시험 입구: 목표 문항을 골랐으면 추천 입력(문항 수·틀린 유형 기준)만 전달한다', async () => {
-  const { c } = multiExamApp();
-  const calls = [];
-  c.openClinicPrintCenter = async (classId, options) => { calls.push(options); return true; };
-  await vm.runInContext(`openClinicForStudentExams('c1', 's1', [{ sessionId: 'e1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: '${MID}', questionCount: 4 }], { recommendationCount: 18 })`, c);
-  assert.deepEqual({ ...calls[0].recommendation }, { countPerStudent: 18, selectionBasis: 'wrong_type' });
-  await vm.runInContext(`openClinicForStudentExams('c1', 's1', [{ sessionId: 'e1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: '${MID}', questionCount: 4 }], { recommendationCount: 18, targetCount: 20 })`, c);
-  assert.equal(calls[1].recommendation.targetCount, 20, '목표를 골랐으면 센터가 자동 추천에 쓸 목표를 받는다');
-  await vm.runInContext(`openClinicForStudentExam('c1', 's1', { sessionId: 'e1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: '${MID}', questionCount: 4 })`, c);
-  assert.equal(calls[2].recommendation, undefined, '한 건 단추는 자동 추천 없음');
+test('일반 입구와 월간 진행 입구가 다른 아카이브 화면을 연다', () => {
+  const { c } = entryApp();
+  c.openClinicCenter();
+  let url = new URL(c.window.location.href);
+  assert.equal(url.searchParams.get('view'), 'clinic');
+  assert.equal(url.searchParams.has('issue'), false);
+  c.window.location.href = 'https://example.test/apmath/';
+  c.openClinicCenter('c1', { progress: true });
+  url = new URL(c.window.location.href);
+  assert.equal(url.searchParams.get('clinic_class'), 'c1');
+  assert.equal(url.searchParams.get('by'), 'set');
+  assert.equal(url.searchParams.has('issue'), false);
 });
 
 test('여러 시험 입구: 시험 묶음 키를 모두 찾고 같은 시험은 한 번만, 필터는 모두 보이게 맞춘다', () => {

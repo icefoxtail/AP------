@@ -420,3 +420,35 @@ test('화면 학년 공통: by-grade를 출제 시험 목록 창으로 받고, �
   await Screen.submitIssue();
   assert.equal(calls.filter((c) => c.route === '/wrong-clinics').length, 1);
 });
+
+test('explicit SA/A result prefill scopes submission; mismatched SA/B blocks the request', async () => {
+  const calls = [];
+  const fake = async (route, body, method) => {
+    calls.push({ route, body, method });
+    if (route === '/wrong-clinics') return { success: true, set_id: 'scope-set', packet_count: 1, packets: [] };
+    if (route.startsWith('/wrong-clinics/class-status')) return { success: true, clinics: [] };
+    if (route.startsWith('/class-exam-assignments/roster')) return { success: true, students: [] };
+    throw Error(route);
+  };
+  const { Screen, S } = loadScreen(fake);
+  const data = S.issueData.get('c1').db;
+  const prior = data.exam_sessions.find(row => row.id === 'e11');
+  data.class_exam_assignments.push({ ...data.class_exam_assignments.find(row => row.id === 'a1'), id: 'a1b' });
+  data.exam_sessions.push({ ...prior, id: 'e11b', assignment_id: 'a1b' });
+  data.wrong_answers.push({ session_id: 'e11b', question_id: 3 });
+  const key = Core.getClassExamGroups(ctxOf(data), 'c1').find(group => group.sessions.some(session => session.id === 'e11')).examKey;
+  const prefill = { classId: 'c1', applied: false, studentId: 's1', sessions: ['e11'], examKeys: [key] };
+  S.prefill = { ...prefill, assignmentIds: ['a1'] };
+
+  await Screen.submitIssue();
+  const post = calls.find(call => call.route === '/wrong-clinics');
+  assert.ok(post);
+  assert.deepEqual(Array.from(post.body.payload.students[0].wrongItems, item => item.questionNo), [2, 4]);
+  assert.ok(!post.body.payload.classWrongItems.some(item => item.sourceOriginRefs.some(ref => ref.sessionId === 'e11b')));
+
+  const second = loadScreen(async () => { throw Error('unexpected request'); });
+  second.S.prefill = { ...prefill, assignmentIds: ['a1b'] };
+  await second.Screen.submitIssue();
+  assert.match(second.S.pick.prefillWarning, /출제 정보가 일치하지 않아/);
+  assert.equal(second.S.pick.exams.size, 0);
+});

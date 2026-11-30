@@ -5210,33 +5210,38 @@ async function clinicPrintSubmit(classId) {
     await clinicPrintSaveOrNotify(classId, payload, selectedStudentIds);
 }
 
-// 클리닉 진입점. 2버튼 메뉴·반 고르기 모달은 없어졌다(2026-11-02, M7).
-// 반 전환 탭 + 보기 탭(오답 출력 | 유사문항)이 있는 작업 화면 하나를 연다(js/ws-clinic-shell.js).
-function openClinicCenter(classId = '') {
-    if (typeof wsClinicOpen === 'function') return wsClinicOpen(classId);
-    toast('클리닉 화면을 불러오지 못했습니다. 새로고침 후 다시 시도하세요.', 'warn');
-    return false;
-}
-
-// 시험 결과 화면(원내평가) -> 그 학생·그 시험의 오답 클리닉. 새 화면 없이 기존 출력 센터를 시험 한 개·학생 한 명이 선택된 채로 연다.
-// exam: { sessionId, examDate, examTitle, archiveFile, questionCount } (시험 결과 화면이 가진 응시 한 건의 값).
-function openClinicForStudentExam(classId, studentId, exam = {}) {
-    if (!String(classId || '')) {
-        toast('반 정보를 찾을 수 없습니다.', 'warn');
-        return false;
-    }
-    return openClinicPrintCenter(classId, {
-        preselect: {
-            studentId: String(studentId || ''),
-            sessionId: String(exam.sessionId || ''),
-            examKey: clinicPrintMakeExamKey(exam.examDate, exam.examTitle, exam.archiveFile, exam.questionCount)
+// APMS의 일반 클리닉 입구는 아카이브 한 화면으로 모은다. URL에는 선택 ID만 담고 세션은 복사하지 않는다.
+function openArchiveClinic(classId = '', options = {}) {
+    const url = new URL('../archive/workspace.html', window.location.href);
+    url.searchParams.set('view', 'clinic');
+    const id = String(classId || '');
+    if (id) {
+        url.searchParams.set('clinic_class', id);
+        if (options.studentId) url.searchParams.set('clinic_student', String(options.studentId));
+        if (options.progress) url.searchParams.set('by', 'set');
+        else url.searchParams.set('issue', '1');
+        const hasAssignment = (options.exams || []).some(exam => String(exam.assignmentId || '').trim());
+        for (const exam of options.exams || []) {
+            if (hasAssignment) url.searchParams.append('clinic_assignments', String(exam.assignmentId || ''));
+            url.searchParams.append('clinic_sessions', String(exam.sessionId || ''));
+            url.searchParams.append('clinic_exams', clinicPrintMakeExamKey(exam.examDate, exam.examTitle, exam.archiveFile, exam.questionCount));
         }
-    });
+        const target = Math.floor(Number(options.targetCount));
+        if (target >= 1) url.searchParams.set('clinic_target', String(Math.min(400, target)));
+        if (options.classBatch) url.searchParams.set('clinic_all', '1');
+    }
+    window.location.assign(url.href);
+    return true;
 }
 
-// 학생 상세(성적 탭)에서 시험 여러 개를 골라 -> 그 학생·그 시험들의 오답 클리닉. 새 화면 없이 기존 출력 센터를 시험 여러 개·학생 한 명이 선택된 채로 연다.
-// exams: openClinicForStudentExam의 exam 배열. options.recommendationCount가 있으면 유사 문항 추천의 "학생별 문항 수"와
-// "틀린 유형 기준"을 미리 맞춰 둘 뿐이며(후보 찾기는 화면에서 직접 누른다), 문항 수를 자르거나 채우는 새 선정 로직은 없다.
+function openClinicCenter(classId = '', options = {}) {
+    return openArchiveClinic(classId, options);
+}
+
+function openClinicForStudentExam(classId, studentId, exam = {}) {
+    return openClinicForStudentExams(classId, studentId, [exam]);
+}
+
 function openClinicForStudentExams(classId, studentId, exams = [], options = {}) {
     if (!String(classId || '')) {
         toast('반 정보를 찾을 수 없습니다.', 'warn');
@@ -5247,34 +5252,9 @@ function openClinicForStudentExams(classId, studentId, exams = [], options = {})
         toast('오답 클리닉에 쓸 시험을 선택하세요.', 'warn');
         return false;
     }
-    const examKeys = list.map(exam => clinicPrintMakeExamKey(exam.examDate, exam.examTitle, exam.archiveFile, exam.questionCount));
-    const openOptions = {
-        preselect: {
-            studentId: String(studentId || ''),
-            sessionId: String(list[0].sessionId || ''),
-            examKey: examKeys[0],
-            sessionIds: list.map(exam => String(exam.sessionId || '')),
-            examKeys
-        }
-    };
-    // 목표 문항(targetCount)을 골라 열면 센터가 열린 뒤 유사 추천을 한 번 자동으로 불러와 고른다(clinicPrintAutoRecommendForTarget).
-    // recommendationCount는 자동 실행 전에 추천 입력칸에 미리 보일 값이다.
-    const targetCount = Math.floor(Number(options?.targetCount));
-    const recommendationCount = Math.floor(Number(options?.recommendationCount));
-    if (targetCount >= 1 || recommendationCount >= 1) {
-        openOptions.recommendation = {
-            countPerStudent: Math.min(400, Math.max(1, recommendationCount || 1)),
-            selectionBasis: 'wrong_type',
-            ...(targetCount >= 1 ? { targetCount: Math.min(400, targetCount) } : {}),
-            ...(options?.classBatch === true ? { classBatch: true } : {})
-        };
-    }
-    return openClinicPrintCenter(classId, openOptions);
+    return openArchiveClinic(classId, { studentId, exams: list, targetCount: options.targetCount, classBatch: options.classBatch === true });
 }
 
-// 시험 결과 화면 -> 반 전체 학생별 오답 클리닉. 학생 한 명을 고르지 않고 시험(들)만 골라 기존 출력 센터를 연다("학생별 오답" 모드, 오답 있는 학생 전원 선택).
-// options.targetCount(20·30)를 주면 센터가 열린 뒤 학생마다 (목표 - 그 학생의 틀린 문항 수)만큼 유사 문항을 자동으로 고른다(clinicPrintAutoRecommendBatch).
-// 주지 않으면 틀린 문항만 담긴 채 열린다(기본).
 function openClinicForClassExams(classId, exams = [], options = {}) {
     return openClinicForStudentExams(classId, '', exams, { ...options, classBatch: true });
 }
