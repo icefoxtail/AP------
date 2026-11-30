@@ -1,0 +1,94 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "0" },
+            { "kind": "integer", "value": "0" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "4" },
+            { "kind": "integer", "value": "0" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "0" },
+            { "kind": "integer", "value": "3" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["A", "B", "C"],
+  "displaySegments": [
+    { "id": "sBC", "refs": ["B", "C"] },
+    { "id": "sCA", "refs": ["C", "A"] },
+    { "id": "sAB", "refs": ["A", "B"] }
+  ],
+  "rightAngles": [
+    { "id": "rC", "refs": ["A", "C", "B"] }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      { "id": "tBC", "ownerSegment": "sBC", "text": "a", "factRole": "GIVEN" },
+      { "id": "tCA", "ownerSegment": "sCA", "text": "b", "factRole": "GIVEN" },
+      { "id": "tAB", "ownerSegment": "sAB", "text": "c", "factRole": "CONCLUSION" }
+    ]
+  },
+  "coordinateCanvas": { "width": 560, "height": 420 },
+  "caption": "예시 비례 도식이다. a²+b²=c²가 되므로 a, b를 직각변, c를 빗변으로 놓고 C의 직각을 표시한다. 실제 변의 길이는 정해져 있지 않다.",
+  "accessibilityDescription": "세 변을 a, b, c로 표시한 삼각형 ABC의 꼭짓점 C에 직각 표식이 있다. BC가 a, CA가 b, AB가 c로 표시되어 c가 빗변임을 보여 준다. 점의 배치는 예시이며 실제 길이는 주어지지 않았다.",
+  "sourceQuote": "피타고라스 정리의 역에 따라 빗변의 길이가 $c$인 직각삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "문제의 a, b, c는 삼각형 ABC의 세 변의 길이이며 모두 양수다. 도식의 3:4:5는 비례 예시일 뿐 실제 수치 조건이 아니다.",
+      "mappedTo": ["displaySegments[0].refs", "displaySegments[1].refs", "displaySegments[2].refs", "planeMarks.expressionLabels[0].text", "planeMarks.expressionLabels[1].text"]
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 다항식은 (a+2b)(a²+b²−c²)=0이고 a+2b>0이므로 a²+b²=c²이다.",
+      "mappedTo": ["rightAngles[0].refs", "planeMarks.expressionLabels[0].ownerSegment", "planeMarks.expressionLabels[1].ownerSegment"]
+    },
+    {
+      "id": "c3",
+      "condition": "피타고라스 정리의 역으로 c는 두 직각변 a, b에 마주한 빗변이다.",
+      "mappedTo": ["displaySegments[2].refs", "planeMarks.expressionLabels[2].text", "rightAngles[0].id"]
+    }
+  ],
+  "newVisualInformation": [
+    "인수분해로 얻은 a²+b²=c²의 세 문자와 직각삼각형의 각 변을 정확히 연결한다.",
+    "C의 직각과 이에 마주한 빗변 AB(c)을 실제 표시해 피타고라스 정리의 역을 설명한다.",
+    "좌표 및 3:4:5 비례는 원문에서 주어진 길이가 아닌 단순 예시임을 명시한다."
+  ]
+}
