@@ -150,11 +150,12 @@
       `<button type="button" class="cl-chip" data-cl="class" data-id="${esc(cls.id)}" aria-pressed="${cls.id === S.classId}">${esc(cls.name)}</button>`).join("")}</div>`;
   }
 
-  function rowActions(row, withDelete = true) {
-    if (!row.packetKey && !Model.commonPrintUrl(row)) return '<span class="muted cl-note">문제지 열기는 서버 갱신 뒤에 됩니다.</span>';
+  function rowActions(row, withDelete = true, withOutput = true) {
+    if (!row.packetKey) return withOutput ? '<span class="muted cl-note">문제지 열기는 서버 갱신 뒤에 됩니다.</span>' : "";
     const link = (mode, label, cls = "") =>
-      `<a class="button-like small ${cls}" href="${esc(Model.commonPrintUrl(row, mode) || Model.packetUrl(row.packetKey, mode))}" target="_blank" rel="noopener" data-cl-open="${mode}">${label}</a>`;
-    return `${link("exam", "문제")}${link("ans", "정답")}${link("sol", "해설", "primary")}${withDelete && row.packetKey
+      `<a class="button-like small ${cls}" href="${esc(Model.packetUrl(row.packetKey, mode))}" target="_blank" rel="noopener" data-cl-open="${mode}">${label}</a>`;
+    const outputs = withOutput ? `${link("exam", "문제")}${link("ans", "정답")}${link("sol", "해설", "primary")}` : "";
+    return `${outputs}${withDelete
       ? `<button type="button" class="small danger" data-cl="delete" data-key="${esc(row.packetKey)}" ${S.busyKey === row.packetKey ? "disabled" : ""} aria-label="${esc(row.title)} 삭제">삭제</button>` : ""}`;
   }
 
@@ -194,12 +195,14 @@
     return `<div class="cl-list">${sets.map((set) => {
       const open = S.expanded.has(set.setId);
       const commonPrint = Model.commonPrintUrl(set);
+      const commonLink = (mode, label, cls = "") =>
+        `<a class="button-like small ${cls}" href="${esc(Model.commonPrintUrl(set, mode))}" target="_blank" rel="noopener">${label}</a>`;
       const commonAction = commonPrint
-        ? `<div class="cl-common-print"><a class="button-like small" href="${esc(commonPrint)}" target="_blank" rel="noopener">이름 없이 공통 인쇄</a></div>`
+        ? `<div class="cl-common-print">${commonLink("exam", "이름 없이 공통 인쇄", "primary")}${commonLink("ans", "공통 정답")}${commonLink("sol", "공통 해설")}</div>`
         : "";
       const body = open ? `<ul class="cl-set-students">${set.students.map((row) => `<li class="cl-set-student">
           <span class="cl-set-name">${esc(row.studentName)}</span>${statusMarkup(row)}
-          <span class="cl-actions">${rowActions(row)}</span></li>`).join("")}</ul>` : "";
+          <span class="cl-actions">${rowActions(row, true, !commonPrint)}</span></li>`).join("")}</ul>` : "";
       return `<div class="cl-row cl-set" data-cl-set="${esc(set.setId)}">
         <button type="button" class="cl-set-head" data-cl="expand" data-set="${esc(set.setId)}" aria-expanded="${open}">
           <span class="cl-line">${esc(set.title)}</span>

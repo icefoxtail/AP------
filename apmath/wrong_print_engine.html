@@ -566,6 +566,7 @@ function getRenderHeaderTitle(type, fallbackTitle) {
 }
 
 function getRenderHeaderMetaRight(type, fallbackMetaRight) {
+    if (state.payload?.commonCopy) return '';
     const opts = getPrintHeaderOptions();
     if (shouldApplyPrintHeader(type) && opts.metaRight) return opts.metaRight;
     return fallbackMetaRight || '';
@@ -1876,7 +1877,7 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
     body.style.flexDirection = 'column';
     body.style.minHeight = '0';
     page.appendChild(frame);
-    page.appendChild(header);
+    if (type !== 'exam' || extra.headerMode !== 'running' || !state.payload?.commonCopy) page.appendChild(header);
     page.appendChild(body);
     if (pageNumber) {
         const pageNum = document.createElement('div');
