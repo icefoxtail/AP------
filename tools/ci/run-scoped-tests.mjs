@@ -233,8 +233,9 @@ export function runScopedTests({ root, scopeFile, expectedEventName, availableCo
   const failures = [];
   const failedDetail = {};
   const durationsMs = {};
+  let completed = true;
   let executed = 0;
-  const report = completed => onResult({ completed, passed: executed - failures.length, failed: failures, failedDetail, knownFailed: [], fixedKnown: [],
+  const report = finished => onResult({ completed: completed && finished, passed: executed - failures.length, failed: failures, failedDetail, knownFailed: [], fixedKnown: [],
     total: executed, fullTotal: totalCommands, durationsMs });
   for (const original of commands) {
     const args = original.at(-1) === '--scope' ? [...original, path.resolve(scopeFile)] : original;
@@ -244,6 +245,7 @@ export function runScopedTests({ root, scopeFile, expectedEventName, availableCo
     const result = run(process.execPath, args, { cwd: root, stdio: 'inherit', timeout });
     executed++;
     durationsMs[filesInCommand(original)[0] || original.join(' ')] = Date.now() - startedAt;
+    if (result.error || result.signal || !Number.isInteger(result.status)) completed = false;
     if (result.error) console.error(result.error.message);
     const name = original[0] === '--test' ? original[1] : original[0];
     if (result.error || result.status !== 0) {
@@ -264,6 +266,7 @@ export function runScopedTests({ root, scopeFile, expectedEventName, availableCo
   }
   console.log(`Selected scope ${scope.mode}: ${commands.length - failures.length} passed / ${failures.length} failed (${commands.length} executed commands).`);
   const recorded = report(true);
+  if (reportOpen && !completed) throw new Error('Scoped test execution incomplete');
   if (failures.length) {
     if (!(reportOpen && recorded === true)) throw new Error('Scoped checks failed: ' + failures.join(', '));
     for (const name of failures) console.log('OPEN ' + name);

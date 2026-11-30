@@ -344,6 +344,19 @@ test('selected failures remain blocking and the existing command timeout is unch
   assert.equal(recorded.passed, 0);
   assert.equal(recorded.total, 1);
   assert.deepEqual(recorded.failedDetail[recorded.failed[0]], { exit: 'exit 1' });
+  for (const [result, evidence] of [
+    [{ status: null, signal: 'SIGTERM' }, 'signal SIGTERM'],
+    [{ status: null, error: Object.assign(new Error('timed out'), { code: 'ETIMEDOUT' }) }, /^timeout after /],
+    [{ status: null, error: Object.assign(new Error('not started'), { code: 'ENOENT' }) }, 'error ENOENT'],
+  ]) {
+    assert.throws(() => runScopedTests({ ...options, run: () => result,
+      onResult: summary => { recorded = summary; return true; } }), /Scoped test execution incomplete/);
+    assert.equal(recorded.completed, false);
+    assert.equal(recorded.passed, 0);
+    const captured = recorded.failedDetail[recorded.failed[0]].exit;
+    if (typeof evidence === 'string') assert.equal(captured, evidence);
+    else assert.match(captured, evidence);
+  }
   const tampered = { ...f.plan, checks: { ...f.plan.checks, workerDependencies: false } };
   fs.writeFileSync(f.scopeFile, JSON.stringify(tampered));
   assert.throws(() => readScope(f.scopeFile, f.root), /no longer matches snapshot: checks/);
