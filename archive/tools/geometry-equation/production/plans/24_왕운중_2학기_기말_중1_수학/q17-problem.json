@@ -1,12 +1,68 @@
-{"capability":"stat-chart-figure-v1",
- "chart":{"kind":"FREQUENCY_POLYGON","yKind":"RELATIVE",
-  "boundaries":["0","3","6","9","12","15","18"],
-  "series":[{"name":"A반","relativeFrequencies":["0.05","0.10","0.35","0.25","0.15","0.10"]},
-            {"name":"B반","relativeFrequencies":["0.10","0.15","0.25","0.25","0.15","0.10"]}],
-  "xTitle":"읽은 책(권)","yTitle":"상대도수","grid":true},
- "caption":"A반(실선)과 B반(점선)이 1년 동안 읽은 책의 권수에 대한 상대도수 분포다각형",
- "sourceConditions":[
-  {"id":"c1","condition":"계급 0권 이상 3권 미만부터 15권 이상 18권 미만까지 6개","mappedTo":"chart.boundaries"},
-  {"id":"c2","condition":"A반 상대도수 0.05, 0.10, 0.35, 0.25, 0.15, 0.10 (해설 ②·④·⑤와 합 1)","mappedTo":"chart.series[0]"},
-  {"id":"c3","condition":"B반 상대도수 0.10, 0.15, 0.25, 0.25, 0.15, 0.10 (해설 ③·④·⑤와 합 1)","mappedTo":"chart.series[1]"}],
- "newVisualInformation":["문제 그림이므로 점 값 라벨 없이 축 눈금과 두 꺾은선만 그린다"]}
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "0",
+      "3",
+      "6",
+      "9",
+      "12",
+      "15",
+      "18"
+    ],
+    "series": [
+      {
+        "name": "A반",
+        "relativeFrequencies": [
+          "0.05",
+          "0.10",
+          "0.35",
+          "0.25",
+          "0.15",
+          "0.10"
+        ]
+      },
+      {
+        "name": "B반",
+        "relativeFrequencies": [
+          "0.10",
+          "0.15",
+          "0.25",
+          "0.25",
+          "0.15",
+          "0.10"
+        ]
+      }
+    ],
+    "xTitle": "읽은 책(권)",
+    "yTitle": "상대도수",
+    "grid": true,
+    "distinctSeriesMarkers": true
+  },
+  "caption": "A반과 B반의 1년간 읽은 책 수에 대한 상대도수 분포다각형",
+  "accessibilityDescription": "가로축은 읽은 책의 계급(권), 세로축은 상대도수이다. 경계는 0, 3, 6, 9, 12, 15, 18권이고, 계급 순서는 0~3, 3~6, 6~9, 9~12, 12~15, 15~18권이다. A반은 채운 점과 실선으로 상대도수 0.05, 0.10, 0.35, 0.25, 0.15, 0.10을, B반은 빈 점과 점선으로 0.10, 0.15, 0.25, 0.25, 0.15, 0.10을 나타낸다. 각 점은 해당 계급의 가운데에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계급 경계는 0권, 3권, 6권, 9권, 12권, 15권, 18권이다.",
+      "mappedTo": "chart.boundaries"
+    },
+    {
+      "id": "c2",
+      "condition": "A반 상대도수는 계급 순서대로 0.05, 0.10, 0.35, 0.25, 0.15, 0.10이다.",
+      "mappedTo": "chart.series[0]"
+    },
+    {
+      "id": "c3",
+      "condition": "B반 상대도수는 계급 순서대로 0.10, 0.15, 0.25, 0.25, 0.15, 0.10이다.",
+      "mappedTo": "chart.series[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "계급 경계 눈금과 수직 안내선을 맞춰 각 점이 경계 사이의 계급값에 놓였음을 읽기 쉽게 한다.",
+    "검정 인쇄에서도 A반 실선과 B반 점선을 따라가도록 하고 두 계열의 점을 표시한다.",
+    "문제용 그림이므로 점의 수치나 보기 판단 단서는 적지 않는다."
+  ]
+}
