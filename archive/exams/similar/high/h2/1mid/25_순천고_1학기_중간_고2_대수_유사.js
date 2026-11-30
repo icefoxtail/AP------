@@ -220,7 +220,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-080",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q05-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q5-solution.svg",
+    "solutionImageAlt": "밑 3의 증가하는 지수함수가 점 (0,6)을 지나고 수평점근선 y=−3에 가까워진다.",
+    "solutionImageCaption": "점근선 y=−3과 주어진 점 (0,6)을 이용하면 평행이동된 지수곡선은 y=3^(x+2)−3이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 6,
