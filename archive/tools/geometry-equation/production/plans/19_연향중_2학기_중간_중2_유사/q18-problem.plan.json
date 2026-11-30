@@ -1,0 +1,21 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-6"},{"kind":"integer","value":"-9"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","O","C","D","E","F"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sCD","refs":["C","D"]},{"id":"sEF","refs":["E","F"]},{"id":"sAO","refs":["A","O"]},{"id":"sOC","refs":["O","C"]},{"id":"sCE","refs":["C","E"]},{"id":"sBO","refs":["B","O"]},{"id":"sOD","refs":["O","D"]},{"id":"sDF","refs":["D","F"]}],
+  "planeMarks":{"parallels":[{"id":"par1","count":1,"segments":["sAB","sCD","sEF"]}],"expressionLabels":[{"id":"labAO","ownerSegment":"sAO","text":"6","factRole":"GIVEN"},{"id":"labOC","ownerSegment":"sOC","text":"2","factRole":"GIVEN"},{"id":"labCE","ownerSegment":"sCE","text":"6","factRole":"GIVEN"},{"id":"labCD","ownerSegment":"sCD","text":"3","factRole":"GIVEN"},{"id":"labAB","ownerSegment":"sAB","text":"x","factRole":"GIVEN"},{"id":"labEF","ownerSegment":"sEF","text":"y","factRole":"GIVEN"}]},
+  "coordinateCanvas":{"width":720,"height":560},
+  "caption":"서로 평행한 AB, CD, EF를 두 직선 AE와 BF가 가로지르며 O에서 교차한다. 주어진 길이만 적고 x, y는 미지수로 둔다.",
+  "accessibilityDescription":"A-O-C-E와 B-O-D-F 순서의 두 교차 직선 위에 세 평행선분 AB, CD, EF가 놓이고 AO 6, OC 2, CE 6, CD 3, AB x, EF y를 표시한다.",
+  "sourceQuote":"$\\overline{AO} = 6$, $\\overline{OC} = 2$",
+  "sourceConditions":[{"id":"c1","condition":"AB∥CD∥EF","mappedTo":"planeMarks.parallels[0]"},{"id":"c2","condition":"AO=6","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"c3","condition":"OC=2","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"c4","condition":"CE=6","mappedTo":"planeMarks.expressionLabels[2]"},{"id":"c5","condition":"CD=3","mappedTo":"planeMarks.expressionLabels[3]"},{"id":"c6","condition":"AB=x, EF=y","mappedTo":"planeMarks.expressionLabels[4]"}],
+  "newVisualInformation":["그림 없이 서술된 두 교차선과 세 평행선의 연결·점 순서를 정확히 보여 준다.","AO, OC, CE의 길이와 CD의 길이를 배치하되 미지수 x, y의 값과 곱을 노출하지 않는다."]
+}
