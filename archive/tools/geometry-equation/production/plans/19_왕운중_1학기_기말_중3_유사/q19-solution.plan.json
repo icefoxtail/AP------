@@ -1,0 +1,16 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-13", "12", "-2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-0.5, 6.5], "viewport": [-0.5, 6.5, -15, 7],
+    "requiredPoints": [{"id": "V", "x": 3, "y": 5}], "axisTickValues": {"x": [3], "y": [5]}
+  },
+  "caption": "y=2x²를 x축에 대칭이동한 뒤 오른쪽으로 3, 위쪽으로 5 이동하여 꼭짓점 (3,5)를 얻는다.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점 V가 (3,5)이고 y절편은 −13이다. 식은 y=−2(x−3)²+5이다.",
+  "sourceQuote": "대칭이동한 후 $x$축의 방향으로 $3$만큼, $y$축의 방향으로 $q$만큼 평행이동한 포물선의 식이 $y = -2x^2 + px - 13$",
+  "sourceConditions": [
+    {"id": "reflected", "condition": "대칭 뒤 계수 −a=−2, a=2", "mappedTo": ["graphPlan.coefficients[2]"]},
+    {"id": "translated", "condition": "축 x=3 및 꼭짓점 y=q=5; p=12", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": ["정답 도출에 쓰는 꼭짓점과 y절편을 동일 좌표계에 보여 준다."]
+}

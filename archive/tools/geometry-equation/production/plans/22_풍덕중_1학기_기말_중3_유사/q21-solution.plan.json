@@ -1,0 +1,21 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["5", "4", "-1"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-2, 6], "viewport": [-2, 6, -5, 11],
+    "overlays": {
+      "points": [{"id":"A","x":"2","y":"9","coordinates":true},{"id":"B","x":"5","y":"0","coordinates":true},{"id":"C","x":"0","y":"5","coordinates":true}],
+      "segments": [{"id":"AB","from":"A","to":"B"},{"id":"BC","from":"B","to":"C"},{"id":"CA","from":"C","to":"A"}]
+    },
+    "axisTickValues": {"x":[2,5],"y":[5,9]}
+  },
+  "caption": "포물선 y=−x²+4x+5 위 꼭짓점 A(2,9), 양의 x절편 B(5,0), y절편 C(0,5)를 연결한 삼각형 ABC.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점 A(2,9), 오른쪽 x절편 B(5,0), y절편 C(0,5) 사이를 선분으로 이어 삼각형을 만든다. 넓이 15를 구할 수 있다.",
+  "sourceQuote": "이차함수 $y=-x^2+4x+5$의 그래프의 꼭짓점을 $A$라 하고, 이 그래프가 $x$축의 양의 부분과 만나는 점을 $B$, $y$축과 만나는 점을 $C$",
+  "sourceConditions": [
+    {"id":"quadratic","condition":"함수 y=−x²+4x+5","mappedTo":["graphPlan.coefficients"]},
+    {"id":"vertices","condition":"A(2,9), B(5,0), C(0,5)","mappedTo":["graphPlan.overlays.points"]},
+    {"id":"triangle","condition":"삼각형 ABC 넓이는 15","mappedTo":["graphPlan.overlays.segments"]}
+  ],
+  "newVisualInformation": ["해설에서 얻은 세 꼭짓점과 이들이 이루는 삼각형을 그래프에 직접 표시한다."]
+}
