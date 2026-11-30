@@ -136,7 +136,8 @@ test('모든 미제출 학생을 끝내면 입력 칸이 닫히고 표에 점수
     assert.equal(log.patch.length, 4);
     assert.equal(log.closeModal, 0);
     assert.equal(log.get.filter(u => u.includes('initial-data')).length, 0);
-    assert.match(lastHtml(log), /제출 5\/5명/);
+    assert.match(lastHtml(log), /확인된 제출 5명/);
+    assert.match(lastHtml(log), /출제 당시 대상 미확인/);
 });
 
 test('저장 실패하면 입력 칸과 입력 내용이 그대로 남는다', async () => {
@@ -488,4 +489,31 @@ test('다른 배정을 고른 뒤에는 이전 배정의 느린 OMR 응답이 �
     await opening;
     assert.equal(ctx.wsxDetail().matchedAssignment.id, 'a2');
     assert.equal(wsx(ctx).panel, null);
+});
+
+
+test('배정 수신자 미확인 시 제출 수와 현재 반 입력 후보를 구별한다', async () => {
+    const { ctx, log } = makeApp();
+    await ctx.openExamWorkspace('c1');
+    const html = lastHtml(log);
+    assert.match(html, /확인된 제출 1명/);
+    assert.match(html, /출제 당시 대상 미확인/);
+    assert.match(html, /현재 반의 제출 기록 없는 학생은 입력 후보/);
+    assert.match(html, /제출 기록 없음/);
+    assert.match(html, /입력 후보/);
+    assert.doesNotMatch(html, /제출 1\/5명|\(20%\)|>미제출</);
+    await ctx.wsxOpenPanel('s2');
+    await ctx.wsxSavePanel(false);
+    assert.equal(log.patch[0].payload.assignment_id, 'a1');
+});
+
+
+test('배정 ID 없는 옛 시험은 기존 반 기준 표시를 유지한다', async () => {
+    const { ctx, log } = makeApp();
+    await ctx.openExamWorkspace('c1');
+    vm.runInContext("wsx.source.assignments=[]; wsx.source.sessions[0].assignment_id=''; wsx.exams=wsExamBuildExams(wsx.source); wsx.selKey=wsx.exams[0].key; wsxPaint()", ctx);
+    const html = lastHtml(log);
+    assert.match(html, /제출 1\/5명/);
+    assert.match(html, /미제출/);
+    assert.doesNotMatch(html, /출제 당시 대상 미확인/);
 });
