@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "ㄱ의 예시",
+        "points": [
+          { "id": "A", "value": "1" },
+          { "id": "P", "value": "3" },
+          { "id": "B", "value": "5" },
+          { "id": "C", "value": "7" }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "내분과 외분을 겸한 점 P" },
+  "caption": "ㄱ의 값 a=1, b=5, m:n=1:2를 대입하면 A(1), P(3), B(5), C(7) 순서이다. AP:PC와 BP:PC는 모두 1:2이다.",
+  "accessibilityDescription": "하나의 수직선에서 점 A는 1, 점 P는 3, 점 B는 5, 점 C는 7에 놓인다. 점 P는 AC 내부이지만 선분 BC 바깥에 있다.",
+  "sourceConditions": [
+    {
+      "id": "example-given-values",
+      "condition": "보기 ㄱ에서 a=1, b=5, m=1, n=2가 주어졌다.",
+      "mappedTo": ["numberLine.rows[0].points[0].value", "numberLine.rows[0].points[2].value"]
+    },
+    {
+      "id": "division-and-external-example",
+      "condition": "내분 공식 p=(na+mc)/(m+n), 외분 공식 p=(nb-mc)/(n-m)을 함께 풀면 p=3, c=7이 된다.",
+      "mappedTo": ["numberLine.rows[0].points[1].value", "numberLine.rows[0].points[3].value"]
+    }
+  ],
+  "newVisualInformation": [
+    "보기 ㄱ의 주어진 숫자로 계산한 네 점의 실제 순서를 보여 준다. 내분점 P가 AC 안쪽이면서 BC의 B 바깥쪽인 외분점임을 한 눈금축에서 비교한다.",
+    "이 예시는 ㄱ의 위치 관계를 설명하는 그림이며 모든 a,b,m,n에 대한 순서 정리나 ㄴ·ㄷ의 일반증명을 대체하지 않는다."
+  ]
+}
