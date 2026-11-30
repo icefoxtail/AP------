@@ -1,0 +1,72 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "M",
+          "x": "6",
+          "y": "-18",
+          "unnamed": false,
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=x²/2를 x축 대칭한 그래프 y=−x²/2와 점 (6,−18)",
+  "accessibilityDescription": "y=x²/2를 x축 대칭한 아래로 열린 그래프에서 y=−18인 점과 x축 대칭 방향을 확인한다.",
+  "newVisualInformation": [
+    "함수 계수로 그린 포물선",
+    "필수 꼭짓점과 좌표를 표시한 점 M(6,−18)"
+  ],
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 풀이에서 얻은 x축 대칭 그래프 y=−x²/2",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 독립 계산한 꼭짓점 (0,0)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "원문 점 M=(6,−18)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ],
+  "sourceQuote": "원점을 꼭짓점으로 하고 점 $(-4, 8)$을 지나는 이차함수의 그래프와 $x$축에 서로 대칭인 그래프가 점 $(m, -18)$을 지날 때, $m$의 값은? (단, $m > 0) [4점]"
+}

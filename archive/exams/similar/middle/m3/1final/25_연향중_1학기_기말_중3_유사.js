@@ -422,7 +422,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "y=x²/2를 x축 대칭한 아래로 열린 그래프에서 y=−18인 점과 x축 대칭 방향을 확인한다.",
+    "solutionImageCaption": "y=x²/2를 x축 대칭한 그래프 y=−x²/2와 점 (6,−18)",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -467,7 +472,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "y=4x²−2의 위로 열린 포물선의 꼭짓점 (0,−2)를 확인한다.",
+    "solutionImageCaption": "y=4x²−2의 꼭짓점 (0,−2)",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,

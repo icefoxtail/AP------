@@ -94,7 +94,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q02-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "AB와 AC의 길이가 같은 이등변삼각형 ABC에서 점 D는 밑변 BC 위에 있고 AD는 꼭짓각 A의 이등분선이다. ∠C=58°와 이등변삼각형의 대칭적인 각 관계를 보여 준다.",
+    "solutionImageCaption": "해설: AB=AC인 이등변삼각형 ABC에서 ∠C=58°이고, 꼭짓각 A의 이등분선 AD가 밑변 BC와 만나는 구조를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -1063,7 +1068,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 BC의 중점 M, AB와 AC에 내린 수선의 발 D·E, ∠B=38°와 MD=ME를 확인한다.",
+    "solutionImageCaption": "삼각형 ABC에서 BC의 중점 M, AB와 AC에 내린 수선의 발 D·E, ∠B=38°와 MD=ME를 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1146,6 +1156,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q24-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "마름모 ABCD에서 A에서 BC와 CD에 내린 수선의 발 P·Q, ∠B=68°, AP=AQ와 두 직각 표식을 확인한다.",
+    "solutionImageCaption": "마름모 ABCD에서 A에서 BC와 CD에 내린 수선의 발 P·Q, ∠B=68°, AP=AQ와 두 직각 표식을 확인한다.",
+    "solutionImageSize": "full"
   }
 ];
