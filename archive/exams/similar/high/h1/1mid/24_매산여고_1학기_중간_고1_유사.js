@@ -802,7 +802,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q18-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "구간 −1부터 1까지의 오른쪽으로 감소하는 포물선 호로 왼쪽 끝 (−1,5), 오른쪽 끝 (1,−7)을 표시한다.",
+    "solutionImageCaption": "a=−1이면 −1≤x≤1에서 y=−x²−6x는 감소하며 왼쪽 끝 x=−1에서 최댓값 5이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 19,
@@ -840,7 +846,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "삼차곡선은 x=−1에서 x축에 접하고 x=1에서 가로지른다.",
+    "solutionImageCaption": "a=−1에서는 (x+1)²(x−1)=0이고 x=−1이 중근, x=1이 단근이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 20,
@@ -954,7 +965,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 P(2,−9)와 x축과 만나는 두 점을 표시한다.",
+    "solutionImageCaption": "고정점 P(2,−9)를 꼭짓점으로 하는 위로 열린 포물선과 x축과의 두 교점을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -992,6 +1008,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "m 수직선에서 왼쪽 조각의 두 교점과 오른쪽 조각의 한 교점이 가능한 범위를 열린 끝으로 표시한다.",
+    "solutionImageCaption": "m 수직선에 왼쪽 조각의 두 교점과 오른쪽 조각의 한 교점이 가능한 첫 범위를 열린 끝으로 표시한다.",
+    "solutionImageSize": "full"
   }
 ];

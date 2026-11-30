@@ -665,7 +665,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천고_1학기_중간_고1_유사/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_순천고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "닫힌 구간 [0,4]의 아래로 열린 포물선에서 양 끝 (0,−3),(4,−3)과 꼭짓점 (2,5)를 표시한다.",
+    "solutionImageCaption": "y=−2(x−2)²+5에서 k가 가능한 가장 큰 값 4일 때 범위 [0,4]의 최대는 5, 최소는 −3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
