@@ -396,7 +396,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고2_미적분I_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고2_미적분I_유사/q9-solution.svg",
+    "solutionImageAlt": "원점에서 만나는 위아래 포물선은 원점에서 기울기 4인 직선을 공유한다. 파란 경계곡선은 아래쪽, 따뜻한 색 경계곡선은 위쪽이고 점선은 접선이다. 두 경계 사이 함수 f 자체는 그리지 않았다.",
+    "solutionImageCaption": "두 경계곡선 -3x²+4x와 3x²+4x는 원점에서 만나고 같은 접선 y=4x를 갖는다. 이 사이의 f(x)도 x→0⁺에서 f(x)/x→4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -768,7 +773,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고2_미적분I_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고2_미적분I_유사/q18-solution.svg",
+    "solutionImageAlt": "왼쪽 삼차함수 -x^3+3x^2+2의 골짜기 (0,2)에서 x=2의 연결점 (2,6)으로 이어지고 오른쪽 x^3-3x^2+10과 도함수 0으로 부드럽게 연결되는 그래프.",
+    "solutionImageCaption": "미분가능 조건으로 a=0,b=12가 정해진 뒤 g의 두 삼차 조각이 (2,6)에서 매끄럽게 이어지고, (0,2)에서 극솟값을 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -806,7 +816,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고2_미적분I_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고2_미적분I_유사/q19-solution.svg",
+    "solutionImageAlt": "꼭짓점 P(5,0)을 중심으로 좌우로 대칭인 V자 절댓값 함수. 좌우 같은 높이의 점 (4,1), (6,1)을 점선으로 이어 중앙차분 분자가 0이 되는 이유를 보여 준다.",
+    "solutionImageCaption": "g(x)=|x-5|는 (5,0)에서 연속인 V자 그래프이며 같은 간격 h의 좌우 함수값이 같다. 그림의 h=1은 대칭을 보이는 예시다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
