@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -2,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=(1/2)x^2+3"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "7/2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "1",
+          "y": "1",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "해설: x=1인 최소 수직 선분 길이 5/2.",
+  "accessibilityDescription": "x=1인 최소 수직 선분 길이 5/2.",
+  "sourceQuote": "$y = \\dfrac{1}{2}x^2 + 3$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=(1/2)x^2+3의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "curve1",
+      "condition": "y=x의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=1인 최소 수직 선분 길이 5/2"
+  ]
+}

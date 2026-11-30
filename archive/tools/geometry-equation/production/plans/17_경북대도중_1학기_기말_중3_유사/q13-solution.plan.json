@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -2,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=-x^2+6x+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "12",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "O"
+        },
+        {
+          "id": "s2",
+          "from": "O",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "해설: OB=3, y축까지 높이 3인 삼각형 넓이 9/2.",
+  "accessibilityDescription": "OB=3, y축까지 높이 3인 삼각형 넓이 9/2.",
+  "sourceQuote": "$y = -x^2 + 6x + 3$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-x^2+6x+3의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "OB=3, y축까지 높이 3인 삼각형 넓이 9/2"
+  ]
+}

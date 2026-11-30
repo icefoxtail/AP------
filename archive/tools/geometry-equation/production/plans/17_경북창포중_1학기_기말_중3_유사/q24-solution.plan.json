@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -12,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=x^2-2x-8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "-9",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "s1",
+          "from": "C",
+          "to": "B"
+        },
+        {
+          "id": "s2",
+          "from": "B",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "해설: 밑변 6, 높이 9인 삼각형 넓이 27.",
+  "accessibilityDescription": "밑변 6, 높이 9인 삼각형 넓이 27.",
+  "sourceQuote": "$y = x^2 - 2x - 8$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=x^2-2x-8의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑변 6, 높이 9인 삼각형 넓이 27"
+  ]
+}
