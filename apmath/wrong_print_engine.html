@@ -36,13 +36,6 @@
         @import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap');
         @page { size: A4; margin: 0; }
         body { margin: 0; font-family: 'Nanum Myeongjo', serif; font-size: 9.5pt; background: #f1f5f9; padding-top: 54px; }
-        #mode-ctrl { position: fixed; top: 0; left: 0; width: 100%; height: 56px; background: #0f172a; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; z-index: 1000; box-sizing: border-box; }
-        #ctrl-title { color: white; font-weight: 800; font-size: 14px; }
-        .mode-tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.07); padding: 4px; border-radius: 10px; }
-        .mode-tab { padding: 6px 16px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; border: none; background: transparent; color: rgba(255,255,255,0.5); }
-        .mode-tab.active { background: white; color: #0f172a; }
-        #btn-print { padding: 8px 16px; border-radius: 6px; border: none; background: #378ADD; color: white; font-weight: bold; cursor: pointer; }
-        #btn-print-gdi { padding: 8px 16px; border-radius: 6px; border: none; background: #0f766e; color: white; font-weight: bold; cursor: pointer; }
         #mode-ctrl button:disabled { opacity: .5; cursor: wait; }
         #clinic-render-status { margin: 20px auto; max-width: 720px; padding: 16px; background: white; border-radius: 8px; line-height: 1.6; }
         #clinic-render-status[data-status="error"] { color: #b91c1c; border: 1px solid #fca5a5; }
@@ -165,11 +158,11 @@
         .sol-image-wrap.image-override-full:not(.layout-fullwidth) img { max-width: 100%; max-height: none; }
         .sol-image-caption { margin-top: 4px; color: #666; font-size: 7.5pt; line-height: 1.35; }
         .ans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; width: 100%; }
-        .ans-cell { border-bottom: 1px solid #eee; display: flex; height: 40px; align-items: center; padding: 0 10px; }
+        .ans-cell { border-bottom: 1px solid #eee; display: flex; min-height: 40px; height: auto; align-items: center; padding: 6px 10px; box-sizing: border-box; break-inside: avoid; }
         .ans-cell-empty { visibility: hidden; }
         .ans-cell.group-end { border-bottom: 2px solid #6b7280; } /* 4문제(한 장)마다 채점 구분선 */
-        .ans-n { width: 40px; font-weight: bold; color: #1d4ed8; font-size: 10pt; }
-        .ans-v { flex: 1; font-weight: bold; font-size: 10.5pt; }
+        .ans-n { flex: 0 0 40px; font-weight: bold; color: #1d4ed8; font-size: 10pt; }
+        .ans-v { flex: 1; min-width: 0; font-weight: bold; font-size: 10.5pt; line-height: 1.5; overflow-wrap: anywhere; word-break: keep-all; }
         .page-num { position: absolute; bottom: 15mm; left: 0; width: 100%; text-align: center; font-size: 9pt; color: #555; }
         .page-qr { position: absolute; right: 15mm; bottom: 12mm; display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 20; background: #fff; padding: 1mm 0 0; }
         .page-qr-label { font-size: 7.6pt; font-weight: 700; line-height: 1; color: #000; white-space: nowrap; }
@@ -186,7 +179,22 @@
             #staging { display: none; }
         }
     </style>
-    <script src="../archive/render-text.js?v=20261129-wrong-source-number-1"></script>
+    <link rel="stylesheet" href="../archive/archive2-output-bar.css?v=20261116-polish-3">
+    <link rel="stylesheet" href="../archive/print-header-table.css?v=20261123-no-underline-1">
+    <script src="../archive/print-header-table.js?v=20261123-ph-3"></script>
+    <script src="../archive/print_image_optimizer.js?v=20261030.1"></script>
+    <style>
+        .page-header.page-header--running { border: 0; padding: 0 2px; }
+        .page-header.page-header--exam .page-header-date { grid-column: 2 / -1; padding: 0 9px 3px; text-align: right; }
+        #mode-ctrl [hidden] { display: none !important; }
+        body.preview-mode .clinic-output-actions, body.clinic-student-view .clinic-output-actions { display: none; }
+        #clinic-copy-to-compose { text-decoration: none; }
+        @media screen and (max-width: 640px) {
+            body.screen-fit-mode:not(.clinic-student-view):not(.preview-mode) #mode-ctrl { justify-content: flex-start; }
+            body.screen-fit-mode:not(.clinic-student-view):not(.preview-mode) :is(#btn-print, #btn-print-gdi) { display: inline-flex; }
+        }
+    </style>
+    <script src="../archive/render-text.js?v=20261130-clinic-shared-chunks-1"></script>
     <script src="../archive/render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="../archive/mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
     <script src="../archive/render-state-normalizer.js?v=20261118-auto-promote-1"></script>
@@ -221,6 +229,7 @@
     </script>
     <script src="../archive/solution-render-executor.js?v=20261117-cont-label-1"></script>
     <script src="../archive/answer-render-executor.js?v=20261029-sections-1"></script>
+    <script src="../archive/layout-materializer.js?v=20261130-clinic-answer-fit-1"></script>
     <script src="js/clinic-solution-checkpoint.js?v=20260928.1"></script>
     <link rel="stylesheet" href="css/student-navigation.css?v=2026.11.11.4">
     <script defer src="js/student-navigation.js?v=2026.11.11.4" data-student-nav-active="more" data-student-nav-context-only="true" data-student-nav-review-only="true"></script>
@@ -229,13 +238,34 @@
     <div id="mode-ctrl">
         <span id="ctrl-title">AP Math 오답 클리닉</span>
         <div class="mode-tabs">
-            <button class="mode-tab active" id="btn-exam" type="button" data-mode="exam">문제지</button>
+            <button class="mode-tab active" id="btn-exam" type="button" data-mode="exam">시험지</button>
             <button class="mode-tab" id="btn-sol" type="button" data-mode="sol">해설지</button>
             <button class="mode-tab" id="btn-ans" type="button" data-mode="ans">정답표</button>
         </div>
-        <div style="display:flex;gap:8px;align-items:center;">
-            <button id="btn-print" type="button" onclick="clinicSafePrint()" disabled>인쇄 / PDF 저장</button>
-            <button id="btn-print-gdi" type="button" onclick="openClinicFastPrintDialog()" disabled>빠른 인쇄</button>
+        <div class="ctrl-right clinic-output-actions">
+            <div id="qpp-switch" class="qpp-switch" role="radiogroup" aria-label="쪽당 문항 수">
+                <span class="qpp-switch-label" aria-hidden="true">쪽당</span>
+                <button type="button" class="qpp-opt" role="radio" data-qpp="2" aria-checked="false" aria-label="쪽당 2문항">2</button>
+                <button type="button" class="qpp-opt" role="radio" data-qpp="4" aria-checked="true" aria-label="쪽당 4문항">4</button>
+                <button type="button" class="qpp-opt qpp-opt--minor" role="radio" data-qpp="6" aria-checked="false" aria-label="쪽당 6문항">6</button>
+                <button type="button" class="qpp-opt qpp-opt--minor" role="radio" data-qpp="8" aria-checked="false" aria-label="쪽당 8문항">8</button>
+            </div>
+            <div class="print-header-editor-wrap" id="print-header-editor-wrap">
+                <button class="ctrl-btn" id="clinic-header-toggle" type="button" aria-expanded="false" aria-controls="clinic-header-panel" disabled>헤더 수정</button>
+                <div class="print-header-editor-panel" id="clinic-header-panel">
+                    <label class="print-header-editor-field">제목 <input type="text" class="print-header-editor-input" data-clinic-header="title" maxlength="80"></label>
+                    <label class="print-header-editor-field">학원명 <input type="text" class="print-header-editor-input" data-clinic-header="metaRight" maxlength="60"></label>
+                    <label class="print-header-editor-field">부제 <input type="text" class="print-header-editor-input" data-clinic-header="subtitle" maxlength="120"></label>
+                    <div class="print-header-editor-checks">
+                        <label class="print-header-editor-check"><input type="checkbox" data-clinic-header="showNameLine"> 이름칸</label>
+                        <label class="print-header-editor-check"><input type="checkbox" data-clinic-header="showScoreLine"> 점수칸</label>
+                    </div>
+                </div>
+            </div>
+            <button id="btn-qr-output" class="ctrl-btn" type="button" aria-pressed="true" disabled>QR 출력: 해설</button>
+            <a id="clinic-copy-to-compose" class="ctrl-btn" hidden>문제지로 다시 만들기</a>
+            <button id="btn-print" class="ctrl-btn" type="button" onclick="clinicSafePrint()" disabled>일반 인쇄 / PDF 저장</button>
+            <button id="btn-print-gdi" class="ctrl-btn ctrl-btn--primary" type="button" onclick="openClinicFastPrintDialog()" disabled>빠른 인쇄</button>
         </div>
     </div>
     <div id="clinic-render-status" role="status" aria-live="polite" hidden>
@@ -244,14 +274,14 @@
         <button id="clinic-render-fallback" type="button" onclick="clinicRetryLegacyMode()" hidden>기본 방식으로 다시 생성</button>
         <button id="clinic-render-reload" type="button" onclick="location.reload()" hidden>페이지 새로고침</button>
     </div>
-    <div id="fast-print-dialog" hidden style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;background:rgba(24,24,27,.42);" onclick="if(event.target === this) closeClinicFastPrintDialog()">
-        <div role="dialog" aria-modal="true" aria-labelledby="fast-print-dialog-title" style="width:min(360px,calc(100vw - 32px));padding:22px;border-radius:12px;background:white;box-sizing:border-box;">
-            <div id="fast-print-dialog-title" style="font-size:17px;font-weight:bold;">빠른 인쇄</div>
-            <p>양면으로 출력할 부수를 선택하세요.</p>
-            <label>인쇄 부수 <input id="print-copies" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" onkeydown="if(event.key === 'Enter') confirmClinicFastPrint()"></label>
-            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px;">
-                <button type="button" onclick="closeClinicFastPrintDialog()">취소</button>
-                <button id="btn-fast-print-confirm" type="button" onclick="confirmClinicFastPrint()">인쇄</button>
+    <div id="fast-print-dialog" hidden style="display:none;" onclick="if(event.target === this) closeClinicFastPrintDialog()">
+        <div class="fast-print-box" role="dialog" aria-modal="true" aria-labelledby="fast-print-dialog-title">
+            <div class="fast-print-title" id="fast-print-dialog-title">빠른 인쇄</div>
+            <div class="fast-print-help">양면으로 출력할 부수를 선택하세요.</div>
+            <label class="fast-print-field">인쇄 부수 <input id="print-copies" class="fast-print-input" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" onkeydown="if(event.key === 'Enter') { event.preventDefault(); confirmClinicFastPrint(); }"></label>
+            <div class="fast-print-actions">
+                <button class="ctrl-btn" type="button" onclick="closeClinicFastPrintDialog()">취소</button>
+                <button class="ctrl-btn ctrl-btn--primary" id="btn-fast-print-confirm" type="button" onclick="confirmClinicFastPrint()">인쇄</button>
             </div>
         </div>
     </div>
@@ -382,7 +412,7 @@ async function recoverClinicMixedQuestions(payload, items) {
 }
 // QR URL 길이별 스캔 안정성 기준(LOOP 4).
 const QR_URL_LENGTH = { safe: 1200, warn: 1800 };
-const state = buildContext?.buildState || { payload: null, banks: {}, mode: 'exam', previewParentPayloadReceived: false, dualRunQuestions: [], compositionPlan: null };
+const state = buildContext?.buildState || { payload: null, banks: {}, mode: 'exam', qpp: 4, solutionQr: true, previewParentPayloadReceived: false, dualRunQuestions: [], compositionPlan: null };
 let clinicReadinessTracker = null;
 if (!buildContext && typeof window !== 'undefined') window.__AP_RENDER_READY__ = Promise.resolve({ ok: false, code: 'RENDER_NOT_STARTED' });
 
@@ -458,6 +488,7 @@ function setClinicRenderStatus(status, message = '') {
         const button = document.getElementById(id);
         if (button) button.disabled = status !== 'ready';
     }
+    syncClinicOutputControls(status === 'ready');
 }
 
 function setClinicRenderProgressBase(count) {
@@ -559,6 +590,14 @@ async function clinicSafePrint(transport = 'browser') {
     const buttons = ['btn-print', 'btn-print-gdi', 'btn-fast-print-confirm'].map(id => document.getElementById(id)).filter(Boolean);
     const previous = buttons.map(button => ({ button, disabled: button.disabled, text: button.textContent }));
     buttons.forEach(button => { button.disabled = true; });
+    let restoreImages;
+    let restoreTimer;
+    const restorePrintImages = () => {
+        clearTimeout(restoreTimer);
+        window.removeEventListener('afterprint', restorePrintImages);
+        restoreImages?.();
+        restoreImages = null;
+    };
     try {
         if (window.wrongFastHost) await window.wrongFastHost.preflight();
         const renderOutcome = await window.__AP_RENDER_READY__;
@@ -576,14 +615,20 @@ async function clinicSafePrint(transport = 'browser') {
             input.value = copies;
             const summary = await window.APNativePrint.printGdi(area, {
                 printer: window.APNativePrint.DEFAULT_PRINTER, dpi: 300, duplex: true, copies, documentName: document.title,
-                onProgress(progress) { document.getElementById('btn-print-gdi').textContent = `페이지 변환 중… ${progress.index}/${progress.total}`; }
+                onProgress(progress) { document.getElementById('btn-print-gdi').textContent = `빠른 인쇄 준비 중… ${progress.index}/${progress.total}`; }
             });
             document.documentElement.dataset.apClinicPrintResult = JSON.stringify(summary);
             return { ok: true, ...summary };
         }
+        restoreImages = (await window.APPrintImageOptimizer?.prepare(area))?.restore;
+        if (restoreImages) {
+            window.addEventListener('afterprint', restorePrintImages, { once: true });
+            restoreTimer = setTimeout(restorePrintImages, 90000);
+        }
         window.print();
         return { ok: true };
     } catch (error) {
+        restorePrintImages();
         console.warn('[clinic] print failed', error);
         const notice = document.createElement('div');
         notice.id = 'clinic-print-error';
@@ -609,12 +654,73 @@ const SE_OVERHEAD_COL = 10;
 const SE_OVERHEAD_GRID = 20;
 const SE_PAGE_TOLERANCE = 5;
 const SE_BLOCK_GAP = 15;
-const CLINIC_QPP = 4;
 const WRONG_QR_PATCH = {
     enabled: true,
     label: '정답·해설 확인',
     size: 220
 };
+
+function syncClinicOutputControls(ready = document.getElementById('clinic-render-status')?.dataset.status === 'ready') {
+    const teacherOutput = !document.body.classList.contains('preview-mode') && !document.body.classList.contains('clinic-student-view');
+    document.querySelectorAll('#qpp-switch [data-qpp]').forEach(button => {
+        const active = Number(button.dataset.qpp) === state.qpp;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-checked', String(active));
+        button.disabled = !ready || !teacherOutput;
+    });
+    const header = document.getElementById('clinic-header-toggle');
+    if (header) header.disabled = !ready || !teacherOutput;
+    const qr = document.getElementById('btn-qr-output');
+    if (qr) {
+        const enabled = state.solutionQr && !state.payload?.commonCopy;
+        qr.setAttribute('aria-pressed', String(enabled));
+        qr.textContent = enabled ? 'QR 출력: 해설' : 'QR 출력: 없음';
+        qr.disabled = !ready || !teacherOutput || Boolean(state.payload?.commonCopy);
+    }
+}
+
+function setClinicOutputOption(type, options) {
+    if (clinicPrintPending || !state.payload) return;
+    if (window.wrongFastHost) return window.wrongFastHost.runtime.request({ type, payload: options, foreground: true });
+    if (type === 'QPP_CHANGE') state.qpp = options.qpp;
+    if (type === 'QR_CHANGE') state.solutionQr = options.qr.solQr;
+    if (type === 'HEADER_CHANGE') Object.assign(getPrintHeaderOptions(), options.headerOptions);
+    return render();
+}
+
+let clinicOutputControlsInstalled = false;
+function installClinicOutputControls() {
+    if (clinicOutputControlsInstalled) return;
+    clinicOutputControlsInstalled = true;
+    document.querySelectorAll('#qpp-switch [data-qpp]').forEach(button => {
+        button.onclick = () => setClinicOutputOption('QPP_CHANGE', { qpp: Number(button.dataset.qpp) });
+    });
+    const qr = document.getElementById('btn-qr-output');
+    qr.onclick = () => setClinicOutputOption('QR_CHANGE', { qr: { solQr: !state.solutionQr } });
+    const toggle = document.getElementById('clinic-header-toggle');
+    const wrap = document.getElementById('print-header-editor-wrap');
+    const fields = [...wrap.querySelectorAll('[data-clinic-header]')];
+    const close = () => { wrap.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
+    toggle.onclick = () => {
+        if (wrap.classList.contains('open')) return close();
+        const opts = getPrintHeaderOptions();
+        fields.forEach(field => {
+            if (field.type === 'checkbox') field.checked = opts[field.dataset.clinicHeader];
+            else field.value = opts[field.dataset.clinicHeader] || '';
+        });
+        wrap.classList.add('open');
+        toggle.setAttribute('aria-expanded', 'true');
+    };
+    fields.forEach(field => {
+        field.onchange = () => setClinicOutputOption('HEADER_CHANGE', { headerOptions: {
+            [field.dataset.clinicHeader]: field.type === 'checkbox' ? field.checked : field.value,
+        } });
+    });
+    document.addEventListener('click', event => { if (!wrap.contains(event.target)) close(); });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && wrap.classList.contains('open')) { close(); toggle.focus(); }
+    });
+}
 
 function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -667,6 +773,7 @@ function shouldApplyPrintHeader(type) {
 
 function getRenderHeaderTitle(type, fallbackTitle) {
     const opts = getPrintHeaderOptions();
+    if (state.payload?.commonCopy) return opts.title || '공통 오답 문제지';
     if ((type === 'ans' || type === 'sol') && state.payload?.mode === 'student' && fallbackTitle) {
         return fallbackTitle;
     }
@@ -677,6 +784,7 @@ function getRenderHeaderTitle(type, fallbackTitle) {
 }
 
 function getRenderHeaderMetaRight(type, fallbackMetaRight) {
+    if (state.payload?.commonCopy) return '';
     const opts = getPrintHeaderOptions();
     if (shouldApplyPrintHeader(type) && opts.metaRight) return opts.metaRight;
     return fallbackMetaRight || '';
@@ -688,9 +796,13 @@ function getRenderHeaderSubtitle(type, fallback = '') {
     return opts.subtitle || fallback || '';
 }
 
+function renderClinicAcademy(label, fit = 'academy') {
+    return label ? `<div class="page-header-academy"><span class="page-header-academy-text" data-ph-fit="${fit}">${escapeHtml(label)}</span></div>` : '';
+}
+
 function renderHeaderFill(label, scoreSuffix = '') {
     const lineClass = scoreSuffix ? 'header-fill-line header-fill-line--score' : 'header-fill-line';
-    return `<span>${escapeHtml(label)}<span class="${lineClass}"></span>${scoreSuffix ? escapeHtml(scoreSuffix) : ''}</span>`;
+    return `<span class="header-fill-cell header-fill-cell--${scoreSuffix ? 'score' : 'name'}">${escapeHtml(label)}<span class="${lineClass}"></span>${scoreSuffix ? `<span class="header-max-score">${escapeHtml(scoreSuffix)}</span>` : ''}</span>`;
 }
 
 function encodeBase64Url(value) {
@@ -1020,7 +1132,7 @@ function applyQrSolutionLockUI() {
 }
 
 function injectSolutionQrToPage(targetPage, qrPayload) {
-    if (!WRONG_QR_PATCH.enabled || !targetPage || !qrPayload) return;
+    if (state.payload?.commonCopy || !state.solutionQr || !WRONG_QR_PATCH.enabled || !targetPage || !qrPayload) return;
     if (typeof QRious !== 'function') return;
 
     const oldQr = targetPage.querySelector('.page-qr');
@@ -1855,7 +1967,13 @@ function isAutoWrongHeaderTitle(title, payload) {
 }
 
 function syncWrongDocumentTitle() {
-    try { document.title = getWrongDocumentTitle(state.payload, state.mode); } catch (e) { /* 탭 제목은 출력과 무관하다 */ }
+    try {
+        if (!state.payload) return;
+        const title = getWrongDocumentTitle(state.payload, state.mode);
+        document.title = title;
+        const label = document.getElementById('ctrl-title');
+        if (label) { label.textContent = title; label.title = title; }
+    } catch (e) { /* 탭 제목은 출력과 무관하다 */ }
 }
 
 function getGradePrintLabel(payload) {
@@ -1928,7 +2046,7 @@ function appendBlankPage(area, metadata = {}) {
 function renderHeaderNameFill(label, value) {
     const safeLabel = escapeHtml(label || '이름');
     if (value) {
-        return `<span><span class="page-header-fill-label">${safeLabel}</span><span class="page-header-fill-value">${escapeHtml(value)}</span></span>`;
+        return `<span class="header-fill-cell header-fill-cell--name"><span class="page-header-fill-label">${safeLabel}</span><span class="page-header-fill-value">${escapeHtml(value)}</span></span>`;
     }
     return renderHeaderFill(label || '이름');
 }
@@ -1955,14 +2073,15 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
         const nameHtml = opts.showNameLine ? renderHeaderNameFill(extra.nameLabel || '이름', extra.nameValue || '') : '';
         const scoreHtml = opts.showScoreLine ? renderHeaderFill('점수', '/ 100') : '';
         header.innerHTML = `
-            <div class="page-header-titlecol">
-                <div class="page-header-title">${escapeHtml(renderTitle)}</div>
+            ${renderClinicAcademy(opts.metaRight)}
+            <div class="page-header-titlecell">
+                <div class="page-header-title" data-ph-fit="title">${escapeHtml(renderTitle)}</div>
                 ${subtitle ? `<div class="page-header-subtitle">${escapeHtml(subtitle)}</div>` : ''}
             </div>
             <div class="page-header-meta">
                 <div class="page-header-meta-right">${nameHtml}${scoreHtml}</div>
-                ${(opts.showDate && extra.dateText) ? `<div class="page-header-date">${escapeHtml(extra.dateText)}</div>` : ''}
             </div>
+            ${(opts.showDate && extra.dateText) ? `<div class="page-header-date">${escapeHtml(extra.dateText)}</div>` : ''}
         `;
     } else {
         // 해설지/정답표 등 비-문제지 헤더는 기존 동작 유지
@@ -1971,25 +2090,26 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
         const renderMetaRight = getRenderHeaderMetaRight(type, metaRight);
         const subtitle = getRenderHeaderSubtitle(type);
         header.innerHTML = `
-            <div>
-                <div class="page-header-title">${escapeHtml(renderTitle)}</div>
-                ${subtitle ? `<div class="page-header-subtitle">${escapeHtml(subtitle)}</div>` : ''}
-            </div>
-            <div class="page-header-meta">
-                <div class="page-header-meta-left">${escapeHtml(metaLeft || '')}</div>
-                <div class="page-header-meta-right">
-                    ${renderMetaRight ? `<span class="page-header-meta-text">${escapeHtml(renderMetaRight)}</span>` : ''}
+            <div class="page-header-row">
+                ${renderClinicAcademy(shouldApplyPrintHeader(type) ? opts.metaRight : '', 'academy-sol')}
+                <div class="page-header-sol-cell">
+                    <div class="page-header-title page-header-sol-title" data-ph-fit="sol">${escapeHtml(renderTitle)}</div>
+                    ${subtitle ? `<div class="page-header-subtitle">${escapeHtml(subtitle)}</div>` : ''}
+                    ${metaLeft ? `<div class="page-header-meta-left">${escapeHtml(metaLeft)}</div>` : ''}
+                    ${renderMetaRight && renderMetaRight !== opts.metaRight ? `<span class="page-header-meta-text">${escapeHtml(renderMetaRight)}</span>` : ''}
                 </div>
+                <div class="page-header-sol-tag">${type === 'sol' ? '[ 정답 및 해설 ]' : '[ 정답표 ]'}</div>
             </div>
         `;
     }
     const body = document.createElement('div');
+    if (type === 'ans') body.className = 'page-body';
     body.style.flex = '1';
     body.style.display = 'flex';
     body.style.flexDirection = 'column';
     body.style.minHeight = '0';
     page.appendChild(frame);
-    page.appendChild(header);
+    if (type !== 'exam' || extra.headerMode !== 'running' || !state.payload?.commonCopy) page.appendChild(header);
     page.appendChild(body);
     if (pageNumber) {
         const pageNum = document.createElement('div');
@@ -2248,13 +2368,13 @@ async function renderClassPages(area, payload) {
         state.compositionPlan = window.APLayoutAuthority?.planClinicComposition?.({
             review: false,
             duplex: false,
-            recipients: [{ recipientId, sourceRefs: classItems.map(getClinicQuestionSourceRef), requireQr: true, renderMode: 'exam' }]
+            recipients: [{ recipientId, sourceRefs: classItems.map(getClinicQuestionSourceRef), requireQr: !payload.commonCopy && state.solutionQr, renderMode: 'exam' }]
         }) || null;
         await renderMeasuredExamPages(area, classItems, {
             title,
             metaLeft: '',
-            nameLabel: '반',
-            nameValue: payload.className || '',
+            nameLabel: payload.commonCopy ? '이름' : '반',
+            nameValue: payload.commonCopy ? '' : payload.className || '',
             dateText: payload.createdDate || '',
             recipientId,
             sectionId: `${recipientId}:exam`,
@@ -2273,7 +2393,7 @@ async function renderClassPages(area, payload) {
         recipients: recipients.map((recipient, index) => ({
             recipientId: `class-recipient:${index}:${recipient.studentName || ''}`,
             sourceRefs: classItems.map(getClinicQuestionSourceRef),
-            requireQr: true,
+            requireQr: state.solutionQr,
             qrTargetKey: `packet:${getStudentPacketKey(recipient)}`,
             renderMode: 'exam'
         }))
@@ -2444,39 +2564,14 @@ async function renderTypePages(area, payload) {
     }
 }
 
-// 긴 해설 HTML을 컬럼/페이지 경계로 넘길 수 있도록 조각낸다(archive/engine.html 이식).
+// 긴 해설은 아카이브 원본과 같은 조각 규칙을 사용한다.
 function makeSolutionHtmlChunks(html) {
     const host = document.createElement('div');
-    host.innerHTML = html || '';
-    const chunks = [];
-    const pushTextChunks = (text) => {
-        const parts = String(text || '').split(/(\s+)/);
-        let buf = '';
-        for (const part of parts) {
-            if ((buf + part).length > 260 && buf.trim()) {
-                const span = document.createElement('span');
-                span.textContent = buf;
-                chunks.push(span.outerHTML);
-                buf = part;
-            } else {
-                buf += part;
-            }
-        }
-        if (buf) {
-            const span = document.createElement('span');
-            span.textContent = buf;
-            chunks.push(span.outerHTML);
-        }
-    };
-    host.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-            pushTextChunks(node.textContent || '');
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'BR') chunks.push('<br>');
-            else chunks.push(node.outerHTML);
-        }
+    const span = document.createElement('span');
+    return APRenderText.makeSolutionHtmlChunks(html, {
+        parse: source => { host.innerHTML = source; return host.childNodes; },
+        wrapText: text => { span.textContent = text; return span.outerHTML; },
     });
-    return chunks.length ? chunks : [''];
 }
 
 // 분할 출력용 해설 박스 쉘. 첫 조각은 원본 문항/정답을 유지하고 해설만 비우며,
@@ -2696,17 +2791,31 @@ function collectAnswerRows(payload) {
     });
 }
 
-function renderAnswerRows(area, rows, pageMeta = {}) {
-    if (buildContext && useSharedExecutor()) return APAnswerRenderExecutor.render({ area, data: rows || [], deps: wrongAnswerDeps(pageMeta) });
-    const data = rows || [];
-    const PER_PAGE = 40; // 푸터와 겹치지 않도록 열당 20개(4문제 5세트)로 제한한다
+async function renderAnswerRows(area, rows, pageMeta = {}) {
+    if (!rows?.length) return;
+    const section = document.createElement('div');
+    area.appendChild(section);
+    const deps = wrongAnswerDeps(pageMeta);
+    const typeset = buildContext?.typeset || wrongLegacyTypeset;
+    const render = perPage => renderAnswerPageBatch(section, rows, deps, perPage);
+    try {
+        render(40);
+        await typeset('answer-layout', [section]);
+        await window.APArchiveLayoutMaterializer.fitAnswerPages(section, render, typeset,
+            [32, 24, 16, 8, 4, 1].filter(size => size < rows.length));
+        section.replaceWith(...section.children);
+    } catch (error) {
+        section.remove();
+        throw error;
+    }
+}
+
+function renderAnswerPageBatch(area, data, deps, perPage) {
+    if (buildContext && useSharedExecutor()) return APAnswerRenderExecutor.render({ area, data, perPage, deps });
     let pageNo = 1;
-    for (let start = 0; start < data.length; start += PER_PAGE) {
-        const chunk = data.slice(start, start + PER_PAGE);
-        const page = makePage(area, 'ans', pageMeta.title || '정답표', pageMeta.metaLeft || '', pageMeta.metaRight || `p.${pageNo}`, pageNo, {
-            recipientId: pageMeta.recipientId || '', sectionId: pageMeta.sectionId || ''
-        });
-        pageNo += 1;
+    for (let start = 0; start < data.length; start += perPage) {
+        const chunk = data.slice(start, start + perPage);
+        const page = deps.makePage(area, 'ans', pageNo++);
         const grid = document.createElement('div');
         grid.className = 'ans-grid';
         // 열 분할점을 4의 배수로 올려, 한 세트(4문제)가 두 열에 걸치지 않게 한다
@@ -2723,7 +2832,7 @@ function renderAnswerRows(area, rows, pageMeta = {}) {
                 }
                 if (chunk[idx].no % 4 === 0) cell.classList.add('group-end'); // 4문제마다 채점 구분선
                 if (chunk[idx].sourceRef) cell.dataset.sourceRef = chunk[idx].sourceRef;
-                cell.innerHTML = `<div class="ans-n">${chunk[idx].no}.</div><div class="ans-v">${wrapLatex(chunk[idx].answer)}</div>`;
+                cell.innerHTML = `<div class="ans-n">${chunk[idx].no}.</div><div class="ans-v">${deps.formatGridAnswer(chunk[idx].answer)}</div>`;
                 grid.appendChild(cell);
             });
         }
@@ -2731,7 +2840,7 @@ function renderAnswerRows(area, rows, pageMeta = {}) {
     }
 }
 
-function renderAns(area, payload) {
+async function renderAns(area, payload) {
     if (payload.mode === 'student') {
         const students = payload.students || [];
         for (let sIdx = 0; sIdx < students.length; sIdx++) {
@@ -2739,7 +2848,7 @@ function renderAns(area, payload) {
             const pagesBefore = area.querySelectorAll('.page').length;
             const items = (student.wrongItems || []).map(item => cloneQuestionForRender(item));
             const metaLeft = `${payload.className || ''} · ${getStudentExamLabel(payload, student)}`.replace(/^ · | · $/g, '');
-            renderAnswerPagesForStudent(area, student, items, {
+            await renderAnswerPagesForStudent(area, student, items, {
                 title: getStudentWrongClinicHeaderTitle(student),
                 metaLeft,
                 metaRight: payload.createdDate || ''
@@ -2750,18 +2859,17 @@ function renderAns(area, payload) {
     }
     const data = collectAnswerRows(payload);
     if (payload.mode === 'type') {
-        renderAnswerRows(area, data, {
+        return renderAnswerRows(area, data, {
             title: `${getTypeScopeLabel(payload)} ${getTypePrintLabel(payload)} 정답표`,
             metaLeft: payload.printTitle || ''
         });
-        return;
     }
     const title = payload.mode === 'grade'
         ? `${getGradePrintLabel(payload)} 정답표`
         : payload.mode === 'class'
         ? `${payload.className || '반'} 정답표`
         : '학생별 정답표';
-    renderAnswerRows(area, data, {
+    return renderAnswerRows(area, data, {
         title,
         metaLeft: payload.printTitle || ''
     });
@@ -2773,7 +2881,7 @@ function renderAnswerPagesForStudent(area, student, items, pageMeta = {}) {
         answer: getQuestionAnswer(q) || '-',
         sourceRef: getClinicQuestionSourceRef(q)
     }));
-    renderAnswerRows(area, rows, {
+    return renderAnswerRows(area, rows, {
         title: pageMeta.title || getStudentWrongClinicHeaderTitle(student),
         metaLeft: pageMeta.metaLeft || '',
         metaRight: pageMeta.metaRight || '',
@@ -2820,7 +2928,7 @@ async function renderStudentReviewPacket(area, payload) {
         const recipientId = `type:${label}`;
         const sourceRefs = items.map(getClinicQuestionSourceRef);
         state.compositionPlan = window.APLayoutAuthority?.planClinicComposition?.({ review: true, duplex: false, recipients: [{ recipientId, sourceRefs }] }) || null;
-        renderAnswerPagesForStudent(area, { studentName: label }, items, {
+        await renderAnswerPagesForStudent(area, { studentName: label }, items, {
             title: `${label} 정답표`,
             metaLeft,
             metaRight,
@@ -2852,7 +2960,7 @@ async function renderStudentReviewPacket(area, payload) {
         const recipientId = `${payload.mode}:${label}`;
         const sourceRefs = items.map(getClinicQuestionSourceRef);
         state.compositionPlan = window.APLayoutAuthority?.planClinicComposition?.({ review: true, duplex: false, recipients: [{ recipientId, sourceRefs }] }) || null;
-        renderAnswerPagesForStudent(area, { studentName: label }, items, {
+        await renderAnswerPagesForStudent(area, { studentName: label }, items, {
             title: `${label} 공통 오답 정답표`,
             metaLeft,
             metaRight,
@@ -2884,7 +2992,7 @@ async function renderStudentReviewPacket(area, payload) {
         const metaRight = payload.createdDate || '';
         const recipientId = `student:${sIdx}:${student.studentName || ''}`;
         compositionRecipients.push({ recipientId, sourceRefs: items.map(getClinicQuestionSourceRef) });
-        renderAnswerPagesForStudent(area, student, items, {
+        await renderAnswerPagesForStudent(area, student, items, {
             title: getStudentWrongClinicHeaderTitle(student),
             metaLeft,
             metaRight,
@@ -2939,7 +3047,7 @@ async function render() {
         area.innerHTML = '';
 
         if (state.mode === 'ans') {
-            renderAns(area, state.payload);
+            await renderAns(area, state.payload);
         } else if (state.mode === 'review') {
             await renderStudentReviewPacket(area, state.payload);
         } else if (state.mode === 'sol') {
@@ -3060,7 +3168,7 @@ function enableHeaderInlineEdit() {
     bindHeaderEditable(header.querySelector('.page-header-title'), 'title', '제목 입력');
 
     // 제목/보조문구만 직접 편집(이름·점수·날짜는 자동). 보조문구가 비어 있으면 편집용 빈 줄 생성.
-    const col = header.querySelector('.page-header-titlecol') || header.querySelector('div');
+    const col = header.querySelector('.page-header-titlecell, .page-header-sol-cell') || header.querySelector('div');
     let subEl = header.querySelector('.page-header-subtitle');
     if (!subEl && col) {
         subEl = document.createElement('div');
@@ -3164,7 +3272,19 @@ async function loadWrongClinicPayloadFromServer(kind, key) {
 async function loadPayloadFromUrlOrStorage() {
     const params = new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : window.location.search);
     if (params.get('packet')) return loadWrongClinicPayloadFromServer('packet', params.get('packet'));
-    if (params.get('set')) return loadWrongClinicPayloadFromServer('set', params.get('set'));
+    if (params.get('set')) {
+        const payload = await loadWrongClinicPayloadFromServer('set', params.get('set'));
+        if (params.get('commonCopy') !== '1') return payload;
+        if (payload.mode !== 'class' || !Array.isArray(payload.classWrongItems) || !payload.classWrongItems.length) {
+            throw Error('이 출제에는 반 공통 문제지가 없습니다.');
+        }
+        const title = '공통 오답 문제지';
+        return {
+            mode: 'class', commonCopy: true, printTitle: title, classWrongItems: payload.classWrongItems,
+            options: { pageBreakByStudent: false, includeHomeworkCheckBox: false },
+            headerOptions: { title, showNameLine: true, showScoreLine: true },
+        };
+    }
 
     const urlPayload = loadPayloadFromUrl();
     if (urlPayload) return urlPayload;
@@ -3183,6 +3303,11 @@ async function boot() {
     const qrMode = isQrSolutionMode();
     const params = new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : window.location.search);
     const previewMode = params.get('preview') === '1';
+    document.body.classList.toggle('clinic-student-view', params.get('studentReview') === '1' || qrMode);
+    const qpp = Number(params.get('qpp'));
+    if ([2, 4, 6, 8].includes(qpp)) state.qpp = qpp;
+    state.solutionQr = params.get('solQr') !== '0';
+    installClinicOutputControls();
     if (previewMode || shouldUseScreenFit(params)) {
         document.body.classList.add('screen-fit-mode');
     }
@@ -3207,6 +3332,17 @@ async function boot() {
         return;
     }
 
+    if (state.payload?.commonCopy) {
+        const link = document.getElementById('clinic-copy-to-compose');
+        const uids = state.payload.classWrongItems.map(item => String(item.sourceQuestionUid || item.legacySourceQuestionUid || ''));
+        if (link && uids.every(uid => /^qid_v1_[a-f0-9]{64}$/.test(uid))) {
+            const url = new URL('../archive/workspace.html', document.baseURI);
+            url.searchParams.set('view', 'compose');
+            for (const uid of uids) url.searchParams.append('uid', uid);
+            link.href = url.href;
+            link.hidden = false;
+        }
+    }
     state.mode = qrMode ? 'review' : (params.get('mode') || state.mode || 'exam');
     document.querySelectorAll('.mode-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === state.mode);
@@ -3236,7 +3372,7 @@ async function wrongLegacyTypeset(label, nodes) {
 }
 function wrongExamDeps(meta) {
     const header = { nameLabel: meta.nameLabel || '이름', nameValue: meta.nameValue || '', dateText: meta.dateText || '', subtitleFallback: meta.subtitleFallback || '', recipientId: meta.recipientId || '', sectionId: meta.sectionId || '' };
-    return { document, staging: buildContext?.stagingHost || document.getElementById('staging'), qpp: CLINIC_QPP,
+    return { document, staging: buildContext?.stagingHost || document.getElementById('staging'), qpp: state.qpp,
         buildBox: (q, index) => {
             const box = stampMathDiagnostics(htmlToElement(buildQuestionBoxHTML(q, index + 1, meta.showWrongNote !== false)), q, index + 1);
             // 보기가 그림 안에 든 문항은 그림을 줄이지 않는다(figure-size.js).
@@ -3288,9 +3424,9 @@ function wrongSolutionDeps(meta) {
     };
 }
 function wrongAnswerDeps(meta) {
-    return { document, formatGridAnswer: wrapLatex,
+    return { document, formatGridAnswer: window.APRenderText.formatGridAnswer,
         getDisplayNumber: row => row.no, getArchiveQuestionSourceRef: row => row.sourceRef,
-        makePage: (area, type, no) => makePage(area, 'ans', meta.title || '정답표', meta.metaLeft || '', meta.metaRight || `p.${no}`, no, { recipientId: meta.recipientId || '', sectionId: meta.sectionId || '' })
+        makePage: (area, type, no) => makePage(area, 'ans', meta.title || '정답표', meta.metaLeft || '', meta.metaRight || '', no, { recipientId: meta.recipientId || '', sectionId: meta.sectionId || '' })
     };
 }
 async function buildWrongTransaction() {
@@ -3300,8 +3436,8 @@ async function buildWrongTransaction() {
     buildContext.readinessTracker.mark('DATA_READY', { payloadMode: state.payload.mode });
     await waitForMathJaxOrContinue();
     buildContext.readinessTracker.mark('MATH_READY', { source: window.__AP_MATHJAX_SOURCE__ || 'unknown' });
-    if (state.mode === 'exam' && typeof QRious !== 'function') throw Error('QR_RUNTIME_UNAVAILABLE');
-    if (state.mode === 'ans') renderAns(area, state.payload);
+    if (state.mode === 'exam' && state.solutionQr && !state.payload.commonCopy && typeof QRious !== 'function') throw Error('QR_RUNTIME_UNAVAILABLE');
+    if (state.mode === 'ans') await renderAns(area, state.payload);
     else if (state.mode === 'review') await renderStudentReviewPacket(area, state.payload);
     else if (state.mode === 'sol') await renderSol(area, state.payload);
     else if (state.payload.mode === 'type') await renderTypePages(area, state.payload);
@@ -3473,6 +3609,7 @@ return { state,
         for (const key of Object.keys(state)) delete state[key];
         Object.assign(state, value);
         syncWrongDocumentTitle();
+        syncClinicOutputControls();
         if (ctx) clinicReadinessTracker = ctx.readinessTracker;
         document.querySelectorAll('.mode-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === state.mode));
     } };
@@ -3482,11 +3619,19 @@ Object.assign(window, wrongSourceAdapter);
 if (window.APCommonFastRuntime?.isAvailable() && new URLSearchParams(location.search).get('runtime') !== 'legacy') {
     window.wrongFastHost = APCommonFastRuntime.create({
         name: 'ClinicAdapter', modes: ['exam', 'sol', 'ans', 'review'],
-        getState: () => ({ payload: wrongSourceAdapter.state.payload, banks: wrongSourceAdapter.state.banks, mode: wrongSourceAdapter.state.mode, previewParentPayloadReceived: wrongSourceAdapter.state.previewParentPayloadReceived }),
+        getState: () => {
+            const { payload, banks, mode, qpp, solutionQr, previewParentPayloadReceived } = wrongSourceAdapter.state;
+            return { payload, banks, mode, qpp, solutionQr, previewParentPayloadReceived };
+        },
         sourceIdentity: state => ({ payload: state.payload }),
-        renderIdentity: state => ({ payload: state.payload, banks: state.banks }),
+        renderIdentity: state => ({ payload: state.payload, banks: state.banks, qpp: state.qpp, solutionQr: state.solutionQr }),
         applyIntent(state, intent) {
             if (intent.type === 'MODE_CHANGE') state.mode = intent.requestedMode;
+            if (intent.type === 'QPP_CHANGE') state.qpp = intent.payload.qpp;
+            if (intent.type === 'QR_CHANGE') state.solutionQr = intent.payload.qr.solQr;
+            if (intent.type === 'HEADER_CHANGE') {
+                state.payload.headerOptions = { ...state.payload.headerOptions, ...intent.payload.headerOptions };
+            }
             if (intent.type === 'SOURCE_CHANGE' && intent.payload) { state.payload = intent.payload.payload; if (intent.payload.mode) state.mode = intent.payload.mode; if (intent.payload.preview) state.previewParentPayloadReceived = true; }
             if (wrongSourceAdapter.isQrSolutionMode()) state.mode = 'review';
         },
