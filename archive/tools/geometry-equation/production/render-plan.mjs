@@ -377,22 +377,37 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       const tallerGraph={...graph,plotCanvas:{...graph.plotCanvas,height}};
       const tallerPlan={...plan,graphPlan:tallerGraph};
       const previousModel=model,previousCandidate=takeCandidate(),previousStage=stage,previousPlan=where.plan;
-      let tried;
+      let tried,accepted=false,failureStage;
       try{
+        stage='model';
         const rebuilt=await pythonWorker({action:'graph',graphPlan:tallerGraph});
-        if(rebuilt.status==='OK'){
-          model=rebuilt.result;
-          tried=await attempt(tallerPlan,'-curve-label-room');
+        if(rebuilt.status!=='OK')throw {stage,detail:rebuilt.result};
+        model=rebuilt.result;
+        tried=await attempt(tallerPlan,'-curve-label-room');
+        accepted=tried.composed.status==='COMPOSED';
+        if(!accepted&&tried.composed.status!=='LAYOUT_INVENTORY_INCOMPLETE'){
+          throw {stage,detail:{status:tried.composed.status,detail:tried.composed.detail}};
         }
-      }catch{tried=null;}
-      if(tried?.composed.status==='COMPOSED'){
+      }catch(error){
+        const timedOut=error instanceof Error&&error.message==='WORKER_TIMEOUT';
+        const unsupportedScale=error?.stage==='measure'&&error.detail?.status==='ARCHIVE_POLICY_UNSUPPORTED'&&
+          error.detail.detail?.message==='UNSUPPORTED_DISPLAY_ENVELOPE:REQUESTED_PROFILE_FONT_SCALE';
+        // Cancellation, invalid worker replies, and failed audits are real failures.
+        if(!timedOut&&!unsupportedScale){
+          failureStage=stage;
+          throw error;
+        }
+      }finally{
+        if(!accepted){
+          model=previousModel;
+          stage=failureStage??previousStage;
+          where.plan=previousPlan;
+          restoreCandidate(previousCandidate);
+        }
+      }
+      if(accepted){
         (row.fallback??=[]).push({from:clip(composed.detail),to:'CURVE_LABEL_TALLER_PLOT',height});
         plan=tallerPlan;({size,measured,composed}=tried);
-      }else{
-        model=previousModel;
-        stage=previousStage;
-        where.plan=previousPlan;
-        restoreCandidate(previousCandidate);
       }
     }
     // Fallback 3 (quadratic graphs): still no room at one scale -> re-frame with y squeezed (at most halved) and compose once more.
