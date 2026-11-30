@@ -959,7 +959,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "지름 AB인 반원 O에 세 접선 DA, CB, CD가 놓이고, A, B, E가 접점으로 표시된다. 주어진 AO=6 cm, DC=16 cm와 보조 계산값인 지름 AB=12 cm가 보인다.",
+    "solutionImageCaption": "지름 AB인 반원 O와 세 접선 DA, CB, CD, 접점 A, B, E를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
