@@ -1,0 +1,51 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 4, 0, 42],
+    "curves": [
+      {
+        "id": "F",
+        "kind": "EXPONENTIAL",
+        "base": "1/4",
+        "coefficients": ["3", "1", "5"],
+        "domain": ["-1", "4"],
+        "label": "F",
+        "color": "BLUE"
+      },
+      {
+        "id": "G",
+        "kind": "EXPONENTIAL",
+        "base": "1/4",
+        "coefficients": ["9", "1", "1"],
+        "domain": ["-1", "4"],
+        "label": "G",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": { "x": [], "y": ["1", "5"] }
+  },
+  "caption": "F(x)=3·4^(-x)+5는 점 (-1/2,11)을 지나고, G(x)=9·4^(-x)+1은 F를 오른쪽 h=(log₂3)/2, 아래쪽 4만큼 옮긴 그래프이다.",
+  "accessibilityDescription": "파란색 지수곡선 F는 수평 점근선 y=5를 가지며, 주황색 곡선 G는 오른쪽으로 이동하면서 수평 점근선이 y=1로 내려간다. 두 곡선은 모두 감소한다.",
+  "sourceQuote": "$y$축의 방향으로 $-4$만큼 평행이동한 것이고",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "F(x)=3/4^x+5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "shifted",
+      "condition": "G(x)=9/4^x+1",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "asymptotes",
+      "condition": "각 곡선의 수평 점근선은 y=5, y=1이다.",
+      "mappedTo": "graphPlan.axisTickValues.y"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 감소 지수함수의 오른쪽 평행이동에 따른 계수 3→9의 변화와 아래쪽 평행이동에 따른 점근선 5→1을 두 곡선으로 비교한다."
+  ]
+}
