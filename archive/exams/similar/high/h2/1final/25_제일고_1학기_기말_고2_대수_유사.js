@@ -352,7 +352,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q8-solution.svg",
+    "solutionImageAlt": "C에서 직각을 이루는 직각삼각형 ABC의 변 BC, CA, AB에 각각 12, 16, 20이 쓰여 있다.",
+    "solutionImageCaption": "사인값의 비 3:4:5에서 구한 12, 16, 20인 직각삼각형을 해설용으로 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -441,7 +446,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q10-solution.svg",
+    "solutionImageAlt": "최댓값 5와 최솟값 -1을 가지며 π/3과 7π/3에서 이웃한 봉우리를 갖는 코사인 그래프다.",
+    "solutionImageCaption": "해설에서 얻은 진폭 3, 주기 2π의 코사인 그래프와 이웃한 두 극대 위치를 나타냈다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 11,

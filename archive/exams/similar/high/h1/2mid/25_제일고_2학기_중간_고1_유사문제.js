@@ -186,7 +186,13 @@ window.questionBank = [
     "subUnitKey": "H22-C2-05-CORE",
     "subUnit": "집합 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_중간_고1_유사문제/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_중간_고1_유사문제/q6-solution.svg",
+    "solutionImageAlt": "같은 40명과 집합 A, B의 개수에서 교집합만 강조한 그림과 교집합 밖을 강조한 그림을 나란히 비교한다.",
+    "solutionImageCaption": "A와 B의 교집합을 최소 6으로 둘 때 왼쪽은 교집합 6명, 오른쪽은 그 여집합 34명을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 7,
@@ -351,7 +357,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-01-COORDINATE_METRIC",
     "subUnit": "평면좌표와 거리",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_중간_고1_유사문제/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_중간_고1_유사문제/q11-solution.svg",
+    "solutionImageAlt": "주어진 A와 삼각형 ABC의 무게중심 O를 바탕으로 대표적으로 고른 B와 C를 나타내고, OBC의 무게중심 G=(1,-2)가 정해지는 관계를 보인다.",
+    "solutionImageCaption": "예시 B(-3,-3), C(6,-3)에서는 삼각형 ABC의 무게중심 O가 원점이고, 삼각형 OBC의 무게중심 G는 (1,-2)이다. 실제 B,C는 이 좌표로 정해진 것이 아니다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -377,7 +388,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-02-LINE_EQUATION",
     "subUnit": "직선의 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_중간_고1_유사문제/q12-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_중간_고1_유사문제/q12-solution.svg",
+    "solutionImageAlt": "대표적인 계수로 정한 원래 직선과 계수를 바꾼 새 직선을 한 좌표평면에서 비교한다.",
+    "solutionImageCaption": "예: a=b=1, c=-2인 경우 파란 직선 x+y-2=0은 감소하고, 주황 직선 -2x+y+1=0은 증가하며 y절편이 음수이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
