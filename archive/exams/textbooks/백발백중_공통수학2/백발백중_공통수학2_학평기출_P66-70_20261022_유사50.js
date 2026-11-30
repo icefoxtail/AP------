@@ -1601,9 +1601,11 @@ window.questionBank = [
     ],
     "integrationPattern": "GEOMETRY_ALGEBRA",
     "metaRationale": "인쇄 원본 P68 Q05의 내분/중점 접선 조건과 원의 중심 계수 계산 구조를 보존한 추가 변형. 같은 인쇄 원본의 기존 T1/S1/S2와 별개 ALT2 UID.",
-    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-T1-ALT2-R3-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/q31-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-T1-ALT2-R3-reviewed-solution.svg",
+    "solutionImageAlt": "좌표평면에서 A와 B를 잇는 직선이 원에 접한다. 선분 AB의 2 대 1 내분점인 P(6, 2)가 접점이다. 원의 중심 C(34/9, -4/3)에서 접점까지 그은 반지름과 접선 사이에 직각 표시가 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "접점 P(6, 2)에서 접선 AB와 중심 C(34/9, -4/3)를 잇는 반지름이 수직이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P68-Q05-S1-ALT2-R3",
@@ -1652,9 +1654,11 @@ window.questionBank = [
     ],
     "integrationPattern": "GEOMETRY_ALGEBRA",
     "metaRationale": "인쇄 원본 P68 Q05의 내분/중점 접선 조건과 원의 중심 계수 계산 구조를 보존한 추가 변형. 같은 인쇄 원본의 기존 T1/S1/S2와 별개 ALT2 UID.",
-    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-S1-ALT2-R3-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/q32-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-S1-ALT2-R3-reviewed-solution.svg",
+    "solutionImageAlt": "좌표평면에서 A와 B를 잇는 직선이 원에 접한다. 선분 AB의 1 대 1 내분점인 P(4, 2)가 접점이다. 원의 중심 C(11/4, -1/2)에서 접점까지 그은 반지름과 접선 사이에 직각 표시가 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "접점 P(4, 2)에서 접선 AB와 중심 C(11/4, -1/2)를 잇는 반지름이 수직이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P68-Q06-T1-ALT2-R3",
@@ -1703,9 +1707,11 @@ window.questionBank = [
     ],
     "integrationPattern": "GEOMETRY_ALGEBRA",
     "metaRationale": "인쇄 원본 P68 Q06의 내분/중점 접선 조건과 원의 중심 계수 계산 구조를 보존한 추가 변형. 같은 인쇄 원본의 기존 T1/S1/S2와 별개 ALT2 UID.",
-    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q06-T1-ALT2-R3-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/q33-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q06-T1-ALT2-R3-reviewed-solution.svg",
+    "solutionImageAlt": "좌표평면에서 A와 B를 잇는 직선이 원에 접한다. 선분 AB의 중점인 M(-2, -1)가 접점이다. 원의 중심 C(3/2, 6)에서 접점까지 그은 반지름과 접선 사이에 직각 표시가 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "접점 M(-2, -1)에서 접선 AB와 중심 C(3/2, 6)를 잇는 반지름이 수직이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P68-Q06-S1-ALT2-R3",
@@ -1805,9 +1811,11 @@ window.questionBank = [
     ],
     "integrationPattern": "GEOMETRY_ALGEBRA",
     "metaRationale": "인쇄 P68 Q05: 두 점을 일정 비로 내분한 점에서 원과 직선이 접하는 조건을 사용하고, 접점의 원 위 조건과 법선 방향을 연립한다. 실제 인쇄문항과 개념·조건·풀이구조 일치; 좌표·비율 변형 ALT3.",
-    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-T1-ALT3-R3-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/q35-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-T1-ALT3-R3-reviewed-solution.svg",
+    "solutionImageAlt": "좌표평면에서 A와 B를 잇는 직선이 원에 접한다. 선분 AB의 1 대 2 내분점인 P(5, 10)가 접점이다. 원의 중심 C(5/6, 35/6)에서 접점까지 그은 반지름과 접선 사이에 직각 표시가 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "접점 P(5, 10)에서 접선 AB와 중심 C(5/6, 35/6)를 잇는 반지름이 수직이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P68-Q05-S1-ALT3-R3",
@@ -1856,9 +1864,11 @@ window.questionBank = [
     ],
     "integrationPattern": "GEOMETRY_ALGEBRA",
     "metaRationale": "인쇄 P68 Q05: 두 점을 일정 비로 내분한 점에서 원과 직선이 접하는 조건을 사용하고, 접점의 원 위 조건과 법선 방향을 연립한다. 실제 인쇄문항과 개념·조건·풀이구조 일치; 좌표·비율 변형 ALT3.",
-    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-S1-ALT3-R3-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/q36-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_학평기출_P66-70_20261022_유사50/BV-BAKBAL-H-COM2-P68-Q05-S1-ALT3-R3-reviewed-solution.svg",
+    "solutionImageAlt": "좌표평면에서 A와 B를 잇는 직선이 원에 접한다. 선분 AB의 2 대 1 내분점인 P(8, 4)가 접점이다. 원의 중심 C(14/3, 2/3)에서 접점까지 그은 반지름과 접선 사이에 직각 표시가 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "접점 P(8, 4)에서 접선 AB와 중심 C(14/3, 2/3)를 잇는 반지름이 수직이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P68-Q06-T1-ALT3-R3",

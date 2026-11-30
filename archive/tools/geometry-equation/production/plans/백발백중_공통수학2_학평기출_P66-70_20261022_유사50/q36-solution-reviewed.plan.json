@@ -1,0 +1,200 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "접점 P(8, 4)에서 접선 AB와 중심 C(14/3, 2/3)를 잇는 반지름이 수직이다.",
+  "accessibilityDescription": "좌표평면에서 A와 B를 잇는 직선이 원에 접한다. 선분 AB의 2 대 1 내분점인 P(8, 4)가 접점이다. 원의 중심 C(14/3, 2/3)에서 접점까지 그은 반지름과 접선 사이에 직각 표시가 있다.",
+  "sourceConditions": [
+    {
+      "id": "givenEndpointsAndPoint",
+      "condition": "두 점 $A(0,12)$, $B(12,0)$을 잇는 선분 $AB$를 $2:1$로 내분하는 점을 $P$라 하자. 원 $x^2+y^2-2ax-2by=0$이 직선 $AB$에 점 $P$에서 접할 때, $a+b$의 값은?",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]"
+      ]
+    },
+    {
+      "id": "radiusNormal",
+      "condition": "원 중심과 접점을 잇는 반지름은 접선에 수직이다.",
+      "mappedTo": [
+        "displaySegments[0]",
+        "rightAngles[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접점 P(8, 4)에서 접선 AB와 중심 C(14/3, 2/3)를 잇는 반지름이 수직이다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "mode": "INTERNAL",
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "14",
+              "denominator": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "C",
+          "P"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "P",
+    "C"
+  ],
+  "displayLines": [
+    "lineAB"
+  ],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "radius",
+      "refs": [
+        "C",
+        "P"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "P",
+    "C"
+  ],
+  "rightAngles": [
+    {
+      "id": "contactRightAngle",
+      "refs": [
+        "C",
+        "P",
+        "B"
+      ]
+    }
+  ],
+  "sourceQuote": "두 점 $A(0,12)$, $B(12,0)$을 잇는 선분 $AB$를 $2:1$로 내분하는 점을 $P$라 하자. 원 $x^2+y^2-2ax-2by=0$이 직선 $AB$에 점 $P$에서 접할 때, $a+b$의 값은?"
+}

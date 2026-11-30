@@ -1361,9 +1361,11 @@ window.questionBank = [
       "shortestPathSegmentParameter": "1/3",
       "sourceVariantRole": "T1"
     },
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P99-Q07-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P99-Q07-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "A(2,0)를 y=x에 대하여 대칭한 A′(0,2)과 B(8,4)를 잇는 직선이 y=x와 만나는 최소 경로의 점 P는 (8/3,8/3)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "A를 y=x에 대칭한 점과 B를 이어, 최단 거리에서의 점 P를 구한다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P99-Q07-S1-R2",
@@ -1503,9 +1505,11 @@ window.questionBank = [
       "shortestPathSegmentParameter": "1/3",
       "sourceVariantRole": "S2"
     },
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P99-Q07-S2-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P99-Q07-S2-R2-reviewed-solution.svg",
+    "solutionImageAlt": "A(1,0)를 y=x에 대하여 대칭한 A′(0,1)과 B(5,3)를 잇는 직선이 y=x와 만나는 최소 경로의 점 P는 (5/3,5/3)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "A를 y=x에 대칭한 점과 B를 이어, 최단 거리에서의 점 P를 구한다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P99-Q08-T1-R2",
@@ -1645,9 +1649,11 @@ window.questionBank = [
       "shortestPathSegmentParameter": "3/5",
       "sourceVariantRole": "S1"
     },
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P99-Q08-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P98-101_20261023_유사50/BV-BAKBAL-H-COM2-P99-Q08-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "A(-1,2)를 y=x에 대하여 대칭한 A′(2,-1)과 B(4,6)를 잇는 직선이 y=x와 만나는 최소 경로의 점 P는 (16/5,16/5)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "A를 y=x에 대칭한 점과 B를 이어, 최단 거리에서의 점 P를 구한다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P99-Q08-S2-R2",
