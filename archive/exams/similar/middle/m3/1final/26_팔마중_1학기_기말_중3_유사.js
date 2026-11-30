@@ -644,7 +644,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "위로 열리는 3(x-2)²와 아래로 열리는 -3x²+2는 꼭짓점과 축은 달라도 폭은 같다.",
+    "solutionImageCaption": "두 포물선은 이차항 계수 절댓값이 모두 3이어서 폭이 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
