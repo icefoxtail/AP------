@@ -173,11 +173,12 @@ function describeExit(run, timeout) {
 }
 
 function runPlan({ root, plan }) {
-  const result = { passed: 0, failed: [], failedDetail: {}, knownFailed: [], fixedKnown: [], durationsMs: {} };
+  const result = { completed: true, passed: 0, failed: [], failedDetail: {}, knownFailed: [], fixedKnown: [], durationsMs: {} };
   for (const item of plan) {
     const startedAt = Date.now();
     const run = spawnSync(process.execPath, item.args, { cwd: root, timeout: item.timeout, stdio: 'inherit' });
     result.durationsMs[item.failedName] = Date.now() - startedAt;
+    if (run.error || run.signal || !Number.isInteger(run.status)) result.completed = false;
     if (run.status === 0) {
       result.passed += 1;
       if (item.quarantined) result.fixedKnown.push(item.failedName);
@@ -933,14 +934,16 @@ for (let i = 0; i < argv.length; i += 2) {
   else throw new Error(usage);
 }
 const args = scopeFile ? ['--ci-scope', scopeFile] : [];
+const reportOpen = process.env.ARCHIVE_CI_REPORT_OPEN === '1';
 const shardLabel = shard ? ` [shard ${shard.index}/${shard.total}]` : '';
 const { tests, includeQuarantined } = collectTests();
 // A CI shard writes its counts (and per-test durations, the input of tools/ci/test-durations.json) here for the
 // aggregate `test` job. Without --shard nothing changes.
 const writeShardResult = summary => {
   const file = process.env.ARCHIVE_TEST_SHARD_RESULT;
-  if (!shard || !file) return;
+  if (!shard || !file) return false;
   fs.writeFileSync(file, JSON.stringify({ schema: 'archive-test-shard-result-v1', shard: shard.index, of: shard.total, ...summary }, null, 1) + '\n');
+  return true;
 };
 
 // Reuse only a proof produced in this exact CI runner after its native projection
@@ -976,7 +979,7 @@ if (args.length) {
   ];
   assembleQuestionMetadata();
   const onResult = summary => writeShardResult({ mode: 'scoped', ...summary });
-  if (runScopedTests({ root, scopeFile: args[1], expectedEventName: process.env.GITHUB_EVENT_NAME, availableCommands, shard, onResult })) return;
+  if (runScopedTests({ root, scopeFile: args[1], expectedEventName: process.env.GITHUB_EVENT_NAME, availableCommands, shard, onResult, reportOpen })) return;
 }
 assembleQuestionMetadata();
 
@@ -1045,18 +1048,18 @@ const fullPlan = [
 // With --shard only this share runs; the shares are disjoint and together cover fullPlan exactly.
 const plan = shard ? require('./ci/test-shard.cjs').selectShard(fullPlan.map(item => ({ ...item, name: item.failedName })), shard) : fullPlan;
 if (shard) console.log(`Shard ${shard.index}/${shard.total}: ${plan.length} of ${fullPlan.length} test commands.`);
-const { passed, failed, failedDetail, knownFailed, fixedKnown, durationsMs } = runPlan({ root, plan });
+const { completed, passed, failed, failedDetail, knownFailed, fixedKnown, durationsMs } = runPlan({ root, plan });
 
 if (!includeQuarantined && quarantined.size > 0) {
   console.log(`${quarantined.size} quarantined test file(s) skipped; set APMATH_RUN_QUARANTINE=1 to include them`);
 }
 
 console.log(`PASS ${passed} / FAIL ${failed.length} / QUARANTINED-FAIL ${knownFailed.length} (total ${plan.length})${shardLabel}`);
-writeShardResult({ mode: 'full', passed, failed, failedDetail, knownFailed, fixedKnown, total: plan.length, fullTotal: fullPlan.length, durationsMs });
+const recorded = writeShardResult({ mode: 'full', completed, passed, failed, failedDetail, knownFailed, fixedKnown, total: plan.length, fullTotal: fullPlan.length, durationsMs });
 
 if (failed.length > 0) {
-  console.error('\nBlocking failures:');
-  for (const file of failed) console.error(`  FAIL ${file}`);
+  const label = reportOpen && recorded && completed ? 'OPEN' : 'FAIL';
+  for (const file of failed) console.error(`  ${label} ${file}`);
 }
 
 if (knownFailed.length > 0) {
@@ -1073,7 +1076,11 @@ if (fixedKnown.length > 0) {
   }
 }
 
-if (failed.length > 0) {
+if (reportOpen && !completed) {
+  console.error('Test execution incomplete; see the shard result for recorded evidence.');
+  process.exit(1);
+}
+if (failed.length > 0 && !(reportOpen && recorded)) {
   console.error(`${failed.length} test file(s) failed`);
   process.exit(1);
 }
