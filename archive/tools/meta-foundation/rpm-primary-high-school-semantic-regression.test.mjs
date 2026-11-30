@@ -55,39 +55,80 @@ function inputFor(row, file, ordinal, gradeOverride = '') {
 
 test('all H1/H2 RPM Primary crosswalk routes remain semantic FINAL independent of compatibility projection', () => {
   assert.equal(registry.status, 'ACTIVE');
-  assert.deepEqual(crosswalkFiles, [
-    'high1.json',
-    'high2-calculus-calculus2.json',
-    'high2-geometry.json',
-    'high2-math1-algebra.json',
-    'high2-math2-calculus1.json',
-    'high2-probability-statistics.json',
+  const scopesByFile = new Map([
+    ['high1.json', ['수학_상', '수학_하', '공통수학1', '공통수학2']],
+    ['high2-calculus-calculus2.json', ['미적분', '미적분II']],
+    ['high2-geometry.json', ['기하']],
+    ['high2-math1-algebra.json', ['수학I', '대수']],
+    ['high2-math2-calculus1.json', ['수학II', '미적분I']],
+    ['high2-probability-statistics.json', ['확률과통계']],
   ]);
+  const issues = [...scopesByFile.keys()].filter(file => !crosswalkFiles.includes(file))
+    .map(file => ({ file, reason: 'REQUIRED_CROSSWALK_MISSING' }));
 
   let denominator = 0;
-  const projections = {};
+  let unavailableRows = 0;
+  const missingViews = new Map();
+  const sourceMaster = JSON.parse(fs.readFileSync(path.join(root, `${rpmRoot}/00_POLICY/CANONICAL_MASTER.json`), 'utf8'));
+  const highMaster = sourceMaster.records.filter(record => record.level === 'high');
+  const masterCurricula = new Set(highMaster.map(record => record.curriculum));
+  const leafKey = (curriculum, scope, { majorUnit, midUnit, l3, l4 }) =>
+    JSON.stringify([curriculum, scope, majorUnit, midUnit, l3, l4]);
   for (const file of crosswalkFiles) {
     const crosswalk = JSON.parse(fs.readFileSync(path.join(crosswalkRoot, file), 'utf8'));
-    const sourceMaster = JSON.parse(fs.readFileSync(path.join(root, `${rpmRoot}/00_POLICY/CANONICAL_MASTER.json`), 'utf8'));
-    const expectedLevel = 'high';
-    assert.ok(sourceMaster.records.some(record => record.level === expectedLevel && record.curriculum === crosswalk.records[0]?.curriculum),
-      `${file}: corresponding HIGH RPM master records must exist`);
-
-    crosswalk.records.forEach((row, index) => {
-      const input = inputFor(row, file, index + 1);
-      const result = resolveMetaRoute(input, { repoRoot: root, registry });
-      assert.equal(result.semanticStatus, 'FINAL', `${file}/${row.id}: ${result.reasonCode || result.dispositionReason}`);
-      assert.equal(result.disposition, 'RPM_SEMANTIC_FINAL', `${file}/${row.id}`);
-      assert.equal(result.rpmSemantic.l3, row.rpmPath.l3, `${file}/${row.id}: RPM L3`);
-      assert.equal(result.rpmSemantic.l4, row.rpmPath.l4, `${file}/${row.id}: RPM L4`);
-      assert.ok(projectionStatuses.has(result.projectionStatus), `${file}/${row.id}: ${result.projectionStatus}`);
-      projections[result.projectionStatus] = (projections[result.projectionStatus] || 0) + 1;
+    if (!Array.isArray(crosswalk.records) || !crosswalk.records.length) {
+      issues.push({ file, reason: 'CROSSWALK_RECORDS_MISSING' });
+      continue;
+    }
+    const ids = new Set();
+    const mappingKeys = new Set();
+    const coveredLeaves = new Set();
+    for (const [index, row] of crosswalk.records.entries()) {
       denominator += 1;
-    });
+      const recordId = row.id || null;
+      if (!recordId || ids.has(recordId)) issues.push({ file, recordId, index, reason: 'RECORD_ID_MISSING_OR_DUPLICATE' });
+      ids.add(recordId);
+      const leaf = leafKey(row.curriculum, row.scope, row.rpmPath);
+      coveredLeaves.add(leaf);
+      // The same leaf may legitimately carry different PT/TPL mappings.
+      const { id, ...mapping } = row;
+      const key = objectSha(mapping);
+      if (mappingKeys.has(key)) issues.push({ file, recordId, reason: 'DUPLICATE_MAPPING' });
+      mappingKeys.add(key);
+      if (!masterCurricula.has(row.curriculum)) issues.push({ file, recordId, reason: 'HIGH_MASTER_CURRICULUM_MISSING' });
+      const result = resolveMetaRoute(inputFor(row, file, index + 1), { repoRoot: root, registry });
+      if (result.reasonCode === 'RPM_SCOPE_VIEW_UNAVAILABLE') {
+        const page = { curriculum: row.curriculum, scope: row.scope };
+        missingViews.set(JSON.stringify(page), page);
+        unavailableRows += 1;
+        continue;
+      }
+      if (result.semanticStatus !== 'FINAL' || result.disposition !== 'RPM_SEMANTIC_FINAL') {
+        issues.push({ file, recordId, reason: result.reasonCode || result.dispositionReason || result.disposition });
+        continue;
+      }
+      if (result.rpmSemantic.l3 !== row.rpmPath.l3 || result.rpmSemantic.l4 !== row.rpmPath.l4) {
+        issues.push({ file, recordId, reason: 'RPM_SEMANTIC_PATH_CHANGED', expected: row.rpmPath, actual: result.rpmSemantic });
+      }
+      if (!projectionStatuses.has(result.projectionStatus)) {
+        issues.push({ file, recordId, reason: 'UNEXPECTED_PROJECTION_STATUS', actual: result.projectionStatus });
+      }
+    }
+    const scopes = scopesByFile.get(file) || crosswalk.records.map(row => row.scope);
+    for (const row of highMaster.filter(row => scopes.includes(row.scope))) {
+      for (const concept of row.concepts || []) for (const type of concept.problemTypes || []) {
+        const rpmPath = { majorUnit: row.majorUnit, midUnit: row.midUnit, l3: concept.concept, l4: type.problemType };
+        if (!coveredLeaves.has(leafKey(row.curriculum, row.scope, rpmPath))) {
+          issues.push({ file, curriculum: row.curriculum, scope: row.scope, rpmPath, reason: 'MASTER_LEAF_WITHOUT_CROSSWALK' });
+        }
+      }
+    }
   }
-
-  assert.equal(denominator, 784);
-  assert.ok(Object.values(projections).reduce((sum, count) => sum + count, 0) === denominator);
+  console.log(`RPM_HIGH_AUDIT checked=${denominator - unavailableRows} unavailable=${unavailableRows} issues=${issues.length}`);
+  for (const view of missingViews.values()) console.log(`EVIDENCE_DEBT RPM_HIGH ${JSON.stringify({ ...view, reason: 'RPM_SCOPE_VIEW_UNAVAILABLE' })}`);
+  for (const issue of issues) console.log(`OPEN RPM_HIGH ${JSON.stringify(issue)}`);
+  assert.equal(unavailableRows, 0, `RPM scope views unavailable for ${unavailableRows} row(s)`);
+  assert.equal(issues.length, 0, `High school RPM crosswalk audit found ${issues.length} discrepancy(s)`);
 });
 
 test('H3 semantic routing remains FINAL when no H3 compatibility crosswalk exists', () => {
@@ -95,8 +136,11 @@ test('H3 semantic routing remains FINAL when no H3 compatibility crosswalk exist
   const row = crosswalk.records.find(record => record.curriculum === '2015' && record.standardUnitKey);
   assert.ok(row);
   const result = resolveMetaRoute(inputFor(row, 'high2-geometry.json', 1, 'H3'), { repoRoot: root, registry });
-  assert.equal(result.semanticStatus, 'FINAL');
-  assert.equal(result.disposition, 'RPM_SEMANTIC_FINAL');
-  assert.equal(result.projectionStatus, 'PROJECTION_UNMATERIALIZED');
-  assert.equal(result.projectionReasonCode, 'CROSSWALK_COMPATIBILITY_ROUTE_UNAVAILABLE');
+  const expected = ['FINAL', 'RPM_SEMANTIC_FINAL', 'PROJECTION_UNMATERIALIZED', 'CROSSWALK_COMPATIBILITY_ROUTE_UNAVAILABLE'];
+  const actual = [result.semanticStatus, result.disposition, result.projectionStatus, result.projectionReasonCode];
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    const state = result.reasonCode === 'RPM_SCOPE_VIEW_UNAVAILABLE' ? 'EVIDENCE_DEBT' : 'OPEN';
+    console.log(`${state} RPM_HIGH ${JSON.stringify({ file: 'high2-geometry.json', recordId: row.id, grade: 'H3', reason: result.reasonCode || 'H3_PROJECTION_CONTRACT_CHANGED', expected, actual })}`);
+  }
+  assert.deepEqual(actual, expected);
 });
