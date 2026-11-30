@@ -624,7 +624,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 y=3x²−4와 비교곡선 y=3x²가 같은 대칭축을 갖고 상하로 이동한 모양이다.",
+    "solutionImageCaption": "해설: y=3x²를 아래로 4 이동한 포물선은 꼭짓점 (0,−4)을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "id": 15,
@@ -668,7 +674,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원래 y=4x²와 이동한 y=4(x+3)²−5의 두 포물선 및 이동 후 꼭짓점이 보인다.",
+    "solutionImageCaption": "해설: y=4x²를 왼쪽 3, 아래 5 옮기면 꼭짓점이 (−3,−5)이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "id": 16,
@@ -712,7 +724,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "y=−3(x−3)²의 아래로 열린 포물선과 꼭짓점 (3,0).",
+    "solutionImageCaption": "해설: 직선의 기울기 a=−3, 절편 b=3을 대입한 포물선은 꼭짓점 (3,0)을 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -844,7 +861,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점과 y축 교점을 표시해 계수 부호를 검증한다.",
+    "solutionImageCaption": "해설: 꼭짓점 (1/2,5/2), y절편 (0,2)의 포물선은 y=−2x²+2x+2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1043,6 +1065,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q24-solution.plan.json",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "두 x절편 A(−2,0), B(8,0), 꼭짓점 (3,−25)을 가진 y=x²−6x−16의 포물선과 길이 10인 AB.",
+    "solutionImageCaption": "해설: 축 x=3에서 5씩 떨어진 A(−2,0), B(8,0)을 지나므로 k=−16이다.",
+    "solutionImageSize": "full"
   }
 ];

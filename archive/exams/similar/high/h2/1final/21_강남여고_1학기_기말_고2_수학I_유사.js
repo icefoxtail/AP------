@@ -353,7 +353,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-002",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_강남여고_1학기_기말_고2_수학I_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/21_강남여고_1학기_기말_고2_수학I_유사/q8-solution.svg",
+    "solutionImageAlt": "AB가 √10, BC가 3√2, CA가 4이고 끼인각 C가 45도인 삼각형의 풀이 그림.",
+    "solutionImageCaption": "코사인법칙으로 구하는 변 AB의 길이 √10과, 이미 주어진 두 변·끼인각의 정확한 배치를 함께 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
