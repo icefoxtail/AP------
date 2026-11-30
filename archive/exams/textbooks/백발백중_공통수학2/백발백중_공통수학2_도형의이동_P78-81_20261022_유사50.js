@@ -306,9 +306,11 @@ window.questionBank = [
     ],
     "integrationPattern": "CONCEPT_CALCULATION",
     "metaRationale": "P78 Q12의 연속 대칭 후 x축 교점 거리 구조 유지.",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P78-Q12-S2-ALT2-R3-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P78-Q12-S2-ALT2-R3-reviewed-solution.svg",
+    "solutionImageAlt": "처음 중심 (-1,0)에서 y축 대칭 후 y=x 대칭으로 중심이 (0,1)가 된다. 반지름 루트 10인 원의 두 x축 교점 A, B와 현을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "y축 대칭 후 y=x 대칭 후 원과 x축의 교점"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P78-Q13-T1-R3",
