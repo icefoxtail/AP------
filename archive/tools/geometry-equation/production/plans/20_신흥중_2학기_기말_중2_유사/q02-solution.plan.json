@@ -1,0 +1,22 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["6", "-3", "0"]}],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-1, 4],
+    "viewport": [-2, 5, -8, 12],
+    "requiredPoints": [{"id": "A", "x": "0", "y": "6"}, {"id": "B", "x": "2", "y": "0"}],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "coordinatePlacement": "PANEL",
+  "hiddenPointNames": ["A", "B"],
+  "caption": "기울기가 음수인 직선은 두 양의 절편을 지나고 제3사분면을 지나지 않는다.",
+  "accessibilityDescription": "일차함수 y=-3x+6이 y축 (0,6)과 x축 (2,0)을 지나며 왼쪽 위에서 오른쪽 아래로 내려가는 해설 그래프이다.",
+  "sourceQuote": "일차함수 $y = -3x + 6$의 그래프",
+  "sourceConditions": [
+    {"id": "function", "condition": "y=-3x+6", "mappedTo": "graphPlan.pieces[0].coefficients"},
+    {"id": "intercepts", "condition": "x절편 2, y절편 6", "mappedTo": "graphPlan.requiredPoints"}
+  ],
+  "newVisualInformation": ["두 양의 절편과 오른쪽 아래로 향하는 기울기를 함께 보여 사분면 판정을 돕는다."]
+}
