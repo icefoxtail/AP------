@@ -598,6 +598,14 @@ function wsxFindExam(select) {
     if (!select) return null;
     const view = wsxView();
     const assignmentId = String(select.assignmentId || '').trim();
+    const sessionId = String(select.sessionId || '').trim();
+    if (sessionId) {
+        const studentId = String(select.studentId || '').trim();
+        const matches = view.filter(exam => exam.sessions.some(session =>
+            String(session.id || '') === sessionId && (!studentId || String(session.student_id || '') === studentId)));
+        if (matches.length !== 1 || (assignmentId && wsxAssignmentId(matches[0]) !== assignmentId)) return null;
+        return matches[0];
+    }
     if (assignmentId) return view.find(exam => wsxAssignmentId(exam) === assignmentId) || null;
     const sameDate = view.filter(exam => String(exam.date) === String(select.date || ''));
     const archive = normalizeClassroomArchiveFile(select.archive || '');
@@ -613,9 +621,9 @@ function wsxApplyOpenOptions(opts) {
     const found = wsxFindExam(opts.select);
     if (found) {
         wsx.selKey = found.key;
-    } else if (opts.select?.assignmentId) {
+    } else if (opts.select?.assignmentId || opts.select?.sessionId) {
         wsx.selKey = '';
-        toast('요청한 출제 건을 찾지 못했습니다.', 'warn');
+        toast('요청한 시험 결과 또는 출제 건을 찾지 못했거나 일치하지 않습니다.', 'warn');
         return;
     } else if (opts.newExam) {
         // 같은 이름·날짜의 시험이 이미 있으면 새로 만들지 않고 그 시험에서 입력한다.
@@ -1059,7 +1067,7 @@ async function openExamWorkspaceForOmr(sid, title, questionCount, classId, sessi
     }
     const exactAssignmentId = requestedAssignmentId || sessionAssignmentId;
     if (exactAssignmentId || session || (sessionId && examTitle && examDate)) {
-        await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive, assignmentId: exactAssignmentId }, studentId: sid });
+        await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive, assignmentId: exactAssignmentId, sessionId, studentId: sid }, studentId: sid });
     } else if (sid && examTitle && examDate && examArchive) {
         await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive }, studentId: sid, newExam: { title: examTitle, date: examDate, count: questionCount } });
     } else {

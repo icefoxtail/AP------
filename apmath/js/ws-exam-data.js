@@ -52,6 +52,9 @@ function wsExamAssignmentForSession(assignments, session) {
     return candidates.length === 1 ? candidates[0] : null;
 }
 function wsExamAssignmentKey(id) { return 'assignment:' + JSON.stringify(wsExamIdText(id)); }
+function wsExamLegacyKey(title, date, archive, count) {
+    return 'legacy:' + JSON.stringify([makeExamListKey(title, date, archive), Number(count) || 0]);
+}
 
 /** 날짜 내림차순 시험 배열. 서로 다른 배정 ID는 별도 항목이다. */
 function wsExamBuildExams(source) {
@@ -75,7 +78,7 @@ function wsExamBuildExams(source) {
     const grouped = {};
 
     assignments.forEach(a => {
-        const key = wsExamIdText(a.id) ? wsExamAssignmentKey(a.id) : makeExamListKey(a.exam_title, a.exam_date, a.archive_file || '');
+        const key = wsExamIdText(a.id) ? wsExamAssignmentKey(a.id) : wsExamLegacyKey(a.exam_title, a.exam_date, a.archive_file || '', a.question_count);
         if (!grouped[key]) grouped[key] = { title: a.exam_title, displayTitle: getClassroomExamDisplayTitle(a), date: a.exam_date, archiveFile: a.archive_file || '', sessions: [], questionCount: a.question_count || 0, assignment: a };
         else {
             grouped[key].assignment = a;
@@ -91,7 +94,7 @@ function wsExamBuildExams(source) {
         const sessionAssignmentId = wsExamIdText(s.assignment_id);
         const key = matchedAssignment?.id || sessionAssignmentId
             ? wsExamAssignmentKey(matchedAssignment?.id || sessionAssignmentId)
-            : makeExamListKey(s.exam_title, s.exam_date, resolvedArchiveFile);
+            : wsExamLegacyKey(s.exam_title, s.exam_date, resolvedArchiveFile, s.question_count);
         if (!grouped[key]) grouped[key] = { title: s.exam_title, displayTitle: getClassroomExamDisplayTitle({ ...s, archiveFile: resolvedArchiveFile }), date: s.exam_date, archiveFile: resolvedArchiveFile, sessions: [], questionCount: s.question_count || matchedAssignment?.question_count || 0, assignment: matchedAssignment || null, unresolvedAssignmentId: !matchedAssignment ? sessionAssignmentId : '' };
         grouped[key].sessions.push(s);
         if (!grouped[key].questionCount && s.question_count) grouped[key].questionCount = s.question_count;
@@ -147,6 +150,7 @@ function wsExamBuildDetail(source, exam) {
         // 미결 옛 기록은 선택한 단독 항목에 그대로 남기고, 다른 배정에는 붙이지 않는다.
         if (rowId || wsExamAssignmentForSession(assignmentSource, row)) return false;
         if (wsExamIdText(row.exam_date) !== wsExamIdText(examDate)) return false;
+        if ((Number(row.question_count) || 0) !== (Number(exam.questionCount || exam.qCount) || 0)) return false;
         const rowArchive = normalizeClassroomArchiveFile(row.archive_file || '');
         return archiveFilter ? rowArchive === archiveFilter : wsExamIdText(row.exam_title) === wsExamIdText(examTitle);
     };

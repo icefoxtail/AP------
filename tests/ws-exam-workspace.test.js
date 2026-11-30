@@ -525,3 +525,35 @@ test('배정 ID 없는 옛 시험은 기존 반 기준 표시를 유지한다', 
     assert.match(html, /미제출/);
     assert.doesNotMatch(html, /출제 당시 대상 미확인/);
 });
+
+test('OMR locates the exact ambiguous legacy session and never creates an unrelated draft', async () => {
+  const {ctx,log}=makeApp(), base={class_id:'c1',exam_title:'같은 시험',exam_date:'2026-10-30',archive_file:'same.js',question_count:20};
+  const old={...base,id:'OLD',student_id:'s1',score:90}, assignments=[{...base,id:'A'},{...base,id:'B'}];
+  ctx.state.db.exam_sessions=[old];const get=ctx.api.get;
+  ctx.api.get=async url=>url.startsWith('exam-sessions/by-class')?{success:true,sessions:[old],assignments,wrong_answers:[],exclusions:[],blueprints:[]}:get(url);
+  await ctx.openExamWorkspaceForOmr('s1','같은 시험',20,'c1','OLD','same.js','examDetail','2026-10-30','');
+  assert.equal(wsx(ctx).newForm,null);assert.equal(wsx(ctx).panel.sessionId,'OLD');
+  await ctx.wsxSavePanel(false);assert.equal(log.patch.at(-1).payload.session_id,'OLD');assert.ok(!log.patch.at(-1).payload.assignment_id);
+  const before=log.patch.length;
+  await ctx.openExamWorkspaceForOmr('s1','같은 시험',20,'c1','OLD','same.js','examDetail','2026-10-30','A');
+  assert.equal(wsx(ctx).panel,null);assert.equal(wsx(ctx).newForm,null);assert.match(log.toasts.at(-1)[0],/찾지 못했|일치하지/);assert.equal(log.patch.length,before);
+  await ctx.openExamWorkspaceForOmr('s1','같은 시험',20,'c1','MISSING','same.js','examDetail','2026-10-30','');
+  assert.equal(wsx(ctx).panel,null);assert.equal(wsx(ctx).newForm,null);assert.match(log.toasts.at(-1)[0],/찾지 못했|일치하지/);
+});
+
+test('same-day legacy records with different question counts remain separate in list and detail', () => {
+  const {ctx}=makeApp(),base={class_id:'c1',exam_title:'시험',exam_date:'2026-10-30',archive_file:'same.js',student_id:'s1'};
+  const rows=[{...base,id:'OLD10',question_count:10},{...base,id:'OLD20',question_count:20}];
+  const source=ctx.wsExamBuildSource('c1',{sessions:rows,assignments:[],wrong_answers:[],exclusions:[]});const exams=ctx.wsExamBuildExams(source);
+  assert.equal(exams.length,2);
+  for(const [count,id] of [[10,'OLD10'],[20,'OLD20']]){const exam=exams.find(e=>e.qCount===count);assert.ok(exam);assert.deepEqual(Array.from(exam.sessions,s=>s.id),[id]);assert.deepEqual(Array.from(ctx.wsExamBuildDetail(source,exam).sessions,s=>s.id),[id]);}
+});
+
+test('legacy session with one unambiguous assignment remains editable under that assignment', async () => {
+  const {ctx,log}=makeApp(),base={class_id:'c1',exam_title:'시험',exam_date:'2026-10-30',archive_file:'same.js',question_count:20};
+  const old={...base,id:'OLD',student_id:'s1',score:80},only={...base,id:'A'};ctx.state.db.exam_sessions=[old];const get=ctx.api.get;
+  ctx.api.get=async url=>url.startsWith('exam-sessions/by-class')?{success:true,sessions:[old],assignments:[only],wrong_answers:[],exclusions:[],blueprints:[]}:get(url);
+  await ctx.openExamWorkspaceForOmr('s1','시험',20,'c1','OLD','same.js','examDetail','2026-10-30','A');
+  assert.equal(wsx(ctx).newForm,null);assert.equal(wsx(ctx).panel.sessionId,'OLD');
+  await ctx.wsxSavePanel(false);assert.equal(log.patch.at(-1).payload.session_id,'OLD');
+});
