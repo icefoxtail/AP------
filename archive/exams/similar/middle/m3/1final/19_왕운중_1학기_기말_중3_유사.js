@@ -886,6 +886,10 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/19_왕운중_1학기_기말_중3_유사/q20-problem-reviewed.svg",
+    "imageAlt": "꼭짓점이 원점인 아래로 열린 포물선으로, 오른쪽 가지 위에 x좌표 2, y좌표 −8의 점이 표시되어 있다.",
+    "imageCaption": "원점이 꼭짓점이며 점 (2,−8)을 지나는 위로 볼록한 포물선. 문제 그림의 함수 식은 표시하지 않는다.",
+    "imageSize": "full",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -929,7 +933,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_왕운중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q20-problem.plan.json"
   },
   {
     "id": 21,

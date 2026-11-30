@@ -4,6 +4,10 @@ window.examDisplayTitle = "25년 순천여고 1학기 중간 고2 확률과통�
 window.questionBank = [
   {
     "id": 1,
+    "image": "assets/images/25_순천여고_1학기_중간_고2_확률과통계_유사/q1-problem-reviewed.svg",
+    "imageAlt": "중심에서 정오각형의 꼭짓점 다섯 곳으로 선분이 이어져 동일한 크기의 삼각형 다섯 영역이 형성되어 있다.",
+    "imageCaption": "정오각형의 중심과 다섯 꼭짓점을 잇는 선으로 합동인 삼각형 영역 다섯 개를 구분한 문제 그림이다.",
+    "imageSize": "full",
     "category": "순열과 조합 핵심 개념",
     "standardCourse": "확률과 통계",
     "curriculum": "2022",
@@ -45,7 +49,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천여고_1학기_중간_고2_확률과통계_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_확률과통계_유사/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -920,6 +924,10 @@ window.questionBank = [
   },
   {
     "id": 22,
+    "image": "assets/images/25_순천여고_1학기_중간_고2_확률과통계_유사/q22-problem-reviewed.svg",
+    "imageAlt": "원 둘레에 같은 간격의 좌석 점 여덟 개가 있으며 원의 중심을 사이에 둔 맞은편 좌석이 네 쌍이다.",
+    "imageCaption": "원탁 둘레에 서로 마주보는 네 좌석쌍을 포함하여 여덟 좌석을 등간격으로 배치했다. 동아리별 자리는 표시하지 않았다.",
+    "imageSize": "full",
     "category": "순열과 조합 핵심 개념",
     "standardCourse": "확률과 통계",
     "curriculum": "2022",
@@ -961,7 +969,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천여고_1학기_중간_고2_확률과통계_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_확률과통계_유사/q22-problem.plan.json"
   },
   {
     "id": 23,
