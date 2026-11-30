@@ -1,0 +1,138 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-2",
+        "y": "9",
+        "marker": "NONE"
+      },
+      {
+        "id": "G",
+        "x": "4",
+        "y": "9",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "5",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AD",
+          "from": "A",
+          "to": "D"
+        }
+      ],
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "5",
+          "label": "y=5"
+        }
+      ]
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "coefficients": [
+          "-7",
+          "8",
+          "-1"
+        ],
+        "intersectionX": [
+          "1"
+        ]
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    },
+    "axisSqueeze": true
+  },
+  "caption": "두 포물선과 y=5, 네 교점 A·B·C·D 및 미지 길이 AD의 위치를 표시한다.",
+  "accessibilityDescription": "함수의 각 교점 네 개가 한 수평선 위에 있음을 보이며 길이 정답은 숨긴다.",
+  "newVisualInformation": [
+    "함수의 각 교점 네 개가 한 수평선 위에 있음을 보이며 길이 정답은 숨긴다.",
+    "실제 엔진 점·선·곡선 소비 필드로 현행 발문 관계를 표현한다."
+  ],
+  "sourceQuote": "두 이차함수 $f(x)=-(x+2)^2+9$, $g(x)=-(x-",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)=-(x+2)²+9",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "c2",
+      "condition": "g(x)=-(x-4)²+9",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    },
+    {
+      "id": "c3",
+      "condition": "f와 y=5 왼쪽 교점 A=(-4,5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "g와 y=5 오른쪽 교점 D=(6,5)",
+      "mappedTo": "graphPlan.overlays.points[3]"
+    },
+    {
+      "id": "c5",
+      "condition": "주어진 수평선 y=5",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "c6",
+      "condition": "구하려는 선분 AD=10",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ]
+}
