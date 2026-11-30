@@ -513,7 +513,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "아래로 4만큼 평행이동한 직선은 x절편 (-2,0)을 지나며 a=-2이다.",
+    "solutionImageCaption": "아래로 4만큼 평행이동한 직선은 x절편 (-2,0)을 지나며 a=-2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -653,7 +658,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "두 점 (-2,1),(3,11)을 지난 일차함수는 y=2x+5이며 (1,7)을 지난다.",
+    "solutionImageCaption": "두 점 (-2,1),(3,11)을 지난 일차함수는 y=2x+5이며 (1,7)을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -702,7 +712,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 15,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "기울기가 양수이고 y절편이 음수인 대표 직선이 제1·3·4사분면을 지난다. 제2사분면은 지나지 않는다.",
+    "solutionImageCaption": "a<0, b<0이므로 ab>0, a+b<0인 대표 직선은 제2사분면을 지나지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
