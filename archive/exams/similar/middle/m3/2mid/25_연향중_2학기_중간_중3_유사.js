@@ -404,7 +404,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 C의 직각 표식, 빗변 AB=8, B의 32° 표식, 두 직각변에 붙은 a와 b를 확인한다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 AB=8, ∠B=32°, ∠C=90°와 두 직각변의 a·b 표식을 보여 주는 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
