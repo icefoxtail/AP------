@@ -249,7 +249,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q05-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q5-solution.svg",
+    "solutionImageAlt": "직육면체의 a,b,c 방향과 공간대각선 √50, 모서리 길이 합 a+b+c=12가 표시되어 겉넓이 계산의 기준이 된다.",
+    "solutionImageCaption": "모서리 세 길이의 합은 12이고 공간대각선 제곱은 50이므로 겉넓이 12²−50=94이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -988,7 +993,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q19-solution.svg",
+    "solutionImageAlt": "한 변이 5인 정사각형의 두 변 AB, AD에 접하는 원의 중심과 반지름 r, 변 BC 위 두 교점 P, Q 및 BQ=4가 표시된다. 해설에서 반지름 r=9−2√10을 구한다.",
+    "solutionImageCaption": "원 중심 (r,5−r), BQ=4에서 r=9−2√10이므로 원과 정사각형의 접점·교점이 정해진다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
