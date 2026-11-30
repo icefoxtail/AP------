@@ -618,7 +618,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q14-solution.svg",
+    "solutionImageAlt": "원 위의 A·B·C·D를 잇는 사각형과 대각선 AC를 보인다. 네 변의 길이 표식과 B·D의 맞은편 각도 표식이 표시되어 있다.",
+    "solutionImageCaption": "원에 내접한 사각형 ABCD와 대각선 AC를 보인다. AB=2, BC=3, CD=4, DA=5의 길이 표식과 ∠B=θ, ∠D=180°−θ를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q14-solution-reviewed.plan.json"
   },
   {
     "id": 15,
@@ -706,7 +711,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-115",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q16-problem.svg",
+    "imageAlt": "O를 중심으로 x축의 A·C·E와 y축의 B·D를 보인다. 인접 선분 AB·BC·CD·DE가 번갈아 직각을 이루도록 연결되고, 축 방향 선분 EC와 BD가 표시되어 있다.",
+    "imageCaption": "좌표축 위의 점 A·C·E와 B·D, 그리고 연속한 수직 선분 AB·BC·CD·DE를 나타낸 조건 도식이다. 두 축을 따라 놓인 선분 EC와 BD도 함께 표시한다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q16-problem.plan.json"
   },
   {
     "id": 17,
@@ -916,7 +926,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q21-solution.svg",
+    "solutionImageAlt": "원 위의 삼각형 ABC와 선분 AP, AQ, PQ, 그리고 BC 위의 P·Q가 표시되어 있다. BP=3, PQ=1, QC=2, AB=4, AQ=2√2의 길이 표식이 보인다.",
+    "solutionImageCaption": "해설: BQ=4, BC=6, ∠B의 코사인 3/4를 거쳐 AC=4인 삼각형의 외접원을 그린다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q21-solution-reviewed.plan.json"
   },
   {
     "id": 22,
@@ -992,6 +1007,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q23-problem.svg",
+    "imageAlt": "두 원의 반지름이 중심거리 O₁O₂와 같고, A·O₁·O₂ 및 C·O₂·D가 각각 한 직선 위에 있다. 도형의 점·선과 주어진 조건을 시각적으로 나타낸다.",
+    "imageCaption": "두 원의 반지름이 중심거리 O₁O₂와 같고, A·O₁·O₂ 및 C·O₂·D가 각각 한 직선 위에 있다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q23-problem.plan.json"
   }
 ];

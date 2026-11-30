@@ -132,7 +132,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q3-problem.svg",
+    "imageAlt": "삼각형의 변 AC에 8√2가 표시되고 각 A와 B에는 각각 60°와 45°의 각 호가 있다.",
+    "imageCaption": "삼각형 ABC에서 AC=8√2, 각 A=60°, 각 B=45°를 표시했다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -352,7 +357,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q8-solution.svg",
+    "solutionImageAlt": "C에서 직각을 이루는 직각삼각형 ABC의 변 BC, CA, AB에 각각 12, 16, 20이 쓰여 있다.",
+    "solutionImageCaption": "사인값의 비 3:4:5에서 구한 12, 16, 20인 직각삼각형을 해설용으로 나타냈다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q08-solution-reviewed.plan.json"
   },
   {
     "id": 9,
@@ -441,7 +451,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q10-solution.svg",
+    "solutionImageAlt": "최댓값 5와 최솟값 -1을 가지며 π/3과 7π/3에서 이웃한 봉우리를 갖는 코사인 그래프다.",
+    "solutionImageCaption": "해설에서 얻은 진폭 3, 주기 2π의 코사인 그래프와 이웃한 두 극대 위치를 나타냈다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q10-solution-reviewed.plan.json"
   },
   {
     "id": 11,
@@ -662,7 +677,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-101",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q15-solution.svg",
+    "solutionImageAlt": "t=x/π로 정규화한 수직선에 1/6<t<5/6과 1/4<t<7/4인 두 열린 구간이 각각 표시되고, 두 구간의 공통 부분 1/4<t<5/6이 마지막 줄에 표시되어 있다.",
+    "solutionImageCaption": "t=x/π로 바꾼 사인 부등식과 코사인 부등식의 해를 함께 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q15-solution-reviewed.plan.json"
   },
   {
     "id": 16,
@@ -706,7 +726,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q16-solution.svg",
+    "solutionImageAlt": "첫 한 주기 사인 곡선과 위아래 두 수평선이 각각 두 곳에서 교차하고 두 교점 쌍이 봉우리와 골을 중심으로 대칭이다.",
+    "solutionImageCaption": "해설의 k=48과 대표 높이 a=1/2일 때 첫 주기에서 y=a 및 y=−a와 각각 두 점에서 만난다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q16-solution-reviewed.plan.json"
   },
   {
     "id": 17,
@@ -751,7 +776,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q17-solution.svg",
+    "solutionImageAlt": "반지름 4의 반원과 중심 O에서 이어진 선분, 호 BC의 분할점 D와 E 및 직각 COD가 표시되어 있다.",
+    "solutionImageCaption": "해설에서 반지름 4, 중심각 COD=90°를 얻고 호 BD, DE, EC의 순서를 확인한 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q17-solution-reviewed.plan.json"
   },
   {
     "id": 18,
@@ -921,7 +951,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q21-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선이 변수 t의 −1≤t≤1 구간에 그려져 있고 꼭짓점과 양 끝점이 표시되어 있다.",
+    "solutionImageCaption": "해설의 치환함수 g(t)=−t²+t를 −1≤t≤1에서 그려 최대·최소 위치를 보였다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q21-solution-reviewed.plan.json"
   },
   {
     "id": 22,

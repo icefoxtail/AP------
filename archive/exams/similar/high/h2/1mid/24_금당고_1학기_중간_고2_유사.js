@@ -524,7 +524,12 @@ window.questionBank = [
     "subUnitKey": "H22-A-04-TRIGONOMETRIC_GRAPH",
     "subUnit": "삼각함수의 그래프",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q19-solution.svg",
+    "solutionImageAlt": "절댓값 사인곡선은 높이 0부터 3까지 오르내린다. y=2 직선은 네 번, 경계 높이 y=1과 y=3에서는 각각 일곱 번과 두 번 만난다.",
+    "solutionImageCaption": "y=|2sin(2x)+1|과 기준선 y=1,2,3을 비교한다. 1<t<3에서 수평선은 네 곳에서 만나며 정답은 1+3=4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q19-solution-reviewed.plan.json"
   },
   {
     "id": 20,
