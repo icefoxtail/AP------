@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import { buildTagMasterV1 } from '../archive/tools/intelligence/build-tag-master-v1.mjs';
-import { classifyItem, indexes } from '../archive/tools/intelligence/classify-pilot-hierarchical-v1.mjs';
+import { classifyItem, classifyPilotHierarchicalV1, indexes } from '../archive/tools/intelligence/classify-pilot-hierarchical-v1.mjs';
 
 test('the current tag master resolves parents for concept, type and template keys', () => {
     const { master } = buildTagMasterV1();
@@ -54,4 +56,34 @@ test('a recommendation requires exactly one shared compatible rule in problem an
         assert.equal(withheld.templateKey, '');
         assert.deepEqual(withheld.evidence.agreedRuleIds, agreed);
     }
+});
+
+test('the classification pilot report stays read-only without a historical input bundle', t => {
+    const fixture = {
+        'metadata-pilot-20260820.json': {
+            digest: 'fixture-digest',
+            items: [{
+                questionUid: 'fixture-question',
+                sourceArchiveFile: 'fixture-source.js',
+                sourceOrdinal: 1,
+                existingMetadata: { standardUnitKey: 'unit-a' },
+                sourceContext: { content: 'find the area', solution: 'compute the area' }
+            }]
+        },
+        'source-exclusions.json': { pilotDigest: 'fixture-digest', excludedSourceArchiveFiles: [] },
+        'js_archive_tag_master.json': [
+            { keyType: 'standardUnitKey', key: 'unit-a', status: 'active' },
+            { keyType: 'subUnitKey', standardUnitKey: 'unit-a', conceptClusterKey: 'concept-a', status: 'active' }
+        ],
+        'pattern-rules.seed.json': { rules }
+    };
+    t.mock.method(fs, 'readFileSync', input => {
+        const name = path.basename(input);
+        assert.ok(Object.hasOwn(fixture, name), name);
+        return JSON.stringify(fixture[name]);
+    });
+    const report = classifyPilotHierarchicalV1();
+    assert.equal(report.productionWriteAllowed, false);
+    assert.equal(report.totals.classifiedRecords, fixture['metadata-pilot-20260820.json'].items.length);
+    assert.equal(report.classifications[0].classification.recommendationEligible, true);
 });
