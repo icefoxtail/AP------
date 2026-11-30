@@ -1,0 +1,46 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1", "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"9"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"17"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"17"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"9"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["A","B","C","D","E","F","H","I","J","K"],
+  "hiddenPointNames": ["A","B","C","D","E","F","H","I","J","K"], "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},
+    {"id":"sDE","refs":["D","E"]},{"id":"sEF","refs":["E","F"]},{"id":"sFA","refs":["F","A"]},
+    {"id":"sHI","refs":["H","I"]},{"id":"sIJ","refs":["I","J"]},{"id":"sJK","refs":["J","K"]},{"id":"sKH","refs":["K","H"]}
+  ],
+  "displayLines": [], "displayCircles": [], "coordinateCanvas": {"width": 720, "height": 400},
+  "planeMarks": {
+    "regions": [
+      {"id":"rgGa","fill":"BLUE","shapes":[{"polygon":["A","B","C","D","E","F"]}]},
+      {"id":"rgNa","fill":"WARM","shapes":[{"polygon":["H","I","J","K"]}]}
+    ],
+    "textLabels": [
+      {"id":"labX","at":[5,1.4],"text":"x","labelKind":"MATH","factRole":"GIVEN"},
+      {"id":"labY","at":[1,5],"text":"y","labelKind":"MATH","factRole":"GIVEN"},
+      {"id":"labGa","at":[3,-0.8],"text":"(가)","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"labNa","at":[13,-0.8],"text":"(나)","labelKind":"TEXT","factRole":"GIVEN"}
+    ]
+  },
+  "caption": "작은 정사각형을 잘라낸 ㄱ자 색종이 (가)와 넓이가 같은 직사각형 (나).",
+  "accessibilityDescription": "(가)는 한 변 x인 큰 정사각형 왼쪽 윗부분에서 한 변 y인 작은 정사각형을 잘라낸 ㄱ자 영역이다. (나)는 그 색종이를 잘라 다시 배치한 직사각형이다. 색으로 두 넓이를 구별하고, 직사각형의 변 길이나 인수분해 결과는 쓰지 않는다.",
+  "sourceQuote": "도형 (가)는 한 변의 길이가 $x$인 정사각형 모양의 색종이에서 한 변의 길이가 $y$인 정사각형을 잘라내어 만든 것이다.",
+  "sourceConditions": [
+    {"id":"ga","condition":"한 변 x인 정사각형에서 한 변 y인 정사각형을 왼쪽 위에서 제거", "mappedTo":["displaySegments[0]","displaySegments[5]","planeMarks.regions[0]","planeMarks.textLabels[0]","planeMarks.textLabels[1]"]},
+    {"id":"na","condition":"남은 영역을 잘라 넓이가 같은 직사각형 (나)로 재배치", "mappedTo":["displaySegments[6]","displaySegments[9]","planeMarks.regions[1]"]}
+  ],
+  "newVisualInformation": ["x=6, y=2 비율의 예시 좌표는 보이지 않으며, x>y 및 두 도형의 넓이 동일 관계를 보인다.", "두 영역에만 색을 쓰고, (나)의 실제 변 식이나 정답은 공개하지 않는다."]
+}
