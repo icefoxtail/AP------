@@ -882,7 +882,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_강남여고_1학기_기말_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "p(0)에서 도달한 p(1)을 시작으로 2k+1, 4k+1을 적용한 초기 생성 나무",
+    "solutionImageCaption": "p(0)에서 도달한 p(1)을 시작으로 2k+1, 4k+1을 적용한 초기 생성 나무",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

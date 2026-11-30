@@ -793,7 +793,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_강남여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 단계: 점근선과 g의 교점 A(2,6), 기울기 −1인 직선상의 B(5,3), 여기서 계산한 k=2를 반영한 두 로그곡선을 나타낸다.",
+    "solutionImageCaption": "해설 단계: 점근선과 g의 교점 A(2,6), 기울기 −1인 직선상의 B(5,3), 여기서 계산한 k=2를 반영한 두 로그곡선을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
