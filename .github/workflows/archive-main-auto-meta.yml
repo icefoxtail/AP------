@@ -158,7 +158,7 @@ jobs:
       # First save: only the lanes publication needs (publishable), so a long reviewed/inbox pass cannot hold a release back.
       - name: Prepare only the required lanes first
         id: prepare_required
-        timeout-minutes: 40
+        timeout-minutes: 60
         run: node tools/ci/archive-registration-writer.mjs --required-only --work-dir "$WRITER_WORK_DIR"
       - name: Persist the required lanes before the long pass
         id: persist_required

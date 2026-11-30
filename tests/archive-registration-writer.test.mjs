@@ -467,6 +467,10 @@ test('required lanes alone are enough to publish; the other lanes, their cache a
 test('native proof includes external canonical authority, consumer policy and core runtime dependencies',()=>{
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),lanes=nativeLanes(root);
   const shared=lanes.find(l=>l.id==='shared');
+  for(const commands of [shared.commands,shared.finalCommands]) {
+    assert.equal(commands[0].timeoutMs,35*60_000);
+    assert.ok(commands.slice(1).every(command=>command.timeoutMs===undefined));
+  }
   for(const input of [
     'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json',
     'archive/data/basic-scope-parent-links.json','archive/data/archive2-canonical-projection-policy.json',

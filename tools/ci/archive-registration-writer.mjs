@@ -172,7 +172,9 @@ export function nativeLanes(root) {
     'archive/data/archive2-canonical-projection-policy.json',
     'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json'];
   const cmd=(program,...args)=>({program,args});
-  const sharedCommands=[cmd('bash','tools/ci/archive-pages-registration-derive.sh','materialize'),
+  // A full catalog build has its own limit. Allow the shared materializer enough
+  // time to build the catalog, settle readiness and run its final verification.
+  const sharedCommands=[{...cmd('bash','tools/ci/archive-pages-registration-derive.sh','materialize'),timeoutMs:35*60_000},
     cmd('node','archive/tools/verify-archive-registration.mjs'),
     cmd('node','archive/tools/build-archive2-catalog.mjs','--check')];
   const lanes=[

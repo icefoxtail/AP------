@@ -110,7 +110,7 @@ test('only the production catalog builds use the longer command budget',async t=
   };
   const result=buildReadyCatalog({root:f.root,run,log(){}});
   assert.equal(result.catalogBuilds,3);
-  assert.deepEqual(calls.filter(([script])=>script===CATALOG),Array.from({length:3},()=>[CATALOG,300_000]));
+  assert.deepEqual(calls.filter(([script])=>script===CATALOG),Array.from({length:3},()=>[CATALOG,600_000]));
   assert.ok(calls.filter(([script])=>script!==CATALOG).every(([,timeout])=>timeout===120_000));
   calls.length=0;
   prepareArchiveTestProjection({root:f.root,run,log(){}});
