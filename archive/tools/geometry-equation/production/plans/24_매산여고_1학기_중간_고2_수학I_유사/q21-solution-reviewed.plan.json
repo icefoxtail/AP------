@@ -1,0 +1,21 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric", "function": "COS", "ratePi": "1/2", "coefficients": ["3", "4"], "phasePi": "-1",
+    "sourceDomain": {"kind": "INTERVAL", "range": ["3", "7"], "states": ["CLOSED", "CLOSED"]},
+    "keyPoints": true,
+    "axisTickValues": {"x": ["4", "6"], "y": ["1", "7"]},
+    "displaySize": "full"
+  },
+  "sourceQuote": "함수 $h(x) = 4 + 3\\cos",
+  "caption": "3≤x≤7에서 코사인곡선은 x=4에서 최솟값 1, x=6에서 최댓값 7을 갖는다.",
+  "accessibilityDescription": "x가 3부터 7까지인 코사인곡선에 두 극점 x=4와 6을 표시한다.",
+  "sourceConditions": [
+    {"id": "amp", "condition": "진폭은 3이다.", "mappedTo": "graphPlan.coefficients[0]"},
+    {"id": "level", "condition": "중심선의 높이는 4이다.", "mappedTo": "graphPlan.coefficients[1]"},
+    {"id": "rate", "condition": "각속도는 π/2이다.", "mappedTo": "graphPlan.ratePi"},
+    {"id": "shift", "condition": "안쪽의 x-2에 따른 위상은 -π이다.", "mappedTo": "graphPlan.phasePi"},
+    {"id": "range", "condition": "범위는 3≤x≤7이다.", "mappedTo": "graphPlan.sourceDomain.range"}
+  ],
+  "newVisualInformation": ["정확한 주기 4와 한 주기 구간", "최댓값·최솟값의 x좌표와 높이"]
+}

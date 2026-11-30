@@ -837,7 +837,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "왼쪽 증가 로그곡선과 오른쪽 감소 지수곡선의 접합점 (5,4), 기준선 y=1의 두 교점을 보여 준다.",
+    "solutionImageCaption": "x=5에서 두 조각이 높이 4로 이어지고, 높이 1은 x=3/2와 x=9에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -925,7 +930,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "x가 3부터 7까지인 코사인곡선에 두 극점 x=4와 6을 표시한다.",
+    "solutionImageCaption": "3≤x≤7에서 코사인곡선은 x=4에서 최솟값 1, x=6에서 최댓값 7을 갖는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
