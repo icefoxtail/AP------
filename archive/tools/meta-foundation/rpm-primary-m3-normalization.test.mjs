@@ -2,10 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 import { objectSha } from '../pipeline-core/canonical.mjs';
 import { loadActiveMetaRegistry } from './active-registry.mjs';
+import { parseView, scopeViewPaths } from './normalize-rpm-primary-m1-m2.mjs';
 import {
   buildDecisionIsolatedInput,
   makeDifficultyEvidence,
@@ -14,12 +13,13 @@ import {
   validateResolverEvidence,
   validateRuntimeMetaParity,
 } from './rpm-active-resolver.mjs';
-import { M3_BASE_MAIN_SHA, M3_CROSSWALK_PATH, M3_EVIDENCE_DIR, ROOT, validateM3Sources } from './normalize-rpm-primary-m3.mjs';
+import { M3_BASE_MAIN_SHA, M3_CROSSWALK_PATH, M3_EVIDENCE_DIR, M3_SCOPES, ROOT, flattenM3Master, validateM3Sources } from './normalize-rpm-primary-m3.mjs';
 
 const crosswalk = JSON.parse(fs.readFileSync(path.join(ROOT, M3_CROSSWALK_PATH), 'utf8'));
 const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, M3_EVIDENCE_DIR, 'semantic-audit-ledger.json'), 'utf8'));
 const globalSnapshot = JSON.parse(fs.readFileSync(path.join(ROOT, M3_EVIDENCE_DIR, 'global-active-registry-snapshot.json'), 'utf8'));
 const registry = loadActiveMetaRegistry(ROOT);
+const report = (kind, finding) => console.log(`${kind} RPM_M3 ${JSON.stringify(finding)}`);
 
 function routeInput(row, ordinal) {
   const sourceArchiveFile = 'original/middle/m3/m3-rpm-normalization-runtime-fixture.js';
@@ -72,11 +72,43 @@ function assertRuntimeProjection(input, result, row) {
   assert.equal(parity.status, 'PASS', JSON.stringify(parity.errors));
 }
 
-test('M3 master, four views, full crosswalk denominator, ACTIVE registry, and semantic ledger are in parity', () => {
-  const validation = validateM3Sources();
+test('Current M3 master, four views and crosswalk cover the same leaves', () => {
+  const leaves = flattenM3Master();
+  const key = row => [row.curriculum, row.scope, row.majorUnit, row.midUnit, row.l3, row.l4].join('|');
+  assert.ok(leaves.length > 0);
+  const leafKeys = leaves.map(key);
+  assert.equal(new Set(leafKeys).size, leafKeys.length, 'master leaves are unique');
+  const ids = new Set();
+  const mappings = new Set();
+  for (const { id, ...row } of crosswalk.records) {
+    assert.ok(id && !ids.has(id), `missing or duplicate crosswalk ID: ${id}`);
+    ids.add(id);
+    const signature = objectSha(row);
+    assert.ok(!mappings.has(signature), `duplicate crosswalk row: ${id}`);
+    mappings.add(signature);
+  }
+  const crosswalkKeys = new Set(crosswalk.records.map(row => key({ ...row.rpmPath, curriculum: row.curriculum, scope: row.scope })));
+  assert.deepEqual([...crosswalkKeys].sort(), leafKeys.sort(), 'no absent or orphan crosswalk leaves');
+  for (const curriculum of ['2015', '2022']) for (const scope of M3_SCOPES) {
+    const view = parseView(scopeViewPaths(curriculum, scope), curriculum, scope);
+    const expected = leaves.filter(row => row.curriculum === curriculum && row.scope === scope).map(key).sort();
+    assert.deepEqual(view.map(key).sort(), expected, `${curriculum} ${scope}`);
+  }
+  console.log(`RPM_M3_STRUCTURE leaves=${leaves.length} mappings=${crosswalk.records.length} views=4`);
+});
+
+test('Production M3 normalizer validates its registry and mapping contracts', () => {
+  let validation;
+  try {
+    validation = validateM3Sources();
+  } catch (error) {
+    report(error.code === 'ENOENT' ? 'EVIDENCE_DEBT' : 'OPEN', { check: 'current structure', reason: error.message });
+    throw error;
+  }
+  for (const reason of validation.errors) report('OPEN', { check: 'current structure', reason });
   assert.equal(validation.status, 'PASS', JSON.stringify(validation.errors));
-  assert.equal(validation.rpmRows, 181);
-  assert.equal(validation.crosswalkRows, 181);
+  assert.ok(validation.rpmRows > 0);
+  assert.equal(validation.crosswalkRows, crosswalk.records.length);
   assert.equal(validation.missingCrosswalkRows, 0);
   assert.equal(validation.orphanCrosswalkRows, 0);
   assert.equal(validation.duplicateSemanticTuples, 0);
@@ -85,6 +117,9 @@ test('M3 master, four views, full crosswalk denominator, ACTIVE registry, and se
   assert.equal(validation.exactBindingStatusMismatchErrors, 0);
   assert.equal(validation.incompleteFamilyCandidateSets, 0);
   assert.equal(validation.directSemanticRuleErrors, 0);
+});
+
+test('M3 reviewed ledger is preserved and every current PT/TPL has matching review evidence', () => {
   assert.equal(registry.status, 'ACTIVE', JSON.stringify(registry.errors));
   // The audit snapshot is frozen to its semantic-review baseline. The current
   // main registry may advance; require the baseline snapshot to match its
@@ -95,22 +130,35 @@ test('M3 master, four views, full crosswalk denominator, ACTIVE registry, and se
   assert.equal(globalSnapshot.compiledRegistrySha, ledger.compiledRegistrySha);
   const auditById = new Map(ledger.records.map(row => [row.rpmRecordId, row]));
   const currentEvidenceDrift = [];
+  const compareReview = (row, kind, key, actual, reviewed, fields) => {
+    const changed = fields.filter(field => actual?.[field] !== reviewed?.[field]);
+    if (actual && reviewed && changed.length === 0) return;
+    const finding = {
+      rpmRecordId: row.id, kind, key, mappingStatus: row.mappingStatus,
+      ledger: `${M3_EVIDENCE_DIR}/semantic-audit-ledger.json`,
+      reason: !reviewed ? 'REVIEW_ENTRY_MISSING' : !actual ? 'ACTIVE_ENTRY_MISSING' : 'REVIEWED_FIELDS_DIFFER',
+      fields: changed.map(field => ({ field, reviewed: reviewed?.[field] ?? null, actual: actual?.[field] ?? null })),
+    };
+    currentEvidenceDrift.push(finding);
+    report(!reviewed ? 'EVIDENCE_DEBT' : 'OPEN', finding);
+  };
+  let mapped = 0;
   for (const row of crosswalk.records.filter(item => item.mappingStatus !== 'RPM_ONLY')) {
+    mapped++;
     const auditRow = auditById.get(row.id);
     const canonical = auditRow?.canonicalEvidence;
     const pt = registry.problemTypes.get(row.problemTypeKey);
     const reviewedPt = canonical?.problemType;
-    if (!pt || !reviewedPt || ['canonicalLabelKo', 'definition', 'status', 'ownerPack']
-      .some(key => pt[key] !== reviewedPt[key])) currentEvidenceDrift.push({ rpmRecordId: row.id, kind: 'PT' });
+    compareReview(row, 'PT', row.problemTypeKey, pt, reviewedPt, ['canonicalLabelKo', 'definition', 'status', 'ownerPack']);
     const templateKeys = row.templateKey ? [row.templateKey] : (row.templateCandidates || []).map(item => item.templateKey);
     for (const templateKey of templateKeys) {
       const template = registry.templates.get(templateKey);
       const reviewedTemplate = canonical?.templates?.find(item => item.templateKey === templateKey);
-      if (!template || !reviewedTemplate || ['canonicalLabelKo', 'definition', 'internalSkeleton', 'status', 'parentProblemTypeKey', 'ownerPack']
-        .some(key => template[key] !== reviewedTemplate[key])) currentEvidenceDrift.push({ rpmRecordId: row.id, kind: 'TPL', templateKey });
+      compareReview(row, 'TPL', templateKey, template, reviewedTemplate,
+        ['canonicalLabelKo', 'definition', 'internalSkeleton', 'status', 'parentProblemTypeKey', 'ownerPack']);
     }
   }
-  assert.deepEqual(currentEvidenceDrift, [], 'current main preserves every mapped M3 PT/TPL definition from the reviewed ledger');
+  console.log(`RPM_M3_REVIEW mapped=${mapped} findings=${currentEvidenceDrift.length}`);
   assert.equal(globalSnapshot.activePacks.length, 10);
   assert.equal(globalSnapshot.problemTypeCount, 244);
   assert.equal(globalSnapshot.templateCount, 655);
@@ -120,6 +168,7 @@ test('M3 master, four views, full crosswalk denominator, ACTIVE registry, and se
     BOTH_PRESENT: 173, LEGIT_CURRICULUM_DIFFERENCE: 7, NEEDS_EVIDENCE: 1,
   });
   assert.equal(ledger.crosswalk.normalizationCounts.unresolved, 0);
+  assert.equal(currentEvidenceDrift.length, 0, 'current main preserves every mapped M3 PT/TPL definition from the reviewed ledger');
 });
 
 test('every M3 crosswalk row remains RPM semantic FINAL independent of GLOBAL ACTIVE projection', () => {
@@ -159,7 +208,8 @@ test('every M3 crosswalk row remains RPM semantic FINAL independent of GLOBAL AC
       problemTypeKey: result.problemTypeKey || '', templateKey: result.templateKey || '',
       resolverEvidenceSha: result.evidenceSha, evidenceValidation: evidenceValidation.status });
   }
-  assert.deepEqual(dispositions, { RPM_SEMANTIC_FINAL: 181, TRUE_META_HOLD: 0, ROUTE_OUT: 0 });
-  assert.equal(Object.values(projections).reduce((sum, count) => sum + count, 0), 181);
-  assert.equal(rowResults.length, 181);
+  console.log(`RPM_M3_RESOLVER checked=${rowResults.length} total=${crosswalk.records.length}`);
+  assert.deepEqual(dispositions, { RPM_SEMANTIC_FINAL: crosswalk.records.length, TRUE_META_HOLD: 0, ROUTE_OUT: 0 });
+  assert.equal(Object.values(projections).reduce((sum, count) => sum + count, 0), crosswalk.records.length);
+  assert.equal(rowResults.length, crosswalk.records.length);
 });

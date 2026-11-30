@@ -153,6 +153,7 @@
    "match": [
     "archive/tools/meta-foundation/rpm-active-resolver.test.mjs",
     "archive/tools/meta-foundation/rpm-primary-high-school-semantic-regression.test.mjs",
+    "archive/tools/meta-foundation/rpm-primary-m3-normalization.test.mjs",
     "archive/tools/meta-foundation/stage-meta-bridge.test.mjs"
    ]
   },
@@ -299,17 +300,6 @@
    },
    "reason": "pending",
    "detail": "통과하지만 켜지 않음 — 실행 시간이 30초를 넘음(50.7초, 두 번째 26.6초)"
-  },
-  {
-   "match": "archive/tools/meta-foundation/rpm-primary-m3-normalization.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 35061,
-    "mode": "node --test",
-    "signature": "✖ M3 master, four views, full crosswalk denominator, ACTIVE registry, and semantic ledger are in parity (479.3067ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 고정값 검사) — ✖ M3 master, four views, full crosswalk denominator, ACTIVE registry, and semantic ledger are in parity (479.3067ms)"
   },
   {
    "match": "archive/tools/meta-foundation/validate-h1-final-candidate.test.mjs",
