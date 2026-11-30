@@ -1061,7 +1061,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "잘못 본 기울기와 절편을 나누어 보면 원래 직선은 y=2x/5+8이다.",
+    "solutionImageCaption": "잘못 본 기울기와 절편을 나누어 보면 원래 직선은 y=2x/5+8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1103,6 +1108,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q24-solution.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "a=4/3에서 세 직선이 (-3,0)에서 만나며, a=1,-2일 때는 각각 평행쌍이 생긴다.",
+    "solutionImageCaption": "a=4/3에서 세 직선이 (-3,0)에서 만나며, a=1,-2일 때는 각각 평행쌍이 생긴다.",
+    "solutionImageSize": "full"
   }
 ];
