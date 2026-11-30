@@ -400,7 +400,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q9-solution.svg",
+    "solutionImageAlt": "원점을 지나 아래로 볼록한 곡선과 기울기 1인 직선이 그려져 있다. 곡선은 x=a에서 직선보다 아래에 있고, x=b에서 직선과 만난다.",
+    "solutionImageCaption": "해설: 아래로 볼록한 곡선 y=f(x)와 직선 y=x가 원점과 b에 대응하는 점에서 만난다. x축에 a와 b가 표시되어 있고, x=a에서 곡선은 직선보다 아래쪽에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -444,7 +448,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-058",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q10-solution.svg",
+    "solutionImageAlt": "y=-x²+4x+5의 꼭짓점 (2,9)와 두 영점 (-1,0),(5,0)을 표시한다.",
+    "solutionImageCaption": "구간 [-1,5]에서 최고점과 두 영점을 갖는 이차함수.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -488,7 +496,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-077",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q11-solution.svg",
+    "solutionImageAlt": "A(-1,2)와 B(1,2)에서 그은 y=2x+4, y=2x가 평행하다.",
+    "solutionImageCaption": "삼차함수에 접하고 기울기가 2로 같은 두 평행선.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 12,
@@ -532,7 +544,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q12-solution.svg",
+    "solutionImageAlt": "x=0에서 y=|x|의 좌우 기울기가 달라 접선 기울기가 하나로 정해지지 않는다.",
+    "solutionImageCaption": "x=0에서 연속이지만 뾰족하여 미분 불가능한 절댓값 그래프.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 13,
@@ -708,7 +724,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-060",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q16-solution.svg",
+    "solutionImageAlt": "x=-2의 경계점 (-2,8)에서 왼쪽 포물선과 오른쪽 직선이 만난다. 왼쪽 꼭짓점은 (-3,7)이다.",
+    "solutionImageCaption": "x=-2에서 붙는 포물선과 직선의 구간별 함수.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
