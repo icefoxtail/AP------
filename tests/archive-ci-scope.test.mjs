@@ -198,7 +198,9 @@ test('long native suites retain bounded identical full and scoped budgets withou
     assert.equal(selected.length,1,`scoped command: ${file}`);assert.equal(selected[0].timeout,timeout,file);
   }
   assert.equal(registry.find(command=>command.args.includes('tests/archive-pr-native-preview.test.mjs')).timeout,300000);
-  assert.ok(registry.every(command=>Number.isSafeInteger(command.timeout)&&command.timeout>0&&command.timeout<=300000));
+  const lineage = registry.find(command => command.args.includes('tests/archive-reviewed-pack-version-lineage-companions.test.mjs'));
+  assert.equal(lineage?.timeout, 900000);
+  assert.ok(registry.filter(command => command !== lineage).every(command=>Number.isSafeInteger(command.timeout)&&command.timeout>0&&command.timeout<=300000));
   assert.equal((text.match(/timeout: jsTestTimeout\(file\)/g)||[]).length,2,'full and scoped JS use the same bounded mapping');
   assert.equal((text.match(/timeout: command\.timeout \?\? REQUIRED_COMMAND_TIMEOUT_MS/g)||[]).length,2,'full and scoped explicit commands preserve per-command defaults');
 });
@@ -221,6 +223,7 @@ test('the production test registry retains its P2/P3 additions and supplies the 
   const requiredRegistrationContracts = ['tests/archive-registration-writer.test.mjs', 'tests/archive-single-writer-workflows.test.mjs',
     'tests/archive-pages-release-identity.test.mjs', 'tests/archive-pr-native-preview.test.mjs', 'tests/archive-main-meta-batch-replay.test.mjs',
     'tests/archive-native-proposal-v3.test.js', 'tests/archive-reviewed-native-scope-fields.test.mjs',
+    'tests/archive-reviewed-pack-version-lineage-companions.test.mjs',
     'tests/archive-reviewed-native-retained-fields.test.js', 'tests/archive-reviewed-native-parent.test.mjs',
     'tests/archive-native-replay-registry-context.test.mjs'];
   for (const file of requiredRegistrationContracts) {
@@ -231,6 +234,7 @@ test('the production test registry retains its P2/P3 additions and supplies the 
   const meta = selectTechnicalCommands(classifyPaths([metadataFile]), registry);
   const registration = selectTechnicalCommands(classifyPaths(['tools/ci/archive-registration-writer.mjs']), registry);
   const output = selectTechnicalCommands(classifyPaths(['archive/engine.html']), registry);
+  assert.ok(!output.some(command => command.args.includes('tests/archive-reviewed-pack-version-lineage-companions.test.mjs')));
   for (const commands of [meta, registration, output]) {
     assert.ok(commands.length > 0 && commands.length < registry.length);
     assert.ok(!commands.some(command => command.args.some(arg => /^(?:apmath\/playground\/|tests\/eie-|tests\/dashboard-)/.test(arg))));
