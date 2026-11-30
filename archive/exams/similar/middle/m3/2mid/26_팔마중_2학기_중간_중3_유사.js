@@ -48,7 +48,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC는 각 C가 직각이고 빗변 AB는 6, 변 BC는 3루트3, 변 AC는 3이다.",
+    "solutionImageCaption": "직각삼각형 ABC는 각 C가 직각이고 빗변 AB는 6, 변 BC는 3루트3, 변 AC는 3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -97,7 +102,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q02-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC는 각 C가 직각이고 빗변 AB는 5, 변 BC는 루트3과 루트7의 곱, 변 AC는 2이다.",
+    "solutionImageCaption": "직각삼각형 ABC는 각 C가 직각이고 빗변 AB는 5, 변 BC는 루트3과 루트7의 곱, 변 AC는 2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -337,7 +347,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q07-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "눈높이 1.5미터인 지점 A에서 수평으로 15미터 떨어진 나무 꼭대기 B를 올려본 각은 28도이며, 눈높이 위 나무의 높이는 7.98미터로 표시되어 있다.",
+    "solutionImageCaption": "눈높이 1.5미터인 지점 A에서 수평으로 15미터 떨어진 나무 꼭대기 B를 올려본 각은 28도이며, 눈높이 위 나무의 높이는 7.98미터로 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -386,7 +401,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AC는 8, BC는 5루트2이고 각 ACB는 45도이다. A에서 BC에 내린 수선의 발은 H이며, AH는 4루트2, BH는 루트2, AB는 루트34로 표시되어 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 변 AC의 길이 8, 변 BC의 길이 5루트2, 두 변이 이루는 각 C의 크기 45가 주어진 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -435,7 +455,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 각 A는 둔각인 135도이고 AB는 8센티미터, AC는 10센티미터이다.",
+    "solutionImageCaption": "두 변 AB의 길이 8, AC의 길이 10이 주어진 삼각형 ABC에서 각 A가 둔각인 모양이 그려져 있다. 삼각형의 넓이는 발문에 주어져 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -486,7 +511,12 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
     "image": "assets/images/26_팔마중_2학기_중간_중3_유사/q10-problem.svg",
     "imageAlt": "각 B=90°, 각 A=30°, AC=16인 직각삼각형 ABC에서 수선 BD와 DE를 내린 그림.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 각 B는 직각, 각 A는 30도이며 AC는 16이다. B에서 AC에 내린 수선의 발은 D이고 D에서 AB에 내린 수선의 발은 E이다. AD는 12, BD는 4루트3으로 표시되어 있다.",
+    "solutionImageCaption": "각 B=90°, 각 A=30°, AC=16인 직각삼각형 ABC에서 수선 BD와 DE를 내린 그림. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
