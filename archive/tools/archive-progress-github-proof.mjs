@@ -56,6 +56,11 @@ function registeredSnapshotFromReport(raw){
 }
 
 async function registrationProofFromCommit(run,client,sha,native=false){
+ if(native&&sha!==run.sha){
+  if(!validSha(run.sha))return null;
+  const source=await client.api('/compare/'+run.sha+'...'+sha+'?per_page=1');
+  if(source?.status!=='ahead')return null;
+ }
  const reach=await client.api('/compare/'+sha+'...main');
  if(!['ahead','identical'].includes(reach?.status))return null;
  const object=await client.api('/git/commits/'+sha);

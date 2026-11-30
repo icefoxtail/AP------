@@ -117,7 +117,7 @@ test('native registration reads only the completed registered snapshot of the ex
  };
  const runInfo={...run(),event:'push',branch:'main',conclusion:'success',nativeRegistration:true};
  const routes=[];
- let ancestry='ahead',binding='success',artifactAttempt=2;
+ let ancestry='ahead',triggerAncestry='ahead',binding='success',artifactAttempt=2;
  const client={origin:REPO,headers:{Authorization:'Bearer mock'},
   api:async route=>{
    routes.push(route);
@@ -126,6 +126,7 @@ test('native registration reads only the completed registered snapshot of the ex
     {id:93,name:'archive-main-registration-20-'+artifactAttempt,size_in_bytes:readFileSync(zip).length}]};
    if(route.endsWith('/attempts/2/jobs?per_page=100'))return {jobs:[{name:'register',conclusion:'success',
     steps:[{...steps[0],conclusion:binding},steps[1]]}]};
+   if(route==='/compare/'+B+'...'+D+'?per_page=1')return {status:triggerAncestry};
    if(route==='/compare/'+D+'...main')return {status:ancestry};
    if(route==='/git/commits/'+D)return {tree:{sha:E}};
    if(route==='/git/trees/'+E+'?recursive=1')return {tree:[
@@ -149,7 +150,9 @@ test('native registration reads only the completed registered snapshot of the ex
 
  ancestry='diverged';
  assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
- ancestry='ahead'; artifactAttempt=1;
+ ancestry='ahead'; triggerAncestry='behind';
+ assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
+ triggerAncestry='ahead'; artifactAttempt=1;
  assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
  artifactAttempt=2; binding='skipped';
  assert.equal(await collectEvidence(runInfo,'registration',null,client),null);
