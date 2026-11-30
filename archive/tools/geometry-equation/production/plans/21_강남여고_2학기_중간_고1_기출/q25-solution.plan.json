@@ -1,0 +1,42 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      { "id": "X", "name": "X", "elements": ["1", "2", "3", "4", "5"] },
+      { "id": "Y", "name": "X", "elements": ["1", "2", "3", "4", "5"] }
+    ],
+    "arrows": [
+      { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 3 } },
+      { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 4 } },
+      { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 0 } },
+      { "from": { "column": 0, "element": 3 }, "to": { "column": 1, "element": 1 } },
+      { "from": { "column": 0, "element": 4 }, "to": { "column": 1, "element": 2 } }
+    ],
+    "arrowGroups": [{ "name": "g", "from": "X", "to": "Y" }],
+    "highlight": { "arrows": [1, 2, 3] }
+  },
+  "caption": "f와 교환하는 g의 대응: g(2), g(3), g(4)를 강조한다.",
+  "accessibilityDescription": "집합 X의 다섯 원소에 대한 함수 g의 대응도이며 2에서 5, 3에서 1, 4에서 2로 향하는 세 화살표가 강조되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "발문에서 X={1,2,3,4,5}, g(1)=4가 주어진다.",
+      "mappedTo": ["diagram.columns", "diagram.arrows[0]"]
+    },
+    {
+      "id": "commuting",
+      "condition": "f∘g=g∘f를 원소 1,5,4,3에 차례로 적용하면 g(5)=3, g(4)=2, g(3)=1, g(2)=5이다.",
+      "mappedTo": ["diagram.arrows[1]", "diagram.arrows[2]", "diagram.arrows[3]", "diagram.arrows[4]"]
+    },
+    {
+      "id": "sum-terms",
+      "condition": "구하는 식은 g(2)+3g(3)+g(4)이므로 해당 세 대응을 강조한다.",
+      "mappedTo": ["diagram.highlight.arrows"]
+    }
+  ],
+  "newVisualInformation": [
+    "함수 교환 조건으로 차례로 확정되는 g의 다섯 대응을 한 그림에서 추적할 수 있다.",
+    "최종 식에 쓰는 2→5, 3→1, 4→2의 화살표를 구별한다."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      { "id": "X", "elements": ["2", "4", "6", "8"] },
+      { "id": "Y", "name": "X", "elements": ["2", "4", "6", "8"] }
+    ],
+    "arrows": [
+      { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 0 } },
+      { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 3 } },
+      { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 1 } },
+      { "from": { "column": 0, "element": 3 }, "to": { "column": 1, "element": 2 } }
+    ],
+    "arrowGroups": [{ "name": "h", "from": "X", "to": "Y" }],
+    "highlight": { "arrows": [3] }
+  },
+  "caption": "항등함수 f, 상수함수 g에서 조건을 대입해 결정한 일대일대응 h.",
+  "accessibilityDescription": "집합 2, 4, 6, 8의 대응도에서 h는 2를 2로, 4를 8로, 6을 4로, 8을 6으로 보내며 마지막 화살표가 강조되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "same-two",
+      "condition": "f는 항등함수이고 f(2)=g(2)=h(2)이므로 h(2)=2이다.",
+      "mappedTo": ["diagram.columns", "diagram.arrows[0]"]
+    },
+    {
+      "id": "square",
+      "condition": "g는 상수함수 2이고 [f(4)]²=g(4)h(4)이므로 h(4)=8이다.",
+      "mappedTo": ["diagram.arrows[1]"]
+    },
+    {
+      "id": "subtraction",
+      "condition": "h(6)=f(6)-g(6)=4이다.",
+      "mappedTo": ["diagram.arrows[2]"]
+    },
+    {
+      "id": "bijection",
+      "condition": "h가 X에서 X로의 일대일대응이므로 남는 6이 h(8)이다.",
+      "mappedTo": ["diagram.arrows[3]", "diagram.highlight.arrows"]
+    }
+  ],
+  "newVisualInformation": [
+    "이미 정해진 2→2, 4→8, 6→4의 대응이 서로 겹치지 않는다는 것을 시각적으로 확인한다.",
+    "일대일대응의 남은 출력 6을 8과 연결하는 결정적인 마지막 화살표를 강조한다."
+  ]
+}

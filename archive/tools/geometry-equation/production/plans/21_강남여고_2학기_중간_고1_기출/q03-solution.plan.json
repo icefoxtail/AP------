@@ -1,0 +1,40 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      { "id": "X", "elements": ["-1", "0", "1"] },
+      { "id": "Y", "elements": ["0", "1", "2", "3"] }
+    ],
+    "arrows": [
+      { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 1 } },
+      { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 0 } },
+      { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 1 } }
+    ],
+    "arrowGroups": [{ "name": "f", "from": "X", "to": "Y" }],
+    "highlight": { "arrows": [0, 2] }
+  },
+  "caption": "② f(x)=x²: 정의역의 세 원소는 모두 Y의 원소에 하나씩 대응한다.",
+  "accessibilityDescription": "정의역의 마이너스 일과 일은 모두 공역의 일로 향하고, 영은 영으로 향하는 함수 대응도이다.",
+  "sourceConditions": [
+    {
+      "id": "sets",
+      "condition": "문제의 정의역 X={-1,0,1}과 공역 Y={0,1,2,3}을 그대로 쓴다.",
+      "mappedTo": ["diagram.columns[0].elements", "diagram.columns[1].elements"]
+    },
+    {
+      "id": "square-function",
+      "condition": "보기 ②는 f(x)=x²이므로 f(-1)=1, f(0)=0, f(1)=1이다.",
+      "mappedTo": ["diagram.arrows[0]", "diagram.arrows[1]", "diagram.arrows[2]"]
+    },
+    {
+      "id": "same-image",
+      "condition": "두 입력 -1과 1이 같은 함숫값 1로 가도 함수의 정의를 만족한다.",
+      "mappedTo": ["diagram.highlight.arrows"]
+    }
+  ],
+  "newVisualInformation": [
+    "정의역 원소 -1, 0, 1이 공역 Y 안으로 빠짐없이 하나씩 향하는 모습을 대응도로 보인다.",
+    "-1과 1의 화살표를 강조하여 서로 다른 입력이 같은 출력 1을 가져도 함수임을 드러낸다."
+  ]
+}
