@@ -1,0 +1,18 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      { "id": "lower", "kind": "Y_OF_X", "coefficients": ["-7", "4", "-1"], "domain": ["0", "4"], "label": "y=-(x-2)^2-3", "color": "BLUE" },
+      { "id": "upper", "kind": "Y_OF_X", "coefficients": ["1", "-4", "1"], "domain": ["0", "4"], "label": "y=(x-2)^2-3", "color": "WARM" }
+    ],
+    "axisTickValues": { "x": ["2"], "y": ["-3"] }
+  },
+  "caption": "두 포물선은 (2,-3)에서 만나므로 그 사이의 f(x)도 x→2에서 -3으로 다가간다.",
+  "accessibilityDescription": "위아래에서 f를 끼우는 두 이차함수의 포물선이 좌표 (2,-3)에서 만나는 관계를 그린 그래프다.",
+  "sourceConditions": [
+    { "id": "squeeze", "sourceQuote": "양 끝 식을 완전제곱식으로 고친다.", "condition": "하한 -(x-2)^2-3과 상한 (x-2)^2-3", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"] },
+    { "id": "limit", "condition": "두 경계 함수는 x=2에서 공통 값 -3을 갖는다", "mappedTo": ["graphPlan.axisTickValues"] }
+  ],
+  "newVisualInformation": ["두 포물선의 간격이 x=2에서 0으로 좁아지는 샌드위치 정리의 시각적 근거"]
+}
