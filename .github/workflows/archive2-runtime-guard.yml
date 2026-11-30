@@ -26,6 +26,8 @@ on:
       - 'tools/run-tests.js'
       - 'docs/rules/01_CANONICAL/Archive2_Runtime_Responsiveness_and_Original_Source_Contract_v1.md'
       - '.github/workflows/archive2-runtime-guard.yml'
+      # A visual audit alone has no Archive2 runtime input; plan JSON and mixed changes remain included.
+      - '!archive/tools/geometry-equation/production/plans/**/VISUAL_AUDIT.md'
   pull_request:
     branches: [main]
     paths:
@@ -51,6 +53,8 @@ on:
       - 'tools/run-tests.js'
       - 'docs/rules/01_CANONICAL/Archive2_Runtime_Responsiveness_and_Original_Source_Contract_v1.md'
       - '.github/workflows/archive2-runtime-guard.yml'
+      # A visual audit alone has no Archive2 runtime input; plan JSON and mixed changes remain included.
+      - '!archive/tools/geometry-equation/production/plans/**/VISUAL_AUDIT.md'
   workflow_dispatch:
 
 # A newer push to the same pull request cancels that PR's older run, and a newer push to the same branch (main)

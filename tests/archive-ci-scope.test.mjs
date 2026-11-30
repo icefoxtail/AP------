@@ -469,3 +469,43 @@ test('a later code-only main snapshot with pending requests prepares registratio
   fs.writeFileSync(scopePath, JSON.stringify({ ...plan, pendingRequestPaths: [] }));
   assert.throws(() => readScope(scopePath, f.root), /no longer matches snapshot: pendingRequestPaths/);
 });
+
+
+test('runtime guard excludes only standalone plan visual audits, preserving mixed and actual exam changes', () => {
+  const yaml = read('.github/workflows/archive2-runtime-guard.yml');
+  const onBlock = yaml.slice(yaml.indexOf('on:\n'), yaml.indexOf('\n# A newer push'));
+  const blocks = Object.fromEntries(['push', 'pull_request'].map((event) => {
+    const match = new RegExp(`\\n  ${event}:\\n[\\s\\S]*?    paths:\\n([\\s\\S]*?)(?=\\n  [a-z_]+:)`).exec(onBlock);
+    assert.ok(match, `${event} paths must exist`);
+    const patterns = [...match[1].matchAll(/^      - '([^']+)'$/gm)].map(row => row[1]);
+    assert.equal(patterns.at(-1), '!archive/tools/geometry-equation/production/plans/**/VISUAL_AUDIT.md');
+    assert.equal(patterns.filter(p => p.startsWith('!')).length, 1);
+    return [event, patterns];
+  }));
+  assert.deepEqual(blocks.push, blocks.pull_request);
+  assert.match(onBlock, /\n  workflow_dispatch:\n/);
+  // Small, explicit glob subset sufficient for the checked workflow; not a GitHub event simulator.
+  const regex = pattern => {
+    let out = '^';
+    for (let i = 0; i < pattern.length; i++) {
+      const c = pattern[i];
+      if (c === '*' && pattern[i+1] === '*') { i++; if (pattern[i+1] === '/') {i++; out += '(?:.*/)?';} else out += '.*'; }
+      else if (c === '*') out += '[^/]*';
+      else out += c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+    return new RegExp(out + '$');
+  };
+  const matches = (patterns, files) => files.some(file => patterns.reduce((hit, p) => {
+    const negative = p.startsWith('!'); return regex(negative ? p.slice(1) : p).test(file) ? !negative : hit;
+  }, false));
+  const prefix = 'archive/tools/geometry-equation/production/plans/';
+  for (const patterns of Object.values(blocks)) {
+    for (const name of ['26_효천고_1학기_기말_고2_대수_유사', '26_강남여고_1학기_중간_고2_대수_유사', '26_효천고_1학기_기말_고2_대수_유사2'])
+      assert.equal(matches(patterns, [prefix + name + '/VISUAL_AUDIT.md']), false);
+    assert.equal(matches(patterns, ['docs/operations/m3-2final-wangui15-sinheung16-svg-plan-audit-20261130.md']), false);
+    assert.equal(matches(patterns, [prefix+'24_강남여고_1학기_중간_고1_기출/VISUAL_AUDIT.md', prefix+'24_강남여고_1학기_중간_고1_기출/q13-solution.plan.json']), true);
+    assert.equal(matches(patterns, ['archive/assets/images/중1_1학기_문자의사용/q46-problem.svg', 'archive/exams/types/middle/m1/중1_1학기_문자의사용.js']), true);
+    for (const file of ['archive/engine.html', 'archive/tools/geometry-equation/production/plans/x/q1.plan.json', 'AGENTS.md', '.github/workflows/archive2-runtime-guard.yml'])
+      assert.equal(matches(patterns, [prefix+'x/VISUAL_AUDIT.md', file]), true, file);
+  }
+});
