@@ -53,6 +53,7 @@ function idleSuiteCommands() {
     'archive/tools/pipeline-core/tests/capability-registry.test.mjs',
     'archive/tools/pipeline-core/tests/execution-recovery.test.mjs',
     'archive/tools/pipeline-core/tests/gold-contract.test.mjs',
+    'archive/tools/pipeline-core/tests/gold-work-batch.test.mjs',
     'archive/tools/pipeline-core/tests/machine-evidence.test.mjs',
     'archive/tools/pipeline-core/tests/resume-continuity.test.mjs',
     'archive/tools/pipeline-core/tests/resume-runner.test.mjs',
