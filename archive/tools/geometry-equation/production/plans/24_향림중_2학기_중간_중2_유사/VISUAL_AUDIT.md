@@ -1,0 +1,68 @@
+# 2024 향림중 중2 2학기 중간 유사 — P/S 전수 SVG PLAN_ONLY 감사 (2026-12-01)
+
+- 원본: `archive/exams/similar/middle/m2/2mid/24_향림중_2학기_중간_중2_유사.js` (Git blob `aa1f3ff7ee75d578193f6f271f2272bdc03bf338`), 기준 원격 `main b68abe3ad25401e42ce6111a4f404c76950dac43`.
+- 현행 원격 `AGENTS.md`, `archive/AGENTS.md`, `docs/agents/visual-svg.md`, `docs/agents/common.md`, `docs/agents/typebank-figure-plan-execution.md`, `docs/agents/outcome-method-review.md`, 실제 `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md` (Git blob `0eadbdb50f12626b903024fb0b6ea43fc7c43164`) 확인.
+- q01–q24 **24문항·48 P/S축**, 정답·해설 존재, `standardCourse=중2`, `curriculum=2015`, 원문 JS `questionBank` JSON 파싱 성공. 아래 각 행은 P와 S를 독립 분류하고 전 문항 답·풀이를 식/기하 논증으로 대조한 결과이다.
+- 판정 **KEEP 14 / EXEMPT 19 / PLAN_REVIEW 15**, BLOCKED_CONTENT 확정 0. 기존 P SVG 14개, 해설 SVG 참조 0. `PLAN_REVIEW`는 작업 명세이지 실행 가능한 plan이나 공식 검증 PASS가 아니다.
+- 기존 P SVG 14/14개 원격 참조 경로·파일 목록 일치, 루트 SVG·role=img·aria-labelledby·title·desc·ID·닫힘 문자열 정적 검사 통과. 기하 점/각/변 길이의 전체 `DRAWN_FEATURE_PARITY` 및 XML 독립 파싱은 **NOT_RUN**.
+- 정확한 `archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/`는 기준 main에 없음(404). JS 인접 `_plans`는 레거시로 분리하며 공식 plan으로 세지 않는다. 신규 공식 JSON **0**.
+
+## q01–q24: 발문 P축 및 해설 S축 독립 감사
+
+| qid | 발문 P축 / 근거 | 해설 S축 / 독립 수학 검산 |
+| --- | --- | --- |
+| q01 | EXEMPT — 절편은 x=0/y=0 대입 계산 | EXEMPT — x절편3, y절편12(③) |
+| q02 | KEEP — 기존 q02-problem.svg 보존; 표식의 전체 정합성은 미검증 | EXEMPT — (4+5)/(3−0)=3(①) |
+| q03 | EXEMPT — a,b 부호에 따른 지나지 않는 사분면; 정답 그래프 선공개 금지 | PLAN_REVIEW — 제4사분면 미통과 ⇒ a>0,b>0; y=bx−a는 제2사분면 미통과(②) |
+| q04 | EXEMPT — 기울기 동등 대수식 | EXEMPT — 5/a=10 ⇒ a=1/2, 절편 달라 평행(④) |
+| q05 | EXEMPT — 두 점에서 기울기·절편 대입 | EXEMPT — 기울기 (6+6)/(2+1)=4, y절편−2 ⇒ y=4x−2(⑤) |
+| q06 | PLAN_REVIEW — y=x·y=3x·x=5로 둘러싸인 삼각형, P에는 면적 수치/정답 미표시 | PLAN_REVIEW — 교점(0,0),(5,5),(5,15), 밑변10·높이5 ⇒ 넓이25(①) |
+| q07 | EXEMPT — 세 점 공선 기울기 비교 | EXEMPT — 두 기울기 (4+2a)/3=(3a−4)/2 ⇒ a=4(③) |
+| q08 | EXEMPT — y축 평행에서 x좌표 동등 | EXEMPT — 두 x좌표 5=a+2 ⇒ a=3, y좌표는 달라 직선 유일(②) |
+| q09 | EXEMPT — x축 교점에서 y=0 대입 | EXEMPT — 교점 y=0에서 x=−3 ⇒ a=4x=−12(④) |
+| q10 | EXEMPT — 보기 5개 연립방정식의 대수 판정 | PLAN_REVIEW — ⑤ 두 직선 기울기 같고 절편 다름(해 없음), ②·④는 중복 일치(⑤) |
+| q11 | KEEP — 기존 q11-problem.svg 보존; 표식의 전체 정합성은 미검증 | EXEMPT — 이등변꼭짓점 수선은 밑변 이등분 ⇒ BD=14/2=7(②) |
+| q12 | KEEP — 기존 q12-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — B=C=48°, BCD의 두 밑각24°, 외각 BFE=48°(④) |
+| q13 | KEEP — 기존 q13-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — ③은 세 각만 같아 닮음이지 합동 불보장, 나머지 RHS/SAS/ASA/RHA(③) |
+| q14 | KEEP — 기존 q14-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — AOB=144°, AOC=112°, BOC=360−144−112=104°(①) |
+| q15 | KEEP — 기존 q15-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — 외접원 반지름6, 빗변12, 직각이등변 두 직각변 제곱72 ⇒ 넓이36(⑤) |
+| q16 | KEEP — 기존 q16-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — BIC=90°+A/2 ⇒ A=72°(②) |
+| q17 | KEEP — 기존 q17-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — r=132/33=4, B 접선 길이 BE=(11+25−30)/2=3 ⇒ △IBE=6(①) |
+| q18 | KEEP — 기존 q18-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — DE는 D각 이등분, CE∥AD ⇒ △CDE 이등변, CE=CD=11, BE=11−7=4(④) |
+| q19 | KEEP — 기존 q19-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — AF⊥CD∥AB ⇒ BAF=90°, EAF=90−27=63°(③) |
+| q20 | KEEP — 기존 q20-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — ①~④ 평행사변형 충분, ⑤ 등변사다리꼴 반례 가능(⑤) |
+| q21 | EXEMPT — 두 절편이 같은 값이라는 텍스트 조건 | EXEMPT — 점(1,5)에서 a=3, x절편2 위해 3·2+b=0 ⇒ b=−6 |
+| q22 | KEEP — 기존 q22-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — PC=20−2x, DQ=4x, y=[(20−2x)+4x]·10/2=100+10x; y=140에서 x=4∈[0,5] |
+| q23 | KEEP — 기존 q23-problem.svg 보존; 표식의 전체 정합성은 미검증 | PLAN_REVIEW — A=120° ⇒ B=C=30°, BDC=180−20−(30+50)=80°, BEC=180−10−(30+100)=40° |
+| q24 | KEEP — 기존 q24-problem.svg 보존; 표식의 전체 정합성은 미검증 | EXEMPT — 대변동등 4x−5=2x+3 ⇒ x=4, BD=2OD ⇒ 5y+2=2(y+4) ⇒ y=2 |
+
+## 신규 그림 후보: 원문 인용과 그려질 관계
+
+아래 `sourceQuote`는 문항 `content`에서 추출한 **원문 그대로의 12–40자 후보**이며, 실제 plan JSON 필드에 기입·lint한 값이 아니다. `mappedTo`는 해당 capability의 실제 필드로 확정해야 하는 **후보**이다. `newVisualInformation`은 그림으로 표현할 사실의 범위로, P축에서는 문제 정답·풀이로 얻은 점/값을 넣지 않는다. 소스 메타와 캡션만으로 실제 도형 표식이 그려졌다고 간주하지 않는다.
+
+| 축 | sourceQuote 후보 | sourceConditions[].mappedTo 후보 | newVisualInformation에 허용할 시각 정보 | 현재 상태 |
+| --- | --- | --- | --- | --- |
+| q03-S | `$0$이 아닌 두 상수 $a$, $b$에 대하여 일차함수 $y=ax+b$` | `mathPlan` 또는 `graphPlan` (후보) | 제4사분면 미통과 ⇒ a>0,b>0; y=bx−a는 제2사분면 미통과(②) | JSON/린트 미작성 |
+| q06-P | `두 일차함수 $y=x$, $y=3x$의 그래프와 직선 $x=5$로 둘` | `mathPlan` 또는 `graphPlan` (후보) | y=x·y=3x·x=5로 둘러싸인 삼각형, P에는 면적 수치/정답 미표시 | JSON/린트 미작성 |
+| q06-S | `두 일차함수 $y=x$, $y=3x$의 그래프와 직선 $x=5$로 둘` | `mathPlan` 또는 `graphPlan` (후보) | 교점(0,0),(5,5),(5,15), 밑변10·높이5 ⇒ 넓이25(①) | JSON/린트 미작성 |
+| q10-S | `다음 연립방정식 중 해가 없는 것은? [4점]` | `mathPlan` 또는 `graphPlan` (후보) | ⑤ 두 직선 기울기 같고 절편 다름(해 없음), ②·④는 중복 일치(⑤) | JSON/린트 미작성 |
+| q12-S | `$\overline{AB}=\overline{AC}$인 이등변삼각형 ` | `mathPlan`/`planeMarks` (후보) | B=C=48°, BCD의 두 밑각24°, 외각 BFE=48°(④) | JSON/린트 미작성 |
+| q13-S | `$\angle C=\angle F=90^\circ$인 두 직각삼각형 ` | `mathPlan`/`planeMarks` (후보) | ③은 세 각만 같아 닮음이지 합동 불보장, 나머지 RHS/SAS/ASA/RHA(③) | JSON/린트 미작성 |
+| q14-S | `예각삼각형 $ABC$의 외심을 $O$라 하자. ` | `mathPlan`/`planeMarks` (후보) | AOB=144°, AOC=112°, BOC=360−144−112=104°(①) | JSON/린트 미작성 |
+| q15-S | `$\angle C=90^\circ$, $\angle A=45^\circ$` | `mathPlan`/`planeMarks` (후보) | 외접원 반지름6, 빗변12, 직각이등변 두 직각변 제곱72 ⇒ 넓이36(⑤) | JSON/린트 미작성 |
+| q16-S | `점 $I$가 $\triangle ABC$의 내심이고 ` | `mathPlan`/`planeMarks` (후보) | BIC=90°+A/2 ⇒ A=72°(②) | JSON/린트 미작성 |
+| q17-S | `점 $I$가 $\triangle ABC$의 내심이고, 점 $I$에서 ` | `mathPlan`/`planeMarks` (후보) | r=132/33=4, B 접선 길이 BE=(11+25−30)/2=3 ⇒ △IBE=6(①) | JSON/린트 미작성 |
+| q18-S | `평행사변형 $ABCD$에서 $\angle D$의 이등분선과 변 $BC$` | `mathPlan`/`planeMarks` (후보) | DE는 D각 이등분, CE∥AD ⇒ △CDE 이등변, CE=CD=11, BE=11−7=4(④) | JSON/린트 미작성 |
+| q19-S | `평행사변형 $ABCD$에서 꼭짓점 $A$로부터 두 변 $BC$, $CD$` | `mathPlan`/`planeMarks` (후보) | AF⊥CD∥AB ⇒ BAF=90°, EAF=90−27=63°(③) | JSON/린트 미작성 |
+| q20-S | `다음 중 $\square ABCD$가 평행사변형이 되는 조건이 **아` | `mathPlan`/`planeMarks` (후보) | ①~④ 평행사변형 충분, ⑤ 등변사다리꼴 반례 가능(⑤) | JSON/린트 미작성 |
+| q22-S | `[서·논술형 2] $\overline{BC}=20\text{ cm}$` | `mathPlan`/`planeMarks` (후보) | PC=20−2x, DQ=4x, y=[(20−2x)+4x]·10/2=100+10x; y=140에서 x=4∈[0,5] | JSON/린트 미작성 |
+| q23-S | `[서·논술형 3] $\overline{AB}=\overline{AC}$` | `mathPlan`/`planeMarks` (후보) | A=120° ⇒ B=C=30°, BDC=180−20−(30+50)=80°, BEC=180−10−(30+100)=40° | JSON/린트 미작성 |
+
+## 보존·검증 경계
+
+- P SVG 경로: q02: assets/images/24_향림중_2학기_중간_중2_유사/q02-problem.svg; q11: assets/images/24_향림중_2학기_중간_중2_유사/q11-problem.svg; q12: assets/images/24_향림중_2학기_중간_중2_유사/q12-problem.svg; q13: assets/images/24_향림중_2학기_중간_중2_유사/q13-problem.svg; q14: assets/images/24_향림중_2학기_중간_중2_유사/q14-problem.svg; q15: assets/images/24_향림중_2학기_중간_중2_유사/q15-problem.svg; q16: assets/images/24_향림중_2학기_중간_중2_유사/q16-problem.svg; q17: assets/images/24_향림중_2학기_중간_중2_유사/q17-problem.svg; q18: assets/images/24_향림중_2학기_중간_중2_유사/q18-problem.svg; q19: assets/images/24_향림중_2학기_중간_중2_유사/q19-problem.svg; q20: assets/images/24_향림중_2학기_중간_중2_유사/q20-problem.svg; q22: assets/images/24_향림중_2학기_중간_중2_유사/q22-problem.svg; q23: assets/images/24_향림중_2학기_중간_중2_유사/q23-problem.svg; q24: assets/images/24_향림중_2학기_중간_중2_유사/q24-problem.svg.
+- 기존 SVG·PNG·JS·메타/4-slot·레거시 `_plans`는 변경·삭제 0. 풀이 중 새 점·선·패널이 필요한 경우에도 기존 P 그림을 수정하지 않고 S/P 공식 plan만 별도 설계한다.
+- 공식 plan-lint `--shallow` / full, 관련 비렌더 테스트, 전체 정적 `DRAWN_FEATURE_PARITY`, 독립 geometry observer, `git diff --check`와 cached diff **ENV_BLOCKED/NOT_RUN** (허용된 로컬 Git 체크아웃 없음; 거절된 복원 재시도·우회 없음).
+- 엔진 능력 자체가 실행되지 않아 `ENGINE_CAPABILITY_PENDING` 확정 코드 0, 미지원 여부 **NOT_DETERMINED**. 확정은 실제 AUTHOR_GUIDE 계약 + 공식 오류 코드 + 필요한 기능/점·선 표식에 한정. q22-S의 운동 범위 0≤x≤5와 두 평행변 PC/DQ를 표시해야 하며 P 문제 그림에는 계산된 y=140 또는 시간4를 미리 넣지 않는다.
+- 렌더·복구, SVG/PNG 생성, 엔진 수정, JS 이미지 연결, 학생 화면·인쇄·배포 검증 **NOT_RUN** (사용자 명시 금지).
+- 감사 기록은 새로운 plan의 parity PASS 또는 렌더 품질 PASS를 뜻하지 않는다. 기존 내용 OPEN·Draft #3964/#4014/#4017/#4020/#4023/#4029/#4032 및 타 작업을 보존한다. 특히 #4032 왕운중 q22의 A–P–Q–C 순서 근거를 다른 점 순서로 바꾸지 않는다.
