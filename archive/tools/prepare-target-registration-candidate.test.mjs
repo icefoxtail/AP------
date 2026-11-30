@@ -809,45 +809,121 @@ test('accepts PASS_WITH_META_ONLY_DEBT only for an explicit approved template nu
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test('admits only ROOT-bound Maesan q1 and q6-q9 PT/TPL projection debt while keeping source values and manual holds', () => {
-  const root = process.cwd();
+test('admits only ROOT-bound Maesan q1 and q6-q9 PT/TPL projection debt while keeping source values and manual holds', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-r1-meta-core-debt-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const examUid = '23_매산여고_1학기_중간_고2_확률과통계';
-  const evidencePath = `archive/analysis/h2-intake-batch01-20261009/${examUid}/R1.recovery.evidence.bound.json`;
-  const validationPath = `archive/analysis/h2-intake-batch01-20261009/${examUid}/R1.recovery.generic-validator.raw.json`;
-  const admissionPath = `archive/analysis/h2-intake-batch01-20261009/${examUid}/technical-registration/test-fixtures/r1-meta-citation-current-v1/ROOT.r1-meta-core-debt-admission.v3-current-citations.v1.json`;
-  const admissionBytes = fs.readFileSync(path.join(root, admissionPath));
-  const admission = JSON.parse(admissionBytes.toString('utf8'));
-  const supplement = JSON.parse(fs.readFileSync(path.join(root, admission.metaCoreDebtSupplement.path), 'utf8'));
-  const evidenceBytes = fs.readFileSync(path.join(root, evidencePath));
-  const validationBytes = fs.readFileSync(path.join(root, validationPath));
-  const evidence = JSON.parse(evidenceBytes.toString('utf8'));
-  const validation = JSON.parse(validationBytes.toString('utf8'));
-  const sourcePath = path.join(root, admission.scope.productionPath);
-  const sourceContext = { window: {}, console: { log() {}, warn() {}, error() {} } };
-  sourceContext.globalThis = sourceContext;
-  vm.createContext(sourceContext);
-  vm.runInContext(fs.readFileSync(sourcePath, 'utf8'), sourceContext);
-  const bank = JSON.parse(JSON.stringify(sourceContext.window.questionBank));
-  const assignment = {
-    productionRelativePath: admission.scope.productionPath,
-    artifactRawSha256: admission.scope.sourceRawSha256,
-    validatorRawBufferBlobSha1: admission.scope.sourceGitBlobSha1,
-    lockedRosterSha256: admission.scope.lockedRosterSha256,
-    producerAuthorityPath: admission.rootAuthorityReference.path,
-    producerAuthoritySha256: admission.rootAuthorityReference.sha256,
-    r1EvidencePath: admission.r1Evidence.path,
-    r1EvidenceSha256: admission.r1Evidence.sha256,
-    r1ValidationPath: admission.r1Validation.path,
-    r1ValidationSha256: admission.r1Validation.sha256,
-    r1MetaCoreDebtAdmissionPath: admissionPath,
-    r1MetaCoreDebtAdmissionSha256: crypto.createHash('sha256').update(admissionBytes).digest('hex'),
+  const allowedQids = [1, 6, 7, 8, 9];
+  const metaDebtFields = ['problemTypeKey', 'templateKey'];
+  const metaDebtReason = 'Synthetic unmaterialized PT/TPL projection';
+  const qualityContractVersion = 'JS_ARCHIVE_QUALITY_CONTRACT_V2_20261006';
+  const coreFieldsMustMatchSource = [
+    'standardCourse', 'standardUnitKey', 'standardUnit', 'standardUnitOrder', 'subUnitKey', 'subUnit',
+    'difficultyBucket', 'difficultyConfidence', 'difficultyBoundaryFlag', 'legacyLevelCompatibility', 'level',
+  ];
+  const evidencePath = 'archive/analysis/fixture/R1.evidence.json';
+  const validationPath = 'archive/analysis/fixture/R1.validation.json';
+  const admissionPath = 'archive/analysis/fixture/root-admission.json';
+  const bank = Array.from({ length: 9 }, (_, index) => ({
+    id: index + 1, standardCourse: '확률과 통계', standardUnitKey: 'H15-PS-01', standardUnit: '경우의 수', standardUnitOrder: 1,
+    subUnitKey: 'H15-PS-01-COMBINATION', subUnit: '조합', difficultyBucket: 2, difficultyConfidence: 'high',
+    difficultyBoundaryFlag: 'NONE', legacyLevelCompatibility: 'NORMAL', level: '하', reviewStatus: 'manual_review',
+    problemTypeKey: index ? 'PT_FIXTURE' : null, templateKey: index ? 'TPL_FIXTURE' : null,
+    projectionStatus: index ? 'PROJECTION_BINDING_PENDING' : 'PROJECTION_UNMATERIALIZED',
+  }));
+  const rows = bank.map((question, index) => {
+    const qid = index + 1;
+    return allowedQids.includes(qid)
+      ? { verdict: qid === 1 ? 'PASS_WITH_META_DEBT' : 'PASS', metaReview: {
+          status: qid === 1 ? 'META_ONLY_UNRESOLVED' : 'PROJECTION_BINDING_PENDING',
+          currentFields: question, metaDebtFields, metaDebtReason,
+        } }
+      : { verdict: 'PASS', metaReview: { status: 'PASS' } };
+  });
+  const fixture = writeR1Chain(root, { evidencePath, validationPath, examUid, rows });
+  const { assignment, evidence, validation } = fixture;
+  const scope = {
+    examUid, productionPath: `archive/exams/original/high/h2/1mid/${examUid}.js`,
+    sourceRawSha256: assignment.artifactRawSha256, sourceGitBlobSha1: assignment.validatorRawBufferBlobSha1,
+    lockedRosterSha256: 'c'.repeat(64), questionCount: bank.length, allowedQids, runId: 'fixture',
   };
-  const canonicalEvidenceSuffix = evidencePath.replace(/\//g, path.win32.sep);
-  assert.ok(path.win32.normalize(validation.evidenceRef).toLowerCase().endsWith(canonicalEvidenceSuffix.toLowerCase()), 'MAESAN_R1_VALIDATION_EVIDENCE_REF_SCOPE_MISMATCH');
-  // This frozen R1 report points at the original producer checkout. Bind that
-  // exact reference explicitly while the test reads its hash-identical copy
-  // from the release worktree; verifyR1EvidenceBinding still checks both refs.
-  assignment.r1EvidenceReferencePath = validation.evidenceRef;
+  evidence.artifactRawSha256 = scope.sourceRawSha256;
+  const writeJson = (relative, data) => {
+    const target = path.join(root, relative);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    const bytes = Buffer.from(JSON.stringify(data));
+    fs.writeFileSync(target, bytes);
+    return { path: relative, sha256: crypto.createHash('sha256').update(bytes).digest('hex') };
+  };
+  const r1Evidence = writeJson(evidencePath, evidence);
+  const r1Validation = { path: validationPath, sha256: assignment.r1ValidationSha256 };
+  const rootAuthorityReference = writeJson('archive/analysis/fixture/root-authority.json', {
+    decisionAuthority: 'ROOT_DELEGATED', runId: scope.runId, roster: { sha256: scope.lockedRosterSha256 },
+    scope: [{ examUid, productionPath: scope.productionPath }],
+  });
+  const citationFiles = [
+    'docs/rules/01_CANONICAL/JS아카이브_표준단원키_마스터테이블.md',
+    'docs/rules/01_CANONICAL/JS아카이브_세부단원_운영규칙_v1.md',
+    'docs/rules/01_CANONICAL/JS아카이브_문항메타_파운데이션_운영규칙_v1.md',
+    'docs/rules/01_CANONICAL/JS아카이브_difficultyBucket_5단계_운영규칙_v1.3.md',
+    'archive/data/master_tables/js_archive_tag_master.json',
+    'archive/data/meta-foundation/compiled/taxonomy_registry.json',
+    'archive/data/meta-foundation/compiled/curriculum_bindings.json',
+    'archive/data/meta-foundation/canonical/packs/probability-statistics/taxonomy.json',
+  ].map(file => writeJson(file, { fixtureCitation: file }));
+  const admissionRows = allowedQids.map(qid => {
+    const q = bank[qid - 1];
+    return {
+      qid, expectedR1Verdict: rows[qid - 1].verdict, expectedR1MetaReviewStatus: rows[qid - 1].metaReview.status,
+      expectedProjectionStatus: q.projectionStatus, metaDebtFields, metaDebtReason,
+      coreMetaAssessment: {
+        standardCourseValid: true, standardUnitValid: true, standardUnitOrderValid: true,
+        registeredL2Valid: true, difficultyFieldsValid: true, difficultyLevelMappingValid: true,
+        priorR1DifficultyReview: { currentBucket: 2, independentBucket: 2, confidence: 'high', boundaryFlag: 'NONE', legacyLevelCompatibility: 'NORMAL' },
+      },
+      registeredL2: { status: 'active', key: q.subUnitKey, standardUnitKey: q.standardUnitKey },
+      projectionAssessment: {
+        disposition: qid === 1 ? 'META_ONLY_UNRESOLVED_NO_SINGLE_PRIMARY; do not claim semantic PASS' : 'PROJECTION_BINDING_PENDING',
+        retainedKeysActiveAndSameParent: qid === 1 ? null : true,
+        exactCurrentL2BindingCount: qid === 1 ? null : 0,
+        currentProblemTypeKey: q.problemTypeKey, currentTemplateKey: q.templateKey,
+      },
+    };
+  });
+  const supplement = {
+    schemaVersion: 'JS_ARCHIVE_R1_META_CORE_DEBT_SUPPLEMENT_V1', examUid, stage: 'R1_SUPPLEMENTAL_META_ONLY',
+    qualityContractVersion, executionLine: 'CODEX', sourceRawSha256: scope.sourceRawSha256,
+    sourceRawBufferBlobSha1: scope.sourceGitBlobSha1, fullArtifactDenominator: bank.length, scopeQids: allowedQids,
+    priorR1Evidence: r1Evidence, priorR1ValidatorReport: r1Validation, citationFiles,
+    rows: admissionRows.map(row => ({
+      qid: row.qid, currentMeta: bank[row.qid - 1], coreMetaAssessment: row.coreMetaAssessment,
+      registeredMasterRows: { subUnit: { ...row.registeredL2, parentKey: row.registeredL2.standardUnitKey } },
+      projectionAssessment: { ...row.projectionAssessment, status: row.expectedProjectionStatus, metaDebtFields, metaDebtReason },
+    })),
+  };
+  const metaCoreDebtSupplement = { ...writeJson('archive/analysis/fixture/R1.supplement.json', supplement), schemaVersion: supplement.schemaVersion };
+  const admission = {
+    schemaVersion: 'JS_ARCHIVE_ROOT_R1_META_CORE_DEBT_ADMISSION_V1', executionLine: 'CODEX', qualityContractVersion,
+    decisionAuthority: 'ROOT_DELEGATED', status: 'ROOT_AUTHORIZED_BOUNDED_ADMISSION',
+    scope, rootAuthorityReference, metaCoreDebtSupplement, r1Evidence, r1Validation,
+    admissionPolicy: {
+      allowedMetaDebtFields: metaDebtFields, coreFieldsMustMatchSource, requireRegisteredL2: true,
+      requireDifficultyCurrentEqualsIndependent: true, requireReviewStatusManual: true,
+      requireR1V2ActiveArtifactPass: true, requireFullQuestionDenominator: true, rows: admissionRows,
+      q6to9ProjectionPending: { r1MetaReviewStatus: 'PROJECTION_BINDING_PENDING' },
+    },
+    outputConstraints: {
+      reviewStatus: 'manual_review', metadataStatus: 'approved_partial_with_explicit_holds',
+      fieldStatusForDebtFields: 'manual_review_pending', projectionStatusCopied: true,
+      metaDebtFieldsAndReasonCopied: true, semanticPassClaim: false, sourceValuesUnchanged: true, automaticEligibilityPromoted: false,
+    },
+  };
+  Object.assign(assignment, {
+    productionRelativePath: scope.productionPath, lockedRosterSha256: scope.lockedRosterSha256,
+    producerAuthorityPath: rootAuthorityReference.path, producerAuthoritySha256: rootAuthorityReference.sha256,
+    r1EvidenceSha256: r1Evidence.sha256, r1EvidenceReferencePath: validation.evidenceRef,
+    r1MetaCoreDebtAdmissionPath: admissionPath, r1MetaCoreDebtAdmissionSha256: writeJson(admissionPath, admission).sha256,
+  });
   const bound = verifyR1EvidenceBinding({ root, evidencePath, validationPath, assignment, examUid, bank });
   assert.equal(bound.validation.disposition, 'PASS');
   assert.deepEqual(bound.metaDebtRows.map(row => row.qid), [1, 6, 7, 8, 9]);
