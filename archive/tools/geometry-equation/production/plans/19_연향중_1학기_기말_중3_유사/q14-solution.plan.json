@@ -1,0 +1,12 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,9,-30,9],
+    "curves":[{"id":"f","kind":"Y_OF_X","coefficients":["-27","16","-2"],"domain":["0","8"],"label":"y=-2(x-4)^2+5"}],
+    "axisTickValues":{"x":["4"],"y":["5"]},
+    "overlays":{"points":[{"id":"V","x":"4","y":"5","coordinates":true}]}},
+  "caption":"해설: 아래로 열린 포물선은 x<4에서 증가하고 x>4에서 감소한다.",
+  "accessibilityDescription":"꼭짓점 x=4 왼쪽에서는 증가하고 오른쪽에서는 감소하는 아래로 열린 포물선이다.",
+  "sourceQuote":"$y$의 값도 증가하는 $x$의 값의 범위는?",
+  "sourceConditions":[{"id":"axis","condition":"y=-2(x-4)²+5, 축 x=4","mappedTo":["graphPlan.curves[0]","graphPlan.overlays.points[0]"]}],
+  "newVisualInformation":["꼭짓점을 경계로 증가·감소하는 구간"]
+}

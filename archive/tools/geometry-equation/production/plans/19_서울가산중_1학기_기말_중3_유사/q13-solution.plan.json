@@ -1,0 +1,13 @@
+{
+  "capability": "multi-curve-figure-v1", "figureRole": "solution",
+  "graphPlan": {"family": "multi-curve", "viewport": [-5,5,-24,24],
+    "curves": [
+      {"id":"f","kind":"Y_OF_X","coefficients":["0","0","5"],"domain":["-2","2"],"label":"y=5x^2"},
+      {"id":"g","kind":"Y_OF_X","coefficients":["0","0","-5"],"domain":["-2","2"],"label":"y=-5x^2"}
+    ], "axisTickValues":{"x":[],"y":[]}},
+  "caption":"해설: 계수 5와 -5의 두 포물선은 x축 대칭이다.",
+  "accessibilityDescription":"같은 원점을 가지며 x축을 사이에 두고 대칭인 위아래 두 포물선이다.",
+  "sourceQuote":"그래프가 $x$축에 대하여 서로 대칭인 것을",
+  "sourceConditions":[{"id":"sym","condition":"보기 ① y=5x², 보기 ④ y=-5x²","mappedTo":["graphPlan.curves[0]","graphPlan.curves[1]"]}],
+  "newVisualInformation":["부호만 반대인 이차함수의 x축 반사 관계"]
+}

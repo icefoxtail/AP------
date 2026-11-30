@@ -1,0 +1,14 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-4,7,-6,23],
+    "curves":[
+      {"id":"valid","kind":"Y_OF_X","coefficients":["-1","-2","1/2"],"domain":["-3","6"],"label":"a=1/2"},
+      {"id":"limit","kind":"Y_OF_X","coefficients":["0","-3","3/4"],"domain":["-3","6"],"label":"a=3/4"}
+    ],"axisTickValues":{"x":["2"],"y":["-3"]},
+    "overlays":{"points":[{"id":"V","x":"2","y":"-3","coordinates":true},{"id":"I","x":"0","y":"-1","coordinates":true}]}},
+  "caption":"해설: a=1/2는 네 사분면을 지나며 경계 a=3/4는 원점을 통과한다.",
+  "accessibilityDescription":"최솟값 -3의 꼭짓점을 공유하는 두 포물선이 있으며 a=1/2의 y절편은 음수, 경계 a=3/4의 y절편은 영이다.",
+  "sourceQuote":"그래프가 모든 사분면을 지날 때",
+  "sourceConditions":[{"id":"boundary","condition":"y=a(x-2)²-3에서 0<a<3/4; a=1/2는 대표 예시, 3/4는 경계","mappedTo":["graphPlan.curves[0]","graphPlan.curves[1]","graphPlan.overlays.points"]}],
+  "newVisualInformation":["제3사분면 통과 여부가 y절편의 부호로 갈리는 경계"]
+}

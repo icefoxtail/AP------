@@ -1,0 +1,16 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 7, -21, 8],
+    "curves": [{"id": "f", "kind": "Y_OF_X", "coefficients": ["0", "-12", "2"], "domain": ["0", "6"], "label": "y=2x^2-12x"}],
+    "axisTickValues": {"x": ["3"], "y": ["-18"]},
+    "overlays": {"points": [{"id": "V", "x": "3", "y": "-18", "coordinates": true}]}
+  },
+  "caption": "해설: 두 근 2와 12를 계수로 대입하면 꼭짓점은 (3,-18)이다.",
+  "accessibilityDescription": "위로 열린 포물선의 가장 낮은 점 V(3,-18)을 나타낸 그래프이다.",
+  "sourceQuote": "이차함수 $y = ax^2 - bx$의 꼭짓점의 좌표를 구하면?",
+  "sourceConditions": [{"id": "derived", "condition": "a=2, b=12이므로 y=2x²-12x", "mappedTo": ["graphPlan.curves[0]", "graphPlan.overlays.points[0]"]}],
+  "newVisualInformation": ["완전제곱식으로 얻는 꼭짓점 V와 대칭축 위치"]
+}
