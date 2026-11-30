@@ -684,7 +684,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원호 AB의 양 끝을 잇는 현 AB와 그 수직이등분선 CD가 직각으로 만나고, AD=6과 CD=3이 표시되어 있다. 중심 O는 D 쪽의 CD 연장선 위에 놓인다.",
+    "solutionImageCaption": "원호 AB와 현 AB, 현의 수직이등분선 CD 및 AD=6, CD=3을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -730,7 +735,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "반지름 6 cm인 원 O에 반지름 OA와 OB, 선분 AB가 있고, AB의 중점 M에서 중심 O로 향한 점선 OM과 M의 직각 표식이 표시된다. 주어진 반지름 6 cm와 보조선 OM=3 cm가 보인다.",
+    "solutionImageCaption": "반지름 6 cm인 원 O에서 원 위의 점 A, B와 접는 선분 AB, 중점 M 및 점선 OM을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
