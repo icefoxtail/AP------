@@ -110,7 +110,7 @@ jobs:
       - name: Materialize only untracked package shards from the registered catalog
         id: package_shards
         if: steps.registered.outputs.publishable == 'true'
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: node archive/tools/build-archive2-catalog.mjs --package-only
 
       - name: Compare effective package and external dependency content with the live receipt
