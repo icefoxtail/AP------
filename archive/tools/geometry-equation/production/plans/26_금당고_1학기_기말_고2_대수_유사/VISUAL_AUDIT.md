@@ -1,0 +1,59 @@
+# 26_금당고_1학기_기말_고2_대수_유사 — Visual P/S audit (2026-11-30)
+
+## 범위와 권위
+
+- 원본 JS: `archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사.js` @ Git blob `b8c83e01d75197206219f5e9ee0f402f5462bb81`; 21문항, 42축. 현재 `standardCourse=대수` 확인. 현행 `content`, `choices`, `answer`, `solution`, `image`를 직접 확인.
+- 기준: `main` 72cd4dcaa0e7d4c817b689b530f4a9b84678b5ca; `AGENTS.md`, `archive/AGENTS.md`, `docs/agents/visual-svg.md`, `docs/agents/common.md`, `docs/agents/git-evidence.md`, `docs/agents/outcome-method-review.md`, `production/AUTHOR_GUIDE.md` 최신 원격 판본.
+- 충돌 검증: 2026-11-30 GitHub open PR 164건 중 163건의 변경 파일 3,830경로 조회. #956는 GitHub diff 422 발생으로 변경 경로 조회 불가(예외 기록); 확인된 경로에서 이 두 공식 폴더에 닿는 PR은 #3342뿐. #3342 변경 13개는 보존하고, 본 PR은 **그 기존 경로를 변경하지 않음**.
+- 본시험지의 `main` 공식 production/plans 폴더는 현재 404(기존 공식 plan 0); JS 옆 `26_금당고_1학기_기말_고2_대수_유사_plans/`은 **레거시 판정/plan**, 공식 production 폴더와 별개다.
+
+## 원본 자산 대조
+
+- 실제 원본 asset 폴더 목록: q04-problem.svg (`bf0f570d9c137a0812b1391b5a7953f9bf30a40c`); q15-problem.svg (`0a45493d415dd699d6d8e991157efe1fd6dd7605`); q19-problem.svg (`dd09ef919880fd80173c19df41b48feb25ba09a3`).
+- JS의 `image` 참조는 모두 존재하는 SVG를 가리킨다. 확인된 원본 PNG 0, SVG 3. SVG의 `title`/`desc`, 선·원 등 태그와 Git blob을 읽는 **정적 대조**를 수행했다. 글자가 아웃라인 경로여서 원본 실제 픽셀·라벨 겹침·가독성은 **NOT_RUN**, SVG 원본은 변경하지 않았다.
+
+## 전 문항 P/S 독립 판정 및 수학 검산
+
+`REQUIRED`: 문제를 해석할 필수 그림. `BENEFICIAL`: 풀이 관계를 크게 명확히 하는 그림. `EXEMPT`: 그림이 수식·본문을 반복하거나 문제 정답을 미리 드러냄. `#3342`는 열린 PR의 계획이며 병합·렌더 완료를 뜻하지 않는다.
+
+| qid | Problem (P) | Solution (S) | 수학 재계산·정답 대조 |
+| --- | --- | --- | --- |
+| q01 | EXEMPT: 코사인함수 식과 보기로 충분 | EXEMPT: 치역 [−6,2]와 주기 2π/3 직접 비교 | ① |
+| q02 | EXEMPT: 등차항의 차 | EXEMPT: 3d=12 | 4 |
+| q03 | EXEMPT: 사인법칙 반지름 계산 | EXEMPT: 2R=5/sin30° | 5 |
+| q04 | BENEFICIAL: ∠C와 두 변 배치, q04-problem.svg 유지; #3342 q04-P | BENEFICIAL: 높이·직각 추가; #3342 q04-S | 10√3 |
+| q05 | EXEMPT: 해의 구간을 문제 그림에 미리 표시하면 답 노출 | BENEFICIAL: sin 곡선과 수평선의 열린 두 교점; 신규 q05-S | π/3<x<2π/3 |
+| q06 | EXEMPT: 등비항 문턱값 | EXEMPT: 2⁸<500≤2⁹ | 8 |
+| q07 | EXEMPT: 시그마 선형성 | EXEMPT: 3·5−2·12 | −9 |
+| q08 | EXEMPT: 삼각함수 항등식 | EXEMPT: −cos²C=−1/3 | −1/3 |
+| q09 | EXEMPT: 등변사다리꼴 성질이 문장에 명시 | BENEFICIAL: 같은 두 대각선·150°; #3342 q09-S | 8 |
+| q10 | EXEMPT: 사인비 관계만으로 계산 | EXEMPT: a:b:c=1:3:3 및 코사인법칙 | 1/6 |
+| q11 | EXEMPT: 등비항과 제곱수열 | EXEMPT: 첫 항9/4, 공비4의 합 | (3/4)(4⁸−1) |
+| q12 | EXEMPT: 수열 곱의 항 계산 | EXEMPT: r=3, 3+27+243+2187 | 2460 |
+| q13 | EXEMPT: 직육면체 길이 조건이 문자식으로 완결 | EXEMPT: x=6, d²=9에서 부피162 | 162 |
+| q14 | EXEMPT: 합성함수 치역 구간 식으로 완결 | EXEMPT: sin은 [−π/3,π/3]에서 증가 | −2 |
+| q15 | BENEFICIAL: 끼인각과 두 변 배치, q15-problem.svg 유지; #3342 q15-P | BENEFICIAL: AM-GM 등호의 같은 변; #3342 q15-S | 8√3 |
+| q16 | EXEMPT: 약수 개수의 정수 계산 | EXEMPT: τ(n)=16의 최소 n 검산 | 120 |
+| q17 | EXEMPT: 등차수열 합과 절댓값 | EXEMPT: k=10,d=1,a_m=m−6 | 60 |
+| q18 | EXEMPT: 삼각함수 구간이 수식에 주어짐 | BENEFICIAL: 극댓값 2와 x=8의 최솟값 −2; #3342 q18-S | 13 |
+| q19 | BENEFICIAL: 대각선 교차·내접 사각형, q19-problem.svg 유지 | BENEFICIAL: CD=8, BD=√85 도출; #3342 q19-S | 2√51/3 |
+| q20 | EXEMPT: 유리함수 치역의 정수 합 | EXEMPT: 열린 경계 k<f<3k+10과 정수 개수 식 완결 | k=4 |
+| q21 | EXEMPT: 두 합성함수의 대칭·교점 조건이 식으로 완결 | EXEMPT: b∈{1,2,4}, 3<ab≤6에서 모든 경우 분리 | (4,1),(5,1),(6,1),(2,2),(3,2),(1,4) |
+
+- 축 분모: P 21 + S 21 = 42. P 필요 3, S 필요 6, EXEMPT 33; 각 행마다 근거를 별도로 기록했다. 수학 검산은 현행 발문과 해설·보기/정답을 독립 계산해 대조했으며 **확인 범위에서 새 수학 불일치 0건**. 별도의 블라인드 검수자 검증은 NOT_RUN.
+
+## 계획과 품질 상태
+
+- #3342에서 보호할 신규 공식 plan (7개): `q04-problem.plan.json`, `q04-solution.plan.json`, `q09-solution.plan.json`, `q15-problem.plan.json`, `q15-solution.plan.json`, `q18-solution.plan.json`, `q19-solution.plan.json`. 해당 PR은 draft이며 파일을 수정·복사하지 않았다.
+- #3342 7개 계획에 대해 JSON 구조의 `sourceConditions[].mappedTo`가 실제 plan 필드로 연결되는지 정적으로 확인했다. 13개 전체 합계 **mappedTo 57/57 경로 존재**, `newVisualInformation` 13/13 비어 있지 않음. 단 **최상위 `sourceQuote` 0/13 (FAIL)**: 기존 PR에서 추가 필요. 13개는 엔진 lint·실물 패리티를 이번 작업의 PASS로 이월할 수 없다.
+- 문제축 정답 선공개: 새로운 문제 plan을 작성하지 않았고 #3342의 문제축에 확정 답 수치를 넣지 않는 구조를 정적으로 검토했다. 수치/도형의 실제 렌더 패리티는 NOT_RUN.
+- 본 환경은 로컬 20GB 디스크가 가득 찼고 소스 clone은 `No space left on device`로 실패한 뒤 실행 환경이 unavailable로 전환되었다. 공식 `node archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs --shallow` / full 및 `production/render-plan.mjs` 실행 **NOT_RUN (ENV_BLOCKED)**. 실제 Chromium, SVG/PNG 출력, 학생 화면, 390px, A4, `DRAWN_FEATURE_PARITY` **NOT_RUN**. 과거 PR의 lint 보고를 이번 PASS로 세지 않는다.
+- 기존 시험지 JS·SVG·이미지·레거시 폴더·엔진·Windows 큐 변경 0. 손 SVG 생성 0.
+- 새 공식 후보 `q05-solution.plan.json`: sourceQuote `$0 \le x < 2\pi$일 때, 부등식` (원문 정확 포함, 24자), mappedTo 4/4 실제 필드, newVisualInformation 존재, JSON parse 정적 PASS. 그래프는 `INTERVAL_PI [0,2)`, 두 교점 `π/3,2π/3`과 열린 원, `y=√3/2`를 지정. 엔진 shallow/full·렌더는 위 ENV_BLOCKED로 아직 검증되지 않았으므로 **운영 품질 PASS 아님**.
+
+## 후속 필수 게이트
+
+1. #3342의 원문 그대로인 `sourceQuote` 13개를 원 소유 PR에서 보완하고 계획별 shallow/full lint 및 수학·정적 도형 관계를 재확인한다.
+2. 본 PR의 신규 plan이 있다면 공식 shallow/full lint, `render-plan.mjs`, 원본 대비 실제 SVG·PNG·390px·A4 검증을 수행해 오류를 고친다.
+3. 렌더 전후 기능 불일치·라벨 오류는 `ENGINE_CAPABILITY_PENDING`으로 qid/정확한 누락 기능을 기록한다. 검증 전엔 시각 PASS나 게시 완료를 선언하지 않는다.
+4. 정상 검증 후에만 draft 해제·병합·두 공식 폴더 원격 전체 Git blob SHA 일치를 확인한다.
