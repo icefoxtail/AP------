@@ -50,3 +50,9 @@ REQUIRED=문제 이해에 필수, BENEFICIAL=풀이 관계가 더 명확해짐, 
 
 - #3348 계획의 sourceQuote 7개, 실제 Chromium 렌더/선·점·수학 관계/학생 레이아웃·DRAWN_FEATURE_PARITY가 남았다. 공식 shallow/full 19/19 PASS 후에도 이 검증 부채는 유효하며, #3348 원 PR 변경 권한 없이 해당 경로는 보존한다.
 - 본 감사서는 P/S 감사 완료 증거이지만 SVG 출고·시각 완료 증거가 아니다. 신규 범위 PR은 Draft로 검토하고 렌더/패리티 완료 전 정상 운영 병합을 선언하지 않는다. 원격 main blob SHA는 병합이 이루어지기 전에는 검증 완료로 기록하지 않는다.
+
+## PLAN_ONLY 후속 정정 (2026-12-01)
+
+- 이후 #3348의 원 소유 브랜치가 `205a7dd4bd9c9f6bf0ad215e280d2dcef4b8f227`로 보완되었다. 본 문서 위의 **sourceQuote 0/7 누락**은 이전 head `4e5ac9723f5006306bd986c034bff100fa700922`의 결함 기록이며, 신규 head에서는 7개 모두 현행 JS의 `content` 또는 `solution` 문자열과 정확히 일치하는 12~40자 발췌다. `mappedTo` 34/34와 `newVisualInformation` 7/7도 확인했다.
+- 공식 `plan-lint.cjs --shallow` 7/7 OK 및 full 7/7 OK (FAIL 0, SKIP 0). 두 시험지의 #3348 계획 합계로는 19/19 각각 OK다. 최신 확인 `main` `1a1627b5b26adad629d347409b68c04deb305e32`에서 이 시험지 JS blob `ba369c04c863213be73786c559bf3227ff94f503`은 그대로다. #3348은 아직 Draft이며 `main` 반영으로 간주하지 않는다.
+- 원 SVG 대비 **생성 도판 패리티 / 실제 렌더 / 390px / A4 / 학생 화면 = NOT_RUN**, 따라서 `DRAWN_FEATURE_PARITY=PASS`가 아니다. PR의 렌더·패리티 병합 조건을 그대로 유지한다. 이 후속 정정은 기존 42축 독립 감사와 검산 결과를 바꾸지 않는다.

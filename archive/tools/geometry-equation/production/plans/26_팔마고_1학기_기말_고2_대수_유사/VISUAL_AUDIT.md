@@ -55,3 +55,10 @@ REQUIRED=그림으로 위치·구성 확인 필수, BENEFICIAL=결정적인 설�
 
 - 별도 #3348의 원본 12 JSON에 sourceQuote와 q21-S mappedTo를 바로잡고 전체 19개 **보완 후 재-lint** 및 렌더·1:1 DRAWN_FEATURE_PARITY 확인 필요. 기능 격차 q05-P의 엔진 capability도 소유 라인에서 해결해야 한다.
 - 이번 추가 q11-S는 실행형 plan이며 형식·수학 정적 품질은 PASS, **실제 렌더와 화면 품질은 OPEN**. 감사서·plan의 PR 제출은 작업 완료와 구분하며 시각·운영 병합/원격 blob 확인 전에는 Draft 유지한다.
+
+## PLAN_ONLY 후속 정정 (2026-12-01)
+
+- #3348 소유 브랜치 head `205a7dd4bd9c9f6bf0ad215e280d2dcef4b8f227`에서 누락된 `sourceQuote` 12개를 원문 그대로 보완했고, q21-S의 잘못된 `planeMarks.textLabels`를 실제 선언된 `planeMarks.expressionLabels`로 고쳤다. 위의 **sourceQuote 0/12 누락·mappedTo 66/67**은 이전 head `4e5ac9723f5006306bd986c034bff100fa700922`의 검사 기록이다. 새 head는 인용 12/12, 매핑 67/67, `newVisualInformation` 12/12이며 현행 JS 원문 대조 PASS다.
+- 공식 shallow/full plan-lint는 #3348 소유 계획 각각 12/12 OK, #3883 소유 q11-S는 각각 1/1 OK (모두 FAIL 0, SKIP 0). q11-S 인용은 문항 원문과 일치하고 매핑 4/4이며 `S_3=-37`, `S_4=-38`, 연속함수 꼭짓점 `x=11/3`과 자연수 정의역을 분리한 진술은 유효하다. `main` `1a1627b5b26adad629d347409b68c04deb305e32`의 이 시험지 JS blob `8c687f1e47e76bb37ed438fcd67bfc5bc8b38325`은 그대로다.
+- 현재 열린 PR 191건 중 이전 감사 후 신규·관련 32건의 변경 경로 재확인에서 #3348의 19계획과 #3883의 3파일 이외 대상 경로 중복은 없었다(31건 조회 성공, #956은 GitHub 422로 **EVIDENCE_DEBT**). 원본 q05 입체 타원 원판은 여전히 `ENGINE_CAPABILITY_PENDING: ELLIPTICAL_HANOI_DISK_IN_COMPOSITE`이다.
+- 렌더·생성 SVG/PNG·원본 대비 `DRAWN_FEATURE_PARITY`·390px·A4·학생 화면은 이번 **PLAN_ONLY** 후속에서 `NOT_RUN`. 두 PR은 Draft로 보존하며 기존 렌더·패리티 병합 조건을 충족한 것으로 주장하지 않는다. 기존 42축 감사의 수학 판정은 변경하지 않았다.
