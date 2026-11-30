@@ -493,6 +493,11 @@ window.questionBank = [
   },
   {
     "id": 12,
+    "image": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q12-problem-reviewed.svg",
+    "imageAlt": "좌표축에서 원점과 제2사분면의 P(-5,12)를 잇는 선분이 그려져 있다.",
+    "imageCaption": "원점 O에서 제2사분면의 주어진 점 P(-5,12)로 향하는 동경 OP.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고2_수학I_유사/q12-problem.plan.json",
     "category": "로그의 뜻과 성질",
     "standardCourse": "",
     "curriculum": "2015",

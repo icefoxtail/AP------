@@ -669,6 +669,10 @@ window.questionBank = [
   },
   {
     "id": 16,
+    "image": "assets/images/25_효천고_1학기_중간_고2_확률과통계_유사/q16-problem-reviewed.svg",
+    "imageAlt": "같은 크기의 정사각형 아홉 개가 3행 3열을 이룬다. 각 칸은 비어 있으며 빨간색과 파란색이 어느 칸에 놓이는지는 표시하지 않는다.",
+    "imageCaption": "합동인 정사각형 아홉 칸을 3행 3열로 배치한 색칠판이다.",
+    "imageSize": "full",
     "category": "순열과 조합 핵심 개념",
     "standardCourse": "확률과 통계",
     "curriculum": "2022",
@@ -710,7 +714,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_효천고_1학기_중간_고2_확률과통계_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_확률과통계_유사/q16-problem.plan.json"
   },
   {
     "id": 17,
