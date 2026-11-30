@@ -515,7 +515,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_기말_중3_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "중심각 b와 원주각 a가 각각 80도를 도형에 표시하였다.",
+    "solutionImageCaption": "해설: 중심각 b와 원주각 a가 각각 80도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -660,7 +665,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_기말_중3_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원주각 D=110도를 도형에 표시하였다.",
+    "solutionImageCaption": "해설: 원주각 D=110도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -756,7 +766,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_왕운중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_기말_중3_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "밑각 OAC=38도와 접현각 CAT=52도를 도형에 표시하였다.",
+    "solutionImageCaption": "해설: 밑각 OAC=38도와 접현각 CAT=52도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
