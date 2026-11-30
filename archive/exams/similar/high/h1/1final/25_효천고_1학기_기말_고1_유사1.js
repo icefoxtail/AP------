@@ -122,7 +122,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q04-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q4-solution.svg",
+    "solutionImageAlt": "수직선에 두 닫힌 끝점 -1과 -1/2 사이의 공통해 구간을 표시하고, 행 라벨로 공통해를 나타낸다.",
+    "solutionImageCaption": "두 일차부등식의 공통해는 -1≤x≤-1/2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,

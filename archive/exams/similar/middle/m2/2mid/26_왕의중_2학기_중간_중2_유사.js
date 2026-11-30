@@ -808,7 +808,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-202",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "서로 닮은 두 삼각뿔의 대응 꼭짓점과 대응 모서리 AB·A′B′, VC=12·V′C′=18, BC=6·B′C′=9 및 대응각 62°를 나타낸다.",
+    "solutionImageCaption": "서로 닮은 두 삼각뿔 V-ABC와 V′-A′B′C′의 대응 모서리 AB=8, A′B′=12, VC=12, V′C′=18, BC=6, B′C′=9와 대응각 62°를 보여 주는 해설 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

@@ -27,7 +27,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q1-solution.svg",
+    "solutionImageAlt": "풀이에서 선택한 한 사례의 수직선에 열린 끝점과 닫힌 끝점, 그 사이에 표시된 두 정수점이 보인다.",
+    "solutionImageCaption": "풀이에서 예시로 택한 a=1 사례의 수직선에 1<x≤3과 정수점 2, 3을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -201,7 +206,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사2/q07-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사2/q7-solution.svg",
+    "solutionImageAlt": "수직선에 −2, −1, 3, 4의 네 채운 점과 각 점의 값이 표시되어 있다.",
+    "solutionImageCaption": "조건을 만족하는 경우 수직선에 표시되는 네 정수점 −2, −1, 3, 4를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
