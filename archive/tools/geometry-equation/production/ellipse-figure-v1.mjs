@@ -17,7 +17,7 @@ export const FIGURE_CAPABILITY='ellipse-figure-v1';
 export const MODEL_VERSION='ELLIPSE_FIGURE_MODEL_v1',SPEC_VERSION='ELLIPSE_FIGURE_SPEC_v1',SVG_VERSION='ellipse-figure-svg-v1';
 const OBSERVER_SCRIPT=fileURLToPath(new URL('ellipse_figure_observer.py',import.meta.url));
 const PUBLICATION_VIEWPORT=Object.freeze({width:1440,height:1000});
-const PAD_UNITS=0.75,MARGIN_PX=34,COORD_MARGIN_X=140,COORD_MARGIN_Y=56,MAX_SCALE=40,MIN_SCALE=8,MAX_PLOT_W=460,MAX_PLOT_H=360;
+const PAD_UNITS=0.75,MARGIN_PX=34,COORD_MARGIN_X=140,COORD_MARGIN_Y=56,MAX_SCALE=40,MAX_NAME_LEADER_SCALE=100,MIN_SCALE=8,MAX_PLOT_W=460,MAX_PLOT_H=360;
 const FILL={LIGHT:'#eeeeee',MEDIUM:'#d8d8d8',NONE:'none'};
 const AXIS_INK='#444';
 const STYLE={
@@ -75,7 +75,7 @@ function validateAccessibleName(plan){
 }
 
 // --- conic (parabola, hyperbola, circle, ellipse; one `conic` or one or two `conics`) plans: a root `conic` field; the plan shape is checked here, every value in conic_figure.py -------------------------------
-const CONIC_TOP_KEYS=['capability','conic','conics','points','segments','polygons','lines','caption','sourceConditions','newVisualInformation','sourceQuote','arch','accessibilityDescription'];
+const CONIC_TOP_KEYS=['capability','conic','conics','points','segments','polygons','lines','caption','sourceConditions','newVisualInformation','sourceQuote','arch','accessibilityDescription','pointNameLeader'];
 const CONIC_POINT_KEYS={ORIGIN:['id','kind','label','coordinates'],FOCUS:['id','kind','label','coordinates','side','curve'],VERTEX:['id','kind','label','coordinates','side','curve'],
   CENTER:['id','kind','label','coordinates','curve'],POINT:['id','kind','x','y','label','coordinates'],
   ON_CONIC:['id','kind','x','y','branch','sign','label','coordinates','curve'],LINE_CONIC:['id','kind','line','which','label','coordinates','curve'],LINE_LINE:['id','kind','lines','label','coordinates'],
@@ -125,6 +125,11 @@ export function validateConicPlan(plan){
     ids.add(point.id);
     if(!(point.kind in CONIC_POINT_KEYS))bad('ELLIPSE_POINT_INVALID');
     onlyKeys(point,CONIC_POINT_KEYS[point.kind],'ELLIPSE_POINT_INVALID');
+  }
+  if(plan.pointNameLeader!==undefined){
+    if(!Array.isArray(plan.pointNameLeader)||plan.pointNameLeader.length>points.length||
+      plan.pointNameLeader.some(id=>typeof id!=='string')||new Set(plan.pointNameLeader).size!==plan.pointNameLeader.length||
+      plan.pointNameLeader.some(id=>!points.some(point=>point.id===id&&point.label!==false&&point.coordinates!==true)))bad('CONIC_POINT_NAME_LEADER_INVALID');
   }
   for(const segment of plan.segments??[]){
     onlyKeys(segment,SEGMENT_KEYS,'ELLIPSE_SEGMENT_INVALID');
@@ -209,7 +214,8 @@ export async function solveEllipseFigure(plan){
 function layoutOf(model){
   const bbox=model.bbox,roomPx=roomExtra.get(model)??0;
   const unitsW=(bbox.maxX-bbox.minX)+2*PAD_UNITS,unitsH=(bbox.maxY-bbox.minY)+2*PAD_UNITS;
-  const scale=Math.min(MAX_SCALE,MAX_PLOT_W/unitsW,MAX_PLOT_H/unitsH);
+  // A compact conic needs more room between its strokes, not just wider outer margins.
+  const scale=Math.min(model.pointNameLeader?.length?MAX_NAME_LEADER_SCALE:MAX_SCALE,MAX_PLOT_W/unitsW,MAX_PLOT_H/unitsH);
   if(!(scale>=MIN_SCALE))bad('ELLIPSE_FIGURE_TOO_LARGE');
   // a figure with coordinate labels gets a wider frame so the labels have free room beside the strokes
   const wide=(model.points??[]).some(point=>point.coordinates===true),MX=(wide?COORD_MARGIN_X:MARGIN_PX)+roomPx,MY=(wide?COORD_MARGIN_Y:MARGIN_PX)+roomPx;
@@ -405,8 +411,9 @@ export function placeLabels(entries,layout,obstacles,roomOpts={}){   // roomOpts
       for(const delta of entry.farCandidates){
         const box={x:r6(entry.centerX+delta.dx-entry.width/2),y:r6(entry.centerY+delta.dy-entry.height/2),width:entry.width,height:entry.height};
         if(blocked(box,entry))continue;
+        const leader=leaderFor(box,entry);if(leader===false)continue;
         const score=-delta.distance;
-        if(!best||score>best.score)best={box,score,leader:null};
+        if(!best||score>best.score)best={box,score,leader};
       }
     }
     if(!best&&entry.role==='point'&&entry.coordinates){
@@ -435,7 +442,7 @@ export function placeLabels(entries,layout,obstacles,roomOpts={}){   // roomOpts
         if(!best||score>best.score)best={box,score,leader,anchored};
       }
     }
-    if(!best&&roomOpts.room==='BEST'&&roomOpts.degrade){
+    if(!best&&!entry.nameLeader&&roomOpts.room==='BEST'&&roomOpts.degrade){
       // label-room best place: the candidate that touches the least (blocked boxes counted by area), kept with the shortfall recorded
       let pick=null;
       for(const delta of [...entry.candidates,...(entry.farCandidates??[])]){
@@ -780,6 +787,7 @@ function conicFigureSpec(plan,model){
     const text=source?.coordinates===true?`${row.id}(${exactTex(row.x.exact)},${exactTex(row.y.exact)})`:row.id;
     labels.push({key:`point-${row.id}`,role:'point',pointId:row.id,text,
       pointX:px,pointY:py,centerX:px,centerY:py,coordinates:source?.coordinates===true,
+      ...(plan.pointNameLeader?.includes(row.id)?{requiresLeader:true,nameLeader:true}:{}),
       candidates:groundLabels.has(row.id)
         ?labelCandidates({x:px,y:py},px,py-1).filter(delta=>delta.dy>0&&Math.abs(delta.dx)<=8)
         :labelCandidates({x:px,y:py},vertexPx.x,vertexPx.y,source?.coordinates===true),

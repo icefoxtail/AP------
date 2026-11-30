@@ -677,3 +677,38 @@ test('parabolic arch refuses loose geometry or coordinate cues',async()=>{
     await assert.rejects(solveEllipseFigure(plan),error=>String(error.message).includes(code),code);
   }
 });
+
+test('conic names keep their own visible leaders without revealing coordinates',async()=>{
+  const plan={...base(),caption:'타원의 초점과 원',accessibilityDescription:'원과 타원의 관계에서 두 초점에 이름을 붙였다.',
+    conics:[
+      {id:'e',kind:'ELLIPSE',center:['0','0'],aSquared:'4-2*sqrt(3)',bSquared:'2*sqrt(3)-3',major:'X'},
+      {id:'k',kind:'CIRCLE',center:['1-sqrt(3)','0'],rSquared:'1'}
+    ],
+    points:[{id:'F',kind:'FOCUS',curve:'e',side:1},{id:"F'",kind:'FOCUS',curve:'e',side:-1}],
+    pointNameLeader:['F',"F'"]
+  };
+  const model=await solveEllipseFigure(plan);
+  const rendered=await renderEllipseSvg({plan,model,identity,typographyPolicy:{...policy,baseFontPx:22}});
+  assert.equal((await auditEllipseSvg({plan,svg:rendered.svg})).status,'PASS');
+  assert.match(rendered.svg,/data-owner-point="F"/);
+  assert.ok(rendered.svg.includes("data-owner-point=\"F'\""));
+  assert.match(rendered.svg,/data-tex="F"/);
+  assert.doesNotMatch(rendered.svg,/data-tex="F\(/);
+  const withoutLeader=rendered.svg.replace(/<line id="leader-point-F"[^>]*\/>/,'');
+  const wrongOwner=rendered.svg.replace('data-owner-point="F"','data-owner-point="Q"');
+  const hidden=rendered.svg.replace('id="leader-point-F"','id="leader-point-F" opacity="0"');
+  for(const [svg,code] of [
+    [withoutLeader,'POINT_NAME_LEADER_MISSING:F'],
+    [wrongOwner,'MEASURE_LEADER_OWNER_MISMATCH:point-F'],
+    [hidden,'POINT_NAME_LEADER_HIDDEN:F']
+  ]){
+    assert.notEqual(svg,rendered.svg);
+    const audited=await auditEllipseSvg({plan,svg});
+    assert.equal(audited.status,'FAIL');
+    assert.ok(audited.errors.includes(code),JSON.stringify(audited.errors));
+  }
+  refused({...plan,pointNameLeader:['F','F']},'CONIC_POINT_NAME_LEADER_INVALID');
+  refused({...plan,pointNameLeader:['Q']},'CONIC_POINT_NAME_LEADER_INVALID');
+  refused({...plan,points:[{...plan.points[0],coordinates:true},plan.points[1]]},'CONIC_POINT_NAME_LEADER_INVALID');
+  refused({...plan,points:[{...plan.points[0],label:false},plan.points[1]]},'CONIC_POINT_NAME_LEADER_INVALID');
+});

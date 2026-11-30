@@ -1,9 +1,11 @@
 """Plane-figure marks: the POLAR_POINT construction op, the engine's mark primitives, and the independent observer with tamper cases.
 No Chrome here: labels are exercised by tests/plane-marks.test.mjs."""
+import hashlib
 import importlib.util
 import json
 import math
 import re
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -151,6 +153,29 @@ class ObserverTests(unittest.TestCase):
         result=build(spec)
         self.assertIsNotNone(re.search(r'<polyline\s(?:[^>]*\s)?id="r1"',result['svg']))
         self.assertNotIn('r1-sector',result['svg'])
+    def test_right_angle_square_keeps_ray_ownership_at_drawing_scale(self):
+        pts={'A':(-60,-25),'B':(60,-25),'C':(60,25),'D':(-60,25)}
+        edges=[seg('sAB',pts,'A','B'),seg('sBC',pts,'B','C'),seg('sCD',pts,'C','D')]
+        marks=[{'id':'rABC','refs':['A','B','C']},{'id':'rBCD','refs':['B','C','D']}]
+        spec=spec_of(pts,edges+[{**mark,'kind':'ANGLE_MARK','value':90} for mark in marks])
+        spec['viewport'].update(xMin=-105,xMax=105,yMin=-32.2,yMax=32.2,width=580,height=400)
+        spec['displayFacts']={'squareAngleIds':[mark['id'] for mark in marks]}
+        result=build(spec)
+        def observe(svg):
+            payload={'svg':svg,'points':pts,'rightAngles':marks,
+                     'transform':result['witness']['coordinateModel'],'fragments':{}}
+            blob=json.dumps(payload)
+            request={'wireVersion':'APMATH_VISUAL_WIRE_v1','canonicalBlob':blob,
+                     'objectSha256':'sha256:'+hashlib.sha256(blob.encode()).hexdigest()}
+            reply=subprocess.run([sys.executable,str(PRODUCTION/'primitive-observer-worker.py')],
+                                 input=json.dumps(request),capture_output=True,text=True,check=True)
+            self.assertEqual(json.loads(reply.stdout)['status'],'OK')
+            return json.loads(reply.stdout)['result']['errors']
+        self.assertEqual(observe(result['svg']),[])
+        damaged=re.sub(r'(<polyline id="rABC"[^>]* points="\S+ \S+ )[^,]+',r'\g<1>412',result['svg'],count=1)
+        self.assertNotEqual(damaged,result['svg'])
+        self.assertIn('RIGHT_ANGLE_RAY_OWNER_MISMATCH',observe(damaged))
+
     def test_engine_refuses_an_unknown_angle_style(self):
         _,objects=parallelogram()
         for row in objects:

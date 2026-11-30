@@ -1203,7 +1203,8 @@ def prepare(spec):
                 delta=turns[scores.index(max(scores))]
             if obj.get('outer') is True:delta=delta-2*math.pi if delta>0 else delta+2*math.pi
             pts=[(v[0]+tokens['angleArcRadius']*math.cos(start+delta*i/32),v[1]+tokens['angleArcRadius']*math.sin(start+delta*i/32)) for i in range(33)]
-            if oid in spec['displayFacts'].get('squareAngleIds',[]):
+            square=oid in spec['displayFacts'].get('squareAngleIds',[])
+            if square:
                 if abs(obj['value']-90)>1e-9:raise ValueError('SQUARE_REQUIRES_RIGHT_ANGLE')
                 size=obj.get('squareSize',tokens['rightAngleSize']);u=[(a[i]-v[i])/math.dist(a,v)*size for i in range(2)];w=[(b[i]-v[i])/math.dist(b,v)*size for i in range(2)]
                 pts=[(v[0]+u[0],v[1]+u[1]),(v[0]+u[0]+w[0],v[1]+u[1]+w[1]),(v[0]+w[0],v[1]+w[1])]
@@ -1275,7 +1276,8 @@ def prepare(spec):
                     label_reach=max(math.dist(a,v),math.dist(b,v)) if compact else rays   # (CL) a compact mark's label may stand as far out as the longer ray reaches
                     labels.append(mark_label(oid+'-label',oid,obj['labelText'],obj.get('labelKind','DEGREE'),anchor,{'wedgeSearch':{'vertex':list(v),'bisector':middle,'start':start,'delta':delta,'rMin':outer_radius+4.0,'rMax':max(outer_radius+12.0,min(outer_radius+44.0,.9*label_reach)),'rFar':max(outer_radius+12.0,.92*label_reach),'arcRadius':outer_radius,'farDistance':ANGLE_LABEL_FAR_DISTANCE_PX,**({'forceLeader':True} if obj.get('labelPlacement')=='LEADER' else {})},'gaps':(24,32,48,64),'leaderOwned':[oid+'-arc-'+str(k+1) for k in range(count)]}))
                 continue
-            primitive({'id':oid,'kind':'polyline','points':pts,'token':'secondaryShape' if 'squareSize' in obj else 'indicator','layer':60,'role':'indicator'},'curve')
+            primitive({'id':oid,'kind':'polyline','points':pts,'token':'secondaryShape' if 'squareSize' in obj else 'indicator','layer':60,'role':'indicator',
+                       **({'coordinatePrecision':12} if square else {})},'curve')
         elif kind=='DIMENSION_LINE':
             if not vp.equal:raise ValueError('DIMENSION_REQUIRES_EQUAL_UNITS')
             p,q=vp.screen(value['from']),vp.screen(value['to']);style=obj.get('style','BAR')

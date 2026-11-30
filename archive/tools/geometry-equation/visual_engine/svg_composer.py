@@ -7,7 +7,7 @@ from .style_tokens import load
 from .label_layout import Box,segment_hits_box,measured_tick_ink,tick_callout_offsets,tick_leader_endpoint
 
 def esc(value):return html.escape(str(value),quote=True)
-def num(value):return f'{value:.9f}'.rstrip('0').rstrip('.') or '0'
+def num(value,precision=9):return f'{value:.{precision}f}'.rstrip('0').rstrip('.') or '0'
 
 def callout_leader_end(box,start,center):
     dx,dy=center[0]-start[0],center[1]-start[1]
@@ -123,7 +123,9 @@ def compose(prepared,layout,viewport,fragments=None):
         elif kind=='line':
             svg=f'<line {attrs} x1="{num(p["from"][0])}" y1="{num(p["from"][1])}" x2="{num(p["to"][0])}" y2="{num(p["to"][1])}"/>'
         elif kind in {'polyline','polygon'}:
-            svg=f'<{kind} {attrs} points="'+ ' '.join(num(x)+','+num(y) for x,y in p['points'])+'"/>'
+            # Right-angle endpoints need extra screen precision before the independent source-space owner check.
+            precision=p.get('coordinatePrecision',9)
+            svg=f'<{kind} {attrs} points="'+ ' '.join(num(x,precision)+','+num(y,precision) for x,y in p['points'])+'"/>'
         elif kind=='path':svg=f'<path {attrs} d="{esc(p["d"])}"/>'
         else:raise ValueError('UNKNOWN_COMPOSER_PRIMITIVE')
         layers.append((p['layer'],index,svg))
