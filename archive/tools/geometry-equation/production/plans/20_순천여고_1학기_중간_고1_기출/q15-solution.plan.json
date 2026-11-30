@@ -1,0 +1,25 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 자연수",
+        "pieces": [{ "lo": { "value": "11/2", "state": "CLOSED" }, "hi": null }],
+        "integerPoints": { "range": ["5", "10"] }
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "자연수 k의 최솟값" },
+  "caption": "x+y=3이면 x²+y²≥9/2이므로 k−1≥9/2, 즉 k≥11/2이다. 조건을 만족하는 첫 자연수는 6이다.",
+  "accessibilityDescription": "수직선에 11/2부터 오른쪽으로 이어진 닫힌 구간과 조건에 맞는 자연수 6, 7, 8, 9, 10이 표시되어 있다. 첫 자연수는 6이다.",
+  "sourceConditions": [
+    { "id": "s1", "condition": "x²+y²≥(x+y)²/2=9/2이므로 k≥11/2이다.", "mappedTo": ["numberLine.rows[0].pieces[0]"] },
+    { "id": "s2", "condition": "자연수 k의 최솟값은 6이다.", "mappedTo": ["numberLine.rows[0].integerPoints"] }
+  ],
+  "newVisualInformation": [
+    "실수 경계 11/2를 포함하는 반직선과 정수 격자의 차이를 나타낸다.",
+    "5는 제외하고 6부터 자연수가 가능하다는 결론을 점으로 확인한다."
+  ]
+}
