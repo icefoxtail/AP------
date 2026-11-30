@@ -527,7 +527,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "sourceQid": 13,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_제일고_1학기_기말_고2_대수.js#q13"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_제일고_1학기_기말_고2_대수.js#q13",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사2/q13-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_제일고_1학기_기말_고2_대수_유사2/q13-solution.svg",
+    "solutionImageAlt": "B에서 C까지 8, C에서 A까지 10, A에서 B까지 14인 둔각삼각형의 변 길이를 해설 도식으로 제시한다.",
+    "solutionImageCaption": "해설에서 사인비 4:5:7과 둘레 32로 구한 세 변 8,10,14의 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

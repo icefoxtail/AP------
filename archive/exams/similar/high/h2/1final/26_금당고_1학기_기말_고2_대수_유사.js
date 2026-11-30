@@ -221,7 +221,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-101",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사/q05-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사/q5-solution.svg",
+    "solutionImageAlt": "0부터 2π 직전까지의 사인 곡선과 높이 √3/2인 수평선이 π/3과 2π/3에서 만난다. 두 교점은 열린 원으로 표시되고 그 사이에서만 곡선이 위에 있다.",
+    "solutionImageCaption": "0≤x<2π에서 sin x가 √3/2보다 큰 구간은 π/3과 2π/3 사이이며, 두 교점은 포함되지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
