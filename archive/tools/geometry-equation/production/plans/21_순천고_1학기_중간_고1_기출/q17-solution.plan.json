@@ -1,0 +1,25 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{ "coefficients": ["1", "2", "1"] }],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-3.5, 1.5],
+    "viewport": [-3.6, 1.6, -1, 5],
+    "requiredPoints": [{ "id": "T", "x": "-1", "y": "0" }],
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "pointNames": { "T": "T" },
+  "sourceQuote": "해가 오직 한 쌍 $x=b$, $y=c$만 가질 때",
+  "caption": "두 해 x, y가 보조 방정식 t²+2t+(3−a)/2=0의 근이다. a=1이면 (t+1)²=0이 되어 그래프가 -1에서 x축에 한 번만 닿는다.",
+  "accessibilityDescription": "위로 열린 포물선 y=x²+2x+1이 x축의 T(-1,0)에 한 번만 접한다. 이 접촉은 x와 y가 같은 값 -1이 되는 중근 상황을 설명한다.",
+  "sourceConditions": [
+    { "id": "sum-product", "condition": "x+y=-2와 xy=(3-a)/2에서 보조 이차방정식 t²+2t+(3-a)/2=0을 얻는다.", "mappedTo": "graphPlan.pieces[0].coefficients" },
+    { "id": "double-root", "condition": "순서쌍이 하나이면 두 근이 같아 x=y=-1, a=1이므로 보조식은 (t+1)²이다.", "mappedTo": "graphPlan.requiredPoints[0]" },
+    { "id": "contact", "condition": "(t+1)²은 x축의 -1에서 중근으로 접하며 두 실수 값이 나뉘지 않는다.", "mappedTo": "graphPlan.pieces[0].coefficients" }
+  ],
+  "newVisualInformation": [
+    "보조 이차방정식이 중근을 가질 때 포물선이 x축을 한 점에서 접한다는 관계를 보여 준다.",
+    "이차식의 반복근 -1을 실제 곡선 위 점 T로 표시하고 서로 다른 두 순서쌍이 사라지는 까닭을 설명한다."
+  ]
+}
