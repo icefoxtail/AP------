@@ -1,0 +1,29 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {"x":10,"y":10}, {"x":12,"y":12}, {"x":14,"y":14},
+      {"x":16,"y":16}, {"x":20,"y":20}, {"x":10,"y":14},
+      {"x":12,"y":15}, {"x":14,"y":18}, {"x":18,"y":20},
+      {"x":15,"y":12}, {"x":16,"y":14}, {"x":18,"y":15}
+    ],
+    "xRange": ["8", "22"],
+    "yRange": ["8", "22"],
+    "xStep": "2",
+    "yStep": "2",
+    "labelEvery": 2,
+    "xTitle": "1학기(시간)",
+    "yTitle": "2학기(시간)",
+    "grid": true,
+    "equalUnits": true,
+    "diagonal": true
+  },
+  "caption": "문제 그림: 학생 12명의 1학기와 2학기 봉사 시간 산점도 및 두 학기가 같은 기준선 y=x.",
+  "accessibilityDescription": "열두 학생의 두 학기 봉사 시간 자료가 좌표점으로 놓였고, 두 시간이 같은 경우를 알려 주는 점선이 있다.",
+  "sourceConditions": [
+    {"id":"data","condition":"다음 산점도는 어느 동아리 학생 $12$명의 1학기 봉사활동 시간($x$시간)과 2학기 봉사활동 시간($y$시간)을 조사하여 나타낸 것이다.","mappedTo":["chart.points","chart.xTitle","chart.yTitle"]},
+    {"id":"individual","condition":"(단, 점이 겹치는 경우는 없다.)","mappedTo":["chart.points"]}
+  ],
+  "newVisualInformation": ["12쌍의 정해진 좌표 분포와 두 학기 시간이 같은 y=x 기준선을 보이되 조건에 대한 정답 개수를 드러내지 않는다."]
+}

@@ -1,0 +1,39 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"POLAR_POINT","inputs":["O","B"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"40"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"Q","op":"TRANSLATE_POINT","inputs":["B"],"args":{"dx":{"kind":"integer","value":"0"},"dy":{"kind":"integer","value":"10"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"lAC","op":"LINE_THROUGH","inputs":["A","C"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"lBD","op":"LINE_THROUGH","inputs":["B","Q"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"D","op":"LINE_INTERSECTION","inputs":["lAC","lBD"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"circ","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"10"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["O","A","B","C","D"],
+  "displayLines": [],
+  "displayCircles": ["circ"],
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]}, {"id":"sAC","refs":["A","C"]},
+    {"id":"sCD","refs":["C","D"]}, {"id":"sBC","refs":["B","C"]},
+    {"id":"sBD","refs":["B","D"]}, {"id":"sOC","refs":["O","C"],"dashed":true}
+  ],
+  "rightAngles": [{"id":"rB","refs":["O","B","D"]}],
+  "planeMarks": {"angles":[
+    {"id":"central","refs":["B","O","C"],"value":40,"label":"40","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"tangentAngle","refs":["C","B","D"],"value":20,"label":"20","factRole":"CONCLUSION"}
+  ]},
+  "caption": "해설 그림: 반원의 2/9인 호 BC에 대한 중심각은 40도이며, 접현각 CBD는 20도이다.",
+  "accessibilityDescription": "중심각 BOC 40도와 점 B에서 접선과 현이 이루는 각 CBD 20도를 함께 표시하고, 두 각의 2 대 1 관계를 보여 준다.",
+  "sourceConditions": [
+    {"id":"forty","condition":"호 $\\overparen{BC}$의 중심각의 크기는","mappedTo":["mathPlan.nodes","planeMarks.angles"]},
+    {"id":"tangentAngle","condition":"접선과 현이 이루는 각의 성질에 의하여 $\\angle CBD$의 크기는","mappedTo":["planeMarks.angles","rightAngles"]}
+  ],
+  "newVisualInformation": ["중심각 BOC의 40도 표식과 접선-현 각 CBD의 20도 표식으로 원주각과 접현각의 절반 관계를 시각화한다."],
+  "sourceQuote": "접선과 현이 이루는 각의 성질에 의하여"
+}
