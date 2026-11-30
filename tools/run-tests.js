@@ -210,6 +210,7 @@ const jsTestTimeout = file => file === 'archive2-compose-scope.test.js' || file 
 // CI invokes this runner, so both the verifier syntax gate and its ESM test
 // become blocking checks on every normal test run.
 const requiredCommands = [
+  { label: 'archive/tools/pipeline-core/tests/production-artifacts.test.mjs', args: ['--test', 'archive/tools/pipeline-core/tests/production-artifacts.test.mjs'], timeout: 180000 },
   { label: 'archive/tools/r2e/tests/lean.test.mjs', args: ['--test', 'archive/tools/r2e/tests/lean.test.mjs'], timeout: 180000 },
   { label: 'tests/archive-m2s1-current-definition-application.test.mjs', args: ['--test', 'tests/archive-m2s1-current-definition-application.test.mjs'], timeout: 300000 },
   { label: 'tests/archive-m2s1-prerequisite-existing-application.test.mjs', args: ['--test', 'tests/archive-m2s1-prerequisite-existing-application.test.mjs'], timeout: 300000 },
