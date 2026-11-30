@@ -991,7 +991,9 @@ window.questionBank = [
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2final/25_신흥중_2학기_기말_중1_유사_plans/q18-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m1/2final/25_신흥중_2학기_기말_중1_유사_plans/q18-solution.plan.json",
-    "image": "assets/images/25_신흥중_2학기_기말_중1_유사/q18.svg",
+    "image": "assets/images/25_신흥중_2학기_기말_중1_유사/q18-relative-readable-20261130.svg",
+    "imageAlt": "A반(실선)과 B반(점선)의 컴퓨터 사용 시간 상대도수분포다각형이다. A반의 상대도수는 2시간 이상 4시간 미만부터 2시간 간격으로 0.10, 0.25, 0.35, 0.20, 0.10이고, B반은 같은 계급 순서로 0.05, 0.15, 0.30, 0.35, 0.15이다.",
+    "imageScale": 100,
     "solutionImage": null,
     "points": 5
   },
