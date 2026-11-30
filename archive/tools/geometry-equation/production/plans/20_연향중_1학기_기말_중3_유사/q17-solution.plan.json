@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      4,
+      -20,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=-3x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "12",
+          "3"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=3(x+2)^2-5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "-5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "x축 대칭 후 왼쪽 2 아래 5 이동한 꼭짓점을 명시한다.",
+  "accessibilityDescription": "원점 꼭짓점의 아래로 열린 포물선이 반사와 이동을 거쳐 위로 열린 꼭짓점 (−2,−5)의 포물선이 된다.",
+  "sourceQuote": "이차함수 $y = -3x^2$의 그래프와 $x$축에 대하여 대칭이고, $x$축의 방향으로 $-2$만큼, $y$축의 방향으로 $-5",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-3x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=3(x+2)^2-5",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "x축 대칭 후 왼쪽 2 아래 5 이동한 꼭짓점을 명시한다."
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      10,
+      -3,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "9"
+        ],
+        "label": "y=-x^2+8x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "15",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "5",
+          "y": "15",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "4",
+          "y": "16",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "축 x=4에 대칭인 내접 직사각형의 최적 가로 2, 세로 15를 대조한다.",
+  "accessibilityDescription": "둘레가 최대일 때 포물선 위 A(3,15), D(5,15) 아래 B,C가 있어 세로 길이는 15이다.",
+  "sourceQuote": "아래 그림과 같이 두 점 $\\text{A}, \\text{D}$는 직선 $x = 4$를 축으로 하는 이차함수 $y = -x^2 + ",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-x^2+8x",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "점 사이 연결 및 문제의 도형 구조",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "축 x=4에 대칭인 내접 직사각형의 최적 가로 2, 세로 15를 대조한다."
+  ]
+}

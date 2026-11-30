@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=x^2-6x+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "OC",
+          "from": "O",
+          "to": "C"
+        },
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "CB",
+          "from": "C",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "두 x절편 중 A의 선택에 따라 삼각형의 밑변이 1 또는 5가 된다.",
+  "accessibilityDescription": "원점 O와 y절편 B에 대해 x절편 A 또는 C를 잡아 두 가지 삼각형을 비교한다.",
+  "sourceQuote": "이차함수 $y = x^2 - 6x + 5$의 그래프의 $x$절편을 $A$, 그래프와 $y$축의 교점을 $B$, 원점을 $O$라고 ",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=x^2-6x+5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "점 사이 연결 및 문제의 도형 구조",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "두 x절편 중 A의 선택에 따라 삼각형의 밑변이 1 또는 5가 된다."
+  ]
+}
