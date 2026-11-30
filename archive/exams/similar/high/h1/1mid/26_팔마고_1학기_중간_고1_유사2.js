@@ -210,7 +210,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고1_유사2/q04-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고1_유사2/q4-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 y=-2(x-2)²-1의 꼭짓점은 (2,-1)이고 그래프 전체가 x축 아래에 놓여 교점이 없다.",
+    "solutionImageCaption": "해설: 최대 정수 k=-4를 넣으면 아래로 열린 포물선의 꼭짓점 V(2,-1)조차 x축 아래에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,

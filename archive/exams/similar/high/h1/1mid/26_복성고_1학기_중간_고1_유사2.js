@@ -49,7 +49,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q01-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q1-solution.svg",
+    "solutionImageAlt": "이차함수 그래프와 보기의 세 직선을 함께 그렸으며 접점 두 개와 x축의 다른 교점이 실제 점으로 표시된다.",
+    "solutionImageCaption": "포물선 y=(x−2)²−1은 y=−1과 (2,−1)에서, y=2x−6과 (3,0)에서 접하지만 y=0과 두 점에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -349,7 +354,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q07-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q7-solution.svg",
+    "solutionImageAlt": "수직선에 1부터 17/4까지의 닫힌 구간과 그 안에 든 정수 1,2,3,4 네 점이 표시되어 있다.",
+    "solutionImageCaption": "첫째 포물선의 교점 조건 k≥1과 둘째 포물선의 교점 조건 k≤17/4의 공통 정수는 1,2,3,4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -659,7 +669,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q13-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q13-solution.svg",
+    "solutionImageAlt": "꼭짓점 (8,−16)과 x절편 (4,0),(12,0), 주어진 함수값을 갖는 점 (3,9)을 실제 포물선 위에 표시하였다.",
+    "solutionImageCaption": "y=(x−8)²−16은 양의 두 영점 4,12를 갖고 f(3)=9이므로 두 근의 합은 16이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -1182,7 +1197,13 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q23-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선에서 꼭짓점 x=2와 두 구간 [0,3],[2,5]의 비교점 x=0,3,5가 실제 곡선 위에 표시된다.",
+    "solutionImageCaption": "f(x)=−(x−2)²+25/3의 축은 x=2이며, [0,3]의 왼쪽 끝과 [2,5]의 오른쪽 끝에서 각각 최솟값을 얻는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 24,
