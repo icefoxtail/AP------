@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 8, -1, 14],
+    "curves": [
+      {"id": "L", "kind": "LINE", "coefficients": ["12", "-2"], "domain": ["0", "6"], "color": "BLUE", "label": "y=-2x+12"},
+      {"id": "B", "kind": "LINE", "coefficients": ["0", "0"], "domain": ["0", "6"], "hideLabel": true, "style": "DASHED"}
+    ],
+    "axisTickValues": {"x": ["6"], "y": ["12"]},
+    "overlays": {
+      "points": [{"id": "O", "x": "0", "y": "0", "coordinates": false}, {"id": "X", "x": "6", "y": "0", "coordinates": true}, {"id": "Y", "x": "0", "y": "12", "coordinates": true}],
+      "segments": [{"id": "OX", "from": "O", "to": "X"}, {"id": "OY", "from": "O", "to": "Y"}]
+    }
+  },
+  "caption": "해설: a=10을 대입한 직선의 두 절편으로 삼각형 넓이 36을 확인한다.",
+  "accessibilityDescription": "직선 y=-2x+12가 x축의 6과 y축의 12를 지나며 두 축과 직각삼각형을 이룬다.",
+  "sourceQuote": "그래프와 $x$축, $y$축으로 둘러싸인 도형의 넓이가 $36$",
+  "sourceConditions": [
+    {"id": "line", "condition": "a=10인 해설 사례의 직선 y=-2x+12", "mappedTo": ["graphPlan.curves[0]", "graphPlan.overlays.points"]},
+    {"id": "area", "condition": "두 축의 절편은 6, 12이고 삼각형 넓이는 36", "mappedTo": ["graphPlan.axisTickValues", "graphPlan.overlays.segments"]}
+  ],
+  "newVisualInformation": ["두 절편이 만드는 직각삼각형과 넓이 식 6×12÷2의 대응"]
+}
