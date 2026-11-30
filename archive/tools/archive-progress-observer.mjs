@@ -190,7 +190,7 @@ export async function executeOnce({api,getEvidence,historyPages=1,registrationWo
    if(key&&record)observations[key]=record;
    if(kind==='registration')registrations.push({...r,inputSha:r.sha,registeredSha:proof?.sourceSha,
     proof,proofReason:record?.reason||'현재 실행 차수 증거 없음'});
-   else releases.push({...r,proof,sha:r.sha});
+   else releases.push({...r,proof,sha:proof?.deploymentJobVerified===true?proof.sourceSha:r.sha});
   }
  }
  const apiCompare=async(base,head)=>{
