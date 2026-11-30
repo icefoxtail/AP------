@@ -365,7 +365,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AB=6 cm, AC=8 cm, ∠B=60°를 나타낸 그림이다. A에서 전체 변 BC에 내린 수선의 발 H와 풀이에서 계산한 선분 BH, AH 및 전체 BC의 관계가 표시되어 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 변 AB의 길이 6 cm, 변 AC의 길이 8 cm, 각 B의 크기 60도가 표시되어 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -512,7 +517,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "이등변삼각형 ABC에서 AB=AC, 밑각 B=75°, 전체 밑변 BC=6√2가 표시되어 있다. 수선의 발 D와 선분 AD 위의 E, 그리고 전체 선분 BD=3√2와 선분 BE=6이 풀이 관계에 맞게 표시되어 있다.",
+    "solutionImageCaption": "각 B=75°, 전체 밑변 BC=6√2인 이등변삼각형 ABC에서 전체 선분 BD=3√2, 선분 BE=6과 AB=6+6√3을 나타낸 해설 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -608,7 +618,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q13-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원 O에서 현의 양끝을 L과 R, 현의 중점을 M으로 표시했다. 중심 O에서 현에 내린 수선 OM=8 cm, 전체 현 LR=12 cm, 반지름 OR이 보인다.",
+    "solutionImageCaption": "원 O의 전체 현 LR=12 cm와 현의 중점 M, 중심에서 현에 내린 수선 OM=8 cm, 반지름 OR을 나타낸 해설 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -699,7 +714,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원 O의 현 AB와 반지름 OC가 M에서 수직으로 만난다. 전체 선분 AM은 8 cm, 선분 CM은 4 cm로 표시되어 있으며 OA는 원의 반지름이다.",
+    "solutionImageCaption": "원 O의 현 AB와 반지름 OC가 M에서 수직으로 만나며, 전체 선분 AM=8 cm와 CM=4 cm가 표시된 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -1038,7 +1058,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "두 지점 A와 B에서 열기구 C를 올려본 각이 각각 45°와 60°이고, 지면 위 두 지점 사이 AB=60 m를 나타낸 그림이다. C에서 지면 AB에 내린 수선의 발 H와 높이 CH를 함께 표시한다.",
+    "solutionImageCaption": "두 지점 A와 B에서 하늘의 열기구 C를 올려본 각이 각각 45도와 60도로 표시되어 있고, A와 B 사이의 거리는 60미터로 주어져 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1077,7 +1102,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원호 위 세 점 A, B, C를 잇는 현 AB와 BC, 각 현의 중점 M과 N, 그리고 현의 수직이등분선 OM과 ON이 만나는 원의 중심 O를 나타낸 그림이다.",
+    "solutionImageCaption": "깨진 원호 위 세 점에서 현의 수직이등분선으로 중심을 찾는 작도",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
