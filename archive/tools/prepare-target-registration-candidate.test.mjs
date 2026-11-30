@@ -233,94 +233,18 @@ test('accepts legacy H15-M1 display alias only with matching ROOT roster scope a
   }
 });
 
-test('preserves only the ROOT/R1-bound seven H15-M1 binding-pending PT/TPL fields as manual without changing source values', () => {
-  const root = process.cwd();
-  const examUid = '24_강남여고_1학기_중간_고2_대수';
-  const productionRelativePath = `archive/exams/original/high/h2/1mid/${examUid}.js`;
-  const r1EvidencePath = `archive/analysis/h2-intake-batch01-20261009/${examUid}/R1.evidence.r1_10.20261009.rev6.bound.json`;
-  const sourceBytes = fs.readFileSync(productionRelativePath);
-  const sourceRawSha256 = crypto.createHash('sha256').update(sourceBytes).digest('hex');
-  const sourceGitBlobSha1 = crypto.createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${sourceBytes.length}\0`), sourceBytes])).digest('hex');
-  const sourceContext = { window: {}, console: { log() {}, warn() {}, error() {} } };
-  sourceContext.globalThis = sourceContext;
-  vm.createContext(sourceContext);
-  vm.runInContext(sourceBytes.toString('utf8'), sourceContext, { filename: productionRelativePath, timeout: 5000 });
-  const bank = sourceContext.window.questionBank || sourceContext.window.questions || sourceContext.questionBank || sourceContext.questions;
-  const evidenceBytes = fs.readFileSync(r1EvidencePath);
-  const evidenceSha256 = crypto.createHash('sha256').update(evidenceBytes).digest('hex');
-  const evidence = JSON.parse(evidenceBytes.toString('utf8'));
-  const admission = {
-    schemaVersion: 'ROOT_TARGET_REGISTRATION_META_BINDING_PENDING_ADMISSION_V1',
-    examUid,
-    sourceRawSha256,
-    sourceGitBlobSha1,
-    questionCount: 25,
-    r1EvidencePath,
-    r1EvidenceSha256: evidenceSha256,
-    qids: [9, 17, 18, 19, 20, 21, 24],
-    fieldNames: ['problemTypeKey', 'templateKey'],
-    disposition: 'PRESERVE_CURRENT_VALUES_AS_MANUAL_REVIEW_PENDING',
-  };
-  const assignment = {
-    examUid, artifactRawSha256: sourceRawSha256, validatorRawBufferBlobSha1: sourceGitBlobSha1,
-    r1EvidencePath, r1EvidenceSha256: evidenceSha256,
-  };
-  const evidenceBinding = { relative: r1EvidencePath, evidenceSha256, evidence };
-  const verify = (authorityAdmission = admission, rosterAdmission = admission, extra = {}) => verifyBoundR1MetaBindingPendingAdmission({
-    authorityAdmission, rosterAdmission, assignment, examUid, sourceRawSha256, sourceGitBlobSha1, r1EvidenceBinding: evidenceBinding, bank, ...extra,
-  });
-  const admitted = verify();
-  assert.deepEqual(admitted.map(row => row.qid), admission.qids);
-  const sourceFile = core.normalizeFile(productionRelativePath.replace(/^archive\/exams\//, ''));
-  const identityRows = makeTargetIdentityRows(sourceFile, bank);
-  const outputRows = makeTargetMetadataRows({ sourceFile, bank, identityRows, r1EvidencePath, r1MetaBindingPendingRows: admitted });
-  const pendingQids = new Set(admission.qids);
-  let sourceNullRows = 0;
-  for (const [index, question] of bank.entries()) {
-    const qid = index + 1;
-    const output = outputRows[index];
-    assert.equal(output.problemTypeKey, question.problemTypeKey ?? null);
-    assert.equal(output.templateKey, question.templateKey ?? null);
-    assert.equal(output.standardCourse, question.standardCourse);
-    assert.equal(output.standardUnitKey, question.standardUnitKey);
-    assert.equal(output.standardUnit, question.standardUnit);
-    assert.equal(output.subUnitKey, question.subUnitKey ?? null);
-    assert.equal(output.subUnit, question.subUnit);
-    assert.equal(output.conceptClusterKey, question.conceptClusterKey ?? null);
-    assert.equal(output.difficultyBucket, question.difficultyBucket ?? null);
-    if (question.problemTypeKey == null) {
-      sourceNullRows += 1;
-      assert.equal(output.fieldStatus.problemType, 'manual_review_pending');
-    }
-    if (question.templateKey == null) assert.equal(output.fieldStatus.template, 'manual_review_pending');
-    if (pendingQids.has(qid)) {
-      assert.equal(output.fieldStatus.problemType, 'manual_review_pending');
-      assert.equal(output.fieldStatus.template, 'manual_review_pending');
-    }
-  }
-  assert.equal(sourceNullRows, 18);
-
-  const wrong = (field, value) => ({ ...admission, [field]: value });
-  for (const [field, value] of [
-    ['examUid', '24_다른여고_1학기_중간_고2_대수'],
-    ['sourceRawSha256', '0'.repeat(64)],
-    ['sourceGitBlobSha1', '0'.repeat(40)],
-    ['r1EvidencePath', 'archive/analysis/stale-evidence.json'],
-    ['r1EvidenceSha256', '0'.repeat(64)],
-    ['qids', [9, 17, 18, 19, 20, 21]],
-    ['fieldNames', ['problemTypeKey']],
-  ]) {
-    const changed = wrong(field, value);
-    assert.throws(() => verify(changed, changed), /ROOT_R1_META_BINDING_PENDING_/ , field);
-  }
-  assert.throws(() => verify(admission, { ...admission, sourceRawSha256: '0'.repeat(64) }), /ROOT_R1_META_BINDING_PENDING_SCOPE_ROW_MISMATCH/);
-  const changedBank = bank.map(question => ({ ...question }));
-  changedBank[8].problemTypeKey = 'PT_MUTATED';
-  assert.throws(() => verify(admission, admission, { bank: changedBank }), /ROOT_R1_META_BINDING_PENDING_SOURCE_VALUE_PARITY_FAIL/);
-});
-
-test('preserves only the ROOT/R1-bound q16 and seven qid projection-pending PT/TPL scopes for exams 07/09', () => {
+test('preserves ROOT/R1-bound PT/TPL values and rejects changes outside the approved scope', () => {
+  // Fixed hashes identify reviewed source scope. Rows and review evidence here are synthetic.
   const cases = [
+    {
+      examUid: '24_강남여고_1학기_중간_고2_대수',
+      sourceRawSha256: '7682d45aa112f60403a32f1333def73d8598dfc12715a17a3726b708d40c469f',
+      sourceGitBlobSha1: '829ee06ee6275c5106db0cd5286e0f2db42f8a01',
+      questionCount: 25,
+      qids: [9, 17, 18, 19, 20, 21, 24],
+      axisStatus: 'PASS_WITH_BINDING_PENDING',
+      projectionStatus: 'BINDING_PENDING',
+    },
     {
       examUid: '23_매산여고_1학기_중간_고2_수학I',
       sourceRawSha256: '339ef62e6a0e163f70a37251d1419c39469c0bf9e8a138242b3fc04448451eb9',
@@ -406,9 +330,14 @@ test('preserves only the ROOT/R1-bound q16 and seven qid projection-pending PT/T
       assert.equal(output.fieldStatus.problemType, 'manual_review_pending');
       assert.equal(output.fieldStatus.template, 'manual_review_pending');
     }
-    for (const qid of [1, 2, 3, 4, 5, 6].filter(qid => !scope.qids.includes(qid))) {
-      assert.equal(outputRows[qid - 1].fieldStatus.problemType, 'manual_review_pending');
-      assert.equal(outputRows[qid - 1].fieldStatus.template, 'manual_review_pending');
+    for (const [index, question] of bank.entries()) {
+      const output = outputRows[index];
+      for (const field of ['standardCourse', 'standardUnitKey', 'standardUnit', 'subUnitKey', 'subUnit',
+        'conceptClusterKey', 'difficultyBucket', 'problemTypeKey', 'templateKey']) {
+        assert.equal(output[field], question[field], `${scope.examUid}:q${index + 1}:${field}`);
+      }
+      if (question.problemTypeKey == null) assert.equal(output.fieldStatus.problemType, 'manual_review_pending');
+      if (question.templateKey == null) assert.equal(output.fieldStatus.template, 'manual_review_pending');
     }
 
     const wrong = (field, value) => ({ ...admission, [field]: value });
@@ -426,9 +355,11 @@ test('preserves only the ROOT/R1-bound q16 and seven qid projection-pending PT/T
       rows: evidence.rows.map(row => row.qid === 1 ? { ...row, axisEvidence: { META: { status: scope.axisStatus, projectionStatus: scope.projectionStatus } } } : row),
     };
     assert.throws(() => verify(admission, admission, { r1EvidenceBinding: { ...evidenceBinding, evidence: extraPendingEvidence } }), /ROOT_R1_META_BINDING_PENDING_EVIDENCE_SCOPE_MISMATCH/);
-    const changedBank = bank.map(question => ({ ...question }));
-    changedBank[scope.qids[0] - 1].templateKey = 'TPL_MUTATED';
-    assert.throws(() => verify(admission, admission, { bank: changedBank }), /ROOT_R1_META_BINDING_PENDING_SOURCE_VALUE_PARITY_FAIL/);
+    for (const field of ['problemTypeKey', 'templateKey']) {
+      const changedBank = structuredClone(bank);
+      changedBank[scope.qids[0] - 1][field] = 'MUTATED';
+      assert.throws(() => verify(admission, admission, { bank: changedBank }), /ROOT_R1_META_BINDING_PENDING_SOURCE_VALUE_PARITY_FAIL/);
+    }
   }
 });
 
