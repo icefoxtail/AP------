@@ -754,7 +754,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-PS-RPM-042",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_중간_고2_확률과통계_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_중간_고2_확률과통계_유사/q17-solution.svg",
+    "solutionImageAlt": "전체집합의 원소 1, 2, 3 중 1만 A에, 1과 2는 B에 포함되는 예시로, A원이 B원 안에 놓여 진부분집합 관계를 나타낸다.",
+    "solutionImageCaption": "A={1}, B={1,2}는 A가 B의 진부분집합인 한 사례이다. 모든 경우의 수와 확률은 풀이에서 센다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,

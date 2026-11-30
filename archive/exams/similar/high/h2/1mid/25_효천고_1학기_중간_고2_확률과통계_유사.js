@@ -135,7 +135,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_효천고_1학기_중간_고2_확률과통계_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_효천고_1학기_중간_고2_확률과통계_유사_plans/q03-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_확률과통계_유사/q03-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고2_확률과통계_유사/q3-solution.svg",
+    "solutionImageAlt": "가로 다섯 칸, 세로 세 칸의 격자에서 A, P, B가 있고 경유점 P를 기준으로 두 단계의 최단 경로 수를 따로 세어 표시한다.",
+    "solutionImageCaption": "A에서 P까지 여섯 길, P에서 B까지 네 길을 곱해 계산한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,

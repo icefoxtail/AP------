@@ -839,7 +839,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-094",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_대수_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고2_대수_유사/q19-solution.svg",
+    "solutionImageAlt": "증가하는 지수곡선과 로그곡선의 점 A, B는 기울기 마이너스 1인 녹색 직선에 놓이고, 두 점의 중점은 직선 y=x+1에 있다.",
+    "solutionImageCaption": "풀이값 k≈3.4771에서 두 곡선의 교점 A와 B는 y=x+1에 대하여 서로 대칭이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -877,7 +882,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-091",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_대수_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고2_대수_유사/q20-solution.svg",
+    "solutionImageAlt": "첫째 수직선은 1 초과 5 미만, 둘째 수직선은 3 이상, 결과 수직선은 3 이상 5 미만을 나타낸다. 3은 포함하고 5는 포함하지 않는다.",
+    "solutionImageCaption": "로그 해집합과 지수 해집합의 교집합은 3 이상 5 미만이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -998,7 +1008,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-108",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_대수_유사/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고2_대수_유사/q23-solution.svg",
+    "solutionImageAlt": "0 이상 2파이 미만의 구간에서 h(x)는 두 삼각함수 중 큰 함숫값이다. 높이 2루트2인 수평선이 만나는 서로 다른 점은 세 곳이다.",
+    "solutionImageCaption": "두 삼각함수 중 큰 값을 택한 h(x)와 높이 2√2의 직선이 만나는 경우를 그렸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1036,6 +1051,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-107",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_대수_유사/q24-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고2_대수_유사/q24-solution.svg",
+    "solutionImageAlt": "닫힌 구간 마이너스 파이부터 파이까지 절댓값 사인 그래프의 양 끝 높이는 1이다. 높이 3/4와 5/4인 수평선은 각각 여덟 점에서 만난다. 높이 1인 경우 아홉 점이라는 사실은 해설 문장으로 별도 확인한다.",
+    "solutionImageCaption": "두 예시 높이 3/4와 5/4는 각각 여덟 점에서 곡선과 만난다.",
+    "solutionImageSize": "full"
   }
 ];
