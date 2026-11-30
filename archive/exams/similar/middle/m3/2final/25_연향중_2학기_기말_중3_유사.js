@@ -302,7 +302,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "원 O와 원주 위 사각형 ABCD, 대각선 AC, C에서 이어지는 접선 직선 TT′와 현 CD, 호 AB·BC 및 35°·60° 각 표식을 확인한다.",
+    "solutionImageCaption": "원 O 위의 점 A·B·C·D와 선분 AB·BC·CD·DA·AC를 보인다. C에서 이어지는 접선 직선 TT′와 현 CD, 호 AB·BC, ∠BCA=35°와 ∠ACD=60° 및 다른 각 표식을 함께 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
