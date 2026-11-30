@@ -32,8 +32,8 @@ class Node{
  getAttribute(key){return this.attributes[key]??null;}
  removeAttribute(key){delete this.attributes[key];}
 }
-function runFixture({session=null,holdShard=false,popupStartsClosed=false,search='',disabledUids=[]}={}){
- const {index,shards}=fixture(),nodes={};index.userDisabledUids=disabledUids;
+function runFixture({session=null,holdShard=false,popupStartsClosed=false,search='',disabledUids=[],sourceErrorCount=0}={}){
+ const {index,shards}=fixture(),nodes={};index.userDisabledUids=disabledUids;index.sourceSync={errorCount:sourceErrorCount};
  const document={getElementById:id=>nodes[id]??(nodes[id]=new Node()),createElement:tag=>new Node(tag),createDocumentFragment:()=>new Node('fragment',true)};
  let printed=0,popup=null,published=null,publishCalls=0,cleanups=[];let releaseShard;
  const fetch=async url=>{
@@ -241,9 +241,10 @@ test('direct generated UID links expand the manual search and show the matching 
  assert.equal(el('generated-selection-summary').textContent,'선택된 문항이 없습니다.');
 });
 test('explicit generated selection adds one active UID without opening or publishing output',async()=>{
- const uid='ALITE-TEST-BSG-001',fixture=runFixture({search:'?uid='+uid+'&select=1'});await new Promise(resolve=>setTimeout(resolve,25));
+ const uid='ALITE-TEST-BSG-001',fixture=runFixture({search:'?uid='+uid+'&select=1',sourceErrorCount:2});await new Promise(resolve=>setTimeout(resolve,25));
  assert.equal(fixture.el('manual-section').open,true);
  assert.match(fixture.el('generated-selection-summary').textContent,/1개 문항/);
+ assert.match(fixture.el('message').textContent,/기술 오류 2건/);
  vm.runInContext('addGeneratedQuestion(selectableRows[0])',fixture.context);
  assert.match(fixture.el('generated-selection-summary').textContent,/1개 문항/);
  assert.equal(fixture.getPopup(),null);assert.equal(fixture.getPublishCalls(),0);assert.equal(fixture.getPrinted(),0);

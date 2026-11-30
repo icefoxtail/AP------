@@ -977,7 +977,7 @@ status("시험지와 승인된 유사문항을 불러오고 있습니다.");
   status(data.sourceSync?.errorCount?"일부 문항에서 기술 오류 "+data.sourceSync.errorCount+"건이 확인됐습니다. 문항별 오류를 확인하세요.":"");
   if(explicitSelection){
    if(!requestedUid)status("선택할 문항 코드가 없습니다.");
-   else if(requestedRow&&isSelectable(requestedRow)){addGeneratedQuestion(requestedRow);status("요청한 문항을 선택했습니다.");}
+   else if(requestedRow&&isSelectable(requestedRow)){addGeneratedQuestion(requestedRow);}
    else if(userDisabledUids.has(requestedUid))status("사용자가 비활성화한 문항입니다.");
    else if(requestedRow)status(requestedRow.technicalIssues?.join(" · ")||"승인 또는 기술 상태로 선택할 수 없는 문항입니다.");
    else if(Array.isArray(data.excludedHoldUids)&&data.excludedHoldUids.includes(requestedUid))status("검수 보류 중인 문항은 선택할 수 없습니다.");
