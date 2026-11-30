@@ -370,7 +370,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "y=3x² 위의 A(-1/3, 1/3)와 보기 ⑤의 B(-1/3, 1)을 좌표와 눈금으로 비교한다.",
+    "solutionImageCaption": "8번의 y=3x² 그래프에서 A(-1/3, 1/3)와 보기 ⑤의 B(-1/3, 1)을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -508,7 +513,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "y=2(x+3)²의 위로 열린 포물선에서 꼭짓점 (−3,0)과 점 (0,18)을 확인한다.",
+    "solutionImageCaption": "y=2(x+3)²의 꼭짓점과 점 (0,18)",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -553,7 +563,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q12-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "y=(x−4)²−2의 위로 열린 포물선과 꼭짓점 (4,−2)를 확인한다.",
+    "solutionImageCaption": "y=(x−4)²−2의 꼭짓점",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
