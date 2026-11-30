@@ -2095,20 +2095,10 @@ def run_archive_registration_sync():
         ["node", archive_dir / "tools" / "meta-foundation" / "sync-runtime-source-path-renames.mjs"],
         repo_root,
     )
-    # Parent links bind to the runtime authority inputs, including readiness.
-    # Settle those inputs before recording their fingerprint in the links.
+    # The ready-catalog command settles runtime readiness, regenerates parent links,
+    # and rebuilds the bound catalog when the parent links change.
     run_pipeline_command(
-        "Archive 2.0 intermediate catalog/runtime readiness 갱신",
-        ["node", archive_dir / "tools" / "build-archive2-ready-catalog.mjs"],
-        repo_root,
-    )
-    run_pipeline_command(
-        "기본 L1/L2 부모 연결 갱신",
-        ["node", archive_dir / "tools" / "build-basic-scope-parent-links.mjs"],
-        repo_root,
-    )
-    run_pipeline_command(
-        "Archive 2.0 final catalog/runtime readiness 고정점 갱신",
+        "Archive 2.0 catalog/runtime readiness 및 부모 연결 갱신",
         ["node", archive_dir / "tools" / "build-archive2-ready-catalog.mjs"],
         repo_root,
     )
