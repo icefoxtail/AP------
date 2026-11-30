@@ -68,7 +68,7 @@ export function indexRows(root) {
 export const CODE_TREE='archive/tools/';
 // Trees under archive/tools that no registration lane runs or imports (the SVG authoring engine, audit and import harnesses, pilots).
 // An edit there changes no registration result. The test computes every lane's script closure and fails if one reaches an excluded tree.
-export const EXCLUDED_CODE_DIRS=['archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
+export const EXCLUDED_CODE_DIRS=['archive/tools/pipeline-core/tests/','archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
   'archive/tools/function-family/','archive/tools/similar-import/','archive/tools/high1-svg-audit/','archive/tools/js-bank-cleanup/','archive/tools/r2e/',
   'archive/tools/aistudio-similar/','archive/tools/tag-enrichment/','archive/tools/assessment-mock/','archive/tools/scan_dynamic_intake_v1/',
   'archive/tools/completion/','archive/tools/meta-os/','archive/tools/set-visual-pilot/'];

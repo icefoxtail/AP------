@@ -1037,11 +1037,17 @@ test('no lane runs or imports a path its inputs exclude, and edits to excluded p
   assert.ok(EXCLUDED_CODE_DIRS.length>=1&&EXCLUDED_CODE_DIRS.every(d=>d.startsWith(CODE_TREE)&&d.endsWith('/')));
   const codeLanes=lanes.filter(l=>l.inputs.includes(CODE_TREE));
   assert.deepEqual(codeLanes.map(l=>l.id).sort(),['generated','reviewed','semantic','shared','studentIndexes']);
+  const suiteChange=[{path:'archive/tools/pipeline-core/tests/gold-work-batch.test.mjs',mode:'100644',blob:'1'.repeat(40)}];
+  for(const lane of codeLanes)assert.equal(fingerprint(suiteChange,lane.inputs,lane.excludeInputs),
+    fingerprint([],lane.inputs,lane.excludeInputs),lane.id+': a test-only edit triggered production registration');
   const rows=indexRows(root),withRow=p=>[...rows,{path:p,mode:'100644',blob:'1'.repeat(40)}];
   let followed=0;
   for(const lane of lanes) {
     // The scripts this lane's commands run and everything they import or spawn, computed now from the tracked files.
     const {entries,visited,parent}=producerClosure(root,[lane]);
+    // This dispatcher discovers its tests at runtime, beyond the static import closure.
+    assert.ok(!visited.includes('archive/tools/pipeline-core/run-checks.mjs'),
+      lane.id+': include pipeline-core tests in the inputs if its dispatcher is used');
     const chain=f=>{const out=[f];while(parent.has(out[out.length-1])&&out.length<12)out.push(parent.get(out[out.length-1]));return out.join(' <- ');};
     assert.ok(entries.length>=1,`${lane.id}: lane commands resolve to real scripts`);
     followed+=visited.length;
