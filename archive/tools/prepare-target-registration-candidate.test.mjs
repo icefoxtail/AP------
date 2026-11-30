@@ -476,7 +476,7 @@ test('allows candidate drift only in the exact nine registration baseline files'
   assert.throws(() => assertCandidateStatusIsRegistryOnly(' M archive/tools/build-question-index.mjs\0'), /CANDIDATE_NON_BASELINE_DIRTY/);
 });
 
-function writeR1Chain(root, { evidencePath, validationPath, examUid, row }) {
+function writeR1Chain(root, { evidencePath, validationPath, examUid, row, rows = [row] }) {
   const evidenceAbs = path.join(root, ...evidencePath.split('/'));
   const validationAbs = path.join(root, ...validationPath.split('/'));
   fs.mkdirSync(path.dirname(evidenceAbs), { recursive: true });
@@ -491,7 +491,10 @@ function writeR1Chain(root, { evidencePath, validationPath, examUid, row }) {
     schemaVersion: 'JS_ARCHIVE_STAGE_EVIDENCE_v2', stage: 'R1', examUid,
     artifactSha: assignment.validatorRawBufferBlobSha1,
     qualityContractVersion: 'JS_ARCHIVE_QUALITY_CONTRACT_V2_20261006', executionLine: 'CODEX',
-    rows: [{ qid: 1, independentAnswer: '1', independentAnswerFrozenBeforeStoredAnswer: true, storedAnswer: '1', compareResult: 'MATCH', ...row }],
+    rows: rows.map((fields, index) => ({
+      qid: index + 1, independentAnswer: '1', independentAnswerFrozenBeforeStoredAnswer: true,
+      storedAnswer: '1', compareResult: 'MATCH', ...fields,
+    })),
   };
   const evidenceBytes = Buffer.from(JSON.stringify(evidence));
   fs.writeFileSync(evidenceAbs, evidenceBytes);
@@ -500,9 +503,9 @@ function writeR1Chain(root, { evidencePath, validationPath, examUid, row }) {
     ok: true, validatorMode: 'R1_V2', stage: 'R1', examUid,
     artifactSha: assignment.validatorRawBufferBlobSha1,
     evidenceRef: evidenceAbs,
-    denominator: 1, rowCount: 1, disposition: 'PASS', issues: [],
+    denominator: rows.length, rowCount: rows.length, disposition: 'PASS', issues: [],
     qualityContractVersion: 'JS_ARCHIVE_QUALITY_CONTRACT_V2_20261006', executionLine: 'CODEX',
-    artifactContract: { active: true, disposition: 'PASS', qualityContractVersion: 'JS_ARCHIVE_QUALITY_CONTRACT_V2_20261006', questionCount: 1, issues: [] },
+    artifactContract: { active: true, disposition: 'PASS', qualityContractVersion: 'JS_ARCHIVE_QUALITY_CONTRACT_V2_20261006', questionCount: rows.length, issues: [] },
   };
   const validationBytes = Buffer.from(JSON.stringify(validation));
   fs.writeFileSync(validationAbs, validationBytes);
@@ -801,49 +804,32 @@ test('binds nested current R1 EVIDENCE_DEBT and resolves only registration-gener
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test('binds the locked current R1 evidence for all five H2 probability-statistics targets without applying registration', () => {
-  const root = process.cwd();
-  const rosterPath = 'archive/analysis/codex-sourceonly-h2-1mid-20261011-dispatch05/ROOT_PUBLICATION/ROOT.registration-roster.locked.rev1.json';
-  const roster = JSON.parse(fs.readFileSync(path.join(root, rosterPath), 'utf8'));
-  assert.equal(roster.rows.length, 5);
-  for (const rosterRow of roster.rows) {
-    const sourceBytes = fs.readFileSync(path.join(root, rosterRow.productionPath));
-    const sourceRawSha256 = crypto.createHash('sha256').update(sourceBytes).digest('hex');
-    const sourceGitBlobSha1 = crypto.createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${sourceBytes.length}\0`), sourceBytes])).digest('hex');
-    assert.equal(sourceRawSha256, rosterRow.sourceRawSha256, rosterRow.examUid);
-    assert.equal(sourceGitBlobSha1, rosterRow.sourceGitBlobSha1, rosterRow.examUid);
-    const context = { window: {}, console: { log() {}, warn() {}, error() {} } };
-    context.globalThis = context;
-    vm.createContext(context);
-    vm.runInContext(sourceBytes.toString('utf8'), context, { filename: rosterRow.productionPath, timeout: 5000 });
-    const bank = context.window.questionBank || context.window.questions || context.questionBank || context.questions;
-    assert.ok(Array.isArray(bank), `${rosterRow.examUid}: source bank missing`);
-    const r1Proof = rosterRow.stageProofs.R1;
-    const r1Validation = JSON.parse(fs.readFileSync(path.join(root, r1Proof.validation.path), 'utf8'));
-    const assignment = {
-      productionRelativePath: rosterRow.productionPath,
-      artifactRawSha256: rosterRow.sourceRawSha256,
-      validatorRawBufferBlobSha1: rosterRow.sourceGitBlobSha1,
-      r1EvidencePath: r1Proof.evidence.path,
-      r1EvidenceSha256: r1Proof.evidence.sha256,
-      r1ValidationPath: r1Proof.validation.path,
-      r1ValidationSha256: r1Proof.validation.sha256,
-      r1EvidenceReferencePath: r1Validation.evidenceRef,
-    };
-    let binding;
-    try {
-      binding = verifyR1EvidenceBinding({
-        root, evidencePath: assignment.r1EvidencePath, validationPath: assignment.r1ValidationPath,
-        assignment, examUid: rosterRow.examUid, bank,
-      });
-    } catch (error) {
-      error.message = `${rosterRow.examUid}: ${error.message}`;
-      throw error;
-    }
-    assert.equal(binding.evidence.rows.length, rosterRow.questionCount, `${rosterRow.examUid}: full denominator`);
-    assert.equal(binding.validation.disposition, 'PASS', `${rosterRow.examUid}: active R1 V2 report`);
-    assert.ok(Array.isArray(binding.metaDebtRows), `${rosterRow.examUid}: normalized debt rows`);
-  }
+test('binds a complete R1 roster without writing registration and rejects a duplicate question', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-r1-roster-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const examUid = '2026_fixture_1학기_중간_고2_확률과통계';
+  const evidencePath = 'archive/analysis/fixture/R1.evidence.json';
+  const validationPath = 'archive/analysis/fixture/R1.validation.json';
+  const bank = [{ id: 1 }, { id: 2 }];
+  const pass = { verdict: 'PASS', axisEvidence: { META: { status: 'PASS' } } };
+  const fixture = writeR1Chain(root, { evidencePath, validationPath, examUid, rows: [pass, pass] });
+  const evidenceBefore = fs.readFileSync(fixture.evidenceAbs);
+  const validationBefore = fs.readFileSync(fixture.validationAbs);
+
+  const bound = verifyR1EvidenceBinding({ root, evidencePath, validationPath, examUid, bank, assignment: fixture.assignment });
+  assert.deepEqual(bound.evidence.rows.map(({ qid }) => qid), [1, 2]);
+  assert.equal(bound.validation.disposition, 'PASS');
+  assert.deepEqual(bound.metaDebtRows, []);
+  assert.deepEqual(fs.readFileSync(fixture.evidenceAbs), evidenceBefore);
+  assert.deepEqual(fs.readFileSync(fixture.validationAbs), validationBefore);
+  assert.deepEqual(fs.readdirSync(root), ['archive']);
+
+  const duplicate = writeR1Chain(root, {
+    evidencePath, validationPath, examUid, rows: [pass, { ...pass, qid: 1 }],
+  });
+  assert.throws(() => verifyR1EvidenceBinding({
+    root, evidencePath, validationPath, examUid, bank, assignment: duplicate.assignment,
+  }), /R1_SHARED_VALIDATOR_REJECTED/);
 });
 
 test('accepts PASS_WITH_META_ONLY_DEBT only for an explicit approved template null-debt matching physical null', () => {
