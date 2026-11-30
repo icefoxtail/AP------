@@ -104,13 +104,17 @@ function collectWithUidSnapshot({root, roots, cache, mode, fullScan, scan, bank,
   const sparse = git(root,'config','--default','false','--get','core.sparseCheckout').trim();
   if (sparse === 'true') { report({mode:'full',reason:'sparse-checkout'}); return fullScan(); }
   const cleanPaths = [...roots,identityPath];
-  const dirty = git(root,'status','--porcelain=v1','--untracked-files=all','--ignored=matching','--',...cleanPaths);
+  const dirty = git(root,'status','--porcelain=v1','--untracked-files=all','--ignored=matching','--',...cleanPaths,':(glob)**/.gitattributes');
   if (dirty.trim()) { report({mode:'full',reason:'working-tree-inputs'}); return fullScan(); }
   const head = git(root,'rev-parse','HEAD').trim();
   const version = digest(Buffer.concat([
     fs.readFileSync(__filename),
     fs.readFileSync(require.resolve('./collect-svg-accessibility-source-index.cjs')),
-    Buffer.from(process.platform + process.version)
+    Buffer.from(JSON.stringify({
+      platform:process.platform, node:process.version,
+      autocrlf:git(root,'config','--default','false','--get','core.autocrlf').trim(),
+      eol:git(root,'config','--default','native','--get','core.eol').trim()
+    }))
   ]));
   let prior;
   try {
