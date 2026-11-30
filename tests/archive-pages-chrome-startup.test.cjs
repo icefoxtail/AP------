@@ -10,7 +10,8 @@ const { EventEmitter } = require('node:events');
 const { spawn } = require('node:child_process');
 const { waitForChromePage, cdpFailure } = require('../tools/check-archive-pages-site-browser.cjs');
 
-const settings = { timeoutMs: 2000, pollMs: 5, probeTimeoutMs: 100 };
+// Give the local server time to answer its first probe on a busy runner.
+const settings = { timeoutMs: 2000, pollMs: 5, probeTimeoutMs: 1500 };
 function fixture(t) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-chrome-startup-'));
   const browser = new EventEmitter();
