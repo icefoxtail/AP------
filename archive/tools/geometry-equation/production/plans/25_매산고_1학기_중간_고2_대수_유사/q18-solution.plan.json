@@ -1,0 +1,13 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{"family":"multi-curve","viewport":[0,18,0,90],"curves":[{"id":"area","kind":"Y_OF_X","coefficients":["0","18","-1"],"domain":["0","18"],"color":"BLUE","label":"S(x)"}],"axisTickValues":{"x":["9","18"],"y":["81"]},"overlays":{"points":[{"id":"M","x":"9","y":"81","coordinates":true}]}},
+  "caption":"둘레 36에서 유도한 넓이 S(x)=−x²+18x는 0<x<18에서 x=9에 정점 M(9,81)을 갖는다.",
+  "accessibilityDescription":"선분 AC의 길이 x에 따른 넓이의 아래로 볼록한 이차곡선은 x=9에서 높이 81로 최고가 된다.",
+  "sourceQuote":"$S = -(x - 9)^2 + 81$",
+  "sourceConditions":[
+    {"id":"perimeter","condition":"호의 길이 두 개와 직선 두 개의 둘레 36으로 (r₁+r₂)θ=36−2x","mappedTo":"graphPlan.curves[0].coefficients"},
+    {"id":"area","condition":"S(x)=x(36−2x)/2=−x²+18x","mappedTo":"graphPlan.curves[0]"},
+    {"id":"maximum","condition":"0<x<18, 최대가 x=9, S=81","mappedTo":["graphPlan.curves[0].domain","graphPlan.overlays.points[0]"]}
+  ],
+  "newVisualInformation":["도형의 둘레 36이 만드는 넓이의 이차함수", "x=9에서 최대 넓이를 주는 정점과 대칭성"]
+}

@@ -1,0 +1,15 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{"family":"multi-curve","viewport":[1,9,-4,3],"curves":[
+    {"id":"f","kind":"EXPRESSION","expression":"ln((x-2)*(8-x))/ln(3)","domain":["201/100","799/100"],"color":"BLUE","label":"f(x)"}
+  ],"axisTickValues":{"x":["2","5","8"],"y":["2"]},"overlays":{"points":[{"id":"M","x":"5","y":"2","coordinates":true}],"lines":[{"id":"mid","x":"5","style":"DASHED"}]}},
+  "caption":"2<x<8에서 y=log₃((x−2)(8−x))는 x=5를 축으로 대칭이며 M(5,2)에서 최대가 된다.",
+  "accessibilityDescription":"x=2와 x=8 사이에서 양끝으로 내려가는 로그 곡선이 가운데 x=5의 최고점 (5,2)을 지닌다.",
+  "sourceQuote":"$p = 5$, $m = 2$",
+  "sourceConditions":[
+    {"id":"domain","condition":"두 진수 x−2>0, 8−x>0으로 정의역 2<x<8","mappedTo":"graphPlan.curves[0].domain"},
+    {"id":"formula","condition":"log₃(x−2)+log₃(8−x)=log₃(9−(x−5)²)","mappedTo":"graphPlan.curves[0].expression"},
+    {"id":"maximum","condition":"해설의 최고점 M(5,2)과 대칭축 x=5","mappedTo":["graphPlan.overlays.points[0]","graphPlan.overlays.lines[0]"]}
+  ],
+  "newVisualInformation":["정의역 양 끝과 중앙 사이의 로그곡선 형상", "해설에서 계산한 정점 (5,2)과 대칭축"]
+}
