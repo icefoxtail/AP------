@@ -117,7 +117,7 @@ async function teacherPreviewAllowedClassIds(env, teacher, accessMode) {
 // The assignment row only when it is this student's own: a recipient (or class
 // member before the recipient snapshot existed), not excluded, not cancelled.
 // Shared by omr-submit and self-study so both accept exactly the same papers.
-async function findStudentOwnAssignment(env, studentId, assignmentId) {
+async function findStudentOwnAssignment(env, studentId, assignmentId, { checkReplacement = false } = {}) {
   const hasExclusions = await hasClassExamAssignmentExclusions(env);
   const recipientSnapshotExists = await hasClassExamAssignmentRecipients(env);
   const cancellationFilter = await hasClassExamAssignmentCancellationAt(env)
@@ -131,8 +131,9 @@ async function findStudentOwnAssignment(env, studentId, assignmentId) {
           AND ex.student_id = ?
       )`
     : '';
+  const replacement = checkReplacement ? `, ${await replacementAssignmentExpression(env)} AS replaced_by_assignment_id` : '';
   return await env.DB.prepare(`
-    SELECT cea.*, c.name AS class_name
+    SELECT cea.*, c.name AS class_name${replacement}
     FROM class_exam_assignments cea
     ${recipientSnapshotExists
       ? 'JOIN class_exam_assignment_recipients ar ON ar.assignment_id = cea.id AND ar.student_id = ?'
@@ -143,6 +144,22 @@ async function findStudentOwnAssignment(env, studentId, assignmentId) {
       ${cancellationFilter}
     LIMIT 1
   `).bind(...(hasExclusions ? [studentId, assignmentId, studentId] : [studentId, assignmentId])).first();
+}
+
+function canPracticeAssignment(row, exactSubmission) {
+  const count = Number(row?.question_count);
+  return Boolean(row && exactSubmission && Number.isInteger(count) && count >= 1 && count <= 80 &&
+    !Number(row.is_review_only) && !Number(row.is_excluded) && !Number(row.is_cancelled) &&
+    !String(row.replaced_by_assignment_id || '').trim());
+}
+
+async function replacementAssignmentExpression(env) {
+  const columns = await getTableColumnSet(env, 'class_exam_assignment_lifecycle_events');
+  if (!['assignment_id', 'related_assignment_id', 'operation', 'occurred_at', 'event_id'].every(column => columns.has(column)))
+    return 'NULL';
+  return `(SELECT le.assignment_id FROM class_exam_assignment_lifecycle_events le
+    WHERE le.related_assignment_id = cea.id AND le.operation = 'REPLACEMENT_ASSIGNMENT'
+    ORDER BY le.occurred_at DESC, le.event_id DESC LIMIT 1)`;
 }
 
 async function getTableColumnSet(env, tableName) {
@@ -247,14 +264,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
   const recipientSnapshotExists = await hasClassExamAssignmentRecipients(env);
   const cancellationColumnExists = await hasClassExamAssignmentCancellationAt(env);
   const exclusionsExist = await hasClassExamAssignmentExclusions(env);
-  const lifecycleColumns = await getTableColumnSet(env, 'class_exam_assignment_lifecycle_events');
-  const replacementAssignmentExpr = lifecycleColumns.has('assignment_id') &&
-    lifecycleColumns.has('related_assignment_id') && lifecycleColumns.has('operation') &&
-    lifecycleColumns.has('occurred_at') && lifecycleColumns.has('event_id')
-    ? `(SELECT le.assignment_id FROM class_exam_assignment_lifecycle_events le
-        WHERE le.related_assignment_id = cea.id AND le.operation = 'REPLACEMENT_ASSIGNMENT'
-        ORDER BY le.occurred_at DESC, le.event_id DESC LIMIT 1)`
-    : 'NULL';
+  const replacementAssignmentExpr = await replacementAssignmentExpression(env);
   const cancelledExpr = cancellationColumnExists
     ? 'CASE WHEN cea.cancelled_at IS NOT NULL THEN 1 ELSE 0 END'
     : '0';
@@ -400,6 +410,7 @@ async function loadStudentClassExamAssignments(env, studentId, limit = 100, assi
       created_at: row.created_at || '',
       updated_at: row.updated_at || '',
       is_submitted: Number(row.has_assignment_session) === 1 || session ? 1 : 0,
+      can_practice: canPracticeAssignment(row, Number(row.has_assignment_session) === 1),
       is_review_only: Number(row.is_review_only) === 1,
       is_cancelled: Number(row.is_cancelled) === 1,
       is_excluded: Number(row.is_excluded) === 1,
@@ -460,13 +471,13 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
     if (verified.error) return verified.error;
     const assignmentId = path[3];
     const student = verified.student.id;
-    const assignment = await findStudentOwnAssignment(env, student, assignmentId);
+    const assignment = await findStudentOwnAssignment(env, student, assignmentId, { checkReplacement: true });
     const count = Number(assignment?.question_count);
     const columns = assignment && await getTableColumnSet(env, 'exam_sessions');
     const submitted = columns?.has('assignment_id') && await env.DB.prepare(`
       SELECT 1 AS submitted FROM exam_sessions WHERE assignment_id = ? AND student_id = ? LIMIT 1
     `).bind(assignmentId, student).first();
-    if (!assignment || !submitted || !Number.isInteger(count) || count < 1 || count > 80)
+    if (!canPracticeAssignment(assignment, submitted))
       return jsonResponse({ success: false, message: '제출이 확인된 본인의 시험지만 다시 풀 수 있습니다.' }, 404);
     return respondExamPractice(env, { studentId: student, assignmentId, count, body, before: url.searchParams.get('before') });
   }

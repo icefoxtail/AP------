@@ -400,6 +400,10 @@
     return out;
   }
   function applyDraft(data) {
+    const labels = data?.studentLabels;
+    // A prior clinic draft could store the empty student list as an object.
+    if (labels && typeof labels === "object" && !Array.isArray(labels) && Object.keys(labels).length === 0)
+      data = { ...data, studentLabels: [] };
     validateDraftTypes(data);
     data = normalizeDraftNumbers(data);
     if (
@@ -1506,7 +1510,7 @@
       clinicReuse: false,
       classId: "",
       studentIds: [],
-      studentLabels: {},
+      studentLabels: [],
       draftId: crypto.randomUUID(),
       composeShortage: [],
       composeStale: false,

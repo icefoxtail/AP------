@@ -402,6 +402,7 @@
     let timer;
     let jobs = Promise.resolve();
     let frozen = false;
+    let conflicted = false;
     let notice = '';
     let target;
     const flushOnLeave = () => { void send('save'); };
@@ -430,6 +431,7 @@
     function send(action) {
       clearTimeout(timer);
       jobs = jobs.then(async () => {
+        if (conflicted) return false;
         const current = snapshot();
         if (action === 'save' && (round.completedAt || JSON.stringify(current) === synced())) return true;
         try {
@@ -440,7 +442,8 @@
           status('포털에 연습 기록을 저장했어요.');
           return true;
         } catch (error) {
-          status(error?.message || '연습 기록을 저장하지 못했어요. 다시 시도해 주세요.');
+          conflicted = error?.code === 'ROUND_CONFLICT';
+          status(error?.message || '연습 기록을 저장하지 못했어요. 다시 시도해 주세요.', error?.code);
           return false;
         }
       });
@@ -450,7 +453,7 @@
       get: key => items.get(key),
       summary: () => summarize(snapshot(), round.count),
       record(key, patch) {
-        if (frozen || !['c', 'w', 'u'].includes(patch.r)) return;
+        if (frozen || conflicted || !['c', 'w', 'u'].includes(patch.r)) return;
         const no = Number(String(key).slice(2));
         if (!Number.isInteger(no) || no < 1 || no > round.count) return;
         items.set(key, { no, r: patch.r, p: patch.p == null ? null : String(patch.p).slice(0, 24) });

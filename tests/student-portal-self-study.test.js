@@ -55,6 +55,9 @@ test('a card keeps answer and explanation closed until answered; a stock explana
   assert.doesNotMatch(full, /data-ss-toggle/, 'no button opens the answer before it is answered');
   assert.doesNotMatch(full, /<div class="ss-stem">1\. /, 'the leading "1." is stripped like the engine does');
   for (const code of ['calc', 'misread', 'concept', 'method', 'guess']) assert.match(full, new RegExp('data-ss-why="' + code + '"'));
+  const practice = view.renderCard({ ...bank[0], no: 1 }, deps, { practice: true });
+  assert.doesNotMatch(practice, /data-ss-why/);
+  assert.match(practice, /data-ss-act="unknown"/);
   const typed = view.renderCard({ ...bank[1], no: 2 }, deps);
   assert.match(typed, /data-mode="sub"/);
   assert.match(typed, /data-ss-act="done"/, 'a typed-answer question opens its answer with "다 풀었어요"');

@@ -129,12 +129,20 @@ test('whole-paper practice is private, resumable, idempotent, and leaves formal 
   await db.batch([
     db.prepare(`INSERT INTO exam_sessions (id,student_id,exam_title,score,exam_date,question_count,class_id,archive_file,assignment_id)
       VALUES ('ses-practice','s-a','시험 1',80,'2026-11-20',10,'class-a','exams/original/x/one.js','as-1')`),
-    db.prepare("INSERT INTO wrong_answers (session_id,question_id,student_id) VALUES ('ses-practice','2','s-a')")
+    db.prepare("INSERT INTO wrong_answers (session_id,question_id,student_id) VALUES ('ses-practice','2','s-a')"),
+    db.prepare(`INSERT INTO exam_sessions (id,student_id,exam_title,score,exam_date,question_count,class_id,archive_file,assignment_id)
+      VALUES ('ses-legacy','s-a','시험 2',90,'2026-11-21',10,'class-a','exams/original/x/two.js',NULL)`)
   ]);
   assert.equal((await get()).body.code, 'FEATURE_UNAVAILABLE');
   for (const sql of statements(fs.readFileSync(path.join(workerDir, 'migrations/20261130_student_exam_practice.sql'), 'utf8')))
     await db.prepare(sql).run();
   assert.deepEqual((await get()).body.history, []);
+  const exams = () => call(mf, 'GET', 'student-portal/exams?student_id=s-a',
+    { headers: { 'X-Student-Token': studentA.student_token } });
+  const visible = (await exams()).body.exams;
+  assert.equal(visible.find(row => row.assignment_id === 'as-1').can_practice, true);
+  assert.equal(visible.find(row => row.assignment_id === 'as-2').is_submitted, 1);
+  assert.equal(visible.find(row => row.assignment_id === 'as-2').can_practice, false);
   assert.equal((await get(other)).status, 404);
   assert.notEqual((await get({ ...other, student_token: studentA.student_token })).status, 200);
   const starts = await Promise.all([save({ action: 'start', round: 1 }), save({ action: 'start', round: 1 })]);
@@ -146,14 +154,25 @@ test('whole-paper practice is private, resumable, idempotent, and leaves formal 
   assert.equal((await save({ action: 'finish', round: 1, version: 1, items: first })).status, 400);
   const full = Array.from({ length: 10 }, (_, index) => ({ no: index + 1, r: index ? 'w' : 'c', p: null }));
   assert.equal((await save({ action: 'save', round: 1, version: 0, items: full })).status, 409);
-  assert.equal((await save({ action: 'finish', round: 1, version: 1, items: full })).status, 200);
-  assert.equal((await save({ action: 'finish', round: 1, version: 1, items: full })).status, 200);
+  const finish = items => save({ action: 'finish', round: 1, version: 1, items });
+  const same = await Promise.all([finish(full), finish(full.slice().reverse())]);
+  assert.ok(same.every(response => response.status === 200));
+  assert.equal((await finish(full)).status, 200);
+  const different = [{ no: 1, r: 'w', p: '②' }, ...full.slice(1)];
+  const conflict = await finish(different);
+  assert.equal(conflict.status, 409);
+  assert.equal(conflict.body.code, 'ROUND_CONFLICT');
   assert.equal((await save({ action: 'start', round: 2 })).body.round.number, 2);
   const latest = (await get()).body;
   assert.equal(latest.active.number, 2);
   assert.deepEqual(latest.history.map(row => [row.number, row.correct]), [[1, 1]]);
   assert.equal((await db.prepare("SELECT score FROM exam_sessions WHERE id='ses-practice'").first()).score, 80);
   assert.equal(String((await db.prepare("SELECT question_id FROM wrong_answers WHERE session_id='ses-practice'").first()).question_id), '2');
+  await db.prepare("INSERT INTO class_exam_assignment_exclusions VALUES ('as-1','s-a','teacher')").run();
+  const excluded = (await exams()).body.exams.find(row => row.assignment_id === 'as-1');
+  assert.equal(excluded.is_review_only, true);
+  assert.equal(excluded.can_practice, false);
+  assert.equal((await get()).status, 404);
 });
 
 test('common clinic reuse returns only ordered source identity to an authorized teacher', async t => {

@@ -45,7 +45,7 @@ function harness(data = base, extra = {}) {
   ctx.window = ctx;
   loadWorkspace(ctx, `
     render = () => {}; save = () => {};
-    globalThis.workspaceTest = { state, scopeOptions, planRows, request, pool, draft, applyDraft, generate, review };
+    globalThis.workspaceTest = { state, scopeOptions, planRows, request, pool, draft, applyDraft, generate, review, resetWorkingDraft };
   `);
   const w = ctx.workspaceTest;
   w.state.catalog = data;
@@ -68,6 +68,21 @@ function generated({ distribution = 'equal', pick = 3, count = 12, data = base }
   return { w, scopes };
 }
 const listsOf = rows => Object.fromEntries(plain(rows).map(r => [r.id, r.scopeQuestionUids]));
+
+test('new and previous clinic drafts reopen with an empty student list', () => {
+  const { w } = harness();
+  w.state.studentLabels = ['previous recipient'];
+  w.resetWorkingDraft();
+  assert.deepEqual(plain(w.state.studentLabels), []);
+  const ready = generated().w;
+  const saved = { ...plain(ready.draft()), clinicReuse: true };
+  for (const labels of [plain(w.state.studentLabels), {}]) {
+    const opened = harness().w;
+    opened.applyDraft({ ...structuredClone(saved), studentLabels: labels });
+    assert.deepEqual(plain(opened.state.studentLabels), []);
+    assert.equal(opened.state.clinicReuse, true);
+  }
+});
 
 for (const distribution of ['equal', 'pool']) {
   test(`${distribution}: 목록을 뺀 초안은 작고, 열면 저장 당시와 같은 목록(순서까지)이 돌아오며 저장 요청 범위도 같다`, () => {

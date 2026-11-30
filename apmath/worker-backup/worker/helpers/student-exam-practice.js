@@ -88,19 +88,20 @@ export async function respondExamPractice(env, { studentId, assignmentId, count,
   const row = await loadRound(round);
   if (!row) return reject('연습 회차를 찾을 수 없습니다.', 404);
   if (row.question_count !== count) return reject('시험지 구성이 바뀌었습니다. 문의해 주세요.', 409);
-  if (row.completed_at) return action === 'finish'
-    ? result({ round: roundDetails(row) })
-    : reject('이미 마친 연습입니다.', 409, 'ROUND_CONFLICT');
   const items = normalizeItems(body.items, row.question_count);
   const finished = action === 'finish';
   if (!items || (finished && items.length !== row.question_count)) return reject('모든 문항의 답을 확인해 주세요.', 400);
   const json = JSON.stringify(items);
+  const matchesFinished = current => Boolean(finished && current?.completed_at && current.items_json === json);
+  const conflict = () => reject('다른 기기에서 연습 내용이 바뀌었습니다. 최신 기록을 확인해 주세요.', 409, 'ROUND_CONFLICT');
+  if (row.completed_at) return matchesFinished(row) ? result({ round: roundDetails(row) }) : conflict();
   if (!finished && json === row.items_json) return result({ round: roundDetails(row) });
   const saved = await db.prepare(`UPDATE ${TABLE} SET items_json = ?, version = version + 1,
       correct_count = ?, completed_at = CASE WHEN ? THEN CURRENT_TIMESTAMP ELSE NULL END, updated_at = CURRENT_TIMESTAMP
       WHERE ${KEY} AND round_no = ? AND version = ? AND completed_at IS NULL
       RETURNING *`).bind(json, finished ? items.filter(item => item.r === 'c').length : null, finished ? 1 : 0,
     ...key, round, version).first();
-  if (!saved) return reject('다른 기기에서 연습 내용이 바뀌었습니다. 최신 기록을 확인해 주세요.', 409, 'ROUND_CONFLICT');
-  return result({ round: roundDetails(saved) });
+  if (saved) return result({ round: roundDetails(saved) });
+  const latest = finished ? await loadRound(round) : null;
+  return matchesFinished(latest) ? result({ round: roundDetails(latest) }) : conflict();
 }

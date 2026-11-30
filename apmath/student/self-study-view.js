@@ -128,7 +128,7 @@
   }
 
   /** One question card. A question that cannot be rendered becomes a failed card; it never throws into the screen. */
-  function renderCard(entry, deps) {
+  function renderCard(entry, deps, { practice = false } = {}) {
     const no = entry?.no;
     try {
       if (!entry || entry.missing) return failedCardHtml(no, '');
@@ -175,7 +175,7 @@
       const mainButton = mode === 'mc'
         ? '<button type="button" class="btn btn-primary ss-main" data-ss-act="grade" disabled>채점하기</button>'
         : '<button type="button" class="btn btn-primary ss-main" data-ss-act="done">다 풀었어요</button>';
-      const chips = Rec.WHY_CODES.map(code => `<button type="button" class="ss-chip" data-ss-why="${code}" aria-pressed="false">${escapeHtml(Rec.WHY_LABELS[code])}</button>`).join('');
+      const chips = practice ? '' : Rec.WHY_CODES.map(code => `<button type="button" class="ss-chip" data-ss-why="${code}" aria-pressed="false">${escapeHtml(Rec.WHY_LABELS[code])}</button>`).join('');
       return `<article class="ss-card" id="ss-q-${escapeHtml(no)}" data-no="${escapeHtml(no)}" data-key="${escapeHtml(entry.ssKey ?? '')}" data-uid="${escapeHtml(entry.ssUid ?? '')}" data-mode="${mode}" data-state="open">
         <header class="ss-card-head"><span class="ss-no">${escapeHtml(no)}번</span>${entry.sourceLabel ? `<span class="ss-source">${escapeHtml(entry.sourceLabel)}</span>` : ''}</header>
         <div class="ss-q">
@@ -189,7 +189,7 @@
           <div class="ss-actions"><button type="button" class="btn ss-right" data-ss-act="judge-c">맞았어요</button><button type="button" class="btn ss-miss" data-ss-act="judge-w">틀렸어요</button></div></div>
         <div class="ss-result" role="status" hidden></div>
         ${answerHtml}${solutionHtml}
-        <div class="ss-why" hidden><p class="ss-why-title">왜 틀렸나요? <small>안 골라도 돼요</small></p><div class="ss-chips" role="group" aria-label="틀린 이유">${chips}</div></div>
+        ${chips ? `<div class="ss-why" hidden><p class="ss-why-title">왜 틀렸나요? <small>안 골라도 돼요</small></p><div class="ss-chips" role="group" aria-label="틀린 이유">${chips}</div></div>` : ''}
         <div class="ss-retry" hidden><button type="button" class="btn" data-ss-act="retry">다시 풀기</button></div>
       </article>`;
     } catch (error) {
@@ -472,7 +472,7 @@
     }
     if (!isCurrent()) return;
     const deps = makeDeps(assets);
-    const cards = questions.map(entry => renderCard(entry, deps)).join('');
+    const cards = questions.map(entry => renderCard(entry, deps, options)).join('');
     container.innerHTML = shell(`
       ${assets.mathReady ? '' : '<p class="notice ss-math-notice" role="status">수식 표시를 불러오지 못해 일부 수식이 기호 그대로 보일 수 있어요.</p>'}
       ${!embedded && cards && answerable.length ? `<div class="ss-progress"><p class="ss-progress-text" data-ss-progress-text role="status" aria-live="polite"></p>
