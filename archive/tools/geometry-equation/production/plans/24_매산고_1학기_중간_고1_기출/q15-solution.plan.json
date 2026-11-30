@@ -1,0 +1,31 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["-25", "-6", "3"],
+    "sourceDomain": { "kind": "INTERVAL", "range": [-4, 3] },
+    "domain": [-4, 3],
+    "viewport": [-5, 4, -35, 55],
+    "axisVariable": "t",
+    "requiredPoints": [
+      { "id": "L", "x": -4, "y": 47 },
+      { "id": "V", "x": 1, "y": -28 },
+      { "id": "R", "x": 3, "y": -16 }
+    ],
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "기존 사각형·두 포물선 해설 다음 단계: h(t)=4f(t)−3g(t)=3(t−1)²−28을 −4≤t≤3에서 그린다. 꼭짓점 V(1,−28)이 최솟값, 왼쪽 끝 L(−4,47)이 최댓값이며 오른쪽 끝 R(3,−16)도 비교한다.",
+  "accessibilityDescription": "t가 −4에서 3까지인 구간에서 위로 열린 포물선 h(t)의 꼭짓점은 V(1,−28)이고 두 끝은 L(−4,47), R(3,−16)이다. 왼쪽 끝이 가장 높다.",
+  "sourceQuote": "최댓값은 끝점 $t=-4$에서 $47$이다.",
+  "sourceConditions": [
+    { "id": "derived-quadratic", "condition": "계산한 4f(t)−3g(t)=3t²−6t−25", "mappedTo": ["graphPlan.coefficients", "graphPlan.axisVariable"] },
+    { "id": "given-range", "condition": "원문에서 −4≤t≤3으로 범위를 지정", "mappedTo": ["graphPlan.sourceDomain", "graphPlan.domain"] },
+    { "id": "minimum", "condition": "3(t−1)²−28의 꼭짓점 t=1에서 최솟값 −28", "mappedTo": ["graphPlan.requiredPoints[1]"] },
+    { "id": "endpoint-maximum", "condition": "h(−4)=47이 h(3)=−16보다 크다", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[2]"] }
+  ],
+  "newVisualInformation": [
+    "현행 q15 해설 SVG는 f와 g의 꼭짓점 및 사각형 ABCD를 보여 준다. 신규 plan은 그 다음에 얻는 h(t)=4f(t)−3g(t)의 그래프를 별도로 보충한다.",
+    "제한 구간의 실제 두 끝점과 내부 꼭짓점 세 좌표를 곡선의 requiredPoints 필드에 연결하여 극값 비교를 검증 가능하게 한다."
+  ]
+}
