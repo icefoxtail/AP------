@@ -175,6 +175,15 @@ jobs:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
           NODE_PATH: ${{ runner.temp }}/archive-solution-browser/node_modules
         run: node --test tests/archive-solution-svg-size.test.cjs
+      - name: Check responsive previews and answer layout in Chrome
+        id: responsive_preview
+        if: ${{ !cancelled() && steps.scope.outputs.solution_browser == 'true' }}
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          NODE_PATH: ${{ runner.temp }}/archive-solution-browser/node_modules
+        run: node --test tests/archive2-preview-responsive.test.cjs
       - name: Load and print the changed original sources in actual Chrome
         id: content_browser
         if: ${{ !cancelled() && steps.scope.outputs.mode == 'archive-content' }}
@@ -285,6 +294,7 @@ jobs:
           O_SOLUTION_50: ${{ steps.solution_50.outcome }}
           O_PREVIEW_PRINT_PARITY: ${{ steps.preview_print_parity.outcome }}
           O_SOLUTION_FIGURE_SIZING: ${{ steps.solution_figure_sizing.outcome }}
+          O_RESPONSIVE_PREVIEW: ${{ steps.responsive_preview.outcome }}
           O_CONTENT_BROWSER: ${{ steps.content_browser.outcome }}
           O_SCOPED_CHECKER: ${{ steps.scoped_checker.outcome }}
         run: |
@@ -314,6 +324,11 @@ jobs:
           if [[ "$O_SOLUTION_FIGURE_SIZING" == failure || "$O_SOLUTION_FIGURE_SIZING" == cancelled ]]; then
             echo '::warning title=Archive2 solution figure sizing::OPEN: see solution_figure_sizing step log'
             echo 'OPEN advisory: solution figure sizing in Chrome. See the solution_figure_sizing step log.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          printf '| Responsive preview and answer layout in Chrome (advisory) | %s |\n' "${O_RESPONSIVE_PREVIEW:-not reached}" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$O_RESPONSIVE_PREVIEW" == failure || "$O_RESPONSIVE_PREVIEW" == cancelled ]]; then
+            echo '::warning title=Archive2 responsive preview::OPEN: see responsive_preview step log'
+            echo 'OPEN advisory: responsive preview and answer layout in Chrome. See the responsive_preview step log.' >> "$GITHUB_STEP_SUMMARY"
           fi
           row 'Changed original sources load and print in Chrome (50-question solution Chrome)' "$O_CONTENT_BROWSER"
           row 'Changed scoped browser checker on one original (50-question solution Chrome)' "$O_SCOPED_CHECKER"
