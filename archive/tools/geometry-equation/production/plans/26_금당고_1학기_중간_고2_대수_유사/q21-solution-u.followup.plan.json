@@ -1,0 +1,47 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "$u=2^t$이라 하면 $u>0$이고 $4^t=u^2$이다.",
+  "sourceConditions": [
+    {
+      "id": "substitution",
+      "condition": "u=2^t>0에서 두 함숫값은 F(u)=u, G(u)=2u²+1/4",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "tworoots",
+      "condition": "k=2일 때 두 양의 근 u=1/8,3/8에서 G(u)-F(u)=5/32",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 x=t 지수곡선 도판에서 표시하지 못한 두 번째 해를 정확한 유리수 좌표 u=3/8로 표시",
+    "치환 u=2^t의 가로좌표에서 두 곡선의 세로 거리 5/32가 두 위치에서 같음을 보임",
+    "치환 관계 t=log₂u를 캡션에 밝혀 이 그래프의 가로좌표가 원래 t가 아님을 구분"
+  ],
+  "caption": "해설: 가로좌표 x는 치환변수 u=2^t를 뜻한다. F(u)=u, G(u)=2u²+1/4의 세로 거리가 5/32인 두 양의 값은 u=1/8과 3/8이며, 원래 t는 각각 -3과 log₂(3/8)이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-0.0625, 0.625, -0.125, 1],
+    "curves": [
+      {"id":"f","kind":"LINE","coefficients":["0","1"],"domain":["0","1/2"],"color":"BLUE","label":"F(u)=u"},
+      {"id":"g","kind":"Y_OF_X","coefficients":["1/4","0","2"],"domain":["0","1/2"],"color":"WARM","label":"G(u)=2u^2+1/4"}
+    ],
+    "axisTickValues": {"x":["1/8","3/8"],"y":[]},
+    "overlays": {
+      "points": [
+        {"id":"A","x":"1/8","y":"1/8"},
+        {"id":"B","x":"1/8","y":"9/32"},
+        {"id":"C","x":"3/8","y":"3/8"},
+        {"id":"D","x":"3/8","y":"17/32"}
+      ],
+      "segments": [
+        {"id":"gap1","from":"A","to":"B"},
+        {"id":"gap2","from":"C","to":"D"}
+      ],
+      "callouts": [
+        {"id":"dist1","point":"B","text":"5/32","direction":"NW"},
+        {"id":"dist2","point":"D","text":"5/32","direction":"NE"}
+      ]
+    }
+  }
+}
