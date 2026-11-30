@@ -406,7 +406,7 @@ test('runtime guard keeps one job whose every check step runs after another chec
   // (as on the clean checkout of their former jobs): everything that needs the clean tree runs first, the checkout is
   // restored, then the contract and the finder check that consumes its output run.
   const at = id => runtime.indexOf(`id: ${id}\n`);
-  for (const clean of ['ui_contract', 'plan', 'ui_six_cases', 'solution_tests', 'solution_50', 'content_browser', 'scoped_checker']) {
+  for (const clean of ['ui_contract', 'plan', 'ui_six_cases', 'solution_tests', 'solution_50', 'solution_figure_sizing', 'content_browser', 'scoped_checker']) {
     assert.ok(at(clean) > 0 && at(clean) < at('restore_checkout'), `${clean} runs on the clean checkout, before the restore`);
   }
   assert.ok(at('restore_checkout') < at('runtime_contract') && at('runtime_contract') < at('finder_browser'), 'restore, contract, then the finder that consumes the contract output');
@@ -416,6 +416,11 @@ test('runtime guard keeps one job whose every check step runs after another chec
     assert.ok(runtime.includes(`steps.${id}.outcome`), `summary lists ${id}`);
   }
   assert.match(runtime, /::error title=Archive2 runtime guard::FAILED: \$label/);
+  const sizing = steps.find(step => step.includes('id: solution_figure_sizing'));
+  assert.match(sizing, /continue-on-error: true/);
+  assert.match(sizing, /run: node --test tests\/archive-solution-svg-size\.test\.cjs/);
+  assert.match(runtime, /steps\.solution_figure_sizing\.outcome/);
+  assert.match(runtime, /OPEN advisory: solution figure sizing in Chrome/);
 });
 
 test('playground-only changes execute project and portal link tests without Archive generation', () => {
