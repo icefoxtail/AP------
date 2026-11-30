@@ -106,19 +106,38 @@ test('accepts only the canonical H2 H15-M1 to 수학I display alias verified by 
 });
 
 test('accepts legacy H15-M1 display alias only with matching ROOT roster scope and current R1 attestation', () => {
-  const root = process.cwd();
   const targetUid = '24_강남여고_1학기_중간_고2_대수';
   const productionRelativePath = `archive/exams/original/high/h2/1mid/${targetUid}.js`;
-  const attestationRelativePath = `archive/analysis/h2-intake-batch01-20261009/${targetUid}/R1.legacy-course-display-alias-attestation.r1_10.rev1.json`;
-  const sourceBytes = fs.readFileSync(path.join(root, productionRelativePath));
+  const attestationRelativePath = 'archive/analysis/fixture/R1.legacy-display-alias.json';
+  const bank = Array.from({ length: 25 }, (_, index) => ({
+    id: index + 1, standardCourse: '수학I', standardUnitKey: 'H15-M1-01', standardUnit: '지수', standardUnitOrder: 1,
+  }));
+  const sourceBytes = Buffer.from('window.questionBank = ' + JSON.stringify(bank) + ';');
   const sourceRawSha256 = crypto.createHash('sha256').update(sourceBytes).digest('hex');
   const sourceGitBlobSha1 = crypto.createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${sourceBytes.length}\0`), sourceBytes])).digest('hex');
-  const sourceContext = { window: {}, console: { log() {}, warn() {}, error() {} } };
-  sourceContext.globalThis = sourceContext;
-  vm.createContext(sourceContext);
-  vm.runInContext(sourceBytes.toString('utf8'), sourceContext, { filename: productionRelativePath, timeout: 5000 });
-  const bank = sourceContext.window.questionBank || sourceContext.window.questions || sourceContext.questionBank || sourceContext.questions;
-  const attestationBytes = fs.readFileSync(path.join(root, attestationRelativePath));
+  // This legacy exception is scoped to one exact identity. The test keeps that
+  // scope and uses synthetic questions and a synthetic attestation.
+  const attestationBytes = Buffer.from(JSON.stringify({
+    schemaVersion: 'JS_ARCHIVE_R1_BOUNDED_LEGACY_DISPLAY_ALIAS_ATTESTATION_V1',
+    executionLine: 'CODEX',
+    qualityContractVersion: 'JS_ARCHIVE_QUALITY_CONTRACT_V2_20261006',
+    reviewerId: 'r1_10',
+    examUid: targetUid,
+    decision: 'R1_CONFIRMS_H15_MATH_I_DISPLAY_ALIAS_FOR_THIS_TARGET_ONLY',
+    scope: {
+      currentSourceRawSha256: sourceRawSha256, currentSourceBufferBlobSha1: sourceGitBlobSha1,
+      productionPath: productionRelativePath, questionCount: bank.length, reviewedQids: '1-25',
+      sourceField: 'standardCourse', sourceFieldValue: '수학I', sourceCurriculumFamily: 'H15-M1',
+      legacyUidSuffix: '대수', approvedDisplaySubject: '수학I', observedStandardUnitKeys: ['H15-M1-01'],
+      normalizationScope: 'DISPLAY_ALIAS_ONLY_FOR_THIS_EXAMUID_AND_SOURCE_SHA',
+    },
+    r1Judgment: { sourceOrMetaMutation: false, finding: 'Synthetic display-alias review for this test' },
+    allowedConsumerUse: {
+      useDisplayAlias: true, displaySubject: '수학I', preserveExamUidExactly: true,
+      preserveSourceFileAndProductionPathExactly: true, preserveStandardCourseAndEveryMetaFieldExactly: true,
+      globalAliasOrSuffixRuleCreated: false,
+    },
+  }));
   const attestationSha256 = crypto.createHash('sha256').update(attestationBytes).digest('hex');
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'archive-legacy-display-alias-'));
   try {
