@@ -1,0 +1,300 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "해설 그림: 접현각 ∠BCT=60°와 직각삼각형의 ∠ACB=90°를 보여 준다.",
+  "accessibilityDescription": "접현각 ∠BCT=60°와 직각삼각형의 ∠ACB=90°를 보여 준다.",
+  "newVisualInformation": [
+    "접현각 ∠BCT=60°와 직각삼각형의 ∠ACB=90°를 보여 준다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-12"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "-6"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "6"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "expression",
+            "op": "mul",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "-12"
+              },
+              {
+                "kind": "expression",
+                "op": "sqrt",
+                "args": [
+                  {
+                    "kind": "integer",
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-12"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-12"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "C",
+    "A",
+    "B",
+    "P",
+    "T"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "PB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "PC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "CT",
+      "refs": [
+        "C",
+        "T"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "BCTx",
+        "refs": [
+          "B",
+          "C",
+          "T"
+        ],
+        "value": 60,
+        "label": "60",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "ACB90",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "value": 90,
+        "label": "90",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "ePCBC",
+        "count": 1,
+        "segments": [
+          "PC",
+          "BC"
+        ]
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "선분 $\\overline{AB}$는 원 $O$의 지름이고 그 연장선 위의 점 $P$에서 원 $O$에 그은 접선의 접점을 $C$라 하자. $\\overline{PC} = \\overline{BC}$일 때, 직선 $PC$와 현 $\\overline{BC}$가 이루는 예각의 크기(접선과 현의 각) $\\angle BCT$의 크기는? (단, $T$는 반직선 $PC$ 위의 점)",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "선분 $\\overline{AB}$가 원 $O$의 지름이므로 반원에 대한 원주각은 직각이다. $$\\angle ACB = 90^\\circ$$ 삼각형 $PCB$에서 $\\overline{PC} = \\overline{BC}$이므로 이등변삼각형이다. 따라서 두 밑각의 크기가 같다. $$\\angle BPC = \\angle PBC = \\angle ABC$$ 삼각형 $PCB$의 내각의 합에 의해 $$\\angle PCB = 180^\\circ - 2\\angle ABC$$ 점 $C$에서 직선 위의 각이므로 접선과 현이 이루는 각 $\\angle BCT$는 $$\\angle BCT = 180^\\circ - \\angle PCB = 2\\angle ABC$$ 한편 접선과 현이 이루는 각의 성질에 의하여 $$\\angle BCT = \\angle BAC$$ 직각삼각형 $ABC$에서 두 예각의 합은 $90^\\circ$이므로 $$\\angle BAC + \\angle ABC = 90^\\circ$$ $$\\angle BCT = \\angle BAC = 90^\\circ - \\angle ABC$$ 위의 두 식을 같다고 놓으면 $$2\\angle ABC = 90^\\circ - \\angle ABC$$ $$3\\angle ABC = 90^\\circ \\implies \\angle ABC = 30^\\circ$$ 따라서 구하는 각 $\\angle BCT$의 크기는 $$\\angle BCT = 2 \\times 30^\\circ = 60^\\circ$$ 그러므로 정답은 ⑤이다.",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "sourceQuote": "선분 $\\overline{AB}$가 원 $O$의 지름이므로"
+}

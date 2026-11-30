@@ -1,0 +1,370 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "big",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "smallAC",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "M"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "smallCB",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "N"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "G",
+    "O",
+    "M",
+    "N"
+  ],
+  "hiddenPointNames": ["O", "M", "N"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sCG",
+      "refs": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sBG",
+      "refs": [
+        "B",
+        "G"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "G",
+        "C",
+        "B"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rG",
+      "refs": [
+        "A",
+        "G",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "arcBig",
+        "circle": "big",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "arcAC",
+        "circle": "smallAC",
+        "center": "M",
+        "from": "A",
+        "to": "C",
+        "side": "CW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "arcCB",
+        "circle": "smallCB",
+        "center": "N",
+        "from": "C",
+        "to": "B",
+        "side": "CW",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "mLabel",
+        "ownerSegment": "sAC",
+        "text": "m"
+      },
+      {
+        "id": "nLabel",
+        "ownerSegment": "sCB",
+        "text": "n"
+      },
+      {
+        "id": "rLabel",
+        "ownerSegment": "sCG",
+        "text": "2r"
+      }
+    ],
+    "regions": [
+      {
+        "id": "arbelos",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "O",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "C",
+                  "arc": {
+                    "center": "N",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "A",
+                  "arc": {
+                    "center": "M",
+                    "side": "CCW"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "해설 그림: 지름에 대한 직각과 빗변에 내린 수선 CG로 CG²=AC·CB를 이용해 아벨로스 넓이 πr²를 구한다.",
+  "accessibilityDescription": "아벨로스 내부에 직각삼각형 AGB의 두 변 AG, BG를 더 그리고 수선 CG와 밑변 AC, CB의 곱의 관계를 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "statement",
+      "condition": "[서술형 1] 다음 물음에 답하시오. (6점) (1) 선분 $\\overline{AB}$가 원 $O$의 지름이고 원 위의 점 $C$에 대하여 $\\triangle ABC$가 $\\angle A = 50^\\circ$인 직각삼각형일 때, $\\angle B$의 크기를 구하시오. (2점)\n\n(2) 지름이 $\\overline{AB}$인 큰 반원 내부에서 선분 $\\overline{AB}$ 위에 점 $C$를 잡아 두 선분 $\\overline{AC}, \\overline{CB}$를 각각 지름으로 하는 두 개의 작은 반원을 그렸다. 점 $C$에서 지름 $\\overline{AB}$에 수직으로 세운 선분이 큰 반원의 호와 만나는 점을 $G$라 하고 $\\overline{CG} = 2r$라 하자. 큰 반원의 넓이에서 두 작은 반원의 넓이의 합을 뺀 아벨로스(달 모양 영역)의 넓이를 $r$를 사용한 식으로 나타내는 풀이 과정을 쓰고 답을 구하시오. (4점)",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "planeMarks.regions"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "(1) 선분 $\\overline{AB}$가 원 $O$의 지름이므로 반원에 대한 원주각은 직각이다. $$\\angle ACB = 90^\\circ$$ 직각삼각형 $ABC$에서 두 예각의 합은 $90^\\circ$이므로 $$\\angle B = 90^\\circ - \\angle A = 90^\\circ - 50^\\circ = 40^\\circ$$\n\n(2) $\\overline{AC} = m$, $\\overline{CB} = n$이라 하자. 선분 $\\overline{AB}$는 큰 반원의 지름이므로 $\\angle AGB = 90^\\circ$이다. 직각삼각형 $AGB$에서 빗변에 내린 수선 $\\overline{CG}$에 대하여 직각삼각형의 닮음 성질(사영 정리)에 의해 $$\\overline{CG}^2 = \\overline{AC} \\times \\overline{CB} = m n$$ $\\overline{CG} = 2r$이므로 $$m n = (2r)^2 = 4r^2$$ 큰 반원의 반지름은 $\\dfrac{m+n}{2}$이고, 두 작은 반원의 반지름은 각각 $\\dfrac{m}{2}, \\dfrac{n}{2}$이다. 따라서 구하는 색칠한 부분의 넓이 $S$는 $$S = \\dfrac{1}{2}\\pi\\left(\\dfrac{m+n}{2}\\right)^2 - \\left[\\dfrac{1}{2}\\pi\\left(\\dfrac{m}{2}\\right)^2 + \\dfrac{1}{2}\\pi\\left(\\dfrac{n}{2}\\right)^2\\right]$$ $$S = \\dfrac{\\pi}{8}\\left[(m+n)^2 - m^2 - n^2\\right] = \\dfrac{\\pi}{8}(2mn) = \\dfrac{\\pi}{4}mn$$ 여기에 $mn = 4r^2$을 대입하면 $$S = \\dfrac{\\pi}{4} \\times 4r^2 = \\pi r^2$$ 따라서 구하는 넓이는 $\\pi r^2$이다.",
+      "mappedTo": [
+        "displaySegments",
+        "rightAngles",
+        "planeMarks.regions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직각삼각형 AGB와 빗변 위 수선 CG를 나타내 CG²=AC·CB 관계를 보여 준다.",
+    "두 작은 반원 면적을 뺀 영역의 넓이가 πr²임을 설명한다."
+  ],
+  "sourceQuote": "(1) 선분 $\\overline{AB}$가 원 $O$의 지"
+}

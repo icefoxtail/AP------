@@ -1,0 +1,300 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "해설 그림: 접선과 현의 각 ∠BAT=45° 및 원주각 ∠ADB=45°를 함께 표시한다.",
+  "accessibilityDescription": "접선과 현의 각 ∠BAT=45° 및 원주각 ∠ADB=45°를 함께 표시한다.",
+  "newVisualInformation": [
+    "접선과 현의 각 ∠BAT=45° 및 원주각 ∠ADB=45°를 함께 표시한다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "280"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "80"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "200"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "O"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "16"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "T"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "AD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "DC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "CB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "AT",
+      "refs": [
+        "A",
+        "T"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "C85",
+        "refs": [
+          "D",
+          "C",
+          "B"
+        ],
+        "value": 85,
+        "label": "85",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "DBA40",
+        "refs": [
+          "D",
+          "B",
+          "A"
+        ],
+        "value": 40,
+        "label": "40",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ADBx",
+        "refs": [
+          "A",
+          "D",
+          "B"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "BATy",
+        "refs": [
+          "B",
+          "A",
+          "T"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "직선 $AT$는 원 $O$의 접선이고 점 $A$는 접점이다. 사각형 $ABCD$는 원 $O$에 내접하고 $\\angle C = 85^\\circ$, $\\angle DBA = 40^\\circ$이다. $\\angle ADB = x$, $\\angle BAT = y$라 할 때, $y - x$의 값은?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "원 $O$에 내접하는 사각형 $ABCD$에서 마주 보는 두 대각의 크기의 합은 $180^\\circ$이므로 $$\\angle DAB = 180^\\circ - \\angle C = 180^\\circ - 85^\\circ = 95^\\circ$$ 삼각형 $DAB$에서 세 내각의 합은 $180^\\circ$이므로 $$x = \\angle ADB = 180^\\circ - \\angle DAB - \\angle DBA = 180^\\circ - 95^\\circ - 40^\\circ = 45^\\circ$$ 접선 $AT$와 현 $\\overline{AB}$가 이루는 각 $\\angle BAT$는 그 현을 바라보는 원주각 $\\angle ADB$의 크기와 같으므로 $$y = \\angle BAT = \\angle ADB = 45^\\circ$$ 따라서 구하는 두 각의 차는 $$y - x = 45^\\circ - 45^\\circ = 0^\\circ$$ 그러므로 정답은 ①이다.",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "sourceQuote": "원 $O$에 내접하는 사각형 $ABCD$에서 마주 보는 두"
+}

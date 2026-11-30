@@ -1,0 +1,315 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "110"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "170"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "270"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ab",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cd",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "ab",
+          "cd"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "DP",
+      "refs": [
+        "D",
+        "P"
+      ]
+    },
+    {
+      "id": "BD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "P20",
+        "refs": [
+          "B",
+          "P",
+          "C"
+        ],
+        "value": 20,
+        "label": "20",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Dx",
+        "refs": [
+          "B",
+          "D",
+          "C"
+        ],
+        "value": 30,
+        "label": "30",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcAB",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "arcAD",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "D",
+        "side": "MINOR",
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "arcCD",
+        "circle": "circ",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "MINOR",
+        "color": "BLUE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "arcBC",
+        "circle": "circ",
+        "center": "O",
+        "from": "B",
+        "to": "C",
+        "side": "MINOR",
+        "color": "WARM",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 580
+  },
+  "caption": "해설 그림: 원 밖 할선의 각 20°와 원주각 ∠BDC=30°를 구별하고 2∠BDC=60°임을 설명한다.",
+  "accessibilityDescription": "원 밖 할선의 각 20°와 원주각 ∠BDC=30°를 구별하고 2∠BDC=60°임을 설명한다.",
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "원 $O$ 위의 네 점 $A, B, C, D$에 대하여 $\\wideparen{AB} = \\wideparen{AD} = \\wideparen{CD}$이다. 두 현 $\\overline{AB}, \\overline{DC}$의 연장선이 원 밖의 점 $P$에서 만나고 $\\angle BPC = 20^\\circ$일 때, $2\\angle BDC$의 크기는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "원 밖의 점 $P$에서 두 할선이 이루는 각 $\\angle BPC = 20^\\circ$이므로 $$\\angle BPC = \\dfrac{\\wideparen{AD} - \\wideparen{BC}}{2} = 20^\\circ \\implies \\wideparen{AD} - \\wideparen{BC} = 40^\\circ$$ 길이가 같은 세 호의 중심각의 크기를 각각 $t$라 하고, 나머지 호 $\\wideparen{BC}$의 중심각의 크기를 $u$라 하자. $$\\wideparen{AB} = \\wideparen{AD} = \\wideparen{CD} = t,\\quad \\wideparen{BC} = u$$ 원 전체 둘레의 중심각의 크기는 $360^\\circ$이므로 $$3t + u = 360^\\circ$$ 또한 $\\wideparen{AD} - \\wideparen{BC} = 40^\\circ$이므로 $$t - u = 40^\\circ$$ 두 식을 변끼리 더하면 $$4t = 400^\\circ \\implies t = 100^\\circ$$ $$u = t - 40^\\circ = 100^\\circ - 40^\\circ = 60^\\circ$$ 각 $\\angle BDC$는 호 $\\wideparen{BC}$를 바라보는 원주각이므로 그 크기는 중심각 $u$의 절반이다. $$\\angle BDC = \\dfrac{1}{2}u = \\dfrac{1}{2} \\times 60^\\circ = 30^\\circ$$ 따라서 구하는 값은 $$2\\angle BDC = 2 \\times 30^\\circ = 60^\\circ$$ 그러므로 정답은 ②이다.",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 밖 할선의 각 20°와 원주각 ∠BDC=30°를 구별하고 2∠BDC=60°임을 설명한다."
+  ],
+  "sourceQuote": "원 밖의 점 $P$에서 두 할선이 이루는 각 $\\angle"
+}

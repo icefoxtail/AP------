@@ -1,0 +1,341 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lac",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lbd",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lam",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "M"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lac",
+          "lbd"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lam",
+          "lbd"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "O",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sPO",
+      "refs": [
+        "P",
+        "O"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aD",
+        "refs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "value": 60,
+        "label": "60",
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAD",
+        "ownerSegment": "sDA",
+        "text": "12",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lCD",
+        "ownerSegment": "sCD",
+        "text": "8",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 400
+  },
+  "caption": "해설 그림: 대각선 BD에서 BP:PD=1:2, BO:BD=1:2이므로 PO=BD/6인 구간을 강조한다.",
+  "accessibilityDescription": "대각선 BD에서 BP:PD=1:2, BO:BD=1:2이므로 PO=BD/6인 구간을 강조한다.",
+  "newVisualInformation": [
+    "대각선 BD에서 BP:PD=1:2, BO:BD=1:2이므로 PO=BD/6인 구간을 강조한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "[서술형 1] 그림과 같은 평행사변형 $ABCD$에서 변 $BC$의 중점을 $M$이라 하고, 대각선 $BD$가 선분 $AM$, 선분 $AC$와 만나는 점을 각각 $P, O$라 하자. $\\overline{AD} = 12\\text{ cm}, \\overline{CD} = 8\\text{ cm}, \\angle ADC = 60^\\circ$일 때, 삼각형 $APO$의 넓이를 구하는 풀이 과정과 답을 서술하시오.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "1) 평행사변형에서 마주 보는 대변의 길이는 같으므로 $$\\overline{BC} = \\overline{AD} = 12\\text{ cm}$$ 점 $M$이 선분 $BC$의 중점이므로 $$\\overline{BM} = \\dfrac{1}{2}\\overline{BC} = \\dfrac{1}{2} \\times 12 = 6\\text{ cm}$$  \n     \n2) $\\overline{AD} \\parallel \\overline{BM}$이므로 엇각의 크기가 같아 두 삼각형 $\\triangle BPM$과 $\\triangle DPA$는 닮음이다. $$\\triangle BPM \\sim \\triangle DPA \\quad (\\text{AA 닮음})$$ 따라서 대응변의 길이의 비는 $$\\overline{BP} : \\overline{PD} = \\overline{BM} : \\overline{AD} = 6 : 12 = 1 : 2$$ 그러므로 선분 $BP$는 대각선 $BD$의 $$\\overline{BP} = \\dfrac{1}{1 + 2}\\overline{BD} = \\dfrac{1}{3}\\overline{BD}$$  \n     \n3) 평행사변형의 두 대각선은 서로를 이등분하므로 점 $O$는 대각선 $BD$의 중점이다. $$\\overline{BO} = \\dfrac{1}{2}\\overline{BD}$$ 따라서 선분 $PO$의 길이는 $$\\overline{PO} = \\overline{BO} - \\overline{BP} = \\left(\\dfrac{1}{2} - \\dfrac{1}{3}\\right)\\overline{BD} = \\dfrac{1}{6}\\overline{BD}$$  \n     \n4) 평행사변형의 한 대각선에 의해 나뉘는 $\\triangle ABD$의 넓이는 $$\\triangle ABD = \\dfrac{1}{2} \\times \\overline{AD} \\times \\overline{AB} \\times \\sin(\\angle BAD)$$ 평행사변형에서 $\\overline{AB} = \\overline{CD} = 8\\text{ cm}$이고, 이웃한 두 내각의 합은 $180^\\circ$이므로 $$\\angle BAD = 180^\\circ - \\angle ADC = 180^\\circ - 60^\\circ = 120^\\circ$$ $$\\triangle ABD = \\dfrac{1}{2} \\times 12 \\times 8 \\times \\sin(180^\\circ - 120^\\circ) = 48 \\times \\sin 60^\\circ = 48 \\times \\dfrac{\\sqrt{3}}{2} = 24\\sqrt{3}\\text{ cm}^2$$  \n     \n5) 두 삼각형 $\\triangle APO$와 $\\triangle ABD$는 꼭짓점 $A$를 공유하고 밑변이 직선 $BD$ 위에 있으므로 넓이의 비는 밑변의 길이의 비와 같다. $$\\triangle APO = \\dfrac{\\overline{PO}}{\\overline{BD}} \\times \\triangle ABD = \\dfrac{1}{6} \\times 24\\sqrt{3} = 4\\sqrt{3}\\text{ cm}^2$$\n\n답: $4\\sqrt{3}\\text{ cm}^2$",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "sourceQuote": "1) 평행사변형에서 마주 보는 대변의 길이는 같으므로 $$"
+}
