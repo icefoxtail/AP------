@@ -1751,9 +1751,11 @@ window.questionBank = [
     "confidence": "HIGH_MATH_MEDIUM_SOURCE",
     "decisionOwner": "GPT_BOOK_MATH_META",
     "sourceVisualComparison": "UNKNOWN",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/BV-BAKBAL-H-COM2-P92-Q11-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/q31-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/BV-BAKBAL-H-COM2-P92-Q11-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "원의 중심은 (2√2,4+2√2), 반지름은 2√2이며 y축과 직선 y=x에 각각 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "이동한 원의 중심과 반지름, y축과 직선 y=x에 접하는 관계를 나타낸다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P92-Q11-S1-R2",
@@ -1806,9 +1808,11 @@ window.questionBank = [
     "confidence": "HIGH_MATH_MEDIUM_SOURCE",
     "decisionOwner": "GPT_BOOK_MATH_META",
     "sourceVisualComparison": "UNKNOWN",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/BV-BAKBAL-H-COM2-P92-Q11-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/q32-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/BV-BAKBAL-H-COM2-P92-Q11-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "원의 중심은 (√2,2+√2), 반지름은 √2이며 y축과 직선 y=x에 각각 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "이동한 원의 중심과 반지름, y축과 직선 y=x에 접하는 관계를 나타낸다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P92-Q12-T1-R2",
@@ -2134,9 +2138,11 @@ window.questionBank = [
     "confidence": "HIGH_MATH_MEDIUM_SOURCE",
     "decisionOwner": "GPT_BOOK_MATH_META",
     "sourceVisualComparison": "UNKNOWN",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/BV-BAKBAL-H-COM2-P92-Q14-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/q38-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P90-93_20261022_유사50/BV-BAKBAL-H-COM2-P92-Q14-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "반지름 1인 원의 처음 중심은 C(1,11/2), 평행이동한 원의 중심은 C′(7,1)이다. 두 원은 직선 3x+4y=20에 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "원의 처음 중심과 평행이동한 뒤의 중심, 주어진 접선을 나타낸다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P92-Q15-T1-R2",

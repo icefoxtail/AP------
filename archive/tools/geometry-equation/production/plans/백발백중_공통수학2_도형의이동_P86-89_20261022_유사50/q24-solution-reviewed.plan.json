@@ -1,0 +1,155 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "t",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "12"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "16"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "t"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "C",
+    "H"
+  ],
+  "displayCircles": [
+    "k"
+  ],
+  "displayLines": [
+    "t"
+  ],
+  "displaySegments": [
+    {
+      "id": "CH",
+      "refs": [
+        "C",
+        "H"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "C",
+    "H"
+  ],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 500
+  },
+  "caption": "원의 중심 C에서 접선에 내린 수선의 발 H가 접점이다.",
+  "accessibilityDescription": "중심 C는 (5,2)이고 반지름은 5이다. 직선 5x+12y+16=0에 내린 수선의 발이 접점 H이며 좌표는 (40/13,-34/13)이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "이동 후 중심 C=(5,2), 반지름 5, 접선 5x+12y+16=0",
+      "mappedTo": [
+        "C",
+        "k",
+        "t"
+      ]
+    },
+    {
+      "id": "s2",
+      "condition": "접점 H는 C에서 직선 t에 내린 수선의 발이다.",
+      "mappedTo": [
+        "H",
+        "CH"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원의 중심과 접선 및 수선의 발 H를 정확한 좌표로 표시한다."
+  ]
+}

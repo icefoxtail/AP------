@@ -1213,9 +1213,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q08-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q08-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "중심 C는 (4,1)이고 반지름은 4이다. 직선 4x+3y+1=0에 내린 수선의 발이 접점 H이며 좌표는 (4/5,-7/5)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "원의 중심 C에서 접선에 내린 수선의 발 H가 접점이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P87-Q08-S1-R2",
@@ -1268,9 +1270,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q08-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q08-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "중심 C는 (2,1)이고 반지름은 2이다. 직선 3x+4y=0에 내린 수선의 발이 접점 H이며 좌표는 (4/5,-3/5)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "원의 중심 C에서 접선에 내린 수선의 발 H가 접점이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P87-Q08-S2-R2",
@@ -1323,9 +1327,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q08-S2-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q24-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q08-S2-R2-reviewed-solution.svg",
+    "solutionImageAlt": "중심 C는 (5,2)이고 반지름은 5이다. 직선 5x+12y+16=0에 내린 수선의 발이 접점 H이며 좌표는 (40/13,-34/13)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "원의 중심 C에서 접선에 내린 수선의 발 H가 접점이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P87-Q09-T1-R2",
@@ -1598,9 +1604,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q10-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q29-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q10-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "두 원의 중심은 C₁(3,0), C₂(4,1)이고 반지름은 각각 3이다. 중점 M(7/2,1/2)을 지나는 수직이등분선은 y=−x+4이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "두 원의 중심을 잇는 선분의 수직이등분선이 대칭축이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P87-Q10-S2-R2",
@@ -1653,9 +1661,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q10-S2-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q30-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P87-Q10-S2-R2-reviewed-solution.svg",
+    "solutionImageAlt": "두 원의 중심은 C₁(-1,3), C₂(2,0)이고 반지름은 각각 4이다. 중점 M(1/2,3/2)을 지나는 수직이등분선은 y=x+1이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "두 원의 중심을 잇는 선분의 수직이등분선이 대칭축이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P88-Q11-T1-R2",
@@ -1818,9 +1828,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P88-Q12-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q33-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P88-Q12-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "중심 C는 (3,1)이고 반지름은 3이다. 직선 5x+12y+12=0에 내린 수선의 발이 접점 H이며 좌표는 (24/13,-23/13)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "원의 중심 C에서 접선에 내린 수선의 발 H가 접점이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P88-Q12-S1-R2",
@@ -1873,9 +1885,11 @@ window.questionBank = [
     "provenanceBasis": "GOOGLE_DRIVE_PDF_EXTRACTED_TEXT",
     "confidence": "MEDIUM_TEXT_ONLY",
     "decisionOwner": "GPT_BOOK_MATH_META",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P88-Q12-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/q34-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P86-89_20261022_유사50/BV-BAKBAL-H-COM2-P88-Q12-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "중심 C는 (-1,0)이고 반지름은 2이다. 직선 3x+4y+13=0에 내린 수선의 발이 접점 H이며 좌표는 (-11/5,-8/5)이다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "원의 중심 C에서 접선에 내린 수선의 발 H가 접점이다."
   },
   {
     "id": "BV-BAKBAL-H-COM2-P88-Q13-T1-R2",
