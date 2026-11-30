@@ -170,6 +170,13 @@
       )
       .join("");
     const parts = Math.ceil(state.selected.length / 50);
+    const clinicEdits = index => {
+      const off = state.sealed || state.receipts.length || state.assignBusy || state.saveBusy;
+      const action = (edit, label, disabled) => button("clinic-question-edit", label,
+        `data-index="${index}" data-edit="${edit}" class="small" ${off || disabled ? "disabled" : ""}`);
+      return action("up", "위로", index === 0) + action("down", "아래로", index === state.selected.length - 1) +
+        action("remove", "빼기", state.selected.length < 2);
+    };
     const tools =
       button("pin-all", "전체 고정", 'class="small"') +
       button("pin-clear", "고정 해제", 'class="small"') +
@@ -183,7 +190,7 @@
       .map((r, i) =>
         Parts.partIndex(i) !== state.previewIndex
           ? ""
-          : `<div data-question-uid="${r.questionUid}" class="paper-row ${state.pins.includes(r.questionUid) ? "pinned" : ""}"><strong>${(i % 50) + 1}</strong><div class="description">${esc(composeUnitLabel(r))} · 난이도 ${r.difficultyBucket}<br><span class="muted">${esc(r.year)} ${esc(r.school)} · 원본 ${esc(r.sourceQuestionNo)}번 · ${esc(displayTemplate(r))}</span></div><div class="actions">${button("pin", state.pins.includes(r.questionUid) ? "고정됨" : "고정", `data-index="${i}" aria-pressed="${state.pins.includes(r.questionUid)}" class="small" ${state.sealed || lockedIndex(i) ? "disabled" : ""}`)}${button("replace", "교체", `data-index="${i}" class="small" ${state.sealed || lockedIndex(i) ? "disabled" : ""}`)}</div></div>`,
+          : `<div data-question-uid="${r.questionUid}" class="paper-row ${state.pins.includes(r.questionUid) ? "pinned" : ""}"><strong>${(i % 50) + 1}</strong><div class="description">${esc(composeUnitLabel(r))} · 난이도 ${r.difficultyBucket}<br><span class="muted">${esc(r.year)} ${esc(r.school)} · 원본 ${esc(r.sourceQuestionNo)}번 · ${esc(displayTemplate(r))}</span></div><div class="actions">${state.clinicReuse ? clinicEdits(i) : button("pin", state.pins.includes(r.questionUid) ? "고정됨" : "고정", `data-index="${i}" aria-pressed="${state.pins.includes(r.questionUid)}" class="small" ${state.sealed || lockedIndex(i) ? "disabled" : ""}`) + button("replace", "교체", `data-index="${i}" class="small" ${state.sealed || lockedIndex(i) ? "disabled" : ""}`)}</div></div>`,
       )
       .join("");
     // 권 고르기: 여러 권일 때만 보인다(한 권이면 고를 것이 없다). 선택값은 미리보기·출력·교체 목록이 따른다.
@@ -195,7 +202,7 @@
       state.previewIndex,
       null,
     )}</select></label>`;
-    return `<section class="paper-panel cz-paper">${partSelect}<details id="question-list" class="question-manager" ${state.questionListOpen ? "open" : ""}><summary>문항별 고정·교체 (${state.selected.length}문항)</summary><div class="actions batch-tools">${tools}</div><div class="paper-list">${rows}</div></details>
+    return `<section class="paper-panel cz-paper">${partSelect}<details id="question-list" class="question-manager" ${state.questionListOpen ? "open" : ""}><summary>${state.clinicReuse ? "문항 순서·빼기" : "문항별 고정·교체"} (${state.selected.length}문항)</summary>${state.clinicReuse ? "" : `<div class="actions batch-tools">${tools}</div>`}<div class="paper-list">${rows}</div></details>
       <div class="paper-toolbar cz-preview-bar"><div class="actions mode-switch" role="group" aria-label="미리보기 종류">${modes}</div><span class="muted paper-count">${state.selected.length}문항</span>${button("preview-toggle", state.previewOpen ? "미리보기 접기" : "미리보기 펼치기", `class="small cz-preview-toggle" aria-expanded="${state.previewOpen}" aria-controls="preview-host"`)}</div>
       ${state.previewOpen ? '<div id="preview-host"><div class="loading">실제 출력 엔진으로 미리보기를 준비합니다.</div></div>' : ""}</section>`;
   }

@@ -41,6 +41,7 @@ async function startWorker() {
         import { handleStudentPortal } from './routes/student-portal.js';
         import { handleExams } from './routes/exams.js';
         import { handleStudents } from './routes/students.js';
+        import { handleWrongClinics } from './routes/wrong-clinics.js';
         export default { async fetch(request, env) {
           const url = new URL(request.url);
           const role = request.headers.get('X-Test-Role');
@@ -51,6 +52,7 @@ async function startWorker() {
             if (parts[1] === 'student-portal') response = await handleStudentPortal(request, env, teacher, parts, url);
             else if (parts[1] === 'exam-sessions') response = await handleExams(request, env, teacher, parts, url);
             else if (parts[1] === 'students') response = await handleStudents(request, env, teacher, parts, url, {});
+            else if (parts[1] === 'wrong-clinics') response = await handleWrongClinics(request, env, teacher, parts, url);
             return response || new Response('Not found', { status: 404 });
           } catch (error) { return Response.json({ error: error.message }, { status: 500 }); }
         } };`
@@ -114,6 +116,72 @@ const studentA = { student_id: 's-a', student_token: token('s-a', '1111') };
 const item = (k, extra = {}) => ({ k, u: null, src: 1, r: null, why: null, n: 0, t: T1, ...extra });
 const post = (mf, body, extra = {}) => call(mf, 'POST', 'student-portal/self-study', { body: { ...studentA, assignment_id: 'as-1', kind: 'wrong', ...body, ...extra } });
 const teacherHeaders = (id = 't1', role = 'teacher') => ({ 'X-Test-Role': role, 'X-Test-Teacher': id });
+
+test('whole-paper practice is private, resumable, idempotent, and leaves formal OMR untouched', async t => {
+  const { mf, db } = await startWorker();
+  t.after(() => mf.dispose());
+  const route = 'student-portal/exam-practice/as-1';
+  const get = (student = studentA) => call(mf, 'GET', route + '?student_id=' + student.student_id,
+    { headers: { 'X-Student-Token': student.student_token } });
+  const save = (body, student = studentA) => call(mf, 'POST', route, { body: { ...student, ...body } });
+  const other = { student_id: 's-b', student_token: token('s-b', '2222') };
+  assert.equal((await get()).status, 404);
+  await db.batch([
+    db.prepare(`INSERT INTO exam_sessions (id,student_id,exam_title,score,exam_date,question_count,class_id,archive_file,assignment_id)
+      VALUES ('ses-practice','s-a','시험 1',80,'2026-11-20',10,'class-a','exams/original/x/one.js','as-1')`),
+    db.prepare("INSERT INTO wrong_answers (session_id,question_id,student_id) VALUES ('ses-practice','2','s-a')")
+  ]);
+  assert.equal((await get()).body.code, 'FEATURE_UNAVAILABLE');
+  for (const sql of statements(fs.readFileSync(path.join(workerDir, 'migrations/20261130_student_exam_practice.sql'), 'utf8')))
+    await db.prepare(sql).run();
+  assert.deepEqual((await get()).body.history, []);
+  assert.equal((await get(other)).status, 404);
+  assert.notEqual((await get({ ...other, student_token: studentA.student_token })).status, 200);
+  const starts = await Promise.all([save({ action: 'start', round: 1 }), save({ action: 'start', round: 1 })]);
+  assert.ok(starts.every(start => start.status === 200 && start.body.round.number === 1));
+  assert.equal((await save({ action: 'start', round: 2 })).status, 409);
+  const first = [{ no: 1, r: 'c', p: '①' }];
+  assert.equal((await save({ action: 'save', round: 1, version: 0, items: first })).body.round.version, 1);
+  assert.deepEqual((await get()).body.active.items, first, 'new request sees the saved progress');
+  assert.equal((await save({ action: 'finish', round: 1, version: 1, items: first })).status, 400);
+  const full = Array.from({ length: 10 }, (_, index) => ({ no: index + 1, r: index ? 'w' : 'c', p: null }));
+  assert.equal((await save({ action: 'save', round: 1, version: 0, items: full })).status, 409);
+  assert.equal((await save({ action: 'finish', round: 1, version: 1, items: full })).status, 200);
+  assert.equal((await save({ action: 'finish', round: 1, version: 1, items: full })).status, 200);
+  assert.equal((await save({ action: 'start', round: 2 })).body.round.number, 2);
+  const latest = (await get()).body;
+  assert.equal(latest.active.number, 2);
+  assert.deepEqual(latest.history.map(row => [row.number, row.correct]), [[1, 1]]);
+  assert.equal((await db.prepare("SELECT score FROM exam_sessions WHERE id='ses-practice'").first()).score, 80);
+  assert.equal(String((await db.prepare("SELECT question_id FROM wrong_answers WHERE session_id='ses-practice'").first()).question_id), '2');
+});
+
+test('common clinic reuse returns only ordered source identity to an authorized teacher', async t => {
+  const { mf, db } = await startWorker();
+  t.after(() => mf.dispose());
+  await call(mf, 'GET', 'wrong-clinics/set/unknown');
+  const file = 'exams/original/x/one.js';
+  const uid = number => 'qid_v1_' + String(number).repeat(64);
+  const raw = number => JSON.stringify({ sourceQuestionUid: uid(number), sourceArchiveFile: file,
+    sourceQuestionOrdinal: number, sourceQuestionNo: number, sourceIdentityStatus: 'VERIFIED', studentName: 'fixture-private' });
+  await db.batch([
+    db.prepare("INSERT INTO wrong_clinic_sets (id,title,mode,source_scope_type) VALUES ('set-c','fixture-private','class','class'),('set-g','fixture-private','grade','grade'),('set-s','fixture-private','student','class')"),
+    ...['set-c', 'set-g', 'set-s'].map(id => db.prepare(`INSERT INTO wrong_clinic_packets
+      (id,set_id,recipient_student_id,recipient_student_name,recipient_class_id,packet_key)
+      VALUES (?,?, 's-a','fixture-private','class-a',?)`).bind('p-' + id, id, 'KEY-' + id)),
+    ...[['set-c', 2], ['set-c', 1], ['set-g', 1]].map(([id, no]) => db.prepare(`INSERT INTO wrong_clinic_set_items
+      (id,set_id,order_no,archive_file,question_no,item_json) VALUES (?,?,?,?,?,?)`).bind(id + no, id, no, file, no, raw(no))),
+  ]);
+  const reuse = (id, classId, headers) => call(mf, 'GET', `wrong-clinics/reuse/${id}?class_id=${classId}`, { headers });
+  const output = await reuse('set-c', 'class-a', teacherHeaders());
+  assert.equal(output.status, 200);
+  assert.deepEqual(output.body.items, [1, 2].map(number => ({ number, uid: uid(number), sourceFile: file })));
+  assert.equal((await reuse('set-g', 'class-a', teacherHeaders())).status, 200);
+  assert.equal((await reuse('set-c', 'class-a', teacherHeaders('t2'))).status, 403);
+  assert.equal((await reuse('set-c', 'class-b', teacherHeaders('t2'))).status, 404);
+  assert.equal((await reuse('set-c', 'class-a')).status, 403);
+  assert.equal((await reuse('set-s', 'class-a', teacherHeaders())).status, 404);
+});
 
 test('migration and schema.sql define the same table, with the contract columns and indexes', () => {
   assert.equal(normalizedTable(migration), normalizedTable(schemaTable('student_self_study_sets')));

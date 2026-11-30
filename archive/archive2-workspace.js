@@ -381,6 +381,8 @@
         url.searchParams.set("status", state.savedLibraryStatusFilter);
     } else if (state.view === "compose" && state.editSavedPaperId) {
       url.searchParams.set("edit_saved_paper", state.editSavedPaperId);
+    } else if (state.view === "compose" && state.clinicReuse) {
+      // The draft already has the ordered selection. Keep identifiers out of its URL.
     } else if (state.view === "compose" && state.uidRoute) {
       for (const uid of state.uidRoute.requested) url.searchParams.append("uid", uid);
     } else if (state.view === "compose" && state.sources.length) {
@@ -1086,6 +1088,7 @@
       else if (a === "saved-paper-issue") await openSavedPaperAssign(b.dataset.paperId);
       else if (a === "saved-paper-view") showSavedPaper(b.dataset.paperId);
       else if (a === "print") await print();
+      else if (a === "clinic-question-edit") editClinicQuestion(Number(b.dataset.index), b.dataset.edit);
       else if (a === "save-paper") await savePapers();
       else if (a === "assign") await assign();
       else if (a === "next-round") {
@@ -1700,6 +1703,7 @@
   }
   function clearUidRoute({ url = true } = {}) {
     if (!state.uidRoute && !state.urlUids.length) return;
+    if (url) state.clinicReuse = false;
     state.uidRoute = null;
     state.urlUids = [];
     state.scopes = [];
@@ -1708,12 +1712,80 @@
   }
   // Boot and popstate: make the route match the URL (apply, replace or drop it).
   function syncUidRoute() {
+    if (state.clinicReuse && !state.urlUids.length && !clinicReuseRequest()) return;
     const wanted = state.view === "compose" && !state.editSavedPaperId ? state.urlUids : [];
     const current = state.uidRoute?.requested || [];
     if (wanted.length === current.length && wanted.every((uid, i) => uid === current[i])) return;
     if (!wanted.length) { clearUidRoute({ url: false }); return; }
     if (state.receipts.length || !state.catalog?.records) return;
     applyUidRoute();
+  }
+  const CLINIC_REUSE_TITLE = "공통 오답 복습";
+  function clinicReuseRequest() {
+    if (state.view !== "compose") return null;
+    const hash = new URLSearchParams(location.hash.slice(1));
+    const setId = hash.get("clinic-reuse");
+    const classId = hash.get("class");
+    return setId && classId ? { setId, classId } : null;
+  }
+  async function fetchClinicReuse({ setId, classId }) {
+    if (!teacherSessionOk()) throw new Error("선생님으로 로그인한 뒤 클리닉에서 다시 열어 주세요.");
+    const data = await api(`/wrong-clinics/reuse/${encodeURIComponent(setId)}?class_id=${encodeURIComponent(classId)}`);
+    const items = data?.items;
+    if (!Array.isArray(items) || !items.length) throw new Error("가져올 공통 오답 문항이 없습니다.");
+    const seen = new Set();
+    const invalid = items.filter(({ uid }) => {
+      if (!/^qid_v1_[a-f0-9]{64}$/.test(uid) || seen.has(uid)) return true;
+      seen.add(uid);
+      return false;
+    });
+    if (invalid.length) throw new Error(`식별 정보를 확인할 수 없거나 중복된 문항이 있습니다. ${invalid.map(item => item.number + "번").join(", ")}을 확인해 주세요.`);
+    return items;
+  }
+  function openClinicReuse(items) {
+    const uids = items.map(item => item.uid);
+    const route = resolveUidRoute(uids);
+    if (route.error) {
+      const rejected = new Set(route.rejected.map(item => item.uid));
+      const numbers = items.filter(item => rejected.has(item.uid)).map(item => item.number + "번");
+      throw new Error(numbers.length ? `${route.error} 확인할 문항 ${numbers.join(", ")}` : route.error);
+    }
+    WS.api.resetWorkingDraft();
+    state.urlUids = uids;
+    applyUidRoute();
+    state.rows = WS.api.planRows();
+    state.selected = state.uidRoute.records.map(record => ({ ...record, rowId: state.rows[0].id }));
+    state.indexVersion = state.catalog.indexVersion;
+    state.clinicReuse = true;
+    state.title = CLINIC_REUSE_TITLE;
+    state.header = { ...state.header, title: CLINIC_REUSE_TITLE, subtitle: "" };
+    state.questionListOpen = true;
+    state.previewIndex = 0;
+    replaceUrlState();
+    scheduleSave();
+  }
+  function editClinicQuestion(index, edit) {
+    const length = state.selected.length;
+    if (!state.clinicReuse || !Number.isInteger(index) || index < 0 || index >= length ||
+        state.sealed || state.receipts.length || state.assignBusy || state.saveBusy || state.saveResultState === "RESULT_UNKNOWN") return;
+    if (edit === "remove") {
+      if (length < 2) return;
+      state.pins = state.pins.filter(uid => uid !== state.selected[index].questionUid);
+      state.selected = state.selected.filter((_, i) => i !== index);
+      state.rows = state.rows.map(row => ({ ...row, count: state.selected.length }));
+    } else {
+      const next = edit === "up" ? index - 1 : edit === "down" ? index + 1 : -1;
+      if (next < 0 || next >= length) return;
+      const selected = state.selected.slice();
+      [selected[index], selected[next]] = [selected[next], selected[index]];
+      state.selected = selected;
+      index = next;
+    }
+    state.prepared = [];
+    state.ackWarnings = false;
+    state.previewIndex = Math.floor(Math.min(index, state.selected.length - 1) / 50);
+    render();
+    scheduleSave();
   }
   function renderUidRoute() {
     const route = state.uidRoute;
@@ -1728,7 +1800,7 @@
       `${esc([record.year, record.school].filter(Boolean).join(" "))} ${esc(record.sourceQuestionNo ?? record.sourceOrdinal)}번`).join(" · ");
     const rest = route.records.length > 8 ? ` 외 ${route.records.length - 8}문항` : "";
     const scope = route.scopes[0];
-    return `<div class="resultbar"><h2>단원</h2></div><div class="callout" role="status" data-uid-route="accepted">${state.derive ? "시험지를 다시 만들어 고른" : "검색에서 선택한"} ${route.records.length}문항으로 범위가 고정되었습니다. ${names}${rest}<p>${clear}</p></div>
+    return `<div class="resultbar"><h2>단원</h2></div><div class="callout" role="status" data-uid-route="accepted">${state.clinicReuse ? "공통 오답에서 가져온" : state.derive ? "시험지를 다시 만들어 고른" : "검색에서 선택한"} ${route.records.length}문항으로 범위가 고정되었습니다. ${names}${rest}<p>${clear}</p></div>
       <div class="scope-list"><div class="scope-group"><div class="scope-item"><label class="check"><input type="checkbox" data-scope="${esc(scope.key)}" ${scopeIsSelected(scope) ? "checked" : ""} ${state.sealed ? "disabled" : ""}>${esc(scope.label)}</label><small>${scope.count}문항</small></div></div></div>`;
   }
   function applySourceRoute() {
@@ -2105,6 +2177,7 @@
       need.all = true; return need;
     }
     if (state.editSavedPaperId) return need;
+    if (clinicReuseRequest() && V.clinicReuseFiles) { need.exams = V.clinicReuseFiles; return need; }
     // 빠른 평가는 학년을 quickState.grade로 고른다(처음엔 비어 있고 "학년을 선택하세요"): 고르기 전에는 조각이 필요 없다.
     const quick = isQuickAssessmentView();
     const grade = quick ? quickState.grade : state.filters?.grade;
@@ -2367,6 +2440,15 @@
     try {
       if (typeof window.applyArchiveMetaFoundationCatalog !== "function")
         throw Object.assign(new Error("단원·분류 기준을 불러오지 못했습니다. 새로고침해 다시 시도하고, 계속되면 관리자에게 알려 주세요."), { code: "CANONICAL_AUTHORITY_UNAVAILABLE" });
+      const reuse = clinicReuseRequest();
+      let reuseItems;
+      let clinicError = "";
+      if (reuse) {
+        try {
+          reuseItems = await fetchClinicReuse(reuse);
+          V.clinicReuseFiles = unique(reuseItems.map(item => item.sourceFile.replace(/^(?:archive\/)?exams\//, "")));
+        } catch (error) { clinicError = error?.message || "공통 오답 묶음을 가져오지 못했습니다."; }
+      }
       // 조각 경로가 기본이다(2단계 2-4). ?shards=0 이면 예전 전체 묶음, 조각이 사이트에 없으면 shardCatalog()가 null이라 전체 묶음으로 간다.
       const catalog = (shardsOn() && await shardCatalog()) || await window.applyArchiveMetaFoundationCatalog();
       if (!ProblemBankMeta) throw Object.assign(new Error("문항 분류 자료를 불러오지 못했습니다. 새로고침해 다시 시도하고, 계속되면 관리자에게 알려 주세요."), { code: "PROBLEM_BANK_META_UNAVAILABLE" });
@@ -2390,6 +2472,12 @@
       readUrl();
       applySourceRoute();
       syncUidRoute();
+      const clinicReuse = clinicReuseRequest();
+      if (reuseItems && clinicReuse?.setId === reuse.setId && clinicReuse.classId === reuse.classId) {
+        try { openClinicReuse(reuseItems); }
+        catch (error) { clinicError = error?.message || "공통 오답 묶음을 가져오지 못했습니다."; }
+      }
+      delete V.clinicReuseFiles;
       if (state.uidRoute?.error) status(state.uidRoute.error, true);
       // 2) Draw what the catalog adds. Home fills its two placeholders in place; 보관함 and 출제 내역
       // are already on screen; every other screen is drawn now.
@@ -2399,6 +2487,7 @@
       else if (state.view !== "saved") render();
       // The catalog totals live on the "자료 점검" screen; the status line only reports progress and problems.
       if (!state.uidRoute?.error) status("");
+      if (clinicError) status(clinicError, true);
       Boot?.end?.("index");
       Boot?.finish?.(false);
       replayDeferredClick();
@@ -2410,7 +2499,7 @@
         const sourceId = state.editSavedPaperId;
         status("저장한 시험지를 확인해 수정할 새 문제지를 준비하고 있습니다.");
         await openSavedPaperRevision(sourceId);
-      } else if (previous.length && state.view === "compose" && !state.uidRoute)
+      } else if (previous.length && state.view === "compose" && !state.uidRoute && !clinicReuse)
         showDialog(
           "이전 작업이 있습니다",
           `<p>${esc(previous[0].header?.title || previous[0].title)} · ${previous[0].selected?.length || 0}문항</p>${button("restore", "이전 작업 복원", 'data-draft="0" class="primary"')} ${button("close-dialog", "새로 시작")}`,

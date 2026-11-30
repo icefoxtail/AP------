@@ -806,6 +806,31 @@ async function loadSetPayload(env, setKey) {
   return payload;
 }
 
+async function loadReusableClinicSet(env, teacher, setId, classId) {
+  if (!isStaffUser(teacher)) return fail('Forbidden', 403);
+  if (!classId) return fail('반을 확인할 수 없습니다.', 400);
+  if (!(await canAccessClass(teacher, classId, env))) return fail('Forbidden', 403);
+  await ensureWrongClinicTables(env);
+  const set = await env.DB.prepare(`
+    SELECT s.id FROM wrong_clinic_sets s
+    WHERE s.id = ? AND s.mode IN ('class', 'grade')
+      AND COALESCE(s.status, 'active') = 'active'
+      AND EXISTS (SELECT 1 FROM wrong_clinic_packets p WHERE p.set_id = s.id
+        AND p.recipient_class_id = ? AND COALESCE(p.status, 'active') = 'active')
+  `).bind(setId, classId).first();
+  if (!set) return fail('재사용할 공통 오답 묶음을 찾을 수 없습니다.', 404);
+  const rows = await env.DB.prepare(`
+    SELECT order_no, archive_file, question_no, item_json FROM wrong_clinic_set_items
+    WHERE set_id = ? ORDER BY order_no, id LIMIT 401
+  `).bind(set.id).all();
+  const items = (rows.results || []).map(row => {
+    const item = itemFromRow(row);
+    return { number: Number(row.order_no), uid: item.sourceQuestionUid || '', sourceFile: item.sourceArchiveFile || '' };
+  });
+  if (!items.length || items.length > 400) return fail('1~400문항의 공통 오답 묶음만 가져올 수 있습니다.', 409);
+  return ok({ items });
+}
+
 async function loadPacketPayload(env, packetKey) {
   await ensureWrongClinicTables(env);
   const packet = await env.DB.prepare(`
@@ -1246,6 +1271,8 @@ export async function handleWrongClinics(request, env, teacher, path, url) {
   if (method === 'POST' && !id) return createWrongClinic(request, env, teacher);
   if (method === 'GET' && id === 'packets') return listPacketsForTeacher(env, teacher, url);
   if (method === 'GET' && id === 'class-status') return listClassClinicStatusForTeacher(env, teacher, url);
+  if (method === 'GET' && id === 'reuse' && key)
+    return loadReusableClinicSet(env, teacher, key, text(url.searchParams.get('class_id')));
   if (method === 'GET' && id === 'review-wrongs') return listReviewWrongCandidatesForTeacher(env, teacher, url);
   if (method === 'GET' && id === 'packet' && key) {
     const payload = await loadPacketPayload(env, key);

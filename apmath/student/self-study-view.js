@@ -480,7 +480,10 @@
       ${cards ? `<div class="ss-list">${cards}</div>` : `<div class="empty">${escapeHtml(set?.emptyText || '표시할 문항이 없습니다.')}</div>`}
       ${cards ? bottomActions.map((action, index) => `<button type="button" class="btn btn-primary ss-next" data-ss-next="${index}">${escapeHtml(action.label)}</button>`).join('') : ''}
       ${embedded ? '' : '<button type="button" class="btn back-btn ss-back-bottom" data-ss-back>← 돌아가기</button>'}`);
-    container.querySelectorAll('[data-ss-next]').forEach(button => button.addEventListener('click', leave(() => bottomActions[Number(button.dataset.ssNext) || 0]?.onClick?.())));
+    container.querySelectorAll('[data-ss-next]').forEach(button => {
+      const action = bottomActions[Number(button.dataset.ssNext) || 0];
+      button.addEventListener('click', action?.keepOpen ? () => action.onClick?.() : leave(action?.onClick));
+    });
     container.querySelectorAll('[data-ss-back]').forEach(button => button.addEventListener('click', leave(options.onBack)));
     if (!embedded) recorder.start?.(doc, root);
 
@@ -502,10 +505,12 @@
       const text = screen.querySelector('[data-ss-progress-text]');
       if (!text) return;
       const summary = recorder.summary();
-      text.textContent = Rec.progressSentence(summary);
+      text.textContent = options.practice
+        ? `${summary.total}문항 중 ${summary.answered}개 확인 · ${summary.correct}개 맞음`
+        : Rec.progressSentence(summary);
       text.classList.toggle('is-done', summary.total > 0 && summary.correct >= summary.total);
       const retry = screen.querySelector('[data-ss-retry-wrong]');
-      if (retry) retry.hidden = summary.retryable === 0;
+      if (retry) retry.hidden = options.practice || summary.retryable === 0;
     };
 
     // Answer and explanation are typeset when they first open (a hidden element has no width to break lines against).
@@ -533,6 +538,7 @@
       card.querySelector('.ss-result')?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
     }
     function retry(card) {
+      if (options.practice) return;
       const item = recorder.get(card.dataset.key);
       recorder.record(card.dataset.key, { r: null, why: null, p: null, n: (item?.n || 1) + 1 });
       card.dataset.state = 'open';
@@ -592,6 +598,7 @@
 
     // Saved results first (synchronously), then the server's answer in the background.
     for (const card of Array.from(screen.querySelectorAll('.ss-card[data-key]'))) {
+      if (options.practice) card.querySelector('.ss-retry')?.remove();
       if (card.dataset.key) applyCard(card, entryByNo.get(card.dataset.no), recorder.get(card.dataset.key));
     }
     updateProgress();

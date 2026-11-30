@@ -193,6 +193,9 @@
     if (!sets.length) return `<div class="cl-empty">${view.oldCount ? "최근 1달 안에 낸 클리닉이 없습니다." : "이 반에 낸 클리닉이 없습니다."}</div>`;
     return `<div class="cl-list">${sets.map((set) => {
       const open = S.expanded.has(set.setId);
+      const reuse = ["class", "grade"].includes(set.mode) && set.setId && S.classId
+        ? `<div class="cl-actions"><a class="button-like small" href="workspace.html?view=compose#clinic-reuse=${encodeURIComponent(set.setId)}&amp;class=${encodeURIComponent(S.classId)}" target="_blank" rel="noopener">문제지로 다시 만들기</a></div>`
+        : "";
       const body = open ? `<ul class="cl-set-students">${set.students.map((row) => `<li class="cl-set-student">
           <span class="cl-set-name">${esc(row.studentName)}</span>${statusMarkup(row)}
           <span class="cl-actions">${rowActions(row)}</span></li>`).join("")}</ul>` : "";
@@ -200,7 +203,7 @@
         <button type="button" class="cl-set-head" data-cl="expand" data-set="${esc(set.setId)}" aria-expanded="${open}">
           <span class="cl-line">${esc(set.title)}</span>
           <span class="cl-meta"><span class="cl-pill">${esc(Model.scopeLabel(set.mode))}</span><span class="cl-pill">출제 ${esc(set.date || "날짜 없음")}</span><span class="cl-pill">대상 ${set.targetCount}명</span><span class="cl-pill ${set.submittedCount === set.targetCount ? "status-done" : "status-pending"}">제출 ${set.submittedCount}명</span></span>
-        </button>${body}</div>`;
+        </button>${reuse}${body}</div>`;
     }).join("")}</div>`;
   }
 

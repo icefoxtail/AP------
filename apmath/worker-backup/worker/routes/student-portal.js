@@ -16,6 +16,7 @@ import { saveAssessmentResultItems } from '../helpers/assessment-result-items.js
 import { buildStudentClinicLineage, unavailableClinicLineage } from '../helpers/clinic-provenance.js';
 import { loadStudentLearningHistory } from '../helpers/student-learning-history.js';
 import { handleFigureReportPost, handleFigureReportsGet } from '../helpers/figure-reports.js';
+import { readExamPracticeBody, respondExamPractice } from '../helpers/student-exam-practice.js';
 
 import {
   SELF_STUDY_KINDS,
@@ -448,6 +449,27 @@ export async function handleStudentPortal(request, env, teacher, path, url) {
   const id = path[2];
 
   if (resource !== 'student-portal') return null;
+
+  if ((method === 'GET' || method === 'POST') && id === 'exam-practice' && path[3]) {
+    const body = method === 'POST' ? await readExamPracticeBody(request) : null;
+    if (method === 'POST' && !body)
+      return jsonResponse({ success: false, message: '연습 요청을 확인해 주세요.' }, 400);
+    const studentId = String(body?.student_id || url.searchParams.get('student_id') || '').trim();
+    const token = body ? String(body.student_token || '').trim() : pickStudentPortalToken(url, request);
+    const verified = await verifyStudentPortalSession(env, studentId, token);
+    if (verified.error) return verified.error;
+    const assignmentId = path[3];
+    const student = verified.student.id;
+    const assignment = await findStudentOwnAssignment(env, student, assignmentId);
+    const count = Number(assignment?.question_count);
+    const columns = assignment && await getTableColumnSet(env, 'exam_sessions');
+    const submitted = columns?.has('assignment_id') && await env.DB.prepare(`
+      SELECT 1 AS submitted FROM exam_sessions WHERE assignment_id = ? AND student_id = ? LIMIT 1
+    `).bind(assignmentId, student).first();
+    if (!assignment || !submitted || !Number.isInteger(count) || count < 1 || count > 80)
+      return jsonResponse({ success: false, message: '제출이 확인된 본인의 시험지만 다시 풀 수 있습니다.' }, 404);
+    return respondExamPractice(env, { studentId: student, assignmentId, count, body, before: url.searchParams.get('before') });
+  }
 
   if (method === 'GET' && id === 'exam-pdf') {
     const studentId = String(url.searchParams.get('student_id') || '').trim();
