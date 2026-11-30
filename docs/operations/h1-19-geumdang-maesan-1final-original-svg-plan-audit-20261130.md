@@ -39,6 +39,8 @@
 | PR 정상 병합·main 원격 파일별 blob SHA | **PENDING — 공식 lint/변경 검사가 먼저 필요** |
 
 - 처음 `/workspace` 디스크 여유가 약 1MB여서 저장소 얕은 복제에 실패했다. `/tmp` treeless fetch는 성공했으나 필요한 파일 checkout 중 실행 환경 연결이 끊겼다. 기존 사용자 작업 파일·Windows 큐·JS/자산·엔진은 손대지 않았다. GitHub API 읽기와 신설 작업 브랜치의 문서 저장만 수행하는 단계다.
+- 작업 브랜치 `codex/h1-19-geumdang-maesan-planonly-20261130-wip`에 4파일을 실제 저장했고, **draft PR #3875**를 생성했다. 브랜치 원격 readback 4/4 바이트 일치, 파일별 Git blob SHA: 금당고 q10 plan `becf1a06f3444829cbaf78b26a52c1fd2d027ab6`, 금당고 VISUAL_AUDIT `11ec8e4e94cb7287f1f77ecf11439eb2c361f696`, 매산고 VISUAL_AUDIT `3c09ac7ecf736eea7d4e97948dc191276f226da4`, 이 운영 감사서의 이전 초안 `197838fdf3486aa641b86dcf4907368897e3b52e`. 마지막 문서는 아래 PR 상태 추가 기록으로 blob 값이 다시 바뀐다. **이는 branch 검증이고 main blob 검증이 아니다.**
+- PR 작성 시 base main은 `4b38feceecf7b5885680d2592e5ee058c3b3b548`로 갱신되어 있었다. 착수 SHA `72cd4d...`에서의 원격 변경 2개는 2020 신흥중 중3 유사 plan 및 운영 감사서이며, 이번 정확한 4개 파일과 경로가 겹치지 않았다.
 - 본 기록은 미완료 게이트를 숨기지 않는 **검증 중 초안**이다. 정상 병합하기 전 실행 환경 회복 후 원본 repo 워크트리에서 공식 lint shallow/full, source/mappedTo/패리티, diff 2종, PR 변경 경로 재검사를 실행하고, 보호 규칙 준수 병합 후 네 신규 파일 각각의 원격 blob SHA를 다시 확인한다.
 
 ## 다음 사이클 후보 (이번 제작 범위 밖)
