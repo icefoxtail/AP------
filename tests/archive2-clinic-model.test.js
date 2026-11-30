@@ -108,3 +108,81 @@ test('APMS prefill aligns a missing session with its exam key and keeps only pri
     examKeys: ['fallback', 'fallback', 'missing-source', 'fallback'],
   }), { examKeys: ['session-match', 'fallback'], missing: 1 });
 });
+
+
+const Core = require('../shared/clinic/clinic-issue-core.js');
+
+function assignmentScopeFixture() {
+  const exam = {
+    class_id: 'C', exam_title: '시험', exam_date: '2026-11-20',
+    archive_file: 'exams/original/demo.js', question_count: 3,
+  };
+  const parallel = { ...exam, exam_title: '같은 시험지 재배정' };
+  const db = {
+    classes: [{ id: 'C', name: '반', grade: '중3', is_active: 1 }],
+    students: ['S1', 'S2'].map(id => ({ id, name: id, status: '재원' })),
+    class_students: ['S1', 'S2'].map(student_id => ({ class_id: 'C', student_id })),
+    class_exam_assignments: [{ ...exam, id: 'A' }, { ...parallel, id: 'B' }],
+    exam_sessions: [
+      { ...exam, id: 'SA', assignment_id: 'A', student_id: 'S1' },
+      { ...parallel, id: 'SB', assignment_id: 'B', student_id: 'S1' },
+      { ...parallel, id: 'SC', assignment_id: 'B', student_id: 'S2' },
+    ],
+    wrong_answers: [
+      { session_id: 'SA', question_id: 1 },
+      { session_id: 'SB', question_id: 2 },
+      { session_id: 'SC', question_id: 3 },
+    ],
+    exam_blueprints: [],
+  };
+  const ctx = { db, now: () => new Date('2026-11-30T00:00:00Z') };
+  return { ctx, groups: Core.getClassExamGroups(ctx, 'C') };
+}
+
+test('exact result entry scopes individual and class payloads and preview to the selected assignment', () => {
+  const { ctx, groups } = assignmentScopeFixture();
+  assert.equal(groups.length, 1, 'both assignments share the legacy paper group');
+  const key = groups[0].examKey;
+  for (const [session, assignment, expectedStudents] of [
+    ['SA', 'A', [['S1', [1]]]],
+    ['SB', 'B', [['S1', [2]], ['S2', [3]]]],
+  ]) {
+    // A title-based fallback key may describe the other assignment in the
+    // shared legacy group. The verified session and assignment take precedence.
+    const choice = Model.resolveIssuePrefill(groups, {
+      sessions: [session], examKeys: ['displayed-exam-key'], assignmentIds: [assignment],
+    });
+    assert.equal(choice.missing, 0);
+    assert.deepEqual(choice.assignmentIdsByExamKey, { [key]: assignment });
+    for (const mode of ['student', 'class']) {
+      const plan = Model.issuePlan(Core, ctx, 'C', {
+        mode, examKeys: choice.examKeys, studentIds: ['S1', 'S2'],
+        assignmentIdsByExamKey: choice.assignmentIdsByExamKey,
+      });
+      assert.equal(plan.canIssue, true);
+      assert.deepEqual(plan.payload.students.map(row => [
+        row.studentId, row.wrongItems.map(item => item.questionNo),
+      ]), expectedStudents);
+      const classNumbers = expectedStudents.flatMap(([, numbers]) => numbers);
+      assert.deepEqual(plan.payload.classWrongItems.map(item => item.questionNo), classNumbers);
+      const preview = Model.previewPayload(plan, 'S1');
+      assert.deepEqual(preview.students[0].wrongItems.map(item => item.questionNo), expectedStudents[0][1]);
+    }
+  }
+});
+
+test('incomplete or contradictory exact result entries never fall back to the legacy group', () => {
+  const { groups } = assignmentScopeFixture();
+  const key = groups[0].examKey;
+  const entries = [
+    { sessions: ['SA'], examKeys: [key], assignmentIds: ['B'] },
+    { sessions: ['missing'], examKeys: [key], assignmentIds: ['A'] },
+    { sessions: ['SA'], examKeys: [key], assignmentIds: [''] },
+    { sessions: ['SA', 'SB'], examKeys: [key, key], assignmentIds: ['A', 'B'] },
+  ];
+  for (const entry of entries) {
+    const result = Model.resolveIssuePrefill(groups, entry);
+    assert.equal(result.scopeError, true);
+    assert.deepEqual(result.examKeys, []);
+  }
+});

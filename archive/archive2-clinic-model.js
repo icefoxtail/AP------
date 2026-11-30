@@ -208,7 +208,20 @@
   }
   // rows: 지금 보이는 시험. moreCount: "더 보기"를 누르면 더 보이는(1달~45일) 시험 수. 45일보다 오래된 시험은 어느 쪽에도 없다.
   // 날짜가 없는 시험은 숨기지 않는다.
-  function resolveIssuePrefill(groups, { sessions = [], examKeys = [] } = {}) {
+  function resolveIssuePrefill(groups, { sessions = [], examKeys = [], assignmentIds = [] } = {}) {
+    // The returned session decides the group. Parallel assignments can share a
+    // legacy group even when their display titles produce different fallback keys.
+    // This narrow path supports one result entry; ambiguous multi-entry requests fail closed.
+    if (assignmentIds.length) {
+      const rejected = { examKeys: [], missing: 1, assignmentIdsByExamKey: {}, scopeError: true };
+      if (sessions.length !== 1 || assignmentIds.length !== 1 || examKeys.length > 1) return rejected;
+      const sessionId = text(sessions[0]), assignmentId = text(assignmentIds[0]);
+      if (!sessionId || !assignmentId) return rejected;
+      const group = groups.find((row) => row.sessions.some((session) =>
+        text(session.id) === sessionId && text(session.assignment_id) === assignmentId));
+      if (!group?.printable) return rejected;
+      return { examKeys: [group.examKey], missing: 0, assignmentIdsByExamKey: { [group.examKey]: assignmentId } };
+    }
     const matched = new Set();
     let missing = 0;
     for (let i = 0; i < Math.max(sessions.length, examKeys.length); i++) {
@@ -273,7 +286,7 @@
   // mode class : 반 전체 통계의 공통 오답을 고른 학생 모두가 같은 문항으로 받는다.
   // mode grade : 그 반 학년의 모든 반 응시를 모아 학년 공통 오답(중복 뺀 문항)을 고른 학생 모두가 받는다.
   //              ctx.gradeData에 그 반의 학년 자료(by-grade)가 ready여야 한다. 없거나 받는 중·실패면 낼 수 없다.
-  function issuePlan(core, ctx, classId, { mode = "student", examKeys = [], studentIds = [], title = "" } = {}) {
+  function issuePlan(core, ctx, classId, { mode = "student", examKeys = [], studentIds = [], title = "", assignmentIdsByExamKey } = {}) {
     const issueMode = ["class", "grade"].includes(mode) ? mode : "student";
     const exams = (examKeys || []).map(String).filter(Boolean);
     const chosen = [...new Set((studentIds || []).map(text).filter(Boolean))];
@@ -286,7 +299,7 @@
     if (!exams.length) return { ...base, canIssue: false, reason: "no-exam" };
     if (!chosen.length) return { ...base, canIssue: false, reason: "no-student" };
     const payload = core.buildPayload(ctx, classId, {
-      mode: issueMode, selectedExamKeys: exams, selectedStudentIds: chosen,
+      mode: issueMode, selectedExamKeys: exams, selectedStudentIds: chosen, assignmentIdsByExamKey,
       headerOptions: text(title) ? { title: text(title) } : null,
     });
     const pool = issueMode === "grade" ? core.getGradeStudents(ctx, classId) : core.getClassStudents(ctx, classId);

@@ -5220,7 +5220,9 @@ function openArchiveClinic(classId = '', options = {}) {
         if (options.studentId) url.searchParams.set('clinic_student', String(options.studentId));
         if (options.progress) url.searchParams.set('by', 'set');
         else url.searchParams.set('issue', '1');
+        const hasAssignment = (options.exams || []).some(exam => String(exam.assignmentId || '').trim());
         for (const exam of options.exams || []) {
+            if (hasAssignment) url.searchParams.append('clinic_assignments', String(exam.assignmentId || ''));
             url.searchParams.append('clinic_sessions', String(exam.sessionId || ''));
             url.searchParams.append('clinic_exams', clinicPrintMakeExamKey(exam.examDate, exam.examTitle, exam.archiveFile, exam.questionCount));
         }

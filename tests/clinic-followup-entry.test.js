@@ -259,7 +259,7 @@ test('입구: 시험 묶음에 없으면(원문 미연결 등) null을 돌려 �
 
 test('한 시험 입구는 학생과 시험을 아카이브 출제에 전달한다', () => {
   const { c } = entryApp();
-  c.openClinicForStudentExam('c1', 's1', { sessionId: 'e1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: MID, questionCount: 4 });
+  c.openClinicForStudentExam('c1', 's1', { sessionId: 'e1', assignmentId: 'a1', examDate: '2026-11-20', examTitle: '중간고사', archiveFile: MID, questionCount: 4 });
   const url = new URL(c.window.location.href);
   assert.equal(url.pathname, '/archive/workspace.html');
   assert.equal(url.searchParams.get('view'), 'clinic');
@@ -267,6 +267,7 @@ test('한 시험 입구는 학생과 시험을 아카이브 출제에 전달한�
   assert.equal(url.searchParams.get('clinic_student'), 's1');
   assert.equal(url.searchParams.get('issue'), '1');
   assert.deepEqual(url.searchParams.getAll('clinic_sessions'), ['e1']);
+  assert.deepEqual(url.searchParams.getAll('clinic_assignments'), ['a1']);
   assert.match(url.searchParams.get('clinic_exams'), /^2026-11-20\|중간고사\|.*\|4$/);
 });
 
@@ -301,6 +302,7 @@ test('여러 시험과 목표, 반 전체 전달은 아카이브 주소에서 �
   ], { targetCount: 20 });
   let url = new URL(c.window.location.href);
   assert.deepEqual(url.searchParams.getAll('clinic_sessions'), ['', 'e1']);
+  assert.equal(url.searchParams.has('clinic_assignments'), false);
   assert.equal(url.searchParams.getAll('clinic_exams').length, 2);
   assert.match(url.searchParams.getAll('clinic_exams')[0], /쪽지시험/);
   assert.equal(url.searchParams.get('clinic_target'), '20');

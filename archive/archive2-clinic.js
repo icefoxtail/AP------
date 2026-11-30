@@ -116,11 +116,12 @@
     S.showOld = p.get("old") === "1";
     S.issue = Boolean(S.classId) && p.get("issue") === "1";
     const sessions = p.getAll("clinic_sessions");
+    const assignmentIds = p.getAll("clinic_assignments");
     const examKeys = p.getAll("clinic_exams");
     const target = Number(p.get("clinic_target"));
     const allWrong = p.get("clinic_all") === "1";
-    const input = { classId: S.classId, studentId: S.studentId, sessions, examKeys, target, allWrong };
-    if (S.issue && (input.studentId || sessions.length || examKeys.length || allWrong || target)) {
+    const input = { classId: S.classId, studentId: S.studentId, sessions, examKeys, assignmentIds, target, allWrong };
+    if (S.issue && (input.studentId || sessions.length || examKeys.length || assignmentIds.length || allWrong || target)) {
       const key = JSON.stringify(input);
       if (S.prefill?.key !== key) {
         S.prefill = { key, ...input, applied: false };
@@ -139,6 +140,7 @@
     if (S.classId && S.issue) out.issue = "1";
     if (S.classId === S.prefill?.classId && S.issue) {
       if (S.prefill.sessions.length) out.clinic_sessions = S.prefill.sessions;
+      if (S.prefill.assignmentIds?.length) out.clinic_assignments = S.prefill.assignmentIds;
       if (S.prefill.examKeys.length) out.clinic_exams = S.prefill.examKeys;
       if (S.prefill.allWrong) out.clinic_all = "1";
       if (S.prefill.target) out.clinic_target = String(S.prefill.target);
@@ -519,9 +521,10 @@
     }
   }
 
-  function selectedRecommendationHistory(ctx, examKeys) {
+  function selectedRecommendationHistory(ctx, examKeys, assignmentIdsByExamKey) {
     const core = Core();
-    const groups = examKeys.flatMap((key) => core.getSessionsForExamGroup(ctx, S.classId, key));
+    const scope = { assignmentIdsByExamKey };
+    const groups = examKeys.flatMap((key) => core.getSessionsForExamGroup(ctx, S.classId, key, scope));
     const sessions = [...new Map(groups.filter((row) => row?.id).map((row) => [String(row.id), row])).values()];
     const sessionIds = new Set(sessions.map((row) => String(row.id)));
     const assignmentIds = new Set(sessions.map((row) => String(row.assignment_id || "")).filter(Boolean));
@@ -574,7 +577,7 @@
         draw();
         return;
       }
-      const history = selectedRecommendationHistory(issueCtx(entry), view.examKeys);
+      const history = selectedRecommendationHistory(issueCtx(entry), view.examKeys, p.assignmentIdsByExamKey);
       const candidateRecords = prepareRecommendationRecords(candidateCatalog.records);
       const grade = String(view.cls?.grade || "");
       const selectionBasis = p.recommendation.selectionBasis === "concept_path" ? "concept_path" : "wrong_type";
@@ -672,7 +675,7 @@
     const today = Model.todayKst();
     const grade = p.mode === "grade";
     const gradeReady = !grade || ctx.gradeData.get(S.classId)?.status === "ready";
-    const groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
+    let groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
     const students = (gradeReady ? (grade ? core.getGradeStudents(ctx, S.classId) : core.getClassStudents(ctx, S.classId)) : [])
       .map((s) => ({ id: String(s.id), name: String(s.name || "이름 없음"), classId: String(s.classId || S.classId), className: String(s.className || cls?.name || "") }));
     const prefill = S.prefill;
@@ -681,8 +684,10 @@
       prefill.applied = true;
       const choices = Model.resolveIssuePrefill(groups, prefill);
       p.exams = new Set(choices.examKeys);
+      p.assignmentIdsByExamKey = choices.assignmentIdsByExamKey || {};
       if (prefill.studentId) p.students.add(prefill.studentId);
-      if (choices.missing) p.prefillWarning = "일부 전달된 시험을 찾지 못했거나 문제 파일이 없습니다. 화면의 시험 선택을 확인해 주세요.";
+      if (choices.scopeError) p.prefillWarning = "출제 정보가 일치하지 않아 시험을 선택하지 않았습니다. 결과 화면에서 다시 열어 주세요.";
+      else if (choices.missing) p.prefillWarning = "일부 전달된 시험을 찾지 못했거나 문제 파일이 없습니다. 화면의 시험 선택을 확인해 주세요.";
       if (Number.isInteger(prefill.target) && prefill.target >= 1 && prefill.target <= 400) {
         p.recommendation.mode = "target";
         p.recommendation.target = [20, 30].includes(prefill.target) ? prefill.target : "custom";
@@ -702,10 +707,21 @@
       const known = new Set(students.map((s) => s.id));
       for (const id of [...p.students]) if (!known.has(id)) p.students.delete(id);
     }
+    if (!grade && p.assignmentIdsByExamKey) {
+      const scope = { assignmentIdsByExamKey: p.assignmentIdsByExamKey };
+      groups = groups.map((group) => {
+        const assignmentId = scope.assignmentIdsByExamKey[group.examKey];
+        if (!assignmentId) return group;
+        const sessions = core.getSessionsForExamGroup(ctx, S.classId, group.examKey, scope);
+        const assignment = group.assignments.find((row) => String(row.id) === assignmentId);
+        const wrongCount = sessions.reduce((sum, session) => sum + core.getWrongIdsBySession(ctx, session.id).length, 0);
+        return { ...group, sessions, wrongCount, examTitle: assignment?.exam_title || sessions[0]?.exam_title || group.examTitle };
+      });
+    }
     const examKeys = groups.filter((g) => p.exams.has(g.examKey)).map((g) => g.examKey);
     const wrongRows = !examKeys.length ? []
       : grade ? core.buildGradeWrongSource(ctx, S.classId, examKeys).studentWrongItems
-        : core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true });
+        : core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true, assignmentIdsByExamKey: p.assignmentIdsByExamKey });
     const wrongBy = new Map(wrongRows.map((row) => [String(row.studentId), row.wrongItems.length]));
     if (applyPrefill && prefill.allWrong) {
       p.students = new Set(students.filter((s) => wrongBy.get(s.id)).map((s) => s.id));
@@ -714,6 +730,7 @@
     if (!p.titleEdited) p.title = Model.defaultIssueTitle(grade ? `${gradeName || "학년"} 학년` : cls?.name, today);
     const plan = Model.issuePlan(core, ctx, S.classId, {
       mode: p.mode, examKeys, studentIds: students.filter((s) => p.students.has(s.id)).map((s) => s.id), title: p.title,
+      assignmentIdsByExamKey: p.assignmentIdsByExamKey,
     });
     Model.appendIssueRecommendations(core, ctx, S.classId, plan, p.recommendation);
     if (!plan.recipients.includes(p.previewId)) p.previewId = plan.recipients[0] || "";
@@ -1091,6 +1108,7 @@
       p.assessmentDate = t.value;
     } else if (t.matches?.("[data-cl-exam]")) {
       if (t.checked) p.exams.add(t.value); else p.exams.delete(t.value);
+      p.prefillWarning = "";
       resetRecommendations(p);
       p.error = ""; draw();
     } else if (t.matches?.("[data-cl-preview-student]")) {
@@ -1162,7 +1180,14 @@
       const next = ["class", "grade"].includes(el.dataset.clMode) ? el.dataset.clMode : "student";
       if (next === p.mode) return true;
       // 학년 ↔ 반 사이는 시험 묶는 방식이 달라 열쇠가 바뀐다. 고른 시험의 문제 파일을 기억해 두고 이어서 고른다.
-      if ((next === "grade") !== (p.mode === "grade")) rememberExamFiles(view);
+      if ((next === "grade") !== (p.mode === "grade")) {
+        // Switching between class and grade changes the exam selector. A known
+        // assignment must never become an automatically selected broad group.
+        if (Object.keys(p.assignmentIdsByExamKey || {}).length) {
+          p.exams.clear();
+          p.examFiles = null;
+        } else rememberExamFiles(view);
+      }
       p.mode = next; resetRecommendations(p); draw(); ensureGradeData();
     }
     else if (act === "issue-recommendations") generateRecommendations();
