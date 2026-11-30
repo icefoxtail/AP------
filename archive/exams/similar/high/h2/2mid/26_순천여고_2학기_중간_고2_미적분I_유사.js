@@ -713,7 +713,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q16-solution.svg",
+    "solutionImageAlt": "y=f(x)-g(x)=(x+2)^2(x-3)는 x=-2에서 가로축에 접하고 x=3에서 가로축을 가로지른다.",
+    "solutionImageCaption": "함수 f(x)와 접선 g(x)의 차가 x=-2에서 중근, x=3에서 단순근임을 보여 주는 그래프.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 17,
@@ -757,7 +762,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선의 A(0,0), B(6,6)에서 그은 두 접선이 T(3,-15)에서 교차한다.",
+    "solutionImageCaption": "포물선의 두 점에서 그은 접선의 교점은 (3,-15).",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 18,
@@ -951,7 +962,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q22-solution.svg",
+    "solutionImageAlt": "원점을 지나는 삼차곡선의 위쪽에 점 A가 있고, 원점 근처 아래쪽에 점 B가 있다. A와 B를 잇는 직선이 B에서 곡선에 접한다.",
+    "solutionImageCaption": "해설: 삼차함수 f의 그래프는 원점을 지나며 x의 세제곱 모양으로 위아래로 뻗어 있다. 곡선 위의 점 A를 지나고 곡선 위의 다른 점 B에서 접하는 직선이 그려져 있다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 23,
@@ -993,6 +1010,11 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q23-problem.plan.json",
     "image": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q23-problem.svg",
     "imageAlt": "정사각형 OABC와 직선 y=tx로 나누어진 두 영역 중 점 A를 포함하는 영역.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q23-solution.svg",
+    "solutionImageAlt": "정사각형 OABC가 원점을 지나는 두 기울기의 반직선으로 나뉘는 두 대표 사례를 면색 없이 보여 준다. 더 가파른 선은 윗변, 완만한 선은 오른쪽 변을 통과한다.",
+    "solutionImageCaption": "정사각형 OABC 위에 t가 작은 경우와 큰 경우의 두 경계 직선을 겹쳐 표시한다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -116,7 +116,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q3-solution.svg",
+    "solutionImageAlt": "D에서 BC에 내린 수선 DF와 AB가 같은 길이인 직각사다리꼴",
+    "solutionImageCaption": "D에서 BC에 내린 수선 DF와 AB가 같은 길이인 직각사다리꼴",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
