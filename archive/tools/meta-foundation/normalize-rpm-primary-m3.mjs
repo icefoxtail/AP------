@@ -415,10 +415,18 @@ export function validateM3Sources() {
   const duplicates = tuples.filter((value, index) => tuples.indexOf(value) !== index);
   if (duplicates.length) errors.push(`DUPLICATE_RPM_TUPLE:${duplicates.length}`);
   const masterByKey = new Map(rpmRows.map(row => [key(row), row]));
-  const crossByKey = new Map(crosswalk.records.map(row => [crosswalkKey(row), row]));
-  const missing = [...masterByKey.keys()].filter(value => !crossByKey.has(value));
-  const orphan = [...crossByKey.keys()].filter(value => !masterByKey.has(value));
-  if (missing.length || orphan.length || crosswalk.records.length !== rpmRows.length) errors.push(`DENOMINATOR_PARITY:${JSON.stringify({ master: rpmRows.length, crosswalk: crosswalk.records.length, missing: missing.length, orphan: orphan.length })}`);
+  const crosswalkLeaves = new Set(crosswalk.records.map(crosswalkKey));
+  const missing = [...masterByKey.keys()].filter(value => !crosswalkLeaves.has(value));
+  const orphan = [...crosswalkLeaves].filter(value => !masterByKey.has(value));
+  const ids = new Set(), mappings = new Set();
+  for (const { id, ...mapping } of crosswalk.records) {
+    const key = sha256(JSON.stringify(mapping));
+    if (!id || ids.has(id)) errors.push(`DUPLICATE_OR_MISSING_CROSSWALK_ID:${id}`);
+    if (mappings.has(key)) errors.push(`DUPLICATE_CROSSWALK_MAPPING:${id}`);
+    ids.add(id);
+    mappings.add(key);
+  }
+  if (missing.length || orphan.length) errors.push(`DENOMINATOR_PARITY:${JSON.stringify({ master: rpmRows.length, crosswalk: crosswalk.records.length, missing: missing.length, orphan: orphan.length })}`);
   const familyErrors = [];
   const structuralErrors = [];
   const bindingErrors = [];
@@ -442,11 +450,17 @@ export function validateM3Sources() {
     if (row.mappingStatus.startsWith('FAMILY') && !familyCoverageM3(row, candidates)) familyErrors.push(row.id);
     if (row.mappingStatus.startsWith('DIRECT') && !DIRECT_REVIEW_RULES[`${row.problemTypeKey}|${row.templateKey}`]) directErrors.push(row.id);
   }
+  for (const [code, rows] of [
+    ['ACTIVE_STRUCTURE', structuralErrors], ['BINDING_STATUS', bindingErrors],
+    ['FAMILY_CANDIDATES', familyErrors], ['DIRECT_SEMANTIC_RULE', directErrors],
+  ]) {
+    for (const row of rows) errors.push(`${code}:${row}`);
+  }
   const packageValidation = execFileSync('node', ['archive/tools/meta-foundation/normalize-rpm-primary-m1-m2.mjs', '--validate-rpm'], { cwd: ROOT, encoding: 'utf8' });
   const canonicalValidation = JSON.parse(packageValidation);
   if (canonicalValidation.status !== 'PASS') errors.push(`RPM_PACKAGE_VALIDATION:${JSON.stringify(canonicalValidation.errors)}`);
   return {
-    status: errors.length || missing.length || orphan.length || duplicates.length || familyErrors.length || structuralErrors.length || bindingErrors.length || directErrors.length ? 'FAIL' : 'PASS',
+    status: errors.length ? 'FAIL' : 'PASS',
     errors, rpmRows: rpmRows.length, crosswalkRows: crosswalk.records.length,
     missingCrosswalkRows: missing.length, orphanCrosswalkRows: orphan.length, duplicateSemanticTuples: duplicates.length,
     viewCount: views.length, viewParityErrors: views.filter(row => row.parity !== 'PASS').length,

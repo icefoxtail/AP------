@@ -88,26 +88,44 @@ export function scopeViewPaths(curriculum, scope) {
 
 export function collectGlobalActive() {
   const index = readJson(`${CANONICAL_DIR}/registry_index.json`);
-  const activePackIds = new Set((index.activePacks || []).filter(x => x.status === 'ACTIVE').map(x => x.id));
+  const activeEntries = new Map((index.activePacks || []).filter(row => row.status === 'ACTIVE').map(row => [row.id, row]));
+  const activePacks = [...activeEntries.keys()].sort();
+  const sources = new Map((index.canonicalSources || []).map(row => [row.path, row]));
+  const readRegistered = relative => {
+    const content = fs.readFileSync(path.join(ROOT, relative), 'utf8').replaceAll('\r\n', '\n');
+    if (sha256(content) !== sources.get(relative)?.sha256) {
+      throw new Error(`RPM_ACTIVE_PACK_SOURCE_UNBOUND:${relative}`);
+    }
+    return JSON.parse(content.replace(/^\uFEFF/, ''));
+  };
+  const addActive = (target, rows, field, pack) => {
+    for (const row of rows || []) {
+      if (row.status !== 'ACTIVE') continue;
+      const key = row[field];
+      if (!key || target.has(key)) throw new Error(`RPM_ACTIVE_PACK_DUPLICATE_OR_MISSING_KEY:${field}:${key}`);
+      target.set(key, { ...row, packDirectory: pack });
+    }
+  };
   const problemTypes = new Map();
   const templates = new Map();
   const bindings = [];
-  for (const file of fs.readdirSync(path.join(ROOT, `${CANONICAL_DIR}/packs`), { withFileTypes: true })) {
-    if (!file.isDirectory()) continue;
-    const pack = file.name;
-    const taxonomyPath = `${CANONICAL_DIR}/packs/${pack}/taxonomy.json`;
-    const bindingPath = `${CANONICAL_DIR}/packs/${pack}/bindings.json`;
-    if (!fs.existsSync(path.join(ROOT, taxonomyPath))) continue;
-    const taxonomy = readJson(taxonomyPath);
-    if (taxonomy.status !== 'ACTIVE' || !activePackIds.has(taxonomy.ownerPack)) continue;
-    for (const row of taxonomy.problemTypes || []) if (row.status === 'ACTIVE') problemTypes.set(row.problemTypeKey, { ...row, packDirectory: pack });
-    for (const row of taxonomy.templates || []) if (row.status === 'ACTIVE') templates.set(row.templateKey, { ...row, packDirectory: pack });
-    if (fs.existsSync(path.join(ROOT, bindingPath))) {
-      const registry = readJson(bindingPath);
-      if (registry.status === 'ACTIVE') bindings.push(...(registry.bindings || []).filter(row => row.status === 'ACTIVE').map(row => ({ ...row, packDirectory: pack })));
+  for (const packId of activePacks) {
+    const pack = packId.toLowerCase().replaceAll('_', '-');
+    const base = `${CANONICAL_DIR}/packs/${pack}`;
+    const authority = readRegistered(`${base}/pack.json`);
+    const taxonomy = readRegistered(`${base}/taxonomy.json`);
+    if (authority.packId !== packId || authority.canonicalStatus !== 'ACTIVE'
+        || authority.packVersion !== activeEntries.get(packId).version
+        || taxonomy.status !== 'ACTIVE' || (taxonomy.ownerPack && taxonomy.ownerPack !== packId)) {
+      throw new Error(`RPM_ACTIVE_PACK_AUTHORITY_MISMATCH:${packId}`);
+    }
+    addActive(problemTypes, taxonomy.problemTypes, 'problemTypeKey', pack);
+    addActive(templates, taxonomy.templates, 'templateKey', pack);
+    const registry = readRegistered(`${base}/bindings.json`);
+    if (registry.status === 'ACTIVE') {
+      bindings.push(...(registry.bindings || []).filter(row => row.status === 'ACTIVE').map(row => ({ ...row, packDirectory: pack })));
     }
   }
-  const activePacks = (index.activePacks || []).filter(x => x.status === 'ACTIVE').map(x => x.id).sort();
   const registryFingerprint = sha256(JSON.stringify({ index, problemTypes: [...problemTypes.values()], templates: [...templates.values()], bindings }));
   return { index, activePacks, problemTypes, templates, bindings, registryFingerprint };
 }

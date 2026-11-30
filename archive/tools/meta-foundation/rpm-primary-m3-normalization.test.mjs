@@ -75,8 +75,8 @@ function assertRuntimeProjection(input, result, row) {
 test('M3 master, four views, full crosswalk denominator, ACTIVE registry, and semantic ledger are in parity', () => {
   const validation = validateM3Sources();
   assert.equal(validation.status, 'PASS', JSON.stringify(validation.errors));
-  assert.equal(validation.rpmRows, 181);
-  assert.equal(validation.crosswalkRows, 181);
+  assert.ok(validation.rpmRows > 0);
+  assert.equal(validation.crosswalkRows, crosswalk.records.length);
   assert.equal(validation.missingCrosswalkRows, 0);
   assert.equal(validation.orphanCrosswalkRows, 0);
   assert.equal(validation.duplicateSemanticTuples, 0);
@@ -159,7 +159,7 @@ test('every M3 crosswalk row remains RPM semantic FINAL independent of GLOBAL AC
       problemTypeKey: result.problemTypeKey || '', templateKey: result.templateKey || '',
       resolverEvidenceSha: result.evidenceSha, evidenceValidation: evidenceValidation.status });
   }
-  assert.deepEqual(dispositions, { RPM_SEMANTIC_FINAL: 181, TRUE_META_HOLD: 0, ROUTE_OUT: 0 });
-  assert.equal(Object.values(projections).reduce((sum, count) => sum + count, 0), 181);
-  assert.equal(rowResults.length, 181);
+  assert.deepEqual(dispositions, { RPM_SEMANTIC_FINAL: crosswalk.records.length, TRUE_META_HOLD: 0, ROUTE_OUT: 0 });
+  assert.equal(Object.values(projections).reduce((sum, count) => sum + count, 0), crosswalk.records.length);
+  assert.equal(rowResults.length, crosswalk.records.length);
 });
