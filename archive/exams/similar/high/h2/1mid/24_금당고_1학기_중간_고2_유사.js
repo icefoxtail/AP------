@@ -250,7 +250,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-11-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q9-solution.svg",
+    "solutionImageAlt": "0을 포함하고 2π는 제외한 코사인곡선과 높이 -1/2의 기준선, 곡선 위 원점 쪽 교점 하나를 보여 준다.",
+    "solutionImageCaption": "cos x=1에서 x=0이고 cos x=-1/2에서 x=2π/3, 4π/3이다. 오른쪽 끝 2π는 제외된다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 10,
