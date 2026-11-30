@@ -1236,6 +1236,11 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "두 겹친 삼각형의 주요 변과 실제 교점·수직 높이 EP, AH=x·HJ=6−2x·AI=√3x의 길이 라벨 및 직각표시를 그린다.",
+    "solutionImageCaption": "t=BF=CG=3인 허용 대표 배치에서 AH=DJ=x, HJ=6−2x, AI=√3x, EP=h=√3(3−x)이다. 두 삼각형 넓이의 합 S(x)는 0<x≤1에서 x=1일 때 최소다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];

@@ -578,7 +578,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_순천고_1학기_기말_고1_기출/q18-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 원에 내접한 파란 직사각형과 주황 대각선, 가로 64와 세로 48 및 대각선 80을 표시한 그림.",
     "solutionImageCaption": "직사각형의 대각선은 원의 지름이므로 길이가 80이다. 가로와 세로를 4k, 3k라 두면 대각선은 5k이므로 k=16이고, 가로 64와 세로 48을 곱한다. 정답은 3072이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_순천고_1학기_기말_고1_기출/q18-problem.svg",
+    "imageAlt": "원 안에 네 꼭짓점이 원 위에 놓인 직사각형이 있으며 한 대각선이 원의 중심을 지나 지름을 이룬다. 가로는 4t, 세로는 3t의 비율로 표기하고 지름 80만 주어진 값으로 표시한다.",
+    "imageCaption": "원에 내접한 직사각형의 가로와 세로의 비가 4대 3이고 원의 지름은 80이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고1_기출/q18-problem.plan.json"
   },
   {
     "id": 19,
