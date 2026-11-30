@@ -1,0 +1,35 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "같은 높이에서 두 그래프의 가로 간격은 $\\log_2 m$이다.",
+  "sourceConditions": [
+    {
+      "id": "reflection",
+      "condition": "m=8에서 (u,v)=(y,x)로 좌표를 맞바꾸면 두 경계는 v=log₂u, v=log₂u-3",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "exactArea",
+      "condition": "원래 1≤y≤9의 구불구불한 띠는 1≤u≤9에서 세로 간격 3인 두 역로그 곡선 사이 영역과 넓이가 같다",
+      "mappedTo": "graphPlan.regions"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 지수그래프의 곡선형 넓이 띠를 좌표 교환으로 정확히 보존한 채 회색으로 채움",
+    "반사 후 1≤u≤9의 모든 위치에서 두 경계의 세로 거리가 3임을 그래프로 보여 줌",
+    "가로 간격 8과 세로 간격 3의 곱으로 넓이 24를 설명하며, 문제축에는 사용하지 않음"
+  ],
+  "caption": "해설의 정확한 넓이 그림: 원래 (x,y)의 두 좌표를 맞바꿔 (u,v)=(y,x)로 그렸다. 경계 v=log₂u와 v=log₂u−3은 1≤u≤9에서 거리 3을 유지하므로 넓이는 8×3=24이다.",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 10, -4, 5],
+    "axisTitles": {"x":"u","y":"v"},
+    "curves": [
+      {"id":"upper","kind":"EXPRESSION","expression":"ln(x)/ln(2)","domain":["1","9"],"color":"BLUE","hideLabel":true},
+      {"id":"lower","kind":"EXPRESSION","expression":"ln(x)/ln(2)-3","domain":["1","9"],"color":"WARM","hideLabel":true}
+    ],
+    "axisTickValues": {"x":["1","9"],"y":["-3","3"]},
+    "regions": [
+      {"id":"band","between":["upper","lower"],"from":"1","to":"9","fill":"LIGHT"}
+    ]
+  }
+}
