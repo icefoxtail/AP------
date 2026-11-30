@@ -1,0 +1,39 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "U", "op": "NORMALIZATION_AXIS", "inputs": [], "args": {"length": {"kind": "integer", "value": "1"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-1"}, {"kind": "integer", "value": "-1"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "Q", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "1"}, {"kind": "integer", "value": "-1"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "axisTickValues": {"x": [], "y": []},
+  "displayPoints": ["O", "P", "Q"],
+  "hiddenPointNames": ["P", "Q"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id": "rayTheta", "refs": ["O", "P"], "arrow": "END", "emphasis": "BOLD"},
+    {"id": "rayTriple", "refs": ["O", "Q"], "arrow": "END", "emphasis": "BOLD"},
+    {"id": "mirrorGuide", "refs": ["P", "Q"], "dashed": true}
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "textLabels": [
+      {"id": "thetaLabel", "at": "P", "anchor": "SW", "text": "θ의 동경", "labelKind": "TEXT"},
+      {"id": "tripleLabel", "at": "Q", "anchor": "SE", "text": "3θ의 동경", "labelKind": "TEXT"}
+    ]
+  },
+  "caption": "sinθ+cosθ<0에서 선택되는 제3사분면의 동경(225°)과 이를 y축에 대해 대칭한 3θ의 동경(315°)을 해설용 예시로 그렸다.",
+  "accessibilityDescription": "원점에서 아래 왼쪽과 아래 오른쪽으로 뻗은 두 동경은 y축에 대하여 대칭이고 수평 점선이 두 끝을 잇는다.",
+  "sourceQuote": "각 $\\theta$를 나타내는 동경과 각 $3\\theta$를 나타내는 동경이 $y$축에 대하여 대칭",
+  "sourceConditions": [
+    {"id": "symmetry", "condition": "θ=225°, 3θ≡315° (mod 360°)의 두 동경은 y축 대칭", "mappedTo": ["mathPlan.nodes[2].args.coordinates", "mathPlan.nodes[3].args.coordinates", "displaySegments"]},
+    {"id": "sign", "condition": "sinθ+cosθ<0에서 선택한 해설 표본은 제3사분면", "mappedTo": "mathPlan.nodes[2]"}
+  ],
+  "newVisualInformation": ["두 동경의 y축 대칭", "부호조건으로 채택된 제3사분면과 배제된 다른 사분면의 방향"]
+}

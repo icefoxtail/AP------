@@ -1,0 +1,47 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "NORMALIZATION_ORIGIN", "inputs": [], "args": {}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "U", "op": "NORMALIZATION_AXIS", "inputs": [], "args": {"length": {"kind": "integer", "value": "1"}}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [
+        {"kind": "integer", "value": "-1"},
+        {"kind": "expression", "op": "sqrt", "args": [{"kind": "integer", "value": "3"}]}
+      ]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "xaxis", "op": "SOURCE_LINE", "inputs": [], "args": {"a": {"kind": "integer", "value": "0"}, "b": {"kind": "integer", "value": "1"}, "c": {"kind": "integer", "value": "0"}}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "H", "op": "PERPENDICULAR_FOOT", "inputs": ["P", "xaxis"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "axisTickValues": {"x": [], "y": []},
+  "displayPoints": ["O", "U", "P", "H"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id": "sOP", "refs": ["O", "P"], "emphasis": "BOLD"},
+    {"id": "sOH", "refs": ["O", "H"]},
+    {"id": "sHP", "refs": ["H", "P"], "dashed": true}
+  ],
+  "coordinateLabels": ["P"],
+  "hiddenPointNames": ["H", "U"],
+  "hiddenPointStyle": "NONE",
+  "rightAngles": [{"id": "rH", "refs": ["O", "H", "P"]}],
+  "planeMarks": {
+    "angles": [{"id": "aTheta", "refs": ["U", "O", "P"], "value": 120, "label": "θ", "labelKind": "MATH", "style": "ARC"}],
+    "expressionLabels": [
+      {"id": "dOH", "ownerSegment": "sOH", "text": "1"},
+      {"id": "dHP", "ownerSegment": "sHP", "text": "sqrt(3)"},
+      {"id": "dOP", "ownerSegment": "sOP", "text": "2"}
+    ]
+  },
+  "caption": "해설 예시점 P(−1,√3)를 잡으면 제2사분면에서 OP=2, 수평변 길이 1이므로 cosθ=−1/2이다.",
+  "accessibilityDescription": "제2사분면의 점 P에서 x축으로 내린 수선과 원점에서 P로 향하는 동경이 직각삼각형을 이룬다.",
+  "sourceQuote": "원점이 아닌 한 점 $P$에 대하여 동경 $OP$가 나타내는 각의 크기를 $\\theta$라 할 때",
+  "sourceConditions": [
+    {"id": "line", "condition": "x≤0, y=−√3 x에서 예시 P=(−1,√3)", "mappedTo": "mathPlan.nodes[2].args.coordinates"},
+    {"id": "lengths", "condition": "수평 1, 수직 √3, 빗변 2", "mappedTo": ["displaySegments", "planeMarks.expressionLabels"]},
+    {"id": "quadrant", "condition": "θ는 제2사분면의 각 120°", "mappedTo": "planeMarks.angles[0]"}
+  ],
+  "newVisualInformation": ["동경이 제2사분면을 지나는 방향", "1:√3:2 직각삼각형과 cos의 음의 부호"]
+}
