@@ -125,13 +125,20 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
+          GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
+          SHARDS_RESULT: ${{ needs.test-shards.result }}
           REPORT_SHA: ${{ needs.plan.outputs.checkout_ref }}
         run: |
+          jobs="$RUNNER_TEMP/test-open-list-jobs.json"
+          rm -f "$jobs"
+          if [[ "$SHARDS_RESULT" != "success" ]]; then
+            timeout 5s gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$jobs" 2>/dev/null || rm -f "$jobs"
+          fi
           warn=""
           if [[ "$EVENT_NAME" == "pull_request" ]]; then warn="--warn-new"; fi
           node tools/ci/test-open-list.mjs --dir "$RUNNER_TEMP/test-shard-results" \
-            --baseline "$RUNNER_TEMP/test-open-list-baseline/open-list.json" --sha "$REPORT_SHA" \
+            --baseline "$RUNNER_TEMP/test-open-list-baseline/open-list.json" --sha "$REPORT_SHA" --jobs "$jobs" \
             --out "$RUNNER_TEMP/test-open-list/open-list.json" --complete-only $warn || true
       - name: Upload the test open list
         if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

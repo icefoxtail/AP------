@@ -74,24 +74,50 @@ export function compareOpenLists(current, baseline) {
 
 const cell = value => String(value ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').slice(0, 200);
 const short = sha => (sha ? String(sha).slice(0, 10) : '');
-function table(title, rows) {
+function table(title, rows, links = new Map()) {
   const out = [`#### ${title}: ${rows.length}`];
   if (!rows.length) return [...out, '', '(none)', ''];
   out.push('', '| test | first failing line | exit | first seen | shard |', '| --- | --- | --- | --- | --- |');
-  for (const row of rows) out.push(`| ${cell(row.test)} | ${cell(row.firstLine)} | ${cell(row.exit)} | ${cell(short(row.firstSeenSha))} | ${cell(row.shard)} |`);
+  for (const row of rows) out.push(`| ${cell(row.test)} | ${cell(row.firstLine)} | ${cell(row.exit)} | ${cell(short(row.firstSeenSha))} | ${links.has(row.shard) ? `[${cell(row.shard)}](${links.get(row.shard)})` : cell(row.shard)} |`);
   return [...out, ''];
 }
 
+// Current-attempt metadata only: reject incomplete, ambiguous or foreign job links.
+export function shardJobLinks(payload, { server, repository, runId } = {}) {
+  if (!payload || !Array.isArray(payload.jobs) || payload.total_count !== payload.jobs.length ||
+      !/^\d+$/.test(String(runId || '')) || !/^[\w.-]+\/[\w.-]+$/.test(repository || '')) return new Map();
+  let origin;
+  try { const u = new URL(server); if (u.protocol !== 'https:' || u.pathname !== '/' || u.search || u.hash || u.username || u.password) return new Map(); origin = u.origin; }
+  catch { return new Map(); }
+  const candidates = new Map();
+  for (const job of payload.jobs) {
+    if (!job || typeof job !== 'object' || Array.isArray(job)) continue;
+    const m = /^test \(shard ([1-5])\/5\)$/.exec(job.name || '');
+    if (!m) continue;
+    const n = Number(m[1]);
+    const jobs = candidates.get(n) || []; jobs.push(job); candidates.set(n, jobs);
+  }
+  const result = new Map();
+  for (const [n, jobs] of candidates) {
+    if (jobs.length !== 1) continue;
+    const job = jobs[0];
+    if (String(job.run_id) !== String(runId) || !/^\d+$/.test(String(job.id || '')) || job.status !== 'completed') continue;
+    const expected = `${origin}/${repository}/actions/runs/${runId}/job/${job.id}`;
+    if (job.html_url === expected) result.set(n, expected);
+  }
+  return result;
+}
+
 // Pure: markdown summary with the three tables (or one table when there is no baseline).
-export function renderMarkdown(comparison, { sha = null, baselineSha = null } = {}) {
+export function renderMarkdown(comparison, { sha = null, baselineSha = null, jobLinks = new Map() } = {}) {
   const lines = [`### test OPEN list${sha ? ` @ ${short(sha)}` : ''} (report only, never blocks)`, ''];
   if (!comparison.coverageComplete) lines.push('Coverage is partial. Resolution was not assessed.', '');
   if (!comparison.baselineAvailable) {
     lines.push('No previous main open list was available; this run\'s failures are listed without comparison.', '');
-    lines.push(...table('Open', comparison.kept));
+    lines.push(...table('Open', comparison.kept, jobLinks));
   } else {
     lines.push(`Compared with the latest main list${baselineSha ? ` @ ${short(baselineSha)}` : ''}.`, '');
-    lines.push(...table('New', comparison.added), ...table('Still open', comparison.kept));
+    lines.push(...table('New', comparison.added, jobLinks), ...table('Still open', comparison.kept, jobLinks));
     if (comparison.coverageComplete) lines.push(...table('Resolved', comparison.resolved));
   }
   return lines.join('\n') + '\n';
@@ -108,7 +134,8 @@ function main(args) {
   const baseline = readJson(option('--baseline'));
   const current = buildOpenList({ results: dir ? readShardResults(dir) : [], sha, baseline });
   const comparison = compareOpenLists(current, baseline);
-  const markdown = renderMarkdown(comparison, { sha, baselineSha: baseline?.sha });
+  const jobLinks = shardJobLinks(readJson(option('--jobs')), { server: process.env.GITHUB_SERVER_URL, repository: process.env.GITHUB_REPOSITORY, runId: process.env.GITHUB_RUN_ID });
+  const markdown = renderMarkdown(comparison, { sha, baselineSha: baseline?.sha, jobLinks });
   const out = option('--out');
   if (out && (!args.includes('--complete-only') || current.coverageComplete)) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
