@@ -736,7 +736,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q16-solution.svg",
+    "solutionImageAlt": "쌍곡선의 양의 가지 위 P(2,2)에서 직각을 이루는 두 직선 OP와 l이 교차하며, 직선 l은 (4,0)의 Q와 (0,4)의 R을 지나는 점과 두 삼각형 OPQ, OPR의 경계를 나타낸다.",
+    "solutionImageCaption": "t=2에서 P(2,2), Q(4,0), R(0,4). OP의 기울기 1과 l의 기울기 -1은 서로 수직이고 두 삼각형의 넓이 관계를 읽을 수 있다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 17,
