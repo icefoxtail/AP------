@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "f(f(x))=x",
+        "pieces": [
+          {
+            "lo": { "value": "-4", "state": "CLOSED" },
+            "hi": { "value": "12", "state": "CLOSED" }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "f(x)=g(x)의 해 집합" },
+  "caption": "a=3에서 f=f^{-1}인 입력은 -4≤x≤12이다. 경계 -4와 12를 모두 포함하는 연속 구간을 표시하고, 기존 SVG의 세 표본 화살표를 보완한다.",
+  "accessibilityDescription": "수직선의 -4와 12가 닫힌 점이고 두 점 사이의 모든 실수가 포함되어 있다. 양쪽 바깥은 해가 아니다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "원문 해설에서 정수 a=3만 역함수 조건을 충족한다. 이때 -4<x<12에서 f(f(x))=8-(8-x)=x이고, x=-4와 x=12도 각각 f의 서로 대응하는 값이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "s2",
+      "condition": "x<-4에서는 f(f(x))=-(x+2)^2=x의 근 -4만 경계에 있고, x>12에서는 f(f(x))=(10-x)^2+8=x의 근 12만 경계에 있다. 따라서 바깥에는 해가 없다.",
+      "mappedTo": ["numberLine.variable", "numberLine.rows[0].pieces"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 q19 해설 SVG의 -5, 0, 13 세 표본 대응에서 확인할 수 없는 연속된 모든 해 -4≤x≤12를 하나의 구간으로 표시한다.",
+    "x=-4와 x=12는 등호가 성립해 포함되지만 그 밖의 값은 제외되는 경계 차이를 닫힌 끝점으로 구별한다."
+  ]
+}
