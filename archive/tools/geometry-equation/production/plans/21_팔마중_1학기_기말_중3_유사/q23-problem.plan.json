@@ -1,0 +1,27 @@
+{
+ "capability":"construction-spike-v1",
+ "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+ {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"}
+ ]},
+ "displayPoints":["A","B","C","D","E","F","G","H","I","J","K","L"],
+ "hiddenPointNames":["A","B","C","D","E","F","G","H","I","J","K","L"],"hiddenPointStyle":"NONE",
+ "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDE","refs":["D","E"]},{"id":"sEF","refs":["E","F"]},{"id":"sFG","refs":["F","G"]},{"id":"sGH","refs":["G","H"]},{"id":"sHI","refs":["H","I"]},{"id":"sIJ","refs":["I","J"]},{"id":"sJK","refs":["J","K"]},{"id":"sKL","refs":["K","L"]},{"id":"sLA","refs":["L","A"]},{"id":"fCL","refs":["C","L"],"dashed":true},{"id":"fFI","refs":["F","I"],"dashed":true},{"id":"fCF","refs":["C","F"],"dashed":true},{"id":"fLI","refs":["L","I"],"dashed":true}],
+ "displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":660,"height":480},
+ "planeMarks":{"dimensions":[{"id":"dCut","from":"B","to":"C","label":"2","unit":"cm","side":"ABOVE","factRole":"GIVEN"},{"id":"dX","from":"K","to":"D","label":"x","unit":"cm","side":"LEFT","factRole":"GIVEN"},{"id":"dW","from":"A","to":"H","label":"x+5","unit":"cm","side":"BELOW","factRole":"GIVEN"}]},
+ "caption":"문제 그림: 네 귀퉁이에서 2cm 정사각형을 자른 종이 전개도와 접는 점선, 원래 세로 x·가로 x+5.",
+ "accessibilityDescription":"네 모서리를 자른 십자형 종이에 네 개의 접는 점선, 잘라낸 한 변 2cm, 원래 가로 x+5cm와 세로 xcm의 치수선이 표시된다. 밑면 변과 x의 값은 적지 않는다.",
+ "sourceQuote":"네 귀퉁이를 한 변의 길이가",
+ "sourceConditions":[{"id":"outer","condition":"가로는 세로 x보다 5cm 길다","mappedTo":"planeMarks.dimensions[2]"},{"id":"height","condition":"원래 세로는 xcm","mappedTo":"planeMarks.dimensions[1]"},{"id":"cut","condition":"네 귀퉁이 2cm 정사각형 제거","mappedTo":"planeMarks.dimensions[0]"},{"id":"fold","condition":"접으면 상자가 되는 네 접는 점선","mappedTo":"displaySegments[15]"},{"id":"outline","condition":"사각형 모서리 네 개 제거한 12변 외곽","mappedTo":"displaySegments[11]"}],
+ "newVisualInformation":["P축은 문제의 문자 치수만 표시한다. 내부 좌표 14×9는 답 x=11에 맞춘 축척이 아닌 비례 예시로, 실제 x 숫자와 계산된 밑면 길이·부피는 보이지 않는다.","원본 SVG의 12 외곽 선분과 네 점선 및 세 치수선을 모두 실제 소비 필드로 대응한다."]
+}

@@ -73,14 +73,14 @@
     <script src="exam-display-title.js?v=20261123-korean-titles-1"></script>
     <script src="student-svg-refresh.js?v=1"></script>
     <script src="js/ap-table-engine.js?v=20261109-ap-table-1"></script>
-    <script src="render-text.js?v=20261121-question-spacing"></script>
+    <script src="render-text.js?v=20261129-solution-chunks-1"></script>
     <script src="print_image_optimizer.js?v=20261030.1"></script>
     <script src="render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
     <script src="concept_map.js" onerror="console.warn('[3B-MIXED] concept_map.js 로드 실패 — conceptClusterKey 비워서 진행')"></script>
     <script src="output-metadata-loader.js?v=20261106-output-performance-1"></script>
     <script src="question-identity.js?v=20260820.2" onerror="console.warn('[identity] question-identity.js 로드 실패 — legacy lookup으로 제한')"></script>
-    <script src="svg-accessibility.js?v=20261014.1"></script>
+    <script src="svg-accessibility.js?v=20261130.1"></script>
     <!-- 그림 이름 색인(data/svg-accessibility-index.js, 압축 1.4~1.8MB)은 정적으로 받지 않는다: 문제지에 든 시험지들의 그림 몇 개 분량 파일만 받고(svg-alt/<키>.json), 없거나 안 맞으면 예전처럼 전체를 받는다. 본문을 그리기 전에 renderBody가 prepare()로 기다린다. -->
     <script src="svg-accessibility-lazy.js?v=20261124-lazy-1"></script>
     <script src="print-contract.js?v=20261009.1" onerror="console.warn('[render-authority] print contract 로드 실패 — legacy renderer 유지')"></script>
@@ -88,6 +88,7 @@
     <script src="layout-authority.js?v=20261009.1" onerror="console.warn('[layout-authority] promotion bridge 로드 실패 — legacy pagination 유지')"></script>
     <script src="print-runtime.js?v=20260906.2" onerror="console.warn('[print-runtime] readiness tracker 로드 실패 — existing transport 유지')"></script>
     <link rel="stylesheet" href="archive2-output-bar.css?v=20261116-polish-3">
+    <link rel="stylesheet" href="css/solution-shared.css?v=20261129-solution-1">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap');
         @page { size: A4; margin: 0; }
@@ -305,22 +306,9 @@
         .fit-micro { font-size: 8.1pt !important; line-height: 1.25 !important; }
 
         /* [Solution] Styles */
-        .q-box.sol-box { flex: none; border-bottom: 0.5px solid #eee; padding-bottom: 2.2em; margin-bottom: 2.2em; overflow: visible; }
-        .q-box.sol-box.sol-box-long { overflow: visible; padding-bottom: 1em; margin-bottom: 0; }
-        .sol-meta { background: #fdfdfd; padding: 8px; border: 1px solid #eee; border-radius: 3px; margin-top: 10px; }
-        .sol-ans { font-weight: bold; color: #dc2626; margin-bottom: 6px; }
-        .sol-exp { font-size: 8.5pt; line-height: 1.55; color: #333; }
         /* <p> in question/solution source is only a block line break: no default margins, no other styling. */
         .q-content p, .sol-exp p, [data-semantic-content] p { margin: 0; }
         .sol-exp > svg { max-width: calc(100% - 20px); height: auto; }
-        .sol-sec-label { display: inline; margin: 0 3px 0 0; padding: 0; border-radius: 0; background: transparent; color: #111; font-weight: 700; font-size: inherit; }
-        .sol-chunk { display: inline; }
-        .sol-image-wrap { display: block; margin: 10px auto 2px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
-        .sol-image-wrap img { display: block; width: auto; max-width: 100%; max-height: 180px; height: auto; margin: 0 auto; object-fit: contain; }
-        .sol-image-wrap.image-small img { max-width: 48%; max-height: 105px; }
-        .sol-image-wrap.image-medium img { max-width: 72%; max-height: 145px; }
-        .sol-image-wrap.image-large img { max-width: 92%; max-height: 180px; }
-        .sol-image-wrap.image-full img { max-width: 90%; max-height: 340px; }
         /* 2026-11-11 사용자 결정: 해설 SVG는 크기 등급(small/medium/large)과 무관하게 라벨이 읽히는 크기로 보인다.
            표시 폭 = 자연 폭 x 0.6(solution-render-executor.js가 쪽 나누기 전에 img 폭으로 지정), 칸 폭이 상한, 높이는 auto.
            아래 규칙은 그 스크립트가 못 돌아도 SVG가 105/145/180px 높이 상한에 눌리지 않게 하는 대비책이다(칸 폭까지, 높이 제한 없음).
@@ -459,7 +447,7 @@
     <link rel="stylesheet" href="equal-slot-engine.css?v=20261129-layout-unify-1">
     <link rel="stylesheet" href="figure-size.css?v=20261123-wide-full-1">
     <script src="exam-render-executor.js?v=20261129-layout-unify-2"></script>
-    <script src="layout-materializer.js?v=20261123-engine-robust-1"></script>
+    <script src="layout-materializer.js?v=20261129-answer-fit-1"></script>
     <script src="solution-render-executor.js?v=20261123-engine-robust-2"></script>
     <script src="answer-render-executor.js?v=20261029-sections-1"></script>
     <link rel="stylesheet" href="archive2-reader-controls.css?v=20261123-reader-qpp-1">
@@ -1522,52 +1510,11 @@ function fitQuestionBox(box) {
 
 function makeSolutionHtmlChunks(html) {
     const host = document.createElement('div');
-    const displayMathBlocks = [];
-    const displayMathToken = index => `__AP_SOLUTION_DISPLAY_MATH_${index}__`;
-    const mathProtectedHtml = String(html || '').replace(/\$\$[\s\S]*?\$\$/g, block => {
-        const index = displayMathBlocks.push(block.replace(/<br\s*\/?>/gi, ' ')) - 1;
-        return displayMathToken(index);
-    });
-    const restoreDisplayMath = value => String(value || '').replace(/__AP_SOLUTION_DISPLAY_MATH_(\d+)__/g, (_, index) => displayMathBlocks[Number(index)] || '');
-    host.innerHTML = mathProtectedHtml;
-    const chunks = [];
-    const pushTextChunks = (text) => {
-        const parts = String(text || '').split(/(__AP_SOLUTION_DISPLAY_MATH_\d+__|\$[^$\n]*?\$|\s+)/g);
-        let buf = '';
-        const flush = () => {
-            if (!buf) return;
-            const span = document.createElement('span');
-            span.textContent = buf;
-            chunks.push(span.outerHTML);
-            buf = '';
-        };
-        for (const part of parts) {
-            const mathToken = /^__AP_SOLUTION_DISPLAY_MATH_(\d+)__$/.exec(part);
-            if (mathToken || /^\$[^$\n]*?\$$/.test(part)) {
-                flush();
-                // Text nodes decode HTML entities; escape inline TeX before
-                // inserting it as HTML again so inequalities cannot form tags.
-                chunks.push(mathToken ? displayMathBlocks[Number(mathToken[1])] : part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
-                continue;
-            }
-            if ((buf + part).length > 260 && buf.trim()) {
-                flush();
-                buf = part;
-            } else {
-                buf += part;
-            }
-        }
-        flush();
-    };
-    host.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-            pushTextChunks(node.textContent || '');
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'BR') chunks.push('<br>');
-            else chunks.push(restoreDisplayMath(node.outerHTML));
-        }
-    });
-    return chunks.length ? chunks : [''];
+    const span = document.createElement('span');
+    return APRenderText.makeSolutionHtmlChunks(html, {
+        parse: source => { host.innerHTML = source; return host.childNodes; },
+        wrapText: text => { span.textContent = text; return span.outerHTML; }
+    }, { isolateMath: true });
 }
 
 function makeLongSolutionShell(sourceBox, qNo, continuation) {
@@ -2339,77 +2286,6 @@ async function renderSol(area, data) {
         }
         return;
     }
-    let pNum = 1;
-    function makeGridPage() {
-        const p = makePage(area, 'sol', pNum++);
-        const grid = document.createElement('div'); grid.className = 'grid-container';
-        const l = document.createElement('div'); l.className = 'grid-col';
-        const r = document.createElement('div'); r.className = 'grid-col';
-        grid.appendChild(l); grid.appendChild(r); p.body.appendChild(grid);
-        return { p, cols: [l, r] };
-    }
-    let { cols } = makeGridPage(); let colIdx = 0;
-
-    async function placeSolutionBox(box) {
-        let placed = false;
-        while (!placed) {
-            const targetCol = cols[colIdx];
-            targetCol.appendChild(box);
-            await typesetMath('solution-reminder-box', [box]);
-            await raf();
-
-            if (targetCol.scrollHeight <= targetCol.clientHeight + 2) {
-                placed = true;
-                break;
-            }
-
-            autoCompress(box);
-            await raf();
-            await raf();
-
-            if (targetCol.scrollHeight <= targetCol.clientHeight + 2) {
-                placed = true;
-                break;
-            }
-
-            const isOnlyBoxInColumn = targetCol.querySelectorAll('.sol-box').length === 1;
-            if (isOnlyBoxInColumn) {
-                placed = true;
-                break;
-            }
-
-            targetCol.removeChild(box);
-            if (colIdx === 0) {
-                colIdx = 1;
-            } else {
-                ({ cols } = makeGridPage());
-                colIdx = 0;
-            }
-        }
-    }
-
-    for (let i = 0; i < data.length; i++) {
-        const q = data[i];
-        const box = document.createElement('div'); box.className = 'q-box sol-box'; box.dataset.sourceRef = getMixedQuestionSourceRef(q, i);
-        const solText = q.solution || q.explanation || q.sol || '해설이 없습니다.';
-
-        const reminderRawContent = stripInlineImagesFromContent(q.content || q.question || '', !!q.image);
-        const reminderContent = sanitizeProtectedSegments(
-            normalizeQuestionNotes(
-                normalizeViewBlocks(
-                    normalizeQuestionTables(
-                        formatQuestionContent(wrapLatex(reminderRawContent), q)
-                    )
-                )
-            )
-        );
-
-        box.innerHTML = `<div class="q-num">${i+1}.</div>
-                         <div data-semantic-content="1" style="margin-bottom:8px; color:#555; font-size:8.5pt;">${reminderContent}</div>
-                         <div class="sol-meta"><div class="sol-ans">[정답] ${wrapLatex(q.answer ?? '–')}</div>${renderSolutionImageHTML(q)}<div class="sol-exp">${formatSolutionHtml(solText)}</div></div>`;
-        normalizeQuestionImageSources(box);
-        await placeSolutionBox(box);
-    }
 }
 
 function formatGridAnswer(answer) { return APRenderText.formatGridAnswer(answer); }
@@ -2452,20 +2328,17 @@ function renderAns(area, data, perPage = 40) {
     }
 }
 
-function answerPagesOverflow(area) {
-    return Array.from(area.querySelectorAll('.page')).some(page =>
-        page.querySelector('.page-body')?.scrollHeight > page.querySelector('.page-body')?.clientHeight + 2
-    );
-}
-
 async function fitAnswerPages(area, data) {
-    if (!answerPagesOverflow(area)) return;
-    for (const perPage of [32, 24, 16]) {
-        area.innerHTML = '';
-        renderAns(area, data, perPage);
-        await typesetMath('answer-refit', [area]);
-        if (!answerPagesOverflow(area)) return;
-    }
+    const fit = window.APArchiveLayoutMaterializer?.fitAnswerPages;
+    const render = perPage => renderAns(area, data, perPage);
+    const typeset = typesetMath;
+    if (fit) return fit(area, render, typeset);
+
+    // Keep the answer sheet printable if the shared layout file did not load.
+    if (!Array.from(area.querySelectorAll('.page .page-body')).some(body => body.scrollHeight > body.clientHeight + 2)) return;
+    area.innerHTML = '';
+    render(16);
+    await typeset('answer-refit', [area]);
 }
 
 // MathJax 로딩을 기다리되, 실패하거나 지연돼도 렌더를 막지 않는다.
@@ -3349,7 +3222,6 @@ return { AppState,
     renderSol,
     formatGridAnswer,
     renderAns,
-    answerPagesOverflow,
     fitAnswerPages,
     waitForMathJaxOrContinue,
     render,

@@ -1,0 +1,150 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      5,
+      0,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "2^(x/2)",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "2*ln(x)/ln(2)",
+        "domain": [
+          "1/2",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      },
+      {
+        "id": "identity",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      },
+      {
+        "id": "bisector",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "style": "DASHED",
+        "label": "x+y=6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "3",
+        "4"
+      ],
+      "y": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "M",
+          "x": "3",
+          "y": "3",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": true
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "A": "A",
+    "B": "B",
+    "M": "M"
+  },
+  "caption": "a=√2,b=0을 대입한 역함수 쌍과 y=x를 그리고 A(2,2), B(4,4)의 중점 M(3,3), 길이 AB=2√2, 수직이등분선 x+y=6을 표시한다.",
+  "accessibilityDescription": "서로 역함수인 지수·로그곡선이 (2,2),(4,4)에서 만난다. 이은 선분의 길이는 2√2이고 중점 (3,3)을 지나는 수직이등분선은 x+y=6이다.",
+  "sourceQuote": "선분 $AB$의 중점 $M$은 직선 $y = x$",
+  "sourceConditions": [
+    {
+      "id": "inverse",
+      "condition": "a=√2,b=0이면 f=2^(x/2),g=2ln(x)/ln2",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "condition": "증가함수와 역함수의 교점은 y=x 위에 위치",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "bisector",
+      "condition": "AB의 수직이등분선 x+y=6은 기울기 −1",
+      "mappedTo": [
+        "graphPlan.curves[3]"
+      ]
+    },
+    {
+      "id": "segment",
+      "condition": "A(2,2),B(4,4),중점 M(3,3), AB=2√2",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 둘과 y=x의 역함수 대칭 관계",
+    "선분 AB=2√2와 중점 M 및 기울기 −1 수직이등분선"
+  ]
+}

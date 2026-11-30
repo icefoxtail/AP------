@@ -151,7 +151,11 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q02-solution.svg",
+    "solutionImageAlt": "2번 문제 그림: 원본 q03.png: AC=CD=BD, ∠B35°, ∠x·∠y의 위치와 연결선 CD.",
+    "solutionImageCaption": "2번 문제 그림: 원본 q03.png: AC=CD=BD, ∠B35°, ∠x·∠y의 위치와 연결선 CD.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -222,7 +226,11 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q03-solution.svg",
+    "solutionImageAlt": "3번 문제 그림: 원본 q04.png: 외심 O와 OA·OB·OC, B의 30°, C의 50°, A의 미지각 x.",
+    "solutionImageCaption": "3번 문제 그림: 원본 q04.png: 외심 O와 OA·OB·OC, B의 30°, C의 50°, A의 미지각 x.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -294,7 +302,11 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q04-solution.svg",
+    "solutionImageAlt": "4번 문제 그림: 원본 q05.png: A 직각, B42°, 빗변 BC 위 외심 O, 중심각 x.",
+    "solutionImageCaption": "4번 문제 그림: 원본 q05.png: A 직각, B42°, 빗변 BC 위 외심 O, 중심각 x.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -365,7 +377,11 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q05-solution.svg",
+    "solutionImageAlt": "5번 문제 그림: 원본 q05_incenter.png: 내심 I에서 AB·BC·AC로 내린 세 수선과 각의 이등분선.",
+    "solutionImageCaption": "5번 문제 그림: 원본 q05_incenter.png: 내심 I에서 AB·BC·AC로 내린 세 수선과 각의 이등분선.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -906,7 +922,11 @@ window.examData = {
     "integrationPattern": "SEQUENTIAL",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q12-solution.svg",
+    "solutionImageAlt": "12번 문제 그림: 원본 q12.png: 정사각형 ABCD 내 네 교차선 AH/BE/CF/DG, 내부 정사각형 IJKL과 실제 JL8.",
+    "solutionImageCaption": "12번 문제 그림: 원본 q12.png: 정사각형 ABCD 내 네 교차선 AH/BE/CF/DG, 내부 정사각형 IJKL과 실제 JL8.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -1280,7 +1300,11 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q17-solution.svg",
+    "solutionImageAlt": "17번 문제 그림: 원본 q17.png: 일직선 A-C-E와 A-B-D, AC4·CE6·AB5·AD8·BC6·DE=x.",
+    "solutionImageCaption": "17번 문제 그림: 원본 q17.png: 일직선 A-C-E와 A-B-D, AC4·CE6·AB5·AD8·BC6·DE=x.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1351,7 +1375,11 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q18-solution.svg",
+    "solutionImageAlt": "18번 문제 그림: 원본 q18.png: AB∥CD∥EF, 교차점 O와 실제 AO2·OC1·CE3·CD2, 미지 길이 x/y.",
+    "solutionImageCaption": "18번 문제 그림: 원본 q18.png: AB∥CD∥EF, 교차점 O와 실제 AO2·OC1·CE3·CD2, 미지 길이 x/y.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1722,7 +1750,11 @@ window.examData = {
     "integrationPattern": "SEQUENTIAL",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B23",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q23-solution.svg",
+    "solutionImageAlt": "23번 문제 그림: 서술형 q23 원본 이미지 없음: 등변사다리꼴 AD∥BC와 AB=AD=2, 밑각 60°.",
+    "solutionImageCaption": "23번 문제 그림: 서술형 q23 원본 이미지 없음: 등변사다리꼴 AD∥BC와 AB=AD=2, 밑각 60°.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1788,7 +1820,11 @@ window.examData = {
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B12",
-    "legacyLevelCompatibility": "UNKNOWN"
+    "legacyLevelCompatibility": "UNKNOWN",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_수학/q24-solution.svg",
+    "solutionImageAlt": "원본의 여러 도형과 각 꼭짓점 및 길이 표식을 독립 패널로 표시한다.",
+    "solutionImageCaption": "원본의 여러 도형과 각 꼭짓점 및 길이 표식을 독립 패널로 표시한다.",
+    "solutionImageSize": "full"
   }
 ]
 };

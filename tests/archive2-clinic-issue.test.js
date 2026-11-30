@@ -122,6 +122,40 @@ test('issuePlan 반 공통: 고른 학생 모두가 같은 공통 문항을 받�
   assert.equal(plan.request.mode, 'class');
 });
 
+test('issuePlan 유사 포함: VERIFIED 원본만 중복 제거해 더하고 학생별 합계와 출제 본문이 일치한다', () => {
+  const ctx = ctxOf(db());
+  const [exam] = Core.getClassExamGroups(ctx, 'c1');
+  const plan = Model.issuePlan(Core, ctx, 'c1', { mode: 'student', examKeys: [exam.examKey], studentIds: ['s1', 's2'] });
+  const uid = `qid_v1_${'a'.repeat(64)}`;
+  const record = {
+    sourceFile: FILE, sourceOrdinal: 7, sourceQuestionNo: '7', questionUid: uid,
+    identityStatus: 'VERIFIED', sourceIntegrityStatus: 'VERIFIED', sourceStatus: 'VERIFIED', sourceFingerprint: 'source-fingerprint',
+    currentSourceJsSha256: 'source-js-sha',
+  };
+  const candidate = { sourceArchiveFile: FILE, sourceQuestionOrdinal: 7, sourceQuestionNo: '7', sourceQuestionUid: uid, sourceFingerprint: 'source-fingerprint' };
+  const sameAsWrong = { ...candidate, sourceQuestionUid: 'qid_v1_2', sourceQuestionOrdinal: 2, sourceQuestionNo: '2' };
+  const rejected = { ...candidate, sourceQuestionUid: `qid_v1_${'b'.repeat(64)}` };
+  const verifiedByKey = {
+    [JSON.stringify(['s1', uid])]: { status: 'VERIFIED', record, projectionVersion: 'projection-v1' },
+    [JSON.stringify(['s1', 'qid_v1_2'])]: { status: 'VERIFIED', record: { ...record, sourceOrdinal: 2, sourceQuestionNo: '2', questionUid: 'qid_v1_2' }, projectionVersion: 'projection-v1' },
+    [JSON.stringify(['s1', rejected.sourceQuestionUid])]: { status: 'FAILED', record },
+  };
+  const added = Model.appendIssueRecommendations(Core, ctx, 'c1', plan, {
+    status: 'ready',
+    itemsByStudent: { s1: [candidate, sameAsWrong, rejected] },
+    verifiedByKey,
+  });
+  assert.deepEqual(added, { addedCount: 1, addedByStudent: { s1: 1 } });
+  assert.deepEqual(plan.perStudent.map((row) => [row.id, row.wrongCount, row.similarCount, row.count]), [['s1', 2, 1, 3], ['s2', 1, 0, 1]]);
+  assert.equal(plan.itemCount, 4);
+  assert.equal(plan.request.payload.students.reduce((sum, student) => sum + student.wrongItems.length, 0), 4);
+  const recommendation = plan.request.payload.students[0].wrongItems.at(-1);
+  assert.equal(recommendation.sourceContentVerificationStatus, 'VERIFIED');
+  assert.equal(recommendation.canonicalProjectionVersion, 'projection-v1');
+  assert.equal(recommendation.sourceVerification.canonicalProjectionVersion, 'projection-v1');
+  assert.deepEqual(plan.request.payload.students[1].wrongItems.map((item) => item.sourceQuestionUid), ['qid_v1_2']);
+});
+
 test('issuePlan: 시험·학생을 안 골랐거나 오답이 0건이면 낼 수 없고 읽히는 문구가 있다', () => {
   const ctx = ctxOf(db());
   const [exam] = Core.getClassExamGroups(ctx, 'c1');
@@ -242,6 +276,27 @@ test('화면 출제 실패: 문구를 보이고 고른 값을 그대로 두며 �
   assert.equal(S.pick.title, '내 제목');
   assert.equal(S.pick.busy, false, '다시 누를 수 있다');
   assert.match(S.pick.error, /학생에게 가지 않았습니다/);
+});
+
+test('유사 모드에서 추천 상태가 idle·loading·error면 출제 핸들러가 오답만 몰래 보내지 않는다', async () => {
+  const calls = [];
+  const fake = async (route, body, method) => {
+    calls.push({ route, method });
+    return { success: true, set_id: 'unexpected', packet_count: 1 };
+  };
+  const { Screen, S } = loadScreen(fake);
+  const [exam] = Core.getClassExamGroups(ctxOf(S.issueData.get('c1').db), 'c1');
+  S.pick = {
+    classId: 'c1', students: new Set(['s1']), exams: new Set([exam.examKey]), mode: 'student',
+    showMore: false, title: '', titleEdited: false, previewId: '', previewOpen: false, busy: false, error: '',
+    recommendation: { mode: 'target', status: 'idle' },
+  };
+  for (const status of ['idle', 'loading', 'error']) {
+    S.pick.recommendation.status = status;
+    await Screen.submitIssue();
+    assert.equal(calls.some((call) => call.route === '/wrong-clinics'), false, `${status} 상태에서는 학생에게 보내지 않는다`);
+    assert.equal(S.issue, true);
+  }
 });
 
 // ---- 학년 공통: exam-sessions/by-grade 응답을 ctx.gradeData에 얹고, 본문은 공용 모듈 결과 그대로 ----

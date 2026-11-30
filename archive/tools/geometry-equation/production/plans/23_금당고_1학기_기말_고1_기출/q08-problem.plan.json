@@ -1,0 +1,69 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [ { "kind": "integer", "value": "1" }, { "kind": "integer", "value": "5" } ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "B", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [ { "kind": "integer", "value": "-1" }, { "kind": "integer", "value": "1" } ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "C", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [ { "kind": "integer", "value": "7" }, { "kind": "integer", "value": "2" } ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "bisectorA", "op": "ANGLE_BISECTOR", "inputs": ["B", "A", "C"],
+        "args": { "mode": "INTERNAL" }, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineBC", "op": "LINE_THROUGH", "inputs": ["B", "C"],
+        "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D", "op": "LINE_INTERSECTION", "inputs": ["bisectorA", "lineBC"],
+        "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sAC", "refs": ["A", "C"] },
+    { "id": "sBC", "refs": ["B", "C"] },
+    { "id": "sAD", "refs": ["A", "D"] }
+  ],
+  "coordinateLabels": ["A", "B", "C"],
+  "planeMarks": {
+    "angles": [
+      { "id": "aBAD", "refs": ["B", "A", "D"], "value": 45, "noLabel": true, "arcs": 1, "equalGroup": 1, "factRole": "GIVEN" },
+      { "id": "aDAC", "refs": ["D", "A", "C"], "value": 45, "noLabel": true, "arcs": 1, "equalGroup": 1, "factRole": "GIVEN" }
+    ]
+  },
+  "coordinateCanvas": { "width": 640, "height": 480 },
+  "caption": "원문 좌표 A(1,5), B(-1,1), C(7,2)와 A의 각이등분선이 변 BC에서 만나는 점 D를 표시한다.",
+  "accessibilityDescription": "좌표평면의 세 점 A(1,5), B(-1,1), C(7,2)를 이은 삼각형과 꼭짓점 A의 각이등분선 AD. 점 D의 좌표와 변 길이의 비는 공개하지 않는다.",
+  "sourceQuote": "세 점 $A(1,5)$, $B(-1,1)$, $C(7,2)$를 꼭짓점으로",
+  "sourceConditions": [
+    { "id": "given_vertices", "condition": "발문에서 A=(1,5), B=(-1,1), C=(7,2)이며 기존 PNG의 B=(-3,1)과 다르다.", "mappedTo": ["mathPlan.nodes[0].args.coordinates", "mathPlan.nodes[1].args.coordinates", "mathPlan.nodes[2].args.coordinates", "coordinateLabels"] },
+    { "id": "triangle_edges", "condition": "세 점을 꼭짓점으로 하는 삼각형 ABC의 세 변 AB, BC, CA", "mappedTo": ["displaySegments[0]", "displaySegments[1]", "displaySegments[2]"] },
+    { "id": "internal_bisector", "condition": "꼭짓점 A의 내각이등분선 AD와 BC 위의 교점 D; ∠BAD=∠DAC이고 D의 답 좌표는 문제 그림에 쓰지 않는다.", "mappedTo": ["mathPlan.nodes[3]", "mathPlan.nodes[4]", "mathPlan.nodes[5]", "displaySegments[3]", "planeMarks.angles", "coordinateLabels"] }
+  ],
+  "newVisualInformation": [
+    "원본 PNG에서 잘못 표시된 꼭짓점 B의 좌표를 발문대로 (-1,1)로 실제 SOURCE_POINT와 좌표 라벨에 복구한다.",
+    "ANGLE_BISECTOR와 LINE_INTERSECTION에서 파생된 D까지 선분 AD를 그리고 동일한 두 각을 호로 보이며, 답 좌표·길이 비는 보여 주지 않는다."
+  ]
+}

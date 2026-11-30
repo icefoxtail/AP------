@@ -1,0 +1,29 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "constructions": [{
+      "id": "cPQ", "center": "A", "radius": {"value": "sqrt(10)"},
+      "arc": {"side": "BOTH"},
+      "hits": [{"id": "Q", "branch": "LEFT"}, {"id": "P", "branch": "RIGHT"}],
+      "source": {"grid": true, "from": [1, 0], "to": [4, 1], "toName": "B"}
+    }],
+    "rows": [{
+      "kind": "POINTS", "band": false,
+      "points": [
+        {"id": "Q", "value": "1-sqrt(10)", "showValue": false},
+        {"id": "A", "value": "1", "hideName": true, "showValue": true},
+        {"id": "P", "value": "1+sqrt(10)", "showValue": false}
+      ]
+    }]
+  },
+  "caption": "1을 중심으로 모눈 위 가로 3칸·세로 1칸의 빗변 길이를 옮긴 두 원호 교점 P와 Q.",
+  "accessibilityDescription": "한 칸의 길이가 1인 모눈에서 가로 3칸, 세로 1칸의 대각선으로 반지름을 작도한다. 수직선의 1을 중심으로 양쪽에 그린 원호가 P와 Q에서 수직선과 만난다. 두 점의 수는 표시하지 않았다.",
+  "sourceConditions": [
+    {"id": "unit", "condition": "수직선과 모눈 한 눈금은 1", "mappedTo": ["numberLine.constructions[0].source.grid", "numberLine.constructions[0].source.from"]},
+    {"id": "square", "condition": "그림의 정사각형 변은 수평 3, 수직 1인 직각삼각형의 빗변", "mappedTo": ["numberLine.constructions[0].source.to", "numberLine.constructions[0].radius"]},
+    {"id": "circle", "condition": "중심 1, 그 변을 반지름으로 하는 두 방향 원호", "mappedTo": ["numberLine.constructions[0].center", "numberLine.constructions[0].arc"]},
+    {"id": "points", "condition": "Q는 왼쪽, P는 오른쪽의 교점", "mappedTo": ["numberLine.constructions[0].hits[0]", "numberLine.constructions[0].hits[1]", "numberLine.rows[0].points"]}
+  ],
+  "newVisualInformation": ["모눈의 직각삼각형과 원호 두 개를 실제 그려지는 작도 필드로 결속한다.", "P와 Q의 수 및 P−Q는 보여 주지 않는다."]
+}

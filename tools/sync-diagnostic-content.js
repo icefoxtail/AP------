@@ -48,7 +48,7 @@ function loadSourceFile(relPath) {
   return byId;
 }
 
-function syncPacks(data) {
+function syncPacks(data, sourceLoader = loadSourceFile) {
   const stats = { packs: 0, questions: 0, updated: 0, pathFixed: 0, missing: [], answerChanges: [] };
   for (const pack of data.packs) {
     if (!Array.isArray(pack.questions) || pack.questions.length === 0) continue;
@@ -66,7 +66,7 @@ function syncPacks(data) {
         stats.pathFixed += 1;
         changed = true;
       }
-      const byId = loadSourceFile(sourceFile);
+      const byId = sourceLoader(sourceFile);
       const src = byId && byId.get(sourceNo);
       if (!src) {
         stats.missing.push(`${pack.id} ${index + 1}번 ${sourceFile} #${sourceNo}`);

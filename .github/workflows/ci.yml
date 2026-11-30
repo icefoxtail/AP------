@@ -93,15 +93,32 @@ jobs:
         run: |
           dest="$RUNNER_TEMP/test-open-list-baseline"
           mkdir -p "$dest"
-          ids="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push --status completed --limit 10 --json databaseId --jq '.[].databaseId' 2>/dev/null || true)"
-          for id in $ids; do
+          # Cancelled pushes can fill an entire page. Look only at verdicts and include manual main runs with complete coverage.
+          candidates="$({
+            for result in success failure; do
+              gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --status "$result" --limit 10 \
+                --json databaseId,event,headSha --jq '.[]|select(.event=="push" or .event=="workflow_dispatch")|[.databaseId,.headSha]|@tsv' 2>/dev/null || true
+            done
+          } | sort -k1,1nr)"
+          while read -r id sha; do
+            [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[a-f0-9]{40}$ ]] || continue
             [[ "$id" == "$RUN_ID" ]] && continue
-            rm -rf "$dest" && mkdir -p "$dest"
-            if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name test-open-list --dir "$dest" >/dev/null 2>&1 && [[ -f "$dest/open-list.json" ]]; then
+            rm -f "$dest/open-list.json"
+            if ! gh run download "$id" --repo "$GITHUB_REPOSITORY" --name test-open-list --dir "$dest" >/dev/null 2>&1; then
+              continue
+            fi
+            if node -e '
+              const [file, sha] = process.argv.slice(1);
+              const report = JSON.parse(require("node:fs").readFileSync(file, "utf8"));
+              const valid = report.schema === "archive-test-open-list-v1" && report.sha === sha &&
+                report.coverageComplete === true && Array.isArray(report.entries);
+              process.exitCode = valid ? 0 : 1;
+            ' "$dest/open-list.json" "$sha" >/dev/null 2>&1; then
               echo "Baseline: main CI run $id"
               exit 0
             fi
-          done
+          done <<< "$candidates"
+          rm -f "$dest/open-list.json"
           echo "No previous main test open list was found; reporting this run without comparison."
       - name: Report the test open list (never blocks)
         if: always()
@@ -117,7 +134,7 @@ jobs:
             --baseline "$RUNNER_TEMP/test-open-list-baseline/open-list.json" --sha "$REPORT_SHA" \
             --out "$RUNNER_TEMP/test-open-list/open-list.json" --complete-only $warn || true
       - name: Upload the test open list
-        if: always() && github.event_name == 'push'
+        if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,43 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "3" }, { "kind": "integer", "value": "1" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "-1" }, { "kind": "integer", "value": "4" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "H", "op": "TRANSLATE_POINT", "inputs": ["A"], "args": { "dx": { "kind": "integer", "value": "-4" }, "dy": { "kind": "integer", "value": "0" } }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["A", "B", "H"],
+  "hiddenPointNames": ["H"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sAH", "refs": ["A", "H"], "dashed": true },
+    { "id": "sHB", "refs": ["H", "B"], "dashed": true }
+  ],
+  "rightAngles": [ { "id": "raH", "refs": ["A", "H", "B"] } ],
+  "planeMarks": {
+    "dimensions": [
+      { "id": "dAH", "from": "A", "to": "H", "label": "4", "value": "4", "style": "CURVE", "side": "BELOW" },
+      { "id": "dHB", "from": "H", "to": "B", "label": "3", "value": "3", "style": "CURVE", "side": "LEFT" },
+      { "id": "dAB", "from": "A", "to": "B", "label": "5", "value": "5", "style": "CURVE", "side": "RIGHT" }
+    ]
+  },
+  "coordinateCanvas": { "width": 520, "height": 380 },
+  "caption": "점 A(3,1)와 B(-1,4)의 가로 차 4, 세로 차 3을 직각삼각형으로 나타내어 거리가 5임을 확인한다.",
+  "accessibilityDescription": "점 A와 점 B를 잇는 빗변의 길이가 5이고, 수평 보조선 길이는 4, 수직 보조선 길이는 3이며 둘은 직각이다.",
+  "sourceQuote": "$A=(3,1)$, $B=(-1,4)$",
+  "sourceConditions": [
+    { "id": "points", "condition": "주어진 A=(3,1), B=(-1,4)를 정확히 놓는다.", "mappedTo": ["mathPlan.nodes[0].args.coordinates", "mathPlan.nodes[1].args.coordinates", "displaySegments[0]"] },
+    { "id": "legs", "condition": "가로 차 |-1-3|=4, 세로 차 |4-1|=3이며 H=(-1,1)에서 두 보조선이 수직이다.", "mappedTo": ["mathPlan.nodes[2]", "displaySegments[1]", "displaySegments[2]", "rightAngles[0]", "planeMarks.dimensions[0]", "planeMarks.dimensions[1]"] },
+    { "id": "distance", "condition": "AB=sqrt(4^2+3^2)=5이다.", "mappedTo": ["displaySegments[0]", "planeMarks.dimensions[2]"] }
+  ],
+  "newVisualInformation": [
+    "그림이 없는 3번 해설에서 수평 4와 수직 3을 실제 점선 보조선과 길이 호로 나타낸다.",
+    "직각 표식과 실제 빗변 5를 통해 거리 공식의 제곱합을 도형으로 확인하게 한다."
+  ]
+}

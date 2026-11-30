@@ -993,6 +993,10 @@ window.questionBank = [
     "content": "&lt;단답형3&gt;<br>책상이 2행 4열로 놓인 교실의 8개 자리에 1번부터 8번까지의 학생을 다음 조건을 만족시키도록 배치하는 경우의 수를 구하시오. (단, 위·아래·왼쪽·오른쪽으로 맞닿은 자리를 이웃한 자리로 본다.)<div class=\"note-box\">(가) 짝수 번호의 학생끼리는 이웃할 수 없다.<br>(나) 홀수 번호의 학생은 적어도 하나의 짝수 번호 학생과 이웃하게 앉아야 한다.<br>(다) 빈자리는 없고 한 자리에 한 명씩 앉는다.</div> [6점]",
     "answer": "$1152$",
     "solution": "짝수 번호 학생은 2,4,6,8의 4명이고, 홀수 번호 학생도 1,3,5,7의 4명이다.\n같은 열의 위·아래 두 자리는 서로 이웃한 자리이므로, 조건 (가)에 의해 한 열에 짝수 학생은 많아야 1명이다.\n열이 4개이고 짝수 학생이 4명이므로 각 열에 짝수 학생이 정확히 1명씩 앉는다.\n\n이웃한 두 열에서 짝수 학생이 같은 행에 앉으면 좌우로 이웃하게 되어 (가)에 어긋난다.\n따라서 이웃한 두 열에서 짝수 학생은 서로 다른 행에 앉아야 하므로, 행이 번갈아 바뀐다.\n첫째 열에서 짝수 학생이 윗행인지 아랫행인지 정하면 나머지 열은 모두 정해지므로 가능한 모양은 두 가지이다.\n이 모양에서 각 열의 홀수 학생은 같은 열의 짝수 학생과 위·아래로 이웃하므로 조건 (나)도 만족한다.\n따라서 두 모양 모두 조건을 만족한다.\n\n한 모양에서 짝수 학생을 정해진 네 자리에 배치하는 방법은 $4!$가지이고, 홀수 학생을 나머지 네 자리에 배치하는 방법도 $4!$가지이다.\n따라서 전체 경우의 수는\n$2\\times4!\\times4!$\n$=2\\times24\\times24$\n$=1152$이다.\n구하는 값은 $1152$이다.",
+    "image": "assets/images/26_매산고_1학기_기말_고1_유사/q18-problem.svg",
+    "imageAlt": "여덟 자리의 위치 관계를 보여 준다. 같은 열에서 위아래로 맞닿거나 같은 행에서 좌우로 맞닿은 자리만 이웃한다.",
+    "imageCaption": "두 행과 네 열의 여덟 자리",
+    "imageSize": "full",
     "score": 6,
     "points": 6,
     "difficultyBucket": 4,
@@ -1013,7 +1017,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-186",
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q18-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_기말_고1_유사/q18-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q18-solution.plan.json"
   },
   {

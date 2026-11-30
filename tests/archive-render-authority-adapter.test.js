@@ -73,6 +73,7 @@ test('direct mobile problem flow admits only explicitly marked inline images thr
   assert.match(mobile, /html:not\(\[data-archive2-context\]\):has\(#qpp-display\)\[data-ap-render-ready="true"\]\s+#print-area:has\(\.page-exam-frame\)/);
   assert.match(mobile, /svg:not\(mjx-container svg, \.katex svg\)/);
   assert.match(mobile, /\.q-box \.q-content img\[data-archive-mobile-figure="true"\]:not\(\[hidden\]\)/);
+  assert.match(mobile, /\.q-box \.q-content table\.ap-table/);
   assert.doesNotMatch(mobile, /:has\(\.q-box \.q-content img\)/);
   const mixed = fs.readFileSync(path.join(root, 'archive', 'mixed_engine.html'), 'utf8');
   assertLoads(mixed, 'archive2-preview-mobile.css', 'mixed');

@@ -1,0 +1,16 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{"family":"multi-curve","viewport":[0,8,0,6],"curves":[
+    {"id":"capital","kind":"EXPONENTIAL","base":"6/5","coefficients":["1","1","0"],"domain":["0","8"],"color":"BLUE","label":"C(n)"},
+    {"id":"debt","kind":"EXPONENTIAL","base":"9/10","coefficients":["5","1","0"],"domain":["0","8"],"color":"WARM","label":"D(n)"}
+  ],"axisTickValues":{"x":["5","6"],"y":["1","5"]}},
+  "caption":"초기 자기 자본을 1로 둔 상대 비교에서 C(n)=(6/5)^n은 늘고 D(n)=5(9/10)^n은 감소한다. 정수 시점 n=6에서 처음 역전된다.",
+  "accessibilityDescription":"가로축 연도 n에 대해 파란 자기 자본 곡선은 증가하고 주황 부채 곡선은 감소하여 5년과 6년 눈금 사이에서 교차한다.",
+  "sourceQuote":"$6$년 후",
+  "sourceConditions":[
+    {"id":"equity","condition":"상대 자기 자본 C(n)=(1.2)^n","mappedTo":"graphPlan.curves[0]"},
+    {"id":"debt","condition":"상대 부채 D(n)=5(0.9)^n","mappedTo":"graphPlan.curves[1]"},
+    {"id":"year","condition":"C(5)<D(5), C(6)>D(6)으로 첫 역전 시점 6년","mappedTo":"graphPlan.axisTickValues.x"}
+  ],
+  "newVisualInformation":["두 재무량의 반대 방향 지수 변화와 교차", "연속 교점과 최소 자연수 시점 6년의 차이"]
+}

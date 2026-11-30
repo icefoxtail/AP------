@@ -40,7 +40,11 @@ window.questionBank = [
     "templateKey": "TPL_GEO_HYPERBOLA_FOCAL_DISTANCE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_049_쌍곡선의정의의활용-PF²-PF²_고2_유형은행1/q01-problem.svg",
+    "imageAlt": "쌍곡선의 두 초점 F′와 F 및 제1사분면의 점 P가 삼각형을 이룬다. 삼각형의 둘레는 32이다.",
+    "imageCaption": "쌍곡선의 두 초점 F′와 F 및 제1사분면의 점 P가 삼각형을 이룬다. 삼각형의 둘레는 32이다.",
+    "imageSize": "full"
   },
   {
     "id": 2,

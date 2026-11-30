@@ -16,9 +16,10 @@ function removeAttribute(tag, name) {
   return tag.replace(pattern, '');
 }
 
-const FORBIDDEN_DESCRIPTION_TEXT = /축척|\bscale(?:d|s|ing)?\b|\b(?:svg|apmath|source|bound|sourcebound|debug|generator|renderer|candidate|provenance)\b/i;
+const INTERNAL_DESCRIPTION_TEXT = /\b(?:svg|apmath|source|bound|sourcebound|debug|generator|renderer|candidate|provenance)\b/i;
+const SCALE_GUIDANCE_TEXT = /축척|\bscale(?:d|s|ing)?\b/i;
 
-function removeForbiddenDescriptionSentences(value) {
+function studentDescription(value, { keepScaleGuidance = false } = {}) {
   const text = String(value ?? '');
   const sentences = [];
   let start = 0;
@@ -31,7 +32,8 @@ function removeForbiddenDescriptionSentences(value) {
     start = index + 1;
   }
   if (start < text.length) sentences.push(text.slice(start));
-  return sentences.filter(sentence => !FORBIDDEN_DESCRIPTION_TEXT.test(sentence)).join('').replace(/\s+/g, ' ').trim();
+  return sentences.filter(sentence => !INTERNAL_DESCRIPTION_TEXT.test(sentence) && (keepScaleGuidance || !SCALE_GUIDANCE_TEXT.test(sentence)))
+    .join('').replace(/\s+/g, ' ').trim();
 }
 
 function escapeXmlText(value) {
@@ -56,14 +58,15 @@ function normalizeQid9Svg(input, uid, labels = {}) {
 
   const titleText = String(labels.title ?? '').trim();
   const descriptionText = String(labels.description ?? '').trim();
-  const safeDescriptionText = removeForbiddenDescriptionSentences(descriptionText);
-  if ((titleCount === 0 && !titleText) || (descCount === 0 && !safeDescriptionText)) {
+  const safeDescriptionText = studentDescription(descriptionText);
+  const studentDescriptionText = safeDescriptionText || studentDescription(descriptionText, { keepScaleGuidance: true });
+  if ((titleCount === 0 && !titleText) || (descCount === 0 && !studentDescriptionText)) {
     throw new Error('QID9_SVG_ACCESSIBILITY_TITLE_DESC_REQUIRED:' + safeUid);
   }
 
   const additions = [];
   if (titleCount === 0) additions.push('<' + tagPrefix + 'title>' + escapeXmlText(titleText) + '</' + tagPrefix + 'title>');
-  if (descCount === 0) additions.push('<' + tagPrefix + 'desc>' + escapeXmlText(safeDescriptionText) + '</' + tagPrefix + 'desc>');
+  if (descCount === 0) additions.push('<' + tagPrefix + 'desc>' + escapeXmlText(studentDescriptionText) + '</' + tagPrefix + 'desc>');
   if (additions.length) {
     const rootEnd = rootMatch.index + rootMatch[0].length;
     svg = svg.slice(0, rootEnd) + additions.join('') + svg.slice(rootEnd);
@@ -99,9 +102,12 @@ function normalizeQid9Svg(input, uid, labels = {}) {
   const descClose = oldDesc.match(new RegExp('<\\/' + escapeRegExp(tagPrefix) + 'desc\\s*>$', 'i'))[0];
   const originalDescription = oldDesc.slice(descOpen.length, oldDesc.length - descClose.length);
   let normalizedDescription = originalDescription;
-  if (FORBIDDEN_DESCRIPTION_TEXT.test(originalDescription)) {
-    normalizedDescription = removeForbiddenDescriptionSentences(originalDescription);
+  if (INTERNAL_DESCRIPTION_TEXT.test(originalDescription) || SCALE_GUIDANCE_TEXT.test(originalDescription)) {
+    normalizedDescription = studentDescription(originalDescription);
     if (!normalizedDescription) normalizedDescription = safeDescriptionText;
+    // Keep the established projection when it already has a usable description. Scale guidance alone can be reported by the language check.
+    if (!normalizedDescription) normalizedDescription = studentDescription(originalDescription, { keepScaleGuidance: true })
+      || escapeXmlText(studentDescriptionText);
     if (!normalizedDescription) throw new Error('QID9_SVG_ACCESSIBILITY_DESCRIPTION_SCALE_GUIDANCE_UNRESOLVED:' + safeUid);
   }
   const newTitle = setAttribute(titleMatches[0][0], 'id', titleId);

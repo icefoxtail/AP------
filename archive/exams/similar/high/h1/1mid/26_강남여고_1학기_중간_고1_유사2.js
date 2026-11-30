@@ -225,7 +225,11 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-24",
       "createdAtSource": "변환 마크다운 헤더의 generatedAt"
-    }
+    },
+    "solutionImage": "assets/images/26_강남여고_1학기_중간_고1_유사2/q5-solution.svg",
+    "solutionImageAlt": "k=2일 때 y=(x+3)²+2의 꼭짓점 (−3,2)은 x축보다 위쪽에 있어 그래프는 x축과 만나지 않는다.",
+    "solutionImageCaption": "k=2일 때 y=(x+3)²+2의 꼭짓점 (−3,2)은 x축보다 위쪽에 있어 그래프는 x축과 만나지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -1083,6 +1087,10 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-24",
       "createdAtSource": "변환 마크다운 헤더의 generatedAt"
-    }
+    },
+    "solutionImage": "assets/images/26_강남여고_1학기_중간_고1_유사2/q24-solution.svg",
+    "solutionImageAlt": "A가 직각이다. 두 직각변 길이의 곱이 52이므로 삼각형의 넓이는 26이다.",
+    "solutionImageCaption": "a²=b²+c²로 A가 직각이고 b+c=15, bc=52이므로 넓이는 26이다.",
+    "solutionImageSize": "full"
   }
 ];

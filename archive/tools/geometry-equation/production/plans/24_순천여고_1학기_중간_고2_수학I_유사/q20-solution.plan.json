@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "지수 조건",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "로그 조건",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 부등식의 공통 범위"
+  },
+  "caption": "지수부등식의 해 x≤2와 진수 조건을 포함한 로그부등식의 해 0<x≤1의 교집합은 0<x≤1이다. x=0은 제외, x=1은 포함한다.",
+  "accessibilityDescription": "첫 수직선은 x≤2, 둘째는 0<x≤1, 마지막 수직선은 두 조건의 교집합 0<x≤1을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "exp",
+      "condition": "지수부등식은 x≤2",
+      "mappedTo": [
+        "numberLine.rows[0]"
+      ]
+    },
+    {
+      "id": "log",
+      "condition": "로그부등식은 진수 x>0과 이차식 해를 합쳐 0<x≤1",
+      "mappedTo": [
+        "numberLine.rows[1]"
+      ]
+    },
+    {
+      "id": "intersection",
+      "condition": "두 구간의 교집합을 엔진 RESULT로 생성",
+      "mappedTo": [
+        "numberLine.rows[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "로그 진수 조건에 따른 열린 경계 x=0",
+    "지수·로그 부등식의 공통 구간 0<x≤1"
+  ]
+}

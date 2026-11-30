@@ -236,11 +236,20 @@
     return {
       classId, students: new Set(), exams: new Set(), mode: "student", showMore: false,
       title: "", titleEdited: false, previewId: "", previewOpen: false, busy: false, error: "", examFiles: null,
+      recommendation: { mode: "none", count: 1, target: 20, customTarget: 20, selectionBasis: "wrong_type", status: "idle", requestId: 0, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], needByStudent: {}, summary: "" },
     };
   }
   function pick() {
     if (!S.pick || S.pick.classId !== S.classId) S.pick = newPick(S.classId);
     return S.pick;
+  }
+
+  function resetRecommendations(p) {
+    const old = p.recommendation;
+    p.recommendation = {
+      mode: old.mode, count: old.count, target: old.target, customTarget: old.customTarget, selectionBasis: old.selectionBasis || "wrong_type",
+      status: "idle", requestId: old.requestId + 1, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], needByStudent: {}, summary: "",
+    };
   }
 
   async function loadIssueData(classId, force = false) {
@@ -301,6 +310,274 @@
     return { db: Model.withGradeClasses(entry.db, g, S.classId), gradeData: new Map([[S.classId, g]]), now: () => new Date() };
   }
 
+  let recommendationCatalogPromise = null;
+  let recommendationScriptPromise = null;
+  let recommendationCatalog = null;
+  const recommendationTypeCache = new WeakMap();
+  const recommendationKey = (studentId, questionUid) => JSON.stringify([String(studentId || ""), String(questionUid || "")]);
+
+  function loadRecommendationScript() {
+    if (window.ClinicRecommendations?.build) return Promise.resolve(window.ClinicRecommendations);
+    if (!recommendationScriptPromise) recommendationScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const timeout = setTimeout(() => { script.remove(); reject(new Error("유사 문항 계산 파일을 불러오지 못했습니다.")); }, 20000);
+      script.src = new URL("../apmath/js/clinic-recommendations.js?v=20261129-clinic-recommendations-1", document.baseURI).href;
+      script.onload = () => { clearTimeout(timeout); window.ClinicRecommendations?.build ? resolve(window.ClinicRecommendations) : reject(new Error("유사 문항 계산 파일을 초기화하지 못했습니다.")); };
+      script.onerror = () => { clearTimeout(timeout); script.remove(); reject(new Error("유사 문항 계산 파일을 불러오지 못했습니다.")); };
+      document.head.appendChild(script);
+    }).catch((error) => { recommendationScriptPromise = null; throw error; });
+    return recommendationScriptPromise;
+  }
+
+  async function loadRecommendationCatalog() {
+    if (recommendationCatalog) return recommendationCatalog;
+    if (!recommendationCatalogPromise) recommendationCatalogPromise = (async () => {
+      const canonical = window.Archive2Canonical;
+      if (!canonical?.loadInputBundle || !canonical?.resolveCatalog) throw new Error("Archive 2.0 후보 목록을 불러오지 못했습니다.");
+      const baseUrl = new URL("./", location.href).href;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 95000);
+      let bundle;
+      try {
+        bundle = await canonical.loadInputBundle(async (url) => {
+          const response = await fetch(url, { cache: "no-cache", signal: controller.signal });
+          if (!response.ok) throw new Error(`후보 자료를 받지 못했습니다 (${response.status}).`);
+          return response;
+        }, baseUrl);
+      } catch (error) {
+        if (controller.signal.aborted) throw new Error("Archive 2.0 후보 목록을 불러오는 시간이 초과되었습니다.");
+        throw error;
+      } finally {
+        clearTimeout(timeout);
+        controller.abort();
+      }
+      const catalog = canonical.resolveCatalog({ versionBundle: bundle });
+      if (!Array.isArray(catalog?.records) || !catalog.records.length) throw new Error("Archive 2.0 추천 후보 목록이 비어 있습니다.");
+      recommendationCatalog = { catalog, records: catalog.records, projectionVersion: bundle.projectionVersion };
+      return recommendationCatalog;
+    })().catch((error) => { recommendationCatalogPromise = null; throw error; });
+    return recommendationCatalogPromise;
+  }
+
+  function prepareRecommendationRecords(records) {
+    const fields = [...new Set([...(window.Archive2Core?.META_FIELDS || []), ...(window.Archive2Core?.OPTIONAL_METADATA_FIELDS || [])])];
+    return records.map((record) => {
+      const canonicalMeta = record.canonicalMeta && typeof record.canonicalMeta === "object" ? { ...record.canonicalMeta } : {};
+      for (const field of fields) if (Object.prototype.hasOwnProperty.call(record, field)) canonicalMeta[field] = record[field];
+      return { ...record, canonicalMeta, canonicalMetaFields: fields };
+    });
+  }
+
+  function typeLadderFor(catalog, records, targetGrade, recommendations) {
+    let cached = recommendationTypeCache.get(catalog.records);
+    if (!cached) {
+      const prepared = prepareRecommendationRecords(records);
+      const unified = window.Archive2UnifiedUnits.buildIndex(prepared, { projectionPolicy: catalog.catalog.projectionPolicy });
+      cached = { prepared, unified, indexes: new Map() };
+      recommendationTypeCache.set(catalog.records, cached);
+    }
+    const key = String(targetGrade || "");
+    if (!cached.indexes.has(key)) {
+      const index = window.Archive2Derive.buildDeriveIndex(cached.prepared, {
+        unified: cached.unified,
+        projectionPolicy: catalog.catalog.projectionPolicy,
+        eligible: (record) => recommendations.typeLadderEligible(record, window.Archive2Core, targetGrade),
+      });
+      cached.indexes.set(key, index);
+    }
+    const index = cached.indexes.get(key);
+    return {
+      baseInfo(uid) {
+        const candidate = index.byUid.get(String(uid || ""));
+        return candidate && candidate.ck ? { typed: Boolean(candidate.tpl || candidate.pt) } : null;
+      },
+      derive(baseUids, options = {}) {
+        const result = window.Archive2Derive.deriveFromPaper(baseUids, {
+          typeMode: "same", level: "same", sources: "all", includeBlank: true,
+          seed: options.seed, exclude: options.exclude,
+        }, index);
+        return { picks: (result.perItem || []).filter((row) => row.pickedUid), summary: result.summary };
+      },
+    };
+  }
+
+  function findRecommendationRecord(candidate, catalog) {
+    const file = String(candidate?.sourceArchiveFile || candidate?.sourceFile || "").replace(/\\/g, "/").replace(/^\/+/, "");
+    const ordinal = Number(candidate?.sourceQuestionOrdinal);
+    const rows = catalog.records.filter((record) => String(record.questionUid || "") === String(candidate?.sourceQuestionUid || "")
+      && String(record.sourceFile || "").replace(/\\/g, "/").replace(/^\/+/, "") === file
+      && Number(record.sourceOrdinal) === ordinal);
+    if (rows.length !== 1) throw new Error("후보 UID와 원본 파일·문항 위치가 일치하지 않습니다.");
+    const record = rows[0];
+    if (record.identityStatus !== "VERIFIED" || record.sourceIntegrityStatus !== "VERIFIED" || record.sourceStatus !== "VERIFIED") {
+      throw new Error("후보 원본 identity 또는 무결성을 확인할 수 없습니다.");
+    }
+    if (candidate.sourceFingerprint && String(candidate.sourceFingerprint) !== String(record.sourceFingerprint || "")) throw new Error("후보 원본 fingerprint가 현재 자료와 다릅니다.");
+    return record;
+  }
+
+  async function restoreRecommendationSources(records, catalog) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 90000);
+    try {
+      return await window.Archive2Source.restore(records, catalog, {
+        baseUrl: new URL("./", location.href).href,
+        requireSourceHash: true,
+        fetcher: (url) => fetch(url, { signal: controller.signal }),
+      });
+    } catch (error) {
+      if (controller.signal.aborted) throw new Error("추천 문항 원본 확인 시간이 초과되었습니다.");
+      throw error;
+    } finally {
+      clearTimeout(timeout);
+      controller.abort();
+    }
+  }
+
+  function selectedRecommendationHistory(ctx, examKeys) {
+    const core = Core();
+    const groups = examKeys.flatMap((key) => core.getSessionsForExamGroup(ctx, S.classId, key));
+    const sessions = [...new Map(groups.filter((row) => row?.id).map((row) => [String(row.id), row])).values()];
+    const sessionIds = new Set(sessions.map((row) => String(row.id)));
+    const assignmentIds = new Set(sessions.map((row) => String(row.assignment_id || "")).filter(Boolean));
+    return {
+      sessions,
+      resultItems: (ctx.db.assessment_result_items || []).filter((row) => sessionIds.has(String(row.session_id || ""))),
+      assignmentQuestions: (ctx.db.class_exam_assignment_questions || []).filter((row) => assignmentIds.has(String(row.assignment_id || ""))),
+      wrongAnswers: (ctx.db.wrong_answers || []).filter((row) => sessionIds.has(String(row.session_id || ""))),
+    };
+  }
+
+  async function generateRecommendations() {
+    const p = pick();
+    const entry = S.issueData.get(S.classId);
+    if (p.recommendation.status === "loading" || p.mode !== "student" || entry?.state !== "ready") return;
+    const initialView = issueView(entry);
+    if (!initialView.plan.canIssue) return;
+    const mode = p.recommendation.mode;
+    const value = Math.floor(Number(mode === "target"
+      ? (p.recommendation.target === "custom" ? p.recommendation.customTarget : p.recommendation.target)
+      : p.recommendation.count));
+    if (!(value > 0) || value > 400) {
+      p.recommendation.status = "error";
+      p.recommendation.summary = "유사 문항 수는 1~400 사이의 정수로 입력해 주세요.";
+      draw();
+      return;
+    }
+    const token = p.recommendation.requestId + 1;
+    p.recommendation = { ...p.recommendation, status: "loading", requestId: token, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], summary: "후보 목록을 준비하는 중…" };
+    draw();
+    const current = () => S.pick === p && p.recommendation.requestId === token && S.issue && S.classId === p.classId;
+    try {
+      const recommendations = await loadRecommendationScript();
+      const candidateCatalog = await loadRecommendationCatalog();
+      if (!current()) return;
+      if (!window.Archive2Source?.restore) throw new Error("원본 확인기를 불러오지 못했습니다.");
+      const view = issueView(entry);
+      const plan = view.plan;
+      const selectedIds = plan.recipients;
+      const wrongRows = plan.payload.students.map((row) => ({ studentId: row.studentId, wrongItems: row.wrongItems || [] }));
+      const targets = mode === "target"
+        ? Core().planBatchTargets(value, wrongRows, selectedIds).filter((row) => row.kind === "need").map((row) => ({ studentId: row.studentId, need: row.need }))
+        : wrongRows.filter((row) => selectedIds.includes(String(row.studentId))).map((row) => ({ studentId: String(row.studentId), need: Math.min(400, row.wrongItems.length * value) }));
+      const activeTargets = targets.filter((row) => row.need > 0);
+      p.recommendation.needByStudent = Object.fromEntries(activeTargets.map((row) => [row.studentId, row.need]));
+      if (!activeTargets.length) {
+        p.recommendation.status = "ready";
+        p.recommendation.summary = mode === "target" ? `모든 대상이 이미 ${value}문항 이상이라 유사 문항을 추가하지 않았습니다.` : "유사 문항을 추가할 학생이 없습니다.";
+        draw();
+        return;
+      }
+      const history = selectedRecommendationHistory(issueCtx(entry), view.examKeys);
+      const candidateRecords = prepareRecommendationRecords(candidateCatalog.records);
+      const grade = String(view.cls?.grade || "");
+      const selectionBasis = p.recommendation.selectionBasis === "concept_path" ? "concept_path" : "wrong_type";
+      const typeLadder = selectionBasis === "wrong_type" ? typeLadderFor(candidateCatalog, candidateRecords, grade, recommendations) : null;
+      const baseInput = {
+        ...history,
+        studentIds: activeTargets.map((row) => row.studentId),
+        candidateRecords,
+        archive2Core: window.Archive2Core,
+        canonicalAuthority: candidateCatalog.catalog.canonicalAuthority,
+        targetGrade: grade,
+        selectionBasis,
+        ...(typeLadder ? { typeLadder } : {}),
+        evidenceSessionIds: history.sessions.map((row) => String(row.id)),
+        coverage: { scope: "class", from: "", to: "", limited: true, sessionLimit: 200 },
+        asOf: new Date().toISOString(),
+      };
+      const groups = [];
+      const failures = [];
+      for (let i = 0; i < activeTargets.length; i++) {
+        if (!current()) return;
+        const target = activeTargets[i];
+        p.recommendation.summary = `유사 문항을 고르는 중… ${i + 1}/${activeTargets.length}명`;
+        draw();
+        try {
+          const recommendationOptions = {
+            countPerStudent: target.need,
+            ...(mode === "per-wrong" ? { maxPerBaseQuestion: value } : {}),
+          };
+          const result = recommendations.build({ ...baseInput, studentIds: [target.studentId], countPerStudent: target.need, recommendationOptions });
+          if (!result || ["error", "failed", "invalid_options"].includes(result.status) || (Array.isArray(result.errors) && result.errors.length)) {
+            throw new Error(result?.errors?.[0]?.message || "추천 조건을 확인하지 못했습니다.");
+          }
+          const group = (result.candidates || []).find((row) => String(row.studentId) === target.studentId);
+          groups.push(group || { studentId: target.studentId, items: [], shortfall: target.need });
+        } catch (error) {
+          failures.push(target.studentId);
+          groups.push({ studentId: target.studentId, items: [], shortfall: target.need, error: String(error?.message || error) });
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+      const verifiedByKey = {};
+      const itemsByStudent = {};
+      const failedIds = [...failures];
+      for (let i = 0; i < groups.length; i++) {
+        if (!current()) return;
+        const group = groups[i];
+        const studentId = String(group.studentId || "");
+        const candidates = Array.isArray(group.items) ? group.items : [];
+        p.recommendation.summary = `문항 원본을 확인하는 중… ${i + 1}/${groups.length}명`;
+        draw();
+        try {
+          const records = candidates.map((candidate) => findRecommendationRecord(candidate, candidateCatalog));
+          const restored = await restoreRecommendationSources(records, candidateCatalog.catalog);
+          if (!Array.isArray(restored) || restored.length !== candidates.length) throw new Error("추천 문항 원본 확인이 완료되지 않았습니다.");
+          candidates.forEach((candidate, index) => {
+            const record = records[index];
+            const key = recommendationKey(studentId, candidate.sourceQuestionUid);
+            verifiedByKey[key] = { status: "VERIFIED", record, projectionVersion: candidateCatalog.projectionVersion };
+            if (!itemsByStudent[studentId]) itemsByStudent[studentId] = [];
+            itemsByStudent[studentId].push(candidate);
+          });
+        } catch (error) {
+          failedIds.push(studentId);
+          itemsByStudent[studentId] = [];
+        }
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+      if (!current()) return;
+      p.recommendation.itemsByStudent = itemsByStudent;
+      p.recommendation.verifiedByKey = verifiedByKey;
+      p.recommendation.failedIds = [...new Set(failedIds)];
+      const added = Object.values(itemsByStudent).reduce((sum, rows) => sum + rows.length, 0);
+      const allStudentsFailed = activeTargets.length > 0 && p.recommendation.failedIds.length === activeTargets.length && added === 0;
+      p.recommendation.status = allStudentsFailed ? "error" : "ready";
+      p.recommendation.summary = allStudentsFailed
+        ? "모든 학생의 유사 문항을 확인하지 못했습니다. 다시 고르거나 유사 문항을 넣지 않도록 바꿔 주세요."
+        : added
+        ? `유사 문항 ${added}개를 확인했습니다.${failedIds.length ? ` ${new Set(failedIds).size}명은 확인에 실패했습니다.` : ""}`
+        : "확인할 유사 문항이 없었습니다. 틀린 문항만 출제할 수 있습니다.";
+      draw();
+    } catch (error) {
+      if (!current()) return;
+      p.recommendation.status = "error";
+      p.recommendation.summary = `유사 문항을 확인하지 못했습니다. 틀린 문항만 출제할 수 있습니다. (${String(error?.message || error)})`;
+      draw();
+    }
+  }
+
   // 고른 값 -> 화면에 필요한 것 전부(시험 목록, 학생별 오답 수, 출제 요약). 그릴 때마다 한 번 계산한다.
   function issueView(entry) {
     const core = Core(), p = pick(), ctx = issueCtx(entry);
@@ -333,6 +610,7 @@
     const plan = Model.issuePlan(core, ctx, S.classId, {
       mode: p.mode, examKeys, studentIds: students.filter((s) => p.students.has(s.id)).map((s) => s.id), title: p.title,
     });
+    Model.appendIssueRecommendations(core, ctx, S.classId, plan, p.recommendation);
     if (!plan.recipients.includes(p.previewId)) p.previewId = plan.recipients[0] || "";
     const byClass = grade && plan.canIssue ? Model.gradeRecipientsByClass(core, ctx, S.classId, plan.recipients) : [];
     const gradeClassCount = grade && gradeReady ? core.getGradeClasses(ctx, S.classId).length : 0;
@@ -408,13 +686,35 @@
     return `<p class="muted cl-note" data-cl-exam-span>${span} 시험${more}</p><div class="cl-exams">${list}</div>`;
   }
 
+  function issueRecommendations(view) {
+    const p = pick();
+    if (p.mode !== "student") return "";
+    const r = p.recommendation;
+    const quantity = r.mode === "per-wrong"
+      ? `<label class="cl-rec-quantity">틀린 문항마다 <select data-cl-rec-count>${[1, 2, 3].map((n) => `<option value="${n}" ${Number(r.count) === n ? "selected" : ""}>${n}개</option>`).join("")}</select></label>`
+      : r.mode === "target"
+      ? `<label class="cl-rec-quantity">목표 <select data-cl-rec-target>${[20, 30, "custom"].map((n) => `<option value="${n}" ${String(r.target) === String(n) ? "selected" : ""}>${n === "custom" ? "직접 입력" : `${n}문항`}</option>`).join("")}</select></label>${r.target === "custom" ? `<label class="cl-rec-custom">직접 입력 <input type="number" min="1" max="400" step="1" data-cl-rec-custom value="${esc(r.customTarget || 20)}"></label>` : ""}`
+        : "";
+    const canBuild = view.plan.canIssue && r.mode !== "none" && r.status !== "loading";
+    const button = r.mode === "none" ? "" : `<button type="button" class="small" data-cl="issue-recommendations" ${canBuild ? "" : "disabled"}>${r.status === "ready" ? "다시 고르기" : "유사 문항 고르기"}</button>`;
+    const status = r.summary && r.status !== "ready" ? `<p class="muted cl-note" role="status" data-cl-rec-status>${esc(r.summary)}</p>`
+      : r.mode !== "none" && !view.plan.canIssue ? '<p class="muted cl-note">학생과 시험을 고르면 유사 문항을 고를 수 있습니다.</p>' : "";
+    const advanced = r.mode === "none" ? "" : `<details class="cl-rec-advanced"><summary>고급 기준</summary><label>유사 문항 기준 <select data-cl-rec-basis><option value="wrong_type" ${r.selectionBasis !== "concept_path" ? "selected" : ""}>틀린 유형 (기본)</option><option value="concept_path" ${r.selectionBasis === "concept_path" ? "selected" : ""}>개념 경로</option></select></label></details>`;
+    return `<div class="cl-rec-box"><label class="cl-rec-mode">유사 문항 <select data-cl-rec-mode><option value="none" ${r.mode === "none" ? "selected" : ""}>넣지 않음</option><option value="per-wrong" ${r.mode === "per-wrong" ? "selected" : ""}>틀린 문항마다</option><option value="target" ${r.mode === "target" ? "selected" : ""}>목표 문항까지 채우기</option></select></label>${quantity}${button}${advanced}${status}</div>`;
+  }
+
   function issueSummary(view) {
     const { plan } = view;
     const p = pick();
     const skipped = plan.skipped.length
       ? `<p class="cl-note cl-skip" data-cl-skipped>오답이 없어 빠지는 학생 ${plan.skipped.length}명: ${plan.skipped.map((s) => esc(s.name)).join(", ")}</p>` : "";
     const per = plan.perStudent.length && plan.mode === "student"
-      ? `<ul class="cl-per">${plan.perStudent.map((s) => `<li><span>${esc(s.name)}</span><span class="cl-count">${s.count}문항</span></li>`).join("")}</ul>`
+      ? `<ul class="cl-per">${plan.perStudent.map((s) => {
+        const showSimilar = p.recommendation.status === "ready" && p.recommendation.mode !== "none";
+        const missing = Math.max(0, Number(p.recommendation.needByStudent[s.id] || 0) - Number(s.similarCount || 0));
+        const count = showSimilar ? `틀린 ${s.wrongCount} + 유사 ${s.similarCount || 0} = ${s.count}${missing ? ` · 유사 부족 ${missing}` : ""}` : `${s.count}문항`;
+        return `<li><span>${esc(s.name)}</span><span class="cl-count">${count}</span></li>`;
+      }).join("")}</ul>`
       : plan.mode === "grade" && view.byClass.length
         ? `<ul class="cl-per" data-cl-by-class>${view.byClass.map((c) => `<li><span>${esc(c.className)}</span><span class="cl-count">${c.count}명</span></li>`).join("")}</ul>` : "";
     const head = !plan.canIssue
@@ -423,7 +723,7 @@
         ? `<p class="cl-sum" data-cl-sum data-students="${plan.recipients.length}" data-classes="${plan.classCount}" data-items="${plan.itemCount}"><b>${esc(view.gradeName || "학년")} ${plan.classCount}개 반 · 학생 ${plan.recipients.length}명</b>에게 갑니다 · 학년 공통 문항 ${plan.itemCount}개(중복 뺀 수)</p>`
         : `<p class="cl-sum" data-cl-sum data-students="${plan.recipients.length}" data-items="${plan.itemCount}"><b>학생 ${plan.recipients.length}명</b> · ${plan.mode === "student" ? `문항 합계 ${plan.itemCount}개` : `공통 문항 ${plan.itemCount}개`}</p>`;
     const err = p.error ? `<p class="callout danger" role="alert" data-cl-issue-error>${esc(p.error)}</p>` : "";
-    return `${head}${skipped}${per}${err}`;
+    return `${head}${skipped}${per}${p.recommendation.summary && p.recommendation.status === "ready" ? `<p class="muted cl-note" data-cl-rec-status>${esc(p.recommendation.summary)}</p>` : ""}${err}`;
   }
 
   function issuePreviewHead(view) {
@@ -439,9 +739,16 @@
 
   function issueButton(view) {
     const p = pick();
+    const recommendation = p.recommendation || { mode: "none", status: "idle" };
+    const needsRecommendation = view.plan.mode === "student" && recommendation.mode !== "none";
+    const recommendationReady = !needsRecommendation || recommendation.status === "ready";
+    const canSubmit = view.plan.canIssue && !p.busy && recommendationReady;
     const n = view.plan.recipients.length;
-    const label = p.busy ? "출제하는 중…" : view.plan.canIssue ? `${n}명에게 출제` : "출제";
-    return `<button type="button" class="primary cl-issue-go" data-cl="issue-submit" ${view.plan.canIssue && !p.busy ? "" : "disabled"} aria-busy="${p.busy}">${label}</button>`;
+    const label = p.busy ? "출제하는 중…"
+      : needsRecommendation && recommendation.status === "loading" ? "유사 문항을 확인하는 중…"
+        : needsRecommendation && !recommendationReady ? "유사 문항 확인 필요"
+          : view.plan.canIssue ? `${n}명에게 출제` : "출제";
+    return `<button type="button" class="primary cl-issue-go" data-cl="issue-submit" ${canSubmit ? "" : "disabled"} aria-busy="${p.busy || (needsRecommendation && recommendation.status === "loading")}">${label}</button>`;
   }
 
   function drawIssueParts(root, view) {
@@ -449,6 +756,7 @@
     const p = pick();
     set("students", issueStudents(view));
     set("exams", issueExams(view));
+    set("recommendations", issueRecommendations(view));
     set("summary", issueSummary(view));
     set("preview-head", issuePreviewHead(view));
     set("submit", issueButton(view));
@@ -507,6 +815,7 @@
             <p class="muted cl-note">학생별: 학생마다 자기가 틀린 문항. 반 공통: 반 전체에서 틀린 문항을 모아 고른 학생 모두 같은 문항. 학년 공통: 같은 학년 모든 반에서 틀린 문항을 모아 고른 학생 모두 같은 문항.</p></section>
           <section class="cl-step"><h3><span class="cl-step-no">2</span>받을 학생 <span class="cl-step-val" data-cl-part="count-students"></span></h3><div data-cl-part="students"></div></section>
           <section class="cl-step"><h3><span class="cl-step-no">3</span>어느 시험의 오답 <span class="cl-step-val" data-cl-part="count-exams"></span></h3><div data-cl-part="exams"></div></section>
+          <section class="cl-step" data-cl-part="recommendations"></section>
           <section class="cl-step"><h3><span class="cl-step-no">4</span>제목과 요약</h3>
             <label class="cl-title-field">제목 <input type="text" data-cl-title maxlength="80" autocomplete="off"></label>
             <div data-cl-part="summary" aria-live="polite"></div></section>
@@ -543,6 +852,7 @@
     const p = pick();
     const entry = S.issueData.get(S.classId);
     if (p.busy || entry?.state !== "ready") return;
+    if (p.mode === "student" && p.recommendation?.mode !== undefined && p.recommendation.mode !== "none" && p.recommendation.status !== "ready") { draw(); return; }
     const view = issueView(entry);
     const { plan } = view;
     if (!plan.canIssue || !plan.request) { draw(); return; }
@@ -579,14 +889,41 @@
     const t = event.target;
     if (t.matches?.("[data-cl-exam]")) {
       if (t.checked) p.exams.add(t.value); else p.exams.delete(t.value);
+      resetRecommendations(p);
       p.error = ""; draw();
     } else if (t.matches?.("[data-cl-preview-student]")) {
       p.previewId = t.value; draw();
+    } else if (t.matches?.("[data-cl-rec-mode]")) {
+      p.recommendation.mode = t.value;
+      resetRecommendations(p);
+      draw();
+    } else if (t.matches?.("[data-cl-rec-count]")) {
+      p.recommendation.count = Number(t.value);
+      resetRecommendations(p);
+      draw();
+    } else if (t.matches?.("[data-cl-rec-target]")) {
+      p.recommendation.target = t.value === "custom" ? "custom" : Number(t.value);
+      resetRecommendations(p);
+      draw();
+    } else if (t.matches?.("[data-cl-rec-custom]")) {
+      p.recommendation.customTarget = t.value;
+      resetRecommendations(p);
+      draw();
+    } else if (t.matches?.("[data-cl-rec-basis]")) {
+      p.recommendation.selectionBasis = t.value === "concept_path" ? "concept_path" : "wrong_type";
+      resetRecommendations(p);
+      draw();
     }
   }
   function onIssueInput(event) {
-    if (!S.ctx?.active?.() || !S.issue || !event.target.matches?.("[data-cl-title]")) return;
+    if (!S.ctx?.active?.() || !S.issue) return;
     const p = pick();
+    if (event.target.matches?.("[data-cl-rec-custom]")) {
+      p.recommendation.customTarget = event.target.value;
+      resetRecommendations(p);
+      return;
+    }
+    if (!event.target.matches?.("[data-cl-title]")) return;
     p.title = event.target.value;
     p.titleEdited = Boolean(p.title.trim());
     clearTimeout(onIssueInput.timer);
@@ -611,11 +948,12 @@
     else if (act === "issue-student") {
       const id = el.dataset.id;
       if (p.students.has(id)) p.students.delete(id); else p.students.add(id);
+      resetRecommendations(p);
       draw();
-    } else if (act === "issue-students-all" && view) { view.students.forEach((s) => p.students.add(s.id)); draw(); }
-    else if (act === "issue-students-own" && view) { p.students = new Set(view.students.filter((s) => s.classId === S.classId).map((s) => s.id)); draw(); }
-    else if (act === "issue-students-wrong" && view) { p.students = new Set(view.students.filter((s) => view.wrongBy.get(s.id)).map((s) => s.id)); draw(); }
-    else if (act === "issue-students-none") { p.students.clear(); draw(); }
+    } else if (act === "issue-students-all" && view) { view.students.forEach((s) => p.students.add(s.id)); resetRecommendations(p); draw(); }
+    else if (act === "issue-students-own" && view) { p.students = new Set(view.students.filter((s) => s.classId === S.classId).map((s) => s.id)); resetRecommendations(p); draw(); }
+    else if (act === "issue-students-wrong" && view) { p.students = new Set(view.students.filter((s) => view.wrongBy.get(s.id)).map((s) => s.id)); resetRecommendations(p); draw(); }
+    else if (act === "issue-students-none") { p.students.clear(); resetRecommendations(p); draw(); }
     else if (act === "issue-exams-more") { if (p.mode === "grade") rememberExamFiles(view); p.showMore = !p.showMore; draw(); ensureGradeData(); }
     else if (act === "issue-grade-retry") { loadGradeData(S.classId, p.showMore, true); }
     else if (act === "issue-mode") {
@@ -623,8 +961,9 @@
       if (next === p.mode) return true;
       // 학년 ↔ 반 사이는 시험 묶는 방식이 달라 열쇠가 바뀐다. 고른 시험의 문제 파일을 기억해 두고 이어서 고른다.
       if ((next === "grade") !== (p.mode === "grade")) rememberExamFiles(view);
-      p.mode = next; draw(); ensureGradeData();
+      p.mode = next; resetRecommendations(p); draw(); ensureGradeData();
     }
+    else if (act === "issue-recommendations") generateRecommendations();
     else if (act === "issue-preview") { p.previewOpen = true; draw(); }
     else if (act === "issue-submit") submitIssue();
     else return false;

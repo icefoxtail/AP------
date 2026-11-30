@@ -1,4 +1,4 @@
-// ?assign=legacy(옛 출제 화면으로 되돌리는 스위치)는 워크스페이스가 시작할 때 주소를 다시 써도 유지되어야 한다.
+// 옛 출제 되돌림 스위치(?assign=legacy)는 2026-11-29 폐지했다: 주소에 있어도 무시하고 출제는 새 패널로 간다.
 // 실제 workspace 스크립트를 불러와 주소 재작성(replaceState/pushState)을 실제처럼 location에 반영하며 확인한다.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -46,7 +46,7 @@ function load(search) {
     Archive2History: require("../archive/archive2-history.js"),
     Archive2Source: require("../archive/archive2-source.js"),
     Archive2Similar: require("../archive/archive2-similar.js"),
-    Archive2Assign: { open: (o) => opened.push(o), useLegacy: Assign.useLegacy, isOpen: () => false },
+    Archive2Assign: { open: (o) => opened.push(o), isOpen: () => false },
   };
   // 실제 브라우저처럼 주소 변경이 location에 반영된다.
   context.history = {
@@ -69,45 +69,33 @@ function load(search) {
   return { w, ctx, opened, legacy, pushes, replaces, loc: () => ctx.location };
 }
 
-test("assign=legacy는 시작할 때 읽어 두고, 주소를 다시 써도(replaceState) 주소에 남는다", async () => {
+test("되돌림 스위치는 없다: assign=legacy를 줘도 상태에 남지 않고 다시 쓴 주소에도 붙지 않는다", async () => {
   const h = load("?view=find&assign=legacy&material=exam");
-  assert.equal(h.w.state.assignLegacy, true);
-  // 실제 시작 흐름이 하는 일: 주소를 routeUrl()로 다시 쓴다
+  assert.equal("assignLegacy" in h.w.state, false, "옛 출제 스위치 상태가 없다");
+  assert.equal(typeof Assign.useLegacy, "undefined", "패널에 되돌림 판정 함수가 없다");
   h.w.replaceUrlState();
-  assert.equal(h.loc().searchParams.get("assign"), "legacy", "다시 쓴 주소에도 남는다");
+  assert.equal(h.loc().searchParams.has("assign"), false, "다시 쓴 주소에 assign이 붙지 않는다");
   assert.equal(h.loc().searchParams.get("view"), "find");
-  h.w.replaceFinderUrlState();
-  assert.equal(h.loc().searchParams.get("assign"), "legacy");
-  // 화면을 옮겨도(pushState) 남는다
   h.w.state.view = "saved";
   h.w.showSavedLibrary();
-  assert.equal(h.loc().searchParams.get("view"), "saved");
-  assert.equal(h.loc().searchParams.get("assign"), "legacy");
-  assert.ok(h.pushes.every((url) => /assign=legacy/.test(url)));
-  // 같은 페이지 안 이동(메뉴)도 유지한다
+  assert.ok(h.pushes.every((url) => !/assign=/.test(url)));
   assert.equal(h.w.openRouteInPage("workspace.html?view=compose"), true);
-  assert.equal(h.loc().searchParams.get("assign"), "legacy");
+  assert.equal(h.loc().searchParams.has("assign"), false);
 });
 
-test("주소가 다시 쓰여 location.search에서 사라진 뒤에도 원본·저장본 출제는 옛 iframe으로 간다", async () => {
+test("assign=legacy 주소에서도 원본·저장본 출제는 새 출제 패널로 간다(옛 iframe 없음)", async () => {
   const h = load("?view=find&assign=legacy&material=exam");
-  // 주소가 다시 쓰여 assign이 사라진 상태를 만든다(옛 버그의 상황)
-  h.ctx.location = new URL("https://archive.test/archive/workspace.html?view=find&material=exam");
-  assert.equal(h.ctx.location.searchParams.has("assign"), false);
   h.w.openOriginalAssign(EXAM);
   await h.w.openSavedPaperAssign("00000000-0000-4000-8000-000000000001", { papers: [{ id: "00000000-0000-4000-8000-000000000001", title: "t", question_count: 3 }] });
-  assert.deepEqual(JSON.parse(JSON.stringify(h.legacy)), [["original", FILE, "targets"], ["saved", "00000000-0000-4000-8000-000000000001"]]);
-  assert.equal(h.opened.length, 0, "새 패널은 열리지 않는다");
+  assert.equal(h.legacy.length, 0, "옛 iframe 길로 가지 않는다");
+  assert.equal(h.opened.length, 2, "두 출제 모두 새 패널이 열린다");
 });
 
-test("스위치가 없으면 주소에 assign이 붙지 않고 새 패널이 열린다", async () => {
+test("스위치가 없는 주소도 그대로 새 패널이 열린다", async () => {
   const h = load("?view=find&material=exam");
-  assert.equal(h.w.state.assignLegacy, false);
   h.w.replaceUrlState();
   assert.equal(h.loc().searchParams.has("assign"), false);
   h.w.openOriginalAssign(EXAM);
   assert.equal(h.opened.length, 1);
   assert.equal(h.legacy.length, 0);
-  // 주소를 직접 바꿔 넣은 경우(다른 값)는 스위치가 아니다
-  assert.equal(load("?view=find&assign=new").w.state.assignLegacy, false);
 });

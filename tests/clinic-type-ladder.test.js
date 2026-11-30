@@ -152,6 +152,65 @@ test('틀린 UID 3개(유형 2종): 새 방식 후보는 그 2종에 속하고 �
   assert.deepEqual([...picked].sort((a, b) => a - b), [12, 13, 21, 22]);
 });
 
+test('per-wrong cap: 한 틀린 문항 후보가 남아도 기준 문항당 한 개에서 멈추고 shortage를 남긴다', () => {
+  const sessions = [{ id: 'e1', student_id: 's1', assignment_id: 'a1', question_count: 2, exam_date: '2026-11-20' }];
+  const resultItems = [
+    snapshotRow('e1', 1, WRONG[0], 'wrong'),
+    snapshotRow('e1', 2, WRONG[2], 'wrong'),
+  ];
+  const records = [WRONG[0], WRONG[2], POOL[0], POOL[1], POOL[2], POOL[3], POOL[7]];
+  const result = buildType({
+    sessions, resultItems, assignmentQuestions: [], wrongAnswers: [], studentIds: ['s1'],
+    countPerStudent: 2,
+    recommendationOptions: { countPerStudent: 2, maxPerBaseQuestion: 1, difficultyMode: 'match_wrong', selectedDifficultyBuckets: [] },
+  }, { records });
+  const group = result.candidates.find((row) => row.studentId === 's1');
+  assert.equal(group.items.length, 1);
+  assert.equal(group.shortfall, 1);
+  assert.deepEqual(group.items.map((item) => num(item.recommendationReason.baseQuestionUid)), [1]);
+});
+
+test('per-wrong cap: 공유 경로의 typed 기준 사용량을 untyped 경로에 다시 배정하지 않는다', () => {
+  const untypedA = record(4, { unit: 'A', pt: '', tpl: '', bucket: 2 });
+  const untypedEmpty = record(5, { unit: 'C', pt: '', tpl: '', bucket: 2 });
+  const records = [WRONG[0], untypedA, untypedEmpty, POOL[0], POOL[1], POOL[2], POOL[3]];
+  const result = buildType({
+    sessions: [{ id: 'e1', student_id: 's1', assignment_id: 'a1', question_count: 3, exam_date: '2026-11-20' }],
+    resultItems: [snapshotRow('e1', 1, WRONG[0], 'wrong'), snapshotRow('e1', 2, untypedA, 'wrong'), snapshotRow('e1', 3, untypedEmpty, 'wrong')],
+    assignmentQuestions: [], wrongAnswers: [], studentIds: ['s1'],
+    countPerStudent: 3,
+    recommendationOptions: { countPerStudent: 3, maxPerBaseQuestion: 1, difficultyMode: 'match_wrong', selectedDifficultyBuckets: [] },
+  }, { records });
+  const group = result.candidates.find((row) => row.studentId === 's1');
+  assert.equal(group.items.length, 2, 'typed 기준 1개 + 공유 경로의 untyped 기준 1개만 고른다');
+  assert.equal(group.shortfall, 1, '다른 빈 기준 문항에 후보가 있는 것처럼 나머지를 채우지 않는다');
+  assert.equal(group.typeBasis.typedPickCount, 1);
+  assert.equal(group.typeBasis.pathFilledCount, 1);
+});
+
+test('per-wrong cap must be a positive integer no greater than 400', () => {
+  const result = Recs.build(baseInput({
+    selectionBasis: 'wrong_type',
+    typeLadder: { baseInfo: () => ({ typed: true }), derive: () => ({ picks: [] }) },
+    recommendationOptions: { countPerStudent: 2, maxPerBaseQuestion: 0, difficultyMode: 'match_wrong', selectedDifficultyBuckets: [] },
+  }));
+  assert.equal(result.status, 'invalid_options');
+  assert.ok(result.errors.some((error) => error.code === 'invalid_max_per_base_question'));
+});
+
+test('정상 추천 성공이지만 적격 후보가 0개인 상태는 구조화 오류와 구분된다', () => {
+  const result = buildType({
+    sessions: [{ id: 'e1', student_id: 's1', assignment_id: 'a1', question_count: 1, exam_date: '2026-11-20' }],
+    resultItems: [snapshotRow('e1', 1, WRONG[0], 'wrong')],
+    assignmentQuestions: [], wrongAnswers: [], studentIds: ['s1'],
+    countPerStudent: 1,
+    recommendationOptions: { countPerStudent: 1, maxPerBaseQuestion: 1, difficultyMode: 'match_wrong', selectedDifficultyBuckets: [] },
+  }, { records: [WRONG[0]] });
+  assert.equal(result.status, 'no_candidates');
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.candidates.find((row) => row.studentId === 's1').shortfall, 1);
+});
+
 test('같은 유형이 모자라면 한 단계 위(유형 → 단원)로 내려가고 단계가 기록된다', () => {
   const result = buildType();
   const s1 = result.candidates.find((g) => g.studentId === 's1');
