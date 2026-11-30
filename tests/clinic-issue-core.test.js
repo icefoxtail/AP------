@@ -428,3 +428,34 @@ test('재시험으로 같은 문항이 두 시험 묶음에 걸치면 반·학�
   assert.deepEqual(gradeByNo.get(3), [1, 4, 75]);
   assertCommonListShape(grade.gradeWrongItems, '학년 공통 재시험');
 });
+
+
+test('explicit assignment binding scopes individual, class and recommendation inputs without changing legacy or grade grouping', () => {
+  const Core = require(CORE_PATH), db = fixtureDb();
+  const template = db.class_exam_assignments.find(a => a.id === 'a1');
+  db.class_exam_assignments.push({ ...template, id: 'a1b' });
+  db.exam_sessions.push({ ...db.exam_sessions.find(s => s.id === 'e11'), id:'e11b', assignment_id:'a1b' });
+  db.wrong_answers.push({ session_id:'e11b', question_id:3 });
+  const ctx = { db, now: () => new Date(NOW) };
+  const group = Core.getClassExamGroups(ctx, 'c1').find(g => g.assignments.some(a => a.id === 'a1'));
+  const key = group.examKey, scope = { assignmentIdsByExamKey: { [key]: 'a1' } };
+  const unscoped = Core.getSessionsForExamGroup(ctx, 'c1', key);
+  assert.ok(unscoped.some(s => s.id === 'e11b'));
+  assert.ok(!Core.getSessionsForExamGroup(ctx, 'c1', key, scope).some(s => s.id === 'e11b'));
+  assert.equal(Core.getSessionsForExamGroup(ctx, 'c1', key, { assignmentIdsByExamKey: { [key]: '' } }).length, 0);
+  assert.equal(Core.getSessionsForExamGroup(ctx, 'c1', key, { assignmentIdsByExamKey: { [key]: 'unknown' } }).length, 0);
+  const student = Core.buildStudentWrongItems(ctx, 'c1', [key], ['s1'], scope);
+  assert.deepEqual(student[0].wrongItems.map(i => i.questionNo), [2,4]);
+  const forRecommendation = Core.buildStudentWrongItems(ctx, 'c1', [key], ['s1'], { ...scope, excludeEmpty: true });
+  assert.deepEqual(forRecommendation[0].wrongItems.map(i => i.questionNo), [2,4]);
+  for (const mode of ['student','class']) {
+    const payload = Core.buildPayload(ctx, 'c1', { mode, selectedExamKeys:[key], selectedStudentIds:['s1'], ...scope });
+    assert.deepEqual(payload.students[0].wrongItems.map(i => i.questionNo), [2,4]);
+    assert.ok(!payload.classWrongItems.some(i => i.sourceOriginRefs.some(r => r.sessionId === 'e11b')));
+    assert.ok(payload.classWrongItems.every(i => i.totalCount <= 3));
+  }
+  const gradeKey = Core.getClassExamGroups(ctx, 'c1', 'grade').find(g => g.archiveFile === group.archiveFile).examKey;
+  const gradeBefore = Core.buildGradeWrongSource(ctx, 'c1', [gradeKey]);
+  const gradeAfter = Core.buildPayload(ctx, 'c1', { mode:'grade', selectedExamKeys:[gradeKey], selectedStudentIds:['s1'], ...scope });
+  assert.deepEqual(gradeAfter.gradeWrongItems, Core.buildClassWrongItems(gradeBefore.studentWrongItems, gradeBefore.cohortCounts, gradeBefore.sourceCohorts, ctx));
+});
