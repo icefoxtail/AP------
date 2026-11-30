@@ -1,0 +1,232 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "80"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    }
+  ],
+  "displayCircles": [
+    "circ"
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aAOP",
+        "refs": [
+          "A",
+          "O",
+          "P"
+        ],
+        "value": 80,
+        "label": "80",
+        "arcs": 1,
+        "style": "ARC",
+        "side": "INNER",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aOPB",
+        "refs": [
+          "O",
+          "P",
+          "B"
+        ],
+        "value": 40,
+        "label": "40",
+        "arcs": 1,
+        "style": "ARC",
+        "side": "INNER",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aPOB",
+        "refs": [
+          "P",
+          "O",
+          "B"
+        ],
+        "value": 100,
+        "label": "100",
+        "arcs": 1,
+        "style": "ARC",
+        "side": "INNER",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "caption": "해설: 중심각 POB=100도인 이등변삼각형 OPB의 밑각 40도.",
+  "accessibilityDescription": "중심각 80도의 여각 관계에서 POB는 100도이고 두 반지름이 만드는 이등변삼각형의 밑각을 40도로 표시한다.",
+  "newVisualInformation": [
+    "반지름 OP=OB에 의한 밑각 OPB=40도"
+  ],
+  "sourceQuote": "반원에 대한 중심각과 이등변삼각형의 성질을 이용한다.\n\n1",
+  "sourceConditions": [
+    {
+      "id": "center",
+      "condition": "중심각 AOP가 80도",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "unknown",
+      "condition": "구할 각 OPB",
+      "mappedTo": "planeMarks.angles[1]"
+    },
+    {
+      "id": "diameter",
+      "condition": "AB가 지름",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "derived",
+      "condition": "POB=100도",
+      "mappedTo": "planeMarks.angles[2]"
+    }
+  ]
+}
