@@ -142,7 +142,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q03-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC와 DEF가 나란히 배치되어 있고, ∠C와 ∠F가 각각 직각으로 표시되어 있다. 두 삼각형의 빗변 AB·DE와 대응 관계를 비교할 수 있는 해설용 그림이다.",
+    "solutionImageCaption": "해설: 직각삼각형 ABC와 DEF를 나란히 그리고 각각 C와 F에 직각 표식을 표시했다. 두 직각삼각형의 빗변과 대응변·대응각을 비교하는 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -237,7 +242,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q05-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "예각삼각형 ABC의 외심 O에서 세 변 AB, BC, CA에 내린 수선의 발 D, E, F가 표시되어 있다.",
+    "solutionImageCaption": "예각삼각형 ABC의 외심 O와 세 변에 내린 수선의 발 D, E, F",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -284,7 +294,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "예각삼각형 ABC에서 외심 O를 지나 연장한 AO와 BO가 각각 변 BC와 AC를 만나는 점 D, E가 표시되어 있다.",
+    "solutionImageCaption": "예각삼각형 ABC의 외심 O를 지나는 두 직선과 변 위의 교점 D, E",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -375,7 +390,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 두 대각선 AC와 BD가 만나며, 교점 O가 표시되어 있다.",
+    "solutionImageCaption": "평행사변형 ABCD와 두 대각선의 교점 O",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -423,7 +443,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 B의 각을 이등분하는 선분이 변 AD와 만나는 점 F가 표시되어 있다. ∠AFB와 ∠C의 표식이 보인다.",
+    "solutionImageCaption": "평행사변형 ABCD에서 B의 각의 이등분선과 교점 F",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -471,7 +496,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 내심 I와 내심에서 각의 이등분선으로 이어지는 선을 나타낸다. 각 AIC 126°와 각 ICB 22°, 그리고 ∠IAB의 각 표식이 표시되어 있다.",
+    "solutionImageCaption": "삼각형 ABC의 내심 I와 각 AIC 126°, 각 ICB 22°, 그리고 ∠IAB의 각 표식을 나타내는 해설 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -566,7 +596,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q12-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "예각삼각형 ABC의 내심 I와 외심 O가 표시되어 있다. ∠IBA=32°와 ∠ACI=20°를 비롯한 각 표식과 관련 선분을 확인할 수 있다.",
+    "solutionImageCaption": "예각삼각형 ABC의 내심 I와 외심 O",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -660,7 +695,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 14,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "마름모 ABCD의 네 변에 같은 길이 표식이 있고, CD의 중점 M과 대각선 AC 및 선분 AM이 표시되어 있다. 삼각형 ACM과 ADM의 관계를 나타낸다.",
+    "solutionImageCaption": "마름모 ABCD와 CD의 중점 M, 보조선 AC와 AM",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

@@ -92,7 +92,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q02-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "두 직각삼각형 ABC와 DEF에서 ∠C=∠F=90°이고, 빗변 AB와 DE의 길이 및 예각 B와 E의 크기가 각각 같음을 나타낸 그림이다.",
+    "solutionImageCaption": "해설: RHA 합동: 빗변 AB=DE 및 예각 B=E. 각 C와 각 F가 직각인 두 직각삼각형 ABC와 DEF를 나타낸 것이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -748,7 +753,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 두 대각선 AC와 BD가 교점 O에서 만난다. 전체 대각선 A부터 C까지에는 5x+4가, 선분 B부터 O까지에는 4x-1이 표시되어 대각선의 이등분 관계를 보여 준다.",
+    "solutionImageCaption": "해설: 전체 대각선 AC=2BO=14. 직사각형 ABCD의 두 대각선이 만나는 점 O와, 전체 대각선 AC 및 선분 BO의 길이를 나타내는 식을 표시한 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -893,7 +903,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-202",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "닮은 두 삼각형 ABC와 DEF를 나란히 그리고, 삼각형 ABC의 ∠A=42도와 변 BC=9 cm, 삼각형 DEF의 ∠F=105도와 변 EF=12 cm를 표시한다.",
+    "solutionImageCaption": "해설: 대응각 42°·33°·105°, 닮음비 3:4, 정답 ④. 닮은 두 삼각형 ABC와 DEF에서 주어진 각과 변의 길이를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1072,7 +1087,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "정사각형 ABCD의 대각선 AC 위에 점 P가 있고 선분 PB와 PD가 그려져 있다. 주어진 ∠BPC=62°가 표시되어 있다.",
+    "solutionImageCaption": "해설: 합동 ABP≡ADP, 각 PDC = 73°. 정사각형 ABCD의 대각선 AC 위의 점 P와 선분 PB, PD를 나타낸 그림이다. 각 BPC와 각 PDC가 표시되어 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
