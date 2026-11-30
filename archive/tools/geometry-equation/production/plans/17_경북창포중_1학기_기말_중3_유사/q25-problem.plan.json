@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -2,
+      30
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "11"
+        ],
+        "label": "y=-x^2+bx"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "16",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "8",
+          "y": "16",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "s2",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "s3",
+          "from": "D",
+          "to": "A"
+        }
+      ],
+      "lines": [
+        {
+          "id": "axis",
+          "x": "5",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "문제: 축 x=5 위 포물선과 비최적 예시 직사각형. b와 최대둘레 미표시.",
+  "accessibilityDescription": "축 x=5 위 포물선과 비최적 예시 직사각형. b와 최대둘레 미표시.",
+  "sourceQuote": "$\\mathrm{A},\\ \\mathrm{D}$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-x^2+bx의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "문제에 주어진 점과 도형의 상대적 위치(미지 좌표·정답은 가림)",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    },
+    {
+      "id": "axis",
+      "condition": "대칭축 x=5",
+      "mappedTo": [
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "축 x=5 위 포물선과 비최적 예시 직사각형. b와 최대둘레 미표시"
+  ]
+}

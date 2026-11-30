@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -6,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=x^2-4x+1"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-11",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=2x-11"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "9/2",
+          "y": "-2",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "최소 수평거리 PQ와 Q(9/2,-2).",
+  "accessibilityDescription": "t=3에서 P(3,-2), Q(9/2,-2), 수평거리 PQ=3/2로 최소가 된다.",
+  "sourceQuote": "아래 그림과 같이 이차함수 $y = x^2 - 4x + 1$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "원 곡선 y=x²-4x+1",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "직선 y=2x-11",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "P=(3,-2), Q=(9/2,-2)는 t=3에서 같은 y좌표",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "최소 길이 3/2의 수평 PQ",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "PQ 길이 ((t-3)²+3)/2가 최소일 때의 두 점 좌표 및 ab=-9"
+  ]
+}

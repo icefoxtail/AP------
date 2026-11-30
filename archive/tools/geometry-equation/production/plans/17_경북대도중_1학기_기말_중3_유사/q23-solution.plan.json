@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "11",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=2(x-2)^2+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: 완전제곱식의 꼭짓점 V(2,3).",
+  "accessibilityDescription": "완전제곱식의 꼭짓점 V(2,3).",
+  "sourceQuote": "$y = 2x^2 - 8x + 11$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=2(x-2)^2+3의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "완전제곱식의 꼭짓점 V(2,3)"
+  ]
+}

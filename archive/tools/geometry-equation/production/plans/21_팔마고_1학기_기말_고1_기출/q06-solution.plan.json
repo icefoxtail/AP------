@@ -1,0 +1,46 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [{ "lo": { "value": "-2", "state": "CLOSED" }, "hi": null }],
+        "label": "첫째 조건"
+      },
+      {
+        "kind": "SET",
+        "pieces": [{ "lo": null, "hi": { "value": "3", "state": "OPEN" } }],
+        "label": "둘째 조건"
+      },
+      {
+        "kind": "RESULT",
+        "integerPoints": true,
+        "label": "공통 정수"
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "연립일차부등식의 해" },
+  "caption": "2x-1≤3x+1에서 x≥-2, 3x+1<x+7에서 x<3이다. 따라서 -2≤x<3이며 정수 -2,-1,0,1,2의 다섯 개이다.",
+  "accessibilityDescription": "첫 줄은 -2를 포함하여 오른쪽으로, 둘째 줄은 3을 제외하고 왼쪽으로 이어진다. 세 번째 줄에서 -2 이상 3 미만의 다섯 정수를 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "left-inequality",
+      "condition": "2x-1≤3x+1을 풀면 x≥-2이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo"]
+    },
+    {
+      "id": "right-inequality",
+      "condition": "3x+1<x+7을 풀면 x<3이다.",
+      "mappedTo": ["numberLine.rows[1].pieces[0].hi"]
+    },
+    {
+      "id": "integer-count",
+      "condition": "-2≤x<3의 정수는 -2,-1,0,1,2로 다섯 개이다.",
+      "mappedTo": ["numberLine.rows[2].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "양 끝의 포함·제외 차이와 공통 정수 다섯 개를 같은 수직선 축에 세 줄로 구분한다."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -9,
+      16
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=2(x-2)^2-7"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-7",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "5",
+          "y": "11",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "최솟값 (2,-7)과 통과점 (5,11).",
+  "accessibilityDescription": "꼭짓점 (2,-7)과 (5,11)을 지나는 아래로 열린 포물선 y=2(x-2)²-7.",
+  "sourceQuote": "이차함수 $y = a(x - p)^2 + q$의 그래프는 점 $(5,",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "최솟값 -7 at x=2 및 (5,11)로 a=2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "꼭짓점 (2,-7)과 (5,11)을 지나는 아래로 열린 포물선 y=2(x-2)²-7.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "최솟값으로 얻은 p,q와 통과점에서 얻은 a=2 관계"
+  ]
+}

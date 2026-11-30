@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "점 $A$에서 직선 $y=3$에 내린 수선의 발을 $H$라 할 때",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 5, 0, 8],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "sqrt(3)*x/(x-1)",
+        "domain": ["4/3", "5"],
+        "color": "BLUE",
+        "label": "y=sqrt(3)*x/(x-1)"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": ["4", "0"],
+        "domain": ["0", "5"],
+        "color": "WARM",
+        "label": "y=4"
+      },
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": ["3", "0"],
+        "domain": ["0", "5"],
+        "color": "GREEN",
+        "label": "y=3"
+      }
+    ],
+    "axisTickValues": { "x": [], "y": [] },
+    "overlays": {
+      "points": [
+        { "id": "A", "x": "4/(4-sqrt(3))", "y": "4" },
+        { "id": "B", "x": "3/(3-sqrt(3))", "y": "3" },
+        { "id": "H", "x": "4/(4-sqrt(3))", "y": "3" }
+      ],
+      "segments": [
+        { "id": "AH", "from": "A", "to": "H" },
+        { "id": "BH", "from": "B", "to": "H" }
+      ]
+    }
+  },
+  "caption": "문제 조건의 대표 배치(t=4): 곡선 y=√3x/(x−1), 두 수평선 y=4·y=3, 수선 AH와 선분 BH를 보인다.",
+  "accessibilityDescription": "x가 1보다 큰 곳의 감소하는 유리곡선과 높이가 각각 4, 3인 수평선이 만나는 A, B를 표시한다. A에서 y=3으로 수직으로 내린 발이 H이고, 이 그림은 t=4의 예시이다.",
+  "sourceConditions": [
+    {
+      "id": "source-q13-function",
+      "condition": "현행 유사 발문의 함수는 y=√3x/(x−1), x>1이다. 유한 구간 4/3≤x≤5만 확대하여 그리지만 곡선의 정확한 식은 변형하지 않는다.",
+      "mappedTo": "graphPlan.curves"
+    },
+    {
+      "id": "source-q13-levels",
+      "condition": "원문은 y=t(t>3), y=3을 준다. 미지의 t를 정답처럼 고정하지 않고 대표 t=4를 선택해 y=4, y=3을 그린다.",
+      "mappedTo": "graphPlan.curves,graphPlan.overlays.points"
+    },
+    {
+      "id": "source-q13-foot",
+      "condition": "A와 B는 원 곡선과 두 수평선의 교점이며 H는 A에서 y=3에 내린 수선의 발이다. 세 점과 AH, BH는 정확한 교점식으로 계산한다.",
+      "mappedTo": "graphPlan.overlays.points,graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "A와 B의 수평 위치 차이 BH, A에서 y=3으로 내려가는 수선 AH의 위치를 표시한다. 미지의 a+b와 극한값은 노출하지 않는다."
+  ]
+}

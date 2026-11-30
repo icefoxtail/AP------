@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -30,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=-3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-27",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "점 (-2,−12)로 이차항 계수를 −3으로 정하면 다른 점의 높이는 −27이다.",
+  "accessibilityDescription": "아래로 열린 포물선 y=-3x²와 두 점 (-2,-12), (3,-27).",
+  "sourceQuote": "[서술형3] 이차함수 $y = ax^2$의 그래프가 두 점",
+  "sourceConditions": [
+    {
+      "id": "point",
+      "condition": "주어진 점 (−2,−12)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "result",
+      "condition": "계산한 점 (3,−27)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "curve",
+      "condition": "계수 a=−3인 포물선",
+      "mappedTo": "graphPlan.curves[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "계수와 두 통과점의 위치를 하나의 그래프로 확인"
+  ]
+}

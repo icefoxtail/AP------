@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      1,
+      -7,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "12",
+          "3"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "label": "y=3(x+2)^2-5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "-5",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-3",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 왼쪽에서 감소하는 이차함수.",
+  "accessibilityDescription": "y=3(x+2)²-5의 꼭짓점 V(-2,-5) 왼쪽의 점 L(-3,-2)에서 오른쪽으로 이동하면 함수값이 감소한다.",
+  "sourceQuote": "이차함수 $y = 3(x + 2)^2 - 5$의 그래프에 대한 설명으",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "주어진 y=3(x+2)²-5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "y=3(x+2)²-5의 꼭짓점 V(-2,-5) 왼쪽의 점 L(-3,-2)에서 오른쪽으로 이동하면 함수값이 감소한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "x<-2에서 증가한다는 진술이 거짓임을 좌측 분기로 설명"
+  ]
+}
