@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {acceptPendingSupplement,registerRequests,difficultyWriteConflicts} from '../tools/ci/register-reviewed-meta-requests.mjs';
 import {verifyStudentAccess,semanticFailuresAreSupplementary} from '../archive/tools/meta-foundation/verify-meta-pipeline-student-access.mjs';
 
@@ -48,6 +50,47 @@ test('legacy META_PIPELINE requests cannot overwrite another difficulty writer',
  assert.deepEqual(difficultyWriteConflicts(doc,meta),['u.difficultyBucket']);
  assert.deepEqual(difficultyWriteConflicts({...doc,approval:{type:'REVIEW2'}},meta),[]);
  assert.deepEqual(difficultyWriteConflicts({...doc,items:[{questionUid:'u',after:{problemTypeKey:'PT_A'}}]},meta),[]);
+});
+
+test('a conflicting supplement leaves the earlier approval intact and does not block an independent request',t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'student-first-conflict-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const put=(rel,text)=>{const file=path.join(root,rel);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);return file;};
+ put('archive/engine.html','<html>engine</html>');
+ put('archive/exams/original/exam.js','window.questionBank=[{id:1,content:"Question",solution:"Solution"}];');
+ put('registrar.mjs','if(process.argv.join(" ").includes("example.json")){console.error("Error: parent missing");process.exit(1)}');
+ const original={requestId:'original',examUid:'exam',sourceArchiveFile:'original/exam.js',expectedQuestionCount:1,approval:{type:'META_PIPELINE_AUDIT'},items:[]};
+ const relative='.archive-meta-register/inbox/example.json';
+ const input=put(relative,JSON.stringify(original));
+ acceptPendingSupplement({root},input,'ORIGINAL_REASON');
+ const pending=path.join(root,'.archive-meta-register/pending-supplement');
+ const files=['example.json','example.receipt.json'];
+ const before=files.map(file=>fs.readFileSync(path.join(pending,file),'utf8'));
+ const changed=JSON.stringify({...original,requestId:'changed'});
+ put(relative,changed);
+ const independent='.archive-meta-register/inbox/independent.json';
+ put(independent,JSON.stringify({requestId:'independent'}));
+ const rejectedDir='.archive-meta-register/rejected';
+ const result=registerRequests({root,registrar:'registrar.mjs',guardPathsFile:'absent.paths',rejectedDir,requests:[relative,independent]},{log(){}});
+ assert.deepEqual(result.applied.map(row=>row.request),[independent]);
+ assert.deepEqual(result.rejected.map(row=>row.request),[relative]);
+ assert.equal(result.dirtied,null);
+ assert.equal(result.pendingSupplement.length,0);
+ assert.match(result.rejected[0].error,/pending supplement request conflict: example\.json/);
+ assert.match(result.rejected[0].error,/parent missing/);
+ assert.equal(fs.readFileSync(path.join(root,rejectedDir,'example.json'),'utf8'),changed);
+ assert.deepEqual(files.map(file=>fs.readFileSync(path.join(pending,file),'utf8')),before);
+
+ put(relative,changed);
+ const summary=path.join(root,'summary.md');
+ const pendingFile=path.join(root,'pending.txt');
+ const cli=fileURLToPath(new URL('../tools/ci/register-reviewed-meta-requests.mjs',import.meta.url));
+ const replay=spawnSync(process.execPath,[cli,'--root',root,'--rejected-dir',rejectedDir,'--reject',relative,
+  '--error','replay parent missing','--stage','verification','--summary-file',summary,'--pending-file',pendingFile],{encoding:'utf8'});
+ assert.equal(replay.status,0,replay.stderr);
+ assert.match(fs.readFileSync(summary,'utf8'),/REJECTED \(verification\).*pending supplement request conflict.*replay parent missing/);
+ assert.equal(fs.readFileSync(pendingFile,'utf8'),'');
+ assert.deepEqual(files.map(file=>fs.readFileSync(path.join(pending,file),'utf8')),before);
 });
 
 test('consumer infrastructure failures are not swallowed as metadata supplements',()=>{
