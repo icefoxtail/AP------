@@ -1,0 +1,54 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      { "coefficients": ["4", "4", "1"] },
+      { "coefficients": ["10", "0", "-1"] },
+      { "coefficients": ["4", "4", "1"] }
+    ],
+    "breakpoints": [
+      { "x": "-3", "y": "1" },
+      { "x": "1", "y": "9" }
+    ],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "referenceLines": [
+      {
+        "id": "l",
+        "slope": "11/3",
+        "intercept": "12",
+        "intersectionX": ["-3", "-2/3", "8/3"]
+      }
+    ],
+    "requiredPoints": [
+      { "id": "A", "x": "-3", "y": "1" },
+      { "id": "V", "x": "0", "y": "10" },
+      { "id": "B", "x": "1", "y": "9" }
+    ],
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "caption": "m=11/3인 경계 사례: y=11x/3+12가 h(x)와 서로 다른 세 점에서 만난다.",
+  "accessibilityDescription": "왼쪽과 오른쪽은 위로 열린 포물선, 가운데는 아래로 열린 포물선인 연속 조각함수와 기울기 11/3인 직선이 x=-3, -2/3, 8/3에서 교차한다. 경계 x=-3의 점은 두 조각을 합쳐 하나로 센다.",
+  "sourceQuote": "서로 다른 세 점에서 만나도록 하는 모든 실수 $m$",
+  "sourceConditions": [
+    {
+      "id": "given_piecewise_function",
+      "condition": "h(x)는 x≤-3 또는 x≥1에서 (x+2)², -3<x<1에서 10-x²이며 두 경계에서 이어진다.",
+      "mappedTo": ["graphPlan.pieces", "graphPlan.breakpoints"]
+    },
+    {
+      "id": "solution_boundary_slope",
+      "condition": "m=11/3에서 직선 y=(11/3)x+12는 바깥 조각과 -3, 8/3에서, 안쪽 조각과 -2/3에서 만난다.",
+      "mappedTo": ["graphPlan.referenceLines[0].slope", "graphPlan.referenceLines[0].intercept", "graphPlan.referenceLines[0].intersectionX"]
+    },
+    {
+      "id": "piecewise_turning_point",
+      "condition": "안쪽 g(x)=10-x²의 꼭짓점은 (0,10)이고 이어지는 경계점은 (-3,1),(1,9)이다.",
+      "mappedTo": ["graphPlan.requiredPoints", "graphPlan.breakpoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 연결 SVG의 m=3 네 교점 예와 달리 실제 정답 경계 m=11/3에서는 세 교점만 남는다는 관계를 보여 준다.",
+    "x=-3에서 조각이 만나는 교점은 두 번 세지 않고 한 번 세며 나머지 교점은 x=-2/3, 8/3이다."
+  ]
+}
