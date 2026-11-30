@@ -16,6 +16,13 @@
  },
  "elsewhere": [
   {
+   "job": ".github/workflows/past-exam-production-diagnostics.yml",
+   "match": [
+    "archive/tools/past-exam-pipeline/tests/calibration.test.mjs",
+    "archive/tools/past-exam-pipeline/tests/hardening.test.mjs"
+   ]
+  },
+  {
    "job": ".github/workflows/apmath-g7-toc-ux.yml",
    "match": [
     "apmath/playground/next/tools/g7-short-*.test.mjs",
@@ -310,28 +317,6 @@
    },
    "reason": "pending",
    "detail": "통과하지만 켜지 않음 — 실행 시간이 30초 안팎(30.1초, 두 번째 16.2초)"
-  },
-  {
-   "match": "archive/tools/past-exam-pipeline/tests/calibration.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 81305,
-    "mode": "node --test",
-    "signature": "✖ V3 completion binds calibration, project geometry pin and exact source inventory (2882.0497ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ V3 completion binds calibration, project geometry pin and exact source inventory (2882.0497ms)"
-  },
-  {
-   "match": "archive/tools/past-exam-pipeline/tests/hardening.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 50735,
-    "mode": "node --test",
-    "signature": "✖ new Past Exam source skeleton includes the complete advanced metadata contract (4.8736ms)"
-   },
-   "reason": "fails-now",
-   "detail": "지금 돌리면 실패(분류: 실제 코드·자료와 어긋남) — ✖ new Past Exam source skeleton includes the complete advanced metadata contract (4.8736ms)"
   },
   {
    "match": "tests/archive-adjacent-math-readability.test.mjs",
