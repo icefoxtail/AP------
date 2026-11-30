@@ -959,6 +959,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_금당고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_금당고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_중간_고1_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점이 오른쪽 x=4에 있고 구간 양 끝 (1,21), (3,13)을 나타낸다.",
+    "solutionImageCaption": "a=4이면 꼭짓점 (4,12)는 [1,3] 밖에 있어 최솟값은 x=3, 최댓값은 x=1에서 얻는다.",
+    "solutionImageSize": "full"
   }
 ];
