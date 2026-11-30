@@ -113,18 +113,21 @@ jobs:
         timeout-minutes: 5
         run: node archive/tools/build-archive2-catalog.mjs --package-only
 
-      - name: Compare effective package and external dependency content with the live receipt
+      - name: Compare effective package with the live receipt and stage changed content
         id: identity
         if: steps.registered.outputs.publishable == 'true'
-        # Full package hashing exceeded five minutes on the release runner.
-        timeout-minutes: 10
+        # Bound the comparison and staging together within the release job budget.
+        timeout-minutes: 15
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          rm -f -- "$RELEASE_EVIDENCE_DIR/release-identity.json" "$RELEASE_EVIDENCE_DIR/pages-site-package.json"
           node tools/ci/archive-pages-deploy-needed.mjs \
             --registered-main-sha "$REGISTERED_MAIN_SHA" \
-            --identity-file "$RELEASE_EVIDENCE_DIR/release-identity.json"
+            --identity-file "$RELEASE_EVIDENCE_DIR/release-identity.json" \
+            --package-report "$RELEASE_EVIDENCE_DIR/pages-site-package.json"
 
       - name: Record the content no-op or superseded snapshot
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed == 'false'
@@ -209,19 +212,35 @@ jobs:
       # (compact mixed verification rows, whitespace-only JSON compaction, digest-verified inputs that no page fetches)
       # are declared in tools/archive-pages-release-manifest.json; maxBytes is never raised.
 
-      - name: Build the explicit student Pages file set
-        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
+      - name: Verify or build the explicit student Pages file set
+        if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.blocked != 'true'
         id: pages_build
         timeout-minutes: 10
         env:
           RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
+          PACKAGE_STAGE: ${{ steps.identity.outputs.package_stage }}
         run: |
           set -euo pipefail
-          node tools/build-archive-pages-site.mjs \
-            --root "$GITHUB_WORKSPACE" \
-            --output "$GITHUB_WORKSPACE/_site" \
-            --report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
-            2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
+          case "$PACKAGE_STAGE" in
+            staged)
+              node tools/ci/archive-pages-release-identity.mjs --verify-package-report \
+                --registered-main-sha "$REGISTERED_MAIN_SHA" \
+                --identity-file "$RELEASE_EVIDENCE_DIR/release-identity.json" \
+                --package-report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
+                2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
+              ;;
+            failed)
+              printf '%s\n' 'Package staging failed during the release comparison. See the comparison log.' >&2
+              exit 1
+              ;;
+            *)
+              node tools/build-archive-pages-site.mjs \
+                --root "$GITHUB_WORKSPACE" \
+                --output "$GITHUB_WORKSPACE/_site" \
+                --report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
+                2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
+              ;;
+          esac
 
       - name: Verify the staged Pages frontend and archive output in real Chrome
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'

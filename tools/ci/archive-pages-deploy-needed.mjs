@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { compareReleaseIdentity, computeReleaseIdentity, RELEASE_RECEIPT, validateReleaseIdentity } from "./archive-pages-release-identity.mjs";
+import { compareReleaseIdentity, computeReleaseIdentity, prepareReleasePackage, RELEASE_RECEIPT, validateReleaseIdentity } from "./archive-pages-release-identity.mjs";
 
 // Kept for the independent APMS Worker and R2 ordering gates.
 export async function latestSuccessfulDeploymentSha(get, repo, { readLive = readLiveReceipt,
@@ -119,6 +119,7 @@ export async function decideDeployNeeded({ candidate, readLive, fixedMainSHA = "
 
 function parseArgs(argv) {
   const names = { "--registered-main-sha": "registeredMainSHA", "--main-sha": "registeredMainSHA", "--identity-file": "identityFile",
+    "--package-report": "packageReport",
     "--receipt-url": "receiptURL", "--root": "sourceRoot", "--manifest": "manifestPath" };
   const opt = {};
   for (let i = 0; i < argv.length; i += 2) {
@@ -134,8 +135,9 @@ function parseArgs(argv) {
 export async function probe({ args = [], env = process.env, sourceRoot = process.cwd(),
   headSha = root => execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(),
   fetchedMainSha = root => execFileSync("git", ["rev-parse", "--verify", "refs/remotes/origin/main"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim(),
-  computeIdentity = computeReleaseIdentity, readLive = readLiveReceipt } = {}) {
+  computeIdentity = computeReleaseIdentity, preparePackage = prepareReleasePackage, readLive = readLiveReceipt } = {}) {
   let candidate, fixedMainSHA = "";
+  let decision, prepared, packageReport;
   try {
     const opt = parseArgs(args);
     const root = path.resolve(opt.sourceRoot || sourceRoot);
@@ -143,27 +145,44 @@ export async function probe({ args = [], env = process.env, sourceRoot = process
     // Read the checkout's fetched ref exactly once. Never fetch moving main or
     // switch the package snapshot to answer whether an unknown live site is newer.
     try { fixedMainSHA = fetchedMainSha(root); } catch { fixedMainSHA = ""; }
-    candidate = await computeIdentity({ sourceRoot: root, registeredMainSHA, ...(opt.manifestPath ? { manifestPath: opt.manifestPath } : {}) });
+    const identityOptions = { sourceRoot: root, registeredMainSHA, ...(opt.manifestPath ? { manifestPath: opt.manifestPath } : {}) };
+    packageReport = opt.packageReport;
+    if (packageReport) {
+      if (!opt.identityFile) throw new Error("--package-report requires --identity-file");
+      prepared = await preparePackage(identityOptions);
+      candidate = prepared.identity;
+    } else {
+      candidate = await computeIdentity(identityOptions);
+    }
     if (opt.identityFile) {
       fs.mkdirSync(path.dirname(path.resolve(opt.identityFile)), { recursive: true });
       fs.writeFileSync(opt.identityFile, `${JSON.stringify(candidate)}\n`);
     }
     const url = receiptUrl({ repo: env.GITHUB_REPOSITORY, configured: opt.receiptURL || env.ARCHIVE_PAGES_RELEASE_RECEIPT_URL || "" });
-    return await decideDeployNeeded({ candidate, fixedMainSHA, readLive: () => readLive(url),
+    decision = await decideDeployNeeded({ candidate, fixedMainSHA, readLive: () => readLive(url),
       compareSnapshots: pair => releaseAncestry({ ...pair, sourceRoot: root }) });
   } catch (error) {
     if (candidate) return unknownLiveIdentity({ candidate, fixedMainSHA,
       reason: `probe crashed (${String(error?.message || error).slice(0, 160)})` });
     return { needed: true, archiveNeeded: true, blocked: false, status: "VALIDATE", reason: `probe crashed (${String(error?.message || error).slice(0, 160)}); checks required` };
   }
+  if (!prepared || !decision.needed || decision.blocked) return decision;
+  try {
+    await prepared.stage({ reportPath: packageReport });
+    return { ...decision, packageStage: "staged" };
+  } catch (error) {
+    return { ...decision, packageStage: "failed",
+      packageStageReason: String(error?.message || error).replace(/[\r\n]/g, " ").slice(0, 300) };
+  }
 }
 
 async function main() {
   const result = await probe({ args: process.argv.slice(2) });
   console.log(`needed=${result.needed} archive_needed=${result.archiveNeeded} status=${result.status} (${result.reason})`);
+  if (result.packageStage === "failed") console.error(`Pages package staging failed: ${result.packageStageReason}`);
   try {
     if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT,
-      `needed=${result.needed}\narchive_needed=${result.archiveNeeded}\nblocked=${result.blocked}\nstatus=${result.status}\nreason=${result.reason.replace(/[\r\n]/g, " ")}\n`);
+      `needed=${result.needed}\narchive_needed=${result.archiveNeeded}\nblocked=${result.blocked}\nstatus=${result.status}\nreason=${result.reason.replace(/[\r\n]/g, " ")}\npackage_stage=${result.packageStage || "unprepared"}\n`);
   } catch (error) { console.error(`could not write GITHUB_OUTPUT: ${error?.message || error}`); }
   if (result.blocked) process.exitCode = 1;
 }

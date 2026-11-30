@@ -140,10 +140,10 @@ function temporaryShardReferences({ sourceRoot, manifest, registeredPaths }) {
   return references;
 }
 
-export async function computeReleaseIdentity({ sourceRoot = process.cwd(), registeredMainSHA,
+export async function prepareReleasePackage({ sourceRoot = process.cwd(), registeredMainSHA,
   manifestPath = path.join(sourceRoot, "tools/archive-pages-release-manifest.json"), manifest = null } = {}) {
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
-  const { planPagesSiteWithShards } = await import("../build-archive-pages-site.mjs");
+  const { buildPagesSite, planPagesSiteWithShards } = await import("../build-archive-pages-site.mjs");
   const tree = gitTreeEntries({ sourceRoot });
   const registeredPaths = new Set(tree.map(entry => entry.path));
   if (!manifest && !registeredPaths.has(path.relative(sourceRoot, path.resolve(manifestPath)).split(path.sep).join("/")))
@@ -207,7 +207,22 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
     totalBytes: plan.totalBytes,
   };
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
-  return identity;
+  return {
+    identity,
+    async stage({ outputDir, reportPath } = {}) {
+      assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
+      const report = await buildPagesSite({ sourceRoot, outputDir, reportPath, preparedPlan: plan });
+      assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
+      if (report.fileCount !== identity.fileCount || report.totalBytes !== identity.totalBytes ||
+          packageInventoryDigest(report.inventory) !== identity.packageDigest)
+        throw new Error("prepared package changed before staging");
+      return report;
+    },
+  };
+}
+
+export async function computeReleaseIdentity(options) {
+  return (await prepareReleasePackage(options)).identity;
 }
 
 export function validateReleaseIdentity(value, { requireGate = false } = {}) {
@@ -256,17 +271,15 @@ async function stagedInventory(root) {
   return normalizedInventory(inventory);
 }
 
-export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registeredMainSHA, identityFile, packageReport, gateEvidence }) {
-  assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
+function readCandidateIdentity(identityFile, registeredMainSHA) {
   const identity = JSON.parse(fs.readFileSync(identityFile, "utf8"));
   if (!validateReleaseIdentity(identity) || identity.registeredMainSHA !== registeredMainSHA)
     throw new Error("candidate identity does not belong to this exact registered SHA");
-  const evidence = fs.readFileSync(gateEvidence, "utf8");
-  const lastValue = key => [...evidence.matchAll(new RegExp(`^${key}=(.*)$`, "gm"))].at(-1)?.[1];
-  if (lastValue("source_sha") !== registeredMainSHA || lastValue("release_gate") !== "RELEASE_GATE_PASS")
-    throw new Error("current registered snapshot has no successful release gate evidence");
+  return identity;
+}
+
+function readPackageReport(packageReport, output, identity) {
   const report = JSON.parse(fs.readFileSync(packageReport, "utf8"));
-  const output = path.join(sourceRoot, "_site");
   if (report.schemaVersion !== "ARCHIVE_PAGES_SITE_PACKAGE_REPORT_V1" || path.resolve(report.outputDir) !== path.resolve(output) ||
       !Number.isSafeInteger(report.maxBytes) || report.maxBytes < 1 || report.maxBytes > 1_000_000_000)
     throw new Error("package report is not for this staged student site");
@@ -274,6 +287,26 @@ export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registere
   if (packageInventoryDigest(reportInventory) !== identity.packageDigest || report.fileCount !== identity.fileCount ||
       report.totalBytes !== identity.totalBytes || reportInventory.reduce((total, row) => total + row.bytes, 0) !== identity.totalBytes)
     throw new Error("built package does not match the probed registered identity");
+  return report;
+}
+
+export function verifyReleasePackageReport({ sourceRoot = process.cwd(), registeredMainSHA, identityFile, packageReport }) {
+  assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
+  const identity = readCandidateIdentity(identityFile, registeredMainSHA);
+  const output = path.join(sourceRoot, "_site");
+  if (!fs.lstatSync(output).isDirectory()) throw new Error("staged site must be a directory");
+  return readPackageReport(packageReport, output, identity);
+}
+
+export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registeredMainSHA, identityFile, packageReport, gateEvidence }) {
+  assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
+  const identity = readCandidateIdentity(identityFile, registeredMainSHA);
+  const evidence = fs.readFileSync(gateEvidence, "utf8");
+  const lastValue = key => [...evidence.matchAll(new RegExp(`^${key}=(.*)$`, "gm"))].at(-1)?.[1];
+  if (lastValue("source_sha") !== registeredMainSHA || lastValue("release_gate") !== "RELEASE_GATE_PASS")
+    throw new Error("current registered snapshot has no successful release gate evidence");
+  const output = path.join(sourceRoot, "_site");
+  const report = readPackageReport(packageReport, output, identity);
   if (packageInventoryDigest(await stagedInventory(output)) !== identity.packageDigest)
     throw new Error("staged package bytes changed after the package report");
   const receipt = Object.fromEntries(["schemaVersion", "registeredMainSHA", ...digestFields, "fileCount", "totalBytes"]
@@ -286,7 +319,7 @@ export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registere
   return receipt;
 }
 
-function parseArgs(argv) {
+function parseArgs(argv, verifyReportOnly) {
   const names = { "--registered-main-sha": "registeredMainSHA", "--identity-file": "identityFile",
     "--package-report": "packageReport", "--gate-evidence": "gateEvidence", "--root": "sourceRoot" };
   const opt = {};
@@ -295,14 +328,23 @@ function parseArgs(argv) {
     if (!key || !argv[i + 1]) throw new Error(`unknown or valueless argument: ${argv[i]}`);
     opt[key] = argv[i + 1];
   }
-  for (const key of ["registeredMainSHA", "identityFile", "packageReport", "gateEvidence"])
+  const required = ["registeredMainSHA", "identityFile", "packageReport"];
+  if (!verifyReportOnly) required.push("gateEvidence");
+  for (const key of required)
     if (!opt[key]) throw new Error(`missing required option: ${key}`);
   return opt;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const result = await sealReleaseReceipt(parseArgs(process.argv.slice(2)));
-    console.log(`release_receipt=${RELEASE_RECEIPT} registered_main_sha=${result.registeredMainSHA} package_digest=${result.packageDigest}`);
+    const verifyReportOnly = process.argv[2] === "--verify-package-report";
+    const options = parseArgs(process.argv.slice(verifyReportOnly ? 3 : 2), verifyReportOnly);
+    if (verifyReportOnly) {
+      const { printPackageReport } = await import("../build-archive-pages-site.mjs");
+      printPackageReport(verifyReleasePackageReport(options));
+    } else {
+      const result = await sealReleaseReceipt(options);
+      console.log(`release_receipt=${RELEASE_RECEIPT} registered_main_sha=${result.registeredMainSHA} package_digest=${result.packageDigest}`);
+    }
   } catch (error) { console.error(`::error title=Pages release identity::${error.message}`); process.exitCode = 1; }
 }
