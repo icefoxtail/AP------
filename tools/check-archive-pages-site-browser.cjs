@@ -254,28 +254,6 @@ async function main() {
       frontendChecks.push({ route, title: result.title, scripts: 'loaded' });
     }
 
-    await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}apmath/student/` });
-    await waitFor('window.StudentSelfStudyType && window.StudentSelfStudyView', 'student similar-question modules');
-    const studentType = await evaluate(`(async()=>{
-      const type = window.StudentSelfStudyType;
-      const index = await type.loadIndex(window.fetch.bind(window), location.href);
-      if (!index?.shards.length) throw new Error('packaged student-type index could not be loaded');
-      const selected = index.shards.find(row => row.ck.startsWith('중2|')) || index.shards[0];
-      const response = await fetch(new URL(type.INDEX_PATH.replace('index.json', selected.path), location.href));
-      if (!response.ok) throw new Error('packaged student-type shard HTTP ' + response.status);
-      const shard = type.decodeShard(await response.json());
-      const candidates = shard?.rows.filter(row => [shard.byTpl.get(row.tpl), shard.byPt.get(row.pt)]
-        .some(peers => peers?.some(peer => peer.offer && peer.file !== row.file))) || [];
-      for (const row of candidates.slice(0, 3)) {
-        const exam = { assignment_id: 'pages-student-type-smoke', archive_file: row.file, is_submitted: true };
-        if (!type.canOffer(index, exam, [row.ordinal])) continue;
-        const result = await type.loadRound({ index, exam, wrongNumbers: [row.ordinal], exams: [], studentId: 'pages-smoke',
-          fetchImpl: window.fetch.bind(window), baseUrl: location.href, storage: null, refresher: null });
-        if (!result.failed && result.questions.length) return { shard: selected.path, questions: result.questions.length };
-      }
-      throw new Error('student similar-question lookup could not open a question from the staged site');
-    })()`);
-
     const archiveWorkspace = `http://127.0.0.1:${port}${basePath}archive/workspace.html?view=home`;
     await send('Page.navigate', { url: archiveWorkspace });
     await waitFor('window.Archive2Canonical && window.Archive2Canonical.loadInputBundle', 'Archive 2.0 runtime modules');
@@ -325,6 +303,28 @@ async function main() {
     const renderedImages = archive1Modes.reduce((sum, item) => sum + item.images, 0);
     if (renderedImages > 0 && examImageRequests.length < 1)
       throw new Error('Archive 1 rendered exam images but none was requested from img.wangjiedu.com (exam images are served from R2)');
+
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}apmath/student/` });
+    await waitFor(`location.pathname === ${JSON.stringify(basePath + 'apmath/student/')} && window.StudentSelfStudyType && window.StudentSelfStudyView`, 'student similar-question modules');
+    const studentType = await evaluate(`(async()=>{
+      const type = window.StudentSelfStudyType;
+      const index = await type.loadIndex(window.fetch.bind(window), location.href);
+      if (!index?.shards.length) throw new Error('packaged student-type index could not be loaded');
+      const selected = index.shards.find(row => row.ck.startsWith('중2|')) || index.shards[0];
+      const response = await fetch(new URL(type.INDEX_PATH.replace('index.json', selected.path), location.href));
+      if (!response.ok) throw new Error('packaged student-type shard HTTP ' + response.status);
+      const shard = type.decodeShard(await response.json());
+      const candidates = shard?.rows.filter(row => [shard.byTpl.get(row.tpl), shard.byPt.get(row.pt)]
+        .some(peers => peers?.some(peer => peer.offer && peer.file !== row.file))) || [];
+      for (const row of candidates.slice(0, 3)) {
+        const exam = { assignment_id: 'pages-student-type-smoke', archive_file: row.file, is_submitted: true };
+        if (!type.canOffer(index, exam, [row.ordinal])) continue;
+        const result = await type.loadRound({ index, exam, wrongNumbers: [row.ordinal], exams: [], studentId: 'pages-smoke',
+          fetchImpl: window.fetch.bind(window), baseUrl: location.href, storage: null, refresher: null });
+        if (!result.failed && result.questions.length) return { shard: selected.path, questions: result.questions.length };
+      }
+      throw new Error('student similar-question lookup could not open a question from the staged site');
+    })()`);
 
     console.log('ARCHIVE_PAGES_SITE_CHROME_PASS ' + JSON.stringify({
       basePath, hub, frontendChecks, canonicalProjectionVersion: canonical.canonicalProjectionVersion,
