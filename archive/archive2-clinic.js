@@ -151,10 +151,10 @@
   }
 
   function rowActions(row, withDelete = true) {
-    if (!row.packetKey) return '<span class="muted cl-note">문제지 열기는 서버 갱신 뒤에 됩니다.</span>';
+    if (!row.packetKey && !Model.commonPrintUrl(row)) return '<span class="muted cl-note">문제지 열기는 서버 갱신 뒤에 됩니다.</span>';
     const link = (mode, label, cls = "") =>
-      `<a class="button-like small ${cls}" href="${esc(Model.packetUrl(row.packetKey, mode))}" target="_blank" rel="noopener" data-cl-open="${mode}">${label}</a>`;
-    return `${link("exam", "문제")}${link("ans", "정답")}${link("sol", "해설", "primary")}${withDelete
+      `<a class="button-like small ${cls}" href="${esc(Model.commonPrintUrl(row, mode) || Model.packetUrl(row.packetKey, mode))}" target="_blank" rel="noopener" data-cl-open="${mode}">${label}</a>`;
+    return `${link("exam", "문제")}${link("ans", "정답")}${link("sol", "해설", "primary")}${withDelete && row.packetKey
       ? `<button type="button" class="small danger" data-cl="delete" data-key="${esc(row.packetKey)}" ${S.busyKey === row.packetKey ? "disabled" : ""} aria-label="${esc(row.title)} 삭제">삭제</button>` : ""}`;
   }
 
@@ -193,6 +193,10 @@
     if (!sets.length) return `<div class="cl-empty">${view.oldCount ? "최근 1달 안에 낸 클리닉이 없습니다." : "이 반에 낸 클리닉이 없습니다."}</div>`;
     return `<div class="cl-list">${sets.map((set) => {
       const open = S.expanded.has(set.setId);
+      const commonPrint = Model.commonPrintUrl(set);
+      const commonAction = commonPrint
+        ? `<div class="cl-common-print"><a class="button-like small" href="${esc(commonPrint)}" target="_blank" rel="noopener">이름 없이 공통 인쇄</a></div>`
+        : "";
       const body = open ? `<ul class="cl-set-students">${set.students.map((row) => `<li class="cl-set-student">
           <span class="cl-set-name">${esc(row.studentName)}</span>${statusMarkup(row)}
           <span class="cl-actions">${rowActions(row)}</span></li>`).join("")}</ul>` : "";
@@ -200,7 +204,7 @@
         <button type="button" class="cl-set-head" data-cl="expand" data-set="${esc(set.setId)}" aria-expanded="${open}">
           <span class="cl-line">${esc(set.title)}</span>
           <span class="cl-meta"><span class="cl-pill">${esc(Model.scopeLabel(set.mode))}</span><span class="cl-pill">출제 ${esc(set.date || "날짜 없음")}</span><span class="cl-pill">대상 ${set.targetCount}명</span><span class="cl-pill ${set.submittedCount === set.targetCount ? "status-done" : "status-pending"}">제출 ${set.submittedCount}명</span></span>
-        </button>${body}</div>`;
+        </button>${commonAction}${body}</div>`;
     }).join("")}</div>`;
   }
 

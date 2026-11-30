@@ -186,6 +186,12 @@
             #staging { display: none; }
         }
     </style>
+    <link rel="stylesheet" href="../archive/print-header-table.css?v=20261123-no-underline-1">
+    <script src="../archive/print-header-table.js?v=20261123-ph-3"></script>
+    <style>
+        .page-header.page-header--running { border: 0; padding: 0 2px; }
+        .page-header.page-header--exam .page-header-date { grid-column: 2 / -1; padding: 0 9px 3px; text-align: right; }
+    </style>
     <script src="../archive/render-text.js?v=20261129-wrong-source-number-1"></script>
     <script src="../archive/render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="../archive/mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
@@ -234,6 +240,7 @@
             <button class="mode-tab" id="btn-ans" type="button" data-mode="ans">정답표</button>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
+            <a id="clinic-copy-to-compose" class="mode-tab active" hidden>문제지로 다시 만들기</a>
             <button id="btn-print" type="button" onclick="clinicSafePrint()" disabled>인쇄 / PDF 저장</button>
             <button id="btn-print-gdi" type="button" onclick="openClinicFastPrintDialog()" disabled>빠른 인쇄</button>
         </div>
@@ -548,6 +555,7 @@ function shouldApplyPrintHeader(type) {
 
 function getRenderHeaderTitle(type, fallbackTitle) {
     const opts = getPrintHeaderOptions();
+    if (state.payload?.commonCopy) return type === 'exam' ? '공통 오답 문제지' : '공통 오답';
     if ((type === 'ans' || type === 'sol') && state.payload?.mode === 'student' && fallbackTitle) {
         return fallbackTitle;
     }
@@ -571,7 +579,7 @@ function getRenderHeaderSubtitle(type, fallback = '') {
 
 function renderHeaderFill(label, scoreSuffix = '') {
     const lineClass = scoreSuffix ? 'header-fill-line header-fill-line--score' : 'header-fill-line';
-    return `<span>${escapeHtml(label)}<span class="${lineClass}"></span>${scoreSuffix ? escapeHtml(scoreSuffix) : ''}</span>`;
+    return `<span class="header-fill-cell header-fill-cell--${scoreSuffix ? 'score' : 'name'}">${escapeHtml(label)}<span class="${lineClass}"></span>${scoreSuffix ? `<span class="header-max-score">${escapeHtml(scoreSuffix)}</span>` : ''}</span>`;
 }
 
 function encodeBase64Url(value) {
@@ -901,7 +909,7 @@ function applyQrSolutionLockUI() {
 }
 
 function injectSolutionQrToPage(targetPage, qrPayload) {
-    if (!WRONG_QR_PATCH.enabled || !targetPage || !qrPayload) return;
+    if (state.payload?.commonCopy || !WRONG_QR_PATCH.enabled || !targetPage || !qrPayload) return;
     if (typeof QRious !== 'function') return;
 
     const oldQr = targetPage.querySelector('.page-qr');
@@ -1808,7 +1816,7 @@ function appendBlankPage(area, metadata = {}) {
 function renderHeaderNameFill(label, value) {
     const safeLabel = escapeHtml(label || '이름');
     if (value) {
-        return `<span><span class="page-header-fill-label">${safeLabel}</span><span class="page-header-fill-value">${escapeHtml(value)}</span></span>`;
+        return `<span class="header-fill-cell header-fill-cell--name"><span class="page-header-fill-label">${safeLabel}</span><span class="page-header-fill-value">${escapeHtml(value)}</span></span>`;
     }
     return renderHeaderFill(label || '이름');
 }
@@ -1835,14 +1843,14 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
         const nameHtml = opts.showNameLine ? renderHeaderNameFill(extra.nameLabel || '이름', extra.nameValue || '') : '';
         const scoreHtml = opts.showScoreLine ? renderHeaderFill('점수', '/ 100') : '';
         header.innerHTML = `
-            <div class="page-header-titlecol">
-                <div class="page-header-title">${escapeHtml(renderTitle)}</div>
+            <div class="page-header-titlecell">
+                <div class="page-header-title" data-ph-fit="title">${escapeHtml(renderTitle)}</div>
                 ${subtitle ? `<div class="page-header-subtitle">${escapeHtml(subtitle)}</div>` : ''}
             </div>
             <div class="page-header-meta">
                 <div class="page-header-meta-right">${nameHtml}${scoreHtml}</div>
-                ${(opts.showDate && extra.dateText) ? `<div class="page-header-date">${escapeHtml(extra.dateText)}</div>` : ''}
             </div>
+            ${(opts.showDate && extra.dateText) ? `<div class="page-header-date">${escapeHtml(extra.dateText)}</div>` : ''}
         `;
     } else {
         // 해설지/정답표 등 비-문제지 헤더는 기존 동작 유지
@@ -1851,15 +1859,14 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
         const renderMetaRight = getRenderHeaderMetaRight(type, metaRight);
         const subtitle = getRenderHeaderSubtitle(type);
         header.innerHTML = `
-            <div>
-                <div class="page-header-title">${escapeHtml(renderTitle)}</div>
-                ${subtitle ? `<div class="page-header-subtitle">${escapeHtml(subtitle)}</div>` : ''}
-            </div>
-            <div class="page-header-meta">
-                <div class="page-header-meta-left">${escapeHtml(metaLeft || '')}</div>
-                <div class="page-header-meta-right">
+            <div class="page-header-row">
+                <div class="page-header-sol-cell">
+                    <div class="page-header-title page-header-sol-title" data-ph-fit="sol">${escapeHtml(renderTitle)}</div>
+                    ${subtitle ? `<div class="page-header-subtitle">${escapeHtml(subtitle)}</div>` : ''}
+                    ${metaLeft ? `<div class="page-header-meta-left">${escapeHtml(metaLeft)}</div>` : ''}
                     ${renderMetaRight ? `<span class="page-header-meta-text">${escapeHtml(renderMetaRight)}</span>` : ''}
                 </div>
+                <div class="page-header-sol-tag">${type === 'sol' ? '[ 정답 및 해설 ]' : '[ 정답표 ]'}</div>
             </div>
         `;
     }
@@ -2107,13 +2114,13 @@ async function renderClassPages(area, payload) {
         state.compositionPlan = window.APLayoutAuthority?.planClinicComposition?.({
             review: false,
             duplex: false,
-            recipients: [{ recipientId, sourceRefs: classItems.map(getClinicQuestionSourceRef), requireQr: true, renderMode: 'exam' }]
+            recipients: [{ recipientId, sourceRefs: classItems.map(getClinicQuestionSourceRef), requireQr: !payload.commonCopy, renderMode: 'exam' }]
         }) || null;
         await renderMeasuredExamPages(area, classItems, {
             title,
             metaLeft: '',
-            nameLabel: '반',
-            nameValue: payload.className || '',
+            nameLabel: payload.commonCopy ? '이름' : '반',
+            nameValue: payload.commonCopy ? '' : payload.className || '',
             dateText: payload.createdDate || '',
             recipientId,
             sectionId: `${recipientId}:exam`,
@@ -2918,7 +2925,7 @@ function enableHeaderInlineEdit() {
     bindHeaderEditable(header.querySelector('.page-header-title'), 'title', '제목 입력');
 
     // 제목/보조문구만 직접 편집(이름·점수·날짜는 자동). 보조문구가 비어 있으면 편집용 빈 줄 생성.
-    const col = header.querySelector('.page-header-titlecol') || header.querySelector('div');
+    const col = header.querySelector('.page-header-titlecell, .page-header-sol-cell') || header.querySelector('div');
     let subEl = header.querySelector('.page-header-subtitle');
     if (!subEl && col) {
         subEl = document.createElement('div');
@@ -3022,7 +3029,19 @@ async function loadWrongClinicPayloadFromServer(kind, key) {
 async function loadPayloadFromUrlOrStorage() {
     const params = new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : window.location.search);
     if (params.get('packet')) return loadWrongClinicPayloadFromServer('packet', params.get('packet'));
-    if (params.get('set')) return loadWrongClinicPayloadFromServer('set', params.get('set'));
+    if (params.get('set')) {
+        const payload = await loadWrongClinicPayloadFromServer('set', params.get('set'));
+        if (params.get('commonCopy') !== '1') return payload;
+        if (payload.mode !== 'class' || !Array.isArray(payload.classWrongItems) || !payload.classWrongItems.length) {
+            throw Error('이 출제에는 반 공통 문제지가 없습니다.');
+        }
+        const title = '공통 오답 문제지';
+        return {
+            mode: 'class', commonCopy: true, printTitle: title, classWrongItems: payload.classWrongItems,
+            options: { pageBreakByStudent: false, includeHomeworkCheckBox: false },
+            headerOptions: { title, showNameLine: true, showScoreLine: true },
+        };
+    }
 
     const urlPayload = loadPayloadFromUrl();
     if (urlPayload) return urlPayload;
@@ -3065,6 +3084,17 @@ async function boot() {
         return;
     }
 
+    if (state.payload?.commonCopy) {
+        const link = document.getElementById('clinic-copy-to-compose');
+        const uids = state.payload.classWrongItems.map(item => String(item.sourceQuestionUid || item.legacySourceQuestionUid || ''));
+        if (link && uids.every(uid => /^qid_v1_[a-f0-9]{64}$/.test(uid))) {
+            const url = new URL('../archive/workspace.html', document.baseURI);
+            url.searchParams.set('view', 'compose');
+            for (const uid of uids) url.searchParams.append('uid', uid);
+            link.href = url.href;
+            link.hidden = false;
+        }
+    }
     state.mode = qrMode ? 'review' : (params.get('mode') || state.mode || 'exam');
     document.querySelectorAll('.mode-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === state.mode);
@@ -3158,7 +3188,7 @@ async function buildWrongTransaction() {
     buildContext.readinessTracker.mark('DATA_READY', { payloadMode: state.payload.mode });
     await waitForMathJaxOrContinue();
     buildContext.readinessTracker.mark('MATH_READY', { source: window.__AP_MATHJAX_SOURCE__ || 'unknown' });
-    if (state.mode === 'exam' && typeof QRious !== 'function') throw Error('QR_RUNTIME_UNAVAILABLE');
+    if (state.mode === 'exam' && !state.payload.commonCopy && typeof QRious !== 'function') throw Error('QR_RUNTIME_UNAVAILABLE');
     if (state.mode === 'ans') renderAns(area, state.payload);
     else if (state.mode === 'review') await renderStudentReviewPacket(area, state.payload);
     else if (state.mode === 'sol') await renderSol(area, state.payload);
