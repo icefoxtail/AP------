@@ -1,0 +1,56 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"PO","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P0","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"rational","numerator":"7","denominator":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P1","op":"POLAR_POINT","inputs":["PO","P0"],"args":{"length":{"kind":"rational","numerator":"7","denominator":"2"},"angleDeg":{"kind":"integer","value":"72"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"P2","op":"POLAR_POINT","inputs":["PO","P0"],"args":{"length":{"kind":"rational","numerator":"7","denominator":"2"},"angleDeg":{"kind":"integer","value":"144"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"P3","op":"POLAR_POINT","inputs":["PO","P0"],"args":{"length":{"kind":"rational","numerator":"7","denominator":"2"},"angleDeg":{"kind":"integer","value":"216"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"P4","op":"POLAR_POINT","inputs":["PO","P0"],"args":{"length":{"kind":"rational","numerator":"7","denominator":"2"},"angleDeg":{"kind":"integer","value":"288"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"Q0","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"5","denominator":"2"},{"kind":"rational","numerator":"5","denominator":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"Q1","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"15","denominator":"2"},{"kind":"rational","numerator":"5","denominator":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"Q2","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"15","denominator":"2"},{"kind":"rational","numerator":"-5","denominator":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"Q3","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"5","denominator":"2"},{"kind":"rational","numerator":"-5","denominator":"2"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "coordinateCanvas": {"width":720,"height":420},
+  "displayPoints": ["PO","P0","P1","P2","P3","P4","Q0","Q1","Q2","Q3"],
+  "hiddenPointNames": ["PO","P0","P1","P2","P3","P4","Q0","Q1","Q2","Q3"],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {"id":"p01","refs":["P0","P1"]},
+    {"id":"p12","refs":["P1","P2"]},
+    {"id":"p23","refs":["P2","P3"]},
+    {"id":"p34","refs":["P3","P4"]},
+    {"id":"p40","refs":["P4","P0"]},
+    {"id":"q01","refs":["Q0","Q1"]},
+    {"id":"q12","refs":["Q1","Q2"]},
+    {"id":"q23","refs":["Q2","Q3"]},
+    {"id":"q30","refs":["Q3","Q0"]}
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {"id":"pent1","at":[-6.8,2.7],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"pent2","at":[-8.1,-0.9],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"pent3","at":[-5,-3.3],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"pent4","at":[-1.9,-0.9],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"pent5","at":[-3.2,2.7],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"square1","at":[5,3.0],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"square2","at":[8.2,0],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"square3","at":[5,-3.0],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"},
+      {"id":"square4","at":[1.8,0],"text":"○ ○","labelKind":"TEXT","factRole":"GIVEN"}
+    ]
+  },
+  "sourceQuote": "정오각형 모양의 책상에 $10$명이 앉는 방법의 수",
+  "caption": "정오각형 책상의 다섯 변과 정사각형 책상의 네 변 각각에 빈자리 두 개씩 놓인 좌석 배치를 비교한다.",
+  "accessibilityDescription": "왼쪽은 다섯 변을 가진 정오각형 책상으로 변마다 두 자리씩 모두 열 자리, 오른쪽은 네 변을 가진 정사각형 탁자로 변마다 두 자리씩 모두 여덟 자리를 빈 원으로 표시한다. 학생의 실제 배치나 경우의 수는 밝히지 않는다.",
+  "sourceConditions": [
+    {"id":"pentagon","condition":"한 변마다 2자리씩 총 10자리가 있는 정오각형 책상이다.","mappedTo":["mathPlan.nodes[2].args.angleDeg","mathPlan.nodes[3].args.angleDeg","mathPlan.nodes[4].args.angleDeg","mathPlan.nodes[5].args.angleDeg","displaySegments","planeMarks.textLabels"]},
+    {"id":"square","condition":"한 변마다 2자리씩 총 8자리가 있는 정사각형 책상이다.","mappedTo":["mathPlan.nodes[6].args.coordinates","mathPlan.nodes[7].args.coordinates","mathPlan.nodes[8].args.coordinates","mathPlan.nodes[9].args.coordinates","displaySegments","planeMarks.textLabels"]},
+    {"id":"noSolutionLeak","condition":"원순열 계산, 좌석에 앉는 사람의 배치, a와 b의 값은 문제 그림에 표시하지 않는다.","mappedTo":"planeMarks.textLabels"}
+  ],
+  "newVisualInformation": ["현행 시험지와 일치하는 정오각형·정사각형 책상을 별개 윤곽으로 구성해 기출의 육각형·직사각형 그림과 혼용하지 않는다.", "각 변에 별개 빈 원 두 개씩 표시하여 정오각형 10자리와 정사각형 8자리를 나타내며 회전으로 같은 배치의 개수나 정답을 공개하지 않는다."]
+}
