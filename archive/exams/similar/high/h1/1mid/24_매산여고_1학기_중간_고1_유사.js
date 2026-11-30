@@ -440,7 +440,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선에 두 x절편 A(1,0), B(5,0)와 꼭짓점 V(3,4)가 있고, 기울기 4인 직선과 포물선 사이에는 교점이 없다.",
+    "solutionImageCaption": "허용 정수의 예 k=−5에서 포물선은 x축과 1,5에서 만나지만 직선 y=4x−2와는 교점이 없다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -704,7 +709,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-040",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "x축과 두 번 만나는 위로 열린 사차곡선으로 교점 (−1,0),(1,0), 골짜기 (0,−4)를 표시한다.",
+    "solutionImageCaption": "a=−1에서 (x²−1)(x²+4)=0은 x=−1,1에서만 두 실근을 갖는다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 17,
