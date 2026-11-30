@@ -751,7 +751,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_매산고_1학기_중간_고2_확률과통계_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_매산고_1학기_중간_고2_확률과통계_유사_plans/q17-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_확률과통계_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_확률과통계_유사/q17-solution.svg",
+    "solutionImageAlt": "왼쪽 아래 A에서 오른쪽 위 B로 오른쪽과 위쪽으로만 이동하는 경로 하나가 강조된다. 처음 아래쪽 테두리 한 구간, 마지막 위쪽 테두리 두 구간을 포함한다.",
+    "solutionImageCaption": "큰 길을 처음 아래쪽에서 1구간, 마지막 위쪽에서 2구간 거치는 한 최단 경로의 예이다. 전체 경우의 수 60은 독립 열거로 검산했다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -878,6 +883,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_확률과통계_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_확률과통계_유사/q20-solution.svg",
+    "solutionImageAlt": "전체 경우 1296개를 두 사건의 벤다이어그램으로 나누어 A만 33개, 교집합 48개, B만 720개, 밖 495개를 표시하고 바깥 영역을 강조한다.",
+    "solutionImageCaption": "전체 1296개 가운데 A=홀수 곱 81개, B=9의 배수가 아닌 곱 768개, 교집합 48개다. 둘 모두 아닌 바깥 영역은 495개다.",
+    "solutionImageSize": "full"
   }
 ];
