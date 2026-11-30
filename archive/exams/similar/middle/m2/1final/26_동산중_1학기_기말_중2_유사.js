@@ -753,7 +753,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "세로축의 아래쪽 점 (0, −3)을 지나며 가로 방향으로 뻗은 직선이 그려져 있다.",
+    "solutionImageCaption": "점 (0,-3)을 지나고 x축에 평행한 직선의 방정식은 y=-3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -1170,6 +1175,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q24-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "교점 (-6,0), (4,0), (2,4)로 삼각형을 이루며 넓이는 20이다.",
+    "solutionImageCaption": "교점 (-6,0), (4,0), (2,4)로 삼각형을 이루며 넓이는 20이다.",
+    "solutionImageSize": "full"
   }
 ];
