@@ -1,0 +1,20 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {"kind": "SET", "label": "A의 정수", "pieces": [{"lo": {"value": "1", "state": "CLOSED"}, "hi": {"value": "5", "state": "CLOSED"}}], "integerPoints": true},
+      {"kind": "SET", "label": "B의 정수", "pieces": [{"lo": {"value": "3", "state": "CLOSED"}, "hi": {"value": "4", "state": "CLOSED"}}], "integerPoints": true},
+      {"kind": "RESULT", "label": "공통 정수", "integerPoints": true}
+    ]
+  },
+  "numberLineCaption": {"text": "두 정수해 집합의 공통 원소"},
+  "caption": "A={1,2,3,4,5}, B={3,4}의 공통 정수는 3과 4이며, 선은 정수점의 범위만 나타낸다.",
+  "accessibilityDescription": "수직선에 A의 정수 1부터 5, B의 정수 3과 4, 공통 정수 3과 4가 세 줄로 표시된다.",
+  "sourceConditions": [
+    {"id": "setA", "condition": "1과 2≤x≤5의 정수에서 A={1,2,3,4,5}", "mappedTo": "numberLine.rows[0]"},
+    {"id": "setB", "condition": "3≤x≤4 정수에서 B={3,4}", "mappedTo": "numberLine.rows[1]"},
+    {"id": "result", "condition": "A∩B={3,4}", "mappedTo": "numberLine.rows[2]"}
+  ],
+  "newVisualInformation": ["두 집합에서 공통으로 표시되는 두 정수점", "정수 제한을 구간 라벨과 정수점으로 함께 표시"]
+}

@@ -836,6 +836,8 @@ def audit_figure(numberLine, svg, pointNames=None):
     owners = {}
     for label in labels: owners.setdefault(label.get('data-owner'), []).append(label)
     if len(rows) != len({element.get('data-row') for element in lines if element.get('data-role') == 'axis'}): errors.append('NL_ROW_COUNT')
+    valid_set_rows = {str(i) for i, row in enumerate(rows, start=1) if row['kind'] in ('SET', 'RESULT')}
+    if any((e.get('data-ray-direction') is not None or e.get('data-role') == 'solution-ray-head') and e.get('data-row') not in valid_set_rows for e in root.iter()): errors.append('NL_RAY_HEAD_ROW_UNEXPECTED')
     def read(label, symbols=None):
         return parse_tex_number(label.get('data-tex') or '', symbols)
     def at_value(expression): return S.simplify(S.sympify(expression).subs(at_sample))
@@ -1031,13 +1033,42 @@ def audit_figure(numberLine, svg, pointNames=None):
         band_stroke = SET_COLOR_LINES[color] if color is not None else '#111'
         if color is not None:
             arrow = by_id.get('r%d-axis-arrow' % index)
-            if axis.get('stroke') != '#111' or arrow is None or arrow.get('fill') != '#111' or arrow.get('stroke') != 'none':
+            expected_arrow_fill = band_stroke if any(not piece.sup.is_finite for piece in pieces) else '#111'
+            if axis.get('stroke') != '#111' or arrow is None or arrow.get('fill') != expected_arrow_fill or arrow.get('stroke') != 'none':
                 errors.append('NL_AXIS_COLOR:%d' % index)
             for tick in (element for element in ticks if in_row(element)):
                 if tick.get('stroke') != '#111':
                     errors.append('NL_TICK_COLOR:' + tick.get('id'))
         bands = sorted([element for element in lines if element.get('data-role') == 'solution-band' and in_row(element)], key=lambda element: int(element.get('data-piece', 0)))
         if len(bands) != len(pieces): errors.append('NL_BAND_COUNT:%d' % index)
+        # Independently derive directional heads from the solved sets, not SVG claims.
+        expected_heads = {}
+        for k, piece in enumerate(pieces, start=1):
+            owner = 'r%d-band-%d' % (index, k)
+            if not piece.inf.is_finite: expected_heads[(owner, 'left')] = (axis_x1, axis_y, 1)
+            if not piece.sup.is_finite: expected_heads[(owner, 'right')] = (axis_x2 + 6, axis_y, -1)
+        actual_heads = [e for e in root.iter() if in_row(e) and (e.get('data-ray-direction') is not None or e.get('data-role') == 'solution-ray-head')]
+        seen_heads = set()
+        for head in actual_heads:
+            owner, direction = head.get('data-of'), head.get('data-ray-direction')
+            key = (owner, direction)
+            if key not in expected_heads or key in seen_heads:
+                errors.append('NL_RAY_HEAD_UNEXPECTED:%d' % index); continue
+            seen_heads.add(key)
+            piece_no = owner.rsplit('-', 1)[-1]
+            role = 'solution-ray-head' if direction == 'left' else 'arrow'
+            expected_id = owner + '-left-head' if direction == 'left' else 'r%d-axis-arrow' % index
+            if head.tag != NS + 'polygon' or head.get('id') != expected_id or head.get('data-role') != role or head.get('data-piece') != piece_no:
+                errors.append('NL_RAY_HEAD_OWNER:%s' % owner)
+            if head.get('fill') != band_stroke or head.get('stroke') != 'none': errors.append('NL_RAY_HEAD_COLOR:%s' % owner)
+            try:
+                coords = [[float(value) for value in point.split(',')] for point in head.get('points', '').split()]
+                if len(coords) != 3 or any(len(point) != 2 for point in coords): raise ValueError('invalid points')
+                tip, y, side = expected_heads[key]
+                expected = [(tip, y), (tip + side * 9, y - 4), (tip + side * 9, y + 4)]
+                if any(not math.isfinite(coords[i][j]) or abs(coords[i][j] - expected[i][j]) > TOL for i in range(3) for j in range(2)): errors.append('NL_RAY_HEAD_GEOMETRY:%s' % owner)
+            except (TypeError, ValueError, OverflowError): errors.append('NL_RAY_HEAD_GEOMETRY:%s' % owner)
+        if seen_heads != set(expected_heads): errors.append('NL_RAY_HEAD_SET:%d' % index)
         expected_ends = {}
         for k, (piece, band) in enumerate(zip(pieces, bands), start=1):
             if band.get('stroke') != band_stroke: errors.append('NL_BAND_COLOR:' + band.get('id'))

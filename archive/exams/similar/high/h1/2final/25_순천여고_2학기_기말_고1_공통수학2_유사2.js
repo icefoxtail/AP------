@@ -559,7 +559,11 @@ window.questionBank = [
     "templateKey": "TPL_FUNCTION_GRAPH_TRANSLATION_REFLECTION",
     "rpmPrimaryRecordId": "H1-RPM-260",
     "sourceQid": 13,
-    "variationType": "STRICT_VARIANT"
+    "variationType": "STRICT_VARIANT",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사2/q13-solution.svg",
+    "solutionImageAlt": "k=3인 유리함수 두 개와 k=−3인 유리함수 한 개의 각 쌍곡선 가지 및 서로 다른 점근선을 같은 좌표평면에 표시한다.",
+    "solutionImageCaption": "k=3인 유리함수 두 개와 k=−3인 유리함수 한 개의 각 쌍곡선 가지 및 서로 다른 점근선을 같은 좌표평면에 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,

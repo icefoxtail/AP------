@@ -1203,7 +1203,8 @@ def prepare(spec):
                 delta=turns[scores.index(max(scores))]
             if obj.get('outer') is True:delta=delta-2*math.pi if delta>0 else delta+2*math.pi
             pts=[(v[0]+tokens['angleArcRadius']*math.cos(start+delta*i/32),v[1]+tokens['angleArcRadius']*math.sin(start+delta*i/32)) for i in range(33)]
-            if oid in spec['displayFacts'].get('squareAngleIds',[]):
+            square=oid in spec['displayFacts'].get('squareAngleIds',[])
+            if square:
                 if abs(obj['value']-90)>1e-9:raise ValueError('SQUARE_REQUIRES_RIGHT_ANGLE')
                 size=obj.get('squareSize',tokens['rightAngleSize']);u=[(a[i]-v[i])/math.dist(a,v)*size for i in range(2)];w=[(b[i]-v[i])/math.dist(b,v)*size for i in range(2)]
                 pts=[(v[0]+u[0],v[1]+u[1]),(v[0]+u[0]+w[0],v[1]+u[1]+w[1]),(v[0]+w[0],v[1]+w[1])]
@@ -1275,7 +1276,8 @@ def prepare(spec):
                     label_reach=max(math.dist(a,v),math.dist(b,v)) if compact else rays   # (CL) a compact mark's label may stand as far out as the longer ray reaches
                     labels.append(mark_label(oid+'-label',oid,obj['labelText'],obj.get('labelKind','DEGREE'),anchor,{'wedgeSearch':{'vertex':list(v),'bisector':middle,'start':start,'delta':delta,'rMin':outer_radius+4.0,'rMax':max(outer_radius+12.0,min(outer_radius+44.0,.9*label_reach)),'rFar':max(outer_radius+12.0,.92*label_reach),'arcRadius':outer_radius,'farDistance':ANGLE_LABEL_FAR_DISTANCE_PX,**({'forceLeader':True} if obj.get('labelPlacement')=='LEADER' else {})},'gaps':(24,32,48,64),'leaderOwned':[oid+'-arc-'+str(k+1) for k in range(count)]}))
                 continue
-            primitive({'id':oid,'kind':'polyline','points':pts,'token':'secondaryShape' if 'squareSize' in obj else 'indicator','layer':60,'role':'indicator'},'curve')
+            primitive({'id':oid,'kind':'polyline','points':pts,'token':'secondaryShape' if 'squareSize' in obj else 'indicator','layer':60,'role':'indicator',
+                       **({'coordinatePrecision':12} if square else {})},'curve')
         elif kind=='DIMENSION_LINE':
             if not vp.equal:raise ValueError('DIMENSION_REQUIRES_EQUAL_UNITS')
             p,q=vp.screen(value['from']),vp.screen(value['to']);style=obj.get('style','BAR')
@@ -1605,6 +1607,27 @@ def prepare(spec):
         decorate(prepared, labels, obstacles, vp, semantic)
     return prepared,labels,obstacles,vp,semantic,sampling
 
+def curve_equation_near_fallbacks(labels,primitives):
+    """(NCF) The equation of a drawn curve (curve-<id>-equation) that carries no near rule of its own keeps its usual places; only when the layout finds none of them free
+    does it get the near-own-stroke search of the labels that carry one (beside its own curve, then a short leader from it). The data is kept beside the labels, never on
+    them, so a figure that resolved its first way is byte for byte the same."""
+    rows=[row for row in primitives if row.get('role')=='curve' and row.get('kind')=='polyline' and len(row.get('points') or ())>1]
+    def thin(points):
+        kept=[tuple(points[0])]
+        for point in points[1:-1]:
+            if math.dist(point,kept[-1])>=4.0:kept.append(tuple(point))
+        kept.append(tuple(points[-1]));return kept
+    fallbacks={}
+    for label in labels:
+        match=re.fullmatch(r'curve-(.+)-equation',str(label.get('id','')))
+        if match is None or label.get('kind')!='EQUATION_LABEL' or 'nearCurve' in label or 'nearLine' in label or label.get('target') is not None:continue
+        pattern=re.compile(r'(?:(?:f|curve)-)?'+re.escape(match.group(1))+r'(?:-left|-right|-positive|-negative)?-branch-\d+')
+        own=[thin(row['points']) for row in rows if pattern.fullmatch(row['id'])]
+        if not own:continue
+        others=[thin(row['points']) for row in rows if not pattern.fullmatch(row['id']) and re.fullmatch(r'e-.+-\d+-branch-\d+',row['id']) is None]
+        fallbacks[label['id']]={'own':own,'others':others,'end':False,'id':match.group(1)}
+    return fallbacks
+
 def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,last_resort=False,tick_leader_clearance=6.0):
     if not isinstance(tick_leader_clearance,(int,float)) or not math.isfinite(tick_leader_clearance) or tick_leader_clearance<6:
         raise ValueError('INVALID_TICK_LEADER_CLEARANCE')
@@ -1655,7 +1678,7 @@ def build(spec,measurements=None,fragments=None,strict_measured_fragments=False,
     safe=Box(label_margin,label_margin,vp.width-2*label_margin,vp.height-2*label_margin)
     panel=Box(vp.width-vp.margin-vp.panel,vp.margin,vp.panel,vp.height-2*vp.margin)
     if spec['displayFacts'].get('labelHints') is not None:apply_label_hints(labels,spec['displayFacts']['labelHints'])
-    result=layout(labels,obstacles,safe,panel,measurements,require_measurements=strict_measured_fragments,last_resort=last_resort,band_ids=tuple((spec['displayFacts'].get('equationLabelCenters') or {})))
+    result=layout(labels,obstacles,safe,panel,measurements,require_measurements=strict_measured_fragments,last_resort=last_resort,band_ids=tuple((spec['displayFacts'].get('equationLabelCenters') or {})),near_fallbacks=curve_equation_near_fallbacks(labels,prepared['primitives']))
     for row in result.get('labels',[])+result.get('suppressed',[]):
         if isinstance(row,dict):
             row.pop('tickLeaderClearance',None)

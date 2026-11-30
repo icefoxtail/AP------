@@ -116,6 +116,50 @@ test("ci.yml: fixed event planning retains check names and never starts a derive
   assert.doesNotMatch(ci, /ci-main-tip|PLAN_BASE_SHA|WORKFLOW_RUN_HEAD_SHA/);
 });
 
+test("complete manual main CI reports survive cancelled pushes and bind to the tested SHA", t => {
+  const from = ci.indexOf("      - name: Fetch the latest main test open list");
+  const to = ci.indexOf("      - name: Report the test open list", from);
+  const body = ci.slice(from, to).split("        run: |\n")[1];
+  const script = body.split("\n").map(line => line.replace(/^ {10}/, "")).join("\n");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ci-open-baseline-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const fake = `gh() {
+    if [[ $2 == list ]]; then
+      [[ $* == *'--branch main'* && $* == *'workflow_dispatch'* ]] || return 6
+      case "$*" in
+        *'--status success'*) printf '%s\\n' '901 ${TIP}' '900 ${TIP}' '810 ${TIP}' ;;
+        *'--status failure'*) printf '%s\\n' '702 ${OLD}' '700 ${PARENT}' ;;
+        *) return 6 ;;
+      esac
+    else
+      printf '%s\\n' "$3" >> requested.txt
+      case "$3" in
+        900) cat wrong-sha.json ;;
+        810) cat partial.json ;;
+        702) [[ $MISSING == 0 ]] && cat complete.json ;;
+        *) return 6 ;;
+      esac > "$9/open-list.json"
+    fi
+  }`;
+  const report = (sha, coverageComplete) => ({ schema: "archive-test-open-list-v1", sha, coverageComplete, entries: [] });
+  for (const [name, data] of [["wrong-sha", report(OLD, true)], ["partial", report(TIP, false)], ["complete", report(OLD, true)]]) {
+    fs.writeFileSync(path.join(dir, `${name}.json`), JSON.stringify(data));
+  }
+  const run = missing => spawnSync("bash", ["-e", "-o", "pipefail", "-c", fake + "\n" + script], { cwd: dir, encoding: "utf8",
+    env: { ...process.env, RUN_ID: "901", GITHUB_REPOSITORY: "test/repo", RUNNER_TEMP: ".", MISSING: missing } });
+  const baseline = path.join(dir, "test-open-list-baseline", "open-list.json");
+  const valid = run("0");
+  assert.equal(valid.status, 0, valid.stderr);
+  assert.match(valid.stdout, /Baseline: main CI run 702/);
+  assert.deepEqual(fs.readFileSync(path.join(dir, "requested.txt"), "utf8").trim().split("\n"), ["900", "810", "702"]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(baseline, "utf8")), report(OLD, true));
+  const missing = run("1");
+  assert.equal(missing.status, 0, missing.stderr);
+  assert.match(missing.stdout, /without comparison/);
+  assert.equal(fs.existsSync(baseline), false);
+  assert.match(ci, /if: always\(\) && github\.ref == 'refs\/heads\/main' && \(github\.event_name == 'push' \|\| github\.event_name == 'workflow_dispatch'\)/);
+});
+
 test("ci.yml: scoped execution retains the existing blocking gates for their affected inputs", () => {
   for (const needle of [
     "node --check", "node tools/skills/verify-skills.mjs --json", "node --test tests/git-growth.test.mjs",

@@ -700,7 +700,11 @@ window.questionBank = [
     "tagConfidence": "approved_final_qa",
     "imageAlt": "2020 왕의중 중2 2학기 기말 11번 문제 조건도",
     "imageCaption": "2020 왕의중 중2 2학기 기말 11번 문제 조건도",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/20_왕의중_2학기_기말_중2_기출/q11-solution.svg",
+    "solutionImageAlt": "평행한 세 직선이 두 직선과 만나서 생긴 선분의 길이의 비는 같다. 파란색 선분끼리(4와 6), 주황색 선분끼리(12와 x)가 대응하므로 4 대 12는 6 대 x와 같다.",
+    "solutionImageCaption": "평행한 세 직선이 두 직선과 만나서 생긴 선분의 길이의 비는 같다. 파란색 선분끼리(4와 6), 주황색 선분끼리(12와 x)가 대응하므로 4 대 12는 6 대 x와 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,

@@ -27,7 +27,7 @@
     <script src="../archive/archive-asset-base.js?v=20261110-teacher-copy-1"></script>
     <script src="../archive/exam-display-title.js?v=20261123-korean-titles-1"></script>
     <script src="../archive/data/svg-accessibility-index.js?v=20261014.1" onerror="console.warn('[svg-accessibility] 색인 로드 실패 — 그림 이름 한국어 기본값 사용')"></script>
-    <script src="../archive/svg-accessibility.js?v=20261014.1"></script>
+    <script src="../archive/svg-accessibility.js?v=20261130.1"></script>
     <script src="../archive/print-contract.js?v=20260906.2" onerror="console.warn('[render-authority] print contract 로드 실패 — legacy renderer 유지')"></script>
     <script src="../archive/render-authority.js?v=20261014-svg-alt-1" onerror="console.warn('[render-authority] normalizer 로드 실패 — legacy renderer 유지')"></script>
     <script src="../archive/layout-authority.js?v=20260906.15" onerror="console.warn('[layout-authority] composition gate 로드 실패 — legacy composition 유지')"></script>
@@ -186,6 +186,7 @@
             #staging { display: none; }
         }
     </style>
+    <script src="../archive/render-text.js?v=20261129-wrong-source-number-1"></script>
     <script src="../archive/render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="../archive/mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
     <script src="../archive/render-state-normalizer.js?v=20261118-auto-promote-1"></script>
@@ -200,6 +201,24 @@
     <!-- 그림 크기 규칙은 아카이브 시험지와 같은 것을 쓴다(단 폭 비율 하나). 이 규칙이 없으면 단보다 넓은 그림 하나가 문항 전체를 줄인다. -->
     <link rel="stylesheet" href="../archive/figure-size.css?v=20261123-wide-full-1">
     <script src="../archive/figure-size.js?v=20261119-figchoice-1"></script>
+    <script>
+    // 오답 클리닉은 휴대폰에서도 A4 쪽을 그대로 만들어 화면에 맞춰 줄인다(fit=screen). 그래서 figure-size.css의
+    // "휴대폰이 아닌 곳" 조건을 이 화면에서는 모든 화면으로 넓혀, PC·인쇄와 같은 그림 크기 규칙(같은 변수)을 쓴다. 값은 그대로다.
+    (function () {
+        function widenFigureSizeMedia() {
+            Array.from(document.styleSheets).forEach(function (sheet) {
+                if (!sheet.href || sheet.href.indexOf('figure-size.css') < 0) return;
+                var rules;
+                try { rules = sheet.cssRules; } catch (e) { return; }
+                Array.from(rules || []).forEach(function (rule) {
+                    if (rule.media && /max-width:\s*640px/.test(rule.media.mediaText) && /not/.test(rule.media.mediaText)) rule.media.mediaText = 'all';
+                });
+            });
+        }
+        widenFigureSizeMedia();
+        window.addEventListener('DOMContentLoaded', widenFigureSizeMedia);
+    })();
+    </script>
     <script src="../archive/solution-render-executor.js?v=20261117-cont-label-1"></script>
     <script src="../archive/answer-render-executor.js?v=20261029-sections-1"></script>
     <script src="js/clinic-solution-checkpoint.js?v=20260928.1"></script>
@@ -1592,11 +1611,13 @@ function sanitizeProtectedSegments(html) {
 }
 
 function formatQuestionForRender(rawContent, q) {
+    const sourceNumber = q?.id ?? q?._sourceQuestionNo;
+    const content = window.APRenderText?.stripLeadingQuestionNumber?.(rawContent, { id: sourceNumber }) ?? rawContent;
     return sanitizeProtectedSegments(
         normalizeQuestionNotes(
             normalizeViewBlocks(
                 normalizeQuestionTables(
-                    formatQuestionContent(wrapLatex(rawContent), q)
+                    formatQuestionContent(wrapLatex(content), q)
                 )
             )
         )

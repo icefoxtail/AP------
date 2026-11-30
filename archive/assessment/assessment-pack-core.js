@@ -378,10 +378,10 @@
     // ---- 출제 패널 -------------------------------------------------------------------------------------------
     // "AP 제출 QR 시험지 출력"(출제)은 Archive 2.0 출제 패널(archive2-assign.js)의 단원별(unit) 종류로 낸다.
     // 서버·요청 본문은 옛 모달(registerAssessmentClassExamAssignment)과 같다: 머리글 없는 POST /class-exam-assignments,
-    // MIXED:<키> + mixed_payload_json, pack_id·pack_hash. 옛 모달 길은 주소에 assign=legacy가 있을 때(또는 패널 스크립트가 없을 때) 그대로 쓴다.
+    // MIXED:<키> + mixed_payload_json, pack_id·pack_hash. 옛 모달 길은 패널 스크립트가 없을 때만 쓴다(?assign=legacy 스위치는 2026-11-29 폐지).
     function assignPanelAvailable() {
       const panel = win.Archive2Assign;
-      return Boolean(panel && typeof panel.open === 'function' && !(typeof panel.useLegacy === 'function' && panel.useLegacy(win.location.search)));
+      return Boolean(panel && typeof panel.open === 'function');
     }
     // 옛 모달이 보내던 mixed_payload_json과 같은 문항·meta(패널이 쪽당 문항 qpp를 meta에 더한다).
     async function loadAssignPayload(item) {

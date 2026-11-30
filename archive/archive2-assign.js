@@ -1535,9 +1535,6 @@
   }
 
   // ---- 화면 제어 --------------------------------------------------------------------------------------
-  const useLegacy = (search) => {
-    try { return new URLSearchParams(String(search || "")).get("assign") === "legacy"; } catch { return false; }
-  };
 
   let active = null;
   let ignorePop = false;
@@ -1731,6 +1728,6 @@
     CONTRACT, STORAGE_KEY, READ_TIMEOUT_MS, WRITE_TIMEOUT_MS, BATCH_TTL_MS,
     createModel, createBatchStore, createDoneStore, classifyError, friendlyMessage, normalizePapers, kstToday, dayLabel,
     groupIssuesByFile, createRecentCache, resetCaches: () => sharedRecent.reset(), HISTORY_LIMIT, HISTORY_TTL_MS,
-    render, renderHead, renderBody, renderFoot, open, useLegacy, handlePopState, isOpen, isBusy,
+    render, renderHead, renderBody, renderFoot, open, handlePopState, isOpen, isBusy,
   };
 });

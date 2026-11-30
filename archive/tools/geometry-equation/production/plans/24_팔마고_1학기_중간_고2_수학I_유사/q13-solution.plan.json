@@ -1,0 +1,37 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"X","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"P","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"6"},"angleDeg":{"kind":"integer","value":"60"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"Q","op":"TRANSLATE_POINT","inputs":["A"],"args":{"dx":{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"6"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"3"}]}]},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cO","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cA","op":"CIRCLE_CENTER_RADIUS","inputs":["A"],"args":{"radius":{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"6"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"3"}]}]}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["O","X","A","B","P","Q"],"hiddenPointNames":["X"],"hiddenPointStyle":"NONE","displayLines":[],"displayCircles":[],
+  "rightAngles":[{"id":"rtP","refs":["A","P","B"]}],
+  "displaySegments":[{"id":"sAQ","refs":["A","Q"]},{"id":"sQB","refs":["Q","B"]},{"id":"sAP","refs":["A","P"]},{"id":"sOP","refs":["O","P"]},{"id":"sPB","refs":["P","B"]}],
+  "planeMarks":{
+    "equalLengths":[{"id":"eAPQ","count":1,"segments":["sAQ","sAP"]}],
+    "dimensions":[{"id":"dAB","from":"A","to":"B","label":"12","side":"BELOW","style":"ARROW","factRole":"GIVEN"},{"id":"dAP","from":"A","to":"P","label":"6*sqrt(3)","side":"ABOVE","style":"ARROW","factRole":"DERIVED_INTERMEDIATE"}],
+    "angles":[{"id":"angleBOP","refs":["B","O","P"],"value":60,"label":"60","arcs":1,"side":"INNER","factRole":"DERIVED_INTERMEDIATE"},{"id":"anglePAQ","refs":["P","A","Q"],"value":30,"label":"30","arcs":1,"side":"INNER","factRole":"DERIVED_INTERMEDIATE"}],
+    "arcs":[
+      {"id":"aBP","circle":"cO","center":"O","from":"B","to":"P","side":"MINOR","highlight":true},
+      {"id":"aPA","circle":"cO","center":"O","from":"P","to":"A","side":"MINOR","highlight":false},
+      {"id":"aPQ","circle":"cA","center":"A","from":"P","to":"Q","side":"MINOR","highlight":true}
+    ]
+  },
+  "coordinateCanvas":{"width":720,"height":540},
+  "caption":"호 BP=2π, 반지름 OB=6으로 ∠BOP=60°, ∠PAQ=30°, AP=AQ=6√3이므로 부채꼴 APQ의 넓이는 9π이다.",
+  "accessibilityDescription":"반원의 중심 O, 중심각 60°, A에서의 각 30°, P에서의 직각, 길이 6√3인 AP와 같은 AQ 및 두 호가 표시된다.",
+  "sourceQuote":"반지름의 길이는 $6$이다",
+  "sourceConditions":[
+    {"id":"r","condition":"AB=12인 반원의 반지름 OB=6","mappedTo":["mathPlan.nodes[3]","mathPlan.nodes[6]","planeMarks.dimensions[0]"]},
+    {"id":"angles","condition":"호 BP=2π에서 중심각 BOP=60° 및 원주각 PAQ=30°","mappedTo":["planeMarks.angles[0]","planeMarks.angles[1]","planeMarks.arcs[0]"]},
+    {"id":"right","condition":"지름에 대한 원주각 APB=90°","mappedTo":"rightAngles[0]"},
+    {"id":"radius","condition":"AP=AQ=6√3, 부채꼴 중심 A","mappedTo":["planeMarks.equalLengths[0]","planeMarks.dimensions[1]","planeMarks.arcs[2]"]}
+  ],
+  "newVisualInformation":["60° 중심각·30° 원주각·P의 직각으로 연결된 반원 기하","부채꼴 반지름 AP=AQ=6√3과 호 PQ의 위치를 실제 도형 필드에 표시"]
+}

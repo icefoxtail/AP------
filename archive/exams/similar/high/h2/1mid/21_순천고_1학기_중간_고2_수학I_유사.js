@@ -624,7 +624,11 @@ window.questionBank = [
     "image": "assets/images/21_순천고_1학기_중간_고2_수학I_유사/q14-problem.svg",
     "imageAlt": "주어진 지수곡선 y=2^x−5, x축, 로그함수의 수직 점근선 x=4가 이루는 경계를 스케치한다. 내부 격자점 수나 경계 교점 값은 표시하지 않는다.",
     "imageCaption": "주어진 지수곡선 y=2^x−5, x축, 로그함수의 수직 점근선 x=4가 이루는 경계를 스케치한다. 내부 격자점 수나 경계 교점 값은 표시하지 않는다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "증가하는 지수곡선 y=2^x−5, x축과 세로 경계 x=4가 보이고 x=3에서 높이 3, x=4에서 높이 11인 정수 열의 끝이 표시된다.",
+    "solutionImageCaption": "증가하는 지수곡선 y=2^x−5, x축과 세로 경계 x=4가 보이고 x=3에서 높이 3, x=4에서 높이 11인 정수 열의 끝이 표시된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

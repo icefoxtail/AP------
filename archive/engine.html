@@ -125,7 +125,7 @@
     <script src="exam-display-title.js?v=20261123-korean-titles-1"></script>
     <script src="student-svg-refresh.js?v=1"></script>
     <script src="js/ap-table-engine.js?v=20261109-ap-table-1"></script>
-    <script src="render-text.js?v=20261121-question-spacing"></script>
+    <script src="render-text.js?v=20261129-solution-chunks-1"></script>
     <script src="print_image_optimizer.js?v=20261030.1"></script>
     <script src="render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
@@ -145,12 +145,12 @@
     })();
     </script>
     <script src="print-contract.js?v=20261009.1" onerror="console.warn('[render-authority] print contract 로드 실패 — legacy renderer 유지')"></script>
-    <script src="svg-accessibility.js?v=20261014.1"></script>
+    <script src="svg-accessibility.js?v=20261130.1"></script>
     <!-- 그림 이름 색인(data/svg-accessibility-index.js, 압축 1.4MB)은 정적으로 받지 않는다: 이 시험지의 그림 몇 개 분량 파일만 받고(svg-alt/<키>.json), 없거나 안 맞으면 예전처럼 전체를 받는다. 첫 문항을 그리기 전에 prepare()로 기다린다. -->
     <script src="svg-accessibility-lazy.js?v=20261124-lazy-1"></script>
     <script src="render-authority.js?v=20261014-svg-alt-1" onerror="console.warn('[render-authority] normalizer 로드 실패 — legacy renderer 유지')"></script>
     <script src="layout-authority.js?v=20261009.1" onerror="console.warn('[layout-authority] promotion bridge 로드 실패 — legacy pagination 유지')"></script>
-    <script src="layout-materializer.js?v=20261123-engine-robust-1"></script>
+    <script src="layout-materializer.js?v=20261129-answer-fit-1"></script>
     <script src="solution-render-executor.js?v=20261123-engine-robust-2" onerror="console.warn('[solution-render-executor] shared solution renderer 로드 실패 — legacy renderer 유지')"></script>
     <script src="answer-render-executor.js?v=20261029-sections-1" onerror="console.warn('[answer-render-executor] shared answer renderer 로드 실패 — legacy renderer 유지')"></script>
     <script src="layout-planner.js?v=20261129-layout-unify-1"></script>
@@ -170,6 +170,7 @@
     <script src="screen-runtime-adapter.js?v=20261124-svg-lazy-1"></script>
     <script src="print-runtime.js?v=20260906.2" onerror="console.warn('[print-runtime] readiness tracker 로드 실패 — existing transport 유지')"></script>
     <link rel="stylesheet" href="archive2-output-bar.css?v=20261116-polish-3">
+    <link rel="stylesheet" href="css/solution-shared.css?v=20261129-solution-1">
     <style>
         @import url('vendor/nanum-myeongjo/nanum-myeongjo.css');
         @font-face {
@@ -289,11 +290,6 @@
         .grid-col.sol-fullwidth-column { height: auto; min-height: 0; padding: 0 12px; overflow: visible; }
 
         .q-box { flex: 1; padding: 10px 0; border-bottom: none; display: flex; flex-direction: column; min-height: 0; overflow-x: visible; overflow-y: hidden; }
-        .q-box.sol-box { flex: none; border-bottom: 0.5px solid #eee; padding-bottom: 2.2em; margin-bottom: 2.2em; overflow: visible; }
-        .q-box.sol-box.sol-box-long { overflow: visible; padding-bottom: 1em; margin-bottom: 0; }
-        .sol-meta { background: #fdfdfd; padding: 8px; border: 1px solid #eee; border-radius: 3px; margin-top: 10px; }
-        .sol-ans { font-weight: bold; color: #dc2626; margin-bottom: 6px; }
-        .sol-exp { font-size: 8.5pt; line-height: 1.55; color: #333; }
         /* <p> in question/solution source is only a block line break: no default margins, no other styling. */
         .q-content p, .sol-exp p, [data-semantic-content] p { margin: 0; }
         /* 반폭 칸을 넘치는 해설은 전폭으로 올리지 않고 칸 안에서 줄바꿈·글자 단계 축소로 맞춘다(layout-materializer fitSolutionToNarrowColumn). 잘라 숨기지 않는다. */
@@ -323,14 +319,6 @@
         .q-box.sol-box[data-sol-shrink="4"] { zoom: 0.7; }
         .q-box.sol-box[data-sol-shrink="5"] { zoom: 0.6; }
         [data-ap-mjx-clip] mjx-stretchy-h > mjx-ext { contain: paint; }
-        .sol-sec-label { display: inline; margin: 0 3px 0 0; padding: 0; border-radius: 0; background: transparent; color: #111; font-weight: 700; font-size: inherit; }
-        .sol-chunk { display: inline; }
-        .sol-image-wrap { display: block; margin: 10px auto 2px; text-align: center; break-inside: avoid; page-break-inside: avoid; }
-        .sol-image-wrap img { display: block; width: auto; max-width: 100%; max-height: 180px; height: auto; margin: 0 auto; object-fit: contain; }
-        .sol-image-wrap.image-small img { max-width: 48%; max-height: 105px; }
-        .sol-image-wrap.image-medium img { max-width: 72%; max-height: 145px; }
-        .sol-image-wrap.image-large img { max-width: 92%; max-height: 180px; }
-        .sol-image-wrap.image-full img { max-width: 90%; max-height: 340px; }
         /* 2026-11-11 사용자 결정: 해설 SVG는 크기 등급(small/medium/large)과 무관하게 라벨이 읽히는 크기로 보인다.
            표시 폭 = 자연 폭 x 0.6(solution-render-executor.js가 쪽 나누기 전에 img 폭으로 지정), 칸 폭이 상한, 높이는 auto.
            아래 규칙은 그 스크립트가 못 돌아도 SVG가 105/145/180px 높이 상한에 눌리지 않게 하는 대비책이다(칸 폭까지, 높이 제한 없음).
@@ -1320,48 +1308,11 @@ function fitQuestionBox(box) {
 
 function makeSolutionHtmlChunks(html) {
     const host = document.createElement('div');
-    host.innerHTML = html || '';
-    const chunks = [];
-    const pushTextChunks = (text) => {
-        const source = String(text || '');
-        const parts = [];
-        // Complete TeX segments are pagination atoms, even above 260 characters.
-        // The final alternative consumes escapes outside math without treating
-        // an escaped dollar as an opening delimiter.
-        const mathOrEscape = /(\$\$(?:\\[\s\S]|(?!\$\$)[^\\])*?\$\$|\$(?:\\[\s\S]|[^\\$])*?\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])|\\[\s\S]/g;
-        let cursor = 0;
-        for (const match of source.matchAll(mathOrEscape)) {
-            if (!match[1]) continue;
-            parts.push(...source.slice(cursor, match.index).split(/(\s+)/), match[1]);
-            cursor = match.index + match[1].length;
-        }
-        parts.push(...source.slice(cursor).split(/(\s+)/));
-        let buf = '';
-        for (const part of parts) {
-            if ((buf + part).length > 260 && buf.trim()) {
-                const span = document.createElement('span');
-                span.textContent = buf;
-                chunks.push(span.outerHTML);
-                buf = part;
-            } else {
-                buf += part;
-            }
-        }
-        if (buf) {
-            const span = document.createElement('span');
-            span.textContent = buf;
-            chunks.push(span.outerHTML);
-        }
-    };
-    host.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-            pushTextChunks(node.textContent || '');
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'BR') chunks.push('<br>');
-            else chunks.push(node.outerHTML);
-        }
+    const span = document.createElement('span');
+    return APRenderText.makeSolutionHtmlChunks(html, {
+        parse: source => { host.innerHTML = source; return host.childNodes; },
+        wrapText: text => { span.textContent = text; return span.outerHTML; }
     });
-    return chunks.length ? chunks : [''];
 }
 
 function makeLongSolutionShell(sourceBox, qNo, continuation) {
@@ -2608,20 +2559,17 @@ function renderAnsLegacy(area, data, perPage = 40, ctx = null) {
     }
 }
 
-function answerPagesOverflow(area) {
-    return Array.from(area.querySelectorAll('.page')).some(page =>
-        page.querySelector('.page-body')?.scrollHeight > page.querySelector('.page-body')?.clientHeight + 2
-    );
-}
-
 async function fitAnswerPages(area, data, ctx = null) {
-    if (!answerPagesOverflow(area)) return;
-    for (const perPage of [32, 24, 16]) {
-        area.innerHTML = '';
-        renderAns(area, data, perPage, ctx);
-        await (ctx?.deps.typesetMath || typesetMath)('answer-refit', [area]);
-        if (!answerPagesOverflow(area)) return;
-    }
+    const fit = window.APArchiveLayoutMaterializer?.fitAnswerPages;
+    const render = perPage => renderAns(area, data, perPage, ctx);
+    const typeset = ctx?.deps.typesetMath || typesetMath;
+    if (fit) return fit(area, render, typeset);
+
+    // Keep the answer sheet printable if the shared layout file did not load.
+    if (!Array.from(area.querySelectorAll('.page .page-body')).some(body => body.scrollHeight > body.clientHeight + 2)) return;
+    area.innerHTML = '';
+    render(16);
+    await typeset('answer-refit', [area]);
 }
 
 // MathJax 로딩을 기다리되, 실패하거나 지연돼도 렌더를 막지 않는다.

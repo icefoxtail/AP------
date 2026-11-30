@@ -1,0 +1,59 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "5" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "2" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "5" }, { "kind": "integer", "value": "2" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "E", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "1" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "F", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "5" }, { "kind": "integer", "value": "1" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "G", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "H", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "3" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "I", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "1" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "J", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "1" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "K", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "2" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "L", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "2" }, { "kind": "integer", "value": "0" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "M", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "3" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "N", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "4" }, { "kind": "integer", "value": "3" } ] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [ { "kind": "integer", "value": "4" }, { "kind": "integer", "value": "1" } ] }, "outputType": "POINT", "factRole": "GIVEN" }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"],
+  "hiddenPointNames": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "top", "refs": ["A", "B"] },
+    { "id": "row1", "refs": ["C", "D"] },
+    { "id": "row2", "refs": ["E", "F"] },
+    { "id": "bottom", "refs": ["G", "H"] },
+    { "id": "col0", "refs": ["A", "G"] },
+    { "id": "col1", "refs": ["I", "J"] },
+    { "id": "col2", "refs": ["K", "L"] },
+    { "id": "col3", "refs": ["M", "H"] },
+    { "id": "col4", "refs": ["N", "O"] },
+    { "id": "col5", "refs": ["B", "F"] }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      { "id": "givenCount", "at": "A", "anchor": "NW", "text": "합동인 정사각형 13개", "labelKind": "TEXT", "factRole": "GIVEN" }
+    ]
+  },
+  "coordinateCanvas": { "width": 530, "height": 360 },
+  "caption": "위쪽 두 줄에는 다섯 칸씩, 아래쪽에는 왼쪽 세 칸이 이어진 정사각형 격자이다.",
+  "accessibilityDescription": "한 변이 같은 정사각형이 위쪽과 가운데 줄에 다섯 개씩 있고 가장 아래 줄에는 왼쪽부터 세 개가 있는 격자이다.",
+  "sourceQuote": "합동인 정사각형 13개로 이루어진 도형이 있다.",
+  "sourceConditions": [
+    { "id": "equal_squares", "condition": "한 칸의 변을 1로 놓고 모든 수평·수직 격자선의 간격을 같게 구성하며 문제에서 주어진 13개를 글로도 표시한다.", "mappedTo": ["mathPlan.nodes[0].args.coordinates", "mathPlan.nodes[1].args.coordinates", "mathPlan.nodes[6].args.coordinates", "displaySegments[0]", "displaySegments[4]", "planeMarks.textLabels[0]"] },
+    { "id": "five_top", "condition": "첫째·둘째 줄은 가로 5칸이고 두 줄의 경계가 끊기지 않는다.", "mappedTo": ["displaySegments[0]", "displaySegments[1]", "displaySegments[2]", "displaySegments[8]", "displaySegments[9]"] },
+    { "id": "three_bottom", "condition": "셋째 줄은 왼쪽 세 칸만 있고 오른쪽 두 칸의 선은 없다.", "mappedTo": ["mathPlan.nodes[7].args.coordinates", "displaySegments[3]", "displaySegments[4]", "displaySegments[5]", "displaySegments[6]", "displaySegments[7]"] }
+  ],
+  "newVisualInformation": [
+    "기존 HTML 격자의 윗줄 5칸·가운데 줄 5칸·아랫줄 3칸 배치를 공식 평면도형 선분으로 재현한다.",
+    "길이가 같은 13칸의 테두리와 발문에 이미 주어진 정사각형 13개만 표기하고, 직사각형의 개수나 풀이용 선택 영역은 표시하지 않는다."
+  ]
+}

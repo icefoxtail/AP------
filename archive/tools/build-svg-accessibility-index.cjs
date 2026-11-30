@@ -191,7 +191,7 @@ function recordFromCurrentSvg(use, repoRoot, options = {}) {
 }
 
 // 관리 행(매니페스트에 사람이 확인해 박아 둔 행)의 값이 현재 그림과 달라진 경우를 가르는 오류 코드. 그림은 계속 고쳐지므로 이 불일치는 등록·배포를 막지 않는다.
-const STALE_MANAGED_ROW_RE = /^(SVG_ACCESSIBILITY_HASH_MISMATCH|SVG_ACCESSIBILITY_METADATA_MISMATCH|SVG_ACCESSIBILITY_METADATA_MISSING)(:|$)/;
+const STALE_MANAGED_ROW_RE = /^(SVG_ACCESSIBILITY_HASH_MISMATCH|SVG_ACCESSIBILITY_METADATA_MISMATCH|SVG_ACCESSIBILITY_METADATA_MISSING|SVG_ACCESSIBILITY_SUBSTITUTE_FOR_ENGINE_SVG)(:|$)/;
 const MANAGED_ROW_STALE = 'SVG_ACCESSIBILITY_MANAGED_ROW_STALE';
 
 // 관리 행을 검증하되, 해시·title·desc가 현재 SVG와 다르면 던지지 않고 현재 SVG에서 다시 만든 행을 쓴다(관리 행이 아닌 그림과 같은 경로).
@@ -264,7 +264,14 @@ function productionRows(manifest, repoRoot, scopeOptions) {
   // --base에 없던 경로(새 파일)인가. 옛 엔진이 표기 없이 낸 그림이 있는 신규 경로 표지는 새 파일일 때만 엔진 산출물로 본다.
   const isNewPath = createBaseAssetLookup(repoRoot, scope.baseRef);
   for (const assetRef of scope.changedSvgRefs) {
-    const bytes = fs.readFileSync(path.resolve(repoRoot, 'archive', assetRef));
+    let bytes;
+    try {
+      bytes = fs.readFileSync(path.resolve(repoRoot, 'archive', assetRef));
+    } catch (error) {
+      // Deleted paths have no text to scan. Current source and manifest bindings are validated below.
+      if (error.code === 'ENOENT') continue;
+      throw error;
+    }
     assertSvgStudentLanguage(bytes.toString('utf8'), { assetRef, advisory, newPath: () => isNewPath(assetRef) });
   }
   const byKey = new Map();

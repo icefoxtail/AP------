@@ -1,0 +1,25 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "constructions": [
+      {"id": "cQ", "center": "A", "radius": {"value": "sqrt(2)"}, "arc": {"side": "RIGHT"}, "hits": [{"id": "Q", "branch": "RIGHT"}], "source": {"grid": true, "from": [2, 0], "to": [3, 1], "toName": "C"}},
+      {"id": "cP", "center": "B", "radius": {"value": "sqrt(2)"}, "arc": {"side": "LEFT"}, "hits": [{"id": "P", "branch": "LEFT"}], "source": {"grid": true, "from": [3, 0], "to": [2, 1], "toName": "D"}}
+    ],
+    "rows": [{"kind": "POINTS", "band": false, "points": [
+      {"id": "P", "value": "3-sqrt(2)", "showValue": false},
+      {"id": "A", "value": "2"},
+      {"id": "B", "value": "3"},
+      {"id": "Q", "value": "2+sqrt(2)", "showValue": false}
+    ]}]
+  },
+  "caption": "2와 3을 밑변으로 하는 한 변 1의 정사각형 ABCD와 대각선 반지름의 교점 P, Q.",
+  "accessibilityDescription": "수직선의 2에 A, 3에 B가 있고, 그 위로 정사각형의 나머지 꼭짓점 D와 C가 있다. A에서 대각선 AC 길이를 오른쪽 원호에 옮겨 Q를, B에서 대각선 BD 길이를 왼쪽 원호에 옮겨 P를 나타낸다. P와 Q의 값은 쓰지 않았다.",
+  "sourceConditions": [
+    {"id": "base", "condition": "AB=1, A의 값 2, B의 값 3", "mappedTo": ["numberLine.rows[0].points[1]", "numberLine.rows[0].points[2]"]},
+    {"id": "diagonals", "condition": "AC=BD=√2인 한 변 1의 정사각형", "mappedTo": ["numberLine.constructions[0].source", "numberLine.constructions[1].source"]},
+    {"id": "AQ", "condition": "AQ=AC이고 Q는 A의 오른쪽", "mappedTo": ["numberLine.constructions[0].radius", "numberLine.constructions[0].hits[0]"]},
+    {"id": "BP", "condition": "BP=BD이고 P는 B의 왼쪽", "mappedTo": ["numberLine.constructions[1].radius", "numberLine.constructions[1].hits[0]"]}
+  ],
+  "newVisualInformation": ["작도 모눈의 한 변 1과 두 대각선 길이에 대응하는 원호가 표시된다.", "발문에서 구해야 하는 P와 Q의 좌표 및 정답 선택지의 합은 비표시한다."]
+}

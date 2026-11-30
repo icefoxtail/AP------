@@ -966,6 +966,159 @@
         };
     }
 
+    // ---- 유사 문항 더하기 (APMS 출력 센터의 유사 추천 → 원본 확인 → 인쇄 문항). 아카이브 출제 화면도 같은 계산을 부른다. ----
+    // 학생별 목표 계산. wrongRows는 buildStudentWrongItems의 결과(오답 있는 학생만 나온다).
+    // 틀린 문항이 0개인 학생은 'skip', 목표 이상이면 'full'(유사 없이), 그 밖에는 'need'(need = 목표 - 틀린 수, 최대 400).
+    function planBatchTargets(targetCount, wrongRows = [], studentIds = []) {
+        const target = Math.floor(Number(targetCount));
+        const wrongByStudent = new Map((Array.isArray(wrongRows) ? wrongRows : [])
+            .map(row => [String(row.studentId), Array.isArray(row.wrongItems) ? row.wrongItems.length : 0]));
+        return (Array.isArray(studentIds) ? studentIds : []).map(String).map(studentId => {
+            const wrongCount = wrongByStudent.get(studentId) || 0;
+            if (wrongCount < 1) return { studentId, wrongCount: 0, need: 0, kind: 'skip' };
+            const need = target - wrongCount;
+            if (!(need >= 1)) return { studentId, wrongCount, need: 0, kind: 'full' };
+            return { studentId, wrongCount, need: Math.min(400, need), kind: 'need' };
+        });
+    }
+
+    // 끝 요약 한 줄. pickedByStudent: { 학생id: 담은 유사 개수 }, failedIds: 추천·원본 확인이 실패한 학생 id.
+    function batchSummaryText(targetCount, plan = [], pickedByStudent = {}, failedIds = []) {
+        const target = Math.floor(Number(targetCount));
+        const active = plan.filter(row => row.kind !== 'skip');
+        const skipped = plan.length - active.length;
+        const failed = new Set((failedIds || []).map(String));
+        const reached = row => row.kind === 'full' || row.wrongCount + Number(pickedByStudent[row.studentId] || 0) >= target;
+        const filled = active.filter(reached).length;
+        const short = active.length - filled;
+        const failedShort = active.filter(row => !reached(row) && failed.has(row.studentId)).length;
+        return `${active.length}명 중 ${filled}명 목표 채움${short ? `, ${short}명은 유사 부족` : ''}`
+            + (failedShort ? ` (${failedShort}명은 오류로 못 채움)` : '')
+            + (skipped ? ` · 틀린 문항이 없는 ${skipped}명은 뺌` : '');
+    }
+
+    // 유사 추천 문항이 어느 틀린 문항의 유사인지(기준 문항 UID가 그 학생의 틀린 문항 중 하나일 때) 찾는다. 못 찾으면 null.
+    function findSimilarBase(candidate, baseItems = []) {
+        const baseUid = String(candidate?.recommendationReason?.baseQuestionUid || '');
+        if (!baseUid) return null;
+        const base = (Array.isArray(baseItems) ? baseItems : []).find(item => String(item?.sourceQuestionUid || '') === baseUid);
+        const questionNo = base ? Number(base.questionNo) : 0;
+        if (!base || !(questionNo > 0)) return null;
+        return { examTitle: String(base.examTitle || ''), questionNo };
+    }
+
+    // 원본 확인(VERIFIED)된 추천 후보 하나를 payload 문항으로 만든다. 확인이 안 됐거나 원본 위치가 모자라면 null.
+    // ctx.getArchiveDisplayTitle(file): 시험지 제목. ctx.metaFields: 후보에 canonicalMetaFields가 없을 때 쓸 Meta 칸 목록.
+    function buildRecommendationPrintItem(ctx, candidate, baseItems = [], verification = null) {
+        const record = verification?.record;
+        if (verification?.status !== 'VERIFIED' || !record) return null;
+        const projectionVersion = verification.projectionVersion || '';
+        const sourceFile = normalizeArchiveFile(record.sourceFile || candidate.sourceArchiveFile || '');
+        const sourceQuestionNo = record.sourceQuestionNo ?? candidate.sourceQuestionNo ?? null;
+        const sourceOrdinal = Number(record.sourceOrdinal || candidate.sourceQuestionOrdinal || 0);
+        const sourceUid = String(record.questionUid || candidate.sourceQuestionUid || '');
+        if (!sourceFile || !sourceOrdinal || !sourceUid || sourceQuestionNo == null) return null;
+        const canonicalMetaFields = Array.isArray(candidate.canonicalMetaFields)
+            ? candidate.canonicalMetaFields
+            : [...new Set(Array.isArray(ctx?.metaFields) ? ctx.metaFields : [])];
+        const title = (typeof ctx?.getArchiveDisplayTitle === 'function' ? ctx.getArchiveDisplayTitle(sourceFile) : '') || 'Archive 2.0 문항';
+        const similarOf = findSimilarBase(candidate, baseItems);
+        return {
+            examKey: `recommendation|${sourceUid}`,
+            ...(similarOf ? { similarOf } : {}),
+            examTitle: candidate.followUpMode === 'same_uid' ? `같은 UID 재연습 · ${title}`
+                : candidate.followUpMode === 'similar_uid' ? `다른 유사문항 · ${title}` : `유사 추천 · ${title}`,
+            examDate: '',
+            archiveFile: sourceFile,
+            questionNo: sourceQuestionNo,
+            displayArchiveFile: sourceFile,
+            displayQuestionNo: sourceQuestionNo,
+            sourceArchiveFile: sourceFile,
+            sourceQuestionNo,
+            sourceQuestionOrdinal: sourceOrdinal,
+            sourceQuestionUid: sourceUid,
+            sourceIdentityStatus: 'VERIFIED',
+            sourceIntegrityStatus: record.sourceIntegrityStatus,
+            sourceStatus: record.sourceStatus,
+            sourceFingerprint: record.sourceFingerprint,
+            sourceContentVerificationStatus: 'VERIFIED',
+            currentSourceJsSha256: record.currentSourceJsSha256 || '',
+            canonicalProjectionVersion: projectionVersion,
+            sourceVerification: candidate.sourceVerification || {
+                status: 'VERIFIED',
+                sourceArchiveFile: sourceFile,
+                sourceQuestionUid: sourceUid,
+                sourceQuestionOrdinal: sourceOrdinal,
+                sourceQuestionNo,
+                sourceFingerprint: record.sourceFingerprint,
+                currentSourceJsSha256: record.currentSourceJsSha256 || '',
+                canonicalProjectionVersion: projectionVersion
+            },
+            metadataJson: candidate.metadataJson || null,
+            metadataRevision: candidate.metadataRevision || record.metadataRevision || null,
+            metadataHash: candidate.metadataHash || null,
+            metadataContentHash: candidate.metadataContentHash || null,
+            metadataSnapshotStatus: candidate.metadataSnapshotStatus || 'CAPTURED',
+            sourceOriginRefs: [],
+            recommendationReason: candidate.recommendationReason || {},
+            canonicalMeta: candidate.canonicalMeta || {},
+            canonicalMetaFields,
+            legacyDifficulty: candidate.legacyDifficulty || {},
+            difficultyBucket: candidate.difficultyBucket ?? null,
+            wrongCount: 0,
+            totalCount: 0,
+            correctRate: null,
+            wrongStudents: []
+        };
+    }
+
+    // 학생 모드 payload의 학생마다 고른 추천 문항을 틀린 문항 뒤에 붙인다(그 학생의 틀린 문항과 같은 UID는 뺀다).
+    // getSelectedItems(studentId) → 후보 배열, getVerification(studentId, candidate) → { status, record, projectionVersion }.
+    // payload를 고쳐 쓰고 { addedCount, addedByStudent }를 돌려준다. recommendationInfo는 부르는 쪽이 붙인다.
+    function appendRecommendationItems(ctx, payload, getSelectedItems, getVerification) {
+        let addedCount = 0;
+        const addedByStudent = {};
+        if (!payload || payload.mode !== 'student') return { addedCount, addedByStudent };
+        (payload.students || []).forEach(student => {
+            const studentId = String(student.studentId || '');
+            const existing = new Set((student.wrongItems || []).map(item => String(item.sourceQuestionUid || '')).filter(Boolean));
+            const additions = (getSelectedItems(studentId) || [])
+                .filter(item => !existing.has(String(item.sourceQuestionUid || '')))
+                .map(item => buildRecommendationPrintItem(ctx, item, student.wrongItems, getVerification(studentId, item)))
+                .filter(Boolean);
+            if (!additions.length) return;
+            student.wrongItems = [...(student.wrongItems || []), ...additions];
+            student.recommendedItemCount = additions.length;
+            addedCount += additions.length;
+            addedByStudent[studentId] = additions.length;
+        });
+        return { addedCount, addedByStudent };
+    }
+
+    // 학생마다 원본 확인을 차례로 돌린다. 한 학생이 실패해도 그 학생만 failedIds에 넣고 이어간다.
+    // verifyGroup(group, index) → 담은 개수. hooks.shouldStop()이 true면 null(화면이 바뀜).
+    async function verifyPerStudent(groups, verifyGroup, hooks = {}) {
+        const pickedByStudent = {};
+        const failedIds = [];
+        const list = Array.isArray(groups) ? groups : [];
+        const stopped = () => typeof hooks.shouldStop === 'function' && hooks.shouldStop();
+        for (let index = 0; index < list.length; index++) {
+            if (stopped()) return null;
+            const studentId = String(list[index]?.studentId || '');
+            try {
+                const picked = await verifyGroup(list[index], index);
+                if (stopped()) return null;
+                pickedByStudent[studentId] = Number(picked) || 0;
+            } catch (error) {
+                failedIds.push(studentId);
+                if (typeof hooks.onError === 'function') hooks.onError(list[index], error);
+            }
+            if (typeof hooks.onProgress === 'function') hooks.onProgress(index + 1, list.length);
+            if (typeof hooks.yieldTurn === 'function') await hooks.yieldTurn();
+        }
+        return { pickedByStudent, failedIds };
+    }
+
     return {
         ASSIGNMENT_FROM_DATE,
         normalizeArchiveFile,
@@ -1007,6 +1160,12 @@
         buildClassWrongItems,
         buildPayload,
         buildWrongClinicTargets,
-        buildWrongClinicRequest
+        buildWrongClinicRequest,
+        planBatchTargets,
+        batchSummaryText,
+        findSimilarBase,
+        buildRecommendationPrintItem,
+        appendRecommendationItems,
+        verifyPerStudent
     };
 }));

@@ -255,7 +255,11 @@ window.questionBank = [
     "image": "assets/images/21_신흥중_2학기_중간_중3_수학/q4-problem.svg",
     "imageAlt": "원본 정육면체 ABCD-EFGH의 모서리 6, 숨은 모서리 점선, AE·EG·AG 대각선 및 ∠AGE=x(입체 꼭짓점·각 엔진 미지원)",
     "imageCaption": "원본 정육면체 ABCD-EFGH의 모서리 6, 숨은 모서리 점선, AE·EG·AG 대각선 및 ∠AGE=x(입체 꼭짓점·각 엔진 미지원)",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_수학/q04-solution.svg",
+    "solutionImageAlt": "정육면체의 대각선 단면 △AEG: AE=6·EG=6√2·AG=6√3 및 E 직각과 G의 x각",
+    "solutionImageCaption": "정육면체의 대각선 단면 △AEG: AE=6·EG=6√2·AG=6√3 및 E 직각과 G의 x각",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -426,7 +430,11 @@ window.questionBank = [
     "primaryMethod": "내심의 각120=90+A/2에서 A60,B30을 정한 뒤 요청된 특수각식에 대입한다.",
     "decisiveStep": "내심의 각120=90+A/2에서 A60,B30을 정한 뒤 요청된 특수각식에 대입한다.",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_수학/q07-solution.svg",
+    "solutionImageAlt": "∠BIC=120°에서 ∠A60°·∠B30°를 구하되 내심의 이등분선과 C 직각 유지",
+    "solutionImageCaption": "∠BIC=120°에서 ∠A60°·∠B30°를 구하되 내심의 이등분선과 C 직각 유지",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -1048,7 +1056,11 @@ window.questionBank = [
     "primaryMethod": "두 접선과 중심의 합동 관계로 외점각을30°씩 나누고 접점수직삼각형에서 OA=18tan30을 구한다.",
     "decisiveStep": "두 접선과 중심의 합동 관계로 외점각을30°씩 나누고 접점수직삼각형에서 OA=18tan30을 구한다.",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_수학/q17-solution.svg",
+    "solutionImageAlt": "OP 이등분선으로 접선과 30° 직각삼각형 분해, 반지름 OA=6√3",
+    "solutionImageCaption": "OP 이등분선으로 접선과 30° 직각삼각형 분해, 반지름 OA=6√3",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1241,7 +1253,11 @@ window.questionBank = [
     "primaryMethod": "직각삼각형BCD에서 CD6을 구한 뒤 외접사각형 대변합으로 AB를 구한다.",
     "decisiveStep": "직각삼각형BCD에서 CD6을 구한 뒤 외접사각형 대변합으로 AB를 구한다.",
     "curriculumKey": "2015",
-    "courseKey": "M3-2"
+    "courseKey": "M3-2",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_수학/q20-solution.svg",
+    "solutionImageAlt": "직각 BCD의 CD=6, 접선 사각형의 AB+CD=AD+BC로 AB=7",
+    "solutionImageCaption": "직각 BCD의 CD=6, 접선 사각형의 AB+CD=AD+BC로 AB=7",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

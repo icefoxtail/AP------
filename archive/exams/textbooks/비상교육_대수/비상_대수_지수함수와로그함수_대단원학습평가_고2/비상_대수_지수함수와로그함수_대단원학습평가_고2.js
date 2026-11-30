@@ -295,7 +295,11 @@ window.questionBank = [
     "image": "assets/images/비상_대수_지수함수와로그함수_대단원학습평가_고2/q10-problem.svg",
     "imageAlt": "지수함수 y=2^x와 로그함수 y=log_2 x, 점선으로 표시한 a, b, c, d의 대응 관계.",
     "imageCaption": "지수함수 y=2^x와 로그함수 y=log_2 x, 점선으로 표시한 a, b, c, d의 대응 관계.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_대단원학습평가_고2/q10-solution.svg",
+    "solutionImageAlt": "지수곡선과 로그곡선에 연결된 세 지점의 수평·수직 점선, 축의 a=1, b=4, c=2, d=16 관계를 보여 준다.",
+    "solutionImageCaption": "지수곡선과 로그곡선에 연결된 세 지점의 수평·수직 점선, 축의 a=1, b=4, c=2, d=16 관계를 보여 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,

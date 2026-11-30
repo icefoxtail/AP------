@@ -440,7 +440,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_제일고_1학기_중간_고2_수학I_유사/q10-solution.svg",
+    "solutionImageAlt": "풀이에서 n=4를 대입한 첫 네 주기의 예시. f(2k)=0, f(2k+1)=3인 삼각파와 y=log₄(x)가 각 정수 사이에서 만나는 관계를 보여 준다.",
+    "solutionImageCaption": "풀이에서 n=4를 대입한 첫 네 주기의 예시. f(2k)=0, f(2k+1)=3인 삼각파와 y=log₄(x)가 각 정수 사이에서 만나는 관계를 보여 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
