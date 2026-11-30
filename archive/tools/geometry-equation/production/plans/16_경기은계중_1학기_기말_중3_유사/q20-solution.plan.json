@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -1,
+      16
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=-x^2+6x+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "14",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "제1사분면 꼭짓점 (3,14)의 아래로 열린 그래프.",
+  "accessibilityDescription": "y=-x²+6x+5는 꼭짓점 (3,14)에서 최댓값 14를 갖고 y절편은 5이다.",
+  "sourceQuote": "이차함수 $y = -x^2 + 2mx + 5$의 최댓값이 $14$이고",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "최댓값 14, m=3에서 y=-(x-3)²+14",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "y=-x²+6x+5는 꼭짓점 (3,14)에서 최댓값 14를 갖고 y절편은 5이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "m=±3 중 꼭짓점이 제1사분면에 있는 m=3만 남는 이유"
+  ]
+}
