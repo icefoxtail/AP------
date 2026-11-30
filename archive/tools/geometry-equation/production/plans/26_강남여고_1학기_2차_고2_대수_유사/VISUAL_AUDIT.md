@@ -79,3 +79,10 @@
 | q22 S | `[서술형 1] 삼각형 $ABC$에 대하여` |
 
 - **병합 판단:** #3873의 q05-S lint·정적 검산은 후속 PASS지만 실제 렌더/시각 패리티가 없어 **Draft 유지**. #3342의 기존 계획 6개에 lint·렌더 PASS를 임의로 이월하지 않는다. 병합·원격 blob 확인은 아직 수행하지 않았다.
+
+## 고정 Chromium production 후속 실측 (2026-11-30, main `bc722cb` 기준)
+
+- 기존 #3342 소유 계획 **강남여고 6개**를 원 PR 변경 경로로 구분하고 보존했다. 원문 `sourceQuote`를 #3342에 보완한 뒤 공식 shallow/full lint **각 6 OK / 0 FAIL / 0 SKIP**를 직접 실행했다. `mappedTo`, `newVisualInformation`은 유지하고 수학 관계를 재검산했다.
+- NotoSansKR.ttf 잠금 해시 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`, 실제 Chromium **158.0.8127.0**에서 공식 `production/render-plan.mjs`로 6축을 렌더했다. 최초 q11-S는 `LAYOUT_INVENTORY_INCOMPLETE: O-name`으로 실패했다. 원의 세 구간에 대응하는 90°/120°/150° 표기를 중심부 호에서 바깥 원호 라벨로 옮기고 캔버스를 720×600으로 조정한 수정본이 **ARCHIVE_BOUND**로 재검증되었다. 그 외 5개도 **ARCHIVE_BOUND**. 최종 **6/6**.
+- 각 계획의 공식 Capture `protectedParity`, network/asset/bank/naturalSize/displayScale/layout, **PC 학생 해설 화면 및 390px phone**이 모두 PASS. 실제 캡처를 육안 대조하여 삼각형·원호·사인 곡선의 선/보조선/라벨을 확인했다. #3342 최종 13개 blob 중 해당 6개 **원격 SHA 6/6 MATCH** (q11 수정 커밋 `6b17b1f01e55adbea6f3203f894b92f2f85e4d8d`).
+- **범위 한계:** 공식 `render-plan.mjs`의 Archive 대상은 `SOLUTION_VISUAL`이므로 `q03-problem`, `q20-problem`의 실제 문제 화면 배치·정답 선공개 문제 여부는 별도 문제축 실물 검수 **NOT_RUN**. 현장 게시/`qualification`도 **NOT_RUN**. 기존 시험지 JS/SVG, 엔진, Windows 큐 변경 없음. 이 두 문제축 게이트 없이 #3342를 최종 출판 PASS로 선언하지 않는다.
