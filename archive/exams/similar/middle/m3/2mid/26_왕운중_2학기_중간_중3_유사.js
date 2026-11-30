@@ -434,7 +434,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "원의 중심 O에서 정팔각형의 여덟 꼭짓점으로 선분을 그어 여덟 삼각형으로 나누었다. 원의 지름 전체는 16이고, 각 중심각은 45도이다.",
+    "solutionImageCaption": "지름 16인 원에 내접한 정팔각형을 중심 O에서 여덟 개의 삼각형으로 나눈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -487,7 +492,12 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
     "image": "assets/images/26_왕운중_2학기_중간_중3_유사/q10-problem.svg",
     "imageAlt": "원점 O에서 제2사분면을 지나는 직선 AB에 내린 수선의 발 H와 OH=3, 각 BAO=α를 나타낸 그림.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q10-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "좌표평면에서 A는 음의 x축 위, B는 양의 y축 위이며 직선 AB가 두 점을 지난다. 원점 O에서 AB에 내린 수선의 발은 H이고 OH=3, OA=5, OB=15/4이다. A의 각은 α이다.",
+    "solutionImageCaption": "직선 AB와 원점에서 내린 수선 OH=3, 계산한 OA=5와 OB=15/4를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -536,7 +546,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AC는 30m, BC는 50m이고 두 변이 만나는 각 ACB는 60도이다. 계산한 반대편 변 AB의 길이는 10√19m로 표시되어 있다.",
+    "solutionImageCaption": "AC=30m, BC=50m, ∠ACB=60°인 삼각형에서 AB=10√19m이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -584,7 +599,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q12-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 A′은 BA 위에 있어 BA′=0.8BA이고 C′은 BC의 연장선 위에 있어 BC′=1.2BC이다. 삼각형 A′BC′는 삼각형 ABC와 각 B를 공유한다.",
+    "solutionImageCaption": "BA′=0.8BA, BC′=1.2BC이므로 공통 각 B를 이용하면 새 삼각형의 넓이는 0.96S이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -682,7 +702,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD를 접은 그림에서 Q로부터 AD에 내린 수선의 발은 H이고 PH=1, QH=5, PQ=√26이며 각 CPQ는 x이다.",
+    "solutionImageCaption": "직사각형 ABCD를 접은 그림에서 Q로부터 AD에 내린 수선의 발은 H이고 PH=1, QH=5, PQ=√26이며 각 CPQ는 x이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -731,7 +756,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "좌표평면에서 직각삼각형 OAB의 OA=12, AB=5, OB=13이고 B는 선분 AC의 중점이다.",
+    "solutionImageCaption": "좌표평면에서 직각삼각형 OAB의 OA=12, AB=5, OB=13이고 B는 선분 AC의 중점이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -779,7 +809,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "중심 O인 원의 두 현은 각각 16이고 반지름은 10이다. 중심에서 각 현에 내린 수선의 길이를 각각 6과 x로 나타냈다.",
+    "solutionImageCaption": "중심 O인 원의 두 현은 각각 16이고 반지름은 10이다. 중심에서 각 현에 내린 수선의 길이를 각각 6과 x로 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -827,7 +862,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "중심 O인 원의 현 AB와 AC에 중심에서 수선을 내렸다. 두 현의 길이는 같고 각 ABC는 63°, 각 BAC는 x이다.",
+    "solutionImageCaption": "중심 O인 원의 현 AB와 AC에 중심에서 수선을 내렸다. 두 현의 길이는 같고 각 ABC는 63°, 각 BAC는 x이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -876,7 +916,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q18-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "중심 O인 원에 외부의 점 P에서 그은 두 접선의 접점은 A와 B이다. OA=4, PA=PB이고 각 APB는 60°이다.",
+    "solutionImageCaption": "중심 O인 원에 외부의 점 P에서 그은 두 접선의 접점은 A와 B이다. OA=4, PA=PB이고 각 APB는 60°이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -971,7 +1016,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "가로 12 cm, 세로 8 cm인 직사각형 ABCD의 세 변에 원 O가 접하고 선분 DE도 원에 접한다. 변 BC 위 점 E에서 C까지의 길이는 6 cm이다.",
+    "solutionImageCaption": "왕운중 20번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1013,7 +1063,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 안의 원 O가 세 변 AB, BC, CA에 각각 D, E, F에서 접한다. AB는 12 cm, BE는 7 cm, BC는 13 cm이다.",
+    "solutionImageCaption": "왕운중 21번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -1056,7 +1111,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "사각형 ABCD가 선분 BD로 두 삼각형으로 나뉜다. 각 ABD는 직각, 각 DAB는 60°, 각 BDC는 30°이고 AD는 12 cm, DC는 10 cm이다.",
+    "solutionImageCaption": "왕운중 22번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1099,6 +1159,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q23-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "측정자의 시선과 수평선이 30°, 시선과 수직선이 60°를 이룬다. 측정자와 나무 사이의 수평거리는 12 m, 눈높이는 1.5 m이다.",
+    "solutionImageCaption": "왕운중 23번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   }
 ];
