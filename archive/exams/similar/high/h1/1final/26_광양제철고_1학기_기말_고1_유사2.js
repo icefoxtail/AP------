@@ -758,7 +758,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_광양제철고_1학기_기말_고1_유사2_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_광양제철고_1학기_기말_고1_유사2/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_광양제철고_1학기_기말_고1_유사2/q14-solution.svg",
+    "solutionImageAlt": "원래 직사각형은 가로 8, 세로 12이고 대각선은 4√13이다. 가로를 4 줄이고 세로를 4 늘린 새 직사각형은 가로 4, 세로 16이다.",
+    "solutionImageCaption": "직사각형 ABCD는 8×12이고 대각선은 4√13이다. 가로를 4 줄이고 세로를 4 늘린 A′B′C′D′는 4×16이므로 넓이는 64이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
