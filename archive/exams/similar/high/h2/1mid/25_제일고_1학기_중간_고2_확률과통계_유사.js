@@ -132,7 +132,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_중간_고2_확률과통계_유사/q03-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_중간_고2_확률과통계_유사/q3-solution.svg",
+    "solutionImageAlt": "원탁의 여덟 자리 중 A와 B가 서로 마주 보는 자리에 있고 그 사이를 점선으로 연결한 예시이다. 다른 여섯 자리에는 이름을 쓰지 않았다.",
+    "solutionImageCaption": "8명이 원탁에 앉는 한 배치에서 A와 B는 지름의 양 끝처럼 마주 본다. 나머지 여섯 자리는 점으로만 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,

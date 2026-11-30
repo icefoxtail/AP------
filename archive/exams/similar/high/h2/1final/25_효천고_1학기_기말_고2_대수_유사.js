@@ -618,7 +618,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q14-solution.svg",
+    "solutionImageAlt": "원 위의 A·B·C·D를 잇는 사각형과 대각선 AC를 보인다. 네 변의 길이 표식과 B·D의 맞은편 각도 표식이 표시되어 있다.",
+    "solutionImageCaption": "원에 내접한 사각형 ABCD와 대각선 AC를 보인다. AB=2, BC=3, CD=4, DA=5의 길이 표식과 ∠B=θ, ∠D=180°−θ를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

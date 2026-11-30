@@ -716,7 +716,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-103",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q16-solution.svg",
+    "solutionImageAlt": "첫 한 주기 사인 곡선과 위아래 두 수평선이 각각 두 곳에서 교차하고 두 교점 쌍이 봉우리와 골을 중심으로 대칭이다.",
+    "solutionImageCaption": "해설의 k=48과 대표 높이 a=1/2일 때 첫 주기에서 y=a 및 y=−a와 각각 두 점에서 만난다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 17,
@@ -761,7 +766,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_기말_고2_대수_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_기말_고2_대수_유사/q17-solution.svg",
+    "solutionImageAlt": "반지름 4의 반원과 중심 O에서 이어진 선분, 호 BC의 분할점 D와 E 및 직각 COD가 표시되어 있다.",
+    "solutionImageCaption": "해설에서 반지름 4, 중심각 COD=90°를 얻고 호 BD, DE, EC의 순서를 확인한 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
