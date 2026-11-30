@@ -73,9 +73,21 @@
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "일정한 압력에서 온도가 $15\\,^{\\circ}\\mathrm{C}$일 때 부피가 $48\\,\\mathrm{L}$이고, 온도가 $27\\,^{\\circ}\\mathrm{C}$일 때 부피가 $50\\,\\mathrm{L}$인 어떤 기체가 있다. 이 기체의 온도가 $x\\,^{\\circ}\\mathrm{C}$일 때 부피를 $y\\,\\mathrm{L}$라 하고, $x$와 $y$ 사이의 관계를 그래프로 나타내면 아래 그림과 같다. 온도가 $36\\,^{\\circ}\\mathrm{C}$일 때, 이 기체의 부피는 몇 $\\mathrm{L}$인가? (3.8점)",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "id": "givenTemperatures",
+      "condition": "15도에서 48L, 27도에서 50L이므로 기울기는 1/6, 절편은 91/2이다.",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "requestedTemperature",
+      "condition": "36도에서의 부피는 91/2+36/6=103/2=51.5L이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "온도가 $36\\,^{\\circ}\\mathrm{C}$일 때"
 }
