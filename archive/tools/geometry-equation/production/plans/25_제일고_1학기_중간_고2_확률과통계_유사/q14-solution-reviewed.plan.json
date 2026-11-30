@@ -1,0 +1,28 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {"x":1,"y":1},{"x":1,"y":2},{"x":1,"y":3},{"x":1,"y":4},{"x":1,"y":5},
+      {"x":2,"y":1},{"x":2,"y":2},{"x":2,"y":3},{"x":2,"y":4},
+      {"x":3,"y":1},{"x":3,"y":2},{"x":3,"y":3},
+      {"x":4,"y":1},{"x":4,"y":2},{"x":5,"y":1}
+    ],
+    "xRange": ["0","6"],
+    "yRange": ["0","6"],
+    "xStep": "1",
+    "yStep": "1",
+    "xTitle": "x",
+    "yTitle": "y",
+    "grid": true,
+    "equalUnits": true,
+    "refLines": [{"kind":"LINE","a":1,"b":1,"c":6,"label":"x+y=6","style":"DASHED"}]
+  },
+  "caption": "양의 정수 좌표를 가지며 x+y가 6 이하인 도착점 15개를 점으로 표시했다. 점들의 배열이 행마다 5, 4, 3, 2, 1개임을 보여 준다.",
+  "accessibilityDescription": "가로세로 눈금이 같은 좌표평면의 제1사분면에서 점들이 삼각형 경계 안에 놓인다. x가 커질수록 각 열의 정수 격자점 수가 하나씩 줄고, 바깥 경계는 점선 x+y=6으로 표시된다.",
+  "sourceConditions": [
+    {"id":"directions","condition":"원점에서 양의 x, 양의 y 방향으로 1씩 이동","mappedTo":"chart.points;chart.xRange;chart.yRange"},
+    {"id":"moves","condition":"최대 6회 이동하므로 x+y≤6, 제1사분면이므로 x,y≥1","mappedTo":"chart.points;chart.refLines[0]"}
+  ],
+  "newVisualInformation": ["도착 가능한 정수 격자점의 삼각형 배열과 경계선 x+y=6을 보여 준다."]
+}

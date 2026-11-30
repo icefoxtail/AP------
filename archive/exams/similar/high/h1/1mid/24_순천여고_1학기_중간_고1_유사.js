@@ -352,7 +352,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q8-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선 위 꼭짓점 A와 두 x축 교점 B,C를 잇고, 삼각형 ABC의 넓이를 옅게 강조했다.",
+    "solutionImageCaption": "꼭짓점 A(2,−27), x절편 B(−1,0), C(5,0)으로 만든 삼각형의 넓이는 6×27/2=81이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q08-solution-reviewed.plan.json"
   },
   {
     "id": 9,
@@ -801,7 +806,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "절댓값 포물선의 두 바깥 조각과 가운데 뒤집힌 조각 위로 기울기 2인 직선이 지나면서 서로 다른 네 교점이 표시된다.",
+    "solutionImageCaption": "허용 정수 k=6인 예: 직선 y=2x+6은 세 조각의 절댓값 그래프와 네 점에서 만난다. 4<k<8의 정수는 5,6,7이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q18-solution-reviewed.plan.json"
   },
   {
     "id": 19,

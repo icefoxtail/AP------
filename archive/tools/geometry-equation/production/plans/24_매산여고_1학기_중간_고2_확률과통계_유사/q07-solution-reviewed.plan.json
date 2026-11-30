@@ -1,0 +1,23 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {"cols": 5, "rows": 4},
+    "points": {"A": [0, 0], "B": [5, 4]},
+    "from": "A", "to": "B",
+    "forbidden": [
+      [[1, 2], [2, 2]], [[2, 2], [3, 2]], [[2, 2], [2, 1]],
+      [[2, 2], [2, 3]], [[3, 2], [4, 2]], [[3, 2], [3, 1]],
+      [[3, 2], [3, 3]]
+    ],
+    "counts": true
+  },
+  "sourceQuote": "최단 경로 수를 합의 법칙으로 구하면",
+  "caption": "끊어진 도로를 제외한 각 교차점에 최단 경로 누적 개수를 표시한다.",
+  "accessibilityDescription": "가로 다섯 칸 세로 네 칸의 도로망에서 중앙 두 교차점을 통과하지 않고 A에서 B로 가는 최단 경로의 누적 개수를 각 교차점에 표시한다.",
+  "sourceConditions": [
+    {"id": "grid", "condition": "다섯 칸과 네 칸의 도로망이다.", "mappedTo": "lattice.grid"},
+    {"id": "blocked", "condition": "두 중앙 교차점을 지나갈 수 없다.", "mappedTo": "lattice.forbidden"},
+    {"id": "add", "condition": "해설은 각 교차점까지 도달하는 최단 경로의 수를 더해 42를 구한다.", "mappedTo": "lattice.counts"}
+  ],
+  "newVisualInformation": ["끊어진 도로의 위치", "각 교차점의 누적 경로 수를 공식 엔진이 직접 계산"]
+}

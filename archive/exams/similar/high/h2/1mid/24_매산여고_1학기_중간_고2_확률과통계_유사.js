@@ -310,7 +310,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-001",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/1mid/24_매산여고_1학기_중간_고2_확률과통계_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_확률과통계_유사/q7-solution.svg",
+    "solutionImageAlt": "가로 다섯 칸 세로 네 칸의 도로망에서 중앙 두 교차점을 통과하지 않고 A에서 B로 가는 최단 경로의 누적 개수를 각 교차점에 표시한다.",
+    "solutionImageCaption": "끊어진 도로를 제외한 각 교차점에 최단 경로 누적 개수를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_확률과통계_유사/q07-solution-reviewed.plan.json"
   },
   {
     "id": 8,

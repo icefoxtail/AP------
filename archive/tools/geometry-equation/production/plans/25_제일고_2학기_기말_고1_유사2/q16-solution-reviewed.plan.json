@@ -1,0 +1,45 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "두 점근선은 $x=-1$, $y=2$",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-4"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-1"},{"kind":"integer","value":"-3"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-1"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "coordinateCanvas": {"width": 560, "height": 420},
+  "axisTickValues": {"x": [], "y": []},
+  "displaySegments": [
+    {"id":"horizontalAsymptote","refs":["A","B"],"dashed":true},
+    {"id":"verticalAsymptote","refs":["C","D"],"dashed":true}
+  ],
+  "displayPoints": ["A","B","C","D"],
+  "hiddenPointNames": ["A","B","C","D"],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "expressionLabels": [
+      {"id":"horizontalEquation","ownerSegment":"horizontalAsymptote","text":"y=2","labelAt":"END"},
+      {"id":"verticalEquation","ownerSegment":"verticalAsymptote","text":"x=-1","labelAt":"START"}
+    ]
+  },
+  "caption": "정리한 식의 수직 점근선 x=−1과 수평 점근선 y=2를 서로 교차하는 두 점선으로 나타낸 해설 그림이다.",
+  "accessibilityDescription": "좌표축과 함수 곡선 없이 수직 점선 x=−1과 수평 점선 y=2가 교차해 보인다.",
+  "sourceConditions": [
+    {"id":"q16-s1","condition":"분수식을 정리한 유리함수 y=(2x+1)/(x+1)","mappedTo":"PRESERVED_ARCHIVE_BANK"},
+    {"id":"q16-s2","condition":"수직점근선 x=−1","mappedTo":["displaySegments.verticalAsymptote","planeMarks.expressionLabels.verticalEquation"]},
+    {"id":"q16-s3","condition":"수평점근선 y=2","mappedTo":["displaySegments.horizontalAsymptote","planeMarks.expressionLabels.horizontalEquation"]},
+    {"id":"q16-s4","condition":"원래 중첩 분수의 제외값 x=0, x=−1/2, x=−1","mappedTo":"PRESERVED_ARCHIVE_BANK"}
+  ],
+  "newVisualInformation": [
+    "수직 점선 x=−1과 수평 점선 y=2를 서로 교차하도록 그려 두 점근선의 관계를 보인다.",
+    "함수 곡선이나 추가 점을 넣지 않고 두 점근선의 식만 선 옆에 표시한다."
+  ]
+}

@@ -820,7 +820,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 18,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "image": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q18-problem.svg",
+    "imageAlt": "AB 길이 8, BC 전체 길이 15, 각 B 60도인 삼각형에서 AC 위 임의의 P와 두 수선의 발 Q,R 및 선분 QR을 보인다.",
+    "imageCaption": "선분 AC 위의 점 P에서 AB와 BC에 내린 수선의 발은 각각 Q와 R이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고2_대수_유사/q18-problem.plan.json"
   },
   {
     "id": 19,

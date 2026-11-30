@@ -1,0 +1,186 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "M",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "AM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "MB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 470
+  },
+  "caption": "한 직선 위의 A−M−B 선분을 M에서 나누고, AM=2 cm와 MB=x cm를 표시한 비례 구조를 나타낸다.",
+  "accessibilityDescription": "점 A, M, B가 한 직선 위에 순서대로 놓이고 전체 선분 AB가 AM과 MB로 나뉜다. 왼쪽 부분 AM에는 2 cm, 오른쪽 부분 MB에는 x cm가 표시된다.",
+  "newVisualInformation": [
+    "한 직선 위의 A−M−B 순서",
+    "전체 선분 AB와 두 부분 AM, MB",
+    "AM=2 cm 및 MB=x cm의 길이 표기"
+  ],
+  "sourceConditions": [
+    {
+      "id": "pt1",
+      "condition": "원문 작도 기준점 A",
+      "mappedTo": "mathPlan.nodes[0]"
+    },
+    {
+      "id": "pt2",
+      "condition": "원문 작도 기준점 M",
+      "mappedTo": "mathPlan.nodes[1]"
+    },
+    {
+      "id": "pt3",
+      "condition": "원문 작도 기준점 B",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "seg1",
+      "condition": "선분 AM",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "seg2",
+      "condition": "선분 MB",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "seg3",
+      "condition": "선분 AB",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "lab1",
+      "condition": "선분 AM의 표시 길이 2",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "lab2",
+      "condition": "선분 MB의 표시 길이 x",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "short",
+        "ownerSegment": "AM",
+        "text": "2",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "long",
+        "ownerSegment": "MB",
+        "text": "x",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "sourceQuote": "다음 그림의 선분을 두 부분으로 나눌 때, 다음과 같은 비율을 황금비라고 한다.\n\n(짧은 "
+}

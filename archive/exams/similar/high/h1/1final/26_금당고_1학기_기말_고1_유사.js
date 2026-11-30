@@ -1100,6 +1100,10 @@ window.questionBank = [
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "y=f(x), y=g(x), y=5 세 실제 곡선을 그려 네 교점의 좌우 위치와 두 포물선이 수평선보다 위·아래인 구간을 대조한다.",
+    "solutionImageCaption": "해설에서 k=5를 얻은 뒤 두 포물선 f(x)=(x−1)²+2, g(x)=−(x−3)²+6과 수평선 y=5를 그린다. f와 y=5의 두 교점 x=1±√3, g와 y=5의 두 교점 x=2,4가 연립부등식 해 구간을 결정한다.",
+    "solutionImageSize": "full"
   }
 ];

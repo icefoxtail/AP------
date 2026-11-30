@@ -1,0 +1,59 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "sin",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1/6",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5/6",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "cos",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1/4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "7/4",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통"
+      }
+    ]
+  },
+  "caption": "t=x/π로 바꾼 사인 부등식과 코사인 부등식의 해를 함께 비교한다.",
+  "accessibilityDescription": "t=x/π로 정규화한 수직선에 1/6<t<5/6과 1/4<t<7/4인 두 열린 구간이 각각 표시되고, 두 구간의 공통 부분 1/4<t<5/6이 마지막 줄에 표시되어 있다.",
+  "newVisualInformation": [
+    "t=x/π로 정규화한 두 부등식의 열린 구간과 교집합을 같은 눈금에서 대조"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$0 \\le x < 2\\pi$일 때, 두 부등식 $\\sin x > \\frac{1}{2}$, $\\cos x < \\frac{\\sqrt{2}}{2}$를 동시에 만족시키는 $x$의 값의 범위가 $a\\pi < x < b\\pi$이다. $ab$의 값은?",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

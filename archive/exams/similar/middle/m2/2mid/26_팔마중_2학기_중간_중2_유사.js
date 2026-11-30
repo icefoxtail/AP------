@@ -170,7 +170,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q03-solution.followup.svg",
     "solutionImageAlt": "해설 그림: 맞은편 삼각형의 넓이 관계를 이용하여 △BPC=27임을 확인한다.",
     "solutionImageCaption": "맞은편 삼각형의 넓이 관계를 이용하여 △BPC=27임을 확인한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q3-problem.svg",
+    "imageAlt": "평행사변형 ABCD의 내부 점 P가 네 삼각형을 나누며 세 넓이 17, 19, 29가 주어진다.",
+    "imageCaption": "평행사변형 ABCD의 내부 점 P가 네 삼각형을 나누며 세 넓이 17, 19, 29가 주어진다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -222,7 +227,12 @@ window.questionBank = [
     "rpmPrimaryL4": "분할도형",
     "rpmPrimaryRecordId": "M2-RPM-195",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q4-problem.svg",
+    "imageAlt": "평행사변형 ABDE에서 두 대각선은 O에서 만난다. BC∥AD, BC=OD이고 △ABE의 넓이는 14이다.",
+    "imageCaption": "평행사변형 ABDE에서 두 대각선은 O에서 만난다. BC∥AD, BC=OD이고 △ABE의 넓이는 14이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q04-problem.plan.json"
   },
   {
     "id": 5,
@@ -279,7 +289,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q05-solution.followup.svg",
     "solutionImageAlt": "해설 그림: 직사각형의 두 대각선의 길이와 각을 이용해 x=62°, y=7을 확인한다.",
     "solutionImageCaption": "직사각형의 두 대각선의 길이와 각을 이용해 x=62°, y=7을 확인한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q5-problem.svg",
+    "imageAlt": "대각선이 O에서 교차하는 직사각형의 ∠CBD=28°, ∠BAC=x°, BD=14, OC=y.",
+    "imageCaption": "대각선이 O에서 교차하는 직사각형의 ∠CBD=28°, ∠BAC=x°, BD=14, OC=y.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -336,7 +351,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q06-solution.followup.svg",
     "solutionImageAlt": "해설 그림: 접기 대칭으로 ∠AEF=∠FEC=63°이고 AD∥BC이므로 ∠EFD=117°이다.",
     "solutionImageCaption": "접기 대칭으로 ∠AEF=∠FEC=63°이고 AD∥BC이므로 ∠EFD=117°이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q6-problem.svg",
+    "imageAlt": "직사각형 ABCD에서 C가 A에 겹치도록 EF를 접는 선으로 사용하고 ∠AEB=54°이다.",
+    "imageCaption": "직사각형 ABCD에서 C가 A에 겹치도록 EF를 접는 선으로 사용하고 ∠AEB=54°이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q06-problem.plan.json"
   },
   {
     "id": 7,
@@ -393,7 +413,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q07-solution.followup.svg",
     "solutionImageAlt": "해설 그림: 두 대각선의 길이로 마름모 넓이를 구하고 BC의 중점 P를 통해 △ABP 넓이 10을 확인한다.",
     "solutionImageCaption": "두 대각선의 길이로 마름모 넓이를 구하고 BC의 중점 P를 통해 △ABP 넓이 10을 확인한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q7-problem.svg",
+    "imageAlt": "마름모 ABCD의 대각선이 O에서 만나며 OD=5cm, OC=4cm, P는 BC의 중점이다.",
+    "imageCaption": "마름모 ABCD의 대각선이 O에서 만나며 OD=5cm, OC=4cm, P는 BC의 중점이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q07-problem.plan.json"
   },
   {
     "id": 8,
@@ -555,7 +580,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q10-solution.followup.svg",
     "solutionImageAlt": "해설 그림: AD는 밑변 BC의 수직이등분선이므로 BC=9cm이고 AC=9cm이다.",
     "solutionImageCaption": "AD는 밑변 BC의 수직이등분선이므로 BC=9cm이고 AC=9cm이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q10-problem.svg",
+    "imageAlt": "AB=AC인 이등변삼각형 ABC에서 AD는 꼭짓각의 이등분선, ∠BAD=30°, BD=4.5cm이다.",
+    "imageCaption": "AB=AC인 이등변삼각형 ABC에서 AD는 꼭짓각의 이등분선, ∠BAD=30°, BD=4.5cm이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q10-problem.plan.json"
   },
   {
     "id": 11,
@@ -611,7 +641,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q11-solution.followup.svg",
     "solutionImageAlt": "해설 그림: △BCD와 △CDE가 각각 이등변이므로 밑각들이 72°이고 ∠DCE=36°이다.",
     "solutionImageCaption": "△BCD와 △CDE가 각각 이등변이므로 밑각들이 72°이고 ∠DCE=36°이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q11-problem.svg",
+    "imageAlt": "AB=AC, BC=BD, CD=CE이고 D는 AC, E는 BD 위에 있는 ∠A=36°의 이등변삼각형.",
+    "imageCaption": "AB=AC, BC=BD, CD=CE이고 D는 AC, E는 BD 위에 있는 ∠A=36°의 이등변삼각형.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q11-problem.plan.json"
   },
   {
     "id": 12,

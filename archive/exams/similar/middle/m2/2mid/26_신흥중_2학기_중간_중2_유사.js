@@ -244,7 +244,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q5-solution.followup.svg",
+    "solutionImageAlt": "삼각형 ABC에서 각 B=40°, 각 C=70°를 나타내고, 변 AB에는 2x+1, 변 BC에는 x+6이 표시되어 있다.",
+    "solutionImageCaption": "해설: 각 A = 각 C = 70°, AB = BC, x = 5. 삼각형 ABC에서 각 B는 40도, 각 C는 70도이고, 변 AB와 BC의 길이가 식으로 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q05-solution-reviewed-alt.plan.json"
   },
   {
     "id": 6,
@@ -391,7 +396,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중2_유사/q8-solution.followup.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 AB=14cm, BD=8cm, DC=12cm와 AD와 EC의 평행 관계, B의 직각, 사각형 ABDE를 확인한다.",
+    "solutionImageCaption": "해설: 삼각형 ADE와 ADC는 등적, 사각형 ABDE 넓이 140 cm². 직각삼각형 ABC에서 점 D가 변 BC 위에 있고, AD와 평행한 선분 EC가 그려진 사각형 ABDE를 나타낸 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q08-solution-reviewed-alt.plan.json"
   },
   {
     "id": 9,

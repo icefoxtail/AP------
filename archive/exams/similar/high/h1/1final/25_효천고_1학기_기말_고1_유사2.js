@@ -55,7 +55,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사2/q2-solution.svg",
+    "solutionImageAlt": "m>1인 해집합을 수직선에 나타내고, 그 위에 양의 정수 점 표식을 함께 표시한 그림이다.",
+    "solutionImageCaption": "세 실근을 위한 m>1이고 양의 정수 최솟값은 2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사2/q02-solution-reviewed.plan.json"
   },
   {
     "id": 3,
@@ -111,7 +116,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사2/q4-solution.svg",
+    "solutionImageAlt": "x의 닫힌 해 구간과 양 끝점, 두 끝점 사이의 구간 폭을 수직선에서 확인한다.",
+    "solutionImageCaption": "k=1/3일 때 x의 해 구간 [-1/3,2/3]은 길이가 1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사2/q04-solution-reviewed.plan.json"
   },
   {
     "id": 5,
