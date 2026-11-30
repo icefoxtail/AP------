@@ -767,7 +767,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "삼차함수의 x절편은 (−1/2,0)과 (1,0)이고 극솟점은 (1/2,−1/2)이며, 서로 다른 두 실근이 보인다.",
+    "solutionImageCaption": "a=1/12이면 (x−1)(x+1/2)²=0: x=−1/2에서 x축에 접하고 x=1에서 가로지른다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 18,
@@ -886,6 +891,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-034",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산고_1학기_중간_고1_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "포물선이 A(2,1), B(4,3)을 지나며, 수평 직선 y=1과 A 및 이름 없는 다른 한 점에서 교차한다.",
+    "solutionImageCaption": "주어진 두 점을 지나는 f(x)=x²−5x+7과 n=0의 예시 직선 g(x)=1은 x=2,3에서 만난다.",
+    "solutionImageSize": "full"
   }
 ];
