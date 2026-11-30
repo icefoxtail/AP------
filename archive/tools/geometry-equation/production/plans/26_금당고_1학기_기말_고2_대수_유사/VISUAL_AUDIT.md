@@ -84,3 +84,11 @@
 - Google Chrome for Testing `142.0.7444.175` 실행 파일을 새로 확보하고 버전 출력을 확인했다. 단독 `--headless --no-sandbox` 실행에서 `chrome/browser/process_singleton_posix.cc:292: socket() failed: Operation not permitted (1)`로 종료됐다. 이는 이전의 `Chrome executable missing`과 구별되는 **실행 환경 권한 차단**이다.
 - 실제 공식 `production/render-plan.mjs --item .tmp/q05-item.json --plan <q05-S> --out .tmp/q05-render-retry`도 위 바이너리를 `GEOMETRY_BROWSER_EXECUTABLE`로 지정하여 재시도했다. 결과는 **FAILED / measure / ARCHIVE_PREFLIGHT_FAIL**; `figure-result.json`의 Chrome stderr에 같은 `socket(): Operation not permitted (1)`와 `SIGABRT`가 기록되었다. 결과 SVG·PNG가 없으므로 **DRAWN_FEATURE_PARITY, PC·390px·A4·인쇄는 NOT_RUN**이다. 실행 가능한 Chrome과 실제 화면 관측이 복구될 때까지 정상 병합 금지.
 - 현재 `q05-S`의 원문 인용·mappedTo 4/4·엄격부등식 해 구간 검산은 변함없이 정적 PASS. #3342의 기존 plan 13개는 읽기 전용 대조만 했고 `sourceQuote` 누락 **13/13**을 직접 재확인했다. 이 PR에서 #3342의 파일을 수정하지 않는다.
+
+## 고정 Chromium production 후속 실측 (2026-11-30, main `bc722cb` 기준)
+
+- 독립 수정 대상 `q05-solution.plan.json`은 원문 인용 24자, `mappedTo` 4/4, `newVisualInformation` 및 `\pi/3<x<2\pi/3`의 수학 해가 일치한다. 공식 shallow/full lint **각 1/1 OK**. 고정 NotoSansKR.ttf SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252`와 실제 Chromium **158.0.8127.0**에서 공식 `render-plan.mjs`를 재실행해 **ARCHIVE_BOUND**. 과거의 `ARCHIVE_PREFLIGHT_FAIL`은 이 실행에서는 재현되지 않았다.
+- 공식 Archive Capture: `protectedParity: PASS`, network/asset/bank/naturalSize/displayScale/layout **모두 PASS**, PC 해설 학생 화면 및 390×844 phone **PASS**, `outsideScreenPx=0`. 생성 SVG의 `intersection-h-1/2`는 `data-state=OPEN`이고 실제 PC·390px 화면에서 열린 교점·높이 `\sqrt3/2`·`\pi/3, 2\pi/3` 눈금을 직접 확인했다.
+- 별도 실제 Chromium **print-media A4 PDF** 생성 및 첫 페이지 실견: **6쪽**, 각 **594.96×841.92pt(A4)**, 원래 시험지 21문항 해설의 2열 인쇄 레이아웃에서 q05 그림·설명·여백을 확인했다. 이것은 출력 PDF 검증이며 현장 게시/`qualification`이 아니다. `publication: NOT_RUN`, `qualification: NOT_RUN`.
+- 관련 #3342 소유 금당고 **7개**도 인용 보완 후 공식 shallow/full lint **각 7/7 OK**, 실물 official render **7/7 ARCHIVE_BOUND**, PC·390px 학생 해설 Capture와 protected parity PASS. 원 PR 최종 13개 중 금당 7개 blob **원격 SHA 7/7 MATCH**. 공식 렌더는 `SOLUTION_VISUAL`이므로 `q04-problem`, `q15-problem`의 실제 문제 화면 배치/정답 노출 최종 게이트는 **NOT_RUN**.
+- 범위 밖 JS·SVG·레거시 plan·엔진·Windows 큐 수정 없음. #3342의 문제축 미검증과 실제 publication은 별도 게이트로 남겨야 하며 본 PR의 q05 해설 렌더 성공과 혼동하지 않는다.
