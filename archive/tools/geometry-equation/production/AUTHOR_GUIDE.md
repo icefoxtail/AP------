@@ -1192,6 +1192,8 @@ construction candidate 경로의 plan 최상위 선택 필드 `accessibilityDesc
 
 - 이 capability의 plan은 `capability`, `chart`, `caption`, `sourceConditions`, `newVisualInformation` **다섯 키만** 받는다. 다른 키(`sourceQuote` 등)를 넣으면 `STAT_CHART_PLAN_INVALID`이므로 넣지 않는다.
 - `series`는 1~2개다. 두 집단이면 각 series에 `name`이 **반드시** 있어야 하고(14자 이내, 서로 달라야 함, `STAT_SERIES_NAME_REQUIRED`·`STAT_SERIES_INVALID`), 첫 series는 실선·둘째는 점선으로 그려지고 위쪽에 범례가 붙는다. 범례 자리가 좁으면 이름을 짧게(`"한별네"`) 쓰고 두 집단의 정식 이름은 `caption`에 쓴다.
+- **두 집단의 점 구분:** `chart.distinctSeriesMarkers:true`는 첫 집단에 채운 점, 둘째 집단에 빈 원을 쓰고 범례에도 같은 기호를 보인다. 값이 같으면 같은 중앙에 두 기호가 포개져 테두리와 안쪽 점이 함께 보인다. 값·좌표·눈금·선 종류는 그대로다. 두 집단의 `FREQUENCY_POLYGON`에서만 사용할 수 있다(`STAT_DISTINCT_SERIES_MARKERS_INVALID`). 포개진 점에서 한 집단만 강조하거나 서로 다른 강조 모양을 쓰면 강조 대상을 구분할 수 없어 거절한다(`STAT_SERIES_MARKER_AMBIGUOUS_HIGHLIGHT`). 관측기는 점과 범례의 모양·위치 및 포개진 점의 그리기 순서를 확인한다.
+- 같은 계급의 두 값이 다른데 그림 원본에서 두 점의 세로 거리가 11px보다 작으면 `STAT_SERIES_MARKERS_TOO_CLOSE`로 거절한다. 그 그림에서는 기본 실선·점선으로 먼저 실물을 확인한다.
 - **도수 비교**는 계급마다 정수 `frequencies`를 쓴다. `total`은 한 series일 때만 받으므로(`STAT_SERIES_INVALID`) 두 집단의 합계 대조는 그림이 아니라 plan의 `sourceConditions`에 적는다. 히스토그램(`HISTOGRAM`)은 한 집단만 되고(`STAT_HISTOGRAM_ONE_SERIES`), 두 집단은 반드시 `FREQUENCY_POLYGON`이다.
 - **상대도수 비교**는 계급마다 정확한 문자열 `relativeFrequencies`를 쓰고 **각 series의 합이 정확히 1**이어야 한다(아니면 `STAT_RELATIVE_SUM_NOT_ONE`). `yKind`를 생략하면 상대도수가 든 series가 있을 때 `RELATIVE`로 본다. 한 그림에서 `frequencies`와 `relativeFrequencies`를 섞으면 `STAT_SERIES_INVALID`이며, 주어진 도수를 총합으로 나누는 방식은 한 series에서만 쓴다.
 - **누적도수**는 별도 그래프이고 이 capability는 누적도수 그래프를 지원하지 않는다. 누적도수 자료를 도수분포다각형으로 바꿔 그리지 말고 EXEMPT나 UNSUPPORTED로 마무리한다.

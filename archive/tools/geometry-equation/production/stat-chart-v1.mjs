@@ -107,8 +107,9 @@ export function solveStatChart(chart,opts={}){
 //  - highlightPoints: single polygon points {series,class,tone?,showValue?}; classSums: a bracket under the axis over classes from..to with their summed frequency (classes:[[0,2],[4,5]]: one bracket per run of classes that need not touch, joined under the axis, E34);
 //  - unknownLabels: [{class,label,relHeight?}] a hidden class of a histogram drawn as a dotted outline carrying a symbol (2x), the outlines standing in the ratio of their relHeight (E34); showEndValues: a polygon's two end points write their 0;
 //  - a classSums label that is not a plain number (6명, 합계) is a stated fact: it is written as given and checked only where the engine can sum the bracket exactly.
+const FREQUENCY_PLOT_HEIGHT=210;
 function solveFreq(c){
-  onlyKeys(c,['kind','boundaries','series','yKind','polygon','xTitle','yTitle','grid','showValues','highlightClasses','total','highlightPoints','classSums','restoredClasses','showRestoredValues','hideValues','unknownLabels','showEndValues'],'STAT_CHART_PLAN_INVALID');
+  onlyKeys(c,['kind','boundaries','series','yKind','polygon','xTitle','yTitle','grid','showValues','highlightClasses','total','highlightPoints','classSums','restoredClasses','showRestoredValues','hideValues','unknownLabels','showEndValues','distinctSeriesMarkers'],'STAT_CHART_PLAN_INVALID');
   const polygonKind=c.kind==='FREQUENCY_POLYGON';
   if(!Array.isArray(c.boundaries)||c.boundaries.length<3||c.boundaries.length>13)bad('STAT_BOUNDARIES_INVALID');
   const b=c.boundaries.map(x=>parseQ(x,'STAT_BOUNDARIES_INVALID'));
@@ -118,6 +119,7 @@ function solveFreq(c){
   for(let i=1;i<b.length;i++){const step=qsub(b[i],b[i-1]);if(qcmp(step,ZERO)<=0)bad('STAT_BOUNDARIES_INVALID');if(qcmp(step,width)!==0)bad('STAT_CLASS_WIDTH_UNEQUAL');}
   const n=b.length-1;
   if(!Array.isArray(c.series)||c.series.length<1||c.series.length>2)bad('STAT_SERIES_INVALID');
+  if(c.distinctSeriesMarkers!==undefined&&(typeof c.distinctSeriesMarkers!=='boolean'||!polygonKind||c.series.length!==2))bad('STAT_DISTINCT_SERIES_MARKERS_INVALID');
   if(!polygonKind&&c.series.length!==1)bad('STAT_HISTOGRAM_ONE_SERIES');
   if(polygonKind&&c.polygon!==undefined)bad('STAT_CHART_PLAN_INVALID');
   const anyRelative=c.series.some(s=>isPlain(s)&&s.relativeFrequencies!==undefined);
@@ -215,6 +217,10 @@ function solveFreq(c){
     }
   }
   marks.sort((x,y)=>x.series-y.series||x.class-y.class);
+  if(c.distinctSeriesMarkers===true&&marks.some(mark=>{
+    const k=mark.class,a=series[0].values[k],b=series[1].values[k];
+    return a!==null&&b!==null&&qcmp(a,b)===0&&!marks.some(peer=>peer.series!==mark.series&&peer.class===k&&peer.tone===mark.tone);
+  }))bad('STAT_SERIES_MARKER_AMBIGUOUS_HIGHLIGHT');
   let restored=[];
   if(c.restoredClasses!==undefined){
     if(c.kind!=='HISTOGRAM'||polygon)bad('STAT_RESTORED_UNSUPPORTED'); // the restored bar is a bar of a histogram without its polygon
@@ -301,8 +307,15 @@ function solveFreq(c){
   const step=steps.find(s=>qceil(qdiv(maxV,s))<=8n)??bad('STAT_Y_RANGE_TOO_LARGE');
   let top=qmul(step,Q(qceil(qdiv(maxV,step))));
   if(qcmp(top,maxV)===0)top=qadd(top,step);
+  if(c.distinctSeriesMarkers===true&&series[0].values.some((a,k)=>{
+    const b=series[1].values[k];
+    if(a===null||b===null||qcmp(a,b)===0)return false;
+    const gap=Math.abs(N(qstr(qdiv(qsub(a,b),top))))*FREQUENCY_PLOT_HEIGHT;
+    return gap<11;
+  }))bad('STAT_SERIES_MARKERS_TOO_CLOSE');
   const ticks=[];for(let t=step;qcmp(t,top)<=0;t=qadd(t,step))ticks.push(qstr(t));
   return {schemaVersion:MODEL_VERSION,kind:c.kind,yKind,polygon,grid:c.grid===true,showValues:c.showValues===true,highlight,
+    ...(c.distinctSeriesMarkers===true?{distinctSeriesMarkers:true}:{}),
     ...(tone2.length?{highlightTone2:tone2}:{}),...(marks.length?{marks}:{}),...(restored.length?{restored,showRestoredValues:c.showRestoredValues===true}:{}),...(hidden.length?{hideValues:hidden}:{}),...(sums.length?{classSums:sums}:{}),...(unknown.length?{unknown:unknown.map(u=>({class:u.class,label:u.label,...(u.rel!==null?{relHeight:qstr(u.rel)}:{})}))}:{}),...(c.showEndValues===true?{showEndValues:true}:{}),
     xTitle:axisTitle(c.xTitle,'계급'),yTitle:axisTitle(c.yTitle,yKind==='FREQUENCY'?'도수(명)':'상대도수'),
     boundaries:b.map(qstr),width:qstr(width),classes:classes.map(k=>({lo:qstr(k.lo),hi:qstr(k.hi),mid:qstr(k.mid)})),
@@ -1077,6 +1090,7 @@ const STYLE={
   axis:'stroke="#111" stroke-width="1.2" fill="none"',tick:'stroke="#111" stroke-width="1.2" fill="none"',grid:'stroke="#b4b4b4" stroke-width="0.8" fill="none" stroke-dasharray="3 3"',
   arrow:'fill="#111" stroke="none"',bar:'fill="#ececec" stroke="#111" stroke-width="1.2"',barHi:'fill="#b5b5b5" stroke="#111" stroke-width="1.2"',
   poly0:'stroke="#111" stroke-width="2" fill="none"',poly1:'stroke="#111" stroke-width="2" fill="none" stroke-dasharray="7 4"',dot:'fill="#111" stroke="none"',
+  seriesRing:'fill="#fff" stroke="#111" stroke-width="2.1"',
   brk:'stroke="#111" stroke-width="1.2" fill="none"',frame:'fill="none" stroke="#111" stroke-width="1.2"',rule:'stroke="#111" stroke-width="1.2" fill="none"',
   mark:'fill="none" stroke="#111" stroke-width="1.8"',box:'fill="#ececec" stroke="#111" stroke-width="1.4"',median:'stroke="#111" stroke-width="3" fill="none"',
   whisker:'stroke="#111" stroke-width="1.4" fill="none"',cell:'fill="#fff" stroke="#111" stroke-width="1"',cellHi:'fill="#c9c9c9" stroke="#111" stroke-width="1"',
@@ -1126,10 +1140,13 @@ const SUM_Y0=36,SUM_PITCH=44,SUM_INSET=2.5,SUM_ARM=5,SUM_TEXT_H=33,SUM_TEXT_GAP=
 const SUM_JOIN_DROP=10; // a group of class runs (classSums[].classes): each run's bracket sends a stem this far down to one joining line, the label hangs beneath it
 const UNKNOWN_BAR_FRACTION=0.4; // a hidden class drawn as a dotted outline this fraction of the plot high: a place-holder, not a value
 const MARK_R={1:8,2:6};
+// Put the filled dot over the hollow marker so two equal values can share one centre and still show both series.
+const frequencyMarker=(s,distinct)=>distinct?(s===0?{cls:'dot',r:3.2,layer:72}:{cls:'seriesRing',r:6.1,layer:71}):{cls:'dot',r:3.2,layer:70};
 function freqSpec(m,ctx){
   const fontPx=ctx?.fontPx??DEFAULT_FONT_PX;
   const n=m.classes.length,w=N(m.width),b0=N(m.boundaries[0]),bn=N(m.boundaries[n]),poly=m.kind==='FREQUENCY_POLYGON'||m.polygon;
   const marks=m.marks??[],sums=m.classSums??[],restored=m.restored??[],tone2=m.highlightTone2??[];
+  const markRadii=m.distinctSeriesMarkers?{1:10,2:9}:MARK_R;
   let lowU,yAxisU,breakU=null;
   if(b0===0){lowU=poly?-.75*w:0;yAxisU=0;}else{lowU=b0-(poly?1.2:.8)*w;yAxisU=lowU;breakU=lowU+.3*w;}
   // each class sum goes in the first row where no earlier bracket of the figure overlaps its classes
@@ -1140,8 +1157,8 @@ function freqSpec(m,ctx){
   // axis titles longer than 14 characters break into two lines (a y title adds a line of room above the axis); the legend and the x title may widen the frame
   const xLines=titleLines(m.xTitle),yLines=titleLines(m.yTitle),lineH=Math.ceil(1.5*fontPx),top=AXIS_TOP+(yLines.length-1)*lineH;
   const right=Math.max(...xLines.map(line=>TITLE_X+textWidth(line,fontPx)),...(m.series.length>1?m.series.map(sr=>TITLE_X+27+textWidth(sr.name,fontPx)):[0])),extraWidth=Math.max(0,Math.ceil(right+SAFE)-W);
-  const highU=bn+(poly?.8:.45)*w,PLOT_H=210,PT=top+18,BASE=PT+PLOT_H,H=sumRows?BASE+SUM_Y0+(sumRows-1)*pitch+(groups?SUM_JOIN_DROP:0)+SUM_TEXT_GAP+SUM_TEXT_H+SAFE:BASE+TICK+4+LABEL_BELOW+SAFE;
-  const px=u=>r6(MAPL+(u-lowU)/(highU-lowU)*(MAPR-MAPL)),T=N(m.y.top),py=v=>r6(BASE-v/T*PLOT_H),yAxisPx=px(yAxisU);
+  const highU=bn+(poly?.8:.45)*w,PT=top+18,BASE=PT+FREQUENCY_PLOT_HEIGHT,H=sumRows?BASE+SUM_Y0+(sumRows-1)*pitch+(groups?SUM_JOIN_DROP:0)+SUM_TEXT_GAP+SUM_TEXT_H+SAFE:BASE+TICK+4+LABEL_BELOW+SAFE;
+  const px=u=>r6(MAPL+(u-lowU)/(highU-lowU)*(MAPR-MAPL)),T=N(m.y.top),py=v=>r6(BASE-v/T*FREQUENCY_PLOT_HEIGHT),yAxisPx=px(yAxisU);
   const prims=[],labels=[];
   const ys=m.y.ticks.map(t=>({t,v:N(t)}));
   if(m.grid){
@@ -1156,7 +1173,7 @@ function freqSpec(m,ctx){
   }
   const maxRel=Math.max(...(m.unknown??[]).map(u=>u.relHeight===undefined?1:N(u.relHeight)),1e-9);
   for(const u of m.unknown??[]){ // a dotted outline in the hidden class's place with its symbol inside (never a bar: no value is drawn)
-    const k=m.classes[u.class],x0=px(N(k.lo)),x1=px(N(k.hi)),h=u.relHeight===undefined?UNKNOWN_BAR_FRACTION*PLOT_H:UNKNOWN_BAR_FRACTION*PLOT_H*N(u.relHeight)/maxRel;
+    const k=m.classes[u.class],x0=px(N(k.lo)),x1=px(N(k.hi)),h=u.relHeight===undefined?UNKNOWN_BAR_FRACTION*FREQUENCY_PLOT_HEIGHT:UNKNOWN_BAR_FRACTION*FREQUENCY_PLOT_HEIGHT*N(u.relHeight)/maxRel;
     prims.push(rect(`unknown-s0-${u.class}`,'bar-unknown','barU',x0,BASE-h,x1-x0,h,{series:0,class:u.class},40));
     labels.push(math(`unknown-${u.class}-label`,'unknown-label',`unknown-s0-${u.class}`,DISPLAY+u.label,u.label,'center','middle',(x0+x1)/2,BASE-h/2,{class:u.class}));
   }
@@ -1184,16 +1201,17 @@ function freqSpec(m,ctx){
     const runs=[];let run=[];
     for(const p of [...pts,null]){if(p)run.push(p);else{if(run.length)runs.push(run);run=[];}}
     runs.filter(r=>r.length>=2).forEach((r,j)=>prims.push({t:'polyline',id:j?`polygon-s${s}~${j}`:`polygon-s${s}`,role:'polygon',cls:'poly'+s,points:r,data:{series:s},layer:50}));
-    pts.forEach((p,k)=>{if(p)prims.push({t:'circle',id:`vertex-s${s}-${k}`,role:'point',cls:'dot',cx:p[0],cy:p[1],r:3.2,data:{series:s,vertex:k},layer:70});});
+    const marker=frequencyMarker(s,m.distinctSeriesMarkers);
+    pts.forEach((p,k)=>{if(p)prims.push({t:'circle',id:`vertex-s${s}-${k}`,role:'point',cx:p[0],cy:p[1],data:{series:s,vertex:k},...marker});});
   }
   for(const mk of marks){ // a marked polygon point: a ring (tone 1) or a larger solid dot (tone 2) on its vertex
     const [cx,cy]=at(mk.series,mk.class+1);
-    prims.push({t:'circle',id:`mark-s${mk.series}-c${mk.class}`,role:'point-mark',cls:mk.tone===1?'markRing':'markDisc',cx,cy,r:MARK_R[mk.tone],data:{series:mk.series,class:mk.class,tone:mk.tone},layer:65});
+    prims.push({t:'circle',id:`mark-s${mk.series}-c${mk.class}`,role:'point-mark',cls:mk.tone===1?'markRing':'markDisc',cx,cy,r:markRadii[mk.tone],data:{series:mk.series,class:mk.class,tone:mk.tone},layer:65});
   }
   // value labels: the default place is centred above the bar top / polygon vertex; resolveValueLabels() moves a label only when that place touches a line or another label
   const ringed=(s,k)=>marks.some(x=>x.series===s&&x.class===k&&x.tone===1);
   const valueLabel=(id,owner,s,i,extra)=>{
-    const v=m.series[s].values[i],[ax,ay]=at(s,i+1),gap=poly?(ringed(s,i)?MARK_R[1]+5.8:9):4;
+    const v=m.series[s].values[i],[ax,ay]=at(s,i+1),gap=poly?(ringed(s,i)?markRadii[1]+5.8:9):4;
     labels.push({...math(id,'value',owner,DISPLAY+qtex(P(v)),v,'center','bottom',ax,ay-gap,extra),place:{x:ax,y:ay,gap}});
   };
   if(m.showValues)for(const [i,k] of m.classes.entries()){
@@ -1211,6 +1229,7 @@ function freqSpec(m,ctx){
   if(m.series.length>1)for(const [s,sr] of m.series.entries()){
     const y=PT+14+s*legendPitch;
     prims.push(L(`legend-line-${s}`,'legend-line','legend'+s,TITLE_X,y,TITLE_X+20,y,{series:s}));
+    if(m.distinctSeriesMarkers)prims.push({t:'circle',id:`legend-marker-${s}`,role:'legend-marker',cx:TITLE_X+10,cy:y,data:{series:s},...frequencyMarker(s,true)});
     labels.push(textLabel(`legend-${s}`,'legend',`legend-line-${s}`,sr.name,'start','middle',TITLE_X+27,y,{series:s}));
   }
   sums.forEach((sm,k)=>{ // a bracket under the axis labels from the left edge of class `from` to the right edge of class `to`; its sum is written beneath

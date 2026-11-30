@@ -37,6 +37,12 @@ test('the engine derives midpoints, polygon vertices with the zero end classes, 
   const t=solveStatChart(two);
   assert.deepEqual(t.series[1].vertices[0],['125','0']);assert.deepEqual(t.series[1].vertices.at(-1),['185','0']);
   assert.deepEqual(t.y.ticks.at(-1),'0.4');
+  const absolute={kind:'FREQUENCY_POLYGON',distinctSeriesMarkers:true,boundaries:['0','10','20','30'],series:[{name:'A',frequencies:[5,4,3]},{name:'B',frequencies:[2,4,6]}]};
+  const absoluteModel=solveStatChart(absolute);
+  const absoluteSpec=statChartSpec(plan(absolute),absoluteModel,{});
+  const [disc,ring]=[0,1].map(s=>absoluteSpec.prims.find(p=>p.id===`vertex-s${s}-2`));
+  assert.deepEqual([disc.cx,disc.cy],[ring.cx,ring.cy]);
+  assert.ok(disc.layer>ring.layer);
 });
 test('quartiles follow the curriculum: the median of each half, the middle value left out when n is odd',()=>{
   const five=values=>solveStatChart({kind:'BOX_PLOT',series:[{values}]}).series[0].five;
@@ -65,6 +71,10 @@ test('charts that cannot be drawn faithfully are refused with their codes',()=>{
   refuse({...hist,series:[{frequencies:[2,5,6,12,10,5],total:41}]},'STAT_FREQUENCY_TOTAL_MISMATCH');
   refuse({...two,series:[{name:'A',relativeFrequencies:['0.15','0.2','0.3','0.25','0.2']},two.series[1]]},'STAT_RELATIVE_SUM_NOT_ONE');
   refuse({...two,series:[two.series[0],{...two.series[1],name:'A'}]},'STAT_SERIES_INVALID');
+  refuse({...two,distinctSeriesMarkers:'true'},'STAT_DISTINCT_SERIES_MARKERS_INVALID');
+  refuse({...hist,distinctSeriesMarkers:true},'STAT_DISTINCT_SERIES_MARKERS_INVALID');
+  refuse({...two,distinctSeriesMarkers:true,highlightPoints:[{series:1,class:1}]},'STAT_SERIES_MARKER_AMBIGUOUS_HIGHLIGHT');
+  refuse({...two,distinctSeriesMarkers:true,series:[two.series[0],{name:'B',relativeFrequencies:['0.16','0.19','0.3','0.25','0.1']}]},'STAT_SERIES_MARKERS_TOO_CLOSE');
   refuse({...hist,series:[hist.series[0],hist.series[0]]},'STAT_HISTOGRAM_ONE_SERIES');
   refuse({...hist,highlightClasses:[9]},'STAT_HIGHLIGHT_INVALID');
   refuse({kind:'STEM_LEAF',values:[]},'STAT_STEM_PLAN_INVALID');
@@ -116,6 +126,14 @@ test('every chart composes, the independent observer passes it, and it catches a
     const pass=await audit(two,svg);assert.equal(pass.status,'PASS',JSON.stringify(pass.errors));
     assert.ok(has(await audit(two,bump(svg,'vertex-s1-3','cy',8)),'SC_POLYGON_DOT:1:3'));
     assert.ok(has(await audit({...two,series:[two.series[0],{name:'C',relativeFrequencies:two.series[1].relativeFrequencies}]},svg),'SC_LEGEND_NAMES'));
+    const distinct={...two,distinctSeriesMarkers:true};
+    const withMarkers=await compose(distinct,21);
+    const markerAudit=await audit(distinct,withMarkers);
+    assert.equal(markerAudit.status,'PASS',JSON.stringify(markerAudit.errors));
+    assert.ok(withMarkers.indexOf('id="vertex-s1-2"')<withMarkers.indexOf('id="vertex-s0-2"'),'hollow marker leaves the solid centre visible');
+    assert.ok(has(await audit(distinct,withMarkers.replace(/(id="vertex-s1-2"[^>]*fill=")#fff/,'$1#111')),'SC_SERIES_MARKER_STYLE:1:2'));
+    assert.ok(has(await audit(distinct,withMarkers.replace('id="vertex-s0-2"','id="vertex-s0-2" opacity="0"')),'SC_SERIES_MARKER_PRESENTATION:0:2'));
+    assert.ok(has(await audit(distinct,bump(withMarkers,'legend-marker-1','cy',9)),'SC_SERIES_MARKER_LEGEND_Y:1'));
     // stem and leaf, back to back
     svg=await compose(stem,3);
     assert.equal((await audit(stem,svg)).status,'PASS');

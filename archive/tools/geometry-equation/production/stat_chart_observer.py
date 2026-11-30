@@ -378,11 +378,28 @@ def clearance(box, obstacles):
     return best
 
 
+def check_frequency_marker(doc, marker, series, owner):
+    fill, stroke, radius = ('#111', 'none', 3.2) if series == 0 else ('#fff', '#111', 6.1)
+    if any(marker.get(attr) is not None for attr in ('style', 'display', 'visibility', 'opacity', 'fill-opacity', 'stroke-opacity')):
+        doc.err('SC_SERIES_MARKER_PRESENTATION:' + owner)
+    if marker.get('fill') != fill or marker.get('stroke') != stroke or abs(num(marker, 'r') - radius) > TOL:
+        doc.err('SC_SERIES_MARKER_STYLE:' + owner)
+    if series == 1 and not 1.8 <= num(marker, 'stroke-width') <= 2.4:
+        doc.err('SC_SERIES_MARKER_STROKE:' + owner)
+
+
 def audit_freq(chart, doc):
     b, width, mids, series, polygon, y_kind = derive_freq(chart)
     tones, marks, restored, hide, sums = derive_marks(chart, series, polygon)
     n = len(b) - 1
     kind = chart['kind']
+    distinct = chart.get('distinctSeriesMarkers') is True
+    if 'distinctSeriesMarkers' in chart and (type(chart['distinctSeriesMarkers']) is not bool or kind != 'FREQUENCY_POLYGON' or len(series) != 2):
+        fail('STAT_DISTINCT_SERIES_MARKERS_INVALID')
+    if distinct:
+        for (s, k), mark in marks.items():
+            if series[0]['values'][k] == series[1]['values'][k] and marks.get((1 - s, k), {}).get('tone') != mark['tone']:
+                fail('STAT_SERIES_MARKER_AMBIGUOUS_HIGHLIGHT')
     # unknownLabels: a hidden class of a histogram carries a symbol in a dotted outline (never a bar), re-read from the plan
     unknown = {}
     unknown_rel = {}       # relHeight (opt-in): the outline heights stand in this ratio, the highest keeping UNKNOWN_BAR_FRACTION of the plot; an entry without one counts as 1 once any entry has one
@@ -398,6 +415,9 @@ def audit_freq(chart, doc):
     if show_ends and (not polygon or len(series) != 1): fail('STAT_SHOW_END_VALUES_UNSUPPORTED')
     fx, _, xvals = doc.axis_map('x-tick', 'x')
     fy, _, yvals = doc.axis_map('y-tick', 'y')
+    if distinct and any(a is not None and b is not None and a != b and abs(fy(a) - fy(b)) < 11 - TOL
+                        for a, b in zip(series[0]['values'], series[1]['values'])):
+        doc.err('SC_SERIES_MARKERS_TOO_CLOSE')
     if set(xvals) != set(b): doc.err('SC_X_TICKS_NOT_BOUNDARIES')
     top = max(v for s in series for v in s['values'] if v is not None)
     if max(yvals) <= top: doc.err('SC_Y_AXIS_DOES_NOT_REACH_DATA')
@@ -464,14 +484,24 @@ def audit_freq(chart, doc):
     if not polygon:
         if polylines or vertices: doc.err('SC_UNEXPECTED_POLYGON')
     else:
+        vertex_order = {e.get('id'): i for i, e in enumerate(vertices)} if distinct else {}
         for s, serie in enumerate(series):
             want = [None if v is None else (fx(v[0]), fy(v[1])) for v in serie['vertices']]
             dots = {}
             for d in vertices:
-                if d.get('data-series') == str(s): dots[int(d.get('data-vertex'))] = d
+                if d.get('data-series') == str(s):
+                    k = int(d.get('data-vertex'))
+                    if distinct and k in dots: doc.err('SC_SERIES_MARKER_DUPLICATE:%d:%d' % (s, k))
+                    dots[k] = d
             if set(dots) != {k for k, w in enumerate(want) if w is not None}: doc.err('SC_POLYGON_VERTEX_COUNT:%d' % s)
             for k, d in dots.items():
                 if k < len(want) and want[k] is not None and (abs(num(d, 'cx') - want[k][0]) > TOL or abs(num(d, 'cy') - want[k][1]) > TOL): doc.err('SC_POLYGON_DOT:%d:%d' % (s, k))
+                if distinct:
+                    check_frequency_marker(doc, d, s, '%d:%d' % (s, k))
+                    if s == 1 and k < len(want) and serie['vertices'][k] == series[0]['vertices'][k]:
+                        centre_id = 'vertex-s0-%d' % k
+                        if vertex_order.get(centre_id, -1) <= vertex_order[d.get('id')]:
+                            doc.err('SC_SERIES_MARKER_DRAW_ORDER:%d' % k)
             if 0 in dots and abs(num(dots[0], 'cy') - base) > TOL or n + 1 in dots and abs(num(dots[n + 1], 'cy') - base) > TOL: doc.err('SC_POLYGON_ENDS_NOT_ZERO:%d' % s)
             # a hidden class breaks the polygon: one polyline per run of consecutive known vertices (a lone vertex is only its dot)
             runs, run = [], []
@@ -638,6 +668,20 @@ def audit_freq(chart, doc):
     if len(series) > 1:
         if sorted(label_shown(l) for l in legends) != sorted(s['name'] for s in series): doc.err('SC_LEGEND_NAMES')
     elif legends: doc.err('SC_LEGEND_UNEXPECTED')
+    legend_markers = doc.role('circle', 'legend-marker')
+    want_markers = ['0', '1'] if distinct else []
+    if sorted(e.get('data-series', '') for e in legend_markers) != want_markers:
+        doc.err('SC_SERIES_MARKER_LEGEND_SET')
+    for e in legend_markers:
+        s = e.get('data-series', '')
+        line = doc.by_id.get('legend-line-' + s)
+        if s not in want_markers: continue
+        if line is None:
+            doc.err('SC_SERIES_MARKER_LEGEND_LINE:' + s)
+            continue
+        check_frequency_marker(doc, e, int(s), 'legend-' + s)
+        doc.near(num(e, 'cx'), (num(line, 'x1') + num(line, 'x2')) / 2, 'SC_SERIES_MARKER_LEGEND_X:' + s)
+        doc.near(num(e, 'cy'), num(line, 'y1'), 'SC_SERIES_MARKER_LEGEND_Y:' + s)
     grids = doc.role('line', 'grid')
     if chart.get('grid') is True:
         # a grid line may be cut into pieces around labels: compare the set of line positions
