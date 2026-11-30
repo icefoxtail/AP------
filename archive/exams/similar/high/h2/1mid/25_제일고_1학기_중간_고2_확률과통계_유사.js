@@ -622,7 +622,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_중간_고2_확률과통계_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_1학기_중간_고2_확률과통계_유사/q14-solution.svg",
+    "solutionImageAlt": "가로세로 눈금이 같은 좌표평면의 제1사분면에서 점들이 삼각형 경계 안에 놓인다. x가 커질수록 각 열의 정수 격자점 수가 하나씩 줄고, 바깥 경계는 점선 x+y=6으로 표시된다.",
+    "solutionImageCaption": "양의 정수 좌표를 가지며 x+y가 6 이하인 도착점 15개를 점으로 표시했다. 점들의 배열이 행마다 5, 4, 3, 2, 1개임을 보여 준다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
