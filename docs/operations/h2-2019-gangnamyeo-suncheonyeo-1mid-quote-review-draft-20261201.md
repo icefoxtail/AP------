@@ -20,7 +20,7 @@
 
 ## 이번 수정 및 정적 검사
 
-- **공식 plan JSON 21개** 중 `sourceQuote` 허용 capability **19개**에 현행 JS `content`의 **정확한 연속 12~40자**를 추가/교체했다. **19/19 PASS**. `number-line-figure-v1` 2개(q10-S·q22-S)는 실제 AUTHOR_GUIDE 1319항에서 최상위 허용 키에 `sourceQuote`가 없으므로 **CAPABILITY_SOURCEQUOTE_EXEMPT 2/2**로 보존한다. 시험지/문항 번호 교차 일치 21/21.
+- **공식 plan JSON 21개 검토 / 실제 변경 20개**(강남 6, 순천여고 14; 순천여고 q10-S는 현행 계약상 무변경) 중 `sourceQuote` 허용 capability **19개**에 현행 JS `content`의 **정확한 연속 12~40자**를 추가/교체했다. **19/19 PASS**. `number-line-figure-v1` 2개(q10-S·q22-S)는 실제 AUTHOR_GUIDE 1319항에서 최상위 허용 키에 `sourceQuote`가 없으므로 **CAPABILITY_SOURCEQUOTE_EXEMPT 2/2**로 보존한다. 시험지/문항 번호 교차 일치 21/21.
 - `sourceConditions`의 `mappedTo`를 정밀화했다. 각 원문 조건 45개에 연결된 68개 경로는 보완된 JSON 내 실제 존재하는 필드/배열 요소로 확인했고 **45조건/68경로 존재 검사 PASS**. 특히 강남 q28-P/S의 허구적 `PRESERVED_ARCHIVE_BANK` 매핑을 `mathPlan.nodes`, `displaySegments`, `displayCircles`, `planeMarks.angles`로 정정했다.
 - 모든 plan `newVisualInformation` 실재 21/21 확인. 변경 전후에서 **`sourceQuote`와 `mappedTo`를 제외한 JSON 데이터 구조가 21/21 동일**함을 대조. 실제 그리기 필드 `mathPlan`·`graphPlan`·`numberLine`·`planeMarks`·`display*`는 수정하지 않았으므로 기존 감사에서 검토한 정적 도형 관계를 임의 변경하지 않았다.
 - **이번 변경 21/21 JSON.parse PASS**, quote exact 19/19 (number-line 2 exempt), path existence 68/68. 이는 공식 shallow/full lint 및 실제 `DRAWN_FEATURE_PARITY` 결과를 대체하지 않는다.
