@@ -100,7 +100,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
     "subUnit": "좌표와 거리",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고1_기출/q03-solution.plan.json",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고1_기출/q3-solution.svg",
+    "solutionImageAlt": "점 A와 점 B를 잇는 빗변의 길이가 5이고, 수평 보조선 길이는 4, 수직 보조선 길이는 3이며 둘은 직각이다.",
+    "solutionImageCaption": "점 A(3,1)와 B(-1,4)의 가로 차 4, 세로 차 3을 직각삼각형으로 나타내어 거리가 5임을 확인한다.",
+    "solutionImageSize": "full"
   },
                     {
     "id": 4,

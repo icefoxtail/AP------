@@ -128,7 +128,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M1-RPM-102",
     "sourceQid": 3,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/25_매산고_1학기_중간_고2_대수.js#q3"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/25_매산고_1학기_중간_고2_대수.js#q3",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사2/q03-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사2/q3-solution.svg",
+    "solutionImageAlt": "한 주기의 코사인 곡선이 음의 수평선과 제2·제3사분면의 위치 두 곳에서 만나는 관계를 나타낸다.",
+    "solutionImageCaption": "코사인 곡선과 y=−√2/2의 수평선은 0≤x<2π에서 x=3π/4, 5π/4의 두 점에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -300,7 +305,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M1-RPM-087",
     "sourceQid": 7,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/25_매산고_1학기_중간_고2_대수.js#q7"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/25_매산고_1학기_중간_고2_대수.js#q7",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사2/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사2/q7-solution.svg",
+    "solutionImageAlt": "x축의 양의 방향으로 증가하는 로그 곡선에 두 정확한 좌표와 수직점근선이 보인다.",
+    "solutionImageCaption": "y=3log₂x−1은 x>0에서 증가하고, 점 (1,−1)과 (2,2)를 지나며 x=0이 수직점근선이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 8,
@@ -761,7 +771,12 @@ window.questionBank = [
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/25_매산고_1학기_중간_고2_대수.js#q18",
     "image": "assets/images/25_매산고_1학기_중간_고2_대수/q18-problem-readable-v2.svg",
     "imageAlt": "중심 O와 안쪽 호 AB·바깥쪽 호 CD가 만드는 색칠한 원환부채꼴 영역",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사2/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사2/q18-solution.svg",
+    "solutionImageAlt": "넓이의 이차함수 그래프가 x=10에서 정점 (10,100)을 가지며 양끝 x=0,20에서 높이 0인 관계를 보여 준다.",
+    "solutionImageCaption": "둘레 40에서 S(x)=−x²+20x=−(x−10)²+100이므로 0<x<20에서 x=10일 때 넓이가 최대 100이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
