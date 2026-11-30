@@ -1,0 +1,68 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": { "text": "m=1/4: 꼭짓점 1교점" },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            { "coefficients": ["2", "-1"] },
+            { "coefficients": ["-2", "1"] }
+          ],
+          "breakpoints": [{ "x": "2", "y": "0" }],
+          "sourceDomain": { "kind": "ALL_REALS" },
+          "referenceLines": [{ "id": "l", "slope": "1/4", "intercept": "-1/2", "intersectionX": ["2"] }],
+          "requiredPoints": [{ "id": "V", "x": 2, "y": 0 }],
+          "axisTickValues": { "x": [2], "y": [] }
+        }
+      }
+    },
+    {
+      "caption": { "text": "m=1: 오른쪽 가지와 평행" },
+      "plan": {
+        "capability": "piecewise-polynomial-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-polynomial",
+          "pieces": [
+            { "coefficients": ["2", "-1"] },
+            { "coefficients": ["-2", "1"] }
+          ],
+          "breakpoints": [{ "x": "2", "y": "0" }],
+          "sourceDomain": { "kind": "ALL_REALS" },
+          "referenceLines": [{ "id": "l", "slope": "1", "intercept": "1", "intersectionX": ["1/2"] }],
+          "requiredPoints": [
+            { "id": "V", "x": 2, "y": 0 },
+            { "id": "A", "x": "1/2", "y": "3/2" }
+          ],
+          "axisTickValues": { "x": [2], "y": [] }
+        }
+      }
+    }
+  ],
+  "caption": "두 교점의 매개변수 범위 1/4<m<1에서 양끝은 제외된다: m=1/4에서는 꼭짓점 한 점, m=1에서는 한 가지와 평행하여 한 점에서만 만난다.",
+  "accessibilityDescription": "절댓값 함수 y=|x−2|를 두 패널에 나타낸다. 왼쪽 직선 y=x/4−1/2는 꼭짓점 (2,0)에서만 만나고, 오른쪽 직선 y=x+1은 왼쪽 가지에서만 교차한다.",
+  "sourceQuote": "서로 다른 두 실근을 갖도록 하는 실수 $m$의 값의 범위는?",
+  "sourceConditions": [
+    {
+      "id": "absolute_function",
+      "condition": "|x−2|는 x<2에서 2−x, x≥2에서 x−2이며 꼭짓점은 (2,0)이다.",
+      "mappedTo": ["panels[0].plan.graphPlan.pieces", "panels[0].plan.graphPlan.breakpoints", "panels[1].plan.graphPlan.pieces"]
+    },
+    {
+      "id": "lower_boundary",
+      "condition": "m=1/4에서는 직선 y=x/4−1/2가 x=2에서만 절댓값 함수와 만난다.",
+      "mappedTo": ["panels[0].plan.graphPlan.referenceLines[0].slope", "panels[0].plan.graphPlan.referenceLines[0].intersectionX"]
+    },
+    {
+      "id": "upper_boundary",
+      "condition": "m=1에서는 직선 y=x+1이 오른쪽 가지와 평행하고 왼쪽 가지와 x=1/2에서만 만난다.",
+      "mappedTo": ["panels[1].plan.graphPlan.referenceLines[0].slope", "panels[1].plan.graphPlan.referenceLines[0].intersectionX"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 일반적인 두 교점의 예와 달리 m=1/4에서는 한 점에서 가지가 맞닿아 서로 다른 두 근이 아니게 됨을 보인다.",
+    "m=1에서는 오른쪽 가지와 직선이 평행하여 교점 하나만 남는 경계 현상을 함께 비교한다."
+  ]
+}
