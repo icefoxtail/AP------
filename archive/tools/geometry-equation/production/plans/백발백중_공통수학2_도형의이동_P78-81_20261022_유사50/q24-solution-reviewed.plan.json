@@ -1,0 +1,149 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "점 $P(0, 3)$을 직선 $y = x + 1$에 대하여 대칭이동한 점 $Q$의 좌표는?",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "P",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "P",
+          "Q"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "Q",
+    "M"
+  ],
+  "displayLines": [
+    "D"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "D",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "displaySegments": [
+    {
+      "id": "PQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "P",
+    "Q",
+    "M"
+  ],
+  "coordinatePlacement": "PANEL",
+  "caption": "대칭축과 두 대칭점 P, Q의 중점 M",
+  "accessibilityDescription": "P와 대칭점 Q를 이은 선분은 대칭축에 수직이고 중점 M은 대칭축 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "P(0,3)와 대칭축 y=x+1",
+      "mappedTo": [
+        "P",
+        "D"
+      ]
+    },
+    {
+      "id": "reflection",
+      "condition": "Q는 P의 대칭점이며 M은 PQ의 중점",
+      "mappedTo": [
+        "Q",
+        "M"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대칭축이 선분 PQ를 수직이등분함을 보인다."
+  ]
+}

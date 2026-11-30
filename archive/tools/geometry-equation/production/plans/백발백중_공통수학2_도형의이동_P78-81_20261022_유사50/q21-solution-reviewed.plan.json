@@ -1,0 +1,200 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "좌표평면 위의 두 점 $A(2, 3), B(6, 7)$과 직선 $y = x$ 위를 움직이는 점 $P$에 대하여 $\\overline{AP} + \\overline{PB}$의 최솟값은?",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-1"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "L",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A1",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "L",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "A1",
+    "B",
+    "P"
+  ],
+  "pointNames": {
+    "A1": "A'"
+  },
+  "displayLines": [
+    "D"
+  ],
+  "lineLabels": [
+    {
+      "nodeId": "D",
+      "form": "SLOPE_INTERCEPT"
+    }
+  ],
+  "displaySegments": [
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "A1P",
+      "refs": [
+        "A1",
+        "P"
+      ]
+    },
+    {
+      "id": "PB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    }
+  ],
+  "coordinateLabels": [
+    "A",
+    "A1",
+    "B",
+    "P"
+  ],
+  "coordinatePlacement": "PANEL",
+  "caption": "직선 y=x에 대한 대칭을 이용한 거리의 최솟값",
+  "accessibilityDescription": "점 A를 직선 y=x에 대칭한 점과 B를 이은 선분이 대칭축과 만나는 점 P에서 거리의 합이 최소가 된다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "A(2,3), B(6,7), P는 y=x 위",
+      "mappedTo": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "reflection",
+      "condition": "A의 대칭점과 B를 잇는 선분과 대칭축의 교점이 최솟값을 주는 P",
+      "mappedTo": [
+        "A1",
+        "L",
+        "P"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "대칭점과 두 선분의 관계를 통해 최단 경로를 표시한다."
+  ]
+}

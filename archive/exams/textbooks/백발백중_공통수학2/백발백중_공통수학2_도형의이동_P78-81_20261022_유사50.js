@@ -251,9 +251,11 @@ window.questionBank = [
     ],
     "integrationPattern": "CONCEPT_CALCULATION",
     "metaRationale": "P78 Q12의 연속 대칭과 x축 교점 거리 구조 유지.",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P78-Q12-S1-ALT2-R3-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q05-solution.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P78-Q12-S1-ALT2-R3-reviewed-solution.svg",
+    "solutionImageAlt": "처음 중심 (3,0)에서 y축 대칭 후 y=x 대칭으로 중심이 (0,-3)가 된다. 반지름 5인 원의 두 x축 교점 A, B와 현을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "y축 대칭 후 y=x 대칭 후 원과 x축의 교점"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P78-Q12-S2-ALT2-R3",
@@ -982,9 +984,11 @@ window.questionBank = [
     "problemImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-T1-R2-problem.svg",
     "problemImageAlt": "발문 도형",
     "problemImageSize": "large",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "점 A를 직선 y=x에 대칭한 점과 B를 이은 선분이 대칭축과 만나는 점 P에서 거리의 합이 최소가 된다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "직선 y=x에 대한 대칭을 이용한 거리의 최솟값"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P79-Q07-S1-R2",
@@ -1036,9 +1040,11 @@ window.questionBank = [
     "problemImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-S1-R2-problem.svg",
     "problemImageAlt": "발문 도형",
     "problemImageSize": "large",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-S1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-S1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "점 A를 직선 y=x에 대칭한 점과 B를 이은 선분이 대칭축과 만나는 점 P에서 거리의 합이 최소가 된다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "직선 y=x에 대한 대칭을 이용한 거리의 최솟값"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P79-Q07-S2-R2",
@@ -1090,9 +1096,11 @@ window.questionBank = [
     "problemImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-S2-R2-problem.svg",
     "problemImageAlt": "발문 도형",
     "problemImageSize": "large",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-S2-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q07-S2-R2-reviewed-solution.svg",
+    "solutionImageAlt": "점 A를 직선 y=x에 대칭한 점과 B를 이은 선분이 대칭축과 만나는 점 P에서 거리의 합이 최소가 된다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "직선 y=x에 대한 대칭을 이용한 거리의 최솟값"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P79-Q08-T1-R2",
@@ -1141,9 +1149,11 @@ window.questionBank = [
     ],
     "integrationPattern": "CONCEPT_CALCULATION",
     "metaRationale": "기울기 1인 직선에 대한 점의 대칭; 변형 난이도 중, bucket 2. 개념·조건·풀이 구조 및 정답 유일성에 근거한 분류.",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q08-T1-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q08-T1-R2-reviewed-solution.svg",
+    "solutionImageAlt": "P와 대칭점 Q를 이은 선분은 대칭축에 수직이고 중점 M은 대칭축 위에 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "대칭축과 두 대칭점 P, Q의 중점 M"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P79-Q08-S1-R2",
@@ -1243,9 +1253,11 @@ window.questionBank = [
     ],
     "integrationPattern": "CONCEPT_CALCULATION",
     "metaRationale": "기울기 1인 직선에 대한 점의 대칭; 변형 난이도 하, bucket 1. 개념·조건·풀이 구조 및 정답 유일성에 근거한 분류.",
-    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q08-S2-R2-solution.svg",
-    "solutionImageAlt": "풀이 도형",
-    "solutionImageSize": "large"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/q24-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/백발백중_공통수학2_도형의이동_P78-81_20261022_유사50/BV-BAKBAL-H-COM2-P79-Q08-S2-R2-reviewed-solution.svg",
+    "solutionImageAlt": "P와 대칭점 Q를 이은 선분은 대칭축에 수직이고 중점 M은 대칭축 위에 있다.",
+    "solutionImageSize": "full",
+    "solutionImageCaption": "대칭축과 두 대칭점 P, Q의 중점 M"
   },
   {
     "id": "BV-BAKBAL-H-COM2-P79-Q09-T1-R2",
