@@ -176,7 +176,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-167",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q4-solution.svg",
+    "solutionImageAlt": "두 포물선 y=(x+1)²과 y=(x+5)²이 서로 다른 위치에서 x축에 접하는 두 패널.",
+    "solutionImageCaption": "a²−6a+5=0의 두 해 a=1, 5에서 포물선이 각각 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 5,
@@ -352,7 +358,13 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q8-solution.svg",
+    "solutionImageAlt": "두 패널에서 a=1과 a=3일 때 구간 안 꼭짓점에서 최댓값을 얻는 포물선을 비교한다.",
+    "solutionImageCaption": "0≤x≤4에서 a=1과 a=3의 두 포물선은 구간 안의 꼭짓점에서 각각 −4와 4의 최댓값을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 9,
@@ -440,7 +452,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q10-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "포물선과 직선이 두 점 A, B에서 만나며 교점의 x좌표 합이 4인 그래프.",
+    "solutionImageCaption": "k=24에서 포물선 y=x²−6x와 직선 y=−2x+24는 x=2±2√7에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 11,
