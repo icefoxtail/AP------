@@ -193,7 +193,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "직선 y=4x를 아래로 5만큼 이동하면 y=4x-5가 된다.",
+    "solutionImageCaption": "직선 y=4x를 아래로 5만큼 이동하면 y=4x-5가 된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -385,7 +390,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "y=-3x-3은 주어진 -3 기울기의 직선과 평행하고 y=2x-3과 y절편이 같다.",
+    "solutionImageCaption": "y=-3x-3은 주어진 -3 기울기의 직선과 평행하고 y=2x-3과 y절편이 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -434,7 +444,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "좌표평면 위에 x절편이 -3이고 y절편이 -6인 직선이 그려져 있다.",
+    "solutionImageCaption": "두 절편 (-3,0), (0,-6)을 지나므로 식은 y=-2x-6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -535,7 +550,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 가로 20cm, 세로 8cm 치수선과 아래 변 BC 위 이동점 P의 오른쪽 화살표가 있다. A에서 P로 선분이 그어져 APCD 부분이 연하게 구분된다.",
+    "solutionImageCaption": "BP=2x이고 삼각형 ABP 넓이를 전체에서 빼면 사다리꼴 APCD 넓이가 160-8x이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -679,7 +699,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "2x+3y-6=0을 정리한 직선은 y=-2x/3+2이다.",
+    "solutionImageCaption": "2x+3y-6=0을 정리한 직선은 y=-2x/3+2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -728,7 +753,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "세로축의 아래쪽 점 (0, −3)을 지나며 가로 방향으로 뻗은 직선이 그려져 있다.",
+    "solutionImageCaption": "점 (0,-3)을 지나고 x축에 평행한 직선의 방정식은 y=-3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -1145,6 +1175,11 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_1학기_기말_중2_유사/q24-solution.plan.json",
+    "solutionImage": "assets/images/26_동산중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "교점 (-6,0), (4,0), (2,4)로 삼각형을 이루며 넓이는 20이다.",
+    "solutionImageCaption": "교점 (-6,0), (4,0), (2,4)로 삼각형을 이루며 넓이는 20이다.",
+    "solutionImageSize": "full"
   }
 ];
