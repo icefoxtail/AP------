@@ -1,0 +1,95 @@
+{
+  "capability": "ellipse-figure-v1",
+  "conic": {
+    "kind": "PARABOLA",
+    "vertex": [
+      "0",
+      "0"
+    ],
+    "p": "3/2",
+    "axis": "Y"
+  },
+  "points": [
+    {
+      "id": "O",
+      "kind": "ORIGIN"
+    },
+    {
+      "id": "A",
+      "kind": "ON_CONIC",
+      "x": "-6",
+      "label": false
+    },
+    {
+      "id": "B",
+      "kind": "ON_CONIC",
+      "x": "6",
+      "label": false
+    },
+    {
+      "id": "C",
+      "kind": "ON_CONIC",
+      "x": "-2*sqrt(3)",
+      "label": false
+    },
+    {
+      "id": "D",
+      "kind": "ON_CONIC",
+      "x": "2*sqrt(3)",
+      "label": false
+    }
+  ],
+  "lines": [
+    {
+      "id": "high",
+      "y": "6",
+      "label": "y=6"
+    },
+    {
+      "id": "low",
+      "y": "2",
+      "label": "y=2"
+    }
+  ],
+  "segments": [
+    {
+      "id": "AB",
+      "from": "A",
+      "to": "B"
+    },
+    {
+      "id": "CD",
+      "from": "C",
+      "to": "D"
+    }
+  ],
+  "caption": "높이 6m인 위쪽 수면의 가로 폭은 12m이며 높이 2m인 아래쪽 수면도 표시한다.",
+  "accessibilityDescription": "원점을 가장 깊은 지점으로 하는 포물선 모양의 수로에서 높이 6미터인 위쪽 수면의 가로 폭은 12미터이고, 높이 2미터에 아래쪽 수면이 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원점이 수로의 최저점이고 y=6에서 끝점 x=±6이므로 x²=6y이다. 원문에 없는 네 끝점 이름 A,B,C,D는 렌더 그림에서 숨긴다.",
+      "mappedTo": [
+        "conic",
+        "O",
+        "A",
+        "B",
+        "high",
+        "AB"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "높이 y=2의 두 교점 C,D는 내부 좌표 x=±2√3이며, 묻는 수면 폭의 결과 수치를 쓰지 않는다.",
+      "mappedTo": [
+        "C",
+        "D",
+        "low",
+        "CD"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "높이에 따른 수평 수면 현 길이 비교"
+  ]
+}
