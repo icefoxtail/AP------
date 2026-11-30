@@ -861,7 +861,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "B, C, E가 한 직선 위에 있고 A, D가 그 같은 쪽에 있으며 AC와 DE가 평행이다. BC와 CE의 길이비와 삼각형 ABC의 넓이 표식을 나타낸다.",
+    "solutionImageCaption": "한 직선 위의 B, C, E와 같은 쪽의 A, D를 나타내고, BC:CE=4:3, AC∥DE, 삼각형 ABC의 넓이 20cm²를 보여 주는 해설 그림이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 18,
@@ -1002,7 +1008,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-202",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD와 DC 위의 점 F, AF와 BC의 연장선이 만나는 E를 나타낸다. 직사각형 넓이 150cm²가 표시되어 있다.",
+    "solutionImageCaption": "직사각형 ABCD에서 DC 위의 F, AF의 연장선과 BC의 연장선의 교점 E, 그리고 직사각형 넓이 150cm²를 보여 주는 해설 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
