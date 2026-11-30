@@ -746,10 +746,19 @@ window.questionBank = [
     "choices": [],
     "answer": "5cm, 12cm",
     "solution": "[키포인트] 이웃하는 두 변의 길이를 문자로 두고, 둘레 조건과 대각선 조건을 연립한다.\n조건 정리: 직사각형의 이웃하는 두 변의 길이를 $x$cm, $y$cm라 하면 둘레는 $34$cm이고 대각선은 $13$cm이다.\n풀이 방향: 둘레 조건으로 $x+y$를 구하고, 대각선 조건으로 $x^2+y^2$를 구한 뒤 $xy$를 찾아 이차방정식을 만든다.\n정석 풀이:\n이웃하는 두 변의 길이를 각각 $x$cm, $y$cm라 하자.\n직사각형의 둘레가 $34$cm이므로\n$2(x+y)=34$이다.\n따라서\n$x+y=17$이다.\n또 대각선의 길이가 $13$cm이므로 피타고라스 정리에 의해\n$x^2+y^2=13^2=169$이다.\n이제 $(x+y)^2=x^2+2xy+y^2$를 이용한다.\n$x+y=17$이므로\n$(x+y)^2=17^2=289$이다.\n따라서\n$x^2+2xy+y^2=289$이다.\n그런데 $x^2+y^2=169$이므로\n$169+2xy=289$\n$2xy=120$\n$xy=60$이다.\n두 수 $x,y$는 합이 $17$, 곱이 $60$인 두 수이다.\n따라서 $x,y$는 이차방정식\n$t^2-17t+60=0$의 두 근이다.\n인수분해하면\n$(t-5)(t-12)=0$이므로\n$t=5$ 또는 $t=12$이다.\n따라서 직사각형에서 이웃하는 두 변의 길이는 $5$cm와 $12$cm이다.\n따라서 구하는 길이는 5cm, 12cm이다.",
+    "image": "assets/images/23_복성고_1학기_기말_고1_기출/q21-problem.svg",
+    "imageAlt": "가로가 x, 세로가 y인 직사각형에 길이 13인 대각선을 그렸다. 한 꼭짓점에는 직각 표시가 있으며 가로와 세로의 실제 길이는 표시하지 않았다.",
+    "imageCaption": "둘레가 34 cm이고 대각선이 13 cm인 직사각형. 이웃하는 두 변은 x cm와 y cm이다.",
+    "imageSize": "full",
     "subUnitKey": "H15-SA-07-EQUATION_APPLICATION",
     "subUnit": "방정식과 부등식의 활용",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_복성고_1학기_기말_고1_기출/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/23_복성고_1학기_기말_고1_기출/q21-solution.svg",
+    "solutionImageAlt": "가로 12 cm, 세로 5 cm인 직사각형의 대각선은 13 cm이고, 직각 표시가 있는 삼각형의 변 길이가 모두 나타나 있다.",
+    "solutionImageCaption": "2(x+y)=34와 x²+y²=169를 만족하는 이웃한 변의 길이는 12 cm, 5 cm이며 대각선은 13 cm이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
