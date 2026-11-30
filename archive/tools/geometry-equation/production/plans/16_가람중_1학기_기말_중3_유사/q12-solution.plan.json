@@ -1,0 +1,9 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{"family":"polynomial","coefficients":["3","-2","-1/2"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[-6,2],"viewport":[-7,3,-2,7],"requiredPoints":[{"id":"V","x":-2,"y":5}],"axisTickValues":{"x":[-2],"y":[5]}},
+  "caption":"꼭짓점 (-2,5)에서 읽어 b=-2, c=3이므로 b+c=1이다.",
+  "accessibilityDescription":"위로 볼록한 포물선의 최고점은 (-2,5)이고 y절편은 3이다.",
+  "sourceQuote":"최댓값 $5$를 가질 때",
+  "sourceConditions":[{"id":"vertex","condition":"x=-2에서 최댓값 5","mappedTo":["graphPlan.requiredPoints[0]"]},{"id":"coeff","condition":"이차항 계수 -1/2","mappedTo":["graphPlan.coefficients"]}],
+  "newVisualInformation":["꼭짓점 정보와 y절편을 시각적으로 연결한다."]
+}

@@ -1,0 +1,9 @@
+{
+  "capability":"piecewise-polynomial-spike-v1",
+  "graphPlan":{"family":"piecewise-polynomial","pieces":[{"coefficients":["5","4","1"]}],"sourceDomain":{"kind":"ALL_REALS"},"domain":[-5,1],"viewport":[-6,3,-1,10],"requiredPoints":[{"id":"V","x":-2,"y":1}],"coordinateBand":{"hide":["V"]},"axisTickValues":{"x":[],"y":[]}},
+  "caption":"기존 레거시 계획의 대표 개형: 아래로 볼록하며 꼭짓점은 제2사분면에 있다. 실제 원본 그림은 별도 증거 필요.",
+  "accessibilityDescription":"아래로 볼록한 포물선의 꼭짓점이 y축 왼쪽과 x축 위쪽에 있다. 정확한 꼭짓점 좌표는 표시하지 않는다.",
+  "sourceQuote":"그래프가 아래 그림과 같을 때",
+  "sourceConditions":[{"id":"shape","condition":"레거시 계획의 개형 a>0, 꼭짓점 제2사분면","mappedTo":["graphPlan.pieces[0].coefficients","graphPlan.requiredPoints[0]","graphPlan.coordinateBand.hide"]}],
+  "newVisualInformation":["운영 JS에 그림이 연결되지 않은 문제의 레거시 개형을 정식 엔진으로 재구성한 검토 후보이며 원본 복원 완료가 아니다."]
+}

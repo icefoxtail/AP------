@@ -1,0 +1,9 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{"family":"polynomial","coefficients":["-8","8","-2"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[-1,5],"viewport":[-2,6,-10,2],"requiredPoints":[{"id":"V","x":2,"y":0},{"id":"P","x":4,"y":-8}],"axisTickValues":{"x":[2,4],"y":[-8]}},
+  "caption":"꼭짓점 (2,0)과 점 (4,-8)을 대입하면 a=-2인 포물선이 된다.",
+  "accessibilityDescription":"점 (2,0)에서 최고점을 갖는 포물선이 점 (4,-8)을 통과한다.",
+  "sourceQuote":"점 $(4, -8)$을 지나는",
+  "sourceConditions":[{"id":"vertex","condition":"y=3(x-2)²와 꼭짓점 동일","mappedTo":["graphPlan.requiredPoints[0]"]},{"id":"point","condition":"(4,-8)을 지남","mappedTo":["graphPlan.requiredPoints[1]"]},{"id":"curve","condition":"해설에서 구한 a=-2","mappedTo":["graphPlan.coefficients"]}],
+  "newVisualInformation":["꼭짓점의 위치와 별도 통과점이 계수를 결정함을 보여 준다."]
+}
