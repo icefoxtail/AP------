@@ -398,7 +398,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-063",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q09-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q9-solution.svg",
+    "solutionImageAlt": "x=1에서 열린 원과 별도 채워진 점이 있고 x=3에서 기울기가 급변하며 x=4에서 수평 접선으로 극댓값을, x=5에서 좌우 극한이 다른 구간을 보여 준다.",
+    "solutionImageCaption": "해설: x=1·5의 불연속, x=3의 첨점, x=4의 매끄러운 극댓점으로 미분가능성과 연속성을 비교한다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 10,

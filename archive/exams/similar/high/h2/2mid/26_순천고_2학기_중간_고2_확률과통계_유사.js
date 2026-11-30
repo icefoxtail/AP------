@@ -984,7 +984,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-046",
     "sourceQid": 23,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q23"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q23",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사/q23-solution.svg",
+    "solutionImageAlt": "처음 상품을 고르는 확률 1/4과 빈 문을 고르는 확률 3/4을 나누고, 사회자가 빈 문 두 개를 공개한 뒤 바꿀 때 결과를 보이는 수형도.",
+    "solutionImageCaption": "사회자는 규칙대로 빈 문 두 개를 반드시 연다(조건부확률 1). 처음 빈 문을 고른 확률 3/4에 1을 곱하므로 교체 성공은 3/4, 유지는 1/4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
