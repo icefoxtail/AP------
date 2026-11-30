@@ -118,6 +118,44 @@ test('q13 owner leader fails if it crosses the curve or has the wrong owner valu
   const wrong={...c,geometry:c.geometry.map(item=>item===leader?{...leader,tickValue:'-4'}:item)};
   assert.ok(analyzeRenderedLayout(wrong).errors.includes('TICK_LABEL_OWNER_LEADER_BINDING_MISMATCH:tick-x--3-label'));
 });
+test('multi-curve tick leader recognizes only a matching curve role, branch and contact',async t=>{
+  const tickId='tick-x-6',point=[100,160],labelBox={x:121,y:132,width:14,height:12};
+  const make=(...curves)=>{
+    const c=tickCapture({id:tickId,value:6,point,box:labelBox}),label=c.labels[0];
+    label.tickCalloutSchema='TICK_LABEL_OWNER_LEADER_v1';label.paintOrder=3;
+    const client={x:100,y:144,width:21,height:16};
+    const leader={id:label.id+'-owner-leader',kind:'leader',role:'leader',ownerLabelId:label.id,tickOwner:tickId,tickAxis:'x',tickValue:'6',points:[point,[121,144]],client,strokeWidthPx:.8,strokeColor:'rgb(102, 102, 102)',markerStart:'',markerEnd:'',paintOrder:2,visibilityEvidence:visibleGeometryMeasurement(label.id+'-owner-leader',client)};
+    c.geometry.push(leader,...curves);
+    return analyzeRenderedLayout(c);
+  };
+  const line={id:'f-fRight-branch-0',primitiveTag:'polyline',kind:'curve',role:'curve',branch:'CURVE_fRight',points:[[95,150],point,[105,170]],client:{x:95,y:150,width:10,height:20},strokeWidthPx:1,paintOrder:1};
+  const positive=make(line);
+  assert.equal(positive.status,'PASS',JSON.stringify(positive.errors));
+  assert.equal(make({...line,id:'f-gRight-positive-branch-0',branch:'CURVE_gRight_POS'}).status,'PASS');
+  await t.test('a separate curve crossed away from the valid tick contact still fails',()=>{
+    const crossing={...line,id:'f-otherBranch-branch-0',branch:'CURVE_otherBranch',points:[[110,145],[110,155]],client:{x:110,y:145,width:0,height:10}};
+    const rejected=make(line,crossing);
+    assert.equal(rejected.status,'FAIL');
+    assert.ok(rejected.errors.includes('TICK_LABEL_OWNER_LEADER_CLEARANCE_FAIL:tick-x-6-label'));
+    const clearance=rejected.tickLabelEvidence[0].ownerLeader.clearanceEvidence;
+    assert.equal(clearance.checks.find(row=>row.geometryId===line.id).ownerEndpointAllowed,true);
+    const nonOwner=clearance.checks.find(row=>row.geometryId===crossing.id);
+    assert.equal(nonOwner.ownerEndpointAllowed,false);
+    assert.equal(nonOwner.intersections.length,1);
+    assert.ok(clearance.errors.includes('LEADER_NEAR_GEOMETRY:tick-x-6-label-owner-leader:'+crossing.id));
+  });
+  for(const altered of [
+    {...line,points:[[102,150],[102,170]]},
+    {...line,kind:'auxiliary',role:'auxiliary'},
+    {...line,branch:'CURVE_unrelated'},
+    {...line,branch:'REF_MC1'},
+    {...line,primitiveTag:'path'},
+    {...line,points:[[90,150],point,[110,150],[115,155]]},
+  ]){
+    const rejected=make(altered);
+    assert.ok(rejected.errors.includes('TICK_LABEL_OWNER_LEADER_CLEARANCE_FAIL:tick-x-6-label'),JSON.stringify(rejected.errors));
+  }
+});
 test('G5b: a vertical overlay line through the tick belongs to the tick and may be touched at the leader start; one beside it may not',()=>{
   const make=()=>{
     const c=tickCapture({id:'tick-x--3',value:-6,point:[100,160],box:{x:121,y:132,width:14,height:12}}),label=c.labels[0];

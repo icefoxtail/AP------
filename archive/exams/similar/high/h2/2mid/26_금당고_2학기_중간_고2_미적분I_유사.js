@@ -838,7 +838,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q18-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q18-solution.svg",
+    "solutionImageAlt": "파란색 함수 f와 따뜻한 색의 역함수 g가 점선 y=x에 대하여 대칭이다. 두 그래프의 교점 A(0,6), B(3,3), C(6,0)와 두 축의 3, 6 눈금이 표시된다.",
+    "solutionImageCaption": "파란색 f는 B의 왼쪽에서 직선, 오른쪽에서 포물선이다. 주황색 역함수 g는 B에서 왼쪽 위로 이어지는 포물선과 오른쪽 아래로 이어지는 직선이다. 점선 y=x에 대한 대칭과 교점 A(0,6), B(3,3), C(6,0)를 표시했다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 19,

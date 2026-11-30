@@ -6,6 +6,32 @@ from visual_engine.label_layout import *
 def label(i,at,text='P',kind='POINT_NAME',priority=1,**more):
     return {'id':i,'kind':kind,'at':at,'text':text,'font':13.25,'priority':priority,**more}
 
+class MultiCurveTickGround(unittest.TestCase):
+    def test_real_contact_only_with_compiler_ground_role(self):
+        expected={'id':'f-fRight-branch-0','kind':'curve','role':'curve','multiCurveTickGround':True,
+                  'geometry':[[95,150],[100,160],[105,170]]}
+        near={**expected,'id':'f-near-branch-0','geometry':[[102,150],[102,170]]}
+        wrong_role={**expected,'id':'f-aux-branch-0','role':'auxiliary'}
+        manual={**expected,'id':'f-not-compiled-branch-0','multiCurveTickGround':False}
+        contact=(100,160)
+        self.assertEqual(tick_ground_line_ids([expected,near,wrong_role,manual],contact),{expected['id']})
+        self.assertTrue(leader_clear(contact,(121,144),[expected],{expected['id']}))
+        crossing={**expected,'geometry':[[90,150],[100,160],[110,150],[115,155]]}
+        self.assertFalse(leader_clear(contact,(121,144),[crossing],{expected['id']}))
+
+    def test_touching_curve_does_not_exempt_a_separate_crossing_curve(self):
+        touching={'id':'f-fRight-branch-0','kind':'curve','role':'curve','multiCurveTickGround':True,
+                  'geometry':[[95,150],[100,160],[105,170]]}
+        crossing={'id':'f-otherBranch-branch-0','kind':'curve','role':'curve','multiCurveTickGround':True,
+                  'geometry':[[110,145],[110,155]]}
+        contact,end=(100,160),(121,144)
+        self.assertGreater(point_segment_distance(contact,*crossing['geometry']),TICK_ROOT_CURVE_PX)
+        owners=tick_ground_line_ids([touching,crossing],contact)
+        self.assertEqual(owners,{touching['id']})
+        self.assertTrue(leader_clear(contact,end,[touching],owners))
+        self.assertFalse(leader_clear(contact,end,[touching,crossing],owners))
+
+
 class LayoutTests(unittest.TestCase):
     def test_leader_inside_circle_keeps_clearance_from_inner_edge(self):
         obstacles=[{'id':'circle','kind':'circle','geometry':[0,0,20]}]

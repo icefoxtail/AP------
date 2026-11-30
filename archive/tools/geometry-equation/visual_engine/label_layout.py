@@ -1674,7 +1674,9 @@ def tick_ground_line_ids(obstacles,at):
     here only dropped the tick number."""
     return {o.get('id') for o in obstacles if isinstance(o.get('id'),str) and not o['id'].endswith('-axis') and isinstance(o.get('geometry'),(list,tuple))
         and ((o.get('kind')=='line' and any(point_segment_distance(at,c,d)<=1e-3 for c,d in zip(o['geometry'],o['geometry'][1:])))
-             or (o.get('kind')=='curve' and re.match(r'[fg]-(?:piece-\d+|branch-\d+)',o['id']) and any(point_segment_distance(at,c,d)<=TICK_ROOT_CURVE_PX for c,d in zip(o['geometry'],o['geometry'][1:]))))}
+             or (o.get('kind')=='curve' and (re.match(r'[fg]-(?:piece-\d+|branch-\d+)',o['id'])
+                 or (o.get('role')=='curve' and o.get('multiCurveTickGround') is True))
+                 and any(point_segment_distance(at,c,d)<=TICK_ROOT_CURVE_PX for c,d in zip(o['geometry'],o['geometry'][1:]))))}
 
 def tick_start_circle_ids(obstacles,start,end):
     """An exact circle-axis intersection may be touched at the leader's start, if it leaves the circle outwards."""

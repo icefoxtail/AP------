@@ -36,14 +36,22 @@ const PUBLICATION_VIEWPORT=Object.freeze({width:1440,height:1000});
 // put the declared CURVE_ value back on the built bytes before any audit or capture reads them.
 function reserveCurveBranches(spec){
   const taken=new Set((spec.objects??[]).map(object=>object?.branch).filter(value=>typeof value==='string'));
-  const tags=new Map();let index=1;
+  const tags=new Map(),multiCurveTickGround={};let index=1;
   const objects=(spec.objects??[]).map(object=>{
     if(typeof object?.branch!=='string'||!(object.branch.startsWith('CURVE_')||object.branch.startsWith('EMPH_')))return object;
     let reserved;do{reserved='REF_MC'+String(index++);}while(taken.has(reserved));
     taken.add(reserved);tags.set(reserved,object.branch);
+    if(object.kind==='FUNCTION_GRAPH'&&/^CURVE_[A-Za-z][A-Za-z0-9_-]{0,15}(?:_(?:L|R|POS|NEG))?$/.test(object.branch)){
+      const fullId='f-'+object.branch.slice(6);
+      const side=/_(L|R|POS|NEG)$/.exec(fullId);
+      const sideId=side?fullId.slice(0,-side[0].length)+'-'+{L:'left',R:'right',POS:'positive',NEG:'negative'}[side[1]]:null;
+      if(object.id===fullId||object.id===sideId)multiCurveTickGround[reserved]=object.id;
+    }
     return {...object,branch:reserved};
   });
-  return {spec:{...spec,objects},tags};
+  const displayFacts=Object.keys(multiCurveTickGround).length
+    ?{...spec.displayFacts,multiCurveTickGround}:spec.displayFacts;
+  return {spec:{...spec,objects,displayFacts},tags};
 }
 function restoreCurveBranches(svg,tags){
   if(!tags.size)return svg;

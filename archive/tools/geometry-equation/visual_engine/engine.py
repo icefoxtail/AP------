@@ -512,6 +512,7 @@ ANGLE_LABEL_FAR_DISTANCE_PX=90.0
 
 def prepare(spec):
     semantic=validate(spec);spec=semantic['spec'];geometry=semantic['geometry'];tokens=load();critical=[]
+    multi_curve_tick_ground=spec['displayFacts'].get('multiCurveTickGround') or {}
     axis_option=spec.get('axes',True)
     show_x=axis_option if isinstance(axis_option,bool) else axis_option['x']
     show_y=axis_option if isinstance(axis_option,bool) else axis_option['y']
@@ -1183,6 +1184,8 @@ def prepare(spec):
             curve_style=obj.get('curveStyle')
             for index,branch in enumerate(result['branches']):
                 primitive({'id':oid+'-branch-'+str(index),'kind':'polyline','points':[vp.screen(p) for p in branch],'token':'mainCurve' if main else 'secondaryCurve','layer':41 if obj.get('curveWeight')=='BOLD' else 40 if main else 35,'role':'curve',**({'branch':obj['branch']} if 'branch' in obj else {}),**({'dash':'6 4'} if curve_style=='DASHED' else {'stroke':ACCENT_STROKE} if curve_style=='ACCENT' else {}),**({'stroke':PALETTE[obj['color']]['line']} if obj.get('color') else {}),**({'strokeWidth':BOLD_CURVE_WIDTH} if obj.get('curveWeight')=='BOLD' else {})},'curve')
+                if multi_curve_tick_ground.get(obj.get('branch'))==oid:
+                    obstacles[-1]['multiCurveTickGround']=True
             graph_index+=1
         elif kind=='PERPENDICULAR_MARK':
             at=vp.screen(obj['at']);vectors=[]
