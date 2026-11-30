@@ -1,5 +1,7 @@
 # 고1 기출 SVG production PLAN_ONLY — 2019 금당고·매산고 1학기 기말 (2026-11-30)
 
+> **재개 검증(2026-11-30):** 이 문서 아래의 `NOT_RUN` 및 `PENDING`은 환경 연결 중단 시점의 초안 스냅숏이다. 복구 작업트리에서 금당고 q10 공식 shallow/full `plan-lint` 1/1씩 PASS, 원문 17자·6/6 `mappedTo`·닫힌 1/열린 4와 정수점 1·2·3의 수학적 정적 패리티 PASS, Git `diff --check` 및 staged diff 검사 PASS. 최신 `main=e8d4f23b123c7f9e5be83ca14d1e276904181d15`, 열린 PR 167건의 실제 변경 경로 3,974개(#956 파일 API 빈 목록은 compare API 133경로로 복원) 중 #3875 외 동일한 네 경로/후속 두 시험지 충돌 없음. 실제 SVG/PNG/학생 화면/PC/390px/A4는 계속 `NOT_RUN (PLAN_ONLY)`. PR 병합·원격 파일별 SHA 결과는 병합 후 따로 대조한다.
+
 ## 범위와 최신 원격 선정
 
 - 직전 완료 PR #3869(2020 효천고·2019 강남여고)을 반복하지 않는다. 새 범위는 `archive/exams/original/high/h1/1final/19_금당고_1학기_기말_고1_기출.js`(22문항, Git blob `fb483f0b31d3fd8e497eb2ff444163f555c53696`)와 `19_매산고_1학기_기말_고1_기출.js`(20문항, blob `d40f3460eb92410ca4fb49f7279d682e6db84d57`) **정확히 두 건**.

@@ -3,7 +3,7 @@
 - 기준 원본: `archive/exams/original/high/h1/1final/19_금당고_1학기_기말_고1_기출.js` (Git blob `fb483f0b31d3fd8e497eb2ff444163f555c53696`), 원격 main `72cd4dcaa0e7d4c817b689b530f4a9b84678b5ca`.
 - 실제 배열 22문항, qid 1–22 연속, 문제(P) 22축과 해설(S) 22축을 독립 판정한다. `standardCourse`: 수학(상).
 - 연결된 SVG 10개 모두 원격 바이트 열람, 태그 구조 정상. 기존 문제 PNG 0개는 없음. 기존 PNG·SVG는 교체하지 않는다.
-- **상태**: 로컬 실행 환경 장애로 신규 plan의 공식 shallow/full lint, Git diff 검사, PR/main 원격 검증이 아직 수행되지 않았다. 이 파일을 전체 사이클 완료 증명으로 사용하지 않는다.
+- **상태 갱신(2026-11-30)**: 아래 최초 초안의 `NOT_RUN`은 당시 환경 장애 기록이다. 별도 임시 작업트리에서 q10 공식 shallow/full lint 각 1/1 PASS, sourceQuote 비지원 계약·원문 17자·mappedTo 6/6·정적 수학 패리티 PASS, Git diff 검사 PASS를 재실행했다. 신규 렌더/PNG/학생 화면은 계속 NOT_RUN이다.
 
 | qid | 문제(P) 독립 판정·근거 | 해설(S) 독립 판정·근거 | 독립 수학 검산 |
 |---|---|---|---|

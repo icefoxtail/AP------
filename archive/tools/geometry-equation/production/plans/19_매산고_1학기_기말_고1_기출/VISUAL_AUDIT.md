@@ -3,7 +3,7 @@
 - 기준 원본: `archive/exams/original/high/h1/1final/19_매산고_1학기_기말_고1_기출.js` (Git blob `d40f3460eb92410ca4fb49f7279d682e6db84d57`), 원격 main `72cd4dcaa0e7d4c817b689b530f4a9b84678b5ca`.
 - 실제 배열 20문항, qid 1–20 연속, 문제(P) 20축과 해설(S) 20축을 독립 판정한다. `standardCourse`: 레거시 JS에 명시되지 않음.
 - 연결된 SVG 11개 모두 원격 바이트 열람, 태그 구조 정상. 기존 문제 PNG 4개(q16, 17, 18, 20)는 실제 이미지 열람·도형 조건 대조. 기존 PNG·SVG는 교체하지 않는다.
-- **상태**: 로컬 실행 환경 장애로 신규 plan의 공식 shallow/full lint, Git diff 검사, PR/main 원격 검증이 아직 수행되지 않았다. 이 파일을 전체 사이클 완료 증명으로 사용하지 않는다.
+- **상태 갱신(2026-11-30)**: 아래 최초 초안의 `NOT_RUN`은 당시 환경 장애 기록이다. 금당고 q10 공식 shallow/full lint 각 1/1 PASS, 4파일 범위의 Git diff 검사 PASS를 재실행했다. 이 시험지의 신규 plan은 0개이고 렌더/PNG/학생 화면은 계속 NOT_RUN이다.
 
 | qid | 문제(P) 독립 판정·근거 | 해설(S) 독립 판정·근거 | 독립 수학 검산 |
 |---|---|---|---|
