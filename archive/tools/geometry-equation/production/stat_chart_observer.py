@@ -16,6 +16,10 @@ NS = '{http://www.w3.org/2000/svg}'
 TOL = 0.02
 LABEL_TOL = 1.5
 CAPABILITY = 'stat-chart-figure-v1'
+RELATIVE_ACCESSIBLE_NAMES = {
+    'HISTOGRAM': ('상대도수 히스토그램', '계급별 상대도수를 막대로 나타내 자료의 분포를 보여 주는 히스토그램이다.'),
+    'FREQUENCY_POLYGON': ('상대도수 분포 다각형', '각 계급의 상대도수를 점으로 찍어 선분으로 이어 자료의 분포를 보여 주는 그래프이다.'),
+}
 FILL = {'slotCount': '#fff', 'slotFixed': '#d9d9d9', 'bar': '#ececec', 'barHi': '#b5b5b5', 'barHi2': '#8e8e8e', 'cell': '#fff', 'cellHi': '#c9c9c9', 'cellHi2': '#9b9b9b'}
 DICE_NAME_TEXT = re.compile('^[\uac00-\ud7a3][\uac00-\ud7a3 ]{0,7}$')
 BRANCH_WIDTH, BRANCH_WIDTH_HI = 1.4, 3.0      # this observer's own copy of the stroke widths of a branch and of a branch on a highlighted path
@@ -180,14 +184,18 @@ def label_shown(label):
     return re.sub(r'^\\displaystyle\s*', '', label.get('data-tex') or '').replace(' ', '') or None
 
 
+def frequency_axis_kind(chart):
+    relative = any('relativeFrequencies' in s for s in chart['series'])
+    return chart.get('yKind') or ('RELATIVE' if relative else 'FREQUENCY')
+
+
 def derive_freq(chart):
     kind = chart.get('kind')
     b = [frac(x, 'SC_PLAN_INVALID') for x in chart['boundaries']]
     n = len(b) - 1
     width = b[1] - b[0]
     if any(b[i + 1] - b[i] != width for i in range(n)) or width <= 0: fail('STAT_CLASS_WIDTH_UNEQUAL')
-    relative = any('relativeFrequencies' in s for s in chart['series'])
-    y_kind = chart.get('yKind') or ('RELATIVE' if relative else 'FREQUENCY')
+    y_kind = frequency_axis_kind(chart)
     series = []
     for i, s in enumerate(chart['series']):
         hidden_sum = None
@@ -2386,6 +2394,14 @@ def audit(chart, svg, compact=False, accessibility_description=None):
         root = doc.root
         if abs(float(root.get('width') or 0) - PANEL_W) > TOL: doc.err('SC_PANEL_WIDTH')
     observed = AUDITS[kind](chart, doc)
-    for code in audit_accessible_name(doc.root, accessibility_description): doc.err(code)
+    expected_description = accessibility_description
+    if kind in RELATIVE_ACCESSIBLE_NAMES and frequency_axis_kind(chart) == 'RELATIVE':
+        title, default_description = RELATIVE_ACCESSIBLE_NAMES[kind]
+        if expected_description is None:
+            expected_description = default_description
+        actual_title = doc.root.find(NS + 'title')
+        if actual_title is None or actual_title.text != title:
+            doc.err('A11Y_TITLE_MISMATCH')
+    for code in audit_accessible_name(doc.root, expected_description): doc.err(code)
     raw = svg.encode('utf-8')
     return {'status': 'FAIL' if doc.errors else 'PASS', 'errors': doc.errors, 'finalSvgSha256': 'sha256:' + hashlib.sha256(raw).hexdigest(), 'observed': observed}

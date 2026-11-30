@@ -16,7 +16,7 @@ import {noteCandidate} from './score-candidate.mjs';
 // relative frequencies, quartiles, sorted leaves, table cells, path probabilities) in exact arithmetic. stat_chart_observer.py re-derives all of it from the
 // same plan with its own code and checks the final SVG bytes (the engine's own numbers are never trusted).
 export const FIGURE_CAPABILITY='stat-chart-figure-v1';
-// Korean accessible name of the figure (title and description, bound by aria-labelledby), the same ids the other figure engines write; fixed text per kind, so it never depends on plan prose.
+// Korean accessible names use the chart kind and, for frequency charts, the vertical axis kind.
 const ACCESSIBLE_NAMES={
   HISTOGRAM:['히스토그램','계급별 도수를 막대로 나타내 자료의 분포를 보여 주는 히스토그램이다.'],
   FREQUENCY_POLYGON:['도수분포다각형','각 계급의 도수를 점으로 찍어 선분으로 이어 자료의 분포를 보여 주는 그래프이다.'],
@@ -29,7 +29,16 @@ const ACCESSIBLE_NAMES={
   DOT_PLOT:['점도표','자료의 값마다 점을 쌓아 분포를 나타낸 그림이다.'],
   NORMAL_CURVE:['정규분포 곡선','정규분포를 나타내는 곡선과 확률에 해당하는 영역을 보여 주는 그래프이다.']
 };
-const accessibleNames=(kind,custom)=>{const [title,desc]=ACCESSIBLE_NAMES[kind];return `<title id="visual-title">${title}</title><desc id="visual-desc">${custom===undefined?desc:esc(custom)}</desc>`;};   // custom: the plan's own accessibilityDescription
+const RELATIVE_ACCESSIBLE_NAMES={
+  HISTOGRAM:['상대도수 히스토그램','계급별 상대도수를 막대로 나타내 자료의 분포를 보여 주는 히스토그램이다.'],
+  FREQUENCY_POLYGON:['상대도수 분포 다각형','각 계급의 상대도수를 점으로 찍어 선분으로 이어 자료의 분포를 보여 주는 그래프이다.']
+};
+
+function accessibleNames(model,custom){
+  const names=model.yKind==='RELATIVE'?RELATIVE_ACCESSIBLE_NAMES:ACCESSIBLE_NAMES;
+  const [title,desc]=names[model.kind];
+  return `<title id="visual-title">${title}</title><desc id="visual-desc">${custom===undefined?desc:esc(custom)}</desc>`;
+}
 export const MODEL_VERSION='STAT_CHART_MODEL_v1',SPEC_VERSION='STAT_CHART_SPEC_v1',SVG_VERSION='stat-chart-svg-v1';
 const OBSERVER_SCRIPT=fileURLToPath(new URL('stat-chart-observer-worker.py',import.meta.url));
 const PUBLICATION_VIEWPORT=Object.freeze({width:1440,height:1000});
@@ -2069,11 +2078,12 @@ export async function composeStatChartFigure({plan,model,identity,typographyPoli
       const extra=Object.entries(label.extra??{}).map(([k,v])=>` data-${k}="${esc(v)}"`).join('');
       body+=`<g data-layer="90"><g id="${label.id}" data-label-kind="COORDINATE_LABEL" data-label-role="${label.role}" data-priority="0" data-font-px="${font}" data-owner="${label.owner}"${extra}${label.kind==='MATH'?` data-tex="${esc(label.tex)}"`:` data-text="${esc(label.text)}"`} data-fragment-sha="${fragment.fragmentSha256}"${fragment.lines?` data-lines="${fragment.lines.map(l=>`${l.x},${l.y},${l.width},${l.height}`).join(';')}"`:''} data-box="${box.x},${box.y},${box.width},${box.height}"${isPaletteName(label.extra?.color)?` color="${PALETTE[label.extra.color].line}"`:''} transform="translate(${box.x} ${box.y})">${fragment.svg}</g></g>`;
     }
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="visual-title visual-desc" data-stat-chart="${FIGURE_CAPABILITY}" data-kind="${model.kind}" data-publication-profile="fragment-publication-spike-v1" data-safe-margin="${SAFE}" style="max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round">${accessibleNames(model.kind,readAccessibilityDescription(plan))}${body}</svg>`;
+    const accessibilityDescription=readAccessibilityDescription(plan);
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="visual-title visual-desc" data-stat-chart="${FIGURE_CAPABILITY}" data-kind="${model.kind}" data-publication-profile="fragment-publication-spike-v1" data-safe-margin="${SAFE}" style="max-width:100%;height:auto;stroke-linejoin:round;stroke-linecap:round">${accessibleNames(model,accessibilityDescription)}${body}</svg>`;
     lineage.svgSha256=bytesSha(Buffer.from(svg,'utf8'));
     if(process.env.APMS_DRAFT_DIR)(await import('node:fs')).writeFileSync(process.env.APMS_DRAFT_DIR+'/'+(process.env.APMS_DRAFT_TAG||'draft')+'-stat-chart-'+Date.now()+'.svg',svg);
     let response;
-    try{response=await pythonWorker({chart:plan.chart,svg,...(model.compact===true?{compact:true}:{}),...(readAccessibilityDescription(plan)!==undefined?{accessibilityDescription:readAccessibilityDescription(plan)}:{})},{script:OBSERVER_SCRIPT});}catch(error){throw new Stop('WORKER_ERROR',{stage:'statChartAudit',code:String(error?.message??error)});}
+    try{response=await pythonWorker({chart:plan.chart,svg,...(model.compact===true?{compact:true}:{}),...(accessibilityDescription!==undefined?{accessibilityDescription}:{})},{script:OBSERVER_SCRIPT});}catch(error){throw new Stop('WORKER_ERROR',{stage:'statChartAudit',code:String(error?.message??error)});}
     if(response?.status!=='OK')throw new Stop('WORKER_ERROR',{stage:'statChartAudit',code:response?.result?.code??null});
     const audit=response.result;lineage.staticAuditSha256=objectSha(audit);
     const errors=[...(audit.errors??[])];

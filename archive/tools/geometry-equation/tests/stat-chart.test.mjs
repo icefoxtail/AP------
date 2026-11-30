@@ -100,8 +100,9 @@ const has=(result,prefix)=>result.errors.some(error=>error.startsWith(prefix));
 test('every chart composes, the independent observer passes it, and it catches a wrong bar, vertex, tick, quartile, leaf, cell, probability or point',async()=>{
   const browser=await launchBrowser();
   try{
-    const compose=async(chart,n)=>{
+    const compose=async(chart,n,accessibilityDescription)=>{
       const p=plan(chart),model=solveStatChart(chart);
+      if(accessibilityDescription!==undefined)p.accessibilityDescription=accessibilityDescription;
       let composed=await composeStatChartFigure({plan:p,model,identity:assetIdentity('25_테스트|'+n,'SOLUTION_VISUAL','decisive-relation'),typographyPolicy:policy,browser});
       assert.equal(composed.status,'COMPOSED',JSON.stringify(composed.detail));
       assertAccessibleNames(composed.svg);
@@ -113,6 +114,8 @@ test('every chart composes, the independent observer passes it, and it catches a
     const bump=(svg,id,attr,delta)=>{const re=new RegExp(`(id="${id}"[^>]*? ${attr}=")(-?[\\d.]+)`);assert.ok(re.test(svg),id);return svg.replace(re,(m,head,x)=>head+(Number(x)+delta));};
     // histogram + polygon
     let svg=await compose(hist,1);
+    assert.match(svg,/<title id="visual-title">히스토그램<\/title>/);
+    assert.match(svg,/<desc id="visual-desc">계급별 도수를 막대로/);
     assert.equal((await audit(hist,svg)).status,'PASS');
     assert.ok(has(await audit(hist,bump(svg,'bar-s0-3','height',-12)),'SC_BAR_HEIGHT:3'));
     assert.ok(has(await audit(hist,bump(svg,'bar-s0-2','x',6)),'SC_BAR_X_RANGE:2'));
@@ -121,8 +124,21 @@ test('every chart composes, the independent observer passes it, and it catches a
     assert.ok(has(await audit(hist,svg.replace(/(id="y-tick-6-label"[^>]*data-tex="\\displaystyle )6/,'$17')),'SC_TICK_VALUE_MISMATCH:y-tick-6'));
     assert.ok(has(await audit(hist,svg.replace('data-role="bar" data-series="0" data-class="1" data-highlight="0"','data-role="bar" data-series="0" data-class="1" data-highlight="1"')),'SC_BAR_HIGHLIGHT:1'));
     assert.ok(has(await audit({...hist,series:[{frequencies:[2,5,6,12,10,6]}]},svg),'SC_BAR_HEIGHT:5'));
+    const relativeHist={...hist,yKind:'RELATIVE',yTitle:'상대도수'};
+    const relativeHistSvg=await compose(relativeHist,11);
+    assert.match(relativeHistSvg,/<title id="visual-title">상대도수 히스토그램<\/title>/);
+    assert.match(relativeHistSvg,/<desc id="visual-desc">계급별 상대도수를 막대로/);
     // two relative-frequency polygons
     svg=await compose(two,2);
+    assert.match(svg,/<title id="visual-title">상대도수 분포 다각형<\/title>/);
+    assert.match(svg,/<desc id="visual-desc">각 계급의 상대도수를 점으로/);
+    assert.ok(has(await audit(two,svg.replace('>상대도수 분포 다각형</title>','>도수분포다각형</title>')),'A11Y_TITLE_MISMATCH'));
+    assert.ok(has(await audit(two,svg.replace('>각 계급의 상대도수를 점으로','>각 계급의 도수를 점으로')),'A11Y_DESCRIPTION_MISMATCH'));
+    const {yKind:_explicitAxisKind,...inferred}=two;
+    const accessibilityDescription='두 집단의 계급별 상대도수를 견준 그래프이다.';
+    const customSvg=await compose(inferred,22,accessibilityDescription);
+    assert.match(customSvg,/<title id="visual-title">상대도수 분포 다각형<\/title>/);
+    assert.ok(customSvg.includes(`<desc id="visual-desc">${accessibilityDescription}</desc>`));
     const pass=await audit(two,svg);assert.equal(pass.status,'PASS',JSON.stringify(pass.errors));
     assert.ok(has(await audit(two,bump(svg,'vertex-s1-3','cy',8)),'SC_POLYGON_DOT:1:3'));
     assert.ok(has(await audit({...two,series:[two.series[0],{name:'C',relativeFrequencies:two.series[1].relativeFrequencies}]},svg),'SC_LEGEND_NAMES'));
