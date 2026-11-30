@@ -478,6 +478,7 @@ function wsxActionsHtml() {
         return {
             hidden: false,
             html: `${next ? `<button type="button" id="wsx-skip" class="btn apms-unified-quiet"${dis} onclick="wsxSkipToNext()">건너뛰기</button>` : ''}
+                ${wsx.panel.sessionId ? `<button type="button" id="wsx-cancel-submission" class="btn wsx-btn wsx-btn--danger"${dis} onclick="wsxCancelSubmission()">제출 취소</button>` : ''}
                 <button type="button" id="wsx-save" class="btn ${next ? 'apms-unified-quiet' : 'btn-primary apms-unified-primary'}"${dis} onclick="wsxSavePanel(false)">저장</button>
                 ${next ? `<button type="button" id="wsx-save-next" class="btn btn-primary apms-unified-primary"${dis} onclick="wsxSavePanel(true)">저장하고 다음</button>` : ''}`
         };
@@ -944,13 +945,58 @@ async function wsExamRequestExcludeStudent({ classId, studentId, examTitle, exam
     }
 }
 
-async function wsExamRequestDeleteSession(sessionId) {
+async function wsExamRequestDeleteSession(sessionId, { cancelSubmission = false } = {}) {
     if (!sessionId) return false;
-    if (!confirm('이 성적 기록을 삭제하시겠습니까? 오답 정보도 함께 삭제됩니다.')) return false;
+    const message = cancelSubmission
+        ? '이 학생의 제출을 취소할까요? 배정은 유지되며, 성적과 오답 기록을 지우고 미제출로 되돌립니다.'
+        : '이 성적 기록을 삭제하시겠습니까? 오답 정보도 함께 삭제됩니다.';
+    if (!confirm(message)) return false;
     const r = await api.delete('exam-sessions', sessionId);
-    if (!r?.success) { toast('삭제 실패', 'warn'); return false; }
-    toast('기록이 삭제되었습니다.', 'info');
+    if (!r?.success) { toast(cancelSubmission ? '제출 취소에 실패했습니다.' : '삭제 실패', 'warn'); return false; }
+    toast(cancelSubmission ? '제출을 취소했습니다. 다시 입력할 수 있습니다.' : '기록이 삭제되었습니다.', 'info');
     return true;
+}
+
+async function wsxCancelSubmission() {
+    const p = wsx?.panel;
+    if (!p?.sessionId || p.loading || wsx.busy) return;
+    const detail = wsxDetail();
+    const row = detail?.rows.find(candidate => candidate.sid === p.sid);
+    const sessionId = String(p.sessionId);
+    if (String(row?.sessionId || '') !== sessionId || wsxAssignmentId(detail?.exam) !== String(p.assignmentId || '')) {
+        toast('제출 기록이 바뀌었습니다. 학생의 성적을 다시 열어 주세요.', 'warn');
+        return;
+    }
+
+    const req = wsx.reqId;
+    wsx.busy = true;
+    wsxPaint(['actions']);
+    let cancelled = false;
+    try {
+        cancelled = await wsExamRequestDeleteSession(sessionId, { cancelSubmission: true });
+        if (cancelled) wsExamRemoveSessionFromAppState(sessionId);
+    } catch (error) {
+        console.warn('[wsx] cancellation failed', error);
+        toast('제출 취소에 실패했습니다.', 'warn');
+    }
+    if (wsxStale(req)) return;
+    wsx.busy = false;
+    if (!cancelled) {
+        wsxPaint(['actions']);
+        return;
+    }
+
+    wsx.source.sessions = wsx.source.sessions.filter(session => String(session.id) !== sessionId);
+    wsx.source.wrongAnswers = wsx.source.wrongAnswers.filter(wrong => String(wrong.session_id) !== sessionId);
+    if (wsx.panel === p) {
+        wsx.panelReq += 1;
+        wsx.panel = null;
+        wsx.dirty = false;
+        if (wsx.filter === 'done') wsx.filter = 'all';
+    }
+    wsxRebuild();
+    if (typeof refreshClassroomStatusBoardAfterExamChange === 'function') refreshClassroomStatusBoardAfterExamChange(p.classId);
+    wsxPaint();
 }
 
 async function wsExamRequestDeleteExam({ classId, examTitle, examDate, archiveFile = '', assignmentId = '' }) {

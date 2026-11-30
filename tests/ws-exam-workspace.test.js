@@ -98,6 +98,38 @@ function makeApp({ patchResult } = {}) {
 const wsx = ctx => JSON.parse(JSON.stringify(vm.runInContext('wsx', ctx), (k, v) => (v instanceof Set ? Array.from(v) : v === undefined ? null : v)));
 const lastHtml = log => log.modals[log.modals.length - 1].html;
 
+test('제출 취소는 선택한 학생 세션만 지우고 같은 시험에서 다시 입력할 수 있게 한다', async () => {
+    const { ctx, log } = makeApp();
+    await ctx.openExamWorkspace('c1');
+    await ctx.wsxOpenPanel('s1');
+    assert.match(ctx.wsxActionsHtml().html, />제출 취소<\/button>/);
+
+    ctx.confirmAnswer = false;
+    await ctx.wsxCancelSubmission();
+    assert.equal(log.delete.length, 0);
+    assert.equal(wsx(ctx).panel.sessionId, 'sess-1');
+    assert.match(log.confirms.at(-1), /배정은 유지/);
+
+    const other = { ...ctx.state.db.exam_sessions[0], id: 'other-session', assignment_id: 'a2' };
+    ctx.state.db.exam_sessions.push(other);
+    ctx.state.db.wrong_answers.push({ session_id: 'other-session', question_id: '4' });
+    ctx.confirmAnswer = true;
+    ctx.wsxSetFilter('done');
+    const readCount = log.get.length;
+    await ctx.wsxCancelSubmission();
+    assert.deepEqual(log.delete, [{ resource: 'exam-sessions', id: 'sess-1' }]);
+    assert.deepEqual(ctx.state.db.exam_sessions.map(row => row.id), ['other-session']);
+    assert.deepEqual(ctx.state.db.wrong_answers.map(row => row.session_id), ['other-session']);
+    assert.equal(ctx.wsxDetail().matchedAssignment.id, 'a1');
+    assert.equal(ctx.wsxDetail().rows.find(row => row.sid === 's1').pending, true);
+    assert.equal(wsx(ctx).filter, 'all');
+    assert.equal(wsx(ctx).panel, null);
+    assert.equal(log.get.length, readCount);
+    await ctx.wsxOpenPanel('s1');
+    assert.doesNotMatch(ctx.wsxActionsHtml().html, /제출 취소/);
+    assert.equal(wsx(ctx).panel.assignmentId, 'a1');
+});
+
 test('저장하면 같은 작업 화면에 머물고, 같은 표의 다음 미제출 학생 입력 칸이 열린다', async () => {
     const { ctx, log } = makeApp();
     await ctx.openExamWorkspace('c1');
