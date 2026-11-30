@@ -131,5 +131,10 @@
   },
   "caption": "곡선 y=x²-3과 직선 y=tx의 교점 P₁, P₂ 및 각 점에서 직선에 수직인 직선의 y절편 Q₁, Q₂.",
   "accessibilityDescription": "포물선 y=x^2-3과 원점을 지나는 직선 y=tx가 제1사분면의 P_1과 제3사분면의 P_2에서 만나고, 각 교점에서 직선 y=tx에 수직으로 그은 선분이 y축과 만나는 점 Q_1, Q_2가 직각 표시와 함께 그려져 있다.",
-  "sourceQuote": "그림과 같이 곡선 $y=x^2-3$과 직선 $y=tx$($t>0$"
+  "sourceQuote": "그림과 같이 곡선 $y=x^2-3$과 직선 $y=tx$($t>0$",
+  "sourceConditions": [
+    {"id": "c1", "condition": "현행 유사 JS의 곡선 y=x²-3과 t>0인 직선 y=tx의 두 교점 P₁,P₂", "mappedTo": ["graphPlan.pieces", "graphPlan.overlays.lines", "graphPlan.overlays.points"]},
+    {"id": "c2", "condition": "각 교점에서 직선 y=tx에 수직으로 y축까지 연결한 P₁Q₁,P₂Q₂와 두 삼각형 넓이", "mappedTo": ["graphPlan.overlays.segments", "graphPlan.overlays.rightAngles", "graphPlan.overlays.polygons"]}
+  ],
+  "newVisualInformation": ["현행 유사 JS의 t=1/2 대표 배치에서 두 교점과 수선의 직각 표식", "넓이 S₁·S₂를 비교하는 두 삼각형의 구분용 연한 면 채움", "문제 그림에는 극한값과 최종 정답을 표시하지 않음"]
 }
