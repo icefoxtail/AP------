@@ -484,7 +484,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-171",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "a를 가로축으로 한 아래로 열린 포물선이 (5,100)에 꼭짓점을 가지며 a의 양끝 0과 10은 포함하지 않는다.",
+    "solutionImageCaption": "b²=−4(a−5)²+100이고 0<a<10이므로 꼭짓점 (5,100)에서 최댓값을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 12,
@@ -528,7 +534,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선에 대칭인 x절편 −1과 5, 꼭짓점 (2,9), 구간 양 끝점을 표시한다.",
+    "solutionImageCaption": "대칭축 x=2, 꼭짓점 (2,9)이며 구간 [4,5]에서 (4,5)에서 (5,0)으로 감소한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -662,7 +673,13 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "왼쪽 위로 열린 포물선과 오른쪽 아래로 열린 포물선이 x=0에서 끊기고 수평선 y=2가 세 서로 다른 점과 만나는 그림.",
+    "solutionImageCaption": "a=5,b=2에서 g=f−x는 x=0에서 불연속이며 y=t=2가 x=−4, 0, 2에서 만난다.",
+    "solutionImageSize": "medium",
+    "solutionImageScale": 85
   },
   {
     "id": 16,
@@ -740,7 +757,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-161",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "수직선에서 0과 5는 제외하고 그 사이 네 정수 1, 2, 3, 4를 정수 후보로 표시한다.",
+    "solutionImageCaption": "b=a²이고 0<b<25이므로 자연수 a는 0<a<5의 정수 1,2,3,4뿐이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -778,7 +800,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "m=10인 포물선과 y=2x, 교점 A,B에서 x축까지의 두 수선, 삼각형 두 개를 실제 교점에 맞춰 나타낸다.",
+    "solutionImageCaption": "두 교점의 x좌표 합 −2, 곱 −10이므로 두 삼각형 넓이 합 α²+β²=4+2m=24이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 19,
