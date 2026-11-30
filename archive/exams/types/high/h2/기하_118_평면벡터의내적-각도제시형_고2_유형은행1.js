@@ -476,6 +476,11 @@ window.questionBank = [
   },
   {
     "id": 11,
+    "image": "assets/images/기하_118_평면벡터의내적-각도제시형_고2_유형은행1/q11-problem-reviewed.svg",
+    "imageAlt": "삼각형 ABC의 꼭짓점 C에서 밑변 AB에 내린 수선의 발은 H이며, AH와 HB의 길이의 비는 1:2이다.",
+    "imageCaption": "삼각형 ABC와 C에서 AB로 내린 수선 CH, AH:HB=1:2",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_118_평면벡터의내적-각도제시형_고2_유형은행1/q11-problem.plan.json",
     "category": "벡터의 내적",
     "standardCourse": "기하",
     "curriculum": "2022",

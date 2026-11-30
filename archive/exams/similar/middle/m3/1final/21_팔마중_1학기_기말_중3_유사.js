@@ -851,6 +851,10 @@ window.questionBank = [
   },
   {
     "id": 20,
+    "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q20-problem-reviewed.svg",
+    "imageAlt": "아래로 열린 포물선 y=−x²−2x+8의 x축 교점을 A, B라 하고 y축 교점을 C라 하여 세 점을 연결한 삼각형 ABC가 있다.",
+    "imageCaption": "포물선의 x축 교점 A, B와 y축 교점 C를 이은 삼각형",
+    "imageSize": "full",
     "category": "이차함수의 그래프",
     "standardCourse": "중3",
     "curriculum": "2015",
@@ -892,7 +896,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_팔마중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-problem.plan.json"
   },
   {
     "id": 21,
