@@ -202,7 +202,7 @@ jobs:
         continue-on-error: true
         env:
           RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
-        run: node tools/check-archive2-runtime.cjs --registered 2>&1 | tee "$RELEASE_EVIDENCE_DIR/archive2-runtime.log"
+        run: node tools/check-archive2-runtime.cjs --registered --timing-advisory 2>&1 | tee "$RELEASE_EVIDENCE_DIR/archive2-runtime.log"
 
       # The builder prints the largest directories/files and the remaining headroom below the fixed 1,000,000,000-byte
       # Pages limit, and emits a ::warning annotation (never a failure) when less than 50 MB remain. Size reductions
