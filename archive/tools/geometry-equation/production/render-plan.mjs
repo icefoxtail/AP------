@@ -228,22 +228,25 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       }
       watch.lap('panels');
       plan={...current,panels:framedPanels};where.plan=plan;const stackLayout=comp.compositePanelLayout(checked,current);
-      // The caption rows are as tall as the captions need at the measured font (E7): a figure whose captions fit keeps the standard row, so its measured size is the
-      // first one; when the composed figure came out taller (or shorter) than measured, the policy is measured again for the size it really has and composed again.
-      let captionRow=comp.COMPOSITE_CAPTION_ROW;
-      for(let pass=0;pass<3;pass++){
-        const {width,height}=comp.compositeStackSize(panelSizes,comp.compositeSharedRowCount(checked),stackLayout,captionRow);
-        stage='measure';
-        measured=await cap.measureArchiveTypographyPolicy({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,requestedSizeClass:'full',intrinsicSvg:{width,height},inPageProbe,runId:`pilot-measure-${tag}${attempt?'-retry'+attempt:''}${pass?'-size'+pass:''}`});
-        watch.lap('measure');
-        if(measured.status!=='MEASURED')throw {stage,detail:{status:measured.status,detail:measured.detail}};
-        stage='compose';
-        composed=await comp.composeCompositeCandidate({plan,panels:framedPanels.map((panel,i)=>({plan:panel.plan,model:panelModels[i]})),identity,typographyPolicy:measured.policy,repairContext:{measuredPolicy:measured,sourceRef:fileRef(repo,meta.sourcePath)}});
-        watch.lap('compose');
-        const composedHeight=composed.status==='COMPOSED'?Number(/<svg [^>]*\sheight="([\d.]+)"/.exec(composed.svg)?.[1]):height;
-        if(composed.status!=='COMPOSED'||!(composedHeight>0)||Math.abs(composedHeight-height)<1e-6)break;
-        captionRow+=(composedHeight-height)/stackLayout.rows;
-      }
+      const {width,height}=comp.compositeStackSize(panelSizes,comp.compositeSharedRowCount(checked),stackLayout);
+      ({measured,composed}=await comp.composeCompositeWithArchiveEnvelope({
+        initialIntrinsicSvg:{width,height},
+        measure:async(intrinsicSvg,pass)=>{
+          stage='measure';
+          const result=await cap.measureArchiveTypographyPolicy({identity,sourcePath:meta.sourcePath,ordinal:meta.ordinal,
+            requestedSizeClass:'full',intrinsicSvg,inPageProbe,runId:`pilot-measure-${tag}${attempt?'-retry'+attempt:''}${pass?'-size'+pass:''}`});
+          watch.lap('measure');
+          return result;
+        },
+        compose:async(measuredPolicy,minimumCaptionRow)=>{
+          stage='compose';
+          const result=await comp.composeCompositeCandidate({plan,panels:framedPanels.map((panel,i)=>({plan:panel.plan,model:panelModels[i]})),
+            identity,typographyPolicy:measuredPolicy.policy,repairContext:{measuredPolicy,sourceRef:fileRef(repo,meta.sourcePath)},minimumCaptionRow});
+          watch.lap('compose');
+          return result;
+        },
+      }));
+      if(composed===null)throw {stage,detail:{status:measured.status,detail:measured.detail}};
       log.attempt({variant:attemptVariant(''),stage,ok:composed.status==='COMPOSED',code:errorCode(composed),detail:composed.detail??composed.status,fallback:row.fallback?.map(f=>f.to),watch});
       const failed=composed.status==='COMPOSITE_PANEL_NOT_COMPOSED'&&composed.detail?.status==='LAYOUT_INVENTORY_INCOMPLETE'?composed.detail:null;
       if(!failed||attempt===2)break;

@@ -36,6 +36,8 @@ const SIDE_MARGIN=32,CAPTION_GAP=4,FORMULA_GAP=16,MAX_PANELS=3;
 // A caption that does not fit in its row is not refused any more (E7): a plain-text caption wider than its cell breaks into two lines at a space, and a caption block
 // taller than COMPOSITE_CAPTION_ROW makes every caption row of that figure as tall as the block plus CAPTION_ROW_PAD (a figure whose captions fit keeps the 44 row).
 const CAPTION_LINE_GAP=2,CAPTION_ROW_PAD=4;
+export const compositeCaptionRow=(neededRow,minimumCaptionRow=COMPOSITE_CAPTION_ROW)=>Math.max(minimumCaptionRow,
+  neededRow>COMPOSITE_CAPTION_ROW?Math.ceil(neededRow)+CAPTION_ROW_PAD:COMPOSITE_CAPTION_ROW);
 // A grid caption stays inside its own cell: 8 px of air on each side keeps two option captions from reading as one phrase.
 const GRID_CAPTION_PAD=8;
 // An all-plane stack is a grid: two or five option figures are the real cases (five options, two sub-items). The grid is never wider than
@@ -271,6 +273,38 @@ function rootSize(svg){
   if(!(width>0&&height>0))throw new Stop('COMPOSITE_PANEL_SIZE_UNKNOWN');
   return {width,height};
 }
+
+/** Continue at the exact intrinsic size just composed, with its caption space reserved.
+ * Each pass uses a fresh Archive measurement, including the final pair passed to capture.
+ */
+export async function composeCompositeWithArchiveEnvelope({initialIntrinsicSvg,measure,compose}){
+  let intrinsic=initialIntrinsicSvg,minimumCaptionRow=COMPOSITE_CAPTION_ROW;
+  const attempts=[];
+  for(let pass=0;pass<3;pass++){
+    const measured=await measure(intrinsic,pass);
+    if(measured.status!=='MEASURED')return {measured,composed:null};
+    const composed=await compose(measured,minimumCaptionRow);
+    if(composed.status!=='COMPOSED')return {measured,composed};
+    const observed=rootSize(composed.svg);
+    if(!Number.isSafeInteger(observed.width)||!Number.isSafeInteger(observed.height)){
+      return {measured,composed:{status:'COMPOSITE_INTRINSIC_SIZE_INVALID',detail:{observed}}};
+    }
+    if(typeof measured.policySha256!=='string'||composed.lineage?.typographyPolicySha256!==measured.policySha256){
+      return {measured,composed:{status:'COMPOSITE_ENVELOPE_POLICY_MISMATCH',detail:{measured:measured.policySha256??null,
+        composed:composed.lineage?.typographyPolicySha256??null}}};
+    }
+    if(intrinsic.width===observed.width&&intrinsic.height===observed.height)return {measured,composed};
+    const captionRow=composed.layout?.captionRow;
+    if(!Number.isSafeInteger(captionRow)||captionRow<minimumCaptionRow){
+      return {measured,composed:{status:'COMPOSITE_CAPTION_ROW_INVALID',detail:{minimumCaptionRow,captionRow:captionRow??null}}};
+    }
+    attempts.push({requested:intrinsic,observed,captionRow});
+    intrinsic=observed;
+    minimumCaptionRow=captionRow;
+  }
+  return {measured:null,composed:{status:'COMPOSITE_INTRINSIC_ENVELOPE_UNSTABLE',detail:{attempts}}};
+}
+
 /** The panel SVGs inside a composite, decoded from their data URIs in order: the bytes L1 audited, never re-serialized. */
 export function compositePanelBytes(svg){
   return [...svg.matchAll(/<image id="p(\d+)-panel"[^>]*\shref="data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)"/g)].map(match=>({panel:Number(match[1]),bytes:Buffer.from(match[2],'base64')}));
@@ -306,7 +340,7 @@ export async function checkLinkedExpLogDetail(plan,svgs){
   return reply.result;
 }
 
-export async function composeCompositeCandidate({plan,panels,identity,typographyPolicy,repairContext=null,browser}={}){
+export async function composeCompositeCandidate({plan,panels,identity,typographyPolicy,repairContext=null,browser,minimumCaptionRow}={}){
   const lineage={planSha256:null,modelSha256:null,typographyPolicySha256:null,panelSpecSha256s:[],panelSvgSha256s:[],captionFragmentSha256s:[],sharedRowFragmentSha256s:[],svgSha256:null,renderedLayoutSha256:null};
   const state={svg:null,panels:[],renderedLayout:{status:'NOT_RUN'},layout:null};
   const outcome=(status,detail=null)=>({schemaVersion:COMPOSITE_SVG_VERSION,status,detail,svg:status==='COMPOSED'?state.svg:null,lineage:{...lineage,panelSpecSha256s:[...lineage.panelSpecSha256s],panelSvgSha256s:[...lineage.panelSvgSha256s],captionFragmentSha256s:[...lineage.captionFragmentSha256s],sharedRowFragmentSha256s:[...lineage.sharedRowFragmentSha256s]},panels:state.panels,renderedLayout:state.renderedLayout,layout:state.layout,layoutRepairs:[],productionAuthorized:false,qualification:'NOT_RUN'});
@@ -388,7 +422,9 @@ export async function composeCompositeCandidate({plan,panels,identity,typography
       }
       return [fragments];
     });
-    const neededRow=Math.max(...captionLines.map(blockHeight)),captionRow=neededRow>COMPOSITE_CAPTION_ROW?Math.ceil(neededRow)+CAPTION_ROW_PAD:COMPOSITE_CAPTION_ROW;
+    if(minimumCaptionRow!==undefined&&(!Number.isSafeInteger(minimumCaptionRow)||minimumCaptionRow<COMPOSITE_CAPTION_ROW))throw new Stop('COMPOSITE_CAPTION_ROW_INVALID');
+    const captionRow=compositeCaptionRow(Math.max(...captionLines.map(blockHeight)),minimumCaptionRow);
+    if(minimumCaptionRow!==undefined)state.layout.captionRow=captionRow;
     // One caption: its lines centred in `span` starting at `left`, in a row starting at `rowTop` (a one-line caption is centred in the row by each fragment's own height).
     const captionMarkup=(i,left,span,rowTop)=>{
       const lines=captionLines[i];let top=rowTop+(captionRow-blockHeight(lines))/2;

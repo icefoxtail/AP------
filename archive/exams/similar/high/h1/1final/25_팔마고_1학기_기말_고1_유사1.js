@@ -60,7 +60,13 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q02-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q2-solution.svg",
+    "solutionImageAlt": "(x−2)(x−7)≤0의 해 구간을 수직선에 나타내고, 그 안의 정수 점을 표시한다.",
+    "solutionImageCaption": "(x−2)(x−7)≤0의 해 구간과 정수 점",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 3,
@@ -266,7 +272,13 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-INEQUALITY",
     "subUnit": "여러 가지 부등식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_기말_고1_유사1/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_1학기_기말_고1_유사1/q9-solution.svg",
+    "solutionImageAlt": "이차부등식 x²−8x+8≤0의 해 구간을 수직선에 나타내고, 그 안의 정수 점을 표시한다.",
+    "solutionImageCaption": "이차부등식 x²−8x+8≤0의 해 구간과 정수 점",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 10,
