@@ -158,11 +158,11 @@
         .sol-image-wrap.image-override-full:not(.layout-fullwidth) img { max-width: 100%; max-height: none; }
         .sol-image-caption { margin-top: 4px; color: #666; font-size: 7.5pt; line-height: 1.35; }
         .ans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 20px; width: 100%; }
-        .ans-cell { border-bottom: 1px solid #eee; display: flex; height: 40px; align-items: center; padding: 0 10px; }
+        .ans-cell { border-bottom: 1px solid #eee; display: flex; min-height: 40px; height: auto; align-items: center; padding: 6px 10px; box-sizing: border-box; break-inside: avoid; }
         .ans-cell-empty { visibility: hidden; }
         .ans-cell.group-end { border-bottom: 2px solid #6b7280; } /* 4문제(한 장)마다 채점 구분선 */
-        .ans-n { width: 40px; font-weight: bold; color: #1d4ed8; font-size: 10pt; }
-        .ans-v { flex: 1; font-weight: bold; font-size: 10.5pt; }
+        .ans-n { flex: 0 0 40px; font-weight: bold; color: #1d4ed8; font-size: 10pt; }
+        .ans-v { flex: 1; min-width: 0; font-weight: bold; font-size: 10.5pt; line-height: 1.5; overflow-wrap: anywhere; word-break: keep-all; }
         .page-num { position: absolute; bottom: 15mm; left: 0; width: 100%; text-align: center; font-size: 9pt; color: #555; }
         .page-qr { position: absolute; right: 15mm; bottom: 12mm; display: flex; flex-direction: column; align-items: center; gap: 2px; z-index: 20; background: #fff; padding: 1mm 0 0; }
         .page-qr-label { font-size: 7.6pt; font-weight: 700; line-height: 1; color: #000; white-space: nowrap; }
@@ -229,6 +229,7 @@
     </script>
     <script src="../archive/solution-render-executor.js?v=20261117-cont-label-1"></script>
     <script src="../archive/answer-render-executor.js?v=20261029-sections-1"></script>
+    <script src="../archive/layout-materializer.js?v=20261130-clinic-answer-fit-1"></script>
     <script src="js/clinic-solution-checkpoint.js?v=20260928.1"></script>
     <link rel="stylesheet" href="css/student-navigation.css?v=2026.11.11.4">
     <script defer src="js/student-navigation.js?v=2026.11.11.4" data-student-nav-active="more" data-student-nav-context-only="true" data-student-nav-review-only="true"></script>
@@ -2102,6 +2103,7 @@ function makePage(area, type, title, metaLeft, metaRight, pageNumber, extra = {}
         `;
     }
     const body = document.createElement('div');
+    if (type === 'ans') body.className = 'page-body';
     body.style.flex = '1';
     body.style.display = 'flex';
     body.style.flexDirection = 'column';
@@ -2789,17 +2791,31 @@ function collectAnswerRows(payload) {
     });
 }
 
-function renderAnswerRows(area, rows, pageMeta = {}) {
-    if (buildContext && useSharedExecutor()) return APAnswerRenderExecutor.render({ area, data: rows || [], deps: wrongAnswerDeps(pageMeta) });
-    const data = rows || [];
-    const PER_PAGE = 40; // 푸터와 겹치지 않도록 열당 20개(4문제 5세트)로 제한한다
+async function renderAnswerRows(area, rows, pageMeta = {}) {
+    if (!rows?.length) return;
+    const section = document.createElement('div');
+    area.appendChild(section);
+    const deps = wrongAnswerDeps(pageMeta);
+    const typeset = buildContext?.typeset || wrongLegacyTypeset;
+    const render = perPage => renderAnswerPageBatch(section, rows, deps, perPage);
+    try {
+        render(40);
+        await typeset('answer-layout', [section]);
+        await window.APArchiveLayoutMaterializer.fitAnswerPages(section, render, typeset,
+            [32, 24, 16, 8, 4, 1].filter(size => size < rows.length));
+        section.replaceWith(...section.children);
+    } catch (error) {
+        section.remove();
+        throw error;
+    }
+}
+
+function renderAnswerPageBatch(area, data, deps, perPage) {
+    if (buildContext && useSharedExecutor()) return APAnswerRenderExecutor.render({ area, data, perPage, deps });
     let pageNo = 1;
-    for (let start = 0; start < data.length; start += PER_PAGE) {
-        const chunk = data.slice(start, start + PER_PAGE);
-        const page = makePage(area, 'ans', pageMeta.title || '정답표', pageMeta.metaLeft || '', pageMeta.metaRight || `p.${pageNo}`, pageNo, {
-            recipientId: pageMeta.recipientId || '', sectionId: pageMeta.sectionId || ''
-        });
-        pageNo += 1;
+    for (let start = 0; start < data.length; start += perPage) {
+        const chunk = data.slice(start, start + perPage);
+        const page = deps.makePage(area, 'ans', pageNo++);
         const grid = document.createElement('div');
         grid.className = 'ans-grid';
         // 열 분할점을 4의 배수로 올려, 한 세트(4문제)가 두 열에 걸치지 않게 한다
@@ -2816,7 +2832,7 @@ function renderAnswerRows(area, rows, pageMeta = {}) {
                 }
                 if (chunk[idx].no % 4 === 0) cell.classList.add('group-end'); // 4문제마다 채점 구분선
                 if (chunk[idx].sourceRef) cell.dataset.sourceRef = chunk[idx].sourceRef;
-                cell.innerHTML = `<div class="ans-n">${chunk[idx].no}.</div><div class="ans-v">${wrapLatex(chunk[idx].answer)}</div>`;
+                cell.innerHTML = `<div class="ans-n">${chunk[idx].no}.</div><div class="ans-v">${deps.formatGridAnswer(chunk[idx].answer)}</div>`;
                 grid.appendChild(cell);
             });
         }
@@ -2824,7 +2840,7 @@ function renderAnswerRows(area, rows, pageMeta = {}) {
     }
 }
 
-function renderAns(area, payload) {
+async function renderAns(area, payload) {
     if (payload.mode === 'student') {
         const students = payload.students || [];
         for (let sIdx = 0; sIdx < students.length; sIdx++) {
@@ -2832,7 +2848,7 @@ function renderAns(area, payload) {
             const pagesBefore = area.querySelectorAll('.page').length;
             const items = (student.wrongItems || []).map(item => cloneQuestionForRender(item));
             const metaLeft = `${payload.className || ''} · ${getStudentExamLabel(payload, student)}`.replace(/^ · | · $/g, '');
-            renderAnswerPagesForStudent(area, student, items, {
+            await renderAnswerPagesForStudent(area, student, items, {
                 title: getStudentWrongClinicHeaderTitle(student),
                 metaLeft,
                 metaRight: payload.createdDate || ''
@@ -2843,18 +2859,17 @@ function renderAns(area, payload) {
     }
     const data = collectAnswerRows(payload);
     if (payload.mode === 'type') {
-        renderAnswerRows(area, data, {
+        return renderAnswerRows(area, data, {
             title: `${getTypeScopeLabel(payload)} ${getTypePrintLabel(payload)} 정답표`,
             metaLeft: payload.printTitle || ''
         });
-        return;
     }
     const title = payload.mode === 'grade'
         ? `${getGradePrintLabel(payload)} 정답표`
         : payload.mode === 'class'
         ? `${payload.className || '반'} 정답표`
         : '학생별 정답표';
-    renderAnswerRows(area, data, {
+    return renderAnswerRows(area, data, {
         title,
         metaLeft: payload.printTitle || ''
     });
@@ -2866,7 +2881,7 @@ function renderAnswerPagesForStudent(area, student, items, pageMeta = {}) {
         answer: getQuestionAnswer(q) || '-',
         sourceRef: getClinicQuestionSourceRef(q)
     }));
-    renderAnswerRows(area, rows, {
+    return renderAnswerRows(area, rows, {
         title: pageMeta.title || getStudentWrongClinicHeaderTitle(student),
         metaLeft: pageMeta.metaLeft || '',
         metaRight: pageMeta.metaRight || '',
@@ -2913,7 +2928,7 @@ async function renderStudentReviewPacket(area, payload) {
         const recipientId = `type:${label}`;
         const sourceRefs = items.map(getClinicQuestionSourceRef);
         state.compositionPlan = window.APLayoutAuthority?.planClinicComposition?.({ review: true, duplex: false, recipients: [{ recipientId, sourceRefs }] }) || null;
-        renderAnswerPagesForStudent(area, { studentName: label }, items, {
+        await renderAnswerPagesForStudent(area, { studentName: label }, items, {
             title: `${label} 정답표`,
             metaLeft,
             metaRight,
@@ -2945,7 +2960,7 @@ async function renderStudentReviewPacket(area, payload) {
         const recipientId = `${payload.mode}:${label}`;
         const sourceRefs = items.map(getClinicQuestionSourceRef);
         state.compositionPlan = window.APLayoutAuthority?.planClinicComposition?.({ review: true, duplex: false, recipients: [{ recipientId, sourceRefs }] }) || null;
-        renderAnswerPagesForStudent(area, { studentName: label }, items, {
+        await renderAnswerPagesForStudent(area, { studentName: label }, items, {
             title: `${label} 공통 오답 정답표`,
             metaLeft,
             metaRight,
@@ -2977,7 +2992,7 @@ async function renderStudentReviewPacket(area, payload) {
         const metaRight = payload.createdDate || '';
         const recipientId = `student:${sIdx}:${student.studentName || ''}`;
         compositionRecipients.push({ recipientId, sourceRefs: items.map(getClinicQuestionSourceRef) });
-        renderAnswerPagesForStudent(area, student, items, {
+        await renderAnswerPagesForStudent(area, student, items, {
             title: getStudentWrongClinicHeaderTitle(student),
             metaLeft,
             metaRight,
@@ -3032,7 +3047,7 @@ async function render() {
         area.innerHTML = '';
 
         if (state.mode === 'ans') {
-            renderAns(area, state.payload);
+            await renderAns(area, state.payload);
         } else if (state.mode === 'review') {
             await renderStudentReviewPacket(area, state.payload);
         } else if (state.mode === 'sol') {
@@ -3409,9 +3424,9 @@ function wrongSolutionDeps(meta) {
     };
 }
 function wrongAnswerDeps(meta) {
-    return { document, formatGridAnswer: wrapLatex,
+    return { document, formatGridAnswer: window.APRenderText.formatGridAnswer,
         getDisplayNumber: row => row.no, getArchiveQuestionSourceRef: row => row.sourceRef,
-        makePage: (area, type, no) => makePage(area, 'ans', meta.title || '정답표', meta.metaLeft || '', meta.metaRight || `p.${no}`, no, { recipientId: meta.recipientId || '', sectionId: meta.sectionId || '' })
+        makePage: (area, type, no) => makePage(area, 'ans', meta.title || '정답표', meta.metaLeft || '', meta.metaRight || '', no, { recipientId: meta.recipientId || '', sectionId: meta.sectionId || '' })
     };
 }
 async function buildWrongTransaction() {
@@ -3422,7 +3437,7 @@ async function buildWrongTransaction() {
     await waitForMathJaxOrContinue();
     buildContext.readinessTracker.mark('MATH_READY', { source: window.__AP_MATHJAX_SOURCE__ || 'unknown' });
     if (state.mode === 'exam' && state.solutionQr && !state.payload.commonCopy && typeof QRious !== 'function') throw Error('QR_RUNTIME_UNAVAILABLE');
-    if (state.mode === 'ans') renderAns(area, state.payload);
+    if (state.mode === 'ans') await renderAns(area, state.payload);
     else if (state.mode === 'review') await renderStudentReviewPacket(area, state.payload);
     else if (state.mode === 'sol') await renderSol(area, state.payload);
     else if (state.payload.mode === 'type') await renderTypePages(area, state.payload);
