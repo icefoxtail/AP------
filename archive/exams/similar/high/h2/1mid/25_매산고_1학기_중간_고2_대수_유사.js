@@ -132,7 +132,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-102",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사/q3-solution.svg",
+    "solutionImageAlt": "사인곡선과 높이 √3/2의 수평선이 처음 한 주기의 π/3, 2π/3 두 곳에서 교차한다.",
+    "solutionImageCaption": "0≤x<2π에서 y=sin x와 y=√3/2의 두 교점의 가로좌표는 π/3과 2π/3이고, 합은 π이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,

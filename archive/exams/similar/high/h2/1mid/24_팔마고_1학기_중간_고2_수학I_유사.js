@@ -705,7 +705,12 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_중간_고2_수학I_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/24_팔마고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "첫 조건과 둘째 조건을 각각 열린 양 끝점의 수직선으로 나타내고 마지막 줄에 공통 자연수 14개를 표시한다.",
+    "solutionImageCaption": "(0,1)의 교점은 15<k<32를, (1,2)의 교점은 15<k<30을 요구하므로 공통 자연수 k는 16부터 29까지 14개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
