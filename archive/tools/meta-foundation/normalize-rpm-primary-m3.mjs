@@ -507,6 +507,16 @@ const DIRECT_REVIEW_RULES = {
 };
 
 const FAMILY_REVIEW_RULES = {
+  // Registered review finalqa-shinheung-25-1mid-m3-q19-q20-tpl-20261102
+  // retains the sum-calculation template and approves two factored forms.
+  'M3-RPM-025': {
+    templateKeys: [
+      'TPL_M3_QUADRATIC_FACTORIZATION_SUM',
+      'TPL_M3_COMMON_FACTOR_BY_FACTORIZATION',
+      'TPL_M3_FIND_OTHER_FACTOR_BY_FACTORIZATION',
+    ],
+    subtypes: ['sum of factor expressions', 'common factor across factored expressions', 'remaining factor of a quadratic'],
+  },
   'M3-RPM-048': { templateKeys: ['TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION', 'TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX'], subtypes: ['roots/axis/vertex/one-point reconstruction', 'multi-condition/sign/graph reconstruction'] },
   'M3-RPM-054': { templateKeys: ['TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION', 'TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX'], subtypes: ['roots/axis/vertex/one-point reconstruction', 'multi-condition/sign/graph reconstruction'] },
   'M3-RPM-142': { templateKeys: ['TPL_H1_QUADRATIC_RECONSTRUCT_MULTI_CONDITION', 'TPL_H1_QUADRATIC_RECONSTRUCT_ROOT_VERTEX'], subtypes: ['roots/axis/vertex/one-point reconstruction', 'multi-condition/sign/graph reconstruction'] },
