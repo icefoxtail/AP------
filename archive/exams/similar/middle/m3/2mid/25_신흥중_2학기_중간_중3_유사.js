@@ -179,7 +179,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q04-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "반지름이 1인 사분원과 두 직각삼각형 ABC, ADE가 보인다. A의 각 표식은 x=54°, C의 각 표식은 y=36°이며, AD=1과 DE=1.3764의 길이 표식, B와 D의 직각 표식이 표시되어 있다.",
+    "solutionImageCaption": "반지름 1인 사분원과 닮은 두 직각삼각형 ABC, ADE — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
