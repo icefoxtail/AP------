@@ -1,0 +1,285 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "4"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "14"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "kind": "integer",
+                  "value": "3"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "T"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "A",
+    "B",
+    "T"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sPT",
+      "refs": [
+        "P",
+        "T"
+      ]
+    },
+    {
+      "id": "sAT",
+      "refs": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "sBT",
+      "refs": [
+        "B",
+        "T"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [],
+    "expressionLabels": [
+      {
+        "id": "givenPA",
+        "ownerSegment": "sPA",
+        "text": "3"
+      },
+      {
+        "id": "givenAB",
+        "ownerSegment": "sAB",
+        "text": "9"
+      },
+      {
+        "id": "givenAT",
+        "ownerSegment": "sAT",
+        "text": "5"
+      },
+      {
+        "id": "derivedPT",
+        "ownerSegment": "sPT",
+        "text": "6",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "derivedBT",
+        "ownerSegment": "sBT",
+        "text": "10",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "equalLengths": []
+  },
+  "rightAngles": [],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "19_이수중_2학기_기말_중3_유사 22번 풀이 관계의 원과 선분 도식",
+  "accessibilityDescription": "22번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "sourceQuote": "[서답형 4] 오른쪽 그림에서 $\\overlin",
+  "newVisualInformation": [
+    "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "q22_solution_1",
+      "condition": "displayCircles circ",
+      "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "q22_solution_2",
+      "condition": "displaySegments sPA",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "q22_solution_3",
+      "condition": "displaySegments sAB",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "q22_solution_4",
+      "condition": "displaySegments sPT",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q22_solution_5",
+      "condition": "displaySegments sAT",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "q22_solution_6",
+      "condition": "displaySegments sBT",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "q22_solution_7",
+      "condition": "expressionLabels givenPA",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "q22_solution_8",
+      "condition": "expressionLabels givenAB",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "q22_solution_9",
+      "condition": "expressionLabels givenAT",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    },
+    {
+      "id": "q22_solution_10",
+      "condition": "expressionLabels derivedPT",
+      "mappedTo": "planeMarks.expressionLabels[3]"
+    },
+    {
+      "id": "q22_solution_11",
+      "condition": "expressionLabels derivedBT",
+      "mappedTo": "planeMarks.expressionLabels[4]"
+    }
+  ]
+}
