@@ -651,7 +651,12 @@ window.questionBank = [
     "templateKey": "TPL_FUNCTION_FORM_FROM_RELATION_SYMMETRY",
     "rpmPrimaryRecordId": "H1-RPM-256",
     "sourceQid": 15,
-    "variationType": "STRICT_VARIANT"
+    "variationType": "STRICT_VARIANT",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고1_유사3/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고1_유사3/q15-solution.svg",
+    "solutionImageAlt": "하강 직선 f(x)=-x+6 위에 좌표가 표시된 두 점 (2,4), (4,2)가 놓이며, 두 점은 점선 y=x를 기준으로 서로 대칭이다. 역함수 그래프는 직선 f와 일치한다.",
+    "solutionImageCaption": "점 (2,4)가 f와 역함수의 공통점이면 대칭점 (4,2)도 f 위에 있다. 이를 잇는 직선 f(x)=-x+6은 y=x에 대해 자기 자신과 대칭이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

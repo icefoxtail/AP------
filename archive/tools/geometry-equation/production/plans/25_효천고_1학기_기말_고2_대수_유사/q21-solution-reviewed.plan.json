@@ -1,0 +1,274 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [
+              {
+                "kind": "integer",
+                "value": "7"
+              }
+            ]
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "AQ",
+      "refs": [
+        "A",
+        "Q"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "eAB",
+        "ownerSegment": "AB",
+        "text": "4",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aq",
+        "ownerSegment": "AQ",
+        "text": "2√2",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ac",
+        "ownerSegment": "CA",
+        "text": "4",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ePQ",
+        "ownerSegment": "sPQ",
+        "text": "1",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBP",
+        "from": "B",
+        "to": "P",
+        "label": "3",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dQC",
+        "from": "Q",
+        "to": "C",
+        "label": "2",
+        "side": "BELOW",
+        "style": "ARROW",
+        "factRole": "GIVEN"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "circ",
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 420,
+    "height": 340
+  },
+  "caption": "해설: BQ=4, BC=6, ∠B의 코사인 3/4를 거쳐 AC=4인 삼각형의 외접원을 그린다.",
+  "accessibilityDescription": "원 위의 삼각형 ABC와 선분 AP, AQ, PQ, 그리고 BC 위의 P·Q가 표시되어 있다. BP=3, PQ=1, QC=2, AB=4, AQ=2√2의 길이 표식이 보인다.",
+  "newVisualInformation": [
+    "계산 결과 AC=4와 세 꼭짓점을 지나는 외접원"
+  ],
+  "sourceConditions": [
+    {
+      "id": "g21a",
+      "condition": "BP:PQ:QC=3:1:2, AB=4, AQ=2√2",
+      "mappedTo": [
+        "AB",
+        "AQ",
+        "dBP",
+        "ePQ",
+        "dQC",
+        "eAB",
+        "aq"
+      ]
+    },
+    {
+      "id": "g21b",
+      "condition": "sin(QAP):sin(APQ)=1:2√2",
+      "mappedTo": [
+        "A",
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "sourceQuote": "$\\triangle APQ$에서 사인법칙을 적용하면  \n$$\\frac{\\overline{PQ}}{\\sin(\\angle QAP)} = \\frac{\\overline{AQ}}{\\sin(\\angle APQ)} \\implies \\overline{PQ} = 2\\sqrt{2} \\times \\frac{1}{2\\sqrt{2}} = 1$$  \n조건 (가)에 의해 $\\overline{BP} = 3$, $\\overline{PQ} = 1$, $\\overline{QC} = 2$이므로 $\\overline{BQ} = 4$, $\\overline{BC} = 6$이다.  \n$\\triangle ABQ$에서 코사인법칙을 적용하면  \n$$\\cos B = \\frac{4^2 + 4^2 - (2\\sqrt{2})^2}{2 \\times 4 \\times 4} = \\frac{16 + 16 - 8}{32} = \\frac{3}{4}$$  \n$\\sin B = \\sqrt{1 - \\left(\\frac{3}{4}\\right)^2} = \\frac{\\sqrt{7}}{4}$이다.  \n이제 $\\triangle ABC$에서 코사인법칙을 적용하면  \n$$\\overline{AC}^2 = 4^2 + 6^2 - 2 \\times 4 \\times 6 \\times \\frac{3}{4} = 16 + 36 - 36 = 16 \\implies \\overline{AC} = 4$$  \n따라서 외접원의 반지름의 길이 $R$은 사인법칙에 의해  \n$$2R = \\frac{\\overline{AC}}{\\sin B} = \\frac{4}{\\frac{\\sqrt{7}}{4}} = \\frac{16\\sqrt{7}}{7} \\implies R = \\frac{8\\sqrt{7}}{7}$$"
+}

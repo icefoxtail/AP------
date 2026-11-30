@@ -926,7 +926,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q21-solution.svg",
+    "solutionImageAlt": "원 위의 삼각형 ABC와 선분 AP, AQ, PQ, 그리고 BC 위의 P·Q가 표시되어 있다. BP=3, PQ=1, QC=2, AB=4, AQ=2√2의 길이 표식이 보인다.",
+    "solutionImageCaption": "해설: BQ=4, BC=6, ∠B의 코사인 3/4를 거쳐 AC=4인 삼각형의 외접원을 그린다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
