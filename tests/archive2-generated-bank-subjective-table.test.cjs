@@ -32,8 +32,8 @@ class Node{
  getAttribute(key){return this.attributes[key]??null;}
  removeAttribute(key){delete this.attributes[key];}
 }
-function runFixture({session=null,holdShard=false,popupStartsClosed=false,search=''}={}){
- const {index,shards}=fixture(),nodes={};
+function runFixture({session=null,holdShard=false,popupStartsClosed=false,search='',disabledUids=[]}={}){
+ const {index,shards}=fixture(),nodes={};index.userDisabledUids=disabledUids;
  const document={getElementById:id=>nodes[id]??(nodes[id]=new Node()),createElement:tag=>new Node(tag),createDocumentFragment:()=>new Node('fragment',true)};
  let printed=0,popup=null,published=null,publishCalls=0,cleanups=[];let releaseShard;
  const fetch=async url=>{
@@ -238,6 +238,25 @@ test('direct generated UID links expand the manual search and show the matching 
  assert.equal(el('manual-section').open,true);
  assert.equal(el('generated-search').value,uid);
  assert.equal(el('generated-results').children.filter(child=>child.tag==='article').length,1);
+ assert.equal(el('generated-selection-summary').textContent,'선택된 문항이 없습니다.');
+});
+test('explicit generated selection adds one active UID without opening or publishing output',async()=>{
+ const uid='ALITE-TEST-BSG-001',fixture=runFixture({search:'?uid='+uid+'&select=1'});await new Promise(resolve=>setTimeout(resolve,25));
+ assert.equal(fixture.el('manual-section').open,true);
+ assert.match(fixture.el('generated-selection-summary').textContent,/1개 문항/);
+ vm.runInContext('addGeneratedQuestion(selectableRows[0])',fixture.context);
+ assert.match(fixture.el('generated-selection-summary').textContent,/1개 문항/);
+ assert.equal(fixture.getPopup(),null);assert.equal(fixture.getPublishCalls(),0);assert.equal(fixture.getPrinted(),0);
+ const source=fs.readFileSync(path.join(__dirname,'../archive/problem-bank-search.html'),'utf8');
+ assert.match(source,/generated-bank\.html\?uid=.*&select=1/);
+});
+test('explicit selection explains disabled, held and unknown UIDs without adding them',async()=>{
+ const cases=[['ALITE-TEST-BSG-001',['ALITE-TEST-BSG-001'],/비활성화/],['ALITE-TEST-HOLD',[],/보류/],['ALITE-UNKNOWN',[],/찾을 수 없습니다/]];
+ for(const [uid,disabledUids,reason] of cases){
+  const f=runFixture({search:'?uid='+uid+'&select=1',disabledUids});await new Promise(resolve=>setTimeout(resolve,25));
+  assert.match(f.el('message').textContent,reason);assert.equal(f.el('generated-selection-summary').textContent,'선택된 문항이 없습니다.');
+  assert.equal(f.getPopup(),null);assert.equal(f.getPublishCalls(),0);
+ }
 });
 test('source filters keep upstream school and year choices and clear unsupported exact combinations',async()=>{
  const {el,context}=runFixture();await new Promise(resolve=>setTimeout(resolve,25));
