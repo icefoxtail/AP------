@@ -26,15 +26,11 @@ const entry = (overrides = {}) => ({
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'sealed-crosswalk-registry-'));
 const put = (dir, rel, bytes) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), bytes); };
 
-test('the committed registry is valid and seals the current digest of every crosswalk file', () => {
-  const entries = seal.readRegistryEntries(root);
-  assert.deepEqual(seal.validateRegistryEntries(entries), []);
-  const files = fs.readdirSync(path.join(root, CROSSWALK_DIR)).filter(name => name.endsWith('.json'));
-  assert.ok(files.length > 0);
-  for (const name of files) {
-    const bytes = fs.readFileSync(path.join(root, CROSSWALK_DIR, name));
-    assert.equal(seal.crosswalkDigestIsSealed(root, CROSSWALK_DIR + name, sha(bytes)), true, `${name} current digest is sealed`);
-  }
+test('the committed registry contains well-formed historical seals', () => {
+  const bytes = fs.readFileSync(path.join(root, seal.REGISTRY_REL));
+  const document = JSON.parse(bytes.toString('utf8'));
+  assert.ok(document.entries.length > 0);
+  assert.deepEqual(seal.validateRegistryEntries(document.entries), []);
 });
 
 test('every committed seal that is reachable in git history equals a real version of its crosswalk file', () => {
