@@ -1,0 +1,74 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-12",
+      "12",
+      "-3"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -29,
+      3
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": -12
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        -12
+      ]
+    }
+  },
+  "caption": "해설: 위로 볼록한 포물선, 꼭짓점 (2,0), y절편 -12.",
+  "accessibilityDescription": "누락된 문제 선택지에 대한 정답 그래프의 판단 근거",
+  "sourceQuote": "함수 $y = -3(x - 2)^2$의 그래프로 옳은 것은?",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=-3(x-2)²",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (2,0)",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    },
+    {
+      "id": "intercept",
+      "condition": "y절편 -12",
+      "mappedTo": [
+        "graphPlan.requiredPoints[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "누락된 문제 선택지에 대한 정답 그래프의 판단 근거"
+  ]
+}

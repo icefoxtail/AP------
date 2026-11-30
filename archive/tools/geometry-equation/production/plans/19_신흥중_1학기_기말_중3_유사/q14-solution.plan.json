@@ -1,0 +1,62 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "6",
+      "6",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -7,
+      1
+    ],
+    "viewport": [
+      -7,
+      1,
+      -5,
+      14
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -3,
+        "y": -3
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -3
+      ],
+      "y": [
+        -3
+      ]
+    }
+  },
+  "caption": "해설: 첫 함수의 접점 조건 m=6, 두 번째 함수의 꼭짓점 (-3,-3).",
+  "accessibilityDescription": "매개변수가 두 그래프에 공유되는 과정",
+  "sourceQuote": "이차함수 $y = x^2 - 8x + 10 + m$의 그래프가 $x$축에 접할 때",
+  "sourceConditions": [
+    {
+      "id": "param",
+      "condition": "첫 함수의 최솟값 0에서 m=6",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "second-vertex",
+      "condition": "두 번째 함수의 꼭짓점",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "매개변수가 두 그래프에 공유되는 과정"
+  ]
+}

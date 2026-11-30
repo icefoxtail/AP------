@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -2,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=-x^2+6x+7"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "16"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "7"
+        },
+        {
+          "id": "C",
+          "x": "7",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "문제: A는 꼭짓점, B는 y절편, C는 오른쪽 x절편인 삼각형. 좌표와 넓이는 표기하지 않는다.",
+  "accessibilityDescription": "빠진 문제 그림의 A,B,C 연결 관계를 보존",
+  "sourceQuote": "이차함수 $y = -x^2 + 6x + 7$의 그래프가 다음 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "발문 y=-x²+6x+7",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "현행 해설이 주는 A,B,C의 상대 위치",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "빠진 문제 그림의 A,B,C 연결 관계를 보존"
+  ]
+}

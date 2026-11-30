@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=x+6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "4"
+        },
+        {
+          "id": "S",
+          "x": "3",
+          "y": "9"
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R"
+        },
+        {
+          "id": "RS",
+          "from": "R",
+          "to": "S"
+        }
+      ]
+    }
+  },
+  "caption": "문제: 두 곡선 교점 P,S와 x축으로 내린 발 Q,R. 좌표·넓이는 미표시.",
+  "accessibilityDescription": "교점과 수선의 발로 생기는 PQRS의 구조를 정답 비노출로 제시",
+  "sourceQuote": "이차함수 $y = x^2$의 그래프와 일차함수 $y = x + 6$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "발문의 두 함수",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "feet",
+      "condition": "사다리꼴을 정의하는 P,Q,R,S",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "교점과 수선의 발로 생기는 PQRS의 구조를 정답 비노출로 제시"
+  ]
+}
