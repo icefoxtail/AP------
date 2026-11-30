@@ -46,4 +46,25 @@ assert(source.includes('role="tablist"') && source.includes('aria-selected='), '
 assert(source.includes("active === tab.key ? `aria-controls=\"omr-panel-${tab.key}\"` : ''"), 'only the active tab should reference the rendered panel');
 assert(source.includes('function handleOmrListTabKey') && source.includes("event.key === 'ArrowRight'"), 'tabs should support arrow-key navigation');
 
+const notebookUrlHelper = source.match(/function wrongNotebookStudyUrl\(view, scope, assignmentId = ''\) \{[\s\S]*?\n    \}/);
+assert(notebookUrlHelper, 'notebook links should reuse the exact-assignment route');
+const routeWindow = { location: { origin: 'https://portal.example', pathname: '/AP------/apmath/student/index.html' } };
+const routeContext = { URL, window: routeWindow, isTeacherPreview: false, teacherPreviewStudentId: '' };
+vm.createContext(routeContext);
+vm.runInContext(notebookUrlHelper[0], routeContext);
+const assignmentRoute = new URL(routeContext.wrongNotebookStudyUrl('exams', 'h2:1:final', 'assignment&one'), routeWindow.location.origin);
+assert.strictEqual(assignmentRoute.pathname, routeWindow.location.pathname);
+assert.strictEqual(assignmentRoute.searchParams.get('view'), 'exams');
+assert.strictEqual(assignmentRoute.searchParams.get('notebook_scope'), 'h2:1:final');
+assert.strictEqual(assignmentRoute.searchParams.get('notebook_assignment'), 'assignment&one');
+assert.strictEqual(assignmentRoute.searchParams.has('student_id'), false, 'student navigation uses the logged-in session');
+routeContext.isTeacherPreview = true;
+routeContext.teacherPreviewStudentId = 'preview-student';
+const backRoute = new URL(routeContext.wrongNotebookStudyUrl('wrong-notebook', 'h2:1:final'), routeWindow.location.origin);
+assert.strictEqual(backRoute.searchParams.get('view'), 'wrong-notebook');
+assert.strictEqual(backRoute.searchParams.get('notebook_scope'), 'h2:1:final');
+assert.strictEqual(backRoute.searchParams.has('notebook_assignment'), false, 'returning to the notebook clears the exact assignment');
+assert.strictEqual(backRoute.searchParams.get('teacher_preview'), '1');
+assert.strictEqual(backRoute.searchParams.get('student_id'), 'preview-student');
+
 console.log('student portal exam list tabs test passed');

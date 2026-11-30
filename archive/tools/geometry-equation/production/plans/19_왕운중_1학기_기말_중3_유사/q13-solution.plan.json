@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["0", "9", "9/4"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-6, 2], "viewport": [-6, 2, -11, 11],
+    "requiredPoints": [{"id": "V", "x": -2, "y": -9}, {"id": "L", "x": -4, "y": 0}, {"id": "O", "x": 0, "y": 0}],
+    "axisTickValues": {"x": [-4, -2], "y": [-9]}
+  },
+  "caption": "경계값 a=9/4일 때 꼭짓점 (−2,−9)에서 올라온 포물선은 원점에 닿고 제4사분면으로 들어가지 않는다.",
+  "accessibilityDescription": "아래로 볼록한 포물선의 꼭짓점은 V(−2,−9)이며 x축에서 −4와 0을 지난다. x가 양수인 구간에서 그래프는 x축 위에 있다.",
+  "sourceQuote": "그래프가 제 $4$ 사분면을 지나지 않을 때, 상수 $a$ 값의 범위는?",
+  "sourceConditions": [
+    {"id": "vertex", "condition": "최솟값 −9, 축 x=−2", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]},
+    {"id": "boundary", "condition": "a=9/4의 경계 도식에서 y(0)=0; 양의 x에서 y≥0", "mappedTo": ["graphPlan.requiredPoints[2]", "graphPlan.axisTickValues"]}
+  ],
+  "newVisualInformation": ["a≥9/4 조건의 등호가 성립하는 경계 포물선을 실제 좌표와 축으로 확인한다."]
+}

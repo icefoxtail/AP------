@@ -1,0 +1,88 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "l1",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": { "kind": "integer", "value": "-2" },
+          "b": { "kind": "integer", "value": "2" },
+          "c": { "kind": "integer", "value": "1" }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": { "kind": "integer", "value": "1" },
+          "b": { "kind": "integer", "value": "-1" },
+          "c": { "kind": "integer", "value": "1" }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "0" },
+            { "kind": "rational", "numerator": "-1", "denominator": "2" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "0" },
+            { "kind": "integer", "value": "1" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["U", "V"],
+  "displayLines": ["l1", "l2"],
+  "displayCircles": [],
+  "displaySegments": [],
+  "coordinateLabels": ["U", "V"],
+  "coordinateCanvas": { "width": 520, "height": 400 },
+  "caption": "a=-2일 때 서로 다른 평행선 y=x-1/2과 y=x+1의 위치를 비교한다.",
+  "accessibilityDescription": "기울기는 1로 같지만 y절편은 각각 마이너스 2분의 1과 1로 다른 두 직선이 평행하다. a=1이면 두 직선이 일치하여 평행선 두 개로 세지 않는다.",
+  "sourceQuote": "따라서 평행할 때 $a=-2$이다.",
+  "sourceConditions": [
+    {
+      "id": "parallel_distinct_first",
+      "condition": "a=-2를 첫 직선 ax+2y+1=0에 대입하면 -2x+2y+1=0, 즉 y=x-1/2이다.",
+      "mappedTo": ["mathPlan.nodes[0].op", "mathPlan.nodes[0].args.a", "mathPlan.nodes[0].args.b", "mathPlan.nodes[0].args.c", "mathPlan.nodes[2].args.coordinates", "displayLines[0]", "displayPoints[0]"]
+    },
+    {
+      "id": "parallel_distinct_second",
+      "condition": "a=-2를 둘째 직선 x+(a+1)y+1=0에 대입하면 x-y+1=0, 즉 y=x+1이다. 두 직선의 법선계수는 비례하나 절편은 다르다.",
+      "mappedTo": ["mathPlan.nodes[1].op", "mathPlan.nodes[1].args.a", "mathPlan.nodes[1].args.b", "mathPlan.nodes[1].args.c", "mathPlan.nodes[3].args.coordinates", "displayLines[1]", "displayPoints[1]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설에 그림이 없던 문제에서 a=-2를 대입한 서로 다른 두 실제 직선을 좌표평면에 함께 표시한다.",
+    "동일한 기울기와 서로 다른 y절편이 뜻하는 평행 구조를 해설에 보여 주고, a=1에서 두 직선이 일치하는 계산상의 예외를 캡션과 대체 설명으로 구분한다."
+  ]
+}

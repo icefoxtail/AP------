@@ -1,0 +1,20 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-1, 7, -1, 17],
+    "curves": [
+      {"id": "parabola", "kind": "Y_OF_X", "coefficients": ["9", "-6", "1"], "domain": ["-1", "7"], "color": "BLUE", "label": "y=(x-3)^2"},
+      {"id": "horizontal", "kind": "LINE", "coefficients": ["12", "0"], "domain": ["-1", "7"], "color": "WARM", "label": "y=12"}
+    ],
+    "axisTickValues": {"x": [3], "y": [12]},
+    "overlays": {"points": [{"id": "V", "x": "3", "y": "0"}]}
+  },
+  "caption": "해설: 수평선 y=12와 대칭축 x=3의 양쪽 교점은 3±2√3이다.",
+  "accessibilityDescription": "포물선 y=(x-3)²과 수평선 y=12는 축 x=3을 기준으로 두 번 만나며 그 x좌표 차는 4√3이다.",
+  "sourceQuote": "두 $k$값의 차를 구하시오",
+  "sourceConditions": [
+    {"id": "parabola", "condition": "그림의 꼭짓점 (3,0), y절편 9 → y=(x-3)²", "mappedTo": ["graphPlan.curves[0]", "graphPlan.overlays.points[0]"]},
+    {"id": "height", "condition": "문제의 점 (k,12)에서 y=12", "mappedTo": ["graphPlan.curves[1]"]}
+  ],
+  "newVisualInformation": ["수평선이 축 양쪽에서 포물선을 두 번 가로지르는 이유"]
+}

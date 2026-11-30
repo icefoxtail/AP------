@@ -1,0 +1,33 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"SOURCE_COORDINATE_AXES_v1","unit":"source-coordinate","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"O","op":"NORMALIZATION_ORIGIN","inputs":[],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"U","op":"NORMALIZATION_AXIS","inputs":[],"args":{"length":{"kind":"integer","value":"1"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-4"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"axis","op":"SOURCE_LINE","inputs":[],"args":{"a":{"kind":"integer","value":"0"},"b":{"kind":"integer","value":"1"},"c":{"kind":"integer","value":"0"}},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"H","op":"PERPENDICULAR_FOOT","inputs":["P","axis"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "axisTickValues":{"x":[],"y":[]},
+  "displayPoints":["O","U","P","H"],
+  "hiddenPointNames":["U","H"],
+  "hiddenPointStyle":"NONE",
+  "displayLines":[],
+  "displayCircles":[],
+  "displaySegments":[{"id":"OP","refs":["O","P"],"emphasis":"BOLD"},{"id":"OH","refs":["O","H"]},{"id":"HP","refs":["H","P"]}],
+  "rightAngles":[{"id":"rH","refs":["O","H","P"]}],
+  "coordinateLabels":["P"],
+  "planeMarks":{"expressionLabels":[{"id":"len3","ownerSegment":"HP","text":"3"},{"id":"len4","ownerSegment":"OH","text":"4"},{"id":"len5","ownerSegment":"OP","text":"5"}]},
+  "caption":"제2사분면의 동경 OP를 3-4-5 직각삼각형으로 나타내면 sinθ=3/5이고 cosθ=−4/5이다.",
+  "accessibilityDescription":"제2사분면 점 P는 원점에서 왼쪽 네 칸 위쪽 세 칸에 있으며 원점과의 거리 5인 직각삼각형이 그려져 있다.",
+  "sourceQuote":"제$2$사분면의 각이고",
+  "sourceConditions":[
+    {"id":"quadrant","condition":"sinθ>0, cosθ<0인 제2사분면의 예시 P=(-4,3)","mappedTo":"mathPlan.nodes[2].args.coordinates"},
+    {"id":"triple","condition":"sinθ=3/5에서 수직 3, 수평 4, 빗변 5","mappedTo":["displaySegments","planeMarks.expressionLabels"]},
+    {"id":"perpendicular","condition":"P에서 x축에 내린 수선","mappedTo":"rightAngles[0]"}
+  ],
+  "newVisualInformation":["제2사분면 동경과 음의 x좌표","직각삼각형 세 변 3·4·5의 시각 관계"]
+}

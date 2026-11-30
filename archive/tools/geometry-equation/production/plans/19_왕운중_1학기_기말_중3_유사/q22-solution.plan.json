@@ -1,0 +1,32 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"O","op":"NORMALIZATION_ORIGIN","inputs":[],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"U","op":"NORMALIZATION_AXIS","inputs":[],"args":{"length":{"kind":"integer","value":"1"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"16"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"R","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"10"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O", "A", "P", "C", "Q", "R"],
+  "displaySegments": [
+    {"id":"sOA","refs":["O","A"]}, {"id":"sAC","refs":["A","C"]},
+    {"id":"sOC","refs":["O","C"]}, {"id":"sPQ","refs":["P","Q"]},
+    {"id":"sPR","refs":["P","R"]}
+  ],
+  "displayLines": [], "displayCircles": [], "coordinateCanvas": {"width": 520, "height": 420},
+  "caption": "y=2x 위 A(8,16), P(5,10), 수선의 발 C(8,0), Q(5,0), R(8,10). APR 넓이 9, POQ 넓이 25.",
+  "accessibilityDescription": "O에서 A까지 기울기 2 직선 위에 P가 있고 A와 P에서 x축으로, P에서 AC로 수선을 내린다. P는 (5,10), APR의 직각 두 변은 3과 6이다.",
+  "sourceQuote": "점 $\\mathrm{A}$의 좌표가 $(8, 16)$일 때",
+  "sourceConditions": [
+    {"id":"line","condition":"A,P는 y=2x 위, A(8,16)","mappedTo":["mathPlan.nodes[2]","mathPlan.nodes[3]","displaySegments[0]"]},
+    {"id":"right","condition":"AC, PQ는 x축에 수직; PR는 AC에 수직","mappedTo":["mathPlan.nodes[4]","mathPlan.nodes[5]","mathPlan.nodes[6]","displaySegments"]},
+    {"id":"area","condition":"APR 넓이 9: (8−t)²=9 및 0<t<8로 t=5, POQ 넓이 25","mappedTo":["mathPlan.nodes[3]","mathPlan.nodes[6]"]}
+  ],
+  "newVisualInformation": ["주어진 넓이를 만족하는 점 P(5,10)를 좌표와 수선의 발로 확정한다."]
+}

@@ -1,0 +1,96 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-240",
+      "16",
+      "-1/5"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      15,
+      65
+    ],
+    "viewport": [
+      10,
+      70,
+      -6,
+      90
+    ],
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": 20,
+        "y": 0
+      },
+      {
+        "id": "P",
+        "x": 30,
+        "y": 60
+      },
+      {
+        "id": "V",
+        "x": 40,
+        "y": 80
+      },
+      {
+        "id": "R",
+        "x": 60,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        20,
+        30,
+        40,
+        60
+      ],
+      "y": [
+        60,
+        80
+      ]
+    }
+  },
+  "caption": "해설: 두 바닥점 (20,0),(60,0), 주어진 (30,60), 꼭짓점 (40,80)을 표시.",
+  "accessibilityDescription": "기존 문제 SVG에 없는 최고점과 대칭축 관계",
+  "sourceQuote": "공은 점 $\\mathrm{O}$로부터 각각 $20\\text{ cm}$, $60\\text{ cm}$ 떨어진 점에서 다시 튀어 올랐다.",
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "원문 20·60cm의 바닥점",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[3]"
+      ]
+    },
+    {
+      "id": "given",
+      "condition": "30cm 위치의 높이 60cm",
+      "mappedTo": [
+        "graphPlan.requiredPoints[1]"
+      ]
+    },
+    {
+      "id": "maximum",
+      "condition": "축 x=40의 높이 80cm",
+      "mappedTo": [
+        "graphPlan.requiredPoints[2]"
+      ]
+    },
+    {
+      "id": "formula",
+      "condition": "두 근과 한 점으로 얻은 -1/5(x-20)(x-60)",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 SVG에 없는 최고점과 대칭축 관계"
+  ]
+}

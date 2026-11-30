@@ -1,0 +1,20 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["0", "6", "-1"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-1, 7],
+    "viewport": [-1, 7, -7, 11],
+    "requiredPoints": [{"id": "V", "x": 3, "y": 9}, {"id": "O", "x": 0, "y": 0}, {"id": "R", "x": 6, "y": 0}],
+    "axisTickValues": {"x": [3, 6], "y": [9]}
+  },
+  "caption": "경계값 a=−1에서는 꼭짓점 (3,9)인 포물선이 원점을 지나고, x가 음수일 때 y는 양수가 아니다.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점은 V(3,9), x절편은 O(0,0)와 R(6,0)이다. 왼쪽 가지는 제2사분면으로 들어가지 않는다.",
+  "sourceQuote": "제 $2$ 사분면($x < 0, y > 0$)을 지나지 않으려면",
+  "sourceConditions": [
+    {"id": "maximum", "condition": "최댓값 9 및 축 x=3", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]},
+    {"id": "boundary", "condition": "a=−1에서 y(0)=0인 등호 경계", "mappedTo": ["graphPlan.requiredPoints[1]", "caption"]}
+  ],
+  "newVisualInformation": ["제2사분면을 지나지 않는 경우의 등호 경계 a=−1을 도식으로 보여 준다."]
+}

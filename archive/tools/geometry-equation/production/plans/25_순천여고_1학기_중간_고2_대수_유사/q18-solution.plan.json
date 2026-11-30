@@ -1,0 +1,24 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[1,5,-0.2,1.2],
+    "curves":[
+      {"id":"fall1","kind":"LINE","coefficients":["2","-1"],"domain":["1","2"],"color":"BLUE","hideLabel":true},
+      {"id":"rise1","kind":"LINE","coefficients":["-2","1"],"domain":["2","3"],"color":"BLUE","hideLabel":true},
+      {"id":"fall2","kind":"LINE","coefficients":["4","-1"],"domain":["3","4"],"color":"BLUE","hideLabel":true},
+      {"id":"rise2","kind":"LINE","coefficients":["-4","1"],"domain":["4","5"],"color":"BLUE","hideLabel":true},
+      {"id":"log","kind":"LOGARITHMIC","base":"75","coefficients":["1","1","0","0"],"domain":["1","5"],"color":"WARM","label":"g(x)"}
+    ],
+    "axisTickValues":{"x":["1","2","3","4","5"],"y":["1"]}
+  },
+  "caption":"x=1부터 5까지의 대표 구간에서 주기 2인 삼각파와 g(x)=log₇₅x를 비교한다. 전체 74교점의 계산에는 같은 주기 관계를 x=75까지 반복한다.",
+  "accessibilityDescription":"x가 1에서 5까지인 두 주기에서 삼각파는 높이 1과 0 사이를 오르내리고 밑 75의 로그곡선은 천천히 증가한다.",
+  "sourceQuote":"모든 실수 $x$에 대하여 $f(x + 2) = f(x)$이다.",
+  "sourceConditions":[
+    {"id":"periodic","condition":"f의 1~5 대표 구간에는 기울기 ±1인 네 선형 조각","mappedTo":"graphPlan.curves"},
+    {"id":"log","condition":"교점 74개일 때 해설에서 얻는 n=15, 따라서 밑 5n=75","mappedTo":"graphPlan.curves[4].base"},
+    {"id":"representative","condition":"대표 구간만 그림에 나타내며 5~75는 반복 횟수로 검산","mappedTo":["graphPlan.curves[0].domain","graphPlan.curves[3].domain"]}
+  ],
+  "newVisualInformation":["삼각파 한 주기에서 증가·감소 선분과 로그곡선의 교점 두 개","동일 패턴이 반복되는 두 인접 주기의 대표 모습"]
+}

@@ -1,0 +1,16 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {"kind":"PYRAMID","base":{"kind":"RECT","width":4,"depth":4},"height":5,"names":"....."}
+  ],
+  "solidCaption": {"text":"정사각뿔의 다섯 면"},
+  "caption": "밑면이 정사각형이고 네 옆면이 서로 합동인 각뿔의 구조만 표시한 대표 모형이다. 수치 치수나 색 배치는 문제에서 정하지 않았다.",
+  "accessibilityDescription": "정사각형 밑면 한 개와 꼭짓점에서 내려오는 서로 합동인 삼각형 옆면 네 개를 갖는 사각뿔이다. 가려진 모서리는 점선이다.",
+  "sourceQuote": "밑면이 정사각형이고 옆면이 모두 합동인 사각뿔의 $5$개의 면",
+  "sourceConditions": [
+    {"id":"square","condition":"정사각형 밑면의 동형 대표 크기 4×4","mappedTo":"solids[0].base"},
+    {"id":"lateral","condition":"밑면 중심 위에 꼭짓점이 있어 옆면 네 개가 합동인 사각뿔","mappedTo":["solids[0].kind","solids[0].height"]}
+  ],
+  "newVisualInformation": ["한 정사각형 밑면과 네 삼각형 옆면으로 구성된 다섯 면의 구분","색을 칠하기 전의 투시형 외곽과 가려진 모서리"]
+}

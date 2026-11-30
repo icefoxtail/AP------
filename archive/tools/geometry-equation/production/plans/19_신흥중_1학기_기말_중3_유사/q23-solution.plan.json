@@ -1,0 +1,62 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "2",
+      "3",
+      "-3/4"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -4,
+      7
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 5
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        5
+      ]
+    }
+  },
+  "caption": "해설: y=-3/4(x-2)²+5의 꼭짓점은 (2,5)이며 최대값을 갖는다.",
+  "accessibilityDescription": "폭과 최대 조건이 방향과 꼭짓점을 함께 결정",
+  "sourceQuote": "이차함수 $y = \\dfrac{3}{4}x^2$의 그래프와 폭이 같다.",
+  "sourceConditions": [
+    {
+      "id": "width",
+      "condition": "비교 이차함수와 같은 폭 |a|=3/4",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "x=2에서 최대 5",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "폭과 최대 조건이 방향과 꼭짓점을 함께 결정"
+  ]
+}

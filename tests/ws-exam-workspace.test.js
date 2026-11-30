@@ -136,7 +136,8 @@ test('모든 미제출 학생을 끝내면 입력 칸이 닫히고 표에 점수
     assert.equal(log.patch.length, 4);
     assert.equal(log.closeModal, 0);
     assert.equal(log.get.filter(u => u.includes('initial-data')).length, 0);
-    assert.match(lastHtml(log), /제출 5\/5명/);
+    assert.match(lastHtml(log), /확인된 제출 5명/);
+    assert.match(lastHtml(log), /출제 당시 대상 미확인/);
 });
 
 test('저장 실패하면 입력 칸과 입력 내용이 그대로 남는다', async () => {
@@ -153,16 +154,16 @@ test('저장 실패하면 입력 칸과 입력 내용이 그대로 남는다', a
     assert.equal(ctx.state.db.exam_sessions.length, 1, '실패한 저장은 앱 자료를 바꾸지 않는다');
 });
 
-test('저장 payload는 옛 "성적 직접 입력" 모달과 같은 필드·값이다(학생 포털이 읽는 값 불변)', async () => {
+test('새 제출과 기존 제출 저장은 선택한 배정 ID를 유지한다', async () => {
     const { ctx, log } = makeApp();
     await ctx.openExamWorkspace('c1');
-    // 새 제출(미제출 학생 입력): session_id·assignment_id 없이 보낸다(옛 시험 상세의 [입력]과 같다)
+    // 미제출 학생의 새 세션도 선택한 배정에 저장한다.
     await ctx.wsxOpenPanel('s2');
     for (const n of ['11', '3', '7']) ctx.wsxToggleQ({ checked: true, value: n });
     await ctx.wsxSavePanel(false);
     assert.deepEqual(log.patch[0], {
         url: 'exam-sessions/new',
-        payload: { student_id: 's2', exam_title: '단원평가', score: 85, wrong_ids: ['3', '7', '11'], exam_date: '2026-10-30', question_count: 20, class_id: 'c1' }
+        payload: { student_id: 's2', exam_title: '단원평가', score: 85, wrong_ids: ['3', '7', '11'], exam_date: '2026-10-30', question_count: 20, class_id: 'c1', assignment_id: 'a1' }
     });
     // 수정(기존 세션): session_id와 배정 ID를 그대로 보낸다
     await ctx.wsxOpenPanel('s1');
@@ -390,6 +391,14 @@ test('시험 결과 화면: 틀린 문항이 있는 제출 학생에만 "오답 
     assert.equal(opened[0].classId, 'c1');
     assert.equal(opened[0].studentId, 's1');
     assert.equal(opened[0].exam.sessionId, 'sess-1');
+    assert.equal(opened[0].exam.assignmentId, 'a1');
+    const batch = [];
+    ctx.openClinicForClassExams = (classId, exams) => { batch.push({ classId, exams }); return true; };
+    ctx.wsxOpenClassClinic();
+    assert.equal(batch.length, 1);
+    assert.equal(batch[0].classId, 'c1');
+    assert.equal(batch[0].exams[0].sessionId, 'sess-1');
+    assert.equal(batch[0].exams[0].assignmentId, 'a1');
     assert.equal(opened[0].exam.examTitle, '단원평가');
     assert.equal(opened[0].exam.examDate, '2026-10-30');
     assert.equal(opened[0].exam.questionCount, 20);
@@ -413,4 +422,138 @@ test('시험 결과 화면: 입력한 내용이 저장되지 않았으면 클리
     ctx.confirmAnswer = true;
     ctx.wsxOpenClinic('s1');
     assert.equal(opened.length, 1);
+});
+
+
+test('서로 다른 배정과 ID 없는 모호한 옛 기록을 합치지 않는다', () => {
+    const { ctx } = makeApp();
+    const base = { class_id: 'c1', exam_title: '동일 시험', exam_date: '2026-10-30', archive_file: 'same.js', question_count: 20 };
+    const a = { ...base, id: 'A' }, b = { ...base, id: 'B' };
+    const sessions = [
+        { ...base, id: 'SA', student_id: 's1', assignment_id: 'A', score: 90 },
+        { ...base, id: 'SB', student_id: 's2', assignment_id: 'B', score: 80 },
+        { ...base, id: 'OLD', student_id: 's3', score: 70 },
+        { ...base, id: 'UNKNOWN', student_id: 's4', assignment_id: 'missing', score: 60 },
+    ];
+    for (const assignments of [[a, b], [b, a]]) {
+        const source = ctx.wsExamBuildSource('c1', { sessions, assignments, wrong_answers: [], exclusions: [] });
+        const exams = ctx.wsExamBuildExams(source);
+        for (const [id, sid] of [['A','SA'], ['B','SB']]) {
+            const item = exams.find(x => x.assignment?.id === id);
+            assert.ok(item); assert.deepEqual(Array.from(item.sessions, x => x.id), [sid]);
+            assert.deepEqual(Array.from(ctx.wsExamBuildDetail(source, item).sessions, x => x.id), [sid]);
+        }
+        assert.ok(exams.some(x => !x.assignment && x.sessions.some(y => y.id === 'OLD')));
+        const unknown = exams.find(x => !x.assignment && x.sessions.some(y => y.id === 'UNKNOWN'));
+        assert.ok(unknown);
+        assert.deepEqual(Array.from(ctx.wsExamBuildDetail(source, unknown).sessions, x => x.id), ['UNKNOWN']);
+    }
+    const single = ctx.wsExamBuildSource('c1', { sessions: [sessions[2]], assignments: [a] });
+    const only = ctx.wsExamBuildExams(single).find(x => x.assignment?.id === 'A');
+    assert.deepEqual(Array.from(only.sessions, x => x.id), ['OLD']);
+});
+
+
+test('같은 시험을 다시 출제해도 OMR이 요청한 배정 ID에만 저장된다', async () => {
+    const { ctx, log } = makeApp();
+    const get = ctx.api.get;
+    ctx.api.get = async url => {
+        const result = await get(url);
+        if (!url.startsWith('exam-sessions/by-class') || !result.assignments?.length) return result;
+        return { ...result, assignments: result.assignments.concat({ ...result.assignments[0], id: 'a2' }) };
+    };
+    const day = '2026-10-30';
+    await ctx.openOMR('s2', '단원평가', 20, 'c1', '', '', 'examDetail', day, 'a2');
+    assert.equal(ctx.wsxDetail().matchedAssignment.id, 'a2');
+    assert.equal(wsx(ctx).panel.assignmentId, 'a2');
+    assert.equal(ctx.wsxFindExam({ date: day, title: '단원평가' }), null, '배정이 둘이면 제목으로 고르지 않는다');
+    await ctx.wsxSavePanel(false);
+    assert.equal(log.patch[0].payload.assignment_id, 'a2');
+    const modalCount = log.modals.length;
+    await ctx.openOMR('s1', '단원평가', 20, 'c1', 'sess-1', '', 'examDetail', day, 'a2');
+    assert.equal(log.modals.length, modalCount, '배정이 맞지 않으면 옛 모달도 열지 않는다');
+    assert.match(log.toasts.at(-1)[0], /일치하지 않습니다/);
+});
+
+
+test('다른 배정을 고른 뒤에는 이전 배정의 느린 OMR 응답이 입력 칸을 열지 않는다', async () => {
+    const { ctx } = makeApp();
+    const get = ctx.api.get;
+    ctx.api.get = async url => {
+        const result = await get(url);
+        if (!url.startsWith('exam-sessions/by-class') || !result.assignments?.length) return result;
+        return { ...result, assignments: result.assignments.concat({ ...result.assignments[0], id: 'a2' }) };
+    };
+    await ctx.openExamWorkspace('c1', { select: { assignmentId: 'a1' } });
+    const resolve = ctx.resolveOmrContext;
+    let release;
+    ctx.resolveOmrContext = (...args) => new Promise(resolveQueued => {
+        release = () => resolveQueued(resolve(...args));
+    });
+    const opening = ctx.wsxOpenPanel('s2');
+    const second = ctx.wsxView().findIndex(exam => exam.assignment?.id === 'a2');
+    await ctx.wsxSelectExam(second);
+    release();
+    await opening;
+    assert.equal(ctx.wsxDetail().matchedAssignment.id, 'a2');
+    assert.equal(wsx(ctx).panel, null);
+});
+
+
+test('배정 수신자 미확인 시 제출 수와 현재 반 입력 후보를 구별한다', async () => {
+    const { ctx, log } = makeApp();
+    await ctx.openExamWorkspace('c1');
+    const html = lastHtml(log);
+    assert.match(html, /확인된 제출 1명/);
+    assert.match(html, /출제 당시 대상 미확인/);
+    assert.match(html, /현재 반의 제출 기록 없는 학생은 입력 후보/);
+    assert.match(html, /제출 기록 없음/);
+    assert.match(html, /입력 후보/);
+    assert.doesNotMatch(html, /제출 1\/5명|\(20%\)|>미제출</);
+    await ctx.wsxOpenPanel('s2');
+    await ctx.wsxSavePanel(false);
+    assert.equal(log.patch[0].payload.assignment_id, 'a1');
+});
+
+
+test('배정 ID 없는 옛 시험은 기존 반 기준 표시를 유지한다', async () => {
+    const { ctx, log } = makeApp();
+    await ctx.openExamWorkspace('c1');
+    vm.runInContext("wsx.source.assignments=[]; wsx.source.sessions[0].assignment_id=''; wsx.exams=wsExamBuildExams(wsx.source); wsx.selKey=wsx.exams[0].key; wsxPaint()", ctx);
+    const html = lastHtml(log);
+    assert.match(html, /제출 1\/5명/);
+    assert.match(html, /미제출/);
+    assert.doesNotMatch(html, /출제 당시 대상 미확인/);
+});
+
+test('OMR locates the exact ambiguous legacy session and never creates an unrelated draft', async () => {
+  const {ctx,log}=makeApp(), base={class_id:'c1',exam_title:'같은 시험',exam_date:'2026-10-30',archive_file:'same.js',question_count:20};
+  const old={...base,id:'OLD',student_id:'s1',score:90}, assignments=[{...base,id:'A'},{...base,id:'B'}];
+  ctx.state.db.exam_sessions=[old];const get=ctx.api.get;
+  ctx.api.get=async url=>url.startsWith('exam-sessions/by-class')?{success:true,sessions:[old],assignments,wrong_answers:[],exclusions:[],blueprints:[]}:get(url);
+  await ctx.openExamWorkspaceForOmr('s1','같은 시험',20,'c1','OLD','same.js','examDetail','2026-10-30','');
+  assert.equal(wsx(ctx).newForm,null);assert.equal(wsx(ctx).panel.sessionId,'OLD');
+  await ctx.wsxSavePanel(false);assert.equal(log.patch.at(-1).payload.session_id,'OLD');assert.ok(!log.patch.at(-1).payload.assignment_id);
+  const before=log.patch.length;
+  await ctx.openExamWorkspaceForOmr('s1','같은 시험',20,'c1','OLD','same.js','examDetail','2026-10-30','A');
+  assert.equal(wsx(ctx).panel,null);assert.equal(wsx(ctx).newForm,null);assert.match(log.toasts.at(-1)[0],/찾지 못했|일치하지/);assert.equal(log.patch.length,before);
+  await ctx.openExamWorkspaceForOmr('s1','같은 시험',20,'c1','MISSING','same.js','examDetail','2026-10-30','');
+  assert.equal(wsx(ctx).panel,null);assert.equal(wsx(ctx).newForm,null);assert.match(log.toasts.at(-1)[0],/찾지 못했|일치하지/);
+});
+
+test('same-day legacy records with different question counts remain separate in list and detail', () => {
+  const {ctx}=makeApp(),base={class_id:'c1',exam_title:'시험',exam_date:'2026-10-30',archive_file:'same.js',student_id:'s1'};
+  const rows=[{...base,id:'OLD10',question_count:10},{...base,id:'OLD20',question_count:20}];
+  const source=ctx.wsExamBuildSource('c1',{sessions:rows,assignments:[],wrong_answers:[],exclusions:[]});const exams=ctx.wsExamBuildExams(source);
+  assert.equal(exams.length,2);
+  for(const [count,id] of [[10,'OLD10'],[20,'OLD20']]){const exam=exams.find(e=>e.qCount===count);assert.ok(exam);assert.deepEqual(Array.from(exam.sessions,s=>s.id),[id]);assert.deepEqual(Array.from(ctx.wsExamBuildDetail(source,exam).sessions,s=>s.id),[id]);}
+});
+
+test('legacy session with one unambiguous assignment remains editable under that assignment', async () => {
+  const {ctx,log}=makeApp(),base={class_id:'c1',exam_title:'시험',exam_date:'2026-10-30',archive_file:'same.js',question_count:20};
+  const old={...base,id:'OLD',student_id:'s1',score:80},only={...base,id:'A'};ctx.state.db.exam_sessions=[old];const get=ctx.api.get;
+  ctx.api.get=async url=>url.startsWith('exam-sessions/by-class')?{success:true,sessions:[old],assignments:[only],wrong_answers:[],exclusions:[],blueprints:[]}:get(url);
+  await ctx.openExamWorkspaceForOmr('s1','시험',20,'c1','OLD','same.js','examDetail','2026-10-30','A');
+  assert.equal(wsx(ctx).newForm,null);assert.equal(wsx(ctx).panel.sessionId,'OLD');
+  await ctx.wsxSavePanel(false);assert.equal(log.patch.at(-1).payload.session_id,'OLD');
 });

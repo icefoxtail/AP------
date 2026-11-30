@@ -1,0 +1,20 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": { "cols": 5, "rows": 3 },
+    "points": { "A": [0, 0], "P": [2, 2], "B": [5, 3] },
+    "from": "A",
+    "to": "B",
+    "viaPoints": ["P"],
+    "counts": false
+  },
+  "caption": "왼쪽 아래 A에서 가운데 P를 지나 오른쪽 위 B로 이동하는 도로망이다.",
+  "accessibilityDescription": "가로 다섯 칸, 세로 세 칸의 직사각형 도로망이며 A에서 P까지는 오른쪽 두 칸과 위쪽 두 칸, P에서 B까지는 오른쪽 세 칸과 위쪽 한 칸이다. 정답 개수는 표시하지 않았다.",
+  "sourceQuote": "그림과 같이 직사각형 모양으로 연결된 도로망이 있다.",
+  "sourceConditions": [
+    { "id": "grid", "condition": "기존 연결 그림은 가로 5칸·세로 3칸의 직사각형 도로망이다", "mappedTo": "lattice.grid" },
+    { "id": "sites", "condition": "A(0,0)에서 P(2,2)를 거쳐 B(5,3)에 도착한다", "mappedTo": "lattice.points" },
+    { "id": "waypoint", "condition": "P를 반드시 지나는 최단 경로를 센다", "mappedTo": "lattice.viaPoints" }
+  ],
+  "newVisualInformation": ["기존 원본과 동일한 격자의 규모와 A·P·B의 위치를 보여 주되 경로 수나 정답은 표시하지 않는다."]
+}

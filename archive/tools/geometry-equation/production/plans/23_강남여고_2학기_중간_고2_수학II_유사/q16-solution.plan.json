@@ -1,0 +1,41 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "f(a)=2",
+        "pieces": [
+          { "lo": null, "hi": { "value": "0", "state": "OPEN" } },
+          { "lo": { "value": "1", "state": "OPEN" }, "hi": null }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "f(a)=0",
+        "pieces": [
+          { "lo": { "value": "0", "state": "OPEN" }, "hi": { "value": "1", "state": "OPEN" } }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "f(a)=1",
+        "points": [
+          { "id": "A", "value": "0", "hideName": true },
+          { "id": "B", "value": "1", "hideName": true }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "판별식의 부호와 서로 다른 실근 수" },
+  "caption": "a<0, a>1에서는 2개, 0<a<1에서는 0개, 양 끝 a=0,1에서만 중근 1개가 된다.",
+  "accessibilityDescription": "매개변수 a의 수직선 위에 0과 1을 경계로 서로 다른 실근의 개수가 2, 0, 1로 나뉜 세 줄을 나타낸다.",
+  "sourceConditions": [
+    { "id": "two", "sourceQuote": "$a<0$ 또는 $a>1$이면 $f(a)=2$", "condition": "9a(a-1)>0인 구간에서 실근 2개", "mappedTo": ["numberLine.rows[0].pieces"] },
+    { "id": "zero", "condition": "9a(a-1)<0인 구간 0<a<1에서 실근 0개", "mappedTo": ["numberLine.rows[1].pieces"] },
+    { "id": "one", "condition": "a=0,1에서 판별식 0으로 중근 하나", "mappedTo": ["numberLine.rows[2].points"] }
+  ],
+  "newVisualInformation": ["a=0과 a=1의 양쪽 극한 및 경계의 함숫값을 같은 축에서 비교한다"]
+}

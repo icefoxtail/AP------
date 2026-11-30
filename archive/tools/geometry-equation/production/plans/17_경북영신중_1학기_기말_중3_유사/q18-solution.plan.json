@@ -1,0 +1,9 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{"family":"polynomial","coefficients":["4","-4","1"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[-2,6],"viewport":[-3,7,-2,13],"requiredPoints":[{"id":"V","x":2,"y":0}],"axisTickValues":{"x":[-1,2,5],"y":[9]},"overlays":{"points":[{"id":"A","x":"2","y":"0"},{"id":"B","x":"-1","y":"9"},{"id":"C","x":"5","y":"9"}],"polygons":[{"id":"tri","points":["A","B","C"],"fill":"LIGHT"}]}},
+  "caption":"BC=6, 높이 9이므로 삼각형 ABC의 넓이는 27이다. 해설에서 구한 a=1을 표시했다.",
+  "accessibilityDescription":"포물선의 꼭짓점 A(2,0)와 같은 높이의 점 B(-1,9), C(5,9)가 삼각형을 이룬다.",
+  "sourceQuote":"넓이는 $27$일 때",
+  "sourceConditions":[{"id":"vertex","condition":"주어진 꼭짓점 A=(2,0)","mappedTo":["graphPlan.requiredPoints[0]","graphPlan.overlays.points[0]"]},{"id":"area","condition":"BC=6 및 높이 9로 넓이 27","mappedTo":["graphPlan.overlays.points[1]","graphPlan.overlays.points[2]","graphPlan.overlays.polygons[0]"]}],
+  "newVisualInformation":["주어진 넓이를 밑변과 높이의 곱으로 해석하는 해설 그림이다."]
+}

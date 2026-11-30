@@ -1,0 +1,45 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫 근 20 이상",
+        "color": "BLUE",
+        "pieces": [{ "lo": { "value": "20", "state": "CLOSED" }, "hi": null }]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 근 80 이하",
+        "color": "WARM",
+        "pieces": [{ "lo": null, "hi": { "value": "80", "state": "CLOSED" } }]
+      },
+      { "kind": "RESULT", "label": "인상률 범위" }
+    ]
+  },
+  "numberLineCaption": { "text": "매출 조건을 만족하는 가격 인상률" },
+  "caption": "매출 조건은 (x−20)(x−80)≤0이므로 가격 인상률은 20% 이상 80% 이하이다. 구간 양 끝은 모두 포함된다.",
+  "accessibilityDescription": "첫 수직선은 인상률 20% 이상, 둘째 수직선은 80% 이하의 범위를 닫힌 경계점과 함께 보여 준다. 마지막 줄에서 두 구간의 겹침이 20%부터 80%까지임을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "판매 가격과 수량의 곱이 1.08 이상이므로 (x−20)(x−80)≤0이고 첫 경계는 20이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "c2",
+      "condition": "매출 부등식의 다른 경계는 80이며 등호를 허용한다.",
+      "mappedTo": ["numberLine.rows[1].pieces[0].hi", "numberLine.rows[1].pieces[0].lo"]
+    },
+    {
+      "id": "c3",
+      "condition": "두 반직선의 교집합인 닫힌 구간 20≤x≤80을 마지막 결과 줄에서 계산한다.",
+      "mappedTo": ["numberLine.rows[2].kind", "numberLine.rows[2].label"]
+    }
+  ],
+  "newVisualInformation": [
+    "8% 매출 증가를 충족하는 두 경계 20과 80을 공통 눈금에 분리하여 표시한다.",
+    "조건의 등호 때문에 두 경계가 포함된다는 사실과 구간의 겹침을 엔진이 계산해 나타낸다."
+  ]
+}

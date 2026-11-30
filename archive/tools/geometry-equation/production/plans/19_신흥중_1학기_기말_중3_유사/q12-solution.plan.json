@@ -1,0 +1,69 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "down",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-x^2"
+      },
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: y=-x²와 y=x²의 x축 대칭을 보고 각 곡선의 대칭축 y축과 구별한다.",
+  "accessibilityDescription": "두 곡선의 x축 대칭과 각 곡선의 y축 대칭을 구별",
+  "sourceQuote": "이차함수 $y = -x^2$에 대한 설명이다.",
+  "sourceConditions": [
+    {
+      "id": "target",
+      "condition": "y=-x²",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "contrast",
+      "condition": "선지의 비교 함수 y=x²",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 곡선의 x축 대칭과 각 곡선의 y축 대칭을 구별"
+  ]
+}
