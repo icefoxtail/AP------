@@ -268,3 +268,41 @@ for(const negative of [false,true])test(`existing exam with no run-level coverag
  }
  await f.next(52);assert.equal(f.count,11); // cached positive and confirmed negative
 });
+
+
+test('dispatch tip differs from deployed source only with exact gate, seal, job, attempt and ancestry evidence',async()=>{
+ const {verifiedReleaseSnapshot}=await import('../archive/tools/archive-progress-github-proof.mjs');
+ const {observeRun}=await import('../archive/tools/archive-progress-retry.mjs');
+ const {reconcile}=await import('../archive/tools/archive-progress-core.mjs');
+ const run={id:44,attempt:2,sha:D,at:at(5),url:link('actions/runs',44),conclusion:'success',event:'workflow_dispatch',branch:'main'};
+ const context=`run_id=44\nrun_attempt=2\nsource_sha=${C}\nverified_release_main_sha=${C}\nworkflow_sha=${D}\nevent=workflow_dispatch\nrelease_gate=RELEASE_GATE_PASS\n`;
+ const ok=(name)=>({name,conclusion:'success'});
+ const jobs=[{name:'Build and verify the student release',conclusion:'success',steps:[ok('Pages release gate'),ok('Seal the exact registered and verified package receipt')]},{name:'Deploy the verified student release',conclusion:'success',steps:[ok('Deploy Pages artifact')]}];
+ assert.equal(verifiedReleaseSnapshot(context,run,jobs,()=>true),C);
+ for(const bad of [context+'source_sha='+D+'\n',context.replace('run_attempt=2','run_attempt=3'),context.replace('release_gate=RELEASE_GATE_PASS','release_gate=FAIL'),context.replace('verified_release_main_sha='+C,'verified_release_main_sha='+D),context.replace('workflow_sha='+D,'workflow_sha='+E)])assert.equal(verifiedReleaseSnapshot(bad,run,jobs,()=>true),null);
+ assert.equal(verifiedReleaseSnapshot(context,run,jobs,()=>false),null);
+ assert.equal(verifiedReleaseSnapshot(context,run,[jobs[0],jobs[1],jobs[1]],()=>true),null);
+ const partial={schema:2,run_id:44,run_attempt:2,sourceSha:C,triggerSha:D,actualDeployed:false,deploymentJobVerified:true,evidenceSource:'diagnostics-and-deploy-job',fileProofReason:'Pages ZIP 다운로드 실패',exams:{}};
+ const observed=await observeRun({kind:'release',run,clock:()=>at(6),examIds:[ID],getEvidence:async()=>({status:'verified',proof:partial})});
+ assert.equal(observed.record.status,'partial');assert.equal(observed.proof.sourceSha,C);assert.equal(observed.proof.triggerSha,D);
+ const old={entries:{[ID]:{main:{result:'완료',sha:B,run:link('pull',1),at:at(1)}}}};
+ const result=await reconcile(old,{prs:[],checks:[],registrations:[],releases:[{...run,sha:observed.proof.sourceSha,proof:observed.proof}]},async()=>true);
+ assert.equal(result.entries[ID].deploymentJob.sha,C);assert.equal(result.entries[ID].deploymentJob.result,'완료');assert.equal(result.entries[ID].deployment.result,'미확인');
+ const other=await observeRun({kind:'release',run:{...run,attempt:3},old:observed.record,clock:()=>at(7),examIds:[ID],getEvidence:async()=>null});assert.equal(other.proof,null);
+});
+
+
+test('deployedSiteProof reads different exact source from diagnostic without opening oversize Pages ZIP',async()=>{
+ const {deployedSiteProof}=await import('../archive/tools/archive-progress-github-proof.mjs');
+ const source='88fd35543400c659e019f22de33194a573eda2d3',tip='101b789c3fa494f2759feabb8186105e6f6ae39c';
+ const run={id:44,attempt:2,sha:tip,at:at(5),url:link('actions/runs',44),conclusion:'success',event:'workflow_dispatch',branch:'main'};
+ const dir=mkdtempSync(path.join(os.tmpdir(),'release-sha-context-'));
+ const context=`run_id=44\nrun_attempt=2\nsource_sha=${source}\nverified_release_main_sha=${source}\nworkflow_sha=${tip}\nevent=workflow_dispatch\nrelease_gate=RELEASE_GATE_PASS\n`;
+ execFileSync('python3',['-c',"import zipfile,sys; z=zipfile.ZipFile(sys.argv[1],'w'); z.writestr('context.txt',sys.argv[2]); z.close()",path.join(dir,'diag.zip'),context]);
+ const ok=name=>({name,conclusion:'success'}),jobs=[{name:'Build and verify the student release',conclusion:'success',steps:[ok('Pages release gate'),ok('Seal the exact registered and verified package receipt')]},{name:'Deploy the verified student release',conclusion:'success',steps:[ok('Deploy Pages artifact')]}];let siteReads=0;
+ const client={origin:'https://api.github.com/repos/icefoxtail/AP------',headers:{},api:async route=>{
+  if(route.includes('/artifacts?'))return {artifacts:[{id:90,name:'archive-pages-release-evidence-44-2',size_in_bytes:10000,created_at:at(3)},{id:91,name:'github-pages',size_in_bytes:999999999,created_at:at(4)}]};
+  if(route.endsWith('/jobs?per_page=100'))return {jobs};if(route.endsWith('/attempts/2'))return {run_started_at:at(2),updated_at:at(5)};throw Error(route);
+ },fetchImpl:async url=>{if(url.endsWith('/artifacts/90/zip'))return new Response(null,{status:302,headers:{Location:'https://safe.example/90'}});if(url==='https://safe.example/90')return new Response(readFileSync(path.join(dir,'diag.zip')));siteReads++;throw Error('site must not be downloaded');}};
+ try{const out=await deployedSiteProof(run,client);assert.equal(out.proof.sourceSha,source);assert.equal(out.proof.triggerSha,tip);assert.equal(out.proof.deploymentJobVerified,true);assert.equal(out.proof.actualDeployed,false);assert.equal(out.proof.fileProofReason,'Pages ZIP 크기 초과');assert.equal(siteReads,0);}finally{rmSync(dir,{recursive:true,force:true});}
+});

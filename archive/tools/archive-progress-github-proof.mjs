@@ -90,31 +90,54 @@ export async function registeredGitProof(run,client,cachedProof=null){
  return {schema:2,run_id:run.id,run_attempt:run.attempt,sourceSha:sha,...proofFromBlobs(files),
   actualDeployed:false,evidenceSource:'trusted-git-tree'};
 }
+export function verifiedReleaseSnapshot(raw,run,jobs,isAncestor){
+ const rows=raw.split(/\r?\n/).filter(x=>x.includes('='));const fields={};
+ for(const key of ['run_id','run_attempt','source_sha','verified_release_main_sha','workflow_sha','event','release_gate']){
+  const found=rows.filter(x=>x.startsWith(key+'='));if(found.length!==1)return null;fields[key]=found[0].slice(key.length+1);
+ }
+ if(run.event!=='workflow_dispatch'||run.branch!=='main'||run.conclusion!=='success'||fields.run_id!==String(run.id)||
+  fields.run_attempt!==String(run.attempt)||fields.event!==run.event||fields.workflow_sha!==run.sha||!validSha(fields.source_sha)||
+  fields.verified_release_main_sha!==fields.source_sha||fields.release_gate!=='RELEASE_GATE_PASS'||!isAncestor(fields.source_sha,run.sha))return null;
+ const match=name=>(jobs||[]).filter(j=>j?.name===name),build=match('Build and verify the student release'),deploy=match('Deploy the verified student release');
+ const pass=(job,name)=>{const rows=(job.steps||[]).filter(s=>s.name===name);return rows.length===1&&rows[0].conclusion==='success';};
+ if(build.length!==1||deploy.length!==1||build[0].conclusion!=='success'||deploy[0].conclusion!=='success'||
+  !pass(build[0],'Pages release gate')||!pass(build[0],'Seal the exact registered and verified package receipt')||!pass(deploy[0],'Deploy Pages artifact'))return null;
+ return fields.source_sha;
+}
 export async function deployedSiteProof(run,client,cachedProof=null){
  return withTemp(async tmp=>{
   const response=await client.api('/actions/runs/'+run.id+'/artifacts?per_page=100');
   const artifacts=response.artifacts||[];
   const reusable=cachedProof?.schema===2&&cachedProof.run_id===run.id&&
-   cachedProof.run_attempt===run.attempt&&cachedProof.sourceSha===run.sha&&cachedProof.deploymentJobVerified===true;
-  const found=artifacts.find(a=>a.name==='archive-pages-release-evidence-'+run.id+'-'+run.attempt);
+   cachedProof.run_attempt===run.attempt&&(cachedProof.sourceSha===run.sha||cachedProof.triggerSha===run.sha)&&cachedProof.deploymentJobVerified===true;
+  const matchingArtifacts=artifacts.filter(a=>a.name==='archive-pages-release-evidence-'+run.id+'-'+run.attempt);
+  if(matchingArtifacts.length>1)return {status:'transient',reason:'증거 실행/차수/SHA 불일치'};
+  const found=matchingArtifacts[0];
   if(!reusable&&found?.expired)return {status:'permanent',reason:'증거 만료'};
   if(!reusable&&!found)return {status:'transient',reason:'배포 진단 증거 없음'};
+  let sourceSha=reusable?cachedProof.sourceSha:run.sha;
   if(!reusable){
    const diagnosticZip=path.join(tmp,'diagnostics.zip');
    if(found.size_in_bytes>limit)return {status:'permanent',reason:'증거 크기 초과'};
    if(!(await download(client,found,diagnosticZip)))return {status:'transient',reason:'증거 다운로드 실패'};
-   const context=contextOf(execFileSync('unzip',['-p',diagnosticZip,'context.txt'],{encoding:'utf8',maxBuffer:65536}));
-   if(context.run_id!==String(run.id)||context.run_attempt!==String(run.attempt)||context.source_sha!==run.sha||!validSha(context.source_sha))
+   const rawContext=execFileSync('unzip',['-p',diagnosticZip,'context.txt'],{encoding:'utf8',maxBuffer:65536});
+   const context=contextOf(rawContext);
+   if(context.run_id!==String(run.id)||context.run_attempt!==String(run.attempt)||!validSha(context.source_sha))
     return {status:'transient',reason:'증거 실행/차수/SHA 불일치'};
-   // A previously confirmed deploy job is immutable for this exact run/attempt/SHA.
    const jobs=await client.api('/actions/runs/'+run.id+'/attempts/'+run.attempt+'/jobs?per_page=100');
-   const deploy=(jobs.jobs||[]).find(j=>j.name==='Deploy the verified student release');
-   if(!deploy||deploy.conclusion!=='success'||!(deploy.steps||[]).some(s=>s.name==='Deploy Pages artifact'&&s.conclusion==='success'))
-    return {status:'transient',reason:'배포 결과 단계 미검증'};
+   if(context.source_sha!==run.sha){
+    const ancestor=(a,b)=>{try{execFileSync('git',['merge-base','--is-ancestor',a,b],{stdio:'ignore'});return true;}catch{return false;}};
+    sourceSha=verifiedReleaseSnapshot(rawContext,run,jobs.jobs,ancestor);
+    if(!sourceSha)return {status:'transient',reason:'증거 실행/차수/SHA 불일치'};
+   }else{
+    const deploy=(jobs.jobs||[]).find(j=>j.name==='Deploy the verified student release');
+    if(!deploy||deploy.conclusion!=='success'||!(deploy.steps||[]).some(s=>s.name==='Deploy Pages artifact'&&s.conclusion==='success'))
+     return {status:'transient',reason:'배포 결과 단계 미검증'};
+   }
   }
   // This witness is already authenticated. A later Pages artifact/API/stream
   // exception must not discard the successful deployment-job observation.
-  const proof={schema:2,run_id:run.id,run_attempt:run.attempt,sourceSha:run.sha,
+  const proof={schema:2,run_id:run.id,run_attempt:run.attempt,sourceSha,triggerSha:run.sha,
    deploymentJobVerified:true,actualDeployed:false,evidenceSource:'diagnostics-and-deploy-job',exams:{}};
   const partial=reason=>({status:'verified',proof:{...proof,fileProofReason:reason}});
   try{
