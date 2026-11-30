@@ -77,7 +77,7 @@ test('유사 더하기: 원본 확인된 것만, 자기 틀린 문항과 같은 
   const ctx = { getArchiveDisplayTitle: () => '25 학교 중간', metaFields: ['typeKey', 'typeKey', 'difficulty'] };
   const { addedCount, addedByStudent } = Core.appendRecommendationItems(ctx, payload,
     id => selected[id],
-    (id, c) => verified.has(`${id}|${c.sourceQuestionUid}`) ? { status: 'VERIFIED', record: records[c.sourceQuestionUid] } : undefined);
+    (id, c) => verified.has(`${id}|${c.sourceQuestionUid}`) ? { status: 'VERIFIED', record: { ...records[c.sourceQuestionUid], canonicalProjectionVersion: 'older-row-version' }, projectionVersion: 'cp-1' } : undefined);
   assert.equal(addedCount, 3);
   assert.deepEqual(addedByStudent, { s1: 2, s2: 1 });
   const [s1, s2, s3] = payload.students;
@@ -87,6 +87,8 @@ test('유사 더하기: 원본 확인된 것만, 자기 틀린 문항과 같은 
   assert.equal(s3.recommendedItemCount, undefined);
   const r1 = s1.wrongItems[2];
   assert.equal(r1.sourceIdentityStatus, 'VERIFIED');
+  assert.equal(r1.canonicalProjectionVersion, 'cp-1');
+  assert.equal(r1.sourceVerification.canonicalProjectionVersion, 'cp-1');
   assert.equal(r1.archiveFile, `exams/${FILE}`);
   assert.deepEqual(r1.similarOf, { examTitle: '25 학교 1학기 중간', questionNo: 3 });
   assert.equal(r1.examTitle, '유사 추천 · 25 학교 중간');
@@ -147,7 +149,7 @@ function applyIn(c) {
     Object.keys(fx.selected).forEach(studentId => fx.selected[studentId].forEach(item => {
       const key = clinicPrintRecommendationKey(studentId, item.sourceQuestionUid);
       s.selectedKeys.add(key);
-      if (fx.verified.has(studentId + '|' + item.sourceQuestionUid)) s.verifiedByKey.set(key, { status: 'VERIFIED', record: fx.records[item.sourceQuestionUid] });
+      if (fx.verified.has(studentId + '|' + item.sourceQuestionUid)) s.verifiedByKey.set(key, { status: 'VERIFIED', record: fx.records[item.sourceQuestionUid], projectionVersion: 'cp-1' });
     }));
     const out = clinicPrintApplySelectedRecommendations(fx.payload, 'c1');
     const rows = [{ studentId: 's1', wrongItems: [1, 2, 3] }, { studentId: 's2', wrongItems: new Array(30) }];

@@ -3761,7 +3761,7 @@ async function clinicPrintValidateRecommendationItem(candidate, catalog) {
         '추천 문항 원본 확인 시간이 초과되었습니다.'
     );
     if (!Array.isArray(restored) || restored.length !== 1) throw new Error('추천 문항 원본 확인이 완료되지 않았습니다.');
-    return { record, question: restored[0], status: 'VERIFIED' };
+    return { record, question: restored[0], status: 'VERIFIED', projectionVersion: catalog.version };
 }
 
 function clinicPrintMarkRecommendationVerified(candidate, verification) {
@@ -3784,7 +3784,7 @@ function clinicPrintMarkRecommendationVerified(candidate, verification) {
     candidate.sourceStatus = record.sourceStatus || '';
     candidate.sourceFingerprint = record.sourceFingerprint || candidate.sourceFingerprint || '';
     candidate.currentSourceJsSha256 = record.currentSourceJsSha256 || '';
-    candidate.canonicalProjectionVersion = record.canonicalProjectionVersion || '';
+    candidate.canonicalProjectionVersion = verification?.projectionVersion || '';
     candidate.sourceContentVerificationStatus = 'VERIFIED';
     candidate.sourceOriginRefs = [];
     candidate.legacyDifficulty = legacyDifficulty;
@@ -3967,7 +3967,7 @@ async function clinicPrintValidateSelectedRecommendations(classId) {
             return false;
         }
         selected.forEach((row, index) => {
-            const verification = { record: records[index], question: restored[index], status: 'VERIFIED' };
+            const verification = { record: records[index], question: restored[index], status: 'VERIFIED', projectionVersion: catalog.version };
             clinicPrintMarkRecommendationVerified(row.item, verification);
             state.verifiedByKey.set(row.key, verification);
         });
@@ -5876,7 +5876,7 @@ async function clinicPrintVerifyBatchRecommendations(classId, state, groups, onP
             if (clinicPrintRecommendationState !== state) return null;
             items.forEach((item, i) => {
                 const key = clinicPrintRecommendationKey(studentId, item.sourceQuestionUid);
-                const verification = { record: records[i], question: restored[i], status: 'VERIFIED' };
+                const verification = { record: records[i], question: restored[i], status: 'VERIFIED', projectionVersion: catalog.version };
                 clinicPrintMarkRecommendationVerified(item, verification);
                 state.verifiedByKey.set(key, verification);
                 state.selectedKeys.add(key);

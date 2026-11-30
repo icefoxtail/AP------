@@ -1012,6 +1012,7 @@
     function buildRecommendationPrintItem(ctx, candidate, baseItems = [], verification = null) {
         const record = verification?.record;
         if (verification?.status !== 'VERIFIED' || !record) return null;
+        const projectionVersion = verification.projectionVersion || '';
         const sourceFile = normalizeArchiveFile(record.sourceFile || candidate.sourceArchiveFile || '');
         const sourceQuestionNo = record.sourceQuestionNo ?? candidate.sourceQuestionNo ?? null;
         const sourceOrdinal = Number(record.sourceOrdinal || candidate.sourceQuestionOrdinal || 0);
@@ -1042,7 +1043,7 @@
             sourceFingerprint: record.sourceFingerprint,
             sourceContentVerificationStatus: 'VERIFIED',
             currentSourceJsSha256: record.currentSourceJsSha256 || '',
-            canonicalProjectionVersion: record.canonicalProjectionVersion || '',
+            canonicalProjectionVersion: projectionVersion,
             sourceVerification: candidate.sourceVerification || {
                 status: 'VERIFIED',
                 sourceArchiveFile: sourceFile,
@@ -1051,7 +1052,7 @@
                 sourceQuestionNo,
                 sourceFingerprint: record.sourceFingerprint,
                 currentSourceJsSha256: record.currentSourceJsSha256 || '',
-                canonicalProjectionVersion: record.canonicalProjectionVersion || ''
+                canonicalProjectionVersion: projectionVersion
             },
             metadataJson: candidate.metadataJson || null,
             metadataRevision: candidate.metadataRevision || record.metadataRevision || null,
@@ -1072,7 +1073,7 @@
     }
 
     // 학생 모드 payload의 학생마다 고른 추천 문항을 틀린 문항 뒤에 붙인다(그 학생의 틀린 문항과 같은 UID는 뺀다).
-    // getSelectedItems(studentId) → 후보 배열, getVerification(studentId, candidate) → { status, record }.
+    // getSelectedItems(studentId) → 후보 배열, getVerification(studentId, candidate) → { status, record, projectionVersion }.
     // payload를 고쳐 쓰고 { addedCount, addedByStudent }를 돌려준다. recommendationInfo는 부르는 쪽이 붙인다.
     function appendRecommendationItems(ctx, payload, getSelectedItems, getVerification) {
         let addedCount = 0;
