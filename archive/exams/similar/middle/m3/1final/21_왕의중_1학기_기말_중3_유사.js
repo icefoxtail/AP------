@@ -624,7 +624,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 y=3x²−4와 비교곡선 y=3x²가 같은 대칭축을 갖고 상하로 이동한 모양이다.",
+    "solutionImageCaption": "해설: y=3x²를 아래로 4 이동한 포물선은 꼭짓점 (0,−4)을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "id": 15,
