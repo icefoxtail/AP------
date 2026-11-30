@@ -375,21 +375,24 @@ async function renderPlanOnce({item,plan:planInput,outDir,packetDir,forceSizeCla
       unplaced.every(id=>/^curve-[-A-Za-z0-9_]+-equation$/.test(id))&&!composed.detail.suppressed?.length){
       const height=Math.min(graph.plotCanvas.height+96,MULTI_CURVE_PLOT_HEIGHT_MAX);
       const tallerGraph={...graph,plotCanvas:{...graph.plotCanvas,height}};
-      const previousModel=model,previousCandidate=takeCandidate();
-      const rebuilt=await pythonWorker({action:'graph',graphPlan:tallerGraph});
-      if(rebuilt.status==='OK'){
-        const tallerPlan={...plan,graphPlan:tallerGraph};
-        model=rebuilt.result;
-        let tried;
-        try{tried=await attempt(tallerPlan,'-curve-label-room');}catch{tried=null;}
-        if(tried?.composed.status==='COMPOSED'){
-          (row.fallback??=[]).push({from:clip(composed.detail),to:'CURVE_LABEL_TALLER_PLOT',height});
-          plan=tallerPlan;({size,measured,composed}=tried);
-        }else{
-          model=previousModel;
-          where.plan=plan;
-          restoreCandidate(previousCandidate);
+      const tallerPlan={...plan,graphPlan:tallerGraph};
+      const previousModel=model,previousCandidate=takeCandidate(),previousStage=stage,previousPlan=where.plan;
+      let tried;
+      try{
+        const rebuilt=await pythonWorker({action:'graph',graphPlan:tallerGraph});
+        if(rebuilt.status==='OK'){
+          model=rebuilt.result;
+          tried=await attempt(tallerPlan,'-curve-label-room');
         }
+      }catch{tried=null;}
+      if(tried?.composed.status==='COMPOSED'){
+        (row.fallback??=[]).push({from:clip(composed.detail),to:'CURVE_LABEL_TALLER_PLOT',height});
+        plan=tallerPlan;({size,measured,composed}=tried);
+      }else{
+        model=previousModel;
+        stage=previousStage;
+        where.plan=previousPlan;
+        restoreCandidate(previousCandidate);
       }
     }
     // Fallback 3 (quadratic graphs): still no room at one scale -> re-frame with y squeezed (at most halved) and compose once more.
