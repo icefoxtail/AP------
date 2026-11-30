@@ -710,7 +710,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_기말_고2_수학I_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "반지름 √7인 원에 내접한 사각형의 현 BC, BD, CD의 길이와 D의 120도 각을 함께 표시한 해설 도형이다.",
+    "solutionImageCaption": "풀이에서 얻은 세 현 BC=√21, BD=4, CD=1과 원주각 BDC=120°를 나타냈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -914,6 +919,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-054",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_기말_고2_수학I_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_1학기_기말_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "직각삼각형의 세 변에 붙인 정사각형과 주변 삼각형 세 개의 영역을 서로 다른 연한 색으로 구분했다.",
+    "solutionImageCaption": "세 정사각형 바깥의 삼각형 BEF, ADI, CGH가 갖는 넓이를 구분해 나타낸 해설 그림이다.",
+    "solutionImageSize": "full"
   }
 ];
