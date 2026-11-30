@@ -451,7 +451,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q10-solution.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "정사각형 ABCD에서 변 AD의 중점 E와 변 CD의 중점 F를 잇고, 점 B에서 E와 F로 그은 두 선분이 이루는 각 EBF를 x로 표시한 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -770,7 +775,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "17번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "원 O에 대한 두 접선 PA, PB와 그 끼인각 44° — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -816,7 +826,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "18번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "직사각형 ABCD의 세 변 AB, AD, BC에 접하는 원 O와, 점 D에서 원에 그은 접선 DE를 나타낸 그림이다. AB=6, AD=9이고 점 E는 변 BC 위에 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -862,7 +877,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "19번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC의 내접원 O와 세 변의 접점 D, E, F를 나타낸 그림이다. AC=6 cm, BC=8 cm로 주어져 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -948,7 +968,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "21번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 각 C=90도, AC=4 cm, tan A=2인 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
