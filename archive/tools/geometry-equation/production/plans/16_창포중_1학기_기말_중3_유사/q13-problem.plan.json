@@ -1,0 +1,20 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-8", "-2", "1"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-3, 5], "viewport": [-4, 6, -11, 8],
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "points": [{"id": "A", "x": "4", "y": "0", "coordinates": false}, {"id": "B", "x": "0", "y": "-8", "coordinates": false}, {"id": "C", "x": "1", "y": "-9", "coordinates": false}],
+      "segments": [{"id": "AB", "from": "A", "to": "B"}, {"id": "BC", "from": "B", "to": "C"}, {"id": "CA", "from": "C", "to": "A"}]
+    }
+  },
+  "caption": "문제: 포물선 위 꼭짓점 C와 두 양의 x축 교점 A·y절편 B가 만드는 삼각형. 좌표값은 감춘다.",
+  "accessibilityDescription": "이차함수 그래프의 양의 x절편 A, y절편 B, 꼭짓점 C를 꼭짓점으로 하는 삼각형 ABC가 표시된다.",
+  "sourceQuote": "다음 그림은 이차함수 $y = x^2 - 2x - 8$의 그래프이다.",
+  "sourceConditions": [
+    {"id": "function", "condition": "이차함수 y=x²-2x-8", "mappedTo": "graphPlan.coefficients"},
+    {"id": "triangle", "condition": "A(4,0)·B(0,-8)·C(1,-9)의 좌표는 공개하지 않고 위치와 삼각형만 나타냄", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.segments"]}
+  ],
+  "newVisualInformation": ["양의 x절편, y절편, 꼭짓점의 구분과 삼각형 변의 연결"]
+}
