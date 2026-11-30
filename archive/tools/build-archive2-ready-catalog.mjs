@@ -6,9 +6,13 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import projection from '../../tools/lib/archive-test-projection.js';
 
+// Registration uses a full catalog. The shared CI preparation still defaults to two minutes.
+const catalogTimeoutMs = 5 * 60_000;
+
 export function buildReadyCatalog({root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'),...options}={}) {
   if(!fs.statSync(root).isDirectory())throw Error('Archive projection requires a repository directory');
   root=path.resolve(root);
+  const projectionOptions={root,...options,catalogTimeoutMs};
   const parent=(check=false)=>{
     const args=['archive/tools/build-basic-scope-parent-links.mjs',...(check?['--check']:[])];
     const result=(options.run||spawnSync)(process.execPath,args,{
@@ -17,7 +21,7 @@ export function buildReadyCatalog({root=path.resolve(path.dirname(fileURLToPath(
     if(result.error||result.status!==0)
       throw Error(`Archive parent projection failed: ${args.join(' ')}: ${result.error?.message||result.stderr||result.signal||result.status}`);
   };
-  const result=projection.prepareArchiveTestProjection({root,...options});
+  const result=projection.prepareArchiveTestProjection(projectionOptions);
   const parentPath=path.join(root,'archive/data/basic-scope-parent-links.json');
   const parentBefore=fs.readFileSync(parentPath);
   // This CLI is used both before and after build_db's explicit parent step.
@@ -31,7 +35,7 @@ export function buildReadyCatalog({root=path.resolve(path.dirname(fileURLToPath(
     // This covers both authority digests and changed canonical parent rows.
     // Further runtime changes during the rebound remain a hard failure.
     parentRebuilds=1;
-    const rebound=projection.prepareArchiveTestProjection({root,...options});
+    const rebound=projection.prepareArchiveTestProjection(projectionOptions);
     result.catalogBuilds+=rebound.catalogBuilds;
     if(rebound.catalogBuilds!==1)
       throw Error('Archive runtime inputs did not stabilize after parent regeneration');
