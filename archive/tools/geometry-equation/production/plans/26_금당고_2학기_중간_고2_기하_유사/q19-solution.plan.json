@@ -26,6 +26,7 @@
   "pointNames": { "O": "O", "A": "A", "B": "B", "P": "P", "H": "H" },
   "caption": "BP와 PH를 같은 수평선으로 두고 PA=PH인 최단경로",
   "accessibilityDescription": "포물선 y²=60x의 초점 A(15,0), 공장 B(18,4), 해안선 위 P(4/15,4)와 준선 x=-15를 표시한다. P에서 준선으로 내린 수선의 발 H(-15,4)와 B,P,H가 한 수평선이다.",
-  "sourceConditions": [ { "id": "q19", "condition": "준선 x=-15, 초점 A=(15,0), B=(18,4), 최단 경로 조건 B-P-H 일직선", "mappedTo": "graphPlan.overlays" } ],
-  "newVisualInformation": ["주어진 준선과 평행한 경로 BPH, PA=PH를 원본 해설의 좌표와 일치시킴"]
+  "sourceConditions": [ { "id": "q19", "condition": "준선 x=-15, 초점 A=(15,0), B=(18,4), 최단 경로 조건 B-P-H 일직선", "mappedTo": ["graphPlan.curves","graphPlan.overlays","graphPlan.axisTickValues"] } ],
+  "newVisualInformation": ["주어진 준선과 평행한 경로 BPH, PA=PH를 원본 해설의 좌표와 일치시킴"],
+  "sourceQuote": "공장 $B$에서 해안선 도로 위의 저장 시설 $P$를 거쳐"
 }
