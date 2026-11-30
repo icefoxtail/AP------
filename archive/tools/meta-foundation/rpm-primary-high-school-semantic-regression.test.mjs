@@ -132,15 +132,25 @@ test('all H1/H2 RPM Primary crosswalk routes remain semantic FINAL independent o
 });
 
 test('H3 semantic routing remains FINAL when no H3 compatibility crosswalk exists', () => {
-  const crosswalk = JSON.parse(fs.readFileSync(path.join(crosswalkRoot, 'high2-geometry.json'), 'utf8'));
-  const row = crosswalk.records.find(record => record.curriculum === '2015' && record.standardUnitKey);
-  assert.ok(row);
-  const result = resolveMetaRoute(inputFor(row, 'high2-geometry.json', 1, 'H3'), { repoRoot: root, registry });
+  const file = 'high2-geometry.json';
+  let row;
+  let result;
+  try {
+    const crosswalk = JSON.parse(fs.readFileSync(path.join(crosswalkRoot, file), 'utf8'));
+    row = crosswalk.records.find(record => record.curriculum === '2015' && record.standardUnitKey);
+    assert.ok(row, 'H3 probe requires a 2015 geometry crosswalk row');
+    result = resolveMetaRoute(inputFor(row, file, 1, 'H3'), { repoRoot: root, registry });
+  } catch (error) {
+    const state = row ? 'OPEN' : 'EVIDENCE_DEBT';
+    const reason = row ? 'H3_RESOLVER_EXECUTION_FAILED' : 'H3_PROBE_INPUT_UNAVAILABLE';
+    console.log(`${state} RPM_HIGH ${JSON.stringify({ file, recordId: row?.id, grade: 'H3', reason, message: error.message })}`);
+    throw error;
+  }
   const expected = ['FINAL', 'RPM_SEMANTIC_FINAL', 'PROJECTION_UNMATERIALIZED', 'CROSSWALK_COMPATIBILITY_ROUTE_UNAVAILABLE'];
   const actual = [result.semanticStatus, result.disposition, result.projectionStatus, result.projectionReasonCode];
   if (JSON.stringify(actual) !== JSON.stringify(expected)) {
     const state = result.reasonCode === 'RPM_SCOPE_VIEW_UNAVAILABLE' ? 'EVIDENCE_DEBT' : 'OPEN';
-    console.log(`${state} RPM_HIGH ${JSON.stringify({ file: 'high2-geometry.json', recordId: row.id, grade: 'H3', reason: result.reasonCode || 'H3_PROJECTION_CONTRACT_CHANGED', expected, actual })}`);
+    console.log(`${state} RPM_HIGH ${JSON.stringify({ file, recordId: row.id, grade: 'H3', reason: result.reasonCode || 'H3_PROJECTION_CONTRACT_CHANGED', expected, actual })}`);
   }
   assert.deepEqual(actual, expected);
 });
