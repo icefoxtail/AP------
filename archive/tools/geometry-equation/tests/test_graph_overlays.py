@@ -1,5 +1,6 @@
 """graphPlan.overlays (G1): exact framing, the model, and the independent overlays observer (including tampering)."""
 import copy
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -149,5 +150,52 @@ class QuarticPieceObserver(unittest.TestCase):
         from graph_observer import _pp_coeff_coefficients
         self.assertEqual(len(_pp_coeff_coefficients(['1','2','3','4','5'])),5)
         with self.assertRaises(ValueError):_pp_coeff_coefficients(['1','2','3','4','5','6'])
+
+class ExactLogVerticalOverlay(unittest.TestCase):
+    """Known transcendental solution locations are not unknown parameters."""
+    def plan(self):
+        plan=copy.deepcopy(QUADRATIC)
+        plan['overlays']={'lines':[{'id':'u2','xLog':{'base':'2','argument':'3/8'},'label':'x=t2','style':'DASHED'}]}
+        return plan
+
+    def test_independent_observer_reconstructs_logarithmic_x(self):
+        plan=fitted(self.plan())
+        line=plan['overlaysFeatures']['lines'][0]
+        self.assertAlmostEqual(line['xValue'],math.log2(3/8),14)
+        self.assertEqual(line['text'],'x=t2')
+        result,model=observed(plan)
+        self.assertEqual(result['status'],'PASS',result['errors'])
+        svg=model['svg'].replace('id="overlay-line-u2"','id="overlay-line-different"')
+        self.assertIn('OVERLAY_LINE_MISSING:u2',audit(plan,svg,model['transform'])['errors'])
+
+    def test_two_exponential_curves_mark_both_solution_abscissae(self):
+        # q21-style figure: second t is transcendental, not a decimal guess.
+        plan={'family':'multi-curve','viewport':[-4,-1,-0.25,1.25],
+              'axisScale':{'x':1,'y':16},
+              'curves':[{'id':'f','kind':'EXPONENTIAL','base':'2','coefficients':['1','1','0'],'domain':['-4','-1'],'label':'f(x)'},
+                        {'id':'g','kind':'EXPONENTIAL','base':'4','coefficients':['2','1','1/4'],'domain':['-4','-1'],'label':'g(x)'}],
+              'axisTickValues':{'x':[],'y':[]},
+              'overlays':{'lines':[{'id':'t1','x':'-3','label':'x=t1','style':'DASHED'},
+                                   {'id':'t2','xLog':{'base':'2','argument':'3/8'},'label':'x=t2','style':'DASHED'}]}}
+        framed=fitted(plan)
+        lines={line['id']:line for line in framed['overlaysFeatures']['lines']}
+        self.assertEqual(lines['t1']['xValue'],-3)
+        self.assertAlmostEqual(lines['t2']['xValue'],math.log2(3/8),12)
+        result,_=observed(framed)
+        self.assertEqual(result['status'],'PASS',result['errors'])
+
+    def test_invalid_log_values_and_missing_label_are_rejected(self):
+        cases=[({'base':'1','argument':'3/8'},'OVERLAY_LOG_X_INVALID:u2'),
+               ({'base':'2','argument':'0'},'OVERLAY_LOG_X_INVALID:u2'),
+               ({'base':'2','argument':'m'},'OVERLAY_LOG_X_INVALID:u2'),
+               ({'base':2,'argument':'3/8'},'OVERLAY_LOG_X_INVALID:u2'),
+               ({'base':'2.5','argument':'3/8'},'OVERLAY_LOG_X_INVALID:u2')]
+        for value,code in cases:
+            plan=self.plan();plan['overlays']['lines'][0]['xLog']=value
+            self.assertEqual(refused(plan),code)
+        plan=self.plan();plan['overlays']['lines'][0].pop('label')
+        self.assertEqual(refused(plan),'OVERLAY_LOG_X_LABEL_REQUIRED:u2')
+        plan=self.plan();plan['overlays']['lines'][0]['x']='-1'
+        self.assertEqual(refused(plan),'OVERLAY_LINE_INVALID:u2')
 
 if __name__=='__main__':unittest.main()
