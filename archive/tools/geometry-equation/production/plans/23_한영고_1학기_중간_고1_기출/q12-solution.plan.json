@@ -1,0 +1,30 @@
+{
+  "capability": "solid-figure-v1",
+  "caption": "x=4에서 반지름은 2이고 높이는 9인 원기둥의 치수 관계를 표시한다.",
+  "accessibilityDescription": "원기둥의 밑면 반지름이 2, 높이가 9인 모습을 실제 비율로 그리고 각 치수선에 값을 나타낸 해설 그림이다.",
+  "sourceQuote": "이 원기둥의 밑면의 반지름의 길이와 높이가 모두",
+  "sourceConditions": [
+    {
+      "id": "radius-from-repeated-factor",
+      "condition": "x³+x²−16x+20=(x−2)²(x+5)이고 반지름은 일차식 x−2이므로 x=4에서 반지름은 2이다.",
+      "mappedTo": ["solids[0].kind", "solids[0].radius", "dims[0]"]
+    },
+    {
+      "id": "height-from-single-factor",
+      "condition": "높이는 일차식 x+5이므로 x=4에서 높이는 9이다.",
+      "mappedTo": ["solids[0].height", "dims[1]"]
+    }
+  ],
+  "newVisualInformation": [
+    "부피의 인수분해에서 얻은 반지름과 높이를 x=4에 대입하여 치수선 2와 9로 실제 원기둥에 표시한다.",
+    "서로 다른 두 치수의 2:9 비율이 도형 자체에서 드러나게 한다."
+  ],
+  "solids": [
+    {"id": "s1", "kind": "CYLINDER", "radius": 2, "height": 9}
+  ],
+  "dims": [
+    {"solid": "s1", "radius": "bottom", "label": "2"},
+    {"solid": "s1", "height": true, "label": "9", "side": "RIGHT"}
+  ],
+  "solidCaption": {"text": "반지름과 높이"}
+}
