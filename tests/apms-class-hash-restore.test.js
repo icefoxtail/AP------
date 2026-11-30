@@ -171,13 +171,13 @@ test('카드 제목과 스크립트 버전', () => {
 test('#clinic=<반>[&student=<학생>]: 반 화면을 복원한 뒤 그 반의 클리닉 출력 센터를 연다', () => {
     let env = makeEnv({ hash: '#clinic=c1&student=s7' });
     const opened = [];
-    env.ctx.openClinicCenter = id => { opened.push(id); };
+    env.ctx.openClinicCenter = (id, options) => { opened.push([id, options.studentId]); };
     assert.equal(env.ctx.apmsClassHashRead(), 'c1', '#clinic= 의 반 id를 읽는다');
     env.ctx.apmsClassHashNoteLoad({ id: 't1' });
     assert.equal(env.ctx.apmsClassHashRestoreTarget({ id: 't1' }), 'c1', '로그인 세션이 있으면 복원');
     env.ctx.apmsClassHashRestore('c1');
     assert.deepEqual(env.rendered, ['c1']);
-    assert.deepEqual(opened, ['c1'], '반이 열린 뒤 출력 센터를 한 번 연다');
+    assert.deepEqual(opened, [['c1', 's7']], '반이 열린 뒤 학생 선택을 넘긴다');
     // 이후 반 화면 해시로 바뀌므로 새로고침해도 출력 센터는 다시 열리지 않는다
     env.ctx.apmsClassHashApply();
     assert.equal(env.location.hash, '#class=c1');

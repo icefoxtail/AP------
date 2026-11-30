@@ -96,3 +96,15 @@ test("주소: 문제지 열기와 새 클리닉 출제", () => {
   assert.equal(Model.scopeLabel("student"), "개인 오답");
   assert.equal(Model.scopeLabel("class"), "반 공통 오답");
 });
+
+test('APMS prefill aligns a missing session with its exam key and keeps only printable groups', () => {
+  const groups = [
+    { examKey: 'session-match', printable: true, sessions: [{ id: 'session-1' }] },
+    { examKey: 'fallback', printable: true, sessions: [{ id: 'session-2' }] },
+    { examKey: 'missing-source', printable: false, sessions: [{ id: 'session-3' }] },
+  ];
+  assert.deepEqual(Model.resolveIssuePrefill(groups, {
+    sessions: ['session-1', '', 'session-3', 'session-1'],
+    examKeys: ['fallback', 'fallback', 'missing-source', 'fallback'],
+  }), { examKeys: ['session-match', 'fallback'], missing: 1 });
+});

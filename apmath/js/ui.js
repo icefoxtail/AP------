@@ -488,8 +488,8 @@ const APMS_CLASS_HASH_OWNER_KEY = 'APMS_CLASS_HASH_OWNER';
 let apmsClassHashBootHadSession = null; // 첫 loadData 호출 때 로그인 세션이 있었는가(주소로 바로 연 경우와 로그인 뒤 복원을 구분)
 
 // '#clinic=<반 id>[&student=<학생 id>]' (2026-11-29): 아카이브 클리닉 란의 "새 클리닉 출제"가 연다. 반 화면 복원 길을 그대로 쓰고,
-// 반이 열린 뒤 그 반의 클리닉 출력 센터를 연다(아래 apmsClassHashRestore). 학생 id는 읽기만 하고 아직 미리 고르지 않는다.
-const apmsClinicHash = { openFor: '', loginPending: false };
+// 반 접근을 확인한 뒤 그 학생을 선택해 아카이브 클리닉 출제 화면을 연다(아래 apmsClassHashRestore).
+const apmsClinicHash = { openFor: null, loginPending: false };
 function apmsClinicHashParse() {
     try {
         const m = /^#clinic=([^&]+)(?:&student=([^&]+))?$/.exec(window.location.hash || '');
@@ -572,7 +572,7 @@ function apmsClassHashRestoreTarget(session) {
     const allowed = owner ? owner === sid : (apmsClassHashBootHadSession === true || clinicAfterLogin);
     const accessible = allowed && typeof isClassroomClassAccessible === 'function' && isClassroomClassAccessible(id);
     if (!accessible) { apmsClassHashClear(true); return ''; }
-    apmsClinicHash.openFor = clinic ? id : '';
+    apmsClinicHash.openFor = clinic || null;
     return id;
 }
 
@@ -600,11 +600,11 @@ function apmsClassHashRestore(id) {
         if (state.auth.role === 'admin' && typeof renderAdminControlCenter === 'function') renderAdminControlCenter(); else renderDashboard();
     }
     apmsClassHashBootDone(opened);
-    // #clinic= 으로 왔으면 반 화면 위에 그 반의 클리닉 출력 센터를 연다(주소는 반 화면 해시 #class=로 바뀐다).
-    const wantsClinic = apmsClinicHash.openFor === String(id);
-    apmsClinicHash.openFor = '';
-    if (opened && wantsClinic && typeof openClinicCenter === 'function') {
-        try { openClinicCenter(id); } catch (error) { /* 출력 센터가 안 열려도 반 화면은 그대로 둔다 */ }
+    // #clinic= 으로 왔으면 반 접근 확인 뒤 학생 선택을 아카이브 클리닉에 전달한다.
+    const wantsClinic = apmsClinicHash.openFor;
+    apmsClinicHash.openFor = null;
+    if (opened && wantsClinic?.classId === String(id) && typeof openClinicCenter === 'function') {
+        try { openClinicCenter(id, { studentId: wantsClinic.studentId }); } catch (error) { /* 출력 센터가 안 열려도 반 화면은 그대로 둔다 */ }
     }
 }
 

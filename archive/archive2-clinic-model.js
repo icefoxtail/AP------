@@ -208,6 +208,18 @@
   }
   // rows: 지금 보이는 시험. moreCount: "더 보기"를 누르면 더 보이는(1달~45일) 시험 수. 45일보다 오래된 시험은 어느 쪽에도 없다.
   // 날짜가 없는 시험은 숨기지 않는다.
+  function resolveIssuePrefill(groups, { sessions = [], examKeys = [] } = {}) {
+    const matched = new Set();
+    let missing = 0;
+    for (let i = 0; i < Math.max(sessions.length, examKeys.length); i++) {
+      const sessionId = text(sessions[i]);
+      const group = (sessionId && groups.find((row) => row.sessions.some((session) => text(session.id) === sessionId)))
+        || groups.find((row) => row.examKey === examKeys[i]);
+      if (group?.printable) matched.add(group.examKey); else missing++;
+    }
+    return { examKeys: [...matched], missing };
+  }
+
   function recentExams(groups, { today, showMore = false } = {}) {
     const all = Array.isArray(groups) ? groups : [];
     const month = examWindow(today, false).from, more = examWindow(today, true).from;
@@ -370,7 +382,7 @@
   return {
     issueDate, monthAgo, isOld, todayKst, scopeLabel, flatten, filterByPeriod,
     summarizeStudents, studentRows, groupBySet, packetUrl, newClinicUrl, errorKind,
-    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, examTakers, defaultIssueTitle, issuePlan, appendIssueRecommendations,
+    buildIssueDb, MORE_DAYS, daysAgo, examWindow, recentExams, resolveIssuePrefill, examTakers, defaultIssueTitle, issuePlan, appendIssueRecommendations,
     gradeRoute, buildGradeData, withGradeClasses, gradeRecipientsByClass, previewPayload, issueReasonText, issueFailureText,
   };
 });

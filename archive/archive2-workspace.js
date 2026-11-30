@@ -373,8 +373,10 @@
       if (state.recentSelectedAssignmentId)
         url.searchParams.set("assignment_id", state.recentSelectedAssignmentId);
     } else if (state.view === "clinic") {
-      for (const [key, value] of Object.entries(window.Archive2Clinic?.routeParams?.() || {}))
-        url.searchParams.set(key, value);
+      for (const [key, value] of Object.entries(window.Archive2Clinic?.routeParams?.() || {})) {
+        if (Array.isArray(value)) value.forEach((item) => url.searchParams.append(key, item));
+        else url.searchParams.set(key, value);
+      }
     } else if (state.view === "saved") {
       if (state.savedPaperId) url.searchParams.set("paper_id", state.savedPaperId);
       if (state.savedLibraryStatusFilter !== "ACTIVE")

@@ -22,12 +22,76 @@
     expanded: new Set(), data: new Map(), pushedStep: false, busyKey: "",
     host: null, ctx: null, message: "", notice: "",
     // 출제 단계(?issue=1). 자료는 반마다 exam-sessions/by-class 한 번(issueData), 고른 값은 반을 바꾸면 비운다.
-    issue: false, issuePushed: false, issueData: new Map(),
+    issue: false, issuePushed: false, issueData: new Map(), prefill: null,
     // 학년 공통: 반마다 exam-sessions/by-grade 한 번(기간 창이 바뀌면 다시). { status, from, to, more, kind, ...응답 }
     gradeData: new Map(),
     pick: null, // { classId, students:Set, exams:Set, mode, showMore, title, titleEdited, previewId, previewOpen, busy, error }
   };
   const Core = () => window.ClinicIssueCore;
+  const assessmentPanels = new Map();
+  let assessmentScripts;
+
+  function loadAssessment() {
+    if (!assessmentScripts) assessmentScripts = (async () => {
+      for (const file of ["../apmath/js/clinic-assessment.js", "archive2-clinic-assessment.js"]) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          const fail = () => {
+            clearTimeout(timer);
+            script.remove();
+            reject(new Error("보충시험 화면을 불러오지 못했습니다. 다시 시도해 주세요."));
+          };
+          const timer = setTimeout(fail, 20000);
+          script.src = new URL(file, document.baseURI).href;
+          script.onload = () => { clearTimeout(timer); resolve(); };
+          script.onerror = fail;
+          document.head.appendChild(script);
+        });
+      }
+    })().catch((error) => { assessmentScripts = null; throw error; });
+    return assessmentScripts;
+  }
+
+  async function assessmentPanel(classId) {
+    let panel = assessmentPanels.get(classId);
+    if (panel) return panel;
+    await loadAssessment();
+    panel = assessmentPanels.get(classId);
+    if (!panel) {
+      panel = window.Archive2ClinicAssessment.create({
+        request: ({ path, method, body, headers }) => request(`/${path}`, method, { body, headers, timeoutMs: method === "POST" ? 120000 : 45000 }),
+        archive2Core: window.Archive2Core,
+        onChange: () => {
+          if (S.ctx?.active?.() && S.classId === classId) draw();
+        },
+      });
+      assessmentPanels.set(classId, panel);
+    }
+    return panel;
+  }
+
+  function mountAssessment(host) {
+    const region = host.querySelector("[data-cl-assessment-panel]");
+    if (!region) return;
+    const panel = assessmentPanels.get(S.classId);
+    if (!panel) return;
+    region.innerHTML = panel.render(S.classId);
+    panel.bind(region, S.classId);
+  }
+
+  async function showAssessmentResults() {
+    const classId = S.classId;
+    try {
+      const panel = await assessmentPanel(classId);
+      if (S.classId !== classId || !S.ctx?.active?.()) return;
+      draw();
+      await panel.refresh(classId);
+    } catch (error) {
+      if (S.classId !== classId) return;
+      S.message = error.message;
+      draw();
+    }
+  }
 
   const remember = (key, value) => { try { if (value) localStorage.setItem(key, value); } catch { /* 저장이 막힌 환경 */ } };
   const recall = (key) => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
@@ -51,6 +115,20 @@
     S.by = p.get("by") === "set" ? "set" : "student";
     S.showOld = p.get("old") === "1";
     S.issue = Boolean(S.classId) && p.get("issue") === "1";
+    const sessions = p.getAll("clinic_sessions");
+    const examKeys = p.getAll("clinic_exams");
+    const target = Number(p.get("clinic_target"));
+    const allWrong = p.get("clinic_all") === "1";
+    const input = { classId: S.classId, studentId: S.studentId, sessions, examKeys, target, allWrong };
+    if (S.issue && (input.studentId || sessions.length || examKeys.length || allWrong || target)) {
+      const key = JSON.stringify(input);
+      if (S.prefill?.key !== key) {
+        S.prefill = { key, ...input, applied: false };
+        S.pick = null;
+      }
+    } else {
+      S.prefill = null;
+    }
   }
   function routeParams() {
     const out = {};
@@ -59,6 +137,12 @@
     if (S.by === "set") out.by = "set";
     if (S.showOld) out.old = "1";
     if (S.classId && S.issue) out.issue = "1";
+    if (S.classId === S.prefill?.classId && S.issue) {
+      if (S.prefill.sessions.length) out.clinic_sessions = S.prefill.sessions;
+      if (S.prefill.examKeys.length) out.clinic_exams = S.prefill.examKeys;
+      if (S.prefill.allWrong) out.clinic_all = "1";
+      if (S.prefill.target) out.clinic_target = String(S.prefill.target);
+    }
     return out;
   }
   const pushUrl = () => S.ctx?.urlState?.();
@@ -235,7 +319,7 @@
   function newPick(classId) {
     return {
       classId, students: new Set(), exams: new Set(), mode: "student", showMore: false,
-      title: "", titleEdited: false, previewId: "", previewOpen: false, busy: false, error: "", examFiles: null,
+      title: "", titleEdited: false, previewId: "", previewOpen: false, busy: false, error: "", examFiles: null, prefillWarning: "", autoRecommend: false, assessmentDate: Model.todayKst(), assessmentOff: new Set(), assessmentLoading: false,
       recommendation: { mode: "none", count: 1, target: 20, customTarget: 20, selectionBasis: "wrong_type", status: "idle", requestId: 0, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], needByStudent: {}, summary: "" },
     };
   }
@@ -245,6 +329,7 @@
   }
 
   function resetRecommendations(p) {
+    p.assessmentOff.clear();
     const old = p.recommendation;
     p.recommendation = {
       mode: old.mode, count: old.count, target: old.target, customTarget: old.customTarget, selectionBasis: old.selectionBasis || "wrong_type",
@@ -464,8 +549,9 @@
       draw();
       return;
     }
+    p.assessmentOff.clear();
     const token = p.recommendation.requestId + 1;
-    p.recommendation = { ...p.recommendation, status: "loading", requestId: token, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], summary: "후보 목록을 준비하는 중…" };
+    p.recommendation = { ...p.recommendation, indexVersion: "", status: "loading", requestId: token, itemsByStudent: {}, verifiedByKey: {}, failedIds: [], summary: "후보 목록을 준비하는 중…" };
     draw();
     const current = () => S.pick === p && p.recommendation.requestId === token && S.issue && S.classId === p.classId;
     try {
@@ -547,7 +633,7 @@
           candidates.forEach((candidate, index) => {
             const record = records[index];
             const key = recommendationKey(studentId, candidate.sourceQuestionUid);
-            verifiedByKey[key] = { status: "VERIFIED", record, projectionVersion: candidateCatalog.projectionVersion };
+            verifiedByKey[key] = { status: "VERIFIED", record, question: restored[index], projectionVersion: candidateCatalog.projectionVersion };
             if (!itemsByStudent[studentId]) itemsByStudent[studentId] = [];
             itemsByStudent[studentId].push(candidate);
           });
@@ -558,6 +644,7 @@
         await new Promise((resolve) => setTimeout(resolve, 0));
       }
       if (!current()) return;
+      p.recommendation.indexVersion = candidateCatalog.catalog.indexVersion;
       p.recommendation.itemsByStudent = itemsByStudent;
       p.recommendation.verifiedByKey = verifiedByKey;
       p.recommendation.failedIds = [...new Set(failedIds)];
@@ -588,6 +675,21 @@
     const groups = gradeReady ? core.getClassExamGroups(ctx, S.classId, grade ? "grade" : "class") : [];
     const students = (gradeReady ? (grade ? core.getGradeStudents(ctx, S.classId) : core.getClassStudents(ctx, S.classId)) : [])
       .map((s) => ({ id: String(s.id), name: String(s.name || "이름 없음"), classId: String(s.classId || S.classId), className: String(s.className || cls?.name || "") }));
+    const prefill = S.prefill;
+    const applyPrefill = prefill?.classId === S.classId && !prefill.applied && gradeReady;
+    if (applyPrefill) {
+      prefill.applied = true;
+      const choices = Model.resolveIssuePrefill(groups, prefill);
+      p.exams = new Set(choices.examKeys);
+      if (prefill.studentId) p.students.add(prefill.studentId);
+      if (choices.missing) p.prefillWarning = "일부 전달된 시험을 찾지 못했거나 문제 파일이 없습니다. 화면의 시험 선택을 확인해 주세요.";
+      if (Number.isInteger(prefill.target) && prefill.target >= 1 && prefill.target <= 400) {
+        p.recommendation.mode = "target";
+        p.recommendation.target = [20, 30].includes(prefill.target) ? prefill.target : "custom";
+        p.recommendation.customTarget = prefill.target;
+        p.autoRecommend = Boolean(choices.examKeys.length);
+      }
+    }
     // 기준을 바꾸면 시험 열쇠 모양이 달라진다(학년은 날짜 없이 파일로 묶음). 같은 문제 파일의 시험을 이어서 고른다.
     if (gradeReady && p.examFiles) {
       p.exams = new Set(groups.filter((g) => g.archiveFile && p.examFiles.has(g.archiveFile)).map((g) => g.examKey));
@@ -605,6 +707,9 @@
       : grade ? core.buildGradeWrongSource(ctx, S.classId, examKeys).studentWrongItems
         : core.buildStudentWrongItems(ctx, S.classId, examKeys, [], { excludeEmpty: true });
     const wrongBy = new Map(wrongRows.map((row) => [String(row.studentId), row.wrongItems.length]));
+    if (applyPrefill && prefill.allWrong) {
+      p.students = new Set(students.filter((s) => wrongBy.get(s.id)).map((s) => s.id));
+    }
     const gradeName = grade ? core.getClassGrade(ctx, S.classId) || cls?.grade || "" : "";
     if (!p.titleEdited) p.title = Model.defaultIssueTitle(grade ? `${gradeName || "학년"} 학년` : cls?.name, today);
     const plan = Model.issuePlan(core, ctx, S.classId, {
@@ -670,7 +775,9 @@
     const p = pick();
     if (view.grade && view.gradeState?.status !== "ready") return gradeProblem(view);
     const { rows, moreCount } = view.recent;
-    const list = rows.length ? rows.map((g) => {
+    const recent = new Set(rows.map((g) => g.examKey));
+    const shown = [...rows, ...view.groups.filter((g) => p.exams.has(g.examKey) && !recent.has(g.examKey))];
+    const list = shown.length ? shown.map((g) => {
       const on = p.exams.has(g.examKey);
       const disabled = !g.printable;
       return `<label class="cl-exam${disabled ? " is-disabled" : ""}"><input type="checkbox" data-cl-exam value="${esc(g.examKey)}" ${on ? "checked" : ""} ${disabled ? "disabled" : ""}>
@@ -683,7 +790,8 @@
       : moreCount ? ` · <button type="button" class="small cl-link" data-cl="issue-exams-more">더 보기(1달 반까지 ${moreCount}개)</button>`
         // 학년 자료는 창만큼만 받으므로 몇 개가 더 있는지 미리 모른다. 누르면 45일 창으로 다시 받는다.
         : view.grade ? ' · <button type="button" class="small cl-link" data-cl="issue-exams-more">더 보기(1달 반까지)</button>' : "";
-    return `<p class="muted cl-note" data-cl-exam-span>${span} 시험${more}</p><div class="cl-exams">${list}</div>`;
+    const warning = p.prefillWarning ? `<p class="muted cl-note" role="status">${esc(p.prefillWarning)}</p>` : "";
+    return `<p class="muted cl-note" data-cl-exam-span>${span} 시험${more}</p>${warning}<div class="cl-exams">${list}</div>`;
   }
 
   function issueRecommendations(view) {
@@ -701,6 +809,83 @@
       : r.mode !== "none" && !view.plan.canIssue ? '<p class="muted cl-note">학생과 시험을 고르면 유사 문항을 고를 수 있습니다.</p>' : "";
     const advanced = r.mode === "none" ? "" : `<details class="cl-rec-advanced"><summary>고급 기준</summary><label>유사 문항 기준 <select data-cl-rec-basis><option value="wrong_type" ${r.selectionBasis !== "concept_path" ? "selected" : ""}>틀린 유형 (기본)</option><option value="concept_path" ${r.selectionBasis === "concept_path" ? "selected" : ""}>개념 경로</option></select></label></details>`;
     return `<div class="cl-rec-box"><label class="cl-rec-mode">유사 문항 <select data-cl-rec-mode><option value="none" ${r.mode === "none" ? "selected" : ""}>넣지 않음</option><option value="per-wrong" ${r.mode === "per-wrong" ? "selected" : ""}>틀린 문항마다</option><option value="target" ${r.mode === "target" ? "selected" : ""}>목표 문항까지 채우기</option></select></label>${quantity}${button}${advanced}${status}</div>`;
+  }
+
+  function assessmentSelections(view, p) {
+    return view.students.map((student) => ({
+      student,
+      items: p.students.has(student.id) ? (p.recommendation.itemsByStudent[student.id] || []).map((candidate) => {
+        const key = recommendationKey(student.id, candidate.sourceQuestionUid);
+        return { key, candidate, verification: p.recommendation.verifiedByKey[key] };
+      }).filter((item) => item.verification?.status === "VERIFIED" && item.verification.question) : [],
+    })).filter((row) => row.items.length);
+  }
+
+  function assessmentForm(view) {
+    const p = pick();
+    const assessment = assessmentPanels.get(S.classId);
+    const groups = p.mode === "student" && p.recommendation.status === "ready" ? assessmentSelections(view, p) : [];
+    const active = groups.reduce((sum, row) => sum + row.items.filter((item) => !p.assessmentOff.has(item.key)).length, 0);
+    const state = assessment?.state;
+    const canPrepare = active > 0 && Boolean(view.cls?.grade) && !p.assessmentLoading && !state?.busy &&
+      (!state?.plan || state.result?.status === "ASSIGNED");
+    return `<h3>보충시험 배정 · 결과 확인</h3>
+      <p class="muted cl-note">고른 유사 문항을 학생의 ‘내 시험지’에 배정합니다. OMR 제출 결과는 아래에서 확인합니다.</p>
+      ${groups.length ? `<details class="cl-rec-advanced" data-cl-assessment-details ${p.assessmentDetailsOpen ? "open" : ""}><summary>시험 문항 고르기 · ${active}개 선택</summary>
+        ${groups.map(({ student, items }) => `<fieldset><legend>${esc(student.name)}</legend>
+          ${items.map(({ key, candidate, verification }) => `<label class="cl-exam"><input type="checkbox" data-cl-assessment-item value="${esc(key)}" ${p.assessmentOff.has(key) ? "" : "checked"}>
+          <span>${esc(verification.question.examTitle || candidate.examTitle || candidate.sourceExamTitle || verification.record.sourceFile)} · ${esc(verification.record.sourceQuestionNo)}번</span></label>`).join("")}</fieldset>`).join("")}</details>
+        <label class="cl-title-field">보충시험 날짜 <input type="date" data-cl-assessment-date value="${esc(p.assessmentDate)}"></label>
+        <button type="button" class="small" data-cl="issue-assessment-prepare" ${canPrepare ? "" : "disabled"}>선택 문항 시험 배정 준비</button>`
+        : '<p class="muted cl-note">학생별 오답과 유사 문항을 고르면 보충시험을 준비할 수 있습니다.</p>'}
+      ${p.assessmentError ? `<p class="callout danger" role="alert">${esc(p.assessmentError)}</p>` : ""}
+      ${assessment ? "" : '<button type="button" class="small" data-cl="assessment-results">보충시험 결과 보기</button>'}
+      <div data-cl-assessment-panel></div>`;
+  }
+
+  async function prepareAssessment(view, p) {
+    if (!view?.cls?.grade || p.assessmentLoading || p.mode !== "student" || p.recommendation.status !== "ready") return;
+    const currentRecommendation = p.recommendation;
+    const excluded = new Set(p.assessmentOff);
+    const selections = assessmentSelections(view, p).map(({ student, items }) => ({
+      studentId: student.id,
+      studentName: student.name,
+      classId: p.classId,
+      className: view.cls.name,
+      grade: view.cls.grade,
+      items: items.filter(({ key }) => !excluded.has(key)).map(({ candidate, verification }) => ({
+        candidate: {
+          ...candidate,
+          canonicalMeta: candidate.canonicalMeta || prepareRecommendationRecords([verification.record])[0].canonicalMeta,
+          sourceContentVerificationStatus: "VERIFIED",
+        },
+        record: verification.record,
+        question: verification.question,
+      })),
+    })).filter((row) => row.items.length);
+    if (!selections.length) return;
+    p.assessmentLoading = true;
+    p.assessmentError = "";
+    const title = String(p.title || "").trim();
+    const examDate = p.assessmentDate;
+    draw();
+    try {
+      const panel = await assessmentPanel(p.classId);
+      const changedSelection = excluded.size !== p.assessmentOff.size || [...excluded].some((key) => !p.assessmentOff.has(key));
+      if (p !== S.pick || p.classId !== S.classId || !S.issue || !S.ctx?.active?.() ||
+          p.recommendation !== currentRecommendation || changedSelection ||
+          p.assessmentDate !== examDate || String(p.title || "").trim() !== title) return;
+      await panel.prepare({
+        classId: p.classId, title, examDate, indexVersion: currentRecommendation.indexVersion, selections,
+        recommendationOptions: { countPerStudent: Math.max(...selections.map((row) => row.items.length)), difficultyMode: "match_wrong", selectedDifficultyBuckets: [] },
+        coverage: { scope: "class", selectionBasis: currentRecommendation.selectionBasis, limited: true },
+      });
+    } catch (error) {
+      p.assessmentError = error.message;
+    } finally {
+      p.assessmentLoading = false;
+      if (S.pick === p && S.ctx?.active?.()) draw();
+    }
   }
 
   function issueSummary(view) {
@@ -757,6 +942,8 @@
     set("students", issueStudents(view));
     set("exams", issueExams(view));
     set("recommendations", issueRecommendations(view));
+    set("assessment", assessmentForm(view));
+    mountAssessment(root);
     set("summary", issueSummary(view));
     set("preview-head", issuePreviewHead(view));
     set("submit", issueButton(view));
@@ -820,6 +1007,7 @@
             <label class="cl-title-field">제목 <input type="text" data-cl-title maxlength="80" autocomplete="off"></label>
             <div data-cl-part="summary" aria-live="polite"></div></section>
           <div class="cl-submit-bar" data-cl-part="submit"></div>
+          <section class="cl-step" data-cl-part="assessment"></section>
         </div>
         <section class="cl-issue-preview" aria-label="미리보기"><h3><span class="cl-step-no">5</span>미리보기</h3>
           <div data-cl-part="preview-head"></div><div class="cl-preview-frame" data-cl-part="preview" hidden></div></section>
@@ -831,6 +1019,14 @@
       if (chips) chips.outerHTML = classChips();
     }
     drawIssueParts(root, view);
+    const p = pick();
+    if (p.autoRecommend && view.plan.canIssue) {
+      p.autoRecommend = false;
+      const token = p.recommendation.requestId;
+      queueMicrotask(() => {
+        if (S.pick === p && S.issue && S.ctx?.active?.() && p.recommendation.requestId === token) generateRecommendations();
+      });
+    }
   }
 
   function openIssue() {
@@ -887,7 +1083,13 @@
     if (!S.ctx?.active?.() || !S.issue) return;
     const p = pick();
     const t = event.target;
-    if (t.matches?.("[data-cl-exam]")) {
+    if (t.matches?.("[data-cl-assessment-item]")) {
+      p.assessmentDetailsOpen = Boolean(t.closest("details")?.open);
+      if (t.checked) p.assessmentOff.delete(t.value); else p.assessmentOff.add(t.value);
+      draw();
+    } else if (t.matches?.("[data-cl-assessment-date]")) {
+      p.assessmentDate = t.value;
+    } else if (t.matches?.("[data-cl-exam]")) {
       if (t.checked) p.exams.add(t.value); else p.exams.delete(t.value);
       resetRecommendations(p);
       p.error = ""; draw();
@@ -964,6 +1166,7 @@
       p.mode = next; resetRecommendations(p); draw(); ensureGradeData();
     }
     else if (act === "issue-recommendations") generateRecommendations();
+    else if (act === "issue-assessment-prepare") prepareAssessment(view, p);
     else if (act === "issue-preview") { p.previewOpen = true; draw(); }
     else if (act === "issue-submit") submitIssue();
     else return false;
@@ -986,7 +1189,13 @@
         ${classChips()}
         <h2 class="cl-class-title">${hint}</h2>
         ${S.classId && S.classesState === "ready" ? classBody() : (S.classesState === "ready" ? '<div class="cl-empty">위에서 반을 고르세요.</div>' : "")}
-      </section></div>`;
+      </section>
+      ${cls && S.classesState === "ready" ? `<section class="panel cl-panel" aria-label="보충시험 결과">
+        <h2>보충시험 결과</h2>
+        ${assessmentPanels.has(S.classId) ? "" : '<button type="button" class="small" data-cl="assessment-results">보충시험 결과 보기</button>'}
+        <div data-cl-assessment-panel></div></section>` : ""}
+      </div>`;
+    mountAssessment(host);
     if (S.message) S.host.querySelector(".cl-class-title")?.insertAdjacentHTML("afterend", `<p class="callout danger" role="alert">${esc(S.message)}</p>`);
     else if (S.notice) S.host.querySelector(".cl-class-title")?.insertAdjacentHTML("afterend", `<p class="callout good" role="status" data-cl-notice>${esc(S.notice)}</p>`);
   }
@@ -1021,7 +1230,7 @@
     S.notice = "";
     if (act === "class") {
       if (el.dataset.id === S.classId) return;
-      S.classId = el.dataset.id; S.studentId = ""; S.filter = "all"; S.pushedStep = false;
+      S.classId = el.dataset.id; S.studentId = ""; S.filter = "all"; S.pushedStep = false; S.prefill = null;
       remember(LAST_CLASS_KEY, S.classId);
       pushUrl(); draw(); ensureClassData();
     } else if (act === "student") {
@@ -1041,6 +1250,8 @@
       const id = el.dataset.set;
       if (S.expanded.has(id)) S.expanded.delete(id); else S.expanded.add(id);
       draw();
+    } else if (act === "assessment-results") {
+      showAssessmentResults();
     } else if (act === "reload") {
       loadClass(S.classId, true);
     } else if (act === "retry-classes") {
