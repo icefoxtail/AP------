@@ -1,0 +1,20 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[0,9,-15,24],
+    "curves":[{"id":"parabola","kind":"Y_OF_X","coefficients":["-5","-6","1"],"domain":["0","9"],"color":"BLUE","label":"g(t)"}],
+    "overlays":{"points":[{"id":"M","x":"9","y":"22","coordinates":true},{"id":"N","x":"3","y":"-14","coordinates":true}]},
+    "axisTitles":{"x":"t","y":"y"},
+    "axisTickValues":{"x":["3","9"],"y":["-14","22"]}
+  },
+  "caption":"t=3^x를 놓으면 0<t≤9에서 y=t²−6t−5=(t−3)²−14이다. 최솟값은 t=3에서 −14, 최댓값은 t=9에서 22이다.",
+  "accessibilityDescription":"가로축 t가 0보다 크고 9 이하인 범위의 위로 열린 포물선이 t=3에서 가장 낮고 t=9에서 가장 높게 끝난다.",
+  "sourceQuote":"최댓값 $M$을 갖고 $x = b$일 때 최솟값 $m$을 갖는다.",
+  "sourceConditions":[
+    {"id":"t","condition":"t=3^x, x≤2에서 0<t≤9","mappedTo":"graphPlan.curves[0].domain"},
+    {"id":"quadratic","condition":"y=t²−6t−5=(t−3)²−14","mappedTo":"graphPlan.curves[0].coefficients"},
+    {"id":"extrema","condition":"최소 (3,-14), 최대 (9,22)","mappedTo":"graphPlan.overlays.points"}
+  ],
+  "newVisualInformation":["치환변수 0<t≤9의 범위(캡션에 명시; 곡선은 구간의 폐포를 그림)","꼭짓점 (3,−14)과 끝점 (9,22)의 극값 비교"]
+}
