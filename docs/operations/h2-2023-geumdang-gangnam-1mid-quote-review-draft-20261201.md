@@ -1,0 +1,37 @@
+# 2023 금당고·강남여고 고2 수학Ⅰ 유사 — PLAN_ONLY 후속 출처 검증 Draft (2026-12-01)
+
+> **DRAFT / ENV_BLOCKED.** 본 기록은 기존 2019 강남여고·순천여고 Draft #4016, 2021 효천고·강남여고 로컬 WIP `187664c8e02873fb3b4b71792d36e54eb7c41b4c`의 완료·대체가 아니다. 공식 shallow/full lint와 비렌더 테스트를 실행하지 못했으므로 **병합 금지**.
+
+## 범위·현재 증거
+
+- 원격 `main` 기준: `2dfe80142abcb8970371c5a46e1e4d0131f37641` (작성 시작 시). 열린 PR 191건의 변경 경로를 조회해 190건 4,032개 경로(고유 3,850)를 비교. #956은 GitHub `422 diff_not_available`로 **EVIDENCE_DEBT / OPEN**. 두 stem의 직접 점유 0 (확인 가능한 190건).
+- `archive/exams/similar/high/h2/1mid/23_금당고_1학기_중간_고2_수학I_유사.js`: Git blob `56aa880c97707d5f64238add56fdf3f79f5faacd`, **20문항/40축**. 기존 공식 `VISUAL_AUDIT.md`와 q01–q20 P/S 독립 행 20개 대조: REQUIRED 0 / BENEFICIAL 13 / EXEMPT 27. 기존 plan 8개.
+- `archive/exams/similar/high/h2/1mid/23_강남여고_1학기_중간_고2_수학I_유사.js`: Git blob `d0eb76cbd9100fe2bf46c5eb057092cb6dd93643`, **25문항/50축**. 기존 공식 `VISUAL_AUDIT.md`와 q01–q25 P/S 독립 행 25개 대조: REQUIRED 0 / BENEFICIAL 20 / EXEMPT 30. 기존 plan 5개.
+- 합계 **45문항/90축, REQUIRED 0 / BENEFICIAL 33 / EXEMPT 57**. 45/45 JS id·발문·해설·정답 필드 존재, 기존 감사 45/45 개별 P/S행 대응. 기존 독립 풀이 감사와 그 미해결 분류를 계승하나 **이번 실행이 전 45문항의 수학 풀이를 새로 독립 재연산한 것은 아님**.
+
+## 실제 보완 11개 plan
+
+- 기존 공식 plan 13개 중 `number-line-figure-v1` **2개(강남 q10-S·q22-S)는 `AUTHOR_GUIDE.md` 1319행의 최상위 키 계약상 `sourceQuote` 비허용**. 추가하지 않는다.
+- 다른 11개(`23_금당고` 8, `23_강남여고` 3)에 `sourceQuote`를 현행 JS `content`의 정확한 연속 **12–40자**로 추가. 11/11 부분문자열 일치 및 길이 통과. 원본 수학식·그리는 필드·P/S 분류·`sourceConditions`·`mappedTo`·`newVisualInformation`은 보존.
+- 전체 13개 JSON 파싱 13/13; 38개 `sourceConditions`에 속한 **60개 `mappedTo` 실제 JSON 경로 존재 60/60**; `newVisualInformation` 존재 13/13. 인용만 삽입한 11개에서 그 외 JSON 데이터 구조 불변 11/11. **공식 lint 결과가 아닌 별도 구조 검사**.
+- 기존 감사의 정적 구성 필드 판정: 금당 FULL 6/PARTIAL 2(q04-S, q19-S), 강남 FULL 5/PARTIAL 0. 이번 변경은 그리기 필드 불변 확인만 수행했으므로 새로운 독립 `DRAWN_FEATURE_PARITY=PASS`로 승격하지 않음.
+- 독립 수치 표본: 금당 q04의 f(-1)=3, f(2)=2; q06 이동 (-2,-5); q07 a,b,c,d=(1,4,2,16); q13 직사각형 폭4·높이1/2·넓이2; q14 sinx=1(2회)/−2/3(4회); q17 k>13이므로 최소 자연수14; q19 t²+(t−7)²=37과 t=2^a≥2로 t=6. 강남 q03 호길이 9π; q12 cos8x=1/2는 [0,π)에서 8근; q24 t=cosx∈[-1,1]에서 g(t)=−t²−t+3의 최대13/4·최소1. **서로 다른 문항 10개 수치 표본 재검산**, 45문항 신규 전수 독립 수학 검산은 NOT_RUN.
+
+## 보존한 미해결 항목
+
+- 금당 q04-S의 오른쪽 끝점 표시는 정적 PARTIAL; q19-S는 원문의 미정 매개변수와 지수곡선을 생략한 정적 PARTIAL. 금당 q07-P, q19-P/S의 공동도식은 기존 `ENGINE_CAPABILITY_PENDING`, q08-P·q12-S·q16-S 등 미계획 BENEFICIAL은 그대로.
+- 강남 q11-S의 π계수 주기 코사인, q18/q19/q20/q21 P/S의 공동 제약 정확 도식은 기존 `ENGINE_CAPABILITY_PENDING`. q02-S·q06 P/S·q15 P/S·q16-S 등 미계획 BENEFICIAL은 유지.
+- 2019 Draft #4016의 강남 q15/q26 `CONTENT_CONFLICT_SOURCE`와 강남 q14/q20·순천 q11-S `ENGINE_CAPABILITY_PENDING`, #956 예외 및 타 OPEN을 별개로 유지. 2021 로컬 WIP의 10축 엔진 미지원·3개 PARTIAL·효천 q19 내용 충돌·q20-S/q23-S 정적 PARTIAL 보존.
+
+## 미실행 검증과 병합 제한
+
+| 구분 | 실제 상태 |
+|---|---|
+| 공식 `ops/claude-batch/plan-lint.cjs` shallow/full | **ENV_BLOCKED / NOT_RUN** (현재 허용 실행 폴더에 Git 체크아웃 없음, 이전 거절된 복원 재시도 없음) |
+| 관련 Node 비렌더 테스트 | **NOT_RUN** |
+| 신규 전 문항 독립 수학 검산·DRAWN_FEATURE_PARITY | **NOT_RUN / 기존 감사 일부 정적 PARTIAL 유지** |
+| 정규 `git diff --check` / `git diff --cached --check` | **NOT_RUN**; GitHub 원격 패치 별도 조회 가능 |
+| SVG/PNG 렌더·생성·복구, JS 이미지 연결 | **NOT_RUN (사용자 제외)** |
+| 학생 PC·390px·A4·인쇄·배포·시각검수 | **NOT_RUN (사용자 제외)** |
+
+검증 환경과 인가된 체크아웃이 확보되면 **13개 공식 shallow/full lint → 관련 비렌더 테스트 → 13개 정적 그려진 필드 독립 패리티 및 45문항 수학 보완 → git diff 2종 → 최신 main/PR 변경경로 충돌 재확인** 순으로 진행한다. 모두 충족한 경우에만 Draft를 ready 전환하여 정상 보호 병합 및 main 원격 blob SHA 대조. 기존 파일/브랜치·타 작업은 삭제·변경하지 않는다.
