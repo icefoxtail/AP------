@@ -2430,8 +2430,8 @@
         toast(studentErrorMessage(e, '시험지를 불러오지 못했습니다.'));
         const root = document.querySelector('.omr-browser');
         if (root) {
-          root.innerHTML = '<div class="empty" role="alert"><strong>시험지를 불러오지 못했어요.</strong><p>연결을 확인한 뒤 다시 시도해 주세요.</p><button type="button" class="btn">다시 불러오기</button></div>';
-          root.querySelector('button').onclick = () => renderOmrExams(notebookAssignmentId);
+          root.innerHTML = '<div class="empty" role="alert"><strong>시험지를 불러오지 못했어요.</strong><p>연결을 확인한 뒤 다시 시도해 주세요.</p><button type="button" class="btn" onclick="renderOmrExams()">다시 불러오기</button></div>';
+          if (notebookAssignmentId) root.querySelector('button').onclick = () => renderOmrExams(notebookAssignmentId);
         }
       }
     }
