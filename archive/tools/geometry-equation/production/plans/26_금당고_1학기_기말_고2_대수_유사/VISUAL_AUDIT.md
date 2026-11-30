@@ -57,3 +57,21 @@
 2. 본 PR의 신규 plan이 있다면 공식 shallow/full lint, `render-plan.mjs`, 원본 대비 실제 SVG·PNG·390px·A4 검증을 수행해 오류를 고친다.
 3. 렌더 전후 기능 불일치·라벨 오류는 `ENGINE_CAPABILITY_PENDING`으로 qid/정확한 누락 기능을 기록한다. 검증 전엔 시각 PASS나 게시 완료를 선언하지 않는다.
 4. 정상 검증 후에만 draft 해제·병합·두 공식 폴더 원격 전체 Git blob SHA 일치를 확인한다.
+
+## 재개 실행 검증 (2026-11-30, 최신 main `e8d4f23b123c7f9e5be83ca14d1e276904181d15`)
+
+- 앞의 `ENV_BLOCKED / NOT_RUN`은 **PR 최초 제출 당시 이력**이다. 후속 실행에서는 20GB `/workspace`가 여전히 가득 찼지만, 별도의 `/tmp`에 원격 filtered/sparse checkout을 만들고 `production/setup-spikes.mjs`로 공식 잠금 Node·Python·NotoSansKR 의존성을 정상 설치했다. 엔진·JS·이미지·Windows 큐는 바꾸지 않았다.
+- 신규 `q05-solution.plan.json`: 공식 `node archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs --shallow <해당 plan>` **OK 1 / FAIL 0 / SKIP 0**. 동일 명령에서 `--shallow`를 제거한 공식 **full OK 1 / FAIL 0 / SKIP 0**. 이것은 추정 PASS가 아니라 후속 환경에서 실제 실행한 결과다.
+- 독립 정적 검산: `sourceQuote` 24자 및 현행 JS `content.includes(sourceQuote)` **true**; `sourceConditions[].mappedTo` 4/4 실제 경로 존재; `newVisualInformation` 존재. `sin(π/3)=sin(2π/3)=√3/2`이며 `sin(π/2)=1>√3/2`, `sin(0)=0<√3/2`: 해는 **π/3<x<2π/3**. 범위 `[0,2π)`, 두 교점 `intersectionMarker:OPEN`, 교점 수 2는 원문·해설에 합치한다. 이것은 **수학적 STATIC_FIELD_PARITY PASS**이지 렌더된 그림의 `DRAWN_FEATURE_PARITY PASS`가 아니다.
+- 공식 `node archive/tools/geometry-equation/production/render-plan.mjs --item <q05 item> --plan <q05 plan> --out <임시 경로>` 실제 **시도**: `FAILED / stage=measure / code=ARCHIVE_PREFLIGHT_FAIL`. `browserType.launch`: `/opt/google/chrome/chrome` 미존재. 별도 Playwright Chromium 설치 시도도 `cdn.playwright.dev` HTTP 403으로 차단. 따라서 SVG 출력·PNG·실제 라벨·기존 그림 1:1 패리티·PC·390px·A4 **NOT_RUN**, 시각 품질은 OPEN. 원본 변경·새 SVG 게시 없음.
+- #3342의 13개 plan 경로는 그대로 보존한다. 그 PR의 `sourceQuote` 0/13 누락은 **여전히 FAIL**이며 원 PR 파일을 수정하지 않았다. 다음은 현행 JS의 발문에 정확 포함되는 **인용 보완 제안**으로, #3342 소유자가 원 계획에 붙인 뒤 다시 검증해야 한다. 같은 qid의 P/S에는 같은 발췌문을 쓸 수 있다.
+
+| #3342 plan 대상 | 원문 그대로인 `sourceQuote` 제안 |
+| --- | --- |
+| q04 P·S | `삼각형 $ABC$에서 $a = 8$, $b = 5$` |
+| q09 S | `두 대각선이 이루는 각의 크기가 $150^\circ$` |
+| q15 P·S | `삼각형 $ABC$의 넓이가 $12\sqrt{3}$` |
+| q18 S | `자연수 $n$에 대하여 $0 \le x \le n$` |
+| q19 S | `원 $O$에 내접하는 사각형 $ABCD$` |
+
+- **병합 판단:** 공식 lint·수학 정적 검사는 PASS, **Chromium 실물 렌더 및 DRAWN_FEATURE_PARITY 미완료**로 #3873은 Draft 유지. #3342의 누락 인용도 별도 원 PR 보완 대상이다. 병합 SHA·원격 `main` blob SHA는 아직 존재하지 않으며 PASS로 기록하지 않는다.
