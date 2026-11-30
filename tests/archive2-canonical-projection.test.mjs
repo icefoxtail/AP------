@@ -1133,3 +1133,30 @@ test("issued M2 parent display requires the existing loader to verify the exact 
   await assert.rejects(canonical.loadInputBundle(fetcher, baseUrl),
     error => error.code === "CANONICAL_INPUT_DIGEST_MISMATCH");
 });
+
+test("an assignment without review evidence or current membership cannot attach a BASIC parent", async (t) => {
+  const cases = [
+    {
+      name: "missing assignment review digest",
+      mutate: input => { delete input.assignmentEvidence.assignmentsByUid[uid][0].reviewEvidence.sha256; },
+      reason: "assignment_review_evidence_missing",
+    },
+    {
+      name: "parent absent from the current authority",
+      mutate: input => { input.assignmentEvidence.assignmentsByUid[uid][0].L2 = "MISSING_SYNTHETIC_PARENT"; },
+      reason: "canonical_parent_missing",
+    },
+  ];
+  for (const { name, mutate, reason } of cases) {
+    await t.test(name, () => {
+      const input = fixture();
+      mutate(input);
+      const resolved = canonical.resolveCatalog(input);
+      const row = resolved.records.find(record => record.questionUid === uid);
+      assert.equal(core.basicEligibility(row, { canonicalAuthority: resolved.canonicalAuthority }).ok, false);
+      assert.ok(canonical.validateBasicAssignment(row, resolved.canonicalAuthority).reasons.includes(reason));
+      assert.equal(row.L1, "");
+      assert.equal(row.L2, "");
+    });
+  }
+});
