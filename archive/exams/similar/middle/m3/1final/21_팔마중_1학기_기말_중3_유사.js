@@ -532,7 +532,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q12-solution.plan.json",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "원점에서 위로 열린 두 포물선의 폭 비교. y=5x²가 더 좁고 y=x²/3은 넓다.",
+    "solutionImageCaption": "해설: 위로 열리는 y=5x²가 y=x²/3보다 가늘고 가파르다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
