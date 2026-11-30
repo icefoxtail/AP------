@@ -1,0 +1,56 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "50",
+      "60",
+      "70",
+      "80",
+      "90",
+      "100"
+    ],
+    "series": [
+      {
+        "name": "A반",
+        "frequencies": [
+          3,
+          6,
+          7,
+          3,
+          1
+        ]
+      },
+      {
+        "name": "B반",
+        "frequencies": [
+          1,
+          5,
+          8,
+          4,
+          2
+        ]
+      }
+    ],
+    "xTitle": "성적(점)",
+    "yTitle": "도수(명)",
+    "grid": true
+  },
+  "caption": "A반과 B반의 수학 성적을 나타낸 도수분포다각형",
+  "accessibilityDescription": "가로축은 수학 성적(점), 세로축은 도수(명)이다. 계급 경계는 50, 60, 70, 80, 90, 100점이다. 계급 순서대로 A반 도수는 3명, 6명, 7명, 3명, 1명이고, B반 도수는 1명, 5명, 8명, 4명, 2명이다. A반은 실선, B반은 점선이며 각 점은 계급 가운데에 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "성적 계급의 경계값은 50, 60, 70, 80, 90, 100점이다.",
+      "mappedTo": "chart.boundaries"
+    },
+    {
+      "id": "c2",
+      "condition": "A반과 B반의 각 점 높이는 기존 문제 그림과 같다.",
+      "mappedTo": "chart.series"
+    }
+  ],
+  "newVisualInformation": [
+    "문제 그림에 있는 점과 선을 유지하고, 계급 경계 눈금의 위치를 또렷하게 표시한다."
+  ]
+}

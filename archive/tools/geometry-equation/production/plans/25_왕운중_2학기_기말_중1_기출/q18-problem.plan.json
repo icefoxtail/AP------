@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "35",
+      "40",
+      "45",
+      "50",
+      "55",
+      "60"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          4,
+          6,
+          7,
+          5,
+          3
+        ]
+      }
+    ],
+    "xTitle": "횟수(회)",
+    "yTitle": "도수(명)",
+    "grid": true
+  },
+  "caption": "철수네 반 학생들의 1분 줄넘기 횟수",
+  "accessibilityDescription": "가로축은 1분 줄넘기 횟수(회), 세로축은 도수(명)이다. 계급 경계는 35, 40, 45, 50, 55, 60회이며, 계급 순서대로 도수는 4명, 6명, 7명, 5명, 3명이다. 각 점은 계급 가운데에 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계급 경계는 35, 40, 45, 50, 55, 60회이다.",
+      "mappedTo": "chart.boundaries"
+    },
+    {
+      "id": "c2",
+      "condition": "계급 순서대로 도수는 4, 6, 7, 5, 3명이다.",
+      "mappedTo": "chart.series[0].frequencies"
+    }
+  ],
+  "newVisualInformation": [
+    "점·선과 계급 경계 안내선을 또렷하게 구분한다.",
+    "문제용 그림이므로 구하는 두 계급을 강조하거나 그 합을 쓰지 않는다."
+  ]
+}
