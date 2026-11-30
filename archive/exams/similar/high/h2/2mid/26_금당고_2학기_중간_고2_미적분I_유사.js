@@ -582,7 +582,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q13-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q13-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q13-solution.svg",
+    "solutionImageAlt": "그래프 x=0과 x=1의 왼쪽 가지에 접근 화살표와 점선 가이드를 그려 각각 y=-1, y=2로 수렴함을 보여 준다.",
+    "solutionImageCaption": "t가 양의 무한대로 가면 입력값은 1의 왼쪽, 음의 무한대로 가면 0의 왼쪽에서 접근한다. 두 좌극한은 2와 -1이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 14,

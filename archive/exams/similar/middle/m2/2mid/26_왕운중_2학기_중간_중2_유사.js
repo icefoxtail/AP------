@@ -231,7 +231,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q05-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AB=AC이고, AC 위의 F에서 BC에 내린 수선의 발 E와 E에서 AB에 내린 수선의 발 D를 나타낸다. ∠C=52°, AF=4, BE=7, BE=CF의 같음이 표시되어 있으며 x는 전체 선분 AB에 붙어 있다.",
+    "solutionImageCaption": "해설: 직각삼각형 BDE와 CEF 합동, AB = AC = 11. 삼각형 ABC의 변 AC 위의 점 F에서 변 BC에 내린 수선의 발 E와, E에서 변 AB에 내린 수선의 발 D를 나타낸 그림이다. 각 C의 크기를 52로, AF의 길이를 4, BE의 길이를 7로 표시하고 구하는 AB의 길이를 x로 나타내었다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -278,7 +283,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q06-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "이등변삼각형 ABC에서 AB=AC이고, AD는 꼭짓각 A의 이등분선이자 밑변 BC의 수직이등분선이다. D는 BC의 중점이고 P는 AD 위에 있으며, 선분 BP와 CP가 함께 표시되어 있다.",
+    "solutionImageCaption": "해설: AD는 BC의 수직이등분선, 옳지 않은 것은 ①·⑤. 변 AB와 AC의 길이가 같은 이등변삼각형 ABC에서 각 A의 이등분선 AD가 변 BC와 만나는 점 D를 나타낸 것이고, 점 P는 선분 AD 위에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
