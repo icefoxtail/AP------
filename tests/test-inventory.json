@@ -446,26 +446,6 @@
    "detail": "실행기(tools/run-tests.js)의 quarantined 목록에 있어 기본 실행에서 제외됨. 사유는 그 목록에 적혀 있음."
   },
   {
-   "match": "tests/archive-m2s1-current-definition-application.test.mjs",
-   "local": {
-    "result": "pass",
-    "mode": "node --test --test-concurrency=1; ARCHIVE_TEST_REPO set for baseline",
-    "signature": "두 파일에서 50개 검사 통과"
-   },
-   "reason": "pending",
-   "detail": "Windows URL 경로 변환을 수리하고 명시 루트로 50개 검사 통과. 순차 실행 263초로 일반 CI 편입 전에 중복과 실행 비용을 확인한다."
-  },
-  {
-   "match": "tests/archive-m2s1-prerequisite-existing-application.test.mjs",
-   "local": {
-    "result": "pass",
-    "mode": "node --test --test-concurrency=1; ARCHIVE_TEST_REPO set for baseline",
-    "signature": "두 파일에서 50개 검사 통과"
-   },
-   "reason": "pending",
-   "detail": "Windows URL 경로 변환을 수리하고 명시 루트로 50개 검사 통과. 순차 실행 263초로 일반 CI 편입 전에 중복과 실행 비용을 확인한다."
-  },
-  {
    "match": "tests/archive-school-fingerprint-runtime.test.mjs",
    "local": {
     "result": "pass",

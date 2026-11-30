@@ -21,6 +21,7 @@ const metadataConsumers = [
   /^tests\/(?:problem-bank-meta|apms-result-clinic-uid-bridge\.|apmath-omr-result-identity\.|apms-clinic-uid-refresh\.)/,
 ];
 const registrationContracts = [
+  /^tests\/archive-m2s1-(?:current-definition|prerequisite-existing)-application\.test\.mjs$/,
   /^tests\/archive-changed-uid-consumer-approval\.test\.mjs$/,
   /^tests\/archive-reviewed-pack-version-lineage-companions\.test\.mjs$/,
   /^tests\/native-approved-renderer-(?:consumer|preservation|preview)\.test\.mjs$/,
@@ -46,7 +47,7 @@ const registrationContracts = [
 const outputConsumers = [
   // Common output modules serve originals, Generated, saved papers and APMS
   // print/preview handoffs. Keep their existing registered Archive regressions.
-  /^tests\/archive(?:2)?-(?!(?:changed-uid-consumer-approval|reviewed-pack-version-lineage-companions)\.test\.mjs$)/,
+  /^tests\/archive(?:2)?-(?!(?:changed-uid-consumer-approval|reviewed-pack-version-lineage-companions|m2s1-(?:current-definition|prerequisite-existing)-application)\.test\.mjs$)/,
   /^tests\/(?:render-authority-|mixed-render-authority-|clinic-render-authority-|common-render-|print-|equal-slot-)/,
   /^tests\/assessment-(?:archive-print-flow\.|mvp-archive-style\.|check-solution-link\.|result-items-storage\.|submit-qr-student-page-route\.|assignment-metadata-flow\.)/,
   /^tests\/apmath-(?:exam-pdf-artifacts\.|exam-assignment-identity\.|wrong-print-qr-solution-regression\.|clinic-print-assignment-visibility\.)/,
