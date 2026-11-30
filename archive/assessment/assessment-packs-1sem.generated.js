@@ -4691,14 +4691,16 @@
           "choices": [],
           "answer": "1등: 4번 차, 5등: 1번 차",
           "solution": "[키포인트] 각 차량의 이동 시간 계산 (속도를 $V$라 하면):\n- 1번 차: $\\dfrac{280}{V}$ / 2번 차: $\\dfrac{270}{V}$ / 3번 차: $\\dfrac{250}{V}$ / 4번 차: $\\dfrac{220}{V}$ / 5번 차: $\\dfrac{275}{V}$\n→ 가장 적은 시간: 4번 차 (1등), 가장 많은 시간: 1번 차 (5등)\n따라서 구하는 값은 1등: 4번 차, 5등: 1번 차이다.",
-          "image": "assets/images/중1_1학기_문자의사용/q46.jpg",
+          "image": "assets/images/중1_1학기_문자의사용/q46-problem.svg",
           "_sourceTitle": "문자의 사용",
           "_sourceFile": "types/middle/m1/중1_1학기_문자의사용.js",
           "_sourceQuestionNo": 46,
           "_qKey": "types/middle/m1/중1_1학기_문자의사용.js_46",
           "_assessmentSkill": "활용",
           "_assessmentQualityScore": 100,
-          "_assessmentPackId": "SUB_1SEM_M1_03_01_10"
+          "_assessmentPackId": "SUB_1SEM_M1_03_01_10",
+          "imageAlt": "가로로 출발, 10킬로미터부터 100킬로미터까지 눈금이 있고 세로로 1번부터 5번 차량의 줄이 있는 격자이다. 1번은 20, 50, 2번은 10, 60, 3번은 10, 70, 4번은 50, 65, 5번은 25, 50 지점이 색칠되어 있다.",
+          "imageSize": "full"
         },
         {
           "id": 8,
@@ -8813,14 +8815,16 @@
           "choices": [],
           "answer": "1등: 4번 차, 5등: 1번 차",
           "solution": "[키포인트] 각 차량의 이동 시간 계산 (속도를 $V$라 하면):\n- 1번 차: $\\dfrac{280}{V}$ / 2번 차: $\\dfrac{270}{V}$ / 3번 차: $\\dfrac{250}{V}$ / 4번 차: $\\dfrac{220}{V}$ / 5번 차: $\\dfrac{275}{V}$\n→ 가장 적은 시간: 4번 차 (1등), 가장 많은 시간: 1번 차 (5등)\n따라서 구하는 값은 1등: 4번 차, 5등: 1번 차이다.",
-          "image": "assets/images/중1_1학기_문자의사용/q46.jpg",
+          "image": "assets/images/중1_1학기_문자의사용/q46-problem.svg",
           "_sourceTitle": "문자의 사용",
           "_sourceFile": "types/middle/m1/중1_1학기_문자의사용.js",
           "_sourceQuestionNo": 46,
           "_qKey": "types/middle/m1/중1_1학기_문자의사용.js_46",
           "_assessmentSkill": "활용",
           "_assessmentQualityScore": 100,
-          "_assessmentPackId": "UNIT_1SEM_M1_03_25"
+          "_assessmentPackId": "UNIT_1SEM_M1_03_25",
+          "imageAlt": "가로로 출발, 10킬로미터부터 100킬로미터까지 눈금이 있고 세로로 1번부터 5번 차량의 줄이 있는 격자이다. 1번은 20, 50, 2번은 10, 60, 3번은 10, 70, 4번은 50, 65, 5번은 25, 50 지점이 색칠되어 있다.",
+          "imageSize": "full"
         },
         {
           "id": 8,
