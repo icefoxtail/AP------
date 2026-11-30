@@ -1,0 +1,23 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-1.4, 1.4, -0.9, 1.8],
+    "curves": [
+      {"id": "up", "kind": "Y_OF_X", "coefficients": ["0", "0", "1"], "domain": ["-7/5", "7/5"], "color": "BLUE", "label": "y=x^2"},
+      {"id": "down", "kind": "Y_OF_X", "coefficients": ["0", "0", "-1/2"], "domain": ["-7/5", "7/5"], "color": "WARM", "label": "y=-x^2/2"}
+    ],
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "points": [{"id": "A", "x": "-2/3", "y": "4/9"}, {"id": "B", "x": "2/3", "y": "4/9"}, {"id": "C", "x": "2/3", "y": "-2/9"}],
+      "segments": [{"id": "AB", "from": "A", "to": "B"}, {"id": "BC", "from": "B", "to": "C"}]
+    }
+  },
+  "caption": "해설: AB=4/3, BC=2/3으로 2:1, A=(-2/3,4/9).",
+  "accessibilityDescription": "A와 B는 y=x² 위에서 y축 대칭이다. B에서 수직으로 아래에 C가 있고 두 선분 길이는 4/3 대 2/3이다.",
+  "sourceQuote": "이차함수 $y = x^2$의 그래프 위의 점이고",
+  "sourceConditions": [
+    {"id": "curves", "condition": "위쪽 y=x², 아래쪽 y=-x²/2", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "ratio", "condition": "t=2/3, A=(-t,t²),B=(t,t²),C=(t,-t²/2)", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.segments"]}
+  ],
+  "newVisualInformation": ["수평 거리 AB와 수직 거리 BC 및 좌우 대칭의 2:1 검산"]
+}

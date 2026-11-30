@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-2", "3", "1/2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-7, 1], "viewport": [-7, 2, -8, 3],
+    "requiredPoints": [{"id": "V", "x": -3, "y": -6.5}, {"id": "C", "x": 0, "y": -2}],
+    "axisTickValues": {"x": [-3], "y": [-6.5, -2]}
+  },
+  "caption": "문제: 꼭짓점과 y절편이 제시된 포물선. 함수식은 그리지 않는다.",
+  "accessibilityDescription": "위로 열린 포물선의 꼭짓점 V는 (-3,-13/2)이고 y축과는 (0,-2)에서 만난다. 정답인 일반형 식은 표시하지 않는다.",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 다음 그림과 같을 때",
+  "sourceConditions": [
+    {"id": "vertex", "condition": "레거시 원그림 plan과 현행 해설의 꼭짓점 (-3,-13/2)", "mappedTo": ["graphPlan.requiredPoints[0]"]},
+    {"id": "intercept", "condition": "레거시 그림의 y절편 (0,-2)", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.axisTickValues.y"]}
+  ],
+  "newVisualInformation": ["꼭짓점의 x위치와 y절편을 그림에서 함께 읽는 관계"]
+}
