@@ -623,7 +623,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q13-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 좌표 (−2,−4)와 그 점에서 최솟값을 이루는 개형을 확인한다.",
+    "solutionImageCaption": "위로 열린 포물선과 꼭짓점 좌표 (−2,−4)를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -669,7 +674,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선에서 꼭짓점과 y축·x축 교점의 좌표 표식을 확인한다.",
+    "solutionImageCaption": "위로 열린 포물선과 꼭짓점, y축·x축 교점의 좌표를 표시한 해설 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -899,7 +909,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 x축 위 꼭짓점 좌표 (2,0)와 그 점에서 최고값을 이루는 개형을 확인한다.",
+    "solutionImageCaption": "아래로 열린 포물선과 x축 위의 꼭짓점 좌표 (2,0)를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

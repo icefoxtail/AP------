@@ -397,7 +397,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "원 O와 반지름 OA·OC, 원주 위의 점 Q에서 B와 C로 이어지는 두 선분을 보인다. 호 AB와 BC, 중심각 A·O·C의 100° 표식과 B·Q·C의 각도 표식을 확인한다.",
+    "solutionImageCaption": "원 O의 반지름 OA·OC와 원 위의 점 Q에서 B·C로 이어지는 선분 QB·QC를 보인다. 호 AB·BC, 중심각 ∠AOC=100°와 ∠BQC의 각도 표식을 함께 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
