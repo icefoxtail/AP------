@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 B의 직각 표식과 AB=4, AC=6을 보인다. BC 전체 B–C에 연결된 길이 표식, 중점 D와 BD=DC 표식, ∠BAD=x가 표시되어 있다.",
+    "solutionImageCaption": "직각삼각형 ABC와 BC의 중점 D, 선분 AD와 BD·DC를 보인다. AB=4, AC=6, BC 전체의 길이 표식과 ∠BAD=x를 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -136,7 +141,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q03-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 B의 30° 표식과 C의 직각 표식, A의 각 표식 및 세 변을 보인다.",
+    "solutionImageCaption": "∠B=30°, ∠C=90°인 직각삼각형 ABC와 세 변, A의 각 표식을 보인다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -501,7 +511,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에 AB=6cm, BC=12cm, ∠B=60°가 표시되고, A에서 BC로 내린 점선 수선 AH와 H의 직각 표식이 보인다.",
+    "solutionImageCaption": "삼각형 ABC에서 AB=6cm, BC=12cm, ∠B=60°와 A에서 BC에 내린 점선 수선 AH를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -592,7 +607,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q13-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "사각형 ABCD에 AB=6√2, BC=16, CD=8, ∠ABC=45°, ∠ACD=30°가 표시되고, A에서 BC로 내린 점선 수선 AH와 직각 표식이 보인다.",
+    "solutionImageCaption": "사각형 ABCD의 주어진 변·각과 A에서 BC로 내린 수선 AH를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -638,7 +658,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원 O의 현 AB에 중심 O에서 내린 수선 OM이 있고, OA=8cm와 OM=3cm가 표시되며 M에서 직각을 이룬다.",
+    "solutionImageCaption": "원 O에서 현 AB에 내린 수선 OM과 OA=8cm, OM=3cm를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
