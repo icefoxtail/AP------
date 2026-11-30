@@ -1,0 +1,28 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["0", "50", "-5"]}],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [3, 7],
+    "viewport": [3, 7, 100, 130],
+    "axisScale": {"x": 1, "y": "1/10"},
+    "requiredPoints": [{"id": "V", "x": 5, "y": 125}],
+    "axisTickValues": {"x": [4, 6], "y": [120]},
+    "axisTitles": {"x": "시간(초)", "y": "높이(m)"},
+    "referenceLines": [{"id": "H", "y": "120", "intersectionX": ["4", "6"]}],
+    "overlays": {
+      "points": [{"id": "P", "x": "4", "y": "120", "coordinates": true}, {"id": "Q", "x": "6", "y": "120", "coordinates": true}]
+    }
+  },
+  "caption": "높이 120m에 처음 도달한 시각은 4초, 다시 지나는 시각은 6초이다.",
+  "accessibilityDescription": "시간에 따른 높이 포물선이 수평선 120m와 P(4,120), Q(6,120)에서 만나며 꼭짓점은 V(5,125)이다.",
+  "sourceQuote": "처음으로 지면으로부터의 높이가 $120,\\text{m}$인 지점을 지나는 것은",
+  "sourceConditions": [
+    {"id": "height", "condition": "h(t)=50t-5t²", "mappedTo": ["graphPlan.pieces[0].coefficients"]},
+    {"id": "target", "condition": "120m 수평선과 교점 t=4,6", "mappedTo": ["graphPlan.referenceLines[0]", "graphPlan.overlays.points[0]", "graphPlan.overlays.points[1]"]},
+    {"id": "peak", "condition": "t=5에서 125m", "mappedTo": ["graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": ["처음 도달과 두 번째 통과의 시간 순서를 포물선과 기준선으로 구분한다."]
+}
