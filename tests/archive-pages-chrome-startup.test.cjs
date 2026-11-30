@@ -8,7 +8,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { EventEmitter } = require('node:events');
 const { spawn } = require('node:child_process');
-const { waitForChromePage } = require('../tools/check-archive-pages-site-browser.cjs');
+const { waitForChromePage, cdpFailure } = require('../tools/check-archive-pages-site-browser.cjs');
 
 const settings = { timeoutMs: 2000, pollMs: 5, probeTimeoutMs: 100 };
 function fixture(t) {
@@ -112,4 +112,14 @@ test('a real missing Chrome executable fails through the same startup contract',
   const f = fixture(t);
   const browser = spawn(path.join(f.profile, 'missing-chrome'), [], { stdio: 'ignore' });
   await assert.rejects(waitForChromePage(browser, f.profile, settings), /Chrome could not start:.*ENOENT/);
+});
+
+
+test('CDP failure identifies the command and stage without logging untrusted error content', () => {
+  const navigated = cdpFailure('Runtime.evaluate', 'student similar-question lookup',
+    { code: -32000, message: 'Inspected target navigated or closed' });
+  assert.match(navigated.message, /Runtime\.evaluate.*student similar-question lookup.*-32000.*target navigated or closed/);
+  const other = cdpFailure('Page.navigate', 'public hub', { code: -1, message: 'secret request body' });
+  assert.match(other.message, /Page\.navigate.*public hub.*-1/);
+  assert.doesNotMatch(other.message, /secret request body/);
 });
