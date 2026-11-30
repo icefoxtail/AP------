@@ -74,7 +74,7 @@ export const EXCLUDED_CODE_DIRS=['archive/tools/pipeline-core/tests/','archive/t
   'archive/tools/completion/','archive/tools/meta-os/','archive/tools/set-visual-pilot/'];
 // Tools only the student-index lane runs, and tools only the generated lane runs: the other lanes ignore edits to them.
 export const STUDENT_INDEX_ONLY_TOOLS=['archive/tools/build-svg-accessibility-index.cjs','archive/tools/svg-quality-report.cjs','archive/tools/svg-language-contract.cjs',
-  'archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
+  'archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/uid-solution-image-roster.cjs','archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
 export const GENERATED_ONLY_TOOLS=['archive/tools/generated-meta/','archive/tools/sealed-crosswalk-digests.cjs','archive/tools/generated-meta-retention-gate.cjs'];
 export const LANE_EXCLUDED_INPUTS={reviewed:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],semantic:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],
   shared:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],generated:STUDENT_INDEX_ONLY_TOOLS,studentIndexes:GENERATED_ONLY_TOOLS};
