@@ -238,7 +238,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q06-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q06-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q06-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q6-solution.svg",
+    "solutionImageAlt": "호의 길이가 중심각에 비례하여 120°의 호가 12cm임을 표시",
+    "solutionImageCaption": "호의 길이가 중심각에 비례하여 120°의 호가 12cm임을 표시",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -277,7 +281,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q7-solution.svg",
+    "solutionImageAlt": "MN=10cm와 계산된 AB=15cm를 비교하는 중점 선분 그림",
+    "solutionImageCaption": "MN=10cm와 계산된 AB=15cm를 비교하는 중점 선분 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
