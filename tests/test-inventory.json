@@ -499,17 +499,6 @@
    "detail": "지금 돌리면 시간 초과(분류: 시간 초과) — 120초 제한 초과"
   },
   {
-   "match": "tests/archive-complete-subunit-classification-v1.test.mjs",
-   "local": {
-    "result": "fail",
-    "ms": 8399,
-    "mode": "메타 조립 후 node --test",
-    "signature": "emptyClassificationRecords.every(record => record.sourceArchiveFile.startsWith(testFixturePrefix))"
-   },
-   "reason": "fails-now",
-   "detail": "메타 조립 후에도 미분류 행이 시험 fixture에만 있다는 이전 Phase 3 가정에 실패한다."
-  },
-  {
    "match": "tests/archive-hyocheon-2026-1final-matrix-regression.test.mjs",
    "local": {
     "result": "pass",
@@ -560,16 +549,6 @@
    },
    "reason": "pending",
    "detail": "Windows URL 경로 변환을 수리하고 명시 루트로 50개 검사 통과. 순차 실행 263초로 일반 CI 편입 전에 중복과 실행 비용을 확인한다."
-  },
-  {
-   "match": "tests/archive-question-metadata-consistency.test.mjs",
-   "local": {
-    "result": "fail",
-    "mode": "메타 조립 후 node --test",
-    "signature": "sidecar label overwrote production: original/high/h1/1final/22_제일고_1학기_기말_고1_기출.js#6"
-   },
-   "reason": "fails-now",
-   "detail": "메타 조립 후 Phase 1B의 원본 소단원 표기 일치 조건이 실패한다. 런타임 병합 충돌 기록 검사는 통과했다."
   },
   {
    "match": "tests/archive-reviewed-pack-version-lineage-companions.test.mjs",
