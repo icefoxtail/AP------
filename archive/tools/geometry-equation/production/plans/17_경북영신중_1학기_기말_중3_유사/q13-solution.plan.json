@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{"family":"multi-curve","viewport":[-2,3,-1,10],"curves":[{"id":"f","kind":"Y_OF_X","coefficients":["0","0","1"],"domain":["-2","2"],"color":"BLUE","label":"y=x^2"},{"id":"g","kind":"Y_OF_X","coefficients":["5","0","1"],"domain":["-2","2"],"color":"WARM","label":"y=x^2+5"}],"axisTickValues":{"x":["1"],"y":["1","6"]},"overlays":{"points":[{"id":"A","x":"1","y":"6"},{"id":"B","x":"1","y":"1"}],"segments":[{"id":"AB","from":"A","to":"B"}]}},
+  "caption":"같은 x좌표의 두 점 A(1,6), B(1,1) 사이 수직거리는 5이다.",
+  "accessibilityDescription":"위아래로 5만큼 평행이동한 두 포물선에서 x가 1인 두 점을 수직선분 AB가 연결한다.",
+  "sourceQuote":"선분 $\\mathrm{AB}$의 길이는?",
+  "sourceConditions":[{"id":"f","condition":"y=x²","mappedTo":["graphPlan.curves[0]"]},{"id":"g","condition":"y=x²+5","mappedTo":["graphPlan.curves[1]"]},{"id":"vertical","condition":"AB가 y축에 평행","mappedTo":["graphPlan.overlays.points[0]","graphPlan.overlays.points[1]","graphPlan.overlays.segments[0]"]}],
+  "newVisualInformation":["같은 x에서의 두 함수의 y좌표 차가 일정함을 선분으로 표현한다."]
+}

@@ -1,0 +1,9 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{"family":"polynomial","coefficients":["0","24","-4"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[0,6],"viewport":[-1,7,-2,40],"requiredPoints":[{"id":"V","x":3,"y":36}],"axisTickValues":{"x":[3,6],"y":[36]}},
+  "caption":"공의 높이 y=-4x²+24x는 3초에 최대 36m이다.",
+  "accessibilityDescription":"지면에서 출발해 3초에 최고점에 도달하고 6초에 지면으로 내려오는 공의 높이 그래프다.",
+  "sourceQuote":"축구공이 가장 높이 올라갈 때까지",
+  "sourceConditions":[{"id":"model","condition":"높이 -4x²+24x","mappedTo":["graphPlan.coefficients"]},{"id":"peak","condition":"꼭짓점 (3,36)","mappedTo":["graphPlan.requiredPoints[0]"]}],
+  "newVisualInformation":["시간-높이의 대칭축과 최고점의 시간 좌표를 시각적으로 연결한다."]
+}

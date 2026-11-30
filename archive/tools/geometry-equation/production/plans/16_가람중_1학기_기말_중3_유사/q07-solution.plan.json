@@ -1,0 +1,9 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,6,-5,9],"curves":[{"id":"f","kind":"Y_OF_X","coefficients":["0","-4","1"],"domain":["-1","6"],"label":"y=x^2-4x","emphasis":[{"from":"2","to":"6","color":"WARM"}]}],"axisTickValues":{"x":["2"],"y":["-4"]}},
+  "caption":"y=(x-2)²-4는 x=2 오른쪽에서 증가하므로 x>2이다.",
+  "accessibilityDescription":"아래로 볼록한 포물선의 꼭짓점은 (2,-4)이며 축의 오른쪽 가지가 강조된다.",
+  "sourceQuote":"값이 증가하는 $x$의 값의 범위가 될 수 있는 것은?",
+  "sourceConditions":[{"id":"f","condition":"y=x²-4x","mappedTo":["graphPlan.curves[0].coefficients"]},{"id":"increase","condition":"x>2에서 증가","mappedTo":["graphPlan.curves[0].emphasis[0]"]}],
+  "newVisualInformation":["증가 구간을 곡선 오른쪽 가지에 실제 강조로 표시한다."]
+}
