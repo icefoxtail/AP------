@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -15,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-4",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=-(x-3)^2+5"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-4",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=-(x+2)^2-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "두 포물선의 꼭짓점이 (3,5)에서 (-2,-1)로 이동해 평행이동량은 (-5,-6)이다.",
+  "accessibilityDescription": "위로 볼록한 두 포물선의 꼭짓점을 각각 A(3,5), B(-2,-1)로 표시하였다.",
+  "sourceQuote": "이차함수 $y = -(x - 3)^2 + 5$의 그래프를 ",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "평행이동 전 y=−(x−3)²+5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "translated",
+      "condition": "평행이동 후 y=−(x+2)²−1",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "두 꼭짓점의 차는 (−5,−6)이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "평행이동 전후 두 꼭짓점과 두 포물선의 위치 비교"
+  ]
+}
