@@ -297,6 +297,118 @@ const ARCHIVE_ASSET_CACHE_VERSION = '20261014.1';
 // 내부망/로컬에서 출력해도 QR은 항상 공개 URL로 생성한다(학생/학부모 폰에서 열려야 하므로).
 const WRONG_PRINT_PUBLIC_URL = 'https://icefoxtail.github.io/AP------/apmath/wrong_print_engine.html';
 const WRONG_CLINIC_API_BASE = 'https://ap-math-os-v2612.js-pdf.workers.dev/api';
+const MIXED_CLINIC_BANK = ':clinic-mixed-questions';
+const isMixedClinicFile = file => /^(?:exams\/)*MIXED:/i.test(String(file || '').trim());
+let clinicIdentityPromise;
+
+function studentClinicPacket() {
+    const params = new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : location.search);
+    return params.get('studentReview') === '1' && params.has('packet');
+}
+
+function clinicItemUid(item) {
+    const uid = String(item.sourceQuestionUid || item.legacySourceQuestionUid || '');
+    return /^qid_v1_[a-f0-9]{64}$/.test(uid) ? uid : '';
+}
+
+function clinicMixedKey(item) {
+    return JSON.stringify([item.displayArchiveFile || item.archiveFile, item.displayQuestionNo || item.questionNo, clinicItemUid(item)]);
+}
+
+function clinicIdentity() {
+    if (window.resolveQuestionIdentityReference) return Promise.resolve(window.resolveQuestionIdentityReference);
+    if (!clinicIdentityPromise) clinicIdentityPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        const fail = () => {
+            clearTimeout(timeout);
+            script.remove();
+            reject(Error('ARCHIVE_FILE_IDENTITY_UNAVAILABLE'));
+        };
+        const timeout = setTimeout(fail, 8000);
+        script.onload = () => {
+            if (!window.resolveQuestionIdentityReference) return fail();
+            clearTimeout(timeout);
+            resolve(window.resolveQuestionIdentityReference);
+        };
+        script.onerror = fail;
+        script.src = new URL('question-identity.js', ARCHIVE_BASE_URL).href;
+        document.head.appendChild(script);
+    }).catch(error => { clinicIdentityPromise = null; throw error; });
+    return clinicIdentityPromise;
+}
+
+async function loadClinicStudentAssignment(assignmentId, studentId, token) {
+    const query = new URLSearchParams({ student_id: studentId, assignment_id: assignmentId });
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    const timer = setTimeout(abort, 8000);
+    buildContext?.abortSignal?.addEventListener('abort', abort, { once: true });
+    try {
+        const response = await fetch(`${WRONG_CLINIC_API_BASE}/student-portal/exams?${query}`, {
+            headers: { 'X-Student-Token': token }, signal: controller.signal,
+        });
+        if (!response.ok) return null;
+        const data = await response.json();
+        const exam = data.exams?.find(row => String(row.assignment_id) === assignmentId);
+        if (!exam || !isMixedClinicFile(exam.archive_file) || ![1, '1', true].includes(exam.is_submitted)) return null;
+        const snapshot = JSON.parse(exam.mixed_payload_json || 'null');
+        if (!Array.isArray(snapshot?.questions) || snapshot.questions.length !== Number(exam.question_count)) return null;
+        return { file: exam.archive_file, snapshot };
+    } catch {
+        return null;
+    } finally {
+        clearTimeout(timer);
+        buildContext?.abortSignal?.removeEventListener('abort', abort);
+    }
+}
+
+async function recoverClinicMixedQuestions(payload, items) {
+    const bank = state.banks[MIXED_CLINIC_BANK] ||= {};
+    const student = payload.students?.[0];
+    let session;
+    try { session = JSON.parse(localStorage.getItem('APMATH_STUDENT_PORTAL_SESSION') || 'null'); } catch { /* optional session */ }
+    const ownPacket = student && session?.student_token && String(student.studentId) === String(session.student_id);
+    const assignments = new Map();
+    const saved = [];
+    for (const item of items) {
+        const key = clinicMixedKey(item);
+        if (bank[key]) continue;
+        const file = String(item.displayArchiveFile || item.archiveFile || '').replace(/^exams\//i, '');
+        const order = Number(item.displayQuestionNo || item.questionNo);
+        if (!Number.isInteger(order) || order < 1) continue;
+        if (clinicItemUid(item)) saved.push(item);
+        if (!ownPacket) continue;
+        for (const ref of item.sourceOriginRefs || []) {
+            const assignmentId = String(ref.assignmentId || '');
+            if (!assignmentId || Number(ref.orderNo) !== order || String(ref.archiveFile || '').replace(/^exams\//i, '') !== file) continue;
+            if (!assignments.has(assignmentId)) assignments.set(assignmentId, []);
+            assignments.get(assignmentId).push({ item, key, file, order });
+            break;
+        }
+    }
+    await Promise.all([...assignments].map(async ([id, rows]) => {
+        const result = await loadClinicStudentAssignment(id, String(session.student_id), session.student_token);
+        if (!result) return;
+        for (const { item, key, file, order } of rows) {
+            const question = result.snapshot.questions[order - 1];
+            if (result.file !== file || !question) continue;
+            const uid = clinicItemUid(item);
+            const savedUid = result.snapshot.meta?.questionUids?.[order - 1] || question.questionUid || question.sourceQuestionUid || question._sourceQuestionUid || question._qKey;
+            if (uid && savedUid !== uid) continue;
+            bank[key] = { question, file: question.sourceArchiveFile || question._sourceFile || '', ordinal: question.sourceOrdinal || question._sourceQuestionOrdinal || order, uid: savedUid || '' };
+        }
+    }));
+    const unresolved = saved.filter(item => !bank[clinicMixedKey(item)]);
+    if (!unresolved.length) return [];
+    const resolve = await clinicIdentity().catch(() => null);
+    if (!resolve) return [];
+    return unresolved.flatMap(item => {
+        const ref = resolve({ questionUid: clinicItemUid(item) });
+        return ref.status === 'RESOLVED_CANONICAL_UID' && ref.sourceArchiveFile
+            ? [{ item, file: normalizeArchiveFile(ref.sourceArchiveFile), ordinal: ref.sourceOrdinal }]
+            : [];
+    });
+}
 // QR URL 길이별 스캔 안정성 기준(LOOP 4).
 const QR_URL_LENGTH = { safe: 1200, warn: 1800 };
 const state = buildContext?.buildState || { payload: null, banks: {}, mode: 'exam', qpp: 4, solutionQr: true, previewParentPayloadReceived: false, dualRunQuestions: [], compositionPlan: null };
@@ -350,11 +462,11 @@ function setClinicRenderStatus(status, message = '') {
     if (status === 'loading') delete document.documentElement.dataset.apClinicRenderError;
     notice.setAttribute('role', status === 'error' ? 'alert' : 'status');
     const retryButton = document.getElementById('clinic-render-retry');
-    retryButton.hidden = status !== 'error';
+    retryButton.hidden = status !== 'error' && status !== 'partial';
     retryButton.textContent = status === 'error' && clinicFailedMode
         ? `${({ exam: '문제지', sol: '해설지', ans: '정답표', review: '복습지' })[clinicFailedMode] || '오답지'} 다시 생성`
         : '다시 불러오기';
-    document.getElementById('clinic-render-reload').hidden = status !== 'error';
+    document.getElementById('clinic-render-reload').hidden = status !== 'error' && status !== 'partial';
     const code = document.documentElement.dataset.apClinicRenderError || '';
     const hasLegacyAlternative = status === 'error' && !!clinicFailedMode
         && new URLSearchParams(location.search).get('runtime') !== 'legacy'
@@ -402,7 +514,10 @@ function trackClinicRenderRequest(promise) {
         if (outcome?.ok) {
             clinicRequestedMode = '';
             clinicFailedMode = '';
-            setClinicRenderStatus('ready');
+            const missing = Number(document.getElementById('print-area')?.querySelector('[data-clinic-source-missing]')?.dataset.clinicSourceMissing || 0);
+            if (missing) {
+                setClinicRenderStatus('partial', `원문을 확인하지 못한 ${missing}문항이 있습니다. 확인된 문항은 아래에서 볼 수 있습니다.`);
+            } else setClinicRenderStatus('ready');
         }
         else {
             const code = String(outcome?.code || 'RENDER_FAILED');
@@ -426,7 +541,10 @@ function clinicRetryFailedMode() {
     const mode = isQrSolutionMode() ? 'review' : (clinicFailedMode || state.mode || 'exam');
     clinicFailedMode = '';
     clinicRequestedMode = mode;
-    if (window.wrongFastHost) return window.wrongFastHost.runtime.request({ type: 'MODE_CHANGE', requestedMode: mode });
+    if (window.wrongFastHost) {
+        if (mode === state.mode) return window.wrongFastHost.runtime.request({ type: 'FORCED_REBUILD' });
+        return window.wrongFastHost.runtime.request({ type: 'MODE_CHANGE', requestedMode: mode });
+    }
     state.mode = mode;
     document.querySelectorAll('.mode-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.mode === mode));
     return render();
@@ -465,6 +583,7 @@ if (!buildContext) document.addEventListener('keydown', event => {
 let clinicPrintPending = false;
 async function clinicSafePrint(transport = 'browser') {
     if (clinicPrintPending) return { ok: false, code: 'PRINT_TRANSACTION_BUSY' };
+    if (document.querySelector('#print-area [data-clinic-source-missing]')) return { ok: false, code: 'ARCHIVE_BANK_UNAVAILABLE' };
     clinicPrintPending = true;
     document.getElementById('clinic-print-error')?.remove();
     const buttons = ['btn-print', 'btn-print-gdi', 'btn-fast-print-confirm'].map(id => document.getElementById(id)).filter(Boolean);
@@ -1863,11 +1982,12 @@ function getGradePrintLabel(payload) {
 
 function cloneQuestionForRender(item) {
     // 원본(조립/MIXED 교정) 아카이브를 우선 사용해 문항을 복원한다.
-    const file = normalizeArchiveFile(item.sourceArchiveFile || item.archiveFile);
+    const saved = studentClinicPacket() ? state.banks[MIXED_CLINIC_BANK]?.[clinicMixedKey(item)] : null;
+    const file = normalizeArchiveFile(saved ? saved.file : item.sourceArchiveFile || item.archiveFile);
     const bank = state.banks[file] || [];
-    const original = findQuestionInBank(bank, item);
+    const original = saved?.question || findQuestionInBank(bank, item);
     if (!original) {
-        if (buildContext && item.sourceQuestionOrdinal) throw Error('ARCHIVE_QUESTION_MISSING');
+        if (buildContext && item.sourceQuestionOrdinal && !studentClinicPacket()) throw Error('ARCHIVE_QUESTION_MISSING');
         // 복원 실패를 조용히 버리지 않는다(LOOP 2): 콘솔 경고 + 출력물 경고 박스.
         console.warn('[wrong_print_engine] 문항 복원 실패:', { archiveFile: file, questionNo: item.questionNo, examTitle: item.examTitle || '' });
         const warnHtml = `<div class="sol-load-warn">[문항 로드 실패]<br>archiveFile: ${escapeHtml(file || '(없음)')}<br>questionNo: ${escapeHtml(String(item.questionNo || '(없음)'))}<br>이 문항은 원본 아카이브에서 찾지 못했습니다.</div>`;
@@ -1896,9 +2016,9 @@ function cloneQuestionForRender(item) {
     q._sourceNo = item.questionNo;
     q._archiveFile = file;
     q._sourceArchiveFile = file;
-    q._sourceQuestionOrdinal = bank.indexOf(original) + 1;
+    q._sourceQuestionOrdinal = saved?.ordinal || bank.indexOf(original) + 1;
     q._sourceQuestionNo = item.sourceQuestionNo || item.questionNo || q.questionNo || q.id || null;
-    q._sourceQuestionUid = item.sourceQuestionUid || q.sourceQuestionUid || q.questionUid || `legacy:${file}#ordinal:${q._sourceQuestionOrdinal}`;
+    q._sourceQuestionUid = saved?.uid || item.sourceQuestionUid || q.sourceQuestionUid || q.questionUid || `legacy:${file}#ordinal:${q._sourceQuestionOrdinal}`;
     if (new URLSearchParams(buildContext ? new URL(buildContext.input.url).search : window.location.search).get('renderAuthorityDualRun') === '1') state.dualRunQuestions.push(q);
     return q;
 }
@@ -2127,12 +2247,16 @@ function recordClinicCompositionPromotionGate(area) {
 async function loadAllQuestionBanks(payload) {
     // 복원은 sourceArchiveFile(원본)을 우선 사용하므로, 원본 파일도 함께 적재한다.
     const itemFile = item => item.sourceArchiveFile || item.archiveFile;
-    const files = [...new Set([
-        ...((payload.students || []).flatMap(student => (student.wrongItems || []).map(itemFile))),
-        ...((payload.classWrongItems || []).map(itemFile)),
-        ...((payload.gradeWrongItems || []).map(itemFile)),
-        ...((payload.typeItems || []).map(itemFile))
-    ].filter(Boolean))];
+    const items = [
+        ...(payload.students || []).flatMap(student => student.wrongItems || []),
+        ...(payload.classWrongItems || []),
+        ...(payload.gradeWrongItems || []),
+        ...(payload.typeItems || []),
+    ];
+    const studentPacket = studentClinicPacket();
+    const mixed = studentPacket ? items.filter(item => isMixedClinicFile(itemFile(item))) : [];
+    const refs = mixed.length ? await recoverClinicMixedQuestions(payload, mixed) : [];
+    const files = [...new Set([...items.map(itemFile).filter(file => file && (!studentPacket || !isMixedClinicFile(file))), ...refs.map(ref => ref.file)])];
 
     for (const [index, file] of files.entries()) {
         const key = normalizeArchiveFile(file);
@@ -2143,12 +2267,29 @@ async function loadAllQuestionBanks(payload) {
             state.banks[key] = normalizeQuestionBank(extractQuestionBank(text));
             if (!state.banks[key].length) throw Error('ARCHIVE_BANK_EMPTY');
         } catch (e) {
-            if (buildContext) throw e;
+            if (buildContext?.abortSignal?.aborted || !studentPacket) throw e;
             console.warn('[wrong_print_engine] archive load failed:', file, e);
             delete state.banks[key];
-            throw e;
         }
     }
+    if (studentPacket) {
+        const recovered = state.banks[MIXED_CLINIC_BANK];
+        for (const { item, file, ordinal } of refs) {
+            const question = state.banks[file]?.[ordinal - 1];
+            if (question) recovered[clinicMixedKey(item)] = { question, file, ordinal, uid: clinicItemUid(item) };
+        }
+        state.sourceMissing = items.filter(item => !recovered?.[clinicMixedKey(item)] &&
+            !findQuestionInBank(state.banks[normalizeArchiveFile(itemFile(item))] || [], item)).length;
+        if (items.length && state.sourceMissing === items.length) throw Error('ARCHIVE_BANK_UNAVAILABLE');
+    }
+}
+
+function markClinicPartialOutput(area) {
+    if (!state.sourceMissing) return;
+    const marker = document.createElement('span');
+    marker.hidden = true;
+    marker.dataset.clinicSourceMissing = String(state.sourceMissing);
+    area.prepend(marker);
 }
 function htmlToElement(html) {
     const template = document.createElement('template');
@@ -2905,6 +3046,7 @@ async function render() {
         } else {
             await renderStudentPages(area, state.payload);
         }
+        markClinicPartialOutput(area);
 
         if (!area.textContent.trim()) {
             area.innerHTML = '<div class="notice">출력할 오답 문항이 없습니다.</div>';
@@ -3287,6 +3429,7 @@ async function buildWrongTransaction() {
     else if (state.payload.mode === 'grade') await renderGradePages(area, state.payload);
     else if (state.payload.mode === 'class') await renderClassPages(area, state.payload);
     else await renderStudentPages(area, state.payload);
+    markClinicPartialOutput(area);
     if (!area.textContent.trim()) area.innerHTML = '<div class="notice">출력할 오답 문항이 없습니다.</div>';
     if (!area.querySelector('.ap-equal-slot-page') || window.APRenderLoop.unrenderedMathCount(area)) await buildContext.typeset('composition-final', [area]);
     await window.APEqualSlotEngine?.finalize(area);

@@ -1,0 +1,59 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능 범위",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "CLOSED"
+            }
+          },
+          {
+            "lo": {
+              "value": "8",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "정수 세 개를 남기는 a"
+  },
+  "caption": "첫 두 부등식을 만족하는 정수는 2~7이다. 열린 구간 a−4<x<a+4가 이 중 정확히 세 개를 포함하는 경우는 2,3,4 또는 5,6,7이므로 0<a≤1 또는 8≤a<9이다.",
+  "accessibilityDescription": "매개변수 a의 수직선에는 서로 떨어진 두 구간 0<a≤1과 8≤a<9가 그려져 있다. 0과 9는 빈 점이고 1과 8은 찬 점이다.",
+  "sourceConditions": [
+    {
+      "id": "leftThreeIntegers",
+      "condition": "정수 2,3,4를 포함하고 5를 제외하면 0<a≤1이다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "rightThreeIntegers",
+      "condition": "정수 5,6,7을 포함하고 4를 제외하면 8≤a<9이다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG는 a=1/2 사례만 보여 주므로, 실제 최종 답의 두 분리된 매개변수 구간과 네 경계의 열린·닫힌 상태를 추가로 표시한다."
+  ]
+}

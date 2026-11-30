@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "43",
+          "-24",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "4",
+        "y": "-5",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "4",
+          "y": "-5",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "OT",
+          "from": "O",
+          "to": "T",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "원점의 꼭짓점이 오른쪽 4, 아래쪽 5만큼 이동하여 (4,-5)가 된다.",
+  "accessibilityDescription": "원점과 이동한 꼭짓점 (4,-5)을 점선으로 잇고 이동된 포물선을 나타낸 해설 그림.",
+  "sourceQuote": "이차함수 $y=3x^2$의 그래프를 $x$축의 방향으로",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "이동 후 y=3(x-4)²-5",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "old",
+      "condition": "이동 전 꼭짓점 (0,0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "new",
+      "condition": "이동 후 꼭짓점 (4,-5)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "movement",
+      "condition": "두 꼭짓점 사이 이동 경로",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "이동 전과 후 꼭짓점을 점선으로 연결한다."
+  ]
+}

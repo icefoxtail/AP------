@@ -9,7 +9,7 @@
 - 최종 인덱스 중복 qKey: 0
 - undefined/비객체 문항 skip: 0
 - db.js 크기: 2127660 bytes
-- 시험지 JS 총 크기: 99230126 bytes
+- 시험지 JS 총 크기: 99230646 bytes
 - 인덱스 크기: 18860770 bytes
 - 로드 실패 파일: 0
 
