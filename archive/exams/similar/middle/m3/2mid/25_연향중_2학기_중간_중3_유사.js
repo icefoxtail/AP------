@@ -999,7 +999,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "직육면체 ABCD-EFGH의 공간대각선 AG와 밑면 대각선 EG, 각 AGE=x가 표시되어 있다. EF=6cm, FG=8cm, AE=6cm와 AG의 길이 표식이 보인다.",
+    "solutionImageCaption": "EF=6 cm, FG=8 cm, AE=6 cm인 직육면체 ABCD-EFGH의 밑면 대각선 EG와 공간대각선 AG, 그리고 ∠AGE=x를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

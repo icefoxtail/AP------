@@ -1045,7 +1045,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "축 x=−3에 대칭인 위로 열린 포물선이 좌표 (−3,3)을 꼭짓점으로 하고 좌표 (−2,5), (0,21)을 지난다.",
+    "solutionImageCaption": "축 x=−3을 갖는 위로 열린 포물선과 좌표 (−3,3), (−2,5), (0,21)을 표시한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

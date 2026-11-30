@@ -48,7 +48,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q01-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "큰 원의 전체 현 AB에 길이 16cm가 표시되고, 작은 원의 접점 M과 중심 O를 잇는 반지름 OM이 AB와 직각을 이룬다. 두 원 사이 영역이 색칠되어 있다.",
+    "solutionImageCaption": "두 동심원에서 작은 원의 접선과 큰 원의 전체 현 AB, 접점 M과 중심 O를 잇는 수선을 나타내는 해설 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
