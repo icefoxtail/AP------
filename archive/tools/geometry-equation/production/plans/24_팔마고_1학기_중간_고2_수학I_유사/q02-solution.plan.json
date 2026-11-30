@@ -1,0 +1,21 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 9, -4, 3],
+    "curves": [
+      {"id":"f","kind":"LOGARITHMIC","base":"3","coefficients":["1","1","-2","-1"],"domain":["21/10","8"],"color":"BLUE","label":"f(x)"}
+    ],
+    "axisTickValues": {"x":["2","5"],"y":[]},
+    "overlays": {"points":[{"id":"P","x":"5","y":"0","coordinates":true}]}
+  },
+  "caption": "함수 y=log₃(x−2)−1은 x=2를 점근선으로 가지며 (5,0)을 지나는 증가 로그곡선이다.",
+  "accessibilityDescription": "x=2 오른쪽에서 증가하는 로그곡선과 x축 위 점 (5,0), 세로 점근선 x=2가 표시된다.",
+  "sourceQuote": "그래프는 점 $(5, 0)$을 지난다",
+  "sourceConditions": [
+    {"id":"equation","condition":"현행 함수 y=log₃((x−2)/3)=log₃(x−2)−1","mappedTo":"graphPlan.curves[0]"},
+    {"id":"asymptote","condition":"진수 x−2>0, 점근선 x=2","mappedTo":["graphPlan.curves[0].coefficients","graphPlan.axisTickValues.x[0]"]},
+    {"id":"intercept","condition":"x=5일 때 y=0","mappedTo":"graphPlan.overlays.points[0]"}
+  ],
+  "newVisualInformation": ["로그곡선의 증가 방향과 x=2 세로 점근선", "현행 보기에서 주어진 (5,0)의 곡선 위 위치"]
+}

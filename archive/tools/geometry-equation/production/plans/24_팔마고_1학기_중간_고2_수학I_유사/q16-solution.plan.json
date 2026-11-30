@@ -1,0 +1,17 @@
+{
+  "capability":"number-line-figure-v1",
+  "numberLine":{"variable":"k","rows":[
+    {"kind":"SET","label":"첫 교점","color":"BLUE","pieces":[{"lo":{"value":"15","state":"OPEN"},"hi":{"value":"32","state":"OPEN"}}]},
+    {"kind":"SET","label":"둘째 교점","color":"WARM","pieces":[{"lo":{"value":"15","state":"OPEN"},"hi":{"value":"30","state":"OPEN"}}]},
+    {"kind":"RESULT","label":"공통 자연수","integerPoints":true}
+  ]},
+  "numberLineCaption":{"text":"두 교점의 k 조건"},
+  "caption":"(0,1)의 교점은 15<k<32를, (1,2)의 교점은 15<k<30을 요구하므로 공통 자연수 k는 16부터 29까지 14개다.",
+  "accessibilityDescription":"첫 조건과 둘째 조건을 각각 열린 양 끝점의 수직선으로 나타내고 마지막 줄에 공통 자연수 14개를 표시한다.",
+  "sourceConditions":[
+    {"id":"left","condition":"0<x₁<1에서 log₂k<5 및 log₂(k+1)>4, 곧 15<k<32","mappedTo":"numberLine.rows[0].pieces[0]"},
+    {"id":"right","condition":"1<x₂<2에서 log₂(k+1)>4 및 log₂(k+2)<5, 곧 15<k<30","mappedTo":"numberLine.rows[1].pieces[0]"},
+    {"id":"intersection","condition":"공통 조건 15<k<30의 자연수 16, …, 29","mappedTo":"numberLine.rows[2]"}
+  ],
+  "newVisualInformation":["두 서로 다른 교점 구간이 요구하는 k 조건의 교집합", "끝점 15·30을 제외하는 열린 범위와 그 안의 자연수"]
+}

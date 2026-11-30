@@ -1,0 +1,29 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"D","op":"POLAR_POINT","inputs":["O","C"],"args":{"length":{"kind":"integer","value":"12"},"angleDeg":{"kind":"integer","value":"60"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"B","op":"POLAR_POINT","inputs":["O","C"],"args":{"length":{"kind":"integer","value":"6"},"angleDeg":{"kind":"integer","value":"60"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"inner","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"outer","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"12"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["O","A","B","C","D"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sOC","refs":["O","C"]},{"id":"sOD","refs":["O","D"]}],
+  "planeMarks":{"dimensions":[{"id":"dAC","from":"A","to":"C","label":"x","side":"BELOW","style":"ARROW"}],"arcs":[
+    {"id":"arcAB","circle":"inner","center":"O","from":"A","to":"B","side":"CCW","highlight":false},
+    {"id":"arcCD","circle":"outer","center":"O","from":"C","to":"D","side":"CCW","highlight":false}
+  ]},
+  "coordinateCanvas":{"width":640,"height":460},
+  "caption":"공통 중심 O의 두 부채꼴 OAB·OCD에서 A,C 및 B,D가 각각 한 반직선에 놓이고 AC의 미지 길이를 x라 표시한 개형이다.",
+  "accessibilityDescription":"중심이 O인 안팎 두 부채꼴의 호 AB·CD와 양쪽 방사 선분이 보이고 AC 위에는 미지의 길이 x가 표시된다.",
+  "sourceQuote":"도형 $ABDC$의 둘레의 길이가 $36$",
+  "sourceConditions":[
+    {"id":"common-center","condition":"O 공통 중심과 두 동경 방향 및 OA<OC","mappedTo":["mathPlan.nodes[0]","mathPlan.nodes[3]","mathPlan.nodes[4]"]},
+    {"id":"rays","condition":"A는 OC 위, B는 OD 위","mappedTo":["mathPlan.nodes[1]","mathPlan.nodes[2]","displaySegments"]},
+    {"id":"arcs","condition":"두 동심 호 AB·CD와 방사 선분 AC·BD가 만드는 영역 개형","mappedTo":["planeMarks.arcs[0]","planeMarks.arcs[1]"]},
+    {"id":"unknown","condition":"구하는 AC는 미지 x로 유지하며 풀이값을 문제축에 노출하지 않음","mappedTo":"planeMarks.dimensions[0]"}
+  ],
+  "newVisualInformation":["기준 수치가 주어지지 않은 반지름·중심각은 모양만 대표하며 숫자 치수는 쓰지 않음","둘레 36은 현행 발문 텍스트 조건이며 이 대표 좌표의 실제 둘레가 36이라고 주장하지 않음—DRAWN_FEATURE_PARITY PARTIAL"]
+}
