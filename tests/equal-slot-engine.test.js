@@ -50,7 +50,9 @@ test('raster clones apply measured fits only to the page being printed', async (
   const fitted = { dataset: { equalSlotFit: '{"offsetX":2,"offsetY":4,"scale":0.5}' }, style: {} };
   const staging = { dataset: {}, style: {} };
   const clone = { querySelectorAll: selector => selector.includes('.ap-slot-content') ? [fitted] : [] };
+  const cloneClasses = [];
   const document = {
+    documentElement: { classList: { add: name => cloneClasses.push(name) } },
     defaultView: {},
     querySelectorAll: selector => selector.includes('.ap-slot-content') ? [fitted, staging] : []
   };
@@ -60,6 +62,7 @@ test('raster clones apply measured fits only to the page being printed', async (
     html2canvas: async (_page, options) => options.onclone(document, clone)
   });
   await module.exports.rasterizePage({ matches: () => true });
+  assert.deepEqual(cloneClasses, ['ap-h2c-clone']);
   assert.equal(fitted.style.transform, 'translate(1px, 2px) scale(0.5)');
   assert.deepEqual(staging.style, {});
 });
