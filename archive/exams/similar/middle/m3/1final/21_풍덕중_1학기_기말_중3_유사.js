@@ -716,7 +716,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "이차함수의 y절편은 음수이고 꼭짓점은 제1사분면에 있어, 제2사분면은 지나지 않는다.",
+    "solutionImageCaption": "해설: 꼭짓점 (3,2)인 포물선은 제1·3·4사분면을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

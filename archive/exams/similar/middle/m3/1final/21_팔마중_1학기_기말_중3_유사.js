@@ -627,7 +627,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "부호가 반대인 두 포물선이 원점에서 만나며 두 곡선 모두 y축에 대칭이다.",
+    "solutionImageCaption": "해설: y=−4x²와 y=x²/3은 모두 원점을 지나고 y축을 대칭축으로 삼는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -805,7 +810,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점 (−2,4)과 y축 교점 (0,−8)을 표시한다.",
+    "solutionImageCaption": "해설: y=−3(x+2)²+4의 꼭짓점은 (−2,4), y절편은 −8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -941,7 +951,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "꼭짓점 (2,−3), y절편 (0,5)의 아래로 볼록한 곡선은 제1·2·4사분면에만 닿는다.",
+    "solutionImageCaption": "해설: y=2(x−2)²−3은 x<0에서 y>5이므로 제3사분면을 지나지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
