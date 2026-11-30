@@ -1188,14 +1188,14 @@ construction candidate 경로의 plan 최상위 선택 필드 `accessibilityDesc
  "newVisualInformation":["..."]}
 ```
 
-- 이 capability의 plan은 `capability`, `chart`, `caption`, `sourceConditions`, `newVisualInformation` **다섯 키만** 받는다. 다른 키(`sourceQuote` 등)를 넣으면 `STAT_CHART_PLAN_INVALID`이므로 넣지 않는다.
+- plan 최상위 키는 `capability`, `chart`, `caption`, `sourceConditions`, `newVisualInformation`, 선택 필드 `accessibilityDescription`이다. `accessibilityDescription`에는 그림에 주어진 축 단위와 집단별 자료를 한글 한 줄로 적을 수 있다. 문제에서 계산할 값이나 보기 판정은 쓰지 않는다. 다른 키(`sourceQuote` 등)는 `STAT_CHART_PLAN_INVALID`로 거절한다.
 - `series`는 1~2개다. 두 집단이면 각 series에 `name`이 **반드시** 있어야 하고(14자 이내, 서로 달라야 함, `STAT_SERIES_NAME_REQUIRED`·`STAT_SERIES_INVALID`), 첫 series는 실선·둘째는 점선으로 그려지고 위쪽에 범례가 붙는다. 범례 자리가 좁으면 이름을 짧게(`"한별네"`) 쓰고 두 집단의 정식 이름은 `caption`에 쓴다.
 - **두 집단의 점 구분:** `chart.distinctSeriesMarkers:true`는 첫 집단에 채운 점, 둘째 집단에 빈 원을 쓰고 범례에도 같은 기호를 보인다. 값이 같으면 같은 중앙에 두 기호가 포개져 테두리와 안쪽 점이 함께 보인다. 값·좌표·눈금·선 종류는 그대로다. 두 집단의 `FREQUENCY_POLYGON`에서만 사용할 수 있다(`STAT_DISTINCT_SERIES_MARKERS_INVALID`). 포개진 점에서 한 집단만 강조하거나 서로 다른 강조 모양을 쓰면 강조 대상을 구분할 수 없어 거절한다(`STAT_SERIES_MARKER_AMBIGUOUS_HIGHLIGHT`). 관측기는 점과 범례의 모양·위치 및 포개진 점의 그리기 순서를 확인한다.
 - 같은 계급의 두 값이 다른데 그림 원본에서 두 점의 세로 거리가 11px보다 작으면 `STAT_SERIES_MARKERS_TOO_CLOSE`로 거절한다. 그 그림에서는 기본 실선·점선으로 먼저 실물을 확인한다.
 - **도수 비교**는 계급마다 정수 `frequencies`를 쓴다. `total`은 한 series일 때만 받으므로(`STAT_SERIES_INVALID`) 두 집단의 합계 대조는 그림이 아니라 plan의 `sourceConditions`에 적는다. 히스토그램(`HISTOGRAM`)은 한 집단만 되고(`STAT_HISTOGRAM_ONE_SERIES`), 두 집단은 반드시 `FREQUENCY_POLYGON`이다.
 - **상대도수 비교**는 계급마다 정확한 문자열 `relativeFrequencies`를 쓰고 **각 series의 합이 정확히 1**이어야 한다(아니면 `STAT_RELATIVE_SUM_NOT_ONE`). `yKind`를 생략하면 상대도수가 든 series가 있을 때 `RELATIVE`로 본다. 한 그림에서 `frequencies`와 `relativeFrequencies`를 섞으면 `STAT_SERIES_INVALID`이며, 주어진 도수를 총합으로 나누는 방식은 한 series에서만 쓴다.
 - **누적도수**는 별도 그래프이고 이 capability는 누적도수 그래프를 지원하지 않는다. 누적도수 자료를 도수분포다각형으로 바꿔 그리지 말고 EXEMPT나 UNSUPPORTED로 마무리한다.
-- 계급 경계값 n+1개는 크기가 같고 0 이상이며 12계급 이하다. 도수분포다각형의 양 끝 도수 0인 계급은 엔진이 자동으로 붙이므로 plan에 쓰지 않는다. 가로축 눈금은 두 번째 경계값부터 쓰이므로 첫 경계값은 축 시작으로만 보인다.
+- 계급 경계값 n+1개의 간격은 같고 모든 경계값은 0 이상이며 12계급 이하다. 도수분포다각형의 양 끝 도수 0인 계급은 엔진이 자동으로 붙이므로 plan에 쓰지 않는다. 가로축 눈금은 모든 계급 경계에 찍힌다. `grid:true`일 때 세로 안내선은 두 번째 경계부터 시작한다.
 - 두 series에서는 `showValues`를 쓸 수 없다(`STAT_VALUES_NEED_ONE_SERIES`). 값을 쓸 점은 `highlightPoints:[{"series":1,"class":3,"showValue":true}]`로 그 점만 표시하고 값을 쓴다(선·다른 점에 닿으면 엔진이 라벨을 비켜 놓는다). 나머지 값은 caption이나 풀이 글에서 설명한다.
 - 풀이가 두 집단의 같은 계급(예: 80점 이상)을 짚으면 `highlightClasses:[3,4]`가 두 집단의 그 계급 점을 모두 동그라미로 표시하고, `classSums:[{"series":1,"from":3,"to":4,"label":"6","unit":"명"}]`이 한 집단의 합을 괄호로 묶는다(둘째 집단의 괄호는 점선). 합이 풀이가 묻는 답이면 label을 쓰지 않는다. 한 집단의 점만 강조하려면 `highlightPoints`를 쓴다(tone 1 동그라미, tone 2 큰 점).
 - 라벨이 겹치거나 자리가 모자라면 `STAT_CHART_RENDERED_LAYOUT_FAIL`/`STAT_LABEL_OUT_OF_BOUNDS`/`STAT_LABELS_TOO_CLOSE`이니 제목을 줄이거나 계급 수를 줄인다. 계급 크기가 다르면 `STAT_CLASS_WIDTH_UNEQUAL`, 도수 개수가 계급 수와 다르면 `STAT_FREQUENCY_COUNT_MISMATCH`이다.
