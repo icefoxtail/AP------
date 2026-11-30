@@ -882,7 +882,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q19-solution.svg",
+    "solutionImageAlt": "왼쪽 포물선은 (1,0)에서 x축에 닿은 뒤 (4,9)까지 올라가고, 그 점에서 이어지는 오른쪽 포물선은 (7,0)에서 x축에 닿은 뒤 다시 올라간다.",
+    "solutionImageCaption": "조건을 만족하는 대표적인 경우 k=1, a=6에서 g(x)는 x=4에서 이어지는 두 포물선이고 x축과 x=1, x=7에서 만난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
