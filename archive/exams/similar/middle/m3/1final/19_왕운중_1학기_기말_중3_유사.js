@@ -600,7 +600,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_1학기_기말_중3_유사/q13-solution.plan.json",
+    "solutionImage": "assets/images/19_왕운중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점은 V(−2,−9)이며 x축에서 −4와 0을 지난다. x가 양수인 구간에서 그래프는 x축 위에 있다.",
+    "solutionImageCaption": "경계값 a=9/4일 때 꼭짓점 (−2,−9)에서 올라온 포물선은 원점에 닿고 제4사분면으로 들어가지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
