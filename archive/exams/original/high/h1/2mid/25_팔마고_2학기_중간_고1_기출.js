@@ -955,7 +955,13 @@ window.questionBank = [
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_2학기_중간_고1_기출/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/25_팔마고_2학기_중간_고1_기출/q20-solution.svg",
+    "solutionImageAlt": "두 벤다이어그램에서 영어 학원에 다니는 집합 E와 수학 학원에 다니는 집합 M을 비교한다. 왼쪽은 두 집합이 일부 겹치고 오른쪽은 E가 M 안에 완전히 들어간다. 두 그림 모두 공통 영역만 색칠되어 있다.",
+    "solutionImageCaption": "30명 중 영어 학원 17명과 수학 학원 20명의 겹침이 최소 7명 또는 최대 17명인 양 끝 경우를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 21,
