@@ -1,0 +1,47 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "A에서의 조건",
+        "pieces": [
+          { "lo": null, "hi": { "value": "1/7", "state": "CLOSED" } }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "B에서의 조건",
+        "pieces": [
+          { "lo": { "value": "-2/7", "state": "CLOSED" }, "hi": null }
+        ]
+      },
+      { "kind": "RESULT", "label": "직선의 교차 범위" }
+    ]
+  },
+  "numberLineCaption": { "text": "두 끝점 조건의 공통 범위" },
+  "caption": "A에서 14m−2≤0이고 B에서 14m+4≥0이므로, 직선이 선분 AB를 만나는 범위는 −2/7≤m≤1/7이다.",
+  "accessibilityDescription": "첫 줄은 m이 7분의 1 이하인 범위이고, 둘째 줄은 m이 마이너스 7분의 2 이상인 범위이다. 마지막 줄은 두 끝을 포함하는 공통 구간이다.",
+  "sourceConditions": [
+    {
+      "id": "endpoint-a",
+      "condition": "F_m(A)=14m−2이고 선분과 만나려면 F_m(A)≤0, 즉 m≤1/7",
+      "mappedTo": ["numberLine.rows[0].pieces[0].hi", "numberLine.rows[0].pieces[0].lo"]
+    },
+    {
+      "id": "endpoint-b",
+      "condition": "F_m(B)=14m+4이고 선분과 만나려면 F_m(B)≥0, 즉 m≥−2/7",
+      "mappedTo": ["numberLine.rows[1].pieces[0].lo", "numberLine.rows[1].pieces[0].hi"]
+    },
+    {
+      "id": "boundary-inclusion",
+      "condition": "두 곱의 부호 조건은 등호를 허용하므로 양 끝점도 해집합에 포함",
+      "mappedTo": ["numberLine.rows[0]", "numberLine.rows[1]", "numberLine.rows[2]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG가 보여 주는 m=0의 교차 사례와 달리, A쪽 상한 및 B쪽 하한을 같은 수직선 위에서 비교한다.",
+    "닫힌 끝점 −2/7, 1/7 사이의 공통 허용 구간을 엔진의 RESULT 줄이 계산한다."
+  ]
+}
