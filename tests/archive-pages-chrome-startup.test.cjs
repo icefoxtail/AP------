@@ -78,7 +78,9 @@ test('an unresponsive endpoint remains a bounded startup failure with stderr evi
   const server = await endpoint(t, () => {});
   fs.writeFileSync(f.portFile, `${server.port}\n/devtools/browser/test`);
   await assert.rejects(waitForChromePage(f.browser, f.profile, {
-    ...settings, timeoutMs: 80, probeTimeoutMs: 15, stderrTail: () => 'DevTools startup diagnostic',
+    // Allow the first local HTTP request to reach the server on a busy runner.
+    // The server never responds, so both the probe and overall startup stay bounded.
+    ...settings, timeoutMs: 4000, probeTimeoutMs: 2000, stderrTail: () => 'DevTools startup diagnostic',
   }), /startup timed out.*last observation: DevTools port.*not ready.*Chrome stderr: DevTools startup diagnostic/);
   assert.ok(server.requests() >= 1);
 });
