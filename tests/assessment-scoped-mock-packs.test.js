@@ -160,4 +160,19 @@ for (const pack of data.packs.filter((p) => p.questions.some((q) => q._scopeId))
 
 console.log(`OPEN notice (not a failure): ${openItems.length} item(s) await a catalog unit judgment (registration/re-review or scope decision)`);
 for (const item of openItems) console.log(`  OPEN ${item}`);
+{
+  const core = require('../archive/assessment/assessment-pack-core.js');
+  const packs = [
+    { id: 'DIAG_H1', grade: '고1' },
+    { id: 'SUB_1SEM_H1_SAMPLE', grade: '고11' },
+    { id: 'SUB_1SEM_H2_SAMPLE', grade: '고12' },
+    { id: 'LEGACY_SAMPLE', grade: '13' },
+  ];
+  const grades = packs.map(core.assignGrade);
+  if (grades.join(',') !== '고1,고1,고2,고3' ||
+      core.filterPacks(packs, { grade: '고1' }).length !== 2 ||
+      core.filterPacks(packs, { grade: '고2' })[0] !== packs[2] ||
+      core.filterPacks(packs, { grade: '고13' })[0] !== packs[3] ||
+      packs[1].grade !== '고11') throw new Error('학년 표시·필터가 기존 평가팩과 일치하지 않습니다.');
+}
 console.log(`assessment-scoped-mock-packs.test.js: OK (범위 ${config.scopes.length}개, 팩 ${scopedPackCount}개, 문항 ${scopedQuestionCount}개)`);

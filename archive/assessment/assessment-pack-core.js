@@ -28,13 +28,15 @@
   }
   function filterPacks(packs, { category, grade, count, query } = {}) {
     const needle = String(query || '').trim().toLowerCase();
+    const selectedGrade = assignGrade({ grade });
     return (packs || []).filter((pack) => {
       if (category && pack.category !== category) return false;
-      if (grade && pack.grade !== grade) return false;
+        const packGrade = assignGrade(pack);
+        if (selectedGrade && packGrade !== selectedGrade) return false;
       if (count && String(pack.questionCount) !== count) return false;
       if (!needle) return true;
       return [
-        pack.title, pack.category, pack.grade, pack.unitLabel, pack.unitKey, pack.scopeLabel,
+        pack.title, pack.category, packGrade, pack.grade, pack.unitLabel, pack.unitKey, pack.scopeLabel,
         (pack.scopeUnits || []).join(' '), pack.purpose,
       ].join(' ').toLowerCase().includes(needle);
     });
@@ -87,7 +89,10 @@
   // 팩 번호에 학년이 들어 있다(M1=중1, H2=고2). pack.grade는 '고11'처럼 학기가 붙은 표시라서 반 학년과 맞지 않는다.
   function assignGrade(pack) {
     const match = /(?:^|_)([MH])([123])(?:_|$)/.exec(String(pack?.id || ''));
-    return match ? (match[1] === 'M' ? '중' : '고') + match[2] : String(pack?.grade || '');
+    if (match) return (match[1] === 'M' ? '중' : '고') + match[2];
+    const grade = String(pack?.grade ?? '').trim();
+    const highSchool = /^(?:고\s*)?1([123])$/.exec(grade);
+    return highSchool ? '고' + highSchool[1] : grade;
   }
   function assignItem(pack) {
     return {

@@ -15,7 +15,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
-  const CORE_SRC = "assessment/assessment-pack-core.js?v=20261119-pack-core-1";
+  const CORE_SRC = "assessment/assessment-pack-core.js?v=20261130-pack-grade-1";
   const PACK_SOURCES = [
     { src: "assessment/assessment-packs-1sem.generated.js", required: true },
     { src: "assessment/assessment-packs-2sem-final-mock.generated.js", required: false },
@@ -106,7 +106,8 @@
     const Core = root.AssessmentPackCore;
     const id = esc(pack.id);
     const scope = Core.plainScopeText(pack.scopeLabel || pack.unitLabel) || "범위 확인 필요";
-    const grade = pack.grade ? `<span class="qk-pack-badge is-grade"${GRADE_COLORED.has(pack.grade) ? ` data-grade="${esc(pack.grade)}"` : ""}>${esc(pack.grade)}</span>` : "";
+    const packGrade = Core.assignGrade(pack);
+    const grade = packGrade ? `<span class="qk-pack-badge is-grade"${GRADE_COLORED.has(packGrade) ? ` data-grade="${esc(packGrade)}"` : ""}>${esc(packGrade)}</span>` : "";
     const course = pack.courseLabel ? `<span class="qk-pack-badge">${esc(pack.courseLabel)}</span>` : "";
     const dx = difficultyChips(pack.difficultyMix);
     const btn = (action, label, extra = "") => `<button type="button" class="qk-pack-btn${extra}" data-qp="${action}" data-pack-id="${id}">${label}</button>`;
@@ -136,7 +137,7 @@
       return '<div class="callout qk-packs-state"><p role="alert">평가지 목록을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.</p><button type="button" class="qk-pack-btn" data-qp="retry">다시 시도</button></div>';
     }
     const tabs = tabList();
-    const grades = [...new Set(state.packs.map((pack) => pack.grade).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
+    const grades = [...new Set(state.packs.map(root.AssessmentPackCore.assignGrade).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
     const tabMarkup = `<div class="qk-seg qk-packs-tabs" role="group" aria-label="평가지 종류">${tabs.map((tab) =>
       `<button type="button" class="qk-seg-btn" data-qp="tab" data-category="${esc(tab.key)}" aria-pressed="${tab.key === state.category}">${esc(tab.label)}</button>`).join("")}</div>`;
     const filter = `<div class="qk-packs-filter">

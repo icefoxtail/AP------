@@ -389,7 +389,7 @@ body.archive2-assessment .exam-card.is-active .card-actions { padding: 0 21px 19
 
   <script src="assessment-packs-1sem.generated.js"></script>
   <script src="assessment-packs-2sem-final-mock.generated.js"></script>
-  <script src="assessment-pack-core.js?v=20261119-pack-core-1"></script>
+  <script src="assessment-pack-core.js?v=20261130-pack-grade-1"></script>
   <script>
     const MOCK_CATEGORY = AssessmentPackCore.MOCK_CATEGORY;
     const BASE_DATA = window.APMATH_ASSESSMENT_PACKS_1SEM || { packs: [], sourceSummary: {} };
@@ -457,7 +457,7 @@ body.archive2-assessment .exam-card.is-active .card-actions { padding: 0 21px 19
         });
       });
 
-      const grades = [...new Set(packs.map((pack) => pack.grade).filter(Boolean))]
+      const grades = [...new Set(packs.map(AssessmentPackCore.assignGrade).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, 'ko'));
       document.getElementById('grade').innerHTML = '<option value="">전체 학년</option>' +
         grades.map((grade) => `<option value="${escapeHTML(grade)}">${escapeHTML(grade)}</option>`).join('');
@@ -492,8 +492,9 @@ body.archive2-assessment .exam-card.is-active .card-actions { padding: 0 21px 19
     }
 
     function renderMeta(pack) {
+      const grade = AssessmentPackCore.assignGrade(pack);
       return [
-        `<span class="meta-badge primary"${GRADE_COLORED.has(pack.grade) ? ` data-grade="${escapeHTML(pack.grade)}"` : ''}>${escapeHTML(pack.grade || '학년 미정')}</span>`,
+        `<span class="meta-badge primary"${GRADE_COLORED.has(grade) ? ` data-grade="${escapeHTML(grade)}"` : ''}>${escapeHTML(grade || '학년 미정')}</span>`,
         `<span class="meta-badge">${escapeHTML(pack.questionCount || 0)}문항</span>`,
         pack.courseLabel ? `<span class="meta-badge">${escapeHTML(pack.courseLabel)}</span>` : '',
       ].filter(Boolean).join('');
