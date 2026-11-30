@@ -338,7 +338,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_기말_중3_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "호 AB의 중심각 110도와 두 접선 사이 각 70도를 도형에 표시하였다.",
+    "solutionImageCaption": "해설: 호 AB의 중심각 110도와 두 접선 사이 각 70도.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -387,7 +392,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/24_연향중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_기말_중3_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/24_연향중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "반지름 8과 접선 PT=8√3를 도형에 표시하였다.",
+    "solutionImageCaption": "해설: 반지름 8과 접선 PT=8√3.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
