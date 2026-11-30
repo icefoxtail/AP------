@@ -620,7 +620,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q14-solution.svg",
+    "solutionImageAlt": "원점 O를 중심으로 하는 원이 있고, 원 위의 왼쪽에 A, 오른쪽에 C가 있다. A를 지나 위쪽으로 비스듬히 뻗은 직선이 원과 만나는 점 B가 표시되어 있고, B와 C, A와 C를 잇는 선분이 그려져 삼각형 ABC를 이룬다.",
+    "solutionImageCaption": "해설: 원점 O를 중심으로 하는 원 위의 두 점 A, C와, 점 A를 지나는 직선이 원과 다시 만나는 점 B를 이어 삼각형 ABC를 나타낸 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -988,6 +993,11 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q23-problem.plan.json",
     "image": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q23-problem.svg",
     "imageAlt": "정사각형 OABC와 직선 y=tx로 나누어진 두 영역 중 점 A를 포함하는 영역.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q23-solution.svg",
+    "solutionImageAlt": "정사각형 OABC가 원점을 지나는 두 기울기의 반직선으로 나뉘는 두 대표 사례를 면색 없이 보여 준다. 더 가파른 선은 윗변, 완만한 선은 오른쪽 변을 통과한다.",
+    "solutionImageCaption": "정사각형 OABC 위에 t가 작은 경우와 큰 경우의 두 경계 직선을 겹쳐 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q23-solution.plan.json"
   }
 ];
