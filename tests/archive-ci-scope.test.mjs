@@ -199,6 +199,8 @@ test('long native suites retain bounded identical full and scoped budgets withou
   }
   assert.equal(registry.find(command=>command.args.includes('tests/archive-pr-native-preview.test.mjs')).timeout,300000);
   assert.equal(registry.find(command=>command.args.includes('tests/archive-changed-uid-consumer-approval.test.mjs')).timeout,300000);
+  assert.equal(registry.find(command=>command.args.includes('tests/archive-m2s1-current-definition-application.test.mjs')).timeout,300000);
+  assert.equal(registry.find(command=>command.args.includes('tests/archive-m2s1-prerequisite-existing-application.test.mjs')).timeout,300000);
   const lineage = registry.find(command => command.args.includes('tests/archive-reviewed-pack-version-lineage-companions.test.mjs'));
   assert.equal(lineage?.timeout, 900000);
   assert.ok(registry.filter(command => command !== lineage).every(command=>Number.isSafeInteger(command.timeout)&&command.timeout>0&&command.timeout<=300000));
@@ -225,6 +227,8 @@ test('the production test registry retains its P2/P3 additions and supplies the 
     'tests/archive-pages-release-identity.test.mjs', 'tests/archive-pr-native-preview.test.mjs', 'tests/archive-main-meta-batch-replay.test.mjs',
     'tests/archive-native-proposal-v3.test.js', 'tests/archive-reviewed-native-scope-fields.test.mjs',
     'tests/archive-changed-uid-consumer-approval.test.mjs', 'tests/archive-reviewed-pack-version-lineage-companions.test.mjs',
+    'tests/archive-m2s1-current-definition-application.test.mjs',
+    'tests/archive-m2s1-prerequisite-existing-application.test.mjs',
     'tests/archive-reviewed-native-retained-fields.test.js', 'tests/archive-reviewed-native-parent.test.mjs',
     'tests/archive-native-replay-registry-context.test.mjs'];
   for (const file of requiredRegistrationContracts) {
@@ -236,6 +240,9 @@ test('the production test registry retains its P2/P3 additions and supplies the 
   const registration = selectTechnicalCommands(classifyPaths(['tools/ci/archive-registration-writer.mjs']), registry);
   const output = selectTechnicalCommands(classifyPaths(['archive/engine.html']), registry);
   assert.ok(!output.some(command => command.args.some(arg => ['tests/archive-changed-uid-consumer-approval.test.mjs', 'tests/archive-reviewed-pack-version-lineage-companions.test.mjs'].includes(arg))));
+  for (const file of ['tests/archive-m2s1-current-definition-application.test.mjs', 'tests/archive-m2s1-prerequisite-existing-application.test.mjs']) {
+    assert.ok(!output.some(command => command.args.includes(file)), file);
+  }
   for (const commands of [meta, registration, output]) {
     assert.ok(commands.length > 0 && commands.length < registry.length);
     assert.ok(!commands.some(command => command.args.some(arg => /^(?:apmath\/playground\/|tests\/eie-|tests\/dashboard-)/.test(arg))));
