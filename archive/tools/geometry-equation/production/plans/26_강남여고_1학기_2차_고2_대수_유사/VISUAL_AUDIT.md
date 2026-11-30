@@ -62,7 +62,9 @@
 3. 렌더 전후 기능 불일치·라벨 오류는 `ENGINE_CAPABILITY_PENDING`으로 qid/정확한 누락 기능을 기록한다. 검증 전엔 시각 PASS나 게시 완료를 선언하지 않는다.
 4. 정상 검증 후에만 draft 해제·병합·두 공식 폴더 원격 전체 Git blob SHA 일치를 확인한다.
 
-## 재개 실행 검증 (2026-11-30, 최신 main `e8d4f23b123c7f9e5be83ca14d1e276904181d15`)
+## 재개 실행 검증 (2026-11-30, 실행 기준 main `e8d4f23b123c7f9e5be83ca14d1e276904181d15`)
+
+- 후속 최신 main `8d084988c804f1f7917947018d87adfb48aee8d8`까지의 변경 파일을 `git diff --name-status`로 재확인: 이 시험지의 JS·기존 plan·지침 및 본 PR 3개 경로 변경 **0건**. 신규 병합은 다른 학년·시험지 폴더만 건드렸다.
 
 - #3873 제출물 3파일은 #3342의 13개 신규 JSON과 파일 단위로 **겹치지 않음**을 다시 확인했다. 최초 감사의 디스크 실패와 lint·렌더 `NOT_RUN`은 당시 기록으로 보존한다. 후속 실행에서는 임시 체크아웃과 공식 `production/setup-spikes.mjs`의 잠금 의존성을 이용하여 같은 PR의 금당고 q05-S 공식 shallow **1/1 PASS**, full **1/1 PASS**를 얻었다. 이 강남여고 폴더에는 신규 실행 plan이 없으므로 강남여고 측 lint 분모는 0개다.
 - 후속 공식 렌더 시도 결과는 `ARCHIVE_PREFLIGHT_FAIL`(Chromium 실행 파일 부재), 설치 경로의 CDN HTTP 403. 이 시험지의 #3342 도형 6개는 변경하지 않았고 해당 원 PR의 렌더·패리티를 대신 검증한 것이 아니다. 이 시험지 SVG/PNG·PC·390px·A4·DRAWN_FEATURE_PARITY는 **NOT_RUN**이다.
