@@ -75,7 +75,7 @@
 ## 형식·수학·패리티 및 완료 경계
 
 - 두 학교 신규 공식 실행형 JSON **32개**(대도13, 창포19), `EXEMPT` 더미·레거시 `SOURCE_*` skeleton 제외. 합산 **R12/B20/E64/BLOCKED4 = 100축**. 차단 4축은 대도 q18-P·q21-P, 창포 q16-P·q16-S다.
-- 정적 원문 대조: 신규 32개 계획의 `sourceQuote` **32/32건** 원본 JS `content` 문자열 정확 포함; `sourceConditions[].mappedTo` **101/101개** 존재 경로 확인; 선분 endpoint 누락 **0건**. 포물선 계수·점 좌표 대입, 연결, 타일 3×2 배치·2cm 치수, 문제축 답 숫자 표시 여부를 도면 데이터로 대조했다. 정적 DRAWN_FEATURE_PARITY 점검은 완료했으나, 도면 실물의 크기·라벨 위치·시각 가독성은 미검증이므로 **렌더 패리티 PASS가 아니다**.
+- 정적 원문 대조: 신규 32개 계획의 `sourceQuote` **32/32건** 원본 JS `content` 문자열 정확 포함; `sourceConditions[].mappedTo` **104/104개** 존재 경로 확인(대도 38·창포 66); 정적 그래프 선분 endpoint **52/52개** 존재. 포물선 계수·점 좌표 대입, 연결, 타일 3×2 배치·2cm 치수, 문제축 답 숫자 표시 여부를 도면 데이터로 대조했다. 정적 DRAWN_FEATURE_PARITY 점검은 완료했으나, 도면 실물의 크기·라벨 위치·시각 가독성은 미검증이므로 **렌더 패리티 PASS가 아니다**.
 - 공식 `plan-lint.cjs --shallow` **OK 32 / FAIL 0 / SKIP 0**, 공식 `plan-lint.cjs` full **OK 32 / FAIL 0 / SKIP 0**. 최초 full 시도는 `Noto Sans KR` 의존성 누락으로 실패했으며, 공식 `production/setup-spikes.mjs`를 실행해 임시 글꼴·라이브러리 의존성을 설치한 후 full을 재수행해 32/32 통과했다. 설치 결과의 렌더 qualification도 **NOT_RUN**이고 이번 lint 결과를 렌더 검증으로 해석하지 않는다.
 - 수학 검산은 50문항 중 **49문항 독립 확정, 창포 q16 한 문항 원그림 경계 근거 부족으로 보류**. 해당 문항의 P·S 두 축은 명시적으로 BLOCKED이고 정답 번호의 조건부 대수 계산만 기재했다. 대도 q18·q21 원자료/엔진 부족 역시 각각 BLOCKED P축이다.
 - 현행 JS의 `image`가 없는 필수 그림은 이 계획이 생성·연결한 것이 아니다. 학생 화면 SVG 생성·연결·PNG·PC·390px·A4·인쇄·게시: **NOT_RUN / OPEN**. 후속 렌더 담당은 차단 4축의 부족한 원그림·수학 근거를 먼저 해결해야 한다. 이번 회차에서 원본 JS·기존 SVG·PNG·레거시·Windows 큐는 변경하지 않았다.
