@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {upgradeSvgAccessibility,verifySvgAccessibilityUpgrade} from './svg-accessibility-v1.mjs';
+import {replaceSvgAccessibility,upgradeSvgAccessibility,verifySvgAccessibilityUpgrade} from './svg-accessibility-v1.mjs';
 import {upgradeBatch} from '../ops/svg-m1/upgrade-svg-accessibility.mjs';
 
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -50,6 +50,75 @@ test('stale hashes, existing metadata, dynamic styling and changed output fail c
   assert.throws(()=>verifySvgAccessibilityUpgrade(before,changed,result.certificate),/CERTIFICATE_MISMATCH/);
   const forged=structuredClone(result.certificate);forged.preservation.bodySha256='0'.repeat(64);
   assert.throws(()=>verifySvgAccessibilityUpgrade(before,result.svg,forged),/CERTIFICATE_MISMATCH/);
+});
+
+const expectedTitle = '도수분포다각형';
+const expectedDescription = '계급별 도수를 이은 점 & 선으로 나타낸 그래프이다.';
+const replacement = {
+  expectedTitle,
+  expectedDescription,
+  title: '상대도수 분포 다각형',
+  description: '계급별 상대도수의 점 <연결>과 두 집단의 비교를 나타낸다.',
+};
+const metadataText = {
+  title: expectedTitle,
+  description: expectedDescription.replace('&', '&amp;'),
+};
+const existing = () => Buffer.from(fixture().toString('utf8')
+  .replace("role='presentation' aria-labelledby='old'", 'role="img" aria-labelledby="visual-title visual-desc"')
+  .replace('<g transform=', '<desc id="visual-desc">' + metadataText.description +
+    '</desc>\r\n<!-- preserve inter-tag bytes -->\r\n<title id="visual-title">' + metadataText.title + '</title>\r\n<g transform='));
+const replace = (before, options = {}) =>
+  replaceSvgAccessibility(before, { expectedSha256: sha(before), ...replacement, ...options });
+
+test('replacement preserves every original byte outside the two existing text ranges', () => {
+  const before = existing();
+  const original = Buffer.from(before);
+  const { svg, certificate } = replace(before);
+  const expected = Buffer.from(original.toString('utf8')
+    .replace(metadataText.title, replacement.title)
+    .replace(metadataText.description, replacement.description.replace('<연결>', '&lt;연결&gt;')));
+  assert.deepEqual(before, original);
+  assert.deepEqual(svg, expected);
+  assert.equal(certificate.transformation, 'REPLACE_ROOT_ACCESSIBILITY_TEXT_ONLY');
+  assert.equal(certificate.preservation.outsideMetadataText.length, 3);
+  assert.equal(certificate.preservation.outsideMetadataTextBytesUnchanged, true);
+  assert.equal(certificate.actualRenderRun, false);
+  assert.equal(verifySvgAccessibilityUpgrade(before, svg, certificate).status, 'METADATA_ONLY_VERIFIED');
+  assert.throws(() => convert(before), /METADATA_ALREADY_PRESENT/);
+
+  const changed = Buffer.from(svg.toString('utf8').replace('L24.500 42', 'L24.500 43'));
+  assert.throws(() => verifySvgAccessibilityUpgrade(before, changed, certificate), /CERTIFICATE_MISMATCH/);
+  const forged = structuredClone(certificate);
+  forged.preservation.outsideMetadataText[1].sha256 = '0'.repeat(64);
+  assert.throws(() => verifySvgAccessibilityUpgrade(before, svg, forged), /CERTIFICATE_MISMATCH/);
+});
+
+test('replacement rejects mismatched input and noncanonical accessibility structure', () => {
+  const before = existing();
+  assert.throws(() => replace(before, { expectedSha256: '0'.repeat(64) }), /INPUT_SHA_MISMATCH/);
+  assert.throws(() => replace(before, { expectedDescription: '다른 설명' }), /EXISTING_TEXT_MISMATCH/);
+  assert.throws(() => replace(before, { expectedTitle: undefined }), /INVALID_TEXT/);
+  assert.throws(() => replace(before, { title: replacement.title + '\uFFFF' }), /INVALID_TEXT/);
+  assert.throws(() => replace(before, { description: 'debug 그래프를 비교하는 그림이다.' }), /SVG_INTERNAL_STUDENT_TEXT_FORBIDDEN/);
+  const invalid = [
+    ['role="img"', 'role="presentation"', /ROOT_ACCESSIBILITY_MISMATCH/],
+    ['visual-title visual-desc', 'visual-desc visual-title', /ROOT_ACCESSIBILITY_MISMATCH/],
+    ['aria-labelledby=', 'aria-label="별도 제목" aria-labelledby=', /CONFLICTING_ROOT_ARIA/],
+    ['xmlns="http://www.w3.org/2000/svg"', 'xmlns="urn:other"', /ROOT_ACCESSIBILITY_MISMATCH/],
+    ['<title id="visual-title">', '<title id="visual-title" class="extra">', /METADATA_STRUCTURE_UNSUPPORTED/],
+    ['<title id="visual-title">', '<title id="visual-title"><g/>', /EXISTING_TEXT_MISMATCH/],
+    ['<title id="visual-title">', '<title id="visual-title"><!-- hidden -->', /EXISTING_TEXT_MISMATCH/],
+    ['<title id="visual-title">', '<title id="visual-title"><![CDATA[숨김]]>', /EXISTING_TEXT_MISMATCH/],
+    ['<title id="visual-title">', '<title id="visual-title"></title><title id="visual-title">', /METADATA_STRUCTURE_UNSUPPORTED/],
+    ['<title id="visual-title">', '<g><title id="visual-title">', /METADATA_STRUCTURE_UNSUPPORTED/],
+    ['id="segment"', 'id="visual-title"', /DUPLICATE_ID/],
+    ['id="segment"', 'id="visual&#45;title"', /ID_ENCODING_UNSUPPORTED/],
+    ['<g transform=', '<style>svg{visibility:hidden}</style><g transform=', /DYNAMIC_RENDERING_UNSUPPORTED/],
+  ];
+  for (const [original, changed, error] of invalid) {
+    assert.throws(() => replace(Buffer.from(before.toString('utf8').replace(original, changed))), error, changed);
+  }
 });
 
 function batchFixture(t){
