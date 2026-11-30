@@ -10,7 +10,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { buildPagesSite } from "../tools/build-archive-pages-site.mjs";
 import { META_FILE, SHARD_DIR, questionMetadataText, splitMetadataFile } from "../archive/tools/meta-foundation/question-metadata-format.mjs";
-import { computeReleaseIdentity, compareReleaseIdentity, sealReleaseReceipt, validateReleaseIdentity,
+import { computeReleaseIdentity, prepareReleasePackage, compareReleaseIdentity, sealReleaseReceipt, validateReleaseIdentity, verifyReleasePackageReport,
   isArchiveValidatorPath, RELEASE_RECEIPT } from "../tools/ci/archive-pages-release-identity.mjs";
 import { decideDeployNeeded, latestSuccessfulDeploymentSha, probe, receiptUrl, readLiveReceipt } from "../tools/ci/archive-pages-deploy-needed.mjs";
 
@@ -45,6 +45,79 @@ function fixture(t) {
   const live = value => ({ ...value, releaseGate: "RELEASE_GATE_PASS" });
   return { root, git, put, commit, sha, identity, live, manifest };
 }
+
+test("staging a prepared package produces the same report as the standalone builder", async t => {
+  const f = fixture(t);
+  const release = await prepareReleasePackage({ sourceRoot: f.root, registeredMainSHA: f.sha });
+  assert.equal(fs.existsSync(path.join(f.root, "_site")), false);
+  const staged = await release.stage();
+  const standalone = await buildPagesSite({ sourceRoot: f.root, manifest: f.manifest });
+  assert.deepEqual(staged, standalone);
+  assert.equal(release.identity.totalBytes, staged.totalBytes);
+  assert.equal(release.identity.fileCount, staged.fileCount);
+  assert.equal(fs.readFileSync(path.join(f.root, "_site/archive/data/meta.json"), "utf8"),
+    '{"uids":["uid-a"],"title":"original"}\n');
+});
+
+test("staging a prepared package checks the registered source again before writing", async t => {
+  const f = fixture(t);
+  const release = await prepareReleasePackage({ sourceRoot: f.root, registeredMainSHA: f.sha });
+  f.put("archive/runtime.js", "window.runtime = 2;\n");
+  await assert.rejects(release.stage(), /registered tracked files changed/);
+  assert.equal(fs.existsSync(path.join(f.root, "_site")), false);
+});
+
+test("package probe stages only a release allowed to proceed", async t => {
+  const f = fixture(t);
+  const identityFile = path.join(f.root, "evidence/identity.json");
+  const packageReport = path.join(f.root, "evidence/package.json");
+  const args = ["--identity-file", identityFile, "--package-report", packageReport];
+  const input = { args, sourceRoot: f.root, env: { GITHUB_REPOSITORY: "owner/repo" } };
+  const current = await f.identity();
+  const missing = async () => { throw new Error("live receipt unavailable"); };
+
+  const noop = await probe({ ...input, readLive: async () => f.live(current) });
+  assert.equal(noop.status, "NO_OP");
+  assert.equal(fs.existsSync(packageReport), false);
+  assert.equal(fs.existsSync(path.join(f.root, "_site")), false);
+
+  const blocked = await probe({ ...input, readLive: missing, fetchedMainSha: () => "a".repeat(40) });
+  assert.equal(blocked.status, "BLOCKED");
+  assert.equal(fs.existsSync(packageReport), false);
+  assert.equal(fs.existsSync(path.join(f.root, "_site")), false);
+
+  const changed = await probe({ ...input, readLive: missing, fetchedMainSha: () => f.sha });
+  assert.equal(changed.status, "VALIDATE");
+  assert.equal(changed.packageStage, "staged");
+  assert.deepEqual(JSON.parse(fs.readFileSync(identityFile, "utf8")), current);
+  const proof = { sourceRoot: f.root, registeredMainSHA: f.sha, identityFile, packageReport };
+  const report = verifyReleasePackageReport(proof);
+  assert.equal(report.fileCount, current.fileCount);
+  assert.equal(fs.readFileSync(path.join(f.root, "_site/index.html"), "utf8"), "<title>Student site</title>");
+  fs.writeFileSync(packageReport, JSON.stringify({ ...report, fileCount: report.fileCount + 1 }));
+  assert.throws(() => verifyReleasePackageReport(proof), /does not match the probed registered identity/);
+  fs.unlinkSync(packageReport);
+  assert.throws(() => verifyReleasePackageReport(proof), { code: "ENOENT" });
+});
+
+test("the package probe records a staging failure without a successful package", async t => {
+  const f = fixture(t);
+  const identityFile = path.join(f.root, "evidence/identity.json");
+  const packageReport = path.join(f.root, "evidence/package.json");
+  const current = await f.identity();
+  const result = await probe({
+    args: ["--identity-file", identityFile, "--package-report", packageReport],
+    sourceRoot: f.root,
+    env: { GITHUB_REPOSITORY: "owner/repo" },
+    fetchedMainSha: () => f.sha,
+    readLive: async () => { throw new Error("live receipt unavailable"); },
+    preparePackage: async () => ({ identity: current, stage: async () => { throw new Error("staging copy failed"); } }),
+  });
+  assert.equal(result.needed, true);
+  assert.equal(result.packageStage, "failed");
+  assert.equal(result.packageStageReason, "staging copy failed");
+  assert.equal(fs.existsSync(packageReport), false);
+});
 
 test("content identity reuses a successful release after an unrelated main commit and on every event", async t => {
   const f = fixture(t), initial = await f.identity();

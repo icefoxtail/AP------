@@ -149,7 +149,7 @@ test("real workflow gate only accepts Archive skips with explicit matching proof
   const skipped = { ...base, ...Object.fromEntries(reused.map(id => [id, { outcome: "skipped" }])) };
   assert.equal(run("false", skipped).status, 0, "verified identical Archive inputs permit only declared skips");
   for (const uncertain of ["true", "", "unknown"]) assert.equal(run(uncertain, skipped).status, 1, `no proof for ${uncertain}`);
-  for (const failed of ["identity", "registered", "image_order", "worker_order", "snapshot_guard", "selection_tests"]) {
+  for (const failed of ["identity", "registered", "pages_build", "image_order", "worker_order", "snapshot_guard", "selection_tests"]) {
     const result = run("false", { ...base, [failed]: { outcome: "failure", conclusion: "success" } });
     assert.equal(result.status, 1, `${failed}: continue-on-error conclusion cannot mask the failed outcome`);
   }
@@ -163,7 +163,32 @@ test("identity process crashes still collect diagnostics, and its real failure s
   assert.equal(identity.continueOnError, true);
   assert.ok(gateRequired.includes("identity"));
   assert.match(workflow, /needed: \$\{\{ steps\.identity\.outputs\.needed \|\| 'true' \}\}/);
-  assert.match(steps.find(step => step.id === "pages_build").text, /steps\.identity\.outputs\.needed != 'false'/);
+  const packageStep = steps.find(step => step.id === "pages_build");
+  assert.match(packageStep.text, /steps\.identity\.outputs\.needed != 'false'/);
+  assert.match(packageStep.text, /steps\.identity\.outputs\.blocked != 'true'/);
+  assert.match(packageStep.text, /--verify-package-report/);
+});
+
+test("workflow verifies a staged report, falls back only if unprepared, and stops on staging failure", t => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "pages-build-step-"));
+  t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+  const script = 'node() { printf "node %s\\n" "$*"; return "$NODE_EXIT"; }\n' +
+    blockScript(steps.find(step => step.id === "pages_build").text);
+  const run = (stage, nodeExit = 0) => spawnSync("bash", ["-c", script], {
+    cwd: repo, encoding: "utf8", env: { ...process.env, PACKAGE_STAGE: stage,
+      NODE_EXIT: String(nodeExit), REGISTERED_MAIN_SHA: "a".repeat(40),
+      RELEASE_EVIDENCE_DIR: directory, GITHUB_WORKSPACE: directory },
+  });
+  const staged = run("staged");
+  assert.equal(staged.status, 0, staged.stderr);
+  assert.match(staged.stdout, /node tools\/ci\/archive-pages-release-identity\.mjs --verify-package-report/);
+  assert.equal(run("staged", 1).status, 1, "report verification failure must survive tee");
+  const fallback = run("unprepared");
+  assert.equal(fallback.status, 0, fallback.stderr);
+  assert.match(fallback.stdout, /node tools\/build-archive-pages-site\.mjs --root/);
+  const failed = run("failed");
+  assert.equal(failed.status, 1);
+  assert.doesNotMatch(failed.stdout, /^node /m);
 });
 
 // Probe failures request validation on every event; reusable content identities are exercised in

@@ -800,6 +800,7 @@ export async function buildPagesSite({
   reportPath = null,
   manifestPath = DEFAULT_MANIFEST,
   manifest: suppliedManifest = null,
+  preparedPlan = null,
 } = {}) {
   const root = fs.realpathSync(path.resolve(sourceRoot));
   const output = path.resolve(outputDir);
@@ -815,9 +816,11 @@ export async function buildPagesSite({
     if (error.code !== 'ENOENT') throw error;
   }
   if (reportPath && isInside(output, path.resolve(reportPath))) fail('package report must be outside _site');
-  const { entries, totalBytes, maxBytes, buildOnly, sizeSummary, versionStamp, catalogShards } = await planPagesSiteWithShards({
+  const plan = preparedPlan || await planPagesSiteWithShards({
     sourceRoot: root, manifestPath, manifest: suppliedManifest,
   });
+  if (plan.root !== root) fail('prepared package uses a different source root');
+  const { entries, totalBytes, maxBytes, buildOnly, sizeSummary, versionStamp, catalogShards } = plan;
   if (totalBytes >= maxBytes) {
     const error = new Error(`Archive Pages package: selected site is ${totalBytes} bytes; must be below the ${maxBytes}-byte Pages limit`);
     error.sizeSummary = sizeSummary;
@@ -884,22 +887,25 @@ function parseArgs(args) {
   return options;
 }
 
+export function printPackageReport(result) {
+  console.log(`Archive Pages site staged: ${result.fileCount} files, ${result.totalBytes} bytes (${result.totalMiB} MiB).`);
+  console.log(formatPackageSummary(result));
+  if (result.buildOnlyInputs.length)
+    console.log(`Digest-verified but not shipped (no page fetches them): ${result.buildOnlyInputs.length} files, ${(result.buildOnlyInputs.reduce((sum, item) => sum + item.bytes, 0) / 1_000_000).toFixed(1)} MB.`);
+  if (result.catalogShards?.status === 'BUILT')
+    console.log(`Catalog shards: ${result.catalogShards.shardCount} shards, ${result.catalogShards.recordCount} records, ${(result.catalogShards.bytes / 1_000_000).toFixed(1)} MB (no screen reads them yet).`);
+  if (result.versionStamp?.pages)
+    console.log(`Cache versions stamped: ${result.versionStamp.references} local script/style references in ${result.versionStamp.pages} pages (${result.versionStamp.skippedBound} byte-bound pages left as written).`);
+  if (result.minifiedFileCount)
+    console.log(`Compacted ${result.minifiedFileCount} runtime JSON files (whitespace only), saving ${(result.minifiedSavedBytes / 1_000_000).toFixed(1)} MB.`);
+  // Early warning only (never a failure): the release is still valid, but the next large addition may not fit.
+  if (result.headroomBytes < HEADROOM_WARNING_BYTES)
+    console.log(`::warning title=Pages size headroom::Pages package has only ${(result.headroomBytes / 1_000_000).toFixed(1)} MB below the ${result.maxBytes}-byte limit (warning threshold ${HEADROOM_WARNING_BYTES / 1_000_000} MB). Reduce or externalize bulk data before the next large content batch.`);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const result = await buildPagesSite(parseArgs(process.argv.slice(2)));
-    console.log(`Archive Pages site staged: ${result.fileCount} files, ${result.totalBytes} bytes (${result.totalMiB} MiB).`);
-    console.log(formatPackageSummary(result));
-    if (result.buildOnlyInputs.length)
-      console.log(`Digest-verified but not shipped (no page fetches them): ${result.buildOnlyInputs.length} files, ${(result.buildOnlyInputs.reduce((sum, item) => sum + item.bytes, 0) / 1_000_000).toFixed(1)} MB.`);
-    if (result.catalogShards?.status === 'BUILT')
-      console.log(`Catalog shards: ${result.catalogShards.shardCount} shards, ${result.catalogShards.recordCount} records, ${(result.catalogShards.bytes / 1_000_000).toFixed(1)} MB (no screen reads them yet).`);
-    if (result.versionStamp?.pages)
-      console.log(`Cache versions stamped: ${result.versionStamp.references} local script/style references in ${result.versionStamp.pages} pages (${result.versionStamp.skippedBound} byte-bound pages left as written).`);
-    if (result.minifiedFileCount)
-      console.log(`Compacted ${result.minifiedFileCount} runtime JSON files (whitespace only), saving ${(result.minifiedSavedBytes / 1_000_000).toFixed(1)} MB.`);
-    // Early warning only (never a failure): the release is still valid, but the next large addition may not fit.
-    if (result.headroomBytes < HEADROOM_WARNING_BYTES)
-      console.log(`::warning title=Pages size headroom::Pages package has only ${(result.headroomBytes / 1_000_000).toFixed(1)} MB below the ${result.maxBytes}-byte limit (warning threshold ${HEADROOM_WARNING_BYTES / 1_000_000} MB). Reduce or externalize bulk data before the next large content batch.`);
+    printPackageReport(await buildPagesSite(parseArgs(process.argv.slice(2))));
   } catch (error) {
     console.error(error.message);
     if (error.sizeSummary) console.error(formatPackageSummary(error.sizeSummary));
