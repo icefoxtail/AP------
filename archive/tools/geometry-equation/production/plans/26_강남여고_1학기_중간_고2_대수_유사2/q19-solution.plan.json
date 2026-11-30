@@ -1,6 +1,6 @@
 {
   "capability": "construction-spike-v1",
-  "sourceQuote": "바깥 호의 길이는 $r\\theta$, 안쪽 호의 길이는 $(r/2)\\theta$이다.",
+  "sourceQuote": "바깥 호의 길이는 $r\\theta$",
   "sourceConditions": [
     {
       "id": "q19-c1",
@@ -10,7 +10,7 @@
     {
       "id": "q19-c2",
       "condition": "두 호와 두 반지름 방향 선분으로 이루어진 고리 영역",
-      "mappedTo": "arcAB, arcPQ, AP, BQ"
+      "mappedTo": ["planeMarks.arcs", "displaySegments"]
     }
   ],
   "newVisualInformation": [

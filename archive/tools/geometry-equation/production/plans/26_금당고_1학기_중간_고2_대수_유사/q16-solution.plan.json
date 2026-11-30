@@ -1,6 +1,16 @@
 {
   "capability": "polynomial-spike-v1",
   "sourceQuote": "$\\tan\\theta=\\frac{x^2}{x}=x$.",
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "x>0에서 y=x²와 원점 O, P(√2,2)의 동경",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 위의 P(√2,2)와 원점 O를 잇는 동경 OP를 같은 좌표평면에 표시"
+  ],
   "caption": "곡선 y=x^2 (x>0) 위의 점 P와 원점 O를 잇는 동경 OP이다. tanθ는 직선 OP의 기울기이고 점 P의 좌표는 (√2, 2)이다.",
   "graphPlan": {
     "family": "polynomial",

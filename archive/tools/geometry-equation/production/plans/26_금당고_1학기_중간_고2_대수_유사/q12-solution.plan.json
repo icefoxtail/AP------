@@ -1,16 +1,16 @@
 {
   "capability": "polynomial-spike-v1",
-  "sourceQuote": "S=r(14-r)=-(r-7)^2+49, r=7에서 최대",
+  "sourceQuote": "부채꼴의 넓이를 $S$라 하면",
   "sourceConditions": [
     {
       "id": "range",
       "condition": "0<r<14에서 넓이 S(r)=r(14-r)",
-      "mappedTo": "parabola"
+      "mappedTo": "graphPlan.coefficients"
     },
     {
       "id": "vertex",
       "condition": "최대점 (7,49)",
-      "mappedTo": "P"
+      "mappedTo": "graphPlan.overlays.points"
     }
   ],
   "newVisualInformation": [

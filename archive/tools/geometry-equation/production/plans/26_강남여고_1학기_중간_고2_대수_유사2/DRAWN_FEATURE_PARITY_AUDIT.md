@@ -60,3 +60,13 @@
 실행 가능 생산 플랜 12축, 엔진 기능 대기 2축, SVG 불필요 36축, 합계 50/50축.
 
 운영 병합 게이트: 브라우저 검증이 가능한 환경에서 실제 렌더된 점·지시선·보조선·점선·각·직각·길이·라벨과 원본 이미지 1:1 독립 관측이 PASS할 때까지 main 병합 금지. SVG/시험지 JS/엔진은 이 변경에서 수정하지 않았다.
+
+## 2026-11-30 후속 1사이클 — Draft #3362 유지
+
+- 기준: 최신 `main` `0b72f84573fec401a46f5c1d21d15a6d525d9a6d`, 기존 Draft #3362의 선행 head `ec5c7c519cf037133b12a3d4786f6fda0097b975`. 병합된 #3917은 **독립 감사서**에 한정되므로 여기의 12개 생산 plan을 완료로 승격하지 않는다. #3873은 별도 시험지에서 병합되었고, #3342는 별도 Draft로 보존한다.
+- #3917 감사 지적의 `sourceQuote` 원문 일치/12–40자 결함을 이 파일군 **10개** 생산 plan에서 보정했다. 두 시험지 전체 20개 일반 plan의 인용문을 실제 시험지 JS 문자열에 대조해 20/20 exact-match를 확인했다. 수직선 2개는 규약상 `sourceQuote` 예외다.
+- 감사 지적의 `mappedTo` 결함 중 강남 q15-S, q16-S, q17-S, q19-S, q20-S, q25-S의 경로/식별자를 실제 plan의 점·선·호·행과 대응시켰다. 특히 q19-S의 고리 둘레 조건은 `planeMarks.arcs`와 `displaySegments` **양쪽**을 가리킨다. `newVisualInformation`은 원래 모두 존재했다. 임의의 미해결 기호값을 숫자로 확정하는 변경은 하지 않았다.
+- 공식 `plan-lint.cjs`: 명시적 `q*.plan.json` 22개 입력으로 shallow **22 OK/0 FAIL/0 SKIP**, full **22 OK/0 FAIL/0 SKIP**. 앞선 감사가 지적한 필드의 실제 원문 불일치가 full lint의 OK에도 남았다는 사실은 별개다. 여기의 OK는 구조 검사이지 인용/도판/수학/화면 패리티의 증명은 아니다. 잠금 글꼴 NotoSansKR.ttf SHA-256 `194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252` 확인.
+- 공식 `render-plan.mjs` 실제 **1회 시도/실패**: q05-S를 `--item/--plan/--out`으로 호출했으나 `ARCHIVE_PREFLIGHT_FAIL`(stage=`measure`), Chromium 142 실행에서 `socket() failed: Operation not permitted (1)` 발생. 문제 plan 결함으로 단정할 수 없는 환경 차단이다. **나머지 21개 plan 렌더는 NOT_RUN**. PC·폭 390px·A4의 문제/해설 최종 화면 및 픽셀 기반 정답 선공개 검사도 **NOT_RUN**. q16-P, q19-P 및 타 시험지 q08-P의 정답 노출 여부는 구조·라벨 정적 검토에 한하며 화면 PASS로 인정하지 않는다.
+- **ENGINE_CAPABILITY_PENDING 문제축 2개**: q08-P(미정 지수계수 m 및 곡선형 음영 띠), q17-P(기호 a²에 의존하는 변수 좌표/수선/도형). **부분 도판 부채 2개**: q08-S(정확한 곡선형 면적 띠), q17-S(직각 표시). 기존 원본 PNG·현재 SVG·시험지 JS·geometry 엔진·Windows 큐는 수정하지 않았다.
+- 소유 범위의 수정은 기존 Draft 브랜치와 파일 이력을 유지하는 후속 커밋으로만 납품한다. 문제/해설 실렌더, 원본 대비 1:1 특징, 390px/A4 및 문제축 정답 비노출이 PASS하기 전에는 #3362의 Draft 해제·main 병합 금지.

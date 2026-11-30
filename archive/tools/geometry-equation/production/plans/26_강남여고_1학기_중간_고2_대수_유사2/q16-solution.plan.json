@@ -1,11 +1,11 @@
 {
   "capability": "multi-curve-figure-v1",
-  "sourceQuote": "x=1일 때 1개, x=2일 때 3개, x=3일 때 7개",
+  "sourceQuote": "정수 $x$는 $1,2,3$이다.",
   "sourceConditions": [
     {
       "id": "points",
       "condition": "0<x<4의 정수 x=1,2,3에 대해 0<y<2^x 정수점 1+3+7=11",
-      "mappedTo": "p01..p11"
+      "mappedTo": "graphPlan.overlays.points"
     }
   ],
   "newVisualInformation": [

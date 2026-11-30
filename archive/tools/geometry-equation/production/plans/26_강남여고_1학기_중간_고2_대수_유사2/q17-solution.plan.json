@@ -1,16 +1,16 @@
 {
   "capability": "logarithmic-affine-spike-v1",
-  "sourceQuote": "a=2, A(1,0), B(4,2), C(4,0), D(0,2)",
+  "sourceQuote": "$A=(1,0)$, $B=(a^2,2)$",
   "sourceConditions": [
     {
       "id": "curve",
       "condition": "y=log_2x, A(1,0), B(4,2)",
-      "mappedTo": "A,B"
+      "mappedTo": "graphPlan.overlays.points"
     },
     {
       "id": "guides",
       "condition": "B에서 x축과 y축에 내린 수선, C(4,0),D(0,2)",
-      "mappedTo": "BC,BD"
+      "mappedTo": "graphPlan.overlays.segments"
     }
   ],
   "newVisualInformation": [
