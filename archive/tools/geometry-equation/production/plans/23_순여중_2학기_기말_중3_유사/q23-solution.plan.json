@@ -1,0 +1,43 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "counts": [
+      {
+        "value": 10,
+        "count": 1
+      },
+      {
+        "value": 16,
+        "count": 1
+      },
+      {
+        "value": 19,
+        "count": 2
+      },
+      {
+        "value": 13,
+        "count": 1
+      }
+    ],
+    "xTitle": "나이(세)",
+    "marks": {
+      "medianLine": {
+        "value": "16",
+        "label": "중앙값"
+      }
+    }
+  },
+  "caption": "해설: 최빈 19 두 명, 남은 수 77−(10+16+19+19)=13, 중앙값 16 관계를 확인하는 그림",
+  "newVisualInformation": [
+    "최빈 19 두 명, 남은 수 77−(10+16+19+19)=13, 중앙값 16"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "[서술형 3] 다음은 어느 동호회 회원 5명의 나이에 대한 설명이다. 이때 회원 5명의 나이의 중앙값을 구하시오.\n\n- 나이의 최빈값은 $19$세이다.  \n- 회원 중에서 한 사람의 나이는 $16$세이다.  \n- 나이가 가장 적은 회원은 $10$세이다.  \n- 회원 5명의 평균 나이는 $15.4$세이다.",
+      "mappedTo": "chart.counts[0]"
+    }
+  ],
+  "accessibilityDescription": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다."
+}

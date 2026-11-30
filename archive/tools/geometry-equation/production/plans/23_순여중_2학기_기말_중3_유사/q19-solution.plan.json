@@ -1,0 +1,83 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 10,
+        "y": 12
+      },
+      {
+        "x": 15,
+        "y": 28
+      },
+      {
+        "x": 18,
+        "y": 48
+      },
+      {
+        "x": 22,
+        "y": 36
+      },
+      {
+        "x": 28,
+        "y": 28
+      },
+      {
+        "x": 35,
+        "y": 32
+      },
+      {
+        "x": 45,
+        "y": 25
+      },
+      {
+        "x": 58,
+        "y": 50
+      },
+      {
+        "x": 75,
+        "y": 12
+      },
+      {
+        "x": 75,
+        "y": 38
+      },
+      {
+        "x": 85,
+        "y": 36
+      }
+    ],
+    "xRange": [
+      "0",
+      "120"
+    ],
+    "yRange": [
+      "0",
+      "120"
+    ],
+    "xStep": "20",
+    "yStep": "20",
+    "xTitle": "x",
+    "yTitle": "y",
+    "grid": true,
+    "equalUnits": true
+  },
+  "caption": "해설: (80,95)·(100,110) 제외 후 11점의 피어슨 r≈0.096로 뚜렷한 상관 없음 관계를 확인하는 그림",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음 그림은 두 변량 $x$와 $y$에 대한 산점도이다. 위의 산점도에서 두 점 (가), (나)를 지웠을 때, 두 변량 $x$와 $y$ 사이의 상관관계는?",
+      "mappedTo": "chart.points[0]"
+    },
+    {
+      "id": "c1",
+      "condition": "두 변량 x와 y의 산점도와 두 점 (가), (나)",
+      "mappedTo": "chart.points"
+    }
+  ],
+  "newVisualInformation": [
+    "(80,95)·(100,110) 제외 후 11점의 피어슨 r≈0.096로 뚜렷한 상관 없음"
+  ],
+  "accessibilityDescription": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다."
+}

@@ -1,0 +1,34 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      4,
+      5,
+      7,
+      8,
+      11
+    ],
+    "step": 1,
+    "xTitle": "시간",
+    "marks": {
+      "meanLine": {
+        "value": "7",
+        "label": "평균"
+      },
+      "deviations": true
+    }
+  },
+  "caption": "해설: 평균 7, 제곱편차합 30, 분산 6, 표준편차 √6 관계를 확인하는 그림",
+  "newVisualInformation": [
+    "평균 7, 제곱편차합 30, 분산 6, 표준편차 √6"
+  ],
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "다음은 지호네 모둠 학생 5명이 일주일 동안 독서를 한 시간을 조사한 자료이다. 이 자료의 표준편차를 구하면? (단위: 시간)\n\n$$4,\\ 5,\\ 7,\\ 8,\\ 11$$",
+      "mappedTo": "chart.values[0]"
+    }
+  ],
+  "accessibilityDescription": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다."
+}
