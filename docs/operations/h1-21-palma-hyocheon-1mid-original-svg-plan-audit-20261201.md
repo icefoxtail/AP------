@@ -1,4 +1,4 @@
-# 고1 2021 팔마고·효천고 1학기 중간 기출 — SVG production PLAN_ONLY 1사이클 감사 (DRAFT / ENV_BLOCKED)
+# 고1 2021 팔마고·효천고 1학기 중간 기출 — SVG production PLAN_ONLY 1사이클 감사
 
 - 기준일: **2026-12-01 KST**.
 - 착수 원격 `main`: `337bb668eae79b307755c23076ccd1f7dabc73ae` (PR #3962 MERGED 확인). 재조회 원격 `main`: `2e81c3aab316e5ab8cde642d1382352d84eed750`; 그 사이 4개 커밋 변경은 모두 테스트 관련 5개 경로로 이번 JS·자산·신규 plan과 직접 충돌하지 않음.
@@ -48,3 +48,12 @@
 2. `20_매산여고_1학기_중간_고1_기출.js`: 22문항, `수학(상)`, ID 연속, 연결 문제3/해설5. 현행 공식 plan 디렉터리 없음; 열린 PR #1405는 별도 4-slot 메타만.
 
 두 후보는 **다음 작업용 잠정 적격**일 뿐 이번 2시험지 분모·감사·제출에 넣지 않았다. 착수 시 최신 `main`과 모든 열린 PR 실제 changed paths/기존 공식 plan을 다시 확인해야 하며 #956 예외를 보존한다.
+
+## 6. 후속 재개 검증 (2026-12-01 KST)
+
+- 기존 4개 신규 파일·원문·자산은 보존했다. 최신 `main` `6b45a49e8d527e23f0cc570c73d7c7628de6219e`와 Draft head `bb84adac42386e6a7aeda9a0d16fea0f2395de0f`를 재조회했다. 기준 base `2e81c3aab316e5ab8cde642d1382352d84eed750` 이후 main의 변경 3경로는 이 4경로와 겹치지 않았다.
+- 열린 PR 총 192건: 본 PR 제외 191건의 실제 변경 경로 조회에서 190건 성공(4,009 entries, 3,825 unique), #956만 조회 예외로 **EVIDENCE_DEBT OPEN**. #1405는 4-slot 메타, #1985·#3930은 이번 신규 파일과 직접 충돌 0.
+- 효천고 q12-S: 현행 발문에서 `sourceQuote` 31자 연속 일치, `mappedTo` 3/3 실제 필드 확인, `newVisualInformation` 2개는 `dims[].radius/height`와 `r/h`에 대응한다. `x=1,2,5` 대입, 인수분해 `(x+2)^2(x+5)`, `2π(x+2)(2x+7)`, `ab=4`를 독립 대조했다. 새 문제 그림은 없어서 문제축 정답 선공개 없음.
+- 공식 명령 `node archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs <q12-solution.plan.json> --shallow` → **OK 1 / FAIL 0 / SKIP 0**. `--shallow` 없이 실행한 full lint도 **OK 1 / FAIL 0 / SKIP 0**.
+- base→Draft `git diff --check` PASS. base tree를 임시 인덱스에 읽고 신규 4파일을 staging한 `git diff --cached --check`도 PASS. 두 검사 모두 실제 4파일·184행을 검사했으며 기존 파일 변경은 0.
+- 신규 엔진 SVG 렌더·PNG·기존 PNG 픽셀 대조·학생 화면·PC·390px·A4·인쇄·배포는 **NOT_RUN**. 기존 SVG의 정적 텍스트 구조 확인을 실제 픽셀·시각 패리티 PASS로 바꾸지 않는다. 2022 효천고 q14-S 매핑 부채와 #956 조회 예외는 계속 **OPEN**.

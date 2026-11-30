@@ -1,11 +1,11 @@
-# 팔마고 2021 고1 1학기 중간 — P/S 전수 시각 감사 (PLAN_ONLY · DRAFT)
+# 팔마고 2021 고1 1학기 중간 — P/S 전수 시각 감사 (PLAN_ONLY)
 
 - 원본 JS: `archive/exams/original/high/h1/1mid/21_팔마고_1학기_중간_고1_기출.js` (Git blob `6088545a67ecffd60e2f9444a04c4978bf987705`), **21문항** / 독립 **42축**, QID 1–21 연속, 문항별 교과 `수학(상)`.
 - 기준 원격 main: `337bb668eae79b307755c23076ccd1f7dabc73ae`의 JS·기존 링크를 대조했으며, 뒤따른 `2e81c3aab316e5ab8cde642d1382352d84eed750` 변경은 테스트 경로 5개로 이 JS/자산과 무관하다.
 - 문제축 P는 발문·선택지와 **정답 선공개 금지** 관점, 해설축 S는 풀이의 결정적 관계 관점에서 각각 별도 판정했다. 아래 수학 검산은 원본·현행 JS 수식의 대입·인수분해·판별식 등을 다시 확인한 텍스트 검산이며 PDF 원본 이미지 대조 및 독립 CAS 증명은 아니다.
 - 집계: P 기존 링크 1, 신규 계획 0, EXEMPT 20; S 기존 링크 6, 신규 계획 0, EXEMPT 15. **모두 42축**.
 - 기존 링크 파일은 원격 Git tree의 파일명·blob·크기를 확인했다. 연결된 SVG는 `<svg>`, `<title>`, `<desc>`, `</svg>` 텍스트 존재를 검사했으나 완전한 XML 파싱·렌더 및 PNG 픽셀 검수는 **NOT_RUN**이다. `*_plans` 레거시와 #1405 4-slot 메타는 공식 plan으로 세지 않는다.
-- 상태 경계: 신규 계획안은 공식 shallow/full lint **NOT_RUN / ENV_BLOCKED**, 렌더·PNG·PC·390px·A4·인쇄·학생 화면 **NOT_RUN**. 이것은 publish/QA PASS가 아니다.
+- 상태 경계: 팔마고에는 신규 제작용 plan이 없어 lint 대상이 0건이다. 효천고 q12-S 신규 plan은 후속 실행에서 공식 shallow/full 각각 **OK 1 / FAIL 0 / SKIP 0**으로 통과했다. 렌더·PNG·PC·390px·A4·인쇄·학생 화면은 **NOT_RUN**이며 publish/시각 QA PASS를 뜻하지 않는다.
 
 | QID | 문제 P 판단·근거 | 해설 S 판단·근거 | 수학 대조 요점 | 현행 JS 연결 그림 |
 |---|---|---|---|---|
