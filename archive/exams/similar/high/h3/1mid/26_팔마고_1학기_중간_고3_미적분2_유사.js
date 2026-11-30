@@ -572,7 +572,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2.js#q10",
     "problemPlanRef": "archive/exams/similar/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2_유사_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2_유사_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고3_미적분2_유사/q10-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고3_미적분2_유사/q10-solution.svg",
+    "solutionImageAlt": "오른쪽·위쪽·왼쪽·아래쪽으로 이동 거리 4, 2, 1, 1/2이 반복되는 도로 경로의 첫 네 단계",
+    "solutionImageCaption": "오른쪽·위쪽·왼쪽·아래쪽으로 이동 거리 4, 2, 1, 1/2이 반복되는 도로 경로의 첫 네 단계",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -1106,7 +1110,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2.js#q19",
     "problemPlanRef": "archive/exams/similar/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고3_미적분2_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고3_미적분2_유사/q19-solution.svg",
+    "solutionImageAlt": "n=2인 대표 예시에서 밑변 14·양쪽 변 11, 높이 AM과 내접원 중심 J를 나타낸 그림",
+    "solutionImageCaption": "n=2인 대표 예시에서 밑변 14·양쪽 변 11, 높이 AM과 내접원 중심 J를 나타낸 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1227,7 +1235,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2.js#q21",
     "problemPlanRef": "archive/exams/similar/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h3/1mid/26_팔마고_1학기_중간_고3_미적분2_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고3_미적분2_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고3_미적분2_유사/q21-solution.svg",
+    "solutionImageAlt": "n=1 대표 예시에서 접선 y=4x−8의 두 축 절편 A(2,0), B(0,−8)과 AC=BC인 C(−15,0)",
+    "solutionImageCaption": "n=1 대표 예시에서 접선 y=4x−8의 두 축 절편 A(2,0), B(0,−8)과 AC=BC인 C(−15,0)",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

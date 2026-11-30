@@ -606,7 +606,11 @@ window.questionBank = [
     "sourceQid": 11,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_기말_고1_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_기말_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "두 절댓값의 합인 연속 꺾은선과 수평선 y=9의 교점 둘, 두 꺾이는 점을 실제 곡선과 점으로 그린다.",
+    "solutionImageCaption": "|x−2|+|2x+1| 그래프는 x=−1/2, 2에서 꺾인다. y=9 이하인 범위는 −8/3≤x≤10/3으로 a+b=2/3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -774,7 +778,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_기말_고1_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "판별식이 음수가 되는 열린 근호 경계 두 개와 그 사이 일곱 정수점을 수직선에 그린다.",
+    "solutionImageCaption": "판별식 D<0인 범위 2−2√3<k<2+2√3에 드는 정수 −1,0,1,2,3,4,5의 합은 14다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,

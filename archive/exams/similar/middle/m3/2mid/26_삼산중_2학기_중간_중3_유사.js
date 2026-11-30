@@ -1132,6 +1132,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q24-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q24-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "첫 번째 패널에는 원호 일부와 현, 두 번째 패널에는 중심 O에서 현 AB에 내린 수선 OM이 표시되어 있다.",
+    "solutionImageCaption": "원형 거울 중심의 작도와 현을 이등분하는 두 직각삼각형의 합동 설명",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   }
 ];
