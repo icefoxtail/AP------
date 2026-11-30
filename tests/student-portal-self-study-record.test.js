@@ -268,8 +268,20 @@ test('portal wiring: contract paths, silent off-switch, no saving in the teacher
   assert.match(html, /response\.status === 404/);
   assert.match(html, /function selfStudyStorage\(\) \{\s*if \(isTeacherPreview\) return null;/, 'teacher preview never touches the student\'s local record');
   assert.match(html, /remote: isTeacherPreview \? null : makeSelfStudyRemote\(\)/);
-  assert.match(html, /ensureSelfStudyAggregate\(\);\s*await Promise\.all\(\[loadOmrExams\(true\), loadSimilarLinks\(\)\]\)/, 'one aggregate GET when the exam list opens');
   assert.match(html, /<script src="\.\/self-study-record\.js\?v=[^"]+"><\/script>\s*<script src="\.\/self-study-view\.js/, 'the record loads before the view');
   const recordSource = fs.readFileSync(path.join(root, 'apmath/student/self-study-record.js'), 'utf8');
   assert.doesNotMatch(recordSource, /\bfetch\(|XMLHttpRequest|apiPost/, 'the record module has no network code of its own');
+});
+
+test('opening the exam list starts the self-study aggregate without waiting for it before the exam paint',async()=>{
+  const vm=require('node:vm'),begin=html.indexOf('    async function renderOmrExams('),end=html.indexOf('\n    function renderOmrExamCard(',begin);
+  assert.ok(begin>=0&&end>begin,'production list function must exist');
+  let aggregateCalls=0;const never=new Promise(()=>{}),root={innerHTML:'',querySelectorAll:()=>[]};
+  const elements={app:{innerHTML:''},'omr-supplement-status':{textContent:'',hidden:true},'omr-retry-similar':{hidden:true},'omr-retry-type':{hidden:true}};
+  const c={URL,URLSearchParams,console,Promise,window:{location:{href:'https://fixture.test/'},fetch:async()=>{}},homeData:null,session:{student_id:'s1'},previewParams:new URLSearchParams(),isTeacherPreview:false,exactOmrAssignmentId:'',similarLinksMap:null,typeIndexData:null,
+    enterStudentView:()=>({generation:1}),beginStudentRequest:()=>({studentId:'s1'}),isStudentRequestCurrent:()=>true,isStudentViewCurrent:()=>true,
+    setTopStudent(){},renderPreviewNotice:()=>'',escapeHtml:String,ensureSelfStudyAggregate:()=>{aggregateCalls++;return never},loadOmrExams:async()=>{},getVisibleOmrExams:()=>[{assignment_id:'a1'}],renderOmrExamBrowser:()=>'<article>시험</article>',
+    document:{querySelector:()=>root,getElementById:id=>elements[id]},$:id=>elements[id],toast(){},studentErrorMessage:e=>e.message};
+  vm.createContext(c);vm.runInContext(html.slice(begin,end),c);await c.renderOmrExams();
+  assert.equal(aggregateCalls,1);assert.equal(root.innerHTML,'<article>시험</article>','pending progress data does not block exam list');
 });
