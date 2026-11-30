@@ -194,7 +194,7 @@
             body.screen-fit-mode:not(.clinic-student-view):not(.preview-mode) :is(#btn-print, #btn-print-gdi) { display: inline-flex; }
         }
     </style>
-    <script src="../archive/render-text.js?v=20261129-wrong-source-number-1"></script>
+    <script src="../archive/render-text.js?v=20261130-clinic-shared-chunks-1"></script>
     <script src="../archive/render-diagnostics.js?v=20261123-engine-robust-3"></script>
     <script src="../archive/mathjax_render_loop.js?v=20261123-engine-robust-3"></script>
     <script src="../archive/render-state-normalizer.js?v=20261118-auto-promote-1"></script>
@@ -237,7 +237,7 @@
     <div id="mode-ctrl">
         <span id="ctrl-title">AP Math 오답 클리닉</span>
         <div class="mode-tabs">
-            <button class="mode-tab active" id="btn-exam" type="button" data-mode="exam">문제지</button>
+            <button class="mode-tab active" id="btn-exam" type="button" data-mode="exam">시험지</button>
             <button class="mode-tab" id="btn-sol" type="button" data-mode="sol">해설지</button>
             <button class="mode-tab" id="btn-ans" type="button" data-mode="ans">정답표</button>
         </div>
@@ -2421,39 +2421,14 @@ async function renderTypePages(area, payload) {
     }
 }
 
-// 긴 해설 HTML을 컬럼/페이지 경계로 넘길 수 있도록 조각낸다(archive/engine.html 이식).
+// 긴 해설은 아카이브 원본과 같은 조각 규칙을 사용한다.
 function makeSolutionHtmlChunks(html) {
     const host = document.createElement('div');
-    host.innerHTML = html || '';
-    const chunks = [];
-    const pushTextChunks = (text) => {
-        const parts = String(text || '').split(/(\s+)/);
-        let buf = '';
-        for (const part of parts) {
-            if ((buf + part).length > 260 && buf.trim()) {
-                const span = document.createElement('span');
-                span.textContent = buf;
-                chunks.push(span.outerHTML);
-                buf = part;
-            } else {
-                buf += part;
-            }
-        }
-        if (buf) {
-            const span = document.createElement('span');
-            span.textContent = buf;
-            chunks.push(span.outerHTML);
-        }
-    };
-    host.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE) {
-            pushTextChunks(node.textContent || '');
-        } else if (node.nodeType === Node.ELEMENT_NODE) {
-            if (node.tagName === 'BR') chunks.push('<br>');
-            else chunks.push(node.outerHTML);
-        }
+    const span = document.createElement('span');
+    return APRenderText.makeSolutionHtmlChunks(html, {
+        parse: source => { host.innerHTML = source; return host.childNodes; },
+        wrapText: text => { span.textContent = text; return span.outerHTML; },
     });
-    return chunks.length ? chunks : [''];
 }
 
 // 분할 출력용 해설 박스 쉘. 첫 조각은 원본 문항/정답을 유지하고 해설만 비우며,
