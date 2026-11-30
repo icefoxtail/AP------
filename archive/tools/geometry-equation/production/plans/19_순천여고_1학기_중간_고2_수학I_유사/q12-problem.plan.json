@@ -19,10 +19,11 @@
   "planeMarks": {"angles":[{"id":"alpha", "refs":["X", "O", "P"], "value":45, "label":"α", "style":"ARC", "arcs":1, "side":"INNER"}]},
   "caption": "y축 대칭인 두 동경 OP와 OP′의 대표 배치. α의 실제 크기는 정해 주지 않았다.",
   "accessibilityDescription": "원점 O에서 제1사분면의 P와 제2사분면의 P′로 향하는 동경이 y축에 대칭이고 시초선과 OP 사이에 α가 적혀 있다.",
+  "sourceQuote": "좌표평면의 원점 $\\mathrm{O}$에서",
   "sourceConditions": [
     {"id":"p1", "condition":"OP는 제1사분면, OP′는 제2사분면", "mappedTo":"displaySegments"},
-    {"id":"p2", "condition":"두 동경은 y축에 대해 대칭", "mappedTo":"mathPlan.nodes[P,Pprime]"},
-    {"id":"p3", "condition":"시초선 OX와 OP 사이의 각 α", "mappedTo":"planeMarks.angles[alpha]"}
+    {"id":"p2", "condition":"두 동경은 y축에 대해 대칭", "mappedTo":"mathPlan.nodes"},
+    {"id":"p3", "condition":"시초선 OX와 OP 사이의 각 α", "mappedTo":"planeMarks.angles"}
   ],
   "newVisualInformation": ["변수 α의 한 가지 대칭 도식일 뿐 각 크기나 선택지의 정답을 고정하지 않는다."]
 }
