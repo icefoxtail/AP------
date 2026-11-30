@@ -1,0 +1,33 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["34", "4", "2"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-4, 2],
+    "viewport": [-4.5, 2.5, 29, 55],
+    "axisVariable": "k",
+    "requiredPoints": [{ "id": "V", "x": -1, "y": 32 }],
+    "axisTickValues": { "x": [-3, -1, 1], "y": [32] }
+  },
+  "coordinatePlacement": "PANEL",
+  "caption": "두 점 사이의 거리 제곱은 AB²=2(k+1)²+32이다. 포물선의 꼭짓점 k=−1에서 제곱이 32로 최소이므로 길이도 √32로 최소다.",
+  "accessibilityDescription": "가로축은 실수 k, 세로축은 거리 AB의 제곱이다. 위로 열린 포물선 AB²=2k²+4k+34의 가장 낮은 점 V는 (−1,32)이다.",
+  "sourceQuote": "선분 $AB$의 길이가 최소가 되도록 하는 $k$",
+  "sourceConditions": [
+    {
+      "id": "squared_distance",
+      "condition": "A=(3,k+1), B=(k,-4)이므로 AB²=(k−3)²+(k+5)²=2k²+4k+34이다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.axisVariable"]
+    },
+    {
+      "id": "vertex",
+      "condition": "완전제곱식 AB²=2(k+1)²+32의 꼭짓점은 k=−1, AB²=32이다.",
+      "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.sourceDomain"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 연결 해설 그림이 없는 17번에서 좌표 차 두 개가 거리의 제곱이라는 하나의 포물선으로 합쳐짐을 표시한다.",
+    "최솟값을 결정하는 꼭짓점 (−1,32)을 좌표로 표시하여 k의 위치와 AB의 길이 √32를 별도로 읽게 한다."
+  ]
+}
