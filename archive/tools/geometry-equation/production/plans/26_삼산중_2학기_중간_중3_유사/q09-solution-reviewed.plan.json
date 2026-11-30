@@ -1,0 +1,418 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "다음은 높이가 $4\\text{ m}$인 직사각형 모양의 전시 공간이다. 바닥의 $A$지점에서 바닥과 $30^\\circ$의 각도로 수직 벽면의 거울이 있는 $B$지점에 레이저 빛을 쏘았을 때, 빛이 거울에 반사되어 천장의 $C$지점에 닿았다. $B$지점의 높이가 $3\\text{ m}$일 때, $A$지점과 $C$지점 사이의 직선거리는? (단, 입사각과 반사각의 크기는 같고 벽면과 바닥은 수직이다.) [4점]",
+  "sourceConditions": [
+    {
+      "id": "q9-c1",
+      "condition": "방의 높이는 4m, 벽 위 B의 높이는 3m다.",
+      "mappedTo": [
+        "wall",
+        "room4",
+        "mirror3"
+      ]
+    },
+    {
+      "id": "q9-c2",
+      "condition": "입사광선은 바닥과 30°를 이루고 벽에서 입사각과 반사각이 같다.",
+      "mappedTo": [
+        "angle30",
+        "seg-AB",
+        "seg-BC",
+        "inNormal",
+        "outNormal"
+      ]
+    },
+    {
+      "id": "q9-c3",
+      "condition": "해설에서 A와 벽 사이 수평거리는 3√3m이다.",
+      "mappedTo": [
+        "seg-AW",
+        "dimWallBase"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "B의 법선과 같은 입사각·반사각을 표시한다.",
+    "해설에서 구한 A에서 벽까지의 수평거리 3√3m를 표시한다."
+  ],
+  "caption": "입사각과 반사각이 같을 때 벽에서 반사된 빛의 경로와 수평거리를 나타낸 그림이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "neg",
+              "args": [
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "BL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "TL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "UL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-63",
+              "denominator": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "LL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-63",
+              "denominator": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "normal",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "N"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "normal"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "outRay",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "R"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "top",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "UL",
+          "TL"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "outRay",
+          "top"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "conditionAudits": [],
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    }
+  },
+  "displaySegments": [
+    {
+      "id": "seg-AB",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "seg-BC",
+      "refs": [
+        "B",
+        "C"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "floor",
+      "refs": [
+        "LL",
+        "BL"
+      ]
+    },
+    {
+      "id": "wall",
+      "refs": [
+        "BL",
+        "TL"
+      ]
+    },
+    {
+      "id": "leftWall",
+      "refs": [
+        "LL",
+        "UL"
+      ]
+    },
+    {
+      "id": "ceiling",
+      "refs": [
+        "UL",
+        "TL"
+      ]
+    },
+    {
+      "id": "seg-AW",
+      "refs": [
+        "A",
+        "BL"
+      ]
+    },
+    {
+      "id": "seg-BN",
+      "refs": [
+        "B",
+        "N"
+      ],
+      "dashed": true
+    }
+  ],
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "BL",
+    "TL",
+    "UL",
+    "LL",
+    "N"
+  ],
+  "accessibilityDescription": "바닥과 수직인 오른쪽 벽의 B는 바닥에서 3m, 천장은 바닥에서 4m 높이에 있다. 바닥의 A에서 벽의 B로 가는 입사 광선은 바닥과 30도를 이룬다. B를 지나는 수평 점선은 벽의 법선이고, 입사 광선과 반사 광선 BC가 이 법선과 이루는 두 각은 각각 30도로 같다. 반사 광선은 천장의 C에 닿으며 A에서 벽까지의 수평거리는 3루트3m이다.",
+  "hiddenPointNames": [
+    "BL",
+    "TL",
+    "UL",
+    "LL",
+    "N"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angle30",
+        "refs": [
+          "BL",
+          "A",
+          "B"
+        ],
+        "value": 30,
+        "label": "30",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "inNormal",
+        "refs": [
+          "A",
+          "B",
+          "N"
+        ],
+        "value": 30,
+        "style": "ARC",
+        "equalGroup": 1,
+        "arcs": 1,
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "outNormal",
+        "refs": [
+          "N",
+          "B",
+          "C"
+        ],
+        "value": 30,
+        "style": "ARC",
+        "equalGroup": 1,
+        "arcs": 1,
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "room4",
+        "from": "BL",
+        "to": "TL",
+        "label": "4",
+        "unit": "m",
+        "side": "RIGHT",
+        "offset": "AUTO"
+      },
+      {
+        "id": "mirror3",
+        "from": "BL",
+        "to": "B",
+        "label": "3",
+        "unit": "m",
+        "side": "RIGHT",
+        "offset": "AUTO"
+      },
+      {
+        "id": "dimWallBase",
+        "from": "A",
+        "to": "BL",
+        "label": "3sqrt(3)",
+        "unit": "m",
+        "side": "BELOW",
+        "style": "BAR",
+        "offset": "AUTO",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayLines": []
+}
