@@ -1,4 +1,5 @@
 {
+  "sourceQuote": "최댓값과 최솟값의 곱은?",
   "capability": "exponential-affine-spike-v1",
   "graphPlan": {
     "family": "exponential-affine", "base": "3", "shiftX": "1",
@@ -9,6 +10,6 @@
   },
   "caption": "주어진 구간에서 증가하는 지수함수의 양 끝점에서 최솟값과 최댓값을 확인한다.",
   "accessibilityDescription": "x가 -1에서 2까지 증가할 때 곡선이 10/9에서 4까지 높아진다.",
-  "sourceConditions": [{"id": "source", "condition": "y=3^{x-1}+1, -1≤x≤2의 최댓값과 최솟값의 곱", "mappedTo": "GRAPH_DOMAIN_AND_ENDPOINTS"}],
+  "sourceConditions": [{"id": "source", "condition": "y=3^{x-1}+1, -1≤x≤2의 최댓값과 최솟값의 곱", "mappedTo": ["graphPlan.base", "graphPlan.coefficients", "graphPlan.domain", "graphPlan.overlays.points"]}],
   "newVisualInformation": ["제한 구간의 양 끝점과 단조 증가", "구간 양 끝의 실제 함수값"]
 }
