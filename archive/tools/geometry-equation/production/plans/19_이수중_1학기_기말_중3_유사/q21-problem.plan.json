@@ -1,0 +1,63 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "label": "y=ax^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "label": "y=4x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "문제: y=4x²보다 폭이 넓은 y=ax²의 대표 개형. 계수 a의 값은 그림에서 직접 정하지 않는다.",
+  "accessibilityDescription": "아래로 볼록한 두 포물선이 원점을 공유하며, a가 붙은 곡선이 4가 붙은 곡선보다 넓다.",
+  "sourceQuote": "이차함수 $y = ax^2$의 그래프가 다음과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "현행 JS에는 그래프 이미지가 없고, 해설에 언급된 폭과 개구 방향을 바탕으로 대표 예시 a=1을 배치함",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원점에서 시작하는 두 포물선의 폭 비교; a=1은 배치용 예시"
+  ]
+}

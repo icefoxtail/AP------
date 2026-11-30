@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -18,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-16",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=x^2-16"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-16",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "해설: A(-4,0), B(4,0), C(0,-16)으로 밑변 8, 높이 16, 넓이 64이다.",
+  "accessibilityDescription": "x절편 두 점과 포물선의 꼭짓점이 만드는 삼각형의 세 꼭짓점이다.",
+  "sourceQuote": "넓이를 구하여라.",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=(x-4)(x+4)=x²-16",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "삼각형 A(-4,0),B(4,0),C(0,-16)",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "넓이의 밑변과 높이를 결정하는 세 점"
+  ]
+}
