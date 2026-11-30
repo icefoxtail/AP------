@@ -2,7 +2,7 @@
 
 ## 기준과 보존 범위
 
-- 이번 기준 `main`: `63e979560144a38e86ae62e52d110eb738a91708`. 현행 JS는 `archive/exams/similar/high/h2/1mid/24_매산여고_1학기_중간_고2_수학I_유사.js`, **24문항·문제 24축·해설 24축**. 2026-12-01 열린 PR 188건 제목·본문과 188건의 변경 파일 목록을 확인했다. **#956은 GitHub diff 422 예외**로 해당 PR 파일의 충돌 여부 미확정; 두 stem에 대해 확인된 나머지 열린 PR의 변경 경로 직접 충돌은 0이다.
+- 이번 기준 `main`: `63e979560144a38e86ae62e52d110eb738a91708`. 현행 JS는 `archive/exams/similar/high/h2/1mid/24_매산여고_1학기_중간_고2_수학I_유사.js`, **24문항·문제 24축·해설 24축**. 2026-12-01 열린 PR **188건의 실제 변경 경로 188/188건**을 확인했고 두 stem의 직접 충돌은 **0**이다. **#956 GitHub diff 조회 422**의 경우 PR의 실제 `base_sha`/`head_sha`를 별도 Git fetch해 `git diff --name-only` **133경로**를 대조했으며 대상 stem 변경은 0이었다. 오래된 PR head와 최신 main의 단순 차이(7만여 경로)는 PR 실제 변경 파일로 오인하지 않았다.
 - 기존 `VISUAL_AUDIT.md`의 각 문항 판정과 **공식 production plan 10개**(q04/05/06-P/S/09/15/16/19/21/24-S)를 읽고 현행 JS의 P/S와 재대조했다. 레거시 `_plans/q06-problem.plan.json`은 공식 plan이 아니다. 기존 10개 JSON 및 감사서, 기출·유사 JS, 이미지·SVG와 Windows 큐·다른 Draft는 보존한다.
 - 기출 q06 PNG와 기존 기출 SVG 기본·파생형은 **현행 유사판 q06의 수식/눈금 정답 증명으로 사용하지 않는다**. 현행 유사판 연결 자산은 q06-P SVG 1건뿐이며 새로운 q18-S를 기존 렌더 SVG와 동일하다고 주장하지 않는다. 기존 `ORIGINAL_EXAM_PNG_CONFLICT`·`ORIGINAL_EXAM_SVG_VARIANT_CONFLICT`와 판정 부채는 유지한다.
 - 이전 감사의 **q18-P/S·q24-P ENGINE_CAPABILITY_PENDING**를 최신 `multi-curve` 계약에서 다시 검토했다. q18 해설에는 n=4와 40 두 *예시*를 서로 다른 확대 화면에 넣는 신규 `q18-solution.plan.json`을 만들었고, 모든 n의 변화와 경계의 열림/닫힘을 한 장에 구현한 것으로 주장하지 않는다. q18-P(미정 n의 비정답 도식), q24-P(미정 a,b,c의 격자 영역)는 별도 capability 대기다.
