@@ -1,4 +1,5 @@
 {
+  "sourceQuote": "연속한 두 최댓값 사이의 간격이 주기이므로",
   "capability": "trigonometric-spike-v1",
   "graphPlan": {
     "family": "trigonometric", "function": "COS", "coefficients": ["3", "3", "0"], "phasePi": "1",
@@ -8,6 +9,6 @@
   },
   "caption": "진폭 3, 주기 2π/3, 위상 이동 π인 y=3cos(3x+π)를 표시한다.",
   "accessibilityDescription": "두 최고점 사이의 거리가 2π/3이고 x=0에서 최저점 -3인 코사인 곡선이다.",
-  "sourceConditions": [{"id": "source", "condition": "최고점 x=π/3, π; 최솟값 -3은 x=0; y=a cos(bx+c)", "mappedTo": "SOLVED_AMPLITUDE_PERIOD_PHASE"}],
+  "sourceConditions": [{"id": "source", "condition": "최고점 x=π/3, π; 최솟값 -3은 x=0; y=a cos(bx+c)", "mappedTo": ["graphPlan.coefficients", "graphPlan.phasePi", "graphPlan.axisTickPiStep", "graphPlan.axisTickValues.y"]}],
   "newVisualInformation": ["최고점 사이 주기 2π/3", "진폭과 위상 관계"]
 }
