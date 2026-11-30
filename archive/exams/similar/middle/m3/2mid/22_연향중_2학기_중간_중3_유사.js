@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q01-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 변 AC 옆의 17, 변 AB 옆의 15, 변 BC 옆의 8, 꼭짓점 B의 직각 표시가 보인다.",
+    "solutionImageCaption": "세 변의 길이가 17, 15, 8인 직각삼각형 ABC 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -138,7 +143,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 꼭짓점 A에 직각 표시가 있고, 변 AB에 12, 변 AC에 5, 변 BC에 13이 적혀 있다. 빗변 BC 위의 점 H에서 AH가 수직으로 만나며, 각 CAH에 x가 적혀 있다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 변 AB가 12, 변 AC가 5, 변 BC가 13이고, 점 A에서 빗변 BC에 내린 수선 AH가 그려진 그림. 각 CAH는 x로 표시되어 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -322,7 +332,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "빗변 AC=8, 각 A=35°인 직각삼각형. sin35°=0.57, cos35°=0.82는 원문의 근삿값이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -370,7 +385,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "부러진 나무의 남은 수직 부분과 기울어진 윗부분이 보이고, 기울어진 부분이 지면과 만나는 곳에 30도 각 표시가 있다. 밑동에서 꼭대기가 닿은 지점까지 12미터가 적혀 있다.",
+    "solutionImageCaption": "지면에 수직으로 서 있던 나무가 부러져 꼭대기가 지면과 30도의 각을 이루고, 밑동에서 꼭대기가 닿은 지점까지의 수평 거리가 12미터인 그림. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -419,7 +439,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 변 AB에 14가 적혀 있고, 꼭짓점 B에 105도, 꼭짓점 C에 45도의 각 표시가 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 변 AB의 길이가 14이고 각 B가 105도, 각 C가 45도인 그림. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
