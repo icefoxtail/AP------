@@ -1,0 +1,27 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [{ "id": "P" }, { "id": "Q" }],
+    "disjoint": [["P", "Q"]],
+    "shade": "Q"
+  },
+  "caption": "p⇒~q는 P∩Q=∅을 뜻한다. 따라서 Q의 모든 원소는 P 바깥에 있으므로 Q⊂P^c이며 P^c∩Q=Q이다.",
+  "accessibilityDescription": "진리집합 P와 Q는 서로 겹치지 않는 두 원으로 그려져 있고, P의 바깥에 놓인 Q 원만 색칠되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "p⇒~q이면 P∩Q=∅이므로 두 진리집합은 서로소이다.",
+      "mappedTo": ["diagram.sets", "diagram.disjoint"]
+    },
+    {
+      "id": "s2",
+      "condition": "Q⊂P^c이므로 P^c∩Q=Q이고 문제의 ③이 참이다.",
+      "mappedTo": ["diagram.shade", "diagram.disjoint"]
+    }
+  ],
+  "newVisualInformation": [
+    "P와 Q가 서로소라는 논리 조건을 겹치지 않는 두 원의 실제 위치로 표현한다.",
+    "P의 바깥에 있는 Q만 색칠하여 P^c∩Q=Q를 확인할 수 있게 한다."
+  ]
+}

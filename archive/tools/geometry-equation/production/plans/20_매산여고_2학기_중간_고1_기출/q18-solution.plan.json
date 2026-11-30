@@ -1,0 +1,32 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [{ "id": "A" }, { "id": "B" }],
+    "elements": [
+      { "text": "2", "in": ["A"] },
+      { "text": "5", "in": ["A", "B"] },
+      { "text": "-3", "in": ["B"] },
+      { "text": "10", "in": ["B"] }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "caption": "a=3이면 A∩B={2,5}여서 탈락한다. a=-2일 때 A={2,5}, B={5,-3,10}이므로 공통 5를 제외한 대칭차는 {2,-3,10}이고 원소 합은 9이다.",
+  "accessibilityDescription": "A에만 2, 교집합에 5, B에만 -3과 10이 놓인 벤다이어그램. 공통 부분은 칠하지 않고 양쪽 차집합을 색칠한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "A∩B={5}를 만족시키는 a=-2를 넣으면 A={2,5}, B={5,-3,10}이다.",
+      "mappedTo": ["diagram.sets", "diagram.elements"]
+    },
+    {
+      "id": "s2",
+      "condition": "교집합 원소 5만 제외하므로 (A-B)∪(B-A)={2,-3,10}이다.",
+      "mappedTo": ["diagram.elements[1].in", "diagram.shade"]
+    }
+  ],
+  "newVisualInformation": [
+    "a=-2가 유효한 경우의 세 원자 영역에 원소 2, 5, -3, 10을 실제로 배치한다.",
+    "대칭차의 두 바깥 영역만 색칠해 공통 원소 5의 제외 이유를 보인다."
+  ]
+}
