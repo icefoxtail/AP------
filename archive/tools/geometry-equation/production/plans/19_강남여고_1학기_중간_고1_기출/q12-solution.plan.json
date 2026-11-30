@@ -1,0 +1,41 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "오직 한 쌍의 해를 갖도록 하는 실수 $k$의 값은?",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["2", "1", "-1"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-1, 3],
+    "viewport": [-2, 4, -6, 6],
+    "requiredPoints": [
+      { "id": "T", "x": 1, "y": 2 }
+    ],
+    "axisTickValues": { "x": [1], "y": [2] },
+    "lines": [
+      { "id": "L", "slope": "-1", "intercept": "3", "through": ["T"] }
+    ]
+  },
+  "caption": "k=3에서 직선 y=3−x와 포물선 y=2−x²+x가 T(1,2)에 접하므로 연립방정식은 오직 한 쌍의 해를 갖는다.",
+  "accessibilityDescription": "아래로 열린 포물선 y=2−x²+x와 기울기가 마이너스 1인 직선 y=3−x가 점 T(1,2)에서 접한다. 두 식은 그 점에서만 같다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "원문 x²−x+y=2를 y에 대해 풀면 포물선 y=−x²+x+2이다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.sourceDomain"]
+    },
+    {
+      "id": "s2",
+      "condition": "원문 x+y=k를 y=k−x로 나타내고 해설에서 판별식 4(3−k)=0이므로 k=3, 직선은 y=3−x이다.",
+      "mappedTo": ["graphPlan.lines[0].slope", "graphPlan.lines[0].intercept"]
+    },
+    {
+      "id": "s3",
+      "condition": "k=3이면 교점의 방정식은 (x−1)²=0으로 중근 x=1, y=2이다. 두 그래프는 T(1,2)에서 접한다.",
+      "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.lines[0].through"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 연결 q12-S SVG는 k=2에서 두 교점이 있는 예시만 보여 준다. 이 해설 보완 plan은 유일한 해 조건 k=3에서 실제 접점 T(1,2)를 그린다.",
+    "서로 다른 두 조건식의 같은 점에서의 접촉을 선과 포물선의 관계로 보여 주어 판별식 0의 의미를 확인한다."
+  ]
+}
