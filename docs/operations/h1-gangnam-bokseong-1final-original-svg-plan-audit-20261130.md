@@ -93,4 +93,7 @@
 
 ## GitHub PR·병합·원격 SHA 및 후속 두 후보
 
-PR 생성·보호 규칙 검증·정상 병합 후 실제 결과와 최신 `main`/파일별 원격 blob SHA, 다음 두 후보의 충돌 검토 결과를 기록한다. **미실행을 완료로 표시하지 않는다.**
+- 제출 [PR #3776](https://github.com/icefoxtail/AP------/pull/3776), 최초 head `74860f57d4ca0f480e22c2cdb1a140a90daba65e`, base `ad533ea87677ddd64c8749717b5bf4cfada5a3c7`. GitHub에서 실제 변경 경로 **5개**, 전부 신규 공식 plan 4개와 이 감사 1개인지 재대조했다. 최초 PR diff **274 insertions / 0 deletions**.
+- `GET /branches/main`의 보호 플래그 **`protected:false`**, status check 정책 `enforcement_level:off`; 적용된 저장소 ruleset 목록 **`[]`**. 상세 `/branches/main/protection`은 통합 앱 권한 403으로 조회 불가라서 통과했다고 주장하지 않는다. 정상 PR merge API의 서버 측 검사와 최신 head SHA 확인을 거친다. 직접 main push·force·우회 병합 금지.
+- 최초 업로드 5개 Git blob SHA는 로컬 Git 해시와 5/5 같았다. **병합 후 main의 각 원격 blob이 동일한지에 대한 검증은 이 감사 커밋 자체에는 선기록하지 않는다**. 최종 결과에서 원격 조회로 별도 확인한다.
+- 후속 두 시험지 선정은 병합 후 **새로 fetch한 main과 열린 PR 전수 대조** 결과를 별도 인계한다. 여기서 다음 시험지의 plan이나 감사 문서는 만들지 않는다.
