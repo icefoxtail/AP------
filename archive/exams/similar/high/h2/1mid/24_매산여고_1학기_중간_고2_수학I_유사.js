@@ -798,7 +798,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q18-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "위 패널에서 n=4 직선은 첫째와 둘째 로그 조각에 각각 한 번 만나며, 아래 패널에서 n=40 직선은 둘째와 셋째 로그 조각에 각각 한 번 만난다.",
+    "solutionImageCaption": "로그의 소수부분은 [1,10), [10,100), [100,1000)의 세 조각이다. n=4 및 n=40의 대표 직선은 각각 이웃한 두 조각과 교차한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
