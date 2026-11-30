@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      3,
+      -3,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-1",
+          "4",
+          "-2"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=-2x^2+4x-1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "1",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "1-sqrt(2)/2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-1",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "1+sqrt(2)/2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "E",
+          "x": "2",
+          "y": "-1",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "CE",
+          "from": "C",
+          "to": "E"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "A는 꼭짓점, B와 D는 x절편, C와 E는 같은 높이의 두 점이다.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점 A, 양쪽 x절편 B,D, 같은 수평선 위의 C,E와 선분 CE.",
+  "sourceQuote": "그림과 같이 이차함수 $y = -2x^2 + 4x - 1$",
+  "sourceConditions": [
+    {
+      "id": "graph",
+      "condition": "주어진 y=−2x²+4x−1",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "named",
+      "condition": "A 꼭짓점, B,D는 x절편, C는 y절편, E는 곡선 위",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "parallel",
+      "condition": "CE가 x축과 평행하다.",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "A·B·C·D·E 위치와 x축에 평행한 CE를 정답 수치 없이 표시"
+  ]
+}

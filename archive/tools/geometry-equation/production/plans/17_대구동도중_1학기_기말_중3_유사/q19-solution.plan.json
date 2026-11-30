@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      2,
+      -10,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "2",
+          "1/2"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=(x+2)^2/2-8"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "line",
+          "slope": "3",
+          "intercept": "-2"
+        }
+      ],
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "-8",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 (p,−2p²)이 직선 y=3x−2에 놓이는 조건에서 p=−2를 선택한다.",
+  "accessibilityDescription": "위로 열린 포물선의 꼭짓점 V(-2,-8)이 직선 y=3x-2 위에 놓여 있다.",
+  "sourceQuote": "이차함수 $y = \\dfrac{1}{2}(x - p)^2 ",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "p=−2일 때 y=(x+2)²/2−8",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "line",
+      "condition": "주어진 직선 y=3x−2",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "유도한 p=−2의 꼭짓점 (−2,−8)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점이 주어진 직선 위에 있다는 관계"
+  ]
+}
