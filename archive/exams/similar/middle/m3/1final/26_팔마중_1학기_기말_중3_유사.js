@@ -689,7 +689,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q15-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원래 포물선과 4만큼 오른쪽·3만큼 위쪽으로 이동한 포물선의 꼭짓점이 각각 표시되어 있다.",
+    "solutionImageCaption": "꼭짓점을 (0,0)에서 (4,3)으로 옮기는 평행이동: m=4, n=3.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,

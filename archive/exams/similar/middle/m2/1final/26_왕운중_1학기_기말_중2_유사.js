@@ -376,7 +376,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-156",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "큰 직사각형의 위쪽 띠에는 가로로 긴 타일 5장이, 아래쪽 띠에는 세로로 긴 타일 6장이 빈틈없이 이어져 있다. 위아래 띠의 타일 방향과 수가 구분되어 보인다.",
+    "solutionImageCaption": "짧은 변 x, 긴 변 y로 보면 6x=5y이고 둘레는 2(7x+y)=164이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -748,7 +753,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q16-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "좌표평면에서 점 (0,100)과 (125,0)을 잇는 선분이 오른쪽 아래로 내려가며 양 끝점이 표시되어 있다.",
+    "solutionImageCaption": "100%에서 5분당 4% 감소하면 125분 후 0%이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -845,7 +855,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "BC=4, 삼각형 넓이 8이므로 A=(2,7), B=(0,3), C=(4,3)이다.",
+    "solutionImageCaption": "BC=4, 삼각형 넓이 8이므로 A=(2,7), B=(0,3), C=(4,3)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -891,7 +906,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q19-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "x=9인 y축 평행 수직선 위에서 두 점 P(9,5), Q(9,7)가 나란히 y좌표만 달리하며 표시된다.",
+    "solutionImageCaption": "a=3일 때 두 점 (9,5), (9,7)은 수직선 x=9 위에 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -937,7 +957,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "a=2, b=0인 예로, 일치하는 두 직선과 그에 평행한 셋째 직선을 그렸다. 일반적으로 셋째 직선이 만나지 않으려면 b는 4가 아니어야 한다.",
+    "solutionImageCaption": "a=2이고 b=0인 예에서 두 직선은 일치하며 셋째 직선은 평행하다. 일반적으로 셋째 직선이 만나지 않으려면 b≠4이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

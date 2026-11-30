@@ -193,7 +193,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q04-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "A가 직각인 삼각형 ABC에서 변 AB 전체의 길이는 8, AC는 15, 빗변 BC는 17이다. D는 AB 위에 있고 E는 BC 위에 있으며 DE는 BC에 수직이다. ∠BDE는 α이다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 AB=8, AC=15, BC=17이고 DE⊥BC이므로 ∠BDE=∠ACB이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -337,7 +342,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q07-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 D는 BC의 중점이고 중선 AD 위의 무게중심 G는 AG:GD=2:1로 나눈다. AC=12, GD=5이며 AG와 GD에 각각 2k와 k가 표시되어 있다.",
+    "solutionImageCaption": "왕운중 7번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -386,7 +396,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_왕운중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중3_유사/q08-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "중심 O, 반지름 OB=1인 사분원에서 B에서 OA에 내린 수선의 발은 C이다. 각 AOB는 a도, 각 OBC는 b도이며 선분 OC에 cos(a)가 표시되어 있다.",
+    "solutionImageCaption": "왕운중 8번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
