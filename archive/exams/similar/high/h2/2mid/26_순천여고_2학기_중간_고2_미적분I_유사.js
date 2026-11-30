@@ -176,7 +176,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q4-solution.svg",
+    "solutionImageAlt": "점 P(2,-1)에서 곡선 y=x²-3x+1과 접선 y=x-3이 만난다.",
+    "solutionImageCaption": "점 (2,-1)에서 포물선에 접하는 기울기 1의 직선.",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -352,7 +357,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q8-solution.svg",
+    "solutionImageAlt": "점 A(-1,0)에서 y=x³-x²+2에 접하는 y=5x+5의 직선을 표시한다.",
+    "solutionImageCaption": "삼차함수와 x축의 교점 A 및 접선.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 9,
@@ -620,7 +630,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_순천여고_2학기_중간_고2_미적분I_유사_plans/q14-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천여고_2학기_중간_고2_미적분I_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_순천여고_2학기_중간_고2_미적분I_유사/q14-solution.svg",
+    "solutionImageAlt": "원점 O를 중심으로 하는 원이 있고, 원 위의 왼쪽에 A, 오른쪽에 C가 있다. A를 지나 위쪽으로 비스듬히 뻗은 직선이 원과 만나는 점 B가 표시되어 있고, B와 C, A와 C를 잇는 선분이 그려져 삼각형 ABC를 이룬다.",
+    "solutionImageCaption": "해설: 원점 O를 중심으로 하는 원 위의 두 점 A, C와, 점 A를 지나는 직선이 원과 다시 만나는 점 B를 이어 삼각형 ABC를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
