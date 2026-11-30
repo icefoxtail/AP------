@@ -411,7 +411,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q09-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "삼각형 ABC와 점 O가 보인다. 변 AB와 BC의 중점에서 O로 이어지는 두 점선이 표시되어 있다.",
+    "solutionImageCaption": "해설: 수직이등분선 교점 O는 외심, ㄱ·ㄷ·ㄹ 참. 삼각형 ABC에서 변 AB와 BC의 수직이등분선이 만나는 점 O를 보여 주는 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -503,7 +508,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q11-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 네 변에 길이 식과 값이 표시되어 있다. AB=2x-1, CD=9, BC=y+3, AD=11이다.",
+    "solutionImageCaption": "해설: 대변의 길이가 각각 같으므로 x+y = 13. 평행사변형 ABCD의 네 변 옆에 길이를 나타내는 식과 값이 적힌 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -591,7 +601,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q13-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 ∠A와 ∠C에 각각 75°, ∠B에 7t가 표시되어 있다.",
+    "solutionImageCaption": "해설: 인접각의 비 5:7, A=C=75°, 합 150°. 5t+7t=180°, t=15°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 14,
@@ -638,7 +654,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q14-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 네 내각 이등분선과 그 교점 E, F, G, H가 표시되어 있다. 이 교점들이 사각형 EFGH를 이룬다.",
+    "solutionImageCaption": "해설: 내각 이등분선이 직각을 이루어 EFGH는 직사각형; 옳지 않은 것은 ③. 평행사변형 ABCD의 네 내각의 이등분선이 만나 이루는 사각형 EFGH를 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -772,7 +793,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q17-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "정사각형 ABCD의 바깥쪽에 점 E가 있고, C와 E, D와 E, B와 E를 잇는 세 선분이 그려져 있다. C에서 이루는 각 DCE와 BCE에 각각 26도와 116도가 표시되고, E에서 BE와 DE가 이루는 각 표식이 두 이등변삼각형의 관계를 보여 준다.",
+    "solutionImageCaption": "해설: 이등변삼각형 CDE와 BCE, 각 BED = 45°. 정사각형 ABCD와 그 외부의 점 E를 나타낸 그림이다. 점 C를 중심으로 두 변 CD, CB와 선분 CE가 이루는 각이 주어져 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -816,7 +842,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q18-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "마름모 ABCD의 대각선 AC와 BD, 그리고 A에서 CD에 내린 수선 AE를 보인다. 수선 AE와 대각선 BD의 교점은 F이고, ∠AFD=118°가 표시되어 마름모의 대각선과 C에서의 각 분할 관계를 보여 준다.",
+    "solutionImageCaption": "해설: 직각삼각형 DEF에서 ∠BDC=28°, ∠BCD=124°, ∠ACB=62°. ∠DFE=62°, 직각삼각형 DEF에서 ∠FDE=28°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 19,
@@ -906,7 +938,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-202",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "두 닮은 삼각형 ABC와 DEF가 나란히 있고, 변 AB의 길이 6 cm와 변 DE의 길이 10 cm가 표시되어 있다.",
+    "solutionImageCaption": "해설: 넓이비 9:25, 삼각형 ABC 넓이 27 cm². 닮은 두 삼각형 ABC와 DEF에서 대응변 AB와 DE의 길이, 그리고 삼각형 DEF의 넓이가 주어진 상황을 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -947,7 +984,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q21-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "각 B가 직각인 삼각형 ABC에서 A의 각을 이등분하는 선분 AD와 점 D에서 AC에 내린 수선 DE를 나타낸다. AB=24, AC=30, BD=8, EC=6이 표시되어 있다.",
+    "solutionImageCaption": "해설: 직각삼각형 ABD와 AED 합동, DE=8, EC=6, 넓이 DEC=24. 직각삼각형 ABC에서 각 A의 이등분선이 변 BC와 만나는 점 D와, D에서 변 AC에 내린 수선의 발 E를 보여 주는 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -986,7 +1028,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q22-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "세 변의 길이가 10, 17, 9인 삼각형 ABC와 세 변에 접하는 내접원, 원의 중심인 내심 I를 나타낸다.",
+    "solutionImageCaption": "해설: 내접원 반지름 2, 넓이 4π. 삼각형 ABC와 내심 I, 그리고 삼각형에 내접하는 원을 나타낸 그림이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1063,6 +1110,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q24-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD의 대각선 AC와 BD가 O에서 만나고, 점 M과 N을 지나 선분이 나뉜다. BC=10 cm, DH=8 cm가 표시되며 AM=MO와 ON=NC가 같은 길이로 표시되어 있다.",
+    "solutionImageCaption": "해설: 평행사변형 넓이 80 cm², 두 대각선의 4개 삼각형 각각 20 cm². ABM=CBN=10 cm², 합 20 cm². 대각선은 넓이를 4등분하고 중선 BM, BN으로 다시 반분한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   }
 ];
