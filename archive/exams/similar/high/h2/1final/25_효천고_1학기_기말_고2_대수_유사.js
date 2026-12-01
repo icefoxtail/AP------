@@ -398,7 +398,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q9-solution.svg",
+    "solutionImageAlt": "해설: 지름에 대한 원주각 APB가 직각이고, 피타고라스 정리로 BP=10을 얻는다.",
+    "solutionImageCaption": "해설: 지름에 대한 원주각 APB가 직각이고, 피타고라스 정리로 BP=10을 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -805,7 +810,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-109",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q18-solution.svg",
+    "solutionImageAlt": "해설: 넓이비 4:1을 만족하는 배치 중 한 경우의 각의 이등분선 AE와 교차 현 BD.",
+    "solutionImageCaption": "해설: 넓이비 4:1을 만족하는 배치 중 한 경우의 각의 이등분선 AE와 교차 현 BD.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -1012,6 +1022,11 @@ window.questionBank = [
     "imageAlt": "두 원의 반지름이 중심거리 O₁O₂와 같고, A·O₁·O₂ 및 C·O₂·D가 각각 한 직선 위에 있다. 도형의 점·선과 주어진 조건을 시각적으로 나타낸다.",
     "imageCaption": "두 원의 반지름이 중심거리 O₁O₂와 같고, A·O₁·O₂ 및 C·O₂·D가 각각 한 직선 위에 있다.",
     "imageSize": "full",
-    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q23-problem.plan.json",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고2_대수_유사/q23-solution.svg",
+    "solutionImageAlt": "해설: θ₁+θ₂/2=90°에서 θ₃=180°−θ₁, CO₂=2Rcosθ₁ 관계를 본다.",
+    "solutionImageCaption": "해설: θ₁+θ₂/2=90°에서 θ₃=180°−θ₁, CO₂=2Rcosθ₁ 관계를 본다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고2_대수_유사/q23-solution.plan.json"
   }
 ];

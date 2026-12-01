@@ -31,7 +31,12 @@ window.questionBank = [
       "20"
     ],
     "answer": "①",
-    "solution": "[풀이 과정]\n점 $P$가 선분 $AB$를 $3:1$로 내분하므로\n$P\\left(\\dfrac{1(-6)+3(2)}{4},\\dfrac{1(2)+3(10)}{4}\\right)=(0,8)$이다.\n따라서 $a+2b=0+2\\cdot8=16$이다.\n\n[검산] $P=A+\\dfrac34(B-A)=(0,8)$이므로 내분비도 맞다.\n\n따라서 정답은 ①이다."
+    "solution": "[풀이 과정]\n점 $P$가 선분 $AB$를 $3:1$로 내분하므로\n$P\\left(\\dfrac{1(-6)+3(2)}{4},\\dfrac{1(2)+3(10)}{4}\\right)=(0,8)$이다.\n따라서 $a+2b=0+2\\cdot8=16$이다.\n\n[검산] $P=A+\\dfrac34(B-A)=(0,8)$이므로 내분비도 맞다.\n\n따라서 정답은 ①이다.",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q1-solution.svg",
+    "solutionImageAlt": "내분점 P(0,8)와 3:1 분할을 실제 선분과 정확한 좌표로 표시한다.",
+    "solutionImageCaption": "선분 AB의 3:1 내분점 P를 좌표로 확인",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -62,7 +67,12 @@ window.questionBank = [
       "4"
     ],
     "answer": "①",
-    "solution": "[조건] 기준 직선은 $3x+y-4=0$, 구하는 직선은 $y=ax+b$이고 $(-1,6)$을 지난다.\n\n[풀이 과정]\n$3x+y-4=0$을 정리하면 $y=-3x+4$이므로 기울기는 $-3$이다. 평행한 직선의 기울기도 같으므로 $a=-3$이다.\n점 $(-1,6)$을 대입하면 $6=(-3)(-1)+b$에서 $b=3$이다.\n따라서 $a+b=-3+3=0$이다.\n\n따라서 정답은 ①이다."
+    "solution": "[조건] 기준 직선은 $3x+y-4=0$, 구하는 직선은 $y=ax+b$이고 $(-1,6)$을 지난다.\n\n[풀이 과정]\n$3x+y-4=0$을 정리하면 $y=-3x+4$이므로 기울기는 $-3$이다. 평행한 직선의 기울기도 같으므로 $a=-3$이다.\n점 $(-1,6)$을 대입하면 $6=(-3)(-1)+b$에서 $b=3$이다.\n따라서 $a+b=-3+3=0$이다.\n\n따라서 정답은 ①이다.",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q2-solution.svg",
+    "solutionImageAlt": "두 직선의 기울기가 -3으로 같고 새 직선은 점 (-1,6)을 지나는 평행 관계를 표시한다.",
+    "solutionImageCaption": "기울기가 같은 두 평행 직선과 새 직선 위의 점",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -159,7 +169,12 @@ window.questionBank = [
       "9"
     ],
     "answer": "①",
-    "solution": "[풀이 과정]\n원래 원의 중심은 $(-2,1)$이고 반지름은 $3$이다.\n모든 점의 $x$좌표가 $4$만큼 증가하고 $y$좌표가 $3$만큼 감소하므로 새 중심은\n$(a,b)=(-2+4,1-3)=(2,-2)$이다. 평행이동에서는 반지름이 변하지 않으므로 $r=3$이다.\n따라서 $2a+b+r=2\\cdot2-2+3=5$이다.\n\n따라서 정답은 ①이다."
+    "solution": "[풀이 과정]\n원래 원의 중심은 $(-2,1)$이고 반지름은 $3$이다.\n모든 점의 $x$좌표가 $4$만큼 증가하고 $y$좌표가 $3$만큼 감소하므로 새 중심은\n$(a,b)=(-2+4,1-3)=(2,-2)$이다. 평행이동에서는 반지름이 변하지 않으므로 $r=3$이다.\n따라서 $2a+b+r=2\\cdot2-2+3=5$이다.\n\n따라서 정답은 ①이다.",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q5-solution.svg",
+    "solutionImageAlt": "변환 전후 중심 (-2,1),(2,-2)와 같은 반지름 3을 보여준다.",
+    "solutionImageCaption": "원의 중심을 (4,-3)만큼 옮겨도 반지름은 일정",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -191,7 +206,12 @@ window.questionBank = [
       "14"
     ],
     "answer": "①",
-    "solution": "[풀이 과정]\n먼저 평행이동하면\n$Q=(-4+a,1-2)=(a-4,-1)$이다.\n$y=x$에 대한 대칭이동에서는 두 좌표가 서로 바뀌므로 대칭점은 $(-1,a-4)$이다.\n이 점이 $(b,7)$이므로 $b=-1$, $a-4=7$에서 $a=11$이다.\n따라서 $a+b=11-1=10$이다.\n\n따라서 정답은 ①이다."
+    "solution": "[풀이 과정]\n먼저 평행이동하면\n$Q=(-4+a,1-2)=(a-4,-1)$이다.\n$y=x$에 대한 대칭이동에서는 두 좌표가 서로 바뀌므로 대칭점은 $(-1,a-4)$이다.\n이 점이 $(b,7)$이므로 $b=-1$, $a-4=7$에서 $a=11$이다.\n따라서 $a+b=11-1=10$이다.\n\n따라서 정답은 ①이다.",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q6-solution.svg",
+    "solutionImageAlt": "P(-4,1)→Q(7,-1)→R(-1,7) 좌표 순서를 그림으로 검산한다.",
+    "solutionImageCaption": "이동한 Q와 y=x 대칭점 R의 정확한 좌표 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -222,7 +242,12 @@ window.questionBank = [
       "9"
     ],
     "answer": "③",
-    "solution": "[풀이 과정]\n$P$가 $A$, $B$에서 같은 거리에 있으므로\n$(a+1)^2+b^2=(a-3)^2+(b-4)^2$이다.\n정리하면 $a+b=3$이다.\n또 $P$는 $2x-y-6=0$ 위에 있으므로 $b=2a-6$이다.\n따라서 $a+(2a-6)=3$에서 $a=3$, $b=0$이다.\n그러므로 $a+2b=3$이다.\n\n따라서 정답은 ③이다."
+    "solution": "[풀이 과정]\n$P$가 $A$, $B$에서 같은 거리에 있으므로\n$(a+1)^2+b^2=(a-3)^2+(b-4)^2$이다.\n정리하면 $a+b=3$이다.\n또 $P$는 $2x-y-6=0$ 위에 있으므로 $b=2a-6$이다.\n따라서 $a+(2a-6)=3$에서 $a=3$, $b=0$이다.\n그러므로 $a+2b=3$이다.\n\n따라서 정답은 ③이다.",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q7-solution.svg",
+    "solutionImageAlt": "두 점까지의 같은 거리를 AB 중점 M을 통과하는 수선으로 표시하고 P(3,0)을 표시한다.",
+    "solutionImageCaption": "P는 직선 2x-y-6=0과 AB의 수직이등분선 위에 있다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -422,7 +447,12 @@ window.questionBank = [
       "4"
     ],
     "answer": "①",
-    "solution": "[풀이 과정]\n$l:x-y+a=0$은 $y=x+a$이다. 이를 $x$축에 대하여 대칭이동하면 $y=-x-a$이고, 다시 $y$축의 양의 방향으로 $4$만큼 평행이동하면\n$l':y=-x-a+4$이다.\n두 직선의 교점의 $x$좌표는 $x+a=-x-a+4$에서 $x=2-a$이다.\n$x=2$에서 두 직선의 세로 길이는 $|(2+a)-(-2-a+4)|=2a$이고, 교점에서 $x=2$까지의 가로 길이는 $a$이다.\n따라서 넓이는 $\\frac12\\cdot2a\\cdot a=a^2$이다.\n$a^2=9$이고 $a>0$이므로 $a=3$이다.\n\n따라서 정답은 ①이다."
+    "solution": "[풀이 과정]\n$l:x-y+a=0$은 $y=x+a$이다. 이를 $x$축에 대하여 대칭이동하면 $y=-x-a$이고, 다시 $y$축의 양의 방향으로 $4$만큼 평행이동하면\n$l':y=-x-a+4$이다.\n두 직선의 교점의 $x$좌표는 $x+a=-x-a+4$에서 $x=2-a$이다.\n$x=2$에서 두 직선의 세로 길이는 $|(2+a)-(-2-a+4)|=2a$이고, 교점에서 $x=2$까지의 가로 길이는 $a$이다.\n따라서 넓이는 $\\frac12\\cdot2a\\cdot a=a^2$이다.\n$a^2=9$이고 $a>0$이므로 $a=3$이다.\n\n따라서 정답은 ①이다.",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q13-solution.svg",
+    "solutionImageAlt": "세로 밑변 6과 가로 높이 3인 삼각형의 넓이 9를 보인다.",
+    "solutionImageCaption": "a=3일 때 x=2와 두 직선이 둘러싼 삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -457,7 +487,12 @@ window.questionBank = [
     "answer": "③",
     "solution": "[풀이 과정]\n$AB$의 기울기는 $\\frac13$, $BC$의 기울기는 $-\\frac43$이다.\n따라서 $C$를 지나 $AB$에 수직인 직선은 $y=-3x+16$, $A$를 지나 $BC$에 수직인 직선은 $y=\\frac34x+1$이다.\n두 직선을 연립하면 $H=(4,4)$이다.\n직선 $BC$의 방정식은 $4x+3y-33=0$이고 $BC=5$이다.\n$H$에서 $BC$까지의 거리는 $\\frac{|16+12-33|}{5}=1$이다.\n따라서 삼각형 $HBC$의 넓이는 $\\frac12\\cdot5\\cdot1=\\frac52$이다.\n\n따라서 정답은 ③이다.",
     "image": "assets/images/25_금당고_2학기_중간_고1_유사2/q14-problem-v1.svg",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q14-solution.svg",
+    "solutionImageAlt": "주어진 삼각형 ABC의 두 높이, 직각 표식, 수선 교점 H의 좌표와 삼각형 HBC를 함께 그린다.",
+    "solutionImageCaption": "두 수선의 교점 H와 삼각형 HBC의 넓이를 결정하는 좌표 도형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -555,7 +590,12 @@ window.questionBank = [
       "10"
     ],
     "answer": "②",
-    "solution": "[풀이 과정]\n두 직선의 교점은\n$Q\\left(-\\dfrac{2a+b}{5},\\dfrac{2b-a}{5}\\right)$이다.\n직선 $QR$의 기울기가 $-\\frac12$이므로 $Q$와 $R(3,-1)$은 $x+2y=1$을 만족하는 같은 직선 위에 있다.\n따라서 $Q$를 대입하면\n$\\dfrac{-2a-b+4b-2a}{5}=1$, 즉 $-4a+3b=5$이다.\n$3b=4a+5$를 $a^2+b^2=10$에 대입하면 $5a^2+8a-13=0$이므로 $a=1$ 또는 $-\\frac{13}{5}$이다.\n$a>0$이므로 $a=1$, $b=3$이다.\n따라서 $a+b=4$이다.\n\n따라서 정답은 ②이다."
+    "solution": "[풀이 과정]\n두 직선의 교점은\n$Q\\left(-\\dfrac{2a+b}{5},\\dfrac{2b-a}{5}\\right)$이다.\n직선 $QR$의 기울기가 $-\\frac12$이므로 $Q$와 $R(3,-1)$은 $x+2y=1$을 만족하는 같은 직선 위에 있다.\n따라서 $Q$를 대입하면\n$\\dfrac{-2a-b+4b-2a}{5}=1$, 즉 $-4a+3b=5$이다.\n$3b=4a+5$를 $a^2+b^2=10$에 대입하면 $5a^2+8a-13=0$이므로 $a=1$ 또는 $-\\frac{13}{5}$이다.\n$a>0$이므로 $a=1$, $b=3$이다.\n따라서 $a+b=4$이다.\n\n따라서 정답은 ②이다.",
+    "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q17-solution.svg",
+    "solutionImageAlt": "a=1,b=3일 때 Q=(-1,1)에서 두 주어진 직선이 만나고 QR은 x+2y=1 위에 있다.",
+    "solutionImageCaption": "두 직선의 교점 Q와 R을 이은 기울기 -1/2인 선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q17-solution.plan.json"
   },
   {
     "id": 18,
