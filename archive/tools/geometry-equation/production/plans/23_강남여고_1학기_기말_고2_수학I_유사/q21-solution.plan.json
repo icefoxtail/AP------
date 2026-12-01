@@ -307,6 +307,22 @@
         "text": "2t",
         "factRole": "DERIVED_INTERMEDIATE"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "cosGiven",
+        "at": "A",
+        "text": "cos A=1/3",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "sinRatioGiven",
+        "at": "B",
+        "text": "sin B:sin C=2:3",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "coordinateCanvas": {
@@ -325,13 +341,15 @@
         "displaySegments",
         "planeMarks.expressionLabels",
         "rightAngles",
-        "planeMarks.angles"
+        "planeMarks.angles",
+        "planeMarks.textLabels"
       ]
     }
   ],
   "newVisualInformation": [
     "해설의 반지름 OB=6과 현 BC=8루트2를 정식 기하 선분의 라벨로 표시하여 사인법칙과 넓이 계산을 돕는다.",
-    "각 B와 C를 각도 호로 식별하고 해설에서 유도한 CA:AB=2:3을 두 실제 변의 2t·3t 표식으로 연결한다."
+    "각 B와 C를 각도 호로 식별하고 해설에서 유도한 CA:AB=2:3을 두 실제 변의 2t·3t 표식으로 연결한다.",
+    "원문 cos A=1/3 및 sin B:sin C=2:3을 각 꼭짓점에 연결된 TEXT 라벨로 실제 표시한다."
   ],
   "rightAngles": [
     {
