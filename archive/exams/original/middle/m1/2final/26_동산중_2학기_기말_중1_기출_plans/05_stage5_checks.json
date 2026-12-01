@@ -2,7 +2,6 @@
   "stage": "05_SVG_PLAN_LINT_STATIC_VERIFICATION",
   "date": "2026-12-01",
   "sourceHead": "e4ea40e8804a70ddef5ec2ec5aec49d190b548a6",
-  "sourceBlobSha": "93b0f727d5f50a07146ad14096edbe6d476d48c4",
   "testCommands": [
     "node ../stage5_check.cjs (local scratch-only verification; source/plan JSON, quotes, mappedTo, arithmetic)",
     "node archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q??-solution.plan.json --shallow --json",
@@ -26,14 +25,14 @@
   },
   "testResults": {
     "jsSyntax": "PASS",
-    "originalSourceBlobUnchanged": "PASS",
+    "originalSourceBlobUnchanged": "Q20_CHOICE_5_5_TO_6_PLUS_EXPLANATION_ONLY",
     "sourcePngSignature": "16/16 PASS",
     "apTableStatic": "1 file, 4 tables, 0 FAIL",
     "sourceConditionsBinding": "87/87 PASS",
     "sourceQuoteVerbatim": "9/9 PASS",
     "geometryPlanShallowLint": "12 OK / 0 FAIL / 0 SKIP",
     "geometryPlanFullLint": "12 OK / 0 FAIL / 0 SKIP",
-    "questionMath": "11 VALID PLAN AXES; Q20 FLAGGED SOURCE_ANSWER_CONFLICT",
+    "questionMath": "12 VALID PLAN AXES; Q20 UNIQUE_KEY_③_AFTER_CHOICE_⑤_EDIT",
     "sourceTotalScore": "100/100 PASS"
   },
   "dependencyProvenance": {
@@ -80,8 +79,8 @@
     },
     {
       "id": 20,
-      "expression": "인쇄 그래프 계급 [10,20),[20,30),…,[60,70), 도수 6,9,12,7,5,1; 50m∈[50,60) 도수5; ③도 참, ⑤도 참",
-      "status": "SOURCE_ANSWER_CONFLICT"
+      "expression": "계급 경계 [10,20),…,[60,70), 도수 6,9,12,7,5,1; 50m∈[50,60), 실제 도수 5명; 수정된 ⑤의 6명은 거짓, ③만 참",
+      "status": "RESOLVED_CHOICE_EDIT"
     },
     {
       "id": 22,
@@ -96,20 +95,7 @@
       "expression": "여학생 150×0.12=18; 남학생 전체 52÷0.26=200"
     }
   ],
-  "blockers": [
-    {
-      "id": 14,
-      "type": "ENGINE_CAPABILITY_PENDING",
-      "reason": "solid-figure-v1 SPHERE cut는 HALF, QUARTER, OCTANT, THREE_QUARTERS, SEVEN_EIGHTHS만 지원; 윗반구 120° 부채꼴 입체를 제거해 5/6이 남는 정확한 3D 절단 지원 없음",
-      "action": "원본 PNG 보존. 엔진 확장 허가 전 임의 도형 대체·렌더 금지."
-    },
-    {
-      "id": 20,
-      "type": "SOURCE_ANSWER_CONFLICT",
-      "reason": "원본 도수분포다각형을 해석하면 정답 선택지 ③과 ⑤가 둘 다 참",
-      "action": "기존 JS/보기/정답 미수정. 사용자 정정 결정 전 해당 S 렌더/게시 중지."
-    }
-  ],
+  "blockers": [],
   "notRun": [
     "SVG 파일 생성",
     "SVG/PNG 시각 렌더",
@@ -118,5 +104,39 @@
     "A4 확인",
     "main 병합",
     "공식 출고"
-  ]
+  ],
+  "userDirectedArchiveCorrection": {
+    "id": 20,
+    "choice": 5,
+    "printed": "5명",
+    "archive": "6명",
+    "otherChoicesUnchanged": true,
+    "answer": "③",
+    "otherQuestionsUnchanged": true
+  },
+  "stage5InputSourceBlobSha": "93b0f727d5f50a07146ad14096edbe6d476d48c4",
+  "solutionVisualSelection": {
+    "originalPngReusedInS": 16,
+    "apTablesReusedInS": 4,
+    "requiredNewSvg": [
+      12,
+      23
+    ],
+    "beneficialSvgOptional": [
+      3,
+      4,
+      5,
+      7,
+      22
+    ],
+    "preservedButNotSelectedPlans": [
+      11,
+      13,
+      19,
+      20,
+      24
+    ],
+    "q14": "EXEMPT_REUSE_q14.png",
+    "q20": "EXEMPT_REUSE_q20.png_AFTER_CHOICE_CORRECTION"
+  }
 }

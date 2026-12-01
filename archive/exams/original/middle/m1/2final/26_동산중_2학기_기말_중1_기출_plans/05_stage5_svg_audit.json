@@ -40,10 +40,11 @@
       18,
       21
     ],
-    "jsAndSourceAssetsChanged": false,
+    "jsAndSourceAssetsChanged": true,
     "noStudentHandwritingUsed": true,
     "draftPr": 4102,
-    "branch": "work/dongsan-m1-2final-2026-stage1-20261201"
+    "branch": "work/dongsan-m1-2final-2026-stage1-20261201",
+    "archiveCorrection": "q20 보기 ⑤의 '5명'을 사용자 지시로 '6명'으로 수정하고, 해당 해설·plan·기록만 동기화. 인쇄 원본은 5명."
   },
   "axes": [
     {
@@ -78,7 +79,7 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "REQUIRED",
+        "decision": "BENEFICIAL",
         "reason": "반원과 45° 부채꼴의 겹침을 두 회색 활꼴로 나눠 각 4π−8임을 보여 준다.",
         "plan": "q03-solution.plan.json",
         "lintShallow": "PASS",
@@ -94,7 +95,7 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "REQUIRED",
+        "decision": "BENEFICIAL",
         "reason": "세 원의 중심 정삼각형과 끈의 직선 3개·원호 3개(각 120°)를 분리한다.",
         "plan": "q04-solution.plan.json",
         "lintShallow": "PASS",
@@ -190,12 +191,13 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "REQUIRED",
-        "reason": "반구 곡면·원기둥 옆면·바닥 밑면만 겉넓이에 넣고 접합 원을 제외하는 구조가 핵심이다.",
+        "decision": "EXEMPT",
+        "reason": "원본 q11.png의 원기둥·반구·접합 원을 해설에서 그대로 재사용하고, 겉면 세 항 계산을 작은칠판 문장으로 구별한다.",
         "plan": "q11-solution.plan.json",
         "lintShallow": "PASS",
         "lintFull": "PASS",
-        "renderHandoffAllowed": true
+        "renderHandoffAllowed": false,
+        "status": "EXISTING_PLAN_PRESERVED_NOT_SELECTED"
       }
     },
     {
@@ -222,12 +224,13 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "BENEFICIAL",
-        "reason": "그릇 부피에서 세 구의 부피를 뺀 물 부피가 보존된다는 공간 관계를 나타낸다.",
+        "decision": "EXEMPT",
+        "reason": "원본 q13.png에 공 세 개와 원기둥 치수가 표시되어 있어, 물의 부피 보존은 해설 수식으로 처리한다.",
         "plan": "q13-solution.plan.json",
         "lintShallow": "PASS",
         "lintFull": "PASS",
-        "renderHandoffAllowed": true
+        "renderHandoffAllowed": false,
+        "status": "EXISTING_PLAN_PRESERVED_NOT_SELECTED"
       }
     },
     {
@@ -238,12 +241,11 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "REQUIRED",
-        "reason": "반지름 6cm인 구의 윗반구에서 중심각 120° 부채꼴 모양의 입체(전체 구의 1/6)를 제거해 남는 5/6 곡면과 새 절단면 세 개를 표현해야 하나 공식 solid-figure-v1 cut에서 정확한 형상이 지원되지 않는다.",
-        "status": "ENGINE_CAPABILITY_PENDING",
+        "decision": "EXEMPT",
+        "reason": "원본 q14.png에 1/6 절단 형상·120°·6cm가 모두 보인다. 문제 PNG를 해설에서 재사용하면 정확한 그림을 새로 만들 필요가 없다.",
         "plan": null,
-        "requiredEngineFeature": "SPHERE cut: REMOVE_UPPER_HEMISPHERE_120_DEGREE_SECTOR (1/6 of sphere), RETAIN_FIVE_SIXTHS; planar faces two vertical quarter discs and one horizontal 120° sector",
-        "preservation": "원본 PNG 유지. 부정확한 3/4 구로 대체 금지."
+        "reuseOriginalPng": "q14.png",
+        "renderHandoffAllowed": false
       }
     },
     {
@@ -302,12 +304,13 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "BENEFICIAL",
-        "reason": "첫 두 히스토그램 계급을 강조하고 4+6=10명을 묶어 10번째 사람의 계급을 보여 준다.",
+        "decision": "EXEMPT",
+        "reason": "원본 q19.png의 히스토그램 첫 두 막대 4명과 6명을 그대로 읽고 더한다.",
         "plan": "q19-solution.plan.json",
         "lintShallow": "PASS",
         "lintFull": "PASS",
-        "renderHandoffAllowed": true
+        "renderHandoffAllowed": false,
+        "status": "EXISTING_PLAN_PRESERVED_NOT_SELECTED"
       }
     },
     {
@@ -318,14 +321,13 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "REQUIRED",
-        "reason": "원본 도수분포다각형의 계급 경계와 50m 귀속을 별도 확인해 정답 ③·⑤ 충돌을 시각적으로 드러낸다.",
+        "decision": "EXEMPT",
+        "reason": "원본 q20.png의 계급·도수 그래프를 해설에서도 재사용한다. 수정된 보기 ⑤의 6명과 실제 계급 도수 5명의 비교는 한 줄 해설로 충분하다.",
         "plan": "q20-solution.plan.json",
         "lintShallow": "PASS",
         "lintFull": "PASS",
-        "status": "SOURCE_ANSWER_CONFLICT_HOLD",
         "renderHandoffAllowed": false,
-        "sourceConflict": "50m∈[50,60), 도수=5 → 선택지 ⑤ 참. ③도 참. JS 답 ③ 단일을 수정하지 않고 보류."
+        "status": "EXISTING_PLAN_PRESERVED_NOT_SELECTED"
       }
     },
     {
@@ -348,7 +350,7 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "REQUIRED",
+        "decision": "BENEFICIAL",
         "reason": "서술형 6점 단계에 맞춰 240° 고리 부채꼴의 바깥·안쪽 호와 두 직선 경계를 구분한다.",
         "plan": "q22-solution.plan.json",
         "lintShallow": "PASS",
@@ -380,12 +382,13 @@
         "reason": "인쇄된 원본 그림·치수·음영을 PNG로 연결해 보존한다. 새 P-SVG는 원본 중복과 문제 조건 변형의 위험이 있다."
       },
       "S": {
-        "decision": "REQUIRED",
-        "reason": "서술형 7점 두 부분에서 여학생 0.12·남학생 0.26을 두 상대도수 선의 마지막 계급에서 직접 비교한다.",
+        "decision": "EXEMPT",
+        "reason": "원본 q24.png의 두 집단 상대도수 다각형이 선과 눈금을 모두 제공하며, 0.12×150과 52÷0.26을 해설 문장으로 계산한다.",
         "plan": "q24-solution.plan.json",
         "lintShallow": "PASS",
         "lintFull": "PASS",
-        "renderHandoffAllowed": true
+        "renderHandoffAllowed": false,
+        "status": "EXISTING_PLAN_PRESERVED_NOT_SELECTED"
       }
     }
   ],
@@ -401,13 +404,14 @@
     "pExistingApTable": 4,
     "pTextOnly": 4,
     "pSvgExempt": 24,
-    "sRequired": 9,
-    "sBeneficial": 4,
-    "sExempt": 11,
-    "sBlockedEngine": 1,
-    "sBlockedSourceConflict": 1,
+    "sRequired": 2,
+    "sBeneficial": 5,
+    "sExempt": 17,
+    "sBlockedEngine": 0,
+    "sBlockedSourceConflict": 0,
     "sPlansLinterReady": 12,
-    "sPlansRenderHandoffReady": 11
+    "sPlansRenderHandoffReady": 7,
+    "sPlansPreservedNotSelected": 5
   },
   "quality": {
     "planLintShallow": {
@@ -435,14 +439,15 @@
       "mappedToTargets": 87,
       "allResolved": true
     },
-    "mathReview": "PASS_EXCEPT_SOURCE_CONFLICT_Q20",
-    "sourceConflictResolution": "PENDING_USER_DECISION",
+    "mathReview": "PASS_AFTER_Q20_CHOICE_5_TO_6_CORRECTION",
+    "sourceConflictResolution": "RESOLVED_Q20_OPTION_5_MODIFIED_USER_DIRECTED",
     "sourceVsPlan": "STATIC_REVIEWED_RENDER_PENDING",
     "svgRender": "NOT_RUN_USER_SCOPE",
     "svgGenerated": 0,
     "pngRender": "NOT_RUN_USER_SCOPE",
     "visualObserver": "NOT_RUN_USER_SCOPE",
     "studentScreenAndA4": "NOT_RUN_USER_SCOPE",
-    "mainMerge": "NOT_RUN_USER_SCOPE"
+    "mainMerge": "NOT_RUN_USER_SCOPE",
+    "svgSelectionPolicy": "REUSE_ORIGINAL_PNG_OR_AP_TABLE_FOR_S_FIRST; ONLY 2 REQUIRED + 5 BENEFICIAL; 5 EXISTING PLANS PRESERVED_NOT_SELECTED"
   }
 }
