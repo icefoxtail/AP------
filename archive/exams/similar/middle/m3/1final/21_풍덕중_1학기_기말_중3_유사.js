@@ -927,7 +927,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "구한 A와 D 좌표, x축 위의 B와 C가 만든 직사각형의 가로는 4이고 세로는 12다.",
+    "solutionImageCaption": "해설: A(2,12), D(6,12), 가로4·세로12이므로 둘레 32.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -973,7 +978,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "최솟값 −12와 y절편 −4를 가진 위로 열린 포물선이 네 사분면 모두와 교차한다.",
+    "solutionImageCaption": "해설: k=4인 y=x²/2+4x−4는 제1~4사분면을 모두 지나간다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1015,7 +1025,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "직사각형 안에서 3초 위치 P3,Q3와 5초 위치 P5,Q5를 각각 이은 두 빗변을 표시한다.",
+    "solutionImageCaption": "해설: t=3초와 t=5초의 두 삼각형 PBQ가 각각 45cm²를 만든다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
