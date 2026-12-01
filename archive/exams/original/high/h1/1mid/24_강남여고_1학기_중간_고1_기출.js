@@ -980,7 +980,13 @@ window.questionBank = [
     "problemVisualDisposition": "EXEMPT",
     "solutionVisualDisposition": "EXEMPT",
     "newVisualInformation": [],
-    "decisiveStep": "(a²−b²)(c²−a²−b²)=0"
+    "decisiveStep": "(a²−b²)(c²−a²−b²)=0",
+    "solutionImage": "assets/images/24_강남여고_1학기_중간_고1_기출/q13-solution.svg",
+    "solutionImageAlt": "첫째 그림은 두 변 a와 b에 동일 눈금이 있는 이등변삼각형, 둘째 그림은 a와 b가 직각을 이루고 c가 빗변인 직각삼각형이다.",
+    "solutionImageCaption": "a²=b² 또는 c²=a²+b²의 두 삼각형 경우를 나란히 확인한다. 좌표와 길이는 구조를 위한 예시다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_중간_고1_기출/q13-solution.plan.json"
   },
   {
     "id": 14,

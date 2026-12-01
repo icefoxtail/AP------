@@ -88,7 +88,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q2-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=x²−6x+4의 꼭짓점 V(3,−5)가 최솟점이다.",
+    "solutionImageCaption": "k=4이므로 꼭짓점 V(3,−5)에서 최솟값 −5를 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -535,7 +540,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "가로축 k에서 위로 열린 포물선 f(k)의 꼭짓점은 V(1,1)이다.",
+    "solutionImageCaption": "x에 대한 최댓값 f(k)=2(k−1)²+1은 k=1에서 최소 1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -671,7 +681,13 @@ window.questionBank = [
     "integrationPattern": "REINTERPRETATION",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "t축의 닫힌 구간 −1에서 8까지 위로 열린 포물선에 양 끝점 (−1,12),(8,39)와 꼭짓점 (2,3)을 표시한다.",
+    "solutionImageCaption": "t=x²−2x의 치역은 [−1,8]이고 y=(t−2)²+3은 오른쪽 끝 t=8에서 39로 최대다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -716,7 +732,12 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "가로 길이 w의 허용 범위 0에서 8 사이의 아래로 열린 넓이 포물선에 꼭짓점 (4,8√3)을 표시한다. 양 끝은 퇴화하므로 열린 점이다.",
+    "solutionImageCaption": "직사각형 가로 w가 0<w<8일 때 넓이 S(w)=4√3w−(√3/2)w²이고 w=4에서 8√3으로 최대다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -857,7 +878,12 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "a에 따른 a+b의 세 연속된 조각 그래프에 경계 (1,6),(2,7)와 왼쪽 조각의 꼭짓점 (1/2,23/4)을 표시한다.",
+    "solutionImageCaption": "최댓값 5라는 조건을 만족시키는 a+b는 a<1, 1≤a≤2, a>2의 세 조각이며 전체 최솟점은 (1/2,23/4)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -979,7 +1005,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-034",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "위아래 두 수직선에는 k가 양수·음수일 때의 서로 다른 두 근과 각각의 간격 6이 표시된다.",
+    "solutionImageCaption": "k=2√7이면 근은 √7−3,√7+3이고 k=−2√7이면 근은 −√7−3,−√7+3이다. 두 경우 모두 차는 6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1017,6 +1048,11 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H1-RPM-034",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_순천여고_1학기_중간_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선에서 두 영점 −1,7과 꼭짓점 (3,8), f(4)=15/2에 해당하는 점을 표시한다.",
+    "solutionImageCaption": "조건에서 두 근 −1,7과 대칭축 x=3이 나오며 f(4)=k=15/2이다. 최종 f(x)=−(x+1)(x−7)/2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q23-solution.plan.json"
   }
 ];

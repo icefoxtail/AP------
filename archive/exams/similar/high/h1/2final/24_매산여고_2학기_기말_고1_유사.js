@@ -1287,6 +1287,10 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_매산여고_2학기_기말_고1_기출.js#q23",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_2학기_기말_고1_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/24_매산여고_2학기_기말_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "무리함수와 그 역함수인 포물선의 오른쪽 부분, 대칭선 y=x, 내림 직선 BC와 세 꼭짓점 A B C를 그렸다. 세 점을 잇는 삼각형이 연하게 강조된다.",
+    "solutionImageCaption": "y=x 대칭인 함수 f와 역함수가 A(4,4)에서 만난다. 기울기 −1인 직선 위에 B(1/2,3), C(3,1/2)가 놓여 삼각형 ABC의 넓이가 45/8이다.",
+    "solutionImageSize": "full"
   }
 ];
