@@ -289,7 +289,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_금당중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "삼각형 PQR의 외심 O에서 세 변에 내린 수선 OD, OE, OF가 각각 D, E, F에서 직각을 이룬다. 양쪽 부분 선분에는 같은 길이 표식이 있다.",
+    "solutionImageCaption": "PQ·QR의 수직이등분선이 만나는 외심 O에서 PR에 내린 수선 OF도 PR을 이등분하여 PF=FR이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_금당중_2학기_중간_중2_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -338,7 +343,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_금당중_2학기_중간_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "외심 O와 세 꼭짓점 A, B, C를 잇는 길이가 같은 세 반지름, B의 24도, C의 38도, A의 계산된 28도 각이 표시되어 있다.",
+    "solutionImageCaption": "외심에서 꼭짓점까지의 거리가 같으므로 세 이등변삼각형의 밑각 중 24°·38°를 제외하면 ∠OAB=28°이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_금당중_2학기_중간_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -579,7 +589,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_금당중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "AC와 BC의 길이가 같은 둔각이등변삼각형 ABC에서 외심 O는 밑변 AB 아래 바깥에 있다. O에서 세 꼭짓점까지의 길이는 같다.",
+    "solutionImageCaption": "꼭지각이 둔각인 이등변삼각형의 반례: OA=OB=OC인 외심 O가 밑변 AB 아래, 즉 삼각형 밖에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_금당중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -1008,7 +1023,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_금당중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "변의 길이가 8, 15, 17인 직각삼각형의 세 접점 D, E, F와 내심 I가 표시된다. 각 접점의 반지름은 직각이고 3, 접선 구간 AF는 5, BE는 12이다.",
+    "solutionImageCaption": "직각삼각형의 내접원 접선 길이가 같아 AD=AF=5, BD=BE=12, 반지름은 ID=IE=IF=3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_금당중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1092,7 +1112,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 23,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/20_금당중_2학기_중간_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "직사각형 PQRS의 두 대각선 PR, SQ를 긋고, 같은 길이인 대변 PQ와 SR, 공통인 QR, Q와 R의 직각을 표시한다. 두 대각선도 같은 길이로 표시한다.",
+    "solutionImageCaption": "직사각형의 PQ=SR, 공통변 QR, Q와 R의 직각을 이용해 SAS 합동이므로 두 대각선 PR과 SQ가 같다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_금당중_2학기_중간_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

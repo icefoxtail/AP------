@@ -287,7 +287,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_왕의중_2학기_중간_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "A를 지나는 직선 위에 D, A, E 순으로 점이 있고, 수선 BD는 8, CE는 5이다. 두 직각삼각형이 합동이어서 DA가 5, AE가 8로 표시된다.",
+    "solutionImageCaption": "직각이등변삼각형에서 BDA와 AEC는 RHA 합동이다. DA=CE=5, AE=BD=8이므로 DE=13이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_왕의중_2학기_중간_중2_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -576,7 +581,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_왕의중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 안의 내심 I를 지나는 선분 DE는 변 BC와 평행하고, 그 위에 D, I, E가 차례로 있다. 삼각형 DBI의 DB와 DI, 삼각형 EIC의 EC와 EI가 같은 길이이다.",
+    "solutionImageCaption": "내심 I를 지나는 DE∥BC에서 ∠DBI=∠DIB, ∠ECI=∠EIC이므로 DB=DI, EC=EI, 따라서 DE=DB+EC이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_왕의중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,

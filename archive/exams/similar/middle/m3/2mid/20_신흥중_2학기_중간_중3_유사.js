@@ -133,7 +133,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/20_신흥중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "해설 그림: y=−x²의 꼭짓점·축 x=0·x축 대칭 및 증가 감소를 한 그림에서 확인",
+    "solutionImageCaption": "해설 관계: y=−x²의 꼭짓점·축 x=0·x축 대칭 및 증가 감소를 한 그림에서 확인",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_신흥중_2학기_중간_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
