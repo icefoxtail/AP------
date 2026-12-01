@@ -54,12 +54,12 @@ q10: ⑤의 인접각 62°·118°는 평행사변형의 **충분조건이 아니
 - 기존 JS·SVG·PNG·메타·4-slot·레거시, Draft #3964·#4014·#4017·#4020, #4014 q03-S 축 배율, #4017 왕운 q15 P/S 내용 OPEN, #956 EVIDENCE_DEBT, 기타 OPEN과 타 작업은 불변.
 - 엔진 개발/수정, SVG/PNG 생성·렌더·복구, JS 이미지 연결, 학생 화면·모바일·인쇄/A4·출고·배포 검증: **NOT_RUN(사용자 지시상 제외)**.
 
-## 2026-12-01 후속 실행형 plan 3축 (Draft 유지)
+## 2026-12-01 후속 실행형 plan 4축 (Draft 유지)
 
-- 최초 감사의 `공식 plan 0 / PLAN_REVIEW 14`는 당시 시점의 기록이다. 현행 추가: `q18-solution.plan.json` 및 `q23-problem.plan.json`, `q23-solution.plan.json` **3개 실행형 초안**. 매산중 잔여 PLAN_REVIEW **11축**, 신흥중 잔여 5축, 두 시험지 전체 잔여 **16/20축** (신흥 q15-S 기존 1개 포함).
+- 최초 감사의 `공식 plan 0 / PLAN_REVIEW 14`는 당시 시점의 기록이다. 현행 추가: `q18-solution.plan.json` 및 `q19-solution.plan.json`, `q23-problem.plan.json`, `q23-solution.plan.json` **4개 실행형 초안**. 매산중 잔여 PLAN_REVIEW **10축**, 신흥중 잔여 5축, 두 시험지 전체 잔여 **15/20축** (신흥 q15-S 기존 1개 포함).
 - q18-S: 예시 실현 A(0,0), B(-14,-12), C(16,-12), D(30,0), E(20,0), F(32/5,-24/5); AF=8, CF=12, BC=30, AD=30, AE=20, ED=10. AD∥BC, 두 삼각형의 닮음과 2:3 길이비를 선분·각 호·평행·치수 필드에 연결.
-- q23-P/S: 소문항 ① AO=12, BO=7 → AC=24, BD=14, 넓이 168cm². 소문항 ② AC=14, BD=20, BP:PC=3:2 → 마름모 넓이 140cm², △DBC 70cm², △DBP 42cm². P는 주어진 조건만 보이고, S는 파생 대각선 길이 및 같은 높이 삼각형의 넓이 분할 영역을 보인다. 2개 평면 패널은 `composite-panels-v1` 공식 구조를 따른다.
-- 3개 JSON 정적 파싱 및 현행 JS `content`/`solution` 연속 `sourceQuote` **18/18** (각 12~40자), 실제 객체 경로 `mappedTo` **38/38**, `newVisualInformation` 3/3 존재. 좌표 거리·내분비·각도와 넓이 독립 산술 대조 불일치 0. 원격 파일 readback은 별도 보고.
-- 읽기 전용 재사용 worktree의 **과거 판본 공식 엔진**을 명시적으로 선택한 `plan-lint.cjs --shallow --engine` 검사는 신규 3/3 OK. 이 결과는 최신 HEAD의 현행 엔진 전체 검증 PASS가 아니다. 동일 과거 판본의 full lint는 `.tmp/apmath-visual-engine/dependencies/NotoSansKR.ttf` 누락으로 **ENV_BLOCKED/NOT_RUN**. 관련 비렌더 계약 테스트(과거 판본의 plane-panels/composite-expand-optional-fields/construction-node-fields)는 18/18 PASS지만 본 3개 JSON의 현행 비렌더 테스트를 대체하지 않는다.
+- q19-S: 직사각형 A(0,0), B(18,0), C(18,21), D(0,21), E(18,12), F(12,0)와 두 연장선의 교점 H(0,-24). DE⊥EF, BE:CE=12:9=4:3, BF=6, AF=12, AH=24를 두 단계 AA 닮음으로 대조.\n- q23-P/S: 소문항 ① AO=12, BO=7 → AC=24, BD=14, 넓이 168cm². 소문항 ② AC=14, BD=20, BP:PC=3:2 → 마름모 넓이 140cm², △DBC 70cm², △DBP 42cm². P는 주어진 조건만 보이고, S는 파생 대각선 길이 및 같은 높이 삼각형의 넓이 분할 영역을 보인다. 2개 평면 패널은 `composite-panels-v1` 공식 구조를 따른다.
+- 3개 JSON 정적 파싱 및 현행 JS `content`/`solution` 연속 `sourceQuote` **28/28** (각 12~40자), 실제 객체 경로 `mappedTo` **54/54**, `newVisualInformation` 4/4 존재. 좌표 거리·내분비·각도와 넓이 독립 산술 대조 불일치 0. 원격 파일 readback은 별도 보고.
+- 읽기 전용 재사용 worktree의 **과거 판본 공식 엔진**을 명시적으로 선택한 `plan-lint.cjs --shallow --engine` 검사는 신규 4/4 OK. 이 결과는 최신 HEAD의 현행 엔진 전체 검증 PASS가 아니다. 동일 과거 판본의 full lint는 `.tmp/apmath-visual-engine/dependencies/NotoSansKR.ttf` 누락으로 **ENV_BLOCKED/NOT_RUN**. 관련 비렌더 계약 테스트(과거 판본의 plane-panels/composite-expand-optional-fields/construction-node-fields)는 18/18 PASS지만 본 4개 JSON의 현행 비렌더 테스트를 대체하지 않는다.
 - 실제 SVG 렌더·독립 observer·최종 DRAWN_FEATURE_PARITY 및 원격 PR base..HEAD의 공식 로컬 `git diff --check`·`git diff --cached --check`는 **NOT_RUN**. 신규 파일의 독립 정적 기하 검사만 수행했고 픽셀/라벨 배치 PASS를 주장하지 않는다. 기존 거절·취소된 체크아웃 복원은 재시도·우회하지 않았다.
 - **Draft·병합 보류**: 현행 엔진/공식 글꼴 의존성으로 shallow/full lint 및 관련 비렌더 테스트를 마치고, PR diff와 충돌·정적 패리티를 검토한 후 정상 Ready/merge를 판단할 것. `#956` EVIDENCE_DEBT, 매산 q10 CONTENT_WORDING_OPEN, `#4032` 왕운중 q22 A–P–Q–C, 다른 Draft·WIP·OPEN 불변. 엔진 코드·렌더·이미지·JS·학생 화면·인쇄·배포 작업 없음.
