@@ -50,3 +50,12 @@
 - 공식 plan 미완료·필수 검사 미실행으로 **Draft 유지 / 정상 PR 전환·main 병합 금지**. 현재 작업환경에는 Git 체크아웃이 없고 거절된 부분 체크아웃 복원은 재시도하거나 우회하지 않았다.
 - 기존 JS·SVG·PNG·메타·4-slot·레거시, Draft #3964·#4014·#4017·#4020, #4014 q03-S 축 배율, #4017 왕운 q15 P/S 내용 OPEN, #956 EVIDENCE_DEBT, 기타 OPEN과 타 작업은 불변.
 - 엔진 개발/수정, SVG/PNG 생성·렌더·복구, JS 이미지 연결, 학생 화면·모바일·인쇄/A4·출고·배포 검증: **NOT_RUN(사용자 지시상 제외)**.
+
+## 후속 실행형 q15-S plan (2026-12-01, Draft 유지)
+
+- 최초 감사의 `공식 plan 0 / PLAN_REVIEW 6`은 당시 상태다. 현행 추가 파일: `q15-solution.plan.json` 1개 (blob `1d67a662b84fbda02cfbee40bfb946493f928239`). 신흥중 6축 중 **q15-S 1축을 실행형 plan 초안으로 작성**, 이 시험지 잔여 q05-P·q05-S·q10-S·q11-S·q20-S **5축**, 두 시험지 전체 잔여 **19/20축**이다. 공식 lint 미실행이므로 제작 검증 완료를 뜻하지 않는다.
+- 실제 `production/AUTHOR_GUIDE.md` blob `0eadbdb50f12626b903024fb0b6ea43fc7c43164`의 `construction-spike-v1`, `PLANE_FIGURE_v1`, `DIVISION_POINT`, 각호·평행 표시·길이 `dimensions.style:CURVE` 계약에 근거한다. 기존 P SVG·JS·원본 이미지는 변경하지 않았다.
+- 독립 수학 정적 대조: 대표 배치 A(-27/5,36/5), B(0,0), C(13,0), D(38/5,36/5)에서 AB=CD=9, AD=BC=13; 내분 E=(4,0), F=(9,0)이므로 B–E–F–C, BF=CE=9, CF=4, EF=5, 합 18(③). 각 A 이등분호 26.565051°×2, D 이등분호 63.434949°×2를 좌표의 내적과 독립 비교해 오차 각각 0.000001° 미만이다. 이는 렌더된 위치·라벨 검증과 별개다.
+- JSON 파싱 및 실재 필드 경로 `mappedTo` **19/19**, 원문 `content`/`solution` 연속 12–40자 `sourceQuote` **5/5**, `newVisualInformation` 2개가 실제 `displaySegments`/`planeMarks` 관련 필드를 가리키는지 **정적 검토**. 문제축 P가 아닌 해설 S plan이므로 최종 계산 결과를 표시할 수 있다. 새 plan 원격 내용 readback **1/1 exact**.
+- `DRAWN_FEATURE_PARITY` 최종 판정 **NOT_DETERMINED**: 독립 SVG observer·실제 픽셀 배치/라벨 간섭 미검사. 공식 shallow/full `plan-lint`, 관련 비렌더 Node 테스트, 로컬 `git diff --check` 및 `--cached --check`는 **ENV_BLOCKED / NOT_RUN**(허용된 현재 체크아웃에 대상 plan 없음, 기존 다른 WIP 작업트리 미변경, 새 worktree 전 20GB 지침 대비 약 17.7GB 가용). 임의로 PASS 또는 `ENGINE_CAPABILITY_PENDING` 확정을 하지 않는다.
+- `#4023`은 계속 Draft이며 정상 Ready/병합/main blob 확인 **NOT_RUN**. 매산 q10 `CONTENT_WORDING_OPEN`, #956 `EVIDENCE_DEBT`, 타 Draft·OPEN·WIP, #4032 왕운중 q22 A–P–Q–C 순서 보존. 엔진 수정, 렌더·복구, SVG/PNG 생성, JS 연결, 학생 화면·인쇄·배포 검증 **NOT_RUN**.
