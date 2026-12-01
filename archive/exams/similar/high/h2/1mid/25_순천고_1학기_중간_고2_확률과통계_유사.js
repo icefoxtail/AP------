@@ -1004,7 +1004,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_확률과통계_유사/q23-solution.svg",
+    "solutionImageAlt": "경우의 수 다섯 칸에 순서대로 6, 2, 4, 3, 2가 표시되고 곱셈 기호로 연결되어 있다.",
+    "solutionImageCaption": "순천여고 2명을 한 단위로 묶어 비팔마 3단위의 3! 배열, 묶음 내 2! 배열, 남은 네 빈자리의 팔마고 3명 순차 배치 4×3×2를 곱한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_확률과통계_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

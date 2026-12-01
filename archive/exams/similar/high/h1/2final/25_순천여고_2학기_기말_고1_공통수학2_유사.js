@@ -1185,6 +1185,10 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q21",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q21-solution.svg",
+    "solutionImageAlt": "x=2에서 시작하는 무리함수 역함수 그래프와 우상향 직선이 한 점에서만 만난다. 교점의 x좌표는 (7+√5)/2이다.",
+    "solutionImageCaption": "y=1+√(x−2)와 y=x−2의 교점은 x≥3인 가지에 단 하나 있다. 제곱하여 얻은 다른 후보 x=(7−√5)/2는 x≥3을 만족하지 않아 실제 교점이 아니다.",
+    "solutionImageSize": "full"
   }
 ];
