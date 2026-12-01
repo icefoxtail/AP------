@@ -14,8 +14,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            0,
-            0
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -27,8 +33,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            10,
-            0
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -40,8 +52,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            21,
-            0
+            {
+              "kind": "integer",
+              "value": "21"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -53,8 +71,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            27,
-            0
+            {
+              "kind": "integer",
+              "value": "27"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -68,8 +92,14 @@
           "C"
         ],
         "args": {
-          "length": 7,
-          "angleDeg": 50,
+          "length": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "50"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -83,8 +113,14 @@
           "E"
         ],
         "args": {
-          "length": 7,
-          "angleDeg": 60,
+          "length": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -145,7 +181,7 @@
     }
   ],
   "caption": "주어진 각과 대응변을 표시한 기본 닮음 검토 도형",
-  "accessibilityDescription": "문항 1의 선분과 대응 관계를 나타낸 평면도형이다.",
+  "accessibilityDescription": "삼각형 ABC의 B각은 50도이고 변 BC가 10이다. 삼각형 DEF의 F각은 60도이고 변 EF가 6이다.",
   "sourceQuote": "두 삼각형의 닮음에서 대응하는 꼭짓점은 $A\\leftright",
   "sourceConditions": [
     {
@@ -190,6 +226,18 @@
         "label": "60",
         "arcs": 1,
         "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lenBC",
+        "ownerSegment": "sBC",
+        "text": "10"
+      },
+      {
+        "id": "lenEF",
+        "ownerSegment": "sEF",
+        "text": "6"
       }
     ]
   }

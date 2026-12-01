@@ -14,8 +14,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            0,
-            0
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -27,8 +33,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            14,
-            0
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -41,7 +53,10 @@
           "A"
         ],
         "args": {
-          "radius": 10
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -53,7 +68,10 @@
           "B"
         ],
         "args": {
-          "radius": 8
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -105,7 +123,10 @@
           "A"
         ],
         "args": {
-          "radius": 4
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -117,7 +138,10 @@
           "E"
         ],
         "args": {
-          "radius": 7
+          "radius": {
+            "kind": "integer",
+            "value": "7"
+          }
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -243,5 +267,6 @@
         "text": "4"
       }
     ]
-  }
+  },
+  "displayCircles": []
 }

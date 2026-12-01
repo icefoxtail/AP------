@@ -14,8 +14,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            0,
-            0
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -27,8 +33,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            16,
-            0
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -42,8 +54,14 @@
           "A"
         ],
         "args": {
-          "m": 7,
-          "n": 9,
+          "m": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "9"
+          },
           "mode": "INTERNAL"
         },
         "outputType": "POINT",
@@ -56,7 +74,10 @@
           "B"
         ],
         "args": {
-          "radius": 14
+          "radius": {
+            "kind": "integer",
+            "value": "14"
+          }
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -68,7 +89,10 @@
           "A"
         ],
         "args": {
-          "radius": 12
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -110,8 +134,14 @@
           "C"
         ],
         "args": {
-          "m": 4,
-          "n": 3,
+          "m": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
           "mode": "INTERNAL"
         },
         "outputType": "POINT",
@@ -174,5 +204,6 @@
   ],
   "newVisualInformation": [
     "공통각 및 두 변의 비로 얻는 닮음관계"
-  ]
+  ],
+  "displayCircles": []
 }

@@ -14,8 +14,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            0,
-            8
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
           ]
         },
         "outputType": "POINT",
@@ -27,8 +33,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            0,
-            0
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -40,8 +52,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            0,
-            -6
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
           ]
         },
         "outputType": "POINT",
@@ -53,8 +71,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            7,
-            8
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
           ]
         },
         "outputType": "POINT",
@@ -66,8 +90,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            13,
-            0
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -81,8 +111,14 @@
           "M2"
         ],
         "args": {
-          "m": 7,
-          "n": 3,
+          "m": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
           "mode": "EXTERNAL"
         },
         "outputType": "POINT",
@@ -94,8 +130,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            21,
-            8
+            {
+              "kind": "integer",
+              "value": "21"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
           ]
         },
         "outputType": "POINT",
@@ -108,8 +150,14 @@
           "R1"
         ],
         "args": {
-          "dx": 0,
-          "dy": -1
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-1"
+          }
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -143,7 +191,10 @@
           "R1"
         ],
         "args": {
-          "radius": 12
+          "radius": {
+            "kind": "integer",
+            "value": "12"
+          }
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -185,8 +236,14 @@
           "R2"
         ],
         "args": {
-          "m": 7,
-          "n": 3,
+          "m": {
+            "kind": "integer",
+            "value": "7"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
           "mode": "EXTERNAL"
         },
         "outputType": "POINT",
@@ -285,7 +342,12 @@
     {
       "id": "s2",
       "condition": "다른 사선은 위쪽 10과 12, 아래쪽 x와 전체 y를 사용",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "t10",
+        "tx",
+        "t12",
+        "dy"
+      ]
     }
   ],
   "newVisualInformation": [
@@ -332,17 +394,20 @@
       {
         "id": "tl",
         "ownerSegment": "sL1R1",
-        "text": "l"
+        "text": "l",
+        "labelAt": "START"
       },
       {
         "id": "tm",
         "ownerSegment": "sL2R2",
-        "text": "m"
+        "text": "m",
+        "labelAt": "START"
       },
       {
         "id": "tn",
         "ownerSegment": "sL3R3",
-        "text": "n"
+        "text": "n",
+        "labelAt": "START"
       }
     ],
     "dimensions": [
@@ -367,5 +432,11 @@
     "R2",
     "R3"
   ],
-  "hiddenPointStyle": "NONE"
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 500
+  }
 }

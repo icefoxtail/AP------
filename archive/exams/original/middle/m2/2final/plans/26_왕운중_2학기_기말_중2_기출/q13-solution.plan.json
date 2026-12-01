@@ -14,8 +14,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            0,
-            0
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -27,8 +33,14 @@
         "inputs": [],
         "args": {
           "coordinates": [
-            5,
-            0
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
           ]
         },
         "outputType": "POINT",
@@ -42,8 +54,14 @@
           "C"
         ],
         "args": {
-          "length": 5,
-          "angleDeg": 90,
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
           "turn": "CCW"
         },
         "outputType": "POINT",
@@ -56,8 +74,14 @@
           "C"
         ],
         "args": {
-          "dx": 0,
-          "dy": 5
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "5"
+          }
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -69,8 +93,14 @@
           "C"
         ],
         "args": {
-          "dx": 4,
-          "dy": 0
+          "dx": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -82,8 +112,14 @@
           "E"
         ],
         "args": {
-          "dx": 0,
-          "dy": 4
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "4"
+          }
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -95,8 +131,14 @@
           "C"
         ],
         "args": {
-          "dx": 0,
-          "dy": 4
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "4"
+          }
         },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
@@ -254,5 +296,6 @@
       ],
       "factRole": "GIVEN"
     }
-  ]
+  ],
+  "displayLines": []
 }

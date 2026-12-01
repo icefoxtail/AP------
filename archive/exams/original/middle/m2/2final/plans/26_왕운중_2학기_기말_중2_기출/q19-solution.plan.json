@@ -3,71 +3,92 @@
   "panels": [
     {
       "caption": {
-        "text": "한 점: a=4,b=1"
+        "text": "한 점에서 만나는 예"
       },
       "plan": {
-        "capability": "piecewise-polynomial-spike-v1",
+        "capability": "multi-curve-figure-v1",
         "graphPlan": {
-          "family": "piecewise-polynomial",
-          "pieces": [
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            4,
+            -9,
+            18
+          ],
+          "curves": [
             {
+              "id": "variable",
+              "kind": "LINE",
               "coefficients": [
                 "1",
                 "4"
-              ]
-            }
-          ],
-          "breakpoints": [],
-          "sourceDomain": {
-            "kind": "ALL_REALS"
-          },
-          "referenceLines": [
+              ],
+              "label": "y=4x+1",
+              "color": "WARM"
+            },
             {
-              "id": "ref",
-              "slope": "3",
-              "intercept": "2",
-              "intersectionX": [
-                "1"
-              ]
+              "id": "reference",
+              "kind": "LINE",
+              "coefficients": [
+                "2",
+                "3"
+              ],
+              "label": "y=3x+2",
+              "color": "BLUE"
             }
           ],
-          "requiredPoints": [],
           "axisTickValues": {
             "x": [],
             "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "1",
+                "y": "5"
+              }
+            ]
           }
         }
       }
     },
     {
       "caption": {
-        "text": "평행: a=3,b=4"
+        "text": "서로 평행한 예"
       },
       "plan": {
-        "capability": "piecewise-polynomial-spike-v1",
+        "capability": "multi-curve-figure-v1",
         "graphPlan": {
-          "family": "piecewise-polynomial",
-          "pieces": [
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            4,
+            -9,
+            18
+          ],
+          "curves": [
             {
+              "id": "variable",
+              "kind": "LINE",
               "coefficients": [
                 "4",
                 "3"
-              ]
-            }
-          ],
-          "breakpoints": [],
-          "sourceDomain": {
-            "kind": "ALL_REALS"
-          },
-          "referenceLines": [
+              ],
+              "label": "y=3x+4",
+              "color": "WARM"
+            },
             {
-              "id": "ref",
-              "slope": "3",
-              "intercept": "2",
-              "intersectionX": []
+              "id": "reference",
+              "kind": "LINE",
+              "coefficients": [
+                "2",
+                "3"
+              ],
+              "label": "y=3x+2",
+              "color": "BLUE"
             }
           ],
-          "requiredPoints": [],
           "axisTickValues": {
             "x": [],
             "y": []
@@ -93,7 +114,7 @@
     {
       "id": "s3",
       "condition": "a=3,b=2는 별도 일치 상태이며 해석 확정 대기",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": "q19-solution-coincident.plan.json"
     }
   ],
   "newVisualInformation": [

@@ -31,7 +31,11 @@ window.questionBank = [
     "sourceOrdinal": 1,
     "sourcePageNo": 1,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q1.png",
-    "imageAlt": "삼각형 ABC에서 B의 각은 50도, BC는 10 cm이다. 삼각형 DEF에서 F의 각은 60도, EF는 6 cm이다."
+    "imageAlt": "삼각형 ABC에서 B의 각은 50도, BC는 10 cm이다. 삼각형 DEF에서 F의 각은 60도, EF는 6 cm이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q1-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 B각은 50도이고 변 BC가 10이다. 삼각형 DEF의 F각은 60도이고 변 EF가 6이다.",
+    "solutionImageCaption": "주어진 각과 대응변을 표시한 기본 닮음 검토 도형",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -60,7 +64,11 @@ window.questionBank = [
     "sourceOrdinal": 2,
     "sourcePageNo": 1,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q2.png",
-    "imageAlt": "삼각형 ABC에서 AB는 14 cm, BC는 8 cm이고 점 E는 AC 위에 있다. AE와 EC는 각각 5 cm이다. 점 D는 A 오른쪽에 있으며 AD는 4 cm, ED는 7 cm이다."
+    "imageAlt": "삼각형 ABC에서 AB는 14 cm, BC는 8 cm이고 점 E는 AC 위에 있다. AE와 EC는 각각 5 cm이다. 점 D는 A 오른쪽에 있으며 AD는 4 cm, ED는 7 cm이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q2-solution.svg",
+    "solutionImageAlt": "문항 2의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "두 삼각형 ABC와 EDA의 세 대응변 길이비",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -89,7 +97,11 @@ window.questionBank = [
     "sourceOrdinal": 3,
     "sourcePageNo": 1,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q3.png",
-    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 BC 위에 있으며 DE를 이었다. AB는 10 cm, BD는 4 cm, BE는 6 cm이고 A와 E에 같은 각 표시가 있다."
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 BC 위에 있으며 DE를 이었다. AB는 10 cm, BD는 4 cm, BE는 6 cm이고 A와 E에 같은 각 표시가 있다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q3-solution.svg",
+    "solutionImageAlt": "문항 3의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "삼각형 BAC와 BED의 닮음으로 CE를 구하는 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -118,7 +130,11 @@ window.questionBank = [
     "sourceOrdinal": 4,
     "sourcePageNo": 2,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q4.png",
-    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 BC 위에 있고 DE를 이었다. AD는 9 cm, DB는 7 cm, BE는 8 cm, BC는 14 cm, DE는 6 cm, AC는 x cm이다."
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 BC 위에 있고 DE를 이었다. AD는 9 cm, DB는 7 cm, BE는 8 cm, BC는 14 cm, DE는 6 cm, AC는 x cm이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q4-solution.svg",
+    "solutionImageAlt": "문항 4의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "공통 끼인각을 갖는 두 삼각형의 닮음비",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -147,7 +163,11 @@ window.questionBank = [
     "sourceOrdinal": 5,
     "sourcePageNo": 2,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q5.png",
-    "imageAlt": "직각삼각형 ABC에서 AB는 6, BC는 8, 빗변 AC는 b이다. B에서 빗변 AC에 내린 수선의 발 D에 대해 AD=x, DC=y, BD=h라고 표시했다."
+    "imageAlt": "직각삼각형 ABC에서 AB는 6, BC는 8, 빗변 AC는 b이다. B에서 빗변 AC에 내린 수선의 발 D에 대해 AD=x, DC=y, BD=h라고 표시했다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q5-solution.svg",
+    "solutionImageAlt": "문항 5의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "빗변에 내린 수선과 두 직각삼각형의 길이 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -176,7 +196,11 @@ window.questionBank = [
     "sourceOrdinal": 6,
     "sourcePageNo": 2,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q6.png",
-    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 AC 위에 있고 DE는 BC와 평행하다. AB=12 cm, AD=8 cm, AE=6 cm, BC=15 cm, DE=x cm, AC=y cm이다."
+    "imageAlt": "삼각형 ABC에서 D는 AB 위, E는 AC 위에 있고 DE는 BC와 평행하다. AB=12 cm, AD=8 cm, AE=6 cm, BC=15 cm, DE=x cm, AC=y cm이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q6-solution.svg",
+    "solutionImageAlt": "문항 6의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "DE와 BC의 평행에 의한 두 삼각형의 2대3 닮음비",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -205,7 +229,11 @@ window.questionBank = [
     "sourceOrdinal": 7,
     "sourcePageNo": 2,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q7.png",
-    "imageAlt": "사다리꼴 ABCD에서 AD=12 cm, BC=18 cm이다. AB 위에 E, G가 차례로 있고 AE=10 cm, EG=5 cm, GB=3 cm이며 EF, GH는 밑변과 평행하다."
+    "imageAlt": "사다리꼴 ABCD에서 AD=12 cm, BC=18 cm이다. AB 위에 E, G가 차례로 있고 AE=10 cm, EG=5 cm, GB=3 cm이며 EF, GH는 밑변과 평행하다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q7-solution.svg",
+    "solutionImageAlt": "문항 7의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "사다리꼴 내부의 평행선 길이가 일정한 비로 변함",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -235,7 +263,11 @@ window.questionBank = [
     "sourcePageNo": 3,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q8.png",
     "imageScale": 100,
-    "imageAlt": "삼각형 ABC의 밑변 BC 위에 B, M, D, N, C가 순서대로 있다. D는 BC의 중점, M과 N은 BD와 CD의 중점이다. E는 AB의 중점, F는 AC의 중점이며 AM과 DE의 교점 G, AN과 DF의 교점 H를 표시했다."
+    "imageAlt": "삼각형 ABC의 밑변 BC 위에 B, M, D, N, C가 순서대로 있다. D는 BC의 중점, M과 N은 BD와 CD의 중점이다. E는 AB의 중점, F는 AC의 중점이며 AM과 DE의 교점 G, AN과 DF의 교점 H를 표시했다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q8-solution.svg",
+    "solutionImageAlt": "문항 8의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "두 부분삼각형의 무게중심과 중점연결선의 평행 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -265,7 +297,11 @@ window.questionBank = [
     "sourcePageNo": 3,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q9.png",
     "imageScale": 100,
-    "imageAlt": "A가 직각인 삼각형 ABC에서 AB=6 cm, AC=8 cm이다. G는 삼각형 ABC의 무게중심이고 A, G, E가 한 직선 위에서 E는 BC 위에 있다. BC 위의 점은 B, D, E, F, C 순서이며 △ABE의 내심 I는 AD 위에, △ACE의 내심 I'는 AF 위에 있다."
+    "imageAlt": "A가 직각인 삼각형 ABC에서 AB=6 cm, AC=8 cm이다. G는 삼각형 ABC의 무게중심이고 A, G, E가 한 직선 위에서 E는 BC 위에 있다. BC 위의 점은 B, D, E, F, C 순서이며 △ABE의 내심 I는 AD 위에, △ACE의 내심 I'는 AF 위에 있다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q9-solution.svg",
+    "solutionImageAlt": "문항 9의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "빗변 중점 E 양쪽의 각 이등분선과 DE·EF",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -295,7 +331,11 @@ window.questionBank = [
     "sourcePageNo": 3,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q10.png",
     "imageScale": 100,
-    "imageAlt": "C가 직각인 삼각형 ABC에서 BC는 12 cm, AC는 5 cm이다. 중선 CD 위에 무게중심 G가 있으며 AB 위 점은 B, N, D, M, A 순서이다. M과 N은 AB의 삼등분점이다."
+    "imageAlt": "C가 직각인 삼각형 ABC에서 BC는 12 cm, AC는 5 cm이다. 중선 CD 위에 무게중심 G가 있으며 AB 위 점은 B, N, D, M, A 순서이다. M과 N은 AB의 삼등분점이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q10-solution.svg",
+    "solutionImageAlt": "문항 10의 선분과 대응 관계를 나타낸 평면도형이다.",
+    "solutionImageCaption": "무게중심과 AB의 삼등분점으로 삼각형 AMG의 넓이 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -353,7 +393,11 @@ window.questionBank = [
     "sourceOrdinal": 12,
     "sourcePageNo": 4,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q12.png",
-    "imageAlt": "A가 직각인 삼각형 ABC에서 BC=14, D는 AB 위, E는 AC 위이다. BE, CD, DE를 이었고 DE의 길이를 x로 나타냈다. BE²+CD²=221이다."
+    "imageAlt": "A가 직각인 삼각형 ABC에서 BC=14, D는 AB 위, E는 AC 위이다. BE, CD, DE를 이었고 DE의 길이를 x로 나타냈다. BE²+CD²=221이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q12-solution.svg",
+    "solutionImageAlt": "문항 12의 선분과 점의 위치 관계를 보여 준다.",
+    "solutionImageCaption": "세 직각삼각형의 제곱식에 공통으로 나타나는 변",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -382,7 +426,11 @@ window.questionBank = [
     "sourceOrdinal": 13,
     "sourcePageNo": 4,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q13.png",
-    "imageAlt": "넓이 25 cm²의 큰 정사각형 ABCD 오른쪽 아래에 넓이 16 cm²의 작은 정사각형 GCEF를 붙였다. B, C, E는 한 직선 위이고 B에서 F로 이은 선분이 큰 정사각형의 오른쪽 변 CD와 P에서 만난다. 색칠된 부분은 삼각형 GPF이다."
+    "imageAlt": "넓이 25 cm²의 큰 정사각형 ABCD 오른쪽 아래에 넓이 16 cm²의 작은 정사각형 GCEF를 붙였다. B, C, E는 한 직선 위이고 B에서 F로 이은 선분이 큰 정사각형의 오른쪽 변 CD와 P에서 만난다. 색칠된 부분은 삼각형 GPF이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q13-solution.svg",
+    "solutionImageAlt": "문항 13의 선분과 점의 위치 관계를 보여 준다.",
+    "solutionImageCaption": "두 정사각형의 변과 교점 P를 이용한 넓이 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -459,7 +507,12 @@ window.questionBank = [
     "sourceOrdinal": 15,
     "sourcePageNo": 4,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q15.png",
-    "imageAlt": "작은 정육면체 125개를 5×5×5로 쌓은 큰 정육면체이다. 바깥쪽 6개 면을 모두 색칠했으며, 앞면·윗면·오른쪽 면이 각각 5×5 격자로 표시되어 있다."
+    "imageAlt": "작은 정육면체 125개를 5×5×5로 쌓은 큰 정육면체이다. 바깥쪽 6개 면을 모두 색칠했으며, 앞면·윗면·오른쪽 면이 각각 5×5 격자로 표시되어 있다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q15-solution.svg",
+    "solutionImageAlt": "한 변에 작은 정육면체 다섯 개가 놓인 전체 정육면체와 내부 세 개 폭의 정육면체를 비교한다.",
+    "solutionImageCaption": "겉면에 색칠한 큰 정육면체와 겉면에 닿지 않는 내부 정육면체 비교",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 16,
@@ -611,7 +664,12 @@ window.questionBank = [
     "sourceOrdinal": 19,
     "sourcePageNo": 5,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q19.png",
-    "imageAlt": "좌표평면에 x축과 y축이 표시되어 있고, y절편이 2이고 기울기가 3인 직선 y=3x+2가 그려져 있다."
+    "imageAlt": "좌표평면에 x축과 y축이 표시되어 있고, y절편이 2이고 기울기가 3인 직선 y=3x+2가 그려져 있다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q19-solution.svg",
+    "solutionImageAlt": "첫 번째 좌표평면은 y=4x+1과 y=3x+2가 한 점에서 교차하고 두 번째는 y=3x+4와 y=3x+2가 만나지 않는다.",
+    "solutionImageCaption": "기울기가 다른 두 직선의 한 교점과 기울기가 같은 평행선 비교",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 20,
@@ -651,7 +709,11 @@ window.questionBank = [
     "sourceOrdinal": 20,
     "sourcePageNo": 5,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q20.png",
-    "imageAlt": "정오각형 꼭짓점 A가 위에 있고 B, C, D, E가 시계 반대 방향으로 이어진다. 각 변의 길이는 1이며 A에서 B로 향하는 화살표가 있다. 점 P는 A에서 출발해 A→B→C→D→E→A 순서로 이동한다."
+    "imageAlt": "정오각형 꼭짓점 A가 위에 있고 B, C, D, E가 시계 반대 방향으로 이어진다. 각 변의 길이는 1이며 A에서 B로 향하는 화살표가 있다. 점 P는 A에서 출발해 A→B→C→D→E→A 순서로 이동한다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q20-solution.svg",
+    "solutionImageAlt": "A B C D E가 순서대로 연결된 정오각형에 이동 방향 화살표가 표시돼 있다.",
+    "solutionImageCaption": "정오각형의 A에서 C까지 두 칸, 한 바퀴 다섯 칸",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -686,7 +748,11 @@ window.questionBank = [
     "sourcePageNo": 6,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q21.png",
     "imageScale": 100,
-    "imageAlt": "평행한 가로 직선 l, m, n이 위에서 아래로 있다. 왼쪽 사선의 l→m 구간은 8cm, m→n 구간은 6cm이다. l의 왼쪽 위 점에서 m의 중앙 점을 거쳐 n의 오른쪽 아래 점으로 내려가는 사선의 위쪽 구간은 10cm, 아래쪽 구간은 xcm이다. n의 왼쪽 아래 점에서 m의 중앙 점을 거쳐 l의 오른쪽 위 점으로 올라가는 사선의 위쪽 구간은 12cm, l→n 전체 길이는 ycm이다."
+    "imageAlt": "평행한 가로 직선 l, m, n이 위에서 아래로 있다. 왼쪽 사선의 l→m 구간은 8cm, m→n 구간은 6cm이다. l의 왼쪽 위 점에서 m의 중앙 점을 거쳐 n의 오른쪽 아래 점으로 내려가는 사선의 위쪽 구간은 10cm, 아래쪽 구간은 xcm이다. n의 왼쪽 아래 점에서 m의 중앙 점을 거쳐 l의 오른쪽 위 점으로 올라가는 사선의 위쪽 구간은 12cm, l→n 전체 길이는 ycm이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q21-solution.svg",
+    "solutionImageAlt": "문항 21의 선분과 점의 위치 관계를 보여 준다.",
+    "solutionImageCaption": "세 평행선 사이에서 각 사선의 위아래 길이비가 4대3",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -721,7 +787,11 @@ window.questionBank = [
     "sourceOrdinal": 22,
     "sourcePageNo": 6,
     "image": "assets/images/26_왕운중_2학기_기말_중2_기출/q22.png",
-    "imageAlt": "모래시계 모양의 두 삼각형 ADE와 ABC가 A에서 만난다. 위쪽 가로선 DE는 10cm, 아래쪽 가로선 BC는 15cm이며 서로 평행하다. D와 A와 B가 한 직선, E와 A와 C가 한 직선 위에 있고, AD는 8cm, AC는 9cm, AE는 xcm, AB는 ycm이다."
+    "imageAlt": "모래시계 모양의 두 삼각형 ADE와 ABC가 A에서 만난다. 위쪽 가로선 DE는 10cm, 아래쪽 가로선 BC는 15cm이며 서로 평행하다. D와 A와 B가 한 직선, E와 A와 C가 한 직선 위에 있고, AD는 8cm, AC는 9cm, AE는 xcm, AB는 ycm이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중2_기출/q22-solution.svg",
+    "solutionImageAlt": "문항 22의 선분과 점의 위치 관계를 보여 준다.",
+    "solutionImageCaption": "모래시계형 삼각형 ADE와 ABC의 2대3 닮음",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
