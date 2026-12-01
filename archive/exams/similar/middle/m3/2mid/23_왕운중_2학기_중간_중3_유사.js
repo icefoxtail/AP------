@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_왕운중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_왕운중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/23_왕운중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC가 있고 꼭짓점 C에 직각 표시가 있다. 변 AB 옆에 13, 변 BC 옆에 5가 적혀 있으며 변 AC에는 값이 없다.",
+    "solutionImageCaption": "C가 직각인 직각삼각형 ABC에서 빗변 AB가 13, 변 BC가 5로 적혀 있는 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_왕운중_2학기_중간_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -134,7 +139,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_왕운중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "왕운중 3번 해설 기하 조건",
+    "solutionImageCaption": "왕운중 3번 해설 기하 조건",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_왕운중_2학기_중간_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -178,7 +188,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_왕운중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "왕운중 4번 해설 기하 조건",
+    "solutionImageCaption": "왕운중 4번 해설 기하 조건",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_왕운중_2학기_중간_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -222,7 +237,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_왕운중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "왕운중 5번 해설 기하 조건",
+    "solutionImageCaption": "왕운중 5번 해설 기하 조건",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_왕운중_2학기_중간_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
