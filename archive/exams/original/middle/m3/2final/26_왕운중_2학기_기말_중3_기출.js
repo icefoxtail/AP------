@@ -1,6 +1,7 @@
-// SOURCE_ONLY / 2026-12-01 / scans 1-7 of the supplied original.
-// This is an unpublished transcription draft. Answers, solutions, metadata and
-// required image references will be supplied and reviewed in later stages.
+// STAGE_2_ANSWER_VERIFIED / 2026-12-01 / scans 1-7 of the supplied original.
+// Original scanned figures are linked as lossless PNG crops. The 23 answers
+// have been recomputed from the original statements and figures. Student-facing
+// small-blackboard explanations, final metadata and solution SVG remain pending.
 window.examTitle = "26_왕운중_2학기_기말_중3_기출";
 
 window.questionBank = [
@@ -14,7 +15,8 @@ window.questionBank = [
     tags: ["도형"],
     content: "다음 원 $O$에서 $x$의 값은? [3점]",
     choices: ["$23$", "$46$", "$90$", "$92$", "$94$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q1.png",
+    answer: "④",
     solution: ""
   },
   {
@@ -27,7 +29,8 @@ window.questionBank = [
     tags: ["도형"],
     content: "그림에서 직선 $AT$가 원 $O$의 접선이고 $\\angle CAT=60^\\circ$일 때, $\\angle x$의 크기를 구하면? [4점]",
     choices: ["$120^\\circ$", "$121^\\circ$", "$122^\\circ$", "$123^\\circ$", "$124^\\circ$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q2.png",
+    answer: "①",
     solution: ""
   },
   {
@@ -40,7 +43,8 @@ window.questionBank = [
     tags: ["도형"],
     content: "다음 그림에서 두 점 $A$, $B$는 원 $O$의 접점이고 $\\angle APB=45^\\circ$일 때, $\\angle x$의 크기를 구하면? [4점]",
     choices: ["$67^\\circ$", "$67.5^\\circ$", "$68^\\circ$", "$68.5^\\circ$", "$69^\\circ$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q3.png",
+    answer: "②",
     solution: ""
   },
   {
@@ -53,7 +57,8 @@ window.questionBank = [
     tags: ["도형"],
     content: "그림에서 $\\overline{BC}$는 원 $O$의 지름이고, 직선 $AT$는 원 $O$의 접선이다. 원 $O$의 반지름의 길이가 $5\\rm\\,cm$이고 $\\angle CAT=30^\\circ$일 때, $\\triangle ABC$의 넓이를 구하면? [4점]",
     choices: ["$\\dfrac{25}{8}\\sqrt{3}$", "$\\dfrac{25}{6}\\sqrt{3}$", "$\\dfrac{25}{4}\\sqrt{3}$", "$\\dfrac{25}{2}\\sqrt{3}$", "$25\\sqrt{3}$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q4.png",
+    answer: "④",
     solution: ""
   },
   {
@@ -66,7 +71,8 @@ window.questionBank = [
     tags: ["도형"],
     content: "다음 그림에서 $\\overline{BC}$는 원 $O$의 지름이고, 직선 $PA$가 원 $O$의 접선일 때, $\\angle x$의 크기를 구하면? [4점]",
     choices: ["$32^\\circ$", "$33^\\circ$", "$34^\\circ$", "$35^\\circ$", "$36^\\circ$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q5.png",
+    answer: "③",
     solution: ""
   },
   {
@@ -79,7 +85,8 @@ window.questionBank = [
     tags: ["도형", "시계"],
     content: "그림과 같이 원 모양의 시계가 7시 20분을 나타내고 있을 때, $\\angle APB$의 크기를 구하면? (단, 시계의 바늘은 일정한 속도로 움직인다.) [4점]",
     choices: ["$42^\\circ$", "$44^\\circ$", "$46^\\circ$", "$48^\\circ$", "$50^\\circ$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q6.png",
+    answer: "⑤",
     solution: ""
   },
   {
@@ -92,7 +99,8 @@ window.questionBank = [
     tags: ["도형", "실생활"],
     content: "그림과 같이 무대의 길이가 $9\\rm\\,m$인 원형 극장이 있다. 원 위의 한 점에서 무대의 양 끝을 바라본 각의 크기가 $45^\\circ$일 때, 이 원형 극장의 지름의 길이를 구하면? [4점]",
     choices: ["$\\dfrac{9}{2}\\sqrt{2}$", "$5\\sqrt{2}$", "$7\\sqrt{2}$", "$9\\sqrt{2}$", "$11\\sqrt{2}$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q7.png",
+    answer: "④",
     solution: ""
   },
   {
@@ -105,7 +113,8 @@ window.questionBank = [
     tags: ["도형"],
     content: "다음 그림과 같이 네 꼭짓점이 한 원 위에 있는 $\\square ABCD$에서 각 변의 연장선의 교점을 $P$, $Q$라 하자. $\\angle APB=30^\\circ$, $\\angle BQC=31^\\circ$일 때, $\\angle x$의 크기를 구하면? [4점]",
     choices: ["$59^\\circ$", "$59.5^\\circ$", "$60^\\circ$", "$60.5^\\circ$", "$61^\\circ$"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q8.png",
+    answer: "②",
     solution: ""
   },
   {
@@ -124,7 +133,8 @@ window.questionBank = [
       "한 원에서 길이가 같은 두 현 $\\overline{AB}$, $\\overline{CD}$는 원의 중심으로부터 서로 같은 거리에 있다.",
       "$\\overline{AB}$, $\\overline{CD}$는 각각 원주각이 직각인 현이므로 원의 지름이다."
     ],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q9.png",
+    answer: "⑤",
     solution: ""
   },
   {
@@ -143,7 +153,8 @@ window.questionBank = [
       "(가) $\\angle BDA=\\angle BCA$, (나) $\\dfrac45$",
       "(가) $\\angle BDA=\\angle BCA$, (나) $\\dfrac35$"
     ],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q10.png",
+    answer: "①",
     solution: ""
   },
   {
@@ -156,7 +167,8 @@ window.questionBank = [
     tags: ["도형", "닮음"],
     content: "그림에서 $\\widehat{BC}=\\widehat{CD}$일 때, 원주각의 크기와 호의 길이 사이의 관계를 이용하여 $\\triangle ABC$와 닮은 삼각형인 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, $\\angle BCE\\ne\\angle ECD$, $\\angle BAE\\ne\\angle ABE$) [5점]\n\n&lt;보기&gt;\nㄱ. $\\triangle AED$\nㄴ. $\\triangle BEC$\nㄷ. $\\triangle ADC$\nㄹ. $\\triangle ABD$",
     choices: ["ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄹ", "ㄴ, ㄷ", "ㄴ, ㄹ"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q11.png",
+    answer: "①",
     solution: ""
   },
   {
@@ -169,7 +181,7 @@ window.questionBank = [
     tags: ["표", "줄기와잎"],
     content: "다음은 도윤이네 반 학생들의 한 학기 동안 발표 횟수를 조사하여 나타낸 줄기와 잎 그림이다. 중앙값을 $a$회, 최빈값을 $b$회라고 할 때, $a-b$의 값을 구하면? [3점]\n\n발표 횟수 ($0|9$는 $9$회)\n\n| 줄기 | 잎 |\n| :---: | :--- |\n| 0 | 7 |\n| 1 | 1 3 4 4 4 8 9 |\n| 2 | 0 2 2 5 7 |\n| 3 | 1 6 |",
     choices: ["$3$", "$4$", "$5$", "$6$", "$7$"],
-    answer: "",
+    answer: "③",
     solution: ""
   },
   {
@@ -182,7 +194,7 @@ window.questionBank = [
     tags: ["통계"],
     content: "다음은 하영이네 모둠 10명이 여름 방학 동안 읽은 책의 수를 조사하여 나타낸 자료이다. 이 자료의 평균이 $6.7$권일 때, 최빈값을 구하면? [4점]\n\n읽은 책의 수 (단위: 권)\n$7,\\ 8,\\ 3,\\ 5,\\ 6,\\ x,\\ 10,\\ 4,\\ 9,\\ 8$",
     choices: ["$6$", "$7$", "$8$", "$6,7$", "$7,8$"],
-    answer: "",
+    answer: "⑤",
     solution: ""
   },
   {
@@ -195,7 +207,7 @@ window.questionBank = [
     tags: ["통계", "표"],
     content: "다음은 학생 6명이 퀴즈를 10개 풀었을 때, 맞힌 개수에 대한 편차를 나타낸 표이다. 퀴즈를 맞힌 개수의 분산을 $y$라 할 때, $x+y$의 값은? [4점]\n\n(단위: 개)\n\n| 학생 | 민서 | 유나 | 희원 | 민교 | 지윤 | 은서 |\n| :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| 편차 | $-4$ | $x$ | $1$ | $2$ | $4$ | $-2$ |",
     choices: ["$3$", "$4$", "$5$", "$6$", "$7$"],
-    answer: "",
+    answer: "④",
     solution: ""
   },
   {
@@ -208,7 +220,7 @@ window.questionBank = [
     tags: ["통계", "표"],
     content: "다음은 두 반 $A$, $B$의 수학 성적의 평균과 표준편차를 나타낸 표이다. 두 반 전체 학생의 수학 성적의 분산을 구하면? [4점]\n\n| 반 | 학생 수(명) | 평균(점) | 표준편차(점) |\n| :---: | :---: | :---: | :---: |\n| $A$ | $20$ | $80$ | $5$ |\n| $B$ | $30$ | $80$ | $10$ |",
     choices: ["$70$", "$75$", "$80$", "$85$", "$90$"],
-    answer: "",
+    answer: "①",
     solution: ""
   },
   {
@@ -221,7 +233,7 @@ window.questionBank = [
     tags: ["통계"],
     content: "다음 8개 자료의 평균이 7이고, 최빈값이 8이다. 이 자료의 분산을 구하면? (단, $x<y$) [4점]\n\n$1,\\ 5,\\ 6,\\ 8,\\ x,\\ y,\\ 9,\\ 12$",
     choices: ["$8$", "$9$", "$10$", "$11$", "$12$"],
-    answer: "",
+    answer: "②",
     solution: ""
   },
   {
@@ -234,7 +246,7 @@ window.questionBank = [
     tags: ["통계"],
     content: "3개의 수 $a$, $b$, $c$의 평균이 $12$, 분산이 $20$일 때, 5개의 수 $a$, $b$, $c$, $7$, $17$의 분산을 구하면? [5점]",
     choices: ["$18$", "$19$", "$20$", "$22$", "$24$"],
-    answer: "",
+    answer: "④",
     solution: ""
   },
   {
@@ -247,7 +259,8 @@ window.questionBank = [
     tags: ["통계", "도형", "그래프", "표"],
     content: "다음 &lt;보기&gt;에서 두 집단 $A$, $B$의 자료의 분포를 해석한 세 사람의 대화를 읽고 옳은 것만을 있는 대로 고른 것은? [4점]\n\n(가) 아래 그림은 두 양궁 선수 $A$와 $B$가 9번의 화살을 쏜 과녁이다.\n\n(나) 아래는 두 학교 $A$, $B$의 시험 점수 분포를 나타낸 그래프이다.\n\n(다) 아래는 두 영화 $A$, $B$를 관람한 10명의 평점을 조사하여 나타낸 자료이다.\n\n| $A$ 영화 평점(단위: 점) | $B$ 영화 평점(단위: 점) |\n| :---: | :---: |\n| $3,4,3,3,4$ | $1,2,5,4,4$ |\n| $2,2,3,4,2$ | $3,5,1,4,1$ |\n\n&lt;보기&gt;\n승민: (가)를 보면 선수 $B$가 얻은 점수는 선수 $A$가 얻은 점수보다 평균 점수를 중심으로 더 모여 있다.\n민재: (나)를 보면 학교 $B$의 시험 점수 분포가 학교 $A$의 시험 점수 분포보다 고르다.\n강인: (다)를 보면 $B$ 영화 평점이 $A$ 영화 평점보다 산포도가 더 크다.",
     choices: ["승민", "민재", "승민, 강인", "민재, 강인", "승민, 민재, 강인"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q18.png",
+    answer: "⑤",
     solution: ""
   },
   {
@@ -260,7 +273,8 @@ window.questionBank = [
     tags: ["산점도"],
     content: "&lt;보기&gt;에서 양의 상관관계가 있는 산점도만을 있는 대로 고른 것은? [3점]",
     choices: ["ㄱ", "ㄴ", "ㄱ, ㄴ", "ㄱ, ㄷ", "ㄴ, ㄹ"],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q19.png",
+    answer: "①",
     solution: ""
   },
   {
@@ -279,7 +293,8 @@ window.questionBank = [
       "수학 성적보다 과학 성적이 높은 학생은 전체의 절반이다.",
       "$C$는 수학 성적보다 과학 성적이 높다."
     ],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q20.png",
+    answer: "②",
     solution: ""
   },
   {
@@ -292,7 +307,7 @@ window.questionBank = [
     tags: ["서술형", "통계", "표"],
     content: "[서술형1] 다음 표는 $A$반, $B$반의 학생들이 갖고 있는 운동화의 개수를 조사하여 나타낸 것이다. $A$반, $B$반의 학생들이 갖고 있는 운동화의 개수의 평균, 표준편차를 각각 구하고 $A$반, $B$반 중에서 학생들이 갖고 있는 운동화의 개수가 더 고르게 나타난 반을 찾으시오. [7점]\n($A$반, $B$반의 평균, 표준편차 구하는 과정 각각 3점, 학생들이 갖고 있는 운동화의 개수가 더 고르게 나타난 반 찾기 1점)\n\n| 운동화(개) | $A$반 학생 수(명) | $B$반 학생 수(명) |\n| :---: | :---: | :---: |\n| $1$ | $2$ | $2$ |\n| $2$ | $4$ | $2$ |\n| $3$ | $6$ | $10$ |\n| $4$ | $8$ | $6$ |",
     choices: [],
-    answer: "",
+    answer: "A반: 평균 $3$개, 표준편차 $1$개 / B반: 평균 $3$개, 표준편차 $\\dfrac{2}{\\sqrt5}$개 / 더 고른 반: B반",
     solution: ""
   },
   {
@@ -303,9 +318,10 @@ window.questionBank = [
     layoutTag: "grid",
     wide: false,
     tags: ["서술형", "도형"],
-    content: "[서술형2] 그림과 같이 반지름의 길이가 각각 $4$, $8$인 두 원 $O$, $P$가 점 $Q$에서 접한다. 원 $P$의 두 현 $QA$, $QB$가 원 $O$와 만나는 점을 각각 $C$, $D$라 할 때, $\\square ACDB$의 넓이는 $\\triangle QDC$의 넓이의 몇 배인지 구하는 과정이다. 설명 과정을 완성하기 위해 (가), (나), (다)에 알맞은 내용을 구하시오. [6점]\n\n(1) 그림과 같이 점 $Q$에서 그은 두 원의 공통인 접선을 $EF$라 하면 $\\triangle QDC$와 $\\triangle QBA$에서\n(가)\n$\\triangle QDC$와 $\\triangle QBA$는 닮음이다.\n이때 $\\angle EQO=\\angle EQP=90^\\circ$이므로 $\\overline{QO}$의 연장선이 원 $P$와 만나는 점을 $R$이라 하면 선분 $QR$은 원 $P$의 지름이다.\n즉, $\\triangle QCP$와 $\\triangle QAR$에서\n(나)\n$\\overline{QC}:\\overline{QA}=\\overline{QP}:\\overline{QR}=4:8=1:2$\n$\\square ACDB$의 넓이는 $\\triangle QDC$의 넓이의 (다)배이다.",
+    content: "[서술형2] 그림과 같이 반지름의 길이가 각각 $4$, $8$인 두 원 $O$, $P$가 점 $Q$에서 접한다. 원 $P$의 두 현 $QA$, $QB$가 원 $O$와 만나는 점을 각각 $C$, $D$라 할 때, $\\square ACDB$의 넓이는 $\\triangle QDC$의 넓이의 몇 배인지 구하는 과정이다. 설명 과정을 완성하기 위해 (가), (나), (다)에 알맞은 내용을 구하시오. [6점]\n\n(1) 그림과 같이 점 $Q$에서 그은 두 원의 공통인 접선을 $EF$라 하면 $\\triangle QDC$와 $\\triangle QBA$에서\n(가)\n$\\triangle QDC$와 $\\triangle QBA$는 닮음이다.\n이때 $\\angle EQO=\\angle EQP=90^\\circ$이므로 $\\overline{QO}$의 연장선이 원 $P$와 만나는 점을 $R$이라 하면 선분 $QR$은 원 $P$의 지름이다.\n즉, $\\triangle QCP$와 $\\triangle QAR$에서\n(나)\n$\\overline{QC}:\\overline{QA}=\\overline{QP}:\\overline{QR}=8:16=1:2$\n$\\square ACDB$의 넓이는 $\\triangle QDC$의 넓이의 (다)배이다.",
     choices: [],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q22.png",
+    answer: "(가) AA 닮음, (나) AA 닮음, (다) $3$배",
     solution: ""
   },
   {
@@ -318,7 +334,8 @@ window.questionBank = [
     tags: ["서술형", "도형"],
     content: "[서술형3] 그림과 같이 $\\overline{AC}=\\overline{BC}$인 이등변삼각형 $ABC$가 원에 내접한다. 점 $B$에서 $\\angle ABD=71^\\circ$가 되도록 현 $BD$를 긋고 그 연장선 위에 $\\overline{AD}=\\overline{BE}$가 되도록 점 $E$를 잡을 때, $\\angle BCE$의 크기를 구하시오. [7점]",
     choices: [],
-    answer: "",
+    image: "assets/images/26_왕운중_2학기_기말_중3_기출/q23.png",
+    answer: "$109^\\circ$",
     solution: ""
   }
 ];
