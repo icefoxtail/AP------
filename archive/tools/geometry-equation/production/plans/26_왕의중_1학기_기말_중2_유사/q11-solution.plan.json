@@ -70,12 +70,33 @@
           "y": "2",
           "coordinates": true,
           "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "6",
+          "y": "4",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "dashed": true
+        },
+        {
+          "id": "fall",
+          "from": "H",
+          "to": "B",
+          "dashed": true
         }
       ]
     }
   },
   "caption": "기울기 -2/3인 직선은 x가 6 증가할 때 y가 4 감소한다",
-  "accessibilityDescription": "주어진 직선 y=-2x/3+4와 평행한 직선 y=-2x/3-5, 주어진 직선 위의 (0,4), (3,2), (6,0)이 표시되어 있다.",
+  "accessibilityDescription": "주어진 직선 y=-2x/3+4와 평행한 y=-2x/3-5, 세 점 (0,4),(3,2),(6,0), 수평 6·수직 4의 점선 보조선이 표시되어 있다.",
   "sourceConditions": [
     {
       "id": "given-line",
@@ -95,11 +116,13 @@
       "sourceQuote": "그래프에 대한 설명으로 옳지 않은 것은?",
       "mappedTo": [
         "graphPlan.overlays.points[0]",
-        "graphPlan.overlays.points[1]"
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
       ]
     }
   ],
   "newVisualInformation": [
-    "기울기가 같은 두 직선을 평행하게 그려 차이를 보이고 주어진 직선 위 (0,4), (6,0)으로 증가량 6·감소량 4를 읽는다."
+    "주어진 직선의 (0,4)→(6,0) 기울기를 수평 점선 Δx=6과 수직 점선 Δy=-4로 직접 표시하고, 평행한 선택지 ④의 직선을 별개로 그린다."
   ]
 }
