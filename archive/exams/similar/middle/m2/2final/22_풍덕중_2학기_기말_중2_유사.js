@@ -619,7 +619,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 14,
-    "variationType": "CONTEXT"
+    "variationType": "CONTEXT",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "가로 세 칸 세로 두 칸의 도로망에 A, P, B가 있고, P에서 오른쪽으로 가는 도로가 끊겨 있다. A에서 P는 세 길, P에서 B는 한 길이다.",
+    "solutionImageCaption": "A에서 P까지 3개, P에서 B까지는 오른쪽 첫 도로가 막혀 1개이므로 전체 3개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -921,7 +926,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 21,
-    "variationType": "CONTEXT"
+    "variationType": "CONTEXT",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "A가 두 번 이기고 B가 한 번 이긴 중단 시점부터 다음 경기 A승 또는 B승으로 갈라지고, B승인 경우 한 경기를 더 한다. A의 두 최종 승리 경로를 강조한다.",
+    "solutionImageCaption": "A가 바로 이기거나 B 다음 A가 이기는 경우는 1/2+1/4=3/4이다. B 최종 승리 확률은 1/4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

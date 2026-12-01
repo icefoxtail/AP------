@@ -48,7 +48,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 큰 호 360−110=250°, 원주각 125° 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_기말_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -97,7 +103,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 135−α/2=115에서 α=40° 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -146,7 +157,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 접선 사이 50°이면 중심각 130°, 원주각 65° 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,

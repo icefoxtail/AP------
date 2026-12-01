@@ -615,7 +615,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "주어진 직선의 기울기는 음수, 절편은 양수이므로 대표값 a=−1,b=2로 그린 아래로 볼록한 포물선의 꼭짓점은 (1,0)이다.",
+    "solutionImageCaption": "예: 기울기 a=−1, y절편 b=2이면 y=b(x+a)²는 아래로 볼록하고 꼭짓점은 x축의 양의 부분 (1,0)에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -849,7 +854,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점은 P(0,4), 다른 지점 R(3,7), 목표점 T(6,16)이며 각각의 높이를 수직 보조선으로 읽는다.",
+    "solutionImageCaption": "P(0,4)와 R(3,7)에서 y=x²/3+4를 구하고, T(6,16)까지의 높이 16m를 확인한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -994,7 +1005,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점 A(2,9), 오른쪽 x절편 B(5,0), y절편 C(0,5) 사이를 선분으로 이어 삼각형을 만든다. 넓이 15를 구할 수 있다.",
+    "solutionImageCaption": "포물선 y=−x²+4x+5 위 꼭짓점 A(2,9), 양의 x절편 B(5,0), y절편 C(0,5)를 연결한 삼각형 ABC.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1121,6 +1138,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/22_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선의 꼭짓점은 V(−2,8), 대칭축은 세로 점선 x=−2이고 x축에서는 −6과 2를, y축에서는 6을 지난다.",
+    "solutionImageCaption": "y=−(x+2)²/2+8은 꼭짓점 (−2,8), 대칭축 x=−2, y절편 6과 x절편 −6,2를 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];
