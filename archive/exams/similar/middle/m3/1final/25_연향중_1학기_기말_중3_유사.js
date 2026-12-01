@@ -864,7 +864,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "18번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "18번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
