@@ -53,3 +53,12 @@
 - 독립 정적 좌표 대조: `A(0,0), B(9,0), C(4,12), M(9/2,0), N(2,6)`. `|AB|=9`, `|BC|=13`, `AM=MB`, `N∈AC`, `MN∥BC`가 성립한다. 중점연결의 계산 결과는 이 감사 근거에만 보존하고 **문제용 도형에는 표시하지 않는다**.
 - plan JSON 파싱 PASS, `sourceQuote` **6/6** 현행 q03 발문 연속·12~40자 PASS, `mappedTo` **12/12** 실제 필드 존재 PASS, `newVisualInformation` 2항 존재. 이는 수학·도형 관계의 **정적 검토**이고 공식 엔진·출력 observer PASS가 아니다.
 - **ENV_BLOCKED / NOT_RUN:** 이 세션에는 본 Draft HEAD와 현행 공식 엔진 의존성이 함께 갖추어진 허용 체크아웃이 없다. 공식 `plan-lint` shallow/full, 관련 비렌더 Node 테스트, `DRAWN_FEATURE_PARITY`, 로컬 `git diff --check` 및 `git diff --cached --check`는 미실행. 렌더·SVG/PNG 생성·JS 연결·화면·인쇄·배포도 금지에 따라 미실행. Ready/merge 금지, 다른 Draft·OPEN·WIP와 #956·#4032 A–P–Q–C 보존.
+
+## 2026-12-01 후속 — q03-P 보존 및 잔여 8축 작성 완료
+
+- 기존 `q03-problem.plan.json`을 유지하고 `q05-problem`, `q06-solution`, `q07-solution`, `q08-solution`, `q09-solution`, `q10-solution`, `q22-solution`, `q23-solution` **8개**를 같은 Draft #4020에 추가했다. 금당중 PLAN_REVIEW **9/9 제작**, 미작성 0축. 신규 8파일 원격 **8/8 exact readback**.
+- 8개 신규 plan의 `sourceQuote` **38/38** 현행 발문·해설 연속(12~40자), 실제 `mappedTo` **88/88** 필드 존재, `newVisualInformation` 각 2개, 선분·표식 참조 정적 확인. q03-P 이전 검사(6 quote/12 mapping)와 분리된 수치이다.
+- q05-P는 A–B–D, A–C–E의 점 순서와 BC∥DE, 주어진 AD=15·BD=5·DE=12·CE=4만 표시하고 AB·AC·BC·둘레 26의 파생값을 공개하지 않는다. q06-S의 AF=8·FE=4·EC=6 및 두 평행 비례 관계, q07-S의 무게중심 중선비 2:1과 AFGE=GBC의 같은 면적, q08-S의 AD=24·EF=12, q09-S의 ADE=36·GDE=12를 독립 좌표/넓이로 검산했다.
+- q10-S는 직사각형의 C를 접는 선 BE에 관하여 `LINE_REFLECTION`으로 C′에 대응시키고 AC′=9·DC′=6·BC=BC′=15를 확인했다. q22-S는 12-16-20 직사각형과 BD 중점 O에서 EO⊥BD인 작도에서 DO=10·EO=15/2를 확인했다. q23-S는 세 평행선과 대각선 교점 E–P–Q–F, EP=3·EQ=12·PQ=9를 독립 좌표로 확인했다.
+- 공식 현행 shallow/full lint·관련 비렌더 Node 테스트·실제 출력 관측기·`DRAWN_FEATURE_PARITY`·정규 `git diff --check` 및 cached diff: **ENV_BLOCKED / NOT_RUN** (허용된 현행 Git 의존 체크아웃 없음; 취소·거절된 접근 재시도·우회 없음). 수학·경로 검증은 정적 검사이지 엔진·화면 PASS가 아니다. 렌더·SVG/PNG 제작·JS 연결·학생화면·인쇄·배포 **NOT_RUN / 금지 준수**.
+- 기존 감사의 `공식 plan 0`은 최초 작성 시점의 역사 기록이다. 이번 후속 완료 기준 #4020 전체 PLAN_REVIEW는 향림 5/5 + 금당 9/9 = **14/14**이다. #4035 q12-P ENGINE_CAPABILITY_PENDING, #956, #4032 A–P–Q–C, 다른 Draft·OPEN·WIP 보존. 필수 검증 전 Draft 유지/병합 금지.
