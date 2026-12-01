@@ -88,7 +88,7 @@
                 "turn": "CCW"
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             },
             {
               "id": "B",
@@ -109,7 +109,7 @@
                 "turn": "CCW"
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             },
             {
               "id": "C",
@@ -130,7 +130,7 @@
                 "turn": "CCW"
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             },
             {
               "id": "D",
@@ -151,7 +151,7 @@
                 "turn": "CCW"
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             }
           ]
         },
@@ -250,6 +250,30 @@
                 "sCD"
               ]
             }
+          ],
+          "arcs": [
+            {
+              "id": "arcBC",
+              "circle": "k",
+              "center": "O",
+              "from": "B",
+              "to": "C",
+              "side": "MINOR",
+              "label": "3",
+              "labelKind": "MATH",
+              "unit": "cm"
+            },
+            {
+              "id": "arcCD",
+              "circle": "k",
+              "center": "O",
+              "from": "C",
+              "to": "D",
+              "side": "MINOR",
+              "label": "3",
+              "labelKind": "MATH",
+              "unit": "cm"
+            }
           ]
         },
         "coordinateCanvas": {
@@ -267,7 +291,7 @@
     },
     {
       "caption": {
-        "text": "오른쪽: 호 AB는 12 cm"
+        "text": "오른쪽 원: 12 cm인 호"
       },
       "plan": {
         "capability": "construction-spike-v1",
@@ -351,7 +375,7 @@
                 "turn": "CCW"
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             },
             {
               "id": "B",
@@ -372,7 +396,7 @@
                 "turn": "CCW"
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             },
             {
               "id": "C",
@@ -393,7 +417,7 @@
                 "turn": "CCW"
               },
               "outputType": "POINT",
-              "factRole": "GIVEN"
+              "factRole": "DERIVED_INTERMEDIATE"
             }
           ]
         },
@@ -473,6 +497,30 @@
               "label": "120",
               "style": "ARC",
               "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ],
+          "arcs": [
+            {
+              "id": "arcAB",
+              "circle": "k",
+              "center": "O",
+              "from": "A",
+              "to": "B",
+              "side": "MINOR",
+              "label": "12",
+              "labelKind": "MATH",
+              "unit": "cm"
+            },
+            {
+              "id": "arcBC",
+              "circle": "k",
+              "center": "O",
+              "from": "B",
+              "to": "C",
+              "side": "MINOR",
+              "label": "6",
+              "labelKind": "MATH",
+              "unit": "cm"
             }
           ]
         },
