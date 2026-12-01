@@ -398,7 +398,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "각 A=36°, 각 D=72°와 같은 길이 AD,BD,BC의 표식을 보인다. 두 삼각형의 닮음으로 AB 길이를 구한다.",
+    "solutionImageCaption": "해설: AD=BD=BC=4cm이고, 닮음으로 AB=2+2√5cm를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -490,7 +495,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "큰 반원의 반지름 6, 작은 반원들의 반지름 4와 2, 색칠한 부분의 넓이 8π를 비교한다.",
+    "solutionImageCaption": "해설: BC=4, AC=8일 때 큰 반원 18π에서 8π와 2π를 빼면 8π.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -716,7 +726,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "이차함수의 y절편은 음수이고 꼭짓점은 제1사분면에 있어, 제2사분면은 지나지 않는다.",
+    "solutionImageCaption": "해설: 꼭짓점 (3,2)인 포물선은 제1·3·4사분면을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -762,7 +777,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선 y=2x²−4x+5는 x=1을 대칭축으로 하며 가장 낮은 y값은 3이다.",
+    "solutionImageCaption": "해설: 꼭짓점 (1,3), 축 x=1, y절편 (0,5)를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -808,7 +828,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "계수 1, 꼭짓점 (3,−4), 주어진 점 (6,5)가 하나의 포물선 위에 있다.",
+    "solutionImageCaption": "해설: 축 x=3, 점 (6,5)를 지나는 y=(x−3)²−4의 포물선.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
