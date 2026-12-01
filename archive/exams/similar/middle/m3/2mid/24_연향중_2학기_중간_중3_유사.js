@@ -140,12 +140,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q03-problem.plan.json",
     "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q3-solution.svg",
     "solutionImageAlt": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
     "solutionImageCaption": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q03-solution.plan.json",
+    "image": "assets/images/24_연향중_2학기_중간_중3_유사/q3-problem.svg",
+    "imageAlt": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
+    "imageCaption": "반지름 1의 첫째 사분원에서 38°에 놓이는 점의 원문 반올림 좌표 (0.79,0.62)",
+    "imageSize": "full"
   },
   {
     "id": 4,
