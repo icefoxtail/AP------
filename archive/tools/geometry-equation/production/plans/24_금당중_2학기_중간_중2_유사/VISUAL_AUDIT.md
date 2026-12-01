@@ -45,3 +45,11 @@
 - 서술된 문항별 계산은 해설을 재대입·공식으로 독립 대조한 **문서 수학 검산**이며, 공식 수학 자동 테스트는 NOT_RUN. 각 qid의 수학·그림 필요성은 별개 판정이다.
 - 공식 `plan-lint` shallow/full, 비렌더 Node 관련 테스트, 실제 XML 파싱·DRAWN_FEATURE_PARITY, `git diff --check`·cached diff, 렌더/픽셀/배포 검증 = **NOT_RUN**. 허용된 작업환경에 Git 저장소가 없으며 거절된 부분 체크아웃 복원을 재시도하거나 우회하지 않았다. 이 결과는 병합 승인 근거가 아니다.
 - 기존 JS/PNG/SVG/메타/4-slot/레거시 `_plans`, Draft #3964·#4014·#4017와 타 OPEN, #956 조회 예외는 모두 보존. 엔진 수정·렌더·복구·SVG/PNG 생성·JS 이미지 연결·학생 화면·인쇄·배포 = NOT_RUN.
+
+## 2026-12-01 후속 — q03-P 공식 plan 1개 원격 작성 (검증 대기)
+
+- 본 문서의 앞쪽 `공식 plan 0`은 최초 감사 시점의 기록이다. 후속으로 `q03-problem.plan.json` **1개**를 기존 Draft #4020에 추가했다(원격 Git blob `b5c5359040c6df6de323972881e7bf3b258d7bab`, readback exact). 전체 PLAN_REVIEW **14축 중 1축 제작 / 13축 미제작**이며 q03-P 이외의 축은 그대로다.
+- P축은 원문에 주어진 `M`의 중점, `N∈AC`, `MN∥BC`, `AB=9`, `BC=13`, `AM=x`, `MN=y`만 그리도록 설계했다. P caption·접근성 설명·길이 라벨에는 `x+y`의 수치 정답을 쓰지 않았다.
+- 독립 정적 좌표 대조: `A(0,0), B(9,0), C(4,12), M(9/2,0), N(2,6)`. `|AB|=9`, `|BC|=13`, `AM=MB`, `N∈AC`, `MN∥BC`가 성립한다. 중점연결의 계산 결과는 이 감사 근거에만 보존하고 **문제용 도형에는 표시하지 않는다**.
+- plan JSON 파싱 PASS, `sourceQuote` **6/6** 현행 q03 발문 연속·12~40자 PASS, `mappedTo` **12/12** 실제 필드 존재 PASS, `newVisualInformation` 2항 존재. 이는 수학·도형 관계의 **정적 검토**이고 공식 엔진·출력 observer PASS가 아니다.
+- **ENV_BLOCKED / NOT_RUN:** 이 세션에는 본 Draft HEAD와 현행 공식 엔진 의존성이 함께 갖추어진 허용 체크아웃이 없다. 공식 `plan-lint` shallow/full, 관련 비렌더 Node 테스트, `DRAWN_FEATURE_PARITY`, 로컬 `git diff --check` 및 `git diff --cached --check`는 미실행. 렌더·SVG/PNG 생성·JS 연결·화면·인쇄·배포도 금지에 따라 미실행. Ready/merge 금지, 다른 Draft·OPEN·WIP와 #956·#4032 A–P–Q–C 보존.
