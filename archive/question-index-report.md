@@ -9,8 +9,8 @@
 - 최종 인덱스 중복 qKey: 0
 - undefined/비객체 문항 skip: 0
 - db.js 크기: 2127660 bytes
-- 시험지 JS 총 크기: 99873761 bytes
-- 인덱스 크기: 18876411 bytes
+- 시험지 JS 총 크기: 99888353 bytes
+- 인덱스 크기: 18876384 bytes
 - 로드 실패 파일: 0
 
 > 누락/시각요소/키분류 집계는 모두 "최종 인덱스 레코드(43104)" 기준이다.
@@ -37,11 +37,11 @@
 
 ## 시각요소 집계 (최종 인덱스 기준)
 
-- q.image 보유: 8547
+- q.image 보유: 8557
 - content 내부 <img>: 1247
 - content 내부 <svg>: 36
 - content 내부 <table>: 418
-- 시각요소 보유(hasImage=true, OR 합산): 9829
+- 시각요소 보유(hasImage=true, OR 합산): 9839
 
 ## 누락 예시
 
