@@ -767,7 +767,12 @@ window.questionBank = [
     "difficultyBucket": 5,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "B45",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/25_매산여고_2학기_중간_고1_기출/q16-problem.svg",
+    "imageAlt": "A(-4,-3)와 B(-4,3), A를 중심으로 x축에 접하는 반지름 3의 원과 중심에서 x축 접점까지의 점선. 움직이는 P, Q의 특정 좌표는 표시하지 않는다.",
+    "imageCaption": "두 고정점 A, B와 x축에 접하는 원. P는 y축 위, Q는 원 위에서 움직인다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_중간_고1_기출/q16-problem.plan.json"
   },
   {
     "id": 17,
