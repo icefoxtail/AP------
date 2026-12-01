@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      4,
+      -2,
+      12
+    ],
+    "curves": [
+      {
+        "id": "rising",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "label": "y=2x+8",
+        "color": "BLUE"
+      },
+      {
+        "id": "falling",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-4"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=-4x+8",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-4",
+        "2"
+      ],
+      "y": [
+        "8"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 직선과 x축의 삼각형은 밑변 6, 높이 8이므로 넓이가 24이다",
+  "accessibilityDescription": "y=2x+8과 y=-4x+8이 (0,8)에서 만나고 x축과 (-4,0), (2,0)에서 만나 삼각형을 이룬다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 일차함수 y=ax+8, y=-4x+8과 x축이 삼각형을 이룬다.",
+      "sourceQuote": "두 일차함수 $y = ax + 8$, $y = -4x + 8$의",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "넓이가 24이고 a>0이므로 a=2, 두 x절편은 -4와 2이다.",
+      "sourceQuote": "만들어지는 삼각형의 넓이가 $24$일 때",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x절편 (-4,0)과 (2,0), 공통 y절편 (0,8)을 점으로 표시하여 밑변 6·높이 8의 넓이 관계를 보여 준다."
+  ]
+}
