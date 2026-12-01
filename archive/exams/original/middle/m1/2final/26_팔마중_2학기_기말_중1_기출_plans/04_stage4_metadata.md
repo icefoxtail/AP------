@@ -64,5 +64,6 @@ P는 문제 학생 화면의 그림·표 축, S는 작은칠판 해설의 시각
 ## 검증·등록 단계의 책임 경계
 - 정식 키 원본의 상태가 `ACTIVE`인지, TPL→PT 부모, PT→2022 M1 소단원, RPM 독립 2022 M1-2 존재 여부를 **24/24 확인**했다.
 - `sourceGitBlobSha`와 공개 소스 변경 바이트는 publish 시 재대조한다. 이 단계에서의 24개 UID는 본문/메타 독립판정 번호이며, 공식 identity map/등록기 UID 결속은 등록기 담당이다.
-- 공식 register **dry-run**은 사전 확인 결과와 별도다. 실제 도구를 실행해 입력 schema/지원 여부를 기록하고, 등록하지 않았으면 `REGISTER_PENDING`, Consumer/Search·Pages는 `NOT_RUN`이다.
+- 공식 등록기 `node archive/tools/meta-foundation/auto-register-merged-source.mjs --plan`을 **쓰기 없이 실행**했다. 선별 sparse checkout 환경의 자동 등록 config/UID/projection 미탑재로 결과는 `{"status":"DISABLED","processed":0,"results":[]}`이며 **대상 문항 등록 PASS가 아니다**. 정식 UID 연결과 main 병합 Actions 등록은 `REGISTER_PENDING`, Consumer/Search·Pages는 `NOT_RUN`으로 인계한다.
+- `04_stage4_checks.json`에 본문 24/24 보호, JS 문법, PNG 14개 연결, 공식 AP 표 5개(FAIL 0), PT/TPL/2022 바인딩/RPM 24/24 및 4-slot 24/24(185용어 참조, 오류 0)와 등록 경계를 검사별로 분리 기록한다.
 - 이번 Draft PR은 병합하지 않는다. 메타 등록/4slot compact의 실제 공유 인덱스 materialization은 승인된 Actions 기술 담당이 소유한다. 독립 reviewer/UID 결속/등록까지 끝났다는 과장된 PASS 금지.
