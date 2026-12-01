@@ -1,0 +1,349 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6637997",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "13609910",
+              "denominator": "1000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "19780934",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "8001673",
+              "denominator": "1000000"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "I",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "I",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "I",
+    "D",
+    "H"
+  ],
+  "hiddenPointNames": [
+    "H"
+  ],
+  "hiddenPointStyle": "DOT",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAI",
+      "refs": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "sBI",
+      "refs": [
+        "B",
+        "I"
+      ]
+    },
+    {
+      "id": "sCI",
+      "refs": [
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "sID",
+      "refs": [
+        "I",
+        "D"
+      ]
+    },
+    {
+      "id": "sIH",
+      "refs": [
+        "I",
+        "H"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rD",
+      "refs": [
+        "I",
+        "D",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "I"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBAC",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 70,
+        "label": "70",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aICB",
+        "refs": [
+          "I",
+          "C",
+          "B"
+        ],
+        "value": 23,
+        "label": "23",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aABC",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 64,
+        "label": "64",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aIBD",
+        "refs": [
+          "I",
+          "B",
+          "D"
+        ],
+        "value": 32,
+        "label": "32",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eInradius",
+        "count": 1,
+        "segments": [
+          "sID",
+          "sIH"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dID",
+        "from": "I",
+        "to": "D",
+        "label": "5",
+        "unit": "cm",
+        "style": "CURVE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 460
+  },
+  "caption": "C=2×23°=46°, B=180°−70°−46°=64°이므로 IBD=32°이고 내심에서 AB까지 거리도 5cm이다.",
+  "accessibilityDescription": "삼각형 ABC 안의 내심 I에서 BC에 내린 수선 ID가 5cm이다. C의 절반각 23도, A각 70도로 B각은 64도, 내심의 B쪽 각 IBD는 32도이다. AB에 내린 보조 수선 IH의 길이도 같다.",
+  "sourceConditions": [
+    {
+      "id": "incenter",
+      "condition": "I는 내심이며 세 변까지의 거리가 같다.",
+      "sourceQuote": "점 $I$가 $\\triangle ABC$의 내심이고 $\\ang",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "givenAngles",
+      "condition": "A=70도, ICB=23도에서 C=46도, B=64도, IBD=32도이다.",
+      "sourceQuote": "$\\angle A = 70^\\circ$, $\\angle ICB",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "distance",
+      "condition": "ID=5cm이므로 I에서 AB까지의 수선 거리도 5cm이다.",
+      "sourceQuote": "$\\overline{ID} = 5\\text{ cm}$이다. $",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "rightAngles[0]",
+        "rightAngles[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "내심의 각 이등분으로 얻는 B=64°와 IBD=32°, 두 수선 거리 ID=IH=5cm"
+  ]
+}
