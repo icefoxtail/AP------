@@ -80,3 +80,9 @@
 - 작업환경 `git status` → `not a git repository`. 거절된 부분 체크아웃 복원 재시도·우회 없음. 공식 **shallow/full lint, Node 비렌더, 독립 XML parser/기하 observer, DRAWN_FEATURE_PARITY, 완전 정적 feature parity, `git diff --check` 및 `git diff --cached --check` = `ENV_BLOCKED / NOT_RUN`**. 원격 API blob/readback은 별도 검증.
 - 엔진 수정, 렌더/복구, SVG/PNG 생성, JS 이미지 연결, 학생 화면·인쇄·배포 검증 = **NOT_RUN**. 기존 Draft #3964, #4014(q03-S 축 배율 OPEN), #4017(왕운 q15 P/S OPEN), #4020, #4023(매산 q10 CONTENT_WORDING_OPEN), #4029(왕운 q13 CONTENT_WORDING_OPEN), 타 작업 보존.
 - 이 파일은 진입 가능한 계획 명세 및 감사 근거이며 **병합 적격성이나 원격 학생 출고 증명 아님**. 필수 plan·lint·parity·diff 검사 후에만 PR 정상화 및 병합 검토.
+
+## 후속 실제 제작·정적 검토 (2026-12-01, 본 Draft에서 이어짐)
+
+- 기존 q04-P/S plan 2개 유지, 신규 q06-S(동일 기울기 6/5의 두 직선과 y절편 이동) 및 q23-S(직선 l,m의 교점) **2개 추가**. 이 시험지 PLAN_REVIEW 17축 중 작성 4, **잔여 13축**.
+- 현행 JS `add26febab59952fe5fc644271eac1611ece5cfc` 원문 인용·필드 매핑 정적 확인. q06-S는 절편 -2/5→2의 이동량 12/5와 두 기울기 6/5 일치, q23-S는 l:y=x/2+2, m:y=3x−2의 교점 (8/5,14/5)를 별도 산술 검산.
+- 기존 q22 A–P–Q–C 순서는 변함없이 보존. 공식 shallow/full lint·비렌더 테스트·출력 패리티·로컬 정규 Git diff는 **ENV_BLOCKED / NOT_RUN**(허용된 현행 Git checkout/의존성 없음). Draft·미병합 유지, 기존 거절·취소된 접근 재시도·우회 없음.

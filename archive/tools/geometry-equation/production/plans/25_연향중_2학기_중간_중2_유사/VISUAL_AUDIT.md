@@ -66,3 +66,9 @@
 - 작업환경 `git status` → `not a git repository`. 거절된 부분 체크아웃 복원 재시도·우회 없음. 공식 **shallow/full lint, Node 비렌더, 독립 XML parser/기하 observer, DRAWN_FEATURE_PARITY, 완전 정적 feature parity, `git diff --check` 및 `git diff --cached --check` = `ENV_BLOCKED / NOT_RUN`**. 원격 API blob/readback은 별도 검증.
 - 엔진 수정, 렌더/복구, SVG/PNG 생성, JS 이미지 연결, 학생 화면·인쇄·배포 검증 = **NOT_RUN**. 기존 Draft #3964, #4014(q03-S 축 배율 OPEN), #4017(왕운 q15 P/S OPEN), #4020, #4023(매산 q10 CONTENT_WORDING_OPEN), #4029(왕운 q13 CONTENT_WORDING_OPEN), 타 작업 보존.
 - 이 파일은 진입 가능한 계획 명세 및 감사 근거이며 **병합 적격성이나 원격 학생 출고 증명 아님**. 필수 plan·lint·parity·diff 검사 후에만 PR 정상화 및 병합 검토.
+
+## 후속 실제 제작·정적 검토 (2026-12-01, 본 Draft에서 이어짐)
+
+- q06-P 및 q06-S 공식 `multi-curve-figure-v1` JSON **2개 신규 작성**. 기존 q04 등 다른 파일은 그대로 보존. 이 시험지 PLAN_REVIEW 14축 중 작성 2, **잔여 12축**.
+- 현행 JS `fce22a796f9fcf5d48cd22822062cad3d7576525`에서 발문·해설 원문 연속 인용 및 실제 필드 매핑을 개별 확인. 수학: y=6−x와 y=2x−6의 교점 (4,2), 두 y절편 6과 −6, 넓이 12×4/2=24 정적 재검산. P에는 교점 좌표·넓이 답을 직접 표시하지 않음.
+- 공식 shallow/full lint·비렌더 테스트·출력 표식 패리티·로컬 `git diff --check` 및 cached diff는 허용된 현행 Git checkout·의존성 부재로 **ENV_BLOCKED / NOT_RUN**. 기존 거절·취소된 접근 재시도/우회 없음. 원격 JSON 필드·원문·수학 정적 검토를 공식 PASS로 바꾸어 기록하지 않음. Draft·미병합 유지.
