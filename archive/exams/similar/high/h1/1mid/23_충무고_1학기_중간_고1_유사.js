@@ -940,6 +940,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_충무고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "왼쪽 이차곡선, 가운데 일차선, 오른쪽 이차곡선이 A(−1,7), B(1,−1)에서 이어진다. 오른쪽 꼭짓점 V(3,−5)에 수평선 y=−5가 접한다.",
+    "solutionImageCaption": "가로축은 k, 세로축은 g(k)=m(k)−4k이다. 그래프가 k=−1,1에서 이어지고 k=3에서 최솟값 −5이며 수평선 y=−5와 한 번 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_충무고_1학기_중간_고1_유사/q21-solution.plan.json"
   }
 ];

@@ -722,7 +722,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-119",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_매산여고_2학기_기말_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_매산여고_2학기_기말_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_매산여고_2학기_기말_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "반대쪽에서 시작하는 두 무리함수 곡선과 서로 다른 끝 교점 A(−4,6), B(4,−6)을 표시하였다.",
+    "solutionImageCaption": "최댓값 k=18일 때 두 무리함수는 x=−4에서 A(−4,6), x=4에서 B(4,−6)으로 만난다. 동시에 정의되는 구간은 −4≤x≤4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산여고_2학기_기말_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
