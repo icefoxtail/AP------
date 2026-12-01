@@ -1122,7 +1122,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_효천고_1학기_중간_고2_대수.js#q20",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_효천고_1학기_중간_고2_대수_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_효천고_1학기_중간_고2_대수_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고2_대수_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고2_대수_유사/q20-solution.svg",
+    "solutionImageAlt": "수직선의 1/3과 5/3을 열린 끝점으로 표시하고 그 사이가 해집합임을 나타낸다.",
+    "solutionImageCaption": "밑 1/2가 감소하므로 0<3x-1<4이며, 해집합은 1/3<x<5/3이다. 양 끝은 포함하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
