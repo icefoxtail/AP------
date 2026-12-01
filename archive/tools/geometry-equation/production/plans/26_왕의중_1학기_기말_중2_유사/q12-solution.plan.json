@@ -69,12 +69,32 @@
           "y": "8",
           "coordinates": true,
           "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "height",
+          "from": "O",
+          "to": "C",
+          "dashed": true
         }
       ]
     }
   },
   "caption": "두 직선과 x축의 삼각형은 밑변 6, 높이 8이므로 넓이가 24이다",
-  "accessibilityDescription": "y=2x+8과 y=-4x+8이 (0,8)에서 만나고 x축과 (-4,0), (2,0)에서 만나 삼각형을 이룬다.",
+  "accessibilityDescription": "y=2x+8과 y=-4x+8이 (0,8)에서 만나고 x축과 (-4,0), (2,0)에서 만난다. 삼각형의 밑변과 높이 보조선이 있다.",
   "sourceConditions": [
     {
       "id": "given",
@@ -92,11 +112,13 @@
       "mappedTo": [
         "graphPlan.overlays.points[0]",
         "graphPlan.overlays.points[1]",
-        "graphPlan.overlays.points[2]"
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
       ]
     }
   ],
   "newVisualInformation": [
-    "x절편 (-4,0)과 (2,0), 공통 y절편 (0,8)을 점으로 표시하여 밑변 6·높이 8의 넓이 관계를 보여 준다."
+    "삼각형의 꼭짓점 (-4,0),(2,0),(0,8)을 점으로 그리고, x축 위 밑변 6과 y축 위 높이 8을 실제 선분으로 표시한다."
   ]
 }
