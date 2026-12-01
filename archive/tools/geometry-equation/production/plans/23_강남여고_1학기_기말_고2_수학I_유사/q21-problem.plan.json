@@ -283,6 +283,22 @@
         "text": "2",
         "factRole": "GIVEN"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "cosGiven",
+        "at": "A",
+        "text": "cos A=1/3",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "sinRatioGiven",
+        "at": "B",
+        "text": "sin B:sin C=2:3",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "coordinateCanvas": {
@@ -301,13 +317,15 @@
         "displaySegments",
         "planeMarks.expressionLabels",
         "rightAngles",
-        "planeMarks.angles"
+        "planeMarks.angles",
+        "planeMarks.textLabels"
       ]
     }
   ],
   "newVisualInformation": [
     "원·중심·현 BC·수선 OM을 정확한 배치로 표시하며 원문에 없는 답의 반지름이나 넓이는 노출하지 않는다.",
-    "각 B와 C에도 호를 표시하여 주어진 sin B:sin C 관계의 두 각을 그림에서 식별한다."
+    "각 B와 C에도 호를 표시하여 주어진 sin B:sin C 관계의 두 각을 그림에서 식별한다.",
+    "원문 cos A=1/3 및 sin B:sin C=2:3을 각 꼭짓점에 연결된 TEXT 라벨로 실제 표시한다."
   ],
   "rightAngles": [
     {
