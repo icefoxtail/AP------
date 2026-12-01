@@ -653,7 +653,12 @@ window.questionBank = [
     "solutionImageCaption": "해설: 인접각의 비 5:7, A=C=75°, 합 150°. 5t+7t=180°, t=15°.",
     "solutionImageSize": "full",
     "solutionImageScale": 90,
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q13-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q13-solution-reviewed.plan.json",
+    "image": "assets/images/26_왕운중_2학기_중간_중2_유사/q13-problem.svg",
+    "imageAlt": "도형의 점·선·각·길이를 전부 표시. 평행사변형 ABCD; 이웃각 A:B=5:7.",
+    "imageCaption": "원문 조건 기반 중등 유사 기하 도형: 평행사변형 ABCD; 이웃각 A:B=5:7.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q13-problem.plan.json"
   },
   {
     "id": 14,
@@ -899,7 +904,12 @@ window.questionBank = [
     "solutionImageCaption": "해설: 직각삼각형 DEF에서 ∠BDC=28°, ∠BCD=124°, ∠ACB=62°. ∠DFE=62°, 직각삼각형 DEF에서 ∠FDE=28°.",
     "solutionImageSize": "full",
     "solutionImageScale": 90,
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q18-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q18-solution-reviewed.plan.json",
+    "image": "assets/images/26_왕운중_2학기_중간_중2_유사/q18-problem.svg",
+    "imageAlt": "도형의 점·선·각·길이를 전부 표시. 마름모 ABCD; AE⊥CD, AE∩BD=F; 각 AFD=118°; 두 대각선 AC, BD.",
+    "imageCaption": "원문 조건 기반 중등 유사 기하 도형: 마름모 ABCD; AE⊥CD, AE∩BD=F; 각 AFD=118°; 두 대각선 AC, BD.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -1177,6 +1187,11 @@ window.questionBank = [
     "solutionImageCaption": "해설: 평행사변형 넓이 80 cm², 두 대각선의 4개 삼각형 각각 20 cm². ABM=CBN=10 cm², 합 20 cm². 대각선은 넓이를 4등분하고 중선 BM, BN으로 다시 반분한다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90,
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q24-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q24-solution-reviewed.plan.json",
+    "image": "assets/images/26_왕운중_2학기_중간_중2_유사/q24-problem.svg",
+    "imageAlt": "도형의 점·선·각·길이를 전부 표시. 평행사변형 ABCD, 밑변 BC=10 cm, 높이 DH=8 cm; 대각선의 교점 O, AO의 중점 M, CO의 중점 N; AM=MO, ON=NC 표시; 수선 DH와 연장선 CH는 점선.",
+    "imageCaption": "원문 조건 기반 중등 유사 기하 도형: 평행사변형 ABCD, 밑변 BC=10 cm, 높이 DH=8 cm; 대각선의 교점 O, AO의 중점 M, CO의 중점 N; AM=MO, ON=NC 표시; 수선 DH와 연장선 CH는 점선.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q24-problem.plan.json"
   }
 ];

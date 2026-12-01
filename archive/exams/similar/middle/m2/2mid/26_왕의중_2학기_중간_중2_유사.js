@@ -720,7 +720,12 @@ window.questionBank = [
     "solutionImageAlt": "마름모 ABCD의 네 변에 같은 길이 표식이 있고, CD의 중점 M과 대각선 AC 및 선분 AM이 표시되어 있다. 삼각형 ACM과 ADM의 관계를 나타낸다.",
     "solutionImageCaption": "마름모 ABCD와 CD의 중점 M, 보조선 AC와 AM",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q14-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q14-solution-reviewed.plan.json",
+    "image": "assets/images/26_왕의중_2학기_중간_중2_유사/q14-problem.svg",
+    "imageAlt": "왕의중 14번: 마름모 ABCD의 네 변 등변 표식과 CD 중점 M 및 합동 삼각형 ACM, ADM을 이루는 보조선 AC, AM.",
+    "imageCaption": "왕의중 14번: 마름모 ABCD의 네 변 등변 표식과 CD 중점 M 및 합동 삼각형 ACM, ADM을 이루는 보조선 AC, AM.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q14-problem.plan.json"
   },
   {
     "id": 15,
@@ -1197,6 +1202,11 @@ window.questionBank = [
     "solutionImageAlt": "마름모 ABCD에서 A에서 BC와 CD에 내린 수선의 발 P·Q, ∠B=68°, AP=AQ와 두 직각 표식을 확인한다.",
     "solutionImageCaption": "마름모 ABCD에서 A에서 BC와 CD에 내린 수선의 발 P·Q, ∠B=68°, AP=AQ와 두 직각 표식을 확인한다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q24-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q24-solution-reviewed.plan.json",
+    "image": "assets/images/26_왕의중_2학기_중간_중2_유사/q24-problem.svg",
+    "imageAlt": "왕의중 24번: 마름모 ABCD에서 AP⊥BC, AQ⊥CD, 발 P/Q, 보조선 PQ와 B각 68° 및 직각 표식을 복원한다.",
+    "imageCaption": "왕의중 24번: 마름모 ABCD에서 AP⊥BC, AQ⊥CD, 발 P/Q, 보조선 PQ와 B각 68° 및 직각 표식을 복원한다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q24-problem.plan.json"
   }
 ];
