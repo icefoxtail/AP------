@@ -765,7 +765,13 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "(가)의 두 근이 $-2$와 $4$이므로\n$f(x)=a(x+2)(x-4)$로 둔다. $a\\ne0$이다.\n$5\\le x\\le8$에서 $(x+2)(x-4)$는 양수이다.\n그 구간에서 함수의 최댓값이 양수 $80$이므로 $a>0$이다.\n$x>4$에서 $(x+2)(x-4)$는 계속 증가하므로 구간의 최댓값은 $x=8$에서 나타난다.\n$f(8)=a(8+2)(8-4)=40a=80$이다.\n따라서 $a=2$이다.\n$f(-5)=2(-5+2)(-5-4)$\n$=2(-3)(-9)=54$이다.\n정답은 ③이다.",
-    "image": "assets/images/19_금당고_1학기_중간_고1_기출/q18.png"
+    "image": "assets/images/19_금당고_1학기_중간_고1_기출/q18.png",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_기출/q18-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선이 x축과 -2, 4에서 만나고 오른쪽 구간의 x=8에서 함수값 80, 왼쪽 x=-5에서 54를 갖는다.",
+    "solutionImageCaption": "두 영점 -2, 4와 구간 5≤x≤8의 끝 x=8에서 최대 80을 확인한다. f(x)=2(x+2)(x-4)이고 f(-5)=54이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고1_기출/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -853,7 +859,12 @@ window.questionBank = [
       "$21$일"
     ],
     "answer": "⑤",
-    "solution": "계약한 자동차 수를 자연수 $N$이라 놓는다. 하루 일정 대수를 생산하면 마지막 날에는 필요한 나머지 수만 생산할 수 있다.\n하루 $7$대씩 만들 때 정확히 $30$일이 걸리므로\n$7\\times29<N\\le7\\times30$, 즉 $203<N\\le210$이다.\n하루 $9$대씩 만들 때 정확히 $23$일이 걸리므로\n$9\\times22<N\\le9\\times23$, 즉 $198<N\\le207$이다.\n두 조건의 공통 범위는 $203<N\\le207$이다.\n$N$은 자연수이므로 $N=204,205,206,207$ 중 하나이다.\n$10\\times20=200<204\\le N\\le207\\le210=10\\times21$이다.\n따라서 하루 $10$대씩 만들면 모두 $21$일이 걸리고 정답은 ⑤이다."
+    "solution": "계약한 자동차 수를 자연수 $N$이라 놓는다. 하루 일정 대수를 생산하면 마지막 날에는 필요한 나머지 수만 생산할 수 있다.\n하루 $7$대씩 만들 때 정확히 $30$일이 걸리므로\n$7\\times29<N\\le7\\times30$, 즉 $203<N\\le210$이다.\n하루 $9$대씩 만들 때 정확히 $23$일이 걸리므로\n$9\\times22<N\\le9\\times23$, 즉 $198<N\\le207$이다.\n두 조건의 공통 범위는 $203<N\\le207$이다.\n$N$은 자연수이므로 $N=204,205,206,207$ 중 하나이다.\n$10\\times20=200<204\\le N\\le207\\le210=10\\times21$이다.\n따라서 하루 $10$대씩 만들면 모두 $21$일이 걸리고 정답은 ⑤이다.",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_기출/q20-solution.svg",
+    "solutionImageAlt": "첫 줄은 203보다 크고 210 이하인 생산 대수, 둘째는 198보다 크고 207 이하인 대수, 마지막은 교집합 204에서 207까지의 정수들을 보여 준다.",
+    "solutionImageCaption": "계약 대수 n에 대해 7대씩 30일이면 203<n≤210, 9대씩 23일이면 198<n≤207이다. 따라서 n은 204~207이고 10대씩 만들면 21일이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고1_기출/q20-solution.plan.json"
   },
   {
     "id": 21,
