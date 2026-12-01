@@ -4,7 +4,7 @@
 - 정본: `docs/agents/visual-svg.md`, `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md`(§3-8, §3-11, §3-16), `docs/agents/common.md`.
 - 변경 원칙: **문제 이미지 16개는 기존 원본 PNG를 그대로 유지**한다. 계획만으로 JS의 `solutionImage`를 연결하지 않으며, 엔진이 생성하지 않은 SVG를 직접 작성하지 않는다.
 - 이 장부의 `REQUIRED`는 교육적으로 **그림이 필요한 축**의 판정이다. P축 `REQUIRED` 16건은 기존 PNG로 이미 충족되므로 새 P-SVG를 만들지 않는다.
-- S축 `REQUIRED` 8건, `BENEFICIAL` 1건의 **제작 계획 9건**을 작성했다. 생성된 SVG 실물은 아직 없으므로 모든 S축 연결은 `PENDING_RENDER`이다.
+- S축 `REQUIRED` 8건, `BENEFICIAL` 1건의 **제작 계획 9건**을 작성했다. 2026-12-01 후속 렌더·UI 마감 시도에서 **공식 shallow plan-lint 9/9 PASS** 및 독립 정적 수학 검산 9/9 PASS를 확인했다. 전체 lint는 잠금 폰트 의존성에서, 렌더는 Archive preflight에서 중단됐으므로 생성된 SVG 실물은 없다. 따라서 모든 S축 연결은 `PENDING_RENDER`이다.
 
 ## 전 문항 P/S 판정 — 23 × 2 = 46건
 
@@ -59,16 +59,17 @@
 1. 보호할 JS Git blob: `1b3d3eb06a23e3f07be259e5ff304f3cca6304f6` (로컬 SHA256 `eb06cccee180f173f7489fb2bb77e77e293436d52f505b5fd820ac7ddeea4753`). 답·해설·선택지·23문항·5단계 메타 변경 없음.
 2. 보호할 5단계 4슬롯 JSON SHA256 `6129463d80717212f9ebb7d042023095004270a0671866d55a4a550a7a729081` 및 메타 장부 SHA256 `047274faec2b60946ee63270920195b73046a2fb4a750df7d8875277eeb4b5f7`.
 3. 보호할 PNG: q1~q11, q18~q20, q22~q23 중에서 실제 16개(q1~q11, q18, q19, q20, q22, q23), stage4 정밀수정본 q18/q20/q23 포함. 삭제·대체·리사이즈 없음.
-4. 별도 수학 정적 검사: `node docs/operations/wangun-m3-2final-2026-stage6-static-check.cjs` 실행 **PASS (9/9)**. sourceQuote 원문 일치 9건, 파싱, 점/선 작도 및 원 위의 점, 표기된 각도·직각·접선·현 길이, 18번 학교별 도수·분산 A=120/B=200, JS 원본 해시를 독립 수치 계산으로 확인함. **이는 공식 엔진 린트나 SVG 시각 검수의 대체물이 아니다.**
-5. 공식 `plan-lint.cjs --shallow`/full: **NOT_RUN** — 이 환경에는 Geometry Equation 정본 엔진 소스/의존성 실행 트리가 없다. 계획 JSON 통과가 엔진 계약 통과를 뜻하지 않는다.
-6. 공식 `render-plan.mjs`, 독립 관측기, 점수표 90점, 실제 SVG·PNG 검수: **NOT_RUN**, `ARCHIVE_BOUND` 영수증 없음.
-7. JS `solutionImage` 경로 연결: **NOT_BOUND**. 실제 SVG가 없는데 경로만 추가하는 것을 정본이 금지함.
-8. 학생 UI에서 수식·그림·해설의 모바일/PC 배치 확인: **NOT_RUN** — 실행 중인 Archive 브라우저/렌더 환경 없음. 기존 PNG 연결·발문 표의 정적 구조와 JS 파싱만 확인한다.
-9. 이 작업의 게시/6단계 완성 승인: **BLOCKED_UNTIL_RENDER_AND_UI**. 위 관문 통과 전에는 출고 완료로 보고하지 않는다.
+4. 별도 수학 정적 검사: `node docs/operations/wangun-m3-2final-2026-stage6-static-check.cjs` 실행 **PASS (9/9)**. stat-chart 공식 계약상 `sourceQuote`가 허용되지 않는 18번은 `sourceConditions`로 출처를 검증하도록 검사기를 정정했다. 나머지 8건의 원문 인용, 점/선 작도 및 원 위의 점, 표기된 각도·직각·접선·현 길이, 18번 학교별 도수·분산 A=120/B=200, JS 원본 해시를 독립 계산으로 확인했다. **이는 공식 엔진 전체 린트나 SVG 시각 검수의 대체물이 아니다.**
+5. 공식 `plan-lint.cjs --shallow`: **PASS 9/9**, 2026-12-01 작업 브랜치 `7bf92abfed207066f26c8261587decd4cabfa26d`의 정본 production MJS 76개 Git blob SHA 대조 및 ops 소스를 별도 임시 실행 트리에 구성한 뒤 실행. 원본 JS와 공용 엔진을 수정하지 않고, 계획 07(숨긴 보조점 역할), 08(비표시 작도 직선 역할), 11(3패널 비표시 보조점 목록), 18(stat chart에서 허용되지 않는 `sourceQuote` 삭제), 22(두 각 일치 그룹의 서로 다른 호 개수)를 교정했다. 실행 결과 `FAIL 0, SKIP 0, OK 9`.
+6. 공식 `plan-lint.cjs` 전체 모드: **BLOCKED, 통과로 기록하지 않음**. 정본 보조 Python observer와 최신 visual_engine semantic model을 구성했으나 필수 잠금 폰트 `.tmp/apmath-visual-engine/dependencies/NotoSansKR.ttf` 없음(`ENOENT`); 별도 설치된 잠금 node modules도 없음. 18번 통과, 그 외 8건은 환경 의존성 때문에 최종 판정 불가. 07·10번에서 구형 임시 semantic model의 `DIMENSION_STYLE_INVALID:CURVE`가 먼저 발생했으나 정본 `semantic_model.py` Git blob `fded0f0f...`로 교체하여 스타일 오류가 해소됐고, 이후 두 건 모두 동일한 잠금 폰트 부재로 중단됐다.
+7. 공식 `render-plan.mjs`: 18번으로 **실제 실행 시도**. sourcePath 범위를 정상화한 뒤 `ARCHIVE_PREFLIGHT_FAIL`: 임시 트리에 `archive/engine.html` 없음. 별도로 시스템 Chromium 실행 파일이 설치되지 않은 것도 확인했다. 따라서 독립 관측기, 90점 score gate 및 렌더 픽셀 육안 검사는 **미실행**, `ARCHIVE_BOUND` 영수증 없음. 계획만 작성한 SVG를 성공으로 취급하지 않는다.
+8. JS `solutionImage` 경로 연결: **NOT_BOUND**. 실제 SVG가 없는데 경로만 추가하는 것을 정본이 금지함.
+9. 학생 UI에서 수식·그림·해설의 모바일/PC 배치 확인: **NOT_RUN** — 실제 Archive 렌더/브라우저 관문 실패. 기존 PNG 연결·발문 표의 정적 구조와 JS 파싱만 확인한다.
+10. 이 작업의 게시/6단계 완성 승인: **BLOCKED_UNTIL_RENDER_AND_UI**. 위 관문 통과 전에는 출고 완료로 보고하지 않는다.
 
 ## 엔진 환경에서 이어 할 순서
 
-1. 현재 작업 브랜치에서 공식 `plan-lint.cjs --shallow`→full로 9개 plan을 검사하고 오류별 해당 plan만 고친다.
+1. 공식 `plan-lint.cjs --shallow` 9/9 통과한 교정 계획을 보존한다. 잠금 NotoSansKR 폰트·해시 일치 node modules·정본 Python 및 Archive 런타임이 설치된 곳에서 **전체 모드**를 다시 실행해 9/9 통과시킨다.
 2. `render-plan.mjs --item {"sourcePath":"archive/exams/original/middle/m3/2final/26_왕운중_2학기_기말_중3_기출.js","ordinal":N} --plan <qNN-solution.plan.json> --out <출력폴더>`로 각 건 렌더한다. `figure-result.json`이 `ARCHIVE_BOUND`인지 확인한다.
 3. SVG의 점·선·원·각·문자 및 원본 관계를 독립 관측기·스코어 90점 기준으로 점검하고 SVG 렌더 이미지의 실제 픽셀을 확대 검사한다. 특히 8번(원 네 점), 11번(3패널 높이·닮음 각), 22번(중첩 각 표시), 23번(모식도 설명)을 집중 검수한다.
 4. 렌더 성공한 9건에 한해서만 `solutionImage`와 `solutionImageScale`을 연결하고 같은 작업 브랜치로 커밋한다. 16개 원본 PNG의 `image` 경로는 절대 교체하지 않는다.

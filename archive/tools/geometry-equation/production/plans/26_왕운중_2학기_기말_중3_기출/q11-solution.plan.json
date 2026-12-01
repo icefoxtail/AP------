@@ -16,7 +16,7 @@
       "plan":{
         "capability":"construction-spike-v1",
         "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
-          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
           {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
@@ -24,7 +24,7 @@
         ]},
         "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
         "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCA","refs":["C","A"]}],
-        "displayPoints":["A","B","C"],
+        "displayPoints":["O","A","B","C"],"hiddenPointNames":["O"],"hiddenPointStyle":"NONE",
         "planeMarks":{"angles":[
           {"id":"aA","refs":["B","A","C"],"value":30,"noLabel":true,"arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"aC","refs":["A","C","B"],"value":67.5,"noLabel":true,"arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
@@ -36,11 +36,11 @@
       "plan":{
         "capability":"construction-spike-v1",
         "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
-          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
-          {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
-          {"id":"C","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"240"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"C","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"240"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"D","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"300"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
           {"id":"lAC","op":"LINE_THROUGH","inputs":["A","C"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"lBD","op":"LINE_THROUGH","inputs":["B","D"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
@@ -48,7 +48,7 @@
         ]},
         "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
         "displaySegments":[{"id":"sAE","refs":["A","E"]},{"id":"sED","refs":["E","D"]},{"id":"sDA","refs":["D","A"]}],
-        "displayPoints":["A","E","D"],
+        "displayPoints":["O","A","B","C","D","E"],"hiddenPointNames":["O","B","C"],"hiddenPointStyle":"NONE",
         "planeMarks":{"angles":[
           {"id":"aA","refs":["E","A","D"],"value":30,"noLabel":true,"arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"aD","refs":["A","D","E"],"value":67.5,"noLabel":true,"arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
@@ -60,19 +60,19 @@
       "plan":{
         "capability":"construction-spike-v1",
         "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
-          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
-          {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
           {"id":"C","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"240"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
-          {"id":"D","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"300"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"D","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"300"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"lAC","op":"LINE_THROUGH","inputs":["A","C"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"lBD","op":"LINE_THROUGH","inputs":["B","D"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"E","op":"LINE_INTERSECTION","inputs":["lAC","lBD"],"args":{},"outputType":"POINT","factRole":"GIVEN"}
         ]},
         "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
         "displaySegments":[{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sCB","refs":["C","B"]}],
-        "displayPoints":["B","E","C"],
+        "displayPoints":["O","A","B","C","D","E"],"hiddenPointNames":["O","A","D"],"hiddenPointStyle":"NONE",
         "planeMarks":{"angles":[
           {"id":"aB","refs":["E","B","C"],"value":30,"noLabel":true,"arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
           {"id":"aC","refs":["B","C","E"],"value":67.5,"noLabel":true,"arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}

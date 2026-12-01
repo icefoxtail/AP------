@@ -152,8 +152,14 @@ for(const id of expectedPlanIds){
   const file=`q${String(id).padStart(2,'0')}-solution.plan.json`;
   const p=JSON.parse(fs.readFileSync(path.join(planDir,file),'utf8'));
   const q=qs[id-1];
-  if(q.id!==id || q.content.indexOf(p.sourceQuote)<0)throw new Error(`${file}: quote not from item`);
-  if(p.sourceQuote.length<12||p.sourceQuote.length>40)throw new Error(`${file}: quote length ${p.sourceQuote.length}`);
+  if(q.id!==id)throw new Error(`${file}: item id mismatch`);
+  // Official stat-chart-figure-v1 rejects `sourceQuote`; its provenance is in sourceConditions.
+  if(p.capability==='stat-chart-figure-v1'){
+    if(Object.hasOwn(p,'sourceQuote'))throw new Error(`${file}: unsupported sourceQuote`);
+  }else{
+    if(typeof p.sourceQuote!=='string'||!q.content.includes(p.sourceQuote))throw new Error(`${file}: quote not from item`);
+    if(p.sourceQuote.length<12||p.sourceQuote.length>40)throw new Error(`${file}: quote length ${p.sourceQuote.length}`);
+  }
   if(!p.caption||!p.accessibilityDescription||!p.newVisualInformation?.length||!p.sourceConditions?.length)throw new Error(`${file}: provenance/description`);
   if(p.accessibilityDescription.includes('\n'))throw new Error(`${file}: description multiline`);
   const targets=new Set();
@@ -196,4 +202,4 @@ for(const id of expectedPlanIds){
   console.log(`STATIC_GEOMETRY_OK ${file} (${panelPlans.length} panel(s))`);passed++;
 }
 console.log(`STATIC_OK ${passed} plans, 23 preserved questions, 16 PNG refs, stage5 JS sha256=${actualJsSha}`);
-console.log('OFFICIAL_PLAN_LINT=NOT_RUN SVG_RENDER=NOT_RUN STUDENT_UI=NOT_RUN');
+console.log('STATIC_ONLY: official lint, SVG rendering, and student UI status are tracked in the stage6 visual audit.');
