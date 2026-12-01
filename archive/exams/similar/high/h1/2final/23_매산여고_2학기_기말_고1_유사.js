@@ -406,7 +406,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_매산여고_2학기_기말_고1_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_매산여고_2학기_기말_고1_유사/q09-problem.plan.json",
+    "image": "assets/images/23_매산여고_2학기_기말_고1_유사/q9-problem.svg",
+    "imageAlt": "0≤x≤7에서 위쪽 무리함수·아래쪽 유리함수와 양 끝 세로선으로 둘러싸인 영역만 음영으로 보여 준다.",
+    "imageCaption": "두 함수 f(x)=√(x+2), g(x)=−3x/(x+2)와 세로 경계 x=0, x=7 사이의 닫힌 영역을 연하게 구분했다. 포함되는 정수 격자점과 개수는 표시하지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 10,
