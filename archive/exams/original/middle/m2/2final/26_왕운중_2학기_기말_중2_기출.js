@@ -1,5 +1,5 @@
-// WIP: 2026 왕운중 2학기 기말. q01~q20 전사·풀이 초안.
-// q21~q24, 문제 에셋, 전체 메타·4slot, R1~R3 검수 및 SVG는 후속 단계에서 완성한다.
+// WIP: 2026 왕운중 2학기 기말. q01~q24 발문·보기·독립 풀이·작은 칠판 해설 초안.
+// 문제 에셋, 전체 메타·4slot, R1~R3 검수 및 SVG는 후속 단계에서 완성한다.
 // 완료 전에는 main 또는 학생 운영 화면에 반영하지 않는다.
 window.examTitle = "26_왕운중_2학기_기말_중2_기출";
 
@@ -533,5 +533,118 @@ window.questionBank = [
     "sourceOrdinal": 20,
     "sourcePageNo": 5,
     "imageAlt": "정오각형 꼭짓점 A가 위에 있고 B, C, D, E가 시계 반대 방향으로 이어진다. 각 변의 길이는 1이며 A에서 B로 향하는 화살표가 있다. 점 P는 A에서 출발해 A→B→C→D→E→A 순서로 이동한다."
+  },
+  {
+    "id": 21,
+    "content": "[서술형 1] 다음 그림에서 $l\\parallel m\\parallel n$일 때, $4x-y$의 값을 구하시오. [4점]",
+    "choices": [],
+    "answer": "$9$",
+    "solution": "그림에서 세 직선 $l$, $m$, $n$은 서로 평행하다.\n따라서 평행선 사이에서 사선이 나뉘는 길이의 비는 어느 사선에서나 같다.\n왼쪽 사선에서 $l$과 $m$ 사이의 길이는 $8\\mathrm{cm}$이다.\n왼쪽 사선에서 $m$과 $n$ 사이의 길이는 $6\\mathrm{cm}$이다.\n그러므로 위쪽 구간과 아래쪽 구간의 길이의 비는 $8:6=4:3$이다.\n가운데 오른쪽으로 내려가는 사선은 위쪽 구간이 $10\\mathrm{cm}$, 아래쪽 구간이 $x\\mathrm{cm}$이다.\n$10:x=8:6$이다.\n$8x=10\\times6=60$이다.\n따라서 $x=\\dfrac{60}{8}=\\dfrac{15}{2}$이다.\n오른쪽으로 올라가는 사선에서 위쪽 구간은 $12\\mathrm{cm}$이다.\n그림의 $y\\mathrm{cm}$는 이 사선의 $l$부터 $n$까지 전체 길이이므로 아래쪽 구간은 $(y-12)\\mathrm{cm}$이다.\n$12:(y-12)=8:6$이다.\n$8(y-12)=12\\times6=72$이다.\n$y-12=9$이다.\n따라서 $y=9+12=21$이다.\n$4x-y=4\\times\\dfrac{15}{2}-21$이다.\n$4x-y=30-21=9$이므로 답은 $9$이다.",
+    "questionType": "서술형",
+    "standardCourse": "중2 수학",
+    "standardUnitKey": "M2-06",
+    "standardUnit": "도형의 닮음",
+    "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+    "subUnit": "평행선과 선분의 길이의 비",
+    "curriculum": "2022",
+    "category": "세 평행선과 선분의 길이의 비",
+    "layoutTag": "subjective-2up",
+    "wide": false,
+    "tags": [
+      "기출",
+      "서술형",
+      "평행선",
+      "선분비"
+    ],
+    "sourceQuestionNo": "서술형 1",
+    "displayNo": "서술형 1",
+    "sourceOrdinal": 21,
+    "sourcePageNo": 6,
+    "imageAlt": "평행한 가로 직선 l, m, n이 위에서 아래로 있다. 왼쪽 사선의 l→m 구간은 8cm, m→n 구간은 6cm이다. l의 왼쪽 위 점에서 m의 중앙 점을 거쳐 n의 오른쪽 아래 점으로 내려가는 사선의 위쪽 구간은 10cm, 아래쪽 구간은 xcm이다. n의 왼쪽 아래 점에서 m의 중앙 점을 거쳐 l의 오른쪽 위 점으로 올라가는 사선의 위쪽 구간은 12cm, l→n 전체 길이는 ycm이다."
+  },
+  {
+    "id": 22,
+    "content": "[서술형 2] 다음 그림에서 $\\overline{BC}\\parallel\\overline{DE}$일 때, 닮음인 삼각형을 찾아서 닮음인 이유를 보이고, $x$, $y$의 값을 구하시오. [5점]",
+    "choices": [],
+    "answer": "$x=6,\\ y=12$",
+    "solution": "그림에서 $D$, $A$, $B$는 한 직선 위에 있고 $E$, $A$, $C$도 한 직선 위에 있다.\n$\\overline{DE}\\parallel\\overline{BC}$이므로 엇각이 같다.\n따라서 $\\angle ADE=\\angle ABC$이다.\n또한 $\\angle AED=\\angle ACB$이다.\n두 쌍의 대응각이 각각 같으므로 $\\triangle ADE\\sim\\triangle ABC$이다.\n대응하는 꼭짓점은 $A\\leftrightarrow A$, $D\\leftrightarrow B$, $E\\leftrightarrow C$이다.\n닮음비는 $DE:BC=10:15=2:3$이다.\n대응변의 길이의 비에서 $AE:AC=DE:BC$이다.\n$x:9=2:3$이므로 $3x=18$이다.\n따라서 $x=6$이다.\n또 다른 대응변의 길이의 비에서 $AD:AB=DE:BC$이다.\n$8:y=2:3$이므로 $2y=24$이다.\n따라서 $y=12$이다.\n구하는 값은 $x=6$, $y=12$이다.",
+    "questionType": "서술형",
+    "standardCourse": "중2 수학",
+    "standardUnitKey": "M2-06",
+    "standardUnit": "도형의 닮음",
+    "subUnitKey": "M2-06-SIMILAR_FIGURE",
+    "subUnit": "도형의 닮음",
+    "curriculum": "2022",
+    "category": "평행선과 두 삼각형의 닮음",
+    "layoutTag": "subjective-2up",
+    "wide": false,
+    "tags": [
+      "기출",
+      "서술형",
+      "닮음",
+      "평행선",
+      "닮음비"
+    ],
+    "sourceQuestionNo": "서술형 2",
+    "displayNo": "서술형 2",
+    "sourceOrdinal": 22,
+    "sourcePageNo": 6,
+    "imageAlt": "모래시계 모양의 두 삼각형 ADE와 ABC가 A에서 만난다. 위쪽 가로선 DE는 10cm, 아래쪽 가로선 BC는 15cm이며 서로 평행하다. D와 A와 B가 한 직선, E와 A와 C가 한 직선 위에 있고, AD는 8cm, AC는 9cm, AE는 xcm, AB는 ycm이다."
+  },
+  {
+    "id": 23,
+    "content": "[서술형 3] 서로 다른 두 개의 주사위 $A$, $B$를 동시에 던져 나오는 눈의 수를 각각 $x$, $y$라고 하자. 이때, $10x+y$로 나타낸 두 자리 정수가 $4$의 배수일 확률을 구하시오. [5점]",
+    "choices": [],
+    "answer": "$\\dfrac14$",
+    "solution": "서로 다른 두 주사위 $A$, $B$의 눈은 각각 $1$부터 $6$까지이다.\n따라서 순서쌍 $(x,y)$의 전체 경우의 수는 $6\\times6=36$이다.\n두 자리 정수 $10x+y$에서 십의 자리 숫자는 $x$, 일의 자리 숫자는 $y$이다.\n$x=1$일 때 $4$의 배수는 $12,16$의 $2$개이다.\n$x=2$일 때 $4$의 배수는 $24$의 $1$개이다.\n$x=3$일 때 $4$의 배수는 $32,36$의 $2$개이다.\n$x=4$일 때 $4$의 배수는 $44$의 $1$개이다.\n$x=5$일 때 $4$의 배수는 $52,56$의 $2$개이다.\n$x=6$일 때 $4$의 배수는 $64$의 $1$개이다.\n따라서 $4$의 배수인 경우의 수는 $2+1+2+1+2+1=9$이다.\n구하는 확률은 $\\dfrac9{36}=\\dfrac14$이다.\n따라서 답은 $\\dfrac14$이다.",
+    "questionType": "서술형",
+    "standardCourse": "중2 수학",
+    "standardUnitKey": "M2-08",
+    "standardUnit": "확률",
+    "subUnitKey": "M2-08-PROBABILITY_BASIC",
+    "subUnit": "확률의 뜻과 성질",
+    "curriculum": "2022",
+    "category": "주사위로 만든 두 자리 수의 배수 확률",
+    "layoutTag": "grid",
+    "wide": false,
+    "tags": [
+      "기출",
+      "서술형",
+      "주사위",
+      "경우의 수",
+      "확률"
+    ],
+    "sourceQuestionNo": "서술형 3",
+    "displayNo": "서술형 3",
+    "sourceOrdinal": 23,
+    "sourcePageNo": 6
+  },
+  {
+    "id": 24,
+    "content": "[서술형 4] 두 상자 $A$, $B$에 자연수가 각각 하나씩 적힌 공이 들어 있다. 각 상자에서 임의로 한 개씩 꺼낸 공에 적힌 수를 $a$, $b$라고 할 때, $a$가 홀수일 확률은 $\\dfrac34$, $b$가 짝수일 확률은 $\\dfrac13$이라고 한다. $a+b$가 홀수일 확률을 구하시오. [6점]",
+    "choices": [],
+    "answer": "$\\dfrac5{12}$",
+    "solution": "$a+b$가 홀수가 되려면 $a$, $b$ 중 하나는 홀수이고 다른 하나는 짝수여야 한다.\n첫 번째 경우는 $a$가 홀수이고 $b$가 짝수인 경우이다.\n$a$가 홀수일 확률은 $\\dfrac34$이다.\n$b$가 짝수일 확률은 $\\dfrac13$이다.\n서로 다른 상자에서 하나씩 뽑으므로 첫 번째 경우의 확률은 $\\dfrac34\\times\\dfrac13=\\dfrac14$이다.\n두 번째 경우는 $a$가 짝수이고 $b$가 홀수인 경우이다.\n$a$가 짝수일 확률은 $1-\\dfrac34=\\dfrac14$이다.\n$b$가 홀수일 확률은 $1-\\dfrac13=\\dfrac23$이다.\n따라서 두 번째 경우의 확률은 $\\dfrac14\\times\\dfrac23=\\dfrac16$이다.\n두 경우는 동시에 일어날 수 없으므로 확률을 더한다.\n$P(a+b\\text{가 홀수})=\\dfrac14+\\dfrac16$이다.\n$\\dfrac14+\\dfrac16=\\dfrac3{12}+\\dfrac2{12}=\\dfrac5{12}$이다.\n따라서 답은 $\\dfrac5{12}$이다.",
+    "questionType": "서술형",
+    "standardCourse": "중2 수학",
+    "standardUnitKey": "M2-08",
+    "standardUnit": "확률",
+    "subUnitKey": "M2-08-PROBABILITY_BASIC",
+    "subUnit": "확률의 뜻과 성질",
+    "curriculum": "2022",
+    "category": "서로 다른 두 상자의 홀짝 확률",
+    "layoutTag": "grid",
+    "wide": false,
+    "tags": [
+      "기출",
+      "서술형",
+      "확률",
+      "독립사건",
+      "홀짝"
+    ],
+    "sourceQuestionNo": "서술형 4",
+    "displayNo": "서술형 4",
+    "sourceOrdinal": 24,
+    "sourcePageNo": 6
   }
 ];
