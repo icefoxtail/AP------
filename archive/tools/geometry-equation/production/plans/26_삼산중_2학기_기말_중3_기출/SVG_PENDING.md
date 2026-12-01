@@ -1,5 +1,7 @@
 # SVG_PENDING — 삼산중 중3 2학기 기말
 
+> 이 문서는 Stage4 PLAN_ONLY 당시의 보류 스냅숏이다. 2026-12-01 Stage5 공식 lint·실렌더·실패/보류 판정은 [SVG_RENDER_QA_20261201.md](SVG_RENDER_QA_20261201.md)에 별도 기록했다. 아래의 Stage4 `NOT_RUN` 행을 현재 결과로 승격하거나 덮어쓰지 않는다.
+
 Status: SVG_TO_CREATE / NOT_RUN (2026-12-01 Stage4 PLAN_ONLY)
 
 문제용 원본 PNG 14개는 이미 존재하므로 재제작하지 않는다. 해설 SVG 계획 13개만 Codex 렌더 대상이다.
