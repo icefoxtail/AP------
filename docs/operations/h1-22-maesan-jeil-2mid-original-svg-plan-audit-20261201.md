@@ -34,3 +34,13 @@
 
 - 다음 정확히 2시험지: `22_팔마고_2학기_중간_고1_기출.js` (22문항·44축; blob `326d36fd5e08020029a86e09fb3dbb5394cd0f29`; 공식 plan 0), `22_효천고_2학기_중간_고1_기출.js` (22문항·44축; blob `20dc094ef8d1dd0d141a8e6d4173eefe35332cae`; 기존 `q19-solution.plan.json` 1). 합계 **44문항·88축**. 조회 가능한 199건 PR의 두 정확 stem 직접 충돌 0. 효천고의 기존 plan은 임의 재작성 금지; 같은 stem의 다른 학기·기존 STATIC_PARTIAL과 혼동 금지.
 - 착수 전 최신 main·열린 PR 변경 경로·감사서·실제 AUTHOR_GUIDE·원본 자산 재확인; 다음 작업도 PLAN_ONLY로 분리, 현재 미완료 비렌더 검증을 먼저 처리할 수 있는 승인된 체크아웃이 있으면 우선 검증.
+
+
+## 후속 원격 정적 재검토 — 2026-12-01
+
+- 확인된 최신 `main` `e47cd34a4628799f0e0b0ba16810d44934118016`: 본 Draft 기준점 이후 12커밋·157 변경 경로 중 본 PR 3경로와 직접 중복 0. 최신 열린 PR 전체 경로 재조사를 뜻하지 않는다. 기존 #956 `EVIDENCE_DEBT / OPEN`은 그대로다.
+- 현행 JS 20+22개와 두 감사표 20+22행을 원격에서 다시 읽어 P/S 84축의 `KEEP` 28·`EXEMPT` 56을 실제 `image`/`solutionImage` 연결 여부와 교차 확인했다. **분류-연결 불일치 0/84**. 이는 이미지 안의 수학적 표식 검증은 아니다.
+- 원격 PR 패치 3파일의 추가 행 108개를 독립 문자열 검사한 결과 말미 공백 문제 0. **비공식 정적 패치 검사**이며 공식 `git diff --check`·`git diff --cached --check`의 새 실행 결과가 아니다. 이전 기록의 #4040 diff PASS는 당시 기준 증거로만 유지한다.
+- 작업 환경 재점검: 이번 실행의 기본 작업 디렉터리는 Git 저장소가 아니고, 발견된 기존 체크아웃은 고1 소스·`archive/tools/pipeline-core/canonical.mjs`가 없는 별도 중등 sparse 작업용이다. 정식 고1 전체 체크아웃과 공식 의존성은 **미확보**. 거절·취소 접근은 재시도·우회하지 않았다.
+- 새 실행형 plan 0개이므로 이 PR의 공식 plan lint 대상은 **0/0 N/A**. 관련 Node 비렌더 테스트·독립 SVG XML/전체 DRAWN_FEATURE_PARITY·공식 diff 재실행은 **ENV_BLOCKED / NOT_RUN**. 기존 SVG 수학 표식, PNG 실물은 `EVIDENCE_DEBT`; 효천고 q13-S는 별도 Draft의 `STATIC_PARTIAL / OPEN` 유지. 정상 ready/merge/main SHA는 조건 미충족으로 **NOT_RUN**.
+- Chromium 의존 테스트, 엔진·렌더·SVG/PNG·JS 연결·학생 화면·인쇄·배포는 사용자 금지 **NOT_RUN**.
