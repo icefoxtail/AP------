@@ -298,7 +298,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_금당고_1학기_중간_고1_유사2/q6-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 V는 x=2에 있고, 왼쪽 구간 -2부터 1까지가 강조되어 있다. A(-2,13), B(1,-2)를 비교할 수 있다.",
+    "solutionImageCaption": "해설: 축 x=2의 왼쪽 구간 [-2,1]에서는 포물선이 감소하므로 왼쪽 끝점 A(-2,13)가 최대를 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_중간_고1_유사2/q06-solution.plan.json"
   },
   {
     "id": 7,
