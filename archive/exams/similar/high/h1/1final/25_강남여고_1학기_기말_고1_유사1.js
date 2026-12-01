@@ -607,7 +607,12 @@ window.questionBank = [
     "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q20-solution.svg",
     "solutionImageAlt": "해설 그림: t=2에서 P(2,8), Q(2,4), PQ=4로 최대이며 A=(4,8)이다.",
     "solutionImageCaption": "t=2에서 P(2,8), Q(2,4), PQ=4로 최대이며 A=(4,8)이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/25_강남여고_1학기_기말_고1_유사1/q20-problem.svg",
+    "imageAlt": "y=−x²+6x와 y=2x 사이의 세로 선분 PQ (t의 예시 위치)",
+    "imageCaption": "y=−x²+6x와 y=2x 사이의 세로 선분 PQ (t의 예시 위치)",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_1학기_기말_고1_유사1/q20-problem.plan.json"
   },
   {
     "id": 21,
