@@ -44,3 +44,12 @@
 - 서술된 문항별 계산은 해설을 재대입·공식으로 독립 대조한 **문서 수학 검산**이며, 공식 수학 자동 테스트는 NOT_RUN. 각 qid의 수학·그림 필요성은 별개 판정이다.
 - 공식 `plan-lint` shallow/full, 비렌더 Node 관련 테스트, 실제 XML 파싱·DRAWN_FEATURE_PARITY, `git diff --check`·cached diff, 렌더/픽셀/배포 검증 = **NOT_RUN**. 허용된 작업환경에 Git 저장소가 없으며 거절된 부분 체크아웃 복원을 재시도하거나 우회하지 않았다. 이 결과는 병합 승인 근거가 아니다.
 - 기존 JS/PNG/SVG/메타/4-slot/레거시 `_plans`, Draft #3964·#4014·#4017와 타 OPEN, #956 조회 예외는 모두 보존. 엔진 수정·렌더·복구·SVG/PNG 생성·JS 이미지 연결·학생 화면·인쇄·배포 = NOT_RUN.
+
+## 2026-12-01 후속 — 잔여 PLAN_REVIEW 5축 공식 plan 작성·원격 보존
+
+- 기존 Draft #4020에 `q13-problem`, `q13-solution`, `q14-solution`, `q20-solution`, `q24-solution` **5개**를 추가했다. 향림중 PLAN_REVIEW **5/5 제작**, 미작성 0축. 원격 신규 JSON 내용 **5/5 exact readback**.
+- 현행 시험지 원문과 새 계획의 `sourceQuote` **17/17** (12~40자 연속 원문), 실제 `mappedTo` **45/45** JSON 경로, 선분 끝점·표식 참조, `newVisualInformation` 각 2개를 정적으로 확인했다.
+- q13-P는 AB=AC=15·BC 중점 M·두 수선·EC=5만 표시하고 AD+AE의 값은 넣지 않았다. q13-S는 \(AB=AC=15\) 조건으로 수선발을 정확히 작도해 BD=CE=5, AD=AE=10을 검산했다(정확한 모델은 \(C=(5,10\sqrt2)\)). q14-S는 삼각형 밑각 55°·58°와 외심 내부 조건에서 OAC=32°, OBC=35°, OAB=23°를 독립 계산했다.
+- q20-S는 ABE 21과 ABC 9의 차 ACE 12, 평행 AC∥DE로 같은 밑변 AC에 대한 ACD의 넓이도 12를 독립 좌표로 확인했다. q24-S는 AB=7·AD=11인 비직각 평행사변형에서 두 각 이등분선의 교점을 계산해 BF=7, CE=7, EF=3을 확인했다.
+- 공식 현행 shallow/full lint·관련 비렌더 Node 테스트·실제 출력 관측기·`DRAWN_FEATURE_PARITY`·`git diff --check`·`git diff --cached --check`: **ENV_BLOCKED / NOT_RUN** (현행 엔진 의존성과 본 PR을 함께 갖춘 허용 Git 체크아웃 없음; 기존 거절·취소된 복원 재시도·우회 없음). 수학·경로 검증은 정적 검사이고 공식 엔진 PASS가 아니다. 렌더·SVG/PNG 제작·JS 연결·학생화면·인쇄·배포 **NOT_RUN / 금지 준수**.
+- Draft 유지. #956·#4032 왕운중 q22 A–P–Q–C, #4035 q12-P ENGINE_CAPABILITY_PENDING 및 다른 Draft·OPEN·WIP 보존. 병합 조건 미충족 시 Ready/main 병합 금지.
