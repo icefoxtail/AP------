@@ -772,7 +772,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/22_신흥중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "꼭짓점 (5,2), y절편 27인 포물선과 축 x=5를 보여 주는 해설 그래프.",
+    "solutionImageCaption": "꼭짓점 (5,2), y절편 27인 포물선과 축 x=5를 보여 주는 해설 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_신흥중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
