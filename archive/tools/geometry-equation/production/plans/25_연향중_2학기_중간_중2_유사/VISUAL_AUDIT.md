@@ -82,3 +82,10 @@
 
 - q21-S `composite-panels-v1` 2패널 작성. 첫째는 a=1, -2의 두 평행 경우를 서로 다른 1/2단 평행 표시로 구분한다. 둘째는 직선 y=-x+4, y=2x−5, y=4x/3−3의 동시점 P(3,1)을 두 직선의 `LINE_INTERSECTION`으로 계산한다. 실제 해설의 세 a값 합은 −7/3. 수학 독립 검산 PASS, 원문 연속 sourceQuote 및 실제 mappedTo 정적 대조 PASS.
 - 연향중 작성 **4/14축**, 잔여 **10축**. 전체 #4032 작성 **10/31**, 잔여 **21축**. 현행 공식 lint/비렌더/정규 git diff/출력 패리티는 환경 부재로 계속 `NOT_RUN`. Draft/미병합 유지.
+
+## 2026-12-01 후속 — 잔여 10축 공식 JSON 작성 (정적 검증, 공식 검사 대기)
+
+- 이번 후속 제작: `q09-S`, `q11-S`, `q12-P/S`, `q14-S`, `q16-S`, `q18-S`, `q20-S`, `q22-S`, `q23-S` **10개**. 이전 작성 4개를 유지하여 연향중 PLAN_REVIEW **14/14축 JSON 작성, 잔여 0**.
+- 현행 원문 `fce22a796f9fcf5d48cd22822062cad3d7576525` 및 실제 AUTHOR_GUIDE의 PLANE_FIGURE_v1·planeMarks·composite-panels 조건을 기반으로 원문 연속 `sourceQuote`(12~40자), 존재하는 mappedTo, 점/선·호·직각·등변/평행·면적의 수학 수치를 재검토했다. q12-P에는 풀이 수선발 H나 정답을 공개하지 않는다.
+- 이번 신규 10개 JSON 파싱·정적 참조 검사 및 점 기하로 재계산한 각·직각·등변·평행·길이/영역 **오류 0**. 이는 실물 출력/공식 엔진 lint/비렌더 검증과 별개. 신규 출처 인용·매핑 검사는 이번 21축 묶음과 함께 실행했다.
+- 공식 shallow/full plan-lint, 비렌더 테스트, Git diff --check/--cached --check, DRAWN_FEATURE_PARITY: **ENV_BLOCKED / NOT_RUN**. 허용된 현행 체크아웃과 공식 의존성이 없고, 이전 취소·거절된 clone/복원은 재시도하지 않았다. Draft 유지/병합 보류. 원본 SVG/JS·기존 다른 Draft 전부 보존.

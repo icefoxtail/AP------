@@ -91,3 +91,10 @@
 
 - q07-S: `POLAR_POINT`로 ∠ADC=60°가 되게 삼각형 ADC를 만들고 BD=DC=AC=11, B·C각 30°를 독립 좌표 검산. q08-S: A(0,0), B(-7,9), C(9,7)의 직각이등변 삼각형에서 직선 l에 수선발 D(-7,0), E(9,0)를 작도하여 BD=9, CE=7, AD=7, AE=9, DE=16을 검산. 두 문항 모두 공식 `construction-spike-v1` production JSON 작성.
 - 이 시험지 작성 **6/17축**, 잔여 **11축**. 기존 q22 A–P–Q–C 원본 점 순서 보존. 현행 lint·비렌더·출력 패리티·정규 Git diff는 `ENV_BLOCKED / NOT_RUN`. Draft 유지.
+
+## 2026-12-01 후속 — 잔여 11축 공식 JSON 작성 (정적 검증, 공식 검사 대기)
+
+- 이번 후속 제작: `q09-P/S`, `q10-S`, `q12-S`, `q16-S`, `q17-S`, `q18-S`, `q21-S`, `q22-S`, `q24-S`, `q25-S` **11개**. 이전 작성 6개를 유지하여 왕운중 PLAN_REVIEW **17/17축 JSON 작성, 잔여 0**.
+- q09는 직각삼각형 원본 조건과 뒤집어 포갠 관계를 두 패널로 구분, q21은 마름모 각 36°와 정사각형 길이 7을 두 패널로 분리. q22는 기하 노드에서 P/Q 수선발을 계산하고 반드시 **A.x < P.x < Q.x < C.x**를 유지: ∠PBQ=32°, ∠BQP=58°, ∠BQC=122°를 별도 수학 검산. 이 제한된 정적 검사만 수행했고 전체 DRAWN_FEATURE_PARITY를 PASS로 바꾸지 않았다.
+- 이번 신규 11개 JSON 파싱·정적 참조 검사 및 점 기하로 재계산한 각·직각·등변·평행·길이/영역 **오류 0**. 현행 원문 `add26febab59952fe5fc644271eac1611ece5cfc`, 실 AUTHOR_GUIDE·sourceQuote·mappedTo 대조는 이번 21축 묶음에서 실행했다.
+- 공식 shallow/full plan-lint, 비렌더 테스트, Git diff --check/--cached --check, DRAWN_FEATURE_PARITY: **ENV_BLOCKED / NOT_RUN**. 현행 엔진·의존성 checkout 부재, 여유 17GB(<20GB 지침), 이전 거절·취소된 clone/복원 미재시도. #956 EVIDENCE_DEBT, #4035 q12-P ENGINE_CAPABILITY_PENDING 및 다른 Draft/OPEN/WIP 보존. Draft 유지/병합 보류.

@@ -49,3 +49,10 @@
 - 신규 문서 3개 원격 정확 문자열·Git blob SHA: 생성 뒤 readback 검증.
 - 최신 main 및 두 원문 JS blob SHA 재조회: PR 생성 뒤 실시.
 - 정상 병합/원격 main 결과: **NOT_RUN**.
+
+## 2026-12-01 후속 완료 수납 — 신규 21축 JSON 작성 (테스트 미실행)
+
+- #4032 기존 10축 + 이번 **연향중 10축·왕운중 11축 = 총 31/31축** production plan JSON 작성. 신규 파일 21개는 21/21 JSON 직렬화·파싱 확인. 기존 5개 Draft의 117개 plan 및 #4032 기존 10개는 변경하지 않았으며 신규 포함 총 148개로 계산된다(이번 턴의 148개 전체 공식 재검증은 아님).
+- 신규 21축: `sourceConditions` **60건** 모두 현행 원문 연속 인용(12~40자)·실제 JSON mappedTo 확인, `newVisualInformation` 21/21 비어 있지 않음. 좌표/수선발 계산으로 각도·직각·등변·평행·길이/넓이 정적 조건 오류 0. 왕운 q22 **A–P–Q–C** 선순서와 58°/122° 분기는 실제 점 좌표에서 별도 확인. 공식 엔진 PASS와 혼동하지 않는다.
+- 현행 실행 환경의 현재 scratch에는 Git 저장소가 없고, 발견된 타 scratch의 기존 부분 checkout은 main보다 크게 뒤처졌으며 AUTHOR_GUIDE.md/plan-lint/node_modules가 빠져 있다. 여유 디스크 **17GB**, 20GB 미만 작업공간 신설 기준. 취소·거절된 접근 재시도·우회 없음. 따라서 6개 Draft 공식 shallow/full lint·비렌더 테스트·독립 DRAWN_FEATURE_PARITY·로컬 정규 Git diff --check 및 --cached --check는 **ENV_BLOCKED / NOT_RUN**. 기존 117개의 과거 정적 결과를 현행 공식 검사로 격상하지 않는다.
+- 조건 미충족으로 Draft 유지/Ready·병합 **NOT_RUN**. 새 HEAD CI·충돌·#956 EVIDENCE_DEBT 확인 필요. 원본 SVG/PNG·시험 JS·공유 엔진·#4035 q12-P ENGINE_CAPABILITY_PENDING 및 타 Draft/OPEN/WIP는 불변. 렌더·SVG/PNG 생성·JS 연결·화면·인쇄·배포도 금지/NOT_RUN.
