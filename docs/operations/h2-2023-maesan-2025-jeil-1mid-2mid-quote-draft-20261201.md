@@ -76,7 +76,7 @@
 | 25 제일고 | `q18-solution.plan.json` | `중심이 $C=(3,0)$인 원이 점 $T$를 지나고` |
 | 25 제일고 | `q20-problem.plan.json` | `원 $C_a$가 직선 $y=2x$에 접한다.` |
 | 25 제일고 | `q20-solution.plan.json` | `원점 $O$에서 원 $C_a$ 위의 점까지의 거리` |
- 
+
 - 10개 계획의 `sourceConditions` 총 **25개**, `mappedTo` 참조 **61/61 실제 JSON 필드·배열 위치 존재**. `newVisualInformation` 10/10 비공백, `caption`·`accessibilityDescription` 10/10 비공백.
 - 정적 **DRAWN_FEATURE_PARITY 재판정**(실제 렌더 관측과 구분):
   - 23 매산고 q04-S **PARTIAL**: tan의 주기·원점·수직점근선은 지정되나 비교 문장에 등장한 sin/cos 곡선이 같은 도판에 그려지지 않는다. 기존 PARTIAL 보존.
