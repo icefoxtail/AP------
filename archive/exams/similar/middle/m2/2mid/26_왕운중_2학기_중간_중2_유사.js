@@ -47,7 +47,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 꼭짓점 A가 위에 있는 이등변삼각형 ABC가 있고, 변 AB와 AC에 같은 길이 표시가 있다. 점 D는 변 AC 위에 있으며 B와 D가 선분으로 이어져 있다. 각 BDC에는 69가 적혀 있고 각 BAD에는 값 없는 호가 표시되어 있다.",
+    "solutionImageCaption": "해설: 이등변삼각형의 밑각 74°, 각 BAD = 32°. 변 AB와 AC의 길이가 같은 이등변삼각형 ABC에서 각 B의 이등분선 BD가 변 AC와 만나는 점 D를 나타낸 그림이다. 각 BDC는 69도로 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -141,7 +146,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "해설용: 내심 각 AIB=122°, 외심 각 OFD=38°, 합 160°.; 원문의 점선·길이·각·점 표기 유지.",
+    "solutionImageCaption": "해설: 내심 각 AIB=122°, 외심 각 OFD=38°, 합 160°. 내심각=90°+C/2, 외심각의 이등변 성질.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -186,7 +197,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 둔각삼각형 ABC의 꼭짓점 A에서 밑변 BC로 내린 수선 AD에 직각 표시가 있고 외심 O는 변 BC의 아래쪽에 위치한다. 각 ABD는 45도로, 점 O에서 두 꼭짓점 B와 C를 잇는 선분이 이루는 각 BOC는 156도로 표시되어 있다.",
+    "solutionImageCaption": "해설: 둔각삼각형 외심·수선과 중점 관계, 옳지 않은 것은 ⑤. 둔각삼각형 ABC에서 꼭짓점 A에서 변 BC에 내린 수선의 발 D와 외심 O가 표시되어 있고 각 ABD는 45도, 각 BOC는 156도인 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -336,7 +352,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q7-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 삼각형 ABC 안에 내심 I가 있고, B와 D를 잇는 선분과 C와 E를 잇는 선분이 I에서 만난다. D는 AC 위, E는 AB 위에 있으며, 각 BDC에 102, 각 BEC에 105가 표시되어 있다. 각 BIC에는 값 없는 호 표시가 있다.",
+    "solutionImageCaption": "해설: 두 각의 이등분선에서 각 BIC = 129°. 삼각형 ABC의 내심 I와, BI의 연장선이 AC와 만나는 점 D, CI의 연장선이 AB와 만나는 점 E를 나타낸 것이다. 각 BDC는 102도, 각 BEC는 105도이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -381,7 +402,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 삼각형 ABC에 외심 O와 내심 I가 있고, 선분 BO, CO, BI, CI와 각 BIC가 112도로 표시되어 있다. 각 OBI에는 x가 붙어 있다.",
+    "solutionImageCaption": "해설: 각 A = 44°, 각 OBI = 12°. 이등변삼각형 ABC의 외심 O와 내심 I, 각 BIC의 크기를 보여 주는 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -478,7 +504,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-178",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "해설용 동일 기하 구조(정답·추론이 포함된 해설 캡션). 문제 원문의 도형 조건과 점·선·각·길이 표식을 확인할 수 있는 운영용 벡터 도형. 삼각형 ABC, 내심 I, I를 지나는 변 BC에 평행한 선분 DE, 변 AB 위의 D와 변 AC 위의 E가 표시되어 있다. 선분 AD, DI, AE, IE의 길이가 각각 9, 5, 11, 7로 적혀 있다.",
+    "solutionImageCaption": "해설: BD = DI = 5, CE = EI = 7, AB+AC = 32. 삼각형 ABC의 내심 I를 지나 변 BC에 평행한 직선이 변 AB, AC와 만나는 점 D, E를 보여 주는 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,

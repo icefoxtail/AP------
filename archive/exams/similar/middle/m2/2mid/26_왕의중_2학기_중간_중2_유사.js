@@ -563,7 +563,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-190",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "왕의중 11번: 네 직각이 있는 직사각형 ABCD와 두 대각선 AC, BD의 교점 O, OB=4x−3 및 AC=6x. 해설: 대각선은 길이가 같고 서로 이등분하므로 x=3, OA=9.",
+    "solutionImageCaption": "왕의중 11번: 네 직각이 있는 직사각형 ABCD와 두 대각선 AC, BD의 교점 O, OB=4x−3 및 AC=6x. 해설: 대각선은 길이가 같고 서로 이등분하므로 x=3, OA=9.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -1141,7 +1146,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-202",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_2학기_중간_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "해설: (1) 접은 도형에서 대응각의 크기는 같으므로 이다. 조건에서 이므로 이고, 이다. 따라서 ( 닮음)이다. (2) 닮음비를 라 하면 , 이다. 접기에서 이므로 . 직각삼각형 모양의 색종이 ABC를 선분 DE를 접는 선으로 접어 꼭짓점 A가 변 BC 위의 점 F에 오게 한 그림이다. 각 BDF와 각 DFE가 같게 표시되어 있다. [원본 에셋과 발문을 대조한 문제 그림]",
+    "solutionImageCaption": "해설: 접기 선분 DE 양쪽의 닮음관계로 BD=16/3 cm. 해설: (1) 접은 도형에서 대응각의 크기는 같으므로 이다. 조건에서 이므로 이고, 이다. 따라서 ( 닮음)이다. (2) 닮음비를 라 하면 , 이다. 접기에서 이므로 . 직각삼각형 모양의 색종이 ABC를 선분 DE를 접는 선으로 접어 꼭짓점 A가 변 BC 위의 점 F에 오게 한 그림이다. 각 BDF와 각 DFE가 같게 표시되어 있다. [원본 에셋과 발문을 대조한 문제 그림]",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_2학기_중간_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
