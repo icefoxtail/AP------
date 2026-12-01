@@ -722,7 +722,12 @@ window.questionBank = [
     "solutionImageAlt": "기울기가 양수이고 y절편이 음수인 대표 직선이 제1·3·4사분면을 지난다. 제2사분면은 지나지 않는다.",
     "solutionImageCaption": "a<0, b<0이므로 ab>0, a+b<0인 대표 직선은 제2사분면을 지나지 않는다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-solution.plan.json",
+    "image": "assets/images/26_왕운중_1학기_기말_중2_유사/q15-problem.svg",
+    "imageAlt": "왼쪽 위에서 오른쪽 아래로 내려오는 직선이 y축의 양의 부분을 지나며 1, 2, 4사분면을 통과한다. 임의 계수의 정확한 수치는 표시하지 않는다.",
+    "imageCaption": "문제의 y=bx-a가 1·2·4사분면을 지나는 부호 조건을 보여 주는 대표 개형이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
