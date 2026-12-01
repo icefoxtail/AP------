@@ -236,7 +236,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "5번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "반지름 1과 중심각 40°를 가진 원 O에서 수선 AH — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -465,7 +470,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "지면에 수직으로 선 건물과 40미터 떨어진 곳에서 눈높이 1.6미터인 사람이 건물 꼭대기를 올려본 각이 42도로 표시된 장면이다. — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -561,7 +572,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "12번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
+    "solutionImageCaption": "원 O의 반지름 6, 호 AB:BC:CA=3:4:2 — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
