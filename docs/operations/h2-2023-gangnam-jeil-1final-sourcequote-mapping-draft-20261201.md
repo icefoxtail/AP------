@@ -134,3 +134,15 @@
 2. `archive/exams/similar/high/h2/1final/23_복성고_1학기_기말_고2_수학I_유사.js` — 실제 JS 존재, 기존 공식 production plan 8개.
 
 두 후보 모두 작업 전 새 main·열린 PR **실제 파일**·현행 감사/원문·sourceQuote/mappedTo를 재조회해야 한다. #956은 그대로 EVIDENCE_DEBT로 남겨야 한다.
+
+## 2026-12-01 후속 — 각·변 표식 실질 보완 (PLAN_ONLY)
+
+- 원격 main 관측 `6c963d6f49e9aabd1573ebe49976ee3865f864be`; 현행 강남여고 유사 JS blob `b8dffd331a962acf71df0425c8a42ad1c440bb39`. 이 PR의 원본 JS·엔진·SVG/PNG·연결·학생 화면·인쇄·배포는 수정하거나 실행하지 않았다.
+- q06-P `q06-problem.plan.json`: 원문의 `sin(A+C)=1/5` 대상 각 A, C를 별도 `planeMarks.angles` 호로 지정. 현재 B 예각 한 대표 배치만 유지해 다른 가능한 B의 경우를 배제하지 않음. q06 수학 검산: BA=15, BC=8, sin B=1/5, 넓이=12(이 값은 문제 그림의 라벨에 넣지 않음). 같은 sin B의 둔각 배치도 수학상 존재함.
+- q21-P `q21-problem.plan.json`: 각 B, C 호 추가로 원문의 sin B:sin C 대상 각을 실제 도형에 지정. 문제축에 t·해설 수치 추가 없음. q21-S `q21-solution.plan.json`: B/C 호와 해설의 CA:AB=2:3에 대응하는 CA=2t, AB=3t의 실재 변 라벨 추가. 독립 검산: cos A=1/3, OM=2, 외접원 R=6, BC=8√2, CA/AB=2/3; 문항 답 265는 문제축 라벨에 노출하지 않음.
+- 세 plan의 원격 UTF-8 내용 readback **3/3 EXACT MATCH**: q06-P `9281428852808a641b3b0b058dfacd6df5678d56`, q21-P `bd25ba4b62084670a3efe9c11fb7f515f91081ea`, q21-S `034f8675763912306c259810b51f0cab0c4361e1`.
+- 세 plan JSON.parse **3/3**, 현행 발문의 연속 `sourceQuote` **3/3**(29/28/28자), `mappedTo` 실재 필드 **16/16**, 각 호의 3점 존재·표시 및 새 변 라벨의 ownerSegment 존재 **PASS**. 독립 수치 검산 PASS.
+- 단, 원문의 수치 조건 `sin(A+C)=1/5`와 `cos A=1/3`은 여전히 표식 자체에 숫자 수식으로 직접 결합되지 않았고 q06의 모든 삼각형 경우를 별도 패널로 비교하지 않았다. 따라서 정적 **FULL을 주장하지 않고 q06-P·q21-P/S 3축 PARTIAL/OPEN 유지**. 공식 lint 또는 실제 SVG 관측으로 해소를 확인한 상태가 아니다.
+- 승인된 현재 작업용 Git 체크아웃은 없음. 읽기 전용으로 발견한 과거 체크아웃은 `main=a38e737a48ea99a76ff915efb4ca12c7fce28a73`이며 origin/main 대비 현저히 오래되고 해당 경로 AUTHOR_GUIDE.md·plan-lint.cjs가 없음. 이전 거절된 복원은 시도하지 않았다.
+- **공식 shallow/full lint, 관련 비렌더 테스트, 현행 엔진 관측, 정규 `git diff --check`/`git diff --cached --check` = NOT_RUN (현행 Git 객체·공식 의존 체크아웃 부재)**. 렌더·복구·SVG/PNG 생성·JS 연결·학생 화면·인쇄·배포 = NOT_RUN (사용자 금지). 필수 조건 미충족으로 Draft 유지, Ready/병합/main post-merge SHA = NOT_RUN.
+- 기존 #956 `EVIDENCE_DEBT`, 강남 q09 `CONTENT_CONFLICT_SOURCE`, 기타 `ENGINE_CAPABILITY_PENDING` 및 #4031 q04-S PARTIAL, 타 Draft·WIP·OPEN 보존.
