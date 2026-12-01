@@ -86,3 +86,12 @@
 - 두 시험지 합산 이번 신규 JSON 23/23 원격 exact, sourceQuote 56/56, mappedTo 151/151, 선분·표식 정적 참조 불일치 0, 독립 좌표·각·길이·영역 산술 불일치 0. 공식 lint/observer PASS 주장 아님.
 - ENV_BLOCKED / NOT_RUN: 현행 공식 shallow/full lint, 대상 비렌더 테스트, git diff --check 및 cached 검사, 출력 SVG observer·최종 DRAWN_FEATURE_PARITY. 이 세션에는 checkout과 현행 의존·글꼴이 없고 디스크 여유 약 17GB이다. 이전 거절·취소된 접근 재시도·우회 없음.
 - Draft 유지, Ready/merge/main blob SHA NOT_RUN. 원본·엔진·JS·SVG/PNG·렌더·학생화면·인쇄·배포 미변경. #956 EVIDENCE_DEBT, #4032 A–P–Q–C, 타 Draft·OPEN·WIP 보존.
+
+## 2026-12-01 현행 AUTHOR_GUIDE 재대조 — q12-P 조건 분기 순서도
+
+- 확인 근거: 현행 `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md` Git blob `0eadbdb50f12626b903024fb0b6ea43fc7c43164`의 §3-11·§3-12. §3-11 `stat-chart-figure-v1`의 `chart.kind:"TREE"`는 `root.children`의 가지 `label`, 선택적 확률 `p`, 자식 가지로 경우를 나열한다(깊이 최대 3, 끝 가지 최대 12). §3-12 `set-diagram-figure-v1/MAPPING`은 유한집합 원소 사이 대응 화살표다. 두 계약에는 **조건 질문 노드**, 노드와 별개의 **예/아니오 간선 라벨**, 분류 결과 노드를 함께 갖는 **결정 순서도** 형식이 없다. 엔진 코드·렌더 실행 없이 확인한 문서상 미지원 판정이므로 런타임 오류 코드를 꾸며 내지 않는다.
+- 원문에서 유지할 정확한 연결: `(가) --예--> (나)`, `(가) --아니오--> (다)`, `(나) --예--> 직사각형·정사각형`, `(나) --아니오--> 평행사변형·마름모`, `(다) --예--> 사다리꼴`, `(다) --아니오--> 그 외 사각형`. `(가)`의 예 경로는 평행사변형 계열 네 종류를 포괄한다. **문제 P축에서 (가)/(나)/(다)와 ㄱ/ㄴ/ㄷ의 대응, 정답 번호를 그림에 쓰면 안 된다.**
+- 필요 엔진 기능(구현은 현재 작업 범위 밖): 가칭 `decision-flowchart-figure-v1` 또는 동등한 공식 capability. `nodes:[{id,type:"DECISION"|"RESULT",label}]`, `edges:[{from,to,answer:"예"|"아니오"}]` 같은 서로 구별된 노드/간선 의미 구조, 다중 단계의 이진 분기, 결과 묶음 노드, 읽는 순서와 접근성 설명이 필요하다. 정적 validator/독립 observer는 각 조건의 **예·아니오 각각 1개**, 연결 대상의 존재, 순환·미도달 노드 없음, 출력의 화살표 끝·간선 라벨·노드 모양과 문자열, P축 정답 비노출을 검사해야 한다. 이 필드명은 **요구사항 예시**이며 현행 지원 필드가 아니다.
+- `TREE`의 가지 라벨에 `(가): 예` 등을 섞거나 `MAPPING` 화살표로 흉내 내면 조건 노드와 간선의 독립 의미가 사라지므로 대체 plan을 작성하지 않는다. **q12-P = ENGINE_CAPABILITY_PENDING**, q12-S = EXEMPT, 본 Draft 공식 plan **31/32**, 신규 q12-P JSON **0**.
+- 이번 read-only 원격 정적 대조: 이 Draft 31 plan JSON 파싱 **31/31**, 원문 연속 `sourceQuote`(발문·해설·보기) **91/91**, 실제 `mappedTo` **209/209**, 비어 있지 않은 `newVisualInformation` **31/31**, 확인 가능한 참조 미해결 **0**. 이는 도형 수학적 전체 패리티나 공식 lint 결과가 아니다.
+- 현행 로컬 체크아웃·의존성 부재로 공식 shallow/full lint·관련 비렌더 Node 테스트·`git diff --check` 및 `--cached --check`·출력 observer·DRAWN_FEATURE_PARITY **NOT_RUN**. 현행 엔진 수정, 실제 렌더, SVG/PNG·JS 연결·학생/인쇄/배포 작업 없음. #956, #4032 왕운중 q22 A–P–Q–C, 다른 Draft·OPEN·WIP 보존. Draft 유지, 병합 보류.
