@@ -737,7 +737,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "완전제곱으로 얻은 꼭짓점 (3,2), 축 x=3, y절편5를 해설 그래프에 표시.",
+    "solutionImageCaption": "완전제곱으로 얻은 꼭짓점 (3,2), 축 x=3, y절편5를 해설 그래프에 표시.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -785,7 +790,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "두 주어진 점으로 계수 a=1을 확인하는 풀이용 포물선.",
+    "solutionImageCaption": "두 주어진 점으로 계수 a=1을 확인하는 풀이용 포물선.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -880,7 +890,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "동일한 높이의 두 점과 꼭짓점에서 축 x=2와 계수 p=3,q=-12,r=-12를 확인.",
+    "solutionImageCaption": "동일한 높이의 두 점과 꼭짓점에서 축 x=2와 계수 p=3,q=-12,r=-12를 확인.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -931,7 +946,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "교점 A=(0,13/2), 꼭짓점 B=(-3,2), C=(3,2), D=(6,13/2)를 잇는 넓이 27의 해설 그림.",
+    "solutionImageCaption": "교점 A=(0,13/2), 꼭짓점 B=(-3,2), C=(3,2), D=(6,13/2)를 잇는 넓이 27의 해설 그림.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1014,7 +1035,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "양쪽을 접은 ㄷ자형 철판의 입체 투영. 바닥 EFGH를 음영 처리하고 원래 너비 40 cm와 미지수 x를 표시한다.",
+    "solutionImageCaption": "해설에서 x=5, 바닥 가로30을 독립 계산해 14개 모서리·바닥 채색에 대입한 투영도.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1056,7 +1083,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "정답 해설에서만 y=3(x−2)^2−5의 꼭짓점, y절편, 대칭점을 작도한다.",
+    "solutionImageCaption": "정답 해설에서만 y=3(x−2)^2−5의 꼭짓점, y절편, 대칭점을 작도한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1097,6 +1129,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_연향중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 삼각형 A(2,3),B(0,7),O(0,0)의 높이와 밑변을 그린다.",
+    "solutionImageCaption": "해설 삼각형 A(2,3),B(0,7),O(0,0)의 높이와 밑변을 그린다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

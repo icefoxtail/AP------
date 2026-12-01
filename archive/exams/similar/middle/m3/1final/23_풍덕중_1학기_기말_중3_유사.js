@@ -600,7 +600,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "꼭짓점 공식 y=2(x+2)²−4와 두 점의 독립 대조.",
+    "solutionImageCaption": "꼭짓점 공식 y=2(x+2)²−4와 두 점의 독립 대조.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -649,7 +654,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "두 근 (-3,0),(1,0), y절편 (0,6)으로 a=-2, 꼭짓점 (-1,8) 확인.",
+    "solutionImageCaption": "두 근 (-3,0),(1,0), y절편 (0,6)으로 a=-2, 꼭짓점 (-1,8) 확인.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -698,7 +708,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "세 포물선과 두 색칠 영역, 좌우 대칭 높이24로 도형 넓이 48을 설명.",
+    "solutionImageCaption": "세 포물선과 두 색칠 영역, 좌우 대칭 높이24로 도형 넓이 48을 설명.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -842,7 +857,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "정오각형에서 닮음 ABC~APB와 CP=BC를 사용해 x=1+√5의 근거를 보여준다.",
+    "solutionImageCaption": "정오각형에서 닮음 ABC~APB와 CP=BC를 사용해 x=1+√5의 근거를 보여준다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -890,7 +911,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설에서 직선 y=ax+c의 음의 기울기 및 양의 절편, 수평선 y=b<0를 비교한다.",
+    "solutionImageCaption": "해설에서 직선 y=ax+c의 음의 기울기 및 양의 절편, 수평선 y=b<0를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -937,7 +964,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 포물선 꼭짓점 A(0,-3), B(3,3)와 C(0,3)으로 삼각형 넓이 9를 해설 작도.",
+    "solutionImageCaption": "두 포물선 꼭짓점 A(0,-3), B(3,3)와 C(0,3)으로 삼각형 넓이 9를 해설 작도.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
