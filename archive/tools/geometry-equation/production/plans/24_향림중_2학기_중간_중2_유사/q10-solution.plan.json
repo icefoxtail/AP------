@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "line1",
+        "kind": "LINE",
+        "coefficients": [
+          "-3/2",
+          "1/2"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=x/2-3/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "line2",
+        "kind": "LINE",
+        "coefficients": [
+          "5/6",
+          "1/2"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=x/2+5/6",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "-2",
+        "2"
+      ]
+    }
+  },
+  "caption": "⑤의 두 일차방정식을 정리하면 기울기는 1/2로 같고 y절편이 달라 두 직선이 평행하다.",
+  "accessibilityDescription": "기울기가 모두 1/2인 두 직선 y=x/2-3/2과 y=x/2+5/6이 서로 평행하여 만나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "⑤의 첫 식 x-2y=3을 정리한 y=x/2-3/2",
+      "sourceQuote": "x-2y=3\\\\3x-6y=-5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "second",
+      "condition": "⑤의 둘째 식 3x-6y=-5를 정리한 y=x/2+5/6",
+      "sourceQuote": "x-2y=3\\\\3x-6y=-5",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "parallel",
+      "condition": "기울기는 같고 절편이 달라 평행하다.",
+      "sourceQuote": "두 직선은 기울기가 같고 $y$절편이 달라 서로 평행하다",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "⑤를 그래프로 바꾸어 같은 기울기 1/2와 서로 다른 y절편 -3/2, 5/6을 가진 두 직선의 평행 관계를 표시한다."
+  ]
+}
