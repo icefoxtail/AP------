@@ -1,0 +1,46 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "0.5",
+      "1.5",
+      "2.5",
+      "3.5",
+      "4.5",
+      "5.5"
+    ],
+    "series": [
+      {
+        "name": "학생",
+        "frequencies": [
+          0,
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    ],
+    "xTitle": "칭찬 횟수(회)",
+    "yTitle": "학생 수(명)",
+    "grid": true,
+    "showValues": true
+  },
+  "caption": "1~5회의 도수 0,4,3,2,1명을 확인하고, 평균 3회를 기준으로 분산을 계산한다.",
+  "accessibilityDescription": "칭찬 횟수 1, 2, 3, 4, 5회에 따른 학생 수가 각각 0명, 4명, 3명, 2명, 1명인 꺾은선 그래프다.",
+  "sourceQuote": "칭찬한 횟수의 표준편차는?",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "학생 10명, 1~5회의 도수 0,4,3,2,1",
+      "mappedTo": [
+        "chart.series[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "도수 합 10명 확인",
+    "평균은 3회, 편차 제곱합은 10"
+  ]
+}

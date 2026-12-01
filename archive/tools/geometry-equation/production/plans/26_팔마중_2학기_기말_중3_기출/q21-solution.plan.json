@@ -1,0 +1,270 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "270"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "44"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "178"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "T",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "sAT",
+      "refs": [
+        "A",
+        "T"
+      ]
+    }
+  ],
+  "displayPoints": [
+    "A",
+    "B",
+    "P",
+    "O",
+    "T"
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aGiven",
+        "refs": [
+          "B",
+          "A",
+          "T"
+        ],
+        "value": 67,
+        "label": "67",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aPAB",
+        "refs": [
+          "P",
+          "A",
+          "B"
+        ],
+        "value": 67,
+        "label": "67",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eqChords",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sBP"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "접선과 현 AB의 각 67°에 대응하는 호 AB와 같은 호 BP이므로 ∠PAB=67°이다.",
+  "accessibilityDescription": "원 O에 A에서 접하는 직선 AT와 원 위 점 B,P를 잇는 삼각형 ABP를 나타낸다. 호 AB와 BP는 같으며 각 BAT와 PAB는 모두 67도다.",
+  "sourceQuote": "직선 $AT$는 원 $O$의 접선이고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AT는 A의 접선",
+      "mappedTo": [
+        "k",
+        "A",
+        "sAT"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "호 AB=호 BP",
+      "mappedTo": [
+        "k",
+        "sAB",
+        "sBP",
+        "eqChords"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "∠BAT=67°",
+      "mappedTo": [
+        "aGiven"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 호에 대응하는 같은 원주각",
+    "각 PAB 67°"
+  ]
+}
