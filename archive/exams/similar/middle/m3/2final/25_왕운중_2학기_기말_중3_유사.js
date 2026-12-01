@@ -48,7 +48,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "원의 중심 O에서 현에 내린 수선과 현의 길이 24 cm, 반지름 13 cm, 중심에서 현까지의 거리 x cm가 보인다.",
+    "solutionImageCaption": "원 O에서 길이가 24 cm인 현과 중심 O 사이의 거리를 x cm로 나타내었다. 반지름의 길이는 13 cm이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -96,7 +101,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-068",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원 O와 원 밖의 점 P가 있고 점 P에서 그은 두 접선 PA, PB 위의 점 C, D를 잇는 선분 CD가 원 O에 점 E에서 접한다. 선분 PC는 5 cm, 선분 CA는 x cm, 선분 PD는 8 cm, 선분 CD는 5 cm로 표시되어 있다.",
+    "solutionImageCaption": "원 O 밖의 점 P에서 그은 두 접선 PA, PB와 또 다른 접선 CD가 접점 A, B, E에서 원과 만나는 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -142,7 +152,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-069",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "사각형 ABCD 안에 원 O가 네 변에 모두 접하도록 그려져 있다. 변 AB 8cm, BC 11cm, DA 6cm, CD 2+xcm가 보인다.",
+    "solutionImageCaption": "원 O에 외접하는 사각형 ABCD가 있고, 네 변 AB, BC, CD, DA의 길이가 각각 8cm, 11cm, 2+xcm, 6cm로 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -190,7 +205,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "원 O 밖의 점 P에서 원 O에 그은 두 접선의 접점이 A, B이고 선분 OA와 OB가 연결되어 있다. 점 P에서의 각은 60도이고 호 AB에 대한 원주각은 x로 표시되어 있다.",
+    "solutionImageCaption": "원 O 밖의 점 P에서 그은 두 접선 PA, PB와 호 AB에 대한 원주각을 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -238,7 +258,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "원 O의 가로 지름 AB와 원 위의 점 C를 잇는 선분 OC, BC가 그려져 있다. 각 AOC는 70도로 표시되어 있다.",
+    "solutionImageCaption": "원 O의 지름 AB와 원 위의 점 C에 대하여 중심각 AOC의 크기를 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -338,7 +363,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-080",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "원의 중심 O에서 반지름 OA, OB, OC가 그려져 있고, 점 A와 C, 점 B와 C가 각각 선분으로 이어져 있다. 점 A와 B에 각각 20°와 35°의 각 표시가 있고, 점 O에 중심각 x의 각 표시가 있다.",
+    "solutionImageCaption": "원 O 위의 세 점 A, B, C와 중심 O를 잇는 선분이 그려져 있고, 두 각 20°와 35°, 중심각 x가 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -386,7 +416,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-B4CD",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "원 위에 다섯 꼭짓점이 있고 이웃한 꼭짓점이 선분으로 이어져 오각형을 이룬다. 한 꼭짓점에서 두 대각선이 그려져 있으며, 한 각은 110도, 다른 두 각은 미지각으로 표시되어 있다.",
+    "solutionImageCaption": "원에 내접하는 오각형과 두 대각선이 그려져 있고, 한 꼭짓점의 각 110도와 다른 두 꼭짓점의 미지각이 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -434,7 +469,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078-S2P-68F6",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "원의 중심을 지나는 지름과 두 현이 원 안의 한 점에서 교차한다. 두 현의 끝점에 각각 32도와 26도의 각 표시가 있고, 다른 두 점에 미지각 표시가 있다.",
+    "solutionImageCaption": "원의 중심을 지나는 지름과 두 현이 원 안의 한 점에서 만나고, 두 현의 끝점에 각 32도와 26도가, 다른 두 점에 미지각 표시가 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -482,7 +522,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077-S2P-E468",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "원 위의 네 점을 잇는 두 현이 원 안의 한 점에서 교차하고, 그 교점에 45도의 각 표시가 있다. 원의 중심에서 한 점까지 반지름이 그려져 있다.",
+    "solutionImageCaption": "원의 중심에서 한 점까지 반지름이 그려져 있고, 두 현이 원 안에서 만나 이루는 예각 45도가 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -530,7 +575,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079-S2P-5150",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "원 O에 내접하는 삼각형 ABC가 있고, 점 C를 지나는 접선 위의 점 T에 대하여 각 BCT의 크기가 28도로 표시되어 있다.",
+    "solutionImageCaption": "원 O와 원 위의 세 점 A, B, C로 이루어진 삼각형 ABC, 점 C에서의 접선과 그 위의 점 T를 나타낸 그림이다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -579,7 +629,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-03BC",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "원의 중심 O를 지나는 지름 CD가 있고, 점 A에서의 접선 AT가 점 T에서 직선 BT와 만나며 직각 표시가 있다. 점 B에 64°의 각 표시가, 점 C에 x의 각 표시가 있다.",
+    "solutionImageCaption": "원 O에서 지름 CD와 접선 AT가 그려져 있고, 직선 BT가 접선 AT와 수직으로 만난다. ∠ABC=64°와 ∠BCD=x가 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -957,7 +1012,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-070",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "원의 중심 O를 지나는 지름 AB가 그려져 있고, 원 아래의 접선 위에 점 T와 C가 있다. 점 A에서 접선에 내린 수선의 발 H가 표시되어 삼각형 AHT를 이루며, AB 옆에 10 cm, AH 옆에 9 cm가 적혀 있다.",
+    "solutionImageCaption": "원 O에서 지름 AB의 길이가 10 cm이고, 점 T에서의 접선 CT 위에 수선의 발 H가 있다. AH=9 cm와 삼각형 AHT가 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1000,7 +1060,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-071",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "반원의 지름이 가로로 그려져 있고, 지름을 연장한 선 위에 한 점이 있다. 그 점에서 반원에 접선을 그었고 접점에 직각 표시가 있으며, 접선의 길이 12센티미터와 연장 부분 6센티미터가 적혀 있다.",
+    "solutionImageCaption": "반원의 지름과 그 연장선 위의 한 점에서 반원에 그은 접선이 있고, 접선의 길이 12센티미터와 연장선 바깥 부분 6센티미터가 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1042,7 +1108,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077-S2P-E468",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원의 중심과 원 위의 여섯 점이 있으며, 이웃한 점들이 차례로 선분으로 이어져 육각형을 이룬다.",
+    "solutionImageCaption": "원의 중심과 원 위의 여섯 점이 있고, 이웃한 점을 차례로 이어 만든 육각형이 그려져 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1085,7 +1156,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079-S2P-5150",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원 위의 세 점이 삼각형을 이루고, 한 변을 연장한 직선과 한 꼭짓점에서 그은 접선이 만난다. 그 교점에서 각을 이등분하는 선이 다른 변과 만나며, 한 꼭짓점에 64도, 이등분선 위의 한 점에 미지각 표시가 있다.",
+    "solutionImageCaption": "삼각형의 외접원에서 한 변의 연장선과 한 꼭짓점에서 그은 접선이 만나고, 그 교점에서 그은 각의 이등분선이 다른 변과 만난다. 한 꼭짓점의 각 64도와 이등분선 위의 한 점의 미지각이 표시되어 있다. 해설에서는 필요한 보조선·계산된 길이 또는 각의 관계를 추가로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

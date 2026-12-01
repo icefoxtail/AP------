@@ -34,7 +34,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q01-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q01-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "해설 작도 — 직각 B, AB=12, BC=5, AC=13인 직각삼각형",
+    "solutionImageCaption": "해설 작도 — 직각 B, AB=12, BC=5, AC=13인 직각삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -100,7 +104,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "해설 작도 — sin A=3/5을 3:4:5 변의 비로 표시한 직각삼각형",
+    "solutionImageCaption": "해설 작도 — sin A=3/5을 3:4:5 변의 비로 표시한 직각삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -168,7 +176,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q05-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q05-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "해설 작도 — A가 직각, AB=6, AC=8, A에서 BC에 내린 수선 AH와 분할각 x,y",
+    "solutionImageCaption": "해설 작도 — A가 직각, AB=6, AC=8, A에서 BC에 내린 수선 AH와 분할각 x,y",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -202,7 +214,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q06-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q06-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "해설 작도 — 직각 C, B30°, BC=6sqrt(3), A의 내각 이등분선 AD와 D는 BC 위",
+    "solutionImageCaption": "해설 작도 — 직각 C, B30°, BC=6sqrt(3), A의 내각 이등분선 AD와 D는 BC 위",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -235,7 +251,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "해설 작도 — 직각 B, C45°, AC=8sqrt(2); C와 B 사이 아래의 직각삼각형 BDC는 B60°, D90°",
+    "solutionImageCaption": "해설 작도 — 직각 B, C45°, AC=8sqrt(2); C와 B 사이 아래의 직각삼각형 BDC는 B60°, D90°",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -270,7 +290,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "해설 작도 — AB=6, BC=9, ∠ABC=60°인 삼각형 ABC",
+    "solutionImageCaption": "해설 작도 — AB=6, BC=9, ∠ABC=60°인 삼각형 ABC",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -337,7 +361,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q10-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "해설 작도 — AB=8, BC=10, 포함각 B=120°인 삼각형",
+    "solutionImageCaption": "해설 작도 — AB=8, BC=10, 포함각 B=120°인 삼각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -370,7 +398,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "해설 작도 — 평행사변형 ABCD: AB=6, AD=8, ∠DAB=135°",
+    "solutionImageCaption": "해설 작도 — 평행사변형 ABCD: AB=6, AD=8, ∠DAB=135°",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -403,7 +435,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "해설 작도 — 대각선 AC=12, BD=10, 교차각 60°인 사각형 ABCD",
+    "solutionImageCaption": "해설 작도 — 대각선 AC=12, BD=10, 교차각 60°인 사각형 ABCD",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -438,7 +474,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q13-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "해설 작도 — 반지름 10 원 O, OM=6이고 OM 수직 현 AB",
+    "solutionImageCaption": "해설 작도 — 반지름 10 원 O, OM=6이고 OM 수직 현 AB",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -472,7 +512,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "해설 작도 — 원 O 안의 두 현 AB와 CD; OM=ON=4, AM=5, 양 수선",
+    "solutionImageCaption": "해설 작도 — 원 O 안의 두 현 AB와 CD; OM=ON=4, AM=5, 양 수선",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -508,7 +552,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "해설 작도 — 현 AB=12와 현 중점 M, 호의 중점 C에서 내린 수선 CM=2; 원호만 그림",
+    "solutionImageCaption": "해설 작도 — 현 AB=12와 현 중점 M, 호의 중점 C에서 내린 수선 CM=2; 원호만 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -542,7 +590,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "해설 작도 — 반지름4인 세 개의 동일한 외접원이 삼각형으로 맞닿음; 바깥 밧줄은 직선3개와 원호3개",
+    "solutionImageCaption": "해설 작도 — 반지름4인 세 개의 동일한 외접원이 삼각형으로 맞닿음; 바깥 밧줄은 직선3개와 원호3개",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -575,7 +627,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "해설 작도 — 원 O의 접선 PA=PB=12, 움직이는 접선 CD는 T에서 접하고 PC+CD+DP를 구함",
+    "solutionImageCaption": "해설 작도 — 원 O의 접선 PA=PB=12, 움직이는 접선 CD는 T에서 접하고 PC+CD+DP를 구함",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -608,7 +664,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "해설 작도 — 접하는 원을 품은 사각형 ABCD: AB=9, BC=11, CD=8, AD=x",
+    "solutionImageCaption": "해설 작도 — 접하는 원을 품은 사각형 ABCD: AB=9, BC=11, CD=8, AD=x",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -643,7 +703,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "해설 작도 — 반지름 5인 원 O, 바깥점 P에서 가장 가까운 원까지 거리8, 접선 PA",
+    "solutionImageCaption": "해설 작도 — 반지름 5인 원 O, 바깥점 P에서 가장 가까운 원까지 거리8, 접선 PA",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -677,7 +741,11 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "해설 작도 — 원 O 반지름4, OM=ON=2, 중심각120°와 두 직각삼각형 및 부채꼴이 이루는 회색 부분",
+    "solutionImageCaption": "해설 작도 — 원 O 반지름4, OM=ON=2, 중심각120°와 두 직각삼각형 및 부채꼴이 이루는 회색 부분",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -706,7 +774,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설 작도 — 직각 B, AC=10, sin A=3/5인 삼각형 ABC",
+    "solutionImageCaption": "해설 작도 — 직각 B, AC=10, sin A=3/5인 삼각형 ABC",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -735,7 +807,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "해설 작도 — 좌표평면에서 직선 y=-3x/4+6, 절편 A(8,0), B(0,6), 원점 O와 두 각 a,b",
+    "solutionImageCaption": "해설 작도 — 좌표평면에서 직선 y=-3x/4+6, 절편 A(8,0), B(0,6), 원점 O와 두 각 a,b",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -762,7 +838,11 @@ window.questionBank = [
     "standardUnitOrder": 5,
     "subUnit": "삼각비의 활용",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "해설 작도 — ABC는 B가 직각, AB=6sqrt(3), ∠BAC=30°, AD=8, ∠CAD=45°인 사각형",
+    "solutionImageCaption": "해설 작도 — ABC는 B가 직각, AB=6sqrt(3), ∠BAC=30°, AD=8, ∠CAD=45°인 사각형",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -790,6 +870,10 @@ window.questionBank = [
     "standardUnitOrder": 6,
     "subUnit": "원과 직선",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/25_금당중_2학기_중간_중3_유사_plans/q24-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_중간_중3_유사/q24-solution.plan.json",
+    "solutionImage": "assets/images/25_금당중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "해설 작도 — 원 O 안의 두 현 AB와 CD, 수선 OM 및 ON이 같아 현의 길이도 같음",
+    "solutionImageCaption": "해설 작도 — 원 O 안의 두 현 AB와 CD, 수선 OM 및 ON이 같아 현의 길이도 같음",
+    "solutionImageSize": "full"
   }
 ];
