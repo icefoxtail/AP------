@@ -176,7 +176,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q4-solution.svg",
+    "solutionImageAlt": "오른쪽으로 갈수록 내려가는 로그곡선과 점 (-2,2), 점선으로 표시한 x=-3을 함께 보여 준다.",
+    "solutionImageCaption": "밑이 1/2인 감소 로그곡선은 (-2,2)를 지나며, 세로 점근선은 x=-3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -402,7 +407,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고2_수학I_유사/q9-solution.svg",
+    "solutionImageAlt": "감소하는 코사인 곡선에 두 수평 기준선과 π/3의 빈 원, 3π/4의 찬 원을 표시한다.",
+    "solutionImageCaption": "0≤x<π에서 코사인 그래프는 감소한다. π/3은 열린 경계, 3π/4는 닫힌 경계로 표시했다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고2_수학I_유사/q09-solution.plan.json"
   },
   {
     "id": 10,

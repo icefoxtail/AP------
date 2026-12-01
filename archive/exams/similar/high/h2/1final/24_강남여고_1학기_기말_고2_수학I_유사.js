@@ -882,7 +882,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_강남여고_1학기_기말_고2_수학I_유사/q20-solution.svg",
+    "solutionImageAlt": "1에서 3과 5로, 3에서 7과 13으로, 5에서 11과 21로 이어지는 생성 규칙의 일부를 가지 나무로 보여 준다.",
+    "solutionImageCaption": "p(0)에서 도달한 p(1)을 시작으로 2k+1, 4k+1을 적용한 초기 생성 나무",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_기말_고2_수학I_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
