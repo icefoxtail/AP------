@@ -688,7 +688,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q15-solution.followup.svg",
     "solutionImageAlt": "해설 그림: y=2와 만나는 네 교점의 x눈금을 읽고, 삼각형 BOC의 밑변 BC와 선분 AD를 비교한다.",
     "solutionImageCaption": "A,B,C,D의 x좌표는 2/3, 10/3, 26/3, 34/3이다. BC=16/3, AD=32/3, BOC 넓이=16/3.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q15-problem.svg",
+    "imageAlt": "사인곡선과 높이 2의 직선이 네 번 만나며, BOC 삼각형과 A에서 D까지의 선분이 그려져 있다. 구하는 교점 좌표와 길이는 적지 않았다.",
+    "imageCaption": "0≤x<12에서 사인 곡선과 y=2의 교점을 왼쪽부터 A,B,C,D라 한다. BOC와 AD만 표시하고 교점의 x값은 쓰지 않았다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고2_대수_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
