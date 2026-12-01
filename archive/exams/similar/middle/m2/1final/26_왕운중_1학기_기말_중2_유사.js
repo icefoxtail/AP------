@@ -977,7 +977,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "a=2이면 두 직선이 일치하고 b가 4가 아니면 셋째 직선이 평행하다.",
+    "solutionImageCaption": "a=2이면 두 직선이 일치하고 b가 4가 아니면 셋째 직선이 평행하다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1101,7 +1106,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "잘못 본 기울기와 절편을 나누어 보면 원래 직선은 y=2x/5+8이다.",
+    "solutionImageCaption": "잘못 본 기울기와 절편을 나누어 보면 원래 직선은 y=2x/5+8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1143,6 +1153,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "a=4/3에서 세 직선이 (-3,0)에서 만나며, a=1,-2일 때는 각각 평행쌍이 생긴다.",
+    "solutionImageCaption": "a=4/3에서 세 직선이 (-3,0)에서 만나며, a=1,-2일 때는 각각 평행쌍이 생긴다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];
