@@ -102,7 +102,7 @@
 - `sourceQuote` 및 `mappedTo` 변경이 실제 엔진 수치 구조를 건드리지 않았다는 점은 정적 JSON 구조 비교로만 증명했으며, 공식 lint/observer의 결과라고 바꿔 말하지 않는다.
 - **ENGINE_CAPABILITY_PENDING 확정 신규 0**(기존 실행형 plan과 과거 lint·정적 필드 근거). 현행 엔진을 실행하지 않아 새로운 미지원 여부는 `NOT_DETERMINED`.
 
-## 검증·병합 게이트
+## 최초 Draft 검증·병합 게이트 (환경 확보 전 기록)
 
 | 단계 | 이번 환경의 결과 | 근거/후속 |
 | --- | --- | --- |
@@ -115,6 +115,19 @@
 | 렌더·복구·Chromium·SVG/PNG 생성·JS 이미지 연결·학생 화면·인쇄·배포 | **NOT_RUN (사용자 금지)** | 수행하지 않음 |
 | Ready/merge/main blob SHA | **NOT_RUN** | 필수 lint·관련 테스트·diff gate 미충족 → Draft 유지 |
 
-다음 허용된 작업 환경에서 **이 Draft의 24개 공식 shallow/full lint → 24개 영향 비렌더 테스트 → 수학/정적 parity 및 diff 두 검사 → 직접 충돌 재대조**를 수행한다. 1건이라도 실패하면 Draft를 유지하고 해당 plan만 수정한다. 모든 게이트 통과 후 정상 ready/merge 및 main 원격 blob SHA 25개 대조. 이 과정에서 다른 Draft·원본 JS·SVG·엔진은 변경하지 않는다.
+당시 후속 지시: **이 Draft의 24개 공식 shallow/full lint → 관련 비렌더 테스트 → 수학/정적 parity 및 diff 검사 → 직접 충돌 재대조**. 아래의 후속 검증 결과가 이 초기 상태를 갱신한다.
+
+## 2026-12-01 후속 검증 — 별도 정식 Git 체크아웃 확보
+
+- GitHub 공식 원격에서 Draft HEAD `b353bf50be0ba7522ebe36c8bc9dac6efc7a4100`을 별도 작업용 체크아웃으로 확보. 기존 타 라인 체크아웃은 변경하지 않았다. Git 객체 누락으로 로컬 독립 복제는 실패했고, 공식 원격의 일부 누락 파일 추가 요청도 503으로 실패하여 반복하지 않았다.
+- 읽기 전용으로 재사용한 기존 테스트 환경의 `archive/tools/geometry-equation` **plan 외 실행 코드 파일 Git blob 목록이 Draft와 완전 일치**했고, `archive/tools/pipeline-core`, `archive/tools/past-exam-pipeline` 트리 SHA와 `plan-lint.cjs` blob SHA도 일치했다. 기존 작업용 환경에 의존성을 연결하거나 해당 작업 브랜치를 전환하지 않았다.
+- Python `sympy 1.14.0`, `mpmath 1.3.0`, MathJax `svg.js` SHA-256 `62f886e9…`, CindyJS `Cindy.js` SHA-256 `7f022f77…`, NotoSansKR.ttf SHA-256 `194018e6…`이 현행 `dependency-lock.json`과 일치했다.
+- 공식 `plan-lint.cjs` **shallow 24/24 OK, FAIL 0, SKIP 0** 및 **full 24/24 OK, FAIL 0, SKIP 0**. 두 번 모두 Draft의 실제 plan 파일 24개를 개별 인수로 넘겼다(폴더 인수만 주면 이 linter는 `qNN-*.plan.json`을 수집하지 않아 0건으로 끝나는 함정 확인). 정식 lint만 실행했으며 결과 SVG·PNG는 만들지 않았다.
+- 관련 **비렌더 Node 테스트 9개 파일, 82개 테스트 PASS, FAIL 0, SKIP 0**. 작도 노드·수정 전파·정확한 정수·원호·직선색·삼각함수 모델/스펙·lint 안내·생산 계약을 검증했다. 브라우저/렌더 테스트는 선택하지 않았다.
+- 현행 JS의 개별 문항 `content`를 격리된 VM에서 읽어 **sourceQuote 24/24**, 12~40자 정확 발문 포함을 재확인. `sourceConditions[].mappedTo`의 실재 필드 경로 **95/95**, `newVisualInformation` **24/24**, 점/선분/원 참조 **252/252**, 좌표로 독립 계산한 길이·수선·평행·원의 점·접선 관계 **71/71** 통과. 문제축 9개 plan의 `CONCLUSION` factRole **0**. 이는 기존 43식과 별개의 재검증이며 실제 출력 SVG에 대한 화소 패리티 주장은 아니다.
+- 원격 PR compare는 여전히 기존 계획 **24개와 이 감사서 1개**(총 25파일)만 수정. 원격 패치의 추가행 trailing whitespace **0건**; Git의 `diff --no-index --check /dev/null <최종 파일>`을 25개 파일 모두에 실행하여 공백 경고 **0건**. 신규 독립 작업용 체크아웃에서 `git diff --cached --check`도 **PASS(스테이징 전 빈 인덱스)**. 단 원래 `git diff --check <base> <head>`는 오래된 필터링 Git 저장소의 blob 누락 때문에 실패하였으므로 **NOT_RUN / OBJECT_MISSING**으로 별도 유지한다. 이 제한을 일반적인 PASS로 바꾸지 않는다.
+- 새 main `7f9b04021f873acdc0b95a27e01c315ee9601dc8`은 당시 base `391de7f…`보다 8커밋/103경로 진행했고, 정확한 두 stem과 본 감사서의 **직접 중복 변경 0**. #956의 422 조회 예외 및 타 Draft/OPEN은 그대로 보존한다.
+- **미실행/금지:** 실제 렌더·복구·Chromium·SVG/PNG 생성·JS 이미지 연결·학생 화면·인쇄·배포 및 실제 생성 SVG를 읽는 DRAWN_FEATURE_PARITY 관측은 **NOT_RUN**. 현재 승인 범위는 `PLAN_ONLY`다.
+- **병합 판정:** 위의 비렌더 검사와 정적 수학 검증은 통과했지만 PR의 정상 병합 가능 상태 및 Git 기준 diff 경로의 남은 제한은 병합 직전에 별도로 확인한다. 실패하거나 GitHub가 충돌을 보고하면 Draft 상태로 보존한다.
 
 **다음 후보(착수 전 fresh main/open PR/실제 JS·공식 plan 재선정):** 2023 팔마고·매산고 고2 1학기 기말 수학I 유사 두 시험지. 현행 JS 존재 확인: 팔마고 22문항/44축 (JS blob `4c6b5e01d1034caabd94361b270b45c13117ee6d`), 매산고 20문항/40축 (JS blob `dfeacc47f7a83720facbd79f947353bb75012982`); 기존 공식 VISUAL_AUDIT 두 건 존재. 착수 직전 변경된 main/열린 PR 전체 경로·공식 plan·완료 여부 재대조 후 충돌 시 다른 정확히 두 시험지로 교체한다.
