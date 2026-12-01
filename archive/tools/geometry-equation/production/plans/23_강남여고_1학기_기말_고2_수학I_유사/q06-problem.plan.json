@@ -129,6 +129,32 @@
         "text": "a=8",
         "factRole": "GIVEN"
       }
+    ],
+    "angles": [
+      {
+        "id": "angleA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "label": "A",
+        "labelKind": "MATH",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "angleC",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "label": "C",
+        "labelKind": "MATH",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
     ]
   },
   "coordinateCanvas": {
@@ -141,11 +167,17 @@
     {
       "id": "source",
       "condition": "현행 유사 q06: a=8, c=15, sin(A+C)=1/5일 때 삼각형 ABC의 넓이를 묻는다.",
-      "mappedTo": ["mathPlan.nodes","displaySegments","planeMarks.expressionLabels"]
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.expressionLabels",
+        "planeMarks.angles"
+      ]
     }
   ],
   "newVisualInformation": [
-    "BA와 BC를 원문 길이에 맞추고 B가 예각인 가능한 하나의 삼각형을 보인다. 원문이 허용하는 다른 B의 배치를 배제하지 않는다."
+    "BA와 BC를 원문 길이에 맞추고 B가 예각인 가능한 하나의 삼각형을 보인다. 원문이 허용하는 다른 B의 배치를 배제하지 않는다.",
+    "주어진 sin(A+C) 조건의 대상인 두 각 A와 C에 각각 호를 추가한다."
   ],
   "sourceQuote": "삼각형 $ABC$에서 $a = 8$, $c = 15$"
 }
