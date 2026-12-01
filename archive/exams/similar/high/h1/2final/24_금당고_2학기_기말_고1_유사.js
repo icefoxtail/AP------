@@ -781,7 +781,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_금당고_2학기_기말_고1_기출.js#q14",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_금당고_2학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_금당고_2학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_2학기_기말_고1_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/24_금당고_2학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "조각 무리곡선과 이차곡선, 직선 AB, 원점 O에서 A·B로 그은 보조선과 삼각형 OAB가 함께 있다. 두 곡선 조각의 회전 대응과 넓이 상쇄를 비교한다.",
+    "solutionImageCaption": "두 곡선 조각은 원점 O를 중심으로 90° 회전하면 서로 겹친다. 호 OA와 OB가 삼각형 OAB에서 더하고 빼는 넓이가 같아 구하는 넓이는 삼각형 OAB의 40과 같다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1139,7 +1143,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_금당고_2학기_기말_고1_기출.js#q20",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_금당고_2학기_기말_고1_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_금당고_2학기_기말_고1_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_2학기_기말_고1_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/24_금당고_2학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "g는 왼쪽의 무리곡선에서 점 Q를 지나 오른쪽의 이차곡선으로 이어진다. 기준 직선 y=x와 평행한 직선 y=x+1이 각 곡선과 만나는 위치가 다르게 나타난다.",
+    "solutionImageCaption": "해설에서 a=4로 정한 뒤 g는 3≤x≤7에서 f의 무리곡선, x≥7에서 역함수 이차곡선이 된다. 점 P(3,3), Q(7,7)와 직선 y=x, y=x+1을 겹쳐 h(0)=2, h(1)=2의 교점 구조를 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

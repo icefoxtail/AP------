@@ -489,7 +489,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "닫힌 구간의 포물선에서 왼쪽 끝 (−1,7), 꼭짓점 (1,3), 오른쪽 끝 (4,12)을 표시한다.",
+    "solutionImageCaption": "−1≤x≤4에서 y=(x−1)²+3의 최소는 꼭짓점 3, 최대는 오른쪽 끝점 12이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -665,7 +670,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "t축의 닫힌 구간 −3부터 1까지만 그린 아래로 열린 포물선에서 왼쪽 끝값 −20, 오른쪽 끝값 4를 표시한다. 꼭짓점 t=2는 구간 밖이다.",
+    "solutionImageCaption": "t=f(x)의 실제 치역 −3≤t≤1에서 −t²+4t+1은 증가하므로 양 끝 함숫값은 −20과 4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
