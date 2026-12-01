@@ -117,4 +117,4 @@
 
 다음 허용된 작업 환경에서 **이 Draft의 24개 공식 shallow/full lint → 24개 영향 비렌더 테스트 → 수학/정적 parity 및 diff 두 검사 → 직접 충돌 재대조**를 수행한다. 1건이라도 실패하면 Draft를 유지하고 해당 plan만 수정한다. 모든 게이트 통과 후 정상 ready/merge 및 main 원격 blob SHA 25개 대조. 이 과정에서 다른 Draft·원본 JS·SVG·엔진은 변경하지 않는다.
 
-**다음 후보(착수 전 fresh main/open PR/실제 JS·공식 plan 재선정):** 2023 순천고·팔마고 고2 1학기 기말 수학I 유사 두 시험지. 본 Draft와 충돌하면 다른 정확히 두 시험지로 교체한다.
+**다음 후보(착수 전 fresh main/open PR/실제 JS·공식 plan 재선정):** 2023 팔마고·매산고 고2 1학기 기말 수학I 유사 두 시험지. 현행 JS 존재 확인: 팔마고 22문항/44축 (JS blob `4c6b5e01d1034caabd94361b270b45c13117ee6d`), 매산고 20문항/40축 (JS blob `dfeacc47f7a83720facbd79f947353bb75012982`); 기존 공식 VISUAL_AUDIT 두 건 존재. 착수 직전 변경된 main/열린 PR 전체 경로·공식 plan·완료 여부 재대조 후 충돌 시 다른 정확히 두 시험지로 교체한다.
