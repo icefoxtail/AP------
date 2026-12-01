@@ -33332,7 +33332,11 @@
           "_qKey": "original/high/h1/1mid/23_한영고_1학기_중간_고1_기출.js_12",
           "_assessmentSkill": "자료해석",
           "_assessmentQualityScore": 100,
-          "_assessmentPackId": "SUB_1SEM_H1_02_01_20"
+          "_assessmentPackId": "SUB_1SEM_H1_02_01_20",
+          "solutionImage": "assets/images/23_한영고_1학기_중간_고1_기출/q12-solution.svg",
+          "solutionImageAlt": "원기둥의 밑면 반지름이 2, 높이가 9인 모습을 실제 비율로 그리고 각 치수선에 값을 나타낸 해설 그림이다.",
+          "solutionImageCaption": "x=4에서 반지름은 2이고 높이는 9인 원기둥의 치수 관계를 표시한다.",
+          "solutionImageSize": "full"
         },
         {
           "id": 20,
