@@ -867,8 +867,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-189",
     "sourceQid": 15,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q15-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q15-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q15-solution.plan.json",
+    "image": "assets/images/26_팔마고_1학기_기말_고1_유사/q15-problem.svg",
+    "imageAlt": "8개 좌석점과 같은 줄에서 이웃하는 간선 여섯 개, 서로 다른 두 줄을 구별해 그린다.",
+    "imageCaption": "2줄×4좌석에서는 각 줄에서 바로 이웃한 자리끼리만 인접하며 마주 보는 줄 사이에는 인접 관계가 없다.",
+    "imageSize": "full"
   },
   {
     "id": 16,
@@ -1263,12 +1267,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-171",
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q22-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q22-problem.plan.json",
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q22-solution.plan.json",
     "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q22-solution.svg",
     "solutionImageAlt": "두 겹친 삼각형의 주요 변과 실제 교점·수직 높이 EP, AH=x·HJ=6−2x·AI=√3x의 길이 라벨 및 직각표시를 그린다.",
     "solutionImageCaption": "t=BF=CG=3인 허용 대표 배치에서 AH=DJ=x, HJ=6−2x, AI=√3x, EP=h=√3(3−x)이다. 두 삼각형 넓이의 합 S(x)는 0<x≤1에서 x=1일 때 최소다.",
     "solutionImageSize": "full",
-    "solutionImageScale": 90
+    "solutionImageScale": 90,
+    "image": "assets/images/26_팔마고_1학기_기말_고1_유사/q22-problem.svg",
+    "imageAlt": "정사각형과 정삼각형의 실제 선분, 네 교점 이름, BF·CG의 같은 길이 표식, 60° 각 호와 직각 표시를 그린다.",
+    "imageCaption": "정사각형 ABCD와 BC의 양쪽 연장선에 BF=CG인 F,G, 밑변 FG 위쪽의 정삼각형 EFG, 교점 H,I,J,K의 배치를 보여 준다.",
+    "imageSize": "full"
   }
 ];

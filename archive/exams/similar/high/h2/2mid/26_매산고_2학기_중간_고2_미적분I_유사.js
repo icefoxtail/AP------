@@ -691,7 +691,12 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q15-problem.svg",
+    "imageAlt": "A(-3,0), B(3,0)를 잇는 밑변 위에 O와 Q가 있고, 포물선 위의 P에서 A, B, Q를 잇는 세 선분이 그려져 있다. P에서 두 각이 같은 호 표식으로 나타난다.",
+    "imageCaption": "곡선 y=9-x^2 위의 P에서 각 APB를 둘로 나누는 PQ와 x축 위 A, O, Q, B. 그림은 허용된 값 t=5/2의 대표 경우이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
