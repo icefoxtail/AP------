@@ -1,0 +1,93 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "FRUSTUM",
+      "base": {
+        "kind": "RECT",
+        "width": 8,
+        "depth": 8
+      },
+      "height": 4,
+      "topScale": 0.25,
+      "names": "........",
+      "points": [
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "#b0",
+              "#b1"
+            ]
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "midpoint": [
+              "#t0",
+              "#t1"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "M",
+      "to": "N",
+      "style": "SOLID",
+      "role": "ACCENT"
+    }
+  ],
+  "highlights": [
+    {
+      "face": "bottom",
+      "fill": "BLUE"
+    },
+    {
+      "face": "side0",
+      "fill": "WARM"
+    },
+    {
+      "face": "side1",
+      "fill": "WARM"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "side": "BOTTOM",
+      "label": "8"
+    },
+    {
+      "edge": [
+        "#t0",
+        "#t1"
+      ],
+      "side": "TOP",
+      "label": "2"
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "label": "5"
+    }
+  ],
+  "caption": "물에 닿는 사각뿔대의 정사각형 밑면(8cm)과 합동인 네 사다리꼴 옆면(윗변 2cm, 아랫변 8cm, 높이 5cm)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "wet frustum bottom 8x8 and 4 trapezoid faces (2, 8, h=5)"
+    }
+  ],
+  "newVisualInformation": [
+    "수면(윗면) 제외하고 파란색 밑면 1개와 주황색 옆면 4개의 합 계산"
+  ]
+}

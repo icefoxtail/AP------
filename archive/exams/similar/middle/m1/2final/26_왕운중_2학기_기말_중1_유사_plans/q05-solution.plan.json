@@ -1,0 +1,102 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "[ㄱ] 모서리 15개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "FRUSTUM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 5,
+              "side": 5
+            },
+            "height": 10,
+            "topScale": 0.45,
+            "names": ".........."
+          }
+        ],
+        "highlights": [
+          {
+            "face": "top",
+            "fill": "BLUE"
+          },
+          {
+            "face": "bottom",
+            "fill": "BLUE"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "[ㄴ] 모서리 18개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 6,
+              "side": 4
+            },
+            "height": 10,
+            "names": "............"
+          }
+        ],
+        "highlights": [
+          {
+            "face": "top",
+            "fill": "WARM"
+          },
+          {
+            "face": "bottom",
+            "fill": "WARM"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "[ㄷ] 모서리 14개"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PYRAMID",
+            "base": {
+              "kind": "REGULAR",
+              "n": 7,
+              "side": 4
+            },
+            "height": 10,
+            "names": "........"
+          }
+        ],
+        "highlights": [
+          {
+            "face": "bottom",
+            "fill": "GREEN"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "세 입체도형 [ㄱ] 오각뿔대(모서리 15개), [ㄴ] 육각기둥(모서리 18개), [ㄷ] 칠각뿔(모서리 14개)의 모서리 비교",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "edge count comparison of the three polyhedra"
+    }
+  ],
+  "newVisualInformation": [
+    "[ㄴ]의 모서리 18개와 [ㄷ]의 모서리 14개의 차이 4개"
+  ]
+}

@@ -1,0 +1,1172 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "26_왕운중_2학기_기말_중1_유사-candidate-v1",
+  "examUid": "26_왕운중_2학기_기말_중1_유사",
+  "sourceArchiveFile": "archive/exams/similar/middle/m1/2final/26_왕운중_2학기_기말_중1_유사.js",
+  "expectedSourceBlobSha1": "ca6aeb4f1c9b656733ac202d767c5b0cb27add14",
+  "expectedQuestionCount": 23,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": true,
+    "approvedBy": "similar-import-reviewer",
+    "reviewStatus": "independent_review_passed",
+    "reviewPassCount": 1,
+    "evidenceRefs": []
+  },
+  "provenance": {
+    "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+    "variationType": "STRICT_VARIANT"
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": 1,
+      "sourceOrdinal": 1,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-POLYGON_CIRCLE",
+        "subUnit": "다각형과 원",
+        "conceptClusterKey": "POLYGON_CIRCLE",
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_INTERIOR_EXTERIOR_SUM",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 1,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 1,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-POLYGON_CIRCLE: 오각형의 내각의 크기의 합은",
+          "curriculum": "M1-RPM-194: 오각형의 다섯 내각 중 네 각 90도, 130도, 115도, 100도를 더한 뒤 내각의 합 540도에서 빼는 M1-RPM-194 유형이다.",
+          "problemType": "n=5일 때 내각 합 공식 (5-2)*180=540도에서 x=105도를 구하므로 다각형 내각·외각 합 템플릿에 해당한다.",
+          "difficulty": "주어진 네 내각 90도, 130도, 115도, 100도를 단순 합산해 540도에서 빼는 단일 연산 문항이므로 난이도 1이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 오각형에서」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「그림에 주어진 네 내각」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-194"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 2,
+      "sourceOrdinal": 2,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-POLYGON_CIRCLE",
+        "subUnit": "다각형과 원",
+        "conceptClusterKey": "POLYGON_CIRCLE",
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_INTERIOR_EXTERIOR_SUM",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 2,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 2,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-POLYGON_CIRCLE: 오각형의 각 꼭짓점에서 한 방향으로 잡은 외각의 크기의 합",
+          "curriculum": "M1-RPM-195: 오각형 네 외각 55도, 75도, 80도, 65도를 합한 뒤 외각의 합 360도에서 남은 외각 85도와 내각 95도를 잇는 M1-RPM-195 문항이다.",
+          "problemType": "외각의 합 360도로 x의 이웃 외각 85도를 찾은 뒤 보각 180도로 내각 x=95도를 구하는 다각형 각 유형이다.",
+          "difficulty": "외각 합 360도에서 275도를 뺀 다음 한 번 더 180도에서 85도를 빼는 2단계 계산이므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림에서 $\\angle x$의 크기는?」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「그림에 주어진 네 외각의 크기의 합」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-195"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 3,
+      "sourceOrdinal": 3,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+        "subUnit": "평면도형의 측정",
+        "conceptClusterKey": "PLANE_FIGURE_MEASURE",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "B23",
+        "sourceQid": 3,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 3,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-PLANE_FIGURE_MEASURE: 부채꼴의 반지름의 길이를",
+          "curriculum": "M1-RPM-205: 중심각 45도, 넓이 9/2 pi인 부채꼴을 직선 l 위에 3바퀴 굴린 이동 거리에서 x/y=8을 구하는 M1-RPM-205 심화형이다.",
+          "problemType": "넓이로 반지름 r=6을 역산한 뒤 호 3/2 pi를 구하고 1바퀴 이동거리 12+3/2 pi를 3배하는 부채꼴 측량 템플릿이다.",
+          "difficulty": "넓이 역산으로 r=6을 구하고 굴린 3바퀴 거리 36+9/2 pi에서 x/y=8까지 이어지므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림을 가리키는 말(「중심각의 크기가 $45^\\circ$이고, 넓이가」)이 있으나 글만으로 풀려 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 반지름과 한 호가 차례로 직선에 닿으므로」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-205"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 4,
+      "sourceOrdinal": 4,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "subUnit": "입체도형",
+        "conceptClusterKey": "SOLID_FIGURE",
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT",
+        "crossConceptKeys": [
+          "CC_M1_POLYGON_ANGLE_SOLID_VERTEX_FEASIBILITY"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 4,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 4,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-07 / M1-07-SOLID_FIGURE: 정다면체가 되려면 한 꼭짓점에 정다각형이",
+          "curriculum": "M1-RPM-209: 정사각형 면 90도와 정오각형 내각 108도를 통해 정다면체 꼭짓점 각 조건 360 미만 여부를 판별하는 M1-RPM-209 토의형이다.",
+          "problemType": "정사각형(90도)과 정오각형(108도)의 합이 360 미만인지 확인해 정다면체가 정육면체 1개뿐인 이유를 검증하는 유형이다.",
+          "difficulty": "정사각형 3개 270도, 4개 360도 미만 조건과 정오각형 4개 432도 오개념 두 개를 모두 골라야 하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 경계조건 이 있다).",
+          "crossConcept": "CC_M1_POLYGON_ANGLE_SOLID_VERTEX_FEASIBILITY: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-209"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 5,
+      "sourceOrdinal": 5,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "subUnit": "입체도형",
+        "conceptClusterKey": "SOLID_FIGURE",
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_CORE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 5,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 5,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-07 / M1-07-SOLID_FIGURE: 세 입체도형의 면, 모서리, 꼭짓점의 개수를",
+          "curriculum": "M1-RPM-207: [ㄱ] 오각뿔대(모서리 15), [ㄴ] 육각기둥(모서리 18), [ㄷ] 칠각뿔(모서리 14)의 구성요소 개수를 비교하는 M1-RPM-207 문항이다.",
+          "problemType": "각뿔대(모서리 15)·각기둥(18)·각뿔(14) 그림을 판독해 18-14=4 차이를 판별하는 다면체 개수 유형이다.",
+          "difficulty": "세 다면체의 모서리 15, 18, 14 및 꼭짓점 10, 12, 8 공식을 차례로 적용해 5선지를 판정하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 입체도형들에 대한 설명으로」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「[ㄱ]은 오각뿔대이므로」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-207"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 6,
+      "sourceOrdinal": 6,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-POLYGON_CIRCLE",
+        "subUnit": "다각형과 원",
+        "conceptClusterKey": "POLYGON_CIRCLE",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_DEFINITION_CLAIM_AUDIT",
+        "crossConceptKeys": [
+          "CC_TRIANGLE_INEQUALITY"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "INTERDEPENDENT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 6,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 6,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-POLYGON_CIRCLE: 한 원에서 중심각의 크기가 같으면",
+          "curriculum": "M1-RPM-201: 중심각 35도가 3배 될 때 호의 길이는 같지만 현 AD < 3AB임을 보여 정비례 여부를 가리는 M1-RPM-201 증명형이다.",
+          "problemType": "AOB=BOC=COD=35 조건에서 호와 삼각형 부등식 AD < AB+BC+CD = 3AB를 결합해 빈칸 (가)~(라)를 완성하는 유형이다.",
+          "difficulty": "중심각 35 세 개의 합 3AOB와 삼각형 변 부등식 AD < 3AB를 순차 연결해야 해 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_TRIANGLE_INEQUALITY: 원천 마크다운 값, 재판정 안 함",
+          "integration": "INTERDEPENDENT: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「제시된 원 $O$에서 $\\angle AOB=\\angle BOC=\\angle COD=35^\\circ$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「세 호 $\\overset{\\frown}{AB}$, $\\overset{\\frown}{BC}$, $\\overset{\\frown}{CD}$」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-201"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 7,
+      "sourceOrdinal": 7,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-PLANE_FIGURE_MEASURE",
+        "subUnit": "평면도형의 측정",
+        "conceptClusterKey": "PLANE_FIGURE_MEASURE",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+        "crossConceptKeys": [
+          "CC_EQUILATERAL_TRIANGLE"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "B34",
+        "sourceQid": 7,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 7,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-PLANE_FIGURE_MEASURE: 한 변의 길이가 $6$인 정육각형의 중심 $O$와",
+          "curriculum": "M1-RPM-206: 한 변 6인 정육각형 안의 부채꼴(60도, 넓이 6 pi)과 정삼각형 S로 6개 꽃잎 72 pi - 12 S를 구해 a-b=60을 얻는 M1-RPM-206 유형이다.",
+          "problemType": "한 꽃잎을 활꼴 2개 즉 2(6 pi - S)로 분해해 6개 합 72 pi - 12 S를 구하는 부채꼴 측량 응용 유형이다.",
+          "difficulty": "한 변 6 정삼각형 S를 문자로 유지한 채 부채꼴 6 pi에서 뺀 뒤 12배 하여 a=72, b=12, a-b=60을 도출하므로 난이도 4이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_EQUILATERAL_TRIANGLE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「[그림1]에서 색칠한 정삼각형 한 개의 넓이가 $S$일 때」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「꽃잎 모양 $1$개는 이 부채꼴 $2$개에서」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-206"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 8,
+      "sourceOrdinal": 8,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-POLYGON_CIRCLE",
+        "subUnit": "다각형과 원",
+        "conceptClusterKey": "POLYGON_CIRCLE",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
+        "crossConceptKeys": [
+          "CC_ISOSCELES_TRIANGLE"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 8,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 8,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-POLYGON_CIRCLE: 반원의 중심각은 $180^\\circ$이므로",
+          "curriculum": "M1-RPM-201: 반원 호 AP=QB와 호 비율 4:3 조건으로 중심각 POQ=72도, 이등변삼각형 밑각 x=54도를 판별하는 M1-RPM-201 문항이다.",
+          "problemType": "반원 위 호의 비(3:4:3)로 중심각을 분배하고 반지름 같음(OP=OQ)으로 이등변삼각형 밑각을 검증하는 원의 중심각 유형이다.",
+          "difficulty": "호 비례식 3:4:3 및 60도 특수각 등 5개 선지 명제를 각각 반례 또는 계산으로 검증해야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_ISOSCELES_TRIANGLE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「$\\overline{AB}$가 지름인 반원 $O$에서」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$\\triangle OPQ$는 이등변삼각형이고」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-201"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 9,
+      "sourceOrdinal": 9,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE",
+        "subUnit": "입체도형",
+        "conceptClusterKey": "SOLID_FIGURE",
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_ROTATION_SOLID_AXIS_SECTION",
+        "crossConceptKeys": [
+          "CC_TRAPEZOID"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 9,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 9,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-07 / M1-07-SOLID_FIGURE: 직각사다리꼴 $ABCD$를 변 $AB$를 회전축으로",
+          "curriculum": "M1-RPM-212: 윗변 9cm, 아랫변 13cm, 높이 8cm인 직각사다리꼴의 1회전 원뿔대 축단면 넓이 176을 구하는 M1-RPM-212 유형이다.",
+          "problemType": "원뿔대의 회전축 포함 단면이 윗변 18cm, 아랫변 26cm, 높이 8cm 등변사다리꼴임을 파악해 넓이를 구하는 회전체 단면 유형이다.",
+          "difficulty": "반지름 9cm·13cm를 지름 18cm·26cm로 두 배 하여 사다리꼴 넓이 (18+26)*8/2=176을 구하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_TRAPEZOID: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 사다리꼴 $ABCD$에서 선분 $AB$를」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「회전축을 포함하는 평면으로 자른 단면은」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-212"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 10,
+      "sourceOrdinal": 10,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-POLYGON_CIRCLE",
+        "subUnit": "다각형과 원",
+        "conceptClusterKey": "POLYGON_CIRCLE",
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_INTERIOR_EXTERIOR_SUM",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 10,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 10,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-POLYGON_CIRCLE: $n$각형의 내각의 크기의 합은 $180^\\circ\\times(n-2)$",
+          "curriculum": "M1-RPM-195: 한 꼭짓점 A에서 그은 n-3개 대각선으로 n-2개 삼각형을 만들어 n각형 외각의 합 360도를 유도하는 M1-RPM-195 빈칸형이다.",
+          "problemType": "대각선 분할(n-3, n-2)과 내각+외각=180n 관계로부터 외각의 합 360도를 도출하는 다각형 각 설명 템플릿이다.",
+          "difficulty": "n-3과 n-2의 혼동 및 180도*n - 180도*(n-2)=360도 식 전개 빈칸 네 개를 함께 맞추므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「한 꼭짓점 $A$에서 그을 수 있는 대각선」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-195"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 11,
+      "sourceOrdinal": 11,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-POLYGON_CIRCLE",
+        "subUnit": "다각형과 원",
+        "conceptClusterKey": "POLYGON_CIRCLE",
+        "problemTypeKey": "PT_M1_POLYGON_ANGLE_AND_COUNT",
+        "templateKey": "TPL_M1_POLYGON_ANGLE_AND_COUNT_DIAGONAL_FORMULA",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 11,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 11,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-POLYGON_CIRCLE: 정십육각형의 한 꼭짓점에서 그을 수 있는 대각선",
+          "curriculum": "M1-RPM-198: 정16각형의 연속한 네 꼭짓점 A, B, C, D에서 나오는 대각선 13*4=52개 중 중복 3개를 빼 49개를 세는 M1-RPM-198 유형이다.",
+          "problemType": "한 꼭짓점 대각선 (16-3)=13의 4배에서 네 꼭짓점 내부 대각선 AC, AD, BD 3개를 빼는 다각형 대각선 계수 유형이다.",
+          "difficulty": "이웃변 AB, BC, CD를 제외하고 내부에서 2번 세어지는 대각선 AC, AD, BD 3개를 정확히 제외해야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「정십육각형의 일부분이다」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「중복된 대각선은 $\\overline{AC}$, $\\overline{AD}$, $\\overline{BD}$」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-198"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 12,
+      "sourceOrdinal": 12,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "subUnit": "입체도형의 측정",
+        "conceptClusterKey": "SOLID_FIGURE_MEASURE",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_COMPOSITE_SURFACE",
+        "crossConceptKeys": [
+          "CC_CIRCLE_SECTOR_AREA"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 12,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 12,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-07 / M1-07-SOLID_FIGURE_MEASURE: 전체 구의 부피의 $\\dfrac{3}{4}$가 $125\\pi\\,\\mathrm{cm}^3$",
+          "curriculum": "M1-RPM-219: 1/4이 잘린 구의 부피 125 pi로부터 반지름 r=5를 구한 뒤 곡면 75 pi와 반원 단면 2개 25 pi를 합해 100 pi를 얻는 M1-RPM-219 문항이다.",
+          "problemType": "부피 125 pi cm^3에서 r=5를 역산하고 남은 구면 넓이 75 pi와 반원 단면 25 pi를 합산해 100 pi를 구하는 입체 겉넓이 복합형이다.",
+          "difficulty": "부피 125 pi에서 r=5를 구하는 역산 과정과 잘린 두 반원 단면(원 1개분 25 pi)을 빠뜨리지 않고 더해야 해 난이도 4이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_CIRCLE_SECTOR_AREA: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "ENGINE_CAPABILITY_PENDING",
+          "problemReason": "그림의 값·모양을 읽어야 풀리나(「구의 $\\frac{1}{4}$을 잘라내고 남은 입체도형」), 공용 엔진 단색 변환 해시 불일치(problem-mono.mjs COMPOSITE_PANEL_SVG_MISMATCH)로 인해 ENGINE_CAPABILITY_PENDING 상태다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「반지름이 $5\\,\\mathrm{cm}$인 반원 $2$개의 넓이」).",
+          "note": "SPHERE THREE_QUARTERS monochrome triggers shared-engine problem-mono.mjs COMPOSITE_PANEL_SVG_MISMATCH"
+        },
+        "rpmPrimaryRecordId": "M1-RPM-219"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 13,
+      "sourceOrdinal": 13,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "subUnit": "입체도형의 측정",
+        "conceptClusterKey": "SOLID_FIGURE_MEASURE",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_COMPOSITE_VOLUME_SUM",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 13,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 13,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-07 / M1-07-SOLID_FIGURE_MEASURE: 위에서부터 반지름이 $6\\,\\mathrm{cm}$인 반구",
+          "curriculum": "M1-RPM-220: 회전축 l 기준 반구(r=6), 원기둥(r=6, h=5), 원뿔(r=6, h=4) 회전체의 부피 144 pi + 180 pi + 48 pi = 372 pi를 구하는 M1-RPM-220 유형이다.",
+          "problemType": "반구(144 pi)·원기둥(180 pi)·원뿔(48 pi) 3단으로 회전체를 분해 합산해 372 pi cm^3를 구하는 회전체 부피 합 유형이다.",
+          "difficulty": "반구(144 pi), 원기둥(180 pi), 원뿔(48 pi) 부피 공식 3종을 정확히 계산해 372 pi cm^3로 합해야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 평면도형을 직선 $l$을 회전축으로」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「반구, 밑면의 반지름이 $6\\,\\mathrm{cm}$이고 높이가 $5\\,\\mathrm{cm}$인 원기둥」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-220"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 14,
+      "sourceOrdinal": 14,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "subUnit": "입체도형의 측정",
+        "conceptClusterKey": "SOLID_FIGURE_MEASURE",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_FRUSTUM_SURFACE",
+        "crossConceptKeys": [
+          "CC_TRAPEZOID"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 14,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 14,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-07 / M1-07-SOLID_FIGURE_MEASURE: 아랫면은 한 변의 길이가 $8\\,\\mathrm{cm}$인 정사각형",
+          "curriculum": "M1-RPM-215: 밑면 8x8, 수면 2x2, 옆면 사다리꼴 높이 5인 사각뿔대 컵에서 수면을 뺀 물 접촉 겉넓이 64+100=164를 구하는 M1-RPM-215 유형이다.",
+          "problemType": "물에 닿는 아랫면(64)과 4개의 사다리꼴 옆면((2+8)*5/2 * 4 = 100)만 더하고 수면 윗면(4)을 제외하는 사각뿔대 겉넓이 유형이다.",
+          "difficulty": "그림에서 8, 2, 5 치수를 읽은 뒤 수면인 윗면 4cm^2를 제외해야 하는 실생활 조건 판단 때문에 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 제외 이 있다).",
+          "crossConcept": "CC_TRAPEZOID: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「물이 채워진 부분의 모양이 사각뿔대가 되었다」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「물에 닿는 아랫면과 $4$개의 사다리꼴 모양의 옆면」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-215"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 15,
+      "sourceOrdinal": 15,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "conceptClusterKey": "DATA_INTERPRETATION",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_RELATIVE_FREQUENCY_RATIO",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 15,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 15,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-08 / M1-08-DATA_INTERPRETATION: 상대도수는 $\\dfrac{\\text{(그 계급의 도수)}}{\\text{(도수의 총합)}}$",
+          "curriculum": "M1-RPM-229: 도수분포표에서 도수 총합 50명과 160~180cm 계급 도수 9명으로 상대도수 9/50=0.18을 구하는 M1-RPM-229 기본형이다.",
+          "problemType": "표에 제시된 도수 9와 총도수 50의 비를 소수로 환산하는 상대도수 비율 기본 유형이다.",
+          "difficulty": "상대도수 정의 9/50=0.18을 한 번의 나눗셈으로 구하는 기초 문항이므로 난이도 1이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-229"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 16,
+      "sourceOrdinal": 16,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "conceptClusterKey": "DATA_INTERPRETATION",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY_FROM_RELATIVE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 16,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 16,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-08 / M1-08-DATA_INTERPRETATION: 상대도수의 총합은 항상 $1$이므로",
+          "curriculum": "M1-RPM-229-S2P-DEF2: 1반(25명)과 2반(40명) 도수·상대도수 표에서 (A)=9/25=0.36, (B)=1, (C)=40*0.2=8을 구하는 M1-RPM-229-S2P-DEF2 유형이다.",
+          "problemType": "상대도수의 총합 (B)=1 성질과 도수=총도수*상대도수 관계로 1반 25명 중 (A)=0.36과 2반 40명 중 (C)=8을 채우는 복합형이다.",
+          "difficulty": "두 학급(25명, 40명)의 열을 헷갈리지 않고 (A)=0.36, (B)=1, (C)=8을 각각 구해 (B)-(A)+(C)=8.64를 계산하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-229-S2P-DEF2"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 17,
+      "sourceOrdinal": 17,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "conceptClusterKey": "DATA_INTERPRETATION",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_CORE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 17,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 17,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-08 / M1-08-DATA_INTERPRETATION: 상대도수는 $\\dfrac{\\text{도수}}{\\text{도수의 총합}}$이므로",
+          "curriculum": "M1-RPM-229: 상대도수의 정의와 범위(0~1), 합(1), 도수 총합이 다른 집단 비교 원리를 5선지로 확인하는 M1-RPM-229 개념 판별형이다.",
+          "problemType": "각 계급의 상대도수 범위 0 이상 1 이하와 총합 1 성질로부터 도수 총합이 다르면 상대도수도 다름을 판별하는 개념 유형이다.",
+          "difficulty": "상대도수의 기본 성질 5가지를 읽고 명백한 오개념인 선지 ④를 바로 구분하므로 난이도 1이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-229"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 18,
+      "sourceOrdinal": 18,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_ORGANIZATION",
+        "subUnit": "자료의 정리",
+        "conceptClusterKey": "DATA_ORGANIZATION",
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_MISSING_FREQUENCY",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "medium",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 18,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 18,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-08 / M1-08-DATA_ORGANIZATION: 그래프에서 보이는 네 계급의 학생 수는 차례로",
+          "curriculum": "M1-RPM-231: 40명 히스토그램 중 보이는 2+5+7+4=18명과 30%(12명) 조건으로 65~70kg 계급 도수 10명을 역산하는 M1-RPM-231 유형이다.",
+          "problemType": "히스토그램의 보이는 막대를 읽고 백분율 30%=12명을 이용해 나머지 미상 계급 도수 10명을 구하는 누락 도수 역산형이다.",
+          "difficulty": "그래프에서 4개 막대 도수(2,5,7,4)를 정확히 읽고 30%인 12명을 전체 40명에서 함께 빼는 다단계 역산으로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「찢어진 것이다」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「그래프에서 보이는 네 계급의 학생 수는」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-231"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 19,
+      "sourceOrdinal": 19,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "conceptClusterKey": "DATA_INTERPRETATION",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_GROUP_COUNT_COMPARISON",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 19,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 19,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-08 / M1-08-DATA_INTERPRETATION: 학교 $B$의 $40$분 이상 $50$분 미만인 계급의 상대도수",
+          "curriculum": "M1-RPM-232: A=1.2B와 B의 40~50분 상대도수 0.32(80명)로부터 B=250명, A=300명을 구해 20~30분 도수 차 84-40=44명을 찾는 M1-RPM-232 유형이다.",
+          "problemType": "상대도수 다각형에서 두 집단의 비율 1.2배와 한 계급 도수로 총도수를 각각 복원해 도수 차를 비교하는 유형이다.",
+          "difficulty": "상대도수 그래프 2개에서 3개의 값(0.32, 0.28, 0.16)을 읽어 나눗셈(80/0.32=250)과 곱셈(300*0.28, 250*0.16)을 수행하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그래프는 두 학교 $A$, $B$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「그래프에서 학교 $B$의 $40$분 이상」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-232"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 20,
+      "sourceOrdinal": 20,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_INTERPRETATION",
+        "subUnit": "자료의 해석",
+        "conceptClusterKey": "DATA_INTERPRETATION",
+        "problemTypeKey": "PT_M1_CENTRAL_TENDENCY",
+        "templateKey": "TPL_M1_CENTRAL_TENDENCY_CONSTRAINT_RECONSTRUCTION",
+        "crossConceptKeys": [
+          "CC_FREQUENCY_DISTRIBUTION_TABLE"
+        ],
+        "conditionKeys": [
+          "COND_NATURAL_NUMBER",
+          "COND_RANGE"
+        ],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 20,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 20,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-08 / M1-08-DATA_INTERPRETATION: 네 계급의 도수를 차례로",
+          "curriculum": "M1-RPM-223: 50명 표에서 a<0.2<b<c, 중앙값 38.5, 유일 최빈값 39점(9명 이상) 조건으로 도수 (9,10,15,16)을 유일 결정해 a+b=0.48을 얻는 M1-RPM-223 심화형이다.",
+          "problemType": "50명 자료의 대소 부등식과 중앙값 38.5, 최빈값 39 제약으로 미정 계급 도수를 정수 부정방정식으로 좁혀 푸는 대표값 역산 유형이다.",
+          "difficulty": "중앙값 38.5점(25·26번째)과 최빈값 39점(9명 이상)으로부터 누적도수 부등식 2(24-u)<=39-u를 이끌어 u=9를 확정하므로 난이도 4이다.",
+          "condition": "COND_NATURAL_NUMBER, COND_RANGE: 20번 문항의 제약 자연수, 유일성 조건을 반영했다.",
+          "crossConcept": "CC_FREQUENCY_DISTRIBUTION_TABLE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-223"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 21,
+      "sourceOrdinal": 21,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-06",
+        "standardUnit": "평면도형의 성질",
+        "subUnitKey": "M1-06-POLYGON_CIRCLE",
+        "subUnit": "다각형과 원",
+        "conceptClusterKey": "POLYGON_CIRCLE",
+        "problemTypeKey": "PT_M1_TRIANGLE_ANGLE_CHASE",
+        "templateKey": "TPL_M1_TRIANGLE_ANGLE_CHASE_CHAINED_ISOSCELES",
+        "crossConceptKeys": [
+          "CC_ISOSCELES_TRIANGLE"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 21,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 21,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-06 / M1-06-POLYGON_CIRCLE: $\\triangle ABD$는 이등변삼각형이다",
+          "curriculum": "M1-RPM-197: BD=AD=AC인 연쇄 이등변삼각형에서 밑각 x와 외각 2x를 추적해 x+(180-4x)=84로부터 ∠ADC=64도를 구하는 M1-RPM-197 서술형이다.",
+          "problemType": "변 AD, BD, AC 길이가 같은 이등변삼각형 성질과 ∠BAC = 84 조건을 결합해 ∠ADC 크기를 추적하는 각 계산 유형이다.",
+          "difficulty": "세 변 BD=AD=AC가 같다는 그림 조건으로 x, 2x, 180-4x를 세워 84도 방정식을 풀어야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_ISOSCELES_TRIANGLE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림에서 $\\angle BAC=84^\\circ$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「그림에서 $\\overline{AD}=\\overline{BD}$이므로」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-197"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 22,
+      "sourceOrdinal": 22,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-07",
+        "standardUnit": "입체도형의 성질",
+        "subUnitKey": "M1-07-SOLID_FIGURE_MEASURE",
+        "subUnit": "입체도형의 측정",
+        "conceptClusterKey": "SOLID_FIGURE_MEASURE",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_DIFFERENCE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 22,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 22,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-07 / M1-07-SOLID_FIGURE_MEASURE: 바깥 원기둥의 부피는",
+          "curriculum": "M1-RPM-219: 외반지름 12cm, 내반지름 4cm, 높이 25cm인 속 빈 원기둥(큐드럼)의 부피 3200 pi를 분당 160 pi로 나누어 20분을 구하는 M1-RPM-219 서술형이다.",
+          "problemType": "바깥 원기둥 부피 3600 pi에서 구멍 원기둥 부피 400 pi를 뺀 뒤 유량 160 pi로 시간을 구하는 원기둥 부피 차 유형이다.",
+          "difficulty": "두 원기둥 부피 차 (144-16)*25pi=3200pi를 구해 160pi로 나누는 단순 서술형이므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「큐드럼의 모양이 아래와 같을 때」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「바깥 원기둥의 부피에서 가운데 빈 원기둥」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-219"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 23,
+      "sourceOrdinal": 23,
+      "before": null,
+      "after": {
+        "standardCourse": "중1 수학",
+        "curriculum": "2022",
+        "courseKey": "M1-2",
+        "standardUnitKey": "M1-08",
+        "standardUnit": "자료의 정리와 해석",
+        "subUnitKey": "M1-08-DATA_ORGANIZATION",
+        "subUnit": "자료의 정리",
+        "conceptClusterKey": "DATA_ORGANIZATION",
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_CUMULATIVE_CUTOFF",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 23,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m1/2final/26_왕운중_2학기_기말_중1_기출.js",
+          "sourceQid": 23,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M1-08 / M1-08-DATA_ORGANIZATION: 도수분포다각형에서 각 계급의 도수를",
+          "curriculum": "M1-RPM-231: 12~24초 구간 도수분포다각형(2,9,7,6,4,2)에서 느린 4번째(20~22), 전체 30명, 빠른 5번째 상대도수 0.3을 구하는 M1-RPM-231 소문항 묶음형이다.",
+          "problemType": "다각형 각 계급의 도수를 읽어 총합 30명과 양 끝 누적 순위 및 상대도수 9/30=0.3을 답하는 도수분포다각형 판독 유형이다.",
+          "difficulty": "기록이 느린 순서(큰 값 쪽)와 빠른 순서(작은 값 쪽)의 방향을 구분해 30명의 순위와 상대도수 0.3을 읽으므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 순서 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「나타낸 도수분포다각형이다. 그래프를 보고」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「각 계급의 도수를 차례로 읽으면」)."
+        },
+        "rpmPrimaryRecordId": "M1-RPM-231"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    }
+  ]
+}

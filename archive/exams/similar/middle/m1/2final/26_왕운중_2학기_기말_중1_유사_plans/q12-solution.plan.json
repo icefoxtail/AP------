@@ -1,0 +1,34 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "SPHERE",
+      "radius": 5,
+      "names": {
+        "center": "O"
+      },
+      "cut": {
+        "kind": "THREE_QUARTERS",
+        "axis": "Y",
+        "rightAngle": true
+      }
+    }
+  ],
+  "dims": [
+    {
+      "radius": "center",
+      "half": "+X"
+    }
+  ],
+  "caption": "구의 1/4을 잘라낸 입체도형에서 구한 반지름 5cm와 두 반원 단면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "radius 5cm solved from volume 125pi cm^3"
+    }
+  ],
+  "newVisualInformation": [
+    "반지름 5cm 표시"
+  ]
+}

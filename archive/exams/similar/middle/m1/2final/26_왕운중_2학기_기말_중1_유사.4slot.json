@@ -1,0 +1,1227 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m1/2final/26_왕운중_2학기_기말_중1_유사.js",
+  "sourceGitBlobSha": "ca6aeb4f1c9b656733ac202d767c5b0cb27add14",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "similar-import-draft",
+    "at": "2026-12-01"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "note": "단일 모델 초안(UNREVIEWED). 인용은 check-judgment 로 원문 포함을 확인했다."
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "다음 오각형에서"
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "그림에 주어진 네 내각"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\angle x$의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "오각형의 내각의 크기의 합은 $(5-2)\\times180^\\circ=540^\\circ$",
+            "evidenceType": "IMPLIED",
+            "justification": "다각형 내각의 크기의 합 공식을 적용해 540도를 계산함"
+          },
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "따라서 $x=540^\\circ-435^\\circ=105^\\circ$",
+            "evidenceType": "IMPLIED",
+            "justification": "내각의 총합 등식에서 x를 이항하여 구함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "1번 문항 지문과 그림에서 주어진 다각형, 내각 대상을 추출했다.",
+        "goal": "1번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "1번 풀이 과정(공식, 등식의성질)을 근거로 방법 칸을 정했다.",
+        "condition": "1번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "외각",
+            "src": "solution",
+            "quote": "네 외각의 크기의 합"
+          },
+          {
+            "term": "내각",
+            "src": "solution",
+            "quote": "한 꼭짓점에서 내각과 외각"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\angle x$의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "성질",
+            "src": "solution",
+            "quote": "외각의 크기의 합은 $360^\\circ$",
+            "evidenceType": "IMPLIED",
+            "justification": "다각형의 외각의 크기의 합이 360도인 성질을 적용함"
+          },
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "$x=180^\\circ-85^\\circ=95^\\circ$",
+            "evidenceType": "IMPLIED",
+            "justification": "평각 180도 관계식에서 x를 구함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "2번 문항 지문과 그림에서 주어진 외각, 내각 대상을 추출했다.",
+        "goal": "2번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "2번 풀이 과정(성질, 등식의성질)을 근거로 방법 칸을 정했다.",
+        "condition": "2번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "부채꼴",
+            "src": "stem",
+            "quote": "중심각의 크기가 $45^\\circ$이고, 넓이가 $\\frac{9}{2}\\pi\\,\\mathrm{cm}^2$인 부채꼴"
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "중심각의 크기가 $45^\\circ$"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 $\\frac{9}{2}\\pi\\,\\mathrm{cm}^2$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\frac{x}{y}$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "부채꼴의 넓이 공식에 중심각 $45^\\circ$를 대입",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "회전이동",
+            "src": "solution",
+            "quote": "두 반지름과 한 호가 차례로 직선에 닿으므로",
+            "evidenceType": "IMPLIED",
+            "justification": "부채꼴이 직선 위를 3바퀴 회전 이동할 때 닿는 변과 호의 합을 계산함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "3번 문항 지문과 그림에서 주어진 부채꼴, 중심각, 넓이 대상을 추출했다.",
+        "goal": "3번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "3번 풀이 과정(공식, 회전이동)을 근거로 방법 칸을 정했다.",
+        "condition": "3번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "정다면체",
+            "src": "stem",
+            "quote": "정사각형인 정다면체는 1개뿐이다"
+          },
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "면의 모양이 정사각형인"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "잘못 설명한 학생을 모두 고르면?"
+          }
+        ],
+        "method": [
+          {
+            "term": "성질",
+            "src": "solution",
+            "quote": "한 꼭짓점에 모이는 정다각형의 내각의 합이 $360^\\circ$보다 작아야",
+            "evidenceType": "IMPLIED",
+            "justification": "정다면체의 성립 조건(모이는 면 3개 이상, 내각의 합 < 360도)으로 5개 발언을 점검함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "경계조건",
+            "src": "solution",
+            "quote": "$360^\\circ$ 이하가 아니라 $360^\\circ$ 미만이어야"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "4번 문항 지문과 그림에서 주어진 정다면체, 정사각형 대상을 추출했다.",
+        "goal": "4번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "4번 풀이 과정(성질)을 근거로 방법 칸을 정했다.",
+        "condition": "4번 문항의 제약 경계조건 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔대",
+            "src": "solution",
+            "quote": "[ㄱ]은 오각뿔대이므로"
+          },
+          {
+            "term": "각기둥",
+            "src": "solution",
+            "quote": "[ㄴ]은 육각기둥이므로"
+          },
+          {
+            "term": "각뿔",
+            "src": "solution",
+            "quote": "[ㄷ]은 칠각뿔이므로"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "설명으로 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "모서리 $6\\times3=18$개",
+            "evidenceType": "IMPLIED",
+            "justification": "n각뿔대(3n), n각기둥(3n), n각뿔(2n)의 면·모서리·꼭짓점 공식으로 개수를 셈"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "5번 문항 지문과 그림에서 주어진 각뿔대, 각기둥, 각뿔 대상을 추출했다.",
+        "goal": "5번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "5번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "5번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "제시된 원 $O$에서"
+          },
+          {
+            "term": "중심각",
+            "src": "stem",
+            "quote": "현의 길이는 중심각의 크기"
+          },
+          {
+            "term": "현",
+            "src": "stem",
+            "quote": "$\\overline{AB}=\\overline{BC}=\\overline{CD}$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "추론",
+            "src": "stem",
+            "quote": "빈칸 (가)~(라)에 들어갈 내용이"
+          }
+        ],
+        "method": [
+          {
+            "term": "성질",
+            "src": "solution",
+            "quote": "한 원에서 중심각의 크기가 같으면 대응하는 호의 길이와 현의 길이가 각각 같다",
+            "evidenceType": "IMPLIED",
+            "justification": "중심각 35도 세 개의 합과 호·현의 성질을 적용함"
+          },
+          {
+            "term": "부등식의성질",
+            "src": "solution",
+            "quote": "$\\overline{AD}<\\overline{AC}+\\overline{CD}<\\overline{AB}+\\overline{BC}+\\overline{CD}=3\\overline{AB}$",
+            "evidenceType": "IMPLIED",
+            "justification": "삼각형 두 변의 합 부등식을 연쇄 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "6번 문항 지문과 그림에서 주어진 원, 중심각, 현 대상을 추출했다.",
+        "goal": "6번 문항 발문이 묻는 추론 목표를 확인했다.",
+        "method": "6번 풀이 과정(성질, 부등식의성질)을 근거로 방법 칸을 정했다.",
+        "condition": "6번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정육각형",
+            "src": "stem",
+            "quote": "한 변의 길이가 $6$인 정육각형"
+          },
+          {
+            "term": "정삼각형",
+            "src": "stem",
+            "quote": "색칠한 정삼각형 한 개의 넓이"
+          },
+          {
+            "term": "부채꼴",
+            "src": "solution",
+            "quote": "중심각의 크기가 $60^\\circ$인 부채꼴의 넓이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a-b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "등적변형",
+            "src": "solution",
+            "quote": "꽃잎 모양 $1$개는 이 부채꼴 $2$개에서 정삼각형 $2$개를 뺀 부분",
+            "evidenceType": "IMPLIED",
+            "justification": "꽃잎 영역을 부채꼴 2개와 정삼각형 2개의 차인 활꼴 2개로 분할 재구성함"
+          },
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "$\\pi\\times6^2\\times\\dfrac{60}{360}=6\\pi$",
+            "evidenceType": "IMPLIED",
+            "justification": "중심각 60도 부채꼴 넓이 공식을 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "7번 문항 지문과 그림에서 주어진 정육각형, 정삼각형, 부채꼴 대상을 추출했다.",
+        "goal": "7번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "7번 풀이 과정(등적변형, 공식)을 근거로 방법 칸을 정했다.",
+        "condition": "7번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "옳은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "반원",
+            "src": "stem",
+            "quote": "지름인 반원 $O$에서"
+          },
+          {
+            "term": "호",
+            "src": "stem",
+            "quote": "$\\overset{\\frown}{AP}$와 $\\overset{\\frown}{QB}$의 길이가 같은"
+          },
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "$\\triangle OPQ$는 이등변삼각형"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "그림에 대한 설명으로 옳은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "비례배분",
+            "src": "solution",
+            "quote": "$\\angle POQ=180^\\circ\\times\\dfrac{4}{3+4+3}=72^\\circ$",
+            "evidenceType": "IMPLIED",
+            "justification": "반원 180도를 호의 길이 비 3:4:3으로 비례배분함"
+          },
+          {
+            "term": "성질",
+            "src": "solution",
+            "quote": "$\\overline{OP}=\\overline{OQ}$이므로 $\\triangle OPQ$는 이등변삼각형",
+            "evidenceType": "IMPLIED",
+            "justification": "이등변삼각형의 두 밑각이 같음을 적용해 54도를 도출함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "8번 문항 지문과 그림에서 주어진 반원, 호, 이등변삼각형 대상을 추출했다.",
+        "goal": "8번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "8번 풀이 과정(비례배분, 성질)을 근거로 방법 칸을 정했다.",
+        "condition": "8번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "다음 사다리꼴 $ABCD$에서"
+          },
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "$1$회전시켜 만들어진 회전체"
+          },
+          {
+            "term": "단면",
+            "src": "stem",
+            "quote": "자를 때 생기는 단면의 넓이"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "단면의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "회전이동",
+            "src": "solution",
+            "quote": "선대칭인 등변사다리꼴이다",
+            "evidenceType": "IMPLIED",
+            "justification": "회전체의 회전축 포함 단면이 원래 도형의 선대칭 합동 2배임을 이용함"
+          },
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "따라서 단면의 넓이는",
+            "evidenceType": "IMPLIED",
+            "justification": "등변사다리꼴 넓이 공식을 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "9번 문항 지문과 그림에서 주어진 사다리꼴, 회전체, 단면 대상을 추출했다.",
+        "goal": "9번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "9번 풀이 과정(회전이동, 공식)을 근거로 방법 칸을 정했다.",
+        "condition": "9번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "빈칸 채우기",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "src": "stem",
+            "quote": "$n$각형의 외각의 크기의 합"
+          },
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "그을 수 있는 대각선은 모두"
+          }
+        ],
+        "goal": [
+          {
+            "term": "추론",
+            "src": "stem",
+            "quote": "빈칸 (가)~(라)에 알맞은 식 또는 수를"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "그을 수 있는 대각선의 개수는 자기 자신과 이웃한 두 꼭짓점을 제외한 $n-3$개",
+            "evidenceType": "IMPLIED",
+            "justification": "한 꼭짓점 대각선 수 n-3, 삼각형 수 n-2, 내각 합 180*(n-2) 공식을 연쇄 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "10번 문항 지문과 그림에서 주어진 다각형, 대각선 대상을 추출했다.",
+        "goal": "10번 문항 발문이 묻는 추론 목표를 확인했다.",
+        "method": "10번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "10번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정다각형",
+            "src": "stem",
+            "quote": "정십육각형의 일부분"
+          },
+          {
+            "term": "꼭짓점",
+            "src": "stem",
+            "quote": "네 꼭짓점 $A$, $B$, $C$, $D$"
+          },
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "양 끝점으로 하는 대각선의 개수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "대각선의 개수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "포함배제의원리",
+            "src": "solution",
+            "quote": "$2$번씩 중복하여 세어진다",
+            "evidenceType": "IMPLIED",
+            "justification": "4개 꼭짓점 각각의 13개 대각선 합 52에서 양 끝점이 모두 속한 3개를 중복 제거함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "11번 문항 지문과 그림에서 주어진 정다각형, 꼭짓점, 대각선 대상을 추출했다.",
+        "goal": "11번 문항 발문이 묻는 개수 목표를 확인했다.",
+        "method": "11번 풀이 과정(포함배제의원리)을 근거로 방법 칸을 정했다.",
+        "condition": "11번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "구",
+            "src": "stem",
+            "quote": "구의 $\\frac{1}{4}$을 잘라내고"
+          },
+          {
+            "term": "부피",
+            "src": "stem",
+            "quote": "부피가 $125\\pi\\,\\mathrm{cm}^3$"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "이 입체도형의 겉넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "$\\dfrac{4}{3}\\pi r^3\\times\\dfrac{3}{4}=\\pi r^3=125\\pi$",
+            "evidenceType": "IMPLIED",
+            "justification": "구의 부피 공식과 겉넓이 공식을 차례로 적용해 r=5 및 100pi를 계산함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "12번 문항 지문과 그림에서 주어진 구, 부피 대상을 추출했다.",
+        "goal": "12번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "12번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "12번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "회전체",
+            "src": "stem",
+            "quote": "직선 $l$을 회전축으로 하여 $1$회전"
+          },
+          {
+            "term": "원기둥",
+            "src": "solution",
+            "quote": "높이가 $5\\,\\mathrm{cm}$인 원기둥"
+          },
+          {
+            "term": "원뿔",
+            "src": "solution",
+            "quote": "높이가 $4\\,\\mathrm{cm}$인 원뿔"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "입체도형의 부피는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "회전이동",
+            "src": "solution",
+            "quote": "직선 $l$을 회전축으로 하여 $1$회전시키면",
+            "evidenceType": "IMPLIED",
+            "justification": "단면 도형을 회전축 둘레로 회전시켜 세 기본 입체로 분해함"
+          },
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "반구의 부피는",
+            "evidenceType": "IMPLIED",
+            "justification": "반구·원기둥·원뿔 부피 공식으로 144pi, 180pi, 48pi를 합함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "13번 문항 지문과 그림에서 주어진 회전체, 원기둥, 원뿔 대상을 추출했다.",
+        "goal": "13번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "13번 풀이 과정(회전이동, 공식)을 근거로 방법 칸을 정했다.",
+        "condition": "13번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "각뿔대",
+            "src": "stem",
+            "quote": "모양이 사각뿔대가 되었다"
+          },
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "밑면이 정사각형이고"
+          },
+          {
+            "term": "사다리꼴",
+            "src": "solution",
+            "quote": "$4$개의 사다리꼴 모양의 옆면"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "색이 변한 부분의 넓이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "사다리꼴이므로 넓이는",
+            "evidenceType": "IMPLIED",
+            "justification": "정사각형 밑넓이 64와 사다리꼴 4개 옆넓이 100을 계산해 합산함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "solution",
+            "quote": "수면 부분은 종이가 없으므로 제외한다"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "14번 문항 지문과 그림에서 주어진 각뿔대, 정사각형, 사다리꼴 대상을 추출했다.",
+        "goal": "14번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "14번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "14번 문항의 제약 제외 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포표",
+            "src": "stem",
+            "quote": "다음과 같은 도수분포표에서"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "계급의 도수가 $9$명이다"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "계급의 상대도수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "상대도수는 $\\dfrac{\\text{(그 계급의 도수)}}{\\text{(도수의 총합)}}$",
+            "evidenceType": "IMPLIED",
+            "justification": "상대도수 정의식을 이용해 9/50=0.18을 구함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "15번 문항 지문과 그림에서 주어진 도수분포표, 도수 대상을 추출했다.",
+        "goal": "15번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "15번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "15번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "도수와 상대도수의 분포표"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "1반 전체 학생 수는 $25$명이므로"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$(B)-(A)+(C)$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "$(A)=\\dfrac{9}{25}=0.36$",
+            "evidenceType": "IMPLIED",
+            "justification": "상대도수 공식과 상대도수 합=1 성질을 두 학급에 각각 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "16번 문항 지문과 그림에서 주어진 상대도수, 도수 대상을 추출했다.",
+        "goal": "16번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "16번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "16번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포표",
+            "src": "stem",
+            "quote": "도수분포표와 상대도수에 대한"
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "상대도수에 대한 설명으로"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "설명으로 옳지 않은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "성질",
+            "src": "solution",
+            "quote": "상대도수의 총합은 도수의 총합과 무관하게 항상 $1$",
+            "evidenceType": "IMPLIED",
+            "justification": "상대도수 정의 및 총합·비교 성질로 선지 ①~⑤ 참거짓을 가림"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "17번 문항 지문과 그림에서 주어진 도수분포표, 상대도수 대상을 추출했다.",
+        "goal": "17번 문항 발문이 묻는 판정 목표를 확인했다.",
+        "method": "17번 풀이 과정(성질)을 근거로 방법 칸을 정했다.",
+        "condition": "17번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "히스토그램",
+            "src": "stem",
+            "quote": "나타낸 히스토그램인데 그 일부가"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "보이는 네 계급의 학생 수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "미만인 학생 수는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "등식의성질",
+            "src": "solution",
+            "quote": "$40-(18+12)=10$명",
+            "evidenceType": "IMPLIED",
+            "justification": "총도수 40에서 알려진 네 계급 합 18과 30%인 12를 차감함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "18번 문항 지문과 그림에서 주어진 히스토그램, 도수 대상을 추출했다.",
+        "goal": "18번 문항 발문이 묻는 개수 목표를 확인했다.",
+        "method": "18번 풀이 과정(등식의성질)을 근거로 방법 칸을 정했다.",
+        "condition": "18번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포다각형",
+            "src": "stem",
+            "quote": "상대도수의 분포를 나타낸"
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "상대도수의 분포를 나타낸"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "학생 수의 차는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "$80\\div0.32=250$명",
+            "evidenceType": "IMPLIED",
+            "justification": "총도수=도수/상대도수와 도수=총도수*상대도수를 차례로 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "19번 문항 지문과 그림에서 주어진 도수분포다각형, 상대도수 대상을 추출했다.",
+        "goal": "19번 문항 발문이 묻는 개수 목표를 확인했다.",
+        "method": "19번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "19번 문항(객관식)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "상대도수의 분포표이다"
+          },
+          {
+            "term": "중앙값",
+            "src": "stem",
+            "quote": "중앙값은 $38.5$점이다"
+          },
+          {
+            "term": "최빈값",
+            "src": "stem",
+            "quote": "최빈값은 $39$점으로 유일하고"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$a+b$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "부등식의성질",
+            "src": "solution",
+            "quote": "즉 $u\\ge9$이다",
+            "evidenceType": "IMPLIED",
+            "justification": "누적도수 조건 u+v>=24와 계급대소 v<w를 연립 부등식으로 풀어 u=9를 확정함"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "누적도수 $u+10+v\\ge34$",
+            "evidenceType": "IMPLIED",
+            "justification": "26~34번째 자료가 모두 39점이어야 하는 조건에서 도수 순서쌍을 한정함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "점수는 모두 자연수이다"
+          },
+          {
+            "term": "유일성",
+            "src": "stem",
+            "quote": "최빈값은 $39$점으로 유일하고"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "20번 문항 지문과 그림에서 주어진 상대도수, 중앙값, 최빈값 대상을 추출했다.",
+        "goal": "20번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "20번 풀이 과정(부등식의성질, 경우분류)을 근거로 방법 칸을 정했다.",
+        "condition": "20번 문항의 제약 자연수, 유일성 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "$\\triangle ABD$는 이등변삼각형"
+          },
+          {
+            "term": "외각",
+            "src": "solution",
+            "quote": "삼각형의 한 외각의 성질"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "$\\angle ADC$의 크기를 구하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "$x+(180^\\circ-4x)=84^\\circ$",
+            "evidenceType": "IMPLIED",
+            "justification": "이등변삼각형 밑각 x로 ∠DAC=180-4x를 세워 ∠BAC=84도 방정식을 품"
+          },
+          {
+            "term": "성질",
+            "src": "solution",
+            "quote": "$\\angle ADC=\\angle ABD+\\angle BAD=2x$",
+            "evidenceType": "IMPLIED",
+            "justification": "이등변삼각형 밑각과 외각 성질을 연쇄 적용함"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "21번 문항 지문과 그림에서 주어진 이등변삼각형, 외각 대상을 추출했다.",
+        "goal": "21번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "21번 풀이 과정(일차방정식, 성질)을 근거로 방법 칸을 정했다.",
+        "condition": "21번 문항(서술형)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "원기둥",
+            "src": "solution",
+            "quote": "바깥 원기둥의 부피에서"
+          },
+          {
+            "term": "부피",
+            "src": "solution",
+            "quote": "물의 부피는 바깥 원기둥의 부피에서"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "몇 분이 걸리는지 구하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "바깥 원기둥의 부피는",
+            "evidenceType": "IMPLIED",
+            "justification": "두 원기둥 부피 공식 차로 빈 공간 부피 3200pi를 구하고 160pi로 나눔"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "22번 문항 지문과 그림에서 주어진 원기둥, 부피 대상을 추출했다.",
+        "goal": "22번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "22번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "22번 문항(서술형)에는 별도 특수 제한 조건이 없어 빈 배열로 둔다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "도수분포다각형",
+            "src": "stem",
+            "quote": "나타낸 도수분포다각형이다"
+          },
+          {
+            "term": "도수",
+            "src": "solution",
+            "quote": "각 계급의 도수를 차례로 읽으면"
+          },
+          {
+            "term": "상대도수",
+            "src": "stem",
+            "quote": "속하는 계급의 상대도수는?"
+          }
+        ],
+        "goal": [
+          {
+            "term": "값",
+            "src": "stem",
+            "quote": "다음 물음 (a)~(c)에 답하시오"
+          }
+        ],
+        "method": [
+          {
+            "term": "공식",
+            "src": "solution",
+            "quote": "상대도수는 $\\dfrac{9}{30}=0.3$",
+            "evidenceType": "IMPLIED",
+            "justification": "도수 총합 30과 누적도수로 계급 순위를 세고 상대도수를 계산함"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "solution",
+            "quote": "느린 순서로 $3$번째부터 $6$번째"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "given": "23번 문항 지문과 그림에서 주어진 도수분포다각형, 도수, 상대도수 대상을 추출했다.",
+        "goal": "23번 문항 발문이 묻는 값 목표를 확인했다.",
+        "method": "23번 풀이 과정(공식)을 근거로 방법 칸을 정했다.",
+        "condition": "23번 문항의 제약 순서 조건을 반영했다."
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      }
+    }
+  ]
+}
