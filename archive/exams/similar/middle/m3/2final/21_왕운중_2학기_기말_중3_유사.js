@@ -677,7 +677,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕운중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원호를 2 대 1로 나누는 점 P에서 중심 O로 보조반지름을 긋고 중심각 POB 40도와 원주각 PAB 20도를 비교한다.",
+    "solutionImageCaption": "해설 그림: 작은 호 AB는 120도이고 PB 호는 40도이므로 원주각 PAB는 20도이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -725,7 +730,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-076",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕운중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕운중_2학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "중심각 BOC 40도와 점 B에서 접선과 현이 이루는 각 CBD 20도를 함께 표시하고, 두 각의 2 대 1 관계를 보여 준다.",
+    "solutionImageCaption": "해설 그림: 반원의 2/9인 호 BC에 대한 중심각은 40도이며, 접현각 CBD는 20도이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

@@ -48,7 +48,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "같은 호 AB에 대한 중심각 70°가 원주각 35°의 두 배임을 표시한다.",
+    "solutionImageCaption": "해설 그림: 같은 호 AB에 대한 중심각 70°가 원주각 35°의 두 배임을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -96,7 +101,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "호의 길이는 원주각에 비례하므로 호 AB=5cm, 호 CD=10cm를 대조한다.",
+    "solutionImageCaption": "해설 그림: 호의 길이는 원주각에 비례하므로 호 AB=5cm, 호 CD=10cm를 대조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -144,7 +154,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "내접사각형의 맞은각 ∠D=75°와 삼각형 ACD의 ∠ACD=70°를 표시한다.",
+    "solutionImageCaption": "해설 그림: 내접사각형의 맞은각 ∠D=75°와 삼각형 ACD의 ∠ACD=70°를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -192,7 +207,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "두 호 AB, CD의 중심각이 각각 48°이고 교차 현의 각 ∠APB=48°임을 표시한다.",
+    "solutionImageCaption": "해설 그림: 두 호 AB, CD의 중심각이 각각 48°이고 교차 현의 각 ∠APB=48°임을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -240,7 +260,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "호 BC의 중심각 150°와 대응 원주각 ∠A=75°를 연결한다.",
+    "solutionImageCaption": "해설 그림: 호 BC의 중심각 150°와 대응 원주각 ∠A=75°를 연결한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -288,7 +313,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "접선과 현의 각 ∠BAT=45° 및 원주각 ∠ADB=45°를 함께 표시한다.",
+    "solutionImageCaption": "해설 그림: 접선과 현의 각 ∠BAT=45° 및 원주각 ∠ADB=45°를 함께 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -336,7 +366,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "두 접선 사이각 40°와 중심각 140°, 원주각 70°의 관계를 표시한다.",
+    "solutionImageCaption": "해설 그림: 두 접선 사이각 40°와 중심각 140°, 원주각 70°의 관계를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -384,7 +419,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "접현각 ∠BCT=60°와 직각삼각형의 ∠ACB=90°를 보여 준다.",
+    "solutionImageCaption": "해설 그림: 접현각 ∠BCT=60°와 직각삼각형의 ∠ACB=90°를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -432,7 +472,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "접점 E, D가 만드는 중심각 130°와 꼭짓점 C의 각 50°, 꼭짓점 A의 각 90°를 보여 준다.",
+    "solutionImageCaption": "해설 그림: 접점 E, D가 만드는 중심각 130°와 꼭짓점 C의 각 50°, 꼭짓점 A의 각 90°를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -480,7 +525,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "원 밖 할선의 각 20°와 원주각 ∠BDC=30°를 구별하고 2∠BDC=60°임을 설명한다.",
+    "solutionImageCaption": "해설 그림: 원 밖 할선의 각 20°와 원주각 ∠BDC=30°를 구별하고 2∠BDC=60°임을 설명한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -528,7 +578,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "호 AB와 CD의 중심각 60°, 90°에 따라 교차 현의 각 ∠APB=75°임을 표시한다.",
+    "solutionImageCaption": "해설 그림: 호 AB와 CD의 중심각 60°, 90°에 따라 교차 현의 각 ∠APB=75°임을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -997,7 +1052,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "아벨로스 내부에 직각삼각형 AGB의 두 변 AG, BG를 더 그리고 수선 CG와 밑변 AC, CB의 곱의 관계를 강조한다.",
+    "solutionImageCaption": "해설 그림: 지름에 대한 직각과 빗변에 내린 수선 CG로 CG²=AC·CB를 이용해 아벨로스 넓이 πr²를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1039,7 +1099,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "지름 BH와 수선의 발 D를 이용한 중점연결정리, AG∥CH 및 AH∥CG 관계를 보인다.",
+    "solutionImageCaption": "해설 그림: 지름 BH와 수선의 발 D를 이용한 중점연결정리, AG∥CH 및 AH∥CG 관계를 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
