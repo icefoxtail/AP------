@@ -744,7 +744,12 @@ window.questionBank = [
     "sourceOrdinal": 18,
     "sourceArchiveFile": "original/high/h1/2mid/20_효천고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|효천고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_효천고_2학기_중간_고1_기출.js","sourceOrdinal":18,"sourceQid":18,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_효천고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json","sourcePdfSha256":"37F9D2300421BFA6BBB6A70AFD18A96B482EDD3257CC61EA93EEE3D7B50C92A0"},
-    "difficultyReason": "대응 조건과 역함수 합성을 함께 추론하는 고난도 문항."
+    "difficultyReason": "대응 조건과 역함수 합성을 함께 추론하는 고난도 문항.",
+    "solutionImage": "assets/images/20_효천고_2학기_중간_고1_기출/q18-solution.svg",
+    "solutionImageAlt": "X의 다섯 원소 1,3,5,7,9가 각각 Y의 6,9,15,12,3에 대응한다. 3과 9 사이의 두 화살표를 강조했다.",
+    "solutionImageCaption": "주어진 조건으로 f(1)=6, f(3)=9, f(5)=15, f(7)=12, f(9)=3이 정해진다. 강조한 3↦9와 9↦3을 거꾸로 따라가면 역함수 두 번 적용도 확인할 수 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_효천고_2학기_중간_고1_기출/q18-solution.plan.json"
   
   },
   {
@@ -912,7 +917,12 @@ window.questionBank = [
     "sourceOrdinal": 22,
     "sourceArchiveFile": "original/high/h1/2mid/20_효천고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|효천고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_효천고_2학기_중간_고1_기출.js","sourceOrdinal":22,"sourceQid":22,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_효천고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json","sourcePdfSha256":"37F9D2300421BFA6BBB6A70AFD18A96B482EDD3257CC61EA93EEE3D7B50C92A0"},
-    "difficultyReason": "역순열의 주기와 큰 합성 횟수를 처리하는 서술형."
+    "difficultyReason": "역순열의 주기와 큰 합성 횟수를 처리하는 서술형.",
+    "solutionImage": "assets/images/20_효천고_2학기_중간_고1_기출/q22-solution.svg",
+    "solutionImageAlt": "X에서 X로 가는 대응도에서 1은 1로, 2는 3으로, 3은 4로, 4는 2로 향한다. 뒤 세 화살표가 3주기 순환을 이룬다.",
+    "solutionImageCaption": "a=−1에서 역함수 g는 1을 고정하고 2↦3↦4↦2로 세 수를 순환한다. 따라서 g³은 항등함수이고 2020=3×673+1이어서 g²⁰²⁰=g이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_효천고_2학기_중간_고1_기출/q22-solution.plan.json"
   
   }
 ];

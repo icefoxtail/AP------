@@ -1063,7 +1063,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "해설: 관측점에서 탑까지 수평거리 100m와 35도 앙각",
+    "solutionImageCaption": "해설 도식: 관측점에서 탑까지 수평거리 100m와 35도 앙각",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
