@@ -36,7 +36,11 @@ window.questionBank = [
     choices: ["$120^\\circ$", "$121^\\circ$", "$122^\\circ$", "$123^\\circ$", "$124^\\circ$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q1.png",
     answer: "①",
-    solution: "정삼각형 $ABC$의 세 내각은 모두 $60^\\circ$입니다.\n따라서 원주각 $\\angle ACB=60^\\circ$입니다.\n같은 호 $AB$를 바라보는 중심각은 원주각의 $2$배입니다.\n$\\angle AOB=2\\times60^\\circ=120^\\circ$입니다.\n따라서 정답은 ①입니다."
+    solution: "정삼각형 $ABC$의 세 내각은 모두 $60^\\circ$입니다.\n따라서 원주각 $\\angle ACB=60^\\circ$입니다.\n같은 호 $AB$를 바라보는 중심각은 원주각의 $2$배입니다.\n$\\angle AOB=2\\times60^\\circ=120^\\circ$입니다.\n따라서 정답은 ①입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q1-solution.svg",
+    "solutionImageAlt": "해설 그림. 정삼각형의 원주각 60°와 같은 호 AB의 중심각 120°를 비교한다.",
+    "solutionImageCaption": "정삼각형의 원주각 60°와 같은 호 AB의 중심각 120°를 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 2,
@@ -69,7 +73,11 @@ window.questionBank = [
     choices: ["$105^\\circ$", "$110^\\circ$", "$115^\\circ$", "$120^\\circ$", "$125^\\circ$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q2.png",
     answer: "②",
-    solution: "접점 $D$에서 접선 $DE$의 반대 방향과 현 $DB$가 이루는 각은 $180^\\circ-120^\\circ=60^\\circ$입니다.\n접선과 현이 이루는 각은 그 현을 바라보는 원주각과 같으므로 $\\angle DAB=60^\\circ$입니다.\n$\\angle ADB$와 $\\angle ACB$는 같은 호 $AB$를 바라보는 원주각입니다.\n따라서 $\\angle ADB=10^\\circ$입니다.\n삼각형 $ABD$의 세 내각의 합을 이용하면 $\\angle ABD=180^\\circ-60^\\circ-10^\\circ=110^\\circ$입니다.\n따라서 정답은 ②입니다."
+    solution: "접점 $D$에서 접선 $DE$의 반대 방향과 현 $DB$가 이루는 각은 $180^\\circ-120^\\circ=60^\\circ$입니다.\n접선과 현이 이루는 각은 그 현을 바라보는 원주각과 같으므로 $\\angle DAB=60^\\circ$입니다.\n$\\angle ADB$와 $\\angle ACB$는 같은 호 $AB$를 바라보는 원주각입니다.\n따라서 $\\angle ADB=10^\\circ$입니다.\n삼각형 $ABD$의 세 내각의 합을 이용하면 $\\angle ABD=180^\\circ-60^\\circ-10^\\circ=110^\\circ$입니다.\n따라서 정답은 ②입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q2-solution.svg",
+    "solutionImageAlt": "해설 그림. 접선과 현의 각 120°의 보각 60°, 원주각 10°, 삼각형 ABD의 남은 각 110°를 보인다.",
+    "solutionImageCaption": "접선과 현의 각 120°의 보각 60°, 원주각 10°, 삼각형 ABD의 남은 각 110°를 보인다.",
+    "solutionImageSize": "full"
   },
   {
     id: 3,
@@ -100,7 +108,11 @@ window.questionBank = [
     content: "다음 자료 중에서 중앙값이 평균보다 자료의 중심 경향을 더 잘 나타내는 것은? [3점]",
     choices: ["$12,\\ 45,\\ 23,\\ 34,\\ 18$", "$3,\\ 6,\\ 5,\\ 4,\\ 5,\\ 7,\\ 2,\\ 85$", "$14,\\ 19,\\ 11,\\ 16,\\ 15,\\ 18$", "$4,\\ 11,\\ 7,\\ 9,\\ 8,\\ 5,\\ 12,\\ 10$", "$-3,\\ 2,\\ -1,\\ 4,\\ 0,\\ 1,\\ -2$"],
     answer: "②",
-    solution: "①, ③, ④, ⑤는 값들이 한쪽에 심하게 치우쳐 있지 않습니다.\n②의 자료에서는 대부분의 수가 $2$부터 $7$ 사이에 있습니다.\n그런데 $85$가 다른 값들보다 매우 커서 평균을 크게 끌어올립니다.\n이처럼 유난히 큰 값이 있을 때는 중앙값이 자료의 중심을 더 잘 나타냅니다.\n따라서 정답은 ②입니다."
+    solution: "①, ③, ④, ⑤는 값들이 한쪽에 심하게 치우쳐 있지 않습니다.\n②의 자료에서는 대부분의 수가 $2$부터 $7$ 사이에 있습니다.\n그런데 $85$가 다른 값들보다 매우 커서 평균을 크게 끌어올립니다.\n이처럼 유난히 큰 값이 있을 때는 중앙값이 자료의 중심을 더 잘 나타냅니다.\n따라서 정답은 ②입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q3-solution.svg",
+    "solutionImageAlt": "해설 그림. 보기 ②에서는 여덟 값 중 일곱 값이 2~7에 모였고, 85가 떨어져 있어 중앙값 5가 자료를 잘 대표한다.",
+    "solutionImageCaption": "보기 ②에서는 여덟 값 중 일곱 값이 2~7에 모였고, 85가 떨어져 있어 중앙값 5가 자료를 잘 대표한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 4,
@@ -165,7 +177,11 @@ window.questionBank = [
     choices: ["$62^\\circ$", "$64^\\circ$", "$66^\\circ$", "$68^\\circ$", "$70^\\circ$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q5.png",
     answer: "⑤",
-    solution: "접선 $AD$와 현 $AB$가 이루는 각은 $70^\\circ$입니다.\n접선과 현이 이루는 각은 같은 현을 바라보는 원주각과 같으므로 $\\angle ACB=70^\\circ$입니다.\n$\\overline{AB}=\\overline{AC}$이므로 삼각형 $ABC$는 이등변삼각형입니다.\n따라서 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다.\n$\\angle ABC=70^\\circ$이므로 정답은 ⑤입니다."
+    solution: "접선 $AD$와 현 $AB$가 이루는 각은 $70^\\circ$입니다.\n접선과 현이 이루는 각은 같은 현을 바라보는 원주각과 같으므로 $\\angle ACB=70^\\circ$입니다.\n$\\overline{AB}=\\overline{AC}$이므로 삼각형 $ABC$는 이등변삼각형입니다.\n따라서 밑각 $\\angle ABC$와 $\\angle ACB$는 같습니다.\n$\\angle ABC=70^\\circ$이므로 정답은 ⑤입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q5-solution.svg",
+    "solutionImageAlt": "해설 그림. 접선-현 각 70°가 원주각 ACB와 같고, AB=AC로 두 밑각이 같음을 나타낸다.",
+    "solutionImageCaption": "접선-현 각 70°가 원주각 ACB와 같고, AB=AC로 두 밑각이 같음을 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     id: 6,
@@ -198,7 +214,11 @@ window.questionBank = [
     choices: ["$2\\pi$", "$3\\pi$", "$\\dfrac{4}{3}\\pi+2\\sqrt{3}$", "$\\dfrac{4}{3}\\pi+3\\sqrt{3}$", "$\\dfrac{8}{3}\\pi+\\sqrt{3}$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q6.png",
     answer: "③",
-    solution: "$\\overline{AB}=\\overline{AC}$이고 $\\angle BAC=60^\\circ$이므로 삼각형 $ABC$는 정삼각형입니다.\n원주각 $\\angle BAC=60^\\circ$가 바라보는 호 $BC$의 중심각은 $\\angle BOC=120^\\circ$입니다.\n반지름이 $2$이므로 부채꼴 $BOC$의 넓이는 $\\pi\\times2^2\\times\\dfrac{120}{360}=\\dfrac{4}{3}\\pi$입니다.\n$O$에서 현 $BC$에 내린 수선의 발을 $M$이라 하면 이등변삼각형 $BOC$에서 $\\angle BOM=60^\\circ$입니다.\n직각삼각형 $OBM$에서 $OM=2\\cos60^\\circ=1$, $BM=2\\sin60^\\circ=\\sqrt{3}$입니다.\n따라서 $BC=2BM=2\\sqrt{3}$입니다.\n정삼각형 $ABC$의 넓이는 $\\dfrac{\\sqrt{3}}{4}\\times(2\\sqrt{3})^2=3\\sqrt{3}$입니다.\n삼각형 $BOC$의 넓이는 $\\dfrac12\\times BC\\times OM=\\sqrt{3}$입니다.\n색칠한 부분은 삼각형 $ABC$와 부채꼴 $BOC$의 합에서 삼각형 $BOC$를 뺀 부분입니다.\n따라서 넓이는 $3\\sqrt{3}+\\dfrac{4}{3}\\pi-\\sqrt{3}=\\dfrac{4}{3}\\pi+2\\sqrt{3}$입니다.\n따라서 정답은 ③입니다."
+    solution: "$\\overline{AB}=\\overline{AC}$이고 $\\angle BAC=60^\\circ$이므로 삼각형 $ABC$는 정삼각형입니다.\n원주각 $\\angle BAC=60^\\circ$가 바라보는 호 $BC$의 중심각은 $\\angle BOC=120^\\circ$입니다.\n반지름이 $2$이므로 부채꼴 $BOC$의 넓이는 $\\pi\\times2^2\\times\\dfrac{120}{360}=\\dfrac{4}{3}\\pi$입니다.\n$O$에서 현 $BC$에 내린 수선의 발을 $M$이라 하면 이등변삼각형 $BOC$에서 $\\angle BOM=60^\\circ$입니다.\n직각삼각형 $OBM$에서 $OM=2\\cos60^\\circ=1$, $BM=2\\sin60^\\circ=\\sqrt{3}$입니다.\n따라서 $BC=2BM=2\\sqrt{3}$입니다.\n정삼각형 $ABC$의 넓이는 $\\dfrac{\\sqrt{3}}{4}\\times(2\\sqrt{3})^2=3\\sqrt{3}$입니다.\n삼각형 $BOC$의 넓이는 $\\dfrac12\\times BC\\times OM=\\sqrt{3}$입니다.\n색칠한 부분은 삼각형 $ABC$와 부채꼴 $BOC$의 합에서 삼각형 $BOC$를 뺀 부분입니다.\n따라서 넓이는 $3\\sqrt{3}+\\dfrac{4}{3}\\pi-\\sqrt{3}=\\dfrac{4}{3}\\pi+2\\sqrt{3}$입니다.\n따라서 정답은 ③입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q6-solution.svg",
+    "solutionImageAlt": "해설 그림. 칠한 부분을 정삼각형 ABC와 부채꼴 BOC에서 중복된 삼각형 BOC를 빼는 넓이로 분해한다.",
+    "solutionImageCaption": "칠한 부분을 정삼각형 ABC와 부채꼴 BOC에서 중복된 삼각형 BOC를 빼는 넓이로 분해한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 7,
@@ -231,7 +251,12 @@ window.questionBank = [
     choices: ["$8$", "$10$", "$12$", "$14$", "$16$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q7.png",
     answer: "①",
-    solution: "원 $P$에서 원주각 $\\angle ABC=25^\\circ$입니다.\n같은 호 $AC$에 대한 중심각 $\\angle APC$는 $2\\times25^\\circ=50^\\circ$입니다.\n원 $Q$의 중심각 $\\angle DQE=100^\\circ$는 $50^\\circ$의 $2$배입니다.\n원 $Q$의 반지름도 원 $P$의 반지름의 $2$배입니다.\n호의 길이는 반지름과 중심각의 크기에 각각 비례합니다.\n따라서 호 $DE$의 길이는 $2\\times2\\times2=8$입니다.\n따라서 정답은 ①입니다."
+    solution: "원 $P$에서 원주각 $\\angle ABC=25^\\circ$입니다.\n같은 호 $AC$에 대한 중심각 $\\angle APC$는 $2\\times25^\\circ=50^\\circ$입니다.\n원 $Q$의 중심각 $\\angle DQE=100^\\circ$는 $50^\\circ$의 $2$배입니다.\n원 $Q$의 반지름도 원 $P$의 반지름의 $2$배입니다.\n호의 길이는 반지름과 중심각의 크기에 각각 비례합니다.\n따라서 호 $DE$의 길이는 $2\\times2\\times2=8$입니다.\n따라서 정답은 ①입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q7-solution.svg",
+    "solutionImageAlt": "해설 그림. 두 원에서 중심각 50°→100°, 반지름 비 1:2를 보여 호의 길이가 네 배가 됨을 설명한다.",
+    "solutionImageCaption": "두 원에서 중심각 50°→100°, 반지름 비 1:2를 보여 호의 길이가 네 배가 됨을 설명한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     id: 8,
@@ -264,7 +289,11 @@ window.questionBank = [
     choices: ["$60^\\circ$", "$61^\\circ$", "$62^\\circ$", "$63^\\circ$", "$64^\\circ$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q8.png",
     answer: "④",
-    solution: "현 $BC$와 반지름 $OA$가 평행합니다.\n따라서 $\\angle OCB$는 $\\angle AOC$의 보각이므로 $180^\\circ-126^\\circ=54^\\circ$입니다.\n$OB=OC$이므로 삼각형 $OBC$의 두 밑각은 같습니다.\n$\\angle OBC=\\angle OCB=54^\\circ$입니다.\n따라서 $\\angle BOC=180^\\circ-54^\\circ-54^\\circ=72^\\circ$입니다.\n그림에서 반지름 $OB$는 $\\angle AOC$의 내부에 있으므로 $\\angle AOB=126^\\circ-72^\\circ=54^\\circ$입니다.\n$OA=OB$이므로 삼각형 $AOB$의 두 밑각은 같습니다.\n$\\angle OAB=\\dfrac{180^\\circ-54^\\circ}{2}=63^\\circ$입니다.\n따라서 정답은 ④입니다."
+    solution: "현 $BC$와 반지름 $OA$가 평행합니다.\n따라서 $\\angle OCB$는 $\\angle AOC$의 보각이므로 $180^\\circ-126^\\circ=54^\\circ$입니다.\n$OB=OC$이므로 삼각형 $OBC$의 두 밑각은 같습니다.\n$\\angle OBC=\\angle OCB=54^\\circ$입니다.\n따라서 $\\angle BOC=180^\\circ-54^\\circ-54^\\circ=72^\\circ$입니다.\n그림에서 반지름 $OB$는 $\\angle AOC$의 내부에 있으므로 $\\angle AOB=126^\\circ-72^\\circ=54^\\circ$입니다.\n$OA=OB$이므로 삼각형 $AOB$의 두 밑각은 같습니다.\n$\\angle OAB=\\dfrac{180^\\circ-54^\\circ}{2}=63^\\circ$입니다.\n따라서 정답은 ④입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q8-solution.svg",
+    "solutionImageAlt": "해설 그림. OA∥BC에서 ∠OCB=54°, ∠BOC=72°, ∠AOB=54°를 거쳐 ∠OAB=63°를 읽는다.",
+    "solutionImageCaption": "OA∥BC에서 ∠OCB=54°, ∠BOC=72°, ∠AOB=54°를 거쳐 ∠OAB=63°를 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     id: 9,
@@ -555,7 +584,12 @@ window.questionBank = [
     choices: ["$120^\\circ$", "$125^\\circ$", "$130^\\circ$", "$135^\\circ$", "$140^\\circ$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q17.png",
     answer: "④",
-    solution: "$\\angle ABC=90^\\circ$이므로 지름을 보는 원주각의 성질에 의해 $AC$는 원의 지름입니다.\n직각삼각형 $ABC$에서 $AC^2=AB^2+BC^2=1^2+(\\sqrt{3})^2=4$입니다.\n따라서 $AC=2$이고 원의 반지름은 $1$입니다.\n현 $AB=1$은 반지름과 같으므로 중심각 $\\angle AOB=60^\\circ$입니다.\n반지름이 $1$인 원에서 길이가 $\\sqrt{3}$인 현의 반쪽 길이는 $\\dfrac{\\sqrt{3}}{2}$입니다.\n반지름과 현의 중점이 만드는 직각삼각형에서 $\\sin60^\\circ=\\dfrac{\\sqrt{3}}{2}$이므로 그 현에 대응하는 작은 중심각은 $2\\times60^\\circ=120^\\circ$입니다.\n따라서 현 $BC$, $CD$에 대응하는 작은 중심각은 각각 $120^\\circ$입니다.\n따라서 원둘레에서 호 $AB$, $BC$, $CD$에 대응하는 중심각의 합은 $60^\\circ+120^\\circ+120^\\circ=300^\\circ$입니다.\n남은 호 $DA$의 중심각은 $360^\\circ-300^\\circ=60^\\circ$입니다.\n$\\overline{AE}=\\overline{DE}$이므로 호 $AE$와 $DE$가 같아 각각 $30^\\circ$에 해당합니다.\n원주각 $\\angle BAE$가 바라보는 $A$를 지나지 않는 호 $BE$의 크기는 $120^\\circ+120^\\circ+30^\\circ=270^\\circ$입니다.\n따라서 $\\angle A=\\angle BAE=\\dfrac{270^\\circ}{2}=135^\\circ$입니다.\n정답은 ④입니다."
+    solution: "$\\angle ABC=90^\\circ$이므로 지름을 보는 원주각의 성질에 의해 $AC$는 원의 지름입니다.\n직각삼각형 $ABC$에서 $AC^2=AB^2+BC^2=1^2+(\\sqrt{3})^2=4$입니다.\n따라서 $AC=2$이고 원의 반지름은 $1$입니다.\n현 $AB=1$은 반지름과 같으므로 중심각 $\\angle AOB=60^\\circ$입니다.\n반지름이 $1$인 원에서 길이가 $\\sqrt{3}$인 현의 반쪽 길이는 $\\dfrac{\\sqrt{3}}{2}$입니다.\n반지름과 현의 중점이 만드는 직각삼각형에서 $\\sin60^\\circ=\\dfrac{\\sqrt{3}}{2}$이므로 그 현에 대응하는 작은 중심각은 $2\\times60^\\circ=120^\\circ$입니다.\n따라서 현 $BC$, $CD$에 대응하는 작은 중심각은 각각 $120^\\circ$입니다.\n따라서 원둘레에서 호 $AB$, $BC$, $CD$에 대응하는 중심각의 합은 $60^\\circ+120^\\circ+120^\\circ=300^\\circ$입니다.\n남은 호 $DA$의 중심각은 $360^\\circ-300^\\circ=60^\\circ$입니다.\n$\\overline{AE}=\\overline{DE}$이므로 호 $AE$와 $DE$가 같아 각각 $30^\\circ$에 해당합니다.\n원주각 $\\angle BAE$가 바라보는 $A$를 지나지 않는 호 $BE$의 크기는 $120^\\circ+120^\\circ+30^\\circ=270^\\circ$입니다.\n따라서 $\\angle A=\\angle BAE=\\dfrac{270^\\circ}{2}=135^\\circ$입니다.\n정답은 ④입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q17-solution.svg",
+    "solutionImageAlt": "해설 그림. AC가 지름이고 호 BC·CD가 각각 120°, 호 DE가 30°여서 ∠BAE=135°임을 나타낸다.",
+    "solutionImageCaption": "AC가 지름이고 호 BC·CD가 각각 120°, 호 DE가 30°여서 ∠BAE=135°임을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     id: 18,
@@ -588,7 +622,11 @@ window.questionBank = [
     choices: ["$6\\sqrt{2}$", "$\\dfrac{13\\sqrt{2}}{2}$", "$7\\sqrt{2}$", "$\\dfrac{15\\sqrt{2}}{2}$", "$8\\sqrt{2}$"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q18.png",
     answer: "③",
-    solution: "$\\angle BAD=90^\\circ$이므로 직각삼각형 $ABD$에서 피타고라스 정리를 쓸 수 있습니다.\n$BD=\\sqrt{AB^2+AD^2}=\\sqrt{6^2+8^2}=10$입니다.\n$BC^2+CD^2=(5\\sqrt{2})^2+(5\\sqrt{2})^2=100=BD^2$입니다.\n피타고라스 정리의 역에 의해 $\\angle BCD=90^\\circ$입니다.\n$BD$의 중점을 $M$이라 하면, $BC=CD$인 직각이등변삼각형 $BCD$에서 $CM\\perp BD$이고 $CM=5$입니다.\n$A$에서 $BD$에 내린 수선의 발을 $H$라 합니다.\n직각삼각형의 닮음으로 $BH=\\dfrac{AB^2}{BD}=\\dfrac{36}{10}=\\dfrac{18}{5}$입니다.\n같은 닮음으로 $AH=\\dfrac{AB\\times AD}{BD}=\\dfrac{48}{10}=\\dfrac{24}{5}$입니다.\n$BM=5$이므로 $HM=BM-BH=5-\\dfrac{18}{5}=\\dfrac75$입니다.\n그림에서 $A$, $C$는 직선 $BD$의 서로 다른 쪽에 있습니다.\n$AH$와 $CM$이 모두 $BD$에 수직이므로 $AC^2=(AH+CM)^2+HM^2$입니다.\n$AC^2=(\\dfrac{24}{5}+5)^2+(\\dfrac75)^2=\\dfrac{2401+49}{25}=98$입니다.\n따라서 $AC=\\sqrt{98}=7\\sqrt{2}$이므로 정답은 ③입니다."
+    solution: "$\\angle BAD=90^\\circ$이므로 직각삼각형 $ABD$에서 피타고라스 정리를 쓸 수 있습니다.\n$BD=\\sqrt{AB^2+AD^2}=\\sqrt{6^2+8^2}=10$입니다.\n$BC^2+CD^2=(5\\sqrt{2})^2+(5\\sqrt{2})^2=100=BD^2$입니다.\n피타고라스 정리의 역에 의해 $\\angle BCD=90^\\circ$입니다.\n$BD$의 중점을 $M$이라 하면, $BC=CD$인 직각이등변삼각형 $BCD$에서 $CM\\perp BD$이고 $CM=5$입니다.\n$A$에서 $BD$에 내린 수선의 발을 $H$라 합니다.\n직각삼각형의 닮음으로 $BH=\\dfrac{AB^2}{BD}=\\dfrac{36}{10}=\\dfrac{18}{5}$입니다.\n같은 닮음으로 $AH=\\dfrac{AB\\times AD}{BD}=\\dfrac{48}{10}=\\dfrac{24}{5}$입니다.\n$BM=5$이므로 $HM=BM-BH=5-\\dfrac{18}{5}=\\dfrac75$입니다.\n그림에서 $A$, $C$는 직선 $BD$의 서로 다른 쪽에 있습니다.\n$AH$와 $CM$이 모두 $BD$에 수직이므로 $AC^2=(AH+CM)^2+HM^2$입니다.\n$AC^2=(\\dfrac{24}{5}+5)^2+(\\dfrac75)^2=\\dfrac{2401+49}{25}=98$입니다.\n따라서 $AC=\\sqrt{98}=7\\sqrt{2}$이므로 정답은 ③입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q18-solution.svg",
+    "solutionImageAlt": "해설 그림. 직각삼각형 ABD와 BCD를 공통 빗변 BD로 나눠 AH, CM의 수선과 AC를 보인다.",
+    "solutionImageCaption": "직각삼각형 ABD와 BCD를 공통 빗변 BD로 나눠 AH, CM의 수선과 AC를 보인다.",
+    "solutionImageSize": "full"
   },
   {
     id: 19,
@@ -653,7 +691,11 @@ window.questionBank = [
     choices: ["ㄱ, ㄹ", "ㄴ, ㄷ", "ㄱ, ㄹ, ㅁ", "ㄱ, ㄷ, ㅁ", "ㄱ, ㄴ, ㄹ, ㅁ"],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q20.png",
     answer: "③",
-    solution: "ㄱ. 산점도의 점들이 전체적으로 오른쪽 위로 올라가므로 양의 상관관계가 있어 옳습니다.\nㄴ. 1차 점수를 작은 순서로 나열하면 $6,7,7,7,8,8,8,9,9,10$입니다.\n따라서 1차 점수의 중앙값은 $8$점입니다.\n2차 점수를 나열하면 $6,7,8,9,9,9,9,10,10,10$이므로 중앙값은 $9$점입니다.\n$8<9$이므로 ㄴ은 옳지 않습니다.\nㄷ. 2차 점수가 1차 점수보다 높은 점은 $(7,9)$, $(7,10)$, $(8,9)$, $(8,10)$, $(9,10)$의 $5$개입니다.\n그 비율은 $\\dfrac{5}{10}$이므로 ㄷ은 옳지 않습니다.\nㄹ. 두 점수의 차이가 $1$점 이하인 점은 $(6,6)$, $(7,7)$, $(8,8)$, $(8,9)$, $(9,9)$, $(9,10)$, $(10,9)$의 $7$개이므로 옳습니다.\nㅁ. 두 점수가 모두 $9$점 이상인 점은 $(9,9)$, $(9,10)$, $(10,9)$의 $3$개입니다.\n그 비율은 $\\dfrac{3}{10}$이므로 ㅁ은 옳습니다.\n옳은 것은 ㄱ, ㄹ, ㅁ이므로 정답은 ③입니다."
+    solution: "ㄱ. 산점도의 점들이 전체적으로 오른쪽 위로 올라가므로 양의 상관관계가 있어 옳습니다.\nㄴ. 1차 점수를 작은 순서로 나열하면 $6,7,7,7,8,8,8,9,9,10$입니다.\n따라서 1차 점수의 중앙값은 $8$점입니다.\n2차 점수를 나열하면 $6,7,8,9,9,9,9,10,10,10$이므로 중앙값은 $9$점입니다.\n$8<9$이므로 ㄴ은 옳지 않습니다.\nㄷ. 2차 점수가 1차 점수보다 높은 점은 $(7,9)$, $(7,10)$, $(8,9)$, $(8,10)$, $(9,10)$의 $5$개입니다.\n그 비율은 $\\dfrac{5}{10}$이므로 ㄷ은 옳지 않습니다.\nㄹ. 두 점수의 차이가 $1$점 이하인 점은 $(6,6)$, $(7,7)$, $(8,8)$, $(8,9)$, $(9,9)$, $(9,10)$, $(10,9)$의 $7$개이므로 옳습니다.\nㅁ. 두 점수가 모두 $9$점 이상인 점은 $(9,9)$, $(9,10)$, $(10,9)$의 $3$개입니다.\n그 비율은 $\\dfrac{3}{10}$이므로 ㅁ은 옳습니다.\n옳은 것은 ㄱ, ㄹ, ㅁ이므로 정답은 ③입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q20-solution.svg",
+    "solutionImageAlt": "해설 그림. 10개의 산점도 점에서 대각선 y=x, 두 점수 9점 이상 영역과 전체의 양의 상관을 구별한다.",
+    "solutionImageCaption": "10개의 산점도 점에서 대각선 y=x, 두 점수 9점 이상 영역과 전체의 양의 상관을 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 21,
@@ -686,7 +728,11 @@ window.questionBank = [
     choices: [],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q21.png",
     answer: "$40^\\circ$",
-    solution: "정구각형은 $9$개의 변과 호가 모두 같은 정다각형입니다.\n원이 한 바퀴 도는 중심각의 합은 $360^\\circ$입니다.\n이웃한 두 꼭짓점 사이의 호에 대한 중심각은 $360^\\circ\\div9=40^\\circ$입니다.\n$\\angle ACH$가 바라보는 호 $AH$는 점 $C$를 지나지 않는 쪽의 호입니다.\n그 호는 $A\\to I\\to H$로 이어지므로 이웃한 호 $2$개에 해당합니다.\n따라서 호 $AH$에 대한 중심각의 크기는 $40^\\circ\\times2=80^\\circ$입니다.\n같은 호를 바라보는 원주각은 중심각의 절반입니다.\n$\\angle ACH=80^\\circ\\div2=40^\\circ$입니다.\n따라서 구하는 각의 크기는 $40^\\circ$입니다."
+    solution: "정구각형은 $9$개의 변과 호가 모두 같은 정다각형입니다.\n원이 한 바퀴 도는 중심각의 합은 $360^\\circ$입니다.\n이웃한 두 꼭짓점 사이의 호에 대한 중심각은 $360^\\circ\\div9=40^\\circ$입니다.\n$\\angle ACH$가 바라보는 호 $AH$는 점 $C$를 지나지 않는 쪽의 호입니다.\n그 호는 $A\\to I\\to H$로 이어지므로 이웃한 호 $2$개에 해당합니다.\n따라서 호 $AH$에 대한 중심각의 크기는 $40^\\circ\\times2=80^\\circ$입니다.\n같은 호를 바라보는 원주각은 중심각의 절반입니다.\n$\\angle ACH=80^\\circ\\div2=40^\\circ$입니다.\n따라서 구하는 각의 크기는 $40^\\circ$입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q21-solution.svg",
+    "solutionImageAlt": "해설 그림. 정구각형의 이웃한 호 40° 두 개로 이루어진 호 HIA가 80°이므로 ∠ACH=40°이다.",
+    "solutionImageCaption": "정구각형의 이웃한 호 40° 두 개로 이루어진 호 HIA가 80°이므로 ∠ACH=40°이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 22,
@@ -719,7 +765,12 @@ window.questionBank = [
     choices: [],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q22.png",
     answer: "$40^\\circ$",
-    solution: "접선 $DE$와 현 $DA$가 이루는 각 $\\angle ADE$는 $25^\\circ$입니다.\n접선과 현이 이루는 각의 성질에 따라 호 $AD$의 크기는 $2\\times25^\\circ=50^\\circ$입니다.\n호 $BC$의 크기는 호 $AD$의 $2$배이므로 $100^\\circ$입니다.\n$AB$는 지름이므로 $A$에서 $D$, $C$를 거쳐 $B$까지의 반원은 $180^\\circ$입니다.\n따라서 호 $CD$의 크기는 $180^\\circ-50^\\circ-100^\\circ=30^\\circ$입니다.\n$\\angle ABC$는 점 $B$를 지나지 않는 호 $AC$, 즉 호 $AD$와 호 $DC$를 바라봅니다.\n이 호 $AC$의 크기는 $50^\\circ+30^\\circ=80^\\circ$입니다.\n원주각의 크기는 같은 호에 대한 중심각의 절반입니다.\n따라서 $\\angle ABC=\\dfrac{80^\\circ}{2}=40^\\circ$입니다."
+    solution: "접선 $DE$와 현 $DA$가 이루는 각 $\\angle ADE$는 $25^\\circ$입니다.\n접선과 현이 이루는 각의 성질에 따라 호 $AD$의 크기는 $2\\times25^\\circ=50^\\circ$입니다.\n호 $BC$의 크기는 호 $AD$의 $2$배이므로 $100^\\circ$입니다.\n$AB$는 지름이므로 $A$에서 $D$, $C$를 거쳐 $B$까지의 반원은 $180^\\circ$입니다.\n따라서 호 $CD$의 크기는 $180^\\circ-50^\\circ-100^\\circ=30^\\circ$입니다.\n$\\angle ABC$는 점 $B$를 지나지 않는 호 $AC$, 즉 호 $AD$와 호 $DC$를 바라봅니다.\n이 호 $AC$의 크기는 $50^\\circ+30^\\circ=80^\\circ$입니다.\n원주각의 크기는 같은 호에 대한 중심각의 절반입니다.\n따라서 $\\angle ABC=\\dfrac{80^\\circ}{2}=40^\\circ$입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q22-solution.svg",
+    "solutionImageAlt": "해설 그림. 접선-현 각 25°에서 호 AD=50°, 호 BC=100°, 반원 나머지 호 CD=30°를 얻는다.",
+    "solutionImageCaption": "접선-현 각 25°에서 호 AD=50°, 호 BC=100°, 반원 나머지 호 CD=30°를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     id: 23,
@@ -784,6 +835,10 @@ window.questionBank = [
     choices: [],
     image: "assets/images/26_삼산중_2학기_기말_중3_기출/q24.png",
     answer: "(1) $(80,100)$, (2) $(90,90)$, $(100,90)$, (3) $\\dfrac{2}{5}$",
-    solution: "(1) 보이는 점 $7$개는 $(60,50)$, $(60,60)$, $(70,70)$, $(70,80)$, $(80,80)$, $(80,90)$, $(90,80)$입니다.\n보이는 국어 점수 중 $60$, $70$, $80$은 각각 $2$번이고, $90$은 $1$번입니다.\n국어 점수 $80$이 최빈값이 되려면 찢어진 부분에 국어 점수 $80$인 점이 적어도 하나 더 있어야 합니다.\n그림에서 $(80,80)$, $(80,90)$은 이미 보이고, 찢어진 부분에서 $x=80$인 나머지 격자점은 $(80,100)$뿐입니다.\n따라서 반드시 포함해야 할 점은 $(80,100)$입니다.\n(2) 학생 $10$명의 영어 점수 평균이 $79$점이므로 영어 점수의 총합은 $79\\times10=790$점입니다.\n보이는 $7$개 점의 영어 점수 합은 $50+60+70+80+80+90+80=510$점입니다.\n(1)에서 찾은 점 $(80,100)$의 영어 점수 $100$점을 더하면 합은 $610$점입니다.\n따라서 나머지 두 점의 영어 점수의 합은 $790-610=180$점입니다.\n현재 영어 점수 $80$은 $3$번, $90$은 $1$번 나오고 다른 값은 각각 $1$번 나옵니다.\n영어 점수의 최빈값이 $2$개가 되려면 $90$점도 $3$번 나와야 합니다.\n따라서 남은 두 점의 영어 점수는 모두 $90$점입니다.\n그림에서 점이 겹치지 않으며 찢어진 부분의 $y=90$ 격자점은 $(90,90)$, $(100,90)$이므로 이 두 점을 채웁니다.\n(3) 복원된 점 중 국어 점수와 영어 점수가 같은 점은 $(60,60)$, $(70,70)$, $(80,80)$, $(90,90)$입니다.\n그러한 학생은 전체 $10$명 중 $4$명이므로 비율은 $\\dfrac4{10}=\\dfrac25$입니다."
+    solution: "(1) 보이는 점 $7$개는 $(60,50)$, $(60,60)$, $(70,70)$, $(70,80)$, $(80,80)$, $(80,90)$, $(90,80)$입니다.\n보이는 국어 점수 중 $60$, $70$, $80$은 각각 $2$번이고, $90$은 $1$번입니다.\n국어 점수 $80$이 최빈값이 되려면 찢어진 부분에 국어 점수 $80$인 점이 적어도 하나 더 있어야 합니다.\n그림에서 $(80,80)$, $(80,90)$은 이미 보이고, 찢어진 부분에서 $x=80$인 나머지 격자점은 $(80,100)$뿐입니다.\n따라서 반드시 포함해야 할 점은 $(80,100)$입니다.\n(2) 학생 $10$명의 영어 점수 평균이 $79$점이므로 영어 점수의 총합은 $79\\times10=790$점입니다.\n보이는 $7$개 점의 영어 점수 합은 $50+60+70+80+80+90+80=510$점입니다.\n(1)에서 찾은 점 $(80,100)$의 영어 점수 $100$점을 더하면 합은 $610$점입니다.\n따라서 나머지 두 점의 영어 점수의 합은 $790-610=180$점입니다.\n현재 영어 점수 $80$은 $3$번, $90$은 $1$번 나오고 다른 값은 각각 $1$번 나옵니다.\n영어 점수의 최빈값이 $2$개가 되려면 $90$점도 $3$번 나와야 합니다.\n따라서 남은 두 점의 영어 점수는 모두 $90$점입니다.\n그림에서 점이 겹치지 않으며 찢어진 부분의 $y=90$ 격자점은 $(90,90)$, $(100,90)$이므로 이 두 점을 채웁니다.\n(3) 복원된 점 중 국어 점수와 영어 점수가 같은 점은 $(60,60)$, $(70,70)$, $(80,80)$, $(90,90)$입니다.\n그러한 학생은 전체 $10$명 중 $4$명이므로 비율은 $\\dfrac4{10}=\\dfrac25$입니다.",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_기출/q24-solution.svg",
+    "solutionImageAlt": "해설 그림. 서술형 4 해설: 원본에서 보이는 7점과 조건으로 복원한 3점을 색으로 구별하고 동점 4개를 대각선으로 읽는다.",
+    "solutionImageCaption": "서술형 4 해설: 원본에서 보이는 7점과 조건으로 복원한 3점을 색으로 구별하고 동점 4개를 대각선으로 읽는다.",
+    "solutionImageSize": "full"
   }
 ];

@@ -39,7 +39,7 @@
             },
             {
               "kind": "integer",
-              "value": "-1"
+              "value": "-2"
             }
           ]
         },
@@ -55,7 +55,7 @@
         "args": {
           "radius": {
             "kind": "integer",
-            "value": "1"
+            "value": "2"
           }
         },
         "outputType": "CIRCLE",
@@ -71,7 +71,7 @@
         "args": {
           "length": {
             "kind": "integer",
-            "value": "1"
+            "value": "2"
           },
           "angleDeg": {
             "kind": "integer",
@@ -92,7 +92,7 @@
         "args": {
           "length": {
             "kind": "integer",
-            "value": "1"
+            "value": "2"
           },
           "angleDeg": {
             "kind": "integer",
@@ -113,7 +113,7 @@
         "args": {
           "length": {
             "kind": "integer",
-            "value": "1"
+            "value": "2"
           },
           "angleDeg": {
             "kind": "integer",
@@ -132,11 +132,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "2"
+              "value": "4"
             },
             {
               "kind": "integer",
-              "value": "-1"
+              "value": "-2"
             }
           ]
         },
@@ -213,7 +213,9 @@
         "value": 25,
         "label": "25",
         "factRole": "GIVEN",
-        "style": "ARC"
+        "style": "ARC",
+        "ring": 2,
+        "noLabel": true
       },
       {
         "id": "aABC",
@@ -225,7 +227,21 @@
         "value": 40,
         "label": "40",
         "factRole": "CONCLUSION",
-        "style": "ARC"
+        "style": "ARC",
+        "ring": 1
+      },
+      {
+        "id": "aAOD",
+        "refs": [
+          "A",
+          "O",
+          "D"
+        ],
+        "value": 50,
+        "label": "50",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "style": "ARC",
+        "ring": 2
       }
     ],
     "arcs": [
@@ -235,8 +251,7 @@
         "center": "O",
         "from": "D",
         "to": "A",
-        "side": "MINOR",
-        "label": "50"
+        "side": "MINOR"
       },
       {
         "id": "arcBC",
@@ -255,6 +270,33 @@
         "to": "C",
         "side": "MINOR",
         "label": "30"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "kADE",
+        "kind": "ANGLE",
+        "vertex": "D",
+        "rays": [
+          "A",
+          "E"
+        ],
+        "at": "RIGHT",
+        "link": "VERTEX",
+        "angles": [
+          {
+            "id": "aADEout",
+            "refs": [
+              "A",
+              "D",
+              "E"
+            ],
+            "value": 25,
+            "label": "25",
+            "labelPlacement": "LEADER",
+            "style": "ARC"
+          }
+        ]
       }
     ]
   },
@@ -275,7 +317,7 @@
     "반원 AD-CB에서 남는 호 CD=30°, 호 AC=80°, ∠ABC=40°이다."
   ],
   "coordinateCanvas": {
-    "width": 540,
-    "height": 440
+    "width": 720,
+    "height": 600
   }
 }
