@@ -384,7 +384,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-B4CD",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_금당중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_기말_중3_유사/q08-problem.plan.json",
+    "image": "assets/images/25_금당중_2학기_기말_중3_유사/q8-problem.svg",
+    "imageAlt": "원 안에서 AC와 BD가 E에서 교차한다. 각 BAC는 65도, 각 BCA는 55도, 각 BEC는 95도이며 CAD와 ABD는 각각 x와 y로 표시되어 있다.",
+    "imageCaption": "네 점이 한 원 위에 있고 두 현이 E에서 만나는 각도 관계를 나타낸 문제 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 9,
