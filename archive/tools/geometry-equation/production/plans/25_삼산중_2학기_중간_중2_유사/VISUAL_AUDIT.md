@@ -77,3 +77,12 @@
 - 신규 2 JSON의 원문/해설/보기 연속 `sourceQuote` **8/8**(12~40자), 실제 `mappedTo` **16/16**, `newVisualInformation` **2/2**와 독립 수학 검산 일치. 원격 readback **2/2 exact**: q02 `735862ae55575df2ff1def4e655e99dc536d9b82`, q07 `f37e81850cddd364a0ed277aad282cd64c2dee9b`.
 - 이전 WIP 엔진으로 **예비 shallow 2/2 OK**(현행 전체 의존성과 동일함을 확인하지 못한 검사). **현행 공식 shallow/full lint·비렌더 Node 테스트·정규 git diff --check·cached diff·출력 SVG observer 및 최종 DRAWN_FEATURE_PARITY NOT_RUN**. 이전 엔진의 full 테스트에는 `NotoSansKR.ttf`가 없다.
 - 렌더·엔진·JS·SVG/PNG·화면·인쇄·배포 변경 없음. #956 EVIDENCE_DEBT, #4032 q22 A–P–Q–C 및 타 Draft·OPEN·WIP 보존. **Draft 유지, Ready/merge/main blob NOT_RUN**.
+
+## 2026-12-01 PLAN_ONLY 후속 3차 — 삼산 16/17축, 기능 대기 1축
+
+- 기존 q02-S·q07-S 2개와 신규 q01/q04/q08/q10/q13/q14/q21/q22-S, q05-P/S, q09-P/S, q24-P/S의 14개를 합해 16/17축 공식 plan 작성. 잔여 q12-P 1축.
+- q05-P·q09-P·q24-P는 문제 정답을 선공개하지 않았다. q01-S 내심각32°·거리5cm, q04-S RHA·DE=11, q05-S 내심각비 4:5:6, q08-S ㄷ·ㄹ 비교, q09-S E각32°, q10-S 넓이24, q13-S x+y=20, q14-S BMD134°, q21-S AC=7, q22-S 두 평행사변형 충분조건, q24-S 외심의 등거리 관계 정적 검산.
+- ENGINE_CAPABILITY_PENDING q12-P: 조건 노드 (가)(나)(다), 예/아니오 분기 간선, 평행사변형·직사각형·마름모·정사각형·사다리꼴·기타 분류 결과를 연결하는 결정 순서도 기능이 필요하다. P축에서는 ㄱ/ㄴ/ㄷ 정답 대응을 숨겨야 한다. 현재 AUTHOR_GUIDE와 계약 전문에서 해당 공식 capability를 확인하지 못했다. 가짜 평면도형 plan/수기 SVG로 대체하지 않았고 엔진 수정은 사용자 금지 범위이다.
+- 두 시험지 합산 이번 신규 JSON 23/23 원격 exact, sourceQuote 56/56, mappedTo 151/151, 선분·표식 정적 참조 불일치 0, 독립 좌표·각·길이·영역 산술 불일치 0. 공식 lint/observer PASS 주장 아님.
+- ENV_BLOCKED / NOT_RUN: 현행 공식 shallow/full lint, 대상 비렌더 테스트, git diff --check 및 cached 검사, 출력 SVG observer·최종 DRAWN_FEATURE_PARITY. 이 세션에는 checkout과 현행 의존·글꼴이 없고 디스크 여유 약 17GB이다. 이전 거절·취소된 접근 재시도·우회 없음.
+- Draft 유지, Ready/merge/main blob SHA NOT_RUN. 원본·엔진·JS·SVG/PNG·렌더·학생화면·인쇄·배포 미변경. #956 EVIDENCE_DEBT, #4032 A–P–Q–C, 타 Draft·OPEN·WIP 보존.
