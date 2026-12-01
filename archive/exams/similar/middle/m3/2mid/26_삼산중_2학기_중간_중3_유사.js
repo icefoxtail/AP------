@@ -48,7 +48,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q01-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q01-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 1번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -143,7 +147,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 3번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -287,7 +295,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q06-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q06-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 6번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -428,7 +440,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 9번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -475,7 +491,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q10-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 10번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -524,7 +544,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 11번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -571,7 +595,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q12-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 12번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -618,7 +646,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q13-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 13번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -668,7 +700,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 14번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -718,7 +754,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 15번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -768,7 +808,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 16번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -815,7 +859,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 17번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -865,7 +913,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 18번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -914,7 +966,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 19번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -964,7 +1020,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 20번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -1007,7 +1067,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/2mid/26_삼산중_2학기_중간_중3_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_2학기_중간_중3_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/26_삼산중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "문제에 제시된 점과 선에 해설 과정에서 계산한 길이, 각도 또는 보조선을 표시한 그림.",
+    "solutionImageCaption": "삼산중 21번 해설에서 보조선과 계산된 길이·각을 구분하여 표시한 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

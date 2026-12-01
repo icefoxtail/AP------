@@ -48,7 +48,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "1번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "각 C가 직각인 직각삼각형 ABC에서 빗변 AB의 길이 6과 변 BC의 길이 3루트3이 주어진 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -97,7 +102,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "2번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "각 C가 직각인 직각삼각형 ABC에서 빗변 AB의 길이 5와 변 BC의 길이가 루트3과 루트7의 곱으로 주어진 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -337,7 +347,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "7번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "나무로부터 15미터 떨어진 지점 A에서 눈높이 1.5미터로 나무 꼭대기 B를 올려본 각이 28도로 표시되어 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -386,7 +401,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "8번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "삼각형 ABC에서 변 AC의 길이 8, 변 BC의 길이 5루트2, 두 변이 이루는 각 C의 크기 45가 주어진 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -435,7 +455,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "9번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "두 변 AB의 길이 8, AC의 길이 10이 주어진 삼각형 ABC에서 각 A가 둔각인 모양이 그려져 있다. 삼각형의 넓이는 발문에 주어져 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -486,7 +511,12 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
     "image": "assets/images/26_팔마중_2학기_중간_중3_유사/q10-problem.svg",
     "imageAlt": "각 B=90°, 각 A=30°, AC=16인 직각삼각형 ABC에서 수선 BD와 DE를 내린 그림.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "각 B=90°, 각 A=30°, AC=16인 직각삼각형 ABC에서 수선 BD와 DE를 내린 그림. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -582,7 +612,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "12번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "직사각형 ABCD에서 대각선 AC에 꼭짓점 D에서 내린 수선의 발이 E이고, AE가 9, EC가 4, 각 ACB가 x인 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -631,7 +666,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/26_팔마중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "13번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "폭이 일정한 종이 띠를 선분 AC를 접는 선으로 하여 접은 그림이다. 띠의 두 가장자리는 나란하고, 점 A는 위 가장자리에, 점 B와 C는 아래 가장자리에 있으며 각 B의 크기 45가 표시되어 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
