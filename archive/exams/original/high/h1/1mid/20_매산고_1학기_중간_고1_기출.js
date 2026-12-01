@@ -450,7 +450,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/20_매산고_1학기_중간_고1_기출/q11-solution.svg",
+    "solutionImageAlt": "직각이등변삼각형 ABC에서 C의 직각 표식이 있고, 두 직각변 BC와 CA에는 각각 a와 b, 빗변 AB에는 c가 표시된다. BC와 CA에는 서로 같은 길이임을 나타내는 동일한 눈금이 있으며 면 채움은 없다.",
+    "solutionImageCaption": "주어진 식에서 a²+b²=c²가 성립하므로 c는 빗변이고, 넓이 8인 직각이등변삼각형의 두 직각변 a, b는 각각 4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산고_1학기_중간_고1_기출/q11-solution.plan.json"
   },
   {
     "id": 12,
