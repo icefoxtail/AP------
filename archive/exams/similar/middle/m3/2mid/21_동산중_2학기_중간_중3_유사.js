@@ -1002,11 +1002,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_중간_중3_유사/q21-problem.plan.json",
     "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 한 변 6√3인 마름모 ABCD의 한 내각 60도",
     "solutionImageCaption": "해설: 한 변 6√3인 마름모 ABCD의 한 내각 60도",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_동산중_2학기_중간_중3_유사/q21-problem.svg",
+    "imageAlt": "한 변 6√3인 마름모 ABCD의 한 내각 60도",
+    "imageCaption": "한 변 6√3인 마름모 ABCD의 한 내각 60도",
+    "imageSize": "full"
   },
   {
     "id": 22,
@@ -1190,6 +1194,11 @@ window.questionBank = [
     "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q25-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: C에서 AB에 내린 수선 CH와 AH=15, BH=5, CH=15√3",
     "solutionImageCaption": "해설: C에서 AB에 내린 수선 CH와 AH=15, BH=5, CH=15√3",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_동산중_2학기_중간_중3_유사/q25-problem.svg",
+    "imageAlt": "삼각형 ABC의 AB=20, AC=30, 끼인각 A=60도",
+    "imageCaption": "삼각형 ABC의 AB=20, AC=30, 끼인각 A=60도",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_중간_중3_유사/q25-problem.plan.json"
   }
 ];
