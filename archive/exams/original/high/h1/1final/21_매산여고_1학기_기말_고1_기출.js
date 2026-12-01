@@ -216,7 +216,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산여고_1학기_기말_고1_기출/q5-solution-v2.svg",
     "solutionImageAlt": "해설 그림: 좌표평면에 한 변의 길이가 5인 정사각형 A, B, C, D가 있다. 변 AB, BC의 중점 E, F와 선분 AF, DE, DB의 교점 P, Q가 표시되어 있다. 사각형 E, B, Q, P가 옅은 회색으로 칠해져 있다.",
     "solutionImageCaption": "A(0,0), B(5,0), C(5,5), D(0,5)로 좌표를 놓으면 E(2분의 5,0), F(5,2분의 5)이고 직선 AF와 DE, DB의 교점은 각각 P(2,1), Q(3분의 10,3분의 5)이다. 옅은 회색은 사각형 E, B, Q, P를 나타낸다. 사각형의 넓이를 서로소인 양의 정수 p, q로 나타내어 p+q를 구한다. 정답은 47이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산여고_1학기_기말_고1_기출/q5-problem.svg",
+    "imageAlt": "정사각형 ABCD에서 E는 AB의 중점, F는 BC의 중점이다. AF가 DE와 만나는 점은 P, DB와 만나는 점은 Q이며 구할 영역은 사각형 EBQP이다.",
+    "imageCaption": "한 변 5인 정사각형 ABCD의 중점 E,F와 AF·DE·DB의 교점 P,Q를 나타낸 문제 그림이다. 넓이의 값과 해설 좌표는 표시하지 않았다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산여고_1학기_기말_고1_기출/q05-problem.plan.json"
   },
   {
     "id": 6,
