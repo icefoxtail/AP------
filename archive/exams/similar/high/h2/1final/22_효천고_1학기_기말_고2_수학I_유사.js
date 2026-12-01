@@ -930,7 +930,12 @@ window.questionBank = [
     "solutionImage": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 반지름 3인 두 원에서 AB=2와 O1D=4루트2를 확인하고, 계산된 CO2=14/3을 표시한다. C O2 D가 순서대로 한 직선 위이므로 길이를 합하여 CD를 얻는다.",
     "solutionImageCaption": "해설축: AB와 O₁D의 코사인법칙으로 구한 반지름 3과 이어지는 CO₂=14/3을 표시하여 CD 길이 계산을 설명한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_효천고_1학기_기말_고2_수학I_유사/q21-problem.svg",
+    "imageAlt": "중심 O1, O2의 반지름이 같은 두 원을 겹쳐 놓고 A, B, C, D를 조건의 직선 순서에 맞게 표시했다. AB=2, O1D=4루트2이고 세 중심각을 θ1, θ2, θ3로 표기했다.",
+    "imageCaption": "두 원은 반지름이 중심 사이 거리와 같고 A-O₁-O₂, C-O₂-D가 일직선이며 θ₃=θ₁+θ₂이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_효천고_1학기_기말_고2_수학I_유사/q21-problem.plan.json"
   },
   {
     "id": 22,
