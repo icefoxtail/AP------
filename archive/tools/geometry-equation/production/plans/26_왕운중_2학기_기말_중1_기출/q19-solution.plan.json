@@ -1,28 +1,86 @@
 {
-  "capability":"stat-chart-figure-v1",
-  "chart":{
-    "kind":"FREQUENCY_POLYGON",
-    "yKind":"RELATIVE",
-    "boundaries":["8","9","10","11","12","13"],
-    "series":[
-      {"name":"과수원 A","frequencies":[48,72,84,78,18]},
-      {"name":"과수원 B","frequencies":[16,24,40,56,64]}
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
     ],
-    "xTitle":"수박 당도(Brix)",
-    "yTitle":"상대도수",
-    "grid":true,
-    "highlightPoints":[
-      {"series":0,"class":1,"showValue":true,"tone":2},
-      {"series":1,"class":1,"showValue":true,"tone":2},
-      {"series":1,"class":3,"showValue":true,"tone":1}
+    "series": [
+      {
+        "name": "과수원 A",
+        "frequencies": [
+          48,
+          72,
+          84,
+          78,
+          18
+        ]
+      },
+      {
+        "name": "과수원 B",
+        "frequencies": [
+          16,
+          24,
+          40,
+          56,
+          64
+        ]
+      }
+    ],
+    "xTitle": "당도(Brix)",
+    "yTitle": "비율",
+    "grid": true,
+    "highlightPoints": [
+      {
+        "series": 0,
+        "class": 1,
+        "showValue": true,
+        "tone": 2
+      },
+      {
+        "series": 1,
+        "class": 1,
+        "showValue": true,
+        "tone": 2
+      },
+      {
+        "series": 1,
+        "class": 3,
+        "showValue": true,
+        "tone": 1
+      }
     ]
   },
-  "caption":"두 과수원의 상대도수다각형이다. A는 총 300개, B는 총 200개로, 9~10 Brix의 상대도수를 구별한다.",
-  "sourceConditions":[
-    {"id":"bins","condition":"원본 x축 8~13 브릭스, 계급 너비 1","mappedTo":"chart.boundaries"},
-    {"id":"a","condition":"원본 A 상대도수 0.16,0.24,0.28,0.26,0.06; A 총도수 300에 곱한 정수 도수","mappedTo":"chart.series[0].frequencies"},
-    {"id":"b","condition":"원본 B 상대도수 0.08,0.12,0.20,0.28,0.32; B 총도수 200에 곱한 정수 도수","mappedTo":"chart.series[1].frequencies"},
-    {"id":"focus","condition":"B의 11~12계급 56/200=0.28, A와 B의 9~10계급 상대도수 0.24/0.12","mappedTo":"chart.highlightPoints"}
+  "caption": "두 과수원의 상대도수다각형이다. A는 총 300개, B는 총 200개로, 9~10 Brix의 상대도수를 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "bins",
+      "condition": "원본 x축 8~13 브릭스, 계급 너비 1",
+      "mappedTo": "chart.boundaries"
+    },
+    {
+      "id": "a",
+      "condition": "원본 A 상대도수 0.16,0.24,0.28,0.26,0.06; A 총도수 300에 곱한 정수 도수",
+      "mappedTo": "chart.series[0].frequencies"
+    },
+    {
+      "id": "b",
+      "condition": "원본 B 상대도수 0.08,0.12,0.20,0.28,0.32; B 총도수 200에 곱한 정수 도수",
+      "mappedTo": "chart.series[1].frequencies"
+    },
+    {
+      "id": "focus",
+      "condition": "B의 11~12계급 56/200=0.28, A와 B의 9~10계급 상대도수 0.24/0.12",
+      "mappedTo": "chart.highlightPoints"
+    }
   ],
-  "newVisualInformation":["두 총도수가 달라도 같은 y축에서 상대도수를 읽어 필요한 계급 세 곳을 표시한다."]
+  "newVisualInformation": [
+    "두 총도수가 달라도 같은 y축에서 상대도수를 읽어 필요한 계급 세 곳을 표시한다."
+  ]
 }

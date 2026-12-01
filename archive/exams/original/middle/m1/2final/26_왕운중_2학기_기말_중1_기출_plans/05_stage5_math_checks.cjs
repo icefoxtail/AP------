@@ -32,16 +32,23 @@ test('23 original problems, 17 untouched PNG references, three original tables',
   for(const n of [15,16,20])assert.match(bank[n-1].content,/<table|\|.*\|/);
 });
 
-test('11 plan source quotes and every sourceConditions.mappedTo reference exist',()=>{
-  const ids=[5,9,10,11,12,13,14,19,21,22,23];
-  assert.deepEqual(fs.readdirSync(planRoot).filter(f=>f.endsWith('.plan.json')).length,11);
-  for(const id of ids){
-    const p=plan(id),q=bank[id-1];
+const componentPlan = 'q13-solution-components.plan.json';
+const wetNetPlan = 'q14-solution-net.plan.json';
+const readPlanFile = (filename) => JSON.parse(fs.readFileSync(path.join(planRoot,filename),'utf8'));
+
+test('original and stage 6 alternate plan quotes and source references exist',()=>{
+  const files=[5,9,10,11,12,13,14,19,21,22,23].map(n=>`q${String(n).padStart(2,'0')}-solution.plan.json`);
+  files.push(componentPlan,wetNetPlan);
+  assert.deepEqual(fs.readdirSync(planRoot).filter(f=>f.endsWith('.plan.json')).sort(),files.sort());
+  for(const file of files){
+    const id=Number(file.slice(1,3));
+    const p=readPlanFile(file),q=bank[id-1];
     if(p.capability==='stat-chart-figure-v1')assert.equal(p.sourceQuote,undefined,'stat schema forbids root sourceQuote');
     else assert.ok((q.content+'\n'+q.solution).includes(p.sourceQuote),`q${id} quote does not occur in original JS`);
     const known=new Set([
       ...(p.mathPlan?.nodes??[]).map(n=>n.id),
       ...(p.displaySegments??[]).map(s=>s.id),
+      ...(p.rightAngles??[]).map(a=>a.id),
       ...Object.values(p.planeMarks??{}).flatMap(v=>Array.isArray(v)?v.map(x=>x.id):[])
     ]);
     const resolve=ref=>{
@@ -56,6 +63,30 @@ test('11 plan source quotes and every sourceConditions.mappedTo reference exist'
       for(const ref of [c.mappedTo].flat())assert.ok(resolve(ref),`q${id} condition ${c.id}: unbound ${ref}`);
     }
   }
+});
+
+test('q13 alternate preserves the components in bottom-to-top order and common scale',()=>{
+  const p=readPlanFile(componentPlan);
+  assert.deepEqual(p.solids.map(s=>s.kind),['HEMISPHERE','CYLINDER','CONE']);
+  assert.deepEqual(p.solids.map(s=>s.radius),[3,3,3]);
+  assert.deepEqual(p.solids.slice(1).map(s=>s.height),[6,3]);
+  assert.equal(p.solids[0].orientation,'APEX_DOWN');
+  assert.ok(p.solids.every(s=>s.on===undefined));
+});
+
+test('q14 alternate shows one square and four trapezoids with no water surface',()=>{
+  const p=readPlanFile(wetNetPlan);
+  const areas=p.planeMarks.regions.map(region=>{
+    const pts=region.shapes[0].polygon.map(id=>xy(p,id));
+    return Math.abs(pts.reduce((sum,[x,y],i)=>{
+      const [nextX,nextY]=pts[(i+1)%pts.length];
+      return sum+x*nextY-y*nextX;
+    },0))/2;
+  });
+  assert.deepEqual(areas,[25,16,16,16,16]);
+  assert.equal(areas.reduce((sum,a)=>sum+a,0),89);
+  close(dist(xy(p,'M'),xy(p,'N')),4);
+  assert.equal(angle(xy(p,'C'),xy(p,'M'),xy(p,'N')),90);
 });
 
 test('q05 solids count 12, 10, 7 vertices',()=>{

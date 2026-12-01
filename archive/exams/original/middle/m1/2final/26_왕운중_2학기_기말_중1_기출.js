@@ -105,7 +105,11 @@ window.questionBank = [
     ],
     answer: "⑤",
     solution: "그림에서 [ㄱ]은 육각뿔대, [ㄴ]은 오각기둥, [ㄷ]은 육각뿔이다.\n[ㄱ]의 꼭짓점은 위아래 육각형에 각각 $6$개씩 있으므로 $6\\times2=12$개이다.\n[ㄴ]의 꼭짓점은 위아래 오각형에 각각 $5$개씩 있으므로 $5\\times2=10$개이다.\n[ㄷ]의 꼭짓점은 밑면에 $6$개, 꼭대기에 $1$개 있으므로 $6+1=7$개이다.\n따라서 꼭짓점의 개수는 $12>10>7$로 [ㄱ], [ㄴ], [ㄷ] 순서로 적어진다.\n① [ㄱ]은 칠각뿔대가 아니라 육각뿔대이므로 틀리다.\n② 세 도형의 면의 개수는 모두 $6$개가 아니므로 틀리다.\n③ [ㄱ]의 모서리는 $6\\times3=18$개, [ㄴ]은 $5\\times3=15$개이므로 틀리다.\n④ [ㄱ]의 밑면은 육각형, [ㄴ]의 밑면은 오각형이므로 틀리다.\n⑤ 꼭짓점의 개수가 순서대로 줄어드므로 옳다.\n따라서 정답은 ⑤이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q5.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q5.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q5-solution.svg",
+    "solutionImageAlt": "육각뿔대의 꼭짓점 12개, 오각기둥 10개, 육각뿔 7개를 같은 순서로 센다. 치수는 표현용이다.",
+    "solutionImageCaption": "육각뿔대의 꼭짓점 12개, 오각기둥 10개, 육각뿔 7개를 같은 순서로 센다. 치수는 표현용이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 6,
@@ -183,7 +187,11 @@ window.questionBank = [
     choices: ["$288\\,\\mathrm{cm}^2$", "$252\\,\\mathrm{cm}^2$", "$144\\,\\mathrm{cm}^2$", "$128\\,\\mathrm{cm}^2$", "$72\\,\\mathrm{cm}^2$"],
     answer: "③",
     solution: "회전체를 회전축을 포함하는 평면으로 자르면 주어진 사다리꼴과 같은 모양이 양쪽에 하나씩 나타난다.\n따라서 구하는 단면의 넓이는 사다리꼴 두 개의 넓이의 합이다.\n사다리꼴의 윗변과 아랫변의 길이는 각각 $14$ cm, $10$ cm이고 높이는 $6$ cm이다.\n사다리꼴 한 개의 넓이는\n$\\dfrac{(14+10)\\times6}{2}$\n$=\\dfrac{24\\times6}{2}=72\\,\\mathrm{cm}^2$이다.\n단면 전체의 넓이는 $72\\times2=144\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ③이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q9.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q9.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q9-solution.svg",
+    "solutionImageAlt": "원본의 한 변 AD를 축으로 잡는 예시다. 축 양쪽에 합동인 사다리꼴 두 개가 생겨 면적은 72×2=144cm²이다.",
+    "solutionImageCaption": "원본의 한 변 AD를 축으로 잡는 예시다. 축 양쪽에 합동인 사다리꼴 두 개가 생겨 면적은 72×2=144cm²이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 10,
@@ -206,7 +214,11 @@ window.questionBank = [
       "(가) $n$, (나) $360^\\circ$, (다) $n-2$, (라) $360^\\circ$"
     ],
     answer: "⑤",
-    solution: "철수: $n$각형의 내부 점 $P$를 모든 꼭짓점과 연결하면 꼭짓점 수만큼 삼각형이 생긴다.\n따라서 (가)는 $n$이다.\n삼각형 $n$개의 내각의 크기의 합은 $180^\\circ\\times n$이다.\n이 합에는 점 $P$를 둘러싼 각도 들어 있고, 그 각의 합은 $360^\\circ$이다.\n따라서 (나)는 $360^\\circ$이다.\n$n$각형의 내각의 크기의 합은\n$180^\\circ\\times n-360^\\circ$\n$=180^\\circ\\times(n-2)$이다.\n그러므로 (다)는 $n-2$이다.\n영희: 한 꼭짓점에서 내각과 외각의 합은 $180^\\circ$이므로 $n$개의 꼭짓점에서는 모두 $180^\\circ\\times n$이다.\n(외각의 크기의 합)$=180^\\circ\\times n-180^\\circ\\times(n-2)$\n$=180^\\circ\\times2=360^\\circ$이다.\n따라서 (라)는 $360^\\circ$이다.\n(가) $n$, (나) $360^\\circ$, (다) $n-2$, (라) $360^\\circ$이므로 정답은 ⑤이다."
+    solution: "철수: $n$각형의 내부 점 $P$를 모든 꼭짓점과 연결하면 꼭짓점 수만큼 삼각형이 생긴다.\n따라서 (가)는 $n$이다.\n삼각형 $n$개의 내각의 크기의 합은 $180^\\circ\\times n$이다.\n이 합에는 점 $P$를 둘러싼 각도 들어 있고, 그 각의 합은 $360^\\circ$이다.\n따라서 (나)는 $360^\\circ$이다.\n$n$각형의 내각의 크기의 합은\n$180^\\circ\\times n-360^\\circ$\n$=180^\\circ\\times(n-2)$이다.\n그러므로 (다)는 $n-2$이다.\n영희: 한 꼭짓점에서 내각과 외각의 합은 $180^\\circ$이므로 $n$개의 꼭짓점에서는 모두 $180^\\circ\\times n$이다.\n(외각의 크기의 합)$=180^\\circ\\times n-180^\\circ\\times(n-2)$\n$=180^\\circ\\times2=360^\\circ$이다.\n따라서 (라)는 $360^\\circ$이다.\n(가) $n$, (나) $360^\\circ$, (다) $n-2$, (라) $360^\\circ$이므로 정답은 ⑤이다.",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q10-solution.svg",
+    "solutionImageAlt": "n각형 내부의 P를 각 꼭짓점과 이으면 n개의 삼각형이 된다. 그림은 n=5인 경우의 예시다.",
+    "solutionImageCaption": "n각형 내부의 P를 각 꼭짓점과 이으면 n개의 삼각형이 된다. 그림은 n=5인 경우의 예시다.",
+    "solutionImageSize": "full"
   },
   {
     id: 11,
@@ -224,7 +236,11 @@ window.questionBank = [
     choices: ["60개", "62개", "64개", "66개", "68개"],
     answer: "③",
     solution: "정이십각형의 한 꼭짓점은 나머지 $19$개 꼭짓점 중 자기 자신과 이웃한 두 꼭짓점으로는 대각선을 그을 수 없다.\n따라서 한 꼭짓점에서 그을 수 있는 대각선은 $20-3=17$개이다.\n$A,B,C,D$에서 각각 대각선을 그으면 일단 $17\\times4=68$개로 센다.\n그러나 양 끝점이 모두 $A,B,C,D$ 중에 있는 대각선은 두 번씩 세어진다.\n네 점을 두 개씩 잇는 선분은 $AB,AC,AD,BC,BD,CD$로 $6$개이다.\n그림에서 $A$와 $B$, $C$와 $D$는 각각 이웃하므로 $AB,CD$는 대각선이 아닌 변이다.\n따라서 네 점 사이의 대각선은 $AC,AD,BC,BD$의 $6-2=4$개이다.\n이 $4$개는 앞에서 각각 한 번씩 중복되었으므로\n구하는 대각선의 개수는 $68-4=64$개이다.\n따라서 정답은 ③이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q11.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q11.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q11-solution.svg",
+    "solutionImageAlt": "정이십각형의 실제 연속 꼭짓점 여섯 개 중 A-B와 C-D만 변이다. 네 점 사이에서 중복 집계된 대각선은 AC, AD, BC, BD의 4개다.",
+    "solutionImageCaption": "정이십각형의 실제 연속 꼭짓점 여섯 개 중 A-B와 C-D만 변이다. 네 점 사이에서 중복 집계된 대각선은 AC, AD, BC, BD의 4개다.",
+    "solutionImageSize": "full"
   },
   {
     id: 12,
@@ -242,7 +258,11 @@ window.questionBank = [
     choices: ["$202\\pi\\,\\mathrm{cm}^2$", "$153\\pi\\,\\mathrm{cm}^2$", "$117\\pi\\,\\mathrm{cm}^2$", "$78\\pi\\,\\mathrm{cm}^2$", "$58\\pi\\,\\mathrm{cm}^2$"],
     answer: "②",
     solution: "그림은 구를 중심에서 서로 수직인 세 평면으로 나누어 $8$등분한 뒤 그중 한 부분을 잘라낸 모양이다.\n따라서 남은 부피는 구 전체 부피의 $\\dfrac78$이다.\n구의 반지름을 $r$ cm라 하면\n$\\dfrac78\\times\\dfrac43\\pi r^3=252\\pi$이다.\n$\\dfrac76r^3=252$이므로\n$r^3=252\\times\\dfrac67=216$이다.\n$6^3=216$이므로 $r=6$ cm이다.\n겉넓이는 남아 있는 구의 곡면과 잘려 생긴 평면 세 개를 더한다.\n남은 곡면의 넓이는\n$4\\pi\\times6^2\\times\\dfrac78$\n$=144\\pi\\times\\dfrac78=126\\pi\\,\\mathrm{cm}^2$이다.\n잘린 평면 한 개는 반지름 $6$ cm인 원의 $\\dfrac14$이므로 그 넓이는\n$\\pi\\times6^2\\times\\dfrac14=9\\pi\\,\\mathrm{cm}^2$이다.\n평면 세 개의 넓이는 $9\\pi\\times3=27\\pi\\,\\mathrm{cm}^2$이다.\n따라서 겉넓이는 $126\\pi+27\\pi=153\\pi\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ②이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q12.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q12.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q12-solution.svg",
+    "solutionImageAlt": "반지름 6cm인 구에서 8분의 1을 잘라낸 도형이다. 곡면 7/8과 사분원 절단면 3개의 겉넓이를 구분한다.",
+    "solutionImageCaption": "반지름 6cm인 구에서 8분의 1을 잘라낸 도형이다. 곡면 7/8과 사분원 절단면 3개의 겉넓이를 구분한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 13,
@@ -260,7 +280,11 @@ window.questionBank = [
     choices: ["$81\\pi\\,\\mathrm{cm}^3$", "$89\\pi\\,\\mathrm{cm}^3$", "$99\\pi\\,\\mathrm{cm}^3$", "$101\\pi\\,\\mathrm{cm}^3$", "$117\\pi\\,\\mathrm{cm}^3$"],
     answer: "①",
     solution: "그림을 직선 $l$을 축으로 회전시키면 위쪽의 원뿔, 가운데의 원기둥, 아래쪽의 반구가 이어진다.\n세 입체의 반지름은 모두 $3$ cm이다.\n원뿔의 높이는 $3$ cm이므로 부피는\n$\\dfrac13\\pi\\times3^2\\times3$\n$=\\dfrac13\\times9\\times3\\pi=9\\pi\\,\\mathrm{cm}^3$이다.\n원기둥의 높이는 $6$ cm이므로 부피는\n$\\pi\\times3^2\\times6=54\\pi\\,\\mathrm{cm}^3$이다.\n반구의 부피는 같은 반지름의 구의 부피의 절반이므로\n$\\dfrac12\\times\\dfrac43\\pi\\times3^3$\n$=\\dfrac23\\times27\\pi=18\\pi\\,\\mathrm{cm}^3$이다.\n전체 부피는 $9\\pi+54\\pi+18\\pi=81\\pi\\,\\mathrm{cm}^3$이다.\n따라서 정답은 ①이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q13.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q13.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q13-solution.svg",
+    "solutionImageAlt": "왼쪽부터 실제 회전체의 아랫부분 반구, 가운데 원기둥, 윗부분 원뿔을 나란히 그렸다. 공통 반지름은 3센티미터이고 원기둥의 높이는 6센티미터, 원뿔의 높이는 3센티미터이다.",
+    "solutionImageCaption": "회전체를 아래부터 반구·원기둥·원뿔로 나누어 보였다. 반지름은 모두 3cm이며 각 부피 18π, 54π, 9π를 더하면 81πcm³이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 14,
@@ -278,7 +302,11 @@ window.questionBank = [
     choices: ["$89\\,\\mathrm{cm}^2$", "$98\\,\\mathrm{cm}^2$", "$153\\,\\mathrm{cm}^2$", "$162\\,\\mathrm{cm}^2$", "$178\\,\\mathrm{cm}^2$"],
     answer: "①",
     solution: "물이 찬 부분은 사각뿔대이지만, 색이 변하는 부분은 물에 닿은 종이의 안쪽 면이다.\n따라서 아래쪽 정사각형 밑면과 네 개의 사다리꼴 옆면을 더한다.\n밑면의 한 변이 $5$ cm이므로 밑면의 넓이는\n$5\\times5=25\\,\\mathrm{cm}^2$이다.\n사다리꼴 옆면의 평행한 두 변의 길이는 $5$ cm, $3$ cm이고 높이는 $4$ cm이다.\n옆면 한 개의 넓이는\n$\\dfrac{(5+3)\\times4}{2}$\n$=\\dfrac{8\\times4}{2}=16\\,\\mathrm{cm}^2$이다.\n네 옆면의 넓이는 $16\\times4=64\\,\\mathrm{cm}^2$이다.\n물의 윗면은 종이로 된 면이 아니므로 더하지 않는다.\n따라서 색이 변한 종이의 넓이는 $25+64=89\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ①이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q14.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q14.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q14-solution.svg",
+    "solutionImageAlt": "물에 닿는 면은 가운데 5센티미터 정사각형 하나와 바깥의 같은 사다리꼴 네 개다. 사다리꼴 높이 4센티미터를 점선으로 표시했다. 열린 수면에 해당하는 윗정사각형은 없다.",
+    "solutionImageCaption": "물에 닿는 종이만 펼쳤다. 가운데는 한 변 5cm인 밑면이고, 바깥 네 면은 윗변 3cm, 아랫변 5cm, 높이 4cm인 사다리꼴이다. 윗수면은 제외한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 15,
@@ -371,7 +399,11 @@ window.questionBank = [
     choices: ["24개", "36개", "48개", "54개", "96개"],
     answer: "③",
     solution: "먼저 과수원 $B$에서 수확한 수박의 전체 개수를 구한다.\n그래프에서 $B$의 $11$브릭스 이상 $12$브릭스 미만인 수박의 상대도수는 $0.28$이다.\n이 계급의 수박이 $56$개이므로 $B$의 전체 수확량은\n$56\\div0.28=200$개이다.\n과수원 $A$는 과수원 $B$의 $1.5$배를 수확했으므로\n$A$의 전체 수확량은 $200\\times1.5=300$개이다.\n그래프에서 $9$브릭스 이상 $10$브릭스 미만인 계급의 상대도수는 $A$가 $0.24$, $B$가 $0.12$이다.\n따라서 해당 계급의 수박은 과수원 $A$에서\n$300\\times0.24=72$개이다.\n과수원 $B$에서는\n$200\\times0.12=24$개이다.\n두 과수원의 개수의 차는 $72-24=48$개이다.\n따라서 정답은 ③이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q19.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q19.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q19-solution.svg",
+    "solutionImageAlt": "두 과수원의 상대도수다각형이다. A는 총 300개, B는 총 200개로, 9~10 Brix의 상대도수를 구별한다.",
+    "solutionImageCaption": "두 과수원의 상대도수다각형이다. A는 총 300개, B는 총 200개로, 9~10 Brix의 상대도수를 구별한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 20,
@@ -405,7 +437,11 @@ window.questionBank = [
     content: "서답형 1. 다음 그림에서 $\\angle BAC=75^\\circ$일 때, $\\angle ADC$의 크기를 구하시오. (단, 점 $D$는 선분 $BC$ 위의 점이다.) (6점)",
     choices: [], answer: "$70^\\circ$",
     solution: "그림에서 $AD=BD$이므로 $\\triangle ABD$는 이등변삼각형이다.\n$\\angle BAD=\\angle ABD=x$라고 하자.\n삼각형 $ABD$의 내각의 합에서\n$\\angle ADB=180^\\circ-x-x=180^\\circ-2x$이다.\n$B,D,C$가 한 직선 위에 있으므로\n$\\angle ADC=180^\\circ-\\angle ADB$\n$=180^\\circ-(180^\\circ-2x)=2x$이다.\n또 $AD=AC$이므로 $\\triangle ADC$도 이등변삼각형이다.\n따라서 $\\angle ACD=\\angle ADC=2x$이다.\n삼각형 $ADC$의 내각의 합에서\n$\\angle DAC=180^\\circ-2x-2x=180^\\circ-4x$이다.\n$\\angle BAC=\\angle BAD+\\angle DAC=75^\\circ$이므로\n$x+(180^\\circ-4x)=75^\\circ$이다.\n$180^\\circ-3x=75^\\circ$\n$3x=105^\\circ$\n$x=35^\\circ$이다.\n따라서 구하는 $\\angle ADC=2x=2\\times35^\\circ=70^\\circ$이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q21.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q21.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q21-solution.svg",
+    "solutionImageAlt": "B, D, C가 일직선에 있고 D는 B와 C 사이에 있다. AD와 BD와 AC에 같은 길이 표식이 있으며, 각 BAC는 75도이고 각 ABD는 35도, 각 ADC는 70도이다.",
+    "solutionImageCaption": "AD=BD=AC인 두 이등변삼각형에서 각 BAC 75°와 각 ABD 35°를 따라 각 ADC를 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 22,
@@ -422,7 +458,11 @@ window.questionBank = [
     content: "서답형 2. 물이 부족한 지역에서 생활에 필요한 물을 얻기 위해 먼 곳까지 걸어가 물통에 물을 담은 다음 그 물통을 머리에 이거나 등에 지고 되돌아오는 일을 해야 하는데 이러한 수고스러움을 덜기 위해 개발된 이동형 물통이 ‘큐드럼’이다. 큐드럼의 모양이 아래와 같을 때, 1분에 $150\\pi\\,\\mathrm{cm}^3$만큼의 물을 담는다면 이 큐드럼에 물을 가득 채우는 데 몇 분이 걸리는지 구하시오. (7점)",
     choices: [], answer: "40분",
     solution: "큐드럼에 담을 수 있는 물의 부피는 바깥 원기둥의 부피에서 가운데 빈 원기둥의 부피를 뺀 값이다.\n그림에서 바깥 원기둥의 반지름은 $15$ cm, 가운데 빈 원기둥의 반지름은 $5$ cm이다.\n두 원기둥의 높이는 모두 $30$ cm이다.\n바깥 원기둥의 부피는\n$\\pi\\times15^2\\times30$\n$=\\pi\\times225\\times30=6750\\pi\\,\\mathrm{cm}^3$이다.\n가운데 빈 원기둥의 부피는\n$\\pi\\times5^2\\times30$\n$=\\pi\\times25\\times30=750\\pi\\,\\mathrm{cm}^3$이다.\n따라서 물이 들어갈 공간의 부피는\n$6750\\pi-750\\pi=6000\\pi\\,\\mathrm{cm}^3$이다.\n$1$분에 $150\\pi\\,\\mathrm{cm}^3$씩 채우므로 걸리는 시간은\n$6000\\pi\\div150\\pi=40$분이다.\n따라서 구하는 시간은 $40$분이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q22.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q22.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q22-solution.svg",
+    "solutionImageAlt": "원기둥 가운데 반지름 5센티미터인 구멍이 위에서 아래까지 나 있다. 바깥 반지름은 15센티미터이고 높이는 30센티미터이다.",
+    "solutionImageCaption": "바깥 반지름 15cm, 안쪽 반지름 5cm, 높이 30cm인 큐드럼의 물이 들어갈 공간이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 23,
@@ -439,6 +479,10 @@ window.questionBank = [
     content: "서답형 3. 다음은 재울이네 반 학생 전체의 100m 달리기 기록을 조사하여 나타낸 도수분포다각형이다. 그래프를 보고 다음 물음 (a)~(c)에 답하시오. (7점)\n\n(a) 100m 달리기 기록이 5번째로 느린 학생이 속하는 계급은 $a$초 이상 $b$초 미만이다. $a$와 $b$의 값은? (2점)\n(b) 재울이네 반 학생 전체의 수는? (3점)\n(c) 100m 달리기 기록이 3번째로 빠른 학생이 속하는 계급의 상대도수는? (2점)",
     choices: [], answer: "(a) $a=19$, $b=20$; (b) 25명; (c) $0.2$",
     solution: "도수분포다각형에서 점의 가로좌표는 각 계급의 가운데 값이고, 세로좌표는 그 계급의 도수이다.\n그래프를 읽으면 $15$초 이상 $16$초 미만부터 $20$초 이상 $21$초 미만까지의 도수는 차례로 $1,5,8,6,4,1$명이다.\n(a) 기록이 느릴수록 시간이 길다.\n가장 느린 $20$초 이상 $21$초 미만인 학생이 $1$명이다.\n그다음으로 느린 $19$초 이상 $20$초 미만인 학생이 $4$명이므로 느린 순서로 $2$번째부터 $5$번째까지 이 계급에 속한다.\n따라서 (a)는 $a=19$, $b=20$이다.\n(b) 학생 전체의 수는 각 계급의 도수를 모두 더하면 된다.\n$1+5+8+6+4+1=25$명이므로 (b)는 $25$명이다.\n(c) 기록이 빠를수록 시간이 짧다.\n가장 빠른 $15$초 이상 $16$초 미만인 학생은 $1$명이다.\n그다음 $16$초 이상 $17$초 미만인 학생이 $5$명이므로 빠른 순서로 $2$번째부터 $6$번째까지 이 계급에 속한다.\n따라서 $3$번째로 빠른 학생은 $16$초 이상 $17$초 미만인 계급에 속한다.\n이 계급의 상대도수는\n$\\dfrac5{25}=\\dfrac15=0.2$이다.\n따라서 구하는 값은 (a) $a=19$, $b=20$이고, (b) $25$명, (c) $0.2$이다.",
-    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q23.png"
+    image: "assets/images/26_왕운중_2학기_기말_중1_기출/q23.png",
+    "solutionImage": "assets/images/26_왕운중_2학기_기말_중1_기출/q23-solution.svg",
+    "solutionImageAlt": "15초에서 21초까지 달리기 기록의 도수분포 그래프다. 왼쪽부터 각 구간의 도수는 1명, 5명, 8명, 6명, 4명, 1명으로 모두 25명이다. 빠른 쪽 두 구간의 합은 6명이고, 느린 쪽 두 구간의 합은 5명이다.",
+    "solutionImageCaption": "15~21초 여섯 계급의 도수와 빠른 쪽 두 계급 6명, 느린 쪽 두 계급 5명을 표시한다.",
+    "solutionImageSize": "full"
   }
 ];
