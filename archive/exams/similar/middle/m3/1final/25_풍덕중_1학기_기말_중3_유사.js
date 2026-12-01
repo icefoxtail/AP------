@@ -705,7 +705,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "평행이동한 포물선의 꼭짓점과 주어진 점을 보여 준다.",
+    "solutionImageCaption": "오른쪽으로 3 이동한 포물선이 점 (-1,-8)을 지나는 해설",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -799,7 +804,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "위로 열리는 포물선의 꼭짓점과 y절편을 표시해 각 선택지의 성질을 비교한다.",
+    "solutionImageCaption": "꼭짓점 (2,-5)에서 위로 열리는 y=3(x-2)²-5",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -945,7 +955,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "포물선과 직선의 두 교점 및 제4사분면에 놓인 꼭짓점을 보여 준다.",
+    "solutionImageCaption": "꼭짓점이 y=-4x+2 위에 있고 제4사분면에 있는 경우 a=4/3",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1153,6 +1168,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_풍덕중_1학기_기말_중3_유사_plans/q25-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "밑변 OB의 길이 5와 높이 4를 이용해 넓이 10을 설명하는 포물선 위 삼각형이다.",
+    "solutionImageCaption": "OB=5, 넓이 10에서 A의 x좌표 4, A=(4,5), a+b=9",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_1학기_기말_중3_유사/q25-solution.plan.json"
   }
 ];
