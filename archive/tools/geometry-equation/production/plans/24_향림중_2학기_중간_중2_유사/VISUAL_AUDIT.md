@@ -83,3 +83,11 @@
 - 신규 4 JSON의 원문/해설/보기 연속 `sourceQuote` **17/17**(12–40자), 실제 `mappedTo` 경로 **30/30**, `newVisualInformation` **4/4** 정적 일치. 신규 원격 blob readback **4/4 exact**: q10 `62decbca06eb210b0d8bd8865de54336f4ed2b81`, q14 `1516571a462812090b1cd4d66245ed6a19910714`, q15 `93a7a6f7d5a7362c00202efec3c3efaeaa2b25f0`, q16 `14abdd7f5bd43214344c23d0e2b2481273c77f29`.
 - 과거 WIP의 엔진(현행 전체 의존성과 동일하다고 검증되지 않음)으로 예비 shallow **q10/q14/q16 3/3 OK**. q15의 `dimensions.style:"CURVE"`는 현행 AUTHOR_GUIDE §3-8에 허용되지만 이전 엔진에서 `DIMENSION_STYLE_INVALID`로 거절되므로 **현행 결함 판정 보류**. q10 예비 full은 `NotoSansKR.ttf` 누락 ENOENT. 현행 공식 shallow/full·비렌더 테스트·`git diff --check`·cached diff·출력 SVG observer 및 최종 DRAWN_FEATURE_PARITY **전부 NOT_RUN**.
 - 엔진·JS·SVG/PNG·렌더·화면·인쇄·배포 변경 없음. #956 EVIDENCE_DEBT, #4032 q22 A–P–Q–C, 다른 Draft·OPEN·WIP 보존. **Draft 유지, Ready/merge/main blob NOT_RUN**.
+
+## 2026-12-01 PLAN_ONLY 후속 3차 — 향림 15/15축 작성
+
+- 선행 q06-P/S 및 q10/q14/q15/q16-S 6개를 보존하고, q03/q12/q13/q17/q18/q19/q20/q22/q23-S 공식 plan 9개를 추가했다. 초기 PLAN_REVIEW 15축 중 15/15 작성, 잔여 0.
+- 독립 수학 검산: q12 외각 48°, q13 닮음이나 합동이 아닌 반례, q17 접선 BE=3·내접원 반지름4·넓이6, q18 E–B–C 순서·BE=4, q19 27°+63°=90°, q20 등변사다리꼴 반례, q22 4초 시점 면적140, q23 BDC80°·BEC40°. q03은 a=b=1인 대표 예시임을 명시했다.
+- 두 시험지 합산 이번 신규 23개 sourceQuote 56/56 및 mappedTo 151/151 실재 경로, 선분/표식 정적 참조 0건 불일치, 원격 JSON readback 23/23 exact. 현행 공식 lint PASS나 SVG DRAWN_FEATURE_PARITY PASS를 뜻하지 않는다.
+- ENV_BLOCKED / NOT_RUN: 허용된 Git checkout이 이번 세션에 없고 디스크 여유 약 17GB이며 20GB 환경 조건을 충족하지 못한다. 현행 shallow/full lint, 대상 비렌더 Node 테스트, git diff --check 및 cached 검사, SVG observer·최종 패리티는 실행하지 않았다. 이전 거절·취소된 체크아웃 복원은 재시도하거나 우회하지 않았다.
+- PLAN_ONLY 범위와 #956 EVIDENCE_DEBT, #4032 왕운중 q22 A–P–Q–C, 다른 Draft·OPEN·WIP 보존. Ready/merge/main blob 검증은 필수 검사 미충족으로 NOT_RUN.
