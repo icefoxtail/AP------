@@ -66,3 +66,11 @@
 - 엔진 능력 자체가 실행되지 않아 `ENGINE_CAPABILITY_PENDING` 확정 코드 0, 미지원 여부 **NOT_DETERMINED**. 확정은 실제 AUTHOR_GUIDE 계약 + 공식 오류 코드 + 필요한 기능/점·선 표식에 한정. q22-S의 운동 범위 0≤x≤5와 두 평행변 PC/DQ를 표시해야 하며 P 문제 그림에는 계산된 y=140 또는 시간4를 미리 넣지 않는다.
 - 렌더·복구, SVG/PNG 생성, 엔진 수정, JS 이미지 연결, 학생 화면·인쇄·배포 검증 **NOT_RUN** (사용자 명시 금지).
 - 감사 기록은 새로운 plan의 parity PASS 또는 렌더 품질 PASS를 뜻하지 않는다. 기존 내용 OPEN·Draft #3964/#4014/#4017/#4020/#4023/#4029/#4032 및 타 작업을 보존한다. 특히 #4032 왕운중 q22의 A–P–Q–C 순서 근거를 다른 점 순서로 바꾸지 않는다.
+
+## 2026-12-01 후속 공식 plan 제작 (원격 Draft 보존)
+
+- 기존 초기 감사 시점의 **신규 공식 plan 0**은 위 표의 기준 상태이며, 후속으로 정확한 q06-P/S **2개**를 실제 `*.plan.json`으로 추가했다. 두 파일은 각각 `q06-problem.plan.json`·`q06-solution.plan.json`이며, 새로운 감사 문서 파일은 만들지 않았다.
+- q06-P: `multi-curve-figure-v1`의 실제 `graphPlan.curves`로 `y=x`, `y=3x`을, `graphPlan.overlays.lines`로 `x=5`를, `graphPlan.regions`로 두 곡선 사이 `0≤x≤5`의 삼각형만 표시한다. 원문에 없는 교점 좌표·넓이 25·정답은 P에 쓰지 않았다.
+- q06-S: 동일 경계에 교점 `(0,0)`, `(5,5)`, `(5,15)` 및 세로 선분을 추가하고, 밑변 `15−5=10`, 높이 `5`, 넓이 `10×5/2=25`를 실제 원문 해설·정답 ①과 대조했다. 면 채움은 문제의 면적 구분에 필요한 부분만 적용했다.
+- 신규 JSON 독립 정적 확인: 원문 연속 `sourceQuote` **10/10**, 12–40자 길이 **10/10**, 실제 `mappedTo` 경로 **12/12**, `newVisualInformation` **2/2**, 수학 교점/삼각형 넓이 일치. 원격 내용 readback **2/2 exact** (P blob `b636d83f2959717c67a0fea2ad776e52013fc263`, S blob `8a58e2fa3ff3a428fe0bc431a30ffad49c6b6cb7`).
+- 이번 작업환경의 공식 shallow/full `plan-lint`, 대상 비렌더 Node 테스트, 최종 SVG observer 및 `DRAWN_FEATURE_PARITY`, 로컬 `git diff --check`·cached 검사는 **ENV_BLOCKED/NOT_RUN**. 정적 수학·필드 점검은 현행 공식 검사의 PASS 대체가 아니다. 기존 나머지 **30 PLAN_REVIEW축**과 모든 원본·타 Draft·OPEN·#956·#4032 A–P–Q–C를 보존한다. **Draft 유지 / Ready·merge 금지**.
