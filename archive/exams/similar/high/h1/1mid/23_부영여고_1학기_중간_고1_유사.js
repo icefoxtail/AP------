@@ -680,7 +680,12 @@ window.questionBank = [
     "solutionImageAlt": "P가 움직일 수 있는 a∈[0,4]에서 3a²+6b=3(a−2)²+36은 a=2에서 최솟값 36을 갖는다.",
     "solutionImageCaption": "P가 움직일 수 있는 a∈[0,4]에서 3a²+6b=3(a−2)²+36은 a=2에서 최솟값 36을 갖는다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q15-solution.plan.json",
+    "image": "assets/images/23_부영여고_1학기_중간_고1_유사/q15-problem.svg",
+    "imageAlt": "주어진 선분 A(0,8)~B(4,0) 위를 움직이는 P의 모식도이다. P의 내부 위치는 임의이며 최솟값을 주는 a값을 표시하지 않는다.",
+    "imageCaption": "주어진 선분 A(0,8)~B(4,0) 위를 움직이는 P의 모식도이다. P의 내부 위치는 임의이며 최솟값을 주는 a값을 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
