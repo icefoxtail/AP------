@@ -25,9 +25,11 @@ test('image-only registrations retain UID, source hashes, ordering and the final
   let report;
   const pilot = {cache,mode:'shadow',report:value=>{report=value;}};
   git('init','-q');
+  write('.gitignore','archive/data/ignored-output/\n*.scratch.js\n');
   for (const name of ['a','b','c']) write('archive/assets/'+name+'.svg','<svg/>');
   save(); saveIdentity(); commit('baseline'); collect(pilot);
   assert.equal(report.mode,'full');
+  write('archive/data/ignored-output/cache.json','{}');
   for (const [i,img] of [[0,'b'],[1,'c'],[0,'c']]) {
     rows[i].solutionImage='assets/'+img+'.svg'; save(); commit('edit');
   }
@@ -51,5 +53,8 @@ test('image-only registrations retain UID, source hashes, ordering and the final
   collect(pilot); rows[0].solutionImage='assets/b.svg'; save(); commit('image with ambiguous uid');
   collect(pilot); assert.equal(report.mode,'full');
   rows.reverse(); save(); commit('reorder'); collect(pilot); assert.equal(report.mode,'full');
+  write('archive/exams/extra.scratch.js','window.questionBank=[]');
+  collect(pilot); assert.equal(report.reason,'working-tree-inputs');
+  fs.unlinkSync(path.join(root,'archive/exams/extra.scratch.js'));
   fs.writeFileSync(cache,'broken'); assert.deepEqual(collect(pilot),collect()); assert.equal(report.mode,'full');
 });
