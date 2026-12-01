@@ -115,3 +115,10 @@
 1. 최신 main·열린 PR 경로·AUTHOR_GUIDE 재검사 후, **#4016 21개 → #4021 13개 → #4027 14개** 공식 shallow/full·비렌더·독립 패리티·수학·정규 diff 우선 실행.
 2. 이어 본 Draft 공식 plan 10개를 같은 방식으로 검증하고 q04-S, q20-S 정적 PARTIAL과 엔진 OPEN을 재판정. 모든 필수 조건 충족 시에만 정상 ready/보호 병합, main blob SHA 전수 확인.
 3. 미실행/사용자 금지 범위를 PASS로 바꾸지 않는다.
+
+## 2026-12-01 후속 보정 — 제일고 q03-S 발문 인용
+
+- 초기 감사 시점의 q03-S 기존 인용은 현행 AUTHOR_GUIDE 1109·1367행의 **발문 또는 풀이** 인용 계약상 유효했음. 후속 지시로 출처를 **발문 원문**으로 통일함.
+- `archive/tools/geometry-equation/production/plans/25_제일고_2학기_중간_고2_수학II_유사/q03-solution.plan.json`의 `sourceQuote` 한 필드만 `모든 실수에서 연속이 되도록 하는 상수 $a$의 값은?`(30자)으로 교체. 현행 q03 `content` 연속 부분문자열 일치, 해설 인용 아님.
+- 기존 수학·graphPlan·caption·accessibilityDescription·sourceConditions·mappedTo·newVisualInformation 등 **인용 외 필드 전부 불변**. 수학 재검산: 경계 x=2에서 3·2+1=7, 2²+2a−2=2a+2, 따라서 a=5/2, 두 조각 (2,7)에서 연결.
+- 최초 9개 인용 추가 + 이번 q03-S 인용 교체 = **plan 변경 10개**, 감사서 1개. 이 보정은 공식 lint·비렌더 테스트를 새로 실행한 것이 아님. 기존 10개 공식 shallow/full 및 관련 테스트 **NOT_RUN**, 해당 Draft 병합 **보류**.
