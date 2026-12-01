@@ -3,7 +3,7 @@
 ## 기준·경로 충돌·기존 작업 보존
 
 - 정확한 두 원본: `archive/exams/original/high/h1/2mid/22_팔마고_2학기_중간_고1_기출.js` (Git blob `326d36fd5e08020029a86e09fb3dbb5394cd0f29`)와 `.../22_효천고_2학기_중간_고1_기출.js` (Git blob `20dc094ef8d1dd0d141a8e6d4173eefe35332cae`). 각 22문항, 합계 44문항/88 P·S축. 효천고의 수학(상)·수학(하)는 문항별 원문을 유지한다.
-- 비교 시작 main `391de7fd4d5913bae7738c80f47f225aab6601b7`에서 최신 main `7f9b04021f873acdc0b95a27e01c315ee9601dc8`까지 두 번 재대조했다(최초 4커밋/52경로, 이후 2커밋/18경로 추가). 정확 stem 직접 충돌 0. Draft 브랜치 분기점은 `a1dcbf377d710897da164c6ec4c80064ac598870`이고 최신 main보다 2커밋 뒤처져 있으나 그 18경로와 충돌 0.
+- 비교 시작 main `391de7fd4d5913bae7738c80f47f225aab6601b7`에서 최신 main `7f9b04021f873acdc0b95a27e01c315ee9601dc8`까지 두 번 재대조했다(최초 4커밋/52경로, 이후 2커밋/18경로 추가). 정확 stem 직접 충돌 0. Draft 브랜치 분기점은 `a1dcbf377d710897da164c6ec4c80064ac598870`; PR 생성 당시 main `980dcbcc3e10d757c5701a681246566433a74012`까지 추가 2커밋/2경로도 정확 stem 직접 충돌 0.
 - 열린 PR 200건은 GitHub 검색 결과를 생성일 양 방향 100+100으로 합집합 확인했다. 이 중 **#956은 기존 422 조회 거절을 재시도하지 않아 EVIDENCE_DEBT/OPEN**이고, 나머지 199건의 실제 변경 경로 4,118개(고유 3,940개) 전수 대조: 팔마고·효천고의 정확한 JS와 공식 production plan·신규 감사 경로 직접 충돌 **0**. #4040은 자기 감사 경로 3개만 변경, 별도 Draft로 그대로 보존.
 - 직전 Draft [#4040](https://github.com/icefoxtail/AP------/pull/4040): HEAD `67c58952660aedc6c839d7aaa1daa7756ef0d823`, 매산고·제일고 42문항/84축 감사 3파일의 원격 SHA 3/3 일치 재확인; 기준 커밋 대비 `git diff --check`와 독립 임시 index의 `git diff --cached --check` 모두 PASS. JS `node --check` 2/2 PASS. 공식 plan 0이므로 lint 0/0 N/A. 실제 기존 SVG 전수 수학 표식 패리티와 일부 관련 테스트가 미완료라 #4040은 Draft 유지, ready·merge NOT_RUN.
 - 적용 지침: `AGENTS.md`, `archive/AGENTS.md`, `docs/agents/{common,visual-svg,typebank-figure-plan-execution,outcome-method-review,git-evidence}.md`, 실제 `archive/tools/geometry-equation/production/AUTHOR_GUIDE.md`의 `set-diagram-figure-v1` MAPPING 및 4열 대응도 계약. 레거시 _plans나 다른 학기 stem과 혼합하지 않는다.
@@ -34,4 +34,4 @@
 
 - Chromium 의존 테스트, 엔진 개발·수정, 렌더·복구, SVG/PNG 생성·교체, JS 이미지 연결, 학생 화면·390px·A4·인쇄·출고·배포 검증 모두 **사용자 금지 / NOT_RUN**.
 - 먼저 허용된 **완전한** 작업용 Git 체크아웃+공식 의존성에서 #4040과 이번 Draft의 공식 shallow/full lint·관련 Node 비렌더 테스트·독립 SVG XML/정적 DRAWN_FEATURE_PARITY·git diff/cached diff를 재실행하고 q13-S OPEN을 유지해 수학 표식이 맞는지 판정한다. 기존 거절·취소 접근은 재시도하지 않는다. 게이트 충족 시에만 각 PR을 정상 전환·병합하고 파일별 원격 main blob SHA를 확인한다.
-- 다음 후보는 **2022 고1 2학기 중간 순천고·순천여고 원본 두 시험지**. 최신 main/열린 PR 경로/기존 감사/정확한 stem의 공식 plan 재검사 후 충돌·완료라면 다른 적격 2시험지로 대체한다. 직전 #4040/이번 Draft와 다른 OPEN을 재작업하지 않는다.
+- 다음 후보는 **2023 강남여고·금당고 고1 2학기 중간 기출 정확히 두 시험지**: `23_강남여고_2학기_중간_고1_기출.js` 24문항/48축 (P PNG 5, S SVG 13; blob `4177f98d50338dd052c2cd9ed9d35ecaf0454d72`) + `23_금당고_2학기_중간_고1_기출.js` 21문항/42축 (P PNG 2, S SVG 12; blob `72268c03b007613546ac85a0cbd94fdb4070423`). **45문항/90축 예상**, 현재 main의 두 JS 원격 SHA 일치, 정확 stem의 기존 공식 VISUAL_AUDIT 0, 조사한 199건 열린 PR의 정확 stem 직접 충돌 0. 2022 순천여고는 이미 #4037에서 완료되어 재선정 금지, 2022 순천고 exact JS는 존재하지 않음; 23 매산여고는 #1985 경로 직접 충돌로 제외. 착수 전 다시 최신 main·열린 PR·plan 재대조. 직전 #4040/이번 Draft 및 다른 OPEN을 재작업하지 않는다.
