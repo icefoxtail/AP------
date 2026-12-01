@@ -122,3 +122,12 @@
 - `archive/tools/geometry-equation/production/plans/25_제일고_2학기_중간_고2_수학II_유사/q03-solution.plan.json`의 `sourceQuote` 한 필드만 `모든 실수에서 연속이 되도록 하는 상수 $a$의 값은?`(30자)으로 교체. 현행 q03 `content` 연속 부분문자열 일치, 해설 인용 아님.
 - 기존 수학·graphPlan·caption·accessibilityDescription·sourceConditions·mappedTo·newVisualInformation 등 **인용 외 필드 전부 불변**. 수학 재검산: 경계 x=2에서 3·2+1=7, 2²+2a−2=2a+2, 따라서 a=5/2, 두 조각 (2,7)에서 연결.
 - 최초 9개 인용 추가 + 이번 q03-S 인용 교체 = **plan 변경 10개**, 감사서 1개. 이 보정은 공식 lint·비렌더 테스트를 새로 실행한 것이 아님. 기존 10개 공식 shallow/full 및 관련 테스트 **NOT_RUN**, 해당 Draft 병합 **보류**.
+
+
+## 2026-12-01 후속 보완 — 제일고 q20-S 최원점·최대거리 plan
+
+- 변경: `q20-solution.plan.json`에 공식 construction DAG의 `LINE_THROUGH(O,P) → INTERSECTION(lineOP,k) → SELECT_POINT`를 추가하여 원점에서 가장 먼 원 위의 점(내부 ID F)을 **실제 파생점**으로 지정했다. 가지 선택 `SIDE_OF_ORIENTED_LINE(P,T), sign=-1`로 바깥쪽 교점을 고정한다. F는 `hiddenPointNames`로 이름만 숨기고, 새 선분 `sPF`로 OP와 반지름이 한 직선으로 이어지는 것을 표현하며, `planeMarks.dimensions`의 O→F `CURVE` 치수 `d`로 최대거리 대상을 식별한다. 기존 접선·PT·OP·원과 정답·JS는 유지.
+- 원문 근거: q20은 중심 `P=(a,2a−20/a)`, `a>4`, 접선 `y=2x`, 원점에서 원 위의 점까지의 최대거리 `d`를 묻는다. 해설은 `d=OP+r`를 사용한다. 대표 `a=5`에서 `P=(5,6)`, `T=(17/5,34/5)`, `r=4√5/5`, `OP=√61`. 바깥쪽 교점은 `F=P+(r/√61)P≈(6.145196669,7.374236002)`; `PF=r`, `OF=√61+4√5/5≈9.599104058`. 방향검사 `cross(T−P,F−P)<0`로 선언한 선택 가지와 일치. 이 수치는 독립 검산 기록일 뿐 학생 그림에 답 `√5`를 표시하지 않는다.
+- JSON.parse 및 신규 `mathPlan.nodes`·`displayPoints`·`displaySegments`·`planeMarks.dimensions`·`hiddenPointNames`의 참조 연결·중복과 위 수학의 **정적 검사 PASS**. 원격 blob SHA `896cd5db0a98dee21b7b6957392436d36beda719` exact readback MATCH, 보완 첫 커밋 `7a0ed6a4c65584ba1e061fbca564cf333d9aa216`.
+- **판정:** q20-S의 누락됐던 최원점과 전체 길이 지시는 이제 *plan 필드상 존재*하나, 공식 shallow/full lint·비렌더·실제 도형 관측·레이아웃은 아직 **NOT_RUN**이다. 이전 보고의 정적 PARTIAL을 실제 출력 검수 PASS로 바꾸지 않는다. 매산 q04-S의 sin/cos 비교 미표시 PARTIAL, #4036의 세 PARTIAL, 모든 기존 OPEN·ENGINE_CAPABILITY_PENDING·#956은 그대로 유지. 해당 Draft는 검증 전 **Draft/병합 보류**.
+- 사용자 금지인 엔진 수정·SVG/PNG 생성·렌더·복구·JS 이미지 연결·학생 화면·인쇄·배포는 **NOT_RUN**.
