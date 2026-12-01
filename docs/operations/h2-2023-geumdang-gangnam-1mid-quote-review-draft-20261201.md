@@ -54,3 +54,12 @@
 - **신규 실행 정적 사전검사**: JSON 파싱 PASS, 현행 JS 파싱 후 `sourceQuote` 연속 29자 PASS, `sourceConditions` 4건의 실제 `mappedTo` 8/8 PASS, 곡선·점 참조 PASS, 3점의 원 위 판정 3/3 PASS. 이는 공식 엔진 lint/관측 검사가 아니다.
 - 이전 `q19-S STATIC_PARTIAL`은 **그대로 유지**한다. `exp-log-pair`의 자동 화면 범위, 라벨 겹침, 보조 원/삼각형 실제 출력과 `DRAWN_FEATURE_PARITY`는 아직 미확인이다. 공식 shallow/full lint, 비렌더 테스트, 정규 `git diff --check` 및 `git diff --cached --check`는 **NOT_RUN / ENV_BLOCKED** (현재 완전한 허용 checkout 및 공식 의존성 없음). 실행 전 PASS나 출고 완료로 승격하지 않는다.
 - 기존 `q04-S` 보완, `#4036` STATIC_PARTIAL 3축, `#4031` ENGINE_CAPABILITY_PENDING, `#956` EVIDENCE_DEBT, 강남 q09 내용 충돌, 다른 Draft·OPEN·WIP 그대로 보존. 엔진·렌더·SVG/PNG·JS 연결·화면·인쇄·배포는 지시상 **NOT_RUN**. Draft/병합 보류.
+
+---
+
+### 후속 PLAN_ONLY 신규 작성 — 금당고 q12-S 지수부 이차함수 (2026-12-01)
+
+- 기존 P/S 전수 감사의 **금당고 q12-S BENEFICIAL 미계획 1축**을 실제 현행 JS와 `AUTHOR_GUIDE.md`의 제한구간 이차함수 `polynomial-spike-v1` 계약에 맞춰 `q12-solution.plan.json`으로 신규 작성했다. 이제 해당 Draft의 실행형 plan은 **13개 → 14개**이며, 기존 REQUIRED 0 / BENEFICIAL 33 / EXEMPT 57 판정은 변경하지 않는다.
+- 원문 `1 ≤ x ≤ 5`, 지수부 `f(x)=x²−4x+1=(x−2)²−3`을 선언하고 닫힌 양 끝점 `L(1,−2)`, `R(5,6)`과 꼭짓점 `V(2,−3)`를 `requiredPoints`로 결속했다. 지수부의 최소 −3·최대 6, 밑 `1/2`의 감소성에 따라 실제 원함수 `M=8`, `m=1/64`, `Mm=1/8`과 현행 해설·정답이 일치함을 별도로 계산했다. 문제 P축은 수정하지 않았으므로 풀이 결과 사전 노출은 없다.
+- **정적 사전검사:** JSON 파싱 PASS; `sourceQuote` 발문 원문 연속 20자 일치; `sourceConditions[].mappedTo` 실재 경로 **8/8**; 시각 설명·접근성 설명 존재; `f(1)=−2,f(2)=−3,f(5)=6` 전부 일치. 원격 신규 plan Git blob `699d530c4aa16e142d4e58d2f6608ae9ff6b7d75`, 정확한 내용 readback MATCH. **공식 lint 또는 실제 렌더 PASS를 의미하지 않는다.**
+- 현재 승인된 **현행 완전 Git checkout** 및 공식 의존성이 없으므로 신규 plan 포함 공식 shallow/full `plan-lint.cjs`, 관련 비렌더 테스트, 정규 `git diff --check` / `git diff --cached --check`는 **ENV_BLOCKED / NOT_RUN**. 기존 금당 q19-S STATIC_PARTIAL, #4036 STATIC_PARTIAL 3축, #4031 q04-S ENGINE_CAPABILITY_PENDING, 강남 q09 CONTENT_CONFLICT_SOURCE, #956 EVIDENCE_DEBT 및 모든 다른 Draft·OPEN·WIP를 보존한다. 엔진·렌더·SVG/PNG·JS 연결·화면·인쇄·배포 **NOT_RUN**. 검증과 병합 조건 미충족으로 이 Draft의 Ready·병합·main SHA 확인도 **NOT_RUN**.
