@@ -23,7 +23,7 @@
 
 ## 공식 q19-S plan 보완과 검증 한계
 
-- 정확한 기존 파일 `production/plans/22_효천고_2학기_중간_고1_기출/q19-solution.plan.json`을 보완: 원문 연속 33자 `sourceQuote` = “세 함수 $f$, $g$, $h$가 각각 상수함수, 항등함수” (현행 q19 content 포함 확인); 가상 `PRESERVED_ARCHIVE_BANK`를 실제 `diagram`으로 고쳐 sourceConditions 3/3 mappedTo 실재 필드 일치.
+- 정확한 기존 파일 `production/plans/22_효천고_2학기_중간_고1_기출/q19-solution.plan.json`의 가상 `PRESERVED_ARCHIVE_BANK`를 실제 `diagram`으로 고쳐 sourceConditions 3/3 `mappedTo` 실재 필드 일치. 원문 연속 33자 “세 함수 $f$, $g$, $h$가 각각 상수함수, 항등함수”는 현행 q19 발문에 존재하며 `sourceConditions.condition`에도 보존됐다. 초기 보완 때 추가한 최상위 `sourceQuote`는 해당 capability가 허용하지 않아 후속 계약 검증에서 제거했다.
 - capability `set-diagram-figure-v1` / MAPPING / columns 4개·arrows 9개·arrowGroups f/g/h 3개·highlightPaths 1개, 기존 `newVisualInformation` 5개 보존. f(1,2,3)=(2,2,2), g=(1,2,3), h=(3,2,1)로 원문에서 독립 계산해 화살표 9개 전부와 대조. 정답 6은 해설용에만 존재하며 문제용 plan 없음. `diagram` 매핑은 AUTHOR_GUIDE §3-12의 실재 계약 필드.
 - 허용된 로컬 main 체크아웃 `/workspace/scratch/e3873dd6f028/ap-h1-plan`은 Git 연결·Node/npm/Python 존재, 작업트리 clean. 그러나 sparse checkout에서 필요한 `archive/tools/pipeline-core/canonical.mjs`와 대상 SVG/PNG가 누락됐고 외부 `git ls-remote`는 Proxy CONNECT aborted. 거절·차단된 부분 체크아웃 복원을 반복하지 않았다.
 - 저장소 공식 `plan-lint.cjs --shallow --json` 및 full 호출은 기존 q19 plan에서도 모두 `ERR_MODULE_NOT_FOUND: pipeline-core/canonical.mjs`로 **ENV_BLOCKED(각 exit 2)**. 수정 후 실제 공식 lint PASS 아님. 따라서 새 q19 plan의 `planLintShallow/Full`은 **NOT_RUN / ENV_BLOCKED**, `DRAWN_FEATURE_PARITY`는 **STATIC_PARTIAL / 검사 미완료**.
@@ -41,7 +41,15 @@
 
 - 확인된 최신 `main` `e47cd34a4628799f0e0b0ba16810d44934118016`: 이 PR 기준점 이후 2커밋·54경로 중 본 PR 4경로와 직접 중복 0. 기존 #956 `EVIDENCE_DEBT / OPEN`과 다른 Draft는 그대로 보존한다.
 - 두 현행 JS 각 22개와 감사표 22+22행, P/S **88축 전체**의 `KEEP` 31·`EXEMPT` 57을 실제 `image`/`solutionImage` 연결과 재대조했다. **분류-연결 불일치 0/88**. 팔마고 JS는 유효한 JS이나 중간에 후행 쉼표가 있어 엄격 JSON 추출만 실패하므로, 읽기 전용 메모리 사본에서 쉼표를 정리해 수량을 확인했다. 원본 JS 변경 없음.
-- 효천고 q19-S `set-diagram-figure-v1` MAPPING의 현행 `AUTHOR_GUIDE.md` 해당 절과 현행 발문을 재대조했다. `sourceQuote` 연속 원문 **33자 일치**, `sourceConditions.mappedTo` **3/3 `diagram`**, `newVisualInformation` 5개, 4열·9화살표·f/g/h 3그룹·강조경로 2→2→2→2 모두 정적 구조 검사에서 불일치 0. 별도 수학 검산은 f=(2,2,2), g=(1,2,3), h=(3,2,1), 합 6; 원문·plan·정답 일치. **이 결과를 공식 lint나 렌더 패리티 PASS로 확대하지 않는다.**
+- 효천고 q19-S `set-diagram-figure-v1` MAPPING의 현행 `AUTHOR_GUIDE.md` 해당 절과 현행 발문을 재대조했다. 초기 `sourceQuote`의 원문 연속성은 **33자 일치**했지만 최상위 키 허용 여부는 당시 확인하지 못했다(아래 후속 교정 참고). `sourceConditions.mappedTo` **3/3 `diagram`**, `newVisualInformation` 5개, 4열·9화살표·f/g/h 3그룹·강조경로 2→2→2→2 모두 정적 구조 검사에서 불일치 0. 별도 수학 검산은 f=(2,2,2), g=(1,2,3), h=(3,2,1), 합 6; 원문·plan·정답 일치. **이 결과를 공식 lint나 렌더 패리티 PASS로 확대하지 않는다.**
 - 효천고 q13-S 기존 자산 `q13-solution-v2.svg` (blob `521ff03ddef17c85cd2d81939cb4edc5b86a12fa`)의 circle 좌표를 SVG 축 원점·동일단위 눈금에 따라 역산했다. A(4,3), B(5,2), A′(0,5), B′(5,−2), P(25/17,50/17), Q(25/7,0), H(2,4), F(5,0), O(0,0)의 **9/9 수치 위치가 오차 10⁻⁶ 미만**으로 발문·해설과 일치. 그러나 아웃라인 글자·선·직각 표식 전체 및 실물 시각 비교가 미완료이므로 q13-S **STATIC_PARTIAL / OPEN 유지**; 독립 전체 `DRAWN_FEATURE_PARITY`는 **NOT_RUN**.
 - PR 패치 4파일의 추가 행 113개 말미 공백 0은 **비공식 문자열 검사**. 공식 `git diff --check`·`git diff --cached --check`는 새 브랜치에서 **NOT_RUN**. 로컬 기본 작업 디렉터리에 Git 저장소가 없고, 확인된 별도 중등 sparse 체크아웃에는 고1 소스 및 `archive/tools/pipeline-core/canonical.mjs`가 없어 정상 공식 호출 불가. 현재 GitHub main에는 정본 `canonical.mjs`가 존재하지만 로컬 정식 체크아웃·공식 의존성은 **미확보**. 거절·취소 접근은 반복·우회하지 않았다.
 - 공식 q19-S shallow/full lint, 관련 Node 비렌더 테스트의 미완료 4항목은 **ENV_BLOCKED / NOT_RUN** 유지. ready 전환·병합·main 원격 SHA는 게이트 미충족으로 **NOT_RUN**. Chromium 의존 테스트, 엔진·렌더·SVG/PNG·JS 연결·학생 화면·인쇄·배포는 사용자 금지 **NOT_RUN**.
+
+## 후속 capability 계약 검증·정적 교정 — 2026-12-01
+
+- q19-S 기존 Git blob `ab3364bb9344221f1b0d728d2e9dbdcfb351c782`을 별도 읽기용 임시 파일로 정확히 재구성(`git hash-object` 동일). 공식 `plan-lint.cjs`를 보유한 **기존 다른 라인의 읽기 전용 sparse 워크트리**에서 원본 그대로 shallow/full 각각 1/1 `FAIL: SET_DIAGRAM_PLAN_INVALID` (exit 1). 이 워크트리의 엔진은 현재 PR HEAD와 동일하지 않으므로 **현재 버전의 공식 PASS/FAIL로 주장하지 않는다**.
+- 근본 원인: 해당 capability의 현행 `production/set-diagram-v1.mjs`의 `PLAIN_KEYS`는 `capability,diagram,caption,sourceConditions,newVisualInformation,accessibilityDescription`만 허용한다. 현행 `plan-lint.cjs`는 이를 호출하면서 `sourceQuote`를 제거하지 않는다. 따라서 `sourceQuote`는 `set-diagram-figure-v1` 단독 plan의 유효 최상위 키가 아니다. `AUTHOR_GUIDE.md` §3-12의 공식 예시도 이를 쓰지 않는다.
+- `sourceQuote` 최상위 필드 **1개만 제거**하고 원문 전체 `sourceConditions.condition`, `mappedTo` 3/3, `newVisualInformation` 5/5, 4열·9화살표·3그룹·강조경로 및 캡션은 보존했다. 동일한 오래된 공식 도구로 수정 전 `FAIL/FAIL` → 수정안 shallow/full `OK/OK` (exit 0) 진단. 현재 버전의 실제 `shallow/full lint`와 관련 비렌더 테스트는 여전히 **ENV_BLOCKED / NOT_RUN**: 현재 정확 HEAD의 완전한 승인 작업용 체크아웃이 없고 관련 테스트/이미지 및 정식 의존성이 sparse 누락이다. 다른 라인의 워크트리 수정·체크아웃 복원·거절 접근 재시도 없음.
+- 수학 독립 열거: f 상수함수 3가지와 h의 일대일대응 6가지를 조건에 넣어 유일하게 f≡2, g=id, h=(3,2,1), 값 6. 대응도 9/9 화살표 일치. P/S 총 88축 기존 감사·그림 링크는 무변경; 효천고 q13-S `STATIC_PARTIAL / OPEN`, 전체 SVG 실물 표식 `DRAWN_FEATURE_PARITY` **NOT_RUN**, #956 `EVIDENCE_DEBT / OPEN` 유지.
+- #4040은 신규 실행형 plan 0개라 공식 plan lint 대상 **0/0 N/A**, 관련 비렌더/전체 SVG 정적 패리티 및 두 Draft의 HEAD 기반 `git diff --check`/`--cached --check`는 적합한 checkout 부재로 **NOT_RUN**. GitHub PR diff 텍스트의 말미 공백 검사만 비공식으로 수행한다. 두 PR은 추가 공식 게이트 완료 전 **Draft 유지 / 병합 NOT_RUN**. 금지된 Chromium·엔진·렌더·이미지 생성·JS 연결·화면·인쇄·배포는 전부 **NOT_RUN**.
