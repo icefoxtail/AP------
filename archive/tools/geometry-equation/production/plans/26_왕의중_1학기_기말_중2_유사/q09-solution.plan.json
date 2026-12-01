@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -14,
+      12
+    ],
+    "curves": [
+      {
+        "id": "original",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "label": "y=2x-5",
+        "color": "BLUE"
+      },
+      {
+        "id": "shifted",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "3"
+        ],
+        "label": "y=2x+2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3"
+      ],
+      "y": [
+        "-5",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기가 같은 두 직선에서 위로 7만큼 이동한 그래프는 (-3, -4)를 지난다",
+  "accessibilityDescription": "원래 직선 y=2x-5와 위로 7만큼 이동한 직선 y=2x+2가 평행하게 놓이고, 이동한 직선 위의 점 (-3, -4)가 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "원래 그래프는 y=2x-5이다.",
+      "sourceQuote": "일차함수 $y = 2x - 5$의 그래프를 $y$축의 방향",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "shift-and-point",
+      "condition": "평행이동한 직선은 (-3, -4)를 지난다.",
+      "sourceQuote": "평행이동한 그래프가 점 $(-3, -4)$를 지날 때",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 2를 유지하는 수직 평행이동 전후의 두 직선과 이동 후의 통과점 (-3, -4)를 그린다."
+  ]
+}
