@@ -780,12 +780,16 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_금당고_2학기_기말_고1_기출.js#q14",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/24_금당고_2학기_기말_고1_유사_plans/q14-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_2학기_기말_고1_유사/q14-problem.plan.json",
     "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_2학기_기말_고1_유사/q14-solution.plan.json",
     "solutionImage": "assets/images/24_금당고_2학기_기말_고1_유사/q14-solution.svg",
     "solutionImageAlt": "조각 무리곡선과 이차곡선, 직선 AB, 원점 O에서 A·B로 그은 보조선과 삼각형 OAB가 함께 있다. 두 곡선 조각의 회전 대응과 넓이 상쇄를 비교한다.",
     "solutionImageCaption": "두 곡선 조각은 원점 O를 중심으로 90° 회전하면 서로 겹친다. 호 OA와 OB가 삼각형 OAB에서 더하고 빼는 넓이가 같아 구하는 넓이는 삼각형 OAB의 40과 같다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/24_금당고_2학기_기말_고1_유사/q14-problem.svg",
+    "imageAlt": "왼쪽에는 원점으로 내려오는 무리함수 곡선, 오른쪽에는 원점에서 시작하는 이차곡선, 그 위를 가로지르는 비스듬한 직선과 교점 A, B가 보인다.",
+    "imageCaption": "주어진 조각함수의 왼쪽 무리함수 부분·오른쪽 이차함수 부분 및 직선이 두 점 A, B에서 만나는 개형을 표시했다. 구할 넓이와 풀이용 삼각형은 표시하지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 15,

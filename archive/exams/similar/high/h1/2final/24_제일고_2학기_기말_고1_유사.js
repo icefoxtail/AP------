@@ -393,8 +393,12 @@ window.questionBank = [
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js#q7",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q07-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_제일고_2학기_기말_고1_유사/q07-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q07-solution.plan.json",
+    "image": "assets/images/24_제일고_2학기_기말_고1_유사/q7-problem.svg",
+    "imageAlt": "큰 정삼각형의 세 변 중점을 연결하여 작은 정삼각형 넷으로 분할했다. 가운데는 A, 바깥쪽의 세 칸은 B·C·D이고 큰 삼각형 아래 바깥 공간에 E가 있다.",
+    "imageCaption": "변의 중점을 연결해 나눈 정삼각형 내부의 가운데 영역 A와 세 모서리 영역 B·C·D, 바깥 영역 E를 나타낸 문제 배치다. 색 배정과 경우의 수는 밝히지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 8,
