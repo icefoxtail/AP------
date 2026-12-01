@@ -1,0 +1,577 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "① 26°→52°→78°"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "100"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "49"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "200"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "B",
+                "A"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "27599"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "15198"
+                },
+                "mode": "EXTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "250"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sAD",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "isoTwo",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sAC",
+                "sCD"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "aABC",
+              "refs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "value": 26,
+              "label": "26",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aBAC",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "value": 128,
+              "label": "128",
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aCAD",
+              "refs": [
+                "C",
+                "A",
+                "D"
+              ],
+              "value": 52,
+              "label": "52",
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aCDA",
+              "refs": [
+                "C",
+                "D",
+                "A"
+              ],
+              "value": 52,
+              "label": "52",
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aDCE",
+              "refs": [
+                "D",
+                "C",
+                "E"
+              ],
+              "value": 78,
+              "label": "78",
+              "style": "ARC",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "② 접기의 대칭과 46°"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "32"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "75"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "64"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "B",
+                "A"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "rational",
+                    "numerator": "253616",
+                    "denominator": "4601"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "191475",
+                    "denominator": "9202"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ],
+            "dashed": true
+          },
+          {
+            "id": "sEB",
+            "refs": [
+              "E",
+              "B"
+            ]
+          },
+          {
+            "id": "sAE",
+            "refs": [
+              "A",
+              "E"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "iso",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sAC"
+              ]
+            },
+            {
+              "id": "foldEqual",
+              "count": 2,
+              "segments": [
+                "sAE",
+                "sEB"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "aEBC",
+              "refs": [
+                "E",
+                "B",
+                "C"
+              ],
+              "value": 21,
+              "label": "21",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aABE",
+              "refs": [
+                "A",
+                "B",
+                "E"
+              ],
+              "value": 46,
+              "label": "46",
+              "arcs": 1,
+              "equalGroup": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aBAC",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "value": 46,
+              "label": "46",
+              "arcs": 1,
+              "equalGroup": 1,
+              "style": "ARC",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        },
+        "rightAngles": [
+          {
+            "id": "creaseRight",
+            "refs": [
+              "A",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "첫 번째 소문항은 외각과 등변 성질로 78°, 두 번째는 접기 대칭과 각의 합으로 46°를 구한다.",
+  "accessibilityDescription": "위 패널은 AB=AC=CD이며 B의 26도에서 A의 외각 52도와 C의 외각 78도가 이어지는 그림이다. 아래 패널은 접는 선 DE가 AB의 수직이등분선이며 AE=EB이므로 밑각을 비교해 꼭짓각 A가 46도인 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "s1_given",
+      "condition": "첫 번째 문제에서 B의 각은 26°다.",
+      "sourceQuote": "$\\angle B=26^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "s1_iso",
+      "condition": "AB=AC이므로 A의 각은 128°다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$",
+      "mappedTo": "panels[0].plan.planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "s1_apex",
+      "condition": "A의 내각은 128°다.",
+      "sourceQuote": "$\\angle BAC=180^\\circ-26^\\circ\\times 2",
+      "mappedTo": "panels[0].plan.planeMarks.angles[1]"
+    },
+    {
+      "id": "s1_outer",
+      "condition": "CAD는 52°다.",
+      "sourceQuote": "\\angle CAD=180^\\circ-128^\\circ",
+      "mappedTo": "panels[0].plan.planeMarks.angles[2]"
+    },
+    {
+      "id": "s1_equal",
+      "condition": "CA=CD이므로 ∠CDA=52°다.",
+      "sourceQuote": "$\\angle CDA=\\angle CAD=52^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[3]"
+    },
+    {
+      "id": "s1_answer",
+      "condition": "첫 번째 답 ∠DCE=78°다.",
+      "sourceQuote": "\\angle DCE=\\angle CBD+\\angle BDC",
+      "mappedTo": "panels[0].plan.planeMarks.angles[4]"
+    },
+    {
+      "id": "s2_fold",
+      "condition": "두 번째 문제에서 접으면 A와 B가 겹친다.",
+      "sourceQuote": "접는 선으로 하여 점 $A$와 점 $B$가 겹치도록",
+      "mappedTo": [
+        "panels[1].plan.rightAngles[0]",
+        "panels[1].plan.displaySegments[3]"
+      ]
+    },
+    {
+      "id": "s2_equal",
+      "condition": "접기 대칭으로 EA=EB이다.",
+      "sourceQuote": "$\\overline{EA}=\\overline{EB}$",
+      "mappedTo": "panels[1].plan.planeMarks.equalLengths[1]"
+    },
+    {
+      "id": "s2_given",
+      "condition": "∠EBC=21°이다.",
+      "sourceQuote": "$\\angle EBC=21^\\circ$",
+      "mappedTo": "panels[1].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "s2_relation",
+      "condition": "A와 B의 각에서 x+21°=(180°−x)/2가 성립한다.",
+      "sourceQuote": "x+21^\\circ=\\dfrac{180^\\circ-x}{2}",
+      "mappedTo": "panels[1].plan.planeMarks.angles[1]"
+    },
+    {
+      "id": "s2_answer",
+      "condition": "두 번째 답은 ∠A=46°다.",
+      "sourceQuote": "\\implies x=46^\\circ$이다.",
+      "mappedTo": "panels[1].plan.planeMarks.angles[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "① AB=AC=CD의 길이 표시와 BA/BC 연장 순서 위에서 26°, 128°, 52°, 78° 각의 연결을 실제 호로 보여 준다.",
+    "② DE가 AB의 수직이등분선인 직각 표식, EA=EB의 같은 길이 눈금과 21°·46° 각 표시를 별도 패널에 배치한다."
+  ]
+}
