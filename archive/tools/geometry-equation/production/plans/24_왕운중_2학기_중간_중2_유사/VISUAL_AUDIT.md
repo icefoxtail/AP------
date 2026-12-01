@@ -1,5 +1,33 @@
 # 2024 왕운중 중2 2학기 중간 유사 — 발문 P / 해설 S 전축 감사 (2026-12-01, PLAN_ONLY 원격 DRAFT)
 
+## 2026-12-01 후속 — REVIEW 14/14 공식 plan 작성, 정적 검사 및 원격 보존
+
+- 기존 #4029 Draft 브랜치에서 **왕운중 REVIEW P 5축(q09,q10,q15,q17,q19) + S 9축(q09,q14,q17,q18,q19,q20,q21,q22,q24) = 14/14 실행형 plan JSON 신규 작성**. 연향중 기존 19/19 plan 불변. 전체 REVIEW 33/33 plan 파일 존재.
+- 독립 정적 계산: 14개 계획의 점·선 모델, 각, 등변, 평행, 직각, 치수, P 정답 비노출, 조건 도형을 직접 검산하여 **240개 정적 항목 중 불일치 0**. 원문 `sourceQuote`·조건 인용 **65/65 연속 일치**, `sourceConditions[].mappedTo` **165/165 실제 JSON 경로**, `newVisualInformation` **14/14**, 관계 표식 **82건** 존재 확인. 이는 공식 lint/출력 관측기/DRAWN_FEATURE_PARITY PASS가 아님.
+- **원격 readback 14/14 exact** (아래 blob SHA). 변경 범위는 현재 이 시험지의 14 plan 및 본 감사서뿐이다. 이전 감사 판정 `CONTENT_WORDING_OPEN q13`과 다른 Draft·OPEN·WIP는 그대로 보존.
+- **ENV_BLOCKED / NOT_RUN:** 사용 가능한 현행 Git checkout·실행 도구·의존성이 없어 공식 shallow/full plan-lint, 관련 비렌더 Node 테스트, 실제 SVG feature observer, DRAWN_FEATURE_PARITY, 로컬 `git diff --check` 및 `git diff --cached --check` 미실행. 이전 거절·취소된 checkout 복원 재시도·우회 없음. 엔진 수정·렌더·SVG/PNG 생성·JS 연결·화면·인쇄·배포는 모두 범위 밖 NOT_RUN.
+- **Draft 유지 / 병합 NOT_RUN:** 공식 검증과 CI·충돌 조건 충족 전 Ready·merge 금지. #4035 삼산중 q12-P ENGINE_CAPABILITY_PENDING, #956 EVIDENCE_DEBT, #4032 A–P–Q–C 보존.
+
+### 신규 plan 원격 blob SHA
+
+- `q09-problem.plan.json` — `6883de640a6af8d37934509be4ace889fc5971bc`
+- `q09-solution.plan.json` — `690c6f261a664be5c97e5f784b649951bbe7e36a`
+- `q10-problem.plan.json` — `6bfa188766c6586c06d25c7605f90e74c0b660f2`
+- `q14-solution.plan.json` — `646bb91b3a730cd9ab87f5dbf266e88a9843ec86`
+- `q15-problem.plan.json` — `a5066510570c81017f88ceafc8e6f65203610500`
+- `q17-problem.plan.json` — `adfcfed9a35b7bb391605fcc06edb294972b22de`
+- `q17-solution.plan.json` — `a38d59e68a66ce6069c932f452defedfda793351`
+- `q18-solution.plan.json` — `49777e12c39ef0bfe79585ef6cfa084c82091649`
+- `q19-problem.plan.json` — `9ae96964814bf57963eef096a237d47f25febba4`
+- `q19-solution.plan.json` — `a0405784087d533db3e636b3a96d1e61e407cfe0`
+- `q20-solution.plan.json` — `3e0ede86b86fd20fb299438e0b7eedf92a4c2dda`
+- `q21-solution.plan.json` — `3253a74750038a9366e0b62a4180c1495d562c4e`
+- `q22-solution.plan.json` — `ed23e47c732e225520ecb443585b85d9b05a9380`
+- `q24-solution.plan.json` — `fcb193514197fb3eb88a144fd36071f05bb81444`
+
+---
+
+
 - 정확한 원문: `archive/exams/similar/middle/m2/2mid/24_왕운중_2학기_중간_중2_유사.js`; Git blob `8fb2bcaf8b23a83daf537799b96c014c5c1cc7a6`; 기준 원격 `main ed008d546c1c10d391c8a5dfb8fe1da4035f7fab`.
 - `window.questionBank` **24문항 / 48축**, qid 연속, 전 문항 `standardCourse=중2`, `curriculum=2015`, 정답·해설 누락 0; 원문·정답·JS·자산을 수정하지 않음.
 - JS의 P SVG `17`개 원격 파일 **17/17 존재**, 루트 `<svg>`, `role="img"`, `aria-labelledby`, `<title>`, `<desc>`, 고유 ID 및 닫는 태그의 **원격 원문 문자열 검사 PASS**. 독립 XML parse, 개별 선·점·마크 실재, `DRAWN_FEATURE_PARITY`와 DOM 유사 렌더는 **NOT_RUN**. S SVG 참조 **0**.
