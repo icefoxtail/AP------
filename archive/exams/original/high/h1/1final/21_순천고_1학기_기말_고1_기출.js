@@ -42,7 +42,12 @@ window.questionBank = [
     "templateKey": "TPL_H1_ABSOLUTE_PIECEWISE_CASE",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "CASE_SPLIT"
+    "integrationPattern": "CASE_SPLIT",
+    "solutionImage": "assets/images/21_순천고_1학기_기말_고1_기출/q1-solution.svg",
+    "solutionImageAlt": "수직선 위에 양 끝점을 포함하는 -1/2에서 13/4까지의 구간을 표시하고 구간 안의 정수 0, 1, 2, 3을 강조한다.",
+    "solutionImageCaption": "절댓값 부등식의 해는 -1/2≤x≤13/4이며, 이 범위의 정수 0, 1, 2, 3의 합은 6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_순천고_1학기_기말_고1_기출/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -406,7 +411,12 @@ window.questionBank = [
     "templateKey": "TPL_SECTION_BOTH",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/21_순천고_1학기_기말_고1_기출/q9-solution.svg",
+    "solutionImageAlt": "하나의 수직선에서 점 A는 1, 점 P는 3, 점 B는 5, 점 C는 7에 놓인다. 점 P는 AC 내부이지만 선분 BC 바깥에 있다.",
+    "solutionImageCaption": "ㄱ의 값 a=1, b=5, m:n=1:2를 대입하면 A(1), P(3), B(5), C(7) 순서이다. AP:PC와 BP:PC는 모두 1:2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_순천고_1학기_기말_고1_기출/q09-solution.plan.json"
   },
   {
     "id": 10,

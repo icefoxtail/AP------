@@ -416,7 +416,12 @@ window.questionBank = [
     "sourceEvidence": {
       "pdfPage": 2,
       "sourcePdfSha256": "274789c5645d72608cffeba1a54aa259b70cde677046d1e442f0096907cde83a"
-    }
+    },
+    "solutionImage": "assets/images/21_강남여고_1학기_기말_고1_기출/q9-solution.svg",
+    "solutionImageAlt": "수직선에서 −3 이상과 4 이하를 나타내는 두 범위가 겹친 구간을 표시한다. 마지막 줄에는 −3부터 4까지 여덟 정수를 점으로 나타낸다.",
+    "solutionImageCaption": "|x+1|+|x−2|≤7은 세 구간을 나누어 풀면 −3≤x≤4이다. 양 끝을 포함하므로 정수해는 −3부터 4까지 여덟 개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_강남여고_1학기_기말_고1_기출/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -653,7 +658,12 @@ window.questionBank = [
     "sourceEvidence": {
       "pdfPage": 3,
       "sourcePdfSha256": "274789c5645d72608cffeba1a54aa259b70cde677046d1e442f0096907cde83a"
-    }
+    },
+    "solutionImage": "assets/images/21_강남여고_1학기_기말_고1_기출/q14-solution.svg",
+    "solutionImageAlt": "정답을 구하기 위한 예시 배치로, 수직선에 A, Q, P, B, R이 차례로 놓인다. 실제 문제에서는 a와 b의 값이 정해져 있지 않고 a가 b보다 작다는 조건만 주어진다.",
+    "solutionImageCaption": "예: a=0, b=30을 대입한 대표 배치이다. 일반적으로 d=b−a>0일 때 Q=a+d/5, P=a+2d/3, R=a+3d/2이므로 Q<P<R이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_강남여고_1학기_기말_고1_기출/q14-solution.plan.json"
   },
   {
     "id": 15,

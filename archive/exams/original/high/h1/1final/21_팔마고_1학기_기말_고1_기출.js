@@ -451,7 +451,12 @@ window.questionBank = [
       "sourcePdfPath": "C:/Users/USER/Desktop/기출정리 파일/(2)1기말/수학(상)/2021_팔마고1_1기말.pdf",
       "intakeEvidencePath": "archive/analysis/h1-fast-lane-b-20261013/2021-palma-1final/21_팔마고_1학기_기말_고1_기출.evidence.json",
       "intakeEvidenceSha256": "99d24dc7d599d567f87a8e9b07a0c9f5b315337d8be204d446e8831ea46a7235"
-    }
+    },
+    "solutionImage": "assets/images/21_팔마고_1학기_기말_고1_기출/q5-solution.svg",
+    "solutionImageAlt": "k의 수직선에서 닫힌 구간 1 이상 9 이하와 81 이상 99 이하를 분리해 강조한다. 가운데 10부터 80까지는 포함되지 않는다.",
+    "solutionImageCaption": "x+y=(9-k)/6을 s라 할 때 실수해가 존재하는 조건은 s(s+12)≥0이다. 1≤k<100에서 k≤9 또는 k≥81이므로 1~9의 9개와 81~99의 19개, 모두 28개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마고_1학기_기말_고1_기출/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -537,7 +542,12 @@ window.questionBank = [
       "sourcePdfPath": "C:/Users/USER/Desktop/기출정리 파일/(2)1기말/수학(상)/2021_팔마고1_1기말.pdf",
       "intakeEvidencePath": "archive/analysis/h1-fast-lane-b-20261013/2021-palma-1final/21_팔마고_1학기_기말_고1_기출.evidence.json",
       "intakeEvidenceSha256": "99d24dc7d599d567f87a8e9b07a0c9f5b315337d8be204d446e8831ea46a7235"
-    }
+    },
+    "solutionImage": "assets/images/21_팔마고_1학기_기말_고1_기출/q6-solution.svg",
+    "solutionImageAlt": "첫 줄은 -2를 포함하여 오른쪽으로, 둘째 줄은 3을 제외하고 왼쪽으로 이어진다. 세 번째 줄에서 -2 이상 3 미만의 다섯 정수를 강조한다.",
+    "solutionImageCaption": "2x-1≤3x+1에서 x≥-2, 3x+1<x+7에서 x<3이다. 따라서 -2≤x<3이며 정수 -2,-1,0,1,2의 다섯 개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마고_1학기_기말_고1_기출/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -1698,7 +1708,12 @@ window.questionBank = [
       "sourcePdfPath": "C:/Users/USER/Desktop/기출정리 파일/(2)1기말/수학(상)/2021_팔마고1_1기말.pdf",
       "intakeEvidencePath": "archive/analysis/h1-fast-lane-b-20261013/2021-palma-1final/21_팔마고_1학기_기말_고1_기출.evidence.json",
       "intakeEvidenceSha256": "99d24dc7d599d567f87a8e9b07a0c9f5b315337d8be204d446e8831ea46a7235"
-    }
+    },
+    "solutionImage": "assets/images/21_팔마고_1학기_기말_고1_기출/q19-solution.svg",
+    "solutionImageAlt": "k 수직선에서 -1과 1은 열린 끝점이고 그 사이의 정수 0 하나만 강조되어 있다. 첫 판별식의 정수 조건과 이차항 조건은 글로 설명한다.",
+    "solutionImageCaption": "첫 방정식의 판별식 k(5k-4)≥0은 모든 정수 k에서 성립한다. 둘째 방정식의 판별식 12(k-1)(k+1)<0은 -1<k<1이며, 이차항 k+2≠0도 만족하는 정수는 k=0뿐이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마고_1학기_기말_고1_기출/q19-solution.plan.json"
   },
   {
     "id": 20,
