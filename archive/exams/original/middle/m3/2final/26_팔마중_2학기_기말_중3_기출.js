@@ -23,6 +23,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_CENTER_ARC",
     rpmPrimaryRecordId: "M3-RPM-075", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "같은 호의 원주각과 중심각 비교", decisiveStep: "42° 원주각과 140° 중심각으로 x,y를 구한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -44,6 +45,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
     rpmPrimaryRecordId: "M3-RPM-080", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 3, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "호의 중심각과 길이의 비례", decisiveStep: "두 호의 중심각 합과 12cm 호의 길이로 x-y를 계산한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -64,6 +66,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_INSCRIBED_QUADRILATERAL_OPPOSITE_ANGLES",
     rpmPrimaryRecordId: "M3-RPM-077", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "겹친 두 원의 내접사각형 대각과 일직선", decisiveStep: "두 내접사각형의 대각 합을 차례로 적용한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -84,6 +87,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_INSCRIBED_POLYGON_ARC_SUM",
     rpmPrimaryRecordId: "M3-RPM-077-S2P-E468", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "오각형에서 원주각이 바라보는 호들의 합", decisiveStep: "x+y가 호 BC의 50°를 한 번 더 세는 구조를 정리한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -104,6 +108,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_COMPOSITE",
     rpmPrimaryRecordId: "M3-RPM-073", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 3, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "원주각의 큰 호와 두 접선 사이의 각", decisiveStep: "큰 호 212°에서 작은 중심각 148°를 구하고 32°를 계산한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -124,6 +129,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_COMPOSITE",
     rpmPrimaryRecordId: "M3-RPM-080", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 3, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "같은 호의 원주각과 외각", decisiveStep: "BC=CD 호 조건과 ACD 66°로 ABC를 구한 뒤 외각을 구한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -144,6 +150,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_COMPOSITE",
     rpmPrimaryRecordId: "M3-RPM-080", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 5, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "접기 거리 보존과 정삼각형을 통한 중심각", decisiveStep: "접은 점 C가 중심 O와 일치하여 BOC,COD가 정삼각형이다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -164,6 +171,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_COMPOSITE",
     rpmPrimaryRecordId: "M3-RPM-080", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 5, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "두 할선의 외부 교각과 호 길이", decisiveStep: "호의 합 17π와 외부 교각에 의한 호의 차 5π를 연립한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -185,6 +193,7 @@ window.questionBank = [
     templateKey: "TPL_M3_STATISTICS_CONCEPTS_TRUE_FALSE_DEFINITION",
     rpmPrimaryRecordId: "M3-RPM-081", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "통계량 정의의 참거짓 판정", decisiveStep: "짝수 개 자료의 중앙값은 가운데 두 값의 평균이다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -200,6 +209,7 @@ window.questionBank = [
     templateKey: "TPL_M3_CENTRAL_TENDENCY_MEDIAN_MODE_PARAMETER",
     rpmPrimaryRecordId: "M3-RPM-087", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "최빈값 조건으로 미지수를 결정한 뒤 중앙값", decisiveStep: "7의 출현 횟수가 8을 넘도록 a=7로 둔다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -215,6 +225,7 @@ window.questionBank = [
     templateKey: "TPL_M3_CALCULATE_MEDIAN_AND_MODE_OF_DISCRETE_DATA",
     rpmPrimaryRecordId: "M3-RPM-081-S2P-76AF", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "도수표 누적 위치의 중앙값", decisiveStep: "10명 자료의 5번째와 6번째 값 3,4를 평균한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -230,6 +241,7 @@ window.questionBank = [
     templateKey: "TPL_M3_CENTRAL_TENDENCY_MEDIAN_MODE_ORDER_POSITION",
     rpmPrimaryRecordId: "M3-RPM-087", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "중앙값 제약에서 미지 변량의 상한 판별", decisiveStep: "10개의 가운데 두 값이 6,6인 경우 a의 최댓값은 6이다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -245,6 +257,7 @@ window.questionBank = [
     templateKey: "TPL_M3_FIND_MEAN_AND_UNKNOWN_FROM_DEVIATIONS",
     rpmPrimaryRecordId: "M3-RPM-083-S2P-3541", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "편차 합의 0 성질로 평균 복원", decisiveStep: "B~E 편차 합 -8에서 A 편차 8과 평균 12를 얻는다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -260,6 +273,7 @@ window.questionBank = [
     templateKey: "TPL_M3_DISPERSION_DEVIATION_PROPERTIES_DISPERSION",
     rpmPrimaryRecordId: "M3-RPM-084", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 3, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "편차의 합과 편차 제곱평균", decisiveStep: "미지 편차 a=0을 구한 후 제곱합 36을 6으로 나눈다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -280,6 +294,7 @@ window.questionBank = [
     templateKey: "TPL_M3_DISPERSION_DEVIATION_PROPERTIES_DISPERSION",
     rpmPrimaryRecordId: "M3-RPM-085", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "꺾은선그래프의 도수를 이용한 가중 분산", decisiveStep: "도수 0,4,3,2,1에서 평균3, 분산1, 표준편차1을 구한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -295,6 +310,7 @@ window.questionBank = [
     templateKey: "TPL_M3_DISPERSION_DEVIATION_PROPERTIES_PARAMETER",
     rpmPrimaryRecordId: "M3-RPM-087", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "평균과 분산 조건에서 미지수 제곱합", decisiveStep: "a+b=16과 편차 제곱합 40에서 a²+b²=130을 도출한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -311,6 +327,7 @@ window.questionBank = [
     templateKey: "TPL_M3_CORRELATION_TYPE_JUDGMENT",
     rpmPrimaryRecordId: "M3-RPM-091-S2P-46A0", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "음의 상관관계의 현실 사례 구별", decisiveStep: "우하향 산점도에 해당하는 석유 생산량·가격, 상품가격·판매량을 고른다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -327,6 +344,7 @@ window.questionBank = [
     templateKey: "TPL_M3_CORRELATION_TYPE_JUDGMENT",
     rpmPrimaryRecordId: "M3-RPM-091-S2P-46A0", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 3, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "산점도 축 방향과 운동기록의 역방향 해석", decisiveStep: "달리기 시간은 짧을수록 좋으며 C가 B보다 좋다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -348,6 +366,7 @@ window.questionBank = [
     templateKey: "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
     rpmPrimaryRecordId: "M3-RPM-088-S2P-FC25", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "산점도에서 임계값 미만 점 비율", decisiveStep: "14점 중 콜레스테롤 24mg 미만인 3점을 센다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -369,6 +388,7 @@ window.questionBank = [
     templateKey: "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
     rpmPrimaryRecordId: "M3-RPM-088-S2P-FC25", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 3, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "산점도에서 조건부 분모를 제한한 비율", decisiveStep: "콜레스테롤 26mg 이상 7개 중 지방 7g 이상 4개를 센다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -389,6 +409,7 @@ window.questionBank = [
     templateKey: "TPL_CIRCLE_ANGLE_TANGENT_CHORD",
     rpmPrimaryRecordId: "M3-RPM-079", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 3, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "접선과 현의 각 및 같은 호의 길이", decisiveStep: "접선-현 각 67°와 AB=BP를 통해 PAB=67°를 얻는다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -401,8 +422,10 @@ window.questionBank = [
     standardUnitOrder: 7, curriculum: "2015", subUnitConfidence: "candidate_evidence",
     subUnitClassificationDepth: "complete_candidate", conceptClusterKey: "STATISTICS_REPRESENTATIVE",
     problemTypeKey: "PT_M3_DISPERSION_DEVIATION_PROPERTIES",
+    templateKey: "TPL_M3_DISPERSION_DEVIATION_FROM_MEAN",
     rpmPrimaryRecordId: "M3-RPM-083", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 2, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "자료 평균 계산 후 편차 정의 적용", decisiveStep: "7개 합 56으로 평균 8, 편차 6-8=-2를 구한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -418,6 +441,7 @@ window.questionBank = [
     templateKey: "TPL_M3_VARIANCE_OF_MODIFIED_DATA_FROM_SUM_OF_SQUARED_DEVIATIONS",
     rpmPrimaryRecordId: "M3-RPM-084-S2P-9DFD", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "변량 3개에서 5개로 확장된 편차 제곱합", decisiveStep: "원래 제곱합 12와 새 항 9+9에서 새 분산 6을 구한다",
     layoutTag: "grid", wide: false, tags: []
   },
@@ -438,6 +462,7 @@ window.questionBank = [
     templateKey: "TPL_M3_SCATTER_PLOT_READ_POINT_RATIO",
     rpmPrimaryRecordId: "M3-RPM-088-S2P-FC25", crossConceptKeys: [], conditionKeys: [], integrationPattern: "NONE",
     difficultyBucket: 4, difficultyConfidence: "high", difficultyBoundaryFlag: "NONE",
+    legacyLevelCompatibility: "NORMAL",
     primaryMethod: "산점도 최빈값 판별과 조건부 점 비율", decisiveStep: "30점에서 3·5회 공동 최빈값과 8/11 비율을 읽는다",
     layoutTag: "grid", wide: false, tags: []
   }
