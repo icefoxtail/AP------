@@ -157,3 +157,16 @@
 - 제일고 **q10-S**: 코사인법칙으로 구한 `lBD=2√14`, `lCD=√14`과 각 `aD`의 3개 역할을 `DERIVED_INTERMEDIATE`로 교정했다. 원문 BC=2√7, 반지름 4는 GIVEN 유지. 기존 수치 각 라벨은 변경하지 않았다.
 - 이상 **4 plan / 8 factRole**만 변경했다. 좌표·기하 구성·표시 수치·caption·sourceQuote·mappedTo·newVisualInformation 및 원본 JS/이미지/엔진 무변경. 변경 전후 JSON 파싱, 역할 대상 8개, 나머지 깊은 객체 동일성 **정적 PASS**. 해당 PR의 현행 14 plan에 대해 sourceQuote 발문 포함 및 12~40자 **14/14**, mappedTo 실제 필드 **61/61**, 새 그림 설명 **14/14**를 독립 정적 확인했다.
 - 강남 q06-P·q21-P/S의 **STATIC_PARTIAL 3 및 q09 CONTENT_CONFLICT_SOURCE** 그대로 OPEN. 관련 공식 shallow/full lint·비렌더·정규 Git diff·렌더는 현행 허용된 작업환경 객체/의존성 부족으로 **NOT_RUN**; 이전 PASS를 이번 수정의 PASS로 재사용하지 않는다. **Draft 유지**, Ready·병합·main SHA **NOT_RUN**.
+
+---
+
+### 2026-12-01 추가 실사용 표식·두 경우 보완 (HEAD 2041d96935d944933b1860e292442e9d246cfc4f)
+
+- **강남 q06-P**: 단일 예각 대표 도형을 공식 `composite-panels-v1`의 평면도형 세로 2패널로 교체. A=(15,0), B=(0,0), C=(±16√6/5,8/5)를 각각 배치하여 B가 예각/둔각인 **양 경우**를 모두 보여 준다. 두 패널에서 BA=15, BC=8, sin(A+C)=sin B=1/5가 동일하게 성립. 수치식 원문 `sin(A+C)=1/5`는 `planeMarks.textLabels`의 `labelKind:TEXT`로 점 A 부근에 표시. `TEXT`는 현재 AUTHOR_GUIDE 3-10의 함수식 MATH 제한을 지키기 위한 선택이다. 문제축에는 넓이 12·답 인덱스를 적지 않았다.
+- **강남 q21-P/S**: 각각 원문 `cos A=1/3`을 A 부근, `sin B:sin C=2:3`을 B 부근의 `planeMarks.textLabels`에 `TEXT` 형식으로 직접 연결했다. P축에는 R=6, BC=8√2, t, 정답 265를 추가하지 않았다. S축의 기존 파생 길이 표식 R=6·BC=8√2·CA=2t·AB=3t는 유지했다.
+- 현행 `AUTHOR_GUIDE.md`의 3-8/3-10/3-16: 두 평면 패널, 자유 텍스트 라벨의 `at`·`labelKind`, 최상위 `caption`·`sourceQuote`·`sourceConditions` 구조를 대조. 공식 골든 `ops/golden/item149colstackplane/plan.json`의 패널 내부 필드와 구조를 대조했다.
+- 독립 산술: q06 두 경우 각각 BA=15, BC=8, sinB=0.2, 넓이=12; q21 CA/AB=2/3, cosA=1/3, OM=2. 작성 직전 JSON 직렬화·원문 sourceQuote 포함·mappedTo 실존·P축 CONCLUSION 미삽입 검사는 **사전 정적 PASS 3/3**.
+- **DRAWN_FEATURE_PARITY=STATIC_PARTIAL 3축 유지**: 수치 조건이 실제 표시 필드에 배정되었으나 TEXT 타이포그래피·배치 충돌/패널 크기·엔진 출력에 대한 공식 확인이 없다. FULL/학생 시각품질 PASS로 승격하지 않는다. 필요하면 공식 lint 결과에 따라 TEXT 라벨 위치/앵커·패널 크기 등을 **plan만** 보정한다.
+- 원격 변경은 위 production plan 3개와 본 운영 감사서뿐이다. 공식 shallow/full lint, 비렌더 테스트, 현행 `git diff --check`/`git diff --cached --check`, 실제 SVG 관측 **NOT_RUN** — 인증된 현행 비-sparse 작업 체크아웃 및 공식 테스트 의존성 부재. GitHub PR patch/비교는 정규 Git diff·공식 검사의 대체가 아니다.
+- 최신 CI 관측(수정 전 HEAD a96c2f41): SVG Engine Tests pending, CI queued, Shared Meta success, Archive2 Runtime Guard failure(공통 `Verify the closed problem UI evidence contract` 단계). 새 HEAD의 CI는 재확인 필요. #956 EVIDENCE_DEBT, 강남 q09 CONTENT_CONFLICT_SOURCE, #4031 q04-S ENGINE_CAPABILITY_PENDING, 기타 Draft/OPEN/WIP 보존.
+- 엔진 개발·수정, 렌더/복구, SVG·PNG 생성·JS 연결, 학생 화면·인쇄·배포 **NOT_RUN(사용자 금지)**. 필수 검사와 실제 정적 패리티 미완료이므로 Draft 유지·병합 NOT_RUN.
