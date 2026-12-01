@@ -615,7 +615,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q11",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q11-solution.svg",
+    "solutionImageAlt": "꼭짓점 (2,−4)와 점 (5,5)를 지나며 x=2 오른쪽에서 증가하는 포물선 및 대칭축 x=2를 보여 준다.",
+    "solutionImageCaption": "포물선 f(x)=(x−2)²−4는 x=2부터 증가한다. 정의역 하한 a가 2 또는 5일 때 시작점은 각각 (2,−4), (5,5)이고 치역의 하한이 결정된다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -669,7 +673,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q12",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q12-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q12-solution.svg",
+    "solutionImageAlt": "점근선 x가 마이너스 4인 직선과 y가 2인 직선, 중심 C(−4,2), 그래프 위 P(2,0)을 함께 표시한 유리함수 그래프이다.",
+    "solutionImageCaption": "유리함수 y=2−12/(x+4)는 점근선 x=−4, y=2의 교점 C(−4,2)에 대해 점대칭이고 P(2,0)을 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -837,7 +845,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q15",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q15-solution.svg",
+    "solutionImageAlt": "양의 유리함수 가지와 기울기 마이너스 1인 직선의 교점 P,Q, 원점 O를 잇는 삼각형 및 수선 OH와 직각 표시가 함께 보인다.",
+    "solutionImageCaption": "두 교점 P(8/3,28/3), Q(28/3,8/3)에서 생기는 삼각형 OPQ에 원점에서 직선 PQ로 내린 수선 OH를 그린다. PQ=20√2/3, OH=6√2이고 넓이는 40이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -1007,7 +1019,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q18",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q18-solution.svg",
+    "solutionImageAlt": "두 직선 조각으로 된 함수 f의 그래프에 y=x와 y=1/2를 점선으로 겹치고, 근 x=1/2, 5/4, 2에 해당하는 점 세 개를 표시한다.",
+    "solutionImageCaption": "f(f(x))=f(x)의 조건은 먼저 f(u)=u인 u=1/2 또는 2를 찾는 것으로 바뀐다. 꺾인 선과 수평선 y=1/2의 두 교점, 점 (2,2)을 통해 원래 x의 세 값을 읽는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1060,7 +1076,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q19",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q19-solution.svg",
+    "solutionImageAlt": "(1,3)을 경계로 위쪽의 왼쪽 이차함수 가지와 아래쪽의 오른쪽 이차함수 가지가 분리된 그래프. 점 (3,-1), (-1,7)이 표시되어 있다.",
+    "solutionImageCaption": "x≥1인 가지의 치역은 (−∞,3], x<1인 가지의 치역은 (3,∞)로 겹치지 않는다. f(3)=−1, f(−1)=7을 점으로 확인하면 g=f^{-1}을 두 번 적용한 값도 이해할 수 있다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
