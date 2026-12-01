@@ -34,3 +34,33 @@
 2. 허용된 기존 작업용 Git checkout에서 이번 `PLAN_REVIEW 19축`의 공식 `qNN-problem.plan.json`·`qNN-solution.plan.json`을 실제 작성. 각 capability의 `sourceQuote`, 실제 `sourceConditions[].mappedTo`, `newVisualInformation`, caption/accessibilityDescription와 **그려지는 선·좌표·교점·영역** 필드를 문항별 대조. 신흥 q18-P는 **주어진 세 직선**만, 신흥 q19-S는 경계 기울기 2·8, 왕의 q18-S와 q19-S는 **서로 다른 경우**를 실제 graph/panel로 구분.
 3. 공식 shallow/full `plan-lint.cjs`, 관련 Node 비렌더, 독립 수학·정적 `DRAWN_FEATURE_PARITY`, `git diff --check` 및 cached diff를 완료. 미지원 시 공식 오류 코드/필요 엔진 표식을 `ENGINE_CAPABILITY_PENDING`으로 작성하고 해당 그림 PASS 제외. 완료 조건 충족 전 Draft 병합 금지.
 4. 후보 미착수 후속 2건: **2026 팔마중·2026 금당중 중2 1학기 중간 유사** (각 24문항, 합계 예상 48문항/96축). 확인 당시 원격 JS 존재, 열린 199개 변경 경로 정확 stem 충돌 0; 시작 시 최신 main/PR·기존 공식 plan·감사 다시 조회.
+
+
+## 2026-12-01 후속 제작·검증 상태 (초기 감사 이후)
+
+- 초기 감사의 `공식 plan JSON 0`은 **당시 상태**이며 현재 수치가 아니다. Draft #4041에 왕의중 기존 5개와 신흥중 신규 10개·왕의중 신규 4개, **총 19축/19개 실제 제작 JSON**이 존재한다. 이 중 왕의중 q11-S·q12-S는 증가량·밑변·높이를 실제 `overlays.segments`로 추가 보강하였다.
+- 새 14축의 독립 수학 산식 재검산 **14/14 일치**(좌표·직선·절편·삼각형 넓이·경계 기울기·경우 분리·기울기/절편 재구성); 기존 5축의 원문 인용·매핑도 재확인. **19개 JSON 전체** `sourceConditions[].sourceQuote` 연속 원문 12~40자 **53/53**, `mappedTo` 실제 객체 경로 **88/88**, `newVisualInformation` **19/19** 정적 확인. 이는 공식 lint·최종 SVG 패리티 PASS를 뜻하지 않는다.
+- P축 **신흥 q12-P, q18-P** 및 기존 **왕의 q17-P**는 계산된 미지 기울기·교점·넓이·정답 좌표를 annotation으로 선공개하지 않는다. S축의 교점·높이·기울기 등은 실제 그래프 점·선분 필드를 우선 사용했다.
+- **STATIC_PARTIAL: 왕의 q18-S·q19-S.** 현행 plan은 세 경계 경우를 한 그래프에 색으로 구별한다. 최초 감사가 요구한 경우별 **분리 패널**은 아직 구현·검증하지 않았으므로 `DRAWN_FEATURE_PARITY=PASS`로 세지 않는다. 공식 렌더/관측기 결과가 없어 엔진 실패코드와 `ENGINE_CAPABILITY_PENDING` 여부는 **NOT_DETERMINED**이다. 나머지 17축도 렌더 필드에 대한 자체 정적 확인까지만 했고 엔진/관측기 PASS는 아니다.
+- 공식 `plan-lint.cjs --shallow`, full lint, 관련 Node 비렌더 테스트, 독립 SVG observer, 전체 `DRAWN_FEATURE_PARITY`, `git diff --check`와 `git diff --cached --check`는 모두 **ENV_BLOCKED / NOT_RUN**. 이번 실행환경 `/workspace/scratch/d50317d9cfd1`에는 Git 체크아웃이 없고 남은 디스크는 약 **17GB**로 현행 워크트리 생성 전 권장 **20GB**보다 작다. 앞서 거절·취소된 부분 체크아웃/의존 파일 접근은 재시도·우회하지 않았다. 이전 sparse 환경의 `archive/tools/pipeline-core/canonical.mjs` 누락도 해결된 것으로 간주하지 않는다.
+- GitHub 커넥터로 지정 Draft에만 작성하고 신규 14개에 대해 원격 JSON 내용 readback **14/14 MATCH**. 기존 왕의중 q11-S·q12-S 두 보강본도 원격 JSON 내용 readback **2/2 MATCH** (blob `21ecf0714e6fdfe2ebf3009b3b8ba15adac5acec`, `96d3e7ac94d73198e703cb3d2b2d165b0e61a83e`). 원격 GitHub 변경 경로·내용 검사는 공식 로컬 `git diff` 검사와 다르다. 조건 미충족이므로 **Draft 유지 / ready·merge·main blob 검증 NOT_RUN**.
+- **범위 보존:** #956 `422 diff_not_available` EVIDENCE_DEBT, 기존 Draft·OPEN·타 작업, 특히 #4032 왕운중 q22의 **A–P–Q–C** 순서는 변경하지 않았다. 엔진·SVG/PNG·원본 JS·이미지 연결·학생 화면·인쇄·배포 작업 **NOT_RUN (금지)**.
+
+### 신규 JSON blob SHA readback
+
+| 축 | 원격 blob SHA | JSON 내용 |
+| --- | --- | --- |
+| 신흥 4S | `0a7fe20c5441474d3aa5b6ed90229e45dda9a24c` | MATCH |
+| 신흥 8S | `3efd4e5db2958b21259d8aab1c6eb759dda4d84c` | MATCH |
+| 신흥 12P | `3eb031cf1055e27aa91f69bf5e940487a5766b7a` | MATCH |
+| 신흥 12S | `d6a178f9e84daaf9a51c201b92881a2166a9d15d` | MATCH |
+| 신흥 13S | `67590cfe930c973cc6c0d82b2e133aea084ddb1f` | MATCH |
+| 신흥 18P | `a34d66b45d1e3e98239bd593d4351fb40a16d11a` | MATCH |
+| 신흥 18S | `1d1b6e94b1b92c4a95294b1f4825200df1f3c5ad` | MATCH |
+| 신흥 19S | `ed6d3cbd84ced29bbfe37bb962981102d5a50b7a` | MATCH |
+| 신흥 22S | `4ebd7d65f76ba51df126bae8a0780bf4da2b43f2` | MATCH |
+| 신흥 23S | `4e283c6f072b597750cb42ff6873c7da045b714b` | MATCH |
+| 왕의 16S | `7ce5a99ceb2f6c435be9f72d2ac7abaeb87071fd` | MATCH |
+| 왕의 18S | `825bb906c2d72d7ed7ed9e08868af4c4cb426cc8` | MATCH |
+| 왕의 19S | `515b7638e47f2b9bb37e5121ff0030be53bb0f49` | MATCH |
+| 왕의 22S | `4c852da43042b181bf565db497e7b2d49ba77537` | MATCH |
