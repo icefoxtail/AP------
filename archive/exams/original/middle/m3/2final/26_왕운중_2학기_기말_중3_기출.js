@@ -68,6 +68,7 @@ window.questionBank = [
     content: "그림에서 직선 $AT$가 원 $O$의 접선이고 $\\angle CAT=60^\\circ$일 때, $\\angle x$의 크기를 구하면? [4점]",
     choices: ["$120^\\circ$", "$121^\\circ$", "$122^\\circ$", "$123^\\circ$", "$124^\\circ$"],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q2.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q2-solution.svg",
     answer: "①",
     solution: "접점 $A$에서 반지름 $OA$와 접선 $AT$는 수직입니다.\n따라서 $\\angle OAT=90^\\circ$입니다.\n$\\angle CAO=90^\\circ-60^\\circ=30^\\circ$입니다.\n$OA=OC$는 같은 원의 반지름이므로 $\\triangle AOC$는 이등변삼각형입니다.\n따라서 $\\angle ACO=\\angle CAO=30^\\circ$입니다.\n$x=180^\\circ-30^\\circ-30^\\circ=120^\\circ$입니다.\n따라서 정답은 ①입니다."
   },
@@ -101,6 +102,7 @@ window.questionBank = [
     content: "다음 그림에서 두 점 $A$, $B$는 원 $O$의 접점이고 $\\angle APB=45^\\circ$일 때, $\\angle x$의 크기를 구하면? [4점]",
     choices: ["$67^\\circ$", "$67.5^\\circ$", "$68^\\circ$", "$68.5^\\circ$", "$69^\\circ$"],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q3.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q3-solution.svg",
     answer: "②",
     solution: "접점 $A$, $B$에서 반지름과 접선은 각각 수직입니다.\n따라서 $\\angle OAP=\\angle OBP=90^\\circ$입니다.\n사각형 $OAPB$의 네 내각의 합은 $360^\\circ$입니다.\n$\\angle AOB=360^\\circ-90^\\circ-90^\\circ-45^\\circ=135^\\circ$입니다.\n중심각 $\\angle AOB$와 원주각 $\\angle AQB=x$는 같은 호 $AB$를 바라봅니다.\n$x=135^\\circ\\div2=67.5^\\circ$입니다.\n따라서 정답은 ②입니다."
   },
@@ -233,6 +235,7 @@ window.questionBank = [
     content: "그림과 같이 무대의 길이가 $9\\rm\\,m$인 원형 극장이 있다. 원 위의 한 점에서 무대의 양 끝을 바라본 각의 크기가 $45^\\circ$일 때, 이 원형 극장의 지름의 길이를 구하면? [4점]",
     choices: ["$\\dfrac{9}{2}\\sqrt{2}$", "$5\\sqrt{2}$", "$7\\sqrt{2}$", "$9\\sqrt{2}$", "$11\\sqrt{2}$"],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q7.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q7-solution.svg",
     answer: "④",
     solution: "무대의 양 끝을 바라보는 원주각은 $45^\\circ$입니다.\n원주각이 바라보는 호의 중심각은 그 $2$배인 $90^\\circ$입니다.\n원의 중심에서 무대의 양 끝까지 선분을 그으면 두 반지름 사이의 각이 $90^\\circ$입니다.\n반지름을 $r\\,\\mathrm{m}$라고 하면 직각삼각형의 두 직각변은 각각 $r$입니다.\n무대의 길이 $9\\,\\mathrm{m}$는 이 직각삼각형의 빗변입니다.\n피타고라스 정리에 따라 $r^2+r^2=9^2$입니다.\n$2r^2=81$이므로 $r=\\dfrac{9\\sqrt2}{2}$입니다.\n지름은 $2r=9\\sqrt2\\,\\mathrm{m}$입니다.\n따라서 정답은 ④입니다."
   },
@@ -266,6 +269,7 @@ window.questionBank = [
     content: "다음 그림과 같이 네 꼭짓점이 한 원 위에 있는 $\\square ABCD$에서 각 변의 연장선의 교점을 $P$, $Q$라 하자. $\\angle APB=30^\\circ$, $\\angle BQC=31^\\circ$일 때, $\\angle x$의 크기를 구하면? [4점]",
     choices: ["$59^\\circ$", "$59.5^\\circ$", "$60^\\circ$", "$60.5^\\circ$", "$61^\\circ$"],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q8.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q8-solution.svg",
     answer: "②",
     solution: "구하려는 각 $\\angle ADC$를 $x$라고 둡니다.\n점 $P$, $A$, $D$가 한 직선 위에 있으므로 $\\angle PDC=x$입니다.\n$\\triangle PCD$에서 $\\angle PCD=180^\\circ-30^\\circ-x=150^\\circ-x$입니다.\n점 $Q$, $C$, $D$가 한 직선 위에 있으므로 $\\angle QCB=180^\\circ-(150^\\circ-x)=30^\\circ+x$입니다.\n$\\triangle QBC$에서 $\\angle QBC=180^\\circ-31^\\circ-(30^\\circ+x)=119^\\circ-x$입니다.\n점 $Q$, $B$, $A$가 한 직선 위에 있으므로 $\\angle ABC=180^\\circ-(119^\\circ-x)=61^\\circ+x$입니다.\n사각형 $ABCD$는 원에 내접하므로 마주 보는 두 각의 합이 $180^\\circ$입니다.\n따라서 $(61^\\circ+x)+x=180^\\circ$입니다.\n$2x=119^\\circ$이므로 $x=59.5^\\circ$입니다.\n따라서 정답은 ②입니다."
   },
@@ -344,6 +348,7 @@ window.questionBank = [
       "(가) $\\angle BDA=\\angle BCA$, (나) $\\dfrac35$"
     ],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q10.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q10-solution.svg",
     answer: "①",
     solution: "점 $N$은 $BC$의 중점이므로 $BN=CN=16\\div2=8$입니다.\n$ND=CE=4$이고 그림의 $CEDN$은 직사각형이므로 $AE=12+4=16$, $ED=8$입니다.\n직각삼각형 $BND$에서 $BD^2=8^2+4^2=80$입니다.\n따라서 $BD=4\\sqrt5$입니다.\n직각삼각형 $AED$에서 $AD^2=16^2+8^2=320$입니다.\n따라서 $AD=8\\sqrt5$입니다.\n직각삼각형 $ABC$에서 $AB^2=12^2+16^2=400$이므로 $AB=20$입니다.\n$AD^2+BD^2=320+80=400=AB^2$입니다.\n피타고라스 정리의 역에 따라 $\\angle ADB=90^\\circ$입니다.\n$\\angle ACB=90^\\circ$이므로 두 점 $C$, $D$는 선분 $AB$를 지름으로 하는 원 위에 있습니다.\n따라서 네 점 $A$, $B$, $C$, $D$는 한 원 위에 있습니다.\n같은 호 $AC$에 대한 원주각이므로 $\\angle ABC=\\angle ADC=x$입니다. 이것이 (가)입니다.\n$\\triangle ABC$에서 $\\sin x=\\sin\\angle ABC=\\dfrac{AC}{AB}=\\dfrac{12}{20}=\\dfrac35$입니다. 이것이 (나)입니다.\n따라서 정답은 ①입니다."
   },
@@ -377,6 +382,7 @@ window.questionBank = [
     content: "그림에서 $\\widehat{BC}=\\widehat{CD}$일 때, 원주각의 크기와 호의 길이 사이의 관계를 이용하여 $\\triangle ABC$와 닮은 삼각형인 것만을 &lt;보기&gt;에서 있는 대로 고른 것은? (단, $\\angle BCE\\ne\\angle ECD$, $\\angle BAE\\ne\\angle ABE$) [5점]\n\n&lt;보기&gt;\nㄱ. $\\triangle AED$\nㄴ. $\\triangle BEC$\nㄷ. $\\triangle ADC$\nㄹ. $\\triangle ABD$",
     choices: ["ㄱ, ㄴ", "ㄱ, ㄷ", "ㄱ, ㄹ", "ㄴ, ㄷ", "ㄴ, ㄹ"],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q11.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q11-solution.svg",
     answer: "①",
     solution: "호 $BC$와 호 $CD$의 길이가 같으므로 이를 바라보는 원주각도 같습니다.\n따라서 $\\angle BAC=\\angle CAD$입니다.\n점 $A$, $E$, $C$가 한 직선 위에 있으므로 $\\angle CAD=\\angle EAD$입니다.\n또 같은 호 $AB$에 대한 원주각이므로 $\\angle BCA=\\angle BDA=\\angle ADE$입니다.\n따라서 $\\triangle ABC\\sim\\triangle AED$입니다. ㄱ은 옳습니다.\n같은 호 $CD$를 바라보는 $\\angle DBC$는 $\\angle CAD$와 같습니다.\n점 $B$, $E$, $D$가 한 직선 위에 있으므로 $\\angle EBC=\\angle DBC=\\angle BAC$입니다.\n점 $A$, $E$, $C$가 한 직선 위에 있으므로 $\\angle BCE=\\angle BCA$입니다.\n따라서 $\\triangle ABC\\sim\\triangle BEC$입니다. ㄴ도 옳습니다.\nㄷ과 ㄹ은 주어진 각의 조건만으로 두 쌍의 대응각이 각각 같아지지 않습니다.\n따라서 닮은 삼각형은 ㄱ, ㄴ이고 정답은 ①입니다."
   },
@@ -602,6 +608,7 @@ window.questionBank = [
     content: "다음 &lt;보기&gt;에서 두 집단 $A$, $B$의 자료의 분포를 해석한 세 사람의 대화를 읽고 옳은 것만을 있는 대로 고른 것은? [4점]\n\n(가) 아래 그림은 두 양궁 선수 $A$와 $B$가 9번의 화살을 쏜 과녁이다.\n\n(나) 아래는 두 학교 $A$, $B$의 시험 점수 분포를 나타낸 그래프이다.\n\n(다) 아래는 두 영화 $A$, $B$를 관람한 10명의 평점을 조사하여 나타낸 자료이다.\n\n| $A$ 영화 평점(단위: 점) | $B$ 영화 평점(단위: 점) |\n| :---: | :---: |\n| $3,4,3,3,4$ | $1,2,5,4,4$ |\n| $2,2,3,4,2$ | $3,5,1,4,1$ |\n\n&lt;보기&gt;\n승민: (가)를 보면 선수 $B$가 얻은 점수는 선수 $A$가 얻은 점수보다 평균 점수를 중심으로 더 모여 있다.\n민재: (나)를 보면 학교 $B$의 시험 점수 분포가 학교 $A$의 시험 점수 분포보다 고르다.\n강인: (다)를 보면 $B$ 영화 평점이 $A$ 영화 평점보다 산포도가 더 크다.",
     choices: ["승민", "민재", "승민, 강인", "민재, 강인", "승민, 민재, 강인"],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q18.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q18-solution.svg",
     answer: "③",
     solution: "(가)에서 선수 $B$의 화살은 선수 $A$보다 비슷한 점수의 영역에 더 모여 있습니다.\n따라서 승민의 말은 옳습니다.\n(나)에서 학교 $A$의 다섯 점수 구간의 도수는 $1,2,4,2,1$입니다.\n학교 $B$의 다섯 점수 구간의 도수는 모두 $2$입니다.\n두 학교의 평균은 모두 $80$점입니다.\n학교 $A$는 평균인 $80$점 주변에 학생이 많이 모여 있지만, 학교 $B$는 낮은 점수부터 높은 점수까지 고르게 퍼져 있습니다.\n따라서 학교 $B$의 산포도가 더 크므로 민재의 말은 옳지 않습니다.\n(다)에서 영화 $A$의 평점 평균은 $\\dfrac{30}{10}=3$점입니다.\n영화 $A$의 분산은 $\\dfrac{3\\times(2-3)^2+4\\times(3-3)^2+3\\times(4-3)^2}{10}=0.6$입니다.\n영화 $B$의 평점 평균도 $\\dfrac{30}{10}=3$점입니다.\n영화 $B$의 분산은 $\\dfrac{3\\times(1-3)^2+(2-3)^2+(3-3)^2+3\\times(4-3)^2+2\\times(5-3)^2}{10}=2.4$입니다.\n$2.4>0.6$이므로 영화 $B$의 산포도가 더 큽니다.\n따라서 강인의 말은 옳습니다.\n옳은 사람은 승민과 강인이므로 정답은 ③입니다."
   },
@@ -739,6 +746,7 @@ window.questionBank = [
     content: "[서술형2] 그림과 같이 반지름의 길이가 각각 $4$, $8$인 두 원 $O$, $P$가 점 $Q$에서 접한다. 원 $P$의 두 현 $QA$, $QB$가 원 $O$와 만나는 점을 각각 $C$, $D$라 할 때, $\\square ACDB$의 넓이는 $\\triangle QDC$의 넓이의 몇 배인지 구하는 과정이다. 설명 과정을 완성하기 위해 (가), (나), (다)에 알맞은 내용을 구하시오. [6점]\n\n(1) 그림과 같이 점 $Q$에서 그은 두 원의 공통인 접선을 $EF$라 하면 $\\triangle QDC$와 $\\triangle QBA$에서\n(가)\n$\\triangle QDC$와 $\\triangle QBA$는 닮음이다.\n이때 $\\angle EQO=\\angle EQP=90^\\circ$이므로 $\\overline{QO}$의 연장선이 원 $P$와 만나는 점을 $R$이라 하면 선분 $QR$은 원 $P$의 지름이다.\n즉, $\\triangle QCP$와 $\\triangle QAR$에서\n(나)\n$\\overline{QC}:\\overline{QA}=\\overline{QP}:\\overline{QR}=8:16=1:2$\n$\\square ACDB$의 넓이는 $\\triangle QDC$의 넓이의 (다)배이다.",
     choices: [],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q22.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q22-solution.svg",
     answer: "(가) AA 닮음, (나) AA 닮음, (다) $3$배",
     solution: "[빈칸 (가): 첫 번째 AA 닮음]\n점 $Q,C,A$가 한 직선 위에 있고 점 $Q,D,B$도 한 직선 위에 있습니다.\n따라서 $\\angle DQC=\\angle BQA$입니다.\n공통접선 $EF$와 작은 원의 현 $QC$가 이루는 각은 원주각 $\\angle QDC$와 같습니다.\n공통접선 $EF$와 큰 원의 현 $QA$가 이루는 각은 원주각 $\\angle QBA$와 같습니다.\n두 현 $QC$, $QA$는 같은 직선 위에 있으므로 $\\angle QDC=\\angle QBA$입니다.\n두 쌍의 대응각이 같으므로 $\\triangle QDC\\sim\\triangle QBA$입니다. 따라서 (가)는 AA 닮음입니다.\n[빈칸 (나): 두 번째 AA 닮음]\n작은 원의 반지름이 $4$이므로 작은 원의 지름 $QP=8$입니다.\n큰 원의 반지름이 $8$이므로 큰 원의 지름 $QR=16$입니다.\n지름에 대한 원주각은 직각이므로 $\\angle QCP=\\angle QAR=90^\\circ$입니다.\n점 $Q,C,A$가 한 직선 위에 있고 점 $Q,P,R$도 한 직선 위에 있으므로 $\\angle CQP=\\angle AQR$입니다.\n두 쌍의 대응각이 같으므로 $\\triangle QCP\\sim\\triangle QAR$입니다. 따라서 (나)는 AA 닮음입니다.\n[빈칸 (다): 넓이 비교]\n두 번째 닮음에서 $QC:QA=QP:QR=8:16=1:2$입니다.\n첫 번째 닮음에서 작은 삼각형 $QDC$와 큰 삼각형 $QBA$의 닮음비도 $1:2$입니다.\n닮은 두 삼각형의 넓이의 비는 닮음비의 제곱이므로 $1^2:2^2=1:4$입니다.\n사각형 $ACDB$는 큰 삼각형 $QBA$에서 작은 삼각형 $QDC$를 뺀 부분입니다.\n작은 삼각형의 넓이를 $1$이라 하면 사각형의 넓이는 $4-1=3$입니다.\n따라서 (다)는 $3$이고, 세 빈칸의 답은 (가) AA 닮음, (나) AA 닮음, (다) $3$배입니다."
   },
@@ -772,6 +780,7 @@ window.questionBank = [
     content: "[서술형3] 그림과 같이 $\\overline{AC}=\\overline{BC}$인 이등변삼각형 $ABC$가 원에 내접한다. 점 $B$에서 $\\angle ABD=71^\\circ$가 되도록 현 $BD$를 긋고 그 연장선 위에 $\\overline{AD}=\\overline{BE}$가 되도록 점 $E$를 잡을 때, $\\angle BCE$의 크기를 구하시오. [7점]",
     choices: [],
     image: "assets/images/26_왕운중_2학기_기말_중3_기출/q23.png",
+    solutionImage: "assets/images/26_왕운중_2학기_기말_중3_기출/q23-solution.svg",
     answer: "$109^\\circ$",
     solution: "원에서 같은 호 $CD$를 바라보는 원주각은 서로 같습니다.\n따라서 $\\angle DAC=\\angle DBC$입니다.\n점 $B,D,E$가 한 직선 위에 있으므로 $\\angle DBC=\\angle CBE$입니다.\n따라서 $\\angle DAC=\\angle CBE$입니다.\n문제의 조건에서 $AD=BE$이고 $AC=BC$입니다.\n두 변의 길이와 그 끼인각이 각각 같으므로 $\\triangle DAC\\cong\\triangle EBC$입니다. (SAS 합동)\n따라서 대응각 $\\angle DCA=\\angle BCE$입니다.\n사각형 $ABDC$는 원에 내접하므로 마주 보는 각의 합은 $180^\\circ$입니다.\n$\\angle DCA=180^\\circ-\\angle ABD=180^\\circ-71^\\circ=109^\\circ$입니다.\n따라서 $\\angle BCE=109^\\circ$입니다."
   }
