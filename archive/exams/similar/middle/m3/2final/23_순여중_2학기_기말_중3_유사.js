@@ -469,7 +469,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 9,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 지름과 접선은 수직, 접선·현각 BAT=90°−CAB이므로 보기 ④ 오류 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -560,7 +566,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 이등변삼각형 꼭지각 PAT=180−2×38=104°, x=180−76−38=66° 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -606,7 +617,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 접현각 58°, 지름의 직각으로 x=32°, y=26°, 합 58° 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -656,7 +673,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 13,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 합 2410/10=241, 중앙값 240, 최빈값 240 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -705,7 +727,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 최빈값이 9이므로 미지수 x=9, 중앙값 (8+9)/2=8.5 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -803,7 +830,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 16,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 편차 합 Σ(xᵢ−평균)=Σxᵢ−n평균=0 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -852,7 +884,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 총합 64−52=12, 편차제곱합 56, 분산 56/8=7 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -901,7 +938,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 평균 7, 제곱편차합 30, 분산 6, 표준편차 √6 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -947,7 +989,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: (80,95)·(100,110) 제외 후 11점의 피어슨 r≈0.096로 뚜렷한 상관 없음 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -993,7 +1040,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: y>x인 점 (40,55),(60,75),(70,80) 3개/10개=30% 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1035,7 +1087,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 21,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 맞은편 두 각이 보는 두 호의 중심각 합 360°, 원주각 합 180° 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1075,7 +1132,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 접현각 57°, 직각삼각형의 x=90−57=33°, 같은 호의 y=33° 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1119,7 +1182,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_순여중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/23_순여중_2학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "문항의 주어진 도형과 풀이에서 이용하는 중간 수치 또는 표시를 설명하는 그림이다.",
+    "solutionImageCaption": "해설: 최빈 19 두 명, 남은 수 77−(10+16+19+19)=13, 중앙값 16 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순여중_2학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
