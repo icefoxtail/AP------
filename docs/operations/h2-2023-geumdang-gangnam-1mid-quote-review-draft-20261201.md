@@ -44,3 +44,13 @@
 - 수학 재계산: `f(x)=log_(1/3)(2x+5)+4`, `f(-1)=3`, `f(2)=2`. 밑이 1/3이므로 [-1,2]에서 감소하고, 최댓값과 최솟값 합은 5로 기존 정답 ②와 일치한다.
 - 이 한 plan의 JSON.parse, sourceQuote 원문·길이, mappedTo 경로 실재, 점 id·좌표 수식/구간 정적 검토는 PASS. q04-S에서 누락됐던 오른쪽 끝점은 **plan 필드상 보완**됐지만 공식 full lint·렌더 관측 미완료이므로 출고 `DRAWN_FEATURE_PARITY=PASS`를 주장하지 않는다. 기존 q19-S STATIC_PARTIAL, ENGINE_CAPABILITY_PENDING, #956 등은 유지한다.
 - 현재 실행 폴더에 허용된 완전한 Git checkout/공식 의존성이 없어 현행 공식 shallow/full `plan-lint.cjs`, 관련 Node 비렌더, 정규 `git diff --check`·`git diff --cached --check`는 **ENV_BLOCKED / NOT_RUN**. 렌더·SVG/PNG·JS 연결·화면·인쇄·배포는 **사용자 금지 / NOT_RUN**. #4021은 Draft 유지, ready·병합·main 원격 SHA = NOT_RUN.
+
+---
+
+### 후속 PLAN_ONLY 보완 — 금당고 q19-S 지수·로그 2곡선 (2026-12-01)
+
+- 공식 `AUTHOR_GUIDE.md` (HEAD와 main 동일 blob `0eadbdb50f12626b903024fb0b6ea43fc7c43164`)의 `exp-log-pair-spike-v1`, `overlays.points[].curve`, `overlays.circles` 계약을 읽고 기존 `q19-solution.plan.json`을 같은 Draft에서 보완했다.
+- 원문 `y=2^(x+a)`, `y=log_2(x+7)-a`, `a≥1`에서 풀이를 통해 `t=2^a=6`. 따라서 한 평면에 `y=6·2^x`와 `y=log_2((x+7)/6)`를 함께 계획하고 `A(0,6)`, `B(-1,0)`, `O(0,0)`를 각 곡선·좌표와 결속했다. 세 점은 중심 `(-1/2,3)`, 반지름 제곱 `37/4`인 원 위에 있고 `OA⊥OB`, `AB²=37`이다.
+- **신규 실행 정적 사전검사**: JSON 파싱 PASS, 현행 JS 파싱 후 `sourceQuote` 연속 29자 PASS, `sourceConditions` 4건의 실제 `mappedTo` 8/8 PASS, 곡선·점 참조 PASS, 3점의 원 위 판정 3/3 PASS. 이는 공식 엔진 lint/관측 검사가 아니다.
+- 이전 `q19-S STATIC_PARTIAL`은 **그대로 유지**한다. `exp-log-pair`의 자동 화면 범위, 라벨 겹침, 보조 원/삼각형 실제 출력과 `DRAWN_FEATURE_PARITY`는 아직 미확인이다. 공식 shallow/full lint, 비렌더 테스트, 정규 `git diff --check` 및 `git diff --cached --check`는 **NOT_RUN / ENV_BLOCKED** (현재 완전한 허용 checkout 및 공식 의존성 없음). 실행 전 PASS나 출고 완료로 승격하지 않는다.
+- 기존 `q04-S` 보완, `#4036` STATIC_PARTIAL 3축, `#4031` ENGINE_CAPABILITY_PENDING, `#956` EVIDENCE_DEBT, 강남 q09 내용 충돌, 다른 Draft·OPEN·WIP 그대로 보존. 엔진·렌더·SVG/PNG·JS 연결·화면·인쇄·배포는 지시상 **NOT_RUN**. Draft/병합 보류.
