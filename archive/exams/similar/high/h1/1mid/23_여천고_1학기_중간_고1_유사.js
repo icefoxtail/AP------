@@ -573,7 +573,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/23_여천고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "포물선과 직선의 교점 T(−1,3), U(2,12)를 표시해 두 교점의 가로좌표가 주어진 조건과 같음을 보인다.",
+    "solutionImageCaption": "a=2, b=6이면 포물선 y=x²+2x+4와 직선 y=3x+6은 x=−1과 x=2에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여천고_1학기_중간_고1_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -618,7 +623,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/23_여천고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선, 점 P(0,3), 기울기가 음수인 접선과 곡선 위 접점 T가 보인다.",
+    "solutionImageCaption": "기울기가 음수인 접선은 y=(1−√6)x+3이며 접점 T의 x좌표는 √6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여천고_1학기_중간_고1_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -663,7 +673,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/23_여천고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "닫힌 구간의 위로 열린 포물선에서 왼쪽 끝 L(−2,13), 꼭짓점 V(1,4), 오른쪽 끝 R(3,8)을 표시한다.",
+    "solutionImageCaption": "k=5인 y=(x−1)²+4를 −2≤x≤3에서 그리면 최솟값 4, 왼쪽 끝의 최댓값 13이 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여천고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -753,7 +768,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_여천고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(2,−3)에서 직선 y=2x−7과 만나는 포물선, 그리고 함수값을 읽는 F(3,−2)가 표시된다.",
+    "solutionImageCaption": "근의 평균에서 대칭축 x=2, 직선과의 관계에서 꼭짓점 V(2,−3), 따라서 f(3)=−2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여천고_1학기_중간_고1_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -875,7 +895,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_여천고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "포물선의 서로 다른 x절편 P(1,0), Q(5,0), 꼭짓점 V(3,−4), y절편 F(0,5)가 표시된다.",
+    "solutionImageCaption": "축 x=3, 꼭짓점 (3,−4), 두 x절편 사이의 거리 4에서 f(x)=(x−3)²−4와 f(0)=5를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여천고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -952,7 +977,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여천고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_여천고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "제한 구간 1에서 3까지의 위로 열린 포물선과 기울기 13인 직선이 양 끝점에서 만나고 왼쪽 끝이 꼭짓점이다.",
+    "solutionImageCaption": "a=13/2이면 f(x)=13(x−1)²/2+5, 직선 y=13x−8과 x=1,3에서 만나며 [1,3]의 최솟값은 5이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여천고_1학기_중간_고1_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

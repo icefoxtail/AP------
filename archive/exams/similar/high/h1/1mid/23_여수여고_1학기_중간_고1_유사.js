@@ -661,7 +661,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/23_여수여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 T는 x축의 -5/2 지점에 있고, 이 점에서 x축과 접한다. a=1인 예시다.",
+    "solutionImageCaption": "해설에서 k=7/6을 구한 뒤 a=1을 대입한 예시로, 포물선 y=(x+5/2)²이 x축에 한 점에서 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여수여고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -707,7 +712,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-047",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_여수여고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_여수여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "바깥쪽은 위로, 가운데는 아래로 휘는 세 포물선 조각과 기울기 1인 직선 y=x+4가 교차한다. 바깥쪽 각각 한 점과 가운데 두 점에서 총 네 교점이 보인다.",
+    "solutionImageCaption": "2<k<6의 내부 사례인 k=4에서 직선 y=x+4는 세 포물선 조각과 서로 다른 네 점에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여수여고_1학기_중간_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -797,7 +807,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-028",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_여수여고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "수직선 위에서 k≥3인 구간은 오른쪽으로 뻗고, 이차식의 대칭축 위치 3/2은 구간의 시작 3보다 왼쪽에 있다.",
+    "solutionImageCaption": "실근 조건으로 k≥3이고, 이차식 12(k−3/2)²−27의 대칭축 k=3/2는 허용 구간 왼쪽에 있다. 따라서 왼쪽 경계 k=3에서 최솟값을 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_여수여고_1학기_중간_고1_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
