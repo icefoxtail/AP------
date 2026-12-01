@@ -64,3 +64,12 @@
 | 왕의 18S | `825bb906c2d72d7ed7ed9e08868af4c4cb426cc8` | MATCH |
 | 왕의 19S | `515b7638e47f2b9bb37e5121ff0030be53bb0f49` | MATCH |
 | 왕의 22S | `4c852da43042b181bf565db497e7b2d49ba77537` | MATCH |
+
+## 2026-12-01 후속 보완 — 왕의 q18-S·q19-S의 세 경우 독립 패널
+
+- **계약 확인**: 당시 Draft와 현재 main의 production/AUTHOR_GUIDE.md는 같은 Git blob 0eadbdb50f12626b903024fb0b6ea43fc7c43164. 3-16절의 composite-panels-v1 + construction-spike-v1/PLANE_FIGURE_v1 2~5패널 계약 및 골든 ops/golden/item155linecasespanels/plan.json을 직접 대조했다. multi-curve-figure-v1 합성은 두 패널만 지원하므로 세 경우를 그 family로 묶지 않았다. 새 그림은 좌표축 없는 평면 패널이다.
+- **q18-S 보완**: 겹친 한 좌표평면 대신 ① a=-2,b=6의 일치(한 직선), ② a=-1,b=3의 평행(기울기 1/3, 절편 -1·-2, 평행 표식), ③ a=0,b=-3의 교차(y=2, P(9,2))를 세 독립 패널로 작성했다.
+- **q19-S 보완**: ① a=3에서 첫째 직선과 평행, ② a=-1에서 둘째 직선과 평행, ③ a=-3에서 세 직선이 P(1,-1)에 모임을 세 독립 패널로 작성했다. 모든 선분 끝점을 각 직선의 방정식에 대입 확인하고 두 평행 패널에 planeMarks.parallels를 썼다. 경우의 합은 -1.
+- **자체 정적 검증**: 새 두 plan 패널 형식·끝점·평행·공점·인용·매핑 등 별도 검사 41/41 일치. 전체 19개 plan의 발문·해설 대비 핵심 수학 19/19 일치. 전체 sourceQuote는 원문 content의 연속 12~40자 53/53, mappedTo 실제 JSON 경로 97/97, newVisualInformation 기재 19/19 일치. 3개 문제축(신흥 q12-P·q18-P, 왕의 q17-P)은 유도 교점·정답 좌표 annotation을 선공개하지 않는다. 원격 내용 readback 2/2 exact: q18 blob ab1653864bc2b1a045c27504a5ba18114dbb63d4, q19 blob 871155260ab670265d107bba29d749bedb734411. 이는 공식 lint·SVG DRAWN_FEATURE_PARITY의 PASS가 아니다.
+- **불가 검증**: 현재 세션에 해당 Git 체크아웃 없음, 디스크 약 17GB로 새 worktree 생성 전 20GB 지침 미달. 앞선 sparse checkout의 archive/tools/pipeline-core/canonical.mjs 누락은 해소된 것으로 간주하지 않고 거절·취소된 접근은 재시도·우회하지 않았다. 공식 shallow/full plan-lint, 관련 Node 비렌더 테스트, 독립 SVG observer, 출력 DRAWN_FEATURE_PARITY, git diff --check 및 --cached --check는 모두 ENV_BLOCKED/NOT_RUN. 새 패널의 실제 레이아웃 수용과 엔진 실패코드는 NOT_DETERMINED이며 확정 ENGINE_CAPABILITY_PENDING 0건.
+- **후속 게이트**: 최신 main·열린 PR 변경 경로/충돌, 공식 lint·비렌더 테스트·diff, 정적/독립 패리티가 충족될 때까지 Draft #4041 유지. Ready/merge/main blob 검증 NOT_RUN. 다른 Draft·OPEN·WIP, #956 EVIDENCE_DEBT 및 #4032 왕운중 q22 A–P–Q–C 순서를 보존했다. 엔진 수정·렌더/복구·SVG/PNG 생성·JS 연결·학생 화면·인쇄·배포는 수행하지 않았다.
