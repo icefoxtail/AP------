@@ -74,3 +74,12 @@
 - q06-S: 동일 경계에 교점 `(0,0)`, `(5,5)`, `(5,15)` 및 세로 선분을 추가하고, 밑변 `15−5=10`, 높이 `5`, 넓이 `10×5/2=25`를 실제 원문 해설·정답 ①과 대조했다. 면 채움은 문제의 면적 구분에 필요한 부분만 적용했다.
 - 신규 JSON 독립 정적 확인: 원문 연속 `sourceQuote` **10/10**, 12–40자 길이 **10/10**, 실제 `mappedTo` 경로 **12/12**, `newVisualInformation` **2/2**, 수학 교점/삼각형 넓이 일치. 원격 내용 readback **2/2 exact** (P blob `b636d83f2959717c67a0fea2ad776e52013fc263`, S blob `8a58e2fa3ff3a428fe0bc431a30ffad49c6b6cb7`).
 - 이번 작업환경의 공식 shallow/full `plan-lint`, 대상 비렌더 Node 테스트, 최종 SVG observer 및 `DRAWN_FEATURE_PARITY`, 로컬 `git diff --check`·cached 검사는 **ENV_BLOCKED/NOT_RUN**. 정적 수학·필드 점검은 현행 공식 검사의 PASS 대체가 아니다. 기존 나머지 **30 PLAN_REVIEW축**과 모든 원본·타 Draft·OPEN·#956·#4032 A–P–Q–C를 보존한다. **Draft 유지 / Ready·merge 금지**.
+
+## 2026-12-01 후속 공식 plan 제작 2차 (Draft 유지)
+
+- 향림중 **q10-S·q14-S·q15-S·q16-S 4개 공식 production plan JSON 신규**. 선행 q06-P/S 포함 향림 6개, 삼산 0개; 처음 PLAN_REVIEW 32축 중 제작 6축, **남은 26축(향림 9·삼산 17)**. 앞선 30축 잔여 문구는 당시 상태이다.
+- q10-S: 보기 ⑤의 `y=x/2-3/2`, `y=x/2+5/6`의 기울기가 같고 절편은 다른 평행 관계; 0 축 눈금 오류를 수정했다.
+- q14-S: 동일 반지름 및 중심각 144°·112°·104°의 `POLAR_POINT`·각 호·같은 길이 표식. q15-S: 직각이등변삼각형의 외접원 반지름 6·빗변 12·넓이 36. q16-S: 내심각 126°와 꼭짓각 72°, 밑각 이등분 27°를 실제 작도 관계로 구성했다. 좌표·각·면적은 독립 삼각법으로 검산했다.
+- 신규 4 JSON의 원문/해설/보기 연속 `sourceQuote` **17/17**(12–40자), 실제 `mappedTo` 경로 **30/30**, `newVisualInformation` **4/4** 정적 일치. 신규 원격 blob readback **4/4 exact**: q10 `62decbca06eb210b0d8bd8865de54336f4ed2b81`, q14 `1516571a462812090b1cd4d66245ed6a19910714`, q15 `93a7a6f7d5a7362c00202efec3c3efaeaa2b25f0`, q16 `14abdd7f5bd43214344c23d0e2b2481273c77f29`.
+- 과거 WIP의 엔진(현행 전체 의존성과 동일하다고 검증되지 않음)으로 예비 shallow **q10/q14/q16 3/3 OK**. q15의 `dimensions.style:"CURVE"`는 현행 AUTHOR_GUIDE §3-8에 허용되지만 이전 엔진에서 `DIMENSION_STYLE_INVALID`로 거절되므로 **현행 결함 판정 보류**. q10 예비 full은 `NotoSansKR.ttf` 누락 ENOENT. 현행 공식 shallow/full·비렌더 테스트·`git diff --check`·cached diff·출력 SVG observer 및 최종 DRAWN_FEATURE_PARITY **전부 NOT_RUN**.
+- 엔진·JS·SVG/PNG·렌더·화면·인쇄·배포 변경 없음. #956 EVIDENCE_DEBT, #4032 q22 A–P–Q–C, 다른 Draft·OPEN·WIP 보존. **Draft 유지, Ready/merge/main blob NOT_RUN**.
