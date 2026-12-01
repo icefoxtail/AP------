@@ -35,3 +35,13 @@
 - Chromium 의존 테스트, 엔진 개발·수정, 렌더·복구, SVG/PNG 생성·교체, JS 이미지 연결, 학생 화면·390px·A4·인쇄·출고·배포 검증 모두 **사용자 금지 / NOT_RUN**.
 - 먼저 허용된 **완전한** 작업용 Git 체크아웃+공식 의존성에서 #4040과 이번 Draft의 공식 shallow/full lint·관련 Node 비렌더 테스트·독립 SVG XML/정적 DRAWN_FEATURE_PARITY·git diff/cached diff를 재실행하고 q13-S OPEN을 유지해 수학 표식이 맞는지 판정한다. 기존 거절·취소 접근은 재시도하지 않는다. 게이트 충족 시에만 각 PR을 정상 전환·병합하고 파일별 원격 main blob SHA를 확인한다.
 - 다음 후보는 **2023 강남여고·금당고 고1 2학기 중간 기출 정확히 두 시험지**: `23_강남여고_2학기_중간_고1_기출.js` 24문항/48축 (P PNG 5, S SVG 13; blob `4177f98d50338dd052c2cd9ed9d35ecaf0454d72`) + `23_금당고_2학기_중간_고1_기출.js` 21문항/42축 (P PNG 2, S SVG 12; blob `72268c03b007613546ac85a0cbd94fdb4070423`). **45문항/90축 예상**, 현재 main의 두 JS 원격 SHA 일치, 정확 stem의 기존 공식 VISUAL_AUDIT 0, 조사한 199건 열린 PR의 정확 stem 직접 충돌 0. 2022 순천여고는 이미 #4037에서 완료되어 재선정 금지, 2022 순천고 exact JS는 존재하지 않음; 23 매산여고는 #1985 경로 직접 충돌로 제외. 착수 전 다시 최신 main·열린 PR·plan 재대조. 직전 #4040/이번 Draft 및 다른 OPEN을 재작업하지 않는다.
+
+
+## 후속 원격 정적 재검토 — 2026-12-01
+
+- 확인된 최신 `main` `e47cd34a4628799f0e0b0ba16810d44934118016`: 이 PR 기준점 이후 2커밋·54경로 중 본 PR 4경로와 직접 중복 0. 기존 #956 `EVIDENCE_DEBT / OPEN`과 다른 Draft는 그대로 보존한다.
+- 두 현행 JS 각 22개와 감사표 22+22행, P/S **88축 전체**의 `KEEP` 31·`EXEMPT` 57을 실제 `image`/`solutionImage` 연결과 재대조했다. **분류-연결 불일치 0/88**. 팔마고 JS는 유효한 JS이나 중간에 후행 쉼표가 있어 엄격 JSON 추출만 실패하므로, 읽기 전용 메모리 사본에서 쉼표를 정리해 수량을 확인했다. 원본 JS 변경 없음.
+- 효천고 q19-S `set-diagram-figure-v1` MAPPING의 현행 `AUTHOR_GUIDE.md` 해당 절과 현행 발문을 재대조했다. `sourceQuote` 연속 원문 **33자 일치**, `sourceConditions.mappedTo` **3/3 `diagram`**, `newVisualInformation` 5개, 4열·9화살표·f/g/h 3그룹·강조경로 2→2→2→2 모두 정적 구조 검사에서 불일치 0. 별도 수학 검산은 f=(2,2,2), g=(1,2,3), h=(3,2,1), 합 6; 원문·plan·정답 일치. **이 결과를 공식 lint나 렌더 패리티 PASS로 확대하지 않는다.**
+- 효천고 q13-S 기존 자산 `q13-solution-v2.svg` (blob `521ff03ddef17c85cd2d81939cb4edc5b86a12fa`)의 circle 좌표를 SVG 축 원점·동일단위 눈금에 따라 역산했다. A(4,3), B(5,2), A′(0,5), B′(5,−2), P(25/17,50/17), Q(25/7,0), H(2,4), F(5,0), O(0,0)의 **9/9 수치 위치가 오차 10⁻⁶ 미만**으로 발문·해설과 일치. 그러나 아웃라인 글자·선·직각 표식 전체 및 실물 시각 비교가 미완료이므로 q13-S **STATIC_PARTIAL / OPEN 유지**; 독립 전체 `DRAWN_FEATURE_PARITY`는 **NOT_RUN**.
+- PR 패치 4파일의 추가 행 113개 말미 공백 0은 **비공식 문자열 검사**. 공식 `git diff --check`·`git diff --cached --check`는 새 브랜치에서 **NOT_RUN**. 로컬 기본 작업 디렉터리에 Git 저장소가 없고, 확인된 별도 중등 sparse 체크아웃에는 고1 소스 및 `archive/tools/pipeline-core/canonical.mjs`가 없어 정상 공식 호출 불가. 현재 GitHub main에는 정본 `canonical.mjs`가 존재하지만 로컬 정식 체크아웃·공식 의존성은 **미확보**. 거절·취소 접근은 반복·우회하지 않았다.
+- 공식 q19-S shallow/full lint, 관련 Node 비렌더 테스트의 미완료 4항목은 **ENV_BLOCKED / NOT_RUN** 유지. ready 전환·병합·main 원격 SHA는 게이트 미충족으로 **NOT_RUN**. Chromium 의존 테스트, 엔진·렌더·SVG/PNG·JS 연결·학생 화면·인쇄·배포는 사용자 금지 **NOT_RUN**.
