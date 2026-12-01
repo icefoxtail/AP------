@@ -1,0 +1,47 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      3,
+      6,
+      5,
+      4,
+      5,
+      7,
+      2,
+      85
+    ],
+    "axisBreak": {
+      "from": 10,
+      "to": 80
+    },
+    "xTitle": "맞힌 단어 수",
+    "marks": {
+      "medianLine": {
+        "value": "5"
+      },
+      "highlight": [
+        {
+          "value": 85,
+          "color": "WARM"
+        }
+      ]
+    }
+  },
+  "caption": "보기 ②에서는 여덟 값 중 일곱 값이 2~7에 모였고, 85가 떨어져 있어 중앙값 5가 자료를 잘 대표한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "보기 ②의 자료 3, 6, 5, 4, 5, 7, 2, 85를 산포와 이상치가 보이도록 나타낸다.",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "값 85만 나머지 2~7에서 멀리 떨어진 점으로 표시한다.",
+    "중앙값 5는 자료 8개의 가운데 두 값 5,5의 평균이다.",
+    "평균 14.625는 극단값 85로 커졌으므로 중간에 생략된 축에서 임의 표시하지 않는다."
+  ]
+}
