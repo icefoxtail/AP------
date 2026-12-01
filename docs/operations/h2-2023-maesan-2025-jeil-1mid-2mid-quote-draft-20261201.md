@@ -131,3 +131,11 @@
 - JSON.parse 및 신규 `mathPlan.nodes`·`displayPoints`·`displaySegments`·`planeMarks.dimensions`·`hiddenPointNames`의 참조 연결·중복과 위 수학의 **정적 검사 PASS**. 원격 blob SHA `896cd5db0a98dee21b7b6957392436d36beda719` exact readback MATCH, 보완 첫 커밋 `7a0ed6a4c65584ba1e061fbca564cf333d9aa216`.
 - **판정:** q20-S의 누락됐던 최원점과 전체 길이 지시는 이제 *plan 필드상 존재*하나, 공식 shallow/full lint·비렌더·실제 도형 관측·레이아웃은 아직 **NOT_RUN**이다. 이전 보고의 정적 PARTIAL을 실제 출력 검수 PASS로 바꾸지 않는다. 매산 q04-S의 sin/cos 비교 미표시 PARTIAL, #4036의 세 PARTIAL, 모든 기존 OPEN·ENGINE_CAPABILITY_PENDING·#956은 그대로 유지. 해당 Draft는 검증 전 **Draft/병합 보류**.
 - 사용자 금지인 엔진 수정·SVG/PNG 생성·렌더·복구·JS 이미지 연결·학생 화면·인쇄·배포는 **NOT_RUN**.
+
+## 2026-12-01 후속 정적 검증 — q03-S·q20-S·q04-S
+
+- q03-S: 현행 제일고 JS `archive/exams/similar/high/h2/2mid/25_제일고_2학기_중간_고2_수학II_유사.js` (blob `31433711842c38da599b895e193ffbaf3c168cf3`)의 문제 발문에 `sourceQuote` 30자가 **연속 부분 문자열로 정확히 포함됨 PASS**. 기존 plan q03-S를 이번 단계에서 추가 변경하지 않았다.
+- q20-S: 중심 P=(5,6), 접선 y=2x의 수선 발 T=(17/5,34/5), 반지름 PT=4√5/5, OP=√61. 기존 `lineOP ∩ circle`에서 `SELECT_POINT`의 P→T 방향 선분에 대한 부호 −1은 원점 반대쪽 최원점 F를 선택한다(벡터 외적 음). `planeMarks.dimensions`의 O→F 거리 `d` 및 P→F 선분 표식은 `d=OP+r` 수학 구조와 정적 일치. 좌표·거리 독립 검산 PASS. 그러나 실제 엔진 출력·표식 관측·공식 lint는 실행하지 않았으므로 DRAWN_FEATURE_PARITY의 최종 FULL을 선언하지 않는다.
+- 매산 q04-S: 현행 발문은 sin/cos/tan 3개 함수의 성질을 비교하지만 기존 `trigonometric-spike-v1` plan은 tan 한 곡선만 지정한다. 현행 AUTHOR_GUIDE의 `pairedAxisCrossing`은 특수한 sin+cos 2곡선이고 `composite-panels-v1` 그래프 패널도 임의의 trig 3개를 지원하지 않는다. 임의의 sin/cos/tan 3곡선 비교를 정식으로 그릴 capability가 부족하여 **PARTIAL/ENGINE_CAPABILITY_PENDING 유지**. 필요한 기능: 0≤x<2π에서 sin·cos·tan을 동일 축에 구별 가능하게 표시하거나, trig 패널 3개를 정식 composite로 배치하고 각 그래프의 주기·교점·점근선을 각각 독립 관측하는 함수. 엔진 수정·우회 도형·새 SVG를 수행하지 않음.
+- 허용된 최신 공식 작업 체크아웃과 관련 의존성이 없어서 q03-S 변경 이후 shallow/full lint, q20-S 추가 구조 lint, 관련 비렌더 테스트, `git diff --check`/`--cached --check`는 **NOT_RUN**. 과거 이력의 PASS로 대체하지 않음. 본 후속은 감사서만 보완하고 Draft 보존, Ready/병합/main post-merge SHA **NOT_RUN**.
+- 렌더·복구·SVG/PNG·JS 연결·학생 화면·인쇄·배포 **NOT_RUN (사용자 금지)**. 다른 Draft·WIP·OPEN 및 #956 EVIDENCE_DEBT 원상 보존.
