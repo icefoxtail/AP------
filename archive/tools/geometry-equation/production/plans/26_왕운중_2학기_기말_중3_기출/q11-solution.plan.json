@@ -1,0 +1,83 @@
+{
+  "capability":"composite-panels-v1",
+  "columns":2,
+  "caption":"같은 호 BC와 CD를 보는 원주각은 같다. △ABC와 △AED, △BEC에는 각각 30°와 67.5°의 대응각이 있다.",
+  "accessibilityDescription":"세 삼각형 ABC, AED, BEC를 위아래로 분리해 놓았다. 세 삼각형 모두 30도와 67.5도 각이 대응하므로 AA 닮음이 성립한다. △ADC와 △ABD는 선택되지 않는다.",
+  "sourceQuote":"$\\widehat{BC}=\\widehat{CD}$일 때",
+  "sourceConditions":[
+    {"id":"c1","condition":"호 BC=호 CD이므로 ∠BAC=∠CAD=30°","mappedTo":["p1","p2"]},
+    {"id":"c2","condition":"같은 호 AB를 보는 ∠BCA=∠BDA=67.5°","mappedTo":["p1","p2"]},
+    {"id":"c3","condition":"같은 호 CD를 보는 ∠DBC=∠DAC=30° 및 ∠BCE=∠BCA=67.5°","mappedTo":["p1","p3"]}
+  ],
+  "newVisualInformation":["△ABC, △AED, △BEC를 서로 분리하여 30°·67.5° 두 대응각을 같은 위치에 표시"] ,
+  "panels":[
+    {
+      "caption":{"text":"△ABC (기준)"},
+      "plan":{
+        "capability":"construction-spike-v1",
+        "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"C","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"240"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"}
+        ]},
+        "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
+        "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCA","refs":["C","A"]}],
+        "displayPoints":["A","B","C"],
+        "planeMarks":{"angles":[
+          {"id":"aA","refs":["B","A","C"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"aC","refs":["A","C","B"],"value":67.5,"label":"67.5","arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
+        ]},"coordinateCanvas":{"width":384,"height":330}
+      }
+    },
+    {
+      "caption":{"text":"△AED (ㄱ)"},
+      "plan":{
+        "capability":"construction-spike-v1",
+        "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"C","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"240"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"D","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"300"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"lAC","op":"LINE_THROUGH","inputs":["A","C"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"lBD","op":"LINE_THROUGH","inputs":["B","D"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"E","op":"LINE_INTERSECTION","inputs":["lAC","lBD"],"args":{},"outputType":"POINT","factRole":"GIVEN"}
+        ]},
+        "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
+        "displaySegments":[{"id":"sAE","refs":["A","E"]},{"id":"sED","refs":["E","D"]},{"id":"sDA","refs":["D","A"]}],
+        "displayPoints":["A","E","D"],
+        "planeMarks":{"angles":[
+          {"id":"aA","refs":["E","A","D"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"aD","refs":["A","D","E"],"value":67.5,"label":"67.5","arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
+        ]},"coordinateCanvas":{"width":384,"height":330}
+      }
+    },
+    {
+      "caption":{"text":"△BEC (ㄴ)"},
+      "plan":{
+        "capability":"construction-spike-v1",
+        "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+          {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"A","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"B","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"C","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"240"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"D","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"5"},"angleDeg":{"kind":"integer","value":"300"},"turn":"CCW"},"outputType":"POINT","factRole":"GIVEN"},
+          {"id":"lAC","op":"LINE_THROUGH","inputs":["A","C"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"lBD","op":"LINE_THROUGH","inputs":["B","D"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"E","op":"LINE_INTERSECTION","inputs":["lAC","lBD"],"args":{},"outputType":"POINT","factRole":"GIVEN"}
+        ]},
+        "axisTickValues":{"x":[],"y":[]},"displayLines":[],"displayCircles":[],
+        "displaySegments":[{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sCB","refs":["C","B"]}],
+        "displayPoints":["B","E","C"],
+        "planeMarks":{"angles":[
+          {"id":"aB","refs":["E","B","C"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"aC","refs":["B","C","E"],"value":67.5,"label":"67.5","arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
+        ]},"coordinateCanvas":{"width":384,"height":330}
+      }
+    }
+  ]
+}

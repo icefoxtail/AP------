@@ -1,0 +1,59 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"XQ","op":"TRANSLATE_POINT","inputs":["Q"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"XC","op":"TRANSLATE_POINT","inputs":["C"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"XD","op":"TRANSLATE_POINT","inputs":["D"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"UQ","op":"POLAR_POINT","inputs":["Q","XQ"],"args":{"length":{"kind":"integer","value":"1"},"angleDeg":{"kind":"integer","value":"31"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"UC","op":"POLAR_POINT","inputs":["C","XC"],"args":{"length":{"kind":"integer","value":"1"},"angleDeg":{"kind":"rational","numerator":"181","denominator":"2"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"UD","op":"POLAR_POINT","inputs":["D","XD"],"args":{"length":{"kind":"integer","value":"1"},"angleDeg":{"kind":"rational","numerator":"241","denominator":"2"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"lQB","op":"LINE_THROUGH","inputs":["Q","UQ"],"args":{},"outputType":"LINE","factRole":"GIVEN"},
+      {"id":"lBC","op":"LINE_THROUGH","inputs":["C","UC"],"args":{},"outputType":"LINE","factRole":"GIVEN"},
+      {"id":"lAD","op":"LINE_THROUGH","inputs":["D","UD"],"args":{},"outputType":"LINE","factRole":"GIVEN"},
+      {"id":"B","op":"LINE_INTERSECTION","inputs":["lQB","lBC"],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"LINE_INTERSECTION","inputs":["lQB","lAD"],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"LINE_INTERSECTION","inputs":["lBC","lAD"],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"k","op":"CIRCLE_THROUGH_3","inputs":["A","B","C"],"args":{},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "axisTickValues":{"x":[],"y":[]},
+  "displayLines":[],
+  "displayCircles":["k"],
+  "displaySegments":[
+    {"id":"sPB","refs":["P","B"]},
+    {"id":"sBC","refs":["B","C"]},
+    {"id":"sPA","refs":["P","A"]},
+    {"id":"sAD","refs":["A","D"]},
+    {"id":"sQB","refs":["Q","B"]},
+    {"id":"sBA","refs":["B","A"]},
+    {"id":"sQC","refs":["Q","C"]},
+    {"id":"sCD","refs":["C","D"]}
+  ],
+  "displayPoints":["P","Q","A","B","C","D"],
+  "planeMarks":{
+    "angles":[
+      {"id":"aP","refs":["A","P","B"],"value":30,"label":"30","style":"ARC","factRole":"GIVEN"},
+      {"id":"aQ","refs":["B","Q","C"],"value":31,"label":"31","style":"ARC","factRole":"GIVEN"},
+      {"id":"aB","refs":["A","B","C"],"value":120.5,"label":"120.5","style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"aD","refs":["A","D","C"],"value":59.5,"label":"x","style":"ARC","factRole":"CONCLUSION"}
+    ],
+    "facts":[{"kind":"ON_CIRCLE","circle":"k","points":["A","B","C","D"]}]
+  },
+  "coordinateCanvas":{"width":560,"height":500},
+  "caption":"연장선의 두 외각 30°, 31°를 이용해 맞은편 원주각을 각각 120.5°, 59.5°로 구한다.",
+  "accessibilityDescription":"원에 내접한 사각형 ABCD의 위쪽에 외부점 P, 왼쪽 아래에 외부점 Q가 있다. P에서 두 연장선이 이루는 각은 30도, Q에서 이루는 각은 31도다. 마주 보는 두 내각은 120.5도와 59.5도로 합이 180도다.",
+  "sourceQuote":"$\\angle APB=30^\\circ$",
+  "sourceConditions":[
+    {"id":"c1","condition":"사각형 ABCD의 네 꼭짓점이 한 원 위","mappedTo":["k","A","B","C","D"]},
+    {"id":"c2","condition":"P는 AD와 BC의 연장선 교점, ∠APB=30°","mappedTo":["lBC","lAD","P","aP"]},
+    {"id":"c3","condition":"Q는 AB와 CD의 연장선 교점, ∠BQC=31°","mappedTo":["lQB","Q","aQ"]},
+    {"id":"c4","condition":"원에 내접하는 사각형의 맞은편 각의 합 180°","mappedTo":["aB","aD"]}
+  ],
+  "newVisualInformation":["두 외각에서 얻는 원 내접사각형의 맞은편 내각 120.5°","∠ADC=x=59.5°를 해당 꼭짓점에 표시"]
+}

@@ -1,0 +1,22 @@
+{
+  "capability":"stat-chart-figure-v1",
+  "chart":{
+    "kind":"FREQUENCY_POLYGON",
+    "boundaries":["55","65","75","85","95","105"],
+    "series":[
+      {"name":"학교 A","frequencies":[1,2,4,2,1]},
+      {"name":"학교 B","frequencies":[2,2,2,2,2]}
+    ],
+    "xTitle":"시험 점수(점)",
+    "yTitle":"학생 수(명)",
+    "grid":true
+  },
+  "caption":"두 학교 모두 평균 80점이나, A는 80점 부근에 모이고 B는 퍼져 있어 B의 산포도가 더 크다.",
+  "accessibilityDescription":"학교 A의 60,70,80,90,100점 도수는 1,2,4,2,1이고 학교 B는 각각 2명이다. A의 빈도가 평균 80점에 더 집중되어 있고 B의 분포가 더 넓게 퍼져 있음을 비교한다.",
+  "sourceQuote":"두 학교 $A$, $B$의 시험 점수 분포",
+  "sourceConditions":[
+    {"id":"c1","condition":"원본 (나) 학교 A의 60~100점 다섯 구간 도수 1,2,4,2,1","mappedTo":"chart.series[0]"},
+    {"id":"c2","condition":"원본 (나) 학교 B의 60~100점 다섯 구간 도수 2,2,2,2,2","mappedTo":"chart.series[1]"}
+  ],
+  "newVisualInformation":["두 집단의 도수를 동일 축에 비교하여 평균 주변 집중도와 퍼짐 차이를 읽는 보조 도수분포다각형"]
+}

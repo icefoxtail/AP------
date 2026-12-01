@@ -1,0 +1,66 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"Q","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"R","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"16"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-8"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"expression","op":"add","args":[{"kind":"integer","value":"8"},{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"2"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"7"}]}]}]}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"MIDPOINT","inputs":["Q","A"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"D","op":"MIDPOINT","inputs":["Q","B"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-11"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"11"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"small","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"4"}},"outputType":"CIRCLE","factRole":"GIVEN"},
+      {"id":"large","op":"CIRCLE_CENTER_RADIUS","inputs":["P"],"args":{"radius":{"kind":"integer","value":"8"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "axisTickValues":{"x":[],"y":[]},
+  "displayLines":[],
+  "displayCircles":["small","large"],
+  "displaySegments":[
+    {"id":"sEF","refs":["E","F"]},
+    {"id":"sQR","refs":["Q","R"]},
+    {"id":"sQA","refs":["Q","A"]},
+    {"id":"sQB","refs":["Q","B"]},
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sCD","refs":["C","D"]},
+    {"id":"sCP","refs":["C","P"],"dashed":true},
+    {"id":"sAR","refs":["A","R"],"dashed":true}
+  ],
+  "displayPoints":["O","P","Q","R","A","B","C","D","E","F"],
+  "rightAngles":[
+    {"id":"rQ","refs":["E","Q","O"]},
+    {"id":"rC","refs":["Q","C","P"]},
+    {"id":"rA","refs":["Q","A","R"]}
+  ],
+  "planeMarks":{
+    "angles":[
+      {"id":"aD","refs":["Q","D","C"],"value":45,"equalGroup":1,"noLabel":true,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"aB","refs":["Q","B","A"],"value":45,"equalGroup":1,"noLabel":true,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"aSmallQ","refs":["C","Q","D"],"value":69.295188945365,"equalGroup":2,"noLabel":true,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"aLargeQ","refs":["A","Q","B"],"value":69.295188945365,"equalGroup":2,"noLabel":true,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
+    ],
+    "facts":[
+      {"kind":"ON_CIRCLE","circle":"small","points":["Q","C","D"]},
+      {"kind":"ON_CIRCLE","circle":"large","points":["Q","A","B","R"]},
+      {"kind":"TANGENT_PERPENDICULAR","center":"O","contact":"Q","tangent":"sEF"},
+      {"kind":"TANGENT_PERPENDICULAR","center":"P","contact":"Q","tangent":"sEF"}
+    ]
+  },
+  "coordinateCanvas":{"width":620,"height":520},
+  "caption":"AA 닮음으로 QC:QA=1:2이다. 따라서 넓이 QDC:QBA=1:4, 사각형 ACDB는 4-1=3배이다.",
+  "accessibilityDescription":"반지름 4와 8인 두 원이 아래쪽 Q에서 접한다. Q에서 작은 원의 C,D를 지나 큰 원의 A,B까지 두 현을 그린다. 중심 O,P와 지름 끝 R 및 공통접선 EF를 나타내며, 작은 삼각형 QDC와 큰 삼각형 QBA가 닮음을 같은 각 호로 표시한다.",
+  "sourceQuote":"각각 $4$, $8$인 두 원 $O$, $P$",
+  "sourceConditions":[
+    {"id":"c1","condition":"두 원 O,P의 반지름 4,8과 접점 Q","mappedTo":["small","large","O","P","Q"]},
+    {"id":"c2","condition":"두 현 QA QB가 작은 원에서 C D를 지남","mappedTo":["sQA","sQB","C","D"]},
+    {"id":"c3","condition":"Q의 공통접선 EF와 큰 원의 지름 QR","mappedTo":["sEF","sQR","rQ"]},
+    {"id":"c4","condition":"두 쌍의 각이 같아 △QDC와 △QBA가 AA 닮음","mappedTo":["aD","aB","aSmallQ","aLargeQ"]},
+    {"id":"c5","condition":"지름에 대한 원주각은 직각, △QCP~△QAR","mappedTo":["rC","rA","sCP","sAR"]}
+  ],
+  "newVisualInformation":["작은 삼각형과 큰 삼각형의 대응각을 동일 호 눈금으로 표시","두 번째 닮음에 쓰이는 두 직각과 지름 QR을 표시"]
+}
