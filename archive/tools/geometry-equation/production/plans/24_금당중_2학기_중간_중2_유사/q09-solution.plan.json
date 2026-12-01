@@ -1,0 +1,353 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "MIDPOINT",
+        "inputs": [
+          "D",
+          "E"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sDG",
+      "refs": [
+        "D",
+        "G"
+      ]
+    },
+    {
+      "id": "sGE",
+      "refs": [
+        "G",
+        "E"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    },
+    {
+      "id": "sGH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "E"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "debc",
+        "count": 1,
+        "segments": [
+          "sDE",
+          "sBC"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "midAB",
+        "count": 1,
+        "segments": [
+          "sAD",
+          "sDB"
+        ]
+      },
+      {
+        "id": "midAC",
+        "count": 2,
+        "segments": [
+          "sCE",
+          "sEA"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "ah6",
+        "from": "A",
+        "to": "H",
+        "label": "6",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "gh2",
+        "from": "G",
+        "to": "H",
+        "label": "2",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "regions": [
+      {
+        "id": "ade36",
+        "fill": "LIGHT",
+        "label": "36",
+        "labelName": "△ADE",
+        "unit": "cm^2",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gde12",
+        "fill": "BLUE",
+        "label": "12",
+        "labelName": "△GDE",
+        "unit": "cm^2",
+        "factRole": "CONCLUSION",
+        "shapes": [
+          {
+            "polygon": [
+              "G",
+              "D",
+              "E"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "같은 밑변의 두 삼각형의 높이비",
+  "accessibilityDescription": "중점 D와 E를 이은 선을 기준으로 꼭짓점 A와 무게중심 G의 높이는 6대2, 넓이는 36대12이다.",
+  "sourceConditions": [
+    {
+      "id": "midpoints",
+      "condition": "D와 E는 각각 AB와 AC의 중점이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "planeMarks.equalLengths[0]",
+        "planeMarks.equalLengths[1]"
+      ],
+      "sourceQuote": "AC$의 중점을 각각 $D$, $E$라 하자. $\\triang"
+    },
+    {
+      "id": "center",
+      "condition": "G는 무게중심이다.",
+      "mappedTo": [
+        "mathPlan.nodes[5]"
+      ],
+      "sourceQuote": "BC$의 무게중심을 $G$, 두 변 $AB$, $AC$의 중점"
+    },
+    {
+      "id": "area",
+      "condition": "ADE 넓이는 36이다.",
+      "mappedTo": [
+        "planeMarks.regions[0]"
+      ],
+      "sourceQuote": "넓이가 $36\\text{ cm}^2$일 때, $\\triangl"
+    },
+    {
+      "id": "ratio",
+      "condition": "A와 G의 높이 비가 3:1이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ],
+      "sourceQuote": "6} = 3 : 1$이다. $\\therefore \\triang"
+    },
+    {
+      "id": "result",
+      "condition": "GDE의 넓이는 12이다.",
+      "mappedTo": [
+        "planeMarks.regions[1]"
+      ],
+      "sourceQuote": "}{3} = 12\\text{ (cm}^2\\text{)}$ $\\"
+    }
+  ],
+  "newVisualInformation": [
+    "DE를 공통 밑변으로 하는 ADE와 GDE의 영역을 서로 겹치지 않게 나눠 보인다.",
+    "수선 방향의 거리 6과 2를 나타내 넓이비 3대1에서 36과 12를 연결한다."
+  ],
+  "hiddenPointNames": [
+    "H"
+  ],
+  "hiddenPointStyle": "NONE"
+}
