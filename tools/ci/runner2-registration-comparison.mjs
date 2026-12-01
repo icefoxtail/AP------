@@ -21,6 +21,10 @@ function selected(api) {
 const candidate=await import(writer()+'?candidate');
 const helperFiles=['build-svg-accessibility-index.cjs','collect-svg-accessibility-source-index.cjs','uid-solution-image-roster.cjs','svg-language-contract.cjs'];
 for(const file of helperFiles)fs.copyFileSync(path.join(cwd,'archive/tools',file),path.join(lab,file));
+const refDir=path.join(lab,'reference');fs.mkdirSync(refDir);
+for(const file of helperFiles.filter(f=>f!=='uid-solution-image-roster.cjs')){
+  fs.writeFileSync(path.join(refDir,file),execFileSync('git',['show','8f0591846da04d5e4bf3190c62852a031762ca52:archive/tools/'+file]));
+}
 checkout(tip);
 report.testOnly={before:selected(await import(writer()+'?baseline')),after:selected(candidate)};
 save();
@@ -35,7 +39,7 @@ let start=performance.now();
 scan({repoRoot:cwd,uidSolutionImages:pilot});report.seedMs=Math.round(performance.now()-start);
 assert.equal(events.at(-1)?.mode,'full');save();
 checkout(img);
-const old=require(path.join(cwd,'archive/tools/build-svg-accessibility-index.cjs')).compileManifest;
+const old=require(path.join(refDir,'build-svg-accessibility-index.cjs')).compileManifest;
 const modern=require(path.join(lab,'build-svg-accessibility-index.cjs')).compileManifest;
 const results={};
 for(const [name,compiler] of [['existing',old],['uid',modern]]) {

@@ -21,7 +21,7 @@ jobs:
           lab=$(mktemp -d "$RUNNER_TEMP/uid-compare.XXXXXX")
           echo "UID_COMPARISON=$lab" >> "$GITHUB_ENV"
           cp tools/ci/runner2-registration-comparison.mjs "$lab/compare.mjs"
-          for rev in 2d51f2aed27709651d01552899070ce9f87ccb7b 7ee1e998f1bf3708a836f0afcd9217fb03a62055 16dfd5be166b6edd1e102d08b589c77a90cfc615; do
+          for rev in 8f0591846da04d5e4bf3190c62852a031762ca52 2d51f2aed27709651d01552899070ce9f87ccb7b 7ee1e998f1bf3708a836f0afcd9217fb03a62055 16dfd5be166b6edd1e102d08b589c77a90cfc615; do
             git -c gc.auto=0 fetch --no-tags --depth=1 origin "$rev"
           done
           git -c gc.auto=0 fetch --no-tags --depth=2 origin 57897bb2794685fcf9bf41d4e7ea748a44baa03f
