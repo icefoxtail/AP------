@@ -218,7 +218,13 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-EQUATION_BASIC",
     "subUnit": "방정식의 풀이",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q7-solution.svg",
+    "solutionImageAlt": "직사각형 넓이 S(a)=-2a²+60a는 a=15에서 최대 450이다.",
+    "solutionImageCaption": "직사각형 넓이 S(a)=-2a²+60a는 a=15에서 최대 450이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q07-solution.plan.json"
   },
   {
     "id": 8,

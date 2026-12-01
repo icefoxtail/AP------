@@ -220,7 +220,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-166",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_금당고_1학기_중간_고1_유사/q5-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선이 꼭짓점 T(2, 0)에서 x축과 한 점으로 만나는 그래프.",
+    "solutionImageCaption": "y=(x−2)²은 (2, 0)에서 x축에 접하므로 서로 다른 교점은 하나다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_중간_고1_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -620,7 +625,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-161",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_금당고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "포물선 y=x²+6x−30에서 P(3, −3)가 x축 아래에 있어 x=3이 두 근 사이임을 나타낸다.",
+    "solutionImageCaption": "최소 정수 n=3이면 f(3)=−3으로 x=3은 이차방정식의 서로 다른 두 근 사이에 있다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_중간_고1_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -882,7 +893,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_금당고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선과 y=x+2가 A와 B에서 만나며 두 교점 사이에 꼭짓점 V가 있다.",
+    "solutionImageCaption": "k=4에서 포물선의 꼭짓점 V(2,6)과 교점 A(0,2), B(3,5); [0,3]의 최솟값은 왼쪽 끝에서 얻는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -959,6 +976,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_금당고_1학기_중간_고1_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_금당고_1학기_중간_고1_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/25_금당고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점이 오른쪽 x=4에 있고 구간 양 끝 (1,21), (3,13)을 나타낸다.",
+    "solutionImageCaption": "a=4이면 꼭짓점 (4,12)는 [1,3] 밖에 있어 최솟값은 x=3, 최댓값은 x=1에서 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_중간_고1_유사/q22-solution.plan.json"
   }
 ];
