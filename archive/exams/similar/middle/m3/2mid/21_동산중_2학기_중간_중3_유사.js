@@ -271,11 +271,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_동산중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_중간_중3_유사/q06-problem.plan.json",
     "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q06-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 원점을 지나고 꼭짓점이 (3,-9)인 이차함수 그래프",
     "solutionImageCaption": "해설: 원점을 지나고 꼭짓점이 (3,-9)인 이차함수 그래프",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_동산중_2학기_중간_중3_유사/q6-problem.svg",
+    "imageAlt": "원점을 지나고 꼭짓점이 (3,-9)인 이차함수 그래프",
+    "imageCaption": "원점을 지나고 꼭짓점이 (3,-9)인 이차함수 그래프",
+    "imageSize": "full"
   },
   {
     "id": 7,

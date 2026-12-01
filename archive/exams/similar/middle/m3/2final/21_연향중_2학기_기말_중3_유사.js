@@ -347,7 +347,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q07-problem.plan.json",
+    "image": "assets/images/21_연향중_2학기_기말_중3_유사/q7-problem.svg",
+    "imageAlt": "지면 삼각형 BCD에 각 B 60도와 각 D 45도, 탑의 단면 ABC에 각 B 30도와 직각 C를 나눠 보여 준다.",
+    "imageCaption": "지면 삼각형 BCD와 탑의 수직 단면 ABC에 주어진 길이와 각을 나누어 나타냈다.",
+    "imageSize": "full"
   },
   {
     "id": 8,
