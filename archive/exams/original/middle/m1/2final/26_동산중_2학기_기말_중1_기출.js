@@ -244,7 +244,11 @@ window.questionBank = [
     content: "다음과 같이 밑면의 반지름의 길이가 $5\\,\\mathrm{cm}$이고 겉넓이가 $100\\pi\\,\\mathrm{cm}^2$인 원뿔이 있다. 이 원뿔을 점 $O$를 중심으로 굴릴 때, 몇 바퀴를 돈 후 제자리로 돌아오는지 구하면? [4점]",
     choices: ["1바퀴", "2바퀴", "3바퀴", "4바퀴", "5바퀴"],
     answer: "③",
-    solution: "밑면 반지름은 $5$cm이므로 밑넓이는 $\\pi\\times5^2=25\\pi$예요.\n원뿔의 겉넓이가 $100\\pi$이므로 옆넓이는 $100\\pi-25\\pi=75\\pi$예요.\n모선의 길이를 $l$이라고 하면 옆넓이 $\\pi\\times5\\times l=75\\pi$예요.\n따라서 $l=15$cm예요.\n옆면을 펼치면 반지름이 $15$cm이고 호의 길이가 밑면 둘레 $2\\pi\\times5=10\\pi$인 부채꼴이에요.\n이 부채꼴의 중심각은 $360^\\circ\\times\\dfrac{10\\pi}{2\\pi\\times15}=120^\\circ$예요.\n한 바퀴의 $360^\\circ$를 채우려면 $360\\div120=3$번 굴러야 하므로 정답은 ③이에요."
+    solution: "밑면 반지름은 $5$cm이므로 밑넓이는 $\\pi\\times5^2=25\\pi$예요.\n원뿔의 겉넓이가 $100\\pi$이므로 옆넓이는 $100\\pi-25\\pi=75\\pi$예요.\n모선의 길이를 $l$이라고 하면 옆넓이 $\\pi\\times5\\times l=75\\pi$예요.\n따라서 $l=15$cm예요.\n옆면을 펼치면 반지름이 $15$cm이고 호의 길이가 밑면 둘레 $2\\pi\\times5=10\\pi$인 부채꼴이에요.\n이 부채꼴의 중심각은 $360^\\circ\\times\\dfrac{10\\pi}{2\\pi\\times15}=120^\\circ$예요.\n한 바퀴의 $360^\\circ$를 채우려면 $360\\div120=3$번 굴러야 하므로 정답은 ③이에요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q12-solution.svg",
+    "solutionImageAlt": "원뿔 옆면 전개도에서 모선 15cm, 중심각 120°, 밑면 반지름 5cm와 둘레 10πcm를 나타낸 그림",
+    "solutionImageCaption": "밑면 반지름 5cm, 겉넓이 100πcm²이므로 모선 15cm이며, 전개도 부채꼴 중심각은 120°다.",
+    "solutionImageSize": "full"
   },
   {
     id: 13, category: "원기둥과 구", standardCourse: "중1 수학", questionType: "객관식",
@@ -276,6 +280,10 @@ window.questionBank = [
     legacyLevelCompatibility: "NORMAL", crossConceptKeys: [],
     conditionKeys: [], integrationPattern: "SEQUENTIAL",
     image: "assets/images/26_동산중_2학기_기말_중1_기출/q14.png",
+    solutionImage: "assets/images/26_동산중_2학기_기말_중1_기출/q14.png",
+    solutionImageAlt: "반지름 6cm인 구에서 6분의 1을 잘라 내어 세 절단면이 드러난 입체도형",
+    solutionImageCaption: "남은 둥근 겉면과 새로 드러난 두 세로 절단면, 한 가로 절단면을 함께 더한다.",
+    solutionImageSize: "large",
     layoutTag: "grid", wide: false, tags: ["구", "절단", "겉넓이"],
     content: "다음 입체도형은 반지름의 길이가 $6\\,\\mathrm{cm}$인 구의 $\\dfrac16$을 잘라 낸 것이다. 이 입체도형의 겉넓이를 구하면? [5점]",
     choices: [
@@ -386,6 +394,10 @@ window.questionBank = [
     legacyLevelCompatibility: "NORMAL", crossConceptKeys: [],
     conditionKeys: [], integrationPattern: "NONE",
     image: "assets/images/26_동산중_2학기_기말_중1_기출/q20.png",
+    solutionImage: "assets/images/26_동산중_2학기_기말_중1_기출/q20.png",
+    solutionImageAlt: "계급값 15부터 65까지의 도수가 차례로 6, 9, 12, 7, 5, 1명인 글라이더 거리 도수분포다각형",
+    solutionImageCaption: "50m는 50m 이상 60m 미만 계급에 속하고, 그래프에서 그 도수는 5명이다.",
+    solutionImageSize: "large",
     layoutTag: "grid", wide: false, tags: ["도수분포다각형", "계급", "도수"],
     content: "다음은 어느 학교의 글라이더 날리기 대회에서 글라이더가 날아간 거리를 조사하여 나타낸 도수분포다각형이다. 다음 중 옳은 것은? [4점]",
     choices: [
@@ -449,7 +461,11 @@ window.questionBank = [
     content: "〈서술형 2〉 다음과 같은 사다리꼴을 직선 $l$을 회전축으로 하여 1회전 시킬 때 생기는 회전체의 겉넓이와 부피를 구하는 과정과 함께 서술하시오. [7점, 부분 점수 있음]",
     choices: [],
     answer: "겉넓이 $90\\pi\\,\\mathrm{cm}^2$, 부피 $84\\pi\\,\\mathrm{cm}^3$",
-    solution: "[1점] 그림을 따라 꼭짓점까지 이어 생각한 큰 원뿔의 밑면 반지름은 $6$cm, 높이는 $8$cm, 모선은 $10$cm예요.\n[1점] 위에서 잘린 작은 원뿔의 밑면 반지름은 $3$cm, 높이는 $4$cm, 모선은 $5$cm예요.\n[1점] 남은 원뿔대의 옆넓이는 큰 원뿔 옆넓이에서 작은 원뿔 옆넓이를 뺀 $\\pi\\times6\\times10-\\pi\\times3\\times5=45\\pi$예요.\n[1점] 아래 밑넓이는 $\\pi\\times6^2=36\\pi$이고 위 밑넓이는 $\\pi\\times3^2=9\\pi$예요.\n[1점] 따라서 겉넓이는 $45\\pi+36\\pi+9\\pi=90\\pi\\,\\mathrm{cm}^2$예요.\n[1점] 큰 원뿔의 부피는 $\\dfrac13\\pi\\times6^2\\times8=96\\pi\\,\\mathrm{cm}^3$예요.\n[1점] 작은 원뿔의 부피는 $\\dfrac13\\pi\\times3^2\\times4=12\\pi$이므로 남은 부피는 $96\\pi-12\\pi=84\\pi\\,\\mathrm{cm}^3$예요."
+    solution: "[1점] 그림을 따라 꼭짓점까지 이어 생각한 큰 원뿔의 밑면 반지름은 $6$cm, 높이는 $8$cm, 모선은 $10$cm예요.\n[1점] 위에서 잘린 작은 원뿔의 밑면 반지름은 $3$cm, 높이는 $4$cm, 모선은 $5$cm예요.\n[1점] 남은 원뿔대의 옆넓이는 큰 원뿔 옆넓이에서 작은 원뿔 옆넓이를 뺀 $\\pi\\times6\\times10-\\pi\\times3\\times5=45\\pi$예요.\n[1점] 아래 밑넓이는 $\\pi\\times6^2=36\\pi$이고 위 밑넓이는 $\\pi\\times3^2=9\\pi$예요.\n[1점] 따라서 겉넓이는 $45\\pi+36\\pi+9\\pi=90\\pi\\,\\mathrm{cm}^2$예요.\n[1점] 큰 원뿔의 부피는 $\\dfrac13\\pi\\times6^2\\times8=96\\pi\\,\\mathrm{cm}^3$예요.\n[1점] 작은 원뿔의 부피는 $\\dfrac13\\pi\\times3^2\\times4=12\\pi$이므로 남은 부피는 $96\\pi-12\\pi=84\\pi\\,\\mathrm{cm}^3$예요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q23-solution.svg",
+    "solutionImageAlt": "아래 반지름 6cm, 위 반지름 3cm, 높이 4cm, 모선 5cm인 원뿔대와 큰 원뿔·작은 원뿔의 뺄셈 관계를 나타낸 그림",
+    "solutionImageCaption": "원뿔대는 큰 원뿔에서 작은 원뿔을 뺀 것",
+    "solutionImageSize": "full"
   },
   {
     id: 24, category: "상대도수", standardCourse: "중1 수학", questionType: "서술형",
