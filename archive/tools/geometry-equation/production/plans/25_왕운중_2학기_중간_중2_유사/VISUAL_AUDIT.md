@@ -1,5 +1,13 @@
 # 2025 왕운중 중2 2학기 중간 유사 — 발문 P / 해설 S 전수 SVG PLAN_ONLY 감사 (2026-12-01, 원격 Draft)
 
+## 2026-12-01 후속 — q04 P/S production plan 작성 (공식 검사 대기)
+
+- 기존 Draft #4032에 `q04-problem.plan.json` 및 `q04-solution.plan.json` **2개 신규 추가**. 제작 커밋 `58d687dc07045dcce603f105b986881b6a7ac5db` / `c8388175f2fcb3ad94e6827a098bb7d05153a52e`. 원격 blob SHA P `da9f93ec5a909535361d36bd181769f8d6ad0485`, S `4f91b7927fbedac856a101a0efc13f1af2849153`; 신규 두 파일의 재조회 **2/2 exact**.
+- 전체 PLAN_REVIEW 31축 중 **2축 plan 작성**, **29축 남음**(연향 14·왕운 15). q22-S의 A–P–Q–C 순서 계약과 기존 원본 SVG·JS는 손대지 않음. 아래 "신규 공식 JSON 0"·"미작성 17축"은 최초 감사 당시의 기록이다.
+- 현행 AUTHOR_GUIDE §3-40의 `multi-curve-figure-v1`: 두 직선 `y=x+8`·`y=-3x-4`, 세 번째 경계 `x=0`, 구간 `[-3,0]`의 면적 영역. S에서만 (0,8), (0,-4), (-3,5)와 `S=18` 표기. P에는 정답/파생 좌표를 쓰지 않음.
+- 원문 연속 `sourceQuote` **11/11**(P 4, S 7, 각 12~40자), 실제 `mappedTo` **12/12**(P 4, S 8), `newVisualInformation` **2개씩**, 표시 좌표의 두 직선 소속·밑변 12·높이 3·넓이 18 독립 정적 검산 **PASS**. 이는 현행 엔진/화면의 PASS가 아님.
+- 현행 공식 shallow/full lint·관련 비렌더 Node 테스트·실제 DRAWN_FEATURE_PARITY·정규 `git diff --check` / `git diff --cached --check`: **ENV_BLOCKED / NOT_RUN**. 발견한 읽기 전용 로컬 Git 체크아웃은 원격 최신 main 객체와 현행 엔진 파일이 없고, 여유 공간이 약 17GB이다. 이전에 거절·취소된 체크아웃 복원은 재시도·우회하지 않음. **Draft 유지/병합 금지**. #956 EVIDENCE_DEBT, #4035 q12-P ENGINE_CAPABILITY_PENDING, 타 Draft/OPEN/WIP 보호.
+
 - 원문 `archive/exams/similar/middle/m2/2mid/25_왕운중_2학기_중간_중2_유사.js` Git blob `add26febab59952fe5fc644271eac1611ece5cfc`; 기준 `main 223171f72fed7217184844ea2d9db32b8683dc0e`; 실제 `AUTHOR_GUIDE.md` Git blob `0eadbdb50f12626b903024fb0b6ea43fc7c43164`.
 - 문항 **q01–q25 25개·50 P/S축**, 연속 qid, 전 문항 `standardCourse=중2` / `curriculum=2015`, 정답·해설 누락 0, inline `<img>` 0. 원문 JS·기존 SVG·레거시 _plans 불변.
 - 기존 P SVG **19/19** 원격 실재. 루트 `<svg>`, `role="img"`, `aria-labelledby`, `<title>`, `<desc>`, ID 및 닫는 `</svg>` **문자열 검사 통과**; XML 독립 파싱·실제 마크의 기하학적 진실·DRAWN_FEATURE_PARITY = **NOT_RUN**. 해설 S SVG 참조 0.
