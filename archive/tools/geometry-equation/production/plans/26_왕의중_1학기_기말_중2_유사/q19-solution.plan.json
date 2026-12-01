@@ -1,0 +1,141 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -12,
+      15
+    ],
+    "curves": [
+      {
+        "id": "fixed1",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=3x-4",
+        "color": "BLUE"
+      },
+      {
+        "id": "fixed2",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=-x",
+        "color": "WARM"
+      },
+      {
+        "id": "a3",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=3x+2",
+        "color": "GREEN"
+      },
+      {
+        "id": "aMinus1",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=-x+2",
+        "color": "ROSE"
+      },
+      {
+        "id": "aMinus3",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=-3x+2",
+        "color": "VIOLET"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "-1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "삼각형이 생기지 않는 세 경계 경우 a=3, -1, -3을 한 좌표평면에 비교",
+  "accessibilityDescription": "고정된 y=3x-4와 y=-x의 교점 (1,-1)을 지나도록 하는 y=-3x+2와 각각 한 직선에 평행한 y=3x+2, y=-x+2를 서로 다른 색으로 보인다.",
+  "sourceConditions": [
+    {
+      "id": "fixed",
+      "condition": "주어진 두 직선은 y=3x-4, y=-x이다.",
+      "sourceQuote": "두 직선 $y = 3x - 4$, $y = -x$와 직선 $y ",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "parallel1",
+      "condition": "a=3이면 첫 고정직선과 평행하다.",
+      "sourceQuote": "두 직선 $y = 3x - 4$, $y = -x$와 직선 $y ",
+      "mappedTo": "graphPlan.curves[2]"
+    },
+    {
+      "id": "parallel2",
+      "condition": "a=-1이면 두 번째 고정직선과 평행하다.",
+      "sourceQuote": "두 직선 $y = 3x - 4$, $y = -x$와 직선 $y ",
+      "mappedTo": "graphPlan.curves[3]"
+    },
+    {
+      "id": "triple",
+      "condition": "a=-3이면 세 직선은 (1,-1)을 지난다.",
+      "sourceQuote": "두 직선 $y = 3x - 4$, $y = -x$와 직선 $y ",
+      "mappedTo": [
+        "graphPlan.curves[4]",
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=3·-1의 두 평행 관계와 a=-3일 때 세 직선이 한 점에 모이는 관계를 겹쳐 그린다. 별도 패널이 없는 STATIC_PARTIAL 후보이다."
+  ]
+}
