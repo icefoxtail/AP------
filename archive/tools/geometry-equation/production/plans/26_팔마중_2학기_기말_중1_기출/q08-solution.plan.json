@@ -1,0 +1,18 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [{"id":"box","kind":"PRISM","base":{"kind":"RECT","width":8,"depth":4},"height":6,"names":"EFGHABCD"}],
+  "segments": [{"from":"B","to":"D","style":"SOLID","role":"REF"},{"from":"B","to":"G","style":"AUTO","role":"ACCENT"},{"from":"D","to":"G","style":"AUTO","role":"ACCENT"}],
+  "highlights": [{"polygon":["B","C","D"],"fill":"LIGHT"}],
+  "dims": [{"edge":"AB","label":"8"},{"edge":"AD","label":"4"},{"edge":"CG","label":"6"}],
+  "solidCaption": {"text":"삼각뿔 G-BCD의 밑면과 높이"},
+  "caption": "직육면체 윗면의 삼각형 BCD가 밑면이며 넓이는 8×4÷2이고, 꼭짓점 G에서 윗면까지 수직 높이는 6cm이다.",
+  "accessibilityDescription": "가로 8센티미터, 깊이 4센티미터, 높이 6센티미터인 직육면체에서 위쪽 삼각형 BCD를 강조하고 점 G로 이어진 모서리를 나타냈다.",
+  "sourceQuote": "세 꼭짓점 $B$, $G$, $D$를 지나는 평면으로 잘랐을 때",
+  "sourceConditions": [
+    {"id":"prism","condition":"직육면체 치수 8, 4, 6","mappedTo":["solids[0].base","solids[0].height","dims[0]","dims[1]","dims[2]"]},
+    {"id":"triangle","condition":"삼각뿔 G-BCD의 밑면은 윗면 직사각형의 절반인 BCD","mappedTo":["highlights[0]","segments[0]"]},
+    {"id":"apex","condition":"꼭짓점 G를 밑면의 B와 D에 연결","mappedTo":["segments[1]","segments[2]"]}
+  ],
+  "newVisualInformation": ["밑넓이 16cm²와 높이 6cm를 입체의 서로 다른 요소로 구별하여 1/3 공식을 이해한다."]
+}
