@@ -22,6 +22,11 @@ window.questionBank = [
     choices: ["사각뿔", "육각기둥", "육각뿔대", "칠각뿔", "칠각뿔대"],
     answer: "②",
     solution: "밑면이 서로 합동이고 옆면이 모두 직사각형인 입체도형은 각기둥이다.\n$n$각기둥은 밑면 $2$개와 옆면 $n$개로 이루어지므로 면의 수는 $n+2$개이다.\n팔면체이므로 $n+2=8$이다.\n따라서 $n=8-2=6$이다.\n조건에 맞는 입체도형은 육각기둥이므로 정답은 ②이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q1-solution.svg",
+    "solutionImageAlt": "해설 그림: 여섯 옆면과 서로 합동인 두 밑면을 가진 육각기둥의 형태 예시다. 길이는 주어진 조건이 아니므로 표시하지 않는다.",
+    "solutionImageCaption": "여섯 옆면과 서로 합동인 두 밑면을 가진 육각기둥의 형태 예시다. 길이는 주어진 조건이 아니므로 표시하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     id: 2,
@@ -41,6 +46,11 @@ window.questionBank = [
     choices: ["$12\\,\\mathrm{cm}$", "$15\\,\\mathrm{cm}$", "$18\\,\\mathrm{cm}$", "$20\\,\\mathrm{cm}$", "$24\\,\\mathrm{cm}$"],
     answer: "⑤",
     solution: "$\\overline{AC}\\parallel\\overline{OD}$이므로 $\\angle CAO=\\angle BOD=30^\\circ$이다.\n$AO=CO$는 반원의 반지름이므로 $\\triangle AOC$는 이등변삼각형이다.\n따라서 $\\angle ACO=\\angle CAO=30^\\circ$이다.\n$\\angle AOC=180^\\circ-30^\\circ-30^\\circ=120^\\circ$이다.\n같은 원에서 호의 길이는 중심각의 크기에 비례한다.\n호 $BD$의 중심각은 $30^\\circ$이고 호 $AC$의 중심각은 $120^\\circ$이므로\n$\\overset{\\frown}{AC}=6\\times\\dfrac{120}{30}=24\\,\\mathrm{cm}$이다.\n따라서 정답은 ⑤이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q2-solution.svg",
+    "solutionImageAlt": "해설 그림: AC∥OD이고 중심각 BOD가 30°일 때 각 CAO도 30°, 중심각 AOC는 120°다. 호 BD와 AC의 길이는 중심각의 비 1:4이며 반지름은 개형용이다.",
+    "solutionImageCaption": "AC∥OD이고 중심각 BOD가 30°일 때 각 CAO도 30°, 중심각 AOC는 120°다. 호 BD와 AC의 길이는 중심각의 비 1:4이며 반지름은 개형용이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 3,
@@ -60,6 +70,11 @@ window.questionBank = [
     choices: ["$\\dfrac32\\pi\\,\\mathrm{cm}^2$", "$2\\pi\\,\\mathrm{cm}^2$", "$\\dfrac52\\pi\\,\\mathrm{cm}^2$", "$3\\pi\\,\\mathrm{cm}^2$", "$4\\pi\\,\\mathrm{cm}^2$"],
     answer: "④",
     solution: "정육각형의 한 내각의 크기는\n$\\dfrac{(6-2)\\times180^\\circ}{6}=120^\\circ$이다.\n색칠한 부분은 정육각형의 한 꼭짓점을 중심으로 하는 부채꼴이다.\n그 부채꼴의 반지름은 정육각형의 한 변인 $3\\,\\mathrm{cm}$이고, 중심각은 $120^\\circ$이다.\n따라서 넓이는\n$\\pi\\times3^2\\times\\dfrac{120}{360}=3\\pi\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ④이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q3-solution.svg",
+    "solutionImageAlt": "해설 그림: 정육각형 한 내각은 120°이며, 색칠된 부채꼴은 반지름 3cm와 중심각 120°로 정해진다.",
+    "solutionImageCaption": "정육각형 한 내각은 120°이며, 색칠된 부채꼴은 반지름 3cm와 중심각 120°로 정해진다.",
+    "solutionImageSize": "full"
   },
   {
     id: 4,
@@ -96,6 +111,11 @@ window.questionBank = [
     choices: ["원기둥-직사각형", "구-원", "반구-반원", "원뿔-직각삼각형", "원뿔대-사다리꼴"],
     answer: "④",
     solution: "회전축을 포함하는 평면으로 자르면 회전체의 축을 지나는 단면이 나타난다.\n① 원기둥의 단면은 직사각형이므로 옳다.\n② 구의 단면은 원이므로 옳다.\n③ 반구의 단면은 반원이므로 옳다.\n④ 원뿔의 단면은 두 모선의 길이가 같은 이등변삼각형이다. 직각삼각형이라고 정해지지 않으므로 잘못 짝지었다.\n⑤ 원뿔대의 단면은 사다리꼴이므로 옳다.\n따라서 정답은 ④이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q5-solution.svg",
+    "solutionImageAlt": "해설 그림: 원뿔의 중심축을 지나는 단면은 두 모선의 길이가 같은 이등변삼각형이다. 치수는 형태 설명용이다.",
+    "solutionImageCaption": "원뿔의 중심축을 지나는 단면은 두 모선의 길이가 같은 이등변삼각형이다. 치수는 형태 설명용이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 6,
@@ -115,6 +135,11 @@ window.questionBank = [
     choices: ["$54\\pi\\,\\mathrm{cm}^2$", "$80\\pi\\,\\mathrm{cm}^2$", "$(32\\pi+48)\\,\\mathrm{cm}^2$", "$96\\pi\\,\\mathrm{cm}^2$", "$(54\\pi+48)\\,\\mathrm{cm}^2$"],
     answer: "②",
     solution: "직사각형을 오른쪽 변인 직선 $l$을 축으로 회전시키면 원기둥이 된다.\n회전축에서 왼쪽 변까지의 거리가 $4\\,\\mathrm{cm}$이므로 밑면의 반지름은 $4\\,\\mathrm{cm}$이다.\n직사각형의 세로 길이가 $6\\,\\mathrm{cm}$이므로 원기둥의 높이는 $6\\,\\mathrm{cm}$이다.\n옆넓이는 $2\\pi\\times4\\times6=48\\pi\\,\\mathrm{cm}^2$이다.\n두 밑면의 넓이의 합은 $2\\times\\pi\\times4^2=32\\pi\\,\\mathrm{cm}^2$이다.\n따라서 겉넓이는 $48\\pi+32\\pi=80\\pi\\,\\mathrm{cm}^2$이므로 정답은 ②이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q6-solution.svg",
+    "solutionImageAlt": "해설 그림: 직사각형의 가로 4cm는 원기둥 반지름, 세로 6cm는 높이가 된다. 옆넓이 48π와 두 밑넓이 32π를 더한다.",
+    "solutionImageCaption": "직사각형의 가로 4cm는 원기둥 반지름, 세로 6cm는 높이가 된다. 옆넓이 48π와 두 밑넓이 32π를 더한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 7,
@@ -134,6 +159,11 @@ window.questionBank = [
     choices: ["$(16-4\\pi)\\,\\mathrm{cm}^2$", "$(16+4\\pi)\\,\\mathrm{cm}^2$", "$(32-8\\pi)\\,\\mathrm{cm}^2$", "$(32+4\\pi)\\,\\mathrm{cm}^2$", "$(32+8\\pi)\\,\\mathrm{cm}^2$"],
     answer: "③",
     solution: "정사각형 $ABCD$의 한 변은 $4\\,\\mathrm{cm}$이므로 넓이는 $4\\times4=16\\,\\mathrm{cm}^2$이다.\n흰색 렌즈 모양은 중심이 $A$, $C$인 두 개의 $90^\\circ$ 부채꼴에서 각각 직각삼각형을 뺀 부분을 합친 것이다.\n반지름 $4\\,\\mathrm{cm}$인 $90^\\circ$ 부채꼴 하나의 넓이는\n$\\pi\\times4^2\\times\\dfrac{90}{360}=4\\pi\\,\\mathrm{cm}^2$이다.\n직각삼각형 하나의 넓이는 $\\dfrac{4\\times4}{2}=8\\,\\mathrm{cm}^2$이다.\n따라서 흰색 부분의 넓이는 $2(4\\pi-8)=8\\pi-16\\,\\mathrm{cm}^2$이다.\n색칠한 부분의 넓이는 정사각형에서 흰색 부분을 뺀\n$16-(8\\pi-16)=32-8\\pi\\,\\mathrm{cm}^2$이다.\n따라서 정답은 ③이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q7-solution.svg",
+    "solutionImageAlt": "해설 그림: 정사각형 안의 흰 렌즈는 중심 A와 C인 두 90° 부채꼴에서 직각삼각형 두 개를 뺀 넓이의 합이다. 바깥 회색 부분은 16−(8π−16)이다.",
+    "solutionImageCaption": "정사각형 안의 흰 렌즈는 중심 A와 C인 두 90° 부채꼴에서 직각삼각형 두 개를 뺀 넓이의 합이다. 바깥 회색 부분은 16−(8π−16)이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 8,
@@ -153,6 +183,11 @@ window.questionBank = [
     choices: ["$32\\,\\mathrm{cm}^3$", "$36\\,\\mathrm{cm}^3$", "$48\\,\\mathrm{cm}^3$", "$64\\,\\mathrm{cm}^3$", "$96\\,\\mathrm{cm}^3$"],
     answer: "①",
     solution: "직육면체의 윗면은 가로 $8\\,\\mathrm{cm}$, 세로 $4\\,\\mathrm{cm}$인 직사각형이다.\n윗면의 삼각형 $BCD$는 이 직사각형의 절반이므로 넓이는\n$\\dfrac{8\\times4}{2}=16\\,\\mathrm{cm}^2$이다.\n꼭짓점 $G$에서 윗면 $BCD$까지의 수직 거리는 직육면체의 높이인 $6\\,\\mathrm{cm}$이다.\n삼각뿔의 부피는 $\\dfrac13\\times\\text{밑넓이}\\times\\text{높이}$이므로\n$\\dfrac13\\times16\\times6=32\\,\\mathrm{cm}^3$이다.\n따라서 정답은 ①이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q8-solution.svg",
+    "solutionImageAlt": "해설 그림: 직육면체 윗면의 삼각형 BCD가 밑면이며 넓이는 8×4÷2이고, 꼭짓점 G에서 윗면까지 수직 높이는 6cm이다.",
+    "solutionImageCaption": "직육면체 윗면의 삼각형 BCD가 밑면이며 넓이는 8×4÷2이고, 꼭짓점 G에서 윗면까지 수직 높이는 6cm이다.",
+    "solutionImageSize": "full"
   },
   {
     id: 9,
@@ -172,6 +207,11 @@ window.questionBank = [
     choices: ["$312\\,\\mathrm{cm}^2$", "$396\\,\\mathrm{cm}^2$", "$456\\,\\mathrm{cm}^2$", "$460\\,\\mathrm{cm}^2$", "$480\\,\\mathrm{cm}^2$"],
     answer: "⑤",
     solution: "정사각뿔의 밑면은 한 변이 $12\\,\\mathrm{cm}$인 정사각형이다.\n밑넓이는 $12\\times12=144\\,\\mathrm{cm}^2$이다.\n옆면 한 개는 밑변이 $12\\,\\mathrm{cm}$, 높이가 $14\\,\\mathrm{cm}$인 삼각형이다.\n옆면 한 개의 넓이는 $\\dfrac{12\\times14}{2}=84\\,\\mathrm{cm}^2$이다.\n옆면은 모두 네 개이므로 옆넓이는 $84\\times4=336\\,\\mathrm{cm}^2$이다.\n따라서 겉넓이는 $144+336=480\\,\\mathrm{cm}^2$이므로 정답은 ⑤이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q9-solution.svg",
+    "solutionImageAlt": "해설 그림: 정사각뿔의 옆면 한 개만 펼친 이등변삼각형이다. 삼각형 밑변은 12cm, 높이는 14cm이며 이런 옆면이 네 개 있다.",
+    "solutionImageCaption": "정사각뿔의 옆면 한 개만 펼친 이등변삼각형이다. 삼각형 밑변은 12cm, 높이는 14cm이며 이런 옆면이 네 개 있다.",
+    "solutionImageSize": "full"
   },
   {
     id: 10,
@@ -191,6 +231,11 @@ window.questionBank = [
     choices: ["$108\\pi\\,\\mathrm{cm}^2$", "$120\\pi\\,\\mathrm{cm}^2$", "$144\\pi\\,\\mathrm{cm}^2$", "$196\\pi\\,\\mathrm{cm}^2$", "$288\\pi\\,\\mathrm{cm}^2$"],
     answer: "③",
     solution: "반지름이 $6\\,\\mathrm{cm}$인 구에서 $\\dfrac14$을 잘랐으므로 구의 곡면은 $\\dfrac34$이 남는다.\n남은 구의 곡면 넓이는\n$4\\pi\\times6^2\\times\\dfrac34=108\\pi\\,\\mathrm{cm}^2$이다.\n잘라 낸 자리에는 반지름이 $6\\,\\mathrm{cm}$인 반원 모양의 평평한 면이 두 개 생긴다.\n반원 한 개의 넓이는 $\\dfrac12\\pi\\times6^2=18\\pi\\,\\mathrm{cm}^2$이다.\n따라서 전체 겉넓이는\n$108\\pi+18\\pi\\times2=144\\pi\\,\\mathrm{cm}^2$이므로 정답은 ③이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q10-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름 6cm인 구에서 4분의 1을 없애면 구의 곡면은 4분의 3이 남고, 반원 모양의 절단면 두 개가 생긴다.",
+    "solutionImageCaption": "반지름 6cm인 구에서 4분의 1을 없애면 구의 곡면은 4분의 3이 남고, 반원 모양의 절단면 두 개가 생긴다.",
+    "solutionImageSize": "full"
   },
   {
     id: 11,
@@ -210,6 +255,11 @@ window.questionBank = [
     choices: ["$16\\pi\\,\\mathrm{cm}^3$", "$18\\pi\\,\\mathrm{cm}^3$", "$20\\pi\\,\\mathrm{cm}^3$", "$21\\pi\\,\\mathrm{cm}^3$", "$24\\pi\\,\\mathrm{cm}^3$"],
     answer: "①",
     solution: "공의 지름이 $4\\,\\mathrm{cm}$이므로 반지름은 $2\\,\\mathrm{cm}$이다.\n공이 원기둥에 꼭 맞으므로 원기둥의 밑면 반지름도 $2\\,\\mathrm{cm}$이다.\n공 세 개가 세로로 쌓였으므로 원기둥의 높이는 $4\\times3=12\\,\\mathrm{cm}$이다.\n원기둥의 부피는 $\\pi\\times2^2\\times12=48\\pi\\,\\mathrm{cm}^3$이다.\n공 한 개의 부피는 $\\dfrac43\\pi\\times2^3=\\dfrac{32}{3}\\pi\\,\\mathrm{cm}^3$이다.\n공 세 개의 부피는 $\\dfrac{32}{3}\\pi\\times3=32\\pi\\,\\mathrm{cm}^3$이다.\n따라서 빈 공간의 부피는 $48\\pi-32\\pi=16\\pi\\,\\mathrm{cm}^3$이므로 정답은 ①이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q11-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름이 2cm인 공 세 개를 원기둥 안에 쌓으면 원기둥 높이는 4×3=12cm가 된다. 빈 공간은 원기둥 부피에서 공 셋의 부피를 뺀다.",
+    "solutionImageCaption": "반지름이 2cm인 공 세 개를 원기둥 안에 쌓으면 원기둥 높이는 4×3=12cm가 된다. 빈 공간은 원기둥 부피에서 공 셋의 부피를 뺀다.",
+    "solutionImageSize": "full"
   },
   {
     id: 12,
@@ -229,6 +279,12 @@ window.questionBank = [
     choices: ["$(8\\pi+60)\\,\\mathrm{cm}$", "$(\\dfrac{16}3\\pi+60)\\,\\mathrm{cm}$", "$(16\\pi+60)\\,\\mathrm{cm}$", "$(\\dfrac{32}3\\pi+80)\\,\\mathrm{cm}$", "$(8\\pi+80)\\,\\mathrm{cm}$"],
     answer: "①",
     solution: "원의 중심은 삼각형의 각 변을 따라 움직이는 동안 그 변과 평행하게 이동한다.\n정삼각형의 세 변의 길이는 모두 $20\\,\\mathrm{cm}$이므로 직선으로 움직이는 거리의 합은 $20\\times3=60\\,\\mathrm{cm}$이다.\n각 꼭짓점에서는 중심이 꼭짓점을 중심으로 반지름 $4\\,\\mathrm{cm}$인 원호를 그리며 움직인다.\n정삼각형의 한 내각은 $60^\\circ$이므로 각 꼭짓점에서 돌아가는 각은 $180^\\circ-60^\\circ=120^\\circ$이다.\n세 꼭짓점에서 돌아가는 각의 합은 $120^\\circ\\times3=360^\\circ$이다.\n따라서 원호 길이의 합은 $2\\pi\\times4\\times\\dfrac{360}{360}=8\\pi\\,\\mathrm{cm}$이다.\n원의 중심이 움직인 전체 거리는 $(60+8\\pi)\\,\\mathrm{cm}$이므로 정답은 ①이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q12-solution.svg",
+    "solutionImageAlt": "해설 그림: 반지름 4cm인 원의 중심 경로는 삼각형의 세 변과 평행한 길이 20cm 선분 셋과, 각 꼭짓점에서 바깥쪽으로 회전하는 120° 원호 셋으로 이루어진다.",
+    "solutionImageCaption": "반지름 4cm인 원의 중심 경로는 삼각형의 세 변과 평행한 길이 20cm 선분 셋과, 각 꼭짓점에서 바깥쪽으로 회전하는 120° 원호 셋으로 이루어진다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     id: 13,
@@ -320,6 +376,11 @@ window.questionBank = [
     choices: ["계급의 개수는 7개이다.", "계급의 크기는 $10\\,\\mathrm{km}$이다.", "도수가 가장 큰 계급은 $20\\,\\mathrm{km}$ 이상 $30\\,\\mathrm{km}$ 미만이다.", "$30\\,\\mathrm{km}$를 걸은 회원이 속하는 계급의 도수는 4명이다.", "$40\\,\\mathrm{km}$ 이상을 걸은 회원은 전체의 $30\\%$이다."],
     answer: "⑤",
     solution: "히스토그램에서 각 계급의 도수를 읽으면\n$0$~$10\\,\\mathrm{km}$는 $2$명, $10$~$20\\,\\mathrm{km}$는 $5$명, $20$~$30\\,\\mathrm{km}$는 $8$명이다.\n$30$~$40\\,\\mathrm{km}$는 $4$명, $40$~$50\\,\\mathrm{km}$는 $2$명, $50$~$60\\,\\mathrm{km}$는 $3$명, $60$~$70\\,\\mathrm{km}$는 $1$명이다.\n도수의 합은 $2+5+8+4+2+3+1=25$명으로 전체 인원과 일치한다.\n① 계급은 $7$개이므로 옳다.\n② 계급의 크기는 $10\\,\\mathrm{km}$이므로 옳다.\n③ 도수가 가장 큰 계급은 도수 $8$인 $20$ 이상 $30$ 미만이므로 옳다.\n④ $30\\,\\mathrm{km}$는 $30$ 이상 $40$ 미만 계급에 속하고, 그 도수는 $4$명이므로 옳다.\n⑤ $40\\,\\mathrm{km}$ 이상 걸은 회원은 $2+3+1=6$명이다.\n전체에서 차지하는 비율은 $\\dfrac{6}{25}\\times100=24\\%$이므로 $30\\%$라는 설명은 옳지 않다.\n따라서 정답은 ⑤이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q17-solution.svg",
+    "solutionImageAlt": "해설 그림: 40km 이상인 계급의 회원 수는 2+3+1=6명으로 전체 25명의 24%다. 원본의 막대 높이와 계급 경계는 그대로 사용했다.",
+    "solutionImageCaption": "40km 이상인 계급의 회원 수는 2+3+1=6명으로 전체 25명의 24%다. 원본의 막대 높이와 계급 경계는 그대로 사용했다.",
+    "solutionImageSize": "full"
   },
   {
     id: 18,
@@ -394,6 +455,11 @@ window.questionBank = [
     content: "서술형 1. 다음 그림과 같은 원뿔의 전개도에서 부채꼴의 중심각의 크기를 구하고 그 풀이과정을 서술하시오. (5점, 부분점수 있음)",
     choices: [], answer: "$144^\\circ$",
     solution: "원뿔의 밑면 반지름은 $4\\,\\mathrm{cm}$이고 모선의 길이는 $10\\,\\mathrm{cm}$이다.\n원뿔의 옆면을 펼치면 반지름이 $10\\,\\mathrm{cm}$인 부채꼴이 된다.\n이 부채꼴의 호의 길이는 원뿔 밑면의 둘레와 같으므로 $2\\pi\\times4=8\\pi\\,\\mathrm{cm}$이다.\n반지름 $10\\,\\mathrm{cm}$인 원 전체의 둘레는 $2\\pi\\times10=20\\pi\\,\\mathrm{cm}$이다.\n부채꼴의 중심각을 $x^\\circ$라 하면 $\\dfrac{x}{360}=\\dfrac{8\\pi}{20\\pi}=\\dfrac25$이다.\n따라서 $x=360\\times\\dfrac25=144$이다.\n그러므로 부채꼴의 중심각은 $144^\\circ$이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q21-solution.svg",
+    "solutionImageAlt": "해설 그림: 원뿔의 옆면 전개도는 반지름 10cm인 부채꼴이며, 그 호의 길이는 밑면 원 둘레 8πcm와 같다. 중심각은 이 비를 360도에 곱한다.",
+    "solutionImageCaption": "원뿔의 옆면 전개도는 반지름 10cm인 부채꼴이며, 그 호의 길이는 밑면 원 둘레 8πcm와 같다. 중심각은 이 비를 360도에 곱한다.",
+    "solutionImageSize": "full"
   },
   {
     id: 22,
@@ -412,6 +478,11 @@ window.questionBank = [
     content: "서술형 2. 원뿔 모양의 그릇 A에 물을 가득 채운 후 비어 있는 원기둥 모양의 그릇 B에 모두 부었더니 다음 그림과 같았다. 이때 $x$의 값을 구하고 그 풀이과정을 서술하시오. (단, 그릇의 두께는 무시한다.) (5점, 부분점수 있음)",
     choices: [], answer: "$6\\,\\mathrm{cm}$",
     solution: "그릇 A는 밑면 반지름이 $3\\,\\mathrm{cm}$, 높이가 $8\\,\\mathrm{cm}$인 원뿔이다.\n원뿔 A에 가득 찬 물의 부피는 $\\dfrac13\\pi\\times3^2\\times8=24\\pi\\,\\mathrm{cm}^3$이다.\n그릇 B는 밑면 반지름이 $2\\,\\mathrm{cm}$인 원기둥이다.\nB에 담긴 물의 높이가 $x\\,\\mathrm{cm}$이므로 물의 부피는 $\\pi\\times2^2\\times x=4\\pi x\\,\\mathrm{cm}^3$이다.\n물을 모두 옮겼으므로 두 부피는 같다.\n$4\\pi x=24\\pi$이고, 양변을 $4\\pi$로 나누면 $x=6$이다.\n따라서 $x=6\\,\\mathrm{cm}$이다."
+  ,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_기출/q22-solution.svg",
+    "solutionImageAlt": "해설 그림: 왼쪽은 원뿔 그릇 A의 물 전체(반지름 3cm, 높이 8cm), 오른쪽은 원기둥 그릇 B에 옮긴 물기둥(반지름 2cm, 높이 6cm)만을 나타낸다. B 용기의 실제 전체 높이는 주어지지 않았다.",
+    "solutionImageCaption": "왼쪽은 원뿔 그릇 A의 물 전체(반지름 3cm, 높이 8cm), 오른쪽은 원기둥 그릇 B에 옮긴 물기둥(반지름 2cm, 높이 6cm)만을 나타낸다. B 용기의 실제 전체 높이는 주어지지 않았다.",
+    "solutionImageSize": "full"
   },
   {
     id: 23,
