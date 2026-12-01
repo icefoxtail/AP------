@@ -220,7 +220,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-005",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/24_강남여고_1학기_기말_고2_수학I_유사/q5-problem.svg",
+    "imageAlt": "삼각형 ABC에 AB 10, AC 7, 두 변 사이의 각 30도가 표시되어 있다.",
+    "imageCaption": "삼각형 ABC의 두 변 AB=10, AC=7과 사이각 A=30°",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_기말_고2_수학I_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -309,7 +314,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/24_강남여고_1학기_기말_고2_수학I_유사/q7-problem.svg",
+    "imageAlt": "삼각형 ABC에서 AB에 5, BC에 루트 31, A의 각에 60도가 표시되어 있고 AC는 수치 없이 선분만 보인다.",
+    "imageCaption": "삼각형 ABC의 AB=5, BC=√31, ∠A=60°와 미지 길이 AC",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_기말_고2_수학I_유사/q07-problem.plan.json"
   },
   {
     "id": 8,
@@ -838,7 +848,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/24_강남여고_1학기_기말_고2_수학I_유사/q19-problem.svg",
+    "imageAlt": "한 변의 길이가 같은 아홉 정사각형 중 가운데 정사각형 한 개만 회색으로 칠한 R₁의 예시다. 다음 단계에서는 남은 여덟 칸을 각각 다시 아홉 등분한다.",
+    "imageCaption": "정사각형을 3×3으로 나누고 가운데 한 칸을 색칠한 첫 단계 R₁",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_기말_고2_수학I_유사/q19-problem.plan.json"
   },
   {
     "id": 20,
@@ -1008,7 +1023,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-025",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/24_강남여고_1학기_기말_고2_수학I_유사/q23-problem.svg",
+    "imageAlt": "삼각형 ABC의 AC는 10, AB는 5이고 꼭짓점 A의 각이 60도로 표시되어 있다. 나머지 값은 표시하지 않는다.",
+    "imageCaption": "삼각형 ABC에서 b=AC=10, c=AB=5, 사이각 A=60°",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_기말_고2_수학I_유사/q23-problem.plan.json"
   },
   {
     "id": 24,
