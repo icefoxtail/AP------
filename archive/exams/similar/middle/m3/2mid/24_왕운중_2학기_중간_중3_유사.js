@@ -891,7 +891,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q19-problem.plan.json",
+    "image": "assets/images/24_왕운중_2학기_중간_중3_유사/q19-problem.svg",
+    "imageAlt": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
+    "imageCaption": "정육면체의 A,E,G 사이 선분과 각 AGE를 나타냈다.",
+    "imageSize": "full"
   },
   {
     "id": 20,
