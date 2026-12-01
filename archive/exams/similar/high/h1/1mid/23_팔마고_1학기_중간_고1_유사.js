@@ -222,7 +222,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/23_팔마고_1학기_중간_고1_유사/q5-solution.svg",
+    "solutionImageAlt": "가로축이 a인 아래로 열린 포물선의 열린 구간 0<a<2에서 꼭짓점 V(1,3)를 표시한다.",
+    "solutionImageCaption": "직사각형의 넓이 S(a)=−3(a−1)²+3의 최대값 3은 0<a<2 안의 꼭짓점 a=1에서 얻어진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_중간_고1_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -311,7 +316,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/23_팔마고_1학기_중간_고1_유사/q7-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선이 A(0,0), B(2/3,0)에서 x축과 만나고 꼭짓점 V(1/3,−1/3)는 x축 아래에 있다.",
+    "solutionImageCaption": "조건 k<1/3을 만족하는 보기의 k=0을 대입한 y=3x²−2x는 두 x절편 0, 2/3을 가지며 판별식이 양수이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_중간_고1_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -752,7 +762,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/23_팔마고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "함수 f(x)=x²/2−3x의 구간 [2,4]에서 두 끝점 L(2,−4), R(4,−4)가 같은 높이이며 꼭짓점 V(3,−9/2)가 아래에 있다.",
+    "solutionImageCaption": "g(p)의 최솟값 −4는 포물선의 축 x=3을 가운데 둔 길이 2의 구간 [2,4]에서 얻어진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_중간_고1_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -875,7 +890,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_팔마고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_팔마고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 두 x절편 A(−1,0), B(5,0), y절편 C(0,5), 꼭짓점 V(2,9)를 표시한다.",
+    "solutionImageCaption": "y=−(x−2)²+9의 꼭짓점은 (2,9), x절편은 −1과 5, y절편은 5이다. 0≤x≤5에서는 최댓값 9, 최솟값 0이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -951,6 +971,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-013",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_팔마고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "세 변 AB·BC·CA에 같은 길이 표식과 각각 p·q·r 라벨이 있는 정삼각형이다. 꼭짓점 A에서 밑변 BC의 중점 M까지 수선이 있으며 높이와 넓이 S를 표시한다.",
+    "solutionImageCaption": "p³+q³+r³=3pqr이므로 p=q=r이다. 정삼각형에서 높이는 √3p/2, 둘레는 3p, 넓이는 √3p²/4이고 l²/(2S)=6√3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_중간_고1_유사/q22-solution.plan.json"
   }
 ];

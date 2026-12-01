@@ -700,7 +700,13 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_매산고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "두 주어진 변과 끼인각, 코사인법칙으로 얻는 대변 AC의 길이가 함께 표기된 삼각형.",
+    "solutionImageCaption": "AB=8, BC=2√3, ∠B=150°인 삼각형에서 코사인법칙으로 도출한 AC=2√31을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산고_1학기_기말_고2_수학I_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -739,7 +745,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-025",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_매산고_1학기_기말_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "원 안에 ABCD를 그리고, 풀이 과정에서 코사인법칙으로 구한 대각선 BD 길이 8을 추가한 그림.",
+    "solutionImageCaption": "원에 내접하는 사각형 ABCD에서 BC=6, CD=4와 보조 대각선 BD=8로 삼각형 BCD를 구분한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산고_1학기_기말_고2_수학I_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
