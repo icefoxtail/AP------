@@ -48,7 +48,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q01-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 5-12-13 직각삼각형 ABC의 모든 주어진 변",
     "solutionImageCaption": "해설: 5-12-13 직각삼각형 ABC의 모든 주어진 변",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q1-problem.svg",
+    "imageAlt": "5-12-13 직각삼각형 ABC의 모든 주어진 변",
+    "imageCaption": "5-12-13 직각삼각형 ABC의 모든 주어진 변",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -239,7 +244,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q05-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
     "solutionImageCaption": "해설: C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q5-problem.svg",
+    "imageAlt": "C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
+    "imageCaption": "C가 직각, A=60도, 빗변 AB=12cm인 삼각형과 미지 x, y",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -543,7 +553,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
     "solutionImageCaption": "해설: 은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q11-problem.svg",
+    "imageAlt": "은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
+    "imageCaption": "은행 꼭대기 A와 병원 벽 BC의 수평거리 30m, 올려다본 60도·내려다본 45도",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q11-problem.plan.json"
   },
   {
     "id": 12,
@@ -690,7 +705,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
     "solutionImageCaption": "해설: 원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
+    "imageCaption": "원 O의 반지름 10cm, 현 AB의 중심 수선 OM=6cm",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q14-problem.plan.json"
   },
   {
     "id": 15,
@@ -941,7 +961,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산중_2학기_중간_중3_유사/q19-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
     "solutionImageCaption": "해설: 원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산중_2학기_중간_중3_유사/q19-problem.svg",
+    "imageAlt": "원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
+    "imageCaption": "원의 접점 A에서 OA⊥AP, 반지름 OA=8cm, OP=17cm",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_중간_중3_유사/q19-problem.plan.json"
   },
   {
     "id": 20,
