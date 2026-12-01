@@ -1,0 +1,65 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70"
+    ],
+    "series": [
+      {
+        "name": "글라이더",
+        "frequencies": [
+          6,
+          9,
+          12,
+          7,
+          5,
+          1
+        ]
+      }
+    ],
+    "total": 40,
+    "xTitle": "거리(m)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "highlightClasses": [
+      {
+        "class": 4,
+        "tone": 2
+      }
+    ]
+  },
+  "caption": "원본 그래프를 그대로 다시 그리면 50m는 50~60m 계급(도수 5명)에 속하므로 ③과 ⑤가 모두 참이다. 원본 문항의 정답 충돌은 후속 교정 대상이다.",
+  "sourceConditions": [
+    {
+      "id": "classes",
+      "condition": "계급 경계 10,20,30,40,50,60,70m",
+      "mappedTo": [
+        "chart.boundaries"
+      ]
+    },
+    {
+      "id": "freq",
+      "condition": "각 계급 도수 6,9,12,7,5,1",
+      "mappedTo": [
+        "chart.series[0].frequencies"
+      ]
+    },
+    {
+      "id": "fifty",
+      "condition": "50m는 다섯째 계급 [50,60)에 포함되어 도수가 5명",
+      "mappedTo": [
+        "chart.highlightClasses"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 그래프를 그대로 다시 그리면 50m는 50~60m 계급(도수 5명)에 속하므로 ③과 ⑤가 모두 참이다. 원본 문항의 정답 충돌은 후속 교정 대상이다."
+  ]
+}

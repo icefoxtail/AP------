@@ -1,0 +1,122 @@
+{
+  "stage": "05_SVG_PLAN_LINT_STATIC_VERIFICATION",
+  "date": "2026-12-01",
+  "sourceHead": "e4ea40e8804a70ddef5ec2ec5aec49d190b548a6",
+  "sourceBlobSha": "93b0f727d5f50a07146ad14096edbe6d476d48c4",
+  "testCommands": [
+    "node ../stage5_check.cjs (local scratch-only verification; source/plan JSON, quotes, mappedTo, arithmetic)",
+    "node archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q??-solution.plan.json --shallow --json",
+    "PYTHONPATH=archive/tools/geometry-equation node archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q??-solution.plan.json --json"
+  ],
+  "counts": {
+    "questions": 24,
+    "score": 100,
+    "objective": 21,
+    "subjective": 3,
+    "problemImagesPng": 16,
+    "apTables": 4,
+    "axes": 48,
+    "plans": 12,
+    "plane": 4,
+    "solid": 5,
+    "stat": 3,
+    "sourceQuotesExact": 9,
+    "sourceConditions": 37,
+    "validMappedTo": 87
+  },
+  "testResults": {
+    "jsSyntax": "PASS",
+    "originalSourceBlobUnchanged": "PASS",
+    "sourcePngSignature": "16/16 PASS",
+    "apTableStatic": "1 file, 4 tables, 0 FAIL",
+    "sourceConditionsBinding": "87/87 PASS",
+    "sourceQuoteVerbatim": "9/9 PASS",
+    "geometryPlanShallowLint": "12 OK / 0 FAIL / 0 SKIP",
+    "geometryPlanFullLint": "12 OK / 0 FAIL / 0 SKIP",
+    "questionMath": "11 VALID PLAN AXES; Q20 FLAGGED SOURCE_ANSWER_CONFLICT",
+    "sourceTotalScore": "100/100 PASS"
+  },
+  "dependencyProvenance": {
+    "font": "NotoSansKR.ttf",
+    "lockedSha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+    "fontSource": "archive/tools/geometry-equation/production/dependency-lock.json official locked URL",
+    "engineModified": false,
+    "officialLinter": "archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs",
+    "pythonpath": "archive/tools/geometry-equation",
+    "npm": "production/runtime-package-lock.json npm ci (ignored temporary dependency directory)"
+  },
+  "independentMathChecks": [
+    {
+      "id": 3,
+      "expression": "2 × (π×4²/4−4×4/2)=8π−16"
+    },
+    {
+      "id": 4,
+      "expression": "직선 3×4=12, 원호 전체 2π×2=4π; b−2a=12−8=4"
+    },
+    {
+      "id": 5,
+      "expression": "정팔면체 8면, 꼭짓점 주위 정삼각형 4면"
+    },
+    {
+      "id": 7,
+      "expression": "6²+4×(6×10/2)=156"
+    },
+    {
+      "id": 11,
+      "expression": "2π×3²+2π×3×5+π×3²=57π"
+    },
+    {
+      "id": 12,
+      "expression": "l=(100−25)/5=15, θ=360×5/15=120°, 360/120=3"
+    },
+    {
+      "id": 13,
+      "expression": "[π×4²×12−3×(4π×2³/3)]/(π×4²)=10"
+    },
+    {
+      "id": 19,
+      "expression": "15~25:4명, 25~35:6명; 10번째∈[25,35)"
+    },
+    {
+      "id": 20,
+      "expression": "인쇄 그래프 계급 [10,20),[20,30),…,[60,70), 도수 6,9,12,7,5,1; 50m∈[50,60) 도수5; ③도 참, ⑤도 참",
+      "status": "SOURCE_ANSWER_CONFLICT"
+    },
+    {
+      "id": 22,
+      "expression": "바깥호 8π+안쪽호4π+직선3+3=12π+6"
+    },
+    {
+      "id": 23,
+      "expression": "겉넓이 π(6×10−3×5+6²+3²)=90π; 부피 (π/3)(6²×8−3²×4)=84π"
+    },
+    {
+      "id": 24,
+      "expression": "여학생 150×0.12=18; 남학생 전체 52÷0.26=200"
+    }
+  ],
+  "blockers": [
+    {
+      "id": 14,
+      "type": "ENGINE_CAPABILITY_PENDING",
+      "reason": "solid-figure-v1 SPHERE cut는 HALF, QUARTER, OCTANT, THREE_QUARTERS, SEVEN_EIGHTHS만 지원; 윗반구 120° 부채꼴 입체를 제거해 5/6이 남는 정확한 3D 절단 지원 없음",
+      "action": "원본 PNG 보존. 엔진 확장 허가 전 임의 도형 대체·렌더 금지."
+    },
+    {
+      "id": 20,
+      "type": "SOURCE_ANSWER_CONFLICT",
+      "reason": "원본 도수분포다각형을 해석하면 정답 선택지 ③과 ⑤가 둘 다 참",
+      "action": "기존 JS/보기/정답 미수정. 사용자 정정 결정 전 해당 S 렌더/게시 중지."
+    }
+  ],
+  "notRun": [
+    "SVG 파일 생성",
+    "SVG/PNG 시각 렌더",
+    "엔진 옵저버 최종 SVG 확인",
+    "브라우저 학생 화면",
+    "A4 확인",
+    "main 병합",
+    "공식 출고"
+  ]
+}

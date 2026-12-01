@@ -1,0 +1,99 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CONE_FRUSTUM",
+      "radius": 6,
+      "topRadius": 3,
+      "height": 4
+    },
+    {
+      "id": "s2",
+      "kind": "CONE",
+      "radius": 6,
+      "height": 8
+    },
+    {
+      "id": "s3",
+      "kind": "CONE",
+      "radius": 3,
+      "height": 4
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s1",
+      "radius": "top"
+    },
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s1",
+      "slant": true
+    },
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s3",
+      "height": true
+    }
+  ],
+  "solidCaption": {
+    "text": "원뿔대는 큰 원뿔에서 작은 원뿔을 뺀 것"
+  },
+  "caption": "원뿔대는 큰 원뿔에서 작은 원뿔을 뺀 것",
+  "accessibilityDescription": "원뿔대의 아래 반지름은 6센티미터, 위 반지름은 3센티미터, 높이는 4센티미터이다. 오른쪽의 큰 원뿔 반지름 6, 높이 8과 작은 원뿔 반지름 3, 높이 4를 빼서 원뿔대를 만든다.",
+  "sourceQuote": "사다리꼴을 직선 $l$을 회전축으로 하여 1회전 시킬 때",
+  "sourceConditions": [
+    {
+      "id": "r",
+      "condition": "원뿔대 윗반지름 3cm·아랫반지름 6cm",
+      "mappedTo": [
+        "solids[0].topRadius",
+        "solids[0].radius",
+        "dims[0]",
+        "dims[1]"
+      ]
+    },
+    {
+      "id": "h",
+      "condition": "원뿔대 높이 4cm·모선 5cm",
+      "mappedTo": [
+        "solids[0].height",
+        "dims[2]",
+        "dims[3]"
+      ]
+    },
+    {
+      "id": "large",
+      "condition": "연장한 큰 원뿔 반지름 6, 높이 8",
+      "mappedTo": [
+        "solids[1].radius",
+        "solids[1].height",
+        "dims[4]"
+      ]
+    },
+    {
+      "id": "small",
+      "condition": "잘라낸 작은 원뿔 반지름 3, 높이 4",
+      "mappedTo": [
+        "solids[2].radius",
+        "solids[2].height",
+        "dims[5]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원뿔대는 큰 원뿔에서 작은 원뿔을 뺀 것"
+  ]
+}
