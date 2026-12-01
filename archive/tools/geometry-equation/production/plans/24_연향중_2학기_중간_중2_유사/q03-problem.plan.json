@@ -1,0 +1,253 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "X"
+        ],
+        "args": {
+          "length": 10,
+          "angleDeg": 18,
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAX",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "X"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "O",
+          "lAX"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "A",
+          "H"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "hiddenPointNames": [
+    "X"
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eBOOC",
+        "count": 1,
+        "segments": [
+          "sBO",
+          "sOC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aBAO",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 18,
+        "label": "x",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aOAC",
+        "refs": [
+          "O",
+          "A",
+          "C"
+        ],
+        "value": 72,
+        "label": "4x",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "직각삼각형 ABC의 빗변 중점 O와 각의 비",
+  "accessibilityDescription": "A가 직각이고 O는 BC의 중점이다. 두 각 BAO와 OAC의 비는 1 대 4로만 표시하며 구하는 BOA의 각도 수치는 공개하지 않는다.",
+  "sourceQuote": "$\\angle A=90^\\circ$인 직각삼각형 $AB",
+  "sourceConditions": [
+    {
+      "id": "givenRight",
+      "condition": "직각삼각형 ABC이고 A가 직각이다.",
+      "sourceQuote": "$\\angle A=90^\\circ$인 직각삼각형 $AB",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "givenMid",
+      "condition": "O는 빗변 BC의 중점이다.",
+      "sourceQuote": "점 $O$는 빗변 $BC$의 중점이다. $\\angle B",
+      "mappedTo": [
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "givenRatio",
+      "condition": "∠BAO:∠OAC=1:4이다.",
+      "sourceQuote": "$\\angle BAO:\\angle OAC=1:4$일 때, ",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 직각, 빗변 중점, 각의 비 1:4만 x와 4x로 표시한다.",
+    "∠BOA의 결과 수치나 해설에서 얻는 18도·144도는 문제 그림에 노출하지 않는다."
+  ]
+}
