@@ -868,6 +868,11 @@ window.questionBank = [
     "difficultyBucket": 5,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/22_효천고_1학기_중간_고1_기출/q22-solution.svg",
+    "solutionImageAlt": "수직선 위에 −1, 0, 1/2 세 점이 차례로 있다. −1에서 0까지 거리는 1, 0에서 1/2까지 거리는 1/2로 표시한다.",
+    "solutionImageCaption": "두 근이 −1과 1/2로 원점의 양쪽에 있고 절댓값의 합은 3/2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_효천고_1학기_중간_고1_기출/q22-solution.plan.json"
   }
 ];
