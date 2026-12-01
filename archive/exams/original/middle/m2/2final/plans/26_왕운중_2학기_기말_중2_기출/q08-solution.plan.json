@@ -1,0 +1,270 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            0,
+            8
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            -6,
+            0
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            6,
+            0
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "M",
+    "N",
+    "G",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sAN",
+      "refs": [
+        "A",
+        "N"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sGH",
+      "refs": [
+        "G",
+        "H"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "sEM",
+      "refs": [
+        "E",
+        "M"
+      ]
+    },
+    {
+      "id": "sFN",
+      "refs": [
+        "F",
+        "N"
+      ]
+    }
+  ],
+  "caption": "두 부분삼각형의 무게중심과 중점연결선의 평행 관계",
+  "accessibilityDescription": "문항 8의 선분과 대응 관계를 나타낸 평면도형이다.",
+  "sourceQuote": "무게중심은 중선을 꼭짓점 쪽에서 $2:1$로 나누므로 $AG:",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "D는 BC의 중점, E와 F는 AB와 AC의 중점, M과 N은 BD와 CD의 중점",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "s2",
+      "condition": "G와 H는 ABD와 ACD의 무게중심",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "s3",
+      "condition": "GH∥BC, EM∥FN",
+      "mappedTo": [
+        "planeMarks.parallels",
+        "displaySegments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 ABD와 ACD의 무게중심 G·H 및 EM∥FN·GH∥BC"
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pa1",
+        "count": 1,
+        "segments": [
+          "sEM",
+          "sFN"
+        ]
+      },
+      {
+        "id": "pa2",
+        "count": 2,
+        "segments": [
+          "sEF",
+          "sGH",
+          "sBC"
+        ]
+      }
+    ]
+  }
+}
