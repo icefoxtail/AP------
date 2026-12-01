@@ -72,3 +72,10 @@
 - 공식 `plan-lint.cjs --shallow`, full lint, 관련 Node 비렌더 테스트, 독립 SVG observer, 전체 `DRAWN_FEATURE_PARITY`, `git diff --check`와 `git diff --cached --check`는 모두 **ENV_BLOCKED / NOT_RUN**. 이번 실행환경 `/workspace/scratch/d50317d9cfd1`에는 Git 체크아웃이 없고 남은 디스크는 약 **17GB**로 현행 워크트리 생성 전 권장 **20GB**보다 작다. 앞서 거절·취소된 부분 체크아웃/의존 파일 접근은 재시도·우회하지 않았다. 이전 sparse 환경의 `archive/tools/pipeline-core/canonical.mjs` 누락도 해결된 것으로 간주하지 않는다.
 - GitHub 커넥터로 지정 Draft에만 작성하고 신규 14개에 대해 원격 JSON 내용 readback **14/14 MATCH**. 기존 왕의중 q11-S·q12-S 두 보강본도 원격 JSON 내용 readback **2/2 MATCH** (blob `21ecf0714e6fdfe2ebf3009b3b8ba15adac5acec`, `96d3e7ac94d73198e703cb3d2b2d165b0e61a83e`). 원격 GitHub 변경 경로·내용 검사는 공식 로컬 `git diff` 검사와 다르다. 조건 미충족이므로 **Draft 유지 / ready·merge·main blob 검증 NOT_RUN**.
 - **범위 보존:** #956 `422 diff_not_available` EVIDENCE_DEBT, 기존 Draft·OPEN·타 작업, 특히 #4032 왕운중 q22의 **A–P–Q–C** 순서는 변경하지 않았다. 엔진·SVG/PNG·원본 JS·이미지 연결·학생 화면·인쇄·배포 작업 **NOT_RUN (금지)**.
+
+## 2026-12-01 후속: q18-S·q19-S 경우별 분리 보완
+
+- 위 STATIC_PARTIAL은 수정 전 시점의 기록이다. q18-S를 일치(a=-2,b=6) / 평행(a=-1,b=3) / 교점 P(9,2) 교차(a=0,b=-3) 세 개 PLANE_FIGURE_v1 패널로, q19-S를 a=3 첫째 평행 / a=-1 둘째 평행 / a=-3 공점 P(1,-1) 세 개 패널로 각각 작성했다. composite-panels-v1, planeMarks.parallels 및 3-16절 공식 골든을 참조했다. 독립 3패널 렌더·레이아웃 성공은 미검증이다.
+- 두 plan 정적 구조·수학 검사 41/41, 총 19 plan 핵심 수학 19/19, sourceQuote 53/53, mappedTo 97/97, newVisualInformation 19/19 자체 대조 일치. 실제 제작 JSON 원격 readback 2/2 exact(q18 ab1653864bc2b1a045c27504a5ba18114dbb63d4, q19 871155260ab670265d107bba29d749bedb734411). current main과 Draft의 AUTHOR_GUIDE blob은 0eadbdb50f12626b903024fb0b6ea43fc7c43164로 동일. 정적 필드·수학 검토이지 실제 SVG DRAWN_FEATURE_PARITY PASS는 아니다.
+- 공식 shallow/full lint·관련 비렌더 Node 테스트·독립 SVG observer·전체 출력 패리티·git diff --check 및 cached diff는 ENV_BLOCKED/NOT_RUN. 재사용 가능한 현 세션 Git 체크아웃이 없고 약 17GB 여유가 신규 worktree 20GB 지침에 못 미친다. 이전 sparse checkout canonical.mjs 결손을 해결한 승인된 의존 경로도 없다. 거절·취소된 접근은 재시도·우회하지 않음. 엔진 capability/레이아웃 수용은 NOT_DETERMINED, 임의 ENGINE_CAPABILITY_PENDING 확정 없음.
+- 검증 완료 전 Draft #4041 유지/ready·merge·main blob 검증 NOT_RUN. 다른 Draft·OPEN·WIP, #956 EVIDENCE_DEBT, #4032 왕운중 q22 A–P–Q–C 점 순서 유지. 엔진·SVG/PNG·JS·학생 화면·인쇄·배포 무변경.
