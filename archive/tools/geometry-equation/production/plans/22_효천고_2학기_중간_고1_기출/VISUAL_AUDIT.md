@@ -32,6 +32,6 @@
 ## 보존과 미완료
 
 - P PNG 3, S SVG 13 기존 링크 보존. GitHub main 파일 readback에서 모든 기존 자산의 파일 존재·양의 길이·PNG 시그니처 또는 SVG 루트·title·desc·role 확인. SVG 실제 그려진 점·수치·각·방향의 전수 패리티는 확인하지 못했다.
-- 기존 `q19-solution.plan.json` 1개의 출처 인용과 가상 매핑 수정 대상. q13-S STATIC_PARTIAL은 해결하지 않았고 OPEN 유지.
+- 기존 `q19-solution.plan.json`은 가상 매핑을 실제 `diagram`으로 교정했고, 발문 원문은 `sourceConditions.condition`에 보존했다. `set-diagram-figure-v1`의 허용 최상위 키에 없는 `sourceQuote`는 공식 검증기 계약에 맞춰 제거했다. q13-S STATIC_PARTIAL은 해결하지 않았고 OPEN 유지.
 - 외부 Git 네트워크 프록시 차단 및 허용된 기존 로컬 체크아웃의 sparse 누락(`archive/tools/pipeline-core/canonical.mjs`, 대상 이미지  16개)으로 공식 shallow/full lint, 온전한 전체 SVG 정적 패리티는 ENV_BLOCKED/NOT_RUN. 원본 PNG 화면 검토 및 Chromium/렌더/배포는 사용자 금지 NOT_RUN.
 - 문제 정답 선공개하는 신규 P plan 없음. `EXEMPT`는 해당 축에 실제로 새 제작할 교육적 정보가 없는 경우로만 기록; 기존 SVG 유무가 수학 정확성의 증거는 아니다.
