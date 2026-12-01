@@ -905,7 +905,12 @@ window.questionBank = [
     "choices": [],
     "answer": "5",
     "solution": "주어진 이차함수의 최고차항 계수가 $a$이고 직선 $y=4ax-10$과 교점의 $x$좌표가 $1,5$이다.\n따라서 두 그래프의 차이는 이차식이고 근이 $1,5$이므로\n$f(x)-(4ax-10)=a(x-1)(x-5)$이다.\n양변을 정리하면\n$f(x)=a(x^2-6x+5)+4ax-10$\n$=a(x^2-2x+5)-10$\n$=a\\{(x-1)^2+4\\}-10$이다.\n$a>0$이므로 제곱항 $a(x-1)^2$는 $0$ 이상이다.\n주어진 범위 $1\\le x\\le5$는 $x=1$을 포함하므로 최솟값은\n$f(1)=a\\{(1-1)^2+4\\}-10=4a-10$이다.\n최솟값이 $-8$이므로 $4a-10=-8$이다.\n$4a=2$에서 $a=\\dfrac12$이다.\n따라서 $10a=10\\times\\dfrac12=5$이다.",
-    "image": "assets/images/19_금당고_1학기_중간_고1_기출/q21.png"
+    "image": "assets/images/19_금당고_1학기_중간_고1_기출/q21.png",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고1_기출/q21-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 A(1,-8)와 교점 B(5,0)을 기울기 2, 절편 -10인 직선이 지난다. 첫 교점이 구간 최솟점이다.",
+    "solutionImageCaption": "f(x)=(x−1)²/2−8의 꼭짓점 A(1,−8)는 구간 1≤x≤5의 최솟점이자 직선 y=2x−10과의 첫 교점이다. 둘째 교점은 B(5,0)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고1_기출/q21-solution.plan.json"
   },
   {
     "id": 22,
