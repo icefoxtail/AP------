@@ -266,7 +266,13 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "y=-2x²을 오른쪽으로 4만큼 옮긴 그래프는 y=-2(x-4)²이다.",
+    "solutionImageCaption": "y=-2x²을 오른쪽으로 4만큼 옮긴 그래프는 y=-2(x-4)²이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -310,7 +316,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "점 (-2,5)를 지나는 평행이동 포물선의 꼭짓점은 (0,-3)이다.",
+    "solutionImageCaption": "점 (-2,5)를 지나는 평행이동 포물선의 꼭짓점은 (0,-3)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -398,7 +409,13 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "직선 y=6을 기준으로 두 포물선의 꼭짓점 높이 2와 10이 대칭이다.",
+    "solutionImageCaption": "직선 y=6을 기준으로 두 포물선의 꼭짓점 높이 2와 10이 대칭이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -442,7 +459,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "a=1, p=-2, q=-2인 예시에서는 제3사분면을 지나지 않는다.",
+    "solutionImageCaption": "a=1, p=-2, q=-2인 예시에서는 제3사분면을 지나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -574,7 +596,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "두 포물선은 꼭짓점 (3,0)을 공유한다.",
+    "solutionImageCaption": "두 포물선은 꼭짓점 (3,0)을 공유한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -663,7 +690,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "15번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "15번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -707,7 +739,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "y=2x²과 y=x²/2는 같은 높이에서 서로 다른 x좌표를 갖는다.",
+    "solutionImageCaption": "y=2x²과 y=x²/2는 같은 높이에서 서로 다른 x좌표를 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -753,7 +790,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "B가 직각인 삼각형 ABC에 변 BC의 길이 5와 빗변 AC의 길이 13이 표시되어 있다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 각 B=90도이고 sin A=5/13임을 나타낸 그림이다. 변 BC=5, 빗변 AC=13이 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -799,7 +841,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "점 A에서 같은 방향으로 뻗은 두 직각삼각형이 있고, 작은 삼각형의 두 변에는 8과 6, 큰 삼각형의 세로 변에는 12가 적혀 있다.",
+    "solutionImageCaption": "각 A를 공통으로 하는 두 직각삼각형 ABC와 ADE가 겹쳐 놓여 있고, 세 변의 길이가 주어져 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -927,7 +974,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "꼭짓점 P(-1,4)와 y절편 (0,2)를 지나는 y=-2(x+1)²+4.",
+    "solutionImageCaption": "꼭짓점 P(-1,4)와 y절편 (0,2)를 지나는 y=-2(x+1)²+4.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -966,7 +1018,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "22번 해설의 수학적 도형 관계",
+    "solutionImageCaption": "22번 해설의 수학적 도형 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1006,6 +1063,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_왕운중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "점 B가 직각인 직각삼각형 ABC가 있고, 세로변 AB에는 5, 가로변 BC에는 2가 적혀 있다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 직각인 꼭짓점 B와 두 직각변 AB, BC의 길이가 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중3_유사/q23-solution.plan.json"
   }
 ];
