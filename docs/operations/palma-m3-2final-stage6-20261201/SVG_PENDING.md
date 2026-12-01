@@ -1,9 +1,11 @@
 # SVG_PENDING — 팔마중 중3 2026 2학기 기말
 
+> **후속 정정(2026-12-01):** 기존 입력 대기 3문항(3,19,20번)을 모두 공식 PLAN_ONLY JSON으로 작성했다. **해설 계획 13개, 입력 근거 대기 0개.** 이 문서의 이전 미완 계획 목록은 해결 상태로 갱신했다. 최신 수학 작도/14점 근사 좌표·검산·한계는 [복원 근거](q03-q19-q20-source-reconstruction.md)를 따른다. 실물 SVG/학생 UI는 NOT_RUN.
+
 ## PLAN_ONLY 상태
 
 - 시험지: `26_팔마중_2학기_기말_중3_기출`
-- 대상 24문항의 문제/해설 48축: 문제 PNG 유지 15축, 문제 TEXT 9축, 해설 **계획 완료 10축**, 해설 **좌표/작도 근거 대기 3축**, 해설 **비대상 11축**.
+- 대상 24문항의 문제/해설 48축: 문제 PNG 유지 15축, 문제 TEXT 9축, 해설 **계획 완료 13축**, 해설 **좌표/작도 근거 대기 0축**, 해설 **비대상 11축**.
 - 문제 SVG 신규 제작: **없음**. 기존 14개 PNG(15번 연결, 19/20 공통) 유지.
 - 신규 해설 SVG 결과물: **없음** (`SVG_TO_CREATE / RENDER_NOT_RUN`). JS `solutionImage` 연결: **없음**.
 - 엔진 `plan-lint --shallow`: **NOT_RUN** (현 로컬 작업공간에 엔진 전체 종속 파일 부재).
@@ -13,7 +15,7 @@
 - 학생 UI: **NOT_RUN**.
 - 운영 배포/병합: **NOT_RUN**.
 
-## 제작 예정 (10개 official plan 파일 있음)
+## 제작 예정 (후속 정정 기준 13개 official plan 파일 있음)
 
 | 해설 id | 입력 plan | Codex의 첫 검증 | 예상 출력 |
 |---:|---|---|---|
@@ -27,11 +29,14 @@
 | 15 | `q15-solution.plan.json` | 도수 [0,4,3,2,1], 총합10, 평균3, 분산1 | `q15-solution.svg` |
 | 21 | `q21-solution.plan.json` | AT 접선, 호 AB=BP, 각67° | `q21-solution.svg` |
 | 24 | `q24-solution.plan.json` | 30점, 공동 최빈값3·5(각5), x≥6 총11·교집합8 | `q24-solution.svg` |
+| 3 | `q03-solution.plan.json` | 두 원 교점 P/Q·A-P-D/B-Q-C 일직선, 85·80·95·100도 정확 작도 | `q03-solution.svg` |
+| 19 | `q19-solution.plan.json` | 인쇄 14점 근사 복원, y<24 3점, q20과 동일 점목록 | `q19-solution.svg` |
+| 20 | `q20-solution.plan.json` | 같은 14점, y≥26 7점 중 x≥7 4점 | `q20-solution.svg` |
 
-## 미완 계획 (3개, 근거 확보 선행)
+## 이전 미완 계획 기록 (2026-12-01 정정 후 모두 해소)
 
-- `q03-solution.plan.json`: 두 원의 겹침, P/Q 두 공통교점, A–P–D와 B–Q–C 일직선 및 85°,80° 동시 만족을 정확한 엔진 작도로 확정. 엔진 `INTERSECTION`/`SELECT_POINT`의 가지 선택을 공식 계약에서 검증. 임의로 비슷한 원을 놓는 계획 금지. **SVG_TO_CREATE / INPUT_REQUIRED**.
-- `q19-solution.plan.json`, `q20-solution.plan.json`: `q19_20.png`의 14개 인쇄 점 중심·좌표를 독립적으로 읽어 하나의 데이터 근거 파일로 확정한 뒤 동일 14점으로 두 계획 작성. q19 y<24는 3점, q20 y≥26은 7점이고 그중 x≥7은 4점. 비율만 맞추기 위해 다른 좌표를 상상하는 방법 금지. **SVG_TO_CREATE / INPUT_REQUIRED**.
+- `q03-solution.plan.json`: **PLAN_READY / RENDER_NOT_RUN**. 공식 원·반사·교점·가지 선택으로 조건을 정확히 충족한다. 수학 검산 PASS, 엔진 lint는 아직 NOT_RUN.
+- `q19-solution.plan.json`, `q20-solution.plan.json`: **PLAN_READY / RENDER_NOT_RUN**. 원본 14개 점을 축눈금으로 근사 복원하고 정확히 같은 좌표를 두 계획에 기록. y<24=3, y≥26=7, x≥7·y≥26=4. 정확한 개별 원자료 좌표인 척하지 않으며 렌더 후 1:1 원본 시각 QA 필수.
 
 ## 비대상
 
