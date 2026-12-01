@@ -371,7 +371,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_강남여고_2학기_기말_고2_수학II.js#q7",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_수학II_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_수학II_유사/q7-solution.svg",
+    "solutionImageAlt": "f(x)=x³−3x²−9x+4의 극대점 (−1,9), 극소점 (3,−23)을 별도 라벨",
+    "solutionImageCaption": "f(x)=x³−3x²−9x+4의 극대점 (−1,9), 극소점 (3,−23)을 별도 라벨",
+    "solutionImageSize": "medium"
   },
   {
     "id": 8,
@@ -611,7 +615,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_강남여고_2학기_기말_고2_수학II.js#q11",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_수학II_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_수학II_유사/q11-solution.svg",
+    "solutionImageAlt": "a=6인 경계 예시: h=f−g=(x−1)²(x+5)가 x>0에서 x=1에 접하는 최솟값 0",
+    "solutionImageCaption": "a=6인 경계 예시: h=f−g=(x−1)²(x+5)가 x>0에서 x=1에 접하는 최솟값 0",
+    "solutionImageSize": "medium"
   },
   {
     "id": 12,
@@ -725,7 +733,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_강남여고_2학기_기말_고2_수학II.js#q13",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q13-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q13-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_수학II_유사/q13-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_수학II_유사/q13-solution.svg",
+    "solutionImageAlt": "원문에 함수 식이 없으므로 임의 곡선을 꾸미지 않고 x=−3,0,2의 교점 순서와 위·아래 함수 구간을 정확히 색으로 구분",
+    "solutionImageCaption": "원문에 함수 식이 없으므로 임의 곡선을 꾸미지 않고 x=−3,0,2의 교점 순서와 위·아래 함수 구간을 정확히 색으로 구분",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -1286,7 +1298,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_강남여고_2학기_기말_고2_수학II.js#q23",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_수학II_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_수학II_유사/q23-solution.svg",
+    "solutionImageAlt": "x=−1의 x축 접점이 극대이고 x=3의 극솟값이 −32인 삼차함수 개형",
+    "solutionImageCaption": "x=−1의 x축 접점이 극대이고 x=3의 극솟값이 −32인 삼차함수 개형",
+    "solutionImageSize": "medium"
   },
   {
     "id": 24,
