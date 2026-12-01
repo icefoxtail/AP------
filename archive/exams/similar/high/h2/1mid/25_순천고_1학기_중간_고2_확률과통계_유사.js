@@ -966,7 +966,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천고_1학기_중간_고2_확률과통계_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_확률과통계_유사/q22-problem.plan.json",
+    "image": "assets/images/25_순천고_1학기_중간_고2_확률과통계_유사/q22-problem.svg",
+    "imageAlt": "x축과 y축이 있는 좌표평면에 출발점 O(0,0)와 목적지 A(2,1)만 표시되어 있다. 일곱 번의 이동 경로는 표시하지 않는다.",
+    "imageCaption": "원점 O에서 한 번에 가로 또는 세로 한 단위씩 움직여 도착해야 할 점 A(2,1)를 표시한다. 개별 이동 경로는 주어지지 않았다.",
+    "imageSize": "full"
   },
   {
     "id": 23,
