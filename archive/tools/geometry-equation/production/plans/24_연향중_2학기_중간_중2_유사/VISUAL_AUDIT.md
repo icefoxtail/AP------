@@ -1,5 +1,14 @@
 # 2024 연향중 중2 2학기 중간 유사 — 발문 P / 해설 S 전축 감사 (2026-12-01, PLAN_ONLY 원격 DRAFT)
 
+## 2026-12-01 현행 후속 — PLAN_REVIEW 19/19 공식 JSON 작성, 검증/병합 보류
+
+- 기준 plan 커밋: `73593d99c5451096b6bb1eec92fd0998881f4c54`. 기존 2개(`q16-S`, `q17-P`) + 후속 신규 17개 = **연향중 19/19축 작성, 잔여 0**. 과거 아래 절의 "17축 미작성"·"0개"는 이전 시점의 이력이며 현재 제작 상태가 아니다.
+- 이번 신규 17개: q03-P/S, q04-P/S, q09-S, q12-S, q13-P/S, q14-P/S, q19-S, q20-P/S, q21-P/S, q22-P/S. **다른 왕운중 14축 PLAN_REVIEW는 이번 작성 범위가 아니며 기존 미작성 상태**이다.
+- 원격 HEAD에서 공식 JSON **19/19 구문 파싱**, Git blob/작성 내용 **19/19 확인**, `sourceQuote` **79/79**(원문 연속 12–40자), `mappedTo` **237/237**(실제 JSON 경로) 확인. 사용한 모든 노드 유형(SOURCE_POINT/POLAR_POINT/MIDPOINT/LINE_INTERSECTION/DIVISION_POINT/ANGLE_BISECTOR/PERPENDICULAR_THROUGH/PARALLEL_THROUGH 등)의 독립 수치 모델에서 점·선분·직각·같은 길이·평행·각도·다각형 넓이 및 같은 넓이 **19/19축 불일치 0**. 이는 **현행 엔진 실행 또는 공식 lint PASS가 아니라 별도 정적 검산**이다.
+- P 결론 비노출: q03의 BAO:OAC는 `x:4x`, q14의 구하는 ∠A 수치는 미표기, q13의 AOB 넓이 22는 S에만, q20의 AF=35/4와 q21의 DB+DE=12 및 q22의 겹친 넓이 16은 S에만 표기. q20은 주어진 접기 조건에서 A/E 수직이등분선으로 F를 작도했고, q21은 EC=6을 만족하는 정확한 근호 좌표계를 사용했다.
+- **ENV_BLOCKED / NOT_RUN**: 현재 작업 폴더에 프로젝트 Git checkout이 없고 로컬 `gh auth`가 로그인되지 않았다. 이전에 거절·취소된 복원은 재시도/우회하지 않았다. 따라서 현행 공식 shallow/full plan-lint, 관련 비렌더 테스트, 출력 관측기·DRAWN_FEATURE_PARITY, 정규 `git diff --check` 및 `git diff --cached --check`는 **NOT_RUN**. GitHub 원격 파일 검사·수치 정적 검산을 그 검사의 대체 PASS로 기록하지 않는다.
+- CI(현 plan HEAD): CI/SVG Engine Tests pending, Problem Bank Shared Meta/Archive2 Runtime Guard queued. 본 PR은 **Draft 유지**, Ready·병합·main SHA 확인 **NOT_RUN**. #956 EVIDENCE_DEBT, #4032 왕운중 q22 A–P–Q–C, 삼산중 q12-P ENGINE_CAPABILITY_PENDING 및 다른 Draft·OPEN·WIP 모두 보존. 엔진·렌더·SVG/PNG 생성·JS 연결·화면·인쇄·배포는 미실행·미변경.
+
 ## 2026-12-01 후속 공식 plan 작성 (Draft 유지)
 
 - 추가된 공식 production plan 2개: `q17-problem.plan.json` (원격 blob `32645a42c76f37f99200d05ec12a990057c081e8`), `q16-solution.plan.json` (blob `ac43a33be1e56f44cf1eb43f201f4831fa24722b`). 기존 19 PLAN_REVIEW축 중 2축 작성, 17축 미작성. 아래의 '공식 JSON 0개'는 최초 감사 시점의 기록이다.
