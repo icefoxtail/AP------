@@ -35,3 +35,12 @@
 | 학생 PC·390px·A4·인쇄·배포·시각검수 | **NOT_RUN (사용자 제외)** |
 
 검증 환경과 인가된 체크아웃이 확보되면 **13개 공식 shallow/full lint → 관련 비렌더 테스트 → 13개 정적 그려진 필드 독립 패리티 및 45문항 수학 보완 → git diff 2종 → 최신 main/PR 변경경로 충돌 재확인** 순으로 진행한다. 모두 충족한 경우에만 Draft를 ready 전환하여 정상 보호 병합 및 main 원격 blob SHA 대조. 기존 파일/브랜치·타 작업은 삭제·변경하지 않는다.
+
+---
+### 후속 보완 — 2026-12-01 금당고 q04-S 양 끝점 (plan commit `033fe77ba2a9a3cbb38b1b1eb46badaddf9b7adf`)
+
+- 실제 현행 JS 발문·해설과 현행 `AUTHOR_GUIDE.md` 3-2, 3-14의 로그곡선·`overlays.points[].curveX`·`coordinates:true` 계약을 대조했다.
+- 공식 `q04-solution.plan.json`의 표시 구간을 `graphPlan.domain:[-1,2]`로 맞추고, 기존 `L(-1,3)`에 `R(2,2)` 곡선 위 좌표 점을 추가했다. 문장·접근성 설명·sourceConditions도 실제 양 끝점 표시와 맞췄다. 원본 JS, 이미지, 엔진, 다른 plan은 무변경이다.
+- 수학 재계산: `f(x)=log_(1/3)(2x+5)+4`, `f(-1)=3`, `f(2)=2`. 밑이 1/3이므로 [-1,2]에서 감소하고, 최댓값과 최솟값 합은 5로 기존 정답 ②와 일치한다.
+- 이 한 plan의 JSON.parse, sourceQuote 원문·길이, mappedTo 경로 실재, 점 id·좌표 수식/구간 정적 검토는 PASS. q04-S에서 누락됐던 오른쪽 끝점은 **plan 필드상 보완**됐지만 공식 full lint·렌더 관측 미완료이므로 출고 `DRAWN_FEATURE_PARITY=PASS`를 주장하지 않는다. 기존 q19-S STATIC_PARTIAL, ENGINE_CAPABILITY_PENDING, #956 등은 유지한다.
+- 현재 실행 폴더에 허용된 완전한 Git checkout/공식 의존성이 없어 현행 공식 shallow/full `plan-lint.cjs`, 관련 Node 비렌더, 정규 `git diff --check`·`git diff --cached --check`는 **ENV_BLOCKED / NOT_RUN**. 렌더·SVG/PNG·JS 연결·화면·인쇄·배포는 **사용자 금지 / NOT_RUN**. #4021은 Draft 유지, ready·병합·main 원격 SHA = NOT_RUN.
