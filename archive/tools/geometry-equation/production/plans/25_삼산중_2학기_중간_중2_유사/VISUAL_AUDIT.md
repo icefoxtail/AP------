@@ -68,3 +68,12 @@
 - 엔진 능력 자체가 실행되지 않아 `ENGINE_CAPABILITY_PENDING` 확정 코드 0, 미지원 여부 **NOT_DETERMINED**. 확정은 실제 AUTHOR_GUIDE 계약 + 공식 오류 코드 + 필요한 기능/점·선 표식에 한정. q12-P 순서도는 공식 도식 capability를 먼저 확인해야 하며 억지 평면도형·수기 SVG로 대체하지 않는다.
 - 렌더·복구, SVG/PNG 생성, 엔진 수정, JS 이미지 연결, 학생 화면·인쇄·배포 검증 **NOT_RUN** (사용자 명시 금지).
 - 감사 기록은 새로운 plan의 parity PASS 또는 렌더 품질 PASS를 뜻하지 않는다. 기존 내용 OPEN·Draft #3964/#4014/#4017/#4020/#4023/#4029/#4032 및 타 작업을 보존한다. 특히 #4032 왕운중 q22의 A–P–Q–C 순서 근거를 다른 점 순서로 바꾸지 않는다.
+
+## 2026-12-01 후속 공식 plan 제작 (Draft 유지)
+
+- 삼산중 q02-S, q07-S **공식 production plan JSON 2개 신규**. 향림 q06-P/S 및 q10/q14/q15/q16-S 포함 이 Draft의 제작분은 **8축**, 초기 PLAN_REVIEW 32축 중 **잔여 24축(삼산 15·향림 9)**이다. 위 초기 감사의 미작성 설명은 당시 기록이다.
+- q02-S: 예각삼각형 `A(-6,0),B(6,0),C(0,8)`에 외심 `O(0,7/4)`, 수선발 `D(0,0)`, 반지름 `25/4`를 둔다. OA=OB=OC=25/4 및 OD⊥AB를 독립 거리·내적 검산하고 실제 원/같은 길이/두 직각 표식으로 `△OAD≡△OBD` RHS를 보여 준다.
+- q07-S: `A(0,3), B(-4,0), C(4,0), D(0,0), P(0,4/3)`는 AB=AC=5, PB=PC, PD⊥BC이며 ㄷ의 **추가 조건**인 ∠ACP=∠PCD도 만족한다. 두 각은 각각 약 18.43494882°이며 한 사례의 조건임을 캡션에 명시해 임의의 P가 항상 내심인 것처럼 표현하지 않는다.
+- 신규 2 JSON의 원문/해설/보기 연속 `sourceQuote` **8/8**(12~40자), 실제 `mappedTo` **16/16**, `newVisualInformation` **2/2**와 독립 수학 검산 일치. 원격 readback **2/2 exact**: q02 `735862ae55575df2ff1def4e655e99dc536d9b82`, q07 `f37e81850cddd364a0ed277aad282cd64c2dee9b`.
+- 이전 WIP 엔진으로 **예비 shallow 2/2 OK**(현행 전체 의존성과 동일함을 확인하지 못한 검사). **현행 공식 shallow/full lint·비렌더 Node 테스트·정규 git diff --check·cached diff·출력 SVG observer 및 최종 DRAWN_FEATURE_PARITY NOT_RUN**. 이전 엔진의 full 테스트에는 `NotoSansKR.ttf`가 없다.
+- 렌더·엔진·JS·SVG/PNG·화면·인쇄·배포 변경 없음. #956 EVIDENCE_DEBT, #4032 q22 A–P–Q–C 및 타 Draft·OPEN·WIP 보존. **Draft 유지, Ready/merge/main blob NOT_RUN**.
