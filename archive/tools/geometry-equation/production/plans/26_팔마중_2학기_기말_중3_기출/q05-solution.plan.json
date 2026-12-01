@@ -62,7 +62,7 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "A",
+        "id": "H",
         "op": "POLAR_POINT",
         "inputs": [
           "O",
@@ -80,26 +80,67 @@
           "turn": "CCW"
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "B",
-        "op": "POLAR_POINT",
+        "id": "axis",
+        "op": "LINE_THROUGH",
         "inputs": [
           "O",
           "X"
         ],
-        "args": {
-          "length": {
-            "kind": "integer",
-            "value": "6"
-          },
-          "angleDeg": {
-            "kind": "integer",
-            "value": "254"
-          },
-          "turn": "CCW"
-        },
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOH",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "H"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "setA",
+        "op": "INTERSECTION",
+        "inputs": [
+          "lOH",
+          "k"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "setA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN",
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "X"
+          ],
+          "sign": 1
+        }
+      },
+      {
+        "id": "B",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "A",
+          "axis"
+        ],
+        "args": {},
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
@@ -117,7 +158,7 @@
           },
           "angleDeg": {
             "kind": "integer",
-            "value": "180"
+            "value": "150"
           },
           "turn": "CCW"
         },
@@ -233,18 +274,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "aCenter",
-        "refs": [
-          "A",
-          "O",
-          "B"
-        ],
-        "value": 148,
-        "label": "148",
-        "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "aP",
         "refs": [
           "A",
@@ -314,5 +343,23 @@
     "작은 중심각 148°",
     "반지름과 두 접선의 수직 관계",
     "∠APB=32°"
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "P",
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "rB",
+      "refs": [
+        "P",
+        "B",
+        "O"
+      ]
+    }
   ]
 }
