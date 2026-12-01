@@ -77,3 +77,8 @@
 
 - q07-S `construction-spike-v1`/`PLANE_FIGURE_v1` plan 1개 추가. 축의 방향은 예시 좌표로 두되 수선발 A,B를 `PERPENDICULAR_THROUGH`·`LINE_INTERSECTION`으로 계산하게 했다. 독립 좌표 검산 OA=OB=4, PA=PB=3, OP=5, 직각 A/B 및 두 예각 동일 확인. S 축에서만 RHA·등거리 표현.
 - 이 시험지 작성 **3/14축**, 잔여 **11축**. 공식 shallow/full lint·비렌더 테스트·렌더 결과 및 정규 Git diff `ENV_BLOCKED / NOT_RUN`. 기존 Draft 유지.
+
+### 세 직선 경우 분리 해설 1축 추가 (2026-12-01)
+
+- q21-S `composite-panels-v1` 2패널 작성. 첫째는 a=1, -2의 두 평행 경우를 서로 다른 1/2단 평행 표시로 구분한다. 둘째는 직선 y=-x+4, y=2x−5, y=4x/3−3의 동시점 P(3,1)을 두 직선의 `LINE_INTERSECTION`으로 계산한다. 실제 해설의 세 a값 합은 −7/3. 수학 독립 검산 PASS, 원문 연속 sourceQuote 및 실제 mappedTo 정적 대조 PASS.
+- 연향중 작성 **4/14축**, 잔여 **10축**. 전체 #4032 작성 **10/31**, 잔여 **21축**. 현행 공식 lint/비렌더/정규 git diff/출력 패리티는 환경 부재로 계속 `NOT_RUN`. Draft/미병합 유지.
