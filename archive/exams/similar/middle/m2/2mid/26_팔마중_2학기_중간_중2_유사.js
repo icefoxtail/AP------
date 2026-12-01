@@ -949,7 +949,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q16-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 16번: AB=AC 이등변삼각형의 내심 I와 세 각의 이등분선 AI,BI,CI, ∠IAC=22°. 해설: 꼭짓각 A=44°, 밑각 B=C=68°이므로 AIB=124°.",
     "solutionImageCaption": "팔마중 16번: AB=AC 이등변삼각형의 내심 I와 세 각의 이등분선 AI,BI,CI, ∠IAC=22°. 해설: 꼭짓각 A=44°, 밑각 B=C=68°이므로 AIB=124°.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q16-problem.svg",
+    "imageAlt": "팔마중 16번: AB=AC 이등변삼각형의 내심 I와 세 각의 이등분선 AI,BI,CI, ∠IAC=22°.",
+    "imageCaption": "팔마중 16번: AB=AC 이등변삼각형의 내심 I와 세 각의 이등분선 AI,BI,CI, ∠IAC=22°.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q16-problem.plan.json"
   },
   {
     "id": 17,
