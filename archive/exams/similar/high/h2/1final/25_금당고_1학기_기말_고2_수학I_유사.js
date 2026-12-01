@@ -176,7 +176,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-004",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/25_금당고_1학기_기말_고2_수학I_유사/q4-problem.svg",
+    "imageAlt": "삼각형에서 BC의 길이를 4√3으로 표시하고 각 A, B를 각각 60°, 30°로 표시했다.",
+    "imageCaption": "삼각형 ABC의 한 변 BC=4√3과 두 각 A=60°, B=30°를 나타낸 그림이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_기말_고2_수학I_유사/q04-problem.plan.json"
   },
   {
     "id": 5,
@@ -220,7 +225,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-005",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/25_금당고_1학기_기말_고2_수학I_유사/q5-problem.svg",
+    "imageAlt": "삼각형 ABC의 세 변에 각각 7, 5, 8이 표시되어 있다.",
+    "imageCaption": "삼각형 ABC의 세 변 BC=7, CA=5, AB=8을 나타냈다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_기말_고2_수학I_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -398,7 +408,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/25_금당고_1학기_기말_고2_수학I_유사/q9-problem.svg",
+    "imageAlt": "세 변 8, 15, 17의 삼각형 내부에 세 변에 접하는 원이 놓여 있다.",
+    "imageCaption": "세 변이 8, 15, 17인 삼각형 안쪽의 내접원과 삼각형의 관계를 나타냈다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_기말_고2_수학I_유사/q09-problem.plan.json"
   },
   {
     "id": 10,
