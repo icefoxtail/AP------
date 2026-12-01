@@ -53,3 +53,9 @@
 - `sourceQuote` 최상위 필드 **1개만 제거**하고 원문 전체 `sourceConditions.condition`, `mappedTo` 3/3, `newVisualInformation` 5/5, 4열·9화살표·3그룹·강조경로 및 캡션은 보존했다. 동일한 오래된 공식 도구로 수정 전 `FAIL/FAIL` → 수정안 shallow/full `OK/OK` (exit 0) 진단. 현재 버전의 실제 `shallow/full lint`와 관련 비렌더 테스트는 여전히 **ENV_BLOCKED / NOT_RUN**: 현재 정확 HEAD의 완전한 승인 작업용 체크아웃이 없고 관련 테스트/이미지 및 정식 의존성이 sparse 누락이다. 다른 라인의 워크트리 수정·체크아웃 복원·거절 접근 재시도 없음.
 - 수학 독립 열거: f 상수함수 3가지와 h의 일대일대응 6가지를 조건에 넣어 유일하게 f≡2, g=id, h=(3,2,1), 값 6. 대응도 9/9 화살표 일치. P/S 총 88축 기존 감사·그림 링크는 무변경; 효천고 q13-S `STATIC_PARTIAL / OPEN`, 전체 SVG 실물 표식 `DRAWN_FEATURE_PARITY` **NOT_RUN**, #956 `EVIDENCE_DEBT / OPEN` 유지.
 - #4040은 신규 실행형 plan 0개라 공식 plan lint 대상 **0/0 N/A**, 관련 비렌더/전체 SVG 정적 패리티 및 두 Draft의 HEAD 기반 `git diff --check`/`--cached --check`는 적합한 checkout 부재로 **NOT_RUN**. GitHub PR diff 텍스트의 말미 공백 검사만 비공식으로 수행한다. 두 PR은 추가 공식 게이트 완료 전 **Draft 유지 / 병합 NOT_RUN**. 금지된 Chromium·엔진·렌더·이미지 생성·JS 연결·화면·인쇄·배포는 전부 **NOT_RUN**.
+
+## 후속 네 JS 정확 blob 문법·최신 diff 확인 — 2026-12-01
+
+- 2022 매산고·제일고·팔마고·효천고 원본 JS를 GitHub에서 별도 임시 읽기용 파일로 옮긴 뒤 `git hash-object`로 `aca3fa5c25f011483a1be4fbac086e2eda38a857`, `01816b2aff73e64d5f8f1ca75c0c7ec6af189d9a`, `326d36fd5e08020029a86e09fb3dbb5394cd0f29`, `20dc094ef8d1dd0d141a8e6d4173eefe35332cae` **4/4 정확 일치**, `node --check` **4/4 PASS**. 문법 검사이며 비렌더 저장소 테스트의 대체가 아니다.
+- 네 원본 총 **86문항/172 P/S축**과 각 `VISUAL_AUDIT.md`의 86행을 다시 파싱해 `KEEP`·`EXEMPT`와 실제 `image`·`solutionImage` 링크 불일치 **0/172**. 두 Draft의 새 그림이나 전체 SVG 실물 정적 `DRAWN_FEATURE_PARITY` PASS가 아니다.
+- 최신 GitHub `main` `da583b4cc7612d3474f4d01f072f9996395125df` 대비 본 Draft 분기 상태 `diverged`, PR diff 변경 경로 4개. 이번 교정 이후 PR diff의 추가 130행·삭제 1행, 추가행 말미 공백 및 충돌 표식 각 0인 **비공식 문자열 검토**. 정확 HEAD의 공식 `git diff --check`와 `--cached --check`는 여전히 **NOT_RUN**; 브랜치가 있는 현행 버전 전체 작업용 체크아웃을 확보하지 못했다. 관련 의존 테스트·SVG 전수 패리티 및 금지 검사는 앞 절의 **NOT_RUN** 유지.
