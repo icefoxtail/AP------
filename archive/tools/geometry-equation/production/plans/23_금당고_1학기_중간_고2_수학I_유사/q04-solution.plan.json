@@ -5,22 +5,23 @@
     "base": "1/3",
     "coefficients": ["1", "2", "5", "4"],
     "sourceDomain": {"kind": "NATURAL_LOG_AFFINE"},
-    "domain": [-1.5, 2.5],
+    "domain": [-1, 2],
     "viewport": [-2, 3, 1.5, 3.5],
     "axisTickValues": {"x": ["-1"], "y": ["2", "3"]},
     "overlays": {
       "points": [
-        {"id": "L", "curveX": "-1", "coordinates": true}
+        {"id": "L", "curveX": "-1", "coordinates": true},
+        {"id": "R", "curveX": "2", "coordinates": true}
       ]
     }
   },
-  "caption": "밑이 1/3인 로그함수는 감소한다. 구간 왼쪽 끝 (-1,3)이 최댓값, 오른쪽 끝 (2,2)가 최솟값이다. 오른쪽 끝점은 도식에 직접 표시되지 않는다.",
-  "accessibilityDescription": "로그함수는 -1에서 2로 x가 증가할수록 감소하며, 왼쪽 끝점만 좌표로 표시한다. 오른쪽 끝점과 최솟값은 설명문에 있다.",
+  "caption": "밑이 1/3인 로그함수는 감소한다. 구간 왼쪽 끝 (-1,3)이 최댓값, 오른쪽 끝 (2,2)가 최솟값이다. 두 닫힌 끝점 (-1,3)과 (2,2)를 곡선 위에 직접 표시한다.",
+  "accessibilityDescription": "로그함수는 -1에서 2로 x가 증가할수록 감소하며, 왼쪽 끝 (-1,3)과 오른쪽 끝 (2,2)를 모두 좌표로 표시한다.",
   "sourceQuote": "최댓값과 최솟값의 합은?",
   "sourceConditions": [
     {"id": "g04-function", "condition": "현행 함수 y=log_(1/3)(2x+5)+4", "mappedTo": ["graphPlan.base", "graphPlan.coefficients"]},
-    {"id": "g04-interval", "condition": "평가하는 닫힌 구간 -1≤x≤2", "mappedTo": ["graphPlan.domain", "graphPlan.overlays.points"]},
-    {"id": "g04-values", "condition": "f(-1)=3; f(2)=2는 좌표로 직접 표시하지 않음", "mappedTo": ["graphPlan.overlays.points", "graphPlan.axisTickValues.y"]}
+    {"id": "g04-interval", "condition": "평가하는 닫힌 구간 -1≤x≤2를 그래프가 실제로 그리는 구간으로 한정", "mappedTo": ["graphPlan.domain", "graphPlan.overlays.points"]},
+    {"id": "g04-values", "condition": "f(-1)=3; f(2)=2를 그래프의 좌우 끝점 좌표로 직접 표시", "mappedTo": ["graphPlan.overlays.points", "graphPlan.axisTickValues.y"]}
   ],
   "newVisualInformation": ["로그 밑이 0과 1 사이일 때의 감소 방향", "구간 양끝에서 최대·최소가 되는 구조와 두 좌표"]
 }
