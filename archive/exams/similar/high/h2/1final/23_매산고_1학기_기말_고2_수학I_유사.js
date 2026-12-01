@@ -264,7 +264,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-012",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/23_매산고_1학기_기말_고2_수학I_유사/q6-problem.svg",
+    "imageAlt": "B를 꼭짓점으로 하는 120도의 각과 길이 6, 5인 두 변이 실제 배치와 표식에 일치한다.",
+    "imageCaption": "삼각형 ABC에서 AB=6, BC=5, ∠ABC=120°인 두 변과 끼인각을 함께 보인다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_매산고_1학기_기말_고2_수학I_유사/q06-problem.plan.json"
   },
   {
     "id": 7,
