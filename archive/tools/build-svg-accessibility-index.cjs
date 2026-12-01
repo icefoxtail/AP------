@@ -259,7 +259,7 @@ function createBaseAssetLookup(repoRoot, baseRef, run = execFileSync) {
 function productionRows(manifest, repoRoot, scopeOptions) {
   // 문구 품질 미달(QUALITY_ONLY_CODES)은 막지 않고 여기에 모아 보고만 한다. 실제 결함은 assert가 계속 던진다.
   const advisory = [];
-  const live = collectSvgAccessibilitySourceIndex({ repoRoot });
+  const live = collectSvgAccessibilitySourceIndex({ repoRoot, uidSolutionImages:scopeOptions.uidSolutionImages });
   const scope = collectChangedSourceScope({ ...scopeOptions, repoRoot, currentIndex: live });
   // --base에 없던 경로(새 파일)인가. 옛 엔진이 표기 없이 낸 그림이 있는 신규 경로 표지는 새 파일일 때만 엔진 산출물로 본다.
   const isNewPath = createBaseAssetLookup(repoRoot, scope.baseRef);
@@ -470,6 +470,13 @@ if (require.main === module) {
   try {
     const args = process.argv.slice(2);
     const options = {};
+    const mode = process.env.ARCHIVE_UID_IMAGE_MODE;
+    if (['shadow','incremental'].includes(mode) && process.env.ARCHIVE_UID_IMAGE_CACHE) {
+      options.uidSolutionImages = {
+        mode, cache:process.env.ARCHIVE_UID_IMAGE_CACHE,
+        report:row => console.log('UID_SOLUTION_IMAGE_ROSTER ' + JSON.stringify(row))
+      };
+    }
     let qualityReportPath = null;
     for (let i = 0; i < args.length; i++) {
       if (args[i] === '--quality-report' && args[i + 1]) qualityReportPath = path.resolve(args[++i]);

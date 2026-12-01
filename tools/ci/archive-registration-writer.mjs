@@ -68,13 +68,13 @@ export function indexRows(root) {
 export const CODE_TREE='archive/tools/';
 // Trees under archive/tools that no registration lane runs or imports (the SVG authoring engine, audit and import harnesses, pilots).
 // An edit there changes no registration result. The test computes every lane's script closure and fails if one reaches an excluded tree.
-export const EXCLUDED_CODE_DIRS=['archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
+export const EXCLUDED_CODE_DIRS=['archive/tools/pipeline-core/tests/','archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
   'archive/tools/function-family/','archive/tools/similar-import/','archive/tools/high1-svg-audit/','archive/tools/js-bank-cleanup/','archive/tools/r2e/',
   'archive/tools/aistudio-similar/','archive/tools/tag-enrichment/','archive/tools/assessment-mock/','archive/tools/scan_dynamic_intake_v1/',
   'archive/tools/completion/','archive/tools/meta-os/','archive/tools/set-visual-pilot/'];
 // Tools only the student-index lane runs, and tools only the generated lane runs: the other lanes ignore edits to them.
 export const STUDENT_INDEX_ONLY_TOOLS=['archive/tools/build-svg-accessibility-index.cjs','archive/tools/svg-quality-report.cjs','archive/tools/svg-language-contract.cjs',
-  'archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
+  'archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/uid-solution-image-roster.cjs','archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
 export const GENERATED_ONLY_TOOLS=['archive/tools/generated-meta/','archive/tools/sealed-crosswalk-digests.cjs','archive/tools/generated-meta-retention-gate.cjs'];
 export const LANE_EXCLUDED_INPUTS={reviewed:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],semantic:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],
   shared:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],generated:STUDENT_INDEX_ONLY_TOOLS,studentIndexes:GENERATED_ONLY_TOOLS};
