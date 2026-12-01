@@ -1022,7 +1022,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "A(-2,25), B(0,21), OB=21이고 A에서 y축까지 거리2이므로 △ABO=21.",
+    "solutionImageCaption": "A(-2,25), B(0,21), OB=21이고 A에서 y축까지 거리2이므로 △ABO=21.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

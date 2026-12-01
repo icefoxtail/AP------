@@ -1035,7 +1035,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "밑면 (x-6)(x-2), 높이3, 3(x-6)(x-2)=420에서 x=16, 세로20.",
+    "solutionImageCaption": "밑면 (x-6)(x-2), 높이3, 3(x-6)(x-2)=420에서 x=16, 세로20.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
