@@ -467,6 +467,9 @@ test('required lanes alone are enough to publish; the other lanes, their cache a
 test('native proof includes external canonical authority, consumer policy and core runtime dependencies',()=>{
   const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),lanes=nativeLanes(root);
   const shared=lanes.find(l=>l.id==='shared');
+  const semantic=lanes.find(l=>l.id==='semantic');
+  assert.equal(semantic.commands[0].timeoutMs,60*60_000,
+    'semantic pre/post DB builds need a bounded timeout above the generic 25-minute limit');
   for(const commands of [shared.commands,shared.finalCommands]) {
     assert.equal(commands[0].timeoutMs,35*60_000);
     assert.ok(commands.slice(1).every(command=>command.timeoutMs===undefined));
