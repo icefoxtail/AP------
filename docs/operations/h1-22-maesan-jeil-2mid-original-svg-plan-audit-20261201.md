@@ -44,3 +44,10 @@
 - 작업 환경 재점검: 이번 실행의 기본 작업 디렉터리는 Git 저장소가 아니고, 발견된 기존 체크아웃은 고1 소스·`archive/tools/pipeline-core/canonical.mjs`가 없는 별도 중등 sparse 작업용이다. 정식 고1 전체 체크아웃과 공식 의존성은 **미확보**. 거절·취소 접근은 재시도·우회하지 않았다.
 - 새 실행형 plan 0개이므로 이 PR의 공식 plan lint 대상은 **0/0 N/A**. 관련 Node 비렌더 테스트·독립 SVG XML/전체 DRAWN_FEATURE_PARITY·공식 diff 재실행은 **ENV_BLOCKED / NOT_RUN**. 기존 SVG 수학 표식, PNG 실물은 `EVIDENCE_DEBT`; 효천고 q13-S는 별도 Draft의 `STATIC_PARTIAL / OPEN` 유지. 정상 ready/merge/main SHA는 조건 미충족으로 **NOT_RUN**.
 - Chromium 의존 테스트, 엔진·렌더·SVG/PNG·JS 연결·학생 화면·인쇄·배포는 사용자 금지 **NOT_RUN**.
+
+## 후속 기존 체크아웃·원본 문법 재검증 — 2026-12-01
+
+- GitHub 확인 `main` `da583b4cc7612d3474f4d01f072f9996395125df`, Draft HEAD `a232a0a143e4e2ec48a9f969a5fdeb653de29a2c`. compare `diverged`(HEAD 기준 ahead 4 / behind 18)이며 PR 변경 경로는 이 감사 3개만; 최신 main의 전체 열린 PR 경로 전수 재조회는 하지 않음. #956 `EVIDENCE_DEBT / OPEN` 보존.
+- 두 JS를 GitHub의 해당 Git blob에서 읽어 별도 임시 읽기용 파일로 저장하고 `git hash-object`로 매산 `aca3fa5c25f011483a1be4fbac086e2eda38a857`, 제일 `01816b2aff73e64d5f8f1ca75c0c7ec6af189d9a` 원본 SHA가 그대로임을 확인했다. `node --check` **2/2 PASS**(문법 검사이며 정답·이미지·런타임 테스트 아님). 전체 20+22 문항과 감사표 20+22행, **84 P/S축 KEEP/EXEMPT와 image/solutionImage 연결 불일치 0/84**를 다시 확인했다.
+- #4040 GitHub PR diff는 추가 118행/삭제 0행, 추가행 말미 공백 0·충돌 표식 0인 **비공식 문자열 검토**. 이 최신 HEAD의 실제 `git diff --check`와 `git diff --cached --check`는 **NOT_RUN**(고1 전체 정식 checkout 및 해당 브랜치 작업용 index 없음). 기존 중등 WIP 작업용 워크트리는 건드리지 않았으며 거절·취소된 sparse 복원·Git 네트워크 접근도 반복·우회하지 않았다.
+- 신규 실행형 plan **0개**, capability별 shallow/full lint **0/0 N/A**. 관련 비렌더 테스트·독립 SVG XML 파싱·전체 정적 DRAWN_FEATURE_PARITY·PNG 도형 의미 검토는 **ENV_BLOCKED / NOT_RUN / EVIDENCE_DEBT**. 효천고 q13-S `STATIC_PARTIAL / OPEN`, 다른 Draft/WIP 보존. 기존 PR은 **Draft 유지 / Ready·merge·main SHA NOT_RUN**. Chromium·엔진 수정·렌더·SVG/PNG 생성·JS 연결·학생 화면·인쇄·배포 **NOT_RUN**.
