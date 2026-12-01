@@ -1,0 +1,16 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [{"id":"cyl","kind":"CYLINDER","radius":4,"height":6,"axis":{"label":"회전축"}}],
+  "dims": [{"solid":"cyl","radius":"bottom","label":"4"},{"solid":"cyl","height":true,"label":"6"}],
+  "solidCaption": {"text":"직사각형을 한 변을 축으로 돌린 원기둥"},
+  "caption": "직사각형의 가로 4cm는 원기둥 반지름, 세로 6cm는 높이가 된다. 옆넓이 48π와 두 밑넓이 32π를 더한다.",
+  "accessibilityDescription": "반지름 4센티미터, 높이 6센티미터인 원기둥과 세로 회전축이 표시되어 있다.",
+  "sourceQuote": "직사각형을 직선 $l$을 회전축으로 하여 1회전",
+  "sourceConditions": [
+    {"id":"width","condition":"축과 직사각형의 왼쪽 변 사이 4cm가 반지름","mappedTo":["solids[0].radius","dims[0]"]},
+    {"id":"height","condition":"세로 6cm가 원기둥 높이","mappedTo":["solids[0].height","dims[1]"]},
+    {"id":"axis","condition":"직사각형의 오른쪽 변을 회전축으로 사용","mappedTo":"solids[0].axis"}
+  ],
+  "newVisualInformation": ["회전 전 직사각형의 두 치수가 회전 후 원기둥의 반지름과 높이에 대응한다."]
+}

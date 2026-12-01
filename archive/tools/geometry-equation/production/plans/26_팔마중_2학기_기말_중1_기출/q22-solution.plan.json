@@ -1,0 +1,22 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {"id":"wa","kind":"CONE","radius":3,"height":8,"orientation":"APEX_DOWN"},
+    {"id":"wb","kind":"CYLINDER","radius":2,"height":6}
+  ],
+  "dims": [
+    {"solid":"wa","radius":"top","label":"3"},{"solid":"wa","height":true,"label":"8"},
+    {"solid":"wb","radius":"bottom","label":"2"},{"solid":"wb","height":true,"label":"6"}
+  ],
+  "solidCaption": {"text":"A의 물 전체 부피 = B의 물기둥 부피"},
+  "caption": "왼쪽은 원뿔 그릇 A의 물 전체(반지름 3cm, 높이 8cm), 오른쪽은 원기둥 그릇 B에 옮긴 물기둥(반지름 2cm, 높이 6cm)만을 나타낸다. B 용기의 실제 전체 높이는 주어지지 않았다.",
+  "accessibilityDescription": "왼쪽의 뒤집힌 원뿔 모양 물은 반지름 3센티미터와 높이 8센티미터이며, 오른쪽의 원기둥 모양 물기둥은 반지름 2센티미터와 높이 6센티미터다.",
+  "sourceQuote": "원뿔 모양의 그릇 A에 물을 가득 채운 후",
+  "sourceConditions": [
+    {"id":"cone-water","condition":"원뿔 A 물 부피 π×3²×8÷3=24π","mappedTo":["solids[0].radius","solids[0].height","dims[0]","dims[1]"]},
+    {"id":"cylinder-water","condition":"원기둥 B 물 높이 x는 부피 보존으로 6cm","mappedTo":["solids[1].radius","solids[1].height","dims[2]","dims[3]"]},
+    {"id":"no-invented-vessel","condition":"B의 용기 전체 높이는 주어지지 않으므로 물 부분만 나타냄","mappedTo":"solids[1]"}
+  ],
+  "newVisualInformation": ["가득 찬 원뿔 속 물이 같은 부피의 원기둥 모양 물기둥으로 이동하는 것을 비교한다."]
+}

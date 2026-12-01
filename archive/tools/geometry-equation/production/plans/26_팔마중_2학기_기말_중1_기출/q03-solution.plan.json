@@ -1,0 +1,29 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"U","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"T","op":"POLAR_POINT","inputs":["U","L"],"args":{"length":{"kind":"integer","value":"3"},"angleDeg":{"kind":"integer","value":"120"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"R","op":"POLAR_POINT","inputs":["T","U"],"args":{"length":{"kind":"integer","value":"3"},"angleDeg":{"kind":"integer","value":"120"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"Q","op":"POLAR_POINT","inputs":["R","T"],"args":{"length":{"kind":"integer","value":"3"},"angleDeg":{"kind":"integer","value":"120"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"D","op":"POLAR_POINT","inputs":["Q","R"],"args":{"length":{"kind":"integer","value":"3"},"angleDeg":{"kind":"integer","value":"120"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"k","op":"CIRCLE_CENTER_RADIUS","inputs":["L"],"args":{"radius":{"kind":"integer","value":"3"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["L","U","T","R","Q","D"],"hiddenPointNames":["L","U","T","R","Q","D"],"hiddenPointStyle":"NONE",
+  "displaySegments":[{"id":"sLU","refs":["L","U"]},{"id":"sUT","refs":["U","T"]},{"id":"sTR","refs":["T","R"]},{"id":"sRQ","refs":["R","Q"]},{"id":"sQD","refs":["Q","D"]},{"id":"sDL","refs":["D","L"]}],
+  "planeMarks":{
+    "arcs":[{"id":"sectorEdge","circle":"k","center":"L","from":"U","to":"D","side":"CW","highlight":false}],
+    "angles":[{"id":"inside","refs":["U","L","D"],"value":120,"label":"120","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}],
+    "regions":[{"id":"shade","fill":"MEDIUM","shapes":[{"sector":{"center":"L","from":"U","to":"D","side":"CW"}}],"factRole":"CONCLUSION"}],
+    "dimensions":[{"id":"side3","from":"L","to":"U","label":"3","unit":"cm","style":"CURVE"}]
+  },
+  "coordinateCanvas":{"width":520,"height":470},
+  "caption":"정육각형 한 내각은 120°이며, 색칠된 부채꼴은 반지름 3cm와 중심각 120°로 정해진다.",
+  "accessibilityDescription":"한 변이 3센티미터인 정육각형의 왼쪽 아래 꼭짓점에서 반지름 3센티미터로 그린 120도 부채꼴이 어둡게 표시되어 있다.",
+  "sourceQuote":"한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형에서",
+  "sourceConditions":[
+    {"id":"hexagon","condition":"한 변 3cm인 정육각형","mappedTo":["sLU","sUT","sTR","sRQ","sQD","sDL","side3"]},
+    {"id":"sector","condition":"한 꼭짓점 L 중심의 반지름3, 중심각120도 부채꼴을 색칠","mappedTo":["sectorEdge","inside","shade"]}
+  ],
+  "newVisualInformation":["정육각형의 한 내각 120°를 부채꼴 중심각으로 대응시켜 3π의 계산 근거를 보인다."]
+}

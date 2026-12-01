@@ -1,0 +1,28 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"ka","op":"CIRCLE_CENTER_RADIUS","inputs":["A"],"args":{"radius":{"kind":"integer","value":"4"}},"outputType":"CIRCLE","factRole":"GIVEN"},
+    {"id":"kc","op":"CIRCLE_CENTER_RADIUS","inputs":["C"],"args":{"radius":{"kind":"integer","value":"4"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","C","D"],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]},{"id":"sAC","refs":["A","C"],"dashed":true}],
+  "planeMarks":{
+    "arcs":[{"id":"aBD","circle":"ka","center":"A","from":"B","to":"D","side":"CCW","highlight":false},{"id":"cDB","circle":"kc","center":"C","from":"D","to":"B","side":"CCW","highlight":false}],
+    "regions":[{"id":"shaded","fill":"MEDIUM","shapes":[{"polygon":["A","B","C","D"]}],"holes":[{"loop":{"start":"B","steps":[{"to":"D","arc":{"center":"A","side":"CCW"}},{"to":"B","arc":{"center":"C","side":"CCW"}}]}}]}],
+    "dimensions":[{"id":"dAB","from":"A","to":"B","label":"4","unit":"cm","style":"CURVE","side":"LEFT"}]
+  },
+  "coordinateCanvas":{"width":520,"height":470},
+  "caption":"정사각형 안의 흰 렌즈는 중심 A와 C인 두 90° 부채꼴에서 직각삼각형 두 개를 뺀 넓이의 합이다. 바깥 회색 부분은 16−(8π−16)이다.",
+  "accessibilityDescription":"한 변이 4센티미터인 정사각형 ABCD 내부에서 B와 D를 연결하는 두 원호가 흰 렌즈를 만들고, 렌즈를 제외한 두 귀퉁이가 회색으로 표시되어 있다.",
+  "sourceQuote":"색칠한 부분의 넓이를 구하면?",
+  "sourceConditions":[
+    {"id":"square","condition":"정사각형 ABCD 한 변 4cm","mappedTo":["sAB","sBC","sCD","sDA","dAB"]},
+    {"id":"lens","condition":"중심 A와 C에서 B-D로 이어진 90도 호 두 개로 렌즈 구성","mappedTo":["aBD","cDB"]},
+    {"id":"shading","condition":"렌즈 흰색, 그 밖의 정사각형 내부 회색","mappedTo":"shaded"}
+  ],
+  "newVisualInformation":["두 90° 활꼴을 더하여 렌즈를 만든 뒤 정사각형에서 빼는 영역 분할을 강조한다."]
+}

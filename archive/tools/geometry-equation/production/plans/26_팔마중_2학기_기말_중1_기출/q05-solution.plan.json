@@ -1,0 +1,15 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [{"id":"cone","kind":"CONE","radius":3,"height":5,"axis":true}],
+  "section": {"kind":"AXIAL"},
+  "solidCaption": {"text":"원뿔의 회전축을 포함한 단면"},
+  "caption": "원뿔의 중심축을 지나는 단면은 두 모선의 길이가 같은 이등변삼각형이다. 치수는 형태 설명용이다.",
+  "accessibilityDescription": "회전축이 수직으로 지나가는 원뿔이며 그 축을 포함한 단면이 이등변삼각형으로 나타나 있다.",
+  "sourceQuote": "회전체와 회전축을 포함하는 평면으로 자른 단면",
+  "sourceConditions": [
+    {"id":"cone","condition":"원뿔을 회전축을 포함하는 평면으로 자른다","mappedTo":["solids[0].kind","solids[0].axis","section"]},
+    {"id":"cross-section","condition":"두 모선이 같은 이등변삼각형 단면","mappedTo":"section.kind"}
+  ],
+  "newVisualInformation": ["단면이 일반적으로 직각삼각형이 아닌 이등변삼각형임을 시각적으로 구별한다."]
+}
