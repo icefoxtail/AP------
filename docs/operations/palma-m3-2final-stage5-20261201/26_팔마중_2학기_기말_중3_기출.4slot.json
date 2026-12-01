@@ -1,0 +1,2180 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "original/middle/m3/2final/26_팔마중_2학기_기말_중3_기출.js",
+  "sourceGitBlobSha": "726b9b9a260d32fbd23973b18d243f5b5aa1bf2f",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "sourceIdentityStatus": "UID_PENDING_SOURCE_NOT_ON_MAIN",
+  "judgedBy": {
+    "agent": "ChatGPT / Stage5 metadata author",
+    "at": "2026-12-01",
+    "role": "CREATE_STAGE5"
+  },
+  "candidates": [],
+  "selfCheck": {
+    "status": "PASS_LOCAL_QUOTE_AND_DICTIONARY_CHECK",
+    "coverage": "24/24",
+    "independentReview": "NOT_RUN",
+    "uidCheck": "PENDING_ISSUANCE"
+  },
+  "items": [
+    {
+      "questionUid": null,
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $x$와 $42^\\circ$는 같은 호를 바라보는 원주각입니다."
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "solution",
+            "quote": "오른쪽 그림에서 중심각 $140^\\circ$에 대응하는 작은 호를 제외한 호의 크기는 $360^\\circ-140^\\circ=220^\\circ$입니다."
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $x$와 $42^\\circ$는 같은 호를 바라보는 원주각입니다."
+          },
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $x$와 $42^\\circ$는 같은 호를 바라보는 원주각입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "다음 그림에서 $\\angle x+\\angle y$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $x$와 $42^\\circ$는 같은 호를 바라보는 원주각입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "solution",
+            "quote": "오른쪽 그림에서 중심각 $140^\\circ$에 대응하는 작은 호를 제외한 호의 크기는 $360^\\circ-140^\\circ=220^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": []
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "같은 호의 원주각과 중심각 비교",
+        "condition": "같은 호에 대한 원주각 42°와 중심각 140°"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f16106eedb6b1e43dca5f07a7fd842ec7cf5760d6aef05c0d34f84eef5948aee"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5be661adda85d531398389982d3680c387069ffe39b4940f1130e541f078db4e"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $24^\\circ$인 원주각이 바라보는 호의 중심각은 $24^\\circ\\times2=48^\\circ$입니다."
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $24^\\circ$인 원주각이 바라보는 호의 중심각은 $24^\\circ\\times2=48^\\circ$입니다."
+          },
+          {
+            "term": "원주",
+            "termId": 622,
+            "src": "solution",
+            "quote": "원의 둘레는 $12\\times\\dfrac{360}{120}=36\\,\\mathrm{cm}$입니다."
+          },
+          {
+            "term": "지름",
+            "termId": 708,
+            "src": "solution",
+            "quote": "지름이 나누는 반원의 호의 길이는 $36\\div2=18\\,\\mathrm{cm}$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "다음 그림에서 $x-y$의 값은?"
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "다음 그림에서 $x-y$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $24^\\circ$인 원주각이 바라보는 호의 중심각은 $24^\\circ\\times2=48^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "왼쪽 그림에서 $24^\\circ$인 원주각이 바라보는 호의 중심각은 $24^\\circ\\times2=48^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "다음 그림에서 $x-y$의 값은? [3점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "호의 중심각과 길이의 비례",
+        "condition": "두 호 길이 각각 3cm, 별도 원의 호 12cm와 원주각 60°"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "738d526f7a53587bf62f17dbfceec24bd8848acfd9362e52dec2a3635a2718e9"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a273aacfc0c58e1e22eb0cead2437755c495f9cfcd1b4697b1fea2b5352607ca"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 3,
+      "sourceQuestionNo": "3",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원에내접하는사각형",
+            "termId": 446,
+            "src": "stem",
+            "quote": "다음 그림에서 $\\angle x+\\angle y$의 값은? [4점]"
+          },
+          {
+            "term": "원",
+            "termId": 152,
+            "src": "solution",
+            "quote": "오른쪽 원의 내접사각형 $PDCQ$에서 마주 보는 두 각의 합은 $180^\\circ$입니다."
+          },
+          {
+            "term": "사각형",
+            "termId": 162,
+            "src": "solution",
+            "quote": "오른쪽 원의 내접사각형 $PDCQ$에서 마주 보는 두 각의 합은 $180^\\circ$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "다음 그림에서 $\\angle x+\\angle y$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원에내접하는사각형",
+            "termId": 446,
+            "src": "solution",
+            "quote": "오른쪽 원의 내접사각형 $PDCQ$에서 마주 보는 두 각의 합은 $180^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 원에내접하는사각형에 해당하는 관계를 사용하므로 선택함."
+          },
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "오른쪽 원의 내접사각형 $PDCQ$에서 마주 보는 두 각의 합은 $180^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 원주각에 해당하는 관계를 사용하므로 선택함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "다음 그림에서 $\\angle x+\\angle y$의 값은? [4점]"
+          },
+          {
+            "term": "일직선",
+            "termId": 627,
+            "src": "solution",
+            "quote": "점 $B,Q,C$가 한 직선 위에 있으므로 $\\angle BQP=180^\\circ-95^\\circ=85^\\circ$입니다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "겹친 두 원의 내접사각형 대각과 일직선",
+        "condition": "두 원이 P,Q에서 만나며 A,P,D 및 B,Q,C가 일직선"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "66a0a3d767a2c0df79015f15773c539df525e3da42716e96805be57100bb9412"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "816d49e9bb6dc0d663296aa27eb30773218c5c9ea4d6edd0c20a12634bcf1330"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "다각형",
+            "termId": 168,
+            "src": "stem",
+            "quote": "다음 그림과 같이 원 $O$에 내접하는 오각형 $ABCDE$에서 $\\angle BOC=50^\\circ$일 때, $\\angle x+\\angle y$의 값은? [4점]"
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "stem",
+            "quote": "다음 그림과 같이 원 $O$에 내접하는 오각형 $ABCDE$에서 $\\angle BOC=50^\\circ$일 때, $\\angle x+\\angle y$의 값은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "다음 그림과 같이 원 $O$에 내접하는 오각형 $ABCDE$에서 $\\angle BOC=50^\\circ$일 때, $\\angle x+\\angle y$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "원주각 $x=\\angle BAE$는 $A$를 지나지 않는 호 $BCDE$를 바라봅니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "원 위의 점이 $A,B,C,D,E$ 순서로 놓여 있으므로 다섯 호의 크기를 모두 합하면 $360^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "stem",
+            "quote": "다음 그림과 같이 원 $O$에 내접하는 오각형 $ABCDE$에서 $\\angle BOC=50^\\circ$일 때, $\\angle x+\\angl"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "오각형에서 원주각이 바라보는 호들의 합",
+        "condition": "원에 내접하는 오각형, 중심각 BOC=50°"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "e63aba716187a77cc45e89f8d0b8beca30f52f573ae2e2f52967ac990eecfec3"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2c36aa767d5399e70b426866789c17f1bb6b3c9b1b0299ba96776d4c46d0e54d"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "접선",
+            "termId": 118,
+            "src": "stem",
+            "quote": "다음 그림과 같이 원 $O$ 밖의 한 점 $P$에서 이 원에 그은 두 접선의 접점을 $A$와 $B$라고 하자. 원 $O$ 위의 한 점 $Q$에 대하여 $\\angle AQB=106^\\circ$일 때, $\\angle APB$의 크기는? [4점]"
+          },
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "원주각 $\\angle AQB=106^\\circ$가 바라보는 큰 호 $AB$의 크기는 $106^\\circ\\times2=212^\\circ$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "$ 밖의 한 점 $P$에서 이 원에 그은 두 접선의 접점을 $A$와 $B$라고 하자. 원 $O$ 위의 한 점 $Q$에 대하여 $\\angle AQB=106^\\circ$일 때, $\\angle APB$의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "원주각 $\\angle AQB=106^\\circ$가 바라보는 큰 호 $AB$의 크기는 $106^\\circ\\times2=212^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중심각",
+            "termId": 724,
+            "src": "solution",
+            "quote": "작은 호에 대한 중심각은 $\\angle AOB=148^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "직각",
+            "termId": 344,
+            "src": "solution",
+            "quote": "반지름은 접선에 수직이므로 $\\angle OAP=\\angle OBP=90^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 직각에 해당하는 관계를 사용하므로 선택함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "접점",
+            "termId": 719,
+            "src": "stem",
+            "quote": " $A$와 $B$라고 하자. 원 $O$ 위의 한 점 $Q$에 대하여 $\\angle AQB=106^\\circ$일 때, $\\angle APB$의 크"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "원주각의 큰 호와 두 접선 사이의 각",
+        "condition": "동일 외부점 P의 두 접선, 원주각 AQB=106°"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7e3865eb13fa0c47d6f825542d07a1b721a49b49782379babcf1e1493ca7b63b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "90f90a433b45bf9da72b882eafa629dac68544ed2f366b7ff1ed60c890b638a6"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "원주각 $\\angle BAC=33^\\circ$가 바라보는 호 $BC$의 크기는 $66^\\circ$입니다."
+          },
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "원주각 $\\angle BAC=33^\\circ$가 바라보는 호 $BC$의 크기는 $66^\\circ$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "다음 그림에서 $\\widehat{BC}=\\widehat{CD}$, $\\angle ACD=66^\\circ$, $\\angle BAC=33^\\circ$일 때, $\\angle EBA$의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "원주각 $\\angle BAC=33^\\circ$가 바라보는 호 $BC$의 크기는 $66^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "외각",
+            "termId": 715,
+            "src": "solution",
+            "quote": "원주각 $\\angle BAC=33^\\circ$가 바라보는 호 $BC$의 크기는 $66^\\circ$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 외각에 해당하는 관계를 사용하므로 선택함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "=\\widehat{CD}$, $\\angle ACD=66^\\circ$, $\\angle BAC=33^\\circ$일 때, $\\angle EBA$의 크"
+          },
+          {
+            "term": "일직선",
+            "termId": 627,
+            "src": "solution",
+            "quote": "점 $E,B,C$는 한 직선 위에 있으므로 $\\angle EBA=180^\\circ-99^\\circ=81^\\circ$입니다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "같은 호의 원주각과 외각",
+        "condition": "호 BC=호 CD, ACD=66°, BAC=33°, E-B-C 일직선"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "917385b3fe36dd4f8c8e2269e880507eea118441fac0623070a2e98ddbf5bf67"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "18781777261be2fee8eb7e13b9e017d24955a04548114201825e6d3c9e5d5513"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 7,
+      "sourceQuestionNo": "7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원에내접하는사각형",
+            "termId": 446,
+            "src": "stem",
+            "quote": "다음 그림과 같이 원 $O$에 내접하는 사각형 $ABCD$가 있다. 현 $BD$를 접는 선으로 하여 접으면 $\\widehat{BD}$ 위의 점 $C$가 원의 중심 $O$와 만난다. 이때 $\\angle BAD$의 크기는? [5점]"
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "점 $C$는 호 $BD$ 위에 있으므로 작은 호 $BD$에 대한 중심각은 $\\angle BOD=60^\\circ+60^\\circ=120^\\circ$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "같이 원 $O$에 내접하는 사각형 $ABCD$가 있다. 현 $BD$를 접는 선으로 하여 접으면 $\\widehat{BD}$ 위의 점 $C$가 원의 중심 $O$와 만난다. 이때 $\\angle BAD$의 크기는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "접기",
+            "termId": 208,
+            "src": "solution",
+            "quote": "현 $BD$를 접는 선으로 하여 접으면 점 $C$가 원의 중심 $O$와 겹칩니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 접기에 해당하는 관계를 사용하므로 선택함."
+          },
+          {
+            "term": "정삼각형",
+            "termId": 160,
+            "src": "solution",
+            "quote": "따라서 삼각형 $BOC$는 정삼각형이고 $\\angle BOC=60^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "원주각 $\\angle BAD$는 같은 호 $BD$를 바라보므로 $\\angle BAD=120^\\circ\\div2=60^\\circ$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "다음 그림과 같이 원 $O$에 내접하는 사각형 $ABCD$가 있다. 현 $BD$를 접는 선으로 하여 접으면 $\\widehat{BD}$ 위의 점 $C$가 원의 중심 $O$와"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "접기 거리 보존과 정삼각형을 통한 중심각",
+        "condition": "현 BD 접기로 호 위 점 C가 중심 O와 겹침"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "182b36a38a48614c4d5fb2dd9d7fd97246c0ece34ae53f7f7b2a06d4ed00023d"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "255fccdc30d1a3f62d934363f62441077c387cd7b085c7f7d2c5a7608d75ddb2"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "반지름",
+            "termId": 153,
+            "src": "stem",
+            "quote": "다음 그림과 같이 반지름의 길이가 $18\\,\\mathrm{cm}$인 원 $O$에서 호 $AB$와 호 $CD$의 길이는 각각 $7\\pi\\,\\mathrm{cm}$, $12\\pi\\,\\mathrm{cm}$이고, 선분"
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "같이 반지름의 길이가 $18\\,\\mathrm{cm}$인 원 $O$에서 호 $AB$와 호 $CD$의 길이는 각각 $7\\pi\\,\\mathrm{cm}$, $12\\pi\\,\\mathrm{cm}$이고, 선분 $AB$와 선분 $CD$의 연장선이 만나서 이루는 예각의 크기가"
+          }
+        ],
+        "goal": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": " 각각 $7\\pi\\,\\mathrm{cm}$, $12\\pi\\,\\mathrm{cm}$이고, 선분 $AB$와 선분 $CD$의 연장선이 만나서 이루는 예각의 크기가 $25^\\circ$일 때, 호 $AC$의 길이는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "원밖두할선이이루는각",
+            "termId": 756,
+            "src": "solution",
+            "quote": "원 밖의 한 점에서 만나는 두 할선이 이루는 각 $25^\\circ$는 두 호 $AC$, $BD$에 대한 중심각의 차의 절반입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원 밖 두 할선이 이루는 각의 성질을 그대로 사용한다."
+          },
+          {
+            "term": "원주",
+            "termId": 622,
+            "src": "solution",
+            "quote": "반지름이 $18\\,\\mathrm{cm}$이므로 원의 둘레는 $2\\pi\\times18=36\\pi\\,\\mathrm{cm}$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 원주에 해당하는 관계를 사용하므로 선택함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "예각",
+            "termId": 407,
+            "src": "stem",
+            "quote": "rm{cm}$이고, 선분 $AB$와 선분 $CD$의 연장선이 만나서 이루는 예각의 크기가 $25^\\circ$일 때, 호 $AC$의 길이는? [5"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "두 할선의 외부 교각과 호 길이",
+        "condition": "반지름 18cm, 호 AB=7π, CD=12π, 외부 예각 25°"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "18efdcf009de8402fffbb264d8ccd35c9b22586810ab54c3e271cfe14a18cb0e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7a7160692c32e567bb1e2e0d97ff4c23f11ef9f1cdbe31fdebc6dfd4da65243b"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "이때 중앙값은 가운데 두 값 각각이 아니라 두 값의 평균입니다."
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "이때 중앙값은 가운데 두 값 각각이 아니라 두 값의 평균입니다."
+          },
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "stem",
+            "quote": "다음 중 옳지 않은 것은? [3점]"
+          },
+          {
+            "term": "대푯값",
+            "termId": 265,
+            "src": "choices",
+            "quote": "대푯값은 자료의 중심적인 경향이나 특징을 대표적으로 나타내는 값이다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "다음 중 옳지 않은 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "이때 중앙값은 가운데 두 값 각각이 아니라 두 값의 평균입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "이때 중앙값은 가운데 두 값 각각이 아니라 두 값의 평균입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "다음 중 옳지 않은 것은? [3점]"
+          },
+          {
+            "term": "짝수",
+            "termId": 679,
+            "src": "choices",
+            "quote": "변량의 개수가 짝수이면 가운데 위치하는 $2$개의 값이 중앙값이다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "통계량 정의의 참거짓 판정",
+        "condition": "변량이 짝수일 때 가운데 두 값 처리"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "a3db4584e01e03a5b64ca19682fb30533197c4241ba52741f2b73cdee8c76e8b"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "c99958b77a84bdbaf16e97d416a4e5374fda640556da8425586fda7af6e9008e"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "다음 자료의 최빈값이 $7$일 때, 이 자료의 중앙값은? [4점]"
+          },
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "stem",
+            "quote": "다음 자료의 최빈값이 $7$일 때, 이 자료의 중앙값은? [4점]"
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "solution",
+            "quote": "자료에서 $7$은 두 번, $8$도 두 번 나타납니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "다음 자료의 최빈값이 $7$일 때, 이 자료의 중앙값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "solution",
+            "quote": "최빈값이 $7$이 되려면 $7$의 개수가 $8$보다 많아야 하므로 $a=7$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "변량이 일곱 개이므로 가운데인 네 번째 값이 중앙값입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "오름차순",
+            "termId": 457,
+            "src": "solution",
+            "quote": "자료를 크기순으로 나열하면 $5,\\ 6,\\ 7,\\ 7,\\ 7,\\ 8,\\ 8$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문에서 크기순 단계로 오름차순을 사용함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "다음 자료의 최빈값이 $7$일 때, 이 자료의 중앙값은? [4점"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "최빈값 조건으로 미지수를 결정한 뒤 중앙값",
+        "condition": "7과 8이 각 두 번이고 최빈값이 7"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "419c2754c44662e7f2fb1e2acd8d1803f1877ea050938b18bbd991913e9e4781"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f2c99465c097f47268eb5a7116d69a1497c9969c516b527522f27bcbc4a8fdd2"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 11,
+      "sourceQuestionNo": "11",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "다음은 어느 식당의 고객 $10$명에게 식당의 청결도에 대한 점수를 조사하여 나타낸 것이다. 청결도 점수의 중앙값은? [4점]"
+          },
+          {
+            "term": "도수분포표",
+            "termId": 266,
+            "src": "stem",
+            "quote": "| 점수(점) | $1$ | $2$ | $3$ | $4$ | $5$ |"
+          },
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "stem",
+            "quote": "| 고객수(명) | $1$ | $2$ | $2$ | $2$ | $3$ |"
+          }
+        ],
+        "goal": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "다음은 어느 식당의 고객 $10$명에게 식당의 청결도에 대한 점수를 조사하여 나타낸 것이다. 청결도 점수의 중앙값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "solution",
+            "quote": "고객이 $10$명이므로 점수를 작은 순서로 나열했을 때 다섯 번째와 여섯 번째 값의 평균이 중앙값입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 도수에 해당하는 관계를 사용하므로 선택함."
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "고객이 $10$명이므로 점수를 작은 순서로 나열했을 때 다섯 번째와 여섯 번째 값의 평균이 중앙값입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "오름차순",
+            "termId": 457,
+            "src": "solution",
+            "quote": "고객이 $10$명이므로 점수를 작은 순서로 나열했을 때 다섯 번째와 여섯 번째 값의 평균이 중앙값입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문에서 작은 순서 단계로 오름차순을 사용함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "다음은 어느 식당의 고객 $10$명에게 식당의 청결도에 대한 점수를 조사하여 나타낸 것이다. 청결도 점수의 중앙값은? [4점]\n\n청결도 점수\n\n| 점수(점) | $1$ |"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "도수표 누적 위치의 중앙값",
+        "condition": "10명의 점수별 도수 1,2,2,2,3"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "08a481044cf55632da15cd919f4c56af1b56e5362b51bad8a90e22375a03afd7"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "41a0903b106feb58727aae1dc91d57420394b267bdaf88d35af60b9a77119d7a"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 12,
+      "sourceQuestionNo": "12",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "solution",
+            "quote": "주어진 자료에서 $a$를 제외한 아홉 값을 크기순으로 나열하면 $1,\\ 3,\\ 4,\\ 6,\\ 6,\\ 7,\\ 8,\\ 8,\\ 10$입니다."
+          },
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "stem",
+            "quote": "다음은 학생 $10$명이 한 학기 동안 읽은 책의 수를 조사하여 나타낸 것이다. 읽는 책의 수의 중앙값이 $6$일 때, $a$의 값이 될 수 있는 가장 큰 값은? [5점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "다음은 학생 $10$명이 한 학기 동안 읽은 책의 수를 조사하여 나타낸 것이다. 읽는 책의 수의 중앙값이 $6$일 때, $a$의 값이 될 수 있는 가장 큰 값은?"
+          },
+          {
+            "term": "최댓값",
+            "termId": 127,
+            "src": "stem",
+            "quote": "다음은 학생 $10$명이 한 학기 동안 읽은 책의 수를 조사하여 나타낸 것이다. 읽는 책의 수의 중앙값이 $6$일 때, $a$의 값이 될 수 있는 가장 큰 값은? [5점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "중앙값",
+            "termId": 263,
+            "src": "solution",
+            "quote": "전체 변량이 $10$개이므로 중앙값은 다섯 번째 값과 여섯 번째 값의 평균입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "오름차순",
+            "termId": 457,
+            "src": "solution",
+            "quote": "주어진 자료에서 $a$를 제외한 아홉 값을 크기순으로 나열하면 $1,\\ 3,\\ 4,\\ 6,\\ 6,\\ 7,\\ 8,\\ 8,\\ 10$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 오름차순에 해당하는 관계를 사용하므로 선택함."
+          },
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "solution",
+            "quote": "주어진 자료에서 $a$를 제외한 아홉 값을 크기순으로 나열하면 $1,\\ 3,\\ 4,\\ 6,\\ 6,\\ 7,\\ 8,\\ 8,\\ 10$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문에서 크기순 단계로 순서을 사용함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "은 학생 $10$명이 한 학기 동안 읽은 책의 수를 조사하여 나타낸 것이다. 읽는 책의 수의 중앙값이 $6$일 때, $a$의 값이 될 수 있는 "
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "중앙값 제약에서 미지 변량의 상한 판별",
+        "condition": "변량 10개 중앙값 6, a의 최댓값"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "77b7eeac312db70573313204ea1d98a58956becb09c19f4d85483dc878b71c40"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5870df2e37c549b6c010056316f8842335cb53cd1327b56b088b883d8540d8d7"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "편차",
+            "termId": 422,
+            "src": "stem",
+            "quote": "다음은 어느 병원에서 환자 $5$명의 접수 후 대기시간에 대한 편차를 조사하여 나타낸 것이다. 환자 $A$의 대기시간이 $20$분일 때, 환자 $5$명의 대기시간의 평균은? [4점]"
+          },
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "다음은 어느 병원에서 환자 $5$명의 접수 후 대기시간에 대한 편차를 조사하여 나타낸 것이다. 환자 $A$의 대기시간이 $20$분일 때, 환자 $5$명의 대기시간의 평균은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "다음은 어느 병원에서 환자 $5$명의 접수 후 대기시간에 대한 편차를 조사하여 나타낸 것이다. 환자 $A$의 대기시간이 $20$분일 때, 환자 $5$명의 대기시간의 평균은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "편차",
+            "termId": 422,
+            "src": "solution",
+            "quote": "각 변량의 편차는 그 변량에서 평균을 뺀 값이며, 편차의 합은 $0$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "각 변량의 편차는 그 변량에서 평균을 뺀 값이며, 편차의 합은 $0$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "산술평균",
+            "termId": 739,
+            "src": "solution",
+            "quote": "각 변량의 편차는 그 변량에서 평균을 뺀 값이며, 편차의 합은 $0$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문에서 평균 단계로 산술평균을 사용함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "환자 $5$명의 접수 후 대기시간에 대한 편차를 조사하여 나타낸 것이다. 환자 $A$의 대기시간이 $20$분일 때, 환자 $5$명의 대기시간의 "
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "편차 합의 0 성질로 평균 복원",
+        "condition": "5명 편차 중 A의 실제 대기시간 20분"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4992f506948ba0a8d756ad9f7d8fc371c438a62b05b5b6b466e086ff213538c2"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2613aa85c779e705d431805a0d0e58ea171d280b5194ef95c3ff87e8cfacd511"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 14,
+      "sourceQuestionNo": "14",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "편차",
+            "termId": 422,
+            "src": "stem",
+            "quote": "어떤 자료의 각 변량에 대한 편차가 다음과 같을 때, 이 자료의 분산은? [4점]"
+          },
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "어떤 자료의 각 변량에 대한 편차가 다음과 같을 때, 이 자료의 분산은? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "어떤 자료의 각 변량에 대한 편차가 다음과 같을 때, 이 자료의 분산은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "편차",
+            "termId": 422,
+            "src": "solution",
+            "quote": "편차의 합은 항상 $0$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "분산은 각 편차를 제곱하여 더한 후 변량의 개수로 나눈 값입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱합",
+            "termId": 336,
+            "src": "solution",
+            "quote": "편차 제곱의 합은 $0^2+3^2+(-1)^2+(-4)^2+3^2+(-1)^2=36$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문에서 편차 제곱의 합 단계로 제곱합을 사용함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "어떤 자료의 각 변량에 대한 편차가 다음과 같을 때, 이 자료의 분산은? [4점]\n\n$a,\\ 3,\\ -1,\\ -4,\\ 3,\\ -1$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "편차의 합과 편차 제곱평균",
+        "condition": "6개 편차의 합은 0"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "5f267be33ab7d98da681972d56c4a57cd1e31f2b15129ebdf3a48a43c857dcc4"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "2bdd9c1910a4039502d5104be2d8614c376d69e12812fb901855d822eb4f89fb"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 15,
+      "sourceQuestionNo": "15",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "solution",
+            "quote": "그래프에서 칭찬한 횟수 $1,2,3,4,5$회의 도수는 차례로 $0,4,3,2,1$명입니다."
+          },
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "다음 꺾은선 그래프는 학생 $10$명을 대상으로 하루 동안 다른 사람을 칭찬한 횟수를 조사하여 나타낸 것이다. 칭찬한 횟수의 표준편차는? [4점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "stem",
+            "quote": "다음 꺾은선 그래프는 학생 $10$명을 대상으로 하루 동안 다른 사람을 칭찬한 횟수를 조사하여 나타낸 것이다. 칭찬한 횟수의 표준편차는?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "평균은 $\\dfrac{1\\times0+2\\times4+3\\times3+4\\times2+5\\times1}{10}=\\dfrac{30}{10}=3$회입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "분산은 각 값과 평균의 차를 제곱하고 그 도수를 곱하여 더한 뒤 $10$으로 나눕니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "표준편차",
+            "termId": 728,
+            "src": "solution",
+            "quote": "표준편차는 분산의 양의 제곱근이므로 $\\sqrt{1}=1$회입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "도수",
+            "termId": 732,
+            "src": "stem",
+            "quote": "다음 꺾은선 그래프는 학생 $10$명을 대상으로 하루 동안 다른 사람을 칭찬한 횟수를 조사하여 나타낸 것이다. 칭찬한 횟수의 표준편차는? [4점]"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "꺾은선그래프의 도수를 이용한 가중 분산",
+        "condition": "1~5회 도수 0,4,3,2,1; 총 10명"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "398cb1288109503760d7325af56ac445e1a0bac09d044d30f32597a586260cee"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fe8ad7ebc3471b1a3ec059e1b76dee957a279771e71c21035921f0376662d13b"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "자료 '$1,\\ 3,\\ a,\\ b$'의 평균이 $5$, 분산이 $10$일 때, $a^2+b^2$의 값은? [5점]"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "자료 '$1,\\ 3,\\ a,\\ b$'의 평균이 $5$, 분산이 $10$일 때, $a^2+b^2$의 값은? [5점]"
+          },
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "solution",
+            "quote": "네 변량 $1,3,a,b$의 평균이 $5$이므로 네 변량의 합은 $5\\times4=20$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "제곱합",
+            "termId": 336,
+            "src": "stem",
+            "quote": "자료 '$1,\\ 3,\\ a,\\ b$'의 평균이 $5$, 분산이 $10$일 때, $a^2+b^2$의 값은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "네 변량 $1,3,a,b$의 평균이 $5$이므로 네 변량의 합은 $5\\times4=20$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "분산이 $10$이므로 편차 제곱의 합은 $10\\times4=40$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱합",
+            "termId": 336,
+            "src": "solution",
+            "quote": "분산이 $10$이므로 편차 제곱의 합은 $10\\times4=40$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 제곱합에 해당하는 관계를 사용하므로 선택함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "자료 '$1,\\ 3,\\ a,\\ b$'의 평균이 $5$, 분산이 $10$일 때, $a^2+b^2$의 값은? "
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "평균과 분산 조건에서 미지수 제곱합",
+        "condition": "4개 자료 평균 5, 분산 10"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f2f0a4e56b74b03aa294c55c231895362ea4213563a607816470b610297b142f"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f6019590ec0e89a4d7e44c1a82d6c5ddc55650b2b8946d35f58941a81400af8c"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "stem",
+            "quote": "다음 보기 중에서 두 변량 사이의 산점도가 대체로 오른쪽 그림과 같은 모양이 되는 것을 모두 고른 것은? [3점]"
+          },
+          {
+            "term": "상관관계",
+            "termId": 421,
+            "src": "solution",
+            "quote": "그림의 점들은 전체적으로 오른쪽 아래로 모이므로 두 변량 사이에 음의 상관관계가 있습니다."
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "solution",
+            "quote": "그림의 점들은 전체적으로 오른쪽 아래로 모이므로 두 변량 사이에 음의 상관관계가 있습니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상관관계",
+            "termId": 421,
+            "src": "stem",
+            "quote": "다음 보기 중에서 두 변량 사이의 산점도가 대체로 오른쪽 그림과 같은 모양이 되는 것을 모두 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "상관관계",
+            "termId": 421,
+            "src": "solution",
+            "quote": "그림의 점들은 전체적으로 오른쪽 아래로 모이므로 두 변량 사이에 음의 상관관계가 있습니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "solution",
+            "quote": "그림의 점들은 전체적으로 오른쪽 아래로 모이므로 두 변량 사이에 음의 상관관계가 있습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 산점도에 해당하는 관계를 사용하므로 선택함."
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "solution",
+            "quote": "그림의 점들은 전체적으로 오른쪽 아래로 모이므로 두 변량 사이에 음의 상관관계가 있습니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "다음 보기 중에서 두 변량 사이의 산점도가 대체로 오른쪽 그림과 같은 모양이 되는 것을 모두 고른 것은? [3점]\n\n[보기]\nㄱ. 여름철 기온과 냉방비\nㄴ. 석유 생산량과"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "음의 상관관계의 현실 사례 구별",
+        "condition": "우하향 산점도의 음의 상관관계"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "8309ba31da77c83cb5c7b8d8d532a09db04323b1167b2bfad10898a1f82e9fda"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "3bbd1205e61d22936f489eb3e8a55f7ab44dfe3dc1906bfbe096836f2909bf2b"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "stem",
+            "quote": "다음 산점도는 어느 중학교 학생들의 멀리뛰기 기록과 $100\\,\\mathrm{m}$ 달리기 기록을 조사하여 나타낸 것이다. 다음 보기 중에서 옳은 것을 모두 고른 것은? [4점]"
+          },
+          {
+            "term": "상관관계",
+            "termId": 421,
+            "src": "stem",
+            "quote": "ㄴ. 멀리뛰기 기록과 $100\\,\\mathrm{m}$ 달리기 기록 사이에는 양의 상관관계가 있다."
+          },
+          {
+            "term": "그래프",
+            "termId": 107,
+            "src": "solution",
+            "quote": "가로축은 멀리뛰기 기록이므로 오른쪽에 있을수록 기록이 좋습니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "상관관계",
+            "termId": 421,
+            "src": "stem",
+            "quote": "다음 산점도는 어느 중학교 학생들의 멀리뛰기 기록과 $100\\,\\mathrm{m}$ 달리기 기록을 조사하여 나타낸 것이다. 다음 보기 중에서 옳은 것을 모두 고른 것은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "solution",
+            "quote": "가로축은 멀리뛰기 기록이므로 오른쪽에 있을수록 기록이 좋습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 산점도에 해당하는 관계를 사용하므로 선택함."
+          },
+          {
+            "term": "상관관계",
+            "termId": 421,
+            "src": "solution",
+            "quote": "점들이 전체적으로 오른쪽 아래로 향하므로 두 기록 사이에는 음의 상관관계가 있고, ㄴ은 거짓입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "solution",
+            "quote": "점들이 전체적으로 오른쪽 아래로 향하므로 두 기록 사이에는 음의 상관관계가 있고, ㄴ은 거짓입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "순서",
+            "termId": 29,
+            "src": "solution",
+            "quote": "$A$는 $C$보다 왼쪽에 있으므로 ㄱ의 '$A$가 더 잘한다'는 설명은 거짓입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "산점도에서 A·C의 가로축 위치 순서를 비교해 진술을 판정함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "다음 산점도는 어느 중학교 학생들의 멀리뛰기 기록과 $100\\,\\mathrm{m}$ 달리기 기록을 조사하여 나타낸 것이다. 다음 보기 중에서 옳은 것을 모두 고른 것은? "
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "산점도 축 방향과 운동기록의 역방향 해석",
+        "condition": "멀리뛰기는 클수록 좋고 100m 시간은 작을수록 좋음; 승인된 ㄷ 교정"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "42ed9b102061d327bbf86f229f76b0a94432e16fe072fe042e167e30bbf15913"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "7a8d258f1c75ef82e2846c987598a116642d21c689a45b10223bbf70b1ffdf40"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 19,
+      "sourceQuestionNo": "19",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "stem",
+            "quote": "[19-20] 다음 산점도는 피자 $14$종의 $150\\,\\mathrm{g}$당 포화 지방의 양(g)과 콜레스테롤의 양(mg)을 조사하여 나타낸 것이다."
+          },
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "[19-20] 다음 산점도는 피자 $14$종의 $150\\,\\mathrm{g}$당 포화 지방의 양(g)과 콜레스테롤의 양(mg)을 조사하여 나타낸 것이다."
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "solution",
+            "quote": "산점도에서 피자 하나를 점 하나로 나타냈으므로 전체 점은 $14$개입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "stem",
+            "quote": "콜레스테롤의 양이 $24\\,\\mathrm{mg}$ 미만인 피자의 비율은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "solution",
+            "quote": "산점도에서 피자 하나를 점 하나로 나타냈으므로 전체 점은 $14$개입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "solution",
+            "quote": "따라서 비율은 $\\dfrac{\\text{조건에 맞는 피자 수}}{\\text{전체 피자 수}}=\\dfrac{3}{14}$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "[19-20] 다음 산점도는 피자 $14$종의 $150\\,\\mathrm{g}$당 포화 지방의 양(g)과 콜레스테롤의 양(mg)을 조사하여 나타낸 것이다.\n\n콜레스테롤의 양"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "산점도에서 임계값 미만 점 비율",
+        "condition": "14개 점, 콜레스테롤 24mg 미만"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "457c93c037c93d68dadc4cf806faaa9dc5841f9b7403096200543c2039a89492"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "37ffbacf4e904f2b34d748b567006454f2e0228db5dad0d5aa7573751eab2a47"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "stem",
+            "quote": "[19-20] 다음 산점도는 피자 $14$종의 $150\\,\\mathrm{g}$당 포화 지방의 양(g)과 콜레스테롤의 양(mg)을 조사하여 나타낸 것이다."
+          },
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "[19-20] 다음 산점도는 피자 $14$종의 $150\\,\\mathrm{g}$당 포화 지방의 양(g)과 콜레스테롤의 양(mg)을 조사하여 나타낸 것이다."
+          },
+          {
+            "term": "점",
+            "termId": 142,
+            "src": "solution",
+            "quote": "산점도의 전체 점은 $14$개입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "stem",
+            "quote": "콜레스테롤의 양이 $26\\,\\mathrm{mg}$ 이상인 피자 중에서 포화 지방의 양이 $7\\,\\mathrm{g}$ 이상인 피자의 비율은?"
+          }
+        ],
+        "method": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "solution",
+            "quote": "산점도의 전체 점은 $14$개입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "solution",
+            "quote": "문제는 콜레스테롤이 $26\\,\\mathrm{mg}$ 이상인 피자 '중에서'의 비율을 묻기 때문에 분모는 $14$가 아니라 $7$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "[19-20] 다음 산점도는 피자 $14$종의 $150\\,\\mathrm{g}$당 포화 지방의 양(g)과 콜레스테롤의 양(mg)을 조사하여 나타낸 것이다.\n\n콜레스테롤의 양"
+          },
+          {
+            "term": "조건",
+            "termId": 394,
+            "src": "solution",
+            "quote": "이 조건을 만족하는 점은 $7$개입니다."
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "산점도에서 조건부 분모를 제한한 비율",
+        "condition": "콜레스테롤 26mg 이상 집합 내부에서 포화지방 7g 이상 비율"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "fa0404c9625ad6593801bf60661778c7960349328dce98b9f5740e9b17cd435e"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "eaf70d0700aad193b4c29a201e7928b45c38d90eec8ab9e1933cc8fc890b83f4"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "접선",
+            "termId": 118,
+            "src": "stem",
+            "quote": "[서술형1] 다음 그림에서 직선 $AT$는 원 $O$의 접선이고 $\\widehat{AB}=\\widehat{BP}$이다. $\\angle BAT=67^\\circ$일 때, $\\angle PAB$의 크기를 구하는 과정을 서술하시오. [4점, 부분점수 있음]"
+          },
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "solution",
+            "quote": "조건에서 호 $AB$와 호 $BP$의 크기가 같으므로 두 호에 대한 현의 길이도 같아 $AB=BP$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "각",
+            "termId": 174,
+            "src": "stem",
+            "quote": "원 $O$의 접선이고 $\\widehat{AB}=\\widehat{BP}$이다. $\\angle BAT=67^\\circ$일 때, $\\angle PAB$의 크기를 구하는 과정을 서술하시오. [4점, 부분점수 있음]"
+          }
+        ],
+        "method": [
+          {
+            "term": "접선과현이이루는각",
+            "termId": 445,
+            "src": "solution",
+            "quote": "직선 $AT$는 점 $A$에서 원에 접하므로 접선과 현이 이루는 각의 성질을 사용할 수 있습니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문 풀이가 접선과현이이루는각에 해당하는 관계를 사용하므로 선택함."
+          },
+          {
+            "term": "원주각",
+            "termId": 200,
+            "src": "solution",
+            "quote": "접선 $AT$와 현 $AB$가 이루는 각 $\\angle BAT=67^\\circ$는 현 $AB$를 바라보는 원주각 $\\angle APB$와 같습니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "호",
+            "termId": 155,
+            "src": "stem",
+            "quote": "$의 접선이고 $\\widehat{AB}=\\widehat{BP}$이다. $\\angle BAT=67^\\circ$일 때, $\\angle PAB$의 크"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "접선과 현의 각 및 같은 호의 길이",
+        "condition": "접선 AT, 호 AB=호 BP, BAT=67°"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "4aac0aea3679dc4d22c0b2cc2d34eaaab14b79e65ff28f11da20fc17a2453424"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "b328b2147384c96924d07c72ebeb04aed9309100d92902d3f9196e3421b025b5"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "[서술형2] 다음 자료 중에서 변량 $6$의 편차를 구하려고 한다. 다음 물음에 답하시오. [4점, 부분점수 있음]"
+          },
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "[서술형2] 다음 자료 중에서 변량 $6$의 편차를 구하려고 한다. 다음 물음에 답하시오. [4점, 부분점수 있음]"
+          },
+          {
+            "term": "대푯값",
+            "termId": 265,
+            "src": "stem",
+            "quote": "(1) 자료의 평균을 구하는 과정을 서술하시오. [2점]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "편차",
+            "termId": 422,
+            "src": "stem",
+            "quote": "(2) 변량 $6$의 편차를 구하는 과정을 서술하시오. [2점]"
+          },
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "(1) 자료의 평균을 구하는 과정을 서술하시오. [2점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "변량이 $7$개이므로 평균은 $56\\div7=8$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "편차",
+            "termId": 422,
+            "src": "solution",
+            "quote": "(2) 편차는 '변량-평균'입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "산술평균",
+            "termId": 739,
+            "src": "solution",
+            "quote": "변량이 $7$개이므로 평균은 $56\\div7=8$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문에서 평균 단계로 산술평균을 사용함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "[서술형2] 다음 자료 중에서 변량 $6$의 편차를 구하려고 한다. 다음 물음에 답하시오. [4점, 부분점수 있음]\n\n$10,\\ 9,\\ 8,\\ 6,\\ 11,\\ 7,\\ 5$"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "자료 평균 계산 후 편차 정의 적용",
+        "condition": "7개 변량, 변량 6의 편차 구하기"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "1b132234e47a5a56a2addc378bb947d3b47c29dc70ecc23e563e8dc2f059884c"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f0032881f9e72339f830a60958883e8f0d1c56e4e129395da21cf41346bd25b7"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "stem",
+            "quote": "[서술형3] 자료 '$a,\\ b,\\ c$'의 평균이 $5$이고 분산이 $4$일 때, 다음 &lt;조건&gt;에 맞게 자료 '$2,\\ a,\\ b,\\ c,\\ 8$'의 분산을 구하는 과정을 서술하시오. [8점, 부분점수 있음]"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "[서술형3] 자료 '$a,\\ b,\\ c$'의 평균이 $5$이고 분산이 $4$일 때, 다음 &lt;조건&gt;에 맞게 자료 '$2,\\ a,\\ b,\\ c,\\ 8$'의 분산을 구하는 과정을 서술하시오. [8점, 부분점수 있음]"
+          },
+          {
+            "term": "편차",
+            "termId": 422,
+            "src": "solution",
+            "quote": "분산은 편차 제곱의 합을 변량의 개수로 나눈 것이므로 $\\dfrac{(a-5)^2+(b-5)^2+(c-5)^2}{3}=4$입니다."
+          }
+        ],
+        "goal": [
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "stem",
+            "quote": "료 '$a,\\ b,\\ c$'의 평균이 $5$이고 분산이 $4$일 때, 다음 &lt;조건&gt;에 맞게 자료 '$2,\\ a,\\ b,\\ c,\\ 8$'의 분산을 구하는 과정을 서술하시오. [8점, 부분점수 있음]"
+          }
+        ],
+        "method": [
+          {
+            "term": "평균",
+            "termId": 262,
+            "src": "solution",
+            "quote": "자료 $a,b,c$의 평균이 $5$이므로 $a+b+c=5\\times3=15$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "분산",
+            "termId": 256,
+            "src": "solution",
+            "quote": "분산은 편차 제곱의 합을 변량의 개수로 나눈 것이므로 $\\dfrac{(a-5)^2+(b-5)^2+(c-5)^2}{3}=4$입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제곱합",
+            "termId": 336,
+            "src": "solution",
+            "quote": "분산은 편차 제곱의 합을 변량의 개수로 나눈 것이므로 $\\dfrac{(a-5)^2+(b-5)^2+(c-5)^2}{3}=4$입니다.",
+            "evidenceType": "IMPLIED",
+            "justification": "원문에서 편차 제곱의 합 단계로 제곱합을 사용함."
+          }
+        ],
+        "condition": [
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "[서술형3] 자료 '$a,\\ b,\\ c$'의 평균이 $5$이고 분산이 $4$일 때, 다음 &lt;조건&gt;에 "
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "변량 3개에서 5개로 확장된 편차 제곱합",
+        "condition": "세 변량 평균 5 분산 4; 2와 8 추가 후 다섯 변량 분산"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "f61ee064aee40b880ec06eedf8f1f00530cc077c8d56b7f3f942a39f69e65716"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "40c2d274128e2ca27f9a0a6a49a612b9f45e26c7c1e1a206a133615b0db16c38"
+        }
+      ]
+    },
+    {
+      "questionUid": null,
+      "sourceOrdinal": 24,
+      "sourceQuestionNo": "24",
+      "format": "소문항 묶음",
+      "slots": {
+        "given": [
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "stem",
+            "quote": "[서술형4] 다음 산점도는 어느 민속 마을 관광객 $30$명의 $2$회에 걸친 제기차기 횟수를 조사하여 나타낸 것이다. 다음 물음에 답하시오. [4점, 부분점수 있음]"
+          },
+          {
+            "term": "자료",
+            "termId": 261,
+            "src": "stem",
+            "quote": "[서술형4] 다음 산점도는 어느 민속 마을 관광객 $30$명의 $2$회에 걸친 제기차기 횟수를 조사하여 나타낸 것이다. 다음 물음에 답하시오. [4점, 부분점수 있음]"
+          }
+        ],
+        "goal": [
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "stem",
+            "quote": "(1) $2$회에 찬 횟수의 최빈값을 구하시오. [1점]"
+          },
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "stem",
+            "quote": "(2) $1$회에 찬 횟수가 $6$ 이상인 관광객 중에서 $2$회에 찬 횟수가 $6$ 이상인 관광객의 비율을 구하는 과정을 서술하시오. [3점]"
+          }
+        ],
+        "method": [
+          {
+            "term": "최빈값",
+            "termId": 264,
+            "src": "solution",
+            "quote": "다른 세로축 값의 점은 각각 $5$개 미만이므로 최빈값은 공동으로 $3$회와 $5$회입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "산점도",
+            "termId": 420,
+            "src": "solution",
+            "quote": "(1) 산점도에서 각 점은 관광객 한 명의 기록이며, 세로축은 2회에 찬 횟수입니다.",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비율",
+            "termId": 650,
+            "src": "solution",
+            "quote": "따라서 구하는 비율은 $\\dfrac{\\text{1회와 2회 모두 6회 이상인 사람}}{\\text{1회 6회 이상인 사람}}=\\dfrac8{11}$입니다.",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "변량",
+            "termId": 419,
+            "src": "stem",
+            "quote": "[서술형4] 다음 산점도는 어느 민속 마을 관광객 $30$명의 $2$회에 걸친 제기차기 횟수를 조사하여 나타낸 것이다. 다음 물음에 답하시오. [4점, 부분점수 있음]\n\n"
+          }
+        ]
+      },
+      "steps": [],
+      "scenarioNote": "",
+      "reasons": {
+        "primaryMethod": "산점도 최빈값 판별과 조건부 점 비율",
+        "condition": "30개 점, 2회 기록 공동 최빈값; 1회 6 이상인 11명 중 2회도 6 이상인 8명"
+      },
+      "judgedBy": {
+        "agent": "ChatGPT Stage5 author",
+        "at": "2026-12-01"
+      },
+      "review": {
+        "status": "UNREVIEWED"
+      },
+      "fingerprints": [
+        {
+          "scope": "QBODY",
+          "algo": "sha256-canonical-json-v1",
+          "value": "be4dd18969bda41811bd4255001d9476133da597a81690e4a8dbb3c23168d7a1"
+        },
+        {
+          "scope": "QFULL",
+          "algo": "sha256-canonical-json-v1",
+          "value": "01bb2fe0d4905b3de57cb9068b1f1dcc5bf13b5965acda8ef56219c570ed1885"
+        }
+      ]
+    }
+  ]
+}
