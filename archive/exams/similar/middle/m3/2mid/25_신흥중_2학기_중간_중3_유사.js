@@ -425,12 +425,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q09-problem.plan.json",
     "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q9-solution.svg",
     "solutionImageAlt": "삼각형 ABC의 두 변 AB=4√3, BC=9와 끼인각 ∠B=60°를 표시하고, A에서 BC에 내린 수선과 직각 표식을 보인다. 수선의 길이 6도 함께 표시되어 넓이 계산에 쓰는 높이를 설명한다.",
     "solutionImageCaption": "삼각형 ABC에서 AB=4√3, BC=9, ∠B=60°를 주고 A에서 BC에 내린 수선을 그렸다. 그림에는 수선의 길이 6이 표시되어 주어진 두 변과 끼인각으로 정하는 높이를 보인다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q09-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q09-solution-reviewed.plan.json",
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q9-problem.svg",
+    "imageAlt": "9번 도형에서 주어진 점·선분과 각도 또는 길이 관계를 나타낸 그림이다.",
+    "imageCaption": "변 AB=4√3, BC=9와 끼인각 B=60°인 삼각형",
+    "imageSize": "full"
   },
   {
     "id": 10,
@@ -577,12 +581,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q12-problem.plan.json",
     "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q12-solution.svg",
     "solutionImageAlt": "12번 해설의 직각삼각형 ABC에서 전체 빗변 BC를 B부터 C까지 한 선분으로 치수 표시하고, 수선 AD와 주어진 AC=5m를 함께 표시한 그림이다.",
     "solutionImageCaption": "직각 A, 각 B=30°, 수선 AD와 AC=5m인 삼각형에서 전체 빗변 BC=10m를 나타낸 그림이다. — 풀이에서 계산한 길이·각과 보조선",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q12-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q12-solution-reviewed.plan.json",
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "12번 도형에서 주어진 점·선분과 각도 또는 길이 관계를 나타낸 그림이다.",
+    "imageCaption": "직각 A, 각 B=30°, 수선 AD와 AC=5m인 삼각형",
+    "imageSize": "full"
   },
   {
     "id": 13,

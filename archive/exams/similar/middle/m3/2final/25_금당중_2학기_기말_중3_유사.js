@@ -953,7 +953,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-010",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_금당중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당중_2학기_기말_중3_유사/q20-problem.plan.json",
+    "image": "assets/images/25_금당중_2학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "가로축은 국어점수, 세로축은 영어점수이며 발문에 제시된 학생 열 명의 점을 표시한 산점도이다.",
+    "imageCaption": "국어점수와 영어점수의 순서쌍 10개를 찍은 산점도이다.",
+    "imageSize": "full"
   },
   {
     "id": 21,

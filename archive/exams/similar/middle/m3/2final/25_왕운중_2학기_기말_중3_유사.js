@@ -310,12 +310,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_왕운중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q06-problem.plan.json",
     "solutionImage": "assets/images/25_왕운중_2학기_기말_중3_유사/q6-solution.svg",
     "solutionImageAlt": "원에 내접한 사각형 ABCD의 네 변과 주어진 길이 및 각도가 표시되어 있다.",
     "solutionImageCaption": "내접사각형의 마주 보는 각 30도와 150도 및 대각선 BD를 이용해 넓이를 두 삼각형으로 나눈다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q06-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_2학기_기말_중3_유사/q06-solution-reviewed.plan.json",
+    "image": "assets/images/25_왕운중_2학기_기말_중3_유사/q6-problem.svg",
+    "imageAlt": "원에 내접한 사각형 ABCD의 네 변과 주어진 길이 및 각도가 표시되어 있다.",
+    "imageCaption": "내접사각형 ABCD에서 네 변의 길이와 각 A=30도를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 7,
