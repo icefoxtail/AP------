@@ -151,14 +151,14 @@ jobs:
         with:
           node-version: 22
       - name: Restore source roster for the solution-image pilot
-        if: vars.ARCHIVE_UID_IMAGE_MODE == 'shadow' || vars.ARCHIVE_UID_IMAGE_MODE == 'incremental'
+        if: runner.name == 'academy-wsl-2' && (vars.ARCHIVE_UID_IMAGE_MODE == 'shadow' || vars.ARCHIVE_UID_IMAGE_MODE == 'incremental')
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/uid-image-roster.json
           key: uid-image-roster-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: uid-image-roster-v1-${{ runner.os }}-
       - name: Configure the solution-image pilot
-        if: vars.ARCHIVE_UID_IMAGE_MODE == 'shadow' || vars.ARCHIVE_UID_IMAGE_MODE == 'incremental'
+        if: runner.name == 'academy-wsl-2' && (vars.ARCHIVE_UID_IMAGE_MODE == 'shadow' || vars.ARCHIVE_UID_IMAGE_MODE == 'incremental')
         env:
           PILOT_MODE: ${{ vars.ARCHIVE_UID_IMAGE_MODE }}
         run: |
