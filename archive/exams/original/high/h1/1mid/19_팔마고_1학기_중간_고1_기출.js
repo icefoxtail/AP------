@@ -915,7 +915,12 @@ window.questionBank = [
     "sourceQid": 20,
     "sourceIdentity": "2019|팔마고|h1|1mid",
     "questionUid": "qid_v1_43557a454937727c0bddf49de4ff3d047fa13a76fb0d158043ede8983ef2b74a",
-    "standardCourse": "수학(상)"
+    "standardCourse": "수학(상)",
+    "solutionImage": "assets/images/19_팔마고_1학기_중간_고1_기출/q20-solution.svg",
+    "solutionImageAlt": "첫 줄은 0을 포함하지 않는 양의 k 범위이다. 둘째 줄의 두 후보 가운데 음수인 마이너스 2 마이너스 2루트2는 제외 표시, 양수인 마이너스 2 플러스 2루트2는 범위 안 표시이다.",
+    "solutionImageCaption": "허수부가 0이면 k=-2±2√2이다. 이때 실수부는 -4k이므로 음의 실수가 되려면 k>0이다. 따라서 -2-2√2는 제외하고 -2+2√2만 채택한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_팔마고_1학기_중간_고1_기출/q20-solution.plan.json"
   },
   {
     "id": 21,

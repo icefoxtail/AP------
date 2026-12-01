@@ -1335,7 +1335,12 @@ window.questionBank = [
         "sourceFingerprint": "2c97938afb06c3ccf73e2641113d00ebd979e4c4c8239885f006493a2d2eebf6",
         "contentFingerprint": "93ee0387a072c6b61b089c9a520fd5c73c863abb8c81e00a9f783e2d67fb6bc6"
       }
-    }
+    },
+    "solutionImage": "assets/images/19_팔마고_2학기_중간_고1_기출/q18-solution.svg",
+    "solutionImageAlt": "a의 수직선에서 0은 열린 점, 8은 닫힌 점이며 1부터 8까지 정수점이 표시된다. 아래에 8을 별도로 찍어 이차인수의 중근 경계를 구별한다.",
+    "solutionImageCaption": "0<a<8이면 이차인수에 실근이 없고 a=8이면 허용되는 중근 x=2만 추가된다. 따라서 정수 a=1,2,…,8이고 m=1, M=8, M+m=9이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_팔마고_2학기_중간_고1_기출/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -1469,7 +1474,12 @@ window.questionBank = [
         "sourceFingerprint": "73993287a2774a05a5cbc9e390fe781ad561776bec71412454f8f1fd129aa863",
         "contentFingerprint": "3a73fe0ed32351e0710bd22c6f949e372e918dc3c6bda7472b4ce384b7a3b3e2"
       }
-    }
+    },
+    "solutionImage": "assets/images/19_팔마고_2학기_중간_고1_기출/q20-solution.svg",
+    "solutionImageAlt": "A만의 영역에 6과 9, A와 B의 교집합에 5와 7, B만의 영역에 8과 10이 들어 있는 벤다이어그램. B만의 영역 B-A를 색칠한다.",
+    "solutionImageCaption": "A∩B={5,7}, A-B={6,9}, B-A={8,10}으로 합이 각각 12, 15, 18이고 합집합에는 6개가 있다. 색칠한 B-A의 원소의 곱은 8×10=80이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_팔마고_2학기_중간_고1_기출/q20-solution.plan.json"
   },
   {
     "id": 21,
