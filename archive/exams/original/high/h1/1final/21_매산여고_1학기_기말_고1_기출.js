@@ -127,7 +127,12 @@ window.questionBank = [
     "difficultyBucket": 4,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/21_매산여고_1학기_기말_고1_기출/q3-solution.svg",
+    "solutionImageAlt": "일직선 위에서 Q, A, P, B 순으로 놓인 네 점을 보여 준다. Q는 선분 바깥의 외분점이고 P는 안쪽의 내분점이다.",
+    "solutionImageCaption": "내분점 P(-1,3)는 AB 사이에 있고, 같은 비 1:2의 외분점 Q(-5,15)는 A 바깥에 놓인다. 이는 a=b=1을 구한 뒤의 해설 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산여고_1학기_기말_고1_기출/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -729,7 +734,12 @@ window.questionBank = [
     "difficultyBucket": 4,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/21_매산여고_1학기_기말_고1_기출/q17-solution.svg",
+    "solutionImageAlt": "기울기가 서로 다른 두 직선이 x축의 음의 방향에서 교차한다. 두 직선의 식과 교점 I(-3,0)이 표시되어 있다.",
+    "solutionImageCaption": "a=6일 때 원래 직선 l은 x+6y+3=0, 평행·대칭이동한 직선 l′은 6x+y+18=0이다. 두 직선은 x축 위 (-3,0)에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산여고_1학기_기말_고1_기출/q17-solution.plan.json"
   },
   {
     "id": 18,

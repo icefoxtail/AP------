@@ -719,7 +719,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "완전제곱식으로 고친다.\n$x^2-6x+y^2+8y+2k=0$\n$(x-3)^2+(y+4)^2=25-2k$\n\n반지름을 $r$이라 하면\n$r^2=25-2k$이다.\n반지름이 $3$ 이상인 원이므로\n$25-2k\\ge9$\n$k\\le8$\n\n자연수 $k$는 $1,2,\\ldots,8$의 $8$개이다.\n\n따라서 정답은 ④이다.",
-    "decisiveStep": "완전제곱식의 우변을 반지름 제곱으로 보고 $r\\ge3$ 조건을 정수 범위로 바꾼다."
+    "decisiveStep": "완전제곱식의 우변을 반지름 제곱으로 보고 $r\\ge3$ 조건을 정수 범위로 바꾼다.",
+    "solutionImage": "assets/images/21_고흥고_1학기_기말_고1_기출/q16-solution.svg",
+    "solutionImageAlt": "좌표평면에서 중심 C가 (3,-4)인 원의 경계 사례를 나타낸다. 오른쪽으로 그린 반지름 CR의 길이가 3이며, 이 경계에서 k는 8이다.",
+    "solutionImageCaption": "반지름이 3이 되는 경계 k=8에서 중심 C(3,-4)와 반지름 CR=3을 나타낸 해설용 원이다. 일반적인 반지름은 r²=25-2k이므로 k≤8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_고흥고_1학기_기말_고1_기출/q16-solution.plan.json"
   },
   {
     "id": 17,

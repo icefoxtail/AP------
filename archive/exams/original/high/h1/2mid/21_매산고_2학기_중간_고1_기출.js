@@ -552,7 +552,12 @@ window.questionBank = [
     "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
     "subUnit": "합성함수",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_매산고_2학기_중간_고1_기출/q15-solution.svg",
+    "solutionImageAlt": "일대일대응 f는 2를 6으로, 3을 4로, 4를 3으로, 5를 5로 보낸다. 3, 4, 5의 세 화살표가 강조되어 있다.",
+    "solutionImageCaption": "g(3)=f(3)+1=5이고 f(4)<5에서 f(3)=4, f(4)=3, f(5)=5의 대응이 결정된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산고_2학기_중간_고1_기출/q15-solution.plan.json"
   },
   {
     "id": 16,
