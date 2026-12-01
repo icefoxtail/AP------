@@ -1,0 +1,23 @@
+{
+  "capability":"solid-figure-v1",
+  "unit":"cm",
+  "solids":[
+    {"id":"bottom","kind":"HEMISPHERE","radius":3,"orientation":"APEX_DOWN"},
+    {"id":"middle","kind":"CYLINDER","radius":3,"height":6,"on":"bottom"},
+    {"id":"top","kind":"CONE","radius":3,"height":3,"on":"middle"}
+  ],
+  "dims":[
+    {"solid":"bottom","radius":"center","label":"3"},
+    {"solid":"middle","height":true,"label":"6"},
+    {"solid":"top","height":true,"label":"3"}
+  ],
+  "solidCaption":{"text":"세 회전체의 접합"},
+  "caption":"반구 18π, 원기둥 54π, 원뿔 9π의 세 부분을 공통 반지름 3cm로 쌓아 전체 부피를 해석한다.",
+  "sourceQuote":"다음 평면도형을 직선 $l$을 회전축으로 하여 1회전시킬 때 생기는 입체도형의 부피를 구한 것은?",
+  "sourceConditions":[
+    {"id":"common-radius","condition":"원뿔 원기둥 반구의 공통 반지름 3cm","mappedTo":["solids[0].radius","solids[1].radius","solids[2].radius"]},
+    {"id":"heights","condition":"아래에서 반구 높이 3, 원기둥 높이 6, 원뿔 높이 3","mappedTo":["solids[1].height","solids[2].height","dims"]},
+    {"id":"stack","condition":"원뿔-원기둥-반구 연결 순서","mappedTo":["solids[1].on","solids[2].on"]}
+  ],
+  "newVisualInformation":["서로 접합된 세 입체의 경계와 전체 회전체의 층별 높이를 표시한다."]
+}

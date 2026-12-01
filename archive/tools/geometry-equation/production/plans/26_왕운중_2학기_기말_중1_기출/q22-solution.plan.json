@@ -1,0 +1,22 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {"id":"drum","kind":"CYLINDER","radius":15,"height":30,"bore":{"radius":5}}
+  ],
+  "dims": [
+    {"solid":"drum","radius":"bottom","label":"15"},
+    {"solid":"drum","radius":"bore","label":"5"},
+    {"solid":"drum","height":true,"label":"30"}
+  ],
+  "solidCaption": {"text":"속이 빈 원기둥"},
+  "caption": "바깥 반지름 15cm, 안쪽 반지름 5cm, 높이 30cm인 큐드럼의 물이 들어갈 공간이다.",
+  "accessibilityDescription": "원기둥 가운데 반지름 5센티미터인 구멍이 위에서 아래까지 나 있다. 바깥 반지름은 15센티미터이고 높이는 30센티미터이다.",
+  "sourceQuote": "이 큐드럼에 물을 가득 채우는 데 몇 분이 걸리는지",
+  "sourceConditions": [
+    {"id":"outer-radius","condition":"해설에 주어진 바깥 원기둥 반지름 15cm","mappedTo":["solids[0].radius","dims[0]"]},
+    {"id":"bore-radius","condition":"해설에 주어진 가운데 빈 원기둥 반지름 5cm","mappedTo":["solids[0].bore.radius","dims[1]"]},
+    {"id":"height","condition":"두 원기둥 높이가 모두 30cm","mappedTo":["solids[0].height","dims[2]"]}
+  ],
+  "newVisualInformation": ["바깥 원기둥에서 가운데 원기둥을 빼는 부피 관계를 실제 관통 구멍과 세 치수로 보인다."]
+}

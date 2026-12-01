@@ -1,0 +1,40 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"2510","denominator":"149"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"2000","denominator":"149"},{"kind":"rational","numerator":"1400","denominator":"149"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints":["A","B","C","D"],
+  "displaySegments":[
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sAC","refs":["A","C"]},
+    {"id":"sAD","refs":["A","D"]},
+    {"id":"sBD","refs":["B","D"]},
+    {"id":"sDC","refs":["D","C"]}
+  ],
+  "planeMarks":{
+    "equalLengths":[{"id":"e1","count":2,"segments":["sAD","sBD","sAC"]}],
+    "angles":[
+      {"id":"aBAC","refs":["B","A","C"],"value":75,"label":"75","arcs":1,"style":"ARC","factRole":"GIVEN"},
+      {"id":"aABD","refs":["A","B","D"],"value":35,"label":"35","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"aADC","refs":["A","D","C"],"value":70,"label":"70","arcs":1,"style":"ARC","factRole":"CONCLUSION"}
+    ]
+  },
+  "coordinateCanvas":{"width":620,"height":480},
+  "caption":"AD=BD=AC인 두 이등변삼각형에서 각 BAC 75°와 각 ABD 35°를 따라 각 ADC를 확인한다.",
+  "accessibilityDescription":"B, D, C가 일직선에 있고 D는 B와 C 사이에 있다. AD와 BD와 AC에 같은 길이 표식이 있으며, 각 BAC는 75도이고 각 ABD는 35도, 각 ADC는 70도이다.",
+  "sourceQuote":"다음 그림에서 $\\angle BAC=75^\\circ$일 때",
+  "sourceConditions":[
+    {"id":"collinear","condition":"D는 선분 BC 위의 점","mappedTo":["B","D","C","sBD","sDC"]},
+    {"id":"equal","condition":"그림에서 AD=BD=AC","mappedTo":["sAD","sBD","sAC","e1"]},
+    {"id":"given-angle","condition":"각 BAC 75°","mappedTo":"aBAC"},
+    {"id":"derived-angle","condition":"이등변삼각형 추적으로 각 ABD 35°, 각 ADC 70°","mappedTo":["aABD","aADC"]}
+  ],
+  "newVisualInformation":["같은 길이의 세 선분과 75°→35°→70°의 각 추적 순서를 실제 호 표식으로 보인다."]
+}
