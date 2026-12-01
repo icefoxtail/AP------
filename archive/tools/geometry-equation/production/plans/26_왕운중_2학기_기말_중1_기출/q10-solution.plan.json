@@ -1,0 +1,29 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"POLAR_POINT","inputs":["P","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"72"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"C","op":"POLAR_POINT","inputs":["P","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"144"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"D","op":"POLAR_POINT","inputs":["P","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"216"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"E","op":"POLAR_POINT","inputs":["P","A"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"288"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints":["P","A","B","C","D","E"],
+  "displaySegments":[
+    {"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDE","refs":["D","E"]},{"id":"sEA","refs":["E","A"]},
+    {"id":"sPA","refs":["P","A"]},{"id":"sPB","refs":["P","B"]},{"id":"sPC","refs":["P","C"]},{"id":"sPD","refs":["P","D"]},{"id":"sPE","refs":["P","E"]}
+  ],
+  "coordinateCanvas":{"width":520,"height":440},
+  "caption":"n각형 내부의 P를 각 꼭짓점과 이으면 n개의 삼각형이 된다. 그림은 n=5인 경우의 예시다.",
+  "sourceQuote":"$n$각형의 내부에 한 점 $P$를 잡고, 점 $P$와 $n$각형의 각 꼭짓점을 선분으로 연결하면",
+  "sourceConditions":[
+    {"id":"interior-point","condition":"내부 점 P를 모든 꼭짓점에 연결","mappedTo":["P","sPA","sPB","sPC","sPD","sPE"]},
+    {"id":"triangles","condition":"n=5인 대표 사례에서 선분 5개로 삼각형 5개를 분할; 일반 n개","mappedTo":["sAB","sBC","sCD","sDE","sEA"]},
+    {"id":"full-angle","condition":"P 주위 각의 합 360°, 내각 합 180n−360°=180(n−2)°","mappedTo":"P"}
+  ],
+  "newVisualInformation":["5각형 내부점 연결 예시를 통해 (가)=n과 (다)=n−2의 서로 다른 의미를 구분한다."]
+}
