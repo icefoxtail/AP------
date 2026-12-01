@@ -703,7 +703,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 12번: 원본의 세 꼭짓각 호와 문자식 12y°, 3x+5y°, 9x−3y°를 유지한 이등변삼각형 ABC; AB=AC 등변 눈금 추가. 해설: 밑각이 같으므로 3x+5y=9x−3y, 내각합을 이용해 y=6, x=8, x+y=14.",
     "solutionImageCaption": "팔마중 12번: 원본의 세 꼭짓각 호와 문자식 12y°, 3x+5y°, 9x−3y°를 유지한 이등변삼각형 ABC; AB=AC 등변 눈금 추가. 해설: 밑각이 같으므로 3x+5y=9x−3y, 내각합을 이용해 y=6, x=8, x+y=14.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q12-problem.svg",
+    "imageAlt": "팔마중 12번: 원본의 세 꼭짓각 호와 문자식 12y°, 3x+5y°, 9x−3y°를 유지한 이등변삼각형 ABC; AB=AC 등변 눈금 추가.",
+    "imageCaption": "팔마중 12번: 원본의 세 꼭짓각 호와 문자식 12y°, 3x+5y°, 9x−3y°를 유지한 이등변삼각형 ABC; AB=AC 등변 눈금 추가.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q12-problem.plan.json"
   },
   {
     "id": 13,
@@ -760,7 +765,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q13-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 13번: 직각이등변삼각형 ABC에서 D∈AB, E∈BC, AD=AC, DE⊥AB, CE=8 cm; 대응하는 두 직각·등변 표식. 해설: BD=DE=8 cm인 직각이등변 관계를 이용해 △BDE 넓이=32 cm².",
     "solutionImageCaption": "팔마중 13번: 직각이등변삼각형 ABC에서 D∈AB, E∈BC, AD=AC, DE⊥AB, CE=8 cm; 대응하는 두 직각·등변 표식. 해설: BD=DE=8 cm인 직각이등변 관계를 이용해 △BDE 넓이=32 cm².",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q13-problem.svg",
+    "imageAlt": "팔마중 13번: 직각이등변삼각형 ABC에서 D∈AB, E∈BC, AD=AC, DE⊥AB, CE=8 cm; 대응하는 두 직각·등변 표식.",
+    "imageCaption": "팔마중 13번: 직각이등변삼각형 ABC에서 D∈AB, E∈BC, AD=AC, DE⊥AB, CE=8 cm; 대응하는 두 직각·등변 표식.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q13-problem.plan.json"
   },
   {
     "id": 14,
@@ -816,7 +826,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 14번: A,B,C 공선, AE⊥AC, CD⊥AC, BE⊥BD, BE=BD=13 cm, AE+CD=17 cm의 원본 배치를 반영. 해설: AE=12, CD=5, AB=5이므로 삼각형 ABE의 넓이는 30 cm².",
     "solutionImageCaption": "팔마중 14번: A,B,C 공선, AE⊥AC, CD⊥AC, BE⊥BD, BE=BD=13 cm, AE+CD=17 cm의 원본 배치를 반영. 해설: AE=12, CD=5, AB=5이므로 삼각형 ABE의 넓이는 30 cm².",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q14-problem.svg",
+    "imageAlt": "팔마중 14번: A,B,C 공선, AE⊥AC, CD⊥AC, BE⊥BD, BE=BD=13 cm, AE+CD=17 cm의 원본 배치를 반영.",
+    "imageCaption": "팔마중 14번: A,B,C 공선, AE⊥AC, CD⊥AC, BE⊥BD, BE=BD=13 cm, AE+CD=17 cm의 원본 배치를 반영.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q14-problem.plan.json"
   },
   {
     "id": 15,
@@ -872,7 +887,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 15번: 예각삼각형의 외심 O와 반지름 OA/OB/OC, ∠A=62°, ∠OBA=34°를 표시. 해설: 중심각 BOC=124°, 이등변삼각형 OBC의 밑각 OCB=28°.",
     "solutionImageCaption": "팔마중 15번: 예각삼각형의 외심 O와 반지름 OA/OB/OC, ∠A=62°, ∠OBA=34°를 표시. 해설: 중심각 BOC=124°, 이등변삼각형 OBC의 밑각 OCB=28°.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q15-problem.svg",
+    "imageAlt": "팔마중 15번: 예각삼각형의 외심 O와 반지름 OA/OB/OC, ∠A=62°, ∠OBA=34°를 표시.",
+    "imageCaption": "팔마중 15번: 예각삼각형의 외심 O와 반지름 OA/OB/OC, ∠A=62°, ∠OBA=34°를 표시.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
@@ -986,7 +1006,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q17-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 17번: 예각삼각형 ABC의 외심 O, 삼각형 OBC 내심 I, B/C에서 I로 잇는 이등분선과 ∠A=24°. 해설: 중심각 BOC=48°이고 삼각형 OBC의 내심각 BIC=114°.",
     "solutionImageCaption": "팔마중 17번: 예각삼각형 ABC의 외심 O, 삼각형 OBC 내심 I, B/C에서 I로 잇는 이등분선과 ∠A=24°. 해설: 중심각 BOC=48°이고 삼각형 OBC의 내심각 BIC=114°.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q17-problem.svg",
+    "imageAlt": "팔마중 17번: 예각삼각형 ABC의 외심 O, 삼각형 OBC 내심 I, B/C에서 I로 잇는 이등분선과 ∠A=24°.",
+    "imageCaption": "팔마중 17번: 예각삼각형 ABC의 외심 O, 삼각형 OBC 내심 I, B/C에서 I로 잇는 이등분선과 ∠A=24°.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q17-problem.plan.json"
   },
   {
     "id": 18,
@@ -1042,7 +1067,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q18-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 18번: ∠A=90°인 ABC 외심 D는 BC의 중점, 삼각형 ACD의 외심 E와 반지름 EA/EC/ED. 해설: 중심각 AEC=104°, 이등변삼각형 AEC의 ACE=38°.",
     "solutionImageCaption": "팔마중 18번: ∠A=90°인 ABC 외심 D는 BC의 중점, 삼각형 ACD의 외심 E와 반지름 EA/EC/ED. 해설: 중심각 AEC=104°, 이등변삼각형 AEC의 ACE=38°.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q18-problem.svg",
+    "imageAlt": "팔마중 18번: ∠A=90°인 ABC 외심 D는 BC의 중점, 삼각형 ACD의 외심 E와 반지름 EA/EC/ED.",
+    "imageCaption": "팔마중 18번: ∠A=90°인 ABC 외심 D는 BC의 중점, 삼각형 ACD의 외심 E와 반지름 EA/EC/ED.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -1098,7 +1128,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q19-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 19번: 서로 닮은 두 직각사다리꼴 ABCD/EFGH, 대응 AD∥BC, AB⊥BC, AB6 CD12 EF4, ∠BCD30°. 해설: 닮음비3:2로 HG=8 cm, 대응 각 EHG=150°이며 x+y=158.",
     "solutionImageCaption": "팔마중 19번: 서로 닮은 두 직각사다리꼴 ABCD/EFGH, 대응 AD∥BC, AB⊥BC, AB6 CD12 EF4, ∠BCD30°. 해설: 닮음비3:2로 HG=8 cm, 대응 각 EHG=150°이며 x+y=158.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q19-problem.svg",
+    "imageAlt": "팔마중 19번: 서로 닮은 두 직각사다리꼴 ABCD/EFGH, 대응 AD∥BC, AB⊥BC, AB6 CD12 EF4, ∠BCD30°.",
+    "imageCaption": "팔마중 19번: 서로 닮은 두 직각사다리꼴 ABCD/EFGH, 대응 AD∥BC, AB⊥BC, AB6 CD12 EF4, ∠BCD30°.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q19-problem.plan.json"
   },
   {
     "id": 20,
@@ -1205,7 +1240,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 21번: 분리된 세 직각삼각형 ABC,DEF,PQR의 직각 B/E/Q, 세 빗변 8, EF5, ∠C32°, ∠P58°. 해설: ∠R=32°이므로 ABC≡PQR (RHA).",
     "solutionImageCaption": "팔마중 21번: 분리된 세 직각삼각형 ABC,DEF,PQR의 직각 B/E/Q, 세 빗변 8, EF5, ∠C32°, ∠P58°. 해설: ∠R=32°이므로 ABC≡PQR (RHA).",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q21-problem.svg",
+    "imageAlt": "팔마중 21번: 분리된 세 직각삼각형 ABC,DEF,PQR의 직각 B/E/Q, 세 빗변 8, EF5, ∠C32°, ∠P58°.",
+    "imageCaption": "팔마중 21번: 분리된 세 직각삼각형 ABC,DEF,PQR의 직각 B/E/Q, 세 빗변 8, EF5, ∠C32°, ∠P58°.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q21-problem.plan.json"
   },
   {
     "id": 22,

@@ -162,7 +162,12 @@ window.questionBank = [
     "solutionImageCaption": "해설: 인접각 B=72°, C=108°이고 대각 A=C=108°. 이웃각의 합 180°에서 2t+3t=180°, t=36°.",
     "solutionImageSize": "full",
     "solutionImageScale": 90,
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q03-solution.plan.json",
+    "image": "assets/images/26_신흥중_2학기_중간_중2_유사/q3-problem.svg",
+    "imageAlt": "도형의 점·선·각·길이를 전부 표시. 평행사변형 ABCD; 인접한 각 B:C=2:3.",
+    "imageCaption": "원문 조건 기반 중등 유사 기하 도형: 평행사변형 ABCD; 인접한 각 B:C=2:3.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중2_유사/q03-problem.plan.json"
   },
   {
     "id": 4,
