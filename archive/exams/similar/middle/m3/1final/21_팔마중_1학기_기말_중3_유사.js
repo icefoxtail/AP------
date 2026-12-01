@@ -912,7 +912,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_팔마중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-problem.plan.json",
+    "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "아래로 열린 y=−x²−2x+8의 곡선에서 x축 위 A,B와 y축 위 C를 연결한 삼각형. 교점의 수치 좌표나 넓이는 표시하지 않는다.",
+    "imageCaption": "문제 그림: 포물선과 두 x절편 A,B, y절편 C를 잇는 삼각형 ABC.",
+    "imageSize": "full"
   },
   {
     "id": 21,
