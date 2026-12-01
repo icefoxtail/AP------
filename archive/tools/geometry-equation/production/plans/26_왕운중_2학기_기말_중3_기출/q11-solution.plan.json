@@ -1,15 +1,15 @@
 {
   "capability":"composite-panels-v1",
   "columns":2,
-  "caption":"같은 호 BC와 CD를 보는 원주각은 같다. △ABC와 △AED, △BEC에는 각각 30°와 67.5°의 대응각이 있다.",
-  "accessibilityDescription":"세 삼각형 ABC, AED, BEC를 위아래로 분리해 놓았다. 세 삼각형 모두 30도와 67.5도 각이 대응하므로 AA 닮음이 성립한다. △ADC와 △ABD는 선택되지 않는다.",
+  "caption":"같은 호를 보는 원주각을 이용한다. △ABC, △AED, △BEC의 한 호·두 호로 표시한 두 쌍의 대응각이 같다.",
+  "accessibilityDescription":"세 삼각형 ABC, AED, BEC를 분리하여 놓았다. 한 개의 호로 표시된 각끼리 같고 두 개의 호로 표시된 각끼리 같으므로 두 쌍의 대응각이 각각 같아 AA 닮음이 성립한다. 각의 수치는 원문에 주어지지 않아 표시하지 않는다.",
   "sourceQuote":"$\\widehat{BC}=\\widehat{CD}$일 때",
   "sourceConditions":[
-    {"id":"c1","condition":"호 BC=호 CD이므로 ∠BAC=∠CAD=30°","mappedTo":["p1","p2"]},
-    {"id":"c2","condition":"같은 호 AB를 보는 ∠BCA=∠BDA=67.5°","mappedTo":["p1","p2"]},
-    {"id":"c3","condition":"같은 호 CD를 보는 ∠DBC=∠DAC=30° 및 ∠BCE=∠BCA=67.5°","mappedTo":["p1","p3"]}
+    {"id":"c1","condition":"호 BC=호 CD이므로 ∠BAC=∠CAD","mappedTo":["p1","p2"]},
+    {"id":"c2","condition":"같은 호 AB를 보는 ∠BCA=∠BDA","mappedTo":["p1","p2"]},
+    {"id":"c3","condition":"같은 호 CD를 보는 ∠DBC=∠DAC 및 ∠BCE=∠BCA","mappedTo":["p1","p3"]}
   ],
-  "newVisualInformation":["△ABC, △AED, △BEC를 서로 분리하여 30°·67.5° 두 대응각을 같은 위치에 표시"] ,
+  "newVisualInformation":["△ABC, △AED, △BEC를 서로 분리하여 두 쌍의 대응각을 수치 없이 같은 호 개수로 표시"] ,
   "panels":[
     {
       "caption":{"text":"△ABC (기준)"},
@@ -26,8 +26,8 @@
         "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCA","refs":["C","A"]}],
         "displayPoints":["A","B","C"],
         "planeMarks":{"angles":[
-          {"id":"aA","refs":["B","A","C"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
-          {"id":"aC","refs":["A","C","B"],"value":67.5,"label":"67.5","arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
+          {"id":"aA","refs":["B","A","C"],"value":30,"noLabel":true,"arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"aC","refs":["A","C","B"],"value":67.5,"noLabel":true,"arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
         ]},"coordinateCanvas":{"width":384,"height":330}
       }
     },
@@ -50,8 +50,8 @@
         "displaySegments":[{"id":"sAE","refs":["A","E"]},{"id":"sED","refs":["E","D"]},{"id":"sDA","refs":["D","A"]}],
         "displayPoints":["A","E","D"],
         "planeMarks":{"angles":[
-          {"id":"aA","refs":["E","A","D"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
-          {"id":"aD","refs":["A","D","E"],"value":67.5,"label":"67.5","arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
+          {"id":"aA","refs":["E","A","D"],"value":30,"noLabel":true,"arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"aD","refs":["A","D","E"],"value":67.5,"noLabel":true,"arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
         ]},"coordinateCanvas":{"width":384,"height":330}
       }
     },
@@ -74,8 +74,8 @@
         "displaySegments":[{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sCB","refs":["C","B"]}],
         "displayPoints":["B","E","C"],
         "planeMarks":{"angles":[
-          {"id":"aB","refs":["E","B","C"],"value":30,"label":"30","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
-          {"id":"aC","refs":["B","C","E"],"value":67.5,"label":"67.5","arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
+          {"id":"aB","refs":["E","B","C"],"value":30,"noLabel":true,"arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+          {"id":"aC","refs":["B","C","E"],"value":67.5,"noLabel":true,"arcs":2,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}
         ]},"coordinateCanvas":{"width":384,"height":330}
       }
     }

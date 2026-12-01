@@ -159,6 +159,9 @@ for(const id of expectedPlanIds){
   const targets=new Set();
   for(let j=0;j<(p.panels?.length||0);j++)targets.add(`p${j+1}`);
   const panelPlans=p.panels?.map(x=>x.plan)||[p];
+  if(id===11 && panelPlans.some(pp => (pp.planeMarks?.angles||[]).some(a => a.noLabel !== true))) {
+    throw new Error('q11: source gives no numeric arc angle; schematic values must remain hidden');
+  }
   for(const pp of panelPlans){
     for(const n of pp.mathPlan?.nodes||[])targets.add(n.id);
     for(const n of pp.displaySegments||[])targets.add(n.id);
