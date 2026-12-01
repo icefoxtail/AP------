@@ -481,7 +481,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "9-12-15 직각삼각형 ABC의 직각 꼭짓점 B 근처에서 D, E는 각각 AB, BC의 접점이고 I는 내심이다. D, B, E, I가 만드는 네 변의 길이가 같고 네 각이 직각이다.",
+    "solutionImageCaption": "직각삼각형의 내심 I에서 양쪽 변에 내린 반지름 ID, IE는 모두 3이므로 DBEI가 한 변 3의 정사각형이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_중간_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -952,7 +957,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "가로가 세로의 두 배인 직사각형 ABCD의 위아래 중점 N, M으로 두 정사각형이 생긴다. 두 대각선 교점 P, Q를 이은 MPNQ의 네 변은 같고 네 각은 직각이다.",
+    "solutionImageCaption": "길이 비가 2:1인 직사각형을 두 정사각형으로 나누면 각 정사각형의 대각선이 만나는 점 P, Q와 중점 M, N이 가운데 정사각형을 만든다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -995,6 +1005,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_연향중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "가로 8, 세로 6인 직사각형 ABCD에서 대각선 AC 중점 O를 지나 수직인 선분 PQ가 위아래 변을 만난다. AO는 5, CD는 6, OP는 x로 표시했다.",
+    "solutionImageCaption": "AC의 수직이등분선 PQ가 AC의 중점 O에서 직각으로 만나므로 두 직각삼각형 APO와 ACD가 닮음이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_중간_중2_유사/q21-solution.plan.json"
   }
 ];
