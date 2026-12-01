@@ -1,6 +1,6 @@
 // 2026 팔마중학교 1학년 2학기 2차 정기시험 · 2026-12-01
-// Stage 1: printed stems, options, formulas, tables, and marks only (five source pages).
-// DRAFT ONLY: answers, small-board solutions, visual assets, metadata, and SVG plans follow.
+// Stage 2: printed stems, options, formulas, five AP tables, and fourteen source figure PNGs.
+// DRAFT ONLY: answers, small-board solutions, complete metadata, and SVG plans follow.
 // Pencil calculations and circled answers on the source scans are not transcribed.
 window.examTitle = "26_팔마중_2학기_기말_중1_기출";
 
@@ -19,6 +19,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q2.png",
     content: "다음 그림의 반원 $O$에서 $\\overline{AC}\\parallel\\overline{OD}$이고 $\\angle BOD=30^\\circ$, $\\overset{\\frown}{BD}=6\\,\\mathrm{cm}$일 때, $\\overset{\\frown}{AC}$의 길이를 구하면? (4점)",
     choices: ["$12\\,\\mathrm{cm}$", "$15\\,\\mathrm{cm}$", "$18\\,\\mathrm{cm}$", "$20\\,\\mathrm{cm}$", "$24\\,\\mathrm{cm}$"],
     answer: "", solution: ""
@@ -28,6 +29,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q3.png",
     content: "다음 그림과 같이 한 변의 길이가 $3\\,\\mathrm{cm}$인 정육각형에서 어두운 부분의 넓이를 구하면? (4점)",
     choices: ["$\\dfrac32\\pi\\,\\mathrm{cm}^2$", "$2\\pi\\,\\mathrm{cm}^2$", "$\\dfrac52\\pi\\,\\mathrm{cm}^2$", "$3\\pi\\,\\mathrm{cm}^2$", "$4\\pi\\,\\mathrm{cm}^2$"],
     answer: "", solution: ""
@@ -55,6 +57,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q6.png",
     content: "다음 그림과 같은 직사각형을 직선 $l$을 회전축으로 하여 1회전 시켜 회전체를 만들었다.\n이 회전체의 겉넓이를 구하면? (4점)",
     choices: ["$54\\pi\\,\\mathrm{cm}^2$", "$80\\pi\\,\\mathrm{cm}^2$", "$(32\\pi+48)\\,\\mathrm{cm}^2$", "$96\\pi\\,\\mathrm{cm}^2$", "$(54\\pi+48)\\,\\mathrm{cm}^2$"],
     answer: "", solution: ""
@@ -64,6 +67,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q7.png",
     content: "다음 그림에서 색칠한 부분의 넓이를 구하면? (4점)",
     choices: ["$(16-4\\pi)\\,\\mathrm{cm}^2$", "$(16+4\\pi)\\,\\mathrm{cm}^2$", "$(32-8\\pi)\\,\\mathrm{cm}^2$", "$(32+4\\pi)\\,\\mathrm{cm}^2$", "$(32+8\\pi)\\,\\mathrm{cm}^2$"],
     answer: "", solution: ""
@@ -73,6 +77,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q8.png",
     content: "다음 그림과 같은 직육면체를 세 꼭짓점 $B$, $G$, $D$를 지나는 평면으로 잘랐을 때 생기는 삼각뿔 $G-BCD$의 부피는? (4점)",
     choices: ["$32\\,\\mathrm{cm}^3$", "$36\\,\\mathrm{cm}^3$", "$48\\,\\mathrm{cm}^3$", "$64\\,\\mathrm{cm}^3$", "$96\\,\\mathrm{cm}^3$"],
     answer: "", solution: ""
@@ -82,6 +87,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q9.png",
     content: "다음 그림과 같이 밑면은 한 변의 길이가 $12\\,\\mathrm{cm}$인 정사각형이고, 옆면은 높이가 $14\\,\\mathrm{cm}$인 이등변삼각형인 정사각뿔이 있다. 이 정사각뿔의 겉넓이는? (4점)",
     choices: ["$312\\,\\mathrm{cm}^2$", "$396\\,\\mathrm{cm}^2$", "$456\\,\\mathrm{cm}^2$", "$460\\,\\mathrm{cm}^2$", "$480\\,\\mathrm{cm}^2$"],
     answer: "", solution: ""
@@ -91,6 +97,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q10.png",
     content: "다음 그림은 반지름의 길이가 $6\\,\\mathrm{cm}$인 구의 $\\dfrac14$을 잘라 낸 것이다. 이 입체도형의 겉넓이를 구하면? (4점)",
     choices: ["$108\\pi\\,\\mathrm{cm}^2$", "$120\\pi\\,\\mathrm{cm}^2$", "$144\\pi\\,\\mathrm{cm}^2$", "$196\\pi\\,\\mathrm{cm}^2$", "$288\\pi\\,\\mathrm{cm}^2$"],
     answer: "", solution: ""
@@ -100,6 +107,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q11.png",
     content: "다음 그림과 같이 원기둥 안에 지름의 길이가 $4\\,\\mathrm{cm}$인 공 3개가 꼭 맞게 들어 있다. 이때 원기둥에서 공 3개를 제외한 빈 공간의 부피는? (4점)",
     choices: ["$16\\pi\\,\\mathrm{cm}^3$", "$18\\pi\\,\\mathrm{cm}^3$", "$20\\pi\\,\\mathrm{cm}^3$", "$21\\pi\\,\\mathrm{cm}^3$", "$24\\pi\\,\\mathrm{cm}^3$"],
     answer: "", solution: ""
@@ -109,6 +117,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q12.png",
     content: "다음 그림과 같이 반지름의 길이가 $4\\,\\mathrm{cm}$인 원이 한 변의 길이가 $20\\,\\mathrm{cm}$인 정삼각형의 둘레를 따라 한 바퀴 돌았을 때, 원의 중심이 움직인 거리를 구하면? (5점)",
     choices: ["$(8\\pi+60)\\,\\mathrm{cm}$", "$(\\dfrac{16}3\\pi+60)\\,\\mathrm{cm}$", "$(16\\pi+60)\\,\\mathrm{cm}$", "$(\\dfrac{32}3\\pi+80)\\,\\mathrm{cm}$", "$(8\\pi+80)\\,\\mathrm{cm}$"],
     answer: "", solution: ""
@@ -154,6 +163,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q17.png",
     content: "다음은 어느 동호회 회원 25명이 지난 일주일 동안 걸은 거리를 조사하여 나타낸 히스토그램이다. 이 히스토그램에 대한 설명으로 옳지 않은 것은? (4점)",
     choices: ["계급의 개수는 7개이다.", "계급의 크기는 $10\\,\\mathrm{km}$이다.", "도수가 가장 큰 계급은 $20\\,\\mathrm{km}$ 이상 $30\\,\\mathrm{km}$ 미만이다.", "$30\\,\\mathrm{km}$를 걸은 회원이 속하는 계급의 도수는 4명이다.", "$40\\,\\mathrm{km}$ 이상을 걸은 회원은 전체의 $30\\%$이다."],
     answer: "", solution: ""
@@ -172,6 +182,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q19.png",
     content: "다음은 A, B 두 중학교 학생들이 겨울 방학 동안 읽은 책의 수에 대한 상대도수의 분포를 나타낸 그래프이다. 보기 중 옳은 것을 모두 고른 것은? (4점)\n\n[보기]\nㄱ. A 중학교 학생 수와 B 중학교 학생 수는 같다.\nㄴ. A, B 두 중학교에서 6권 이상 8권 미만인 계급의 도수는 같다.\nㄷ. B 중학교에서 책을 10권 이상 읽은 학생은 전체의 25%이다.\nㄹ. 책을 8권 이상 10권 미만 읽은 학생 수는 A 중학교보다 B 중학교가 더 많다.",
     choices: ["ㄱ", "ㄷ", "ㄱ, ㄷ", "ㄴ, ㄹ", "ㄴ, ㄷ, ㄹ"],
     answer: "", solution: ""
@@ -181,6 +192,7 @@ window.questionBank = [
     questionType: "객관식", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q20.png",
     content: "다음 그래프는 동전 쌓기 대회에 참가한 학생 50명의 기록을 조사하여 나타낸 상대도수의 그래프에서 일부가 찢어진 것이다. 기록이 $45\\,\\mathrm{cm}$ 이상인 학생이 전체의 $30\\%$일 때, 기록이 $40\\,\\mathrm{cm}$ 이상 $45\\,\\mathrm{cm}$ 미만인 학생 수를 구하면? (5점)",
     choices: ["6명", "9명", "11명", "13명", "15명"],
     answer: "", solution: ""
@@ -190,6 +202,7 @@ window.questionBank = [
     questionType: "서술형", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q21.png",
     content: "서술형 1. 다음 그림과 같은 원뿔의 전개도에서 부채꼴의 중심각의 크기를 구하고 그 풀이과정을 서술하시오. (5점, 부분점수 있음)",
     choices: [], answer: "", solution: ""
   },
@@ -198,6 +211,7 @@ window.questionBank = [
     questionType: "서술형", standardCourse: "중1 수학",
     category: "", standardUnitKey: "", standardUnit: "", subUnitKey: "", subUnit: "",
     layoutTag: "grid", wide: false, tags: [],
+    image: "assets/images/26_팔마중_2학기_기말_중1_기출/q22.png",
     content: "서술형 2. 원뿔 모양의 그릇 A에 물을 가득 채운 후 비어 있는 원기둥 모양의 그릇 B에 모두 부었더니 다음 그림과 같았다. 이때 $x$의 값을 구하고 그 풀이과정을 서술하시오. (단, 그릇의 두께는 무시한다.) (5점, 부분점수 있음)",
     choices: [], answer: "", solution: ""
   },
