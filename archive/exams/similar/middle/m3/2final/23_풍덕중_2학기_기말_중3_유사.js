@@ -1161,12 +1161,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079-S2P-5150",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q23-solution.svg",
     "solutionImageAlt": "제23번 풀이. 호 CD의 중심각 30°, 반지름 12, AB와 반지름이 같아 AQB=30°.",
     "solutionImageCaption": "호 CD의 중심각 30°, 반지름 12, AB와 반지름이 같아 AQB=30°.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q23-solution.plan.json",
+    "image": "assets/images/23_풍덕중_2학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "현 AB=12, 부채꼴 COD의 넓이 12π, 원주각 CPD=15°를 표시하고 미지각 AQB=x만 기록한다.",
+    "imageCaption": "현 AB=12, 부채꼴 COD의 넓이 12π, 원주각 CPD=15°를 표시하고 미지각 AQB=x만 기록한다.",
+    "imageSize": "full"
   },
   {
     "id": 24,
