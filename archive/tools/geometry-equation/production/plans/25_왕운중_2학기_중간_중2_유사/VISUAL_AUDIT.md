@@ -86,3 +86,8 @@
 - 기존 q04-P/S plan 2개 유지, 신규 q06-S(동일 기울기 6/5의 두 직선과 y절편 이동) 및 q23-S(직선 l,m의 교점) **2개 추가**. 이 시험지 PLAN_REVIEW 17축 중 작성 4, **잔여 13축**.
 - 현행 JS `add26febab59952fe5fc644271eac1611ece5cfc` 원문 인용·필드 매핑 정적 확인. q06-S는 절편 -2/5→2의 이동량 12/5와 두 기울기 6/5 일치, q23-S는 l:y=x/2+2, m:y=3x−2의 교점 (8/5,14/5)를 별도 산술 검산.
 - 기존 q22 A–P–Q–C 순서는 변함없이 보존. 공식 shallow/full lint·비렌더 테스트·출력 패리티·로컬 정규 Git diff는 **ENV_BLOCKED / NOT_RUN**(허용된 현행 Git checkout/의존성 없음). Draft·미병합 유지, 기존 거절·취소된 접근 재시도·우회 없음.
+
+### 후속 도형 2축 추가 (2026-12-01)
+
+- q07-S: `POLAR_POINT`로 ∠ADC=60°가 되게 삼각형 ADC를 만들고 BD=DC=AC=11, B·C각 30°를 독립 좌표 검산. q08-S: A(0,0), B(-7,9), C(9,7)의 직각이등변 삼각형에서 직선 l에 수선발 D(-7,0), E(9,0)를 작도하여 BD=9, CE=7, AD=7, AE=9, DE=16을 검산. 두 문항 모두 공식 `construction-spike-v1` production JSON 작성.
+- 이 시험지 작성 **6/17축**, 잔여 **11축**. 기존 q22 A–P–Q–C 원본 점 순서 보존. 현행 lint·비렌더·출력 패리티·정규 Git diff는 `ENV_BLOCKED / NOT_RUN`. Draft 유지.

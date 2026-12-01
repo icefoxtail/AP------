@@ -72,3 +72,8 @@
 - q06-P 및 q06-S 공식 `multi-curve-figure-v1` JSON **2개 신규 작성**. 기존 q04 등 다른 파일은 그대로 보존. 이 시험지 PLAN_REVIEW 14축 중 작성 2, **잔여 12축**.
 - 현행 JS `fce22a796f9fcf5d48cd22822062cad3d7576525`에서 발문·해설 원문 연속 인용 및 실제 필드 매핑을 개별 확인. 수학: y=6−x와 y=2x−6의 교점 (4,2), 두 y절편 6과 −6, 넓이 12×4/2=24 정적 재검산. P에는 교점 좌표·넓이 답을 직접 표시하지 않음.
 - 공식 shallow/full lint·비렌더 테스트·출력 표식 패리티·로컬 `git diff --check` 및 cached diff는 허용된 현행 Git checkout·의존성 부재로 **ENV_BLOCKED / NOT_RUN**. 기존 거절·취소된 접근 재시도/우회 없음. 원격 JSON 필드·원문·수학 정적 검토를 공식 PASS로 바꾸어 기록하지 않음. Draft·미병합 유지.
+
+### 후속 도형 1축 추가 (2026-12-01)
+
+- q07-S `construction-spike-v1`/`PLANE_FIGURE_v1` plan 1개 추가. 축의 방향은 예시 좌표로 두되 수선발 A,B를 `PERPENDICULAR_THROUGH`·`LINE_INTERSECTION`으로 계산하게 했다. 독립 좌표 검산 OA=OB=4, PA=PB=3, OP=5, 직각 A/B 및 두 예각 동일 확인. S 축에서만 RHA·등거리 표현.
+- 이 시험지 작성 **3/14축**, 잔여 **11축**. 공식 shallow/full lint·비렌더 테스트·렌더 결과 및 정규 Git diff `ENV_BLOCKED / NOT_RUN`. 기존 Draft 유지.
