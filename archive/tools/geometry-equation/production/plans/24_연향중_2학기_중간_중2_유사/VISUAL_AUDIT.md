@@ -1,5 +1,15 @@
 # 2024 연향중 중2 2학기 중간 유사 — 발문 P / 해설 S 전축 감사 (2026-12-01, PLAN_ONLY 원격 DRAFT)
 
+## 2026-12-01 후속 공식 plan 작성 (Draft 유지)
+
+- 추가된 공식 production plan 2개: `q17-problem.plan.json` (원격 blob `32645a42c76f37f99200d05ec12a990057c081e8`), `q16-solution.plan.json` (blob `ac43a33be1e56f44cf1eb43f201f4831fa24722b`). 기존 19 PLAN_REVIEW축 중 2축 작성, 17축 미작성. 아래의 '공식 JSON 0개'는 최초 감사 시점의 기록이다.
+- q17-P: A=(4,√20), B=(0,0), C=(9,0), H=BC 위 A의 수선발로 작도. BH=4, HC=5, AB⊥AC 내적 0을 독립 검산. 주어진 관계만 표시하고 AB=6 정답 수치는 문제 그림에 표시하지 않음.
+- q16-S: 직사각형 A(0,0), B(0,9), C(12,9), D(12,0), O=AC 중점. O에서 AC에 수직인 직선과 AD/BC 교점 P/Q를 엔진 연산으로 정의. O=(6,9/2), P=(75/8,0), Q=(21/8,9), AO=15/2, BC=12, AP=75/8 및 닮음비 5/8 독립 검산.
+- 두 plan 원문 연속 인용 10/10, 실제 `mappedTo` 경로 18/18, 이름 중복 0, `newVisualInformation` 2/2 정적 확인. 원격 UTF-8 readback 2/2 exact. 이는 현행 공식 lint·수학 엔진·렌더·DRAWN_FEATURE_PARITY의 PASS가 아니다.
+- **ENV_BLOCKED / NOT_RUN**: 현재 세션 작업 폴더에 Git checkout이 없고 `/workspace/.git`은 빈 디렉터리이며 로컬 `gh` 인증도 없다. 작업용 기존 Git checkout이 확인되지 않았으므로 공식 shallow/full plan-lint, 관련 비렌더 Node 테스트, `git diff --check`·`--cached --check`, 출력 observer와 DRAWN_FEATURE_PARITY는 실행하지 않았다. 앞서 거절·취소된 checkout 복원은 재시도하거나 우회하지 않음. 해당 단계의 검증·CI·충돌·병합 조건 충족 전까지 Draft 유지.
+- #956 EVIDENCE_DEBT, #4032 왕운중 q22 A–P–Q–C, 다른 Draft·OPEN·WIP 보존. 엔진·JS·SVG/PNG·렌더·화면·인쇄·배포 미변경.
+
+
 - 정확한 원문: `archive/exams/similar/middle/m2/2mid/24_연향중_2학기_중간_중2_유사.js`; Git blob `9451544bb6c1ba5a332c85c46c2f2704241816ab`; 기준 원격 `main ed008d546c1c10d391c8a5dfb8fe1da4035f7fab`.
 - `window.questionBank` **23문항 / 46축**, qid 연속, 전 문항 `standardCourse=중2`, `curriculum=2015`, 정답·해설 누락 0; 원문·정답·JS·자산을 수정하지 않음.
 - JS의 P SVG `13`개 원격 파일 **13/13 존재**, 루트 `<svg>`, `role="img"`, `aria-labelledby`, `<title>`, `<desc>`, 고유 ID 및 닫는 태그의 **원격 원문 문자열 검사 PASS**. 독립 XML parse, 개별 선·점·마크 실재, `DRAWN_FEATURE_PARITY`와 DOM 유사 렌더는 **NOT_RUN**. S SVG 참조 **0**.
