@@ -616,7 +616,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "코사인곡선과 탄젠트 함수의 서로 다른 세 점근선 x=π/4, 7π/12, 11π/12이 만나며 각각 다른 세 y값을 만든다.",
+    "solutionImageCaption": "y=2cos2x+1과 tan(3x−π/4)의 세 대표 수직점근선이 만나는 높이",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
