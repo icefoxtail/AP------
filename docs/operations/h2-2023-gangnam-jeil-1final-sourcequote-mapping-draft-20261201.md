@@ -146,3 +146,14 @@
 - 승인된 현재 작업용 Git 체크아웃은 없음. 읽기 전용으로 발견한 과거 체크아웃은 `main=a38e737a48ea99a76ff915efb4ca12c7fce28a73`이며 origin/main 대비 현저히 오래되고 해당 경로 AUTHOR_GUIDE.md·plan-lint.cjs가 없음. 이전 거절된 복원은 시도하지 않았다.
 - **공식 shallow/full lint, 관련 비렌더 테스트, 현행 엔진 관측, 정규 `git diff --check`/`git diff --cached --check` = NOT_RUN (현행 Git 객체·공식 의존 체크아웃 부재)**. 렌더·복구·SVG/PNG 생성·JS 연결·학생 화면·인쇄·배포 = NOT_RUN (사용자 금지). 필수 조건 미충족으로 Draft 유지, Ready/병합/main post-merge SHA = NOT_RUN.
 - 기존 #956 `EVIDENCE_DEBT`, 강남 q09 `CONTENT_CONFLICT_SOURCE`, 기타 `ENGINE_CAPABILITY_PENDING` 및 #4031 q04-S PARTIAL, 타 Draft·WIP·OPEN 보존.
+
+---
+
+### 2026-12-01 후속 의미역할 정정 — 공식 렌더 데이터 불변
+
+- 제일고 **q02-S**: 사인법칙으로 산출된 AC=2√6 길이 라벨 `lAC`의 `factRole`을 `GIVEN` → `DERIVED_INTERMEDIATE`로 교정했다. BC=6과 A/B각은 원문 GIVEN 유지.
+- 제일고 **q06-S**: 사인법칙으로 전환한 대표 변 길이 비율 `lAB=1`, `lAC=3`, `lBC=2√3`의 3개 역할을 `DERIVED_INTERMEDIATE`로 교정했다. 발문에서 주어진 것은 세 각의 **사인비**이며 변 길이 자체가 아니다.
+- 제일고 **q08-S**: 피타고라스 정리로 구한 `lAC=5`만 `DERIVED_INTERMEDIATE`로 교정했다. 원문 최단거리 13, 모선 12는 GIVEN, CB=7은 기존 파생 역할을 유지.
+- 제일고 **q10-S**: 코사인법칙으로 구한 `lBD=2√14`, `lCD=√14`과 각 `aD`의 3개 역할을 `DERIVED_INTERMEDIATE`로 교정했다. 원문 BC=2√7, 반지름 4는 GIVEN 유지. 기존 수치 각 라벨은 변경하지 않았다.
+- 이상 **4 plan / 8 factRole**만 변경했다. 좌표·기하 구성·표시 수치·caption·sourceQuote·mappedTo·newVisualInformation 및 원본 JS/이미지/엔진 무변경. 변경 전후 JSON 파싱, 역할 대상 8개, 나머지 깊은 객체 동일성 **정적 PASS**. 해당 PR의 현행 14 plan에 대해 sourceQuote 발문 포함 및 12~40자 **14/14**, mappedTo 실제 필드 **61/61**, 새 그림 설명 **14/14**를 독립 정적 확인했다.
+- 강남 q06-P·q21-P/S의 **STATIC_PARTIAL 3 및 q09 CONTENT_CONFLICT_SOURCE** 그대로 OPEN. 관련 공식 shallow/full lint·비렌더·정규 Git diff·렌더는 현행 허용된 작업환경 객체/의존성 부족으로 **NOT_RUN**; 이전 PASS를 이번 수정의 PASS로 재사용하지 않는다. **Draft 유지**, Ready·병합·main SHA **NOT_RUN**.
