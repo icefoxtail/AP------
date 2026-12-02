@@ -40,9 +40,28 @@
   "accessibilityDescription": "흰 공 3개, 검은 공 5개에서 동전 앞면 3개 추출과 뒷면 4개 추출을 구분하고, 두 분기의 흰 공 2개 확률을 보여 주는 수형도.",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "흰 공 3개, 검은 공 5개; 앞면이면 3개, 뒷면이면 4개를 뽑아 흰 공이 정확히 2개일 확률.",
-      "mappedTo": "chart.root.children"
+      "id": "source",
+      "condition": "꺼낸 공 중 흰 공이 정확히 $2$개일 확률은?",
+      "mappedTo": [
+        "chart.root.children.0.children.0",
+        "chart.root.children.1.children.0"
+      ]
+    },
+    {
+      "id": "coin",
+      "condition": "공정한 동전 앞면 3개 추출, 뒷면 4개 추출.",
+      "mappedTo": [
+        "chart.root.children.0.p",
+        "chart.root.children.1.p"
+      ]
+    },
+    {
+      "id": "branches",
+      "condition": "흰 공 2개 조건부확률 15/56, 3/7과 여사건 41/56, 4/7.",
+      "mappedTo": [
+        "chart.root.children.0.children",
+        "chart.root.children.1.children"
+      ]
     }
   ],
   "newVisualInformation": [

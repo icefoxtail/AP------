@@ -248,7 +248,9 @@
     "width": 470,
     "height": 470
   },
-  "hiddenPointNames": ["O"],
+  "hiddenPointNames": [
+    "O"
+  ],
   "hiddenPointStyle": "NONE",
   "caption": "정육각형 ABCDEF의 A·B·C에서 ∠ABC=120°인 둔각 예시를 표시했다. A가 고정된 10개 삼각형 중 직각 6개, 예각 ACE 1개를 제외하면 둔각 3개이므로 확률은 3/10이다.",
   "newVisualInformation": [
@@ -257,9 +259,29 @@
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "원 위에 여섯 점 $A,B,C,D,E,F$가 시계 방향으로 같은 간격으로 있다. 공정한 주사위를 두 번 던져 얻은 눈을 $a,b$라 한다. $A$에서 시계 방향으로 $a$칸 이동한 점을 $P$, 이어서 시계 방향으로 $b$칸 이동한 점을 $Q$라 하자. $A,P,Q$가 서로 다른 세 점이라는 조건하에 삼각형 $APQ$가 둔각삼각형일 확률은? [4.7점]",
-      "mappedTo": "mathPlan.nodes,displaySegments,planeMarks"
+      "id": "circle",
+      "condition": "원 위의 A~F는 60도 간격으로 시계 방향에 배열된다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displayPoints"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "세 연속 점 A,B,C에서 ABC의 원주각은 120도이다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.angles.0"
+      ]
+    },
+    {
+      "id": "example",
+      "condition": "둔각인 예시 ABC를 표시한다. 모든 둔각 삼각형을 그린 것은 아니다.",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.angles.0"
+      ]
     }
   ],
   "accessibilityDescription": "시계 방향 A부터 F까지 표시된 원에서 A, B, C가 만드는 둔각 120도를 호로 표시한 해설 그림."

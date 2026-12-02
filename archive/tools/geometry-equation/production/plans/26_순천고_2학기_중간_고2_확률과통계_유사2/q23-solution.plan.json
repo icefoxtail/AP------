@@ -40,8 +40,26 @@
   "sourceConditions": [
     {
       "id": "source",
-      "condition": "서답형 3. (서술형) 다섯 개의 문 중 하나 뒤에 상품이 있고 나머지 네 개 뒤에는 빈 상자가 있다. 참가자가 한 문을 고른 뒤 상품의 위치를 아는 사회자가 고르지 않은 네 문 중 반드시 빈 문 두 개를 열어 보인다. 참가자는 처음 문을 유지하거나, 아직 닫혀 있는 나머지 두 문 중 하나를 무작위로 골라 바꿀 수 있다. 처음 선택을 유지할 때와 바꿀 때의 당첨 확률을 각각 구하고, 확률의 곱셈정리를 이용해 더 유리한 선택을 설명하시오. (단, 상품 위치와 최초 선택은 다섯 문에 대하여 동일하게 가능하다.) [부분 점수 있음, 5점]",
-      "mappedTo": "chart.root.children"
+      "condition": "남은 두 문 중 무작위로 하나를 택하므로",
+      "mappedTo": [
+        "chart.root.children"
+      ]
+    },
+    {
+      "id": "initial",
+      "condition": "다섯 문 중 최초 상품 1/5, 빈 문 4/5.",
+      "mappedTo": [
+        "chart.root.children.0.p",
+        "chart.root.children.1.p"
+      ]
+    },
+    {
+      "id": "switch",
+      "condition": "상품 선택 뒤 교체 실패 1, 빈 문 선택 뒤 두 문 중 무작위 교체 성공/실패 각각 1/2.",
+      "mappedTo": [
+        "chart.root.children.0.children",
+        "chart.root.children.1.children"
+      ]
     }
   ]
 }

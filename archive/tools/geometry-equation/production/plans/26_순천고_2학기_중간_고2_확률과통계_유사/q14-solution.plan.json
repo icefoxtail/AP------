@@ -5,13 +5,35 @@
   "sourceQuote": "최단 경로에서는 오른쪽으로 5번, 위쪽으로 5번 이동한다.",
   "sourceConditions": [
     {
-      "id": "q14",
-      "condition": "최단 경로는 오른쪽 5번과 위쪽 5번이며, C를 지나는 경로는 처음 세 번 위로 가는 경우뿐이다.",
-      "mappedTo": "lattice.grid,lattice.points,lattice.forbidden,lattice.counts"
+      "id": "grid",
+      "condition": "5×5 도로망에서 C=(0,3).",
+      "mappedTo": [
+        "lattice.grid",
+        "lattice.points",
+        "lattice.from",
+        "lattice.to"
+      ]
+    },
+    {
+      "id": "avoid",
+      "condition": "C로 진입하는 아래쪽 도로 한 개를 금지한다.",
+      "mappedTo": [
+        "lattice.forbidden"
+      ]
+    },
+    {
+      "id": "counts",
+      "condition": "전체 252개, C 경유 21개, 회피 231개.",
+      "mappedTo": [
+        "lattice.counts",
+        "lattice.forbidden",
+        "lattice.to"
+      ]
     }
   ],
   "newVisualInformation": [
-    "A(0,0), B(5,5), C(0,3)을 서로 다른 격자 교점으로 표시"
+    "A(0,0), B(5,5), C(0,3)을 서로 다른 격자 교점으로 표시",
+    "C 진입 간선 차단 및 B에서 누적 경로 231 표시"
   ],
   "lattice": {
     "grid": {

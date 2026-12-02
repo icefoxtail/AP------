@@ -1,13 +1,28 @@
 {
   "capability": "lattice-path-figure-v1",
-  "caption": "왼쪽 아래 A에서 오른쪽 위 B로 가는 5×5 도로망과 왼쪽 변의 C(0,3).",
+  "caption": "5×5 도로망과 왼쪽 아래 A, 오른쪽 위 B, 왼쪽 변의 C.",
   "accessibilityDescription": "오른쪽과 위쪽으로 이동하는 5×5 도로망. A는 왼쪽 아래, B는 오른쪽 위, C는 왼쪽 변에서 위로 세 칸이다.",
   "sourceQuote": "최단 거리로 이동할 때 왼쪽 변의 교점",
   "sourceConditions": [
     {
-      "id": "q14",
-      "condition": "가로 $5$칸, 세로 $5$칸인 직사각형 도로망에서 왼쪽 아래 교점을 $A=(0,0)$, 오른쪽 위 교점을 $B=(5,5)$라 하자. $A$에서 $B$까지 최단 거리로 이동할 때 왼쪽 변의 교점 $C=(0,3)$을 지나지 않는 경로의 수는? (각 좌표는 왼쪽·아래에서부터 센 격자 칸 수이다.) [4.3점]",
-      "mappedTo": "lattice.grid,lattice.points"
+      "id": "grid",
+      "condition": "5×5 도로망, A(0,0), B(5,5), 왼쪽 변 C(0,3).",
+      "mappedTo": [
+        "lattice.grid",
+        "lattice.points.A",
+        "lattice.points.B",
+        "lattice.points.C"
+      ]
+    },
+    {
+      "id": "surface",
+      "condition": "문제축에는 경로 수를 표시하지 않고 시작점과 끝점만 지정한다.",
+      "mappedTo": [
+        "lattice.from",
+        "lattice.to",
+        "lattice.counts",
+        "lattice.hideTargetCount"
+      ]
     }
   ],
   "newVisualInformation": [
