@@ -808,7 +808,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "시간 t에 따른 높이 h의 포물선 그래프와 최대점 (3,45)를 나타낸다.",
+    "solutionImageCaption": "해설: 높이 h=-5(t-3)²+45의 꼭짓점은 (3,45)이므로 최고 높이는 45m이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
