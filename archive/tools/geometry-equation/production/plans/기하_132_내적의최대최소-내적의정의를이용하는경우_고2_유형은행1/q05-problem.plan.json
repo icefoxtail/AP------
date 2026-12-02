@@ -137,7 +137,7 @@
   ],
   "coordinateCanvas": {
     "width": 720,
-    "height": 550
+    "height": 600
   },
   "caption": "중심 O·반지름 3인 원의 길이 4 현 AB 및 움직이는 원주점 P",
   "accessibilityDescription": "중심 O가 표시된 반지름 3의 원에서 가로 현 AB의 길이가 4이다. 원주 위에 대표 P가 놓이며 최대점을 따로 표시하지 않는다.",
@@ -158,7 +158,7 @@
         "A",
         "B",
         "sAB",
-        "dAB"
+        "planeMarks.callouts[0].dimensions[0]"
       ]
     },
     {
@@ -179,15 +179,6 @@
   "planeMarks": {
     "dimensions": [
       {
-        "id": "dAB",
-        "from": "A",
-        "to": "B",
-        "label": "4",
-        "side": "ABOVE",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "dOA",
         "from": "O",
         "to": "A",
@@ -195,6 +186,29 @@
         "side": "LEFT",
         "style": "BAR",
         "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "cAB",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "B"
+        ],
+        "at": "ABOVE",
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dABc",
+            "from": "A",
+            "to": "B",
+            "label": "4",
+            "side": "ABOVE",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

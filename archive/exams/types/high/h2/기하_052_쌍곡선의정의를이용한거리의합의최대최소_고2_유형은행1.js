@@ -243,6 +243,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_052_쌍곡선의정의를이용한거리의합의최대최소_고2_유형은행1/q5-problem.svg",
+    "imageAlt": "초점 F,F′을 가진 쌍곡선과 중심 A(0,3), 반지름 1인 원 C가 있다. 제1사분면의 쌍곡선 위 P와 원 위 Q를 잇는 선분 PQ, P와 왼쪽 초점을 잇는 PF′가 있다. 원의 반지름 AQ에는 1이 표시된다.",
+    "imageCaption": "주축 길이 4인 쌍곡선 위 P와 A(0,3) 중심 반지름 1인 원 C 위 Q를 연결한 최소거리 도식",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_052_쌍곡선의정의를이용한거리의합의최대최소_고2_유형은행1/q05-problem.plan.json"
   }
 ];
