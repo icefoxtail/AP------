@@ -413,7 +413,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_풍덕중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q09-problem.plan.json",
+    "image": "assets/images/17_풍덕중_1학기_기말_중3_유사/q9-problem.svg",
+    "imageAlt": "아래로 열린 포물선의 꼭짓점은 원점이고, 곡선은 점 (3,-6)을 지난다.",
+    "imageCaption": "원점을 꼭짓점으로 하고 점 (3,-6)을 지나는 아래로 열린 포물선을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 10,
@@ -1082,12 +1086,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q24-problem.plan.json",
     "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_유사/q24-solution.svg",
     "solutionImageAlt": "꼭짓점 (2,-3)에서 왼쪽으로 2만큼 이동한 y절편 높이가 1이므로 이차항 계수는 1이다.",
     "solutionImageCaption": "해설: a=1이므로 (x-2)²-3=x²-4x+1.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q24-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q24-solution.plan.json",
+    "image": "assets/images/17_풍덕중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점은 (2,-3)이고 y축과는 (0,1)에서 만난다.",
+    "imageCaption": "꼭짓점 (2,-3)과 y절편 (0,1)을 지나는 위로 열린 포물선이다.",
+    "imageSize": "full"
   },
   {
     "id": 25,

@@ -1,17 +1,60 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "multi-curve-figure-v1",
   "graphPlan": {
-    "family": "polynomial", "coefficients": ["0", "0", "-2/3"],
-    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-4, 4], "viewport": [-4.5, 4.5, -12, 2],
-    "requiredPoints": [{"id": "O", "x": 0, "y": 0}, {"id": "P", "x": 3, "y": -6}],
-    "axisTickValues": {"x": [3], "y": [-6]}
+    "family": "multi-curve",
+    "viewport": [
+      -4.5,
+      4.5,
+      -12,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2/3"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "hideLabel": true
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "-6",
+          "coordinates": true
+        }
+      ]
+    }
   },
-  "caption": "문제: 원점을 꼭짓점으로 하고 (3,-6)을 통과하는 아래쪽 포물선. 식은 표시하지 않는다.",
-  "accessibilityDescription": "원점 O를 꼭짓점으로 아래로 열린 포물선이 제4사분면의 점 (3,-6)을 지난다. 계수 값은 그림에 쓰지 않는다.",
+  "caption": "원점을 꼭짓점으로 하고 점 (3,-6)을 지나는 아래로 열린 포물선을 나타낸다.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점은 원점이고, 곡선은 점 (3,-6)을 지난다.",
   "sourceQuote": "원점을 꼭짓점으로 하고 점 $(3, -6)$을 지나는 포물선",
   "sourceConditions": [
-    {"id": "vertex", "condition": "꼭짓점이 O=(0,0)", "mappedTo": ["graphPlan.requiredPoints[0]"]},
-    {"id": "point", "condition": "(3,-6)을 지나는 아래쪽 포물선", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.coefficients"]}
+    {
+      "id": "vertex",
+      "condition": "원점 O가 꼭짓점",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "point",
+      "condition": "포물선이 (3,-6)을 지남",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
   ],
-  "newVisualInformation": ["원점에 접하는 아래쪽 포물선과 알려진 점의 상대적 배치"]
+  "newVisualInformation": [
+    "원점에 접하는 아래쪽 포물선과 알려진 점의 상대적 배치"
+  ]
 }
