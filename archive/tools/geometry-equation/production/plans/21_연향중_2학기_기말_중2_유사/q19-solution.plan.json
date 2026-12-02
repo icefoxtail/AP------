@@ -1,0 +1,336 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "18"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "36"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Gp",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "N",
+    "G",
+    "Gp"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMD",
+      "refs": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "id": "sDN",
+      "refs": [
+        "D",
+        "N"
+      ]
+    },
+    {
+      "id": "sNC",
+      "refs": [
+        "N",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sGM",
+      "refs": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "id": "sAGp",
+      "refs": [
+        "A",
+        "Gp"
+      ]
+    },
+    {
+      "id": "sGpN",
+      "refs": [
+        "Gp",
+        "N"
+      ]
+    },
+    {
+      "id": "sGGp",
+      "refs": [
+        "G",
+        "Gp"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "left",
+        "count": 1,
+        "segments": [
+          "sBM",
+          "sMD"
+        ]
+      },
+      {
+        "id": "right",
+        "count": 2,
+        "segments": [
+          "sDN",
+          "sNC"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "par",
+        "count": 1,
+        "segments": [
+          "sGGp",
+          "sMD"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "value": 36,
+        "label": "36",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "GIVEN",
+        "unit": "cm"
+      },
+      {
+        "id": "dMN",
+        "from": "M",
+        "to": "N",
+        "value": 18,
+        "label": "18",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dGGp",
+        "from": "G",
+        "to": "Gp",
+        "value": 12,
+        "label": "12",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "두 중선의 무게중심을 연결해 MN=18과 GG′=12의 닮음 관계를 나타낸다.",
+  "accessibilityDescription": "두 중선의 무게중심을 연결해 MN=18과 GG′=12의 닮음 관계를 나타낸다. M,N은 BD,DC의 중점이고 G,G′는 각 삼각형의 무게중심이다. BC=36, MN=18, GG′=12 및 평행 관계를 표시한다.",
+  "sourceQuote": "서술형 1. 삼각형 $ABC$에서 변 $BC$ 위의 한 점을 $D",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "M,N은 BD,DC의 중점이고 G,G′는 각 삼각형의 무게중심이다.",
+      "sourceQuote": "선분 $BD$의 중점을 $M$, 선분 $DC$의 중점을 $N$이라",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "BC=36, MN=18, GG′=12 및 평행 관계를 표시한다.",
+      "sourceQuote": "\\text{SAS 닮음}) \\\\  \n\\overline{GG'} :",
+      "mappedTo": [
+        "planeMarks.dimensions",
+        "planeMarks.parallels[0]",
+        "displaySegments[11]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "M,N은 BD,DC의 중점이고 G,G′는 각 삼각형의 무게중심이다.",
+    "BC=36, MN=18, GG′=12 및 평행 관계를 표시한다."
+  ],
+  "pointNames": {
+    "Gp": "G'"
+  }
+}
