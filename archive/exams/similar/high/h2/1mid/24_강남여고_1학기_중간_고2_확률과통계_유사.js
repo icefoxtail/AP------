@@ -487,7 +487,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-001",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/24_강남여고_1학기_중간_고2_확률과통계_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_중간_고2_확률과통계_유사/q11-problem.plan.json",
+    "image": "assets/images/24_강남여고_1학기_중간_고2_확률과통계_유사/q11-problem.svg",
+    "imageAlt": "왼쪽은 다섯 변을 가진 정오각형 책상으로 변마다 두 자리씩 모두 열 자리, 오른쪽은 네 변을 가진 정사각형 탁자로 변마다 두 자리씩 모두 여덟 자리를 빈 원으로 표시한다. 학생의 실제 배치나 경우의 수는 밝히지 않는다.",
+    "imageCaption": "정오각형 책상의 다섯 변과 정사각형 책상의 네 변 각각에 빈자리 두 개씩 놓인 좌석 배치를 비교한다.",
+    "imageSize": "full"
   },
   {
     "id": 12,

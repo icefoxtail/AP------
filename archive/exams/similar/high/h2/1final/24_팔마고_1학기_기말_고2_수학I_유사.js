@@ -401,7 +401,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q9-solution.svg",
+    "solutionImageAlt": "사인함수의 진폭이 4이고 π/9만큼 오른쪽으로 이동한 곡선의 극대와 극소 및 가로축의 π 눈금이 보인다.",
+    "solutionImageCaption": "진폭 4, 주기 2π/3, x축 양의 방향 π/9만큼 이동한 y=4sin(3x−π/3)",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -489,7 +494,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "코사인 곡선 세 주기와 높이 −1/5의 수평선이 여섯 점에서 교차하며 각 주기마다 두 점은 대칭이다.",
+    "solutionImageCaption": "0≤x<2π에서 y=cos3x와 y=−1/5가 세 주기에 걸쳐 여섯 번 만난다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
