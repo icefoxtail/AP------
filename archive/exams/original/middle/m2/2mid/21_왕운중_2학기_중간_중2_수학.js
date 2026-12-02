@@ -978,7 +978,13 @@ window.examData = {
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "primaryMethod": "대변 등식 후 마름모 판정",
-    "decisiveStep": "대변 등식으로x=2를 얻고 이웃변이 모두4임을 확인하여 대각선의 수직을 결론낸다."
+    "decisiveStep": "대변 등식으로x=2를 얻고 이웃변이 모두4임을 확인하여 대각선의 수직을 결론낸다.",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중2_수학/q22-solution.svg",
+    "solutionImageAlt": "사각형 ABCD의 마주 보는 변은 서로 평행하고 네 변에 같은 길이 눈금이 있으며 두 대각선은 O에서 직각으로 교차한다.",
+    "solutionImageCaption": "x=2로 이웃한 변 4가 같아진 평행사변형은 마름모, 대각선 교차각은 90°",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_중간_중2_수학/q22-solution.plan.json"
   },
   {
     "id": 23,
