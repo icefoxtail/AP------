@@ -767,7 +767,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q14",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q14-solution.svg",
+    "solutionImageAlt": "절댓값 유리함수의 두 가지, 수직점근선 x=−2, 수평 비교선 y=2·3, 해당 교점과 원점을 표시한다.",
+    "solutionImageCaption": "f(x)=|−3x/(x+2)|는 x=−2에서 정의되지 않는다. 수평선 y=2와의 교점은 x=−4/5, 4이고 y=3과는 x=−1에서만 만난다. y=0은 원점만 지난다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1189,8 +1193,12 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_효천고_2학기_기말_고1_수학.js#q22",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q22-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_효천고_2학기_기말_고1_수학_유사/q22-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_효천고_2학기_기말_고1_수학_유사_plans/q22-solution.plan.json",
+    "image": "assets/images/24_효천고_2학기_기말_고1_수학_유사/q22-problem.svg",
+    "imageAlt": "안쪽 F는 오각형이고, 둘레의 A B C D E는 각기 다른 모양의 사변형이다. 다섯 영역은 A-B-C-D-E-A 순으로 이웃하며 F는 모두와 이웃한다. 답이나 색은 표시하지 않는다.",
+    "imageCaption": "F를 둘러싼 A–B–C–D–E의 고리와 다섯 개의 서로 다른 사변형 영역을 그렸다. F는 A~E 모두와 변을 공유한다. 색칠이나 경우의 수는 표시하지 않았다.",
+    "imageSize": "full"
   },
   {
     "id": 23,

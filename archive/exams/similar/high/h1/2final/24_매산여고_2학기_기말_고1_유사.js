@@ -402,7 +402,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_매산여고_2학기_기말_고1_기출.js#q7",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_2학기_기말_고1_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/24_매산여고_2학기_기말_고1_유사/q7-solution.svg",
+    "solutionImageAlt": "절댓값을 취한 유리함수의 두 가지가 x=-2에서 갈라진다. x=1/3에서 x축을 만나며, 높이 3의 수평 점선은 왼쪽 가지와 한 점에서 만난다.",
+    "solutionImageCaption": "절댓값 유리함수의 영점 x=1/3과 점근선 y=3을 나타냈다. 수평선 y=3은 한 번만 만나며, y=0·1·3·5의 교점 수는 차례대로 1·2·1·2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -901,7 +905,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_매산여고_2학기_기말_고1_기출.js#q16",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_2학기_기말_고1_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/24_매산여고_2학기_기말_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "증가하는 제곱근 곡선과 x=4에서 갈라지는 감소 유리함수의 두 가지를 같은 좌표축에 표시한다. 왼쪽과 오른쪽에 교차가 각각 하나씩 존재하는 위치 관계가 보인다.",
+    "solutionImageCaption": "경계 정수 k=2일 때 y=√(x−2)는 x=2에서 시작해 증가하고 유리함수는 x=4 양쪽에서 각각 감소한다. 왼쪽 구간 [2,5/2]과 오른쪽 구간 (4,∞)에서 각각 한 번씩 교차한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -1015,7 +1023,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_매산여고_2학기_기말_고1_기출.js#q18",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_매산여고_2학기_기말_고1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_2학기_기말_고1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/24_매산여고_2학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "서로 떨어진 두 제곱근 그래프와 각각의 경계 직선 두 개가 표시된다. 왼쪽 직선은 끝점에서 만나고 오른쪽 직선은 한 점에서 접해 만남이 사라지는 경계를 보여 준다.",
+    "solutionImageCaption": "원래 무리함수는 x≤−5와 x≥1의 두 부분으로 나뉜다. y=x+5는 왼쪽 끝점 (−5,0)에서 만나고, y=x−3/4는 오른쪽 가지에 접한다. 이 두 경계 사이의 k에서는 교점이 없다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

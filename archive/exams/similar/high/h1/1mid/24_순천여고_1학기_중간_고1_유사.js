@@ -832,7 +832,12 @@ window.questionBank = [
     "solutionImageAlt": "절댓값 포물선의 두 바깥 조각과 가운데 뒤집힌 조각 위로 기울기 2인 직선이 지나면서 서로 다른 네 교점이 표시된다.",
     "solutionImageCaption": "허용 정수 k=6인 예: 직선 y=2x+6은 세 조각의 절댓값 그래프와 네 점에서 만난다. 4<k<8의 정수는 5,6,7이다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q18-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q18-solution-reviewed.plan.json",
+    "image": "assets/images/24_순천여고_1학기_중간_고1_유사/q18-problem.svg",
+    "imageAlt": "주어진 절댓값 이차함수의 그래프는 바깥쪽 두 조각이 위로 열리고 가운데 조각이 아래로 열린 곡선을 뒤집어 이룬다. x축에는 기준 눈금 −1만 표시하고, 꺾이는 점이나 꼭짓점의 좌표·직선·색칠은 따로 표시하지 않는다.",
+    "imageCaption": "주어진 함수 f(x)=|x²−2x−8|의 그래프. 직선의 매개변수 k와 교점 개수는 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_순천여고_1학기_중간_고1_유사/q18-problem.plan.json"
   },
   {
     "id": 19,

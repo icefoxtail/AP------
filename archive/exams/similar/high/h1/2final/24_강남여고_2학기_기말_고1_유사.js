@@ -885,8 +885,16 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_강남여고_2학기_기말_고1_기출.js#q16",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사_plans/q16-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_2학기_기말_고1_유사/q16-problem.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_2학기_기말_고1_유사/q16-solution.plan.json",
+    "image": "assets/images/24_강남여고_2학기_기말_고1_유사/q16-problem.svg",
+    "imageAlt": "오른쪽 위로 증가하는 두 무리함수의 곡선이 수평선 y=4 및 x축과 함께 가운데 휘어진 띠 모양 영역의 경계가 된다. 넓이 값은 표시하지 않는다.",
+    "imageCaption": "문제에 주어진 두 무리함수의 오른쪽으로 늘어나는 개형과 x축·수평선 y=4의 위치 관계를 그렸다. 둘러싸인 부분의 넓이나 풀이로 구한 x좌표는 표시하지 않았다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/24_강남여고_2학기_기말_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "두 무리함수 곡선과 높이 4의 수평선 사이에 길이가 서로 같은 가로 점선 세 개가 있다. 가운데 가로 선분의 길이는 3으로 표시되며 넓이를 직사각형과 비교하게 돕는다.",
+    "solutionImageCaption": "같은 높이 y=1,2,3에서 두 곡선 사이의 가로 선분을 그리면 길이가 모두 3으로 같다. 이 가로 조각들을 높이 0부터 4까지 쌓으면 넓이는 3×4=12이다.",
+    "solutionImageSize": "full"
   },
   {
     "questionUid": "qid_v1_d7529e85af7bd94f8413d7b45f309baad50bba422b26665e13a1cc6070c7b5e8",

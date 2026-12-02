@@ -1036,7 +1036,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_금당고_2학기_기말_고1_기출.js#q18",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_금당고_2학기_기말_고1_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_금당고_2학기_기말_고1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_2학기_기말_고1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/24_금당고_2학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "k가 −3인 경계 사례에서 유리함수는 x=1에서 끊기며, 무리함수는 x=−3에서 시작한다. 두 곡선은 시작점 A와 x>1 구간에서 한 번씩 교차한다.",
+    "solutionImageCaption": "경계값 k=−3일 때 원문 유리함수와 무리함수 y=√(x+3)을 겹쳐 그린 예시다. 왼쪽 끝 A(−3,0)과 오른쪽 가지에서 각각 한 번 만나 서로 다른 교점이 두 개 생긴다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

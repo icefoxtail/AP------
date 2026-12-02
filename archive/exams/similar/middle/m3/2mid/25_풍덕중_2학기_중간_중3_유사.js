@@ -511,12 +511,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q11-problem.plan.json",
     "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q11-solution.svg",
     "solutionImageAlt": "11번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
     "solutionImageCaption": "양의 x축과 60°를 이루고 y절편 -3인 직선 — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q11-solution.plan.json",
+    "image": "assets/images/25_풍덕중_2학기_중간_중3_유사/q11-problem.svg",
+    "imageAlt": "좌표평면에 x축과 y축, 양의 x축에서 반시계 방향으로 60°인 직선이 있다. 직선은 y축과 (0,−3)에서 만나 y절편이 −3임을 보이며, 구하는 직선의 방정식은 적지 않는다.",
+    "imageCaption": "양의 x축과 60°를 이루고 y절편 -3인 직선",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -803,7 +807,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_풍덕중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/25_풍덕중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "중심 O에서 현 AB와 AC까지의 수선 길이가 같고, 이등변삼각형의 꼭짓각이 56도이므로 밑각 B를 62도로 표시했다.",
+    "solutionImageCaption": "원 O에 내접한 삼각형 ABC에서 중심 O에서 두 현 AB, AC까지의 거리가 같다. 각 A는 56도이고 풀이로 구한 각 B는 62도이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_풍덕중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
