@@ -718,11 +718,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_풍덕중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_중간_중3_유사/q14-problem.plan.json",
     "solutionImage": "assets/images/22_풍덕중_2학기_중간_중3_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 가로 12, 세로 8인 직사각형의 세 변과 선분 DE에 접하는 원, 네 접점 P Q R S.",
     "solutionImageCaption": "풍덕중 14번 해설: 가로 12, 세로 8인 직사각형의 세 변과 선분 DE에 접하는 원, 네 접점 P Q R S.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_풍덕중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "가로 12, 세로 8인 직사각형의 세 변과 선분 DE에 접하는 원, 네 접점 P Q R S.",
+    "imageCaption": "풍덕중 14번 문제: 가로 12, 세로 8인 직사각형의 세 변과 선분 DE에 접하는 원, 네 접점 P Q R S.",
+    "imageSize": "full"
   },
   {
     "id": 15,

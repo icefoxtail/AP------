@@ -296,13 +296,6 @@
         "text": "8",
         "unit": "cm",
         "factRole": "GIVEN"
-      },
-      {
-        "id": "lsBC",
-        "ownerSegment": "sBC",
-        "text": "12",
-        "unit": "cm",
-        "factRole": "GIVEN"
       }
     ],
     "facts": [
@@ -316,6 +309,18 @@
           "S"
         ]
       }
+    ],
+    "dimensions": [
+      {
+        "id": "lsBC",
+        "from": "B",
+        "to": "C",
+        "label": "12",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "AUTO",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "rightAngles": [
@@ -328,10 +333,6 @@
       ]
     }
   ],
-  "hiddenPointNames": [
-    "O"
-  ],
-  "hiddenPointStyle": "NONE",
   "coordinateCanvas": {
     "width": 560,
     "height": 430
