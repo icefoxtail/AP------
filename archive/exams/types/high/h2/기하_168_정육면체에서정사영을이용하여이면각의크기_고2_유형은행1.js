@@ -281,6 +281,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_RANGE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_168_정육면체에서정사영을이용하여이면각의크기_고2_유형은행1/q6-problem.svg",
+    "imageAlt": "한 모서리 5인 정육면체에서 DP=BQ=GR=1인 점 P,Q,R과 삼각형 PQR.",
+    "imageCaption": "한 모서리 5인 정육면체에서 DP=BQ=GR=1인 점 P,Q,R과 삼각형 PQR.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_168_정육면체에서정사영을이용하여이면각의크기_고2_유형은행1/q06-problem.plan.json"
   }
 ];
