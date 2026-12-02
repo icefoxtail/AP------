@@ -657,11 +657,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-012",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q14-problem.plan.json",
     "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 14번 해설 그림. 연속 빗변 제곱 2s²,3s²,4s²,5s²의 피타고라스 사슬",
     "solutionImageCaption": "해설 관계: 연속 빗변 제곱 2s²,3s²,4s²,5s²의 피타고라스 사슬",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_동산중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "동산중 14번 문제 그림. AB=BC=CD=DE=EF인 연속 직각삼각형과 AF=15",
+    "imageCaption": "문제 조건: AB=BC=CD=DE=EF인 연속 직각삼각형과 AF=15",
+    "imageSize": "full"
   },
   {
     "id": 15,
@@ -706,11 +710,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-013",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q15-problem.plan.json",
     "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 15번 해설 그림. AD=BD=6, DC=2√3을 합쳐 BC를 구하고 밑변·높이로 넓이 계산",
     "solutionImageCaption": "해설 관계: AD=BD=6, DC=2√3을 합쳐 BC를 구하고 밑변·높이로 넓이 계산",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_동산중_2학기_중간_중3_유사/q15-problem.svg",
+    "imageAlt": "동산중 15번 문제 그림. AD⊥BC, AD=BD, AB=6√2 및 ∠C=60°인 두 직각삼각형",
+    "imageCaption": "문제 조건: AD⊥BC, AD=BD, AB=6√2 및 ∠C=60°인 두 직각삼각형",
+    "imageSize": "full"
   },
   {
     "id": 16,
