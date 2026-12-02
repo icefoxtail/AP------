@@ -708,7 +708,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "두 점 (3,-2), (3,4)가 같은 x좌표 3을 갖고 수직선에 놓인다.",
+    "solutionImageCaption": "수직선 x=3은 하나의 x에 여러 y가 대응한다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -1073,7 +1078,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "수평선 y=4 위의 두 교점과 (-6,8)을 연결하고 밑변의 연장선에 내린 높이를 표시한다.",
+    "solutionImageCaption": "세 직선으로 만든 삼각형: 밑변 6, 높이 4",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

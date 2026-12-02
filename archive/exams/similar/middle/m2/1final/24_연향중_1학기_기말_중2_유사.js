@@ -541,7 +541,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "첫 직선과 구하는 직선의 기울기는 2로 같고, 구하는 직선은 둘째 직선과 x축 위 (6,0)에서 만난다.",
+    "solutionImageCaption": "평행 조건과 x축 위의 교점 (6,0)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -738,7 +743,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "P는 B에서 8cm 이동했고 PC는 4cm이다. 사다리꼴 APCD의 평행변 AD와 PC 및 높이 AB를 보인다.",
+    "solutionImageCaption": "사다리꼴 APCD의 윗변 12, 아랫변 4, 높이 8",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -886,7 +896,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "두 x절편과 교점 (2,2)을 연결한 삼각형 및 교점에서 x축으로 내린 높이를 표시한다.",
+    "solutionImageCaption": "삼각형의 밑변 6과 높이 2",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -936,7 +951,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "첫 직선 y=x+4와 두 번째 직선 y=2x+5가 (-1,3)에서 만난다.",
+    "solutionImageCaption": "교점 (-1,3)과 확정된 두 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
