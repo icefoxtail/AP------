@@ -142,23 +142,43 @@
       },
       {
         "id": "D",
-        "op": "LINE_INTERSECTION",
+        "op": "DIVISION_POINT",
         "inputs": [
-          "parallel",
-          "ab"
+          "A",
+          "B"
         ],
-        "args": {},
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "E",
-        "op": "LINE_INTERSECTION",
+        "op": "DIVISION_POINT",
         "inputs": [
-          "parallel",
-          "ac"
+          "A",
+          "C"
         ],
-        "args": {},
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       }
@@ -301,7 +321,7 @@
     "width": 680,
     "height": 520
   },
-  "caption": "대표 도형의 삼각형 ADE와 사각형 DBCE 넓이비 4:5를 비교한다.",
+  "caption": "무게중심을 지나는 평행선에 의해 나뉜 삼각형과 사각형의 넓이를 비교한다.",
   "accessibilityDescription": "대표 도형의 삼각형 ADE와 사각형 DBCE 넓이비 4:5를 비교한다. G는 무게중심이고 DE∥BC인 대표 삼각형이다. 대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다.",
   "sourceQuote": "삼각형 $ABC$에서 점 $G$가 무게중심이고, 점 $M$은 변 ",
   "sourceConditions": [
@@ -328,6 +348,7 @@
   ],
   "newVisualInformation": [
     "G는 무게중심이고 DE∥BC인 대표 삼각형이다.",
-    "대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다."
+    "대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다.",
+    "D,E는 각각 A에서 2:1로 내분한 점으로 선언한다."
   ]
 }
