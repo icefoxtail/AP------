@@ -94,6 +94,7 @@ export function preparePagesRegistrationProjection({ sourceRoot, projectionRoot,
   if (hasShards(projectionRoot)) assembleMetadataFile(projectionRoot);
   runCatalog(projectionRoot, {
     ...process.env,
+    NODE_OPTIONS: process.env.NODE_OPTIONS || '--max-old-space-size=6144',
     ARCHIVE_REGISTRATION_ACTIVE_LEAVES: sourceRoot,
     ARCHIVE_REGISTRATION_SOURCE_SCOPE: '',
   });
@@ -138,6 +139,23 @@ function removeWorkflowWorktree(sourceRoot, runnerTemp, projectionRoot) {
   fs.rmdirSync(temporary);
 }
 
+function copyRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA) {
+  git(sourceRoot, 'worktree', 'add', '--detach', '--no-checkout', projectionRoot, registeredMainSHA);
+  git(projectionRoot, 'read-tree', registeredMainSHA);
+  for (const relative of NUL(git(sourceRoot, 'ls-files', '--full-name', '-z'))) {
+    const input = path.join(sourceRoot, relative);
+    const output = path.join(projectionRoot, relative);
+    const info = fs.lstatSync(input);
+    fs.mkdirSync(path.dirname(output), { recursive: true });
+    if (info.isSymbolicLink()) fs.symlinkSync(fs.readlinkSync(input), output);
+    else if (info.isFile()) fs.copyFileSync(input, output, fs.constants.COPYFILE_FICLONE);
+    else throw new Error('Unsupported tracked file in Pages checkout: ' + relative);
+  }
+  // Check the copied tree against the registered Git objects before the
+  // compatibility generator may modify its own isolated output files.
+  git(projectionRoot, 'update-index', '--refresh');
+}
+
 function prepareWorkflowWorktree({ sourceRoot, runnerTemp, registeredMainSHA, evidenceProofPath, env }) {
   checkoutAt(sourceRoot, registeredMainSHA);
   if (trackedChanges(sourceRoot).length) throw new Error('Registered files changed before Pages projection');
@@ -146,8 +164,11 @@ function prepareWorkflowWorktree({ sourceRoot, runnerTemp, registeredMainSHA, ev
   const proofPath = evidenceProofPath || path.join(temporary, PRIVATE_PROOF);
   try {
     const started = performance.now();
-    git(sourceRoot, 'worktree', 'add', '--detach', projectionRoot, registeredMainSHA);
+    copyRegisteredWorktree(sourceRoot, projectionRoot, registeredMainSHA);
     const checkedOut = performance.now();
+    console.log(JSON.stringify({
+      status: 'PAGES_REGISTRATION_CHECKOUT_READY', registeredMainSHA, checkoutMs: Math.round(checkedOut - started),
+    }));
     const proof = preparePagesRegistrationProjection({ sourceRoot, projectionRoot, proofPath, registeredMainSHA });
     fs.appendFileSync(env.GITHUB_ENV, 'ARCHIVE_PAGES_PROJECTION_ROOT=' + projectionRoot + '\nARCHIVE_PAGES_PROJECTION_PROOF=' + proofPath + '\n');
     fs.appendFileSync(env.GITHUB_OUTPUT, 'root=' + projectionRoot + '\n');

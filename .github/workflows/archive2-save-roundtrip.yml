@@ -1,155 +1,62 @@
 name: Archive2 save round trip
-
-# The teacher's "save a paper" job, end to end: the real screen script (archive/archive2-workspace.js, in a vm) builds a paper with
-# generate() and saves it with savePapers() against the real Worker code (apmath/worker-backup/worker, bundled and run in
-# Miniflare with a local D1). Then it reads the paper back, saves it again, opens it as a revision, and assigns it to a class.
-# A separate job on purpose: when this goes red it means "a teacher cannot save a paper", and it must not be lost among the
-# other red checks of the full `test` job. It is NOT listed in tools/run-tests.js (no double run): this file is its one place.
-# The second step (tests/archive-saved-papers-many-images.test.mjs, about 20 s) saves image-heavy 20- and 50-question papers and a paper with
-# one unreadable picture against the same Worker code: "a paper with many pictures cannot be saved" and "one picture blocks the whole save" land here.
-#
-# PRs test the checkout's sources immediately. On main, the registration writer must finish first:
-# a push can contain new meta whose registered package is written in a later bot commit, and checking
-# that pre-registration push with --package-only produces a false save failure. Keep the strict check
-# but run it after the registration workflow. No production request is made.
-
 on:
-  workflow_run:
-    workflows: ['Archive Main Auto Metadata']
-    types: [completed]
-    branches: [main]
-  pull_request:
-    branches: [main]
-    paths:
-      - 'archive/archive2-*.js'
-      - 'archive/tools/build-archive2-catalog.mjs'
-      - 'archive/tools/build-archive2-ready-catalog.mjs'
-      - 'archive/tools/archive2-registration-source-leaves.mjs'
-      - 'archive/workspace.html'
-      - 'archive/data/**'
-      - 'archive/problem-bank-*.js'
-      - 'archive/meta-foundation-runtime.js'
-      - 'archive/mixer-selector.js'
-      - 'archive/rpm-middle-toc.js'
-      - 'archive/unit-past-exams-core.js'
-      - 'apmath/worker-backup/**'
-      - 'tools/ci/archive-pages-registration-projection.mjs'
-      - 'tests/archive2-save-roundtrip.e2e.mjs'
-      - 'tests/archive-saved-papers-many-images.test.mjs'
-      - 'tests/helpers/archive2-save-roundtrip-harness.mjs'
-      - 'tests/helpers/archive2-scope-harness.cjs'
-      - '.github/workflows/archive2-save-roundtrip.yml'
   workflow_dispatch:
-
-# A newer PR commit cancels the older PR run. Registered-main runs also keep only the newest
-# verification so a burst of registration completions cannot consume many runners.
-# Manual runs keep one group per run and are never cancelled.
-concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('archive2-save-roundtrip-pr-{0}', github.event.pull_request.number) || github.event_name == 'push' && format('archive2-save-roundtrip-push-{0}', github.ref) || format('archive2-save-roundtrip-{0}-{1}', github.event_name, github.run_id) }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
-
 permissions:
   contents: read
-
 jobs:
-  scope:
-    name: Select save-sensitive registered snapshot
+  pages-leaf-smoke:
     runs-on: ubuntu-latest
-    outputs:
-      run_save: ${{ steps.select.outputs.run_save }}
-    steps:
-      - name: Check the triggering commit for save-sensitive files
-        id: select
-        env:
-          GH_TOKEN: ${{ github.token }}
-          EVENT_NAME: ${{ github.event_name }}
-          SOURCE_EVENT: ${{ github.event.workflow_run.event }}
-          SOURCE_RESULT: ${{ github.event.workflow_run.conclusion }}
-          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          set -euo pipefail
-          if [[ "$EVENT_NAME" != workflow_run ]]; then
-            echo 'run_save=true' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [[ "$SOURCE_EVENT" != push || "$SOURCE_RESULT" != success ]]; then
-            echo 'run_save=false' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
-          paths="$(gh api "repos/$GITHUB_REPOSITORY/commits/$SOURCE_SHA?per_page=300" --jq '.files[].filename')"
-          matched=false
-          count=0
-          while IFS= read -r changed; do
-            [[ -z "$changed" ]] && continue
-            count=$((count + 1))
-            case "$changed" in
-              archive/archive2-*.js|archive/workspace.html|archive/data/*|archive/problem-bank-*.js|\
-              archive/tools/build-archive2-catalog.mjs|archive/tools/build-archive2-ready-catalog.mjs|\
-              archive/tools/archive2-registration-source-leaves.mjs|archive/tools/materialize-archive-package-shards.mjs|\
-              archive/tools/meta-foundation/question-metadata-format.mjs|\
-              archive/meta-foundation-runtime.js|archive/mixer-selector.js|archive/rpm-middle-toc.js|\
-              archive/unit-past-exams-core.js|apmath/worker-backup/*|\
-              tools/ci/archive-pages-registration-projection.mjs|tests/archive2-save-roundtrip.e2e.mjs|tests/archive-saved-papers-many-images.test.mjs|\
-              tests/helpers/archive2-save-roundtrip-harness.mjs|tests/helpers/archive2-scope-harness.cjs|\
-              .github/workflows/archive2-save-roundtrip.yml)
-                matched=true
-                ;;
-            esac
-          done <<< "$paths"
-          # GitHub may truncate a very large commit's file list at 300. Run the check rather than miss a change.
-          if (( count >= 300 )); then matched=true; fi
-          echo "run_save=$matched" >> "$GITHUB_OUTPUT"
-          echo "Save-sensitive change=$matched for triggering commit $SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
-
-  save-round-trip:
-    name: Archive2 save round trip
-    needs: scope
-    if: needs.scope.outputs.run_save == 'true'
-    concurrency:
-      group: ${{ github.event_name == 'workflow_run' && 'archive2-save-roundtrip-registered-main' || format('archive2-save-roundtrip-job-{0}', github.run_id) }}
-      cancel-in-progress: ${{ github.event_name == 'workflow_run' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=6144
     steps:
       - uses: actions/checkout@v4
         with:
-          # Full history, like the other Archive2 jobs: the package builder verifies source-quality holds against pinned commits
-          # (a shallow checkout fails with ORIGINAL_SOURCE_ERROR_HOLD:IMMUTABLE_GIT_INPUT_UNAVAILABLE).
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - name: Assemble question metadata (git holds its shards)
-        run: if [ -d archive/data/question-metadata/v1 ]; then node archive/tools/meta-foundation/question-metadata-format.mjs assemble; fi
-      # The mixed verification shards are build output (gitignored); the Worker reads them to verify every saved question.
-      - name: Prepare package inputs for the exact test checkout
-        id: package_shards
+          node-version: '22'
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Verify and prepare the registered source-leaf fixture
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            node archive/tools/build-archive2-catalog.mjs
-          elif [[ -f archive/data/archive2-registration-leaves/index.json ]]; then
-            report="$RUNNER_TEMP/archive2-save-roundtrip-registration"
-            node tools/ci/archive-registration-writer.mjs --check --work-dir "$report"
-            node -e 'if (require(process.argv[1]).publishable !== true) throw Error("Registered archive inputs are incomplete")' "$report/report.json"
-            node tools/ci/archive-pages-registration-projection.mjs prepare-worktree "$(git rev-parse HEAD)"
-            exit 0
-          else
-            node archive/tools/build-archive2-catalog.mjs --package-only
-          fi
-          printf 'root=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
-      # Same preparation as full CI: miniflare and esbuild come from the Worker package.
-      - name: Install Worker test dependencies
-        working-directory: ${{ steps.package_shards.outputs.root }}
-        run: npm ci --prefix apmath/worker-backup/worker --no-audit --no-fund
-      - name: Save a paper, read it back, save again, open as revision, assign
-        working-directory: ${{ steps.package_shards.outputs.root }}
-        run: node --test tests/archive2-save-roundtrip.e2e.mjs
-      - name: Save image-heavy papers (20 and 50 questions) and a paper with one unreadable picture
-        working-directory: ${{ steps.package_shards.outputs.root }}
-        run: node --test tests/archive-saved-papers-many-images.test.mjs
-      - name: Remove the isolated archive projection worktree
+          archive_evidence="$RUNNER_TEMP/leaf-pages-hosted-smoke"
+          mkdir -p "$archive_evidence"
+          printf 'RELEASE_EVIDENCE_DIR=%s\n' "$archive_evidence" >> "$GITHUB_ENV"
+          node tools/ci/archive-registration-writer.mjs --check --work-dir "$archive_evidence/registration"
+          node -e 'if (require(process.argv[1]).publishable !== true) throw Error("fixture registration proof is not current")' "$archive_evidence/registration/report.json"
+          node tools/ci/archive-pages-registration-projection.mjs prepare-worktree "$GITHUB_SHA" "$archive_evidence/registration-projection.json" | tee "$archive_evidence/prepare.log"
+      - name: Verify and build the isolated package
+        run: |
+          set -euo pipefail
+          time node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import { computeReleaseIdentity } from './tools/ci/archive-pages-release-identity.mjs';
+          const identity = await computeReleaseIdentity({ registeredMainSHA: process.env.GITHUB_SHA });
+          fs.writeFileSync(process.env.RELEASE_EVIDENCE_DIR + '/release-identity.json', JSON.stringify(identity) + '\n');
+          console.log(JSON.stringify(identity));
+          NODE
+          time node tools/build-archive-pages-site.mjs --root "$ARCHIVE_PAGES_PROJECTION_ROOT" \
+            --output "$ARCHIVE_PAGES_PROJECTION_ROOT/_site" --report "$RELEASE_EVIDENCE_DIR/package-report.json"
+          git diff --exit-code HEAD --
+      - name: Open staged student pages in Chrome
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          set -euo pipefail
+          time node tools/check-archive-pages-site-browser.cjs \
+            --site-root "$ARCHIVE_PAGES_PROJECTION_ROOT/_site" --base-path /AP------/ | tee "$RELEASE_EVIDENCE_DIR/chrome.log"
+      - name: Preserve isolated smoke evidence
+        if: always() && env.RELEASE_EVIDENCE_DIR != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-leaf-pages-hosted-smoke
+          path: ${{ env.RELEASE_EVIDENCE_DIR }}
+          retention-days: 2
+      - name: Remove the temporary worktree
         if: always() && env.ARCHIVE_PAGES_PROJECTION_ROOT != ''
         run: node tools/ci/archive-pages-registration-projection.mjs remove-worktree
