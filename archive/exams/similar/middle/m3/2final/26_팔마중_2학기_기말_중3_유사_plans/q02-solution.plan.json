@@ -188,7 +188,7 @@
           "B"
         ],
         "value": 30,
-        "label": "30°",
+        "label": "30",
         "arcs": 1,
         "factRole": "GIVEN"
       },
@@ -200,7 +200,7 @@
           "B"
         ],
         "value": 60,
-        "label": "60°",
+        "label": "60",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -212,9 +212,35 @@
           "C"
         ],
         "value": 90,
-        "label": "90°",
+        "label": "90",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "hAB",
+        "circle": "cO",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "label": "4pi",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "highlight": false
+      },
+      {
+        "id": "hBC",
+        "circle": "cO",
+        "center": "O",
+        "from": "B",
+        "to": "C",
+        "side": "MINOR",
+        "label": "6pi",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "highlight": false
       }
     ]
   },
@@ -227,7 +253,8 @@
       "condition": "원 $O$ 위에 점 $A,B,C,D$가 이 순서로 놓여 있다. $D$를 지나지 않는 호 $AB$의 길이는 $4\\pi\\,\\mathrm{cm}$, 호 $BC$의 길이는 $6\\pi\\,\\mathrm{cm}$이고 $\\angle ADB=30^\\circ$이다. 작은 중심각 $\\angle AOC$의 크기는? [3점]",
       "mappedTo": [
         "mathPlan.nodes",
-        "displaySegments"
+        "displaySegments",
+        "planeMarks.arcs"
       ]
     }
   ],
