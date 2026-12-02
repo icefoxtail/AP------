@@ -1,0 +1,88 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "1",
+      "-4",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        1,
+        5
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      1,
+      5
+    ],
+    "viewport": [
+      0,
+      6,
+      -4,
+      7
+    ],
+    "requiredPoints": [
+      {
+        "id": "L",
+        "x": 1,
+        "y": -2
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": -3
+      },
+      {
+        "id": "R",
+        "x": 5,
+        "y": 6
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "지수부 f(x)=x²−4x+1의 구간 [1,5] 그래프와 최솟값·최댓값을 정하는 점",
+  "accessibilityDescription": "지수부의 이차함수는 닫힌 구간 1부터 5까지 그려지며 x=2에서 높이 -3으로 가장 낮고 x=5에서 높이 6으로 가장 높다. 양 끝점은 포함한다.",
+  "sourceQuote": "$1 \\le x \\le 5$에서 함수",
+  "sourceConditions": [
+    {
+      "id": "q12-exponent",
+      "condition": "원문 지수부 x²−4x+1의 완전제곱형은 (x−2)²−3이다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints[1]"
+      ]
+    },
+    {
+      "id": "q12-interval",
+      "condition": "원문 1≤x≤5는 양 끝점이 모두 포함된 닫힌 구간이다.",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.domain",
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[2]"
+      ]
+    },
+    {
+      "id": "q12-extremes",
+      "condition": "풀이에서 지수부 최솟값은 f(2)=−3, 최댓값은 f(5)=6이며 (1/2)^u는 u가 커질수록 감소한다.",
+      "mappedTo": [
+        "graphPlan.requiredPoints[1]",
+        "graphPlan.requiredPoints[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "지수부 이차함수의 꼭짓점 V(2,-3)와 닫힌 오른쪽 끝점 R(5,6)을 같은 그래프에서 비교한다.",
+    "원래 지수함수 y=(1/2)^f(x)가 아닌 지수부 f(x)의 그래프임을 제목으로 구분해, 감소하는 밑에 의해 최대·최소가 뒤집히는 해설을 돕는다."
+  ]
+}
