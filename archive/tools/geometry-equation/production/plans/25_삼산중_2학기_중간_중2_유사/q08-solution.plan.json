@@ -1,0 +1,446 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄷ: 두 쌍 엇각이 같다"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "abd",
+              "refs": [
+                "A",
+                "B",
+                "D"
+              ],
+              "value": 45,
+              "noLabel": true,
+              "style": "ARC",
+              "equalGroup": 1,
+              "arcs": 1,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "bdc",
+              "refs": [
+                "B",
+                "D",
+                "C"
+              ],
+              "value": 45,
+              "noLabel": true,
+              "style": "ARC",
+              "equalGroup": 1,
+              "arcs": 1,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "acb",
+              "refs": [
+                "A",
+                "C",
+                "B"
+              ],
+              "value": 36.86989765,
+              "noLabel": true,
+              "style": "ARC",
+              "equalGroup": 2,
+              "arcs": 2,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "dac",
+              "refs": [
+                "D",
+                "A",
+                "C"
+              ],
+              "value": 36.86989765,
+              "noLabel": true,
+              "style": "ARC",
+              "equalGroup": 2,
+              "arcs": 2,
+              "factRole": "GIVEN"
+            }
+          ],
+          "parallels": [
+            {
+              "id": "pABCD",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sCD"
+              ]
+            },
+            {
+              "id": "pADBC",
+              "count": 2,
+              "segments": [
+                "sDA",
+                "sBC"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄹ: 한 쌍 평행·동등"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "8"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "2"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        },
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "sameOpposite",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sCD"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "abc",
+              "refs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "value": 116.56505118,
+              "noLabel": true,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "bcd",
+              "refs": [
+                "B",
+                "C",
+                "D"
+              ],
+              "value": 63.43494882,
+              "noLabel": true,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ],
+          "parallels": [
+            {
+              "id": "pABCD",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sCD"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "ㄷ은 두 쌍의 엇각이 각각 같고, ㄹ은 AB∥CD이면서 AB=CD이므로 두 경우 모두 평행사변형이다.",
+  "accessibilityDescription": "첫 그림은 대각선이 만드는 두 쌍의 같은 엇각을 원호 개수로 구분한다. 둘째 그림은 AB와 CD의 평행 표식과 같은 길이 표식을 보인다.",
+  "sourceConditions": [
+    {
+      "id": "alternates",
+      "condition": "ㄷ의 두 쌍 엇각이 서로 같다.",
+      "sourceQuote": "ㄷ. $\\angle ABD = \\angle BDC,\\ \\ang",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.angles[0]",
+        "panels[0].plan.planeMarks.angles[1]",
+        "panels[0].plan.planeMarks.angles[2]",
+        "panels[0].plan.planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "opposites",
+      "condition": "ㄹ은 AB=CD이고 B와 C의 각이 보각이어서 AB∥CD이다.",
+      "sourceQuote": "ㄹ. $\\overline{AB} = \\overline{CD},",
+      "mappedTo": [
+        "panels[1].plan.planeMarks.equalLengths[0]",
+        "panels[1].plan.planeMarks.angles[0]",
+        "panels[1].plan.planeMarks.angles[1]",
+        "panels[1].plan.planeMarks.parallels[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "ㄷ과 ㄹ 각각의 평행사변형 충분조건을 실제 엇각 호와 평행·등길이 표식으로 비교"
+  ]
+}
