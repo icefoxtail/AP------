@@ -28,7 +28,14 @@
               "to": "56"
             }
           ],
-          "zAxis": true
+          "zAxis": true,
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.4332-0.3413"
+            }
+          ],
+          "span": "5/2"
         }
       }
     },
@@ -58,7 +65,13 @@
               "to": "54"
             }
           ],
-          "zAxis": true
+          "zAxis": true,
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.4772"
+            }
+          ]
         }
       }
     }
@@ -66,13 +79,29 @@
   "caption": "X~N(60,4²)의 [54,56] 면적 0.0919와 Y~N(38,8²)의 [38,54] 면적 0.4772를 두 패널로 비교",
   "sourceConditions": [
     {
-      "id": "prob24",
-      "condition": "b=54, a=158에서 Y 평균 a−120=38, 표준편차8이며 두 구간의 확률 0.0919/0.4772를 각각 표시",
-      "mappedTo": "panels[0].plan.chart,panels[1].plan.chart"
+      "id": "q24c1",
+      "condition": "X~N(60,4²), b=54와 56의 구간 z=−1.5~−1, 표 확률 0.0919",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "q24c2",
+      "condition": "Y=−2X+a, a=158일 때 Y~N(38,8²), 평균부터 b=54까지 z=0~2, 0.4772",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "두 정규분포에 정확한 중심선·구간 경계·확률 영역을 분리 표시"
   ],
-  "accessibilityDescription": "X~N(60,4²)의 [54,56] 면적 0.0919와 Y~N(38,8²)의 [38,54] 면적 0.4772를 두 패널로 비교"
+  "accessibilityDescription": "X~N(60,4²)의 [54,56] 면적 0.0919와 Y~N(38,8²)의 [38,54] 면적 0.4772를 두 패널로 비교",
+  "sourceQuote": "$P(b\\le X\\le56)=0.0919$"
 }

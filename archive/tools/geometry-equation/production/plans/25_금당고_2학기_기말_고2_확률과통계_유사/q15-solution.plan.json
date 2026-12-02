@@ -26,17 +26,36 @@
           "shades": [
             {
               "from": "21",
-              "to": "28.5"
+              "to": "27",
+              "color": "BLUE"
+            },
+            {
+              "from": "27",
+              "to": "28.5",
+              "color": "WARM"
+            },
+            {
+              "from": "30",
+              "to": null,
+              "color": "GREEN"
             }
           ],
           "zAxis": true,
           "areaLabels": [
             {
               "shade": 0,
-              "text": "0.6687",
-              "source": "TABLE"
+              "text": "0.4772"
+            },
+            {
+              "shade": 1,
+              "text": "0.1915"
+            },
+            {
+              "shade": 2,
+              "text": "0.5-0.3413"
             }
-          ]
+          ],
+          "span": "5/2"
         }
       }
     },
@@ -64,24 +83,66 @@
           "shades": [
             {
               "from": "40",
-              "to": null
+              "to": null,
+              "color": "GREEN"
             }
           ],
-          "zAxis": true
+          "zAxis": true,
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5-0.3413"
+            }
+          ],
+          "symmetry": [
+            {
+              "curve": "Y",
+              "pair": [
+                "34",
+                "40"
+              ]
+            }
+          ]
         }
       }
     }
   ],
   "sourceConditions": [
     {
-      "id": "probq15pair",
-      "condition": "같은 표준편차 3의 X~N(27,3²), Y~N(37,3²); 조건 f(30)=g(34) 및 구간 21≤X≤28.5 정답 0.6687",
-      "mappedTo": "panels[0].plan.chart,panels[1].plan.chart"
+      "id": "q15c1",
+      "condition": "같은 표준편차 3, X 평균 27, Y 평균 37; 두 평균에서 각각 3 떨어진 30,34",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks"
+      ]
+    },
+    {
+      "id": "q15c2",
+      "condition": "조건 (나) X≥30과 Y≥40은 같은 z=1의 오른쪽 꼬리",
+      "mappedTo": [
+        "panels.0.plan.chart.shades.2",
+        "panels.0.plan.chart.areaLabels.2",
+        "panels.1.plan.chart.shades.0",
+        "panels.1.plan.chart.areaLabels.0"
+      ]
+    },
+    {
+      "id": "q15c3",
+      "condition": "X의 구간 [21,28.5]를 평균 27에서 나누면 표 확률 0.4772+0.1915",
+      "mappedTo": [
+        "panels.0.plan.chart.shades.0",
+        "panels.0.plan.chart.shades.1",
+        "panels.0.plan.chart.areaLabels.0",
+        "panels.0.plan.chart.areaLabels.1"
+      ]
     }
   ],
   "newVisualInformation": [
-    "같은 표준편차 3의 X~N(27,3²), Y~N(37,3²); 조건 f(30)=g(34) 및 구간 21≤X≤28.5 정답 0.6687"
+    "두 꼬리가 모두 z≥1인 관계와 X의 목표 구간을 평균 27 기준으로 나눈 표 확률을 그린다."
   ],
-  "caption": "같은 표준편차 3의 X~N(27,3²), Y~N(37,3²); 조건 f(30)=g(34) 및 구간 21≤X≤28.5 정답 0.6687",
-  "accessibilityDescription": "같은 표준편차 3의 X~N(27,3²), Y~N(37,3²); 조건 f(30)=g(34) 및 구간 21≤X≤28.5 정답 0.6687"
+  "caption": "평균 27과 37, 공통 표준편차 3인 두 정규분포. X의 [21,28.5]를 두 영역으로 나누고 X≥30과 Y≥40의 같은 오른쪽 꼬리를 비교한다.",
+  "accessibilityDescription": "평균 27과 37, 공통 표준편차 3인 두 정규분포. X의 [21,28.5]를 두 영역으로 나누고 X≥30과 Y≥40의 같은 오른쪽 꼬리를 비교한다.",
+  "sourceQuote": "$f(30)=g(34)$일 때"
 }

@@ -1,0 +1,593 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P00",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P10",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P20",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P30",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P01",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P11",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P21",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P31",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P02",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P12",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P22",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P32",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P03",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P13",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P23",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2",
+              "denominator": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P33",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 540,
+    "height": 520
+  },
+  "displayPoints": [
+    "P00",
+    "P10",
+    "P20",
+    "P30",
+    "P01",
+    "P11",
+    "P21",
+    "P31",
+    "P02",
+    "P12",
+    "P22",
+    "P32",
+    "P03",
+    "P13",
+    "P23",
+    "P33"
+  ],
+  "hiddenPointNames": [
+    "P00",
+    "P10",
+    "P20",
+    "P30",
+    "P01",
+    "P11",
+    "P21",
+    "P31",
+    "P02",
+    "P12",
+    "P22",
+    "P32",
+    "P03",
+    "P13",
+    "P23",
+    "P33"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "h00",
+      "refs": [
+        "P00",
+        "P10"
+      ]
+    },
+    {
+      "id": "h10",
+      "refs": [
+        "P10",
+        "P20"
+      ]
+    },
+    {
+      "id": "h20",
+      "refs": [
+        "P20",
+        "P30"
+      ]
+    },
+    {
+      "id": "h01",
+      "refs": [
+        "P01",
+        "P11"
+      ]
+    },
+    {
+      "id": "h11",
+      "refs": [
+        "P11",
+        "P21"
+      ]
+    },
+    {
+      "id": "h21",
+      "refs": [
+        "P21",
+        "P31"
+      ]
+    },
+    {
+      "id": "h02",
+      "refs": [
+        "P02",
+        "P12"
+      ]
+    },
+    {
+      "id": "h12",
+      "refs": [
+        "P12",
+        "P22"
+      ]
+    },
+    {
+      "id": "h22",
+      "refs": [
+        "P22",
+        "P32"
+      ]
+    },
+    {
+      "id": "h03",
+      "refs": [
+        "P03",
+        "P13"
+      ]
+    },
+    {
+      "id": "h13",
+      "refs": [
+        "P13",
+        "P23"
+      ]
+    },
+    {
+      "id": "h23",
+      "refs": [
+        "P23",
+        "P33"
+      ]
+    },
+    {
+      "id": "v00",
+      "refs": [
+        "P00",
+        "P01"
+      ]
+    },
+    {
+      "id": "v01",
+      "refs": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "v02",
+      "refs": [
+        "P02",
+        "P03"
+      ]
+    },
+    {
+      "id": "v10",
+      "refs": [
+        "P10",
+        "P11"
+      ]
+    },
+    {
+      "id": "v11",
+      "refs": [
+        "P11",
+        "P12"
+      ]
+    },
+    {
+      "id": "v12",
+      "refs": [
+        "P12",
+        "P13"
+      ]
+    },
+    {
+      "id": "v20",
+      "refs": [
+        "P20",
+        "P21"
+      ]
+    },
+    {
+      "id": "v21",
+      "refs": [
+        "P21",
+        "P22"
+      ]
+    },
+    {
+      "id": "v22",
+      "refs": [
+        "P22",
+        "P23"
+      ]
+    },
+    {
+      "id": "v30",
+      "refs": [
+        "P30",
+        "P31"
+      ]
+    },
+    {
+      "id": "v31",
+      "refs": [
+        "P31",
+        "P32"
+      ]
+    },
+    {
+      "id": "v32",
+      "refs": [
+        "P32",
+        "P33"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "center",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "P11",
+              "P21",
+              "P22",
+              "P12"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "digitRange",
+        "at": [
+          0.5,
+          1.15
+        ],
+        "text": "숫자 1~9",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "서로 다른 숫자 1부터 9까지를 적는 3×3 자리 중 회전해도 위치가 변하지 않는 중앙 칸을 표시한 문제 도식이다.",
+  "accessibilityDescription": "아홉 칸으로 된 3행 3열 정사각형 격자에서 가운데 칸만 연하게 강조했고 숫자와 경우의 수는 적지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "nine",
+      "condition": "1부터 9까지 서로 다른 숫자를 3×3 정사각형 칸에 넣음",
+      "mappedTo": "mathPlan.nodes;displaySegments;planeMarks.textLabels.0"
+    },
+    {
+      "id": "center",
+      "condition": "가운데 칸에 홀수인 소수를 넣음",
+      "mappedTo": "planeMarks.regions[center]"
+    }
+  ],
+  "newVisualInformation": [
+    "숫자·정답을 선노출하지 않고 중앙의 고정된 칸과 나머지 여덟 칸의 구조만 나타내 회전 동치 판단의 기준을 제공한다."
+  ],
+  "sourceQuote": "$1$부터 $9$까지 아홉 개의 자연수를 모두 사용하여 "
+}

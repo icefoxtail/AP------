@@ -73,18 +73,29 @@
     "axisTitles": {
       "x": "t",
       "y": "위치"
+    },
+    "coordinateBand": {
+      "hide": [
+        "T",
+        "E"
+      ]
     }
   },
-  "caption": "최댓값 k=6인 경계에서 점 P의 위치 s₁(t)=10t²−2t³과 Q의 위치 s₂(t)=18+6t가 t=3, 위치 36에서 접함",
-  "accessibilityDescription": "최댓값 k=6인 경계에서 점 P의 위치 s₁(t)=10t²−2t³과 Q의 위치 s₂(t)=18+6t가 t=3, 위치 36에서 접함",
+  "caption": "최댓값 k=6인 경계에서 P와 Q는 T(3,36)에서 만나고, P의 극대점은 E(10/3,1000/27)이다.",
+  "accessibilityDescription": "최댓값 k=6인 경계에서 P와 Q는 T(3,36)에서 만나고, P의 극대점은 E(10/3,1000/27)이다.",
   "sourceConditions": [
     {
       "id": "source-q15-solution",
       "condition": "최댓값 k=6인 경계에서 점 P의 위치 s₁(t)=10t²−2t³과 Q의 위치 s₂(t)=18+6t가 t=3, 위치 36에서 접함",
-      "mappedTo": "graphPlan"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.referenceLines.0",
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [
-    "최댓값 k=6인 경계에서 점 P의 위치 s₁(t)=10t²−2t³과 Q의 위치 s₂(t)=18+6t가 t=3, 위치 36에서 접함"
-  ]
+    "t=3에서 두 위치가 만나고 P의 극대점은 t=10/3에서 1000/27임을 함께 나타낸다."
+  ],
+  "sourceQuote": "원점을 출발하여 수직선 위를 움직이는 점 P의 시각 $t$에서의 속도"
 }

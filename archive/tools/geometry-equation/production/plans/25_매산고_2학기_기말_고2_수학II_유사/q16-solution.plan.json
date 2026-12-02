@@ -54,18 +54,31 @@
     "axisTitles": {
       "x": "t",
       "y": "f(t)"
+    },
+    "coordinateBand": {
+      "hide": [
+        "O",
+        "A",
+        "B",
+        "N"
+      ]
     }
   },
-  "caption": "f(t)=t²(t−6)(t−14)의 근 0(중근)·6·14와 음수 구간 (6,14)을 표시, t=2x에서 g가 감소하는 3<x<7에 대응",
-  "accessibilityDescription": "f(t)=t²(t−6)(t−14)의 근 0(중근)·6·14와 음수 구간 (6,14)을 표시, t=2x에서 g가 감소하는 3<x<7에 대응",
+  "caption": "f(t)=t²(t−6)(t−14)의 근 O(0,0), A(6,0), B(14,0)와 극소점 N(10,−1600)을 표시하고, 음수 구간 6<t<14는 t=2x에서 3<x<7에 대응한다.",
+  "accessibilityDescription": "f(t)=t²(t−6)(t−14)의 근 O(0,0), A(6,0), B(14,0)와 극소점 N(10,−1600)을 표시하고, 음수 구간 6<t<14는 t=2x에서 3<x<7에 대응한다.",
   "sourceConditions": [
     {
       "id": "source-q16-solution",
       "condition": "f(t)=t²(t−6)(t−14)의 근 0(중근)·6·14와 음수 구간 (6,14)을 표시, t=2x에서 g가 감소하는 3<x<7에 대응",
-      "mappedTo": "graphPlan"
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues"
+      ]
     }
   ],
   "newVisualInformation": [
-    "f(t)=t²(t−6)(t−14)의 근 0(중근)·6·14와 음수 구간 (6,14)을 표시, t=2x에서 g가 감소하는 3<x<7에 대응"
-  ]
+    "t=6,14가 음수 구간의 경계이며 t=2x로 바꾸면 x=3,7이다."
+  ],
+  "sourceQuote": "최고차항의 계수가 $1$인 사차함수 $f(x)$와 $x\\ge0$에서 "
 }
