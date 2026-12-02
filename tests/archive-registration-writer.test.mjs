@@ -8,6 +8,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {recordRejection} from '../tools/ci/register-reviewed-meta-requests.mjs';
 import {producerClosure} from '../tools/ci/registration-producer-closure.mjs';
+import {LEAF_DIRECTORY,LEAF_INDEX,INDEX_SCHEMA,leafPath} from '../archive/tools/archive2-registration-source-leaves.mjs';
 import {prepareRegistration,checkRegistration,nativeLanes,matches,registrationPictureInputs,EXCLUDED_CODE_DIRS,CODE_TREE,matchesReference,compilePatterns,fingerprint,indexRows,executeCommands,renderRegistrationSummary,readStageTimes,staleMaterializedPayloads,laneInstrumentation,inferRegistrationMode,STATE} from '../tools/ci/archive-registration-writer.mjs';
 
 // Orchestration fixtures, not student questions or mathematical review. Native producers are deliberately
@@ -219,6 +220,67 @@ test('a registered original edit selects scoped registration and a failed scope 
   assert.equal(fallback.publishable,true);
   assert.equal(fallback.lanes[0].scopedFallback,'SCOPED_COMMAND_FAILED');
   assert.deepEqual(calls,['scoped','full']);
+});
+
+test('required source leaf keeps optional work queued, then routes independent inbox input and retires the leaf on a full refresh',async t=>{
+  const f=fixture(t),shortFile='original/middle/m1/fixture.js',file='archive/exams/'+shortFile;
+  const db='archive/db.js',identity='archive/data/question_identity_map.json',catalog='archive/data/archive2-catalog.json';
+  const questionUid='qid_v1_'+'6'.repeat(64),inbox='inputs/semantic-retry.json';
+  const sourceText=(solution,extra='')=>'window.questions = '+JSON.stringify([{id:1,content:'2+3',answer:'5',solution}])+';\n'+extra;
+  write(f.root,file,sourceText('Add.'));
+  write(f.root,db,'window.mainDB = '+JSON.stringify({exams:[{file:shortFile,qCount:1}]})+';\n');
+  write(f.root,identity,{records:[{questionUid,sourceArchiveFile:shortFile,sourceOrdinal:1,sourceQuestionNo:1}]});
+  write(f.root,catalog,{catalog:'verified'});
+  commit(f.root,'registered source inputs');
+  const lanes=[
+    {id:'semantic',required:false,inputs:[file,inbox],outputs:[cursor],commands:[{program:'fixture',args:['semantic']}]},
+    {id:'shared',required:true,inputs:[file,db,identity],outputs:[catalog,LEAF_DIRECTORY+'/'],
+      commands:[{program:'fixture',args:['full']}],scopedCommands:[{program:'fixture',args:['scoped']}],
+      sourceLeafCommands:[{program:'fixture',args:['leaf']}]},
+  ];
+  const calls=[];
+  const options={...f.options,lanes,env:{ARCHIVE_REGISTRATION_MODE:'merge'},execute:async({lane,env})=>{
+    const mode=lane.commands[0].args[0];
+    calls.push(mode);
+    if(mode==='leaf') {
+      const [edit]=JSON.parse(fs.readFileSync(env.ARCHIVE_REGISTRATION_SOURCE_SCOPE,'utf8')).sources;
+      const old=fs.existsSync(path.join(f.root,LEAF_INDEX))?readJson(f.root,LEAF_INDEX).sources[0]:null;
+      assert.deepEqual(edit.changedUids,[questionUid]);
+      const leaf={source:edit.afterSha256},leafBytes=JSON.stringify(leaf,null,2)+'\n';
+      write(f.root,leafPath(shortFile),leafBytes);
+      write(f.root,LEAF_INDEX,{schemaVersion:INDEX_SCHEMA,baseCatalogSha256:hash(read(f.root,catalog)),
+        sources:[{sourceFile:shortFile,sha256:hash(leafBytes),baseSourceBlob:old?.baseSourceBlob||edit.beforeBlob,answerSolutionOnly:true}]});
+    } else if(mode==='semantic') write(f.root,cursor,{lastProcessedCommit:git(f.root,'rev-parse','HEAD')});
+    else if(mode==='full'&&fs.existsSync(path.join(f.root,LEAF_INDEX))) write(f.root,catalog,{catalog:'rebuilt from current input'});
+  }};
+  await prepareRegistration(options);
+  commit(f.root,'save baseline proof');
+  const baselineCursor=read(f.root,cursor);
+  calls.length=0;
+  for(const solution of ['Add the numbers.','Add 2 and 3.']) {
+    write(f.root,file,sourceText(solution));commit(f.root,'solution edit');
+    const required=await prepareRegistration({...options,requiredOnly:true});
+    assert.equal(required.publishable,true);
+    assert.equal(required.lanes[0].preparation,'SCOPED_SOURCE_LEAVES');
+    commit(f.root,'save source leaf');
+    const optional=await prepareRegistration(options);
+    assert.equal(optional.lanes[0].status,'DEFERRED_TO_DIGEST');
+    assert.equal(read(f.root,cursor),baselineCursor);
+  }
+  assert.deepEqual(calls,['leaf','leaf']);
+  const scheduled=await prepareRegistration({...options,env:{ARCHIVE_REGISTRATION_MODE:'digest'}});
+  assert.equal(scheduled.lanes[0].status,'VERIFIED');
+  assert.notEqual(read(f.root,cursor),baselineCursor);
+  commit(f.root,'save independent semantic work');
+  calls.length=0;
+  write(f.root,inbox,{ordinaryRetry:true});
+  write(f.root,file,'window.questions = [{id:1,content:"different value",answer:"7",solution:"Compute."}];\n');
+  commit(f.root,'independent retry and a projection-changing exam edit');
+  const fallback=await prepareRegistration(options);
+  assert.equal(fallback.publishable,true);
+  assert.deepEqual(calls,['semantic','full']);
+  assert.equal(fs.existsSync(path.join(f.root,LEAF_INDEX)),false);
+  assert.equal(readJson(f.root,catalog).catalog,'rebuilt from current input');
 });
 
 test('existing-vector carrier bytes invalidate a VERIFIED fourSlot cache while unchanged observed pending stays stable',async t=>{
