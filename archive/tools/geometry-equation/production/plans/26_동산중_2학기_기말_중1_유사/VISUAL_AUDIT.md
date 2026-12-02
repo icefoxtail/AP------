@@ -1,12 +1,12 @@
 # 2026 동산중 중1 2학기 기말 유사1 — 작업 중 감사
 
-- JS blob: 7db276e9cab6eb0afaf4f20fa74d4aba7e43aab7
+- JS blob: a2c4c9f6226a060062f3f33a016ca5f2c6d8f7e0
 - 24문항, 객관식 21/서술형 3, 100점.
 - 정본 choice-order-lib.mjs(980ed921abe6172da362bd23584ee1ecfc40fb51), choice-order-check.mjs(f059b7ffce70d616b16a6c3653c099e777d562fa)의 원격 소스를 V8에서 모듈 입출력 연결만 대체하여 실행. target 기존 유지, judge 결함0/종료코드0. 네이티브 Node CLI NOT_RUN.
 - 배열 4 5 4 2 1 2 5 4 3 4 1 4 5 5 3 1 1 3 3 2 2; 분포 4/4/4/5/4, 최대 연속2.
 - q12 발문/해설 명료화, q15 분수 보기 통일, q18 오답 경로/표 배점 표기 수정. 정답 번호 유지.
 - 아래는 기존 해설에 노출된 상태에서 재계산한 검산으로, 엄격한 블라인드 검수는 별도 필요.
-- P/S 판정은 초안: B=28, E=20, REQUIRED=0. plan 초안 28(P10/S18), 미작성 B축 0. E는 발문 자체 조건/표 또는 단순 계산으로 충분하다는 판단. 문제 plan은 정답 선노출 금지.
+- 최종 P/S 48축: REQUIRED 3(P3/S0, 모두 기존 PNG 연결), BENEFICIAL 26(P8/S18), EXEMPT 19(P13/S6). Plan 29(P11/S18), 미작성 0. 기존 PNG 재사용 및 조판용 plan 분리. 렌더 금지.
 - 공식 plan-lint shallow/full, 정규 git diff, 렌더, 픽셀 parity NOT_RUN (체크아웃 확보 실패/DNS). SVG 생성 및 main 병합 금지.
 - 현행 registry/binding/RPM 원격 재조회: 초기 PT/TPL ACTIVE·부모·바인딩 및 RPM 교육과정 일치 24/24. 의미상 TPL 7건 교체(q6,13,17,20,21,23,24); 최종 키 검사 별도 기록. compact 24행 작성 및 최종 JS blob 결속; 공식 compact 검사와 독립 검수 NOT_RUN.
 
@@ -30,12 +30,12 @@
 |16|EXEMPT|BENEFICIAL / PLAN_DRAFT|줄기잎 순위|32|오름차순 7번째 32|
 |17|EXEMPT|EXEMPT|도수분포표 명제 검토|①|ㄱㄴ 참, ㄷㄹ 거짓|
 |18|EXEMPT|EXEMPT|비율과 전체 도수 연립|(8,11)|B=40×.45−7=11, A=8|
-|19|BENEFICIAL / PLAN_DRAFT|BENEFICIAL / PLAN_DRAFT|히스토그램 큰 순서 누적|30~40 미만|3+7=10, 11번째는 다음 계급|
-|20|BENEFICIAL / PLAN_DRAFT|BENEFICIAL / PLAN_DRAFT|도수분포다각형 읽기|②|계급폭4, 도수합30|
-|21|EXEMPT|EXEMPT|상대도수 비교|(0.35,A)|10/25=.4,14/40=.35|
+|19|REQUIRED / KEEP_PNG / PLAN_DRAFT|BENEFICIAL / PLAN_DRAFT|히스토그램 큰 순서 누적|35~45세 미만|2+6=8, 9번째는 다음 계급|
+|20|REQUIRED / KEEP_PNG / PLAN_DRAFT|BENEFICIAL / PLAN_DRAFT|다각형 누적 도수 판정|②|계급폭10, 40m 미만 도수 6+9+12=27|
+|21|EXEMPT|EXEMPT|표의 두 계급 합과 상대도수 비교|(0.35,A)|A=(6+4)/25=.40, B=(8+6)/40=.35|
 |22|BENEFICIAL / PLAN_DRAFT|BENEFICIAL / PLAN_DRAFT|중심각 비와 환형 부채꼴 둘레|21π/2+8|8x=360, 남긴 중심각135°, 두 호 합21π/2, 직선합8|
 |23|BENEFICIAL / PLAN_DRAFT|BENEFICIAL / PLAN_DRAFT|사다리꼴 회전·연장·원뿔대 겉넓이와 부피|210π,312π|큰 원뿔 높이12·모선15, 작은 원뿔 높이4·모선5; 옆넓이120π, 밑넓이90π, 부피324π−12π|
-|24|EXEMPT|BENEFICIAL / PLAN_DRAFT|상대도수 합과 인원 복원|48,90|80×.6=48; 18/.2=90|
+|24|REQUIRED / KEEP_PNG / PLAN_DRAFT|BENEFICIAL / PLAN_DRAFT|상대도수 두 계급 합과 가려진 계급 복원|72,250|200×(.24+.12)=72; 65/(1−.74)=250|
 
 ## 이번 보완 및 보기 검토
 - q3: 16−8π, 8−4π, 4π−16, 16−4π, 32−4π의 값은 증가순. 배수 오류·삼각형 넓이 누락·차 방향 반전 등을 반영. q7: 3,4,6,8,12의 역산 과정 오류 후보. q14: 135π는 절단면 넓이 일부 누락. q16: 자료49 추가, 작은 순서7번째32와 큰 순서7번째34가 달라짐. q13: 두 구는 바닥에 나란히 배치. q24: B 상대도수 .10,.40,.30,.20으로 정수 도수9,36,27,18 확보. q15·18의 기존 오답 경로 보완 보존.
@@ -55,3 +55,12 @@
 - 4-slot q10/q13 RETIRED 341 제거, q3/4/22/23 의미 보완. 최종 compact blob fddaeccac6a28645f6237261f508e2e5b5ebf084. tests/item-4slot-data.test.cjs a53061b95d147f314d0649d1201579e0d8aa9163의 대상 파일 검사 루프를 원격 자료·V8 I/O 어댑터로 실행: problems0, stale0, openItems0, DRAFT1(evidence branch/commit 없음). 네이티브 전체 테스트와 등록 검증 NOT_RUN. DRAFT 유지.
 - RPM resolver 정본 questionUidForSource 경로·ordinal SHA-256 산식 Node 실행 및 원격 ledger와 대조: 유사 UID24/24, 원본 UID24/24 일치. 등록 identity map/Consumer 검증과는 별도.
 - q19/20/21/24는 수치 데이터의 텍스트 제공으로 그래프·표 읽기 부담 차이 잔존. 전체 오답 경로 및 실제 난도 승인 미완료. 공식 shallow/full lint 28개 및 native target/judge·compact는 정본 체크아웃 부재로 NOT_RUN. 완성 0/4, 다음 학교 착수 금지.
+
+## 동산중 전용 최종 마감 보완 — 2026-12-02
+- 범위: 동산중 중1 기말 유사1만. 다른 학교 작업 제외. Draft #4134 유지, 실제 SVG 생성 및 main 병합 금지.
+- 원본 PNG 16/16을 GitHub base64 바이너리로 열어 육안 대조. q01 0fe68d9fb5e63d2319b5993a5cd0898cb48908b8; q02 60b0b1df531c9708684cfedc23ee90a805bb6049; q03 e3dc4b38413fe68033e3b3cc3d06cd2239d8aa3a; q04 8b5c513d948771ba07fa2a9e3fdb2b38d90fee68; q07 046c13b2259dd2ad8b5d4550feab34c596bf7025; q08 d42b6ff61af2267f52816cc8f593d3d220f527b7; q10 85d76f17107bd848f9107cd1dfd009245752e725; q11 c7b3a00b29f0b37133899ebf50fbcef3bbd8ce3e; q12 dc0c244e2ba6536b541c9798b056257efde8819a; q13 913de06b89c6b333c04ba9a9c573e7e48f7243df; q14 8f6bf11956b7549b52fcc867983e69787b6e736f; q19 a939f08f1b227d05dc0941c4854ec11913c89bec; q20 2c07a37014007fa1455f61318055d18be284e598; q22 4c3ac7f18e28c1a5389978255d899888e3302df7; q23 01731215b4cd1e0b67c7a4bf0a68a6886b539893; q24 1b1e679d0bcd59593c4ef19b5ce17d6d224cc001.
+- q19 원본 PNG 재사용, 큰 순서 9번째로 방향·경계 변경. q20 원본 PNG 재사용, 40m 미만 누적 도수 판정. q21 표 5행으로 대상 두 계급의 도수 합 및 비율 비교 복원. q24 원본 PNG 재사용, 여학생 두 계급 합 및 남학생 가려진 계급 복원(72명,250명). 3개 필수 P 자산이 실제로 존재하고 발문과 맞음; 새 SVG 미생성.
+- q19/20 P/S 및 q24-S 기존 plan 5개 수정, q24-P 신규 1개(남학생 마지막 상대도수 null). AUTHOR_GUIDE 20ffcaf22119e78134ba6cd307d3a0351afd8637 §3-11 실제 계약 확인. plan 29/29 JSON, 인용 74/74(12~40자), mappedTo 103/103 경로 일치. 엔진 공식 lint와 렌더는 별개이며 NOT_RUN.
+- 최종 JS a2c4c9f6226a060062f3f33a016ca5f2c6d8f7e0, compact 5048d99b2f561963f8b89ab891842a2a64b191b0, ledger fbba9dfded0279c93406aa843e53154510163166. 공식 target/judge 소스 V8 I/O 어댑터 실행 결과 기존 배열 4 5 4 2 1 2 5 4 3 4 1 4 5 5 3 1 1 3 3 2 2 유지, judge 0. 공식 compact 대상 검사 루프 V8: problems0/stale0/open0/DRAFT1. native 실행 아님. 문항24/100점. 기존 원본 유지.
+- 현재 로컬 Node v22.16.0/Git 2.47.3 존재하지만 허용된 정본 체크아웃 없음. GitHub CI 기존 HEAD 0ba6760e…의 shared-meta job 성공; CI 및 SVG jobs 조회 당시 queued. 최종 HEAD의 native target/judge/compact/표 검사 및 공식 shallow/full lint는 NOT_RUN. 이전 DNS 실패 경로 반복하지 않음.
+- 별도 블라인드 검수/등록 승인 및 전체 필독 완독 근거 없음. 위의 실물 대조와 작성자 검산을 독립 승인으로 확대하지 않음. 기존 답안 노출 상태의 동일 세션 검수는 블라인드 아님. q19/20/21/24 시각 해석 복원 완료. 최종 외부 검수 및 실제 공식 실행만 남김. Draft 유지.
