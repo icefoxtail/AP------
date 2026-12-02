@@ -1,7 +1,7 @@
 {
   "schemaVersion": "archive-meta-4slot-compact-v1",
   "sourceArchiveFile": "similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사.js",
-  "sourceGitBlobSha": "5e1de3e82e24817d23f6163bad4c078f18b98baf",
+  "sourceGitBlobSha": "7db276e9cab6eb0afaf4f20fa74d4aba7e43aab7",
   "dictionaryVersion": "term-dict-v1.6-2026-11-15",
   "evidence": {
     "path": "archive/exams/similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사.experience-ledger.json",
@@ -16,7 +16,7 @@
   },
   "review": {
     "status": "UNREVIEWED",
-    "reason": "최종 JS blob 결속 및 문항별 직접 의미 판정 초안. 공식 compact 검사와 독립 검수는 NOT_RUN."
+    "reason": "문항별 직접 의미 판정 및 최종 JS blob 결속. RETIRED 341(용기) 2행 제거. 독립 검수 및 공식 native compact 검사 미완료."
   },
   "items": [
     {
@@ -73,25 +73,27 @@
       "ordinal": 3,
       "format": "단일 정답",
       "given": [
+        620,
+        708,
+        157,
         156,
-        153,
-        724,
-        710,
-        213
+        153
       ],
       "goal": [
-        288,
-        213
+        213,
+        288
       ],
       "method": [
-        156,
+        159,
         161,
-        752,
+        724,
         710,
+        752,
+        213,
         335
       ],
       "condition": [
-        344
+        179
       ],
       "candidates": []
     },
@@ -113,11 +115,11 @@
         618,
         622,
         724,
-        335
+        335,
+        217
       ],
       "condition": [
-        182,
-        128
+        182
       ],
       "candidates": []
     },
@@ -239,7 +241,6 @@
       "given": [
         712,
         711,
-        341,
         218,
         153
       ],
@@ -307,7 +308,6 @@
       "given": [
         711,
         415,
-        341,
         153,
         218
       ],
@@ -502,42 +502,49 @@
         619,
         153,
         724,
-        212
+        212,
+        289
       ],
       "goal": [
         214
       ],
       "method": [
-        155,
+        64,
         724,
+        155,
         622,
         335
       ],
-      "condition": [],
+      "condition": [
+        289
+      ],
       "candidates": []
     },
     {
       "ordinal": 23,
       "format": "서술",
       "given": [
-        712,
-        412,
-        153,
-        218,
-        414
+        167,
+        172,
+        340,
+        144,
+        215
       ],
       "goal": [
         220,
         219
       ],
       "method": [
-        652,
+        712,
+        412,
         653,
+        652,
         219,
         335
       ],
       "condition": [
-        180
+        179,
+        627
       ],
       "candidates": []
     },
