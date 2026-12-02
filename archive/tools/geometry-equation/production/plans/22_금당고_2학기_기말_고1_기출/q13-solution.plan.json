@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "교점 존재",
+        "color": "ROSE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "-3+2*sqrt(2)",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "교점 없음",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "-3+2*sqrt(2)",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "교점이 존재하는 기울기와 존재하지 않는 기울기를 서로 여집합인 두 수직선으로 나타낸다.",
+  "accessibilityDescription": "교점 존재 범위의 왼쪽 경계는 열린 점, 오른쪽 경계는 닫힌 점이다. 교점 없음 범위에서는 반대로 왼쪽 경계가 닫히고 오른쪽 경계가 열린다.",
+  "sourceQuote": "문제는 교점이 없어야 하므로 그 사이를 택한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "0<x<1에서 교점이 생기는 기울기는 m<-1이다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "x<0에서 기울기는 m≥-3+2√2이며, x>1의 범위 0<m<1도 여기에 포함된다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "교점이 없는 기울기는 -1≤m<-3+2√2이다.",
+      "mappedTo": [
+        "numberLine.rows[1].pieces[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 대표 직선 그래프와 달리 두 경계의 포함 여부와 교점 존재 집합의 여집합을 같은 수직선 척도에 나타낸다."
+  ]
+}
