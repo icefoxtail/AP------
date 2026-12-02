@@ -233,14 +233,24 @@
         "style": "ARROW",
         "factRole": "GIVEN"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairBName",
+        "at": "B",
+        "text": "B",
+        "labelKind": "MATH",
+        "anchor": "SW",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 620,
     "height": 480
   },
-  "caption": "△ADB와 △BEC의 합동에 따라 DB=8, BE=6이므로 사다리꼴 ADEC의 넓이는 98 cm²이다.",
-  "accessibilityDescription": "△ADB와 △BEC의 합동에 따라 DB=8, BE=6이므로 사다리꼴 ADEC의 넓이는 98 cm²이다.",
+  "caption": "서로 합동인 두 직각삼각형의 변 길이와 사다리꼴 넓이 98 cm²를 나타낸다.",
+  "accessibilityDescription": "서로 합동인 두 직각삼각형을 이용해 사다리꼴 넓이 98 cm²를 구한다.",
   "sourceConditions": [
     {
       "id": "f1",
@@ -303,5 +313,8 @@
   ],
   "sourceFile": "archive/exams/original/middle/m2/2mid/21_향림중_2학기_중간_중2_수학.js",
   "sourceQid": "q18",
-  "targetAxis": "solution"
+  "targetAxis": "solution",
+  "hiddenPointNames": [
+    "B"
+  ]
 }

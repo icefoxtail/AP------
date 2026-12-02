@@ -219,14 +219,56 @@
         "A"
       ]
     },
-    {"id":"ID","refs":["I","D"],"dashed":true},
-    {"id":"IE","refs":["I","E"],"dashed":true},
-    {"id":"IF","refs":["I","F"],"dashed":true}
+    {
+      "id": "ID",
+      "refs": [
+        "I",
+        "D"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "IE",
+      "refs": [
+        "I",
+        "E"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "IF",
+      "refs": [
+        "I",
+        "F"
+      ],
+      "dashed": true
+    }
   ],
   "rightAngles": [
-    {"id":"rd","refs":["I","D","A"]},
-    {"id":"re","refs":["I","E","B"]},
-    {"id":"rf","refs":["I","F","A"]}
+    {
+      "id": "rd",
+      "refs": [
+        "I",
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "re",
+      "refs": [
+        "I",
+        "E",
+        "B"
+      ]
+    },
+    {
+      "id": "rf",
+      "refs": [
+        "I",
+        "F",
+        "A"
+      ]
+    }
   ],
   "planeMarks": {
     "dimensions": [
@@ -288,35 +330,65 @@
           "CF"
         ]
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairDName",
+        "at": "D",
+        "text": "D",
+        "labelKind": "MATH",
+        "anchor": "W",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "repairEName",
+        "at": "E",
+        "text": "E",
+        "labelKind": "MATH",
+        "anchor": "E",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "repairFName",
+        "at": "F",
+        "text": "F",
+        "labelKind": "MATH",
+        "anchor": "S",
+        "factRole": "GIVEN"
+      }
     ]
   },
-  "caption": "접선의 길이 AD=AF=5, CE=CF=7이므로 AC=12이다.",
+  "caption": "원 밖의 한 점에서 그은 두 접선의 길이가 같으므로 두 변 조각의 합은 5+7=12이다.",
   "accessibilityDescription": "접점 D,E,F와 원, A에서 나온 접선 두 개의 같은 길이 눈금과 C에서 나온 접선의 같은 길이 눈금, AC=12 표시가 있다.",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "AD=AF=5",
+      "condition": "한 외부 점에서 그은 두 접선의 길이는 같다.",
       "mappedTo": "planeMarks.equalLengths[0]"
     },
     {
       "id": "c2",
-      "condition": "CE=CF=7",
+      "condition": "다른 외부 점에서 그은 두 접선의 길이는 같다.",
       "mappedTo": "planeMarks.equalLengths[1]"
     },
     {
       "id": "c3",
-      "condition": "AC=12",
+      "condition": "두 접선 길이를 합쳐 구한 삼각형의 한 변 길이",
       "mappedTo": "planeMarks.dimensions[4]"
     }
   ],
   "newVisualInformation": [
-    "원문의 실제 기하 관계를 선분, 각호, 길이 및 같은 길이·각의 표시 필드에 각각 연결한다."
+    "원과 세 변이 접하는 위치",
+    "접선 길이의 같은 관계를 이용한 변의 합"
   ],
   "displayCircles": [
     "inc"
   ],
   "hiddenPointNames": [
-    "I"
+    "I",
+    "D",
+    "E",
+    "F"
   ],
   "unmarkedPointNames": [
     "I"

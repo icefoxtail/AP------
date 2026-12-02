@@ -1,0 +1,85 @@
+# SVG 25배치 플랜 수리 기록
+
+## 기준 및 lint
+
+- 기준 `origin/main`: `14143f033a70a89e9b61205bae20db2889093b77` (2026-12-02). 이전 lint 기준 `d34616573a0cedf6b14de6f0ed71db9d65c333b2` 이후 main 변경을 확인했다. 이 배치 대상의 JS·plan, `AUTHOR_GUIDE.md`, 공식 plan-lint 및 엔진 코드에는 변경이 없었다.
+- 원 렌더 기준: `652a0279256cff2a2283e2f76a7a12413f704e06`.
+- 공식 main 스크립트: `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs` (위 main SHA).
+- 수정한 plan 파일 41개: shallow `41/41 OK`, `FAIL 0`, `SKIP 0`, 종료 코드 0; full `41/41 OK`, `FAIL 0`, `SKIP 0`, 종료 코드 0.
+- Chromium 렌더·학생 화면·시험지 JS 연결·main 병합: `NOT_RUN` (렌더 담당 범위).
+- 원 배치 MD와 다른 작업자의 파일은 수정하지 않았다.
+
+## 수정한 문항과 plan
+
+| 문항 키 | plan 경로 | 수정 요약 |
+| --- | --- | --- |
+| `21_팔마고_1학기_중간_고1_유사-q11-problem` | `archive/tools/geometry-equation/production/plans/21_팔마고_1학기_중간_고1_유사/q11-problem.plan.json` | 정답을 드러내는 직선 절편·교점 높이를 그리지 않도록 문제 축을 공식 `EXEMPT`로 둠. |
+| `21_팔마고_1학기_중간_고1_유사-q11-problem` | `archive/exams/similar/high/h1/1mid/21_팔마고_1학기_중간_고1_유사_plans/q11-problem.plan.json` | 현행 JS가 참조하는 plan도 `EXEMPT`로 맞춰 답이 드러나는 수치 그래프를 중단함. |
+| `21_효천고_1학기_중간_고1_유사-q14-problem` | `archive/tools/geometry-equation/production/plans/21_효천고_1학기_중간_고1_유사/q14-problem.plan.json` | 발문에 없는 임의 교점 y좌표를 그리지 않도록 공식 `EXEMPT` plan을 추가함. |
+| `21_효천고_1학기_중간_고1_유사-q14-problem` | `archive/exams/similar/high/h1/1mid/21_효천고_1학기_중간_고1_유사_plans/q14-problem.plan.json` | 현행 JS가 참조하는 비공식 그래프 조립 recipe를 `EXEMPT`로 바꿔 임의 y좌표를 제거함. |
+| `21_금당고_1학기_기말_고2_수학I_유사-q20-solution` | `archive/tools/geometry-equation/production/plans/21_금당고_1학기_기말_고2_수학I_유사/q20-solution.plan.json` | 자동 B 이름 배치를 숨기고 점 B에 북쪽 TEXT 라벨을 배치, 숨긴 이름을 캡션·조건 글에서 제거함. |
+| `21_금당중_2학기_중간_중3_수학-q7-problem` | `archive/tools/geometry-equation/production/plans/21_금당중_2학기_중간_중3_수학/q07-problem.plan.json` | C 이름을 점의 북동쪽 TEXT 라벨로 고정하고 보조점 표기를 숨김. |
+| `21_매산고_1학기_중간_고1_유사-q20-solution-k11` | `archive/tools/geometry-equation/production/plans/21_매산고_1학기_중간_고1_유사/q20-solution-k11.plan.json` | 직선 식 라벨을 끝에서 시작점으로 옮기고 A·C의 점·이름은 남긴 채 좌표 패널만 숨김. |
+| `21_매산여고_1학기_중간_고1_유사-q13-solution` | `archive/tools/geometry-equation/production/plans/21_매산여고_1학기_중간_고1_유사/q13-solution.plan.json` | 정확한 꼭짓점 V와 이름은 유지하고 혼잡한 좌표 패널만 숨김. |
+| `21_순천고_1학기_중간_고2_수학I_유사-q4-solution` | `archive/tools/geometry-equation/production/plans/21_순천고_1학기_중간_고2_수학I_유사/q04-solution.plan.json` | x=−1, 1 눈금을 보존하고 로그 가지 비교에 필요한 x 창을 [−3,3]으로 좁혀 라벨 간격을 확보함. |
+| `21_순천고_1학기_중간_고2_수학I_유사-q10-solution` | `archive/tools/geometry-equation/production/plans/21_순천고_1학기_중간_고2_수학I_유사/q10-solution.plan.json` | cos t=2/5 기준선은 유지하고 중복·혼잡한 y=2/5 축 눈금 글자만 제거함. |
+| `21_신흥중_2학기_기말_중3_기출-q19-problem` | `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중3_기출/q19-problem.plan.json` | 원본의 5 간격 산점도 눈금에서 숫자를 10 간격으로 번갈아 표시하도록 조정함. |
+| `21_신흥중_2학기_기말_중3_기출-q20-problem` | `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중3_기출/q20-problem.plan.json` | 원본 산점도 간격을 보존하면서 x·y 눈금 숫자를 번갈아 표시함. |
+| `21_신흥중_2학기_중간_중3_수학-q6-problem` | `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_수학/q06-problem.plan.json` | 길이 표식을 곡선 치수로 바꾸고 A를 북쪽 TEXT 라벨로 배치; 문제 그림 캡션에서 답 숫자를 제거함. |
+| `21_신흥중_2학기_중간_중3_수학-q6-solution` | `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_수학/q06-solution.plan.json` | A 라벨을 배치하고 다섯 삼각비 길이 표식을 곡선 치수로 옮김; 풀이의 값은 해설 그림에서 유지함. |
+| `21_신흥중_2학기_중간_중3_수학-q9-solution` | `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_수학/q09-solution.plan.json` | BC 전체 길이 300을 BC 전체 선분의 아래쪽 곡선 치수로 옮겨 BH의 h와 분리함. |
+| `21_연향중_2학기_중간_중3_수학-q2-problem` | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_중간_중3_수학/q02-problem.plan.json` | 주어진 A 좌표명을 배치하고 OD 길이를 곡선 치수로 옮김; 원본에 제시된 눈금 수치는 유지함. |
+| `21_연향중_2학기_중간_중3_수학-q2-solution` | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_중간_중3_수학/q02-solution.plan.json` | A 이름 및 OD·AB·OB·OD 표식을 곡선 치수로 정돈하고 해설 값은 보존함. |
+| `21_연향중_2학기_중간_중3_수학-q6-problem` | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_중간_중3_수학/q06-problem.plan.json` | A 이름과 주어진 OD 길이를 각각 배치해 수선·접선 개형을 읽기 쉽게 함. |
+| `21_연향중_2학기_중간_중3_수학-q6-solution` | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_중간_중3_수학/q06-solution.plan.json` | A 이름 및 삼각비 길이 표식을 곡선 치수로 배치해 서로 겹치지 않게 함. |
+| `21_제일고_1학기_중간_고2_수학I_유사-q20-problem` | `archive/tools/geometry-equation/production/plans/21_제일고_1학기_중간_고2_수학I_유사/q20-problem.plan.json` | 로그 경계와 겹치던 x=2 눈금 글자를 빼고 x=1, 3 및 세 곡선 정의역을 보존함. |
+| `21_제일고_1학기_중간_고2_수학I_유사-q20-solution` | `archive/tools/geometry-equation/production/plans/21_제일고_1학기_중간_고2_수학I_유사/q20-solution.plan.json` | 문제 그림과 같은 경계 눈금을 정리하고 역함수 대칭선과 세 곡선을 유지함. |
+| `21_팔마중_2학기_중간_중2_수학-q20-solution` | `archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중2_수학/q20-solution.plan.json` | 점 O의 자동 이름 배치를 보완하고 캡션을 풀이를 드러내지 않는 문장으로 정돈함. |
+| `21_팔마중_2학기_중간_중2_수학-q22-solution` | `archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중2_수학/q22-solution.plan.json` | I 이름을 남기면서 북쪽 TEXT 라벨로 고정하고 각의 비 라벨을 지시선 배치로 이동함. |
+| `21_팔마중_2학기_중간_중2_수학-q24-solution` | `archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중2_수학/q24-solution.plan.json` | BD=20 치수선을 교차하는 직선 치수에서 CURVE/LEFT 배치로 바꿈. |
+| `21_팔마중_2학기_중간_중3_수학-q6-problem` | `archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중3_수학/q06-problem.plan.json` | A 이름과 O–D, A–B, O–B, D–C 길이를 곡선 치수로 조정하고 주어진 삼각비 값을 보존함. |
+| `21_팔마중_2학기_중간_중3_수학-q6-solution` | `archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중3_수학/q06-solution.plan.json` | A 이름과 다섯 삼각비 길이 표식을 곡선 치수로 옮겨 원본 값 및 풀이 관계를 보존함. |
+| `21_풍덕중_2학기_중간_중2_수학-q15-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_수학/q15-solution.plan.json` | A를 숨긴 자동 배치에서 분리해 북서쪽 TEXT 라벨로 고정함. |
+| `21_풍덕중_2학기_중간_중2_수학-q17-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_수학/q17-solution.plan.json` | BE 길이 라벨을 선분 겹침이 적은 CURVE/ABOVE 치수로 변경함. |
+| `21_풍덕중_2학기_중간_중2_수학-q20-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_수학/q20-solution.plan.json` | G′ 점 이름은 TEXT 라벨로 유지하고 내부 별칭 Gp는 숨겨 자동 이름 충돌을 제거함. |
+| `21_풍덕중_2학기_중간_중2_수학-q24-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_수학/q24-solution.plan.json` | A 이름을 북서쪽 TEXT 라벨로 고정하고 캡션의 접근성을 정돈함. |
+| `21_풍덕중_2학기_중간_중3_수학-q11-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중3_수학/q11-solution.plan.json` | B 이름을 남서쪽 TEXT 라벨로 배치하고 세 삼각비 길이 표식을 CURVE/AUTO 치수로 변경함. |
+| `21_향림중_2학기_중간_중2_수학-q18-solution` | `archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중2_수학/q18-solution.plan.json` | B 이름을 남서쪽 TEXT 라벨로 배치해 자동 이름 겹침을 해소함. |
+| `21_향림중_2학기_중간_중3_수학-q3-problem` | `archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중3_수학/q03-problem.plan.json` | 긴 두 함수식을 그림 안에서 숨기고 발문에 주어진 곡선·수직 선분만 설명; 문제 캡션에서 답 길이 3을 제거함. |
+| `21_향림중_2학기_중간_중3_수학-q3-solution` | `archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중3_수학/q03-solution.plan.json` | 폭 초과하던 곡선 식 라벨을 숨겨 두 곡선 및 풀이 관계의 표시 공간을 확보함. |
+| `21_향림중_2학기_중간_중3_수학-q14-problem` | `archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중3_수학/q14-problem.plan.json` | A 이름을 북쪽 TEXT 라벨로 배치하고 OD·OB 길이 표식을 CURVE/AUTO 치수로 옮김. |
+| `21_향림중_2학기_중간_중3_수학-q14-solution` | `archive/tools/geometry-equation/production/plans/21_향림중_2학기_중간_중3_수학/q14-solution.plan.json` | A 이름을 배치하고 혼잡한 OD·OB·OA 표식을 곡선 치수로 옮김; 캡션의 점 이름은 정돈함. |
+| `21_효천고_1학기_중간_고2_수학I_유사-q18-problem` | `archive/tools/geometry-equation/production/plans/21_효천고_1학기_중간_고2_수학I_유사/q18-problem.plan.json` | 구간의 닫힌 끝점과 축 눈금은 남기고 자동 생성되던 끝 라벨만 숨김. |
+| `21_효천고_1학기_중간_고2_수학I_유사-q18-solution` | `archive/tools/geometry-equation/production/plans/21_효천고_1학기_중간_고2_수학I_유사/q18-solution.plan.json` | 끝 라벨만 숨기고 길이 라벨이 놓일 공간을 위해 삼각함수 그림의 공식 `full` 표시 크기를 사용함. |
+| `21_풍덕중_1학기_중간_중2_유사-q13-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_중간_중2_유사/q13-solution.plan.json` | 수선의 발 D 자동 이름 대신 동쪽 TEXT 라벨을 두고 캡션·조건 글은 점 이름 없이 정리함. |
+| `21_풍덕중_1학기_중간_중2_유사-q20-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_중간_중2_유사/q20-solution.plan.json` | 접점 D·E와 밑변 접점 F를 각각 W·E·S 앵커 TEXT 라벨로 배치하고 숨긴 이름은 캡션에서 제거함. |
+| `21_풍덕중_1학기_중간_중2_유사-q24-solution` | `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_중간_중2_유사/q24-solution.plan.json` | 외심 O에 북쪽 이름 라벨을 두고 내접 반지름 치수를 CURVE/AUTO로 바꿈. |
+
+## 남은 이유와 후속 담당
+
+### 렌더 실패 기록 중 미수리 5건
+
+| 문항 키 | plan 경로 | 남은 이유 |
+| --- | --- | --- |
+| `21_팔마중_2학기_중간_중2_수학-q23-solution` | `archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중2_수학/q23-solution.plan.json` | 캡처는 `TARGET_HORIZONTAL_OVERFLOW`지만 보고된 그림 상자 x=42.28, 폭=305.42(390px 뷰포트 안), `outsideScreenPx=0`이다. 현재 수치만으로 plan 형상을 더 줄일 근거가 없어 캡처/레이아웃 담당이 실제 화면과 오버플로 판정 원인을 확인해야 한다. plan은 미수정, lint `NOT_RUN`. |
+| `21_금당고_1학기_중간_고1_유사-q17-solution` | `archive/tools/geometry-equation/production/plans/21_금당고_1학기_중간_고1_유사/q17-solution.plan.json` | 이 배치의 canonical plan 파일이 main·handoff 양쪽에 없고 현재 JS에 해당 `solutionPlanRef`도 없다. 실제 해설 자산/참조를 렌더 담당이 확인해야 한다. lint `NOT_RUN`. |
+| `21_강남여고_1학기_기말_고2_수학I_유사-q16-solution` | `archive/tools/geometry-equation/production/plans/21_강남여고_1학기_기말_고2_수학I_유사/q16-solution.plan.json` | canonical plan 파일과 현재 JS의 해당 `solutionPlanRef`가 모두 없다. stale 렌더 실패 기록의 대상 자산을 렌더 담당이 확인해야 한다. lint `NOT_RUN`. |
+| `21_강남여고_1학기_중간_고2_수학I_유사-q21-solution` | `archive/tools/geometry-equation/production/plans/21_강남여고_1학기_중간_고2_수학I_유사/q21-solution.plan.json` | canonical plan 파일과 현재 JS의 해당 `solutionPlanRef`가 모두 없다. stale 렌더 실패 기록의 대상 자산을 렌더 담당이 확인해야 한다. lint `NOT_RUN`. |
+| `21_순천여고_1학기_중간_고2_수학I_유사-q23-solution` | `archive/tools/geometry-equation/production/plans/21_순천여고_1학기_중간_고2_수학I_유사/q23-solution.plan.json` | canonical plan 파일과 현재 JS의 해당 `solutionPlanRef`가 모두 없다. stale 렌더 실패 기록의 대상 자산을 렌더 담당이 확인해야 한다. lint `NOT_RUN`. |
+
+### 게시 보류 10건 중 남은 7건
+
+| 문항 키 | plan 경로 | 남은 이유 |
+| --- | --- | --- |
+| `21_매산고_1학기_중간_고1_유사-q19-problem` | `archive/tools/geometry-equation/production/plans/21_매산고_1학기_중간_고1_유사/q19-problem.plan.json` | 발문 원식 `y=−x²+10x`가 자동으로 꼭짓점형으로 보이면 구할 축·높이가 드러난다. 현재 다항식 capability에는 곡선 계산식과 표시식(원식 유지 또는 식 라벨 숨김)을 분리하는 plan 옵션이 없다. 엔진 담당 기능 요청: **표시식 독립 지정/자동 식 라벨 숨김**. 렌더 기준 오류: question figure answer leakage. |
+| `21_동산중_2학기_기말_중3_수학-q24-problem` | `archive/tools/geometry-equation/production/plans/21_동산중_2학기_기말_중3_수학/q24-problem.plan.json` | `EXISTING_VISUAL_OR_MULTIIMAGE_MAPPING`; 현재 JS 이미지와 멀티 이미지 슬롯을 렌더 담당이 대조해야 한다. |
+| `21_매산중_2학기_기말_중3_기출-q9-problem` | `archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_기출/q9-problem.plan.json` | `EXISTING_VISUAL_OR_MULTIIMAGE_MAPPING`; 현재 JS 이미지와 멀티 이미지 슬롯을 렌더 담당이 대조해야 한다. |
+| `21_연향중_2학기_기말_중3_수학-s01-problem` | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_수학/s01-problem.plan.json` | `EXISTING_VISUAL_OR_MULTIIMAGE_MAPPING`; 기존 자산과 슬롯 연결을 렌더 담당이 확인해야 한다. |
+| `21_연향중_2학기_기말_중3_수학-s02-problem-visual-v2` | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_수학/s02-problem-visual-v2.plan.json` | `EXISTING_VISUAL_OR_MULTIIMAGE_MAPPING`; 기존 자산과 슬롯 연결을 렌더 담당이 확인해야 한다. |
+| `21_연향중_2학기_기말_중3_수학-s03-problem-visual-v2` | `archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_수학/s03-problem-visual-v2.plan.json` | `EXISTING_VISUAL_OR_MULTIIMAGE_MAPPING`; 기존 자산과 슬롯 연결을 렌더 담당이 확인해야 한다. |
+| `21_신흥중_2학기_중간_중3_수학-q9-problem` | `archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_수학/q09-problem.plan.json` | `EXISTING_VISUAL_OR_MULTIIMAGE_MAPPING`; 발문 쪽의 현행 SVG/원본 이미지 매핑을 렌더 담당이 확인해야 한다. |
+
+### 렌더 담당 확인 메모
+
+- `21_효천고_1학기_중간_고2_수학I_유사-q18-solution`은 닫힌 구간 끝 숫자를 숨기고 `displaySize:"full"`을 설정해 plan-level 배치는 수리했다. baseline에 남은 `overlay-segment-BC-length`의 화면 배치는 이번 범위에서 렌더하지 않았으므로 실제 표시 확인은 렌더 담당 몫이다. 삼각함수 그래프에서 축 단위 비를 바꾸지 않고 직각 표식을 확실히 표시하는 방법도 capability 계약에서 별도 확인이 필요하다.
+- `21_신흥중_2학기_중간_중3_수학-q9-solution`의 보조 숫자 배치, `21_팔마고...q11`, `21_효천고...q14`의 답 노출은 plan 수리 후 lint를 통과했다. 이 세 게시 보류는 해제 후보이며, 렌더 화면 확정은 렌더 담당이 한다.

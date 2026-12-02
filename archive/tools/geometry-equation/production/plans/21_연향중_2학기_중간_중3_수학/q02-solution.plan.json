@@ -255,32 +255,11 @@
   ],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "A"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "length0",
-        "ownerSegment": "s0",
-        "text": "1"
-      },
-      {
-        "id": "length1",
-        "ownerSegment": "s1",
-        "text": "0.5736"
-      },
-      {
-        "id": "length2",
-        "ownerSegment": "s2",
-        "text": "0.8192"
-      },
-      {
-        "id": "length4",
-        "ownerSegment": "s4",
-        "text": "1"
-      }
-    ],
     "angles": [
       {
         "id": "angle0",
@@ -303,14 +282,58 @@
         "to": "D",
         "side": "MINOR"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairAName",
+        "at": "A",
+        "text": "A",
+        "labelKind": "MATH",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "length0",
+        "from": "O",
+        "to": "A",
+        "label": "1",
+        "style": "CURVE",
+        "side": "AUTO"
+      },
+      {
+        "id": "length1",
+        "from": "A",
+        "to": "B",
+        "label": "0.5736",
+        "style": "CURVE",
+        "side": "AUTO"
+      },
+      {
+        "id": "length2",
+        "from": "O",
+        "to": "B",
+        "label": "0.8192",
+        "style": "CURVE",
+        "side": "AUTO"
+      },
+      {
+        "id": "length4",
+        "from": "O",
+        "to": "D",
+        "label": "1",
+        "style": "CURVE",
+        "side": "AUTO"
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 620,
     "height": 460
   },
-  "caption": "sin35°≈0.5736, cos35°≈0.8192, 합≈1.39를 수선 AB·OB로 구분",
-  "accessibilityDescription": "sin35°≈0.5736, cos35°≈0.8192, 합≈1.39를 수선 AB·OB로 구분",
+  "caption": "사인·코사인 값 0.5736과 0.8192를 대응시켜 합 1.39를 구한다.",
+  "accessibilityDescription": "사인·코사인 값 0.5736과 0.8192를 대응시켜 합 1.39를 구한다.",
   "sourceQuote": "오른쪽 그림과 같이 좌표평면 위의 원점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $1$인 사분원에서 $\\sin 35^\\circ + \\cos 35^\\circ$의 값은?",
   "sourceConditions": [
     {
@@ -323,6 +346,6 @@
     }
   ],
   "newVisualInformation": [
-    "sin35°≈0.5736, cos35°≈0.8192, 합≈1.39를 수선 AB·OB로 구분"
+    "사인·코사인 값 0.5736과 0.8192를 대응시켜 합 1.39를 구한다."
   ]
 }

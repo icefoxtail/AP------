@@ -280,30 +280,16 @@
   "displayCircles": [],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "A"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
     "expressionLabels": [
       {
-        "id": "lbl1",
-        "ownerSegment": "sOD1",
-        "text": "1"
-      },
-      {
         "id": "lbl3",
         "ownerSegment": "sCD3",
         "text": "1.11"
-      },
-      {
-        "id": "lbl4",
-        "ownerSegment": "sOB4",
-        "text": "0.67"
-      },
-      {
-        "id": "lbl5",
-        "ownerSegment": "sOA5",
-        "text": "1"
       },
       {
         "id": "lbl6",
@@ -346,13 +332,52 @@
         "to": "D",
         "side": "MINOR"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairAName",
+        "at": "A",
+        "text": "A",
+        "labelKind": "MATH",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "lbl1",
+        "from": "O",
+        "to": "D",
+        "label": "1",
+        "style": "CURVE",
+        "side": "AUTO",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lbl4",
+        "from": "O",
+        "to": "B",
+        "label": "0.67",
+        "style": "CURVE",
+        "side": "AUTO",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lbl5",
+        "from": "O",
+        "to": "A",
+        "label": "1",
+        "style": "CURVE",
+        "side": "AUTO",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 620,
     "height": 460
   },
-  "caption": "tan48°=CD/OD=1.11, sin42°=OB/OA=0.67의 대상을 좌표축과 보조선에 표시",
+  "caption": "tan48°와 sin42°를 각각 대응하는 수선·반지름의 비로 나타낸다.",
   "accessibilityDescription": "tan48°=CD/OD=1.11, sin42°=OB/OA=0.67의 대상을 좌표축과 보조선에 표시",
   "sourceQuote": "다음 그림과 같이 반지름의 길이가 $1$인 사분원에서 $\\tan 48^\\circ - \\sin 42^\\circ$의 값은? [4점]",
   "sourceConditions": [
@@ -367,6 +392,6 @@
     }
   ],
   "newVisualInformation": [
-    "tan48°=CD/OD=1.11, sin42°=OB/OA=0.67의 대상을 좌표축과 보조선에 표시"
+    "두 삼각형의 삼각비를 좌표축과 보조선에 대응해 표시한다."
   ]
 }

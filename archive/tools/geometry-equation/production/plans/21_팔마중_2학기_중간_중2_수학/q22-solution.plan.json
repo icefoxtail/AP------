@@ -259,7 +259,8 @@
         ],
         "label": "5k",
         "arcs": 1,
-        "style": "ARC"
+        "style": "ARC",
+        "labelPlacement": "LEADER"
       },
       {
         "id": "ratioBIC",
@@ -282,6 +283,15 @@
         "label": "7k",
         "arcs": 1,
         "style": "ARC"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "repairIName",
+        "at": "I",
+        "text": "I",
+        "labelKind": "MATH",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -312,5 +322,8 @@
       "sourceQuote": "[서술형 2] 다음 그림에서 점 $\\mathrm{I}$는 $\\triangle\\mathrm{ABC}$의 내심이다. $\\angle\\mathrm{AIB}:\\angle\\mathrm{BIC}:\\angle\\mathrm{AIC}=5:6:7$일 때, $\\angle\\mathrm{ABC}$의 크기를 구하려고 합니다. 다음 물음에 답하시오. [4점] [그림] (1) $\\angle\\mathrm{AIC}$의 크기를 구하는 풀이과정과 답을 쓰시오. [2점] (2) $\\angle\\mathrm{ABC}$의 크기를 구하는 풀이과정과 답을 쓰시오. [2점]"
     }
   ],
-  "newVisualInformation": []
+  "newVisualInformation": [],
+  "hiddenPointNames": [
+    "I"
+  ]
 }

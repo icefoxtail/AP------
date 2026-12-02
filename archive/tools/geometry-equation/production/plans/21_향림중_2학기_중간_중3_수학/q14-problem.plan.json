@@ -273,25 +273,16 @@
   "displayCircles": [],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "A"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
     "expressionLabels": [
       {
-        "id": "lbl1",
-        "ownerSegment": "sOD1",
-        "text": "1"
-      },
-      {
         "id": "lbl3",
         "ownerSegment": "sCD3",
         "text": "1.11"
-      },
-      {
-        "id": "lbl4",
-        "ownerSegment": "sOB4",
-        "text": "0.67"
       },
       {
         "id": "lbl5",
@@ -321,6 +312,36 @@
         "from": "Y",
         "to": "D",
         "side": "MINOR"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "repairAName",
+        "at": "A",
+        "text": "A",
+        "labelKind": "MATH",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "lbl1",
+        "from": "O",
+        "to": "D",
+        "label": "1",
+        "style": "CURVE",
+        "side": "AUTO",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lbl4",
+        "from": "O",
+        "to": "B",
+        "label": "0.67",
+        "style": "CURVE",
+        "side": "AUTO",
+        "factRole": "GIVEN"
       }
     ]
   },

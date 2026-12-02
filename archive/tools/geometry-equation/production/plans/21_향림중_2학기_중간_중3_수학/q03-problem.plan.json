@@ -15,8 +15,8 @@
           "-1",
           "5"
         ],
-        "label": "y=2/3*(x-2)^2",
-        "color": "BLUE"
+        "color": "BLUE",
+        "hideLabel": true
       },
       {
         "id": "lower",
@@ -30,8 +30,8 @@
           "-1",
           "5"
         ],
-        "label": "y=2/3*(x-2)^2-3",
-        "color": "WARM"
+        "color": "WARM",
+        "hideLabel": true
       }
     ],
     "viewport": [
@@ -62,13 +62,13 @@
       ]
     }
   },
-  "caption": "같은 축에서 y값이 항상 3 차이나는 두 포물선과 같은 x좌표의 A·B를 색선으로 구분한다",
+  "caption": "발문에 제시된 두 포물선의 개형과, 같은 x좌표의 A와 B를 잇는 y축 평행 선분을 표시한다.",
   "accessibilityDescription": "같은 축에서 y값이 항상 3 차이나는 두 포물선과 같은 x좌표의 A·B를 색선으로 구분한다",
   "sourceQuote": "두 이차함수 $y=\\frac{2}{3}(x-2)^2$과 $y=\\frac{2}{3}(x-2)^2-3$의 그래프가 다음 그림과 같고 점 $\\mathrm{A}$와 $\\mathrm{B}$는 각각 두 이차함수의 그래프 위의 점일 때, $\\overline{\\mathrm{AB}}$의 길이는? (단, $\\overline{\\mathrm{AB}}$는 $y$축에 평행하다.) [3점]",
   "sourceConditions": [
     {
       "id": "two-parabolas",
-      "condition": "같은 축에서 y값이 항상 3 차이나는 두 포물선과 같은 x좌표의 A·B를 색선으로 구분한다",
+      "condition": "발문에 제시된 두 포물선 위의 같은 x좌표 점 A와 B를 잇는 선분",
       "mappedTo": [
         "graphPlan.curves",
         "graphPlan.overlays"
@@ -76,6 +76,6 @@
     }
   ],
   "newVisualInformation": [
-    "같은 축에서 y값이 항상 3 차이나는 두 포물선과 같은 x좌표의 A·B를 색선으로 구분한다"
+    "두 포물선의 개형과 같은 x좌표의 두 점을 잇는 세로 선분"
   ]
 }

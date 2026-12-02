@@ -255,17 +255,11 @@
   ],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "A"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "length4",
-        "ownerSegment": "s4",
-        "text": "1"
-      }
-    ],
     "angles": [
       {
         "id": "angle0",
@@ -288,14 +282,34 @@
         "to": "D",
         "side": "MINOR"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairAName",
+        "at": "A",
+        "text": "A",
+        "labelKind": "MATH",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "length4",
+        "from": "O",
+        "to": "D",
+        "label": "1",
+        "style": "CURVE",
+        "side": "AUTO"
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 620,
     "height": 460
   },
-  "caption": "단위원의 반지름 1 사분원, OA의 35°, A의 수선 AB와 x·y좌표(≈0.82,≈0.57)",
-  "accessibilityDescription": "단위원의 반지름 1 사분원, OA의 35°, A의 수선 AB와 x·y좌표(≈0.82,≈0.57)",
+  "caption": "단위원의 35° 방향과 수선, 그림에 주어진 좌표값 0.82와 0.57을 표시한다.",
+  "accessibilityDescription": "단위원의 35° 방향과 수선, 그림에 주어진 좌표값 0.82와 0.57을 표시한다.",
   "sourceQuote": "오른쪽 그림과 같이 좌표평면 위의 원점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $1$인 사분원에서 $\\sin 35^\\circ + \\cos 35^\\circ$의 값은?",
   "sourceConditions": [
     {
@@ -308,6 +322,6 @@
     }
   ],
   "newVisualInformation": [
-    "단위원의 반지름 1 사분원, OA의 35°, A의 수선 AB와 x·y좌표(≈0.82,≈0.57)"
+    "단위원의 35° 방향과 수선, 그림에 주어진 좌표값 0.82와 0.57을 표시한다."
   ]
 }

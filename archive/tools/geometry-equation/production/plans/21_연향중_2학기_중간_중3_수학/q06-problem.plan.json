@@ -255,17 +255,11 @@
   ],
   "hiddenPointNames": [
     "T",
-    "Y"
+    "Y",
+    "A"
   ],
   "hiddenPointStyle": "NONE",
   "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "length4",
-        "ownerSegment": "s4",
-        "text": "1"
-      }
-    ],
     "angles": [
       {
         "id": "angle0",
@@ -288,14 +282,34 @@
         "to": "D",
         "side": "MINOR"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairAName",
+        "at": "A",
+        "text": "A",
+        "labelKind": "MATH",
+        "anchor": "N",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "length4",
+        "from": "O",
+        "to": "D",
+        "label": "1",
+        "style": "CURVE",
+        "side": "AUTO"
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 620,
     "height": 460
   },
-  "caption": "x·y축의 반지름 1 사분원, OA의 35°, A의 수선 AB, D=(1,0), BD(구하는 값), y=0.5736 수평 점선과 C 보조 접선",
-  "accessibilityDescription": "x·y축의 반지름 1 사분원, OA의 35°, A의 수선 AB, D=(1,0), BD(구하는 값), y=0.5736 수평 점선과 C 보조 접선",
+  "caption": "사분원 반지름 1, 35° 방향과 수선, 수평 눈금 0.5736 및 x축 점 D를 표시한다.",
+  "accessibilityDescription": "사분원 반지름 1, 35° 방향과 수선, 수평 눈금 0.5736 및 x축 점 D를 표시한다.",
   "sourceQuote": "오른쪽 그림과 같이 좌표평면 위의 원점 $\\mathrm{O}$를 중심으로 하고 반지름의 길이가 $1$인 사분원에서 $\\overline{\\mathrm{BD}}$의 길이를 삼각비의 표를 이용하여 구하면? 각도 사인(sin) 코사인(cos) 탄젠트(tan) $34^\\circ$ 0.5592 0.8290 0.6745 $35^\\circ$ 0.5736 0.8192 0.7002 $36^\\circ$ 0.5878 0.8090 0.7265",
   "sourceConditions": [
     {
@@ -308,6 +322,6 @@
     }
   ],
   "newVisualInformation": [
-    "x·y축의 반지름 1 사분원, OA의 35°, A의 수선 AB, D=(1,0), BD(구하는 값), y=0.5736 수평 점선과 C 보조 접선"
+    "사분원 반지름 1, 35° 방향과 수선, 수평 눈금 0.5736 및 x축 점 D를 표시한다."
   ]
 }

@@ -221,14 +221,24 @@
         ],
         "color": "WARM"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairAName",
+        "at": "A",
+        "text": "A",
+        "labelKind": "MATH",
+        "anchor": "NW",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 620,
     "height": 480
   },
-  "caption": "△ADE∼△ACB이고 AD:AC=3:4이므로 두 삼각형의 넓이비는 9:16이다. 남은 사각형의 넓이를 비교한다.",
-  "accessibilityDescription": "△ADE∼△ACB이고 AD:AC=3:4이므로 두 삼각형의 넓이비는 9:16이다. 남은 사각형의 넓이를 비교한다.",
+  "caption": "닮음비 3:4에서 얻은 두 삼각형의 넓이비 9:16과 남은 사각형의 넓이를 비교한다.",
+  "accessibilityDescription": "두 삼각형의 닮음비로 넓이비를 계산하고, 남은 사각형의 넓이를 비교한다.",
   "sourceConditions": [
     {
       "id": "f1",
@@ -257,5 +267,8 @@
   ],
   "sourceFile": "archive/exams/original/middle/m2/2mid/21_풍덕중_2학기_중간_중2_수학.js",
   "sourceQid": "q24",
-  "targetAxis": "solution"
+  "targetAxis": "solution",
+  "hiddenPointNames": [
+    "A"
+  ]
 }

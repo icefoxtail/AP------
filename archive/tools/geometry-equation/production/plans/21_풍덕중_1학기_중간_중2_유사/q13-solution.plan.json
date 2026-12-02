@@ -169,29 +169,51 @@
         "style": "BAR",
         "unit": "cm"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "repairDName",
+        "at": "D",
+        "text": "D",
+        "labelKind": "MATH",
+        "anchor": "E",
+        "factRole": "GIVEN"
+      }
     ]
   },
-  "rightAngles": [{"id": "rightD", "refs": ["A","D","C"]}],
-  "caption": "밑변은 수직이등분되어 BD=DC=11cm이다.",
+  "rightAngles": [
+    {
+      "id": "rightD",
+      "refs": [
+        "A",
+        "D",
+        "C"
+      ]
+    }
+  ],
+  "caption": "이등변삼각형에서 꼭짓점의 수선은 밑변을 수직이등분한다.",
   "accessibilityDescription": "A에서 내린 수선이 밑변을 11cm씩 나누고 두 반쪽의 같은 길이 표시가 있다.",
   "sourceConditions": [
     {
       "id": "condition1",
-      "condition": "AD⊥BC",
+      "condition": "꼭짓점에서 밑변으로 내린 수선",
       "mappedTo": "rightAngles[0]"
     },
     {
       "id": "condition2",
-      "condition": "BC=22cm",
+      "condition": "밑변의 길이는 22cm",
       "mappedTo": "planeMarks.dimensions[0]"
     },
     {
       "id": "condition3",
-      "condition": "BD=DC=11cm",
+      "condition": "수선의 발이 밑변을 이등분하여 양쪽 길이는 각각 11cm",
       "mappedTo": "planeMarks.equalLengths[1]"
     }
   ],
   "newVisualInformation": [
     "점·선분·각호·길이/등분·직각표식 중 원문과 해당 축에 필요한 요소를 실제 표시 필드로 기록한다."
+  ],
+  "hiddenPointNames": [
+    "D"
   ]
 }
