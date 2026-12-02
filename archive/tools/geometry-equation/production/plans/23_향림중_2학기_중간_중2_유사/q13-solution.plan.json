@@ -1,0 +1,324 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "M",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "M",
+          "lAC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "sMD",
+      "refs": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "id": "sME",
+      "refs": [
+        "M",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rD",
+      "refs": [
+        "A",
+        "D",
+        "M"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "A",
+        "E",
+        "M"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "midBC",
+        "count": 1,
+        "segments": [
+          "sBM",
+          "sMC"
+        ]
+      },
+      {
+        "id": "congruent",
+        "count": 2,
+        "segments": [
+          "sDB",
+          "sEC"
+        ]
+      },
+      {
+        "id": "remaining",
+        "count": 3,
+        "segments": [
+          "sAD",
+          "sAE"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "bd5",
+        "from": "B",
+        "to": "D",
+        "label": "5",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "ec5",
+        "from": "E",
+        "to": "C",
+        "label": "5",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ad10",
+        "from": "A",
+        "to": "D",
+        "label": "10",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "ae10",
+        "from": "A",
+        "to": "E",
+        "label": "10",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "RHA 합동으로 찾은 두 잔여 선분",
+  "accessibilityDescription": "두 직각삼각형 BDM과 CEM이 합동이고 BD와 EC는 5cm, AD와 AE는 10cm이다.",
+  "sourceConditions": [
+    {
+      "id": "rha",
+      "condition": "직각삼각형 BDM과 CEM은 RHA 합동이다.",
+      "mappedTo": [
+        "rightAngles[0]",
+        "rightAngles[1]",
+        "planeMarks.equalLengths[0]"
+      ],
+      "sourceQuote": "EM$ (RHA 합동)이다. 따라서 $\\overline{BD}"
+    },
+    {
+      "id": "parts",
+      "condition": "BD=CE=5이고 AD=AE=10이다.",
+      "mappedTo": [
+        "planeMarks.equalLengths[1]",
+        "planeMarks.equalLengths[2]",
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ],
+      "sourceQuote": "line{BD}=\\overline{CE}=5\\text{ cm}"
+    }
+  ],
+  "newVisualInformation": [
+    "직각과 공통인 빗변 중점 조건, 대응변 BD·EC의 동등성을 표식으로 나타낸다.",
+    "AD와 AE에 각각 10을 표시하여 두 잔여 선분의 합을 직접 읽게 한다."
+  ]
+}

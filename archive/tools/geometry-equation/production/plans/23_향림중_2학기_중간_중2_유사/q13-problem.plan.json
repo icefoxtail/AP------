@@ -1,0 +1,316 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "M",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "M",
+          "lAC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "sMD",
+      "refs": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "id": "sME",
+      "refs": [
+        "M",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rD",
+      "refs": [
+        "A",
+        "D",
+        "M"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "A",
+        "E",
+        "M"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "midBC",
+        "count": 1,
+        "segments": [
+          "sBM",
+          "sMC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "ab15",
+        "from": "A",
+        "to": "B",
+        "label": "15",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ac15",
+        "from": "A",
+        "to": "C",
+        "label": "15",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ec5",
+        "from": "E",
+        "to": "C",
+        "label": "5",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "이등변삼각형의 중점과 두 수선",
+  "accessibilityDescription": "이등변삼각형 ABC의 BC 중점 M에서 AB, AC에 내린 수선의 발 D와 E를 보이고 EC는 5cm로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "isosceles",
+      "condition": "AB와 AC가 각각 15cm인 이등변삼각형이다.",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ],
+      "sourceQuote": "m}$인 이등변삼각형 $ABC$에서 변 $BC$의 중점을 $M"
+    },
+    {
+      "id": "midpoint",
+      "condition": "M은 BC의 중점이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.equalLengths[0]"
+      ],
+      "sourceQuote": "BC$의 중점을 $M$이라 하자. 점 $M$에서 두 변 $AB"
+    },
+    {
+      "id": "feet",
+      "condition": "M에서 AB와 AC에 내린 두 수선의 발은 D와 E이다.",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "rightAngles[0]",
+        "rightAngles[1]"
+      ],
+      "sourceQuote": "에 내린 수선의 발을 각각 $D$, $E$라 하고 $\\over"
+    },
+    {
+      "id": "length",
+      "condition": "EC=5cm이다.",
+      "mappedTo": "planeMarks.dimensions[2]",
+      "sourceQuote": "line{EC}=5\\text{ cm}$일 때, $\\overli"
+    }
+  ],
+  "newVisualInformation": [
+    "중점 M과 두 수선 MD·ME의 직각 관계를 실제 선과 표식으로 나타낸다.",
+    "AB=AC=15와 EC=5만 표시하며 AD+AE의 수치는 공개하지 않는다."
+  ]
+}
