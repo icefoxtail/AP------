@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      6,
+      -3,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-3/2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=-3x/2+6",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "7/3",
+          "1/3"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=x/3+7/3",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "9/2",
+          "-3/4"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=-3x/4+9/2",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "세 직선의 공통 교점과 한 직선의 일치",
+  "accessibilityDescription": "a=3,b=4일 때 첫째 연립방정식의 두 직선과 둘째 연립방정식의 한 직선이 (2,3)에서 만난다. 둘째 연립방정식의 두 식은 이 경우 같은 직선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통해를 결정한 두 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "공통해 $(2, 3)$을 $-x + ay = 7$에 대입하면 "
+    },
+    {
+      "id": "c2",
+      "condition": "a,b가 확정된 첫째 직선",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "a = 3$과 $(2, 3)$을 $ax + by = 18$에 "
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 연립방정식의 일치",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "-2 + 3a = 7 \\implies 3a = 9 \\impli"
+    }
+  ],
+  "newVisualInformation": [
+    "공통 교점과 둘째 식의 일치 관계를 보여 준다."
+  ]
+}
