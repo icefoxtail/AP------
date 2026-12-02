@@ -41,25 +41,13 @@
           "x": "4",
           "y": "0",
           "coordinates": true
-        },
-        {
-          "id": "V",
-          "x": "1",
-          "y": "9",
-          "coordinates": true
-        },
-        {
-          "id": "T",
-          "x": "5",
-          "y": "-7",
-          "coordinates": true
         }
       ]
     }
   },
   "figureRole": "solution",
-  "caption": "두 근의 안쪽에서 양수, 바깥쪽에서 음수인 대표 개형으로 x=5의 부호를 설명한다.",
-  "accessibilityDescription": "대표 포물선에서 두 x절편 사이의 y는 양수이고 x=5에서는 음수이다. 실제 계수는 미정이다.",
+  "caption": "a<0인 대표 포물선에서 두 근 사이의 함숫값은 양수이고, x=5>4일 때는 음수이다.",
+  "accessibilityDescription": "대표 개형은 x절편 −2와 4 사이에서 x축 위에 있고, 오른쪽 근 4보다 큰 x=5에서는 x축 아래에 있다. 임의의 계수값은 쓰지 않는다.",
   "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 아래 그림과 같이 두 점 $(-2, 0)$, $(4, 0)$을 지날 때, ",
   "sourceConditions": [
     {
@@ -69,7 +57,7 @@
     },
     {
       "id": "critical-points",
-      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "condition": "주어진 두 근 (−2,0), (4,0)만 표시하고 대표 곡선의 계수 의존 좌표는 숨김",
       "mappedTo": "graphPlan.overlays.points"
     }
   ],

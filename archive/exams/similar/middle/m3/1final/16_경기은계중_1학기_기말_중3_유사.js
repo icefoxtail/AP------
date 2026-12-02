@@ -308,7 +308,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "꼭짓점 O(0,0)이 V(−3,−7)로 이동한 두 포물선 y=2x², y=2(x+3)²−7을 비교한다.",
+    "solutionImageCaption": "원래 y=2x²를 왼쪽으로 3, 아래로 7만큼 평행이동하면 y=2(x+3)²−7이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -591,7 +596,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "대표 예시 a=−1, b=2의 직선은 오른쪽 아래로 향하고, y=−2x²−1은 위로 볼록하며 꼭짓점은 y축의 음의 부분에 있다.",
+    "solutionImageCaption": "대표 예시 a=−1, b=2에서는 y=−x+2와 y=−2x²−1이 된다. 부호 조건이 만드는 두 그래프의 개형을 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -684,7 +694,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "가로축은 시간 t(초), 세로축은 직사각형 넓이 S이다. S=48과 포물선은 t=0, 5에서 만나며 t>0인 해는 5이다.",
+    "solutionImageCaption": "넓이 S(t)=(6+2t)(8−t)는 처음 48 cm²와 t=5초 후 다시 같다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -788,7 +803,12 @@ window.questionBank = [
     "image": "assets/images/16_경기은계중_1학기_기말_중3_유사/q17-problem.svg",
     "imageAlt": "A,B는 첫 포물선의 같은 높이에 있고 y축 대칭이다. B,C는 세로선 위에 있으며 AB:BC=2:1. 좌표값은 미표시.",
     "imageCaption": "y=x²의 y축 대칭점 A,B와 y=-x²/2 위의 C.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "두 포물선 위의 점 A, B, C를 표시하고 선분 AB와 BC의 길이 비가 2:1임을 나타낸다.",
+    "solutionImageCaption": "A, B, C를 잇는 두 수직 선분의 비 AB:BC=2:1에서 A(−2/3,4/9)를 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

@@ -609,7 +609,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "a<0, b<0인 한 예로 a=−2, b=−1을 사용해 y=x²−2를 그렸다. 이는 부호 조건을 설명하는 대표 그래프이다.",
+    "solutionImageCaption": "대표 예시 a=−2, b=−1에서는 y=x²−2이다. 이 그래프는 아래로 볼록하고 꼭짓점은 (0,−2)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -981,6 +986,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_은계중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q21-problem.plan.json",
+    "image": "assets/images/16_은계중_1학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점은 (3,0), y절편은 (0,9)이다. y=12와 만나는 점의 위치와 좌표는 표시하지 않는다.",
+    "imageCaption": "꼭짓점 (3,0)과 y절편 (0,9)이 주어진 포물선이다. y=12와의 교점은 표시하지 않는다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/16_은계중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "포물선 y=(x-3)²과 수평선 y=12는 축 x=3을 기준으로 두 번 만나며 그 x좌표 차는 4√3이다.",
+    "solutionImageCaption": "해설: 수평선 y=12와 대칭축 x=3의 양쪽 교점은 3±2√3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_은계중_1학기_기말_중3_유사/q21-solution.plan.json"
   }
 ];

@@ -21,7 +21,7 @@
           "-1",
           "9"
         ],
-        "label": "y=-x^2+8x"
+        "label": "f(x)"
       }
     ],
     "axisTickValues": {
@@ -34,31 +34,25 @@
           "id": "A",
           "x": "3",
           "y": "15",
-          "coordinates": true
+          "coordinates": false
         },
         {
           "id": "B",
           "x": "3",
           "y": "0",
-          "coordinates": true
+          "coordinates": false
         },
         {
           "id": "C",
           "x": "5",
           "y": "0",
-          "coordinates": true
+          "coordinates": false
         },
         {
           "id": "D",
           "x": "5",
           "y": "15",
-          "coordinates": true
-        },
-        {
-          "id": "V",
-          "x": "4",
-          "y": "16",
-          "coordinates": true
+          "coordinates": false
         }
       ],
       "segments": [
@@ -86,8 +80,8 @@
     }
   },
   "figureRole": "solution",
-  "caption": "축 x=4에 대칭인 내접 직사각형의 최적 가로 2, 세로 15를 대조한다.",
-  "accessibilityDescription": "둘레가 최대일 때 포물선 위 A(3,15), D(5,15) 아래 B,C가 있어 세로 길이는 15이다.",
+  "caption": "둘레가 최대일 때 사각형 ABCD의 가로 BC=2, 세로 AB=15이다.",
+  "accessibilityDescription": "포물선 아래에 놓인 최대 둘레의 직사각형 ABCD에서 꼭짓점 이름을 표시한다. 변의 길이는 BC=2, AB=15이다.",
   "sourceQuote": "아래 그림과 같이 두 점 $\\text{A}, \\text{D}$는 직선 $x = 4$를 축으로 하는 이차함수 $y = -x^2 + ",
   "sourceConditions": [
     {
@@ -97,7 +91,7 @@
     },
     {
       "id": "critical-points",
-      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "condition": "최대 둘레 직사각형의 꼭짓점 A, B, C, D",
       "mappedTo": "graphPlan.overlays.points"
     },
     {

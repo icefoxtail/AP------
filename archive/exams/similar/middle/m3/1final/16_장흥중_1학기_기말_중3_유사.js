@@ -760,7 +760,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_장흥중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "포물선의 x절편 A, B와 꼭짓점 C를 이름으로 표시하고 세 점을 이은 삼각형을 연하게 칠한다.",
+    "solutionImageCaption": "A(1,0), B(5,0), C(3,−4)의 삼각형은 밑변과 높이가 각각 4이므로 넓이는 8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_장흥중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
