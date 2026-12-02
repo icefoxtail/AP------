@@ -8,6 +8,7 @@ import unifiedUnits from "../archive2-unified-units.js";
 import { materializePackageShards } from "./materialize-archive-package-shards.mjs";
 import catalogEvidence from "./archive2-catalog-evidence.cjs";
 import { isDeepStrictEqual } from "node:util";
+import { loadRegisteredLeaves, prepareRegisteredLeaves } from "./archive2-registration-source-leaves.mjs";
 import problemBankMeta from "../problem-bank-meta.js";
 import examSourceReader from "../exam-source-reader.js";
 import { classifyMetaBinding, loadRebinds, rebindHolds, textFingerprint } from "./meta-foundation/text-binding-lib.mjs";
@@ -27,13 +28,23 @@ const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../..",
 );
+const processStarted = performance.now();
 const normalizedText = (source) => source.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
 const read = (file) => normalizedText(fs.readFileSync(path.join(root, file), "utf8"));
 const hash = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const packageOnly = process.argv.includes("--package-only");
 const refreshingCanonicalProjection = process.argv.includes("--refresh-canonical-projection");
 const sourceScopeFile = process.env.ARCHIVE_REGISTRATION_SOURCE_SCOPE;
-const sourceScope = sourceScopeFile ? JSON.parse(fs.readFileSync(sourceScopeFile, "utf8")) : null;
+const leafOnly = process.argv.includes("--prepare-source-leaves");
+const leafRoot = process.env.ARCHIVE_REGISTRATION_ACTIVE_LEAVES;
+if (leafRoot && (!path.isAbsolute(leafRoot) || sourceScopeFile || leafOnly) || leafOnly && !sourceScopeFile)
+  throw new Error("CATALOG_REGISTERED_LEAF_MODE_INVALID");
+const activeLeaves = leafRoot ? loadRegisteredLeaves(leafRoot) : null;
+const sourceScope = activeLeaves
+  ? { baselineDir: leafRoot, sources: [...activeLeaves.values()].map(leaf => ({
+      sourceFile: leaf.sourceFile, afterSha256: leaf.sourceRawSha256,
+    })) }
+  : sourceScopeFile ? JSON.parse(fs.readFileSync(sourceScopeFile, "utf8")) : null;
 const selectedSources = new Map((sourceScope?.sources || []).map(source => [source.sourceFile, source]));
 if (sourceScope && (packageOnly || refreshingCanonicalProjection || !path.isAbsolute(sourceScope.baselineDir)
   || !selectedSources.size || selectedSources.size !== sourceScope.sources.length
@@ -46,7 +57,8 @@ if (refreshingCanonicalProjection && process.argv.includes("--check"))
   throw new Error("--refresh-canonical-projection is a write path and cannot be combined with --check");
 const metadataText = read("archive/data/question_metadata.json");
 const metadata = JSON.parse(metadataText);
-const identity = JSON.parse(read("archive/data/question_identity_map.json"));
+const identityText = read("archive/data/question_identity_map.json");
+const identity = JSON.parse(identityText);
 const sourceQualityHolds = loadSourceQualityHolds({ root, identity });
 // 문항별 중단원 지정표(정본)에서 카탈로그 필드 reviewedMiddleParentKey를 파생한다. 본문 지문(assignmentFingerprint)이
 // 판정 당시와 같은 문항에만 싣고, 달라진 문항은 싣지 않는다(예전 규칙으로 떨어진다).
@@ -398,11 +410,13 @@ function loadSourceScopeBaseline() {
   const normalizedHashes = new Map(previous.sourceHashes);
   const rawHashes = new Map(previous.sourceRawHashes);
   if (previousExams.size !== exams.length || [...selectedSources].some(([file, scope]) => !previousExams.has(file)
-    || (rawHashes.get(file) || normalizedHashes.get(file)) !== scope.beforeSha256))
+    || (!activeLeaves && (rawHashes.get(file) || normalizedHashes.get(file)) !== scope.beforeSha256)))
     throw new Error("CATALOG_SCOPED_BASELINE_SOURCE_MISMATCH");
   return { previousBySource, previousExams, normalizedHashes, rawHashes, untouchedDigests };
 }
-const sourceBaseline = loadSourceScopeBaseline();
+const sourceBaseline = leafOnly ? null : loadSourceScopeBaseline();
+const leafProjections = new Map();
+const projectionStarted = performance.now();
 const count = (name) => {
   health[name] = (health[name] || 0) + 1;
 };
@@ -428,6 +442,7 @@ const families = {
 for (const exam of exams) {
   const file = core.normalizeFile(exam.file);
   const selectedSource = selectedSources.get(file);
+  if (leafOnly && !selectedSource) continue;
   if (sourceBaseline && !selectedSource) {
     const cachedExam = sourceBaseline.previousExams.get(file);
     const cachedRows = sourceBaseline.previousBySource.get(file);
@@ -452,6 +467,14 @@ for (const exam of exams) {
   // Browser restoration keeps its existing normalized-text contract. Native
   // receipts bind exact bytes; record only hashes that differ from that text.
   if (rawHash !== normalizedHash) sourceRawHashes.push([file, rawHash]);
+  if (activeLeaves) {
+    const leaf = activeLeaves.get(file);
+    if (!leaf || leaf.sourceSha256 !== normalizedHash || leaf.records.length !== Number(exam.qCount))
+      throw new Error("CATALOG_REGISTERED_LEAF_SOURCE_MISMATCH: " + file);
+    Object.assign(exam, leaf.exam);
+    for (const row of leaf.records) records.push(row);
+    continue;
+  }
   const scope = { window: {}, console: { log() {}, warn() {}, error() {} } };
   vm.createContext(scope);
   vm.runInContext(source, scope, { filename: file, timeout: 3000 });
@@ -750,6 +773,20 @@ for (const exam of exams) {
     ...new Set(examRecords.flatMap((r) => r.courseFamilies)),
   ];
   exam.gradeConflict = examRecords.some((r) => r.gradeConflict);
+  if (leafOnly) leafProjections.set(file, {
+    sourceFile: file, sourceSha256: normalizedHash, sourceRawSha256: rawHash, exam,
+    records: examRecords.map(canonicalCatalogRecord),
+  });
+}
+if (leafOnly) {
+  const projectionMs = Math.round(performance.now() - projectionStarted);
+  const result = prepareRegisteredLeaves({ root, sources: sourceScope.sources, projections: leafProjections,
+    baseQuestionIndexReportBlob: sourceScope.baseQuestionIndexReportBlob });
+  console.log(JSON.stringify({ status: "SCOPED_SOURCE_LEAVES_PREPARED", projectionMs,
+    inputPreparationMs: Math.round(projectionStarted - processStarted),
+    metadataInputBytes: Buffer.byteLength(metadataText), identityInputBytes: Buffer.byteLength(identityText),
+    catalogAssemblies: 0, ...result }));
+  process.exit(0);
 }
 // 단원 힌트(metaHintUnit)는 문항이 다 만들어진 뒤 싣는다: 여러 단원에 걸친 PT는 "같은 학년에서 같은 PT를 가진, 이미 단원이 정해진 문항"이 가장 많은 단원을
 // 따르므로(unit-hint-lib.mjs) 먼저 그 문항 수를 세고, 그다음 힌트를 정한다. 센 값은 이 자리에서만 쓰고 저장하지 않는다(힌트 없이 통합 단원 층이 정한 단원만 센다).
