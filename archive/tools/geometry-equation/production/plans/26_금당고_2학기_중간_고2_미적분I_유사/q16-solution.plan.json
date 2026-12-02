@@ -33,8 +33,32 @@
   "accessibilityDescription": "쌍곡선 위 P(2,2)에서 직각을 이루는 두 직선 OP와 l이 교차하며, 직선 l은 (4,0)의 Q와 (0,4)의 R을 지나는 점과 두 삼각형 OPQ, OPR의 경계를 나타낸다.",
   "newVisualInformation": ["정확한 쌍곡선과 점 P", "OP와 l의 수직 기울기 및 직각표식", "Q, R의 축 절편과 삼각형 OPQ·OPR의 변", "P에서 좌표축으로의 점선 가이드"],
   "sourceConditions": [
-    {"id": "c1", "condition": "직선 OP의 기울기는 4/t^2, 직선 l의 기울기는 -t^2/4이다.", "mappedTo": ["graphPlan.overlays.lines", "graphPlan.overlays.rightAngles"]},
-    {"id": "c2", "condition": "t=2에서 P=(2,2), Q=(4,0), R=(0,4)가 된다.", "mappedTo": ["graphPlan.overlays.points", "graphPlan.axisTickValues"]},
-    {"id": "c3", "condition": "삼각형 OPQ와 OPR은 양의 넓이를 갖는다.", "mappedTo": "PRESERVED_ARCHIVE_BANK"}
+    {
+      "id": "c1",
+      "condition": "직선 OP의 기울기는 4/t^2, 직선 l의 기울기는 -t^2/4이다.",
+      "mappedTo": [
+        "graphPlan.overlays.lines",
+        "graphPlan.overlays.rightAngles"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "t=2에서 P=(2,2), Q=(4,0), R=(0,4)가 된다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 OPQ와 OPR의 밑변과 높이를 축 위의 절편과 P의 좌표로 나타낸다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.guides"
+      ]
+    }
   ]
+,
+  "sourceQuote": "직선 $OP$에 수직인 직선 $l$"
 }
