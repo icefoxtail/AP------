@@ -1,0 +1,48 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          2,
+          5,
+          9,
+          7,
+          3
+        ]
+      }
+    ],
+    "xTitle": "기록",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "showValues": true
+  },
+  "caption": "다섯 계급의 히스토그램",
+  "accessibilityDescription": "다섯 계급을 왼쪽부터 주어진 도수의 높이로 그린 히스토그램이다.",
+  "sourceConditions": [
+    {
+      "id": "classes",
+      "condition": "계급 경계",
+      "mappedTo": "chart.boundaries",
+      "sourceQuote": "10 이상 20 미만, 20 이상 30 미만"
+    },
+    {
+      "id": "freq",
+      "condition": "계급별 도수",
+      "mappedTo": "chart.series[0].frequencies",
+      "sourceQuote": "도수가 각각 2, 5, 9, 7, 3명이다."
+    }
+  ],
+  "newVisualInformation": [
+    "계급 경계와 도수의 대응을 막대 높이로 나타낸다."
+  ]
+}
