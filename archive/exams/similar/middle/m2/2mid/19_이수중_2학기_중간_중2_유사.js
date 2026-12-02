@@ -191,7 +191,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC 안에서 각이등분선 AD와 보조 수선 DH를 그리고, 길이 BD와 DH를 4로 표시한다. 두 부분 삼각형의 넓이는 24와 30이다.",
+    "solutionImageCaption": "각 A의 이등분선 위 D에서 AC에 내린 수선 DH를 더하면 BD=DH=4이다. △ABD=24, △ADC=30이므로 전체 넓이는 54cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -576,7 +581,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD에서 대각선 교점 O를 지나는 직선 P-O-Q로 나뉜 세 삼각형 ODP, OCQ, OBQ의 넓이를 각각 12,20,12로 표시한다.",
+    "solutionImageCaption": "대각선 교점 O는 BD의 중점이므로 △ODP≡△OBQ, 두 넓이가 12로 같다. △OBC=12+20=32, 전체 평행사변형은 그 네 배인 128cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -1047,7 +1057,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 22,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/19_이수중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD와 CD의 양쪽 연장점 E,F를 표시한다. AE와 BF가 O에서 수직으로 만나고 A와 B의 각을 각각 같은 두 호로 분리한다.",
+    "solutionImageCaption": "AD=DE=2a와 BC=CF=2a를 이용하면 AE는 ∠A의 이등분선, BF는 ∠B의 이등분선이다. 이웃각의 반각 합이 90°이므로 ∠AOB=90°이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

@@ -778,7 +778,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "누락된 문제 선택지에 대한 정답 그래프의 판단 근거",
+    "solutionImageCaption": "해설: 위로 볼록한 포물선, 꼭짓점 (2,0), y절편 -12.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -826,7 +832,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "이동량을 꼭짓점과 통과점의 거리로 확인",
+    "solutionImageCaption": "해설: 왼쪽 2만큼 이동한 꼭짓점 (-2,0), 주어진 점 (-1,-3).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -919,7 +930,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "정답 세 후보의 전체 위치 관계를 해설에서 보임",
+    "solutionImageCaption": "해설: -2와 4 사이인 ㄴ,ㄷ,ㄹ의 포물선이 색칠 영역에 놓인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
