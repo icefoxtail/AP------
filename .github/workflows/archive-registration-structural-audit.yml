@@ -1,0 +1,79 @@
+name: Archive Registration Structural Audit
+
+on:
+  schedule:
+    - cron: '13 20 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive-registration-structural-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Report full catalog and registration checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bind the daily diagnostic to its registered snapshot
+        id: registered
+        run: node tools/ci/archive-registration-writer.mjs --check --work-dir "$RUNNER_TEMP/archive-structural-audit"
+      - name: Prepare existing compatibility inputs for the audit
+        if: steps.registered.outputs.publishable == 'true'
+        id: compatibility
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if [[ -f archive/data/archive2-registration-leaves/index.json ]]; then
+            node tools/ci/archive-pages-registration-projection.mjs prepare-worktree "$GITHUB_SHA"
+          else
+            node archive/tools/meta-foundation/question-metadata-format.mjs assemble
+            node archive/tools/build-archive2-catalog.mjs --package-only
+            echo "root=$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run independent full-catalog diagnostics
+        if: steps.compatibility.outcome == 'success'
+        working-directory: ${{ steps.compatibility.outputs.root }}
+        run: |
+          set -o pipefail
+          out="$RUNNER_TEMP/archive-structural-audit"
+          check() {
+            local name="$1"
+            shift
+            if "$@" 2>&1 | tee "$out/$name.log"; then
+              printf '**%s** PASS\n\n' "$name" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning title=Archive structural audit::$name reported OPEN for $GITHUB_SHA"
+              printf '**%s** OPEN at `%s`\n\n' "$name" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          }
+          check registration-parity node archive/tools/verify-archive-registration.mjs
+          check catalog-projection node archive/tools/build-archive2-catalog.mjs --check
+      - name: Report when the diagnostic inputs fail to materialize
+        if: steps.compatibility.outcome == 'failure'
+        run: |
+          echo '::warning title=Archive structural audit::Compatibility inputs failed to materialize'
+          echo '**compatibility inputs** OPEN' >> "$GITHUB_STEP_SUMMARY"
+      - name: Report when the selected snapshot needs registration
+        if: steps.registered.outputs.publishable != 'true'
+        run: echo 'DEFERRED: the selected snapshot needs registration.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove the disposable audit checkout
+        if: always() && env.ARCHIVE_PAGES_PROJECTION_ROOT != ''
+        run: node tools/ci/archive-pages-registration-projection.mjs remove-worktree
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: archive-structural-audit
+          path: ${{ runner.temp }}/archive-structural-audit/
+          if-no-files-found: warn
+          retention-days: 14

@@ -13,7 +13,7 @@ export function producerClosure(root,lanes) {
   const entries=[];
   for(const lane of lanes) {
     const finals=typeof lane.finalCommands==='function'?lane.finalCommands({env:{RUNNER_TEMP:tmp}}):(lane.finalCommands||[]);
-    for(const c of [...lane.commands,...(lane.scopedCommands||[]),...(lane.scopedMetadataCommands||[]),...finals])for(const a of c.args||[])if(/\.(?:mjs|cjs|js|py|sh)$/.test(a)&&tracked.has(a))entries.push(a);
+    for(const c of [...lane.commands,...(lane.scopedCommands||[]),...(lane.sourceLeafCommands||[]),...(lane.scopedMetadataCommands||[]),...finals])for(const a of c.args||[])if(/\.(?:mjs|cjs|js|py|sh)$/.test(a)&&tracked.has(a))entries.push(a);
   }
   fs.rmSync(tmp,{recursive:true,force:true});
   const seen=new Set(),queue=[...new Set(entries)],parent=new Map();

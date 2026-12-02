@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { projectQuestionMetadata, QUESTION_METADATA_BROWSER_PATH } from "../lib/build-question-metadata-browser.mjs";
 import { CATALOG_SHARDS_DIR } from "../lib/build-archive2-catalog-shards.mjs";
 import { questionMetadataBytesAt, META_FILE as METADATA_FILE, SHARD_DIR } from "../../archive/tools/meta-foundation/question-metadata-format.mjs";
+import { resolvePagesRegistrationProjection } from "./archive-pages-registration-projection.mjs";
 
 export const RELEASE_SCHEMA = "ARCHIVE_PAGES_RELEASE_V1";
 export const RELEASE_RECEIPT = "_archive-release.json";
@@ -141,8 +142,9 @@ function temporaryShardReferences({ sourceRoot, manifest, registeredPaths }) {
 }
 
 export async function computeReleaseIdentity({ sourceRoot = process.cwd(), registeredMainSHA,
-  manifestPath = path.join(sourceRoot, "tools/archive-pages-release-manifest.json"), manifest = null } = {}) {
+  manifestPath = path.join(sourceRoot, "tools/archive-pages-release-manifest.json"), manifest = null, projectionRoot, proofPath } = {}) {
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
+  const projection = resolvePagesRegistrationProjection({ sourceRoot, registeredMainSHA, projectionRoot, proofPath });
   const { planPagesSiteWithShards } = await import("../build-archive-pages-site.mjs");
   const tree = gitTreeEntries({ sourceRoot });
   const registeredPaths = new Set(tree.map(entry => entry.path));
@@ -150,10 +152,11 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
     throw new Error("Pages package manifest is not in the registered snapshot");
   const packageManifest = manifest || JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   // Same function the site build uses: a shard build that fails is skipped here exactly as it is skipped there (stage 1: no screen reads the shards).
-  const plan = await planPagesSiteWithShards({ sourceRoot, manifestPath, manifest: packageManifest });
+  const plan = await planPagesSiteWithShards({ sourceRoot: projection.root, manifestPath, manifest: packageManifest });
   if (plan.totalBytes >= plan.maxBytes) throw new Error(`student package exceeds the existing ${plan.maxBytes}-byte limit`);
-  const temporary = temporaryShardReferences({ sourceRoot, manifest: packageManifest, registeredPaths });
-  for (const entry of plan.buildOnly) if (!registeredPaths.has(entry.path))
+  const knownPaths = new Set([...registeredPaths, ...projection.generated]);
+  const temporary = temporaryShardReferences({ sourceRoot: projection.root, manifest: packageManifest, registeredPaths: knownPaths });
+  for (const entry of plan.buildOnly) if (!knownPaths.has(entry.path))
     throw new Error(`build-only input is not in the registered snapshot: ${entry.path}`);
   const inventory = [];
   for (const entry of plan.entries) {
@@ -185,7 +188,7 @@ export async function computeReleaseIdentity({ sourceRoot = process.cwd(), regis
       const assembled = questionMetadataBytesAt(sourceRoot, registeredMainSHA);
       if (item.bytes !== assembled.length || item.sha256 !== sha256(assembled))
         throw new Error(`packaged question metadata does not equal the assembly of the registered snapshot's shards: ${entry.path}`);
-    } else if (!registeredPaths.has(entry.path)) {
+    } else if (!knownPaths.has(entry.path)) {
       const reference = temporary.get(entry.path);
       if (!reference || reference.bytes !== item.bytes || reference.sha256 !== item.sha256 || !entry.reasons.includes(reference.reason))
         throw new Error(`packaged file is not in the registered snapshot or a verified temporary shard: ${entry.path}`);
@@ -256,7 +259,7 @@ async function stagedInventory(root) {
   return normalizedInventory(inventory);
 }
 
-export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registeredMainSHA, identityFile, packageReport, gateEvidence }) {
+export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registeredMainSHA, identityFile, packageReport, gateEvidence, projectionRoot, proofPath }) {
   assertRegisteredSnapshot({ sourceRoot, registeredMainSHA });
   const identity = JSON.parse(fs.readFileSync(identityFile, "utf8"));
   if (!validateReleaseIdentity(identity) || identity.registeredMainSHA !== registeredMainSHA)
@@ -266,7 +269,8 @@ export async function sealReleaseReceipt({ sourceRoot = process.cwd(), registere
   if (lastValue("source_sha") !== registeredMainSHA || lastValue("release_gate") !== "RELEASE_GATE_PASS")
     throw new Error("current registered snapshot has no successful release gate evidence");
   const report = JSON.parse(fs.readFileSync(packageReport, "utf8"));
-  const output = path.join(sourceRoot, "_site");
+  const projection = resolvePagesRegistrationProjection({ sourceRoot, registeredMainSHA, projectionRoot, proofPath });
+  const output = path.join(projection.root, "_site");
   if (report.schemaVersion !== "ARCHIVE_PAGES_SITE_PACKAGE_REPORT_V1" || path.resolve(report.outputDir) !== path.resolve(output) ||
       !Number.isSafeInteger(report.maxBytes) || report.maxBytes < 1 || report.maxBytes > 1_000_000_000)
     throw new Error("package report is not for this staged student site");
