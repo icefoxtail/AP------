@@ -32,11 +32,20 @@ const read = (file) => normalizedText(fs.readFileSync(path.join(root, file), "ut
 const hash = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const packageOnly = process.argv.includes("--package-only");
 const refreshingCanonicalProjection = process.argv.includes("--refresh-canonical-projection");
+const sourceScopeFile = process.env.ARCHIVE_REGISTRATION_SOURCE_SCOPE;
+const sourceScope = sourceScopeFile ? JSON.parse(fs.readFileSync(sourceScopeFile, "utf8")) : null;
+const selectedSources = new Map((sourceScope?.sources || []).map(source => [source.sourceFile, source]));
+if (sourceScope && (packageOnly || refreshingCanonicalProjection || !path.isAbsolute(sourceScope.baselineDir)
+  || !selectedSources.size || selectedSources.size !== sourceScope.sources.length
+  || [...selectedSources.keys()].some(file => !/^original\/.+\.js$/.test(file)
+    || core.normalizeFile(file) !== file || file.split("/").includes(".."))))
+  throw new Error("CATALOG_SOURCE_SCOPE_INVALID");
 if (packageOnly && (refreshingCanonicalProjection || process.argv.includes("--check")))
   throw new Error("--package-only cannot be combined with --check or --refresh-canonical-projection");
 if (refreshingCanonicalProjection && process.argv.includes("--check"))
   throw new Error("--refresh-canonical-projection is a write path and cannot be combined with --check");
-const metadata = JSON.parse(read("archive/data/question_metadata.json"));
+const metadataText = read("archive/data/question_metadata.json");
+const metadata = JSON.parse(metadataText);
 const identity = JSON.parse(read("archive/data/question_identity_map.json"));
 const sourceQualityHolds = loadSourceQualityHolds({ root, identity });
 // 문항별 중단원 지정표(정본)에서 카탈로그 필드 reviewedMiddleParentKey를 파생한다. 본문 지문(assignmentFingerprint)이
@@ -364,6 +373,36 @@ const records = [],
   sourceHashes = [],
   sourceRawHashes = [],
   health = {};
+const catalogIndexVersion = ({ sourceHashes, sourceRawHashes, identityDigest, taxonomy, exams, records,
+  coreMetaFilterAuthoritySha256, coreMetaFilterOptions }) => hash(JSON.stringify([
+  core.VERSION, sourceHashes, sourceRawHashes, hash(metadataText), identityDigest, taxonomy, exams, records,
+  coreMetaFilterAuthoritySha256, coreMetaFilterOptions,
+]));
+const canonicalCatalogRecord = row => Object.fromEntries(
+  Object.keys(row).sort().filter(key => row[key] != null).map(key => [key, row[key]]),
+);
+const catalogRecordDigest = row => hash(JSON.stringify(canonicalCatalogRecord(row)));
+
+function loadSourceScopeBaseline() {
+  if (!sourceScope) return null;
+  const previous = catalogEvidence.readCatalog({ root: sourceScope.baselineDir });
+  const previousBySource = new Map();
+  const untouchedDigests = new Map();
+  for (const record of previous.records) {
+    if (!previousBySource.has(record.sourceFile)) previousBySource.set(record.sourceFile, []);
+    previousBySource.get(record.sourceFile).push(record);
+    if (!selectedSources.has(record.sourceFile))
+      untouchedDigests.set(record.sourceFile + "#" + record.sourceOrdinal, catalogRecordDigest(record));
+  }
+  const previousExams = new Map(previous.exams.map(exam => [core.normalizeFile(exam.file), exam]));
+  const normalizedHashes = new Map(previous.sourceHashes);
+  const rawHashes = new Map(previous.sourceRawHashes);
+  if (previousExams.size !== exams.length || [...selectedSources].some(([file, scope]) => !previousExams.has(file)
+    || (rawHashes.get(file) || normalizedHashes.get(file)) !== scope.beforeSha256))
+    throw new Error("CATALOG_SCOPED_BASELINE_SOURCE_MISMATCH");
+  return { previousBySource, previousExams, normalizedHashes, rawHashes, untouchedDigests };
+}
+const sourceBaseline = loadSourceScopeBaseline();
 const count = (name) => {
   health[name] = (health[name] || 0) + 1;
 };
@@ -388,9 +427,27 @@ const families = {
 };
 for (const exam of exams) {
   const file = core.normalizeFile(exam.file);
+  const selectedSource = selectedSources.get(file);
+  if (sourceBaseline && !selectedSource) {
+    const cachedExam = sourceBaseline.previousExams.get(file);
+    const cachedRows = sourceBaseline.previousBySource.get(file);
+    const sourceSha = sourceBaseline.normalizedHashes.get(file);
+    if (!cachedExam || cachedRows?.length !== Number(exam.qCount) || !sourceSha)
+      throw new Error("CATALOG_SCOPED_BASELINE_SOURCE_MISSING: " + file);
+    Object.assign(exam, cachedExam);
+    sourceHashes.push([file, sourceSha]);
+    if (sourceBaseline.rawHashes.has(file)) sourceRawHashes.push([file, sourceBaseline.rawHashes.get(file)]);
+    for (const record of cachedRows) {
+      delete record.metaHintUnit;
+      delete record.automatic;
+      records.push(record);
+    }
+    continue;
+  }
   const sourceBytes = fs.readFileSync(path.join(root, "archive/exams/", file));
   const source = normalizedText(sourceBytes.toString("utf8"));
   const normalizedHash = hash(source), rawHash = hash(sourceBytes);
+  if (selectedSource && rawHash !== selectedSource.afterSha256) throw new Error("CATALOG_SCOPED_SOURCE_CHANGED");
   sourceHashes.push([file, normalizedHash]);
   // Browser restoration keeps its existing normalized-text contract. Native
   // receipts bind exact bytes; record only hashes that differ from that text.
@@ -765,20 +822,22 @@ for (const record of records) {
 }
 for (const exam of exams)
   exam.automaticCount = automaticCountBySource.get(core.normalizeFile(exam.file)) || 0;
-const indexVersion = hash(
-  JSON.stringify([
-    core.VERSION,
-    sourceHashes,
-    sourceRawHashes,
-    hash(read("archive/data/question_metadata.json")),
-    identity.identityDigest,
-    taxonomy,
-    exams,
-    records,
-    coreMetaFilterAuthoritySha256,
-    coreMetaFilterOptions,
-  ]),
-);
+// Canonicalize the transport fields before hashing and packing. Reading the
+// same prepared rows from the packed catalog must not make their column order
+// or its representation of an absent field observable in the generation.
+for (let index = 0; index < records.length; index++) {
+  const row = canonicalCatalogRecord(records[index]);
+  if (sourceBaseline && !selectedSources.has(row.sourceFile)
+    && hash(JSON.stringify(row)) !== sourceBaseline.untouchedDigests.get(row.sourceFile + "#" + row.sourceOrdinal))
+    throw new Error("CATALOG_NON_TARGET_RECORD_CHANGED: " + row.sourceFile + "#" + row.sourceOrdinal);
+  records[index] = row;
+}
+sourceBaseline?.previousBySource.clear();
+sourceBaseline?.untouchedDigests.clear();
+const indexVersion = catalogIndexVersion({
+  sourceHashes, sourceRawHashes, identityDigest: identity.identityDigest, taxonomy, exams, records,
+  coreMetaFilterAuthoritySha256, coreMetaFilterOptions,
+});
 const catalog = {
   schemaVersion: core.VERSION,
   taxonomyVersion: core.TAXONOMY_VERSION,
@@ -981,6 +1040,7 @@ const indexBucketPrefix = core.Canonical.SOURCE_VERIFICATION_INDEX_BUCKET_PREFIX
 const indexBucketDir = path.join(root, "archive", indexBucketPrefix);
 const topIndexTarget = path.join(root, "archive", topIndexPath);
 const recordsBySource = new Map();
+const resolvedExamBySource = new Map(resolvedCatalog.exams.map(exam => [core.normalizeFile(exam.file), exam]));
 for (const record of resolvedCatalog.records) {
   const sourceFile = core.normalizeFile(record.sourceFile);
   if (!sourceFile) throw new Error("Canonical source shard row has no source file");
@@ -1029,7 +1089,7 @@ const compactMixedAssignments = (rows) => (Array.isArray(rows) ? rows : []).map(
 const mixedEmitSchema = readMixedEmitSchema(root);
 const mixedRecordsByUid = new Map();
 for (const [sourceFile, sourceRows] of sourceRecords) {
-  const exam = resolvedCatalog.exams.find((row) => core.normalizeFile(row.file) === sourceFile);
+  const exam = resolvedExamBySource.get(sourceFile);
   if (!exam || Number(exam.qCount) !== sourceRows.length)
     throw new Error(`Canonical source shard count does not match exam: ${sourceFile}`);
   const orderedRows = sourceRows.sort((a, b) => Number(a.sourceOrdinal) - Number(b.sourceOrdinal));
@@ -1351,26 +1411,30 @@ if (packageOnly) {
   if (actualCompactManifest !== compactManifestText)
     throw new Error("Archive 2.0 canonical compact input manifest is stale");
 } else {
-  fs.writeFileSync(target, packedText);
-  fs.writeFileSync(evidenceTarget, evidenceText);
-  fs.writeFileSync(overrideIndexTarget, overrideIndexText);
+  const writeOutput = (file, content) => {
+    if (!sourceScope || !fs.existsSync(file) || fs.readFileSync(file, "utf8") !== content)
+      fs.writeFileSync(file, content);
+  };
+  writeOutput(target, packedText);
+  writeOutput(evidenceTarget, evidenceText);
+  writeOutput(overrideIndexTarget, overrideIndexText);
   fs.mkdirSync(sourceShardDir, { recursive: true });
   fs.mkdirSync(mixedSourceShardDir, { recursive: true });
   fs.mkdirSync(mixedUidBucketDir, { recursive: true });
   fs.mkdirSync(indexBucketDir, { recursive: true });
   for (const [bucketPath, bucketText] of indexBucketTexts)
-    fs.writeFileSync(path.join(root, "archive", bucketPath), bucketText);
-  fs.writeFileSync(topIndexTarget, topIndexText);
+    writeOutput(path.join(root, "archive", bucketPath), bucketText);
+  writeOutput(topIndexTarget, topIndexText);
   for (const [shardPath, shardText] of shardTexts)
-    fs.writeFileSync(path.join(root, "archive", shardPath), shardText);
+    writeOutput(path.join(root, "archive", shardPath), shardText);
   for (const [shardPath, shardText] of mixedSourceShardTexts)
-    fs.writeFileSync(path.join(root, "archive", shardPath), shardText);
+    writeOutput(path.join(root, "archive", shardPath), shardText);
   for (const [bucketPath, bucketText] of mixedUidBucketTexts)
-    fs.writeFileSync(path.join(root, "archive", bucketPath), bucketText);
-  fs.writeFileSync(mixedContextTarget, mixedContextText);
-  fs.writeFileSync(sourceIndexTarget, sourceIndexText);
-  fs.writeFileSync(manifestTarget, JSON.stringify(manifest) + "\n");
-  fs.writeFileSync(compactManifestTarget, compactManifestText);
+    writeOutput(path.join(root, "archive", bucketPath), bucketText);
+  writeOutput(mixedContextTarget, mixedContextText);
+  writeOutput(sourceIndexTarget, sourceIndexText);
+  writeOutput(manifestTarget, JSON.stringify(manifest) + "\n");
+  writeOutput(compactManifestTarget, compactManifestText);
 }
 console.log(JSON.stringify({
   indexVersion,
@@ -1381,7 +1445,8 @@ console.log(JSON.stringify({
   mixedUidBucketCount: mixedUidBucketRows.length,
   mixedLookupRecordCount: mixedRecordsByUid.size,
   mixedLookupContextBytes: Buffer.byteLength(mixedContextText),
-  metaHint: hintStats,
-  reviewedMiddleParent: reviewedMiddleStats,
+  ...(sourceScope
+    ? { sourceScope: [...selectedSources.keys()], reusedSources: exams.length - selectedSources.size }
+    : { metaHint: hintStats, reviewedMiddleParent: reviewedMiddleStats }),
   ...catalog.health,
 }, null, 2));
