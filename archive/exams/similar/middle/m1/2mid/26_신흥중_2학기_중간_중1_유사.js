@@ -824,7 +824,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q20-solution.svg",
+    "solutionImageAlt": "큰 270° 부채꼴과 반지름 3m·1m의 작은 90° 부채꼴의 이동 경계",
+    "solutionImageCaption": "큰 270° 부채꼴과 반지름 3m·1m의 작은 90° 부채꼴의 이동 경계",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
