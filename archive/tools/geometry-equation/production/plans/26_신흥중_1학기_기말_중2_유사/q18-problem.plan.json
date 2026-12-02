@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      8,
+      -2,
+      16
+    ],
+    "curves": [
+      {
+        "id": "fall",
+        "kind": "LINE",
+        "coefficients": [
+          "15",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=-2x+15",
+        "color": "BLUE"
+      },
+      {
+        "id": "rise",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=x/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "vertical",
+          "x": "2"
+        }
+      ]
+    }
+  },
+  "caption": "세 주어진 직선이 둘러싸는 영역",
+  "accessibilityDescription": "직선 y=-2x+15, y=x/2, x=2만 좌표평면에 그려져 있으며 교점 좌표·높이·밑변·넓이는 쓰여 있지 않다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫 직선은 y=-2x+15이다.",
+      "sourceQuote": "세 일차방정식 $y = -2x + 15$, $y = \\frac{",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "second",
+      "condition": "둘째 직선은 y=x/2이다.",
+      "sourceQuote": "세 일차방정식 $y = -2x + 15$, $y = \\frac{",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertical",
+      "condition": "셋째 직선은 x=2이다.",
+      "sourceQuote": "세 일차방정식 $y = -2x + 15$, $y = \\frac{",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "원문의 세 직선만 그린다. 계산으로 얻는 세 교점과 넓이 20은 표시하지 않는다."
+  ]
+}
