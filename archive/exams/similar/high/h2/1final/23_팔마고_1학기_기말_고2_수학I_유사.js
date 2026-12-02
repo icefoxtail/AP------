@@ -44,7 +44,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-035",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q1-solution.svg",
+    "solutionImageAlt": "사인곡선과 y=1/2 수평선이 x=π/6과 5π/6에서 만나고 두 교점 사이 곡선이 기준선 위에 있는 해설 그래프.",
+    "solutionImageCaption": "0≤x<2π에서 sin x≥1/2인 구간을 판단하는 사인곡선과 기준선",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_기말_고2_수학I_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -176,7 +181,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-004",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q4-solution.svg",
+    "solutionImageAlt": "반지름 8인 원에 삼각형 ABC가 내접하고 각 BAC는 120도이다. 가장 긴 변 BC를 8√3으로 표시한다.",
+    "solutionImageCaption": "외접원 반지름 8과 내접각 120°의 대변을 사인법칙으로 구하는 도형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_기말_고2_수학I_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -264,7 +274,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-006",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q6-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AB=√2, AC=√10, BC=2이고 끼인 각 ABC가 135도로 표시된다.",
+    "solutionImageCaption": "두 변과 끼인 각 135°에서 코사인법칙으로 나머지 변을 찾은 삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_기말_고2_수학I_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -704,7 +719,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "구간 −π/4부터 π/4까지의 사인곡선과 기준선 y=−1/2, 사인값이 두 기준 사이인 구간을 보여주는 해설 그래프.",
+    "solutionImageCaption": "t=(x−π)/4 구간에서 −1/2<sin t<0을 확인하는 그래프",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_기말_고2_수학I_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -749,7 +769,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "길이가 3, 5, 7인 삼각형 PQS가 원에 내접하고, 둔각 PQS=120°이며 중심 O에서 P까지의 반지름은 7√3/3으로 표시된다. θ₂의 코사인값은 해설에서 구한다.",
+    "solutionImageCaption": "길이 3·5·7 현이 이루는 삼각형 PQS의 둔각과 외접원의 반지름을 사용하는 해설",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_기말_고2_수학I_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -787,7 +812,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-014",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_팔마고_1학기_기말_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "직각 C인 삼각형에서 AC=4√3, BC=2√3, 외접원 중심 O는 빗변 AB의 중점이고 반지름이 √15이다.",
+    "solutionImageCaption": "직각삼각형의 두 직각변 비 2:1과 외접원의 중심·반지름 해설",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_기말_고2_수학I_유사/q18-solution.plan.json"
   },
   {
     "id": 19,

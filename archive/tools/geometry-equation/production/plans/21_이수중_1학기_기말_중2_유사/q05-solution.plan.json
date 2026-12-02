@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-7",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "해는 x≤−7이다. −7을 포함하고 왼쪽으로 뻗는다.",
+  "accessibilityDescription": "경계 −7의 채운 점과 왼쪽 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음수로 나누어 방향이 바뀐 해",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "부등호의 방향이 바뀌므로  \n$x \\le -7$  \n따라서 정"
+    }
+  ],
+  "newVisualInformation": [
+    "경계 −7의 채운 점과 왼쪽 해집합."
+  ]
+}

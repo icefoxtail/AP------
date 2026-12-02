@@ -4,6 +4,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const crypto = require('node:crypto'), { execFileSync } = require('node:child_process');
 const consumer = require('../../archive/item-4slot.js');
+const examSourceReader = require('../../archive/exam-source-reader.js');
 const rendererHold = require('./renderer-registration-hold.cjs');
 const partial = require('./partial-submission.cjs');
 const existingRenderer = require('./rebind-existing-renderer-v2.cjs');
@@ -19,6 +20,8 @@ const ROOT = path.resolve(__dirname, '../..');
 const INPUT = 'archive/data/item-4slot/';
 const OUTPUT = 'archive/data/item-4slot-index.json';
 const SCHEMA = 'archive-item-4slot-runtime-v1';
+const EXPLICIT_UID = 'EXPLICIT_QUESTION_UID';
+const canonicalUid = /^qid_v1_[a-f0-9]{64}$/;
 const SLOTS = ['given', 'goal', 'method', 'condition'];
 const FORMATS = new Set(['단일 정답','옳은 것 고르기','옳지 않은 것 고르기','보기(ㄱㄴㄷ) 판정','보기 판정','빈칸 채우기','단답','서술','증명','소문항 묶음']);
 const STUDENT = ['id','number','questionType','content','question','choices','answer','solution','image','images','figureSvg','svg','solutionImage','solutionImages','solutionFigureSvg'];
@@ -46,11 +49,12 @@ function walk(dir) {
     return e.isDirectory() ? walk(p) : [p];
   });
 }
-function loadBank(text) {
+function loadBank(text, { explicitIdentity = false } = {}) {
   const c={window:{},console:{log(){},warn(){},error(){}}}; c.globalThis=c;
   vm.createContext(c,{codeGeneration:{strings:false,wasm:false}});
   vm.runInContext(String(text),c,{timeout:1500});
-  const b=c.window.questionBank||c.window.questions||c.questionBank||c.questions||c.window.examData?.questions;
+  const b=explicitIdentity ? examSourceReader.readQuestionArray(c.window,c)
+    : c.window.questionBank||c.window.questions||c.questionBank||c.questions||c.window.examData?.questions;
   if (!Array.isArray(b)) throw Error('UNKNOWN_EXAM_SCHEMA');
   return JSON.parse(JSON.stringify(b));
 }
@@ -67,18 +71,20 @@ function sourceNumbers(bank) {
   }
   return map;
 }
-function validateCompact(d, rel, dict) {
+function validateCompact(d, rel, dict, { explicitIdentity = false } = {}) {
   const errors=[];
   if(d.schemaVersion!=='archive-meta-4slot-compact-v1')errors.push('UNSUPPORTED_SCHEMA');
   if(typeof d.sourceArchiveFile!=='string'||!d.sourceArchiveFile.endsWith('.js')||rel!==INPUT+d.sourceArchiveFile.replace(/\.js$/,'.4slot.json'))errors.push('SOURCE_PATH_MISMATCH');
-  if(!/^[a-f0-9]{40}$/.test(d.sourceGitBlobSha||''))errors.push('SOURCE_BLOB_MISSING');
+  if(!explicitIdentity&&!/^[a-f0-9]{40}$/.test(d.sourceGitBlobSha||''))errors.push('SOURCE_BLOB_MISSING');
   if(!dict)errors.push('DICTIONARY_VERSION_UNKNOWN');
-  if(!d.reviewedBy||!String(d.reviewedBy.agent||'').trim()||!d.reviewedBy.at||!Array.isArray(d.reviewedBy.sampled))errors.push('REVIEW_REFERENCE_MISSING');
-  if(partial.hasScope(d)) {
-    if(d.scope!==partial.SCOPE||!partial.isEvidenceSchema(d.evidence?.schemaVersion))errors.push('PARTIAL_SCOPE_OR_EVIDENCE_INVALID');
-  } else if(!d.evidence||['branch','commit','path'].some(k=>typeof d.evidence[k]!=='string'||!d.evidence[k].trim()))errors.push('EVIDENCE_REFERENCE_MISSING');
+  if(!explicitIdentity) {
+    if(!d.reviewedBy||!String(d.reviewedBy.agent||'').trim()||!d.reviewedBy.at||!Array.isArray(d.reviewedBy.sampled))errors.push('REVIEW_REFERENCE_MISSING');
+    if(partial.hasScope(d)) {
+      if(d.scope!==partial.SCOPE||!partial.isEvidenceSchema(d.evidence?.schemaVersion))errors.push('PARTIAL_SCOPE_OR_EVIDENCE_INVALID');
+    } else if(!d.evidence||['branch','commit','path'].some(k=>typeof d.evidence[k]!=='string'||!d.evidence[k].trim()))errors.push('EVIDENCE_REFERENCE_MISSING');
+  }
   if(!Array.isArray(d.items)||!d.items.length)errors.push('ITEMS_EMPTY');
-  if(d.evidence?.nativeHoldReview?.rendererCorrection&&(!Array.isArray(d.items)||d.items.filter(it=>it.registrationHold?.reason===rendererHold.REASON).length!==1))errors.push('RENDERER_HOLD_ONE_UID_REQUIRED');
+  if(!explicitIdentity&&d.evidence?.nativeHoldReview?.rendererCorrection&&(!Array.isArray(d.items)||d.items.filter(it=>it.registrationHold?.reason===rendererHold.REASON).length!==1))errors.push('RENDERER_HOLD_ONE_UID_REQUIRED');
   return errors;
 }
 function validateItem(it, dict) {
@@ -176,6 +182,93 @@ function assetsFor(root,bank) {
   }
   return Object.fromEntries(refs);
 }
+function explicitSourceReader(root, observed) {
+  const sources = new Map();
+  return (sourceFile) => {
+    if (sources.has(sourceFile)) return sources.get(sourceFile);
+    let source;
+    try {
+      const relative = 'archive/exams/' + sourceFile;
+      const raw = fs.readFileSync(safe(root, relative));
+      const digest = sha(raw);
+      observed.push([relative, digest]);
+      const questions = loadBank(raw, { explicitIdentity: true }).map(question => ({
+        questionUid: question?.questionUid, id: question?.id, number: question?.number
+      }));
+      const uidCounts = new Map();
+      for (const { questionUid } of questions) uidCounts.set(questionUid, (uidCounts.get(questionUid) || 0) + 1);
+      source = { questions, uidCounts, digest, blob: blob(raw) };
+    } catch {
+      source = null;
+    }
+    sources.set(sourceFile, source);
+    return source;
+  };
+}
+
+function explicitItemLocation(questionUid, { readExplicitSource, enrolledSources, joins, identityByUid, uidUses, retiredUids }) {
+  const identity = identityByUid.get(questionUid);
+  if (!identity) return { reason: retiredUids.has(questionUid) ? 'SOURCE_EXPLICIT_UID_RETIRED' : 'SOURCE_EXPLICIT_UID_MISSING' };
+  const { sourceArchiveFile, sourceOrdinal } = identity;
+  const ids = joins.get(`${sourceArchiveFile}#${sourceOrdinal}`);
+  if (uidUses.get(questionUid) !== 1 || ids?.length !== 1 || ids[0] !== identity) {
+    return { reason: 'IDENTITY_JOIN_MISSING_OR_DUPLICATE', sourceArchiveFile };
+  }
+  const source = enrolledSources.has(sourceArchiveFile) ? readExplicitSource(sourceArchiveFile) : null;
+  const question = source?.questions[sourceOrdinal - 1];
+  if (!question || question.questionUid !== questionUid || source.uidCounts.get(questionUid) !== 1) {
+    return { reason: 'SOURCE_EXPLICIT_UID_UNVERIFIED', sourceArchiveFile };
+  }
+  return { question, sourceOrdinal, sourceArchiveFile, sourceDigest: source.digest };
+}
+
+function projectExplicitCompact(d, locations, { rel, dict, previousRows, fail }) {
+  const itemUids = new Set();
+  for (const item of d.items) {
+    const uid = item?.questionUid;
+    if (!own(item, 'questionUid') || typeof uid !== 'string' || !canonicalUid.test(uid)) throw Error('COMPACT_EXPLICIT_UID_INVALID');
+    if (itemUids.has(uid)) throw Error('COMPACT_EXPLICIT_UID_DUPLICATE');
+    itemUids.add(uid);
+  }
+  const records = [];
+  for (const item of d.items) {
+    const { questionUid } = item;
+    const errors = validateItem(item, dict);
+    const current = locations.get(questionUid);
+    if (current.reason) {
+      fail(current.reason, item.ordinal, { questionUid, sourceArchiveFile: current.sourceArchiveFile ?? d.sourceArchiveFile });
+      if (current.reason !== 'SOURCE_EXPLICIT_UID_RETIRED' && previousRows.has(questionUid)) {
+        records.push(previousRows.get(questionUid));
+      }
+      continue;
+    }
+    if (errors.length) {
+      fail(errors.join('|'), item.ordinal, { questionUid });
+      continue;
+    }
+    const { question, sourceOrdinal, sourceArchiveFile } = current;
+    const sourceQuestionNo = sourceIdentityNumber(question);
+    let sourceDisplayNumber;
+    try { sourceDisplayNumber = sourceNumber(question); } catch { sourceDisplayNumber = sourceOrdinal; }
+    records.push({
+      questionUid,
+      sourceArchiveFile,
+      sourceOrdinal,
+      sourceQuestionNo,
+      sourceDisplayNumber,
+      compactPath: rel,
+      dictionaryVersion: d.dictionaryVersion,
+      format: item.format,
+      ...Object.fromEntries(SLOTS.map(slot => [slot, item[slot]])),
+      candidates: item.candidates,
+      sourceUidBinding: EXPLICIT_UID,
+      sourceBinding: EXPLICIT_UID,
+      registrationStatus: 'REGISTERED',
+      independentReviewClaim: false
+    });
+  }
+  return records;
+}
 function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
   root=path.resolve(root);
   const output=safe(root,OUTPUT);
@@ -183,8 +276,11 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
   if(previous&&previous.schemaVersion!==SCHEMA)throw Error('PREVIOUS_INDEX_SCHEMA_INVALID');
   const dicts=dictionaries(root), identityPath=safe(root,'archive/data/question_identity_map.json');
   const identity=fs.existsSync(identityPath)?JSON.parse(fs.readFileSync(identityPath,'utf8')):{records:[]};
-  const joins=new Map(), uidUses=new Map();
-  for(const r of identity.records||[]){const key=`${r.sourceArchiveFile}#${r.sourceOrdinal}`;if(!joins.has(key))joins.set(key,[]);joins.get(key).push(r);uidUses.set(r.questionUid,(uidUses.get(r.questionUid)||0)+1);}
+  const joins=new Map(), uidUses=new Map(), identityByUid=new Map();
+  const retiredUids = new Set(identity.retiredExplicitQuestionUids || []);
+  const enrolledSources = new Set(identity.explicitSourceFiles || []);
+  const explicitByPath = new Map([...enrolledSources].map(source => [INPUT + source.replace(/\.js$/, '.4slot.json'), source]));
+  for(const r of identity.records||[]){const key=`${r.sourceArchiveFile}#${r.sourceOrdinal}`;if(!joins.has(key))joins.set(key,[]);joins.get(key).push(r);uidUses.set(r.questionUid,(uidUses.get(r.questionUid)||0)+1);identityByUid.set(r.questionUid,r);}
   const oldFiles=new Map((previous?.files||[]).map(f=>[f.path,f]));
   const rendererContinuities=registeredRenderer.collect(root,{safe,walk,sha});
   const vectorContinuities=existingVector.collect(root,{safe,walk,sha});
@@ -192,6 +288,14 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
   const m3LayoutContinuities=m3Layout.collect(root,{safe,walk,sha});
   const q5CompleteGivenContinuities=q5CompleteGiven.collect(root,{safe,walk,sha});
   const records=[], files=[], pending=[], observed=[], stats={revalidatedFiles:0,reusedFiles:0};
+  const readExplicitSource = explicitSourceReader(root, observed);
+  const locationOptions = { readExplicitSource, enrolledSources, joins, identityByUid, uidUses, retiredUids };
+  const previousByPath = new Map();
+  for (const row of previous?.records || []) {
+    if (!explicitByPath.has(row.compactPath) || retiredUids.has(row.questionUid) || !dicts.has(row.dictionaryVersion)) continue;
+    if (!previousByPath.has(row.compactPath)) previousByPath.set(row.compactPath, new Map());
+    previousByPath.get(row.compactPath).set(row.questionUid, row);
+  }
   const inputs=walk(safe(root,INPUT.slice(0,-1)));
   for(const full of inputs){
     const rel=path.relative(root,full).split(path.sep).join('/'), raw=fs.readFileSync(full);
@@ -209,15 +313,37 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
     const fail=(reason,ordinal=null,detail={})=>pending.push({path:rel,...(ordinal==null?{}:{ordinal}),reason,...detail});
     try{
       if(!rel.endsWith('.4slot.json'))throw Error('UNSUPPORTED_INPUT_FILE');
-      d=JSON.parse(raw);file.itemCount=Array.isArray(d.items)?d.items.length:0;const dict=dicts.get(d.dictionaryVersion), errors=validateCompact(d,rel,dict);
+      d=JSON.parse(raw);file.itemCount=Array.isArray(d.items)?d.items.length:0;const dict=dicts.get(d.dictionaryVersion);
+      const explicitIdentity=explicitByPath.has(rel);
+      const errors=validateCompact(d,rel,dict,{explicitIdentity});
       if(errors.length)throw Error(errors.join('|'));
+      if (explicitIdentity) {
+        const compactSource=readExplicitSource(d.sourceArchiveFile);
+        const locations=new Map(d.items.map(item=>[item?.questionUid,explicitItemLocation(item?.questionUid,locationOptions)]));
+        const inputHash=sha(stable([BUILDER_SHA,file.compactSha256,compactSource?.digest,dict.sha256,[...locations]]));
+        file={path:rel,compactSha256:file.compactSha256,sourceArchiveFile:d.sourceArchiveFile,sourceGitBlobSha:d.sourceGitBlobSha,
+          currentSourceBlobSha:compactSource?.blob,dictionaryVersion:d.dictionaryVersion,dictionarySha256:dict.sha256,
+          reviewedBy:d.reviewedBy,evidence:d.evidence,inputHash,itemCount:d.items.length};
+        observed.push([dict.path,dict.sha256]);
+        const old=oldFiles.get(rel);
+        if(reuseCache&&old?.status==='REGISTERED'&&old.inputHash===inputHash&&previous?.schemaVersion===SCHEMA){
+          files.push(old);records.push(...previous.records.filter(r=>r.compactPath===rel));pending.push(...previous.pending.filter(r=>r.path===rel));stats.reusedFiles++;continue;
+        }
+        stats.revalidatedFiles++;
+        const previousRows=previousByPath.get(rel)||new Map();
+        records.push(...projectExplicitCompact(d,locations,{rel,dict,previousRows,fail}));
+        file.status=pending.some(r=>r.path===rel)?'SUPPLEMENT_PENDING':'REGISTERED';
+        files.push(file);
+        continue;
+      }
       const sf=safe(root,'archive/exams/'+d.sourceArchiveFile), sourceRaw=fs.readFileSync(sf), sourceBlob=blob(sourceRaw);
-      const bank=loadBank(sourceRaw), byNumber=sourceNumbers(bank), assetDigests=assetsFor(root,bank), holdDigests=holdEvidenceDigests(root,d);
+      const bank=loadBank(sourceRaw);
+      const relevantIdentity=bank.map((_,i)=>joins.get(`${d.sourceArchiveFile}#${i+1}`)||[]);
+      const byNumber=sourceNumbers(bank), assetDigests=assetsFor(root,bank), holdDigests=holdEvidenceDigests(root,d);
       // Validate the public receipt and the complete canonical partition before cache reuse.
       // The receipt contains no private prose; all quote spans are checked against public source bytes.
       const scope=partial.hasScope(d)?partial.publicEvidence(root,d,{bank,identity,sourceRaw,dictPath:dict.path}):null;
       const rendererScope=own(d,existingRenderer.MARKER)?existingRenderer.verifyPublished(root,d):null;
-      const relevantIdentity=bank.map((_,i)=>joins.get(`${d.sourceArchiveFile}#${i+1}`)||[]);
       const originalSourceHoldScope=d.sourceArchiveFile===originalSourceError.SOURCE||relevantIdentity.flat().some(r=>originalSourceError.isSubject(r));
       const continuities=rendererContinuities.get(d.sourceArchiveFile)||[],continuityDigests=continuities.flatMap(e=>e.digests);
       const vectorEntries=vectorContinuities.get(d.sourceArchiveFile)||[],vectorDigests=vectorEntries.flatMap(e=>e.digests);
@@ -373,7 +499,15 @@ function build(root=ROOT,{previous,readBlob,reuseCache=true}={}) {
       else for(const n of byNumber.keys())if(!seen.has(n))fail('FOUR_SLOT_ITEM_MISSING',n);
       file.baselinePayloadHashes=baselineHashes;
       file.status=pending.some(r=>r.path===rel)?'SUPPLEMENT_PENDING':'REGISTERED';files.push(file);
-    }catch(e){file.status='SUPPLEMENT_PENDING';files.push(file);fail(e.code==='ENOENT'?'SOURCE_OR_INPUT_MISSING':e.message);}
+    }catch(e){
+      const explicitSource = explicitByPath.get(rel);
+      if (explicitSource) {
+        records.push(...(previousByPath.get(rel)?.values() || []));
+        // A failure is retried even if the broken inputs are unchanged.
+        delete file.inputHash;
+      }
+      file.status='SUPPLEMENT_PENDING';files.push(file);fail(e.code==='ENOENT'?'SOURCE_OR_INPUT_MISSING':e.message);
+    }
   }
   records.sort((a,b)=>a.questionUid.localeCompare(b.questionUid,'en'));
   if(new Set(records.map(r=>r.questionUid)).size!==records.length)throw Error('DUPLICATE_RUNTIME_UID');
@@ -396,7 +530,7 @@ function stableContinuityClaimPosition(file){
 }
 function serialize(x){return item4SlotIndexText(x);}
 function verify(index) {
-  for(const row of index.records)originalSourceError.assertNotSubject(row);
+  for(const row of index.records)if(row.sourceBinding!==EXPLICIT_UID)originalSourceError.assertNotSubject(row);
   const api=consumer.createIndex(index);
   if(api.size!==index.records.length)throw Error('CONSUMER_COUNT_MISMATCH');
   for(const row of index.records){const actual=api.get(row.questionUid);if(stable(actual)!==stable(row))throw Error('CONSUMER_VALUE_MISMATCH');

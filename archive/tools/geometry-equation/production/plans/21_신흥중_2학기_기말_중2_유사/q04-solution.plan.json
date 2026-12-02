@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "-8"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sHC",
+      "refs": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "par",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sHC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "13",
+        "value": 13,
+        "style": "CURVE",
+        "side": "LEFT",
+        "factRole": "GIVEN",
+        "unit": "cm"
+      },
+      {
+        "id": "dBH",
+        "from": "B",
+        "to": "H",
+        "label": "5",
+        "value": 5,
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dHC",
+        "from": "H",
+        "to": "C",
+        "label": "8",
+        "value": 8,
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dCD",
+        "from": "C",
+        "to": "D",
+        "label": "12",
+        "value": 12,
+        "style": "CURVE",
+        "side": "RIGHT",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dDA",
+        "from": "D",
+        "to": "A",
+        "label": "8",
+        "value": 8,
+        "style": "CURVE",
+        "side": "ABOVE",
+        "factRole": "GIVEN",
+        "unit": "cm"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "사다리꼴의 수선 AH와 피타고라스 정리를 적용하는 직각삼각형을 나타낸다.",
+  "accessibilityDescription": "수선 AH로 5-12-13 직각삼각형과 사다리꼴의 둘레 46cm를 설명한다. AD와 BC는 평행하고 C,D는 직각이다. A에서 H를 내리고 BH=5, HC=8, CD=12를 표시한다.",
+  "sourceQuote": "사다리꼴 $ABCD$에서 $\\overline{AD} \\parall",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AD와 BC는 평행하고 C,D는 직각이다.",
+      "sourceQuote": "사다리꼴 $ABCD$에서 $\\overline{AD} \\parall",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "rightAngles[0]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "A에서 H를 내리고 BH=5, HC=8, CD=12를 표시한다.",
+      "sourceQuote": "$에 내린 수선의 발을 $H$라 하자.  \n사각형 $AHCD$는 ",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]",
+        "rightAngles[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AD와 BC는 평행하고 C,D는 직각이다.",
+    "A에서 H를 내리고 BH=5, HC=8, CD=12를 표시한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "H",
+        "C",
+        "D"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "C",
+        "D",
+        "A"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rH",
+      "refs": [
+        "B",
+        "H",
+        "A"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ]
+}

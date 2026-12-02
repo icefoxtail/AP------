@@ -276,7 +276,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_매산여고_1학기_중간_고1_유사2/q6-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 V는 (2,0)이며 x축에 닿지만 가로지르지 않는다. 두 매개변수 값에서 같은 접점이 나온다.",
+    "solutionImageCaption": "해설: k가 -2 또는 4일 때 같은 포물선 y=(x-2)²가 꼭짓점 V(2,0)에서 x축에 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산여고_1학기_중간_고1_유사2/q06-solution.plan.json"
   },
   {
     "id": 7,

@@ -1,0 +1,50 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "할선 범위",
+        "hideSetLabel": true,
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 교점을 갖는 k의 범위"
+  },
+  "caption": "원 x²+y²=2의 반지름은 √2이고 중심에서 직선 x+y−k=0까지의 거리는 |k|/√2이다. 서로 다른 두 교점은 |k|/√2<√2, 즉 −2<k<2일 때 생기며 양 끝은 접선이므로 제외한다.",
+  "accessibilityDescription": "수직선에서 k가 −2와 2 사이에 있을 때만 두 교점이 존재하는 구간을 굵게 보이며 양 끝 −2와 2는 빈 점으로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "twoIntersections",
+      "condition": "원의 중심과 직선 사이 거리 |k|/√2가 반지름 √2보다 작아야 한다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "tangentExcluded",
+      "condition": "k=−2 또는 k=2이면 한 점에서 접하므로 두 경계 모두 제외한다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0].lo",
+        "numberLine.rows[0].pieces[0].hi"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설 SVG가 보여 준 k=1의 할선 한 사례에 더해, 서로 다른 두 교점이 생기는 모든 k의 열린 구간과 두 접선 경계를 보여 준다."
+  ]
+}

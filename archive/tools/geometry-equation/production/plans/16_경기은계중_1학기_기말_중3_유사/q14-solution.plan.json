@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      3,
+      -1,
+      19
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "12",
+          "10",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "h=-5t^2+10t+12"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "0",
+          "y": "12",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "1",
+          "y": "17",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "다이빙 높이 함수의 최고점은 (1,17).",
+  "accessibilityDescription": "시간 t=0에서 12m, 1초 후 17m에 도달하는 아래로 열린 높이 그래프.",
+  "sourceQuote": "높이가 $12,\\text{m}$인 다이빙대 위에서 도약하여 다이빙한 ",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "h=-5t²+10t+12",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "시간 t=0에서 12m, 1초 후 17m에 도달하는 아래로 열린 높이 그래프.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "출발 높이 12m와 최고 높이 17m 및 시각 1초"
+  ]
+}

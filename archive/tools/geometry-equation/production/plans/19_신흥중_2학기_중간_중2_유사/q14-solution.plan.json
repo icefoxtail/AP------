@@ -1,0 +1,336 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "57",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "27",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "27",
+              "denominator": "10"
+            },
+            {
+              "kind": "rational",
+              "numerator": "18",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1293",
+              "denominator": "265"
+            },
+            {
+              "kind": "rational",
+              "numerator": "324",
+              "denominator": "265"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-3",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sED",
+      "refs": [
+        "E",
+        "D"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sEG",
+      "refs": [
+        "E",
+        "G"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sDG",
+      "refs": [
+        "D",
+        "G"
+      ]
+    },
+    {
+      "id": "sCF",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rF",
+      "refs": [
+        "G",
+        "F",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqMid",
+        "count": 1,
+        "segments": [
+          "sAE",
+          "sED"
+        ]
+      },
+      {
+        "id": "eqG",
+        "count": 2,
+        "segments": [
+          "sDG",
+          "sCD"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "ab6",
+        "ownerSegment": "sAB",
+        "text": "6",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc9",
+        "ownerSegment": "sBC",
+        "text": "9",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "df6",
+        "ownerSegment": "sDF",
+        "text": "6",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 540
+  },
+  "caption": "BE의 연장선과 CD의 연장선이 만나는 G를 추가하면 DG=DC이고, 직각삼각형 GCF의 빗변 GC 중점 D에서 DF=6cm이다.",
+  "accessibilityDescription": "평행사변형 ABCD에서 AD의 중점 E를 지나는 BE를 G까지 연장한다. 점 D는 GC의 중점, C에서 BE에 내린 수선의 발은 F이며, DF의 길이 6을 강조한다.",
+  "sourceQuote": "점 $D$는 직각삼각형 $GCF$의 빗변",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "E는 AD의 중점",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "c2",
+      "condition": "AB=6",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "c2b",
+      "condition": "BC=9",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "c3",
+      "condition": "CF⊥BE",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "c4",
+      "condition": "DG=DC",
+      "mappedTo": "planeMarks.equalLengths[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "문제 그림에 없던 연장선 EG와 새 교점 G를 더해 삼각형 AEB와 DEG의 합동 관계를 보인다.",
+    "직각삼각형 GCF의 빗변 중점 D와 세 거리 DG=DC=DF=6을 실제 선분으로 드러낸다."
+  ]
+}

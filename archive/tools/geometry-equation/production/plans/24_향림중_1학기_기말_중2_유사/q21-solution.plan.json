@@ -1,0 +1,45 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "integerPoints": {
+          "range": [
+            "-4",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "해집합의 닫힌 왼쪽 끝",
+  "accessibilityDescription": "수직선에서 -4를 포함하여 오른쪽으로 이어지는 해집합을 표시하고 -4부터 2까지의 정수점을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "range",
+      "condition": "x≥-4의 닫힌 경계와 오른쪽 반직선",
+      "mappedTo": "numberLine.rows[0].pieces[0]",
+      "sourceQuote": "양변을 음수 $-4$로 나누면 부등호의 방향이 바뀌므로  \n$$ "
+    },
+    {
+      "id": "integer",
+      "condition": "최소 정수 -4",
+      "mappedTo": "numberLine.rows[0].integerPoints",
+      "sourceQuote": "따라서 이 중 가장 작은 정수는 $-4$이다.\n\n답: -4"
+    }
+  ],
+  "newVisualInformation": [
+    "부등호 방향과 경계 포함, 최소 정수를 수직선으로 확인한다."
+  ]
+}

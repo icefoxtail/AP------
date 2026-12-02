@@ -271,21 +271,18 @@
   },
   "caption": "해설: 대각선 AC로 나눈 두 삼각형의 B와 D는 보각이다.",
   "accessibilityDescription": "해설: 대각선 AC로 나눈 두 삼각형의 B와 D는 보각이다.",
-  "sourceQuote": "$\\angle B = \\theta$라 하면 사각형 $ABCD$가 원에 내접하므로 $\\angle D = 180^\\circ - \\theta$이다.  \n$\\triangle ABC$와 $\\triangle ADC$에서 각각 코사인법칙을 적용하면  \n$$\\overline{AC}^2 = 2^2 + 3^2 - 2 \\times 2 \\times 3 \\cos\\theta = 13 - 12\\cos\\theta$$  \n$$\\overline{AC}^2 = 4^2 + 5^2 - 2 \\times 4 \\times 5 \\cos(180^\\circ - \\theta) = 41 + 40\\cos\\theta$$  \n두 식이 같으므로 $13 - 12\\cos\\theta = 41 + 40\\cos\\theta \\implies 52\\cos\\theta = -28 \\implies \\cos\\theta = -\\frac{7}{13}$이다.  \n$\\sin\\theta > 0$이므로 $\\sin\\theta = \\sqrt{1 - \\left(-\\frac{7}{13}\\right)^2} = \\frac{\\sqrt{120}}{13} = \\frac{2\\sqrt{30}}{13}$이다.  \n따라서 사각형 $ABCD$의 넓이 $S$는  \n$$S = \\frac{1}{2} \\times 2 \\times 3 \\sin\\theta + \\frac{1}{2} \\times 4 \\times 5 \\sin(180^\\circ - \\theta) = (3 + 10)\\sin\\theta = 13 \\times \\frac{2\\sqrt{30}}{13} = 2\\sqrt{30}$$",
+  "sourceQuote": "원에 내접하는 사각형 $ABCD$에서 $\\overline{AB} = ",
   "sourceConditions": [
     {
       "id": "src14problem",
       "condition": "AB=2, BC=3, CD=4, DA=5와 네 꼭짓점의 동일 원 위 조건",
       "mappedTo": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "sAB",
-        "sBC",
-        "sCD",
-        "sDA",
-        "cy"
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.expressionLabels",
+        "planeMarks.facts",
+        "planeMarks.angles",
+        "displayCircles"
       ]
     }
   ],

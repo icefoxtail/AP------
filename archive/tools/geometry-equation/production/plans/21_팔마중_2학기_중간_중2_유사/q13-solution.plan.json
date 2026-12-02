@@ -1,0 +1,251 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "57",
+              "denominator": "10"
+            },
+            {
+              "kind": "rational",
+              "numerator": "13",
+              "denominator": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "sCP",
+      "refs": [
+        "C",
+        "P"
+      ]
+    },
+    {
+      "id": "sDP",
+      "refs": [
+        "D",
+        "P"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "평행사변형 안의 점에서 네 꼭짓점으로 연결한 삼각형들의 넓이 관계를 비교한다.",
+  "sourceQuote": "평행사변형 $ABCD$의 내부의 한 점 $P$에 대하여",
+  "sourceConditions": [
+    {
+      "id": "point",
+      "condition": "P는 평행사변형 ABCD 내부",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "a",
+      "condition": "삼각형 PDA의 넓이 11",
+      "mappedTo": "planeMarks.textLabels[0]"
+    },
+    {
+      "id": "b",
+      "condition": "삼각형 PAB의 넓이 13",
+      "mappedTo": "planeMarks.textLabels[1]"
+    },
+    {
+      "id": "c",
+      "condition": "삼각형 PBC의 넓이 19",
+      "mappedTo": "planeMarks.textLabels[2]"
+    },
+    {
+      "id": "d",
+      "condition": "삼각형 PCD의 넓이 17",
+      "mappedTo": "planeMarks.textLabels[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "마주 보는 두 삼각형 PAB·PCD의 넓이 합은 PDA·PBC의 합과 같음을 네 분할면으로 확인한다.",
+    "13+17=11+19=30을 네 영역에 대응시킨다."
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "areaPDA",
+        "at": [
+          3,
+          3
+        ],
+        "text": "11"
+      },
+      {
+        "id": "areaPAB",
+        "at": [
+          6,
+          1
+        ],
+        "text": "13"
+      },
+      {
+        "id": "areaPBC",
+        "at": [
+          11,
+          3
+        ],
+        "text": "19"
+      },
+      {
+        "id": "areaPCD",
+        "at": [
+          8,
+          4
+        ],
+        "text": "17"
+      }
+    ]
+  },
+  "accessibilityDescription": "평행사변형 ABCD 안의 P를 네 꼭짓점에 연결해 넓이 11, 13, 19, 17인 네 삼각형을 구분한다."
+}

@@ -1,0 +1,80 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-4",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "x^2-4x",
+    "functionName": "f",
+    "referenceLines": [
+      {
+        "id": "l",
+        "y": "-4",
+        "intersectionX": [
+          "2"
+        ]
+      },
+      {
+        "id": "m",
+        "y": "8",
+        "intersectionX": [
+          "2-2*sqrt(3)",
+          "2+2*sqrt(3)"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 2,
+        "y": -4
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "t=-4의 수평선은 꼭짓점에서 한 번, t=8의 수평선은 두 번 만나므로 f(f(x))=32의 서로 다른 실근은 세 개이다.",
+  "accessibilityDescription": "위로 열린 포물선 f(x)=x²-4x와 높이 -4, 8의 두 수평선. 꼭짓점 (2,-4)에서 한 교점, 높이 8에서 두 교점이 나타난다.",
+  "sourceQuote": "전체 $x$의 개수가 $3$이 되려면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f(x)=x(x-4)=(x-2)^2-4",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.requiredPoints.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "t=-4일 때 x=2 한 개",
+      "mappedTo": [
+        "graphPlan.referenceLines.0"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "다른 근 t=8이 x를 두 개 만든다",
+      "mappedTo": [
+        "graphPlan.referenceLines.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 일반 높이 예시 대신 실제 합성방정식의 중간값 -4와 8을 함께 표시한다.",
+    "중근 접점 한 개와 서로 다른 두 교점을 동시에 비교한다."
+  ]
+}

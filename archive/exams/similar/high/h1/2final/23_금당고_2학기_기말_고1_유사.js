@@ -770,7 +770,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-122",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_금당고_2학기_기말_고1_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_2학기_기말_고1_유사/q17-problem.plan.json",
+    "image": "assets/images/23_금당고_2학기_기말_고1_유사/q17-problem.svg",
+    "imageAlt": "바깥 여섯 영역 A B C D E F가 원형으로 차례로 인접한다. 내부 삼각형 G의 세 변은 B D F와 각각 닿고 A C E는 내부 삼각형의 꼭짓점에만 닿는다.",
+    "imageCaption": "A–B–C–D–E–F–A가 여섯 칸의 바깥 고리를 만들고, 가운데 G는 B·D·F와만 변을 공유하는 일곱 영역의 인접 도식이다. 아직 색은 칠하지 않았다.",
+    "imageSize": "full"
   },
   {
     "id": 18,

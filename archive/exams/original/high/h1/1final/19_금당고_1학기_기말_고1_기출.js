@@ -690,7 +690,12 @@ window.questionBank =
     "rpmPrimaryMappingStatus": "DIRECT_ACTIVE",
     "rpmSecondaryPaths": [],
     "evidenceDebt": [],
-    "difficultyRationale": "매개변수 경계와 정수해 개수를 함께 판정한다."
+    "difficultyRationale": "매개변수 경계와 정수해 개수를 함께 판정한다.",
+    "solutionImage": "assets/images/19_금당고_1학기_기말_고1_기출/q10-solution.svg",
+    "solutionImageAlt": "첫째 수직선은 1에서 닫힌 점으로 오른쪽을, 둘째는 7−a에서 열린 점으로 왼쪽을 표시한다. a=3인 사례에서 공통 범위는 1 이상 4 미만이며 정수점 1, 2, 3을 표시한다.",
+    "solutionImageCaption": "x≥1과 x<7−a의 공통 범위. 허용되는 사례 a=3에서 1≤x<4이고 정수 1, 2, 3만 포함한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_기말_고1_기출/q10-solution.plan.json"
   },
   {
     "id": 11,

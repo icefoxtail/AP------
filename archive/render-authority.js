@@ -143,6 +143,10 @@
             const value = optionalString(raw, field);
             if (value !== undefined) question[field] = value;
         }
+        for (const field of ['solutionImages', 'solutionImagesAlt', 'solutionImagesCaption', 'solutionImagesSize', 'solutionImagesSizeOverride']) {
+            if (Array.isArray(raw[field])) question[field] = raw[field].map(value => text(value).trim());
+        }
+        if (Array.isArray(raw.solutionImagesScale)) question.solutionImagesScale = raw.solutionImagesScale.slice();
         if (raw.choicesEmbeddedInImage === true) question.choicesEmbeddedInImage = true;
         const choiceColumns = positiveInteger(raw.choiceColumns);
         if (choiceColumns) question.choiceColumns = choiceColumns;
@@ -286,6 +290,23 @@
         return `<${field === 'solutionImage' ? 'span' : 'div'} class="${className}${sizeClass}${layoutClass}"><img src="${escapeHtmlAttribute(url)}" alt="${escapeHtmlAttribute(alt)}">${caption}</${field === 'solutionImage' ? 'span' : 'div'}>`;
     }
 
+    function renderSolutionImagesHTML(question, options) {
+        const refs = [question.solutionImage, ...(Array.isArray(question.solutionImages) ? question.solutionImages : [])]
+            .filter((ref, index, all) => typeof ref === 'string' && ref && all.indexOf(ref) === index);
+        return refs.map((ref, index) => {
+            if (index === 0) return renderImageHTML(question, 'solutionImage', 'sol-image-wrap', options);
+            const supplementary = {
+                ...question,
+                solutionImage: ref,
+                solutionImageAlt: question.solutionImagesAlt?.[index - 1] || '',
+                solutionImageCaption: question.solutionImagesCaption?.[index - 1] || '',
+                solutionImageSize: question.solutionImagesSize?.[index - 1] || question.solutionImageSize,
+                solutionImageSizeOverride: question.solutionImagesSizeOverride?.[index - 1] || question.solutionImageSizeOverride
+            };
+            return renderImageHTML(supplementary, 'solutionImage', 'sol-image-wrap', options);
+        }).join('');
+    }
+
     function renderQuestionHTML(inputQuestion, options) {
         const contract = requireContract();
         const question = contract.createCanonicalQuestion(inputQuestion);
@@ -302,7 +323,7 @@
             ? config.prepareSolution(question, format)
             : format(question.solution || '해설이 없습니다.');
         const solution = mode === 'solution'
-            ? `<div class="sol-meta"><div class="sol-ans">[정답] ${format(question.answer === undefined || question.answer === null ? '-' : question.answer)}</div>${renderImageHTML(question, 'solutionImage', 'sol-image-wrap', config)}<div class="sol-exp">${preparedSolution}</div></div>`
+            ? `<div class="sol-meta"><div class="sol-ans">[정답] ${format(question.answer === undefined || question.answer === null ? '-' : question.answer)}</div>${renderSolutionImagesHTML(question, config)}<div class="sol-exp">${preparedSolution}</div></div>`
             : '';
         const contentClass = mode === 'solution' && config.solutionContentClass !== 'q-content'
             ? ' data-semantic-content="1"'

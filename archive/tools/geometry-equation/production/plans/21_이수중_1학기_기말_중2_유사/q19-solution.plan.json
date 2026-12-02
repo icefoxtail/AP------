@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -6,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-3",
+          "5"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "3"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-3",
+          "5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4/3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "y=3x−4의 절편은 4/3과 −4이며 x=2일 때 y=2이다. (2,1)은 지나지 않는다.",
+  "accessibilityDescription": "원래 직선과 아래로 4 이동한 직선, 정확한 절편 및 (2,2).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행이동",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y = 3x$를 $y$축 방향으로 $-4$만큼 평행이동한 것"
+    },
+    {
+      "id": "c2",
+      "condition": "절편 및 실제 함숫값",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$x = 2$일 때 $y = 3(2) - 4 = 2 \\ne 1"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 직선과 아래로 4 이동한 직선, 정확한 절편 및 (2,2)."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 k",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": { "value": "40.5", "state": "CLOSED" },
+            "hi": { "value": "50", "state": "OPEN" }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "제곱근의 개수가 9가 되는 정수 범위" },
+  "caption": "자연수 k는 40.5 이상 50 미만이어야 한다. 수직선의 정수점은 41부터 49까지 아홉 개이다.",
+  "accessibilityDescription": "수직선에 40.5를 닫힌 끝점, 50을 열린 끝점으로 표시하고 그 안의 정수 41부터 49까지를 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "n(A_k)=9는 9≤√(2k)<10, 곧 40.5≤k<50과 같다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0]"]
+    },
+    {
+      "id": "s2",
+      "condition": "k는 자연수여서 41,42,43,44,45,46,47,48,49만 가능하다.",
+      "mappedTo": ["numberLine.variable", "numberLine.rows[0].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "40.5의 포함 경계와 50의 제외 경계를 서로 다른 끝점으로 표시한다.",
+    "구간 안의 자연수 41~49가 아홉 개임을 정수점으로 직접 세게 한다."
+  ]
+}

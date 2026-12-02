@@ -1,0 +1,45 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -7,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "4/3"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "주어진 일차방정식의 직선 개형",
+  "accessibilityDescription": "직선의 증가 개형만 표시한다. 구하는 절편의 숫자와 좌표, 기울기 수치는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "주어진 일차방정식의 개형",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "일차함수 $y-\\dfrac{4}{3}x+4=0$의 그래프의 $x$"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 SVG의 답 좌표 및 식 라벨을 제거한 개형이다."
+  ]
+}

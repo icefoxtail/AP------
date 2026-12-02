@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -15,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "1",
+          "y": "-3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "왼쪽 구간 x<0의 증가 및 x축 대칭을 보여 준다.",
+  "accessibilityDescription": "원점 꼭짓점과 같은 높이의 좌우 점 L, R을 연결해 증가 구간을 확인한다.",
+  "sourceQuote": "다음 보기 중에서 이차함수 $y = -3x^2$의 그래프에 대한 설명으로 옳은 것을 모두 고른 것은? [4점] [보 기] ㉠ 꼭짓",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-3x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 구간 x<0의 증가 및 x축 대칭을 보여 준다."
+  ]
+}

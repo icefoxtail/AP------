@@ -652,7 +652,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-043",
     "sourceQid": 15,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q15"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q15",
+    "solutionImage": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사/q15-solution.svg",
+    "solutionImageAlt": "공정한 동전의 앞면과 뒷면에서 각각 2개 또는 3개 추출하는 수형도. 분기마다 두 색과 같은 색의 조건부확률을 표시한다.",
+    "solutionImageCaption": "앞면에서는 2개 추출 시 두 색이 나올 확률 4/7, 뒷면에서는 3개 추출 시 6/7이다. 각 확률에 1/2을 곱해 합하면 5/7이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -825,7 +830,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-043",
     "sourceQid": 19,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q19"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q19",
+    "solutionImage": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사/q19-solution.svg",
+    "solutionImageAlt": "전체 504개의 순서 있는 세 카드 추출에서 두 사건 E와 F가 겹치는 부분을 표시한 벤다이어그램.",
+    "solutionImageCaption": "E는 세 카드 합이 3의 배수인 사건(180가지), F는 곱이 3의 배수인 사건(384가지)이다. 교집합의 크기는 180−12=168가지이고 확률은 1/3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -985,11 +995,11 @@ window.questionBank = [
     "sourceQid": 23,
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2mid/26_순천고_2학기_중간_고2_확률과통계.js#q23",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사/q23-solution.plan.json",
     "solutionImage": "assets/images/26_순천고_2학기_중간_고2_확률과통계_유사/q23-solution.svg",
     "solutionImageAlt": "처음 상품을 고르는 확률 1/4과 빈 문을 고르는 확률 3/4을 나누고, 사회자가 빈 문 두 개를 공개한 뒤 바꿀 때 결과를 보이는 수형도.",
     "solutionImageCaption": "사회자는 규칙대로 빈 문 두 개를 반드시 연다(조건부확률 1). 처음 빈 문을 고른 확률 3/4에 1을 곱하므로 교체 성공은 3/4, 유지는 1/4이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_2학기_중간_고2_확률과통계_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

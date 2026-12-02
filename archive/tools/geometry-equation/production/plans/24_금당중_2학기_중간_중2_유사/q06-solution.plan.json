@@ -1,0 +1,321 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "18"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "sFE",
+      "refs": [
+        "F",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "dfbe",
+        "count": 1,
+        "segments": [
+          "sDF",
+          "sBE"
+        ]
+      },
+      {
+        "id": "debc",
+        "count": 2,
+        "segments": [
+          "sDE",
+          "sBC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "af8",
+        "from": "A",
+        "to": "F",
+        "label": "8",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "fe4",
+        "from": "F",
+        "to": "E",
+        "label": "4",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ec6",
+        "from": "E",
+        "to": "C",
+        "label": "6",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "ad2t",
+        "from": "A",
+        "to": "D",
+        "label": "2t",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "dbt",
+        "from": "D",
+        "to": "B",
+        "label": "t",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "두 평행선 비례식으로 구한 EC",
+  "accessibilityDescription": "삼각형 ABC에 DE와 BC, DF와 BE의 두 평행 관계가 있고 AF 8, FE 4에서 EC 6을 구하는 해설이다.",
+  "sourceConditions": [
+    {
+      "id": "order",
+      "condition": "A,F,E,C 순서로 점들이 AC 위에 있다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]"
+      ],
+      "sourceQuote": "$C$의 순서로 놓여 있고 $\\overline{DE} \\par"
+    },
+    {
+      "id": "parallel1",
+      "condition": "DF와 BE가 평행하다.",
+      "mappedTo": [
+        "planeMarks.parallels[0]"
+      ],
+      "sourceQuote": "line{DF} \\parallel \\overline{BE}$이"
+    },
+    {
+      "id": "parallel2",
+      "condition": "DE와 BC가 평행하다.",
+      "mappedTo": [
+        "planeMarks.parallels[1]"
+      ],
+      "sourceQuote": "line{DE} \\parallel \\overline{BC}$,"
+    },
+    {
+      "id": "lengths",
+      "condition": "AF는 8, FE는 4이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ],
+      "sourceQuote": "line{AF} = 8$, $\\overline{FE} = 4$"
+    },
+    {
+      "id": "result",
+      "condition": "AE:EC=2:1이므로 EC는 6이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[2]"
+      ],
+      "sourceQuote": " \\overline{EC} = 6$ $\\therefore$ ②"
+    }
+  ],
+  "newVisualInformation": [
+    "두 개의 평행선 쌍을 각각 다른 화살표 개수로 구별하여 비례식의 두 단계를 표시한다.",
+    "AF=8과 FE=4에서 AD:DB=2:1을 읽고 EC=6을 별도 길이 표시로 드러낸다."
+  ]
+}

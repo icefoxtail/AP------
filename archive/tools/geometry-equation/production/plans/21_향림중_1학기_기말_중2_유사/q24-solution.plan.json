@@ -1,0 +1,39 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "1",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "음수로 나누면 1을 포함하는 왼쪽 범위가 된다.",
+  "accessibilityDescription": "음수로 나누면 1을 포함하는 왼쪽 범위가 된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등호 역전",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "양변을 음수 $(5 - a)$로 나누면 부등호의 방향이 바뀌므로  \n"
+    },
+    {
+      "id": "c2",
+      "condition": "경계 1",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$x \\le \\dfrac{5 - a}{5 - a} \\implies x"
+    }
+  ],
+  "newVisualInformation": [
+    "음수로 나누면 1을 포함하는 왼쪽 범위가 된다."
+  ]
+}

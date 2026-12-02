@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["12", "10", "-5"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [0, 3], "viewport": [-0.5, 3.5, -4, 20],
+    "requiredPoints": [{"id": "V", "x": 1, "y": 17}, {"id": "H", "x": 0, "y": 12}],
+    "axisTickValues": {"x": [1], "y": [12, 17]}
+  },
+  "caption": "해설: 1초 후 최고점 17m와 출발 높이 12m의 비교.",
+  "accessibilityDescription": "시간에 따른 높이 h=-5t²+10t+12의 포물선이 t=1에서 높이 17에 도달한 뒤 감소한다.",
+  "sourceQuote": "h = -5t^2 + 10t + 12",
+  "sourceConditions": [
+    {"id": "height", "condition": "h=-5t²+10t+12", "mappedTo": ["graphPlan.coefficients"]},
+    {"id": "maximum", "condition": "완전제곱 -5(t-1)²+17", "mappedTo": ["graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": ["다이빙 높이의 출발점·최고점과 하강 구간"]
+}

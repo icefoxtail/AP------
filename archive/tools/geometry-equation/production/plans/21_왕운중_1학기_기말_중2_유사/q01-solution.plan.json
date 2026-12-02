@@ -1,0 +1,60 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "within": 1,
+        "points": [
+          {
+            "id": "P0",
+            "value": "3",
+            "hideName": true
+          },
+          {
+            "id": "P1",
+            "value": "4",
+            "hideName": true
+          },
+          {
+            "id": "P2",
+            "value": "5",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "부등식의 해와 최소 자연수",
+  "accessibilityDescription": "4부터 오른쪽이 해이며 3은 제외되고 4는 포함된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해집합",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "12 \\implies x \\ge 4$  \n가장 작은 자연수는 "
+    },
+    {
+      "id": "c2",
+      "condition": "최소 자연수",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "가장 작은 자연수는 $x = 4$이다.  \n$x = 4$를 $"
+    }
+  ],
+  "newVisualInformation": [
+    "4부터 오른쪽이 해이며 3은 제외되고 4는 포함된다."
+  ]
+}

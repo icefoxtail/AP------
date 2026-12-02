@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -2,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-1/2x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2/3",
+          "y": "4/9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2/3",
+          "y": "4/9",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2/3",
+          "y": "-2/9",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "figureRole": "problem",
+  "caption": "y=x²의 y축 대칭점 A,B와 y=-x²/2 위의 C.",
+  "accessibilityDescription": "A,B는 첫 포물선의 같은 높이에 있고 y축 대칭이다. B,C는 세로선 위에 있으며 AB:BC=2:1. 좌표값은 미표시.",
+  "sourceQuote": "아래 그림과 같이 두 점 $\\mathrm{A, B}$는 이차함수 $y",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "문제의 포물선 y=x²",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "문제의 다른 포물선 y=-x²/2",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "A와 B는 y축 대칭, B는 제1사분면, C는 B의 수직아래 두 번째 포물선 위",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "AB 수평, BC 수직, 내부 exact geometry로 AB:BC=2:1 확인(수치는 비노출)",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "양 포물선과 A-B-C의 수평·수직 배치를 보여 정답 좌표 비노출"
+  ]
+}

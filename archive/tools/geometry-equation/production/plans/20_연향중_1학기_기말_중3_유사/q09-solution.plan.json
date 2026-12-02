@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -9,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "figureRole": "solution",
+  "caption": "x축으로 대칭인 이차함수 둘을 비교한다.",
+  "accessibilityDescription": "두 포물선은 원점 꼭짓점을 공유하며 x축의 위아래로 대칭이다.",
+  "sourceQuote": "이차함수 $y = ax^2$의 그래프에 대한 설명 중 틀린 것은? [3점]",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=-x^2",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "x축으로 대칭인 이차함수 둘을 비교한다."
+  ]
+}

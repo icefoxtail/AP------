@@ -1,7 +1,6 @@
 {
   "capability": "composite-panels-v1",
-  "sourceQuote": "$s(t)=\\displaystyle\\int_0^tv(u)\\,du$",
-  "caption": "속도 v(t)의 부호는 t=2, 4에서 바뀌고 위치 s(t)는 s(2)=4, s(4)=0, s(6)=36이다.",
+  "caption": "속도와 위치를 대조한다. 실제 운동은 t≥0이고 처음 위치 36에 도달하는 t=6까지의 흐름을 본다.",
   "panels": [
     {
       "caption": {
@@ -22,8 +21,8 @@
             "kind": "ALL_REALS"
           },
           "domain": [
-            -0.5,
-            6.5
+            0,
+            6
           ],
           "viewport": [
             -1,
@@ -41,11 +40,24 @@
               "id": "B",
               "x": 4,
               "y": 0
+            },
+            {
+              "id": "O",
+              "x": 0,
+              "y": 0
             }
           ],
           "axisTickValues": {
-            "x": [],
+            "x": [
+              "2",
+              "4",
+              "6"
+            ],
             "y": []
+          },
+          "axisTitles": {
+            "x": "t",
+            "y": "v(t)"
           }
         }
       }
@@ -70,12 +82,12 @@
             "kind": "ALL_REALS"
           },
           "domain": [
-            -0.5,
-            6.5
+            0,
+            6
           ],
           "viewport": [
-            -1,
-            9,
+            -0.5,
+            6.5,
             -4,
             44
           ],
@@ -89,11 +101,24 @@
               "id": "D",
               "x": 4,
               "y": 0
+            },
+            {
+              "id": "E",
+              "x": 6,
+              "y": 36
             }
           ],
           "axisTickValues": {
-            "x": [],
+            "x": [
+              "2",
+              "4",
+              "6"
+            ],
             "y": []
+          },
+          "axisTitles": {
+            "x": "t",
+            "y": "s(t)"
           }
         }
       }
@@ -103,11 +128,19 @@
     {
       "id": "c1",
       "condition": "서답형 1. (서술형) 원점을 출발하여 수직선 위를 움직이는 점 $P$의 시각 $t$에서의 속도 $v(t)$가 $v(t)=t^3-6t^2+8t$일 때 점 $P$가 출발한 후 처음으로 $36$에 위치할 때까지 움직인 거리를 구하는 과정을 풀이 과정과 함께 서술하시오. [부분 점수 있음, 4점]",
+      "mappedTo": [
+        "panels.0.plan.graphPlan",
+        "panels.1.plan.graphPlan"
+      ]
+    },
+    {
+      "id": "source-quote",
+      "condition": "서답형 1. (서술형) 원점을 출발하여 수직선 위를 움직이는 점 $P",
       "mappedTo": "panels"
     }
   ],
   "newVisualInformation": [
-    "속도 v(t)의 부호는 t=2, 4에서 바뀌고 위치 s(t)는 s(2)=4, s(4)=0, s(6)=36이다."
+    "속도 영점 2,4와 위치 변화 0→4→0→36을 시간축으로 대조한다."
   ],
-  "accessibilityDescription": "속도 v(t)의 부호는 t=2, 4에서 바뀌고 위치 s(t)는 s(2)=4, s(4)=0, s(6)=36이다."
+  "accessibilityDescription": "두 다항함수의 개형에서 운동의 실제 시간 구간 0≤t≤6에 해당하는 영점과 위치를 비교한다. 연장된 곡선은 실제 출발 전 운동을 나타내지 않는다."
 }

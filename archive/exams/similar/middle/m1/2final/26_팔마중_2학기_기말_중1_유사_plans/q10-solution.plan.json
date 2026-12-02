@@ -1,0 +1,38 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "SPHERE",
+      "radius": 4,
+      "cut": {
+        "kind": "SEVEN_EIGHTHS"
+      }
+    },
+    {
+      "kind": "SPHERE",
+      "radius": 4,
+      "cut": {
+        "kind": "OCTANT"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "radius": "center",
+      "solid": "s1"
+    }
+  ],
+  "caption": "남은 곡면과 새로 드러난 세 사분원 절단면을 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "c10",
+      "sourceQuote": "8개의 합동인 조각으로 나눈 뒤",
+      "mappedTo": "solids[0].cut",
+      "condition": "남은 곡면과 새로 드러난 세 사분원 절단면을 구별한다."
+    }
+  ],
+  "newVisualInformation": [
+    "남은 곡면과 새로 드러난 세 사분원 절단면을 구별한다."
+  ]
+}

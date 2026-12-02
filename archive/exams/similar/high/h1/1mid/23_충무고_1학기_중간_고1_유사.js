@@ -45,7 +45,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/23_충무고_1학기_중간_고1_유사/q1-solution.svg",
+    "solutionImageAlt": "위 패널은 아래로 열린 포물선과 꼭짓점 (−3,11), 아래 패널은 위로 열린 포물선과 꼭짓점 (2,−7)을 비교한다.",
+    "solutionImageCaption": "첫 포물선 y=−(x+3)²+11의 꼭짓점은 최댓값 M=11이고, 둘째 포물선 y=(x−2)²−7의 꼭짓점은 최솟값 m=−7이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_충무고_1학기_중간_고1_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -90,7 +96,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/23_충무고_1학기_중간_고1_유사/q2-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선이 x축의 A(−2,0), B(4,0)을 지나고 꼭짓점 V(1,−9)를 갖는다.",
+    "solutionImageCaption": "두 근 −2, 4가 x절편인 이차함수 y=x²−2x−8과 대칭축 x=1을 나타낸 해설 그림.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_충무고_1학기_중간_고1_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -575,7 +586,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-029",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/23_충무고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 f(x)=−x²+8x−2의 꼭짓점 V(4,14)와 y절편 Y(0,−2)를 표시한다.",
+    "solutionImageCaption": "역수로 바뀐 두 근의 합이 8이고 곱이 2이므로 f(x)=−(x−4)²+14, 최댓값은 꼭짓점의 높이 14이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_충무고_1학기_중간_고1_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -664,7 +680,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/23_충무고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "정삼각형 ABC의 세 변에 같은 길이 표식이 있다. 세로 변 AB의 중점 M에서 꼭짓점 C까지 점선 수평 높이와 직각 표시, AB의 길이 72, MC의 길이 36√3을 표시한다.",
+    "solutionImageCaption": "두 곡선에서 A와 B의 세로 중점이 x축 위에 오려면 공통 가로좌표는 −6이다. AB=72, 정삼각형 높이 MC=36√3이므로 C의 가로좌표는 −6+36√3이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_충무고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -709,7 +731,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_충무고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점 V(−1/2,21/4)는 구간 0≤x≤1 밖에 있다. 구간 왼쪽 끝 L(0,5)와 오른쪽 끝 R(1,3)을 표시한다.",
+    "solutionImageCaption": "a+b가 최소인 a=−1/2, b=21/4의 경우에 f(x)=−x²−x+5이다. 구간 0≤x≤1에서 최대는 왼쪽 끝 5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_충무고_1학기_중간_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -913,6 +940,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_충무고_1학기_중간_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_충무고_1학기_중간_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "왼쪽 이차곡선, 가운데 일차선, 오른쪽 이차곡선이 A(−1,7), B(1,−1)에서 이어진다. 오른쪽 꼭짓점 V(3,−5)에 수평선 y=−5가 접한다.",
+    "solutionImageCaption": "가로축은 k, 세로축은 g(k)=m(k)−4k이다. 그래프가 k=−1,1에서 이어지고 k=3에서 최솟값 −5이며 수평선 y=−5와 한 번 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_충무고_1학기_중간_고1_유사/q21-solution.plan.json"
   }
 ];

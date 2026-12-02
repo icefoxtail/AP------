@@ -1,0 +1,53 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "①②④⑤",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "③",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "네 식과 다른 한 부등식의 해",
+  "accessibilityDescription": "①②④⑤는 3보다 큰 수이고 ③은 -2보다 작은 수이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 해집합",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "① $4x > 12 \\implies x > 3$  \n② $-2"
+    },
+    {
+      "id": "c2",
+      "condition": "다른 해집합",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "③ $-x > 2 \\implies x < -2$  \n④ $-2"
+    }
+  ],
+  "newVisualInformation": [
+    "두 해집합의 방향과 경계가 다른 모습을 나란히 비교한다."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=x+6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "S",
+          "x": "3",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "-2",
+          "y": "0"
+        },
+        {
+          "id": "R",
+          "x": "3",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R"
+        },
+        {
+          "id": "RS",
+          "from": "R",
+          "to": "S"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "trap",
+          "points": [
+            "P",
+            "Q",
+            "R",
+            "S"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "해설: P(-2,4), S(3,9)와 수선의 발로 이루어진 사다리꼴 넓이 65/2.",
+  "accessibilityDescription": "두 교점의 좌표와 평행변의 합·거리로 넓이를 계산",
+  "sourceQuote": "이차함수 $y = x^2$의 그래프와 일차함수 $y = x + 6$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "두 함수의 교점 P,S",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "평행변 길이 4와 9, 거리 5인 PQRS",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 교점의 좌표와 평행변의 합·거리로 넓이를 계산"
+  ]
+}

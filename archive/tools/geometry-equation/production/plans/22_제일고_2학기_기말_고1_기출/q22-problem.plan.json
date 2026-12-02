@@ -1,0 +1,155 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -4,
+      1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "amplitude": "-1",
+        "offset": "0",
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=-sqrt(x)",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "2",
+          "1"
+        ],
+        "amplitude": "-1",
+        "offset": "0",
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=-sqrt(x+2)",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "1",
+        "2",
+        "3"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "-1"
+        },
+        {
+          "id": "Q1",
+          "x": "1",
+          "y": "-sqrt(3)"
+        },
+        {
+          "id": "P2",
+          "x": "2",
+          "y": "-sqrt(2)"
+        },
+        {
+          "id": "Q2",
+          "x": "2",
+          "y": "-2"
+        },
+        {
+          "id": "P3",
+          "x": "3",
+          "y": "-sqrt(3)"
+        },
+        {
+          "id": "Q3",
+          "x": "3",
+          "y": "-sqrt(5)"
+        }
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "from": "P1",
+          "to": "Q1"
+        },
+        {
+          "id": "s2",
+          "from": "P2",
+          "to": "Q2"
+        },
+        {
+          "id": "s3",
+          "from": "P3",
+          "to": "Q3"
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "P1",
+          "axis": "x"
+        },
+        {
+          "id": "g2",
+          "from": "P2",
+          "axis": "x"
+        },
+        {
+          "id": "g3",
+          "from": "P3",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "두 무리함수와 x=1,2,3에서의 P와 Q를 나타낸 부분 그래프.",
+  "accessibilityDescription": "두 음의 제곱근 곡선과 처음 세 정수 위치에서 두 곡선을 잇는 세로 선분을 나타낸다.",
+  "sourceQuote": "다음 그림과 같이 좌표평면 위의 두 곡선",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "발문의 y=-√x와 y=-√(x+2)를 그린다.",
+      "mappedTo": [
+        "graphPlan.curves[0].radicand",
+        "graphPlan.curves[0].amplitude",
+        "graphPlan.curves[1].radicand",
+        "graphPlan.curves[1].amplitude"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "x=k에서 각각 P_k와 Q_k가 두 곡선 위에 놓인다. 최초 세 경우만 표시한다.",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.guides",
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "흐릿한 기존 문제 PNG를 보존하고, 주어진 두 곡선 및 정수별 세로 선분의 명칭을 읽을 수 있는 문제 그림 계획이다. 좌표값·선분 길이·소거 관계·정답은 표시하지 않는다."
+  ]
+}

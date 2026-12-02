@@ -2,7 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validatePool, sourceCoverageMatches } = require('../tools/check-generated-mock-qa.cjs');
+const http = require('node:http');
+const { validatePool, sourceCoverageMatches, popupPageIds, waitForPopup } = require('../tools/check-generated-mock-qa.cjs');
 
 const sourcePath = 'archive/exams/original/high/h1/2mid/25_팔마고_2학기_중간_고1_기출.js';
 const sha = 'a'.repeat(40);
@@ -33,4 +34,31 @@ test('mock QA rejects a missing source question, invalid variant grouping, and m
   assert.throws(() => validatePool(index([{ ...first, sourcePurposeGroup: 'B' }, ...rest]), readSource), /purpose\/difficulty metadata/);
   assert.throws(() => validatePool(index([{ ...first, sourceExamBlobSha: 'b'.repeat(40) }, ...rest]), readSource), /one registered source blob/);
   assert.throws(() => validatePool({ ...index(records), excludedHoldUids: [first.uid] }, readSource), /unique approved variants/);
+});
+
+test('popup excludes old tabs, wrong modes and mismatched known openers', async t => {
+  let targets = [{type:'page',id:'parent',url:'http://local/builder'},
+    {type:'page',id:'old-answer',url:'http://local/archive/mixed_engine.html?mode=ans'},
+    {type:'page',id:'old-solution',url:'http://local/archive/mixed_engine.html?mode=sol'}];
+  const server = http.createServer((req, res) => { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(targets)); });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
+  const port = server.address().port;
+  const existing = await popupPageIds(port);
+  targets = [...targets,
+    {type:'page',id:'wrong-mode',url:'http://local/archive/mixed_engine.html?mode=ans',openerId:'parent'},
+    {type:'page',id:'wrong-opener',url:'http://local/archive/mixed_engine.html?mode=sol',openerId:'other'},
+    {type:'page',id:'new-solution',url:'http://local/archive/mixed_engine.html?mode=sol'}];
+  const result = await waitForPopup(port, 'parent', '/archive/mixed_engine.html', 'sol', existing, 1000);
+  assert.equal(result.id, 'new-solution');
+});
+
+test('stale and wrong-mode tabs time out instead of passing', async t => {
+  const targets = [{type:'page',id:'old-answer',url:'http://local/archive/mixed_engine.html?mode=ans'},
+    {type:'page',id:'wrong-mode',url:'http://local/archive/mixed_engine.html?mode=exam'}];
+  const server = http.createServer((req, res) => { res.setHeader('Content-Type','application/json'); res.end(JSON.stringify(targets)); });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
+  await assert.rejects(waitForPopup(server.address().port, 'parent', '/archive/mixed_engine.html', 'sol', new Set(['old-answer']), 250),
+    /Timed out waiting for a new .* in sol mode/);
 });

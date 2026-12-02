@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-0.8, 0.8, -0.4, 0.8],
+    "curves": [
+      {"id": "up", "kind": "Y_OF_X", "coefficients": ["0", "0", "1"], "domain": ["-4/5", "4/5"], "color": "BLUE", "label": "y=x^2"},
+      {"id": "down", "kind": "Y_OF_X", "coefficients": ["0", "0", "-1/2"], "domain": ["-4/5", "4/5"], "color": "WARM", "label": "y=-x^2/2"}
+    ],
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "points": [{"id": "A", "x": "1/3", "y": "1/9", "coordinates": false}, {"id": "B", "x": "-1/3", "y": "1/9", "coordinates": false}, {"id": "C", "x": "1/3", "y": "-1/18", "coordinates": false}],
+      "segments": [{"id": "AB", "from": "A", "to": "B"}, {"id": "AC", "from": "A", "to": "C"}]
+    }
+  },
+  "caption": "문제: 대칭인 A·B와 A의 아래쪽 수직선상에 있는 C. 점 좌표값은 표시하지 않는다.",
+  "accessibilityDescription": "두 포물선 위에 A, B, C가 놓여 있다. A와 B는 y축 대칭이고 A와 C의 x좌표가 같다. AB 대 AC는 4 대 1이다.",
+  "sourceQuote": "이차함수 $y = x^2$의 그래프 위의 점",
+  "sourceConditions": [
+    {"id": "curves", "condition": "A와 B는 y=x², C는 y=-x²/2 위", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "symmetry", "condition": "A·B는 y축 대칭이고 AC는 수직", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.segments"]},
+    {"id": "ratio", "condition": "내부 계산 AB=2/3, AC=1/6으로 길이비 4:1; 좌표는 문제 그림에 노출하지 않음", "mappedTo": ["graphPlan.overlays.segments[0]", "graphPlan.overlays.segments[1]"]}
+  ],
+  "newVisualInformation": ["두 포물선의 방향, y축 대칭, 세 점과 두 길이의 실제 기하 관계"]
+}

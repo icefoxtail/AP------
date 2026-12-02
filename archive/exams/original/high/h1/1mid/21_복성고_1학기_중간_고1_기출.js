@@ -891,7 +891,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "layoutTag": "stack",
     "wide": true,
-    "templateNullReason": "NO_EXACT_ACTIVE_TEMPLATE:direct_method_inspected"
+    "templateNullReason": "NO_EXACT_ACTIVE_TEMPLATE:direct_method_inspected",
+    "solutionImage": "assets/images/21_복성고_1학기_중간_고1_기출/q21-solution.svg",
+    "solutionImageAlt": "A가 위, B와 C가 아래인 이등변삼각형이다. A에서 BC에 수직으로 내린 높이 AH는 4, 밑변 BC는 6, 같은 변 AB와 AC는 각각 5이며 H에는 직각 표식이 있다.",
+    "solutionImageCaption": "b=c인 이등변삼각형에서 가장 긴 밑변 a=6은 높이 4에 의해 반씩 나뉜다. 두 같은 변은 각각 5여서 둘레는 16이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_복성고_1학기_중간_고1_기출/q21-solution.plan.json"
   },
   {
     "id": 22,

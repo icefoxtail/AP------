@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "2",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "해는 x>2이므로 2를 포함하지 않고 오른쪽으로 뻗는다.",
+  "accessibilityDescription": "경계 2의 빈 점과 오른쪽 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계 2 및 열린 오른쪽 범위",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "경계값 $2$를 포함하지 않으므로 빈 원($\\circ$)을 찍"
+    }
+  ],
+  "newVisualInformation": [
+    "경계 2의 빈 점과 오른쪽 해집합."
+  ]
+}

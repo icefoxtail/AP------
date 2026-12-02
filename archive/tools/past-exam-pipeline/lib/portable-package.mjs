@@ -36,7 +36,8 @@ function pythonConsumer(zipFile, outputDir) {
     "    if out.resolve() not in target.parents: raise RuntimeError('ZIP_PATH_ESCAPE')",
     "    target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)",
     "    rows.append({'path': info.filename, 'bytes': len(data), 'crc': info.CRC, 'utf8': bool(info.flag_bits & 0x800), 'sha256': 'sha256:' + hashlib.sha256(data).hexdigest()})",
-    "print(json.dumps(rows, ensure_ascii=False))",
+    // ASCII-escaped JSON keeps the Python stdout report independent of the host code page.
+    "print(json.dumps(rows))",
   ].join("\n");
   const raw = execFileSync(process.env.APMATH_PYTHON || "python", ["-c", script, zipFile, outputDir], { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
   return JSON.parse(raw);

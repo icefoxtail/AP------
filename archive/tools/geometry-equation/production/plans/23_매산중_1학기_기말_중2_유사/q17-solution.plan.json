@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      5,
+      -8,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "-1"
+        ],
+        "domain": [
+          "-8",
+          "5"
+        ],
+        "label": "y=-x-3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "-1/2"
+        ],
+        "domain": [
+          "-8",
+          "5"
+        ],
+        "label": "y=-x/2-1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-4",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 직선의 교점 (-4,1)",
+  "accessibilityDescription": "두 주어진 직선이 (-4,1)에서 교차하며 두 식을 동시에 만족한다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "두 주어진 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "두 일차방정식 $y=-x-3$과 $y=-\\dfrac{1}{2}x-"
+    },
+    {
+      "id": "intersection",
+      "condition": "해와 교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "따라서 교점의 좌표가 $(-4, 1)$이므로 연립방정식의 해는 $"
+    }
+  ],
+  "newVisualInformation": [
+    "연립방정식의 해와 실제 교점의 대응을 보여 준다."
+  ]
+}

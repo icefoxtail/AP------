@@ -1,0 +1,20 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"5"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","E"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sBC","refs":["B","C"]},{"id":"sDA","refs":["D","A"]},{"id":"sAE","refs":["A","E"]},{"id":"sBD","refs":["B","D"]},{"id":"sCE","refs":["C","E"]}],
+  "rightAngles":[{"id":"rA","refs":["B","A","C"]},{"id":"rD","refs":["B","D","A"]},{"id":"rE","refs":["A","E","C"]}],
+  "planeMarks":{"equalLengths":[{"id":"equalLegs","count":1,"segments":["sAB","sAC"]},{"id":"eq5","count":2,"segments":["sDA","sCE"]},{"id":"eq8","count":3,"segments":["sAE","sBD"]}],"expressionLabels":[{"id":"bd","ownerSegment":"sBD","text":"8","factRole":"GIVEN"},{"id":"ce","ownerSegment":"sCE","text":"5","factRole":"GIVEN"},{"id":"da","ownerSegment":"sDA","text":"5","factRole":"DERIVED_INTERMEDIATE"},{"id":"ae","ownerSegment":"sAE","text":"8","factRole":"DERIVED_INTERMEDIATE"}]},
+  "coordinateCanvas":{"width":650,"height":540},
+  "caption":"직각이등변삼각형에서 BDA와 AEC는 RHA 합동이다. DA=CE=5, AE=BD=8이므로 DE=13이다.",
+  "accessibilityDescription":"A를 지나는 직선 위에 D, A, E 순으로 점이 있고, 수선 BD는 8, CE는 5이다. 두 직각삼각형이 합동이어서 DA가 5, AE가 8로 표시된다.",
+  "sourceQuote":"내린 수선의 발을 각각 $D, E$라고 하자",
+  "sourceConditions":[{"id":"c1","condition":"AB=AC","mappedTo":"planeMarks.equalLengths[0]"},{"id":"c2","condition":"∠BAC=90°","mappedTo":"rightAngles[0]"},{"id":"c3","condition":"BD⊥l","mappedTo":"rightAngles[1]"},{"id":"c4","condition":"CE⊥l","mappedTo":"rightAngles[2]"},{"id":"c5","condition":"BD=8","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"c6","condition":"CE=5","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"c7","condition":"DA=CE","mappedTo":"planeMarks.equalLengths[1]"},{"id":"c8","condition":"AE=BD","mappedTo":"planeMarks.equalLengths[2]"}],
+  "newVisualInformation":["RHA 합동에 대응하는 두 직각삼각형 BDA·AEC의 같은 변을 서로 다른 눈금으로 묶는다.","D−A−E 위에서 5와 8의 합이 DE=13을 이루는 위치를 실제 선분으로 보여 준다."]
+}

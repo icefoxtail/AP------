@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "일차부등식",
+        "color": "BLUE",
+        "pieces": [{ "lo": { "value": "-2", "state": "OPEN" }, "hi": null }]
+      },
+      {
+        "kind": "SET",
+        "label": "이차부등식",
+        "color": "GREEN",
+        "pieces": [{ "lo": { "value": "-4", "state": "CLOSED" }, "hi": { "value": "-1", "state": "CLOSED" } }]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "두 부등식의 공통 범위" },
+  "caption": "x>-2와 -4≤x≤-1의 교집합은 -2<x≤-1이다. 열린 왼쪽 끝과 닫힌 오른쪽 끝을 구별한다.",
+  "accessibilityDescription": "첫 줄은 -2보다 큰 수, 둘째 줄은 -4부터 -1까지의 닫힌 구간, 마지막 줄은 -2에서 열린 점이고 -1에서 닫힌 점인 공통 범위를 보여 준다.",
+  "sourceConditions": [
+    { "id": "s1", "condition": "-2x<4를 풀면 x>-2이다.", "mappedTo": ["numberLine.rows[0].pieces[0]"] },
+    { "id": "s2", "condition": "(x+1)(x+4)≤0의 해는 -4≤x≤-1이다.", "mappedTo": ["numberLine.rows[1].pieces[0]"] },
+    { "id": "s3", "condition": "두 조건의 공통부분은 -2<x≤-1이다.", "mappedTo": ["numberLine.rows[2]"] }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 해집합과 최종 교집합을 동일 눈금의 세 줄로 비교한다.",
+    "-2는 제외하고 -1은 포함하는 최종 끝점 표식을 구별한다."
+  ]
+}

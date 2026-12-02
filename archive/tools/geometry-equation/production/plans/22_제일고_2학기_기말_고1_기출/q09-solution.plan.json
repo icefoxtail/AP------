@@ -1,0 +1,117 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -1,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "2",
+          "-1"
+        ],
+        "amplitude": "1",
+        "offset": "0",
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=sqrt(2-x)",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "y=-x+2"
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "9/4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "color": "ROSE",
+        "style": "DASHED",
+        "label": "y=-x+9/4"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "7/4",
+          "y": "1/2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "k=2에서는 끝점 A와 B에서 만나고, k=9/4에서는 T에서 접한다. 두 교점의 존재 범위는 아래 경계를 포함하고 위 경계를 제외한다.",
+  "accessibilityDescription": "무리함수와 두 평행 직선을 비교한다. 아래 경계 직선은 곡선의 끝점을 포함한 두 점에서 만나며 위 경계 직선은 한 점에서 접한다.",
+  "sourceQuote": "두 근이 모두 음이 아니려면 $k\\ge2$이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선 y=√(2-x)는 x≤2이고 y≥0이다.",
+      "mappedTo": [
+        "graphPlan.curves[0].radicand",
+        "graphPlan.curves[0].domain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "k=2이면 두 교점은 (2,0),(1,1)이다.",
+      "mappedTo": [
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "k=9/4이면 중근 y=1/2에서 한 점 (7/4,1/2)만 만난다.",
+      "mappedTo": [
+        "graphPlan.curves[2].coefficients",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 내부 대표값 k=35/16 그림에 없는 양쪽 경계의 교점 수와 끝점·접점 관계를 동일 좌표계에 보여 준다."
+  ]
+}

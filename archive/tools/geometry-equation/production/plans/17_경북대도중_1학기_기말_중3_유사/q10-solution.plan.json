@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -8,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=2(x-2)^2-4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: 꼭짓점과 주어진 통과점으로 계수 결정.",
+  "accessibilityDescription": "꼭짓점과 주어진 통과점으로 계수 결정.",
+  "sourceQuote": "$y = ax^2 + bx + c$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=2(x-2)^2-4의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점과 주어진 통과점으로 계수 결정"
+  ]
+}

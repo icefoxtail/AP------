@@ -1,0 +1,69 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -7,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=x-2",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "양의 기울기와 음의 절편 — 대표 예",
+  "accessibilityDescription": "주어진 부호 조건을 만족하는 대표 직선 y=x-2는 제2사분면을 지나지 않는다. 수치는 예시이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부호 조건",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$a < 0, b > 0, c > 0$이므로"
+    },
+    {
+      "id": "c2",
+      "condition": "기울기와 절편 부호",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "기울기: $-\\dfrac{a}{b} > 0$, $y$절편: $-\\dfra"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 부호 조건을 만족하는 대표 직선 y=x-2는 제2사분면을 지나지 않는다. 수치는 예시이다."
+  ]
+}

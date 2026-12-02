@@ -606,7 +606,11 @@ window.questionBank = [
     "sourceQid": 11,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q11-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q11-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_기말_고1_유사/q11-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_기말_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "두 절댓값의 합인 연속 꺾은선과 수평선 y=9의 교점 둘, 두 꺾이는 점을 실제 곡선과 점으로 그린다.",
+    "solutionImageCaption": "|x−2|+|2x+1| 그래프는 x=−1/2, 2에서 꺾인다. y=9 이하인 범위는 −8/3≤x≤10/3으로 a+b=2/3이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -774,7 +778,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_기말_고1_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_복성고_1학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "판별식이 음수가 되는 열린 근호 경계 두 개와 그 사이 일곱 정수점을 수직선에 그린다.",
+    "solutionImageCaption": "판별식 D<0인 범위 2−2√3<k<2+2√3에 드는 정수 −1,0,1,2,3,4,5의 합은 14다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -1043,6 +1051,10 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "$A,C$는 서로 경계선을 공유하고, $B,D$는 각각 $A,C$와 경계선을 공유한다.\n$B,D$끼리는 경계선을 공유하지 않으므로 같은 색을 써도 된다.\n먼저 $A$에 칠할 색은 $k$가지이다.\n$C$는 $A$와 다른 색이어야 하므로 $k-1$가지이다.\n$B$는 서로 다른 두 색을 쓴 $A,C$와 모두 달라야 하므로 $k-2$가지이다.\n$D$도 $A,C$의 두 색을 제외한 $k-2$가지 중에서 고른다.\n$B,D$의 선택은 서로 제한하지 않으므로 곱의 법칙에 따라\n$k(k-1)(k-2)(k-2)=1050$\n$k(k-1)(k-2)^2=1050$이다.\n$k=7$을 대입하면\n$7\\cdot6\\cdot(7-2)^2$\n$=42\\cdot25$\n$=1050$이다.\n$k\\ge4$에서 네 양의 인수 $k,k-1,k-2,k-2$는 $k$가 커질수록 모두 커진다.\n따라서 곱도 커지므로 $1050$이 되는 값은 $k=7$ 하나뿐이다. 정답은 ③이다.",
+    "image": "assets/images/26_복성고_1학기_기말_고1_유사/q19-problem.svg",
+    "imageAlt": "네 영역 A,B,C,D에서 A와 C는 서로 이웃하고, B와 D는 서로 이웃하지 않으며 각각 A와 C에 이웃한다.",
+    "imageCaption": "A와 C는 경계를 공유하고, B와 D는 서로 이웃하지 않지만 각각 A,C와 맞닿는 네 영역의 배치다.",
+    "imageSize": "full",
     "score": 4.7,
     "points": 4.7,
     "difficultyBucket": 3,
@@ -1060,7 +1072,7 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-296",
     "sourceQid": 19,
     "variationType": "STRICT_VARIANT",
-    "problemPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q19-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_기말_고1_유사/q19-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_복성고_1학기_기말_고1_유사_plans/q19-solution.plan.json",
     "solutionImage": "assets/images/26_복성고_1학기_기말_고1_유사/q19-solution.svg",
     "solutionImageAlt": "해설 그림: 네 점 A, B, C, D가 선으로 이어져 있고, A와 C, A와 B, B와 C, A와 D, C와 D가 연결되어 있으며 B와 D 사이에는 선이 없다.",

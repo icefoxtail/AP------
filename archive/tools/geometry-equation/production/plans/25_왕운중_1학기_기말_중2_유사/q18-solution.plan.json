@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -6,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "g",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "y=ax+b와 y=-ax-b의 x축 대칭 개형",
+  "accessibilityDescription": "예시 a=-1, b=2에 대해 f는 제1, 2, 4사분면을 지나고 g는 제1, 3, 4사분면을 지난다. 두 직선은 x축 대칭이다.",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "a<0,b>0인 대표 직선",
+      "sourceQuote": "기울기 $a < 0$, $y$절편 $b > 0$이다.  \n따라서 ",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "reflected",
+      "condition": "-a>0,-b<0인 대표 직선",
+      "sourceQuote": "기울기 $-a > 0$, $y$절편 $-b < 0$이므로  \n제$",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "same",
+      "condition": "x축 대칭으로 x절편 공유",
+      "sourceQuote": "일차함수 $y = -ax - b$의 그래프가 지나지 않는 사분면을",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 x절편과 반대 y절편을 갖는 두 개형을 비교한다. 예시 계수는 주어진 상수가 아니다."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "7",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "주어진 해",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "계산한 해",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "param": {
+                "mul": "2",
+                "add": "-3"
+              },
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ],
+    "parameter": {
+      "name": "a",
+      "value": "5"
+    }
+  },
+  "caption": "a=5일 때 2a−3=7이고 두 열린 경계가 일치한다.",
+  "accessibilityDescription": "같은 눈금에서 주어진 열린 경계 7과 매개변수로 계산한 열린 경계의 일치.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 열린 경계",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "해가 $x < 7$과 같으므로  \n\n\n$$\n\\begin{align"
+    },
+    {
+      "id": "c2",
+      "condition": "매개변수 경계",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "x &< 2a - 3  \n\\end{aligned}\n$$\n\n  \n해"
+    },
+    {
+      "id": "c3",
+      "condition": "경계를 일치시키는 a",
+      "mappedTo": "numberLine.parameter",
+      "sourceQuote": "a = 5  \n\\end{aligned}\n$$\n\n  \n$\\there"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 눈금에서 주어진 열린 경계 7과 매개변수로 계산한 열린 경계의 일치."
+  ]
+}

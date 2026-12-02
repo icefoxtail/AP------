@@ -1,0 +1,22 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"11"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","E","F","O"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]},{"id":"sEC","refs":["E","C"]},{"id":"sDF","refs":["D","F"]},{"id":"sAE","refs":["A","E"]},{"id":"sBF","refs":["B","F"]}],
+  "rightAngles":[{"id":"rO","refs":["A","O","B"]}],
+  "planeMarks":{"equalLengths":[{"id":"eqA","count":1,"segments":["sAB","sEC","sCD","sDF"]}],"angles":[{"id":"aBAE","refs":["B","A","E"],"value":26.5650511771,"arcs":1,"equalGroup":1,"noLabel":true},{"id":"aEAD","refs":["E","A","D"],"value":26.5650511771,"arcs":1,"equalGroup":1,"noLabel":true},{"id":"aABF","refs":["A","B","F"],"value":63.4349488229,"arcs":2,"equalGroup":2,"noLabel":true},{"id":"aFBC","refs":["F","B","C"],"value":63.4349488229,"arcs":2,"equalGroup":2,"noLabel":true}],"expressionLabels":[{"id":"labAB","ownerSegment":"sAB","text":"a","factRole":"GIVEN"},{"id":"labAD","ownerSegment":"sDA","text":"2a","factRole":"GIVEN"}]},
+  "coordinateCanvas":{"width":720,"height":550},
+  "caption":"AD=DE=2a와 BC=CF=2a를 이용하면 AE는 ∠A의 이등분선, BF는 ∠B의 이등분선이다. 이웃각의 반각 합이 90°이므로 ∠AOB=90°이다.",
+  "accessibilityDescription":"평행사변형 ABCD와 CD의 양쪽 연장점 E,F를 표시한다. AE와 BF가 O에서 수직으로 만나고 A와 B의 각을 각각 같은 두 호로 분리한다.",
+  "sourceQuote":"$\\overline{AD} = 2\\overline{AB}$",
+  "sourceConditions":[{"id":"c1","condition":"AD=2AB","mappedTo":"planeMarks.expressionLabels"},{"id":"c2","condition":"EC=CD=DF=AB","mappedTo":"planeMarks.equalLengths[0]"},{"id":"c3","condition":"AE는 ∠A의 이등분선","mappedTo":"planeMarks.angles[0]"},{"id":"c4","condition":"BF는 ∠B의 이등분선","mappedTo":"planeMarks.angles[2]"},{"id":"c5","condition":"∠AOB=90°","mappedTo":"rightAngles[0]"}],
+  "newVisualInformation":["이등변삼각형 ADE와 BCF의 길이 관계로 AE, BF가 각각 인접 내각을 반분함을 서로 다른 호 묶음으로 그린다.","두 이등분선의 교점 O에 직각을 표시해 이웃각의 합 180°가 90°로 반분되는 결론을 보인다."]
+}

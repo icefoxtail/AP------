@@ -778,7 +778,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "누락된 문제 선택지에 대한 정답 그래프의 판단 근거",
+    "solutionImageCaption": "해설: 위로 볼록한 포물선, 꼭짓점 (2,0), y절편 -12.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -826,7 +832,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "이동량을 꼭짓점과 통과점의 거리로 확인",
+    "solutionImageCaption": "해설: 왼쪽 2만큼 이동한 꼭짓점 (-2,0), 주어진 점 (-1,-3).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -919,7 +930,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "정답 세 후보의 전체 위치 관계를 해설에서 보임",
+    "solutionImageCaption": "해설: -2와 4 사이인 ㄴ,ㄷ,ㄹ의 포물선이 색칠 영역에 놓인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -966,7 +982,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "곡선 방향과 꼭짓점 위치가 각각 부호 판정에 대응",
+    "solutionImageCaption": "해설: y=-(x+2)²+3은 a<0, p<0, q>0을 나타내는 대표 예.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1084,7 +1105,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "감소 구간과 꼭짓점·대칭축 관계",
+    "solutionImageCaption": "해설: 꼭짓점 (2,-5), 대칭축 x=2 왼쪽에서 감소한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,
@@ -1125,6 +1152,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q25-problem.plan.json",
+    "image": "assets/images/19_동산중_1학기_기말_중3_유사/q25-problem.svg",
+    "imageAlt": "교점과 수선의 발로 생기는 PQRS의 구조를 정답 비노출로 제시",
+    "imageCaption": "문제: 두 곡선 교점 P,S와 x축으로 내린 발 Q,R. 좌표·넓이는 미표시.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/19_동산중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "두 교점의 좌표와 평행변의 합·거리로 넓이를 계산",
+    "solutionImageCaption": "해설: P(-2,4), S(3,9)와 수선의 발로 이루어진 사다리꼴 넓이 65/2.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q25-solution.plan.json"
   }
 ];

@@ -1729,9 +1729,15 @@ async function init() {
             AppState.sourceArchiveFile = sourceArchiveFile;
             // 그림 이름은 첫 문항을 그리기 전에 붙는다(그림 이름 색인 중 이 시험지 몫, 안 되면 전체): 그린 결과와 인쇄 준비 시점은 예전과 같다.
             if (window.APSvgAccessibilityLazy) await window.APSvgAccessibilityLazy.prepare(loadedQuestions, [sourceArchiveFile]);
-            AppState.data = loadedQuestions.map((question, index) => window.mergeArchiveQuestionMetadata
-                ? window.mergeArchiveQuestionMetadata(question, { sourceArchiveFile, sourceOrdinal: index + 1 })
-                : question);
+            AppState.data = loadedQuestions.map((question, index) => {
+                const merged = window.mergeArchiveQuestionMetadata
+                    ? window.mergeArchiveQuestionMetadata(question, { sourceArchiveFile, sourceOrdinal: index + 1 })
+                    : question;
+                for (const field of ['solutionImages', 'solutionImagesAlt', 'solutionImagesCaption', 'solutionImagesSize', 'solutionImagesSizeOverride', 'solutionImagesScale']) {
+                    if (Array.isArray(question?.[field])) merged[field] = question[field].slice();
+                }
+                return merged;
+            });
             AppState.canonicalData = buildArchiveCanonicalData(sourceArchiveFile);
             AppState.title = window.examTitle || (!window.questionBank && (window.examData?.title || window.examData?.examTitle)) || p.get('title') || recentLaunch?.title || '수학 시험지';
             AppState.identityTitle = AppState.title;
@@ -2076,19 +2082,35 @@ function escapeArchiveHtmlAttribute(value) {
 
 function renderSolutionImageHTML(q, renderState) {
     renderState = renderState || (typeof AppState !== 'undefined' ? AppState : {});
-    if (!q || !q.solutionImage) return '';
-    const size = ['small','medium','large','full'].includes(q.solutionImageSize) ? q.solutionImageSize : 'medium';
-    const solOverride = q.solutionImageSizeOverride === 'full' ? ' image-override-full' : '';
-    const alt = window.APSvgAccessibility?.selectAccessibleAlt(q.solutionImage, 'solutionImage', q, q.solutionImageAlt || '', '해설 그림') || q.solutionImageAlt || '해설 그림';
-    const caption = q.solutionImageCaption
-        ? `<span class="sol-image-caption">${escapeArchiveHtmlAttribute(q.solutionImageCaption)}</span>`
-        : '';
-    const layout = q.solutionImageLayout === 'fullwidth' ? ' layout-fullwidth' : '';
-    const figureScale = window.APFigureSize?.parseScale(q.solutionImageScale);
-    const scaleAttr = figureScale == null ? '' : ` data-scale="${figureScale}"`;
-    const imageSrc = withArchiveAssetCacheBuster(q.solutionImage, renderState);
-    const cors = typeof examImageCrossOriginAttr === 'function' ? examImageCrossOriginAttr(imageSrc) : '';
-    return `<span class="sol-image-wrap image-${size}${solOverride}${layout}"><img src="${escapeArchiveHtmlAttribute(imageSrc)}"${cors}${scaleAttr} alt="${escapeArchiveHtmlAttribute(alt)}">${caption}</span>`;
+    if (!q) return '';
+    const imageEntries = [];
+    const appendImage = (ref, field, index, primary) => {
+        if (typeof ref !== 'string' || !ref.trim() || imageEntries.some(item => item.ref === ref)) return;
+        imageEntries.push({ ref, field, index, primary });
+    };
+    appendImage(q.solutionImage, 'solutionImage', 0, true);
+    if (Array.isArray(q.solutionImages)) q.solutionImages.forEach((ref, index) => appendImage(ref, 'solutionImages', index, false));
+    if (!imageEntries.length) return '';
+
+    const selectArrayValue = (field, index) => Array.isArray(q[field]) ? q[field][index] : undefined;
+    return imageEntries.map(entry => {
+        const sizeValue = entry.primary ? q.solutionImageSize : selectArrayValue('solutionImagesSize', entry.index);
+        const size = ['small','medium','large','full'].includes(sizeValue) ? sizeValue
+            : ['small','medium','large','full'].includes(q.solutionImageSize) ? q.solutionImageSize : 'medium';
+        const overrideValue = entry.primary ? q.solutionImageSizeOverride : selectArrayValue('solutionImagesSizeOverride', entry.index);
+        const solOverride = overrideValue === 'full' ? ' image-override-full' : '';
+        const altHint = entry.primary ? q.solutionImageAlt || '' : selectArrayValue('solutionImagesAlt', entry.index) || '';
+        const alt = window.APSvgAccessibility?.selectAccessibleAlt(entry.ref, entry.field, q, altHint, '해설 그림') || altHint || '해설 그림';
+        const captionText = entry.primary ? q.solutionImageCaption : selectArrayValue('solutionImagesCaption', entry.index);
+        const caption = captionText ? `<span class="sol-image-caption">${escapeArchiveHtmlAttribute(captionText)}</span>` : '';
+        const layout = q.solutionImageLayout === 'fullwidth' ? ' layout-fullwidth' : '';
+        const scaleValue = entry.primary ? q.solutionImageScale : selectArrayValue('solutionImagesScale', entry.index);
+        const figureScale = window.APFigureSize?.parseScale(scaleValue);
+        const scaleAttr = figureScale == null ? '' : ` data-scale="${figureScale}"`;
+        const imageSrc = withArchiveAssetCacheBuster(entry.ref, renderState);
+        const cors = typeof examImageCrossOriginAttr === 'function' ? examImageCrossOriginAttr(imageSrc) : '';
+        return `<span class="sol-image-wrap image-${size}${solOverride}${layout}"><img src="${escapeArchiveHtmlAttribute(imageSrc)}"${cors}${scaleAttr} alt="${escapeArchiveHtmlAttribute(alt)}">${caption}</span>`;
+    }).join('');
 }
 
 const AUTO_IMAGE_SIZE_CLASSES = ['image-small', 'image-half', 'image-medium', 'image-large', 'image-full', 'image-tall'];

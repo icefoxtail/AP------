@@ -239,7 +239,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 5,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중2_유사/q5-solution.svg",
+    "solutionImageAlt": "B의 각은 22도이고 BD, DE, EA, AC가 같다. BED는 22도, EDA와 DAE는 각각 44도, AEC와 ECA는 각각 66도여서 A에서 E와 C 사이의 각은 48도이다.",
+    "solutionImageCaption": "같은 길이 BD=DE=EA=AC로 얻은 각 22°, 44°, 66°를 이어 ∠EAC=48°를 계산한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중2_유사/q05-solution.plan.json",
+    "image": "assets/images/24_신흥중_2학기_중간_중2_유사/q5-problem.svg",
+    "imageAlt": "B에서 출발하는 두 반직선 BA와 BC는 22도를 이루고, D는 BA 위, E는 BC 위에 있다. BD, DE, EA, AC 네 선분에 같은 길이 눈금이 있으며 구하는 ∠EAC 값은 쓰지 않았다.",
+    "imageCaption": "B에서 22°를 이루는 두 변 위의 D,E를 지나고 BD=DE=EA=AC인 도형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중2_유사/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -944,7 +954,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_신흥중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 내심 I를 지나도록 AD와 BE를 긋는다. A의 두 반각은 각각 b도, B의 두 반각은 각각 a도이다. D에서의 각은 76도, E에서의 각은 83도이며 C의 내각은 46도다.",
+    "solutionImageCaption": "내심 I를 지나는 두 각 이등분선의 연장선과 ∠ADB=76°, ∠AEB=83°로부터 ∠C=46°를 구한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_신흥중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

@@ -1,0 +1,64 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "0",
+        "y": "0",
+        "marker": "NONE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "0",
+          "0",
+          "-5"
+        ],
+        "intersectionX": [
+          "0"
+        ]
+      }
+    ],
+    "functionName": "f"
+  },
+  "caption": "y=3x²과 y=-5x²은 원점에서 만나며, 같은 높이에서 계수 절댓값이 작은 쪽의 폭이 더 넓다.",
+  "accessibilityDescription": "원점에서 만나는 위로 열린 포물선과 아래로 열린 포물선을 함께 비교한 해설 그림.",
+  "sourceQuote": "다음 중 이차함수 $y=3x^2$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "비교하는 그래프 y=3x²",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "g",
+      "condition": "비교 그래프 y=-5x²",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 좌표축에 두 포물선과 공통 꼭짓점의 위치를 대응한다."
+  ]
+}

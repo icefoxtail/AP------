@@ -176,7 +176,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고1_유사/q4-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 V의 좌표가 (−2,5)로 표시되어 최솟값이 결정된다.",
+    "solutionImageCaption": "포물선 y=(x+2)²+5는 꼭짓점 V(−2,5)에서 최솟값 5를 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고1_유사/q04-solution.plan.json"
   },
   {
     "id": 5,

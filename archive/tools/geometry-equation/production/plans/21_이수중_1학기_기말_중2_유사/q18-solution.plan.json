@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -7,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "-2"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-5",
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "C",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "rise",
+          "from": "C",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "x가 2 증가하는 동안 y는 4 감소한다. 기울기는 −2이고 y절편은 −4이다.",
+  "accessibilityDescription": "두 절편 (−2,0),(0,−4)와 가로 2, 세로 4의 기울기 삼각형.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "두 점 $(-2, 0)$, $(0, -4)$를 지나므로 기울기"
+    },
+    {
+      "id": "c2",
+      "condition": "기울기",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "기울기  \n$a = \\dfrac{-4 - 0}{0 - (-2)"
+    },
+    {
+      "id": "c3",
+      "condition": "a,b",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "a = -2, b = -4$이므로 정답은 ①이다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 절편 (−2,0),(0,−4)와 가로 2, 세로 4의 기울기 삼각형."
+  ]
+}

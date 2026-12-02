@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q1-solution.svg",
+    "solutionImageAlt": "왼쪽 수평선은 x=-2의 열린 점으로 끝난다. 다른 높이의 채워진 점에서 V자 선분이 시작되어 x=-1에서 꺾이고 x=0의 채워진 점으로 끝난다. x=0의 오른쪽 가지는 열린 점에서 시작하고 x=1의 열린 점에서 끝나며, x=1의 채워진 점에서 오른쪽으로 수평선이 이어진다.",
+    "solutionImageCaption": "해설: x=-2의 점프, -1의 꺾임, x=0·x=1의 열린 점과 채운 점을 구별한 구간별 함수.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -400,7 +405,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_제일고_2학기_중간_고2_미적분I_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q9-solution.svg",
+    "solutionImageAlt": "원점을 지나 아래로 볼록한 곡선과 기울기 1인 직선이 그려져 있다. 곡선은 x=a에서 직선보다 아래에 있고, x=b에서 직선과 만난다.",
+    "solutionImageCaption": "해설: 아래로 볼록한 곡선 y=f(x)와 직선 y=x가 원점과 b에 대응하는 점에서 만난다. x축에 a와 b가 표시되어 있고, x=a에서 곡선은 직선보다 아래쪽에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -444,7 +454,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-058",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q10-solution.svg",
+    "solutionImageAlt": "y=-x²+4x+5의 꼭짓점 (2,9)와 두 영점 (-1,0),(5,0)을 표시한다.",
+    "solutionImageCaption": "구간 [-1,5]에서 최고점과 두 영점을 갖는 이차함수.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -488,7 +503,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-077",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q11-solution.svg",
+    "solutionImageAlt": "A(-1,2)와 B(1,2)에서 그은 y=2x+4, y=2x가 평행하다.",
+    "solutionImageCaption": "삼차함수에 접하고 기울기가 2로 같은 두 평행선.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -708,7 +728,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-060",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q16-solution.svg",
+    "solutionImageAlt": "x=-2의 경계점 (-2,8)에서 왼쪽 포물선과 오른쪽 직선이 만난다. 왼쪽 꼭짓점은 (-3,7)이다.",
+    "solutionImageCaption": "x=-2에서 붙는 포물선과 직선의 구간별 함수.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -845,7 +870,13 @@ window.questionBank = [
     "image": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q19-problem.svg",
     "imageAlt": "곡선 y=x²-3과 직선 y=tx의 교점 P₁, P₂ 및 각 점에서 직선에 수직인 직선의 y절편 Q₁, Q₂.",
     "imageSize": "full",
-    "imageScale": 90
+    "imageScale": 90,
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q19-solution.svg",
+    "solutionImageAlt": "포물선 y=x^2-3과 원점을 지나는 직선 y=tx가 제1사분면의 P_1과 제3사분면의 P_2에서 만나고, 각 교점에서 직선 y=tx에 수직으로 그은 선분이 y축과 만나는 점 Q_1, Q_2가 직각 표시와 함께 그려져 있다.",
+    "solutionImageCaption": "해설: 곡선 y=x²-3과 직선 y=tx의 교점 P₁, P₂ 및 각 점에서 직선에 수직인 직선의 y절편 Q₁, Q₂.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

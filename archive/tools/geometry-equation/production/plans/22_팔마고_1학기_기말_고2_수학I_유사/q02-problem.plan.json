@@ -15,12 +15,28 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "60"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "kind": "integer",
-              "value": "60"
+              "value": "0"
             }
           ]
         },
@@ -35,11 +51,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "300"
+              "value": "0"
             },
             {
               "kind": "integer",
-              "value": "60"
+              "value": "0"
             }
           ]
         },
@@ -53,17 +69,49 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "140"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
             },
             {
-              "kind": "integer",
-              "value": "220"
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -138,7 +186,15 @@
     {
       "id": "source",
       "condition": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AC}}=4$, $\\overline{\\mathrm{BC}}=3\\sqrt{2}$, $\\angle\\mathrm{ACB}=45^\\circ$일 때, 삼각형 $\\mathrm{ABC}$의 넓이는?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments[1]",
+        "displaySegments[2]",
+        "planeMarks.angles[0]",
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.expressionLabels[1]"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathr"
 }

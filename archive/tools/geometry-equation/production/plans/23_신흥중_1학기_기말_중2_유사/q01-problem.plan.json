@@ -1,0 +1,48 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "-5",
+            "hideName": true,
+            "showValue": false,
+            "style": "TICK"
+          },
+          {
+            "id": "B",
+            "value": "0",
+            "hideName": true,
+            "showValue": false,
+            "style": "TICK"
+          },
+          {
+            "id": "C",
+            "value": "5",
+            "hideName": true,
+            "showValue": false,
+            "style": "TICK"
+          }
+        ],
+        "band": false
+      }
+    ]
+  },
+  "caption": "해집합 표시 전의 기준 수직선",
+  "accessibilityDescription": "-5,0,5 위치에 눈금만 있는 중립 수직선이다. 열린 점, 닫힌 점, 반직선은 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "axis",
+      "condition": "선택지의 경계 후보를 판별하기 위한 눈금",
+      "mappedTo": "numberLine.rows[0].points",
+      "sourceQuote": "일차부등식 $2-0.5x < -0.5$의 해를 수직선 위에 나타낼"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 정답 반직선을 제거하고 양쪽 후보 눈금만 제공한다."
+  ]
+}

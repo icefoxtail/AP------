@@ -420,7 +420,11 @@ window.questionBank = [
     "answer": "①",
     "solution": "정규분포 $\\mathrm{N}(52,5^2)$의 확률밀도함수의 그래프는 직선 $x=52$에 대하여 대칭이고, 평균에서 멀어질수록 그래프의 높이가 낮아진다.\n구간 $[a-2,\\,a+6]$의 길이는 $(a+6)-(a-2)=8$로 $a$와 관계없이 일정하다.\n길이가 같은 구간 중에서는 평균을 가운데로 하여 양쪽으로 대칭인 구간의 확률이 가장 크다.\n구간을 한쪽으로 옮기면 평균에서 먼 쪽에 새로 더해지는 부분이 평균에 가까운 쪽에서 빠지는 부분보다 높이가 낮아 확률이 줄어들기 때문이다.\n따라서 구간의 가운데 값이 평균 $52$와 같아야 한다.\n$\\dfrac{(a-2)+(a+6)}2=52$\n$a+2=52\\;\\Rightarrow\\;a=50$\n이때 구간은 $[48,\\,56]$으로 평균 $52$를 중심으로 양쪽 $4$씩 대칭이다.\n따라서 정답은 ①이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q08-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q08-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_기말_고2_확률과통계_유사/q08-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q8-solution.svg",
+    "solutionImageAlt": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영",
+    "solutionImageCaption": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -475,7 +479,11 @@ window.questionBank = [
     "answer": "④",
     "solution": "$P(-1.96\\le Z\\le1.96)=2\\times0.475=0.95$이므로 신뢰도 $95\\%$일 때의 $z$ 값은 $1.96$이다.\n모표준편차 $\\sigma=1.5$를 알고 있으므로 신뢰구간은 표본평균을 중심으로 양쪽에 $1.96\\dfrac{\\sigma}{\\sqrt n}$만큼 벌어진다.\n따라서 신뢰구간의 전체 길이는\n$l=2\\times1.96\\times\\dfrac{1.5}{\\sqrt n}$\n$=\\dfrac{5.88}{\\sqrt n}$\n주어진 길이 조건을 적용하면\n$\\dfrac{5.88}{\\sqrt n}\\le0.49$\n$\\sqrt n\\ge\\dfrac{5.88}{0.49}=12$\n$n\\ge144$\n$n$은 자연수이므로 최솟값은 $144$이다.\n따라서 정답은 ④이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_기말_고2_확률과통계_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q9-solution.svg",
+    "solutionImageAlt": "95% 신뢰구간의 표준정규 임계 −1.96·1.96과 중심 영역 0.95",
+    "solutionImageCaption": "95% 신뢰구간의 표준정규 임계 −1.96·1.96과 중심 영역 0.95",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -840,7 +848,11 @@ window.questionBank = [
     "solution": "주사위의 눈 중 $6$의 약수는 $1,2,3,6$으로 $4$개이므로 $6$의 약수가 나올 확률은\n$p=\\dfrac46=\\dfrac23$이다.\n$6$의 약수가 아닌 눈($4,5$)이 나올 확률은 $1-\\dfrac23=\\dfrac13$이다.\n$6$의 약수가 나온 횟수를 $k$라 하면 오른쪽으로 $2k$, 왼쪽으로 $5-k$만큼 이동한다.\n출발점 $0$에서 도착점 $4$로 이동하므로\n$2k-(5-k)=4$\n$3k-5=4\\;\\Rightarrow\\;k=3$\n즉 $6$의 약수가 $3$회, $6$의 약수가 아닌 눈이 $2$회 나와야 한다.\n서로 독립인 $5$번의 시행에서 $6$의 약수가 나오는 횟수는 $\\mathrm{B}\\left(5,\\dfrac23\\right)$을 따른다.\n$P(k=3)={}_5\\mathrm{C}_3\\left(\\dfrac23\\right)^3\\left(\\dfrac13\\right)^2$\n$=10\\times\\dfrac8{27}\\times\\dfrac19=\\dfrac{80}{243}$\n따라서 구하는 값은 $\\dfrac{80}{243}$이다.",
     "image": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q16.svg",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_금당고_2학기_기말_고2_확률과통계_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_기말_고2_확률과통계_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_금당고_2학기_기말_고2_확률과통계_유사/q16-solution.svg",
+    "solutionImageAlt": "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충",
+    "solutionImageCaption": "원본 O(0)·Q(4)를 보전하고 1회 시행 때 +2(확률 2/3)와 −1(확률 1/3)의 방향·길이 화살표를 보충",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

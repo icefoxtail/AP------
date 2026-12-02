@@ -1,0 +1,341 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "B"
+        ],
+        "args": {
+          "length": 5,
+          "angleDeg": 21,
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lDP",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "R"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lDP"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "D",
+          "H"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sDP",
+      "refs": [
+        "D",
+        "P"
+      ]
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "D"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eABAPAD",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAP",
+          "sDA"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aPDB",
+        "refs": [
+          "P",
+          "D",
+          "B"
+        ],
+        "value": 21,
+        "label": "21",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aPDA",
+        "refs": [
+          "P",
+          "D",
+          "A"
+        ],
+        "value": 24,
+        "label": "24",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aPAD",
+        "refs": [
+          "P",
+          "A",
+          "D"
+        ],
+        "value": 132,
+        "label": "132",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aPAB",
+        "refs": [
+          "P",
+          "A",
+          "B"
+        ],
+        "value": 42,
+        "label": "42",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aPBA",
+        "refs": [
+          "P",
+          "B",
+          "A"
+        ],
+        "value": 69,
+        "label": "69",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 520
+  },
+  "caption": "정사각형의 45도와 이등변삼각형으로 구한 69도",
+  "accessibilityDescription": "D에서 45도와 21도의 차가 24도, APD의 꼭짓각 PAD가 132도, PAB가 42도여서 PBA가 69도임을 각 호로 표시한다.",
+  "sourceQuote": "정사각형에서 $\\angle ADB=45^\\circ$이므로 $\\a",
+  "sourceConditions": [
+    {
+      "id": "square",
+      "condition": "ABCD가 정사각형이다.",
+      "sourceQuote": "정사각형 $ABCD$의 외부에 $\\overline{AB}=\\ov",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "sameLength",
+      "condition": "AP와 AB의 길이가 같다.",
+      "sourceQuote": "\\overline{AB}=\\overline{AP}$가 되도록 점",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "rayBetween",
+      "condition": "DP는 DA와 DB 사이이며 각 PDB=21도이다.",
+      "sourceQuote": "반직선 $DP$가 $\\overline{DA}$와 대각선 $DB$",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "derivedAngles",
+      "condition": "45−21=24, PAD=132, PAB=42, PBA=69도이다.",
+      "sourceQuote": "\\angle PDA=45^\\circ-21^\\circ=24^\\ci",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]",
+        "planeMarks.angles[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 ∠PDA=24도, ∠PAD=132도, ∠PAB=42도, ∠PBA=69도를 순서대로 구별한다."
+  ]
+}

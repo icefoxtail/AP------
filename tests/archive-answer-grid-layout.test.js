@@ -11,7 +11,7 @@ const context = {};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'archive', 'layout-materializer.js'), 'utf8'), context);
 const { fitAnswerPages } = context.APArchiveLayoutMaterializer;
 
-async function fitWithHeights(initial, heights) {
+async function fitWithHeights(initial, heights, pageSizes) {
   const body = { clientHeight: 100, scrollHeight: initial };
   const area = { innerHTML: 'initial', querySelectorAll: () => [body] };
   const renders = [];
@@ -25,7 +25,7 @@ async function fitWithHeights(initial, heights) {
     assert.equal(nodes[0], area);
     typesets.push(renders.at(-1));
     body.scrollHeight = heights[renders.at(-1)];
-  });
+  }, pageSizes);
   return { renders, typesets, html: area.innerHTML };
 }
 
@@ -37,6 +37,18 @@ test('answer page refit leaves a fitting sheet in place and tries smaller pages 
   assert.deepEqual(await fitWithHeights(140, { 32: 131, 24: 120, 16: 110 }), {
     renders: [32, 24, 16], typesets: [32, 24, 16], html: 'updated'
   });
+});
+
+test('clinic refit can give a long answer extra pages without touching the other sections', async () => {
+  assert.deepEqual(await fitWithHeights(140, { 8: 120, 4: 102 }, [8, 4, 1]), {
+    renders: [8, 4], typesets: [8, 4], html: 'updated'
+  });
+  const clinic = fs.readFileSync(path.join(root, 'apmath', 'wrong_print_engine.html'), 'utf8');
+  assert.match(clinic, /\.ans-cell\s*\{[^}]*min-height:\s*40px;[^}]*height:\s*auto;/s);
+  assert.match(clinic, /\.ans-v\s*\{[^}]*line-height:\s*1\.5;[^}]*overflow-wrap:\s*anywhere;/s);
+  assert.match(clinic, /APArchiveLayoutMaterializer\.fitAnswerPages\(section, render, typeset/);
+  assert.match(clinic, /formatGridAnswer: window\.APRenderText\.formatGridAnswer/);
+  assert.match(clinic, /await renderAnswerPagesForStudent/);
 });
 
 for (const filename of engines) {

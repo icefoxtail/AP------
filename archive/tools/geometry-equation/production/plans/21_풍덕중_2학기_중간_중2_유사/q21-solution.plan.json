@@ -1,0 +1,232 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "sFG",
+      "refs": [
+        "F",
+        "G"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sGD",
+      "refs": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "sBG",
+      "refs": [
+        "B",
+        "G"
+      ]
+    },
+    {
+      "id": "sGE",
+      "refs": [
+        "G",
+        "E"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sFE",
+      "refs": [
+        "F",
+        "E"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "중점연결선 FE와 무게중심 G가 만드는 작은 삼각형의 넓이비를 확인한다.",
+  "sourceQuote": "두 중선 $AD$, $BE$",
+  "sourceConditions": [
+    {
+      "id": "d",
+      "condition": "D는 BC의 중점",
+      "mappedTo": "mathPlan.nodes[3]"
+    },
+    {
+      "id": "e",
+      "condition": "E는 AC의 중점",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "g",
+      "condition": "G는 ABC의 무게중심",
+      "mappedTo": "mathPlan.nodes[5]"
+    },
+    {
+      "id": "f",
+      "condition": "FE는 BC에 평행하고 F는 AD와 만남",
+      "mappedTo": "displaySegments[8]"
+    },
+    {
+      "id": "triangle",
+      "condition": "삼각형 GEF의 넓이와 ABC의 넓이 비교",
+      "mappedTo": "displaySegments[7]"
+    }
+  ],
+  "newVisualInformation": [
+    "F가 AD의 중점이고 G가 AD를 2:1로 나눠 FG:FA=1:3인 관계를 표시한다.",
+    "AFE:ABC=1:8이고 GEF:AFE=1:3이므로 GEF:ABC=1:24인 작은 삼각형의 세 변을 강조한다."
+  ],
+  "accessibilityDescription": "삼각형 ABC에서 D와 E는 두 변의 중점이고, G는 무게중심이다. E를 지나 BC에 평행한 선은 AD의 중점 F를 만나 작은 삼각형 GEF를 만든다."
+}

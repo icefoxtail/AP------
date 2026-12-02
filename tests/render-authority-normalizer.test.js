@@ -33,6 +33,19 @@ test('Archive normalizer preserves a per-solution fullwidth image layout directi
   assert.equal(questions[0].solutionImageSize,'full');
 });
 
+test('Archive normalizer preserves ordered supplementary solution images and their display metadata', () => {
+  const [question] = A.normalizeArchiveQuestions([{
+    id: 4, content: '문항', answer: '84°', solution: '해설', solutionImage: 'assets/images/q4-solution.svg',
+    solutionImages: ['assets/images/q4-absolute.svg'], solutionImagesAlt: ['절댓값 그래프'],
+    solutionImagesCaption: ['두 양의 교점을 비교한다.'], solutionImagesSize: ['full'], solutionImagesScale: [94]
+  }], { sourceArchiveFile: 'exams/archive.js' });
+  assert.deepEqual(question.solutionImages, ['assets/images/q4-absolute.svg']);
+  assert.deepEqual(question.solutionImagesAlt, ['절댓값 그래프']);
+  assert.deepEqual(question.solutionImagesCaption, ['두 양의 교점을 비교한다.']);
+  assert.deepEqual(question.solutionImagesSize, ['full']);
+  assert.deepEqual(question.solutionImagesScale, [94]);
+});
+
 test('Mixer normalizer retains per-question provenance for same-id/different-source inputs', () => {
   const raw = [
     { id: 7, _sourceFile: 'exams/a.js', questionUid: 'uid-a', sourceQuestionOrdinal: 3, sourceQuestionNo: 7, content: 'A' },

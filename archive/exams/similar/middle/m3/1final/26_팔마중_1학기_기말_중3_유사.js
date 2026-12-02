@@ -599,7 +599,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원래 계수 3이 유지되고 꼭짓점이 (0,-5)인 포물선이다. 해설에서 a+b=-2를 계산한다.",
+    "solutionImageCaption": "y=3x²의 꼭짓점을 아래로 5만큼 옮긴 해설용 포물선 y=3x²−5.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -644,7 +649,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "위로 열리는 3(x-2)²와 아래로 열리는 -3x²+2는 꼭짓점과 축은 달라도 폭은 같다.",
+    "solutionImageCaption": "두 포물선은 이차항 계수 절댓값이 모두 3이어서 폭이 같다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -689,7 +699,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원래 포물선과 4만큼 오른쪽·3만큼 위쪽으로 이동한 포물선의 꼭짓점이 각각 표시되어 있다.",
+    "solutionImageCaption": "꼭짓점을 (0,0)에서 (4,3)으로 옮기는 평행이동: m=4, n=3.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -735,7 +750,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "꼭짓점과 y절편을 통해 a=3, b=-6, c=1을 구한 해설 포물선이다.",
+    "solutionImageCaption": "(1,-2), (0,1)을 이용해 y=3x²−6x+1을 복원하고 abc=-18을 검산한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -784,7 +804,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 축과 음의 y절편을 관찰하여 계수의 부호를 비교하는 해설용 개형이다.",
+    "solutionImageCaption": "아래로 볼록함, 축이 y축 오른쪽, 음의 y절편에서 a>0, b<0, c<0, bc>0을 판별한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

@@ -95,7 +95,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q02-problem.plan.json",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q2-problem.svg",
+    "imageAlt": "초기 직사각형 ABCD의 가로는 6센티미터, 세로는 12센티미터이다.",
+    "imageCaption": "문제: 가로 6cm 세로 12cm인 초기 직사각형 ABCD.",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -141,7 +145,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "최댓값 22와 제1사분면 꼭짓점 (3,22).",
+    "solutionImageCaption": "해설: 최댓값 22와 제1사분면 꼭짓점 (3,22).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -373,7 +382,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q08-problem.plan.json",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q8-problem.svg",
+    "imageAlt": "정사각형의 대각 꼭짓점 B,D가 포물선 위에 있고 좌표비 1:3.",
+    "imageCaption": "문제: 정사각형의 대각 꼭짓점 B,D가 포물선 위에 있고 좌표비 1:3.",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -791,7 +804,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q17-problem.plan.json",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q17-problem.svg",
+    "imageAlt": "사각형 ABCD의 외곽. 미지 꼭짓점의 수치 비노출.",
+    "imageCaption": "문제: 사각형 ABCD의 외곽. 미지 꼭짓점의 수치 비노출.",
+    "imageSize": "full"
   },
   {
     "id": 18,
@@ -1052,7 +1069,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q23-problem.plan.json",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "정사각형 타일 6개가 3열 2행으로 배열되고 오른쪽에 폭 2cm의 빈 띠가 있다. 미지 타일의 변 길이와 넓이는 표기하지 않는다.",
+    "imageCaption": "문제: 정사각형 타일 6개를 3열 2행으로 놓고 오른쪽에 가로 2cm의 빈 공간이 남는다. 타일 한 변의 수치는 그림에 쓰지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 24,
@@ -1094,7 +1115,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q24-problem.plan.json",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "밑변 6, 높이 9인 삼각형 넓이 27.",
+    "solutionImageCaption": "해설: 밑변 6, 높이 9인 삼각형 넓이 27.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q24-solution.plan.json",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "x절편 A,B와 꼭짓점 C 및 삼각형. 답 좌표 비노출.",
+    "imageCaption": "문제: x절편 A,B와 꼭짓점 C 및 삼각형. 답 좌표 비노출.",
+    "imageSize": "full"
   },
   {
     "id": 25,
@@ -1138,6 +1168,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북창포중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q25-problem.plan.json",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "최대 둘레 52를 만드는 가로 2 세로 24인 직사각형.",
+    "solutionImageCaption": "해설: 최대 둘레 52를 만드는 가로 2 세로 24인 직사각형.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q25-solution.plan.json",
+    "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q25-problem.svg",
+    "imageAlt": "축 x=5 위 포물선과 비최적 예시 직사각형. b와 최대둘레 미표시.",
+    "imageCaption": "문제: 축 x=5 위 포물선과 비최적 예시 직사각형. b와 최대둘레 미표시.",
+    "imageSize": "full"
   }
 ];

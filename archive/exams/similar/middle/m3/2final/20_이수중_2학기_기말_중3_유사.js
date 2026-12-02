@@ -569,7 +569,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_이수중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/20_이수중_2학기_기말_중3_유사/q12-problem.plan.json",
+    "image": "assets/images/20_이수중_2학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "삼각형 ABC의 변에 닿는 원 O와 접점 D,E,F가 있고, A의 각은 60도, EFD의 각은 50도이며 D의 각은 미지수이다.",
+    "imageCaption": "문제 그림: 내접원의 세 접점 D,E,F와 외접 접선 삼각형 ABC에서 주어진 두 각을 표시한다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -662,7 +666,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/20_이수중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/20_이수중_2학기_기말_중3_유사/q14-problem.plan.json",
+    "image": "assets/images/20_이수중_2학기_기말_중3_유사/q14-problem.svg",
+    "imageAlt": "원에 내접하는 사각형 ABCD의 두 대각선 AC와 BD, 각 CAD 105도와 ADC 45도가 표시되어 있으며 ABD는 미지각이다.",
+    "imageCaption": "문제 그림: 원주 위 A,B,C,D 순서와 주어진 105° 및 45°를 표시한다.",
+    "imageSize": "full"
   },
   {
     "id": 15,

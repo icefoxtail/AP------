@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -5,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-8",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=a(x-2)^2-3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "문제: 문제에서 주어진 꼭짓점 (2,-3), 통과점 (0,5).",
+  "accessibilityDescription": "문제에서 주어진 꼭짓점 (2,-3), 통과점 (0,5).",
+  "sourceQuote": "$(2, -3)$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=a(x-2)^2-3의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "문제에 주어진 점과 도형의 상대적 위치(미지 좌표·정답은 가림)",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제에서 주어진 꼭짓점 (2,-3), 통과점 (0,5)"
+  ]
+}

@@ -125,7 +125,12 @@ window.questionBank = [
     "solutionImage": "assets/images/25_제일고_2학기_기말_고1_유사3/q3-solution.svg",
     "solutionImageAlt": "원 위의 점 P(3,1)에서 반지름 OP의 기울기는 1/3이고 접선은 OP에 수직이므로 기울기가 −3이다. 접선은 3x+y=10이고 x축, y축과 만나는 점은 A(10/3, 0), B(0, 10)이다. 삼각형 OAB의 넓이는 1/2 × 10/3 × 10 = 50/3이므로 답은 ④이다.",
     "solutionImageCaption": "원 위의 점 P(3,1)에서 반지름 OP의 기울기는 1/3이고 접선은 OP에 수직이므로 기울기가 −3이다. 접선은 3x+y=10이고 x축, y축과 만나는 점은 A(10/3, 0), B(0, 10)이다. 삼각형 OAB의 넓이는 1/2 × 10/3 × 10 = 50/3이므로 답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/25_제일고_2학기_기말_고1_유사3/q3-problem.svg",
+    "imageAlt": "중심 O의 원과 원 위의 주어진 점 P, P에서 원에 접하는 직선, 그리고 그 직선이 x축의 A와 y축의 B에서 만나는 관계를 보여 준다.",
+    "imageCaption": "원 위의 점 P에서 그은 접선이 x축의 A와 y축의 B를 지나는 배치를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고1_유사3/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -254,7 +259,12 @@ window.questionBank = [
     "solutionImage": "assets/images/25_제일고_2학기_기말_고1_유사3/q6-solution.svg",
     "solutionImageAlt": "점 A(1,5)를 직선 y=x에 대하여 대칭이동한 점을 A'(5,1)이라 하면(직선 y=x는 파랑) AP=A'P이므로 AP+BP=A'P+BP≥A'B이다. 등호는 P가 선분 A'B와 직선 y=x의 교점일 때 성립한다. 직선 A'B(주황)는 y=−3x+16이고 y=x와의 교점은 P(4,4)이므로 x좌표는 4이고 답은 ④이다.",
     "solutionImageCaption": "점 A(1,5)를 직선 y=x에 대하여 대칭이동한 점을 A'(5,1)이라 하면(직선 y=x는 파랑) AP=A'P이므로 AP+BP=A'P+BP≥A'B이다. 등호는 P가 선분 A'B와 직선 y=x의 교점일 때 성립한다. 직선 A'B(주황)는 y=−3x+16이고 y=x와의 교점은 P(4,4)이므로 x좌표는 4이고 답은 ④이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/25_제일고_2학기_기말_고1_유사3/q6-problem.svg",
+    "imageAlt": "좌표평면에서 A는 (1,5), B는 (3,7)에 있으며 두 점 모두 직선 y=x의 위쪽에 있다. 최단 거리 조건을 만족하는 P나 그 좌표는 표시하지 않는다.",
+    "imageCaption": "주어진 두 점 A(1,5), B(3,7)과 점 P가 움직일 직선 y=x의 상대적 위치만 나타낸다. 최소 지점 P는 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고1_유사3/q06-problem.plan.json"
   },
   {
     "id": 7,
@@ -641,7 +651,12 @@ window.questionBank = [
     "templateKey": "TPL_FUNCTION_FORM_FROM_RELATION_SYMMETRY",
     "rpmPrimaryRecordId": "H1-RPM-256",
     "sourceQid": 15,
-    "variationType": "STRICT_VARIANT"
+    "variationType": "STRICT_VARIANT",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고1_유사3/q15-solution.svg",
+    "solutionImageAlt": "하강 직선 f(x)=-x+6 위에 좌표가 표시된 두 점 (2,4), (4,2)가 놓이며, 두 점은 점선 y=x를 기준으로 서로 대칭이다. 역함수 그래프는 직선 f와 일치한다.",
+    "solutionImageCaption": "점 (2,4)가 f와 역함수의 공통점이면 대칭점 (4,2)도 f 위에 있다. 이를 잇는 직선 f(x)=-x+6은 y=x에 대해 자기 자신과 대칭이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고1_유사3/q15-solution-reviewed.plan.json"
   },
   {
     "id": 16,

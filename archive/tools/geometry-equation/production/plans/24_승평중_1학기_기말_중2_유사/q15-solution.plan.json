@@ -1,0 +1,139 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "-2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "-3"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B"
+  ],
+  "displaySegments": [],
+  "displayLines": [
+    "V"
+  ],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [
+      "3"
+    ],
+    "y": [
+      "-2",
+      "4"
+    ]
+  },
+  "lineLabels": [
+    {
+      "nodeId": "V",
+      "form": "GENERAL"
+    }
+  ],
+  "caption": "수직선 x=3은 하나의 x에 여러 y가 대응한다",
+  "accessibilityDescription": "두 점 (3,-2), (3,4)가 같은 x좌표 3을 갖고 수직선에 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "points",
+      "condition": "두 점의 좌표",
+      "sourceQuote": "두 점 $(3, -2)$, $(3, 4)$를 지나는 직선은 $x=",
+      "mappedTo": [
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "수직선 x=3",
+      "sourceQuote": "직선은 $x=3$으로 $y$축에 평행한 직선이다.  \n이는 $x=",
+      "mappedTo": "mathPlan.nodes[4]"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 x좌표에 다른 y값을 갖는 두 점을 한 수직선에 표시한다."
+  ]
+}

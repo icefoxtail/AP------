@@ -850,7 +850,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "첫 패널은 두 방정식이 같은 직선을 뜻하는 선 하나, 둘째는 기울기가 같은 서로 다른 평행선 두 개, 셋째는 기준선과 수평선이 한 점 P에서 교차하는 모습이다.",
+    "solutionImageCaption": "연립방정식의 세 경우: 일치해 무수히 많음, 평행해 없음, 한 점 (9,2)에서 교차",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -897,7 +903,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "첫 패널에서 셋째 직선은 기울기 3인 첫째와 평행하고, 둘째 패널에서는 기울기 -1인 둘째와 평행하다. 셋째 패널의 세 직선은 점 P(1,-1)에 모인다.",
+    "solutionImageCaption": "세 직선이 삼각형을 만들지 않는 세 경우: a=3, -1은 각각 평행, a=-3은 공점 (1,-1)",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

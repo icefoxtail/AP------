@@ -70,21 +70,28 @@
   "sourceConditions": [
     {
       "id": "f",
-      "condition": "f(x)=x(x−2)² from f(2)=f′(2)=0, leading coefficient 1",
-      "mappedTo": "transformed g formula and caption"
+      "condition": "f=x(x−2)²로 결정된 뒤 g=(x−2)f+11/16의 식을 그린다.",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
     },
     {
       "id": "gderivative",
       "condition": "g′=f+(x−2)f′ and hence g=(x−2)f+C",
-      "mappedTo": "graphPlan.coefficients for g with C=11/16"
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
     },
     {
       "id": "minimum",
       "condition": "g has global min −1 at x=1/2",
-      "mappedTo": "graphPlan.requiredPoints[M]"
+      "mappedTo": [
+        "graphPlan.requiredPoints.0"
+      ]
     }
   ],
   "newVisualInformation": [
     "전역 최솟점과 극값이 아닌 정지점 x=2를 구분해 보여주며, g(1)의 계산 점도 표시한다. 면 색칠 없음."
-  ]
+  ],
+  "sourceQuote": "[서답형 6번] 최고차항의 계수가 $1$인 삼차함수 $f(x)$에 대"
 }

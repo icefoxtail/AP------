@@ -1,0 +1,288 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "144"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "112"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eRadii",
+        "count": 1,
+        "segments": [
+          "sOA",
+          "sOB",
+          "sOC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aBAO",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 18,
+        "label": "18",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aOAC",
+        "refs": [
+          "O",
+          "A",
+          "C"
+        ],
+        "value": 34,
+        "label": "34",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aAOB",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "value": 144,
+        "label": "144",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aAOC",
+        "refs": [
+          "A",
+          "O",
+          "C"
+        ],
+        "value": 112,
+        "label": "112",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBOC",
+        "refs": [
+          "B",
+          "O",
+          "C"
+        ],
+        "value": 104,
+        "label": "104",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "caption": "외심 O에서 세 꼭짓점까지의 거리가 같으므로 중심각 AOB=144°, AOC=112°, BOC=104°이다.",
+  "accessibilityDescription": "외접원 안의 삼각형 ABC에서 O는 외심이며 OA, OB, OC가 같다. A의 두 각은 18도와 34도, 중심각 AOB는 144도, AOC는 112도, 남은 BOC는 104도이다.",
+  "sourceConditions": [
+    {
+      "id": "center",
+      "condition": "O는 ABC의 외심이며 OA=OB=OC이다.",
+      "sourceQuote": "예각삼각형 $ABC$의 외심을 $O$라 하자.",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displayCircles[0]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "given18",
+      "condition": "∠BAO=18°",
+      "sourceQuote": "$\\angle BAO=18^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "given34",
+      "condition": "∠OAC=34°",
+      "sourceQuote": "$\\angle OAC=34^\\circ$",
+      "mappedTo": "planeMarks.angles[1]"
+    },
+    {
+      "id": "derived144",
+      "condition": "OA=OB이므로 ∠AOB=180−36=144°",
+      "sourceQuote": "$\\angle AOB=180^\\circ-2\\times 18^\\circ",
+      "mappedTo": "planeMarks.angles[2]"
+    },
+    {
+      "id": "derived112",
+      "condition": "OA=OC이므로 ∠AOC=180−68=112°",
+      "sourceQuote": "$\\angle AOC=180^\\circ-2\\times 34^\\circ",
+      "mappedTo": "planeMarks.angles[3]"
+    },
+    {
+      "id": "remaining104",
+      "condition": "∠BOC=360−144−112=104°",
+      "sourceQuote": "144^\\circ-112^\\circ=104^\\circ$",
+      "mappedTo": "planeMarks.angles[4]"
+    }
+  ],
+  "newVisualInformation": [
+    "반지름 OA·OB·OC의 같음과 18°·34°로부터 구한 세 중심각 144°·112°·104°를 실제 원·선분·같은 길이·각 호로 표시한다."
+  ]
+}

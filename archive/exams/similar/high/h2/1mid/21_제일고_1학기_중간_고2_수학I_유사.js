@@ -500,7 +500,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_제일고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "로그함수와 그 역지수함수의 그래프, 대칭축 y=x, 두 교점 (1,1), (8,8)이 표시된다.",
+    "solutionImageCaption": "해설에서 얻은 a=8^(1/7), m=1을 대입한 f(x)=7ln(x)/ln(8)+1과 역함수 g(x)=8^((x−1)/7)는 y=x에 대칭이고 (1,1), (8,8)에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_제일고_1학기_중간_고2_수학I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,

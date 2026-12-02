@@ -160,7 +160,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q04-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q04-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q4-solution.svg",
+    "solutionImageAlt": "작도 원호의 반지름과 현이 같아 동위각이 같음을 보여 주는 보조 그림",
+    "solutionImageCaption": "작도 원호의 반지름과 현이 같아 동위각이 같음을 보여 주는 보조 그림",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -366,7 +370,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q9-solution.svg",
+    "solutionImageAlt": "꺾인 점 K를 지나는 점선 보조선 n이 85°를 35°와 50°로 나눔",
+    "solutionImageCaption": "꺾인 점 K를 지나는 점선 보조선 n이 85°를 35°와 50°로 나눔",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -483,7 +491,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q12-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q12-solution.svg",
+    "solutionImageAlt": "두 정삼각형의 60° 각과 교각 ∠APD=60°를 표시한 합동 해설",
+    "solutionImageCaption": "두 정삼각형의 60° 각과 교각 ∠APD=60°를 표시한 합동 해설",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -600,7 +612,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q15-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q15-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q15-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q15-solution.svg",
+    "solutionImageAlt": "호비 2:5와 중심각 40°, 100° 및 이등변삼각형 OBD의 밑각 40°",
+    "solutionImageCaption": "호비 2:5와 중심각 40°, 100° 및 이등변삼각형 OBD의 밑각 40°",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -639,7 +655,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q16-solution.svg",
+    "solutionImageAlt": "각 DOE=100°이고 반지름 6cm인 부채꼴을 의미 있게 음영 처리",
+    "solutionImageCaption": "각 DOE=100°이고 반지름 6cm인 부채꼴을 의미 있게 음영 처리",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -717,7 +737,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q18-solution.svg",
+    "solutionImageAlt": "두 정삼각형의 SAS 대응과 ∠DBE=75°에서 얻은 ∠ADB=135°",
+    "solutionImageCaption": "두 정삼각형의 SAS 대응과 ∠DBE=75°에서 얻은 ∠ADB=135°",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -756,7 +780,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q19-solution.svg",
+    "solutionImageAlt": "별 모양 오각형 내부의 교점 P, Q와 삼각형 APQ의 외각 관계",
+    "solutionImageCaption": "별 모양 오각형 내부의 교점 P, Q와 삼각형 APQ의 외각 관계",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -828,7 +856,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q21-solution.svg",
+    "solutionImageAlt": "AB:BC=4:5이고 각각의 중점 M,N을 표시한 비례 선분",
+    "solutionImageCaption": "AB:BC=4:5이고 각각의 중점 M,N을 표시한 비례 선분",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -861,7 +893,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q22-solution.svg",
+    "solutionImageAlt": "두 작은 각의 합 ∠COE=45°와 직선의 평각을 표시한 해설",
+    "solutionImageCaption": "두 작은 각의 합 ∠COE=45°와 직선의 평각을 표시한 해설",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -895,7 +931,11 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q23-solution.svg",
+    "solutionImageAlt": "두 사분원 호의 둘레 6πcm와 교집합 넓이 18π−36cm²의 기하 영역",
+    "solutionImageCaption": "두 사분원 호의 둘레 6πcm와 교집합 넓이 18π−36cm²의 기하 영역",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -930,6 +970,10 @@ window.questionBank = [
     "solutionStatus": "SELF_CHECKED",
     "pipelineState": "READY_FOR_INDEPENDENT_REVIEW",
     "problemPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q24-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/middle/m1/2mid/26_신흥중_2학기_중간_중1_유사_plans/q24-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_신흥중_2학기_중간_중1_유사/q24-solution.plan.json",
+    "solutionImage": "assets/images/26_신흥중_2학기_중간_중1_유사/q24-solution.svg",
+    "solutionImageAlt": "삼각형 ABD와 BCE의 SAS 합동, ∠APE=60°를 나타낸 해설 그림",
+    "solutionImageCaption": "삼각형 ABD와 BCE의 SAS 합동, ∠APE=60°를 나타낸 해설 그림",
+    "solutionImageSize": "full"
   }
 ];

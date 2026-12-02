@@ -130,6 +130,23 @@ test('aggregate: a failed, missing, duplicated, mismatched, cancelled or skipped
   }
 });
 
+test('CI OPEN mode reports completed discrepancies without accepting incomplete evidence', async () => {
+  const { aggregate } = await import('../tools/ci/aggregate-test-shards.mjs');
+  const result = { shard: 1, of: 1, mode: 'full', completed: true, total: 2, fullTotal: 2,
+    passed: 1, failed: ['broken.test.js'], failedDetail: { 'broken.test.js': { exit: 'exit 1' } }, knownFailed: [] };
+  const options = { results: [result], shardsResult: 'success', reportOpen: true };
+  const open = aggregate(options);
+  assert.equal(open.ok, true);
+  assert.match(open.verdict, /PASS 1 \/ OPEN 1/);
+  assert.match(open.markdown, /completed with OPEN results/);
+  assert.match(open.markdown, /broken\.test\.js/);
+  assert.equal(aggregate({ ...options, reportOpen: false }).ok, false);
+  assert.equal(aggregate({ ...options, results: [] }).ok, false);
+  assert.equal(aggregate({ ...options, shardsResult: 'cancelled' }).ok, false);
+  assert.equal(aggregate({ ...options, results: [{ ...result, completed: false }] }).ok, false);
+  assert.equal(aggregate({ ...options, results: [{ ...result, passed: 2 }] }).ok, false);
+});
+
 test('aggregate: a full run must cover the whole registry; a scoped run is not compared', async () => {
   const { aggregate } = await import('../tools/ci/aggregate-test-shards.mjs');
   const shardResult = (index, total, extra = {}) => ({ schema: 'archive-test-shard-result-v1', shard: index, of: 3, mode: 'full', fullTotal: 30, passed: total, failed: [], knownFailed: [], total, durationsMs: {}, ...extra });
@@ -191,7 +208,7 @@ test('refreshing durations keeps the longest observed time per test and ignores 
 });
 
 test('ci.yml: the `test` check keeps its name, aggregates every shard, and shards never fail fast', () => {
-  const ci = fs.readFileSync(path.join(repo, '.github/workflows/ci.yml'), 'utf8');
+  const ci = fs.readFileSync(path.join(repo, '.github/workflows/ci.yml'), 'utf8').replace(/\r\n/g, '\n');
   const job = key => {
     const start = ci.indexOf(`\n  ${key}:\n`);
     assert.ok(start >= 0, `job ${key}`);
@@ -215,5 +232,8 @@ test('ci.yml: the `test` check keeps its name, aggregates every shard, and shard
   assert.match(shards, /--shard "\$\{\{ matrix\.shard \}\}\/\$\{\{ strategy\.job-total \}\}"/);
   assert.match(shards, /name: test-shard-\$\{\{ matrix\.shard \}\}[\s\S]*?overwrite: true/, 're-running a failed shard may upload its result again');
   assert.match(shards, /ARCHIVE_TEST_SHARD_RESULT: /);
+  assert.match(shards, /ARCHIVE_CI_REPORT_OPEN: '1'/);
+  assert.match(aggregateJob, /--report-open/);
+  assert.match(aggregateJob, /Upload the test open list\s+if: always\(\)/);
   assert.equal((ci.match(/\n  test:\n/g) || []).length, 1, 'exactly one job is named test');
 });

@@ -648,7 +648,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-2,-3)과 y절편 (0,1)을 가진 위로 열린 포물선.",
+    "solutionImageCaption": "꼭짓점 x=−2 오른쪽에서 x가 증가하면 y도 증가한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -790,7 +795,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구동도중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q17-problem.plan.json",
+    "image": "assets/images/17_대구동도중_1학기_기말_중3_유사/q17-problem.svg",
+    "imageAlt": "아래로 열린 포물선의 꼭짓점 A, 양쪽 x절편 B,D, 같은 수평선 위의 C,E와 선분 CE.",
+    "imageCaption": "A는 꼭짓점, B와 D는 x절편, C와 E는 같은 높이의 두 점이다.",
+    "imageSize": "full"
   },
   {
     "id": 18,
@@ -883,7 +892,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 V(-2,-8)이 직선 y=3x-2 위에 놓여 있다.",
+    "solutionImageCaption": "꼭짓점 (p,−2p²)이 직선 y=3x−2에 놓이는 조건에서 p=−2를 선택한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1125,6 +1139,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구동도중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q24-problem.plan.json",
+    "image": "assets/images/17_대구동도중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "직사각형 ABCD에서 AB=6cm, AD=12cm, BE=2cm이고 P,Q가 각 변 위에서 움직이는 대표 예시.",
+    "imageCaption": "t=2초의 예시 배치: P는 A에서 B 방향, Q는 E에서 C 방향으로 움직인다.",
+    "imageSize": "full"
   }
 ];

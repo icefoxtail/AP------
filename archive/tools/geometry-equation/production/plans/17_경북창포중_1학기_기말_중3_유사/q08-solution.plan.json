@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=(1/4)x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "9/4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1/4",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "1/4",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "9/4",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "s2",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "s3",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "해설: 정사각형 변 길이 2, 둘레 8의 좌표 차.",
+  "accessibilityDescription": "정사각형 변 길이 2, 둘레 8의 좌표 차.",
+  "sourceQuote": "$ 사분면 위에 각 변이 각각 $",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=(1/4)x^2의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정사각형 변 길이 2, 둘레 8의 좌표 차"
+  ]
+}

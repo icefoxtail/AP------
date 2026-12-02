@@ -1,0 +1,354 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "J",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "G"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "parallel",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "G",
+          "J"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ab",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ac",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "G",
+    "M"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sDG",
+      "refs": [
+        "D",
+        "G"
+      ]
+    },
+    {
+      "id": "sGE",
+      "refs": [
+        "G",
+        "E"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sGM",
+      "refs": [
+        "G",
+        "M"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "parallel",
+        "count": 1,
+        "segments": [
+          "sDG",
+          "sBM"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "top",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "D",
+              "G",
+              "E"
+            ]
+          }
+        ],
+        "fill": "BLUE",
+        "label": "4",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bottom",
+        "shapes": [
+          {
+            "polygon": [
+              "D",
+              "B",
+              "M",
+              "C",
+              "E",
+              "G"
+            ]
+          }
+        ],
+        "fill": "WARM",
+        "label": "5",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "무게중심을 지나는 평행선에 의해 나뉜 삼각형과 사각형의 넓이를 비교한다.",
+  "accessibilityDescription": "대표 도형의 삼각형 ADE와 사각형 DBCE 넓이비 4:5를 비교한다. G는 무게중심이고 DE∥BC인 대표 삼각형이다. 대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다.",
+  "sourceQuote": "삼각형 $ABC$에서 점 $G$가 무게중심이고, 점 $M$은 변 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "G는 무게중심이고 DE∥BC인 대표 삼각형이다.",
+      "sourceQuote": "중점이다. 점 $G$를 지나고 변 $BC$에 평행한 직선이 변 $",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[9]",
+        "mathPlan.nodes[10]",
+        "planeMarks.parallels[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다.",
+      "sourceQuote": " 사각형의 넓이의 비를 구하면  \n$$\\begin{aligned}",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "G는 무게중심이고 DE∥BC인 대표 삼각형이다.",
+    "대표 넓이 4와 5의 두 영역을 표시하여 넓이비를 비교한다.",
+    "D,E는 각각 A에서 2:1로 내분한 점으로 선언한다."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "top",
+          "slope": "0",
+          "intercept": "8"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "8",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-2",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "D",
+          "x": "2",
+          "y": "8",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "DA",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "포물선 y=x²와 직선 y=8 사이의 정사각형은 대칭이며 한 변의 길이는 4이다.",
+  "accessibilityDescription": "포물선 위의 B,C 및 y=8 위의 A,D로 이루어진 한 변 4의 정사각형.",
+  "sourceQuote": "다음 그림과 같이 이차함수 $y = x^2$의 그래프와 직",
+  "sourceConditions": [
+    {
+      "id": "parabola",
+      "condition": "주어진 포물선 y=x²",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "line",
+      "condition": "주어진 직선 y=8",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "B,C의 높이 4와 A,D의 높이 8로 세로 길이 4",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "square",
+      "condition": "AB=BC=CD=DA=4인 정사각형",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "정사각형의 네 꼭짓점과 y=8 경계선",
+    "좌우 대칭과 한 변 길이 4의 관계"
+  ]
+}

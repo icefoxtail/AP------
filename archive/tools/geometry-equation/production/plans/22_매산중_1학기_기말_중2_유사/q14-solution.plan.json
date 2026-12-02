@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      5,
+      -8,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "2"
+        ],
+        "domain": [
+          "-8",
+          "5"
+        ],
+        "label": "y=2x+8",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "양의 기울기와 양의 y절편",
+  "accessibilityDescription": "직선은 (-4,0), (0,8)을 지나고 제1,2,3사분면을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "x",
+      "condition": "x절편 -4",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "① $y=0$이면 $2x+8=0 \\implies x=-4$ ("
+    },
+    {
+      "id": "y",
+      "condition": "y절편 8",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "  \n② $x=0$이면 $y=8$ (참)  \n③ 기울기가 양수"
+    },
+    {
+      "id": "quadrant",
+      "condition": "양의 기울기와 사분면",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "\n③ 기울기가 양수이고 $y$절편이 양수이므로 제1, 2, 3"
+    }
+  ],
+  "newVisualInformation": [
+    "제4사분면을 지나지 않는 이유를 실제 개형으로 확인한다."
+  ]
+}

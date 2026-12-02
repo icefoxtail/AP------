@@ -1,4 +1,5 @@
 {
+  "sourceQuote": "길이가 $6$인 선분 $\\mathrm{AB}$를 지름으로 하는 반원 ",
   "capability": "construction-spike-v1",
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
@@ -23,8 +24,8 @@
   "caption": "지름 AB=6인 윗반원 위 점 C와 두 밑각 α,β를 표시한다. 문제에서 구하는 삼각함수값은 드러내지 않는다.",
   "accessibilityDescription": "윗반원의 양끝 A,B 사이 지름 길이는 6이고 원호 위 C에서 A,B로 두 현을 잇는다. 각 CAB에는 α, 각 CBA에는 β가 표시되어 있다.",
   "sourceConditions": [
-    {"id": "c1", "condition": "AB는 길이 6인 반원의 지름이며 C는 그 위에 있다.", "mappedTo": ["AB", "arcAB", "AC", "BC"]},
-    {"id": "c2", "condition": "두 밑각은 각각 α,β이고 sin(α-β)=-1/9이다.", "mappedTo": ["aA", "aB", "C"]}
+    {"id": "c1", "condition": "AB는 길이 6인 반원의 지름이며 C는 그 위에 있다.", "mappedTo": ["displaySegments[0]","planeMarks.arcs[0]","displaySegments[1]","displaySegments[2]","planeMarks.dimensions[0]"]},
+    {"id": "c2", "condition": "두 밑각은 각각 α,β이고 sin(α-β)=-1/9이다.", "mappedTo": ["planeMarks.angles[0]","planeMarks.angles[1]","mathPlan.nodes[3]"]}
   ],
   "newVisualInformation": ["윗반원만 그린 원호와 두 현", "α와 β가 각각 어느 밑각에 속하는지"]
 }

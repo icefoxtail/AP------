@@ -1,0 +1,269 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "5"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "300"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "Q",
+    "X",
+    "A",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "X"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a",
+        "refs": [
+          "Q",
+          "P",
+          "A"
+        ],
+        "value": 15,
+        "label": "a",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "b",
+        "refs": [
+          "Q",
+          "P",
+          "B"
+        ],
+        "value": 45,
+        "label": "b",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "x",
+        "refs": [
+          "A",
+          "P",
+          "B"
+        ],
+        "value": 30,
+        "label": "x",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "sPQ"
+        ],
+        "color": "BLUE"
+      }
+    ]
+  },
+  "caption": "이등변삼각형에서 QOA=2a, QOB=2b, AOB=2x.",
+  "accessibilityDescription": "제22번 풀이. 이등변삼각형에서 QOA=2a, QOB=2b, AOB=2x.",
+  "newVisualInformation": [
+    "풀이의 결정적인 도형 정보 (segmentColors)를 강조한다."
+  ],
+  "sourceQuote": "선분 $\\overline{PQ}$는 원 $O$의 지름이므로",
+  "sourceConditions": [
+    {
+      "id": "given-figure",
+      "condition": "[서술형 2] 원 $O$의 호 $\\wideparen{AB}$에 대한 원주 위의 점 $P$와 지름 $\\overline{PQ}$에 대하여, $\\angle QPA = a$, $\\angle QPB = b$라 할 때, 중심각 $\\angle AOB$의 크기가 원주각 $\\angle APB = x$의 $2$배임을 지름 $\\overline{PQ}$를 이용해 증명하시오.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "solved-relation",
+      "condition": "선분 $\\overline{PQ}$는 원 $O$의 지름이므로 세 점 $P, O, Q$는 한 직선 위에 있다. $\\overline{OA} = \\overline{OP}$이므로 $\\triangle OPA$는 이등변삼각형이다. $$\\angle OAP = \\angle OPA = a$$ 삼각형의 한 외각의 크기는 이웃하지 않는 두 내각의 크기의 합과 같으므로 $$\\angle QOA = \\angle OPA + \\angle OAP = a + a = 2a$$ 같은 방법으로 $\\overline{OB} = \\overline{OP}$이므로 $\\triangle OPB$도 이등변삼각형이고 $$\\angle QOB = b + b = 2b$$ 그림에서 $\\angle APB = b - a = x$이므로 중심각 $\\angle AOB$는 $$\\angle AOB = \\angle QOB - \\angle QOA = 2b - 2a = 2(b - a) = 2x$$ 따라서 중심각의 크기는 원주각의 크기의 $2$배이다.",
+      "mappedTo": [
+        "planeMarks.segmentColors",
+        "caption"
+      ]
+    }
+  ]
+}

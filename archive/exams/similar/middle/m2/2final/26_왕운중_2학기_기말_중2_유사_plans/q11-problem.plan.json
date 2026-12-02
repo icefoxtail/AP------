@@ -1,0 +1,358 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "직각삼각형 ABC의 세 변을 한 변으로 하는 넓이 67, x, 115인 세 정사각형",
+  "accessibilityDescription": "∠C=90°인 직각삼각형 ABC의 세 변 위에 세 정사각형을 그리고 넓이 67, x, 115를 나타낸 그림이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "S1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "S2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "-8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "U2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "14"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "S1",
+    "S2",
+    "T1",
+    "T2",
+    "U1",
+    "U2"
+  ],
+  "hiddenPointNames": [
+    "S1",
+    "S2",
+    "T1",
+    "T2",
+    "U1",
+    "U2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sCB",
+      "refs": [
+        "C",
+        "B"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sCS1",
+      "refs": [
+        "C",
+        "S1"
+      ]
+    },
+    {
+      "id": "sS1S2",
+      "refs": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "id": "sS2B",
+      "refs": [
+        "S2",
+        "B"
+      ]
+    },
+    {
+      "id": "sCT1",
+      "refs": [
+        "C",
+        "T1"
+      ]
+    },
+    {
+      "id": "sT1T2",
+      "refs": [
+        "T1",
+        "T2"
+      ]
+    },
+    {
+      "id": "sT2A",
+      "refs": [
+        "T2",
+        "A"
+      ]
+    },
+    {
+      "id": "sAU1",
+      "refs": [
+        "A",
+        "U1"
+      ]
+    },
+    {
+      "id": "sU1U2",
+      "refs": [
+        "U1",
+        "U2"
+      ]
+    },
+    {
+      "id": "sU2B",
+      "refs": [
+        "U2",
+        "B"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "raC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 480
+  },
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "sqCB",
+        "fill": "LIGHT",
+        "label": "67",
+        "shapes": [
+          {
+            "polygon": [
+              "C",
+              "B",
+              "S2",
+              "S1"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "sqCA",
+        "fill": "LIGHT",
+        "label": "x",
+        "shapes": [
+          {
+            "polygon": [
+              "C",
+              "A",
+              "T2",
+              "T1"
+            ]
+          }
+        ],
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "sqAB",
+        "fill": "LIGHT",
+        "label": "115",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "U2",
+              "U1"
+            ]
+          }
+        ],
+        "factRole": "GIVEN"
+      }
+    ]
+  }
+}

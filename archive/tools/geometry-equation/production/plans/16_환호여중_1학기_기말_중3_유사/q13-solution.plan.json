@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      2,
+      -14,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "-8",
+          "-2"
+        ],
+        "domain": [
+          "-5",
+          "1"
+        ],
+        "label": "y=-2(x+2)^2+3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "-1",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "-4",
+          "y": "-5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 (−2,3)과 두 통과점으로 계수를 확인한다.",
+  "accessibilityDescription": "포물선은 V(−2,3), P(−1,1), Q(−4,−5)를 지나고 아래로 열린다.",
+  "sourceQuote": "꼭짓점의 좌표가 $(-2, 3)$인 이차함수의 그래프가 두 점 $(-1, 1)$, $(-4, m)$을 지날 때, 상수 $m$의 값",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-2(x+2)^2+3",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 (−2,3)과 두 통과점으로 계수를 확인한다."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-3",
+          "8",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "5",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "주어진 점 (2,5)가 곧 y=-2(x-2)²+5의 꼭짓점이므로 대칭축은 x=2이다.",
+  "accessibilityDescription": "아래를 향해 열린 포물선에서 점 (2,5)가 꼭짓점이며 대칭축이 x=2임을 나타낸 해설 그림.",
+  "sourceQuote": "이차함수 $y=-2x^2+kx-3$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "k=8일 때 y=-2x²+8x-3",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "pass",
+      "condition": "주어진 점 (2,5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "axis",
+      "condition": "대칭축 x=2",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 점이 꼭짓점과 일치한다는 위치 관계를 보인다."
+  ]
+}

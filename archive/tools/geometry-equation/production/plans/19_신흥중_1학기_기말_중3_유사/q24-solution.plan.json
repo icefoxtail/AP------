@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -2,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=-x^2+6x+7"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "7",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "7",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "해설: A(3,16), B(0,7), C(7,0)의 삼각형 면적을 계산하면 42이다.",
+  "accessibilityDescription": "좌표 세 개와 삼각형 면을 연결해 넓이 42의 근거를 보여 줌",
+  "sourceQuote": "이차함수 $y = -x^2 + 6x + 7$의 그래프가 다음 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 함수식",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "해설이 도출한 세 좌표",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "삼각형 ABC의 세 변과 면",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "좌표 세 개와 삼각형 면을 연결해 넓이 42의 근거를 보여 줌"
+  ]
+}

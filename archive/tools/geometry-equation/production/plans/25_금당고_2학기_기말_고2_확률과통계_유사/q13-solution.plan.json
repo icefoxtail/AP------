@@ -78,14 +78,30 @@
   ],
   "sourceConditions": [
     {
-      "id": "probq13pair",
-      "condition": "독립 A·B 상자 표본평균 N(303,6²)·N(304,4²), 가격 20000원 경계 300g와 P=0.69·0.84",
-      "mappedTo": "panels[0].plan.chart,panels[1].plan.chart"
+      "id": "q13c1",
+      "condition": "A 표본평균 N(303,6²), 300 이상, 표 확률 0.69",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "q13c2",
+      "condition": "B 표본평균 N(304,4²), 300 이상, 표 확률 0.84",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "독립 A·B 상자 표본평균 N(303,6²)·N(304,4²), 가격 20000원 경계 300g와 P=0.69·0.84"
   ],
   "caption": "독립 A·B 상자 표본평균 N(303,6²)·N(304,4²), 가격 20000원 경계 300g와 P=0.69·0.84",
-  "accessibilityDescription": "독립 A·B 상자 표본평균 N(303,6²)·N(304,4²), 가격 20000원 경계 300g와 P=0.69·0.84"
+  "accessibilityDescription": "독립 A·B 상자 표본평균 N(303,6²)·N(304,4²), 가격 20000원 경계 300g와 P=0.69·0.84",
+  "sourceQuote": "표본평균이 $300$ g 이상이면"
 }

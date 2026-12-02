@@ -1,0 +1,53 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "조건 가",
+        "color": "BLUE",
+        "pieces": [
+          { "lo": { "value": "4", "state": "OPEN" }, "hi": null }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "조건 나",
+        "color": "WARM",
+        "pieces": [
+          { "lo": null, "hi": { "value": "5", "state": "CLOSED" } }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "조건 (가)와 (나)의 공통 범위와 정수" },
+  "caption": "(가)의 x>4와 (나)의 x≤5를 함께 만족하는 범위는 4<x≤5이며, 그 안의 정수는 5뿐이다.",
+  "accessibilityDescription": "첫째 수직선에서 4는 열린 점이고 오른쪽이 해이며, 둘째 수직선에서 5는 닫힌 점이고 왼쪽이 해이다. 마지막 수직선에는 공통 범위와 포함되는 정수 5가 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "(가) 5x-7>13이므로 x>4이며 경계 4는 포함되지 않는다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi", "numberLine.rows[0].color"]
+    },
+    {
+      "id": "c2",
+      "condition": "(나) 2x-3≤7이므로 x≤5이며 경계 5는 포함된다.",
+      "mappedTo": ["numberLine.rows[1].pieces[0].lo", "numberLine.rows[1].pieces[0].hi", "numberLine.rows[1].color"]
+    },
+    {
+      "id": "c3",
+      "condition": "x는 정수이므로 공통 범위 4<x≤5에 포함되는 정수 5만 세어야 한다.",
+      "mappedTo": ["numberLine.rows[2].kind", "numberLine.rows[2].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "열린 경계 4와 닫힌 경계 5를 구별해 두 조건의 해집합을 별도 수직선에 표시한다.",
+    "엔진이 계산한 두 해집합의 공통 범위에 정수 5 하나가 포함됨을 시각화한다."
+  ]
+}

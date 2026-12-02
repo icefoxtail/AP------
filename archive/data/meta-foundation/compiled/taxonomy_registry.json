@@ -28,11 +28,11 @@
     },
     {
       "packId": "PROBABILITY_STATISTICS",
-      "version": "1.0.8"
+      "version": "1.0.9"
     },
     {
       "packId": "MIDDLE_GEOMETRY",
-      "version": "1.0.16"
+      "version": "1.0.17"
     },
     {
       "packId": "MIDDLE1",
@@ -64,7 +64,7 @@
     },
     {
       "packId": "MIDDLE3",
-      "version": "1.0.9"
+      "version": "1.0.10"
     },
     {
       "packId": "MIDDLE2",
@@ -72,7 +72,7 @@
     }
   ],
   "problemTypeCount": 531,
-  "templateCount": 1521,
+  "templateCount": 1526,
   "problemTypes": [
     {
       "problemTypeKey": "PT_AREA_BISECTING_LINE",
@@ -32833,6 +32833,32 @@
       ]
     },
     {
+      "templateKey": "TPL_M2_COUNTING_CASES_BY_ENUMERATION",
+      "parentProblemTypeKey": "PT_M2_COUNTING",
+      "canonicalLabelKo": "조건별 원소를 직접 열거하여 경우의 수 비교",
+      "definition": "주어진 카드의 유한한 값들을 조건별로 직접 나열하여 경우의 수를 빠짐없이 비교한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "PROBABILITY_STATISTICS",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_85e9b60477acbf7d22f26c584e372c5adf4b181d29669228ad43e99d6d772483"
+      ],
+      "sourceUnits": [
+        "M2-08"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_85e9b60477acbf7d22f26c584e372c5adf4b181d29669228ad43e99d6d772483",
+          "sourceOrdinal": 14,
+          "sourceArchiveFile": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "classificationRationale": "카드 값의 조건별 가능한 경우를 직접 열거하여 비교한다",
+          "decisiveEvidence": "카드의 조건별 원소 개수를 각각 직접 열거하여 비교"
+        }
+      ]
+    },
+    {
       "templateKey": "TPL_CIRCLE_ANGLE_CENTER_ARC",
       "parentProblemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "canonicalLabelKo": "원주각과 중심각",
@@ -35316,6 +35342,58 @@
             "commit": "f8e22e3a9e20ba6b2b8f38d6d322e9cc139aa692",
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
+        }
+      ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "무게중심과 중점연결선의 평행 관계",
+      "definition": "삼각형의 중점연결선 평행 관계와 무게중심의 중선 2:1 분할을 함께 사용하여 도형 관계를 판정한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_da4fd9aa609b78415596e9345851711dcff6bef30cc9a2bc3f3e87e56433abc0"
+      ],
+      "sourceUnits": [
+        "M2-06"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_da4fd9aa609b78415596e9345851711dcff6bef30cc9a2bc3f3e87e56433abc0",
+          "sourceOrdinal": 8,
+          "sourceArchiveFile": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "classificationRationale": "중점연결선과 삼각형 무게중심의 위치·비례 관계를 함께 검토한다",
+          "decisiveEvidence": "두 부분삼각형의 무게중심·중점연결·평행을 병행 검증"
+        }
+      ]
+    },
+    {
+      "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+      "parentProblemTypeKey": "PT_M2_CENTROID",
+      "canonicalLabelKo": "무게중심에 의한 삼각형 넓이 분할",
+      "definition": "무게중심을 지나는 중선의 높이비와 밑변의 등분 관계로 부분삼각형의 넓이를 구한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE_GEOMETRY",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_f573ec11297cfeef598bb501283c6b10bac46e5dec68fbfad33c4c4fb6ed1f57"
+      ],
+      "sourceUnits": [
+        "M2-06"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_f573ec11297cfeef598bb501283c6b10bac46e5dec68fbfad33c4c4fb6ed1f57",
+          "sourceOrdinal": 10,
+          "sourceArchiveFile": "original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "classificationRationale": "무게중심의 높이비와 등분된 밑변으로 부분삼각형 넓이를 구한다",
+          "decisiveEvidence": "무게중심 높이 1/3과 삼등분 밑변을 곱하여 부분 넓이 계산"
         }
       ]
     },
@@ -60157,6 +60235,58 @@
             "commit": "f8e22e3a9e20ba6b2b8f38d6d322e9cc139aa692",
             "dir": "docs/plans/archive-one-route-upgrade/type-bundles"
           }
+        }
+      ]
+    },
+    {
+      "templateKey": "TPL_M3_CENTRAL_TENDENCY_MEDIAN_VS_MEAN_OUTLIER",
+      "parentProblemTypeKey": "PT_M3_CENTRAL_TENDENCY_MEDIAN_MODE",
+      "canonicalLabelKo": "이상치가 있는 자료에서 평균과 중앙값의 대표성 비교",
+      "definition": "극단적으로 큰 변량이 평균을 왜곡하는 자료에서는 중앙값이 중심 경향을 더 잘 나타냄을 판정한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_993ab516c88b6d46fb2d47217dfdc78222869aee89f3127fdb67c0298f1b25b6"
+      ],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_993ab516c88b6d46fb2d47217dfdc78222869aee89f3127fdb67c0298f1b25b6",
+          "sourceOrdinal": 3,
+          "sourceArchiveFile": "original/middle/m3/2final/26_삼산중_2학기_기말_중3_기출.js",
+          "classificationRationale": "이상치 85가 평균을 왜곡하므로 중앙값이 대표성을 가짐",
+          "decisiveEvidence": "이상치 85가 평균을 왜곡하므로 중앙값이 대표성을 가짐"
+        }
+      ]
+    },
+    {
+      "templateKey": "TPL_M3_DISPERSION_DEVIATION_FROM_MEAN",
+      "parentProblemTypeKey": "PT_M3_DISPERSION_DEVIATION_PROPERTIES",
+      "canonicalLabelKo": "자료의 평균으로 특정 변량의 편차 계산",
+      "definition": "모든 변량의 평균을 먼저 산출한 뒤 지정한 변량에서 평균을 빼 편차의 부호까지 구한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_8eb8bce283a049c8fa39ee3e7c0e81d6186b6a42d4656ddb3d43f53782fac0b2"
+      ],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_8eb8bce283a049c8fa39ee3e7c0e81d6186b6a42d4656ddb3d43f53782fac0b2",
+          "sourceOrdinal": 22,
+          "sourceArchiveFile": "original/middle/m3/2final/26_팔마중_2학기_기말_중3_기출.js",
+          "classificationRationale": "자료 평균 계산 후 편차 정의 적용",
+          "decisiveEvidence": "7개 합 56으로 평균 8, 편차 6-8=-2를 구한다"
         }
       ]
     },

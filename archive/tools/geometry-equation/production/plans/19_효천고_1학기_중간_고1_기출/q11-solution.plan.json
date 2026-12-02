@@ -1,0 +1,41 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "허근 조건",
+        "pieces": [
+          { "lo": { "value": "4", "state": "OPEN" }, "hi": null }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "중근 후보",
+        "points": [
+          { "id": "A", "value": "2", "hideName": true, "showValue": true, "style": "CROSS" },
+          { "id": "B", "value": "5", "hideName": true, "showValue": true, "style": "FILLED" }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "중근 후보와 허근 조건" },
+  "caption": "첫 방정식의 중근 후보 k=2,5 중 두 번째 방정식이 허근을 갖는 k>4 범위에 들어가는 것은 5뿐이다.",
+  "accessibilityDescription": "열린 점 4 오른쪽이 두 번째 방정식의 허근 범위이고, 별도 줄에 표시한 후보 2는 범위 밖, 후보 5는 범위 안이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "첫 방정식의 판별식은 4(k-2)(k-5)=0이므로 중근 후보 k=2 또는 k=5이다.",
+      "mappedTo": ["numberLine.rows[1].points[0].value", "numberLine.rows[1].points[1].value"]
+    },
+    {
+      "id": "s2",
+      "condition": "두 번째 방정식의 판별식은 16-4k<0이므로 k>4이고 경계 4는 포함되지 않는다.",
+      "mappedTo": ["numberLine.variable", "numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    }
+  ],
+  "newVisualInformation": [
+    "두 중근 후보 2와 5를 해설의 허근 허용 범위 k>4에 같은 축 눈금으로 놓아 2를 제외하고 5를 선택하는 이유를 보여 준다."
+  ]
+}

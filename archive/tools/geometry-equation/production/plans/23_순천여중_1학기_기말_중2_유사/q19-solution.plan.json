@@ -1,0 +1,134 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -3,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "3"
+        ],
+        "domain": [
+          "-4",
+          "1"
+        ],
+        "label": "y=3x+9",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/3"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=x/3+1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "H",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "C",
+          "to": "B",
+          "length": true
+        },
+        {
+          "id": "height",
+          "from": "A",
+          "to": "H",
+          "dashed": true,
+          "length": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "밑변 8, 높이 3인 삼각형 ABC",
+  "accessibilityDescription": "A(-3,0), B(0,9), C(0,1)에서 수직 밑변 BC는 8, 수평 높이는 3이며 넓이는 12이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "A,C와 주어진 직선",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[2]"
+      ],
+      "sourceQuote": "A(-3, 0)$이고, $y$절편은 $1$이므로 $C(0, 1)$"
+    },
+    {
+      "id": "area",
+      "condition": "밑변 8, 높이 3",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons[0]"
+      ],
+      "sourceQuote": "넓이가 $12$이므로 $\\dfrac{1}{2}(b-1)\\times"
+    },
+    {
+      "id": "result",
+      "condition": "구하는 직선의 식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "0 = -3a + 9 \\implies a = 3$  \n따라서 $a"
+    }
+  ],
+  "newVisualInformation": [
+    "수직 밑변과 수평 높이로 구하는 절편을 해설에서 확정한다."
+  ]
+}

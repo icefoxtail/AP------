@@ -561,7 +561,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "반둘레 15, 길이 비 2:3에 따라 AB=CD=6, AD=9이다.",
+    "solutionImageCaption": "둘레 30에서 이웃한 두 변 6과 9",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_1학기_기말_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -657,7 +662,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "115도와 65도의 합이 180도이므로 AD와 BC는 평행하며 두 변의 길이는 8cm이다.",
+    "solutionImageCaption": "동측내각 합 180도와 길이가 같은 대변",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_1학기_기말_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -941,7 +951,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_금당중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "대표 평행사변형에서 네 중점을 이은 내부 사각형은 평행사변형이지만 이웃한 변이 수직이 아니다.",
+    "solutionImageCaption": "평행사변형의 변 중점을 이은 반례",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1116,7 +1131,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_금당중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "평행한 밑변과 AO:OC=2:5 조건에서 OAB와 ODC는 각각 14이고 OBC는 35이다.",
+    "solutionImageCaption": "같은 넓이 14인 두 삼각형과 OBC의 넓이 35",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당중_1학기_기말_중2_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

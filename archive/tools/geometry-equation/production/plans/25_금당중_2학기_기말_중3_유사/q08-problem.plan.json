@@ -1,0 +1,47 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "1" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "POLAR_POINT", "inputs": ["O", "A"], "args": { "length": { "kind": "integer", "value": "1" }, "angleDeg": { "kind": "integer", "value": "110" }, "turn": "CCW" }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "POLAR_POINT", "inputs": ["O", "A"], "args": { "length": { "kind": "integer", "value": "1" }, "angleDeg": { "kind": "integer", "value": "240" }, "turn": "CCW" }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "POLAR_POINT", "inputs": ["O", "A"], "args": { "length": { "kind": "integer", "value": "1" }, "angleDeg": { "kind": "integer", "value": "300" }, "turn": "CCW" }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "lAC", "op": "LINE_THROUGH", "inputs": ["A", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "lBD", "op": "LINE_THROUGH", "inputs": ["B", "D"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "E", "op": "LINE_INTERSECTION", "inputs": ["lAC", "lBD"], "args": {}, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "k", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" }
+    ]
+  },
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] }, { "id": "sBC", "refs": ["B", "C"] },
+    { "id": "sCA", "refs": ["C", "A"] }, { "id": "sBD", "refs": ["B", "D"] },
+    { "id": "sAD", "refs": ["A", "D"] }, { "id": "sCD", "refs": ["C", "D"] }
+  ],
+  "displayPoints": ["O", "A", "B", "C", "D", "E"],
+  "displayLines": [],
+  "displayCircles": ["k"],
+  "planeMarks": {
+    "angles": [
+      { "id": "givenA", "refs": ["B", "A", "C"], "value": 65, "label": "65", "factRole": "GIVEN", "style": "ARC" },
+      { "id": "givenC", "refs": ["B", "C", "A"], "value": 55, "label": "55", "factRole": "GIVEN", "style": "ARC" },
+      { "id": "givenE", "refs": ["B", "E", "C"], "value": 95, "label": "95", "factRole": "GIVEN", "style": "ARC" },
+      { "id": "queryX", "refs": ["C", "A", "D"], "value": 30, "label": "x", "factRole": "GIVEN", "style": "ARC" },
+      { "id": "queryY", "refs": ["A", "B", "D"], "value": 30, "label": "y", "factRole": "GIVEN", "style": "ARC" }
+    ]
+  },
+  "coordinateCanvas": { "width": 640, "height": 460 },
+  "sourceQuote": "두 현 $AC$와 $BD$의 교점을 $E$라 하자",
+  "sourceConditions": [
+    { "id": "arcGeometry", "condition": "두 현 $AC$와 $BD$의 교점을 $E$", "mappedTo": ["mathPlan.nodes[5].inputs", "mathPlan.nodes[6].inputs", "mathPlan.nodes[7].op"] },
+    { "id": "a65", "condition": "\\angle BAC = 65^\\circ", "mappedTo": ["planeMarks.angles[0].value"] },
+    { "id": "c55", "condition": "\\angle BCA = 55^\\circ", "mappedTo": ["planeMarks.angles[1].value"] },
+    { "id": "e95", "condition": "\\angle BEC = 95^\\circ", "mappedTo": ["planeMarks.angles[2].value"] },
+    { "id": "query", "condition": "\\angle x = \\angle CAD$, $\\angle y = \\angle ABD", "mappedTo": ["planeMarks.angles[3].label", "planeMarks.angles[4].label"] }
+  ],
+  "newVisualInformation": ["현재 JS에 없는 문제 도판을 교차현 AC·BD, 원주각 두 개, 교차각 95도와 미지각 x·y로 재구성한다. 제작상 필요한 중심 O가 보조 점으로 표시되지만 원문에서 명명한 조건은 아니다. 호의 크기와 x·y의 수치 및 정답은 표시하지 않는다."],
+  "caption": "네 점이 한 원 위에 있고 두 현이 E에서 만나는 각도 관계를 나타낸 문제 그림이다.",
+  "accessibilityDescription": "원 안에서 AC와 BD가 E에서 교차한다. 각 BAC는 65도, 각 BCA는 55도, 각 BEC는 95도이며 CAD와 ABD는 각각 x와 y로 표시되어 있다."
+}

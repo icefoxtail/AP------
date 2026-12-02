@@ -1,0 +1,57 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 5
+    },
+    {
+      "id": "s2",
+      "kind": "HEMISPHERE",
+      "radius": 3,
+      "on": "s1"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "radius": "center"
+    }
+  ],
+  "solidCaption": {
+    "text": "반구와 원기둥의 겉면만 계산"
+  },
+  "caption": "반구와 원기둥의 겉면만 계산",
+  "accessibilityDescription": "아래에 반지름 3센티미터, 높이 5센티미터인 원기둥이 있고 그 위에 같은 반지름의 반구가 맞닿아 있다. 접합 원은 두 겉면에 포함되지 않는다.",
+  "sourceQuote": "다음 입체도형의 겉넓이를 구하면?",
+  "sourceConditions": [
+    {
+      "id": "cyl",
+      "condition": "반지름 3cm, 원기둥 높이 5cm",
+      "mappedTo": [
+        "solids[0].radius",
+        "solids[0].height",
+        "dims[0]"
+      ]
+    },
+    {
+      "id": "hem",
+      "condition": "반지름 3cm인 반구가 원기둥 위에 결합",
+      "mappedTo": [
+        "solids[1].radius",
+        "solids[1].on",
+        "dims[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반구와 원기둥의 겉면만 계산"
+  ]
+}

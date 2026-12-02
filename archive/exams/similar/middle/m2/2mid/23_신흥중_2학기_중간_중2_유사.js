@@ -945,7 +945,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_신흥중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "같은 원 위의 A, B, C에서 그은 두 현을 각각 이등분한 M과 N에 직각 표식을 두고, 수직이등분선 OM과 ON의 교점 O를 중심으로 원을 나타낸다.",
+    "solutionImageCaption": "현 AB와 BC의 수직이등분선이 O에서 만나며, O를 중심으로 원을 완성한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_신흥중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

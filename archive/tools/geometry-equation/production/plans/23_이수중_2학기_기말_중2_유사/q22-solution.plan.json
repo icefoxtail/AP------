@@ -1,0 +1,35 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {"label":"A","p":"1/2","children":[
+          {"label":"A","p":"1/2","children":[{"label":"A","p":"1/2"},{"label":"B","p":"1/2"}]},
+          {"label":"B","p":"1/2","children":[{"label":"A","p":"1/2"},{"label":"B","p":"1/2"}]}
+        ]},
+        {"label":"B","p":"1/2","children":[
+          {"label":"A","p":"1/2","children":[{"label":"A","p":"1/2"},{"label":"B","p":"1/2"}]},
+          {"label":"B","p":"1/2","children":[{"label":"A","p":"1/2"},{"label":"B","p":"1/2"}]}
+        ]}
+      ]
+    },
+    "highlightPaths": [
+      {"path":["A","A","B"],"color":"BLUE"},
+      {"path":["B","B","A"],"color":"BLUE"}
+    ],
+    "showPathProbability": true,
+    "pathColumn": true
+  },
+  "caption": "세 번째에 처음 두 영역이 채워지는 경로는 AAB, BBA 두 가지이며 합은 1/4이다.",
+  "accessibilityDescription": "A와 B가 각각 절반 확률인 세 번의 시행을 수형도로 나누고, 앞의 두 번은 같은 영역, 세 번째는 다른 영역인 AAB와 BBA 경로를 강조한다.",
+  "sourceConditions": [
+    {"id":"even_odd","condition":"두 주사위 눈의 합이 짝수면 A, 홀수면 B","mappedTo":"chart.root.children"},
+    {"id":"three_trials","condition":"정확히 세 번째 시행에서 처음 A와 B 모두 채움","mappedTo":"chart.highlightPaths"},
+    {"id":"fair","condition":"주사위 눈의 합의 짝홀 확률은 각각 1/2","mappedTo":"chart.root.children[0].p"}
+  ],
+  "newVisualInformation": [
+    "세 번의 시행에서 가능한 A/B 순서 8개를 한눈에 분기하여 각각의 경로 확률을 보여 준다.",
+    "AAB·BBA만 세 번째에 처음 두 영역을 채우므로 두 가지 1/8 경로를 독립적으로 구별한다."
+  ]
+}

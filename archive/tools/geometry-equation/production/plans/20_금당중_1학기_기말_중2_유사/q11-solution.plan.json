@@ -1,0 +1,58 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "x의 범위",
+        "color": "BLUE",
+        "hideSetLabel": true
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "5",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "label": "식의 범위",
+        "color": "WARM",
+        "hideSetLabel": true
+      }
+    ],
+    "axisVariable": false
+  },
+  "caption": "x≥3을 양수 4로 곱하고 7을 빼면 −7+4x≥5이다.",
+  "accessibilityDescription": "원래 경계 3과 변환한 식의 경계 5는 모두 닫힌 점이며 방향이 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원래 하한",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$x \\ge 3$의 양변에 양수 $4$를 곱하면 부등호의 방향이 "
+    },
+    {
+      "id": "c2",
+      "condition": "변환 후 하한",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "-7 + 4x &\\ge 5  \n\\end{aligned}\n$$\n\n "
+    }
+  ],
+  "newVisualInformation": [
+    "원래 경계 3과 변환한 식의 경계 5는 모두 닫힌 점이며 방향이 같다."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-2, 2, -3, 9],
+    "curves": [
+      {"id": "up", "kind": "Y_OF_X", "coefficients": ["0", "0", "2"], "domain": ["-2", "2"], "color": "BLUE", "label": "y=2x^2"},
+      {"id": "down", "kind": "Y_OF_X", "coefficients": ["0", "0", "-1/2"], "domain": ["-2", "2"], "color": "WARM", "label": "y=-x^2/2"}
+    ],
+    "axisTickValues": {"x": [], "y": []},
+    "regions": [
+      {"id": "upperLeft", "under": "up", "from": "-2", "to": "0", "fill": "LIGHT"},
+      {"id": "upperRight", "under": "up", "from": "0", "to": "2", "fill": "LIGHT"}
+    ]
+  },
+  "caption": "문제: 두 포물선과 x축 사이의 위쪽 빗금 영역. 후보 함수는 그리지 않는다.",
+  "accessibilityDescription": "원점에서 위로 열린 y=2x²와 아래로 열린 y=-x²/2를 함께 그렸다. x축 위, 첫 번째 포물선 아래의 영역에 빗금 의미의 옅은 색을 표시했다.",
+  "sourceQuote": "두 이차함수 $y = 2x^2$과 $y = -\\frac{1}{2}x^2$의 그래프",
+  "sourceConditions": [
+    {"id": "base", "condition": "문제에 주어진 상반된 두 이차함수", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "hatched", "condition": "레거시 원그림 plan의 제1·2사분면 x축과 y=2x² 사이 영역. 원점에서 닿으므로 두 영역으로 분할", "mappedTo": ["graphPlan.regions[0]", "graphPlan.regions[1]"]}
+  ],
+  "newVisualInformation": ["두 그래프의 개형과 위쪽 영역을 대응시키는 문제용 그림"]
+}

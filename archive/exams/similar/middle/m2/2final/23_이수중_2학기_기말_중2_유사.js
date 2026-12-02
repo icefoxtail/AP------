@@ -924,7 +924,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-105",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_이수중_2학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "직각삼각형을 변 AC 둘레로 회전하여 만든 원뿔의 밑면 반지름 5센티미터와 높이 12센티미터를 표시한다.",
+    "solutionImageCaption": "회전축 AC는 원뿔 높이 12cm, 직각변 BC는 밑면 반지름 5cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_이수중_2학기_기말_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -963,7 +968,13 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_이수중_2학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "A와 B가 각각 절반 확률인 세 번의 시행을 수형도로 나누고, 앞의 두 번은 같은 영역, 세 번째는 다른 영역인 AAB와 BBA 경로를 강조한다.",
+    "solutionImageCaption": "세 번째에 처음 두 영역이 채워지는 경로는 AAB, BBA 두 가지이며 합은 1/4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_이수중_2학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1040,6 +1051,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-113",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_이수중_2학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "앞면이 영 회부터 다섯 회까지 나올 때 최종 위치가 음의 오, 음의 이, 일, 사, 칠, 십인 수직선이며 위치 사를 별도 표시한다.",
+    "solutionImageCaption": "앞면 x회이면 위치는 3x-5이다. 가능한 여섯 위치 중 4는 앞면 세 번일 때이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_이수중_2학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

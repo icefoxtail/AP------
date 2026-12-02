@@ -141,7 +141,12 @@ window.questionBank = [
     "sourceOrdinal": 3,
     "sourceArchiveFile": "original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|제일고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js","sourceOrdinal":3,"sourceQid":3,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_제일고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json","sourcePdfSha256":"6D75ED69A2351338DEDA636E4F5FBFF9AE47D02A530FF355F1CFFE9F221EB532"},
-    "difficultyReason": "바닥함수 조건을 정수 부등식으로 바꾸어 가능한 자연수를 센다."
+    "difficultyReason": "바닥함수 조건을 정수 부등식으로 바꾸어 가능한 자연수를 센다.",
+    "solutionImage": "assets/images/20_제일고_2학기_중간_고1_기출/q3-solution.svg",
+    "solutionImageAlt": "수직선에 40.5를 닫힌 끝점, 50을 열린 끝점으로 표시하고 그 안의 정수 41부터 49까지를 강조한다.",
+    "solutionImageCaption": "자연수 k는 40.5 이상 50 미만이어야 한다. 수직선의 정수점은 41부터 49까지 아홉 개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_제일고_2학기_중간_고1_기출/q03-solution.plan.json"
   
   },
   {
@@ -999,7 +1004,12 @@ window.questionBank = [
     "sourceOrdinal": 21,
     "sourceArchiveFile": "original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|제일고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_제일고_2학기_중간_고1_기출.js","sourceOrdinal":21,"sourceQid":21,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_제일고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json","sourcePdfSha256":"6D75ED69A2351338DEDA636E4F5FBFF9AE47D02A530FF355F1CFFE9F221EB532"},
-    "difficultyReason": "열린 끝점과 닫힌 끝점까지 고려해 두 진리집합 포함관계와 정수 경계를 구한다."
+    "difficultyReason": "열린 끝점과 닫힌 끝점까지 고려해 두 진리집합 포함관계와 정수 경계를 구한다.",
+    "solutionImage": "assets/images/20_제일고_2학기_중간_고1_기출/q21-solution.svg",
+    "solutionImageAlt": "같은 눈금에 P의 열린 1과 닫힌 9, Q의 열린 10, R의 닫힌 8을 나란히 나타내어 P가 Q에만 포함됨을 보여 준다.",
+    "solutionImageCaption": "P=(1,9]은 a=9일 때 Q=(-∞,10)에 포함되지만 b=13일 때 R=(-∞,8]에는 포함되지 않는다. 끝점 9의 포함 여부가 명제의 참·거짓을 가른다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_제일고_2학기_중간_고1_기출/q21-solution.plan.json"
   
   },
   {

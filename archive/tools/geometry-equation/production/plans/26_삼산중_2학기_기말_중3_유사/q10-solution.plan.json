@@ -1,0 +1,60 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      12,
+      14,
+      16,
+      18,
+      21,
+      22,
+      24,
+      24,
+      26,
+      27,
+      31,
+      31,
+      31,
+      34,
+      35,
+      42
+    ],
+    "xTitle": "기록",
+    "marks": {
+      "medianLine": {
+        "value": "25"
+      },
+      "highlight": [
+        {
+          "value": 24,
+          "color": "BLUE"
+        },
+        {
+          "value": 26,
+          "color": "BLUE"
+        },
+        {
+          "value": 31,
+          "color": "BLUE"
+        }
+      ]
+    },
+    "step": 5
+  },
+  "caption": "가운데 자료와 최빈값",
+  "accessibilityDescription": "가운데 자료와 최빈값",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "가운데 자료와 최빈값",
+      "mappedTo": [
+        "chart"
+      ],
+      "sourceQuote": "최빈값에서 중앙값을 뺀 값"
+    }
+  ],
+  "newVisualInformation": [
+    "가운데 두 자료와 빈도 3인 자료를 구분한다."
+  ]
+}

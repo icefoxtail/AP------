@@ -1,0 +1,20 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"15"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"rational","numerator":"75","denominator":"8"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","I","D","E"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAD","refs":["A","D"]},{"id":"sDB","refs":["D","B"]},{"id":"sAE","refs":["A","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sBC","refs":["B","C"]},{"id":"sBI","refs":["B","I"]},{"id":"sCI","refs":["C","I"]},{"id":"sDI","refs":["D","I"]},{"id":"sIE","refs":["I","E"]}],
+  "planeMarks":{"parallels":[{"id":"p1","count":1,"segments":["sDI","sBC"]}],"equalLengths":[{"id":"isoD","count":1,"segments":["sDB","sDI"]},{"id":"isoE","count":2,"segments":["sEC","sIE"]}]},
+  "coordinateCanvas":{"width":610,"height":550},
+  "caption":"내심 I를 지나는 DE∥BC에서 ∠DBI=∠DIB, ∠ECI=∠EIC이므로 DB=DI, EC=EI, 따라서 DE=DB+EC이다.",
+  "accessibilityDescription":"삼각형 ABC 안의 내심 I를 지나는 선분 DE는 변 BC와 평행하고, 그 위에 D, I, E가 차례로 있다. 삼각형 DBI의 DB와 DI, 삼각형 EIC의 EC와 EI가 같은 길이이다.",
+  "sourceQuote":"\\angle DIB = \\angle IBC",
+  "sourceConditions":[{"id":"c1","condition":"DE∥BC","mappedTo":"planeMarks.parallels[0]"},{"id":"c2","condition":"DB=DI","mappedTo":"planeMarks.equalLengths[0]"},{"id":"c3","condition":"EC=EI","mappedTo":"planeMarks.equalLengths[1]"},{"id":"c4","condition":"DE=DI+IE의 분할","mappedTo":"displaySegments"}],
+  "newVisualInformation":["내심을 지나는 평행선이 두 이등변삼각형 DBI·ECI를 만든다는 대응관계를 표시한다.","DI와 IE가 일직선 위에서 DE를 이루고 각각 DB, EC와 같음을 보인다."]
+}

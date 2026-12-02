@@ -95,7 +95,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "제2번 풀이. 큰 호의 중심각은 230°, 작은 중심각 x=130°.",
+    "solutionImageCaption": "큰 호의 중심각은 230°, 작은 중심각 x=130°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -143,7 +148,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "제3번 풀이. 지름을 보는 원주각은 90°이므로 x=36°.",
+    "solutionImageCaption": "지름을 보는 원주각은 90°이므로 x=36°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -191,7 +201,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 4,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "제4번 풀이. 호의 길이의 비 25:75에서 x=4 cm.",
+    "solutionImageCaption": "호의 길이의 비 25:75에서 x=4 cm.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -239,7 +254,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "제5번 풀이. 접선-현 정리와 평행선의 성질을 적용하면 x=65°.",
+    "solutionImageCaption": "접선-현 정리와 평행선의 성질을 적용하면 x=65°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -287,7 +307,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "제6번 풀이. 호의 원주각 30°와 45°를 더하여 x=75°.",
+    "solutionImageCaption": "호의 원주각 30°와 45°를 더하여 x=75°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -335,7 +360,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "제7번 풀이. 두 원주각의 합은 (360°+64°)/2=212°.",
+    "solutionImageCaption": "두 원주각의 합은 (360°+64°)/2=212°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -483,7 +513,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 풀이에서 평균과 중앙값 또는 최빈값를 표시한 그림이다.",
+    "solutionImageCaption": "10번 해설: 계산에 필요한 자료 강조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -632,7 +667,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "13번 풀이에서 평균과 중앙값 또는 최빈값를 표시한 그림이다.",
+    "solutionImageCaption": "13번 해설: 계산에 필요한 자료 강조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -682,7 +722,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "14번 풀이에서 평균과 중앙값 또는 최빈값를 표시한 그림이다.",
+    "solutionImageCaption": "14번 해설: 계산에 필요한 자료 강조",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -1004,7 +1049,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "제21번 풀이. 내접사각형과 접선-현 정리로 x=63°.",
+    "solutionImageCaption": "내접사각형과 접선-현 정리로 x=63°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1046,7 +1096,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_연향중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "제22번 풀이. a+b=76°, a-b=32°를 연립하면 x=22°.",
+    "solutionImageCaption": "a+b=76°, a-b=32°를 연립하면 x=22°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

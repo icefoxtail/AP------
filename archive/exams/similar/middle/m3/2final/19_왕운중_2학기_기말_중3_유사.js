@@ -844,7 +844,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_왕운중_2학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_왕운중_2학기_기말_중3_유사/q18-problem.plan.json",
+    "image": "assets/images/19_왕운중_2학기_기말_중3_유사/q18-problem.svg",
+    "imageAlt": "반원 AB 위의 점 T에서 접선 DC가 두 수직 접선 DA,CB와 만나며 DA는 9, CB는 4이다. 사다리꼴에서 반원을 뺀 부분이 색칠되어 있다.",
+    "imageCaption": "문제 그림: 반원과 세 접선이 만든 사다리꼴에서 반원을 제외한 부분만 연하게 칠한다.",
+    "imageSize": "full"
   },
   {
     "id": 19,

@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      25,
+      -2,
+      21
+    ],
+    "curves": [
+      {
+        "id": "A",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "3/5"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "0",
+          "24"
+        ]
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "4/5"
+        ],
+        "color": "WARM",
+        "domain": [
+          "0",
+          "24"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A0",
+          "x": "0",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "A5",
+          "x": "5",
+          "y": "7",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B0",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B5",
+          "x": "5",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "20",
+          "y": "16",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ]
+    }
+  },
+  "caption": "A의 위치는 3x/5+4, B의 위치는 4x/5이다. 20분 후 위치 16에서 만나며, 그림은 출발 후 24분까지 표시한다.",
+  "accessibilityDescription": "두 시간-위치 직선이 (20,16)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A의 관계식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "물체 $A$는 $(0, 4)$, $(5, 7)$을 지나므로 기"
+    },
+    {
+      "id": "c2",
+      "condition": "B의 시작점과 5분 위치",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "물체 $B$는 $(0, 0)$, $(5, 4)$를 지나므로 기"
+    },
+    {
+      "id": "c3",
+      "condition": "만나는 시각",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$20$분 후에 만난다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 시간-위치 직선이 (20,16)에서 만난다."
+  ]
+}

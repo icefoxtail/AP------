@@ -1,0 +1,97 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 6,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": 7,
+        "y": 9
+      },
+      {
+        "x": 7,
+        "y": 10
+      },
+      {
+        "x": 8,
+        "y": 8
+      },
+      {
+        "x": 8,
+        "y": 9
+      },
+      {
+        "x": 8,
+        "y": 10
+      },
+      {
+        "x": 9,
+        "y": 9
+      },
+      {
+        "x": 9,
+        "y": 10
+      },
+      {
+        "x": 10,
+        "y": 9
+      }
+    ],
+    "xRange": [
+      6,
+      10
+    ],
+    "yRange": [
+      6,
+      10
+    ],
+    "xStep": 1,
+    "yStep": 1,
+    "xTitle": "1차(점)",
+    "yTitle": "2차(점)",
+    "grid": true,
+    "diagonal": true,
+    "refLines": [
+      {
+        "type": "x=k",
+        "value": "9"
+      },
+      {
+        "type": "y=k",
+        "value": "9"
+      }
+    ],
+    "regions": [
+      {
+        "xMin": "9",
+        "yMin": "9",
+        "markPoints": true
+      }
+    ],
+    "trendArrow": {
+      "direction": "UP"
+    }
+  },
+  "caption": "10개의 산점도 점에서 대각선 y=x, 두 점수 9점 이상 영역과 전체의 양의 상관을 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "1차·2차 사격 점수 10명의 산점도와 ㄱ·ㄹ·ㅁ 조건을 확인한다.",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 산점도 좌표 10쌍을 그대로 사용하고 어떤 점도 추가·누락하지 않는다.",
+    "9점 이상 공통 영역의 점은 (9,9),(9,10),(10,9) 세 개이다.",
+    "차이가 1 이하인 점은 일곱 개로, 해당 좌표 목록은 기존 판서 해설에 보존한다."
+  ]
+}

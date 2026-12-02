@@ -1,0 +1,257 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "7",
+              "denominator": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "rational",
+            "numerator": "25",
+            "denominator": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rODA",
+      "refs": [
+        "O",
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "rODB",
+      "refs": [
+        "O",
+        "D",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eRadii",
+        "count": 1,
+        "segments": [
+          "sOA",
+          "sOB",
+          "sOC"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 460
+  },
+  "caption": "OA=OB, OD는 공통이고 두 직각이 같으므로 △OAD와 △OBD는 RHS 합동이다.",
+  "accessibilityDescription": "예각삼각형 ABC의 외접원 중심 O에서 AB에 내린 수선 OD가 두 직각삼각형 OAD와 OBD의 공통변이다. OA와 OB는 같은 반지름이며 D에서 두 직각을 표시했다.",
+  "sourceConditions": [
+    {
+      "id": "circumcenter",
+      "condition": "O가 삼각형 ABC의 외심이므로 OA=OB=OC이다.",
+      "sourceQuote": "점 $O$가 예각삼각형 $ABC$의 외심이고",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "foot",
+      "condition": "D는 O에서 AB에 내린 수선의 발이다.",
+      "sourceQuote": "세 변 $AB$, $BC$, $CA$에 내린 수선의 발을",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displaySegments[6]",
+        "rightAngles[0]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "radii",
+      "condition": "외심에서 세 꼭짓점까지의 거리는 같다.",
+      "sourceQuote": "$\\overline{OA} = \\overline{OB}$",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "rhs",
+      "condition": "두 직각과 빗변 OA=OB, 공통변 OD에 따라 RHS 합동이다.",
+      "sourceQuote": "$\\triangle OAD \\equiv \\triangle OBD$",
+      "mappedTo": [
+        "displaySegments[3]",
+        "displaySegments[4]",
+        "displaySegments[6]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "외접원에 대한 반지름 OA=OB=OC의 실제 길이 표식, O에서 AB로 내린 OD와 D 양쪽의 직각 표시를 통해 RHS 합동을 보여 준다."
+  ]
+}

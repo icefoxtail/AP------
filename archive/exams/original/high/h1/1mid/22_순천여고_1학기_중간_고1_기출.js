@@ -419,7 +419,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/22_순천여고_1학기_중간_고1_기출/q10-solution.svg",
+    "solutionImageAlt": "세 변을 a, b, c로 표시한 삼각형 ABC의 꼭짓점 C에 직각 표식이 있다. BC가 a, CA가 b, AB가 c로 표시되어 c가 빗변임을 보여 준다. 점의 배치는 예시이며 실제 길이는 주어지지 않았다.",
+    "solutionImageCaption": "예시 비례 도식이다. a²+b²=c²가 되므로 a, b를 직각변, c를 빗변으로 놓고 C의 직각을 표시한다. 실제 변의 길이는 정해져 있지 않다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_순천여고_1학기_중간_고1_기출/q10-solution.plan.json"
   },
   {
     "id": 11,

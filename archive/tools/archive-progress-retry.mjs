@@ -27,6 +27,7 @@ export function eligible(record,now,manual=false){
 function minimizedProof(proof,examIds){
  if(!proof||proof.schema!==2||!validSha(proof.sourceSha))return null;
  const result={schema:2,run_id:proof.run_id,run_attempt:proof.run_attempt,sourceSha:proof.sourceSha,
+  ...(validSha(proof.triggerSha)?{triggerSha:proof.triggerSha}:{}),
   ...(/^[a-f0-9]{64}$/.test(proof.registry||'')?{registry:proof.registry}:{}),...(proof.actualDeployed===true?{actualDeployed:true}:{}),
   ...(proof.deploymentJobVerified===true?{deploymentJobVerified:true}:{}),
   ...(EVIDENCE_SOURCES.has(proof.evidenceSource)?{evidenceSource:proof.evidenceSource}:{}),
@@ -44,7 +45,7 @@ export function safeRun(run){
 }
 function exactProof(proof,run,kind){
  return proof?.run_id===run.id&&proof?.run_attempt===run.attempt&&validSha(proof.sourceSha)&&
-  (kind!=='release'||proof.sourceSha.toLowerCase()===run.sha.toLowerCase());
+  (kind!=='release'||proof.sourceSha.toLowerCase()===run.sha.toLowerCase()||proof.deploymentJobVerified===true&&proof.triggerSha?.toLowerCase()===run.sha.toLowerCase());
 }
 function proofStatus(proof,kind){
  if(kind!=='release'||proof.actualDeployed===true)return {status:'verified'};

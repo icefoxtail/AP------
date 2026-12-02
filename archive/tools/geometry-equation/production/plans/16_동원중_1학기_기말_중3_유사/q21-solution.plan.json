@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-50", "24", "-3"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-1, 8], "viewport": [-2, 9, -55, 2],
+    "requiredPoints": [{"id": "V", "x": 4, "y": -2}, {"id": "Y", "x": 0, "y": -50}],
+    "axisTickValues": {"x": [4], "y": [-2, -50]}
+  },
+  "caption": "해설: y=-3(x-4)²-2의 꼭짓점과 음의 함수값으로 제3·4사분면 통과를 확인한다.",
+  "accessibilityDescription": "꼭짓점 (4,-2)에서 아래로 열리는 포물선이 x축 아래에 있고 x가 음수와 양수인 부분을 모두 지난다.",
+  "sourceQuote": "그래프를 $x$축의 방향으로 $4$만큼, $y$축의 방향으로 $-2$만큼 평행이동",
+  "sourceConditions": [
+    {"id": "translated", "condition": "-3x²를 오른쪽 4, 아래쪽 2만큼 평행이동", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]},
+    {"id": "quadrants", "condition": "y절편 -50, 최대 -2로 x축 아래 제3·4사분면", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.viewport"]}
+  ],
+  "newVisualInformation": ["평행이동 후 꼭짓점과 그래프가 위치하는 사분면"]
+}

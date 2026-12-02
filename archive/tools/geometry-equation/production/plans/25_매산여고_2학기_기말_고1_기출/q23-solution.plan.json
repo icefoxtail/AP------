@@ -1,0 +1,29 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-8, 12, -12, 12],
+    "curves": [
+      { "id": "f", "kind": "RATIONAL", "numerator": ["8", "3"], "denominator": ["-2", "1"], "domain": ["-8", "12"], "color": "BLUE", "label": "f" },
+      { "id": "lowerLevel", "kind": "LINE", "coefficients": ["-11", "0"], "domain": ["-8", "12"], "color": "WARM", "label": "y=-11", "style": "DASHED" },
+      { "id": "upperLevel", "kind": "LINE", "coefficients": ["11", "0"], "domain": ["-8", "12"], "color": "GREEN", "label": "y=11", "style": "DASHED" }
+    ],
+    "overlays": {
+      "points": [
+        { "id": "beta", "x": "1", "y": "-11", "coordinates": true },
+        { "id": "gamma", "x": "15/4", "y": "11", "coordinates": true }
+      ]
+    },
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "caption": "a=3일 때 f(x)=3+14/(x-2)의 두 양의 가지는 y=-11, y=11과 각각 (1,-11), (15/4,11)에서 만난다.",
+  "accessibilityDescription": "수직 점근선 x=2와 수평 점근선 y=3을 갖는 유리함수 f의 두 가지가 수평선 y=-11, y=11과 각각 양의 x좌표 1, 15/4에서 만난다.",
+  "sourceConditions": [
+    { "id": "selectedFunction", "condition": "조건 (가)에서 b=8이고, 조건 (나)의 유일한 음의 실근 조건으로 a=3이다. 따라서 f(x)=(3x+8)/(x-2)=3+14/(x-2)이다.", "mappedTo": "graphPlan.curves[0]" },
+    { "id": "positiveRoots", "condition": "작은 양의 근 β는 정수이므로 β=1, α=|f(1)|=11이고, 큰 양의 근 γ는 f(γ)=11에서 15/4이다.", "mappedTo": "graphPlan.curves[1], graphPlan.curves[2], graphPlan.overlays.points" }
+  ],
+  "newVisualInformation": [
+    "수직 점근선 x=2가 양의 x축을 (0,2)와 (2,∞)의 두 구간으로 나눈다.",
+    "β=1에서의 함수값 -11과 γ=15/4에서의 함수값 11을 수평선과 교점으로 비교한다."
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lP",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "O",
+          "lAC"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lP",
+          "lAD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lP",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "O",
+    "P",
+    "Q"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sPO",
+      "refs": [
+        "P",
+        "O"
+      ]
+    },
+    {
+      "id": "sOQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rO",
+      "refs": [
+        "A",
+        "O",
+        "P"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "halfAC",
+        "count": 1,
+        "segments": [
+          "sAO",
+          "sOC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "12",
+        "unit": "cm",
+        "value": "12",
+        "style": "CURVE",
+        "side": "ABOVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAO",
+        "from": "A",
+        "to": "O",
+        "label": "15/2",
+        "unit": "cm",
+        "value": "15/2",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dAP",
+        "from": "A",
+        "to": "P",
+        "label": "75/8",
+        "unit": "cm",
+        "value": "75/8",
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 480
+  },
+  "caption": "AC의 수직이등분선 PQ와 직각삼각형 AOP, CBA의 대응 길이",
+  "accessibilityDescription": "직사각형 ABCD에서 대각선 AC의 중점 O를 지나며 AC에 수직인 직선이 AD와 P, BC와 Q에서 만난다. AO와 OC는 같고 AO는 15/2센티미터, BC는 12센티미터, 구한 AP는 75/8센티미터이다.",
+  "sourceQuote": "대각선 $AC$의 수직이등분선이 두 변",
+  "sourceConditions": [
+    {
+      "id": "givenRect",
+      "condition": "AB=9, BC=12, AC=15인 직사각형이다.",
+      "sourceQuote": "$\\overline{AC}=15\\text{ cm}$인 직사각형",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "rightAngles[0]",
+        "planeMarks.dimensions[0]"
+      ]
+    },
+    {
+      "id": "perpBisect",
+      "condition": "PQ는 AC의 수직이등분선이고 O는 AC의 중점이다.",
+      "sourceQuote": "$PQ$가 $\\overline{AC}$를 수직이등분하므로",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[8]",
+        "rightAngles[1]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "partLength",
+      "condition": "AO=OC=15/2cm이다.",
+      "sourceQuote": "$\\overline{AO}=\\overline{OC}",
+      "mappedTo": "planeMarks.dimensions[1]"
+    },
+    {
+      "id": "resultAP",
+      "condition": "AP=75/8cm로 계산된다.",
+      "sourceQuote": "\\overline{AP}=\\dfrac{75}{8}",
+      "mappedTo": "planeMarks.dimensions[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "AC의 중점 O·수직선 PQ·같은 길이 AO=OC·직각 AOP를 보인다.",
+    "닮음비 AP:CA=AO:CB에서 얻은 해설 결론 AP=75/8cm를 수치 길이로 표기한다."
+  ]
+}

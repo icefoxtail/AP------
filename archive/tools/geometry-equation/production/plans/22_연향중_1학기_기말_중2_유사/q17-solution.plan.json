@@ -1,0 +1,140 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "9"
+        ],
+        "label": "y=-x+6",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "9"
+        ],
+        "label": "y=2x-6",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": false
+        },
+        {
+          "id": "height",
+          "from": "H",
+          "to": "C",
+          "length": true,
+          "dashed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "밑변 3과 높이 2인 삼각형",
+  "accessibilityDescription": "두 절편 (3,0),(6,0)과 교점 (4,2)가 만드는 삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 절편과 밑변",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "절편은 $6$, $2x-y=6$의 $x$절편은 $3$이므로 $"
+    },
+    {
+      "id": "c2",
+      "condition": "두 직선의 교점",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points[2]"
+      ],
+      "sourceQuote": "교점을 구하기 위해 두 식을 더하면 $3x=12 \\implie"
+    },
+    {
+      "id": "c3",
+      "condition": "높이와 영역",
+      "mappedTo": [
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.overlays.polygons[0]"
+      ],
+      "sourceQuote": "삼각형의 높이는 $2$이고 넓이는  \n$\\dfrac{1}{2}"
+    }
+  ],
+  "newVisualInformation": [
+    "밑변과 수직 높이를 표시한다."
+  ]
+}

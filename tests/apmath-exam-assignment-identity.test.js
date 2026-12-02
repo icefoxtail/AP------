@@ -1,6 +1,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 // 시험지 열기 주소 만들기는 공용 코드(assessment-pack-core.js)로 옮겨졌다(보관함과 빠른 평가가 같이 쓴다).
@@ -9,8 +10,6 @@ const assessment = fs.readFileSync(path.join(root, 'archive', 'assessment', 'ass
 const mixedEngine = fs.readFileSync(path.join(root, 'archive', 'mixed_engine.html'), 'utf8');
 const examsRoute = fs.readFileSync(path.join(root, 'apmath', 'worker-backup', 'worker', 'routes', 'exams.js'), 'utf8');
 // 시험 묶기·정체성 판정은 통합 작업 화면의 자료 계산(ws-exam-data.js)으로 옮겨졌다(계산식은 그대로).
-const classroomPlanner = fs.readFileSync(path.join(root, 'apmath', 'js', 'classroom-planner.js'), 'utf8') +
-  fs.readFileSync(path.join(root, 'apmath', 'js', 'ws-exam-data.js'), 'utf8');
 const qrOmr = fs.readFileSync(path.join(root, 'apmath', 'js', 'qr-omr.js'), 'utf8');
 const migration = fs.readFileSync(path.join(root, 'apmath', 'worker-backup', 'worker', 'migrations', '20260616_class_exam_assignment_identity.sql'), 'utf8');
 
@@ -46,13 +45,39 @@ assert(
   'OMR session saves should resolve existing sessions by archive-backed identity'
 );
 
-assert(
-  classroomPlanner.includes('const assignmentById = new Map') &&
-    classroomPlanner.includes('const archivedCandidates = candidates.filter') &&
-    classroomPlanner.includes('const linkedAssignment = assignmentById.get') &&
-    classroomPlanner.includes('assignmentCandidates.filter'),
-  'classroom exam grade grouping should prefer assignment/archive identity over title matching'
-);
+// Execute the data layer: independent assignments and ambiguous old records must not be merged.
+{
+  const state = { db: { students: ['s1','s2','s3'].map(id => ({ id, status: '재원' })),
+    class_students: ['s1','s2','s3'].map(student_id => ({ class_id: 'c', student_id })) } };
+  const ctx = vm.createContext({ state,
+    normalizeClassroomArchiveFile: value => String(value || '').replace(/^exams\//, ''),
+    makeExamListKey: (title, date, archive) => JSON.stringify([title, date, archive]),
+    getClassroomExamDisplayTitle: row => row.displayTitle || row.title || row.exam_title || '' });
+  vm.runInContext(fs.readFileSync(path.join(root, 'apmath/js/ws-exam-data.js'), 'utf8'), ctx);
+  const base = { class_id:'c', exam_title:'시험', exam_date:'2026-01-02', archive_file:'test.js', question_count:10 };
+  const a = { ...base, id:'A' }, b = { ...base, id:'B' };
+  const sa = { ...base, id:'SA', student_id:'s1', assignment_id:'A' };
+  const sb = { ...base, id:'SB', student_id:'s2', assignment_id:'B' };
+  const old = { ...base, id:'OLD', student_id:'s3' };
+  for (const assignments of [[a,b], [b,a]]) {
+    const source = ctx.wsExamBuildSource('c', { assignments, sessions:[sa,sb,old] });
+    const exams = ctx.wsExamBuildExams(source);
+    for (const [id, sessionId] of [['A','SA'], ['B','SB']]) {
+      const exam = exams.find(e => e.assignment?.id === id);
+      assert.ok(exam, `missing assignment ${id}`);
+      assert.deepStrictEqual(Array.from(exam.sessions, s => s.id), [sessionId]);
+      assert.deepStrictEqual(Array.from(ctx.wsExamBuildDetail(source, exam).sessions, s => s.id), [sessionId]);
+    }
+    const unresolved = exams.find(e => !e.assignment && e.sessions.some(s => s.id === 'OLD'));
+    assert.ok(unresolved, 'ambiguous old record must remain visible, not assigned to A or B');
+    assert.deepStrictEqual(Array.from(ctx.wsExamBuildDetail(source, unresolved).sessions, s => s.id), ['OLD']);
+  }
+  const only = ctx.wsExamBuildSource('c', { assignments:[a], sessions:[old] });
+  const exam = ctx.wsExamBuildExams(only).find(e => e.assignment?.id === 'A');
+  assert.ok(exam);
+  assert.deepStrictEqual(Array.from(exam.sessions, s => s.id), ['OLD']);
+  assert.deepStrictEqual(Array.from(ctx.wsExamBuildDetail(only, exam).sessions, s => s.id), ['OLD']);
+}
 
 assert(
   qrOmr.includes('const archivedBaseKeys = new Set') &&

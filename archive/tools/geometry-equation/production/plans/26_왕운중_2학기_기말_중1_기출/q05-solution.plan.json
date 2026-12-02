@@ -1,0 +1,16 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {"id":"hexfru","kind":"FRUSTUM","base":{"kind":"REGULAR","n":6,"side":3},"height":4,"topScale":0.6,"names":"............","count":{"vertices":true}},
+    {"id":"pentpri","kind":"PRISM","base":{"kind":"REGULAR","n":5,"side":3},"height":4,"names":"..........","count":{"vertices":true}},
+    {"id":"hexpyr","kind":"PYRAMID","base":{"kind":"REGULAR","n":6,"side":3},"height":5,"names":".......","count":{"vertices":true}}
+  ],
+  "solidCaption":{"text":"꼭짓점의 개수 비교"},
+  "caption":"육각뿔대의 꼭짓점 12개, 오각기둥 10개, 육각뿔 7개를 같은 순서로 센다. 치수는 표현용이다.",
+  "sourceQuote":"다음 입체도형들에 대한 설명으로 옳은 것은? (3점)",
+  "sourceConditions":[
+    {"id":"shapes","condition":"해설의 [ㄱ] 육각뿔대, [ㄴ] 오각기둥, [ㄷ] 육각뿔","mappedTo":["solids[0].base","solids[1].base","solids[2].base"]},
+    {"id":"vertex-counts","condition":"꼭짓점 수 6+6=12, 5+5=10, 6+1=7","mappedTo":["solids[0].count","solids[1].count","solids[2].count"]}
+  ],
+  "newVisualInformation":["서로 다른 세 입체의 꼭짓점 개수를 공식 입체 관측기의 번호 매김으로 비교한다."]
+}

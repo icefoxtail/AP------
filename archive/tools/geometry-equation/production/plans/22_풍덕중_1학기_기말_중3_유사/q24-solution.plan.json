@@ -1,0 +1,19 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["6", "-2", "-1/2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-7.5, 3.5], "viewport": [-7.5, 3.5, -3, 10],
+    "requiredPoints": [{"id": "V", "x": -2, "y": 8}, {"id": "L", "x": -6, "y": 0}, {"id": "R", "x": 2, "y": 0}, {"id": "C", "x": 0, "y": 6}],
+    "axisTickValues": {"x": [-6, -2, 2], "y": [6, 8]},
+    "overlays": {"lines": [{"id": "axis", "x": "-2", "style": "DASHED"}]}
+  },
+  "caption": "y=−(x+2)²/2+8은 꼭짓점 (−2,8), 대칭축 x=−2, y절편 6과 x절편 −6,2를 갖는다.",
+  "accessibilityDescription": "위로 볼록한 포물선의 꼭짓점은 V(−2,8), 대칭축은 세로 점선 x=−2이고 x축에서는 −6과 2를, y축에서는 6을 지난다.",
+  "sourceQuote": "이차함수 $y=-\\dfrac{1}{2}(x+2)^2+8$의 그래프에 대하여 아래 물음에 답하시오.",
+  "sourceConditions": [
+    {"id": "formula", "condition": "y=−1/2(x+2)²+8", "mappedTo": "graphPlan.coefficients"},
+    {"id": "vertex", "condition": "꼭짓점 (−2,8), 대칭축 x=−2", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.overlays.lines[0]"]},
+    {"id": "intercepts", "condition": "x절편 −6,2와 y절편 6", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.requiredPoints[2]", "graphPlan.requiredPoints[3]"]}
+  ],
+  "newVisualInformation": ["서술형 (1)~(5)의 축·꼭짓점·평행이동 후 교점들을 한 그림에서 읽는다."]
+}

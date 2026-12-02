@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      1,
+      -24,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "7",
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "0"
+        ],
+        "label": "y=(x+3)^2-2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-20",
+          "-12",
+          "-2"
+        ],
+        "domain": [
+          "-6",
+          "0"
+        ],
+        "label": "y=-2(x+3)^2-2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-3",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "두 함수가 같은 꼭짓점 (−3,−2)을 갖는 조건을 대조한다.",
+  "accessibilityDescription": "위아래로 서로 다르게 열린 두 포물선의 꼭짓점이 일치한다.",
+  "sourceQuote": "두 이차함수 $y = x^2 - 2ax + 7$, $y = -2x^2 - 12x + b - 5$의 그래프의 꼭짓점이 일치할 때, ",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=(x+3)^2-2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=-2(x+3)^2-2",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "두 함수가 같은 꼭짓점 (−3,−2)을 갖는 조건을 대조한다."
+  ]
+}

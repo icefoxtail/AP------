@@ -1,0 +1,49 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40"
+    ],
+    "series": [
+      {
+        "name": "A",
+        "relativeFrequencies": [
+          "0.1",
+          "0.3",
+          "0.4",
+          "0.2"
+        ]
+      },
+      {
+        "name": "B",
+        "relativeFrequencies": [
+          "0.2",
+          "0.3",
+          "0.2",
+          "0.3"
+        ]
+      }
+    ],
+    "xTitle": "시간(분)",
+    "yTitle": "상대도수",
+    "grid": true
+  },
+  "caption": "두 학급의 상대도수 분포를 같은 좌표에서 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c19",
+      "sourceQuote": "A, B 두 학급의 주간 독서 시간의 상대도수",
+      "mappedTo": "chart.series",
+      "condition": "두 학급의 상대도수 분포를 같은 좌표에서 비교한다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 학급의 상대도수 분포를 같은 좌표에서 비교한다."
+  ]
+}

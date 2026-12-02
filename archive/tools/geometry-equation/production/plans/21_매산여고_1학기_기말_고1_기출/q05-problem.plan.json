@@ -1,0 +1,88 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [ { "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" } ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "B", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [ { "kind": "integer", "value": "5" }, { "kind": "integer", "value": "0" } ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "C", "op": "POLAR_POINT", "inputs": ["B", "A"],
+        "args": {
+          "length": { "kind": "integer", "value": "5" },
+          "angleDeg": { "kind": "integer", "value": "90" },
+          "turn": "CW"
+        },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "D", "op": "POLAR_POINT", "inputs": ["A", "B"],
+        "args": {
+          "length": { "kind": "integer", "value": "5" },
+          "angleDeg": { "kind": "integer", "value": "90" },
+          "turn": "CCW"
+        },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      { "id": "E", "op": "MIDPOINT", "inputs": ["A", "B"], "args": {}, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "F", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "lAF", "op": "LINE_THROUGH", "inputs": ["A", "F"], "args": {}, "outputType": "LINE", "factRole": "GIVEN" },
+      { "id": "lDE", "op": "LINE_THROUGH", "inputs": ["D", "E"], "args": {}, "outputType": "LINE", "factRole": "GIVEN" },
+      { "id": "lDB", "op": "LINE_THROUGH", "inputs": ["D", "B"], "args": {}, "outputType": "LINE", "factRole": "GIVEN" },
+      { "id": "P", "op": "LINE_INTERSECTION", "inputs": ["lAF", "lDE"], "args": {}, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Q", "op": "LINE_INTERSECTION", "inputs": ["lAF", "lDB"], "args": {}, "outputType": "POINT", "factRole": "GIVEN" }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E", "F", "P", "Q"],
+  "displaySegments": [
+    { "id": "AB", "refs": ["A", "B"] },
+    { "id": "BC", "refs": ["B", "C"] },
+    { "id": "CD", "refs": ["C", "D"] },
+    { "id": "DA", "refs": ["D", "A"] },
+    { "id": "AF", "refs": ["A", "F"] },
+    { "id": "DE", "refs": ["D", "E"] },
+    { "id": "DB", "refs": ["D", "B"] }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      { "id": "side5", "from": "A", "to": "B", "label": "5", "side": "BELOW", "factRole": "GIVEN" }
+    ]
+  },
+  "coordinateCanvas": { "width": 620, "height": 560 },
+  "caption": "한 변 5인 정사각형 ABCD의 중점 E,F와 AF·DE·DB의 교점 P,Q를 나타낸 문제 그림이다. 넓이의 값과 해설 좌표는 표시하지 않았다.",
+  "accessibilityDescription": "정사각형 ABCD에서 E는 AB의 중점, F는 BC의 중점이다. AF가 DE와 만나는 점은 P, DB와 만나는 점은 Q이며 구할 영역은 사각형 EBQP이다.",
+  "sourceQuote": "한 변의 길이가 $5$인 정사각형 $ABCD$에서",
+  "sourceConditions": [
+    {
+      "id": "square-length",
+      "condition": "좌표값은 원문에 없는 대표 작도 배치다. 한 변이 5인 정사각형을 A=(0,0), B=(5,0)으로 잡고 90도 회전과 길이 5로 C,D를 작도한다.",
+      "mappedTo": ["A", "B", "C", "D", "AB", "BC", "CD", "DA", "planeMarks.dimensions[0]"]
+    },
+    {
+      "id": "two-midpoints",
+      "condition": "E는 AB의 중점, F는 BC의 중점이다.",
+      "mappedTo": ["E", "F"]
+    },
+    {
+      "id": "intersection-p-q",
+      "condition": "P는 AF와 DE의 교점, Q는 AF와 DB의 교점이다. 교점은 좌표를 직접 넣지 않고 LINE_INTERSECTION으로 계산한다.",
+      "mappedTo": ["P", "Q", "AF", "DE", "DB"]
+    }
+  ],
+  "newVisualInformation": [
+    "문제에서 문자로만 정의한 정사각형·중점·세 선분의 만남을 실제 교차점 P,Q로 표시한다.",
+    "길이 5 치수선과 사각형 EBQP의 꼭짓점 배치만 제시하고 넓이, 교점 좌표, 답 번호는 감춘다."
+  ]
+}

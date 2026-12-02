@@ -1,0 +1,32 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"S1","op":"POLAR_POINT","inputs":["O","E"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"45"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"S2","op":"POLAR_POINT","inputs":["O","E"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"90"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"S3","op":"POLAR_POINT","inputs":["O","E"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"135"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"S4","op":"POLAR_POINT","inputs":["O","E"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"S5","op":"POLAR_POINT","inputs":["O","E"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"225"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"S6","op":"POLAR_POINT","inputs":["O","E"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"270"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"S7","op":"POLAR_POINT","inputs":["O","E"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"315"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"rim","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"4"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["O","E","S1","S2","S3","S4","S5","S6","S7"],
+  "hiddenPointNames": ["E","S1","S2","S3","S4","S5","S6","S7"],
+  "displayLines": [],
+  "displayCircles": ["rim"],
+  "displaySegments": [],
+  "caption": "원탁 둘레에 서로 마주보는 네 좌석쌍을 포함하여 여덟 좌석을 등간격으로 배치했다. 동아리별 자리는 표시하지 않았다.",
+  "accessibilityDescription": "원 둘레에 같은 간격의 좌석 점 여덟 개가 있으며 원의 중심을 사이에 둔 맞은편 좌석이 네 쌍이다.",
+  "sourceQuote": "일정한 간격을 두고 원 모양의 탁자에 다음 조건을 만족시키도록 모두 둘러앉는 경우의 수는?",
+  "sourceConditions": [
+    {"id":"eight","condition":"좌석 8개가 45도 간격으로 배치됨","mappedTo":["mathPlan.nodes[2].args.angleDeg","mathPlan.nodes[8].args.angleDeg","displayPoints"]},
+    {"id":"opposite","condition":"서로 마주보는 좌석이 중심의 양끝으로 배치됨","mappedTo":["mathPlan.nodes[5].args.angleDeg","mathPlan.nodes[6].args.angleDeg","displayCircles"]}
+  ],
+  "newVisualInformation": ["8개 좌석의 동등한 원형 순서","이웃과 맞은편을 공간적으로 구별하는 자리 관계"]
+}

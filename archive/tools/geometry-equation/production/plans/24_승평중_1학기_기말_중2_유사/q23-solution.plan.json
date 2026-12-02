@@ -1,0 +1,139 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -9,
+      5,
+      -3,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1/2"
+        ],
+        "domain": [
+          "-9",
+          "5"
+        ],
+        "label": "y=-x/2+5",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "-2"
+        ],
+        "domain": [
+          "-8",
+          "0"
+        ],
+        "label": "y=-2x-4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-4",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "-6",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "-6",
+          "y": "4",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "B",
+          "to": "A",
+          "length": true
+        },
+        {
+          "id": "height",
+          "from": "C",
+          "to": "H",
+          "dashed": true,
+          "length": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "4",
+          "label": "y=4"
+        }
+      ]
+    }
+  },
+  "caption": "세 직선으로 만든 삼각형: 밑변 6, 높이 4",
+  "accessibilityDescription": "수평선 y=4 위의 두 교점과 (-6,8)을 연결하고 밑변의 연장선에 내린 높이를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "주어진 세 직선",
+      "sourceQuote": "세 직선 $x+2y-10=0$, $2x+y+4=0$, $y-4=0",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "밑변 6과 바깥쪽 높이 4",
+      "sourceQuote": "삼각형의 밑변의 길이는 $2-(-4)=6$, 높이는 $8-4=4$",
+      "mappedTo": [
+        "graphPlan.overlays.polygons[0]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 바깥에 위치하는 수선의 발과 높이를 실제 보조선으로 보여 준다."
+  ]
+}

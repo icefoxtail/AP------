@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      11,
+      -16,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1/2"
+        ],
+        "domain": [
+          "-6",
+          "11"
+        ],
+        "label": "y=x/2-3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-12",
+          "-1"
+        ],
+        "domain": [
+          "-6",
+          "11"
+        ],
+        "label": "y=-x-12",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-12",
+          "2"
+        ],
+        "domain": [
+          "-6",
+          "11"
+        ],
+        "label": "y=2x-12",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-12",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "축 위 두 만남을 연결하는 직선",
+  "accessibilityDescription": "점 (6,0)과 (0,-12)를 잇는 직선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 직선과 x절편",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "x$절편은 $0=\\dfrac{1}{2}x-3 \\implies "
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 직선과 y절편",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "y$절편은 $-12$이므로 점 $(0, -12)$를 지난다. "
+    },
+    {
+      "id": "c3",
+      "condition": "구한 직선",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "구하는 일차함수의 식은 $y = 2x - 12$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 만남 조건을 제3의 직선으로 연결한다."
+  ]
+}

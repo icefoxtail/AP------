@@ -1,0 +1,317 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "15"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBE",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "E"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Cp",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "C",
+          "lBE"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "Cp"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sED",
+      "refs": [
+        "E",
+        "D"
+      ]
+    },
+    {
+      "id": "sDCp",
+      "refs": [
+        "D",
+        "Cp"
+      ]
+    },
+    {
+      "id": "sCpA",
+      "refs": [
+        "Cp",
+        "A"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sBCp",
+      "refs": [
+        "B",
+        "Cp"
+      ]
+    },
+    {
+      "id": "sECp",
+      "refs": [
+        "E",
+        "Cp"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "Cp"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "fold",
+        "count": 1,
+        "segments": [
+          "sBC",
+          "sBCp"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "ab12",
+        "from": "A",
+        "to": "B",
+        "label": "12",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc15",
+        "from": "B",
+        "to": "C",
+        "label": "15",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "acp9",
+        "from": "A",
+        "to": "Cp",
+        "label": "9",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "dcp6",
+        "from": "D",
+        "to": "Cp",
+        "label": "6",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "접은 직사각형에서 생긴 직각삼각형",
+  "accessibilityDescription": "직사각형 ABCD를 BE로 접으면 C가 AD 위의 C프라임에 놓이며 BC와 BC프라임이 같고 AC프라임은 9, DC프라임은 6이다.",
+  "sourceConditions": [
+    {
+      "id": "rectangle",
+      "condition": "ABCD는 직사각형이다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]"
+      ],
+      "sourceQuote": "m}$인 직사각형 $ABCD$에서 변 $CD$ 위의 점 $E$"
+    },
+    {
+      "id": "lengths",
+      "condition": "AB=12, BC=15이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ],
+      "sourceQuote": "line{AB} = 12\\text{ cm}$, $\\overli"
+    },
+    {
+      "id": "fold",
+      "condition": "BE를 접는 선으로 C가 C프라임에 겹친다.",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "planeMarks.equalLengths[0]"
+      ],
+      "sourceQuote": "E}$를 접는 선으로 하여 꼭짓점 $C$가 변 $AD$ 위의 "
+    },
+    {
+      "id": "derived",
+      "condition": "AC프라임=9, DC프라임=6이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ],
+      "sourceQuote": "AC'} = 9\\text{ cm}$ $\\therefore \\o"
+    }
+  ],
+  "newVisualInformation": [
+    "접는 선 BE에 관하여 원래 꼭짓점 C와 접힌 점 C프라임을 보여 주고 대응 선분 BC와 BC프라임에 같은 길이 표식을 넣는다.",
+    "직각삼각형 ABC프라임의 9,12,15와 잔여 부분 DC프라임 6을 길이 표시로 보여 준다."
+  ],
+  "pointNames": {
+    "Cp": "C'"
+  }
+}

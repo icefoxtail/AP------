@@ -563,7 +563,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-021",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_이수중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/20_이수중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "큰 직사각형을 x 제곱인 영역, 4x인 영역, 6x인 영역, 24인 영역으로 나눴다. 가로는 x와 4, 세로는 x와 6으로 나뉘고, 넓이가 x인 두 영역의 타일 개수는 각각 4와 6이다.",
+    "solutionImageCaption": "해설: 24를 4×6으로 나누면 직사각형은 (x+4)(x+6)이고 넓이 x인 타일은 4+6개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_이수중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -891,7 +896,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_이수중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "원래 세로 y, 가로 y+6인 직사각형에서 네 귀퉁이 2센티미터 정사각형을 제거한 전개도다. 모서리 네 접는 선은 점선이다. 남은 밑면의 가로는 y+2, 세로는 y-4로 치수선에 표시하고 접는 높이는 2센티미터이다.",
+    "solutionImageCaption": "해설: 네 귀퉁이에서 2cm를 잘라낸 종이 전개도의 밑면 변은 y+2와 y−4, 상자 높이는 2cm.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_이수중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

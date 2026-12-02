@@ -6,6 +6,7 @@ const vm = require('vm');
 const root = path.resolve(__dirname, '..');
 const engine = fs.readFileSync(path.join(root, 'archive', 'engine.html'), 'utf8');
 const mixedEngine = fs.readFileSync(path.join(root, 'archive', 'mixed_engine.html'), 'utf8');
+const sharedSolutionCss = fs.readFileSync(path.join(root, 'archive', 'css', 'solution-shared.css'), 'utf8');
 const wrongPrintEngine = fs.readFileSync(path.join(root, 'apmath', 'wrong_print_engine.html'), 'utf8');
 const audit = fs.readFileSync(path.join(root, '.codex', 'skills', 'apmath-archive-exams', 'scripts', 'audit_archive_batch.mjs'), 'utf8');
 const layout = fs.readFileSync(path.join(root, '.codex', 'skills', 'apmath-archive-exams', 'references', 'archive-layout.md'), 'utf8');
@@ -135,7 +136,10 @@ for (const [name, source] of [['engine', engine], ['mixed engine', mixedEngine]]
   assert.match(source, /box\.dataset\.solutionHtml = solutionHtml;/, `${name} should retain only solution text as split input`);
   assert.match(source, /<div class="sol-ans">\[정답\][\s\S]{0,240}\$\{solutionImageHtml\}[\s\S]{0,240}<div class="sol-exp">\$\{solutionHtml\}<\/div>/, `${name} should install executable renderer output in answer-image-body order`);
   assert.doesNotMatch(source, /formatSolutionHtml\((?:solutionText|solText)\) \+ renderSolutionImageHTML\(q\)/, `${name} should not append a solution image after solution text`);
-  assert.match(source, /\.sol-image-wrap img/, `${name} should constrain solution images in print layout`);
+  assert.match(source, /<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']css\/solution-shared\.css(?:\?[^"']*)?["'])[^>]*>/i,
+    `${name} should load the shared solution stylesheet`);
+  assert.match(sharedSolutionCss, /\.sol-image-wrap\s+img\s*\{(?=[^}]*\bmax-width\s*:\s*100%)(?=[^}]*\bmax-height\s*:\s*180px)[^}]*\}/,
+    `${name} should constrain solution image width and height`);
 }
 
 const wrongPrintRenderer = executeFunctions(wrongPrintEngine, [
@@ -186,7 +190,7 @@ assert.match(wrongPrintEngine, /\.sol-image-wrap img/, 'wrong print should const
 // column, and this CSS is the fallback if that script does not run (also matches the data: SVG the figure engine
 // probes with). Raster solution images (png/jpg) keep their old caps because enlarging them blurs. These pins fail
 // if an SVG cap is brought back or a raster cap is loosened.
-for (const [name, source] of [['engine', engine], ['mixed engine', mixedEngine], ['wrong print engine', wrongPrintEngine]]) {
+for (const [name, source] of [['engine', sharedSolutionCss + engine], ['mixed engine', sharedSolutionCss + mixedEngine], ['wrong print engine', wrongPrintEngine]]) {
   const svgRule = source.match(/\.sol-image-wrap:is\(\.image-small, \.image-medium, \.image-large, \.image-full\):not\(\.layout-fullwidth\) img:is\(\[src\$="\.svg" i\], \[src\*="\.svg\?" i\], \[src\*="\.svg#" i\], \[src\^="data:image\/svg\+xml" i\]\) \{([^}]*)\}/);
   assert(svgRule, `${name} should lift the small/medium/large cap for .svg solution images`);
   assert.match(svgRule[1], /max-width:\s*90%/, `${name} svg solution images should stay at 90% of the column width, centered with margin`);

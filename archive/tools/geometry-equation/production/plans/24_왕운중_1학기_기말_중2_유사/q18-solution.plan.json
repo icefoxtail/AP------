@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      13,
+      -1,
+      16
+    ],
+    "curves": [
+      {
+        "id": "brother",
+        "kind": "LINE",
+        "coefficients": [
+          "-10",
+          "5/2"
+        ],
+        "domain": [
+          "4",
+          "10"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      },
+      {
+        "id": "sibling",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5/4"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "g",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "10",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "10",
+          "y": "15",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "12",
+          "y": "15",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "park",
+          "slope": "0",
+          "intercept": "15",
+          "style": "DASHED"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "시간(분)",
+      "y": "거리(100m)"
+    }
+  },
+  "caption": "동생 출발 기준 시간과 거리: 만남 8분, 동생 도착 12분",
+  "accessibilityDescription": "세로축의 1은 100m이다. 형은 4분에 출발해 10분에 도착하고, 동생은 0분에 출발하여 8분에 형과 만나 12분에 공원에 도착한다.",
+  "sourceConditions": [
+    {
+      "id": "brother",
+      "condition": "형의 이동 구간 4~10분, 속력 250m/분",
+      "sourceQuote": "형은 출발한 지 $6$분 만에 공원에 도착하였다. 형과 동생이 집",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[2]"
+      ]
+    },
+    {
+      "id": "meet",
+      "condition": "8분 후 1000m에서 만남",
+      "sourceQuote": "집에서 $1000\\text{ m}$ 떨어진 지점에서 만났다면, 동",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "sibling",
+      "condition": "동생의 일정 속력 이동 및 도착",
+      "sourceQuote": "동생의 속력과 총 소요 시간:  \n동생은 출발한 지 $8$분 만에",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[3]",
+        "graphPlan.overlays.lines[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 형의 이동 그래프에 동생의 이동선과 도착 시점을 추가한다. 거리축은 100m 단위로 명시한다."
+  ]
+}

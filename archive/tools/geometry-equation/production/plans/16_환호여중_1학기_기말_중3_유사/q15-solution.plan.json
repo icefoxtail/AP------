@@ -1,0 +1,61 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      2,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점이 x축 음의 부분에 있고 위로 열려 a>0,p>0임을 확인한다.",
+  "accessibilityDescription": "기존 문제 그림과 같은 개형의 대표 포물선이 왼쪽 x축에 접한다.",
+  "sourceQuote": "이차함수 $y = a(x + p)^2$의 그래프가 다음 그림과 같을 때, $a, p$의 부호는? [4점]",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: f(x)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점이 x축 음의 부분에 있고 위로 열려 a>0,p>0임을 확인한다."
+  ]
+}

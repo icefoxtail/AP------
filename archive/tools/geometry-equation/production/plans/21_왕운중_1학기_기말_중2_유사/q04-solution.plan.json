@@ -1,0 +1,60 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "140/11",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "within": 1,
+        "points": [
+          {
+            "id": "P0",
+            "value": "12",
+            "hideName": true
+          },
+          {
+            "id": "P1",
+            "value": "13",
+            "hideName": true
+          },
+          {
+            "id": "P2",
+            "value": "14",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "월정액이 유리한 횟수",
+  "accessibilityDescription": "140/11보다 큰 자연수 중 최소는 13이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "엄격한 부등식",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "1100x > 14000$  \n$x > \\dfrac{140}{"
+    },
+    {
+      "id": "c2",
+      "condition": "자연수 경계",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "13$편 이상 볼 때 월정액이 더 유리하다.  \n따라서 정답은"
+    }
+  ],
+  "newVisualInformation": [
+    "140/11보다 큰 자연수 중 최소는 13이다."
+  ]
+}

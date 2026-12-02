@@ -1,0 +1,49 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "12"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "-12"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "C", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "12"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "L", "op": "MIDPOINT", "inputs": ["B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "M", "op": "MIDPOINT", "inputs": ["C", "A"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "N", "op": "MIDPOINT", "inputs": ["A", "B"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "P", "op": "MIDPOINT", "inputs": ["A", "L"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "G", "op": "CENTROID", "inputs": ["A", "B", "C"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "L", "M", "N", "P", "G"],
+  "displayLines": [], "displayCircles": [],
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]}, {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]}, {"id": "sAP", "refs": ["A", "P"], "emphasis": "BOLD"},
+    {"id": "sPG", "refs": ["P", "G"], "emphasis": "BOLD"},
+    {"id": "sGL", "refs": ["G", "L"], "emphasis": "BOLD"},
+    {"id": "sMN", "refs": ["M", "N"]}, {"id": "sMG", "refs": ["M", "G"]},
+    {"id": "sGN", "refs": ["G", "N"]}, {"id": "sGB", "refs": ["G", "B"]},
+    {"id": "sGC", "refs": ["G", "C"]}
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {"id": "lenAP", "ownerSegment": "sAP", "text": "3k"},
+      {"id": "lenPG", "ownerSegment": "sPG", "text": "k"},
+      {"id": "lenGL", "ownerSegment": "sGL", "text": "2k"}
+    ]
+  },
+  "coordinateCanvas": {"width": 720, "height": 520},
+  "caption": "M,N은 중점이라 P가 AL의 중점이고, G는 무게중심이다. AP:PG:GL=3:1:2이며 AMN:MGN:GBC의 넓이비는 3:1:4이다.",
+  "accessibilityDescription": "삼각형 ABC의 세 중점 L M N과 중선 AL 위의 점 P, 무게중심 G가 표시되어 있다. AP, PG, GL은 차례로 3k, k, 2k이고 세 삼각형의 넓이비는 3 대 1 대 4이다.",
+  "sourceQuote": "중선 $AL$과 선분 $MN$의 교점을 $P$",
+  "sourceConditions": [
+    {"id": "midpoints", "condition": "L, M, N은 각각 BC, CA, AB의 중점", "mappedTo": ["mathPlan.nodes[3]", "mathPlan.nodes[4]", "mathPlan.nodes[5]"]},
+    {"id": "intersection", "condition": "P는 AL과 MN의 교점(동시에 AL 중점)", "mappedTo": "mathPlan.nodes[6]"},
+    {"id": "centroid", "condition": "G는 ABC의 무게중심", "mappedTo": "mathPlan.nodes[7]"},
+    {"id": "ratio", "condition": "AP:PG:GL=3:1:2", "mappedTo": ["planeMarks.expressionLabels[0]", "planeMarks.expressionLabels[1]", "planeMarks.expressionLabels[2]"]}
+  ],
+  "newVisualInformation": [
+    "중선 위에 A-P-G-L 순서로 놓이는 네 점과 AP:PG:GL=3:1:2의 분할을 직접 보여 준다.",
+    "AMN, MGN, GBC의 각 높이·밑변을 비교해 넓이비 3:1:4를 읽을 수 있게 한다."
+  ]
+}

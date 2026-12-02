@@ -1,0 +1,63 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "전체 5×5×5"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 5,
+              "depth": 5
+            },
+            "height": 5,
+            "names": "........"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "내부 3×3×3"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "RECT",
+              "width": 3,
+              "depth": 3
+            },
+            "height": 3,
+            "names": "........"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "겉면에 색칠한 큰 정육면체와 겉면에 닿지 않는 내부 정육면체 비교",
+  "accessibilityDescription": "한 변에 작은 정육면체 다섯 개가 놓인 전체 정육면체와 내부 세 개 폭의 정육면체를 비교한다.",
+  "sourceQuote": "색칠된 면이 정확히 한 면인 쌓기나무는 각 겉면의 가운데 $3",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "큰 정육면체는 5×5×5=125개",
+      "mappedTo": "panels"
+    },
+    {
+      "id": "s2",
+      "condition": "색칠되지 않은 내부의 쌓기나무는 (5−2)^3=27개",
+      "mappedTo": "panels"
+    }
+  ],
+  "newVisualInformation": [
+    "전체 5칸 큐브와 바깥 한 겹을 제외한 3칸 큐브를 비교(칸별 분해·면 개수 1/2/3은 엔진 표현 범위 밖이므로 설명 글로 유지)"
+  ]
+}

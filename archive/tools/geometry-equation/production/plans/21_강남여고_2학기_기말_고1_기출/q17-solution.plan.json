@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -9,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "1",
+          "0"
+        ],
+        "denominator": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "1",
+          "5"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "BLUE",
+        "label": "y=1/(x-1)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=-4*x"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3/2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "3/2",
+          "y": "-6",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q",
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "등호가 성립하는 a=3/2에서 P와 Q의 세로 길이는 8이다.",
+  "accessibilityDescription": "두 그래프의 x좌표가 3/2인 점을 세로 선분으로 연결한다. 위쪽 점의 높이는 2, 아래쪽 점의 높이는 -6이다.",
+  "sourceQuote": "등호는 $2t-1=0$",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a>1에서 P는 y=1/(x-1), Q는 y=-4x 위에 있다.",
+      "mappedTo": [
+        "graphPlan.curves[0].numerator",
+        "graphPlan.curves[0].denominator",
+        "graphPlan.curves[0].domain",
+        "graphPlan.curves[1].coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "등호 t=1/2 즉 a=3/2에서 P=(3/2,2), Q=(3/2,-6)이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 대표 세로 길이 그림을 보존하고, 실제 등호 성립점에서 최소 길이 8을 정확한 좌표와 선분 길이로 보여 준다."
+  ]
+}

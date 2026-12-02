@@ -1,0 +1,60 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "-8",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -1,
+      5,
+      -10,
+      11
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": -8
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": []
+    }
+  },
+  "caption": "해설: 두 근 2, 8로 정한 이차함수의 꼭짓점은 (2,-8)이다.",
+  "accessibilityDescription": "위로 열리는 포물선의 최솟점 V(2,-8)과 좌표축을 보여 준다.",
+  "sourceQuote": "꼭짓점의 좌표를 구하면?",
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "방정식의 두 근 a=2, b=8",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "이차함수 y=2x²-8x의 꼭짓점 (2,-8)",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "포물선의 꼭짓점 위치와 y=-8인 최솟값"
+  ]
+}

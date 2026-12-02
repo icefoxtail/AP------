@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-6",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "3",
+        "y": "-4"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "5",
+          "unnamed": false,
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "1",
+          "y": "0",
+          "unnamed": false,
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "위로 열린 포물선과 꼭짓점, y축·x축 교점의 좌표를 표시한 해설 그림이다.",
+  "accessibilityDescription": "위로 열린 포물선에서 꼭짓점과 y축·x축 교점의 좌표 표식을 확인한다.",
+  "newVisualInformation": [
+    "위로 열린 포물선의 꼭짓점과 y축·x축 교점 좌표 표기"
+  ],
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 그래프에서 확인한 포물선의 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "원문 그래프의 꼭짓점 (3,−4)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "그래프의 y축 교점 Y(0,5)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "point2",
+      "condition": "그래프의 x축 교점 T(1,0)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 다음 그림과 같을 때, $a + b"
+}

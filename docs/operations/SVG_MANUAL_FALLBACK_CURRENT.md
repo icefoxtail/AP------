@@ -1,0 +1,35 @@
+# 수동 SVG 폴백 현행 장부 — 엔진 기능 보완 대기
+
+> 사용자 결정 2026-12-02. 학생용 그림이 실제로 준비된 것과 엔진 capability가 구현된 것은 별개의 축이다. `MANUAL_ACTIVE_ENGINE_PENDING`은 수동 SVG가 존재·연결됐고 엔진 구현은 아직 필요하다는 뜻이다. 일괄 엔진 교체를 지시하지 않는다. 제작·스타일·검증 규칙: [수동 SVG 폴백 가이드](../agents/manual-svg-fallback.md).
+
+## 경로 규칙
+
+아래 표의 `N`은 유사시험지 번호 `1`·`2`·`3`, `QQ`는 `06`·`09`·`18`이다.
+
+- JS: `archive/exams/similar/middle/m3/2final/26_왕운중_2학기_기말_중3_유사N.js`
+- 플랜: `archive/exams/similar/middle/m3/2final/26_왕운중_2학기_기말_중3_유사N_plans/qQQ-problem.plan.json`
+- 학생 발문 SVG: `archive/assets/images/26_왕운중_2학기_기말_중3_유사N/qQQ-problem.svg`
+- SVG 마커: `data-manual-exception="wangun-m3-2final-20261202"` (`data-manual-polish="20261202-v2"`는 후속 미관 교정 버전 표식).
+- 현재 플랜: 9건 전부 `ENGINE_CAPABILITY_PENDING` 및 `neededCapability` 필드 존재. **플랜 상태를 임의로 PASS로 고치지 않는다.**
+
+## 현재 9축
+
+| 시험지 | 축 | 대기 중인 엔진 기능 | 학생 그림 | 상태 |
+| --- | --- | --- | --- | --- |
+| 유사1 | Q06-P | 시계 문자판 숫자 1~12·시침·분침·원주 위 점 | `q06-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사1 | Q09-P | L자형 직각자 폭·90° 도구와 2단계 회전 활동 패널 | `q09-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사1 | Q18-P | 양궁 표적 A/B 각 9발·2개 히스토그램 동시 배치 | `q18-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사2 | Q06-P | 시계 문자판 숫자 1~12·시침·분침·원주 위 점 | `q06-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사2 | Q09-P | L자형 직각자 폭·90° 도구와 2단계 회전 활동 패널 | `q09-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사2 | Q18-P | 사격 표적 A/B 각 9발·2개 히스토그램 동시 배치 | `q18-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사3 | Q06-P | 시계 문자판 숫자 1~12·시침·분침·원주 위 점 | `q06-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사3 | Q09-P | L자형 직각자 폭·90° 도구와 2단계 회전 활동 패널 | `q09-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+| 유사3 | Q18-P | 다트 표적 A/B 각 9발·2개 히스토그램 동시 배치 | `q18-problem.svg` | `MANUAL_ACTIVE_ENGINE_PENDING` |
+
+## 검증·병합 이력과 다음 행동
+
+- 학생용 수동 SVG 신규 생성·JS 연결: [PR #4106](https://github.com/icefoxtail/AP------/pull/4106), 병합 `85ba1f21f366e81cebe5c59f0528d62a028b1c2f`.
+- 디자인 보완(시계 숫자·직각자 패널 제목·히스토그램 인접 막대): [PR #4107](https://github.com/icefoxtail/AP------/pull/4107), 병합 `09ea61c06fd33373d6639bf4e25bac934b2d16f5`.
+- 2026-12-02 정적 수학·SVG XML·PNG 렌더·3종 시각 비교: 9/9 확인. **R2/Pages 실제 학생 배포 및 Chromium 학생 화면: NOT_VERIFIED**, 원격 CI: `CI_DEFERRED`(기존 PR 수행 당시).
+- 엔진 작업자는 기능 종류 3개로 묶어 예제 plan·테스트·골든 게이트를 추가한다. 엔진 그림의 P/S 수학 패리티와 모바일·인쇄 품질이 수동 그림 이상임을 확인한 다음 실제 학생 참조를 교체한다.
+- 교체 완료 시 해당 행의 상태를 `ENGINE_REPLACED`로 바꾸고 엔진 capability, 교체 PR·병합 SHA 및 자산 Readback을 함께 적는다. 그 전에는 SVG 파일과 JS 연결을 보존한다.

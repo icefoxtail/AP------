@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -10,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-8",
+          "3/2"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=3x/2-8",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-8",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "-8",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "length": true,
+          "dashed": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 4, 세로 6의 기울기 삼각형",
+  "accessibilityDescription": "주어진 두 점 사이의 가로 변화량은 4, 세로 변화량은 6이고 기울기는 3/2이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 주어진 점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(0, -8)$, $(4, -2)$를 지나는 직선의 "
+    },
+    {
+      "id": "rise",
+      "condition": "기울기 6/4",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.segments"
+      ],
+      "sourceQuote": "\\dfrac{-2-(-8)}{4-0} = \\dfrac{6}{4"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 두 점 그림에 변화량 보조선과 길이를 추가한다."
+  ]
+}

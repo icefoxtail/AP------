@@ -1,0 +1,138 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -1,
+      24
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "9"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=9x^2"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=16"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-4/3",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "4/3",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "16",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CD",
+          "from": "C",
+          "to": "D"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "수평선 y=16에서 A,B,C,D가 8/3씩 떨어지는 사실을 좌표와 선분으로 확인한다.",
+  "accessibilityDescription": "y=16에서 두 포물선의 네 교점은 −4, −4/3, 4/3, 4이고 각 간격은 동일하다.",
+  "sourceQuote": "아래 그림과 같이 직선 $y = 16$이 두 이차함수 $y = x^2$, $y = ax^2$의 그래프와 만나는 네 점을 각각 $\\",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=9x^2",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "curve-h",
+      "condition": "식과 개형: y=16",
+      "mappedTo": "graphPlan.curves[2]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "점 사이 연결 및 문제의 도형 구조",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "수평선 y=16에서 A,B,C,D가 8/3씩 떨어지는 사실을 좌표와 선분으로 확인한다."
+  ]
+}

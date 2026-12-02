@@ -1,0 +1,35 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "정의역",
+        "color": "BLUE",
+        "integerPoints": true,
+        "pieces": [
+          { "lo": { "value": "1", "state": "OPEN" }, "hi": { "value": "7", "state": "OPEN" } },
+          { "lo": { "value": "7", "state": "OPEN" }, "hi": { "value": "8", "state": "OPEN" } }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "로그의 정의역과 정수 후보" },
+  "caption": "진수 조건과 밑 조건의 공통 범위는 1<x<8에서 x=7을 제외한다. 정수 후보는 2, 3, 4, 5, 6이다.",
+  "accessibilityDescription": "수직선 위 1과 7, 8은 열린 경계이며, 1과 7 사이의 정수 2부터 6까지가 조건을 만족한다.",
+  "sourceConditions": [
+    {
+      "id": "domain",
+      "sourceQuote": "두 조건을 합치면 $1<x<8$이고 $x\\ne7$이다.",
+      "condition": "진수 (x-1)(9-x)>0, 밑 8-x>0 및 8-x≠1의 교집합은 (1,7)∪(7,8)",
+      "mappedTo": ["numberLine.rows[0].pieces"]
+    },
+    {
+      "id": "integers",
+      "condition": "가능한 정수는 x=2,3,4,5,6",
+      "mappedTo": ["numberLine.rows[0].integerPoints"]
+    }
+  ],
+  "newVisualInformation": ["열린 경계 x=7을 빼면서 가능한 정수점 다섯 개를 동시에 확인한다."]
+}

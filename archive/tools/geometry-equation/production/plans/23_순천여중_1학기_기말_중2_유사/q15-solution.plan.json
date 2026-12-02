@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -4,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=x/2-2",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "-2",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 4, 세로 2의 기울기 삼각형",
+  "accessibilityDescription": "두 주어진 점 사이에서 x가 4 증가할 때 y가 2 증가한다. 기울기는 1/2이고 y절편은 -2이다.",
+  "sourceConditions": [
+    {
+      "id": "points",
+      "condition": "두 주어진 절편",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(0, -2)$, $(4, 0)$을 지나는 직선을 그래프"
+    },
+    {
+      "id": "slope",
+      "condition": "가로 4와 세로 2",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
+      ],
+      "sourceQuote": "기울기는 $\\dfrac{0-(-2)}{4-0} = \\dfrac{2"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 두 점 그림에 변화량 보조선을 추가한다."
+  ]
+}

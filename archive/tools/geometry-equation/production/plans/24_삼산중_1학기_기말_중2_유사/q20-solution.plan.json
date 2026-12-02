@@ -1,0 +1,145 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      10,
+      -2,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=4-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2/3",
+          "2/3"
+        ],
+        "domain": [
+          "-4",
+          "10"
+        ],
+        "label": "y=2x/3+2/3",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "0"
+        ],
+        "domain": [
+          "-4",
+          "10"
+        ],
+        "label": "y=6",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "8",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "T",
+          "x": "2",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "6",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B",
+          "length": true
+        },
+        {
+          "id": "height",
+          "from": "T",
+          "to": "H",
+          "dashed": true,
+          "length": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "T"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "수평 밑변 10과 수직 높이 4",
+  "accessibilityDescription": "세 교점 (-2,6), (8,6), (2,2)과 높이의 발을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "세 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]"
+      ],
+      "sourceQuote": "점 $(-2, 6)$을 지나고 $x$축에 평행한 직선과 두 직선 "
+    },
+    {
+      "id": "area",
+      "condition": "밑변10, 높이4",
+      "mappedTo": [
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.overlays.polygons[0]"
+      ],
+      "sourceQuote": "세 직선이 이루는 삼각형의 밑변의 길이는 $8-(-2)=10$, "
+    }
+  ],
+  "newVisualInformation": [
+    "세 교점과 밑변·높이 추가"
+  ]
+}

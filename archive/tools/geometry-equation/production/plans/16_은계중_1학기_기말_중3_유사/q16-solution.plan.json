@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-8", "2", "1"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-5, 3], "viewport": [-5, 3, -11, 4],
+    "requiredPoints": [{"id": "A", "x": -4, "y": 0}, {"id": "B", "x": 2, "y": 0}, {"id": "V", "x": -1, "y": -9}],
+    "axisTickValues": {"x": [-4, -1, 2], "y": [-9]}
+  },
+  "caption": "해설: x절편 -4와 2의 간격 6, 꼭짓점 (-1,-9).",
+  "accessibilityDescription": "포물선은 A(-4,0), B(2,0)를 지나며 x=-1의 대칭축을 가진다. 최솟값은 -9이다.",
+  "sourceQuote": "이차함수 $y = x^2 + 2x + a$의 그래프",
+  "sourceConditions": [
+    {"id": "roots", "condition": "AB=6, 축 x=-1 → 교점 -4와 2", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]"]},
+    {"id": "vertex", "condition": "a=-8, 최솟값 a-1=-9", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[2]"]}
+  ],
+  "newVisualInformation": ["대칭축에서 양쪽 x절편까지 거리 3, 꼭짓점 최솟값"]
+}

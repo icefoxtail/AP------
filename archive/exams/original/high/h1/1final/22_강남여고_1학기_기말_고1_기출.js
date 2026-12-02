@@ -583,7 +583,12 @@ window.questionBank = [
     "answer": "②",
     "solution": "직선 $3x+y=4$를 $x$축 대칭하면 $y$의 부호가 바뀌어\n$l:3x-y=4$이다.\n\n원 $(x-3)^2+(y+k)^2=5$의 중심은 $(3,-k)$이다. 원점 대칭 후 중심은 $(-3,k)$이다.\n\n직선이 원의 넓이를 이등분하려면 원의 중심을 지나야 한다.\n$3(-3)-k=4$\n$-9-k=4$\n$k=-13$\n\n따라서 정답은 ②이다.",
     "decisiveStep": "원점 대칭 뒤 중심은 (-3,k)이고, 이 점이 x축 대칭된 직선 위에 있어야 한다.",
-    "primaryMethod": "직선과 원을 각각 대칭이동한 후 중심 통과 조건을 쓴다"
+    "primaryMethod": "직선과 원을 각각 대칭이동한 후 중심 통과 조건을 쓴다",
+    "solutionImage": "assets/images/22_강남여고_1학기_기말_고1_기출/q12-solution.svg",
+    "solutionImageAlt": "반지름이 루트 5인 원의 중심 C를 직선 l이 통과한다. 직선은 원의 중심을 지나 양쪽에 같은 넓이를 남긴다.",
+    "solutionImageCaption": "반사된 원의 중심 C(-3,-13)을 반사된 직선 l이 지나 원의 넓이를 둘로 나눈다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_강남여고_1학기_기말_고1_기출/q12-solution.plan.json"
   },
   {
     "id": 13,

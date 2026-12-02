@@ -1,0 +1,43 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "최댓값 조건",
+        "pieces": [{"lo": {"value": "3", "state": "CLOSED"}, "hi": null}]
+      },
+      {
+        "kind": "SET",
+        "label": "최솟값 조건",
+        "pieces": [{"lo": null, "hi": {"value": "6", "state": "CLOSED"}}]
+      },
+      {"kind": "RESULT", "label": "공통 범위"}
+    ]
+  },
+  "numberLineCaption": {"text": "두 극값 조건의 공통 범위"},
+  "caption": "최댓값 10을 얻으려면 k≥3, 최솟값 −8을 유지하려면 k≤6이다. 두 범위가 겹치는 3≤k≤6에서 α+β=9이다.",
+  "accessibilityDescription": "첫째 줄은 k≥3, 둘째 줄은 k≤6이며, 세 번째 줄은 양 끝 3과 6을 포함하는 공통 구간을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "vertex-in-domain",
+      "condition": "꼭짓점 x=3을 구간 [0,k]에 포함하여 최댓값 10을 얻으므로 k≥3",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "right-end-minimum",
+      "condition": "y(k)≥−8, 즉 −2k(k−6)≥0 및 k≥0이므로 k≤6",
+      "mappedTo": ["numberLine.rows[1].pieces[0].lo", "numberLine.rows[1].pieces[0].hi"]
+    },
+    {
+      "id": "both-extrema",
+      "condition": "두 조건의 교집합은 3≤k≤6이고 양 끝값도 포함한다",
+      "mappedTo": ["numberLine.rows[0]", "numberLine.rows[1]", "numberLine.rows[2]"]
+    }
+  ],
+  "newVisualInformation": [
+    "대표값 k=4의 기존 포물선과 별도로, 꼭짓점 포함 조건과 오른쪽 끝 최솟값 조건을 같은 수직선 눈금에서 비교한다.",
+    "3과 6의 닫힌 끝점을 포함하는 공통 구간을 RESULT 줄에서 엔진이 계산하여 표시한다."
+  ]
+}

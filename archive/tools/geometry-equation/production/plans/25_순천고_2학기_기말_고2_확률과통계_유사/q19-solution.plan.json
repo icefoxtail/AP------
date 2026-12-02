@@ -1,53 +1,126 @@
 {
-  "capability": "stat-chart-figure-v1",
-  "chart": {
-    "kind": "NORMAL_CURVE",
-    "curves": [
-      {
-        "id": "X",
-        "mean": "80",
-        "sd": "4",
-        "label": "X"
-      }
-    ],
-    "ticks": [
-      "74",
-      "80",
-      "88"
-    ],
-    "zAxis": true,
-    "shades": [
-      {
-        "curve": "X",
-        "from": null,
-        "to": "74",
-        "tone": 1
-      },
-      {
-        "curve": "X",
-        "from": "74",
-        "to": "88",
-        "tone": 2
-      }
-    ],
-    "areaLabels": [
-      {
-        "shade": 0,
-        "text": "0.0668",
-        "source": "TABLE"
-      }
-    ]
-  },
-  "caption": "표본평균 Y~N(80,4²)의 x=74 왼쪽 꼬리와 x=88까지의 누적 면적",
-  "accessibilityDescription": "표본평균 Y~N(80,4²)의 x=74 왼쪽 꼬리와 x=88까지의 누적 면적",
-  "sourceConditions": [
+  "capability": "composite-panels-v1",
+  "panels": [
     {
-      "id": "c1",
-      "condition": "P(Xbar≤53)=0.9332에서 P(Ybar≤74)=0.0668, σ(Ybar)=4, P(Ybar≤88)=0.9772.",
-      "mappedTo": "chart"
+      "caption": {
+        "text": "표본평균 X"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "X",
+              "mean": "50",
+              "sd": "2",
+              "label": "표본평균 X"
+            }
+          ],
+          "ticks": [
+            "50",
+            "53"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": null,
+              "to": "53",
+              "color": "BLUE"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5+0.4332"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "표본평균 Y"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "Y",
+              "mean": "80",
+              "sd": "4",
+              "label": "표본평균 Y"
+            }
+          ],
+          "ticks": [
+            "74",
+            "80",
+            "88"
+          ],
+          "zAxis": true,
+          "shades": [
+            {
+              "from": null,
+              "to": "74",
+              "color": "BLUE"
+            },
+            {
+              "from": "74",
+              "to": "80",
+              "color": "WARM"
+            },
+            {
+              "from": "80",
+              "to": "88",
+              "color": "GREEN"
+            }
+          ],
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.5-0.4332"
+            },
+            {
+              "shade": 1,
+              "text": "0.4332"
+            },
+            {
+              "shade": 2,
+              "text": "0.4772"
+            }
+          ]
+        }
+      }
     }
   ],
+  "sourceQuote": "\\mathrm{P}(\\overline{X}\\le53)+\\mathr",
+  "caption": "표본평균 X의 53 이하 누적확률 0.9332와 표본평균 Y의 74 이하 0.0668 및 88 이하 목표 누적영역을 분리한다.",
+  "accessibilityDescription": "표본평균 X의 53 이하 누적확률 0.9332와 표본평균 Y의 74 이하 0.0668 및 88 이하 목표 누적영역을 분리한다.",
   "newVisualInformation": [
-    "x=74는 z=−1.5, x=88은 z=2인 평균 80 중심 분포"
+    "표본평균 X의 53 이하 누적확률 0.9332와 표본평균 Y의 74 이하 0.0668 및 88 이하 목표 누적영역을 분리한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q19c1",
+      "condition": "X 표본평균 N(50,2²), 53 이하 표 확률 .9332",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "q19c2",
+      "condition": "Y 표본평균 N(80,4²), 74 이하 .0668와 74~80,80~88; 누적 .9772",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
+    }
   ]
 }

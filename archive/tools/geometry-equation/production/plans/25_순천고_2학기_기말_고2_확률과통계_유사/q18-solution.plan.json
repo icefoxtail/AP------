@@ -4,10 +4,10 @@
     "kind": "NORMAL_CURVE",
     "curves": [
       {
-        "id": "X",
+        "id": "S",
         "mean": "1250",
         "sd": "30",
-        "label": "X"
+        "label": "S"
       }
     ],
     "ticks": [
@@ -18,16 +18,14 @@
     "zAxis": true,
     "shades": [
       {
-        "curve": "X",
         "from": "1205",
         "to": "1250",
-        "tone": 1
+        "color": "BLUE"
       },
       {
-        "curve": "X",
         "from": "1250",
         "to": "1280",
-        "tone": 2
+        "color": "WARM"
       }
     ],
     "areaLabels": [
@@ -43,16 +41,29 @@
       }
     ]
   },
-  "caption": "쿠키 25개 총무게 N(1250,30²)의 1205~1280g 범위에 해당하는 두 면적",
-  "accessibilityDescription": "쿠키 25개 총무게 N(1250,30²)의 1205~1280g 범위에 해당하는 두 면적",
+  "sourceQuote": "$1.205\\,\\mathrm{kg}$ 이상 $1.28\\,",
+  "caption": "상자 총무게 S~N(1250,30²)의 1205~1250g, 1250~1280g 두 면적을 분리한다.",
+  "accessibilityDescription": "상자 총무게 S~N(1250,30²)의 1205~1250g, 1250~1280g 두 면적을 분리한다.",
+  "newVisualInformation": [
+    "상자 총무게 S~N(1250,30²)의 1205~1250g, 1250~1280g 두 면적을 분리한다."
+  ],
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "S~N(1250,30²), 1205는 z=−1.5, 1280은 z=1; 표의 값 0.43,0.34.",
-      "mappedTo": "chart"
+      "id": "q18c1",
+      "condition": "쿠키 25개 합의 평균 1250g, 표준편차 30g",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q18c2",
+      "condition": "1205,1250,1280의 표준화와 각 면적 0.43,0.34",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels",
+        "chart.zAxis"
+      ]
     }
-  ],
-  "newVisualInformation": [
-    "독립 시행 확률 0.77의 기초가 되는 구간 두 부분"
   ]
 }

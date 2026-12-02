@@ -21,6 +21,9 @@ const metadataConsumers = [
   /^tests\/(?:problem-bank-meta|apms-result-clinic-uid-bridge\.|apmath-omr-result-identity\.|apms-clinic-uid-refresh\.)/,
 ];
 const registrationContracts = [
+  /^tests\/archive-m2s1-(?:current-definition|prerequisite-existing)-application\.test\.mjs$/,
+  /^tests\/archive-changed-uid-consumer-approval\.test\.mjs$/,
+  /^tests\/archive-reviewed-pack-version-lineage-companions\.test\.mjs$/,
   /^tests\/native-approved-renderer-(?:consumer|preservation|preview)\.test\.mjs$/,
   /^tests\/archive-(?:source-quality-holds|native-authority-correction)\.test\.mjs$/,
   /^tests\/archive-m2s1-original-source-error-hold\.test\.cjs$/,
@@ -44,7 +47,7 @@ const registrationContracts = [
 const outputConsumers = [
   // Common output modules serve originals, Generated, saved papers and APMS
   // print/preview handoffs. Keep their existing registered Archive regressions.
-  /^tests\/archive(?:2)?-/,
+  /^tests\/archive(?:2)?-(?!(?:changed-uid-consumer-approval|reviewed-pack-version-lineage-companions|m2s1-(?:current-definition|prerequisite-existing)-application)\.test\.mjs$)/,
   /^tests\/(?:render-authority-|mixed-render-authority-|clinic-render-authority-|common-render-|print-|equal-slot-)/,
   /^tests\/assessment-(?:archive-print-flow\.|mvp-archive-style\.|check-solution-link\.|result-items-storage\.|submit-qr-student-page-route\.|assignment-metadata-flow\.)/,
   /^tests\/apmath-(?:exam-pdf-artifacts\.|exam-assignment-identity\.|wrong-print-qr-solution-regression\.|clinic-print-assignment-visibility\.)/,
@@ -207,7 +210,7 @@ export function shardScopedCommands(commands, shard, durations) {
   return [...(shard.index === 1 ? syntax : []), ...(mine.length ? packages : []), ...mine];
 }
 
-export function runScopedTests({ root, scopeFile, expectedEventName, availableCommands, run = spawnSync, shard = null, onResult = () => {} }) {
+export function runScopedTests({ root, scopeFile, expectedEventName, availableCommands, run = spawnSync, shard = null, onResult = () => {}, reportOpen = false }) {
   const scope = readScope(scopeFile, root, expectedEventName);
   let commands = commandsForScope(scope, availableCommands, root);
   console.log(`CI scope: ${scope.mode}; ${scope.reason}. Excluded suites are NOT_APPLICABLE, not verified PASS.`);
@@ -233,30 +236,43 @@ export function runScopedTests({ root, scopeFile, expectedEventName, availableCo
   const failures = [];
   const failedDetail = {};
   const durationsMs = {};
-  const report = () => onResult({ passed: commands.length - failures.length, failed: failures, failedDetail, knownFailed: [], fixedKnown: [],
-    total: commands.length, fullTotal: totalCommands, durationsMs });
+  let completed = true;
+  let executed = 0;
+  const report = finished => onResult({ completed: completed && finished, passed: executed - failures.length, failed: failures, failedDetail, knownFailed: [], fixedKnown: [],
+    total: executed, fullTotal: totalCommands, durationsMs });
   for (const original of commands) {
     const args = original.at(-1) === '--scope' ? [...original, path.resolve(scopeFile)] : original;
     const registered = availableCommands?.find(command => JSON.stringify(command.args) === JSON.stringify(original));
     const timeout = registered?.timeout || (scope.groups?.length ? 60000 : 180000);
     const startedAt = Date.now();
     const result = run(process.execPath, args, { cwd: root, stdio: 'inherit', timeout });
+    executed++;
     durationsMs[filesInCommand(original)[0] || original.join(' ')] = Date.now() - startedAt;
+    if (result.error || result.signal || !Number.isInteger(result.status)) completed = false;
     if (result.error) console.error(result.error.message);
+    const name = original[0] === '--test' ? original[1] : original[0];
     if (result.error || result.status !== 0) {
-      const name = original[0] === '--test' ? original[1] : original[0];
       failures.push(name);
       // How it ended, for the CI open list (tools/ci/test-open-list.mjs). Output stays streamed, not captured.
       failedDetail[name] = { exit: result.error?.code === 'ETIMEDOUT' ? `timeout after ${Math.round(timeout / 1000)}s`
         : result.error ? `error ${result.error.code || result.error.message}` : result.signal ? `signal ${result.signal}` : `exit ${result.status}` };
     }
     if (isPackageCommand(original)) {
-      if (result.error || result.status !== 0) { report(); throw new Error('Scoped package preparation failed'); }
-      if (!packageShardsReady(root).ready) { report(); throw new Error('Scoped package preparation did not produce the indexed bytes'); }
+      if (result.error || result.status !== 0) { report(false); throw new Error('Scoped package preparation failed'); }
+      if (!packageShardsReady(root).ready) {
+        failures.push(name);
+        failedDetail[name] = { exit: 'generated package bytes did not match the index' };
+        report(false);
+        throw new Error('Scoped package preparation did not produce the indexed bytes');
+      }
     }
   }
   console.log(`Selected scope ${scope.mode}: ${commands.length - failures.length} passed / ${failures.length} failed (${commands.length} executed commands).`);
-  report();
-  if (failures.length) throw new Error('Scoped checks failed: ' + failures.join(', '));
+  const recorded = report(true);
+  if (reportOpen && !completed) throw new Error('Scoped test execution incomplete');
+  if (failures.length) {
+    if (!(reportOpen && recorded === true)) throw new Error('Scoped checks failed: ' + failures.join(', '));
+    for (const name of failures) console.log('OPEN ' + name);
+  }
   return true;
 }

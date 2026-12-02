@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -8,
+      26
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-5",
+          "18",
+          "-3"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=-3(x-3)^2+22"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "22",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: 최댓값 22와 제1사분면 꼭짓점 (3,22).",
+  "accessibilityDescription": "최댓값 22와 제1사분면 꼭짓점 (3,22).",
+  "sourceQuote": "$y = -3x^2 + 6kx - 5$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-3(x-3)^2+22의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최댓값 22와 제1사분면 꼭짓점 (3,22)"
+  ]
+}

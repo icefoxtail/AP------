@@ -1,14 +1,30 @@
 {
   "capability": "piecewise-polynomial-spike-v1",
-  "sourceQuote": "왼쪽 삼각형은 밑변이 $2$, 높이가 $f(0)=2a$이므로",
+  "sourceQuote": "P}(0\\le X\\le2)=3b$일 때, $a",
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "f(x)=a(2-x) (0<=x<=2), f(x)=(b/3)(x-2) (2<=x<=5)",
-      "mappedTo": "graphPlan"
+      "id": "q15c1",
+      "condition": "왼쪽 f=(2−x)/3, 오른쪽 f=2(x−2)/27; x=2에서 연속",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "q15c2",
+      "condition": "두 삼각형의 밑변과 높이, 넓이 2/3와 1/3",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues",
+        "graphPlan.regions",
+        "graphPlan.axisScale"
+      ]
     }
   ],
-  "newVisualInformation": "확률밀도함수 그래프가 만드는 두 삼각형(밑변 2와 3)과 각 영역의 넓이",
+  "newVisualInformation": [
+    "x=2에서 만나는 두 삼각형의 높이는 각각 2/3과 2/9, 밑변은 2와 3이다. 넓이는 2/3과 1/3이다."
+  ],
   "graphPlan": {
     "family": "piecewise-polynomial",
     "pieces": [
@@ -78,10 +94,20 @@
       }
     ],
     "axisTickValues": {
-      "x": [],
-      "y": []
+      "x": [
+        "2",
+        "5"
+      ],
+      "y": [
+        "2/9",
+        "2/3"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 6
     }
   },
-  "caption": "확률밀도함수의 그래프는 x=2를 경계로 왼쪽과 오른쪽에 삼각형 두 개를 이룬다.",
-  "accessibilityDescription": "확률밀도함수의 그래프는 x=2를 경계로 왼쪽과 오른쪽에 삼각형 두 개를 이룬다."
+  "caption": "x=2에서 만나는 두 삼각형의 높이는 각각 2/3과 2/9, 밑변은 2와 3이다. 넓이는 2/3과 1/3이다.",
+  "accessibilityDescription": "x=2에서 만나는 두 삼각형의 높이는 각각 2/3과 2/9, 밑변은 2와 3이다. 넓이는 2/3과 1/3이다."
 }

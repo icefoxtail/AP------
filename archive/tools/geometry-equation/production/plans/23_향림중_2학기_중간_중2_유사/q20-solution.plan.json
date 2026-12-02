@@ -1,0 +1,276 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "30",
+              "denominator": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "40",
+              "denominator": "7"
+            },
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "acde",
+        "count": 1,
+        "segments": [
+          "sAC",
+          "sDE"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "abc9",
+        "fill": "LIGHT",
+        "label": "9",
+        "labelName": "△ABC",
+        "unit": "cm^2",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ace12",
+        "fill": "BLUE",
+        "label": "12",
+        "labelName": "△ACE",
+        "unit": "cm^2",
+        "factRole": "CONCLUSION",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "C",
+              "E"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "넓이 차와 평행선에 따른 같은 높이",
+  "accessibilityDescription": "ABE의 넓이는 21, ABC의 넓이는 9이므로 ACE의 넓이는 12이며, AC와 DE가 평행하여 ACD의 넓이도 같다.",
+  "sourceConditions": [
+    {
+      "id": "onBE",
+      "condition": "C는 BE 위에 있다.",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]"
+      ],
+      "sourceQuote": "E$에서 변 $BE$ 위의 점 $C$와, 직선 $AC$에 평행"
+    },
+    {
+      "id": "areaGiven",
+      "condition": "ABE 넓이는 21, ABC 넓이는 9이다.",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]"
+      ],
+      "sourceQuote": "넓이})=21\\text{ cm}^2$, $(\\triangle "
+    },
+    {
+      "id": "parallel",
+      "condition": "AC와 DE가 평행하다.",
+      "mappedTo": [
+        "planeMarks.parallels[0]"
+      ],
+      "sourceQuote": "line{AC}\\parallel\\overline{DE}$, 점"
+    },
+    {
+      "id": "equalHeight",
+      "condition": "ACD와 ACE는 높이가 같다.",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "planeMarks.regions[1]"
+      ],
+      "sourceQuote": "CE$는 높이가 같다. $\\therefore (\\triangl"
+    }
+  ],
+  "newVisualInformation": [
+    "ABE를 ABC와 ACE의 겹치지 않는 두 영역으로 구분하고 9와 12를 보인다.",
+    "AC와 DE가 평행함을 화살표로 표시해 ACD와 ACE가 같은 밑변·높이를 공유함을 보인다."
+  ]
+}

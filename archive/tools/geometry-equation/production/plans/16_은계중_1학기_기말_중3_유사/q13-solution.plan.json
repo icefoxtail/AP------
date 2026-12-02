@@ -1,0 +1,16 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-2", "0", "1"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-3, 3], "viewport": [-3.5, 3.5, -3, 8],
+    "requiredPoints": [{"id": "V", "x": 0, "y": -2}],
+    "axisTickValues": {"x": [], "y": [-2]}
+  },
+  "caption": "해설용 대표 예시: a=-2, b=-1이면 y=x²-2; 원본 보기 ①의 실물 대조는 보류한다.",
+  "accessibilityDescription": "a와 b가 모두 음수인 한 예로 꼭짓점이 y축 음수 부분에 있고 위로 열린 포물선을 그렸다. 선택지 원그림을 복원한 것은 아니다.",
+  "sourceQuote": "이차함수 $y = -bx^2 + a$의 그래프",
+  "sourceConditions": [
+    {"id": "signs", "condition": "a<0,b<0이면 계수 -b>0, 꼭짓점 (0,a)는 y축 아래", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": ["계수 부호 조건에 부합하는 대표 포물선; 실제 다섯 선택지와의 대응을 주장하지 않음"]
+}

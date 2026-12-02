@@ -1,0 +1,26 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "variable": "t",
+    "rows": [{
+      "kind": "POINTS",
+      "label": "중선 AD",
+      "points": [
+        {"id": "A", "value": "0", "showValue": false},
+        {"id": "D", "value": "36", "showValue": false},
+        {"id": "G", "divides": {"from": "A", "to": "D", "ratio": ["2", "1"]}, "showValue": false},
+        {"id": "H", "value": "32", "showValue": false}
+      ]
+    }]
+  },
+  "pointNames": {"H": "G'"},
+  "caption": "길이 36인 중선에서 두 무게중심이 연속으로 2 대 1 내분하므로 두 무게중심 사이는 8이다.",
+  "accessibilityDescription": "선분 AD를 나타낸 수직선 위에서 G가 AD를 2대1로, G프라임이 GD를 2대1로 나누는 위치와 두 무게중심 사이 거리를 설명한다.",
+  "sourceConditions": [
+    {"id": "median", "condition": "AD=36", "mappedTo": "numberLine.rows[0].points[1].value"},
+    {"id": "first_centroid", "condition": "AG:GD=2:1", "mappedTo": "numberLine.rows[0].points[2].divides"},
+    {"id": "second_centroid", "condition": "GG':G'D=2:1이므로 AD의 좌표 기준 G'=32", "mappedTo": "numberLine.rows[0].points[3].value"}
+  ],
+  "newVisualInformation": ["두 번의 2대1 내분을 같은 중선 위에서 이어 보여 GD=12, GG′=8인 관계를 드러낸다."]
+}

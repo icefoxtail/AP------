@@ -1,0 +1,137 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -7,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "2",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "BLUE",
+        "label": "y=2/x"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-10",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "WARM",
+        "label": "y=-10/x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "sqrt(5)",
+          "y": "-2*sqrt(5)",
+          "coordinates": true
+        },
+        {
+          "id": "X",
+          "x": "5/2-1/2*sqrt(5)",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "QO",
+          "from": "Q",
+          "to": "O"
+        }
+      ]
+    }
+  },
+  "caption": "넓이가 최소가 되는 경우의 한 예로 P=(1,2), Q=(√5,−2√5)를 잡고 선분 PQ가 x축과 만나는 점 X를 나타낸다.",
+  "sourceQuote": "\\(r=1/\\sqrt5\\)일 때 등호가 성립하며",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "제1사분면 P와 제4사분면 Q로 만드는 삼각형 OPQ의 넓이의 최솟값을 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "f",
+      "condition": "P는 y=2/x의 양의 x 가지 위에 있다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "g",
+      "condition": "Q는 y=−10/x의 양의 x 가지 위에 있다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "equality",
+      "condition": "등호 성립 u/v=1/√5를 만족하는 한 예로 u=1,v=√5를 택한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "triangle",
+      "condition": "O,P,Q를 잇고 PQ와 x축의 교점 X로 두 삼각형의 밑변을 읽는다.",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 일반 예시 대신 등호 성립 삼각형과 실제 x축 교점 X를 표시한다."
+  ]
+}

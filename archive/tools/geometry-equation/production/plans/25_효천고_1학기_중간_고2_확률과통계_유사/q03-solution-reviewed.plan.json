@@ -1,0 +1,20 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": { "cols": 5, "rows": 3 },
+    "points": { "A": [0, 0], "P": [2, 2], "B": [5, 3] },
+    "from": "A",
+    "to": "B",
+    "viaPoints": ["P"],
+    "counts": "segments"
+  },
+  "caption": "A에서 P까지 여섯 길, P에서 B까지 네 길을 곱해 계산한다.",
+  "accessibilityDescription": "가로 다섯 칸, 세로 세 칸의 격자에서 A, P, B가 있고 경유점 P를 기준으로 두 단계의 최단 경로 수를 따로 세어 표시한다.",
+  "sourceQuote": "곱의 법칙에 의하여 구하는 경우의 수는",
+  "sourceConditions": [
+    { "id": "first", "condition": "A에서 P까지 오른쪽 2칸·위쪽 2칸의 6경로", "mappedTo": "lattice.points.P" },
+    { "id": "second", "condition": "P에서 B까지 오른쪽 3칸·위쪽 1칸의 4경로", "mappedTo": "lattice.points.B" },
+    { "id": "split", "condition": "경유점 P에서 두 단계 경로 수를 따로 계산한다", "mappedTo": "lattice.counts" }
+  ],
+  "newVisualInformation": ["경유점 P에서 다시 세는 구간별 도로망 경로 수 6과 4를 각 점 옆에 나타낸다."]
+}

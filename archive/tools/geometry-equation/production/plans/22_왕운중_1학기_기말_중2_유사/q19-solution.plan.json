@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "8/7",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "이동 가능한 거리의 상한",
+  "accessibilityDescription": "거리의 비음수 조건과 8/7 km 이하 조건을 함께 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "거리 상한",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "x \\le \\dfrac{8}{7}$  \n따라서 $\\dfrac{"
+    }
+  ],
+  "newVisualInformation": [
+    "거리 0에서 최대 거리까지 닫힌 경계를 표시한다."
+  ]
+}

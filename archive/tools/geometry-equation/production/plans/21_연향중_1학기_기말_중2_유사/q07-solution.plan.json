@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -5,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "3/4"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-3",
+          "7"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 절편과 직선",
+  "accessibilityDescription": "(4,0), (0,-3)을 지나는 직선은 y=3x/4-3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 계수",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "a = -4$  \n따라서 $-a + b = -(-4) + (-"
+    },
+    {
+      "id": "c2",
+      "condition": "절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "점 $(4, 0)$을 $3x + ay + b = 0$에 대입하"
+    }
+  ],
+  "newVisualInformation": [
+    "(4,0), (0,-3)을 지나는 직선은 y=3x/4-3이다."
+  ]
+}

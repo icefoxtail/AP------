@@ -1,0 +1,547 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "두 평행 조건 a=1, -2"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "L1a",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L1b",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L2a",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L2b",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A1a",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A1b",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-8"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Am2a",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "1"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-1"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Am2b",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "L1a",
+          "L1b",
+          "L2a",
+          "L2b",
+          "A1a",
+          "A1b",
+          "Am2a",
+          "Am2b"
+        ],
+        "hiddenPointNames": [
+          "L1a",
+          "L1b",
+          "L2a",
+          "L2b",
+          "A1a",
+          "A1b",
+          "Am2a",
+          "Am2b"
+        ],
+        "hiddenPointStyle": "NONE",
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sL1",
+            "refs": [
+              "L1a",
+              "L1b"
+            ]
+          },
+          {
+            "id": "sL2",
+            "refs": [
+              "L2a",
+              "L2b"
+            ]
+          },
+          {
+            "id": "sA1",
+            "refs": [
+              "A1a",
+              "A1b"
+            ]
+          },
+          {
+            "id": "sAm2",
+            "refs": [
+              "Am2a",
+              "Am2b"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "eqL1",
+              "ownerSegment": "sL1",
+              "text": "y=-x+4"
+            },
+            {
+              "id": "eqL2",
+              "ownerSegment": "sL2",
+              "text": "y=2x-5"
+            },
+            {
+              "id": "eqA1",
+              "ownerSegment": "sA1",
+              "text": "y=-x-3"
+            },
+            {
+              "id": "eqAm2",
+              "ownerSegment": "sAm2",
+              "text": "y=2x-3"
+            }
+          ],
+          "parallels": [
+            {
+              "id": "par1",
+              "count": 1,
+              "segments": [
+                "sL1",
+                "sA1"
+              ]
+            },
+            {
+              "id": "par2",
+              "count": 2,
+              "segments": [
+                "sL2",
+                "sAm2"
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "세 직선 동시점 a=-4/3"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "L1a",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L1b",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-2"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L2a",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "L2b",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Aca",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-3"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "Acb",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "line1",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "L1a",
+                "L1b"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "line2",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "L2a",
+                "L2b"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "P",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "line1",
+                "line2"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "displayPoints": [
+          "L1a",
+          "L1b",
+          "L2a",
+          "L2b",
+          "Aca",
+          "Acb",
+          "P"
+        ],
+        "hiddenPointNames": [
+          "L1a",
+          "L1b",
+          "L2a",
+          "L2b",
+          "Aca",
+          "Acb"
+        ],
+        "hiddenPointStyle": "NONE",
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sL1",
+            "refs": [
+              "L1a",
+              "L1b"
+            ]
+          },
+          {
+            "id": "sL2",
+            "refs": [
+              "L2a",
+              "L2b"
+            ]
+          },
+          {
+            "id": "sAc",
+            "refs": [
+              "Aca",
+              "Acb"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "eqL1",
+              "ownerSegment": "sL1",
+              "text": "y=-x+4"
+            },
+            {
+              "id": "eqL2",
+              "ownerSegment": "sL2",
+              "text": "y=2x-5"
+            },
+            {
+              "id": "eqAc",
+              "ownerSegment": "sAc",
+              "text": "y=4*x/3-3"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        }
+      }
+    }
+  ],
+  "caption": "삼각형이 생기지 않는 평행 두 경우 a=1, -2와 동시점 경우 a=-4/3",
+  "accessibilityDescription": "첫 패널은 두 고정 직선과 세 번째 직선이 평행해지는 두 조건 a=1, a=-2를 표시한다. 둘째 패널은 세 직선이 공통으로 점 (3,1)을 통과할 때 a=-4/3임을 보인다. 세 값을 더하면 -7/3이다.",
+  "sourceConditions": [
+    {
+      "id": "cases",
+      "condition": "삼각형이 생기지 않는 경우는 평행 또는 동시점이다.",
+      "sourceQuote": "세 직선이 삼각형을 이루지 않는 경우는 두 직선이 평행하거나",
+      "mappedTo": [
+        "panels[0]",
+        "panels[1]"
+      ]
+    },
+    {
+      "id": "parallel1",
+      "condition": "-a=-1이므로 a=1일 때 첫째 직선과 평행이다.",
+      "sourceQuote": "$-a = -1 \\implies a = 1$",
+      "mappedTo": "panels[0].plan.planeMarks.parallels[0]"
+    },
+    {
+      "id": "parallel2",
+      "condition": "-a=2이므로 a=-2일 때 둘째 직선과 평행이다.",
+      "sourceQuote": "$-a = 2 \\implies a = -2$",
+      "mappedTo": "panels[0].plan.planeMarks.parallels[1]"
+    },
+    {
+      "id": "meeting",
+      "condition": "첫 두 직선의 교점은 (3,1)이고 세 번째도 그 점을 지난다.",
+      "sourceQuote": "교점은 $(3, 1)$이므로",
+      "mappedTo": "panels[1].plan.mathPlan.nodes[8]"
+    },
+    {
+      "id": "third",
+      "condition": "세 직선이 한 점에서 만날 때 a=-4/3이다.",
+      "sourceQuote": "3a = -4 \\implies a = -\\dfrac{4}{3}$",
+      "mappedTo": "panels[1].plan.displaySegments[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "a=1·-2일 때 서로 다른 두 평행 관계를 한 패널에서 각각 눈금 수로 구분한다.",
+    "a=-4/3일 때 세 직선이 동일한 점 (3,1)을 통과함을 별도 패널로 보여 준다."
+  ]
+}

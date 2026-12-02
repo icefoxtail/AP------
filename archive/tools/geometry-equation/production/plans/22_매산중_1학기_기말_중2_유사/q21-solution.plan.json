@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -1,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "label": "y=7-x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P2",
+          "x": "2",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P3",
+          "x": "3",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P4",
+          "x": "4",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P5",
+          "x": "5",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P6",
+          "x": "6",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "자연수 좌표의 여섯 교점 후보",
+  "accessibilityDescription": "x+y=7의 직선 위에서 두 좌표가 모두 자연수인 점은 (1,6)부터 (6,1)까지이다. 축 위 두 끝점은 제외한다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "a=b에서 x+y=7",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$ax+ay=7a \\implies x+y=7$  \n$x$, $"
+    },
+    {
+      "id": "pairs",
+      "condition": "자연수 순서쌍 여섯 개",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$x$, $y$가 자연수이므로 순서쌍 $(x, y)$는  \n$"
+    }
+  ],
+  "newVisualInformation": [
+    "연속적인 해 직선과 자연수 조건을 만족하는 여섯 점을 구분한다."
+  ]
+}
