@@ -50,3 +50,17 @@
 - 기존 통계 plan 1개 시작 HEAD와 최종 blob 일치. 원격 JSON 9/9 파싱, 원문 인용 25/25, 실재 매핑 54/54, 신규 독립 수학 수치 50/50. 신규 후보 8/8 작성. 남은 일반 PLAN_PENDING 0.
 - 현행 AUTHOR_GUIDE blob `20ffcaf22119e78134ba6cd307d3a0351afd8637` 기준 §3-8/3-9/3-17. 공식 shallow/full lint·관련 비렌더 테스트·정규 git diff·실제 출력 패리티 NOT_RUN. 기존 전체 45문항 독립 수학 감사 계승, 이번 신규 45문항 독립 전수 풀이 검산이라고 주장하지 않는다.
 - 기존 원문·조건 근거 부채 유지: q13-P 나선 배치 근거 없음, q14-S 독립 시행 미명시, q21 category 불일치. JS/엔진/기존 SVG/PNG 변경 없음. 전체 열린 PR 전수 충돌 최신 재검증은 미완료, #956 EVIDENCE_DEBT 유지.
+
+
+### 2026-12-02 후속 2시험지 검증/실제 plan 보완
+- q04-S 최신 원격 blob `741b1e1813e80f2b81ab253ba579b24432feb6c6` (위 제작시 blob 기록은 이력).
+- q05-S 최신 원격 blob `807eaa80141817e3bcbb54d359f3a90e98c12239` (위 제작시 blob 기록은 이력).
+- q10-S 최신 원격 blob `53cc36eb9ebd345c98754b6b0ba432325bd65114` (위 제작시 blob 기록은 이력).
+- q11-S 최신 원격 blob `3f0b52d82eeb25fe005319cbd0ceda916d8dfb63` (위 제작시 blob 기록은 이력).
+- q12-S 최신 원격 blob `41c7a66197856946e7157c0befd17f6e825dfc78` (위 제작시 blob 기록은 이력).
+- q19-S 최신 원격 blob `e1e990a98e6a3210a14d127370415733c58f5912` (위 제작시 blob 기록은 이력).
+- q20-S 최신 원격 blob `ca5d39a55ab04a2a56a9ced6b9ec78a4240b73dc` (위 제작시 blob 기록은 이력).
+- q11-S D,E 공식 DIVISION_POINT(2:1) 작도. q12-S AD=BD=DC=15 전체 경로 눈금. q04/q05/q10/q19/q20-S 최상위 정답 직접 노출 caption 중립화.
+- 현행 AUTHOR_GUIDE 20ffcaf22119e78134ba6cd307d3a0351afd8637 및 공식 lint 소스 7789808233e5b0cd9aed9348cc0a53fb6984b2b9 직접 읽음. 최신 원격 JSON 9/9, sourceQuote 25/25, mappedTo 55/55, newVisualInformation 20항, 독립 수치/경우표 81/81. 기존 통계 plan SHA 보존. 현행 공식 lint 및 비렌더 테스트·정규 git diff·main 단독 재현 NOT_RUN. 45문항 기존 전수 감사 계승.
+- main 845e4e25d941b3ad93368bfc465f41ac6d4f5e87 대비 이전 HEAD 380 behind/21 ahead, 원격 비교 24경로 plan/감사만. 최신·오래된 열린 PR 100+100 및 중간 6개 확인; 타 PR 204개/4354경로 직접 충돌 0, #956 기존 EVIDENCE_DEBT. 공식 Git diff 미대체.
+- 이전 HEAD 4ca76330075289a908e221df8e3f2fb3725128c4 CI SVG Engine Tests 실패 jobs 143151537012/143151537206/143151537207(독립 fixture 접근성, tick binding TypeError, ROOM_MARGIN, Cindy 경계 예외); 4개 테스트 파일 main/branch blob 일치, main 단독 실행 미확인. Archive2 guard job 143151403440은 merge 5a732e52dd91d52efe02c27104400b6f693f04ec 체크아웃에서 workflow 및 engine.html에 의해 기존 6-case UI 검사 활성화; UI contract FAIL, 6-case browser SUCCESS. 해당 파일은 본 PR 변경 경로가 아니나 main 상속 재현 미실행. 정확한 실패 분류 유지. 엔진·JS·SVG/PNG 변경 금지, 병합 없음.
