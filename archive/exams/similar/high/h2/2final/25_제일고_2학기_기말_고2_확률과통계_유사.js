@@ -1092,7 +1092,12 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_확률과통계_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q19-solution.svg",
+    "solutionImageAlt": "모집단 N(60,4²)의 66 이하 누적 영역과 표본평균 N(60,1²)의 59.5 이하 꼬리를 다른 패널로 표현한다.",
+    "solutionImageCaption": "모집단 N(60,4²)의 66 이하 누적 영역과 표본평균 N(60,1²)의 59.5 이하 꼬리를 다른 패널로 표현한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 20,

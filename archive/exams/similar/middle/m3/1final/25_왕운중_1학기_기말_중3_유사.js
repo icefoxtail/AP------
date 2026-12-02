@@ -950,12 +950,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q20-problem.plan.json",
     "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q20-solution.svg",
     "solutionImageAlt": "포물선의 x절편 A(−1,0), B(5,0), 꼭짓점 C(2,−9), y절편 D(0,−5), 반대쪽 점 E(0,5)를 표시해 공통 밑변 AB에 대한 높이를 비교한다.",
     "solutionImageCaption": "C=(2,−9), D=(0,−5), E=(0,5)와 두 삼각형의 높이 비교",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q20-solution.plan.json",
+    "image": "assets/images/25_왕운중_1학기_기말_중3_유사/q20-problem.svg",
+    "imageAlt": "포물선 y=x²−4x−5와 x절편 A, B, 꼭짓점 C, y절편 D 및 O에서 D와 같은 거리에 있는 E를 나타낸다. C의 좌표는 쓰지 않고 두 삼각형의 위치 관계를 그린다.",
+    "imageCaption": "포물선의 x절편 A, B와 꼭짓점 C, y절편 D, E로 만든 두 삼각형",
+    "imageSize": "full"
   },
   {
     "id": 21,
@@ -1035,12 +1039,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q22-problem.plan.json",
     "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q22-solution.svg",
     "solutionImageAlt": "점 A, M, B가 한 직선 위에 순서대로 놓이고 전체 선분 AB가 AM과 MB로 나뉜다. 왼쪽 부분 AM에는 2 cm, 오른쪽 부분 MB에는 x cm가 표시된다.",
     "solutionImageCaption": "한 직선 위의 A−M−B 선분을 M에서 나누고, AM=2 cm와 MB=x cm를 표시한 비례 구조를 나타낸다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q22-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q22-solution-reviewed.plan.json",
+    "image": "assets/images/25_왕운중_1학기_기말_중3_유사/q22-problem.svg",
+    "imageAlt": "한 직선 위에 A, M, B 순서로 놓이며 짧은 부분 AM은 2, 긴 부분 MB는 x로 표시된다.",
+    "imageCaption": "A−M−B 순서에서 AM=2, MB=x",
+    "imageSize": "full"
   },
   {
     "id": 23,
