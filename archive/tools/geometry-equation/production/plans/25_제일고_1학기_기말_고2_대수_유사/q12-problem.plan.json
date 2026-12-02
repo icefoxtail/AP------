@@ -35,7 +35,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "8"
+              "value": "1"
             },
             {
               "kind": "integer",
@@ -54,11 +54,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "8"
+              "value": "1"
             },
             {
               "kind": "integer",
-              "value": "8"
+              "value": "1"
             }
           ]
         },
@@ -77,7 +77,7 @@
             },
             {
               "kind": "integer",
-              "value": "8"
+              "value": "1"
             }
           ]
         },
@@ -91,8 +91,9 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             },
             {
               "kind": "integer",
@@ -111,11 +112,12 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "8"
+              "value": "1"
             },
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             }
           ]
         },
@@ -129,12 +131,13 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             },
             {
               "kind": "integer",
-              "value": "8"
+              "value": "1"
             }
           ]
         },
@@ -152,8 +155,9 @@
               "value": "0"
             },
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             }
           ]
         },
@@ -167,12 +171,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             },
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             }
           ]
         },
@@ -186,8 +192,9 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "6"
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
             },
             {
               "kind": "integer",
@@ -206,11 +213,12 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "8"
+              "value": "1"
             },
             {
-              "kind": "integer",
-              "value": "2"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "4"
             }
           ]
         },
@@ -224,12 +232,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "6"
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
             },
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             }
           ]
         },
@@ -243,12 +253,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "4"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "2"
             },
             {
-              "kind": "integer",
-              "value": "2"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "4"
             }
           ]
         },
@@ -262,12 +274,14 @@
         "args": {
           "coordinates": [
             {
-              "kind": "integer",
-              "value": "6"
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "4"
             },
             {
-              "kind": "integer",
-              "value": "2"
+              "kind": "rational",
+              "numerator": "1",
+              "denominator": "4"
             }
           ]
         },
@@ -461,7 +475,8 @@
         "label": "1",
         "side": "BELOW",
         "style": "BRACE",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "value": "1"
       }
     ]
   },
@@ -498,7 +513,13 @@
     {
       "id": "source",
       "condition": "한 변의 길이가 $1$인 정사각형 모양의 종이가 있다. 첫 번째 시행에서 각 변의 중점을 이어 만든 네 개의 정사각형 중 왼쪽 위의 정사각형을 색칠하고, 두 번째 시행에서는 남은 오른쪽 아래의 정사각형에 같은 방법으로 한 개를 색칠한다. 이와 같은 시행을 반복할 때, $n$번째 시행에서 색칠하는 정사각형의 넓이를 $a_n$이라 하자. 색칠한 정사각형의 넓이의 합 $\\sum_{k=1}^{n} a_k$가 처음으로 $\\frac{85}{256}$보다 커지는 자연수 $n$의 값은?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.regions",
+        "planeMarks.dimensions"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "한 변의 길이가 $1$인 정사각형 모양의 종이가 있다. 첫 번째 시행"
 }

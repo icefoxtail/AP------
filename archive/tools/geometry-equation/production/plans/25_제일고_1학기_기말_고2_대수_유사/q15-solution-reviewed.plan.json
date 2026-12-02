@@ -2,7 +2,6 @@
   "capability": "number-line-figure-v1",
   "numberLine": {
     "variable": "t",
-    "axisVariable": false,
     "rows": [
       {
         "kind": "SET",
@@ -53,7 +52,12 @@
     {
       "id": "source",
       "condition": "$0 \\le x < 2\\pi$일 때, 두 부등식 $\\sin x > \\frac{1}{2}$, $\\cos x < \\frac{\\sqrt{2}}{2}$를 동시에 만족시키는 $x$의 값의 범위가 $a\\pi < x < b\\pi$이다. $ab$의 값은?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "numberLine.rows[0]",
+        "numberLine.rows[1]",
+        "numberLine.rows[2]",
+        "numberLine.variable"
+      ]
     }
   ]
 }
