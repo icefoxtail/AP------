@@ -14,8 +14,8 @@
     "sourceDomain": {
       "kind": "INTERVAL",
       "range": [
-        "0",
-        "6"
+        "1",
+        "5"
       ],
       "states": [
         "CLOSED",
@@ -25,8 +25,8 @@
     "functionName": "f",
     "formula": "-2x+6",
     "domain": [
-      0,
-      6
+      1,
+      5
     ],
     "viewport": [
       -1,
@@ -69,12 +69,14 @@
       "condition": "f'(x)=-2, f(1)=4이면 f(x)=-2x+6이고 f(5)=-4이다.",
       "mappedTo": [
         "graphPlan.pieces",
-        "graphPlan.requiredPoints"
+        "graphPlan.requiredPoints",
+        "graphPlan.sourceDomain"
       ]
     }
   ],
   "newVisualInformation": [
     "등호가 성립하는 경우(기울기 -2인 직선)에서 f(5)=-4가 최솟값임을 보여 준다."
   ],
-  "accessibilityDescription": "기울기가 -2인 직선 f(x)=-2x+6은 점 (1, 4)와 (5, -4)를 지나며 f(5)의 최솟값 -4를 준다."
+  "accessibilityDescription": "기울기가 -2인 직선 f(x)=-2x+6은 점 (1, 4)와 (5, -4)를 지나며 f(5)의 최솟값 -4를 준다.",
+  "sourceQuote": "미분가능한 함수 $f(x)$가 닫힌구간 $[1,5]$에 속하는 모든 "
 }
