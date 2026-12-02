@@ -1093,7 +1093,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "두 주어진 점의 가로 차 5, 세로 차 10을 점선 보조선으로 표시하고 y절편 (0,5)를 보인다.",
+    "solutionImageCaption": "두 점에서 얻는 기울기 2와 y절편 5",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_1학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

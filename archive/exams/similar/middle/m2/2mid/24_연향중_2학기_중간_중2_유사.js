@@ -192,7 +192,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q4-problem.svg",
+    "imageAlt": "삼각형 ABC에서 AB는 14센티미터, AC는 10센티미터이다. 내심 I를 지나는 직선 DE는 BC와 평행하고 D와 E는 두 변에 있다. 옳지 않은 설명을 판별할 때 쓰는 조건 그림이다.",
+    "imageCaption": "내심 I를 지나는 BC의 평행선 DE",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q04-problem.plan.json"
   },
   {
     "id": 5,
@@ -813,7 +818,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_연향중_2학기_중간_중2_유사/q17-problem.svg",
+    "imageAlt": "삼각형 ABC에서 A는 직각이고 H는 빗변 BC 위의 수선발이다. B, H, C가 이 순서이며 BH는 4센티미터, HC는 5센티미터이다. 구하는 AB 길이는 표시하지 않았다.",
+    "imageCaption": "직각삼각형 ABC의 빗변 BC에 내린 수선 AH와 주어진 길이 BH, HC",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중2_유사/q17-problem.plan.json"
   },
   {
     "id": 18,

@@ -144,7 +144,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산중_2학기_중간_중2_유사/q3-solution.svg",
+    "solutionImageAlt": "A와 B를 이은 선분의 중점 M을 직선 l이 지나고, A에서 D 및 B에서 C로 내린 수선은 직선 l에 수직이다. 두 작은 삼각형의 빗변과 대응각이 같고 수선의 길이가 각각 14cm다.",
+    "solutionImageCaption": "중점 M을 지나는 직선에 내린 두 수선과 맞꼭지각으로 AD=BC=14cm, ∠BMC=32°가 성립한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산중_2학기_중간_중2_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -384,7 +389,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/24_매산중_2학기_중간_중2_유사/q8-problem.svg",
+    "imageAlt": "두 변 AB, AC가 같은 이등변삼각형 ABC가 그려져 있고 꼭짓각 A는 84도다. 내심 I와 외심 O가 각각 대칭축 위에 있으며 B에서 두 점으로 선분이 이어진다. 구하는 ∠IBO의 크기는 표시하지 않았다.",
+    "imageCaption": "AB=AC인 이등변삼각형에서 ∠A=84°이고 I는 내심, O는 외심으로서 B에서 두 중심을 잇는 선분이 그려져 있다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_매산중_2학기_중간_중2_유사/q08-problem.plan.json"
   },
   {
     "id": 9,
@@ -1005,7 +1015,18 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "위 패널은 AB=AC=CD이며 B의 26도에서 A의 외각 52도와 C의 외각 78도가 이어지는 그림이다. 아래 패널은 접는 선 DE가 AB의 수직이등분선이며 AE=EB이므로 밑각을 비교해 꼭짓각 A가 46도인 그림이다.",
+    "solutionImageCaption": "첫 번째 소문항은 외각과 등변 성질로 78°, 두 번째는 접기 대칭과 각의 합으로 46°를 구한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산중_2학기_중간_중2_유사/q21-solution.plan.json",
+    "image": "assets/images/24_매산중_2학기_중간_중2_유사/q21-problem.svg",
+    "imageAlt": "첫 번째 패널은 B의 각이 26도인 이등변삼각형 ABC와 연장선의 D, E를 보여 준다. 두 번째 패널은 이등변삼각형에서 DE를 따라 접어 A를 B와 겹치게 하는 상황 및 ∠EBC 21도를 나타낸다. 구해야 할 각의 크기는 적지 않았다.",
+    "imageCaption": "서술형 두 소문항의 주어진 이등변삼각형, 연장선과 접기 조건을 각각 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_매산중_2학기_중간_중2_유사/q21-problem.plan.json"
   },
   {
     "id": 22,
