@@ -2,24 +2,127 @@
   "capability": "multi-curve-figure-v1",
   "graphPlan": {
     "family": "multi-curve",
-    "viewport": [-3, 5, -1, 12],
-    "curves": [
-      {"id": "negative", "kind": "LINE", "coefficients": ["0", "-4"], "domain": ["-3", "0"], "domainStates": ["NONE", "OPEN"], "color": "BLUE", "label": "h1"},
-      {"id": "positive", "kind": "EXPRESSION", "expression": "2*x*(x-3)^2", "domain": ["0", "5"], "color": "BLUE", "weight": "BOLD", "label": "h2"},
-      {"id": "level", "kind": "LINE", "coefficients": ["4", "0"], "domain": ["-3", "5"], "color": "WARM", "label": "y=4"}
+    "viewport": [
+      -3,
+      5,
+      -1,
+      12
     ],
-    "axisTickValues": {"x": ["-1", "1", "3", "4"], "y": ["4", "8"]},
-    "overlays": {"points": [{"id": "M", "x": "1", "y": "8"}, {"id": "T", "x": "3", "y": "0"}]}
+    "curves": [
+      {
+        "id": "negative",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-3",
+          "0"
+        ],
+        "domainStates": [
+          "NONE",
+          "OPEN"
+        ],
+        "color": "BLUE",
+        "label": "h1"
+      },
+      {
+        "id": "positive",
+        "kind": "EXPRESSION",
+        "expression": "2*x*(x-3)^2",
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD",
+        "label": "h2"
+      },
+      {
+        "id": "level",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1",
+        "3",
+        "4"
+      ],
+      "y": [
+        "4",
+        "8"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "M",
+          "x": "1",
+          "y": "8"
+        },
+        {
+          "id": "T",
+          "x": "3",
+          "y": "0"
+        }
+      ]
+    }
   },
   "sourceQuote": "그래프와 $y=k$의 교점 수는",
   "caption": "원래 방정식을 x<0에서는 y=−4x, x≥0에서는 y=2x(x−3)²와 y=k의 교점으로 본다. 예시 k=4에서 음수 해 한 개와 음이 아닌 해 세 개가 생긴다.",
   "accessibilityDescription": "왼쪽에는 음의 x 구간의 하강 직선, 오른쪽에는 영에서 출발해 높이 8을 거쳐 x가 3에서 영으로 돌아오는 삼차곡선이 있다. 높이 4의 수평선은 합해 네 번 만난다.",
   "sourceConditions": [
-    {"id": "negative", "condition": "x<0에서 방정식은 −4x=k이다.", "mappedTo": "graphPlan.curves[0].coefficients"},
-    {"id": "negativeDomain", "condition": "음의 가지는 x=0을 포함하지 않는다.", "mappedTo": "graphPlan.curves[0].domainStates"},
-    {"id": "positive", "condition": "x≥0에서 2x(x−3)²=k이다.", "mappedTo": "graphPlan.curves[1].expression"},
-    {"id": "sample", "condition": "0<k<8을 대표하는 k=4에서 교점은 총 네 개이다.", "mappedTo": "graphPlan.curves[2].coefficients"},
-    {"id": "max", "condition": "φ(1)=8은 오른쪽 가지의 극댓값이다.", "mappedTo": "graphPlan.overlays.points[0].y"}
+    {
+      "id": "negative",
+      "condition": "x<0에서 방정식은 −4x=k이다.",
+      "mappedTo": [
+        "graphPlan.curves.0.coefficients"
+      ]
+    },
+    {
+      "id": "negativeDomain",
+      "condition": "음의 가지는 x=0을 포함하지 않는다.",
+      "mappedTo": [
+        "graphPlan.curves.0.domainStates"
+      ]
+    },
+    {
+      "id": "positive",
+      "condition": "x≥0에서 2x(x−3)²=k이다.",
+      "mappedTo": [
+        "graphPlan.curves.1.expression"
+      ]
+    },
+    {
+      "id": "sample",
+      "condition": "0<k<8을 대표하는 k=4에서 교점은 총 네 개이다.",
+      "mappedTo": [
+        "graphPlan.curves.2.coefficients"
+      ]
+    },
+    {
+      "id": "max",
+      "condition": "φ(1)=8은 오른쪽 가지의 극댓값이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points.0.y"
+      ]
+    }
   ],
-  "newVisualInformation": ["음수 가지와 음이 아닌 가지를 한 그래프에 연결해 해를 합산하는 구조", "대표 높이 k=4에서 하나와 세 개로 갈라지는 교점의 위치 및 임계 높이 8"]
+  "newVisualInformation": [
+    "음수 가지와 음이 아닌 가지를 한 그래프에 연결해 해를 합산하는 구조",
+    "대표 높이 k=4에서 하나와 세 개로 갈라지는 교점의 위치 및 임계 높이 8"
+  ]
 }

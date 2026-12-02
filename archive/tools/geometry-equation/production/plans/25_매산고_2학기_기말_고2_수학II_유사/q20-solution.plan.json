@@ -71,20 +71,29 @@
     {
       "id": "position",
       "condition": "position s(t)=2t³−9t²+12t",
-      "mappedTo": "graphPlan.pieces[0].coefficients"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients"
+      ]
     },
     {
       "id": "velocity",
       "condition": "v(t)=6(t−1)(t−2), sign changes at t=1,2",
-      "mappedTo": "graphPlan.requiredPoints[A,B], local max and min"
+      "mappedTo": [
+        "graphPlan.requiredPoints.1",
+        "graphPlan.requiredPoints.2"
+      ]
     },
     {
       "id": "values",
       "condition": "s(1)=5, s(2)=4",
-      "mappedTo": "graphPlan.requiredPoints[A,B]"
+      "mappedTo": [
+        "graphPlan.requiredPoints.1",
+        "graphPlan.requiredPoints.2"
+      ]
     }
   ],
   "newVisualInformation": [
     "다항식의 0≤t≤3 시야 발췌로 방향 전환을 극점 두 곳에 정확히 표시한다. 실제 시간은 t≥0이며 t=3은 물리적 종점이 아니다. x축 t와 세로축 x(t)는 axisTitles에서 직접 그려지고, 면 색칠은 하지 않는다."
-  ]
+  ],
+  "sourceQuote": "[서답형 4번] 원점에서 출발하여 수직선 위를 움직이는 점 P의 시각"
 }

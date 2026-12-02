@@ -2,23 +2,87 @@
   "capability": "multi-curve-figure-v1",
   "graphPlan": {
     "family": "multi-curve",
-    "viewport": [-3, 6, -20, 25],
-    "curves": [
-      {"id": "h", "kind": "EXPRESSION", "expression": "(x^2-4)*(x-2*sqrt(6))", "domain": ["-5/2", "11/2"], "color": "BLUE", "weight": "BOLD", "label": "h"}
+    "viewport": [
+      -3,
+      6,
+      -20,
+      25
     ],
-    "axisTickValues": {"x": ["-2", "2"], "y": []},
+    "curves": [
+      {
+        "id": "h",
+        "kind": "EXPRESSION",
+        "expression": "(x^2-4)*(x-2*sqrt(6))",
+        "domain": [
+          "-5/2",
+          "11/2"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD",
+        "label": "h"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2",
+        "2*sqrt(6)"
+      ],
+      "y": []
+    },
     "regions": [
-      {"id": "S1", "between": ["h", "axis"], "from": "-2", "to": "2", "fill": "LIGHT", "label": "S_1"},
-      {"id": "S2", "between": ["h", "axis"], "from": "2", "to": "2*sqrt(6)", "fill": "MEDIUM", "label": "S_2"}
+      {
+        "id": "S1",
+        "between": [
+          "h",
+          "axis"
+        ],
+        "from": "-2",
+        "to": "2",
+        "fill": "LIGHT",
+        "label": "S_1"
+      },
+      {
+        "id": "S2",
+        "between": [
+          "h",
+          "axis"
+        ],
+        "from": "2",
+        "to": "2*sqrt(6)",
+        "fill": "MEDIUM",
+        "label": "S_2"
+      }
     ]
   },
   "sourceQuote": "(x^2-4)(x-2\\sqrt6)$의 영점은",
   "caption": "k=2√6에서 h(x)=(x²−4)(x−2√6)의 영점은 −2, 2, 2√6이다. x축 위 S₁과 아래 S₂의 넓이는 부호를 나눠 적분해 더한다.",
   "accessibilityDescription": "삼차곡선은 마이너스 2와 2, 2루트6에서 x축을 지난다. 첫째 구간의 양의 넓이와 둘째 구간의 음의 넓이를 서로 다른 밝기로 구분한다.",
   "sourceConditions": [
-    {"id": "exactFunction", "condition": "k=2√6이므로 h=(x²−4)(x−2√6)이다.", "mappedTo": "graphPlan.curves[0].expression"},
-    {"id": "positiveArea", "condition": "−2부터 2까지 h가 양수인 넓이 S1을 적분한다.", "mappedTo": "graphPlan.regions[0].from"},
-    {"id": "negativeArea", "condition": "2부터 2√6까지 h가 음수인 넓이 S2를 적분한다.", "mappedTo": "graphPlan.regions[1].to"}
+    {
+      "id": "exactFunction",
+      "condition": "k=2√6이므로 h=(x²−4)(x−2√6)이다.",
+      "mappedTo": [
+        "graphPlan.curves.0.expression"
+      ]
+    },
+    {
+      "id": "positiveArea",
+      "condition": "−2부터 2까지 h가 양수인 넓이 S1을 적분한다.",
+      "mappedTo": [
+        "graphPlan.regions.0"
+      ]
+    },
+    {
+      "id": "negativeArea",
+      "condition": "2부터 2√6까지 h가 음수인 넓이 S2를 적분한다.",
+      "mappedTo": [
+        "graphPlan.regions.1"
+      ]
+    }
   ],
-  "newVisualInformation": ["유리수 근 두 개와 정확한 무리수 근 2√6의 위치 및 부호 변화", "양의 적분 넓이와 음의 적분 넓이를 서로 다른 영역으로 분리해 절댓값 합산 관계를 표현"]
+  "newVisualInformation": [
+    "유리수 근 두 개와 정확한 무리수 근 2√6의 위치 및 부호 변화",
+    "양의 적분 넓이와 음의 적분 넓이를 서로 다른 영역으로 분리해 절댓값 합산 관계를 표현"
+  ]
 }

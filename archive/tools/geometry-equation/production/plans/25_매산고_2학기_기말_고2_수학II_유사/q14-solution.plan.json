@@ -75,20 +75,29 @@
     {
       "id": "range",
       "condition": "g(x)=x²+4/x²−3 ≥1 and every u≥1 attainable",
-      "mappedTo": "graphPlan.sourceDomain is the displayed closed subinterval [1,4] of the composition input range u≥1; f itself continues beyond the crop"
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.domain",
+        "graphPlan.axisTitles"
+      ]
     },
     {
       "id": "quartic",
       "condition": "f(u)=u⁴−26u²+48u+23",
-      "mappedTo": "graphPlan.pieces[0].coefficients"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients"
+      ]
     },
     {
       "id": "minimum",
       "condition": "f′=4(u+4)(u−1)(u−3), f(3)=14 minimum on u≥1",
-      "mappedTo": "graphPlan.requiredPoints[M] and shape to either side"
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [
     "합성함수 입력 범위 u≥1의 부분구간 1≤u≤4를 닫힌 선분으로 발췌했다. u=4의 끝점 표식은 발췌 구간의 끝일 뿐 f나 합성함수 정의역의 끝이 아니며 u>4에서도 증가한다. 면 색칠 없음."
-  ]
+  ],
+  "sourceQuote": "두 함수 $f(x)=x^4-26x^2+48x+23$, $g(x)=x^"
 }

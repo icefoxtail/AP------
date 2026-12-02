@@ -67,26 +67,35 @@
       }
     ]
   },
-  "caption": "평행이동한 대표 예 f(x)=x²(x−3), t=3에서는 g=f (x≤3), g=−f (x>3)이다. 극댓점 (0,0)·(3,0) 사이에 극솟점 (2,−4)이 놓인다.",
-  "accessibilityDescription": "g는 x=3에서 연속으로 부호가 바뀌는 조각 삼차함수이다. (0,0)에서 극대, (2,−4)에서 극소, (3,0)의 접합점에서 극대를 갖는다.",
+  "caption": "대표 예 f(x)=x²(x−3), t=3: g는 x=0,3에서 극대 0, x=2에서 극소 −4이다. 두 영점의 간격은 3이며 절대 좌표는 대표값이다.",
+  "accessibilityDescription": "대표 좌표에서 두 영점 사이의 간격과 세 극값을 비교한다. 다른 평행이동이나 반대쪽 배치를 모두 그린 것은 아니다.",
   "sourceConditions": [
     {
       "id": "continuity",
       "condition": "g=f left of t and g=−f right of t with f(t)=0",
-      "mappedTo": "graphPlan.pieces[0,1];graphPlan.breakpoints[0]={x:3,y:0} for translated representative"
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints"
+      ]
     },
     {
       "id": "extrema",
       "condition": "three extrema, two levels 0 and third −4",
-      "mappedTo": "graphPlan.requiredPoints[A,G,B] under representative f=x²(x−3)"
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
     },
     {
       "id": "distance",
       "condition": "β−α=3 invariant under horizontal translation",
-      "mappedTo": "graphPlan.requiredPoints[A.x=0,B.x=3]"
+      "mappedTo": [
+        "graphPlan.requiredPoints.0",
+        "graphPlan.requiredPoints.2"
+      ]
     }
   ],
   "newVisualInformation": [
     "해설의 평행이동에 불변인 거리 3만 고정한 대표 예다. 원문이 특정한 절대 좌표 α,β,t를 부여한 것으로 주장하지 않으며, 점 A/B/G는 이 해설 도식의 이름이다. 면 채움 없음."
-  ]
+  ],
+  "sourceQuote": "[서답형 3번] 최고차항의 계수가 $1$인 삼차함수 $f(x)$와 실"
 }
