@@ -142,7 +142,12 @@ window.questionBank = [
       "CC_SPACE_FIGURE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_177_정사각뿔의활용_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "모든 모서리 2인 정사각뿔, 밑면 중심 H(대각선 BD·CE의 교점), 삼각형 HDE.",
+    "imageCaption": "모든 모서리 2인 정사각뿔, 밑면 중심 H(대각선 BD·CE의 교점), 삼각형 HDE.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_177_정사각뿔의활용_고2_유형은행1/q03-problem.plan.json"
   },
   {
     "id": 4,

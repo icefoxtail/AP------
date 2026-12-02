@@ -45,7 +45,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_RESTRICTED_INTERVAL"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_163_정사영의넓이1_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "두 평면 사이 삼각형 정사영의 넓이. 평면 α와 β; BC는 교선 l; 삼각형 ABC; 정사영 A′BC; AH⊥l; ∠AHA′=θ 관계를 표시한 공간도형.",
+    "imageCaption": "두 평면 사이 삼각형 정사영의 넓이",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_163_정사영의넓이1_고2_유형은행1/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -276,7 +281,12 @@ window.questionBank = [
       "CC_TRIG_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_163_정사영의넓이1_고2_유형은행1/q6-problem.svg",
+    "imageAlt": "삼각기둥을 가르는 경사 단면. 삼각기둥 밑변 길이 4; 밑면 모서리 EF를 지나는 절단 평면; 단면은 삼각형; 단면과 밑면 30° 관계를 표시한 공간도형.",
+    "imageCaption": "삼각기둥을 가르는 경사 단면",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_163_정사영의넓이1_고2_유형은행1/q06-problem.plan.json"
   },
   {
     "id": 7,

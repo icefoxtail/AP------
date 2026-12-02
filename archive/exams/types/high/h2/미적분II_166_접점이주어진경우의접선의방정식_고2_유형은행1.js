@@ -272,7 +272,12 @@ window.questionBank = [
       "COND_RESTRICTED_INTERVAL",
       "COND_FUNCTION_TYPE_RESTRICTION"
     ],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/미적분II_166_접점이주어진경우의접선의방정식_고2_유형은행1/q7-problem.svg",
+    "imageAlt": "0≤x≤6의 사인 반주기 그래프, (0,0),(1,2),(3,4),(6,0)를 그린다.",
+    "imageCaption": "0≤x≤6의 사인 반주기 그래프, (0,0),(1,2),(3,4),(6,0)를 그린다.",
+    "imageSize": "medium",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_166_접점이주어진경우의접선의방정식_고2_유형은행1/q07-problem.plan.json"
   },
   {
     "id": 8,
