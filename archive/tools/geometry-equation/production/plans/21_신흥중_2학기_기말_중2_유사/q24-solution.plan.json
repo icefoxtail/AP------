@@ -1,0 +1,236 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sHC",
+      "refs": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "sides",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCA"
+        ]
+      },
+      {
+        "id": "half",
+        "count": 2,
+        "segments": [
+          "sBH",
+          "sHC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAH",
+        "from": "A",
+        "to": "H",
+        "value": 6,
+        "label": "6",
+        "side": "RIGHT",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dBH",
+        "from": "B",
+        "to": "H",
+        "value": 8,
+        "label": "8",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "value": 10,
+        "label": "10",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "수선 AH=6, BH=8에서 AB=10을 구한다.",
+  "accessibilityDescription": "수선 AH=6, BH=8에서 AB=10을 구한다. AB=AC이며 밑변 16, 넓이 48이다. 수선 AH와 반밑변 BH, 빗변 AB 길이를 표시한다.",
+  "sourceQuote": "≪서술형 4≫ $\\overline{AB} = \\overline{A",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "AB=AC이며 밑변 16, 넓이 48이다.",
+      "sourceQuote": "cm}$인 이등변삼각형 $ABC$의 넓이가 $48\\text{ cm",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "mathPlan.nodes[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "수선 AH와 반밑변 BH, 빗변 AB 길이를 표시한다.",
+      "sourceQuote": "$에 내린 수선의 발을 $H$라 하고 높이를 $h\\text{ cm",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "rightAngles[0]",
+        "planeMarks.dimensions"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AB=AC이며 밑변 16, 넓이 48이다.",
+    "수선 AH와 반밑변 BH, 빗변 AB 길이를 표시한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rH",
+      "refs": [
+        "B",
+        "H",
+        "A"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ]
+}
