@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "7",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ],
+        "hideSetLabel": true,
+        "label": "A의 범위"
+      }
+    ],
+    "axisVariable": false
+  },
+  "caption": "A=3x−5의 범위는 7 이상이다.",
+  "accessibilityDescription": "A=3x−5의 범위는 7 이상이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "변환된 하한 7",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "양변에서 $5$를 빼면 $3x - 5 \\ge 12 - 5 = 7$  "
+    }
+  ],
+  "newVisualInformation": [
+    "A=3x−5의 범위는 7 이상이다."
+  ]
+}
