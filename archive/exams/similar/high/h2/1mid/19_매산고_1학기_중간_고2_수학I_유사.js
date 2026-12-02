@@ -132,7 +132,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-039",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_매산고_1학기_중간_고2_수학I_유사/q3-solution.svg",
+    "solutionImageAlt": "증가하는 지수곡선의 왼쪽 가지가 점선 y=-4에 접근하고 두 선은 만나지 않는다.",
+    "solutionImageCaption": "지수함수 y=5·3^(x-1)-4가 왼쪽에서 수평선 y=-4에 가까워지는 해설 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_매산고_1학기_중간_고2_수학I_유사/q03-solution.plan.json"
   },
   {
     "id": 4,

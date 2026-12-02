@@ -270,7 +270,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_2학기_기말_중2_유사/q6-solution.svg",
+    "solutionImageAlt": "중선 AD를 여섯 같은 부분으로 정규화하여 A, 중점 M, 무게중심 G, 중점 D의 순서와 MG 대 GD의 길이 비 1대2를 비교하는 수직선이다.",
+    "solutionImageCaption": "중선 AD를 6등분한 상대 위치에서 AM=3, AG=4, GD=2이므로 MG:GD=1:2이다. 실제 AD의 길이를 6cm라고 정한 것이 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_기말_중2_유사/q06-solution.plan.json"
   },
   {
     "id": 7,

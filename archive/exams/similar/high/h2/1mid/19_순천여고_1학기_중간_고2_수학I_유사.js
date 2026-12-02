@@ -865,7 +865,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-031",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "원점 O와 제4사분면 점 P가 연결되고 x축에서 내린 수선과 세 변의 길이 5, 12, 13이 표시되어 있다.",
+    "solutionImageCaption": "P(5,−12)에 대한 직각삼각형의 세 변 5,12,13으로 sinθ=−12/13과 cosθ=5/13을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_순천여고_1학기_중간_고2_수학I_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
