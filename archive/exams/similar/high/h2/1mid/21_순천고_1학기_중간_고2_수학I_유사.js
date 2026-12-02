@@ -444,7 +444,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-040",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고2_수학I_유사/q10-solution.svg",
+    "solutionImageAlt": "코사인 그래프의 두 주기와 높이 2/5인 수평선의 네 교점이 보인다.",
+    "solutionImageCaption": "t=2x로 바꾼 0≤t<4π에서 cos t=2/5의 교점이 두 주기에 걸쳐 네 개이며 각 주기에서 교점 두 개의 합은 2π, 6π이다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_순천고_1학기_중간_고2_수학I_유사/q10-solution.plan.json"
   },
   {
     "id": 11,

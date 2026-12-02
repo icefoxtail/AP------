@@ -816,7 +816,17 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-042",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고2_수학I_유사/q18-solution.svg",
+    "solutionImageAlt": "사인곡선 아래 직사각형의 양 끝 B,C는 x=2와 x=4이며 중심은 x=3이다. 두 세로변은 x축에 수직이다.",
+    "solutionImageCaption": "x=3 대칭성으로 B는 x=2, C는 x=4에 놓인다. 높이 AB=sin(π/3)=√3/2, BC=2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_효천고_1학기_중간_고2_수학I_유사/q18-solution.plan.json",
+    "image": "assets/images/21_효천고_1학기_중간_고2_수학I_유사/q18-problem.svg",
+    "imageAlt": "x축 위 B와 C, 사인곡선 위 A와 D가 세로변과 수평변으로 연결되어 있고 BC에는 길이 2가 적혀 있다.",
+    "imageCaption": "y=sin(πx/6)의 한 아치에 내접한 직사각형 ABCD. 밑변 BC의 길이는 2이고 A,D는 곡선 위에 있다.",
+    "imageSize": "medium",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_효천고_1학기_중간_고2_수학I_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
