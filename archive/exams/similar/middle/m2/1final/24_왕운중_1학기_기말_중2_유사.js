@@ -528,7 +528,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "x절편 -3과 y절편 6을 잇는 직선에서 가로 증가량 3, 세로 증가량 6으로 기울기 2를 설명한다.",
+    "solutionImageCaption": "두 절편 사이의 기울기 삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_1학기_기말_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
