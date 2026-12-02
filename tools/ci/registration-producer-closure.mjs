@@ -13,7 +13,7 @@ export function producerClosure(root,lanes) {
   const entries=[];
   for(const lane of lanes) {
     const finals=typeof lane.finalCommands==='function'?lane.finalCommands({env:{RUNNER_TEMP:tmp}}):(lane.finalCommands||[]);
-    for(const c of [...lane.commands,...finals])for(const a of c.args||[])if(/\.(?:mjs|cjs|js|py|sh)$/.test(a)&&tracked.has(a))entries.push(a);
+    for(const c of [...lane.commands,...(lane.scopedCommands||[]),...(lane.scopedMetadataCommands||[]),...finals])for(const a of c.args||[])if(/\.(?:mjs|cjs|js|py|sh)$/.test(a)&&tracked.has(a))entries.push(a);
   }
   fs.rmSync(tmp,{recursive:true,force:true});
   const seen=new Set(),queue=[...new Set(entries)],parent=new Map();
@@ -30,7 +30,7 @@ export function producerClosure(root,lanes) {
     // A path literal inside a script is a spawn of that script. Test lists and runners that merely name other tests are not producers.
     // Only the spawn shapes count: an argument list starting with the script
     // or an interpreter followed by the script, plus explicit shell commands.
-    for(const m of text.matchAll(/(?:\[\s*(?:['"`](?:node|bash|python3?)['"`]\s*,\s*)?['"`]|\b(?:node|bash|python3?)\s+['"`]?)((?:archive|tools)\/[^'"`\s$,\]]+\.(?:mjs|cjs|js|py|sh))/g))if(tracked.has(m[1])&&m[1]!=='tools/run-tests.js')next.push(m[1]);
+    for(const m of text.matchAll(/(?:\[\s*(?:['"`](?:node|bash|python3?)['"`]\s*,\s*)?['"`]|\b(?:node|bash|python3?)\s+['"`]?|\brun\(['"`](?:node|bash|python3?)['"`]\s*,\s*['"`])((?:archive|tools)\/[^'"`\s$,\]]+\.(?:mjs|cjs|js|py|sh))/g))if(tracked.has(m[1])&&m[1]!=='tools/run-tests.js')next.push(m[1]);
     if(file.endsWith('.sh')||file.endsWith('.py'))for(const m of text.matchAll(/(?:^|[^\w./-])((?:archive|tools|tests)\/[\w./-]+\.(?:mjs|cjs|js|py|sh))/g))if(tracked.has(m[1]))next.push(m[1]);
     if(file.endsWith('.py'))for(const m of text.matchAll(/["']([\w.-]+\.(?:mjs|cjs|js))["']/g))next.push(...(byBase.get(m[1])||[]));
     for(const n of next)if(!seen.has(n)){queue.push(n);if(!parent.has(n))parent.set(n,file);}

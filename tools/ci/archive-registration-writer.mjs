@@ -16,6 +16,7 @@ import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {checkStagedRegistrationWhitespace} from './archive-registration-whitespace.mjs';
 import {compilePatterns} from './archive-registration-path-patterns.mjs';
+import {planMetadataRegistration, planSourceRegistration} from './archive-registration-source-scope.mjs';
 import assessmentPacks from './refresh-archive-assessment-packs.cjs';
 
 export const VERSION = 'archive-registration-writer-v1';
@@ -57,6 +58,11 @@ export function indexRows(root) {
 // to it re-ran the whole registration (12-14 minutes). A test computes the producers' import chains and fails if one reaches it.
 export const CODE_TREE='archive/tools/';
 const PATH_PATTERN_TOOL='tools/ci/archive-registration-path-patterns.mjs';
+const SCOPED_SOURCE_TOOL='tools/ci/archive-registration-refresh-sources.mjs';
+const SCOPED_METADATA_TOOL='tools/ci/archive-registration-refresh-metadata.mjs';
+const SOURCE_SCOPE_ENV='ARCHIVE_REGISTRATION_SOURCE_SCOPE';
+const METADATA_SCOPE_ENV='ARCHIVE_REGISTRATION_METADATA_SCOPE';
+const SHARED_PROOF_ENV='ARCHIVE_REGISTRATION_SHARED_VERIFIED';
 // Trees under archive/tools that no registration lane runs or imports (the SVG authoring engine, audit and import harnesses, pilots).
 // An edit there changes no registration result. The test computes every lane's script closure and fails if one reaches an excluded tree.
 export const EXCLUDED_CODE_DIRS=['archive/tools/pipeline-core/tests/','archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
@@ -64,11 +70,13 @@ export const EXCLUDED_CODE_DIRS=['archive/tools/pipeline-core/tests/','archive/t
   'archive/tools/aistudio-similar/','archive/tools/tag-enrichment/','archive/tools/assessment-mock/','archive/tools/scan_dynamic_intake_v1/',
   'archive/tools/completion/','archive/tools/meta-os/','archive/tools/set-visual-pilot/'];
 // Tools only the student-index lane runs, and tools only the generated lane runs: the other lanes ignore edits to them.
-export const STUDENT_INDEX_ONLY_TOOLS=['archive/tools/build-svg-accessibility-index.cjs','archive/tools/svg-quality-report.cjs','archive/tools/svg-language-contract.cjs',
-  'archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/uid-solution-image-roster.cjs','archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
+const SVG_ACCESSIBILITY_TOOLS=['archive/tools/build-svg-accessibility-index.cjs','archive/tools/svg-quality-report.cjs',
+  'archive/tools/svg-language-contract.cjs','archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/uid-solution-image-roster.cjs'];
+const EXTENSION_KEY_TOOLS=['archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
+export const STUDENT_INDEX_ONLY_TOOLS=[...SVG_ACCESSIBILITY_TOOLS,...EXTENSION_KEY_TOOLS];
 export const GENERATED_ONLY_TOOLS=['archive/tools/generated-meta/','archive/tools/sealed-crosswalk-digests.cjs','archive/tools/generated-meta-retention-gate.cjs'];
 export const LANE_EXCLUDED_INPUTS={reviewed:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],semantic:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],
-  shared:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],generated:STUDENT_INDEX_ONLY_TOOLS,studentIndexes:GENERATED_ONLY_TOOLS};
+  shared:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],generated:STUDENT_INDEX_ONLY_TOOLS};
 export function fingerprint(rows, patterns, exclude) {
   const hit=compilePatterns(patterns),skip=exclude?.length?compilePatterns(exclude):null;
   return sha(rows.filter(r=>r.path!==STATE&&hit(r.path)&&!(skip&&skip(r.path))).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
@@ -143,12 +151,18 @@ export function nativeLanes(root) {
     'archive/assets/generated-lite/','archive/data/meta-foundation/crosswalks/sealed-digests.v1.json'];
   const fourSlot=['archive/data/item-4slot-index.json','.archive-meta-register/auto/4slot/last-verification.json',
     '.archive-meta-register/auto/4slot/receipts/*.json'];
-  const studentIndexes=['archive/data/svg-accessibility-index.js','archive/data/archive2-extension-keys.json'];
+  const svgAccessibility='archive/data/svg-accessibility-index.js';
+  const extensionKeys='archive/data/archive2-extension-keys.json';
+  const checkoutAttributes=['.gitattributes','*/.gitattributes'];
+  const extensionInputs=['archive/data/meta-foundation/extensions/*.json',
+    ...['extension-meta','extension-l3','extension-l4'].flatMap(dir=>[
+      'archive/generated/lite/v1/'+dir+'/*.json','archive/generated/lite/v1/*/'+dir+'/*.json',
+    ])];
   // Advancing the accessibility coverage base can discard prior unmanifested derived rows. Retain the
   // committed compiler's fixed base, then record that parameter with this lane's byte-bound proof.
   let accessibilityBase=read(root,STATE,{lanes:{}}).lanes?.studentIndexes?.parameters?.accessibilityBase;
   if(!accessibilityBase) {
-    const context={};vm.runInNewContext(fs.readFileSync(path.join(root,studentIndexes[0]),'utf8'),context,{timeout:5000});
+    const context={};vm.runInNewContext(fs.readFileSync(path.join(root,svgAccessibility),'utf8'),context,{timeout:5000});
     accessibilityBase=context.APSvgAccessibilityIndex?.buildScope?.baseRef;
   }
   if(!/^[a-f0-9]{40}$/.test(accessibilityBase||''))throw Error('ACCESSIBILITY_FIXED_COVERAGE_BASE_REQUIRED');
@@ -167,6 +181,8 @@ export function nativeLanes(root) {
   // The build-db wrapper already runs parity, catalog and readiness checks on
   // the final shared output, including when it reuses generation.
   const sharedCommands=[{...cmd('bash','tools/ci/archive-pages-registration-derive.sh','materialize'),timeoutMs:35*60_000}];
+  const scopedCommands=[{...cmd('node',SCOPED_SOURCE_TOOL),timeoutMs:35*60_000}];
+  const scopedMetadataCommands=[{...cmd('node',SCOPED_METADATA_TOOL),timeoutMs:35*60_000}];
   const lanes=[
     {id:'reviewed',inputs:[...code,...registration,'.archive-meta-register/inbox/',
       'tools/ci/reviewed-meta-register-pass.sh','tools/ci/register-reviewed-meta-requests.mjs',
@@ -205,9 +221,10 @@ export function nativeLanes(root) {
     // no longer rebuilds the whole database (the 313-picture merge #2765 left every shared output byte-identical after 387 s).
     {id:'shared',inputs:[...code,...registration,...registrationPictureInputs(root),'archive/data/legacy-similar-reviewed/',
       'archive/data/legacy-similar-visual-rebind/','archive/data/generated-lite-consumer/v1/',
-      'archive/db.js','archive/question-index.js','archive/question-identity.js'],outputs:shared,required:true,
+      'archive/db.js','archive/question-index.js','archive/question-identity.js',
+      'tools/ci/archive-registration-source-scope.mjs',SCOPED_SOURCE_TOOL,SCOPED_METADATA_TOOL],outputs:shared,required:true,
       ...(explicitQuestionUidEnrollments.length ? {parameters:{explicitQuestionUidEnrollments}} : {}),
-      commands:sharedCommands,finalCommands:sharedCommands},
+      commands:sharedCommands,scopedCommands,scopedMetadataCommands,finalCommands:sharedCommands},
     {id:'generated',inputs:[...code,'alive/06_EXECUTION/H1_SCHOOL_EXPANSION/',
       'archive/exams/','archive/generated/lite/v1/','archive/assets/generated-lite/',
       'archive/data/generated-source-import-roots-v1.json','archive/data/evidence-authority/v1/',
@@ -222,11 +239,12 @@ export function nativeLanes(root) {
       finalCommands:[cmd('node','archive/tools/generated-meta/rebuild-main-source-consumer.mjs','--check'),
         cmd('node','archive/tools/generated-meta/verify-qid9-main-source-projection.mjs')]},
     {id:'studentIndexes',inputs:['archive/exams/','archive/generated/','archive/textbook/','archive/assets/',
-      'archive/data/svg-accessibility-manifest.v1.json','archive/data/meta-foundation/extensions/',
-      'archive/data/generated-source-import-roots-v1.json',...code],outputs:studentIndexes,required:true,
+      'archive/data/svg-accessibility-manifest.v1.json',...checkoutAttributes,...SVG_ACCESSIBILITY_TOOLS],
+      outputs:[svgAccessibility],required:true,
       parameters:{accessibilityBase},
-      commands:[cmd('node','archive/tools/build-svg-accessibility-index.cjs','--base',accessibilityBase),
-        cmd('node','archive/tools/build-archive2-extension-keys.mjs')]},
+      commands:[cmd('node','archive/tools/build-svg-accessibility-index.cjs','--base',accessibilityBase)]},
+    {id:'extensionKeys',inputs:[...extensionInputs,...checkoutAttributes,...EXTENSION_KEY_TOOLS],
+      outputs:[extensionKeys],required:true,commands:[cmd('node','archive/tools/build-archive2-extension-keys.mjs')]},
     {id:'assessmentPacks',inputs:['tools/ci/archive-registration-whitespace.mjs','tools/ci/archive-registration-writer.mjs',PATH_PATTERN_TOOL,
       ...assessmentPacks.assessmentPackInputs(root)],outputs:assessmentPacks.ASSESSMENT_PACK_OUTPUTS,required:true,
       commands:[cmd('node','tools/ci/refresh-archive-assessment-packs.cjs'),
@@ -470,6 +488,11 @@ export function renderRegistrationSummary(result) {
   if(shown.length<lanes.length)lines.push('',`${lanes.length-shown.length} additional lane records are in report.json.`);
   const deferredIds=lanes.filter(r=>r.status==='DEFERRED_TO_DIGEST').map(r=>cell(r.id,40));
   if(deferredIds.length)lines.push('',`Left for the scheduled or manual run (no screen reads it, not needed to publish): ${deferredIds.join(', ')}. It was NOT recomputed in this merge run.`);
+  const scoped=lanes.find(lane=>lane.id==='shared'&&lane.preparation==='SCOPED_SOURCE');
+  if(scoped&&Array.isArray(scoped.sourceEdits)) {
+    const changedUids=scoped.sourceEdits.reduce((count,row)=>count+(row.changedUids?.length||0),0);
+    lines.push('',`Scoped shared preparation: ${scoped.sourceEdits.length} registered source files and ${changedUids} edited UIDs.`);
+  }
   if(result.backlogDeferred===true)lines.push('','Queued registration work remains (not needed in this merge run). The scheduled or manual digest run continues it; this is not a completed registration.');
   // A malformed instrumentation object must never turn a finished preparation into a failed run.
   try { lines.push(...renderInstrumentation(lanes,cell)); }
@@ -516,17 +539,65 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
   const writerEnv={...env,RUNNER_TEMP:nativeWork,RELEASE_EVIDENCE_DIR:path.join(work,'shared'),
     ARCHIVE_REGISTRATION_BUILD_PREPARE_ID:buildPrepareId,
     ARCHIVE_REGISTRATION_BUILD_CACHE_DIR:buildPrepareId?path.join(work,'build-cache',buildPrepareId):'',
+    [SOURCE_SCOPE_ENV]:'',
+    [METADATA_SCOPE_ENV]:'',
+    [SHARED_PROOF_ENV]:'',
     GITHUB_STEP_SUMMARY:path.join(work,'native-step-summary.md'),
     [REGISTRATION_MODE_ENV]:registration,
     NODE_OPTIONS:env.NODE_OPTIONS||'--max-old-space-size=6144'};
   fs.mkdirSync(writerEnv.RELEASE_EVIDENCE_DIR,{recursive:true});
   let sharedPassed=true,finalChecked=false,metadataAssembled=false;
+  const sharedLane=lanes.find(lane=>lane.id==='shared');
   const environmentFor=(lane,record,rows=indexRows(root))=>{
+    if(lane.id==='semantic'&&sharedLane&&registration==='merge'
+      &&assess(rows,old,[sharedLane],registration).publishable)
+      return {...writerEnv,[SHARED_PROOF_ENV]:'true'};
     if(!lane.scopedInputs)return writerEnv;
     const scopedInputDigest=fingerprint(rows,lane.scopedInputs);
     record.scopedInputDigest=scopedInputDigest;
     record.scopedValidationRequired=record.scopedValidationRequired||old.lanes[lane.id]?.scopedInputDigest!==scopedInputDigest;
     return {...writerEnv,ARCHIVE_META_SCOPED:String(record.scopedValidationRequired)};
+  };
+  const runLane=async(lane,record,rows,executionEnv)=>{
+    const runNative=()=>execute({root,work,lane,env:executionEnv,prior:laneState});
+    if(lane!==sharedLane||!lane.scopedCommands||registration!=='merge'||(old.blockedLanes||[]).includes('shared'))return runNative();
+    let plan,metadataPlan;
+    try {
+      const inputs={root,work,currentRows:rows,cachedShared:old.lanes.shared,sharedLane:lane,
+        inputFingerprint,outputFingerprint:fingerprint};
+      plan=await planSourceRegistration(inputs);
+      if(!plan&&lane.scopedMetadataCommands)metadataPlan=await planMetadataRegistration(inputs);
+    } catch(error) {
+      record.scopedFallback=String(error.message).slice(0,200);
+    }
+    if(!metadataPlan&&(!plan||plan.sources.some(source=>source.identityInputsUnchanged!==true)))
+      return runNative();
+    try {
+      const scopeFile=path.join(work,metadataPlan?'metadata-scope.json':'source-scope.json');
+      if(metadataPlan) {
+        fs.writeFileSync(scopeFile,json(metadataPlan));
+      } else {
+        const baselineDir=path.join(nativeWork,'source-scope');
+        for(const output of ['archive/data/archive2-catalog.json','archive/data/archive2-catalog-evidence.json']) {
+          const target=path.join(baselineDir,output);
+          fs.mkdirSync(path.dirname(target),{recursive:true});
+          fs.copyFileSync(path.join(root,output),target);
+        }
+        fs.writeFileSync(scopeFile,json({...plan,baselineDir}));
+      }
+      const scopedLane={...lane,logId:'shared-scoped',commands:metadataPlan?lane.scopedMetadataCommands:lane.scopedCommands};
+      const scopeEnv=metadataPlan?METADATA_SCOPE_ENV:SOURCE_SCOPE_ENV;
+      const result=await execute({root,work,lane:scopedLane,env:{...executionEnv,[scopeEnv]:scopeFile},prior:laneState});
+      record.preparation=metadataPlan?'SCOPED_METADATA':'SCOPED_SOURCE';
+      if(metadataPlan)record.metadataChanges=metadataPlan.metadataChanges;
+      else record.sourceEdits=plan.sources;
+      return result;
+    } catch(error) {
+      if(/^UNEXPECTED_|^IMMUTABLE_|^EXISTING_CROSSWALK/.test(error.message))throw error;
+      record.scopedFallback=String(error.message).slice(0,200);
+      rollbackUnstaged(root,lane.outputs);
+      return runNative();
+    }
   };
 
   const rollbackShared=()=>{
@@ -610,7 +681,7 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     const started=Date.now();
     try {
       const executionEnv=environmentFor(lane,record,current);
-      const result=await execute({root,work,lane,env:executionEnv,prior:laneState});
+      const result=await runLane(lane,record,current,executionEnv);
       const instrumentation=laneInstrumentation({laneId:lane.id,nativeWork,sharedEvidence:writerEnv.RELEASE_EVIDENCE_DIR,root,result});
       const files=unstaged(root);guardFiles(files,lane.outputs,lane.id.toUpperCase());stage(root,files);
       checkPreserved(root,before,initialSeals);
