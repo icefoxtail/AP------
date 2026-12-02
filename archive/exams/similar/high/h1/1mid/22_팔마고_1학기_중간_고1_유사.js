@@ -781,11 +781,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/22_팔마고_1학기_중간_고1_유사_plans/q17-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마고_1학기_중간_고1_유사/q17-problem.plan.json",
     "solutionImage": "assets/images/22_팔마고_1학기_중간_고1_유사/q17-solution.svg",
     "solutionImageAlt": "해설 그림: x=2를 축으로 하는 포물선의 두 대칭점 (1,−1)과 (3,−1)이 같은 수평선에 있다.",
     "solutionImageCaption": "k=1/15인 해설의 포물선은 축 x=2, f(−2)=0이며 구간 [1,3] 양 끝값 f(1)=f(3)=−1이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_팔마고_1학기_중간_고1_유사/q17-problem.svg",
+    "imageAlt": "수직선에 0, 1/2, 7의 세 점을 표시한다.",
+    "imageCaption": "보기 ㄱ에서 비교하는 입력값 0, 1/2, 7의 위치를 한 수직선 위에 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 18,
