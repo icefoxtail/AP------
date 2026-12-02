@@ -1,0 +1,88 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "해의 범위",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "보기의 수",
+        "points": [
+          {
+            "id": "P0",
+            "value": "1",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P2",
+            "value": "3",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P3",
+            "value": "4",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P4",
+            "value": "5",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "5는 열린 끝점이므로 포함되지 않고 1부터 4는 포함된다.",
+  "accessibilityDescription": "열린 상한 5와 다섯 보기의 수를 비교하는 수직선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "엄격한 상한",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "x < 5"
+    },
+    {
+      "id": "c2",
+      "condition": "보기 1~5",
+      "mappedTo": "numberLine.rows[1].points",
+      "sourceQuote": "$5$"
+    },
+    {
+      "id": "c3",
+      "condition": "경계 제외",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$5$는 $5$보다 작지 않으므로 해가 아니다."
+    }
+  ],
+  "newVisualInformation": [
+    "열린 상한 5와 다섯 보기의 수를 비교하는 수직선."
+  ]
+}

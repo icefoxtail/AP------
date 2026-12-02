@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -100,
+      1600,
+      -100,
+      2000
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "1875",
+          "-5/4"
+        ],
+        "domain": [
+          "0",
+          "1500"
+        ],
+        "label": "y=(7500-5x)/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "300",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "1500"
+        ],
+        "label": "y=x+300",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "700",
+          "y": "1000",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "가로축은 과자 가격(원), 세로축은 음료수 가격(원)이다. 두 가격 조건의 공통점은 (700,1000)이다.",
+  "accessibilityDescription": "음이 아닌 가격 범위에서 총액 조건과 가격차 조건의 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "총액",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "5x + 4y = 7500"
+    },
+    {
+      "id": "c2",
+      "condition": "가격차",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "y = x + 300"
+    },
+    {
+      "id": "c3",
+      "condition": "가격의 공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "과자 $700$원, 음료수 $1000$원"
+    }
+  ],
+  "newVisualInformation": [
+    "음이 아닌 가격 범위에서 총액 조건과 가격차 조건의 교점."
+  ]
+}
