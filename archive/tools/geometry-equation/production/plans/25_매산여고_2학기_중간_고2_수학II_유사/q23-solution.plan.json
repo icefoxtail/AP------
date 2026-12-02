@@ -1,0 +1,129 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3.4,
+      3.4,
+      -3.4,
+      3.4
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "3/2",
+          "-1/2"
+        ],
+        "domain": [
+          "-3",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "f2",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "5/2",
+          "-3/2"
+        ],
+        "domain": [
+          "1",
+          "5/2"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "g1",
+        "inverseOf": "f1",
+        "color": "WARM",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "g2",
+        "inverseOf": "f2",
+        "color": "WARM",
+        "hideLabel": true
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1",
+        "2"
+      ],
+      "y": [
+        "-1",
+        "1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "감소함수 f와 역함수 g=f⁻¹를 y=x 대칭으로 그린다. 공통점 (−1,2),(1,1),(2,−1)에서 가운데는 고정점이며 바깥 두 점은 서로 대칭이다.",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "감소하는 f는 x<1에서 −x/2+3/2, x≥1에서 −3x²/2+5x/2이고 x=1에서 연속.",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "inverse",
+      "condition": "역함수와 f의 교점은 (−1,2),(1,1),(2,−1); y=x에 대칭.",
+      "mappedTo": [
+        "graphPlan.curves.2",
+        "graphPlan.curves.3",
+        "graphPlan.curves.4",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "감소하는 함수와 역함수의 세 실제 교차 및 고정점과 두 순환점의 구별."
+  ],
+  "sourceQuote": "방정식 $f(x)=f^{-1}(x)$의 해가 $3$개이고, ",
+  "accessibilityDescription": "감소함수 f와 역함수 g=f⁻¹를 y=x 대칭으로 그린다. 공통점 (−1,2),(1,1),(2,−1)에서 가운데는 고정점이며 바깥 두 점은 서로 대칭이다."
+}
