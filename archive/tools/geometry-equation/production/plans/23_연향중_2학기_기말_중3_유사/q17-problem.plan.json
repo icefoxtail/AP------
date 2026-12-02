@@ -1,0 +1,55 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "xRange": [
+      0,
+      10
+    ],
+    "yRange": [
+      10,
+      35
+    ],
+    "xTitle": "운동 시간(시간)",
+    "yTitle": "체지방률",
+    "points": [
+      {
+        "x": 2,
+        "y": 32,
+        "name": "A"
+      },
+      {
+        "x": 4,
+        "y": 28,
+        "name": "B"
+      },
+      {
+        "x": 6,
+        "y": 22,
+        "name": "C"
+      },
+      {
+        "x": 8,
+        "y": 18,
+        "name": "D"
+      },
+      {
+        "x": 9,
+        "y": 14,
+        "name": "E"
+      }
+    ]
+  },
+  "caption": "17번 문제의 산점도 자료",
+  "accessibilityDescription": "17번 문제의 산점도이다. 가로축은 운동 시간(시간), 세로축은 체지방률(%)이다.",
+  "sourceConditions": [
+    {
+      "id": "given-data",
+      "condition": "아래 산점도는 학생들의 주간 운동 시간과 체지방률을 조사하여 나타낸 것이다. 학생 $A \\sim E$ 중 주간 운동 시간에 비하여 체지방률이 가장 높은 학생은?",
+      "mappedTo": "chart.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "5개 점의 주어진 위치와 도수를 도식으로 보인다."
+  ]
+}
