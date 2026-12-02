@@ -42,13 +42,26 @@
   "caption": "이항분포 B(400,1/5)의 정규근사 N(80,8²): a=68과 88 사이 두 면적 0.4332·0.3413",
   "sourceConditions": [
     {
-      "id": "N10",
-      "condition": "이항분포 B(400,1/5)의 정규근사 N(80,8²): a=68과 88 사이 두 면적 0.4332·0.3413",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q10c1",
+      "condition": "400×1/5=80, 분산 64로 정규근사 N(80,8²)",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q10c2",
+      "condition": "a=68, z=−1.5; 88은 z=1. 두 표 확률",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels",
+        "chart.zAxis"
+      ]
     }
   ],
   "newVisualInformation": [
     "이항분포 B(400,1/5)의 정규근사 N(80,8²): a=68과 88 사이 두 면적 0.4332·0.3413"
   ],
-  "accessibilityDescription": "이항분포 B(400,1/5)의 정규근사 N(80,8²): a=68과 88 사이 두 면적 0.4332·0.3413"
+  "accessibilityDescription": "이항분포 B(400,1/5)의 정규근사 N(80,8²): a=68과 88 사이 두 면적 0.4332·0.3413",
+  "sourceQuote": "P(a\\le X\\le88)=0.7745"
 }
