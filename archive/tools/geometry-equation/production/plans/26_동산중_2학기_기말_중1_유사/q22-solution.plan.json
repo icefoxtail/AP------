@@ -245,7 +245,7 @@
         "value": 135,
         "label": "135",
         "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ],
     "dimensions": [
@@ -283,8 +283,8 @@
     "width": 600,
     "height": 480
   },
-  "caption": "두 호와 두 직선의 둘레 분해",
-  "accessibilityDescription": "두 호와 양쪽 두 곧은 경계를 강조하고 바깥 반지름 9와 안쪽 반지름 5를 표시한다.",
+  "caption": "8x=360에서 정해지는 135도와 둘레",
+  "accessibilityDescription": "계산한 남긴 중심각 135도에서 두 호와 두 직선 경계를 강조한다.",
   "sourceConditions": [
     {
       "id": "radii",
@@ -293,26 +293,26 @@
       "sourceQuote": "두 원의 반지름의 차가 4cm이고 안쪽 반지름은"
     },
     {
-      "id": "angle",
-      "condition": "남은 중심각 135",
-      "mappedTo": "planeMarks.angles[0]",
-      "sourceQuote": "중심각이 135도인 부분만 남겼다."
-    },
-    {
       "id": "ring",
       "condition": "띠 모양 영역",
       "mappedTo": "planeMarks.regions[0]",
-      "sourceQuote": "두 원 사이의 띠 모양 영역 중 중심각이"
+      "sourceQuote": "두 원 사이의 띠 모양 영역에서 남긴 부분"
     },
     {
       "id": "outerR",
       "condition": "계산된 바깥 반지름",
       "mappedTo": "planeMarks.dimensions[2]",
       "sourceQuote": "바깥 반지름은 5+4=9cm이다."
+    },
+    {
+      "id": "angle",
+      "condition": "남긴 부분 3x도, 잘라 낸 부분 5x도",
+      "mappedTo": "planeMarks.angles[0]",
+      "sourceQuote": "남긴 부분의 중심각은 3x도, 잘라 낸 부분"
     }
   ],
   "newVisualInformation": [
-    "전체 둘레가 두 호와 길이 4인 두 직선의 합이라는 관계를 표시한다."
+    "3x+5x=360으로 얻은 135도에 대응하는 두 호와 두 직선의 합을 표시한다."
   ],
   "hiddenPointNames": [
     "A",
