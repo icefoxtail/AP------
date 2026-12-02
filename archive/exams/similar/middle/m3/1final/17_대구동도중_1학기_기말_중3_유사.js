@@ -799,7 +799,12 @@ window.questionBank = [
     "image": "assets/images/17_대구동도중_1학기_기말_중3_유사/q17-problem.svg",
     "imageAlt": "아래로 열린 포물선의 꼭짓점 A, 양쪽 x절편 B,D, 같은 수평선 위의 C,E와 선분 CE.",
     "imageCaption": "A는 꼭짓점, B와 D는 x절편, C와 E는 같은 높이의 두 점이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구동도중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 A(1,1), C(0,-1), E(2,-1)와 삼각형 ACE, 두 x절편 B,D.",
+    "solutionImageCaption": "CE=2, 꼭짓점에서 CE까지의 높이=2이므로 삼각형 ACE의 넓이는 2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구동도중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

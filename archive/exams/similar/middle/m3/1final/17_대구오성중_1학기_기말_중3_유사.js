@@ -749,7 +749,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=2(x-2)²-7의 꼭짓점은 (2,-7)이고 점 (5,11)을 지난다.",
+    "solutionImageCaption": "최솟값 (2,-7)과 통과점 (5,11).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -841,7 +846,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "A(-2,9), B(-5,0), O(0,0), C(0,5)를 잇는 사각형의 넓이가 55/2가 된다.",
+    "solutionImageCaption": "꼭짓점 A, 음의 x절편 B, y절편 C와 사각형 ABOC.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -893,7 +903,12 @@ window.questionBank = [
     "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q19-problem.svg",
     "imageAlt": "원점과 정사각형의 윗꼭짓점 A,D를 지나는 아래로 열린 포물선. B는 (2,0), 한 변의 길이는 4이며 미지 계수는 숨긴다.",
     "imageCaption": "포물선이 O,A,D를 지나고 B의 x좌표가 2인 정사각형 ABCD.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "B(2,0), C(6,0), A(2,4), D(6,4) 및 포물선의 꼭짓점 (4,16/3)을 나타낸다.",
+    "solutionImageCaption": "정사각형의 세로 4와 꼭짓점의 대칭축 x=4.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

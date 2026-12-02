@@ -1,13 +1,23 @@
 {
-  "capability": "polynomial-spike-v1",
+  "capability": "piecewise-polynomial-spike-v1",
   "graphPlan": {
-    "family": "polynomial",
-    "axisVariable": "k",
-    "coefficients": [
-      "3",
-      "-6",
-      "-1"
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "-6",
+          "-1"
+        ]
+      }
     ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "3-6*x-x^2",
+    "functionName": "m",
+    "nameVariable": "k",
     "domain": [
       -7,
       1
@@ -18,9 +28,6 @@
       -4,
       14
     ],
-    "sourceDomain": {
-      "kind": "ALL_REALS"
-    },
     "requiredPoints": [
       {
         "id": "V",
@@ -31,21 +38,28 @@
     "axisTickValues": {
       "x": [],
       "y": []
+    },
+    "axisTitles": {
+      "x": "k",
+      "y": "m"
     }
   },
   "figureRole": "solution",
-  "caption": "m=−(k+3)²+12의 그래프에서 꼭짓점은 k=−3, m=12이다.",
-  "accessibilityDescription": "가로축 변수 k와 세로축 최솟값 m에 대하여 아래로 열린 포물선의 꼭짓점 (-3,12).",
+  "caption": "m(k)=-(k+3)²+12의 그래프에서 꼭짓점은 k=-3, m=12이다.",
+  "accessibilityDescription": "가로축은 k, 세로축은 최솟값 m이다. m(k)=-(k+3)²+12의 최고점은 (-3,12)이다.",
   "sourceQuote": "이차함수 $y = x^2 + 2kx - 6k + 3$의 최",
   "sourceConditions": [
     {
       "id": "minimum",
-      "condition": "x에 대한 최소값 m=−k²−6k+3",
-      "mappedTo": "graphPlan.coefficients"
+      "condition": "m(k)=-k²-6k+3",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.formula"
+      ]
     },
     {
-      "id": "top",
-      "condition": "m의 최댓값은 k=−3에서 12이다.",
+      "id": "maximum",
+      "condition": "k=-3일 때 m=12",
       "mappedTo": "graphPlan.requiredPoints[0]"
     }
   ],

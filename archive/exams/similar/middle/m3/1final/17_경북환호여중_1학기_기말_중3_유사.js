@@ -661,7 +661,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "가로축은 k, 세로축은 최솟값 m이다. m(k)=-(k+3)²+12의 최고점은 (-3,12)이다.",
+    "solutionImageCaption": "m(k)=-(k+3)²+12의 그래프에서 꼭짓점은 k=-3, m=12이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -1029,7 +1034,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 최저점은 V(3,-4)이고, 점선이 대칭축 x=3을 나타낸다.",
+    "solutionImageCaption": "완전제곱식 y=(x-3)²-4의 꼭짓점은 V(3,-4)이고, 대칭축은 x=3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

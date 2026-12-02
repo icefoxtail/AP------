@@ -822,7 +822,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "두 위쪽 포물선과 수평선 y=4가 만나는 제1사분면의 A, B 사이 수평 선분 길이가 4이다.",
+    "solutionImageCaption": "해설: k=4에서 A=(6,4), B=(2,4), 두 점 거리 4.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
