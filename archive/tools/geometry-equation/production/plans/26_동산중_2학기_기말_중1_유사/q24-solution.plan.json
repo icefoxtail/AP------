@@ -1,0 +1,96 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "10",
+      "15",
+      "20",
+      "25",
+      "30"
+    ],
+    "series": [
+      {
+        "name": "A",
+        "relativeFrequencies": [
+          "0.10",
+          "0.30",
+          "0.40",
+          "0.20"
+        ]
+      },
+      {
+        "name": "B",
+        "relativeFrequencies": [
+          "0.10",
+          "0.40",
+          "0.30",
+          "0.20"
+        ]
+      }
+    ],
+    "xTitle": "기록(초)",
+    "yTitle": "상대도수",
+    "grid": true,
+    "highlightPoints": [
+      {
+        "series": 0,
+        "class": 2,
+        "tone": 1,
+        "showValue": true
+      },
+      {
+        "series": 0,
+        "class": 3,
+        "tone": 1,
+        "showValue": true
+      },
+      {
+        "series": 1,
+        "class": 3,
+        "tone": 2,
+        "showValue": true
+      }
+    ],
+    "classSums": [
+      {
+        "series": 0,
+        "from": 2,
+        "to": 3,
+        "label": "0.60"
+      }
+    ]
+  },
+  "caption": "두 모둠의 상대도수와 대상 계급",
+  "accessibilityDescription": "A모둠의 20초 이상 두 계급과 B모둠의 복원된 마지막 계급을 강조한 상대도수 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "classes",
+      "condition": "계급 경계",
+      "mappedTo": "chart.boundaries",
+      "sourceQuote": "10 이상 15 미만, 15 이상 20 미만"
+    },
+    {
+      "id": "A",
+      "condition": "A의 상대도수",
+      "mappedTo": "chart.series[0].relativeFrequencies",
+      "sourceQuote": "0.10, 0.30, 0.40, 0.20"
+    },
+    {
+      "id": "B",
+      "condition": "B의 마지막 계급 복원",
+      "mappedTo": "chart.series[1].relativeFrequencies",
+      "sourceQuote": "x=1-0.80=0.20이다."
+    },
+    {
+      "id": "sum",
+      "condition": "A의 대상 계급 합",
+      "mappedTo": "chart.classSums[0]",
+      "sourceQuote": "0.40+0.20=0.60이다."
+    }
+  ],
+  "newVisualInformation": [
+    "A의 대상 계급 두 개와 B의 복원된 마지막 계급을 구분해 표시한다."
+  ]
+}
