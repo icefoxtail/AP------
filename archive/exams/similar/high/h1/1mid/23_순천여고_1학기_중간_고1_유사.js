@@ -1025,12 +1025,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천여고_1학기_중간_고1_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/23_순천여고_1학기_중간_고1_유사/q23-solution.svg",
     "solutionImageAlt": "열린 구간 0<t<4에서 아래로 열린 둘레 함수 그래프의 꼭짓점 V는 (1,34)이다.",
     "solutionImageCaption": "둘레 L(t)=−2(t−1)²+34는 0<t<4에서 t=1일 때 최대 34를 갖는다.",
     "solutionImageSize": "full",
     "solutionImageScale": 90,
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천여고_1학기_중간_고1_유사/q23-solution.plan.json",
+    "image": "assets/images/23_순천여고_1학기_중간_고1_유사/q23-problem.svg",
+    "imageAlt": "x축과 포물선 y=x²−16 사이에 직사각형 ABCD가 놓이고 A와 D는 x축, B와 C는 포물선에 있다.",
+    "imageCaption": "이차함수 y=x²−16의 그래프와 x축 사이에 내접 직사각형 ABCD가 놓여 있다.",
+    "imageSize": "full"
   }
 ];
