@@ -4,7 +4,7 @@
   "panels": [
     {
       "caption": {
-        "text": "(1) 현의 수직이등분"
+        "text": "(1) 현 AB와 수선 OH"
       },
       "plan": {
         "capability": "construction-spike-v1",
@@ -156,17 +156,25 @@
           }
         ],
         "planeMarks": {
-          "expressionLabels": [
+          "expressionLabels": [],
+          "dimensions": [
             {
-              "id": "len",
-              "ownerSegment": "sAB",
-              "text": "18",
-              "unit": "cm"
+              "id": "AB18",
+              "from": "A",
+              "to": "B",
+              "label": "18",
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "BELOW"
             },
             {
-              "id": "halfX",
-              "ownerSegment": "sAH",
-              "text": "x"
+              "id": "AHx",
+              "from": "A",
+              "to": "H",
+              "label": "x",
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "ABOVE"
             }
           ]
         },
@@ -184,8 +192,7 @@
         "coordinateCanvas": {
           "width": 520,
           "height": 420
-        },
-        "caption": "(1) 길이 18cm인 현 AB의 중점 H에 중심 O에서 수선을 내렸다."
+        }
       }
     },
     {
@@ -445,12 +452,11 @@
         "coordinateCanvas": {
           "width": 520,
           "height": 420
-        },
-        "caption": "(2) 두 현 AB와 CD의 중심으로부터의 거리가 같고 AB=7cm이다."
+        }
       }
     }
   ],
-  "caption": "현에 내린 수선은 현을 이등분하며 중심에서 거리가 같은 두 현의 길이는 같다.",
+  "caption": "문항 23 문제: 현과 중심에서 현에 내린 수선, 중심과 현 사이의 거리를 나타낸다.",
   "sourceConditions": [
     {
       "id": "source",
@@ -458,7 +464,7 @@
       "mappedTo": "PRESERVED_ARCHIVE_BANK"
     }
   ],
-  "accessibilityDescription": "현에 내린 수선은 현을 이등분하며 중심에서 거리가 같은 두 현의 길이는 같다.",
+  "accessibilityDescription": "두 현과 중심에서 내린 수선, 주어진 현의 길이와 중심에서 현까지의 거리를 나타낸 그림이다.",
   "newVisualInformation": [
     "문제에 주어진 점·선·각·길이 관계를 나타낸 실제 도형"
   ]

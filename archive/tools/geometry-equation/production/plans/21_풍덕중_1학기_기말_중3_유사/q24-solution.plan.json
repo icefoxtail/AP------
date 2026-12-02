@@ -1,0 +1,123 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-4",
+          "1/2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "4",
+        "y": "-8",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "A",
+          "x": "8",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "-8",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "OP",
+          "from": "O",
+          "to": "P"
+        },
+        {
+          "id": "PA",
+          "from": "P",
+          "to": "A"
+        },
+        {
+          "id": "AO",
+          "from": "A",
+          "to": "O"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "triangle",
+          "points": [
+            "O",
+            "P",
+            "A"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "guides": [
+        {
+          "id": "height",
+          "from": "P",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [
+        4
+      ],
+      "y": []
+    }
+  },
+  "coordinateBand": {
+    "hide": [
+      "V"
+    ]
+  },
+  "caption": "해설: a=−4, P(4,−8), 삼각형 OPA의 넓이 32.",
+  "accessibilityDescription": "포물선에서 원점과 A(8,0), P(4,−8)을 잇는 삼각형을 강조하고 높이 8을 표시한다.",
+  "sourceQuote": "$y = \\dfrac{1}{2}x^2 + ax$",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "a=−4를 대입한 이차식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "P",
+      "condition": "꼭짓점 (4,−8)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "triangle",
+      "condition": "밑변 8 높이8 넓이32",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    },
+    {
+      "id": "height",
+      "condition": "P에서 x축으로 수선",
+      "mappedTo": "graphPlan.overlays.guides[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "해설의 풀이 점·삼각형 영역·높이 보조선을 실제 SVG 엔진 필드에 추가한다."
+  ]
+}

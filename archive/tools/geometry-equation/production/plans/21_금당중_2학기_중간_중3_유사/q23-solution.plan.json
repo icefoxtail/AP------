@@ -4,7 +4,7 @@
   "panels": [
     {
       "caption": {
-        "text": "(1) 현의 수직이등분"
+        "text": "(1) AB=18cm, AH=9cm"
       },
       "plan": {
         "capability": "construction-spike-v1",
@@ -156,17 +156,25 @@
           }
         ],
         "planeMarks": {
-          "expressionLabels": [
+          "expressionLabels": [],
+          "dimensions": [
             {
-              "id": "len",
-              "ownerSegment": "sAB",
-              "text": "18",
-              "unit": "cm"
+              "id": "AB18",
+              "from": "A",
+              "to": "B",
+              "label": "18",
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "BELOW"
             },
             {
-              "id": "halfX",
-              "ownerSegment": "sAH",
-              "text": "9"
+              "id": "AH9",
+              "from": "A",
+              "to": "H",
+              "label": "9",
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "ABOVE"
             }
           ]
         },
@@ -184,8 +192,7 @@
         "coordinateCanvas": {
           "width": 520,
           "height": 420
-        },
-        "caption": "(1) 길이 18cm인 현 AB의 중점 H에 중심 O에서 수선을 내렸다."
+        }
       }
     },
     {
@@ -451,8 +458,7 @@
         "coordinateCanvas": {
           "width": 520,
           "height": 420
-        },
-        "caption": "(2) 두 현 AB와 CD의 중심으로부터의 거리가 같고 AB=7cm이다."
+        }
       }
     }
   ],
