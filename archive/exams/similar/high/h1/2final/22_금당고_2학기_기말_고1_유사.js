@@ -937,6 +937,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-112",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_금당고_2학기_기말_고1_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_금당고_2학기_기말_고1_유사/q21-solution.svg",
+    "solutionImageAlt": "쌍곡선의 중심은 (1,2)다. 그로부터 같은 거리 4에 있으나 각각 중심 (1+2√2,2+2√2), (1+2√2,2−2√2)를 갖는 반지름 √6과 √10의 원 두 개가 곡선에 각각 두 곳에서 접한다.",
+    "solutionImageCaption": "해설의 f(x)=2+1/(x−1)과 점근선의 교점 (1,2), 통과점 (2,3), 중심거리가 4인 두 접원의 서로 다른 중심 및 반지름 제곱 6과 10을 실제 두 원으로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_금당고_2학기_기말_고1_유사/q21-solution.plan.json"
   }
 ];

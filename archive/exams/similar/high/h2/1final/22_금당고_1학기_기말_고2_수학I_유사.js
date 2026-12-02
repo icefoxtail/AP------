@@ -829,7 +829,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/22_금당고_1학기_기말_고2_수학I_유사/q19-solution.svg",
+    "solutionImageAlt": "세 개의 양의 사인 반주기에서 y=2/3 수평선과 각 두 번씩 교차한다. 0과 6π는 열린 구간 끝이다.",
+    "solutionImageCaption": "n=6인 대표 경우에 0<x<6π의 사인곡선은 수평선 y=4/6=2/3과 여섯 번 만난다. 각 양의 반주기에서 두 근이 나온다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_금당고_1학기_기말_고2_수학I_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

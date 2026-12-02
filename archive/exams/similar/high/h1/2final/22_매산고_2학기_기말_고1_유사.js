@@ -550,7 +550,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-104",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/2final/22_매산고_2학기_기말_고1_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_매산고_2학기_기말_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "대각선 y=x를 기준으로 점 A와 B, 점 C와 D가 각각 대칭이고, A B D를 이은 삼각형의 밑변이 수평선 y=3에 놓인다.",
+    "solutionImageCaption": "역함수의 점 C(3,-5)는 원함수의 점 D(-5,3)와 y=x 대칭이고, △ABD의 밑변 BD는 9·높이는 1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_매산고_2학기_기말_고1_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
