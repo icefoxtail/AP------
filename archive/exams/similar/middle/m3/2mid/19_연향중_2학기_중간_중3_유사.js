@@ -403,11 +403,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중3_유사/q09-problem.plan.json",
     "solutionImage": "assets/images/19_연향중_2학기_중간_중3_유사/q09-solution.svg",
     "solutionImageAlt": "해설 그림: 19년 연향중 9번 해설 그림. 96-64=32로 구한 BC 위 정사각형의 넓이",
     "solutionImageCaption": "96-64=32로 구한 BC 위 정사각형의 넓이",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_연향중_2학기_중간_중3_유사/q9-problem.svg",
+    "imageAlt": "19년 연향중 9번 문제 그림. 직각삼각형 ABC의 변 AC, BC, AB 위에 각각 놓인 세 정사각형",
+    "imageCaption": "직각삼각형 ABC의 변 AC, BC, AB 위에 각각 놓인 세 정사각형",
+    "imageSize": "full"
   },
   {
     "id": 10,
