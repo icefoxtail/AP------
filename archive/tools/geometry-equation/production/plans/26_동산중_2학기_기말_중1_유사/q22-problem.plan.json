@@ -241,7 +241,20 @@
           "B"
         ],
         "value": 135,
-        "label": "135",
+        "label": "3x",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "removedAngle",
+        "refs": [
+          "A",
+          "O",
+          "B"
+        ],
+        "side": "OUTER",
+        "value": 225,
+        "label": "5x",
         "style": "ARC",
         "factRole": "GIVEN"
       }
@@ -271,8 +284,8 @@
     "width": 600,
     "height": 480
   },
-  "caption": "두 원 사이의 135도 띠",
-  "accessibilityDescription": "안쪽 반지름 5와 반지름 차 4 및 중심각 135도를 나타낸다. 바깥 반지름이나 호 길이는 표시하지 않는다.",
+  "caption": "남긴 띠와 두 중심각",
+  "accessibilityDescription": "남긴 띠의 중심각은 3x도, 잘라 낸 쪽은 5x도이다. 안쪽 반지름 5cm와 반지름 차 4cm를 표시한다. x와 남긴 각의 수치는 표시하지 않는다.",
   "sourceConditions": [
     {
       "id": "radii",
@@ -281,20 +294,23 @@
       "sourceQuote": "두 원의 반지름의 차가 4cm이고 안쪽 반지름은"
     },
     {
-      "id": "angle",
-      "condition": "남은 중심각 135",
-      "mappedTo": "planeMarks.angles[0]",
-      "sourceQuote": "중심각이 135도인 부분만 남겼다."
-    },
-    {
       "id": "ring",
       "condition": "띠 모양 영역",
       "mappedTo": "planeMarks.regions[0]",
-      "sourceQuote": "두 원 사이의 띠 모양 영역 중 중심각이"
+      "sourceQuote": "두 원 사이의 띠 모양 영역에서 남긴 부분"
+    },
+    {
+      "id": "angle",
+      "condition": "남긴 부분 3x도, 잘라 낸 부분 5x도",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ],
+      "sourceQuote": "남긴 부분의 중심각은 3x도, 잘라 낸 부분"
     }
   ],
   "newVisualInformation": [
-    "남은 영역의 경계와 주어진 치수를 보여 준다."
+    "남긴 띠와 잘라 낸 각의 관계를 표시한다."
   ],
   "hiddenPointNames": [
     "A",
