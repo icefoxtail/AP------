@@ -197,16 +197,6 @@
         ],
         "factRole": "DERIVED_INTERMEDIATE"
       }
-    ],
-    "rightAngles": [
-      {
-        "id": "r1",
-        "refs": [
-          "A",
-          "B",
-          "P"
-        ]
-      }
     ]
   },
   "caption": "넓이 18인 직각삼각형 ABP",
@@ -217,7 +207,8 @@
       "condition": "직사각형 길이10,6",
       "mappedTo": [
         "planeMarks.expressionLabels[0]",
-        "planeMarks.expressionLabels[3]"
+        "planeMarks.expressionLabels[3]",
+        "rightAngles[0]"
       ],
       "sourceQuote": "$AD=10\\text{ cm}$, $CD=6\\text{ cm}$이"
     },
@@ -234,5 +225,15 @@
   ],
   "newVisualInformation": [
     "실제 길이와 넓이 표시"
+  ],
+  "rightAngles": [
+    {
+      "id": "r1",
+      "refs": [
+        "A",
+        "B",
+        "P"
+      ]
+    }
   ]
 }

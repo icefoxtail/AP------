@@ -1091,7 +1091,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m2/1final/24_연향중_1학기_기말_중2_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/24_연향중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "오후 2시부터 흐른 시간(시)과 누적 방류량(톤)을 표시한다. 600톤에서 시간당 160톤씩 늘며, 5시간 뒤 1400톤이 된다.",
+    "solutionImageCaption": "오후 2시 이후 지난 시간과 누적 방류량",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

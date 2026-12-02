@@ -930,7 +930,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_삼산중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "PC=4cm이면 BP=6cm이고 높이 AB=6cm여서 삼각형 ABP의 넓이는 18cm²이다.",
+    "solutionImageCaption": "넓이 18인 직각삼각형 ABP",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_삼산중_1학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

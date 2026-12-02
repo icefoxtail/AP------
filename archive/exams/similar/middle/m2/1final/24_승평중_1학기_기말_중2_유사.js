@@ -951,7 +951,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_승평중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "A(6,0), B(0,4), P(4,4/3)에서 두 축으로 내린 높이와 두 삼각형을 구분한다.",
+    "solutionImageCaption": "점 A(6,0), B(0,4), P(4,4/3)로 두 삼각형의 넓이 비를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_승평중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
