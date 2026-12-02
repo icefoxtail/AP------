@@ -503,12 +503,12 @@ window.questionBank = [
     "tags": [
       "직선 구간과 두 90도 원호"
     ],
-    "content": "가로 10cm, 세로 6cm인 직사각형 ABCD에서 AB=CD=10cm이다. 원이 직사각형 바깥에 접한 상태로 AB의 중점에서 출발하여 B, C를 거쳐 CD의 중점까지 바깥 둘레를 따라 움직인다. 원의 중심이 이동한 거리는 $(16+6\\pi)$cm이다. 원의 반지름은? [5점]",
+    "content": "가로 10cm, 세로 6cm인 직사각형 ABCD에서 AB=CD=10cm이다. 원이 직사각형 바깥에 접한 상태로 AB의 중점에 접한 상태에서 출발하여 B, C를 거쳐 CD의 중점에 접할 때까지 바깥 둘레를 따라 움직인다. 원의 중심이 이동한 거리는 $(16+6\\pi)$cm이다. 원의 반지름은? [5점]",
     "choices": [
-      "1.5",
       "2",
       "3",
       "4",
+      "5",
       "6"
     ],
     "answer": "⑤",
@@ -895,7 +895,8 @@ window.questionBank = [
     "solution": "밑면 원의 둘레는 $2\\pi\\times5=10\\pi$cm이다.\n모선의 길이를 l cm라 하면 옆면 전개도는 반지름 l인 부채꼴이다.\n이 부채꼴의 호 길이는 $2\\pi l\\times150/360=\\dfrac56\\pi l$이다.\n호 길이와 밑면 둘레가 같으므로 $\\dfrac56\\pi l=10\\pi$이다.\n따라서 l=12cm이다.",
     "sourceQid": 21,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "answer": "$12$cm"
   },
   {
     "id": 22,
@@ -931,7 +932,8 @@ window.questionBank = [
     "solution": "원기둥의 물의 부피는 $\\pi\\times3^2\\times4=36\\pi$cm³이다.\n원뿔의 높이를 h cm라 하면 원뿔에 가득 찬 물의 부피는 $\\dfrac13\\pi\\times6^2\\times h=12\\pi h$이다.\n옮긴 물의 부피는 변하지 않으므로 $12\\pi h=36\\pi$이다.\n따라서 h=3cm이다.",
     "sourceQid": 22,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "answer": "$3$cm"
   },
   {
     "id": 23,
@@ -969,7 +971,8 @@ window.questionBank = [
     "solution": "평균은 $M=(3x+24)/5$이다.\n중앙값은 자료 중 하나이므로 M이 6, 12, x, x+2, x+4인 경우를 각각 살핀다.\nM=6이면 x=2, M=12이면 x=12이다.\nM=x이면 x=12이다.\nM=x+2이면 3x+24=5x+10이므로 x=7이다.\nM=x+4이면 3x+24=5x+20이므로 x=2이다.\n후보 x=2, 7, 12를 실제로 정렬한다.\nx=2: 2, 4, 6, 6, 12이고 평균과 중앙값은 6이다.\nx=7: 6, 7, 9, 11, 12이고 평균과 중앙값은 9이다.\nx=12: 6, 12, 12, 14, 16이고 평균과 중앙값은 12이다.\n따라서 x는 2, 7, 12이다.",
     "sourceQid": 23,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "answer": "$2,7,12$"
   },
   {
     "id": 24,
@@ -1005,6 +1008,7 @@ window.questionBank = [
     "solution": "15분 이상인 학생은 4+2=6명이다.\n6명이 전체의 24%이므로 전체 인원은 6÷0.24=25명이다.\nA=25-(3+7+4+2)=9명이다.\n따라서 구하는 상대도수는 9÷25=0.36이다.",
     "sourceQid": 24,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "answer": "$0.36$"
   }
 ];
