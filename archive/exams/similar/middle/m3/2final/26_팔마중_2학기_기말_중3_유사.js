@@ -1,4 +1,4 @@
-// DRAFT_SINGLE_MODEL / PLAN_ONLY — NOT FOR RELEASE. Native CLI, active registry, 4-slot binding, independent review and SVG lint pending.
+// DRAFT_SINGLE_MODEL / PLAN_ONLY — native CLI, active registry, formal 4-slot and plan lint NOT_RUN.
 window.examTitle = "26_팔마중_2학기_기말_중3_유사";
 window.examDisplayTitle = "26년 팔마중 중3 2학기 기말 유사문제";
 window.questionBank = [
@@ -37,7 +37,13 @@ window.questionBank = [
     "points": 3,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q01-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 2,
@@ -74,12 +80,18 @@ window.questionBank = [
     "points": 3,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q02-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 3,
     "sourceQid": 3,
-    "content": "서로 다른 두 원이 점 $P,Q$에서 만난다. 첫째 원에는 $A,P,Q,B$가, 둘째 원에는 $P,D,C,Q$가 각각 이 순서로 내접한다. 세 점 $A,P,D$와 세 점 $B,Q,C$는 각각 한 직선 위에 있으며 $P,Q$는 각 직선의 가운데 점이다. $\\angle PAB=100^\\circ$, $\\angle ABQ=75^\\circ$일 때, $\\angle PDC+\\angle DCQ$의 크기는? [4점]",
+    "content": "서로 다른 두 원이 점 $P,Q$에서 만난다. 첫째 원에는 $A,P,Q,B$가, 둘째 원에는 $P,D,C,Q$가 각각 이 순서로 내접한다. 세 점 $A,P,D$와 세 점 $B,Q,C$는 각각 한 직선 위에 있으며 $P$는 $A$와 $D$ 사이에, $Q$는 $B$와 $C$ 사이에 있다. $\\angle PAB=100^\\circ$, $\\angle ABQ=75^\\circ$일 때, $\\angle PDC+\\angle DCQ$의 크기는? [4점]",
     "choices": [
       "$155^\\circ$",
       "$165^\\circ$",
@@ -111,7 +123,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q03-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 4,
@@ -148,7 +166,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q04-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 5,
@@ -185,7 +209,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q05-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 6,
@@ -222,7 +252,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q06-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 7,
@@ -259,7 +295,13 @@ window.questionBank = [
     "points": 5,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q07-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 8,
@@ -296,7 +338,13 @@ window.questionBank = [
     "points": 5,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q08-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 9,
@@ -333,7 +381,11 @@ window.questionBank = [
     "points": 3,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 10,
@@ -370,7 +422,12 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q10-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 11,
@@ -407,7 +464,12 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q11-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 12,
@@ -444,7 +506,12 @@ window.questionBank = [
     "points": 5,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q12-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 13,
@@ -481,7 +548,11 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 14,
@@ -518,7 +589,11 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 15,
@@ -555,7 +630,12 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q15-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 16,
@@ -592,7 +672,11 @@ window.questionBank = [
     "points": 5,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 17,
@@ -629,7 +713,11 @@ window.questionBank = [
     "points": 3,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 18,
@@ -666,7 +754,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q18-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 19,
@@ -703,7 +797,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q19-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 20,
@@ -740,7 +840,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q20-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 21,
@@ -771,7 +877,13 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q21-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 22,
@@ -802,7 +914,12 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q22-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 23,
@@ -833,7 +950,11 @@ window.questionBank = [
     "points": 8,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   },
   {
     "id": 24,
@@ -864,6 +985,12 @@ window.questionBank = [
     "points": 4,
     "layoutTag": "grid",
     "wide": false,
-    "tags": []
+    "tags": [],
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m3/2final/26_팔마중_2학기_기말_중3_유사_plans/q24-solution.plan.json",
+    "variationType": "EXAM_FOLLOWUP",
+    "crossConceptKeys": [],
+    "conditionKeys": [],
+    "integrationPattern": "SEQUENTIAL"
   }
 ];
