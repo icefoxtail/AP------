@@ -167,7 +167,14 @@
         "count": 1,
         "segments": [
           "sBD",
-          "sDC"
+          "sDC",
+          {
+            "path": [
+              "sAG",
+              "sGD"
+            ],
+            "pathMark": "TICK"
+          }
         ]
       }
     ],
@@ -205,13 +212,24 @@
         "factRole": "DERIVED_INTERMEDIATE",
         "unit": "cm"
       }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "k",
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 680,
     "height": 520
   },
-  "caption": "무게중심의 중선 2:1과 외접원의 반지름 AD=12를 연결한다.",
+  "caption": "중선의 내분과 빗변 중점에서 외접원 반지름을 연결한다.",
   "accessibilityDescription": "무게중심의 중선 2:1과 외접원의 반지름 AD=12를 연결한다. D는 빗변 중점, G는 무게중심이다. GD=4, AD=12=외접원 반지름을 표시한다.",
   "sourceQuote": "$\\angle A = 90^\\circ$인 직각삼각형 $ABC$에서",
   "sourceConditions": [
@@ -234,13 +252,16 @@
         "displayCircles[0]",
         "planeMarks.dimensions[0]",
         "planeMarks.dimensions[1]",
-        "planeMarks.dimensions[2]"
+        "planeMarks.dimensions[2]",
+        "planeMarks.equalLengths[0]",
+        "planeMarks.facts[0]"
       ]
     }
   ],
   "newVisualInformation": [
     "D는 빗변 중점, G는 무게중심이다.",
-    "GD=4, AD=12=외접원 반지름을 표시한다."
+    "GD=4, AD=12=외접원 반지름을 표시한다.",
+    "세 반지름 AD, BD, CD의 같은 길이 눈금과 세 꼭짓점의 외접원 소속을 선언한다."
   ],
   "rightAngles": [
     {
