@@ -222,7 +222,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_072_타원의접선의방정식-기울기가주어진경우_고2_유형은행1/q5-problem.svg",
+    "imageAlt": "가로로 긴 타원의 양의 x축 꼭짓점 A와 양의 y축 꼭짓점 B를 잇는 직선과 평행한 접선이 타원 위쪽에서 두 좌표축의 양의 부분 C와 D를 통과한다. O,C,D가 직각삼각형을 만든다.",
+    "imageCaption": "두 꼭짓점을 잇는 직선 AB와 평행한 양의 절편 타선 및 직각삼각형 OCD",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_072_타원의접선의방정식-기울기가주어진경우_고2_유형은행1/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -311,7 +316,12 @@ window.questionBank = [
       "CC_AREA"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_072_타원의접선의방정식-기울기가주어진경우_고2_유형은행1/q7-problem.svg",
+    "imageAlt": "세로로 긴 타원과 원점을 지나는 대각선 y=x가 만나는 위아래 점에서 두 접선을 그린다. 여기에 직선 y=2x와 평행한 두 접선을 더하면 네 접선 사이로 중심이 원점인 마름모 모양의 평행사변형이 만들어진다.",
+    "imageCaption": "두 교점에서의 접선과 기울기가 2인 두 접선이 만드는 평행사변형",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_072_타원의접선의방정식-기울기가주어진경우_고2_유형은행1/q07-problem.plan.json"
   },
   {
     "id": 8,

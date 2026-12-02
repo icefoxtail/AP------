@@ -43,7 +43,12 @@ window.questionBank = [
       "CC_PARALLELOGRAM_PROPERTIES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q1-problem.svg",
+    "imageAlt": "평행사변형 ABCD에서 AB의 4:1 내분점 P와 BD의 1:5 내분점 Q, 직선 P-Q-C.",
+    "imageCaption": "평행사변형 ABCD에서 AB의 4:1 내분점 P와 BD의 1:5 내분점 Q, 직선 P-Q-C",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q01-problem.plan.json"
   },
   {
     "id": 2,
@@ -277,6 +282,11 @@ window.questionBank = [
       "CC_INTERNAL_DIVISION"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q6-problem.svg",
+    "imageAlt": "사각형 ABCD의 AB·DC 각 1:2 내분점 M·N, AD·BC·MN 벡터.",
+    "imageCaption": "사각형 ABCD의 AB·DC 각 1:2 내분점 M·N, AD·BC·MN 벡터",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_100_도형에서벡터의연산과실수배_고2_유형은행1/q06-problem.plan.json"
   }
 ];

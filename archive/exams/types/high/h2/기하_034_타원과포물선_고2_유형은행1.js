@@ -277,7 +277,12 @@ window.questionBank = [
       "CC_DISTANCE_TWO_POINTS"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_034_타원과포물선_고2_유형은행1/q6-problem.svg",
+    "imageAlt": "타원과 원점에서 왼쪽으로 열린 포물선이 제2사분면의 A에서 만난다. 직선 x=3 위에는 x축과의 교점 B와 A에서 내린 수선의 발 C가 있다. 선분 AB와 AC가 그려져 있다.",
+    "imageCaption": "타원 x²/49+y²/40과 포물선 y²=−12x, 공통점 A에서 준선 발 C와 x축 교점 B",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_034_타원과포물선_고2_유형은행1/q06-problem.plan.json"
   },
   {
     "id": 7,
