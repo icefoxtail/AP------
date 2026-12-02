@@ -386,7 +386,12 @@ window.questionBank = [
     "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q8-problem.svg",
     "imageAlt": "정사각형의 대각 꼭짓점 B,D가 포물선 위에 있고 좌표비 1:3.",
     "imageCaption": "문제: 정사각형의 대각 꼭짓점 B,D가 포물선 위에 있고 좌표비 1:3.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "정사각형 변 길이 2, 둘레 8의 좌표 차.",
+    "solutionImageCaption": "해설: 정사각형 변 길이 2, 둘레 8의 좌표 차.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -808,7 +813,12 @@ window.questionBank = [
     "image": "assets/images/17_경북창포중_1학기_기말_중3_유사/q17-problem.svg",
     "imageAlt": "사각형 ABCD의 외곽. 미지 꼭짓점의 수치 비노출.",
     "imageCaption": "문제: 사각형 ABCD의 외곽. 미지 꼭짓점의 수치 비노출.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_경북창포중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "사각형의 네 꼭짓점과 넓이 9.",
+    "solutionImageCaption": "해설: 사각형의 네 꼭짓점과 넓이 9.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북창포중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

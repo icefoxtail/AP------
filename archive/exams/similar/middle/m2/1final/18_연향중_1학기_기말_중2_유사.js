@@ -929,7 +929,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-018",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "a를 13으로 잡은 예시에서 6 미만의 반직선과 3.5 이상의 반직선이 겹치는 구간의 정수 4, 5를 표시한다.",
+    "solutionImageCaption": "첫째 해는 x<6이고 둘째 해는 x≥(a−6)/2이다. 예를 들어 a=13이면 3.5≤x<6이고 정수해가 4, 5뿐이다. 전체 가능한 범위는 12<a≤14이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

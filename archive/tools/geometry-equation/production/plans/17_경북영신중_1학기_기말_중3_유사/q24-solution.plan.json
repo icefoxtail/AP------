@@ -1,9 +1,89 @@
 {
-  "capability":"polynomial-spike-v1",
-  "graphPlan":{"family":"polynomial","coefficients":["0","8","-1/5"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[0,40],"viewport":[-3,43,-3,90],"requiredPoints":[{"id":"V","x":20,"y":80},{"id":"P","x":10,"y":60},{"id":"A","x":0,"y":0},{"id":"B","x":40,"y":0}],"axisTickValues":{"x":[10,20,40],"y":[60,80]}},
-  "caption":"첫 번째 튀어 오른 지점에서의 수평거리 u=x-40을 쓰면 y=-u(u-40)/5, 최고점 (20,80)이다.",
-  "accessibilityDescription":"처음 지면에 닿은 곳을 u=0으로 잡은 반등 포물선은 u=10에서 높이 60cm, u=20에서 최고 높이 80cm, u=40에서 다시 지면에 닿는다.",
-  "sourceQuote":"튀어 오른 공의 최고 높이는",
-  "sourceConditions":[{"id":"bounce","condition":"원래 x=40,80인 두 지면 교점은 u=0,40","mappedTo":["graphPlan.requiredPoints[2]","graphPlan.requiredPoints[3]"]},{"id":"given","condition":"x=50, y=60은 u=10, y=60","mappedTo":["graphPlan.requiredPoints[1]"]},{"id":"peak","condition":"해설의 최고점 u=20, y=80","mappedTo":["graphPlan.coefficients","graphPlan.requiredPoints[0]"]}],
-  "newVisualInformation":["반등 구간만 별도 좌표로 옮겨 대칭축과 최고 높이를 보이는 해설 전용 그래프이다."]
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "8",
+      "-1/5"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      40
+    ],
+    "viewport": [
+      -3,
+      43,
+      -3,
+      90
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 20,
+        "y": 80
+      },
+      {
+        "id": "P",
+        "x": 10,
+        "y": 60
+      },
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 40,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        10,
+        20,
+        40
+      ],
+      "y": [
+        60,
+        80
+      ]
+    },
+    "axisVariable": "u"
+  },
+  "caption": "첫 번째 튀어 오른 지점에서의 수평거리 u=x-40을 쓰면 y=-u(u-40)/5, 최고점 (20,80)이다.",
+  "accessibilityDescription": "처음 지면에 닿은 곳을 u=0으로 잡은 반등 포물선은 u=10에서 높이 60cm, u=20에서 최고 높이 80cm, u=40에서 다시 지면에 닿는다.",
+  "sourceQuote": "튀어 오른 공의 최고 높이는",
+  "sourceConditions": [
+    {
+      "id": "bounce",
+      "condition": "원래 x=40,80인 두 지면 교점은 u=0,40",
+      "mappedTo": [
+        "graphPlan.requiredPoints[2]",
+        "graphPlan.requiredPoints[3]"
+      ]
+    },
+    {
+      "id": "given",
+      "condition": "x=50, y=60은 u=10, y=60",
+      "mappedTo": [
+        "graphPlan.requiredPoints[1]"
+      ]
+    },
+    {
+      "id": "peak",
+      "condition": "해설의 최고점 u=20, y=80",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "반등 구간만 별도 좌표로 옮겨 대칭축과 최고 높이를 보이는 해설 전용 그래프이다."
+  ]
 }
