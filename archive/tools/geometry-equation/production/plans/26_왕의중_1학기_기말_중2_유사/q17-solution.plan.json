@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      9,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=-x+8",
+        "color": "BLUE"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=x+2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "8"
+      ],
+      "y": [
+        "2",
+        "8"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "3",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "l은 x+y=8, m은 x-y=-2이며 교점은 (3, 5)이다",
+  "accessibilityDescription": "두 직선 y=-x+8과 y=x+2가 (3, 5)에서 만나고, 두 직선의 교점을 해로 갖는 연립방정식을 설명한다.",
+  "sourceConditions": [
+    {
+      "id": "l-source",
+      "condition": "직선 l은 (8, 0)과 (0, 8)을 지난다.",
+      "sourceQuote": "직선 $l$은 두 점 $(8, 0), (0, 8)$을 지나고, 직",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "m-source",
+      "condition": "직선 m은 (-2, 0)과 (0, 2)를 지난다.",
+      "sourceQuote": "직선 $m$은 두 점 $(-2, 0), (0, 2)$를 지날 때",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "intersection",
+      "condition": "두 직선의 교점은 두 일차방정식의 공통 해다.",
+      "sourceQuote": "두 직선 $l, m$의 교점의 좌표 $(a, b)$가 해가 되는",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 -1, 1과 절편 8, 2를 가진 두 직선의 교점 (3, 5)을 실제 점으로 표시한다."
+  ]
+}

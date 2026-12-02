@@ -1,0 +1,417 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "150"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C1",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A2",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "ka",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kb",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "B"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kc",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "2"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "C2",
+    "A2"
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "A1",
+    "B1",
+    "B2",
+    "C1",
+    "C2",
+    "A2"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "straight1",
+      "refs": [
+        "A1",
+        "B1"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "straight2",
+      "refs": [
+        "B2",
+        "C1"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "straight3",
+      "refs": [
+        "C2",
+        "A2"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "roundB",
+        "circle": "kb",
+        "center": "B",
+        "from": "B1",
+        "to": "B2",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "roundC",
+        "circle": "kc",
+        "center": "C",
+        "from": "C1",
+        "to": "C2",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "roundA",
+        "circle": "ka",
+        "center": "A",
+        "from": "A2",
+        "to": "A1",
+        "side": "CCW",
+        "highlight": true
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "radius2",
+        "from": "A",
+        "to": "A1",
+        "label": "2",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "LEFT"
+      },
+      {
+        "id": "side4",
+        "from": "A",
+        "to": "B",
+        "label": "4",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "ABOVE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "caption": "캔 세 개의 중심은 한 변 4cm인 정삼각형이며, 곧은 끈 3개는 12cm, 굽은 부분 세 호의 합은 반지름 2cm인 원 한 바퀴다.",
+  "accessibilityDescription": "서로 접한 세 원의 중심이 정삼각형을 만든다. 바깥 끈은 길이 4센티미터인 굵은 직선 세 조각과 각각 120도인 원호 세 조각으로 이어진다.",
+  "sourceQuote": "끈의 길이가 최소가 되도록 묶을 때",
+  "sourceConditions": [
+    {
+      "id": "r",
+      "condition": "원기둥 밑면 반지름 2cm",
+      "mappedTo": [
+        "ka",
+        "kb",
+        "kc",
+        "radius2"
+      ]
+    },
+    {
+      "id": "centers",
+      "condition": "세 중심 사이 거리 4cm",
+      "mappedTo": [
+        "sAB",
+        "sBC",
+        "sCA",
+        "side4"
+      ]
+    },
+    {
+      "id": "straight",
+      "condition": "끈의 직선 세 조각 각각 4cm",
+      "mappedTo": [
+        "straight1",
+        "straight2",
+        "straight3"
+      ]
+    },
+    {
+      "id": "curve",
+      "condition": "바깥 세 원호 각 120도 합 360도",
+      "mappedTo": [
+        "roundA",
+        "roundB",
+        "roundC"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "캔 세 개의 중심은 한 변 4cm인 정삼각형이며, 곧은 끈 3개는 12cm, 굽은 부분 세 호의 합은 반지름 2cm인 원 한 바퀴다."
+  ]
+}

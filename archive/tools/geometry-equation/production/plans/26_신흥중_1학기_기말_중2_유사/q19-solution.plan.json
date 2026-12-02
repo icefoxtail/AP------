@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      5,
+      -2,
+      38
+    ],
+    "curves": [
+      {
+        "id": "atA",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "8"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "y=8x+2",
+        "color": "BLUE"
+      },
+      {
+        "id": "atB",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=2x+2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "4"
+      ],
+      "y": [
+        "10",
+        "18"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "18",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "10",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "선분 AB의 A(2,18), B(4,10)를 각각 지나는 기울기 8과 2의 경계 직선을 보인다.",
+  "accessibilityDescription": "점 A(2,18)과 B(4,10)를 잇는 선분, A를 지나는 y=8x+2와 B를 지나는 y=2x+2가 보인다.",
+  "sourceConditions": [
+    {
+      "id": "segment",
+      "condition": "주어진 선분 AB는 A(2,18),B(4,10)를 잇는다.",
+      "sourceQuote": "일차함수 $y = ax + 2$의 그래프가 두 점 $A(2, 1",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ]
+    },
+    {
+      "id": "boundaryA",
+      "condition": "A를 지나는 경계직선의 기울기는 8이다.",
+      "sourceQuote": "일차함수 $y = ax + 2$의 그래프가 두 점 $A(2, 1",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "boundaryB",
+      "condition": "B를 지나는 경계직선의 기울기는 2이다.",
+      "sourceQuote": "일차함수 $y = ax + 2$의 그래프가 두 점 $A(2, 1",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "선분 AB와 양 끝 A,B를 각각 지나는 기울기 8, 2의 경계 직선을 보인다."
+  ]
+}

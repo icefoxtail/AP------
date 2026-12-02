@@ -1,0 +1,57 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CYLINDER",
+      "radius": 4,
+      "height": 12,
+      "stack": {
+        "count": 3,
+        "radius": 2
+      }
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "top"
+    },
+    {
+      "solid": "s1",
+      "height": true,
+      "side": "RIGHT"
+    }
+  ],
+  "solidCaption": {
+    "text": "반지름 2cm인 공 3개"
+  },
+  "caption": "원기둥과 반지름 2cm인 공 3개의 부피 차",
+  "accessibilityDescription": "반지름 4센티미터, 높이 12센티미터의 원기둥 안에 반지름 2센티미터의 구 세 개가 세로로 담겨 있다. 세로 배열은 부피 계산용 대표 배치이며 원본 배치는 임의다.",
+  "sourceQuote": "공 3개를 모두 뺐을 때, 그릇에 남아 있는 물의 높이는?",
+  "sourceConditions": [
+    {
+      "id": "vessel",
+      "condition": "원기둥 반지름 4cm·높이 12cm",
+      "mappedTo": [
+        "solids[0].radius",
+        "solids[0].height",
+        "dims[0]",
+        "dims[1]"
+      ]
+    },
+    {
+      "id": "balls",
+      "condition": "반지름 2cm인 공 세 개",
+      "mappedTo": [
+        "solids[0].stack.count",
+        "solids[0].stack.radius",
+        "solidCaption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "전체 용기와 공 3개의 부피 차"
+  ]
+}
