@@ -681,11 +681,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중3_유사/q15-problem.plan.json",
     "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 신흥중 15번 해설 그림. BF=FD=10, AF=6에서 △FBD 넓이40인 접기 대칭",
     "solutionImageCaption": "해설 관계: BF=FD=10, AF=6에서 △FBD 넓이40인 접기 대칭",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_신흥중_2학기_중간_중3_유사/q15-problem.svg",
+    "imageAlt": "신흥중 15번 문제 그림. 직사각형 ABCD를 BD로 접어 C가 E로 이동, BE와 AD의 교점 F",
+    "imageCaption": "문제 조건: 직사각형 ABCD를 BD로 접어 C가 E로 이동, BE와 AD의 교점 F",
+    "imageSize": "full"
   },
   {
     "id": 16,
@@ -778,7 +782,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "신흥중 17번 해설 그림. 두 점의 가로차5와 세로차−6을 직각변으로 한 거리√61",
+    "solutionImageCaption": "해설 관계: 두 점의 가로차5와 세로차−6을 직각변으로 한 거리√61",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

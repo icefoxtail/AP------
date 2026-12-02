@@ -9,7 +9,7 @@
     },
     "nodes": [
       {
-        "id": "A",
+        "id": "C",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
@@ -63,7 +63,7 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "C",
+        "id": "A",
         "op": "SOURCE_POINT",
         "inputs": [],
         "args": {
@@ -94,7 +94,7 @@
     {
       "id": "sAB",
       "refs": [
-        "A",
+        "C",
         "B"
       ]
     },
@@ -102,14 +102,14 @@
       "id": "sBC",
       "refs": [
         "B",
-        "C"
+        "A"
       ]
     },
     {
       "id": "sAC",
       "refs": [
-        "A",
-        "C"
+        "C",
+        "A"
       ]
     }
   ],
@@ -119,8 +119,8 @@
         "id": "given30",
         "refs": [
           "B",
-          "C",
-          "A"
+          "A",
+          "C"
         ],
         "value": 30,
         "label": "30",
@@ -153,9 +153,9 @@
     {
       "id": "rightB",
       "refs": [
-        "A",
+        "C",
         "B",
-        "C"
+        "A"
       ]
     }
   ],
@@ -163,8 +163,8 @@
     "width": 520,
     "height": 440
   },
-  "caption": "19_이수중_2학기_기말_중3_유사 6번 풀이 관계의 원과 선분 도식",
-  "accessibilityDescription": "6번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "caption": "바닥에 닿은 꼭대기 A와 밑동 B, 부러진 지점 C",
+  "accessibilityDescription": "A는 바닥에 닿은 나무 꼭대기, B는 나무 밑동, C는 나무가 부러진 지점이다. AB=15 m이고 ∠BAC=30°이다. BC=5√3 m, AC=10√3 m이다.",
   "sourceQuote": "지면에 수직으로 서 있던 나무가 부러져 꼭대기 ",
   "newVisualInformation": [
     "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
