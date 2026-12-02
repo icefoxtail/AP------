@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      25,
+      1100,
+      2000
+    ],
+    "curves": [
+      {
+        "id": "height",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1200",
+          "120",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "24"
+        ],
+        "label": "h(t)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "8",
+        "16"
+      ],
+      "y": [
+        "1840"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "8",
+          "y": "1840",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "16",
+          "y": "1840",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "duration",
+          "from": "A",
+          "to": "B"
+        }
+      ],
+      "lines": [
+        {
+          "id": "limit",
+          "slope": "0",
+          "intercept": "1840"
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "h(m)"
+    }
+  },
+  "caption": "h(t)=-5t²+120t+1200이 1840m 이상인 시간은 8초부터 16초까지이므로 8초이다.",
+  "accessibilityDescription": "높이 곡선 h(t)와 기준 높이 1840m가 t=8초와 16초에서 만나며, 그 사이가 조건을 만족한다.",
+  "sourceQuote": "분출물의 높이가 $1840\\text{ m}$ 이상인 것은 몇 초 동안인지",
+  "sourceConditions": [
+    {
+      "id": "time",
+      "condition": "높이 h(t)=-5t²+120t+1200과 경계 1840",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "1840m 이상인 구간의 양 끝 시각과 간격 8초"
+  ]
+}

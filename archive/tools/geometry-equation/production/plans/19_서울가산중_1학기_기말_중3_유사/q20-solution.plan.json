@@ -1,0 +1,131 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      5,
+      -6,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=(x-3)^2-4"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "-2"
+        ],
+        "label": "y=(x+2)^2-4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "-2",
+          "y": "-4",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "-4",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "top",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "bottom",
+          "from": "C",
+          "to": "D"
+        }
+      ],
+      "lines": [
+        {
+          "id": "u",
+          "slope": "0",
+          "intercept": "5"
+        },
+        {
+          "id": "d",
+          "slope": "0",
+          "intercept": "-4"
+        }
+      ]
+    }
+  },
+  "caption": "두 포물선은 같은 모양이고 가로로 5만큼 떨어져 있다. y=5부터 y=-4까지의 높이는 9이므로 넓이는 5×9=45이다.",
+  "accessibilityDescription": "같은 모양의 포물선 두 개와 y=5, y=-4가 둘러싼 가로 폭 5, 세로 높이 9의 영역이다.",
+  "sourceQuote": "$y = 5, y = -4$로 둘러싸인 부분의 넓이를",
+  "sourceConditions": [
+    {
+      "id": "shifts",
+      "condition": "y=(x-3)²-4와 x방향 -5 이동한 y=(x+2)²-4",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "levels",
+      "condition": "수평 경계 y=5, y=-4",
+      "mappedTo": [
+        "graphPlan.overlays.lines"
+      ]
+    },
+    {
+      "id": "width",
+      "condition": "같은 y에서 두 곡선의 x 간격 5",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이동 전후 가지와 일정한 수평 간격 5",
+    "y=-4에서 y=5까지의 넓이 구간"
+  ]
+}
