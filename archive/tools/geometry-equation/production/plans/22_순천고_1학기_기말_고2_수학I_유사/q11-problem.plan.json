@@ -35,11 +35,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "0"
+              "value": "8"
             },
             {
               "kind": "integer",
-              "value": "10"
+              "value": "6"
             }
           ]
         },
@@ -173,16 +173,29 @@
     "width": 480,
     "height": 440
   },
-  "caption": "반지름이 10인 원 O에 내접하는 삼각형 ABC를 보여 준다. 변 BC의 길이는 12이고 나머지 두 변은 b, c로 표시되어 있다.",
-  "accessibilityDescription": "원의 중심 O와 원 위의 세 점 A, B, C가 있고 삼각형 ABC가 그려져 있다. 변 BC 옆에 12, 변 CA 옆에 b, 변 AB 옆에 c, 반지름 OB 옆에 10이 적혀 있다.",
+  "caption": "반지름 10인 원 O에서 BC=12이고 A는 일반적인 위치인 삼각형 ABC.",
+  "accessibilityDescription": "반지름 10인 원 O에서 BC=12이고 A는 일반적인 위치인 삼각형 ABC.",
   "newVisualInformation": [
-    "반지름 10인 원에 내접하는 삼각형 ABC, 변 BC 12, 변 CA를 b, 변 AB를 c로 표시한다."
+    "최대값의 대칭 조건을 노출하지 않는 일반 위치"
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "반지름의 길이가 $10$인 원 $\\mathrm{O}$에 내접하는 삼각형 $\\mathrm{ABC}$에 대하여 $a=12$일 때, $bc$의 최댓값은?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "id": "c1",
+      "condition": "반지름 10인 원에 내접하는 세 점",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "planeMarks.expressionLabels[3]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a=12, b와 c는 일반 위치의 두 변",
+      "mappedTo": [
+        "displaySegments",
+        "planeMarks.expressionLabels"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "반지름의 길이가 $10$인 원 $\\mathrm{O}$에 내접하는 삼각형 "
 }

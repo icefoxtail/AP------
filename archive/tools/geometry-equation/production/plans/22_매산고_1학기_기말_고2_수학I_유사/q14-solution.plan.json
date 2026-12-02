@@ -1,0 +1,82 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "0",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -0.5,
+      1.5
+    ],
+    "viewport": [
+      -0.5,
+      1.5,
+      -0.25,
+      2
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "curveX": "1"
+        },
+        {
+          "id": "Q1",
+          "axis": "x",
+          "value": "1"
+        },
+        {
+          "id": "M1",
+          "x": "1",
+          "y": "1/4"
+        },
+        {
+          "id": "P2",
+          "curveX": "1/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "P1Q1",
+          "from": "P1",
+          "to": "Q1"
+        },
+        {
+          "id": "M1P2",
+          "from": "M1",
+          "to": "P2",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "자연수 $n$에 대하여 좌표평면 위의 점 $\\mathrm{P}_n$을 다",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "곡선 y=x²",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "P1=(1,1), Q1=(1,0), 내분점 M1=(1,1/4), 수평 교점 P2=(1/2,1/4)",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "caption": "첫 단계에서 세로 선분을 3:1로 내분하고 수평 이동하면 다음 점의 높이는 1/4배가 된다.",
+  "accessibilityDescription": "첫 단계에서 세로 선분을 3:1로 내분하고 수평 이동하면 다음 점의 높이는 1/4배가 된다.",
+  "newVisualInformation": [
+    "내분과 수평 이동의 첫 단계"
+  ]
+}

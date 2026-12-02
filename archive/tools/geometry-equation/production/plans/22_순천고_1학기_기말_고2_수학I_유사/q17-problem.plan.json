@@ -341,9 +341,35 @@
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "점 $\\mathrm{D}$는 선분 $\\mathrm{AB}$ 위의 점이고, 점 $\\mathrm{C}$는 선분 $\\mathrm{BE}$ 위의 점이다. $\\overline{\\mathrm{AC}}=6$, $\\angle\\mathrm{DAC}=30^\\circ$, $\\angle\\mathrm{AEC}=\\angle\\mathrm{ACD}=90^\\circ$이고 $\\overline{\\mathrm{EC}}=\\overline{\\mathrm{BD}}$일 때, $\\overline{\\mathrm{BC}}$의 길이는?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "id": "c1",
+      "condition": "D가 AB 위, C가 BE 위",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "AC=6, DAC=30도",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "AEC와 ACD 직각",
+      "mappedTo": [
+        "rightAngles"
+      ]
+    },
+    {
+      "id": "c4",
+      "condition": "EC=BD",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "점 $\\mathrm{D}$는 선분 $\\mathrm{AB}$ 위의 점이고,"
 }

@@ -1,0 +1,64 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "-18",
+      "1/6",
+      "4"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "12"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "3",
+        "6",
+        "9"
+      ],
+      "y": [
+        "-14",
+        "4"
+      ]
+    },
+    "absolute": true
+  },
+  "sourceQuote": "<서술형 2> 점 $\\mathrm{P}(3, 0)$에서 출발하여 원 $x",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "현 길이 PQ=6|sin(t/6)|, f(t)=4-18|sin(t/6)|",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.absolute"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 주기와 최댓값 4, 최솟값 -14",
+      "mappedTo": [
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues",
+        "graphPlan.keyPoints"
+      ]
+    }
+  ],
+  "caption": "가로축은 이동 거리 t이다. 현 길이로 정한 함수의 두 주기와 최고·최저점을 나타낸다.",
+  "accessibilityDescription": "가로축은 이동 거리 t이다. 현 길이로 정한 함수의 두 주기와 최고·최저점을 나타낸다.",
+  "newVisualInformation": [
+    "6π 주기와 4, -14 극값의 반복"
+  ]
+}
