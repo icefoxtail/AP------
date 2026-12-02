@@ -217,7 +217,7 @@
           "C"
         ],
         "value": 104,
-        "label": "104°",
+        "label": "104",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -229,7 +229,7 @@
           "D"
         ],
         "value": 76,
-        "label": "76°",
+        "label": "76",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
       }
@@ -242,6 +242,26 @@
           "sBC",
           "sCD"
         ]
+      }
+    ],
+    "arcs": [
+      {
+        "id": "hBC",
+        "circle": "cO",
+        "center": "O",
+        "from": "B",
+        "to": "C",
+        "side": "MINOR",
+        "color": "BLUE"
+      },
+      {
+        "id": "hCD",
+        "circle": "cO",
+        "center": "O",
+        "from": "C",
+        "to": "D",
+        "side": "MINOR",
+        "color": "BLUE"
       }
     ]
   },
@@ -258,7 +278,8 @@
       "condition": "원 위에 점 $A,B,C,D$가 이 순서로 놓여 있고, 서로 이웃한 호 $BC$와 호 $CD$의 길이가 같다. 점 $E$는 직선 $CB$ 위에서 $B$의 바깥쪽에 있다. $\\angle BAC=28^\\circ$, $\\angle EBA=76^\\circ$일 때, $\\angle ACD$의 크기는? [4점]",
       "mappedTo": [
         "mathPlan.nodes",
-        "displaySegments"
+        "displaySegments",
+        "planeMarks.arcs"
       ]
     }
   ],

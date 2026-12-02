@@ -218,11 +218,52 @@
       "condition": "반지름이 $15\\,\\mathrm{cm}$인 원 위의 점 $A,B,D,C$가 이 순서로 놓여 있다. 원 밖의 점 $P$에서 두 할선을 그어 $P,B,A$와 $P,D,C$가 각각 이 순서로 한 직선 위에 놓인다. 이웃한 호 $AB,DC,CA$의 길이가 각각 $5\\pi\\,\\mathrm{cm},9\\pi\\,\\mathrm{cm},10\\pi\\,\\mathrm{cm}$일 때, $\\angle BPD$의 크기는? [5점]",
       "mappedTo": [
         "mathPlan.nodes",
-        "displaySegments"
+        "displaySegments",
+        "planeMarks.arcs"
       ]
     }
   ],
   "newVisualInformation": [
     "먼 쪽 호 AC와 가까운 쪽 호 BD의 위치"
-  ]
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "hAB",
+        "circle": "cO",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "MINOR",
+        "label": "5pi",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "highlight": false
+      },
+      {
+        "id": "hDC",
+        "circle": "cO",
+        "center": "O",
+        "from": "D",
+        "to": "C",
+        "side": "MINOR",
+        "label": "9pi",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "highlight": false
+      },
+      {
+        "id": "hCA",
+        "circle": "cO",
+        "center": "O",
+        "from": "C",
+        "to": "A",
+        "side": "MINOR",
+        "label": "10pi",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "highlight": false
+      }
+    ]
+  }
 }
