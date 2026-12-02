@@ -1051,7 +1051,12 @@ window.questionBank = [
     "solutionImage": "assets/images/15_신흥중_2학기_기말_중3_유사/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 15_신흥중_2학기_기말_중3_유사 21번 해설 그림. 반지름 3인 세 접하는 원과 외접 큰 원",
     "solutionImageCaption": "반지름 3인 세 접하는 원과 외접 큰 원",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/15_신흥중_2학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "반지름 3인 세 원이 서로 외접하고 세 원을 감싸는 큰 원에 각각 내접한다. 작은 원 한 개의 반지름 3이 표시되어 있다.",
+    "imageCaption": "반지름 3인 세 접하는 원과 외접 큰 원",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q21-problem.plan.json"
   },
   {
     "id": 22,
