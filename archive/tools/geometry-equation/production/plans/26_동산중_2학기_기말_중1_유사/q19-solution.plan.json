@@ -1,0 +1,78 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          2,
+          5,
+          9,
+          7,
+          3
+        ]
+      }
+    ],
+    "xTitle": "기록",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "showValues": true,
+    "highlightClasses": [
+      {
+        "classes": [
+          3,
+          4
+        ],
+        "tone": 1
+      },
+      {
+        "class": 2,
+        "tone": 2
+      }
+    ],
+    "classSums": [
+      {
+        "from": 3,
+        "to": 4,
+        "label": "10",
+        "unit": "명"
+      }
+    ]
+  },
+  "caption": "큰 계급부터 세는 순서",
+  "accessibilityDescription": "오른쪽 두 계급의 합을 괄호로 표시하고 그다음 계급을 더 진하게 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "classes",
+      "condition": "계급 경계",
+      "mappedTo": "chart.boundaries",
+      "sourceQuote": "10 이상 20 미만, 20 이상 30 미만"
+    },
+    {
+      "id": "freq",
+      "condition": "계급별 도수",
+      "mappedTo": "chart.series[0].frequencies",
+      "sourceQuote": "도수가 각각 2, 5, 9, 7, 3명이다."
+    },
+    {
+      "id": "cutoff",
+      "condition": "큰 쪽 두 계급 합 및 다음 계급",
+      "mappedTo": [
+        "chart.classSums[0]",
+        "chart.highlightClasses"
+      ],
+      "sourceQuote": "다음 계급에는 7명이 있으므로 두 계급 합은 10명이다."
+    }
+  ],
+  "newVisualInformation": [
+    "오른쪽 두 막대의 합 10과 다음 막대를 시각적으로 구분한다."
+  ]
+}
