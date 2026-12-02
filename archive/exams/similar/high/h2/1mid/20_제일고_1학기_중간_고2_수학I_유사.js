@@ -716,7 +716,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/20_제일고_1학기_중간_고2_수학I_유사/q16-solution.svg",
+    "solutionImageAlt": "제3사분면 5-12-13 직각삼각형으로 sinθ=-12/13일 때 cosθ=-5/13을 확인한다.",
+    "solutionImageCaption": "제3사분면 5-12-13 직각삼각형으로 sinθ=-12/13일 때 cosθ=-5/13을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_제일고_1학기_중간_고2_수학I_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
