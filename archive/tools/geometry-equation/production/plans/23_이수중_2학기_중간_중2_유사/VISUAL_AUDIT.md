@@ -11,7 +11,7 @@
 | 01 | KEEP | EXEMPT — 밑각 56°·56°, 꼭짓각 68°; ③ |
 | 02 | KEEP | EXEMPT — B=C=52°이므로 AB=AC=8cm; ① |
 | 03 | KEEP | EXEMPT — RHS ①·④, RHA ②·③, ⑤만 홀로 남음 |
-| 04 | KEEP | PLAN_REVIEW — 서로 반대쪽에 붙인 두 직각삼각형의 평각→밑각→RHA 증명 도판; ② |
+| 04 | KEEP | PLAN_WRITTEN — 공식 검사 NOT_RUN; — 서로 반대쪽에 붙인 두 직각삼각형의 평각→밑각→RHA 증명 도판; ② |
 | 05 | KEEP | EXEMPT — ∠BIC=119°=90°+A/2 ⇒ A=58°; ④ |
 | 06 | KEEP | EXEMPT — 외심 반지름 등거리, ∠OCA=17°; ② |
 | 07 | KEEP | EXEMPT — 접선 길이 BD=BE=x, (11−x)+(14−x)=9 ⇒ x=8 |
@@ -30,7 +30,7 @@
 | 20 | KEEP | EXEMPT — 중선 여섯 등넓이 삼각형, 꼭짓점 등거리는 외심; ⑤ |
 | 21 | KEEP | PLAN_REVIEW — ∠BOC=2∠A=148°, ∠BIC=90°+A/2=127°; 외심·내심 S 비교 후보 |
 | 22 | KEEP | PLAN_WRITTEN — `q22-solution.plan.json` (공식 lint/출력 NOT_RUN), △ADE≡△CDE(SAS), ∠DCE=24°, 외각 ∠BEC=69° |
-| 23 | KEEP | PLAN_REVIEW — 12h=84 ⇒ h=7, ED=BF=4, EBFD 평행사변형 넓이28; 면적 S 후보 |
+| 23 | KEEP | PLAN_WRITTEN — 공식 검사 NOT_RUN; — 12h=84 ⇒ h=7, ED=BF=4, EBFD 평행사변형 넓이28; 면적 S 후보 |
 | 24 | KEEP | EXEMPT — AB²=BD·BC, 144=9BC ⇒ BC=16, CD=7 |
 
 ## 집계·후속 plan 설계
@@ -55,3 +55,9 @@
 - 대표 정사각형 A(0,10), B(0,0), C(10,0), D(10,10); POLAR_POINT/LINE_THROUGH/LINE_INTERSECTION으로 E를 계산하도록 선언. 독립 계산 E=(6.919320175...,6.919320175...), AD=CD=10, B-E-D 순서, ∠DAE=∠DCE=24°, ∠ADE=∠CDE=45°, ∠BEC=69°. 각 5/5 수치 일치, sourceQuote 6/6 연속 인용 12~40자, mappedTo 17/17 실재. 공식 엔진의 해당 연산 실행이나 출력 패리티 PASS를 주장하지 않는다.
 - 이수중 기존 PLAN_REVIEW 4축 중 1개 작성, 미작성 q04-S/q21-S/q23-S 3축. 왕운중 4축은 그대로, q15 P/S CONTENT_CONFLICT_SOURCE OPEN 유지. #4017 기존 mergeable=false, main 253커밋 전진 비교 응답 300파일 한도 때문에 충돌 전수 판정 미완료. 정상 PR 전환/병합 금지.
 - 허용된 완전 Git 체크아웃 없음, 과거 거절·취소 복원 재시도·우회 없음. 공식 shallow/full lint, 비렌더 테스트, 정규 Git diff, DRAWN_FEATURE_PARITY, 렌더·SVG/PNG 생성·JS 연결·화면·인쇄·배포 NOT_RUN. 기존 자산과 JS 및 타 Draft 보존.
+
+
+### 2026-12-02 후속 PLAN_ONLY
+- q04-S: 실제 JSON blob f24b18b94f11dd1b2e22d8bb142fc3707aae5d62; 원격 exact true; sourceQuote 4/4, mappedTo 9/9, 독립 수학 수치 5/5.
+- q23-S: 실제 JSON blob 65dfce4408bdef3fbbcca35f88d439c2d28517ce; 원격 exact true; sourceQuote 5/5, mappedTo 11/11, 독립 수학 수치 13/13.
+- 실제 현행 AUTHOR_GUIDE blob 20ffcaf22119e78134ba6cd307d3a0351afd8637 §3-8. 공식 shallow/full lint·비렌더 테스트·정규 Git diff·출력 패리티 NOT_RUN. 기존 JS/자산·타 PR 보존.
