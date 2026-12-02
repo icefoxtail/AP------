@@ -238,9 +238,28 @@
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "한 원 위의 네 점 $\\mathrm{A, B, C, D}$에 대하여 $\\overline{\\mathrm{BD}}=6$, $\\overline{\\mathrm{CD}}=3$이고 $\\sin(\\angle\\mathrm{DAB})=\\dfrac{4}{5}$일 때, $\\sin(\\angle\\mathrm{DAC})$의 값은?",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "id": "c1",
+      "condition": "한 원 위의 네 점과 대각선",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "BD=6, CD=3",
+      "mappedTo": [
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "sin ∠DAB=4/5인 대표 배치",
+      "mappedTo": [
+        "mathPlan.nodes"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "한 원 위의 네 점 $\\mathrm{A, B, C, D}$에 대하여 $\\"
 }
