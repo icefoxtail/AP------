@@ -126,14 +126,14 @@
   "sourceConditions": [
     {
       "id": "S1",
-      "condition": "0≤t≤2에서 v>0이고 넓이는 1/2·2·3=3이다.",
+      "condition": "0≤t≤2에서 v≥0이고 넓이는 3이다.",
       "mappedTo": [
         "graphPlan.regions"
       ]
     },
     {
       "id": "S2",
-      "condition": "2≤t≤6에서 v<0이고 넓이는 3/2+2+1=9/2이다.",
+      "condition": "2≤t≤6에서 v≤0이고 넓이는 9/2이다.",
       "mappedTo": [
         "graphPlan.regions"
       ]
@@ -142,5 +142,6 @@
   "newVisualInformation": [
     "속도의 부호가 t=2에서 바뀌며 위쪽 넓이 3과 아래쪽 넓이 9/2의 차가 a, 합이 b임을 보여 준다."
   ],
-  "accessibilityDescription": "v(t)가 t=2에서 t축과 만나며 t축 위쪽 넓이는 3, 아래쪽 넓이는 9/2이다."
+  "accessibilityDescription": "v(t)가 t=2에서 t축과 만나며 t축 위쪽 넓이는 3, 아래쪽 넓이는 9/2이다.",
+  "sourceQuote": "원점을 출발하여 수직선 위를 움직이는 점 $P$의 시각 $t$ <br"
 }
