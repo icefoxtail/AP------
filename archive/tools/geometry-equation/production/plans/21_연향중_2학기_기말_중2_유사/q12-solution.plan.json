@@ -150,7 +150,14 @@
         "count": 1,
         "segments": [
           "sBD",
-          "sDC"
+          "sDC",
+          {
+            "path": [
+              "sAG",
+              "sGD"
+            ],
+            "pathMark": "TICK"
+          }
         ]
       }
     ],
@@ -216,7 +223,7 @@
     "width": 680,
     "height": 520
   },
-  "caption": "중선 AD=15와 빗변 BC=30에서 직각변 AB=18을 구한다.",
+  "caption": "중선과 빗변 중점의 외심 성질을 이용한 직각변 길이 관계를 나타낸다.",
   "accessibilityDescription": "중선 AD=15와 빗변 BC=30에서 직각변 AB=18을 구한다. A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다. GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
   "sourceQuote": "직각삼각형 $ABC$($\\angle A = 90^\\circ$)에서",
   "sourceConditions": [
@@ -227,7 +234,8 @@
       "mappedTo": [
         "mathPlan.nodes[3]",
         "mathPlan.nodes[4]",
-        "rightAngles[0]"
+        "rightAngles[0]",
+        "planeMarks.equalLengths[0]"
       ]
     },
     {
@@ -241,7 +249,8 @@
   ],
   "newVisualInformation": [
     "A의 직각, D의 빗변 중점과 G의 무게중심 조건을 작도한다.",
-    "GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다."
+    "GD=5에서 AG=10, 빗변 30 및 AB=18의 치수를 표시한다.",
+    "중선 AD 전체와 BD, DC의 같은 길이를 경로 눈금으로 연결한다."
   ],
   "rightAngles": [
     {
