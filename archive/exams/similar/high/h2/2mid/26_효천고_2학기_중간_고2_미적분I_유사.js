@@ -936,7 +936,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_2학기_중간_고2_미적분I_유사/q21-solution.svg",
+    "solutionImageAlt": "양 바깥쪽은 높이 -1/4의 수평선, 가운데 -2와 2 사이는 아래로 내려가는 대칭 곡선이다. x=-2와 x=2에서 이어지는 점과 그 위치의 점선 가이드가 있다.",
+    "solutionImageCaption": "연속 조건에서 a=0,b=−1/4이다. 경계점 A(−2,−1/4), B(2,−1/4)와 가운데 점 M(0,−1/2)를 잇는 대칭 개형을 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_2학기_중간_고2_미적분I_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
