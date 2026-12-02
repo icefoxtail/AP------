@@ -74,3 +74,30 @@
 - 신규 plan 원문 인용 27자 exact, mappedTo 4/4 및 JSON 구조·원격 readback PASS. 15개 실행형 plan 원격 JSON.parse 15/15, 실재 mappedTo 75/75, newVisualInformation 15/15. 이는 독립 구조 검사이며 공식 lint·전체 수학 검산·실제 DRAWN_FEATURE_PARITY는 아니다.
 - 지정 시작 HEAD의 네 Draft #4021/#4036/#4031/#4042는 모두 OPEN/Draft, mergeable=false 응답(실제 충돌 판정과 구분). 각 HEAD에서 일반 CI 및 Problem Bank Shared Meta 성공, SVG Engine Tests와 Archive2 Runtime Guard 실패. #4021 시작 HEAD의 로그에서 closed problem UI evidence contract 실패, Python tick-label binding 테스트 TypeError, Node label-room-render/p1-boundaries/standalone-accessibility-description 테스트 실패 확인. 4 PR의 실패 shard 구성이 같지만 현행 main 동일 검사 재현은 NOT_RUN이므로 상속 실패 확정 불가. #4021 시작 HEAD 비교는 main 대비 ahead 18/behind 249; 열린 PR 전수 경로 및 #956 재확정은 NOT_RUN. 기존 충돌·WIP 보존.
 - 현재 컨테이너는 Git checkout이 아니며 승인된 현행 전체 checkout 및 공식 의존성이 확보되지 않았다. 거절된 복원 재시도·우회 없음. #4036/#4031/#4042의 공식 lint 48/48 및 #4042 비렌더 82/82는 과거 이력; 이번 실행 공식 shallow/full lint, 비렌더 테스트, 정규 git diff 2종, 전수 수학·독립 관측은 **NOT_RUN**. 금당 q19-S STATIC_PARTIAL, #4036 3축 STATIC_PARTIAL, #4031 q04-S ENGINE_CAPABILITY_PENDING, 강남 q09 CONTENT_CONFLICT_SOURCE, #956 및 타 OPEN/Draft/WIP 그대로 유지. 엔진·렌더·SVG/PNG·JS 연결·화면·인쇄·배포 NOT_RUN. Ready·정상 병합·main post-merge SHA NOT_RUN.
+
+
+---
+
+### 2026-12-02 2시험지 잔여축 PLAN_ONLY 작성 (plan HEAD `00b44d56dcfcc5ba64935af652fd58fe3803411d`)
+
+- 시작 HEAD `eaca4b141b98297cf150b72c0d62eff67dff710b`의 강남 q06-S는 원격 신규 plan 1개, blob `22aa1b1d147c709f4e17704ff2495bfafe77c808`. x=4/3과 y=2, JSON·mappedTo 7/7 및 3ab=8 확인. 이번 작업 전 총 16개 계획이었다.
+- 금당고 20문항/40축 R0/B13/E27, 강남여고 25문항/50축 R0/B20/E30의 기존 VISUAL_AUDIT.md 전수 행을 직접 재대조했다. 신규 작성 16개, 실행형 plan **16→32개** (금당 12/13, 강남 20/20), 기존 EXEMPT 57축 분류 유지. 금당 q19-P 1축은 ENGINE_CAPABILITY_PENDING: 문자 매개변수의 지수·로그·외접원 공동 도식에서 답을 공개하지 않는 공식 결합 계약 확인이 필요하다. 기존 33 BENEFICIAL 중 plan 없는 축 1개, 임의 근사·가짜 계획으로 대체하지 않았다.
+- Draft 및 main의 실제 AUTHOR_GUIDE (Draft blob `0eadbdb50f12626b903024fb0b6ea43fc7c43164`, main blob `20ffcaf22119e78134ba6cd307d3a0351afd8637`)의 3-1/3-10 작도, 3-13 ratePi/phasePi, 3-14 overlays, 3-40 multi-curve LOGARITHMIC/EXPRESSION/hidden formula labels/axisScale를 확인했다. 신규 수동 SVG 폴백은 사용하지 않았다.
+
+| 학교 | 신규 축 | 작성 내용 및 미해결 범위 |
+|---|---|---|
+| 금당 | q07-P | 지수·로그 및 문자 좌표 (a,0),(a,c),(b,c),(b,d), 정답 수치 미표시 |
+| 금당 | q08-P | 원점 중심 반지름 5, 두 가능한 동경; 교점 수치·이름 미표시 |
+| 금당 | q16-S | a=25/16,k=2의 명시적 예시로 증가·감소 지수곡선과 1 경계; 일반 증명은 기존 해설에 의존 |
+| 강남 | q02-S | 반지름 4 정규화, 제3사분면 교점 선택과 음의 가로 좌표 |
+| 강남 | q06-P | 둘째 로그곡선과 첫째 점근선 l, 교점의 수치 미표시 |
+| 강남 | q11-S | cos(πx/2−3π/2) 진폭 3, 중심 2, 주기 4 |
+| 강남 | q15-P/S | 원점 대칭의 두 동경, S는 반지름 √5 정규화 좌표 |
+| 강남 | q18-P/S | 지수·로그 및 하강직선, A/B/C 내분·D/E 축 절편; P의 풀이계수·좌표 숨김 |
+| 강남 | q19-P/S | 정확한 두 삼각곡선과 정삼각형; P의 풀이계수·좌표 숨김 |
+| 강남 | q20-P/S | 두 로그곡선과 수평선 위 등간격 A/B/C/D, 가로 배율 32; P의 풀이계수·좌표 숨김 |
+| 강남 | q21-P/S | 반원·30도·두 수선의 발을 닮음 정규화하여 구성, S는 기호 길이비; 실제 무리수 반지름/넓이의 절대 배율은 미표시 |
+
+- 신규 16 plan 작성 직전 현행 JS 원문 인용의 연속 부분문자열 및 mappedTo 실제 경로 존재 검사 수행, JSON.stringify 후 원격 create_file 성공 16/16. 독립 수치·관계 표본 27/27 PASS(두 학교 q07/q08/q16 및 q02/q06/q11/q15/q18/q19/q20/q21). 기존 45문항 전수 수학감사의 새 독립 풀이 재실행은 NOT_RUN. 신규 q16-S는 예시, q21-P/S는 절대 척도 미표시, q18/q19/q20 P는 정확한 풀이 후 내부 수치에 대해 중립 표시를 사용한 도식으로서 정답 노출·실제 배치 독립 확인 전에는 STATIC_PARTIAL/ENGINE_CAPABILITY_PENDING 해소를 선언하지 않는다. 기존 금당 q19-S STATIC_PARTIAL, #4036 3축 STATIC_PARTIAL, #4031 q04-S ENGINE_CAPABILITY_PENDING, 강남 q09 CONTENT_CONFLICT_SOURCE, #956 EVIDENCE_DEBT 및 다른 Draft·OPEN·WIP 보존.
+- 원격 비교: 시작 HEAD 대비 정확히 16커밋·16개 plan 파일 added, 기존 JS/엔진/이미지 변경 0. 당시 main `845e4e25d941b3ad93368bfc465f41ac6d4f5e87` 대비 ahead 37/behind 249, GitHub mergeable=true (충돌 전수 확정 아님). 신규 16개 포함 32개 원격 개별 JSON/Blob 전수 재조회는 호출 한도/ReadTimeout으로 **NOT_RUN(완료 증거 없음)**; 원격 compare는 readback·정규 Git diff의 대체가 아니다.
+- 현재 승인된 완전 Git checkout·공식 의존성 없음: 공식 shallow/full lint·비렌더·정규 git diff 두 종류 **NOT_RUN / ENV_BLOCKED**. #4036/#4031/#4042의 공식 lint 48/48 및 #4042 비렌더 82/82는 과거 기록. 시작 HEAD의 4개 Draft CI/Shared Meta PASS, SVG Engine Tests/Archive2 Runtime Guard FAIL이 확인됐으나 main의 동일 검사 직접 로그 비교는 NOT_RUN, main 상속 확정 불가. 신규 HEAD CI와 타 열린 PR 전수 경로 확인 별도 필요. 금지된 렌더·SVG/PNG·JS 연결·화면·인쇄·배포 모두 NOT_RUN. #4021은 Draft 유지, Ready/정상 병합/main post-merge SHA NOT_RUN. 거절·취소 접근 재시도·우회하지 않았다.
