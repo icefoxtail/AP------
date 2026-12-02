@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "y절편이 0 이하이고 기울기가 음수인 조건은 −4≤k<3이다. k=3은 일차함수가 아니므로 제외한다.",
+  "accessibilityDescription": "닫힌 −4와 열린 3 사이의 k 범위.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기울기 및 절편 경계",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "-4 \\le k < 3$이므로 $a = -4, b = 3$  "
+    }
+  ],
+  "newVisualInformation": [
+    "닫힌 −4와 열린 3 사이의 k 범위."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      6,
+      -7,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-2"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-5",
+          "6"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "-2"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-5",
+          "6"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "7",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "d",
+          "from": "A",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "y=−2x를 위로 7만큼 옮기면 (3,−6)이 (3,1)로 이동한다.",
+  "accessibilityDescription": "기울기 −2인 평행한 두 직선과 길이 7의 세로 이동.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행이동 전후 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "그래프의 식은  \n$y = -2x + 7$  \n점 $(3, a"
+    },
+    {
+      "id": "c2",
+      "condition": "같은 x에서 7 증가",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "$7$만큼 평행이동한 그래프의 식은  \n$y = -2x + 7"
+    },
+    {
+      "id": "c3",
+      "condition": "옮긴 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "a = -2(3) + 7 = -6 + 7 = 1$  \n따라서 "
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 −2인 평행한 두 직선과 길이 7의 세로 이동."
+  ]
+}

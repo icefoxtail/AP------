@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "3",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "x≤3이므로 경계 3에 채운 원을 놓고 왼쪽으로 뻗는다.",
+  "accessibilityDescription": "3을 포함하는 왼쪽 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해의 경계와 방향",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "경계점 $3$에 채워진 원($\\bullet$)을 찍고, $3$"
+    }
+  ],
+  "newVisualInformation": [
+    "3을 포함하는 왼쪽 해집합."
+  ]
+}
