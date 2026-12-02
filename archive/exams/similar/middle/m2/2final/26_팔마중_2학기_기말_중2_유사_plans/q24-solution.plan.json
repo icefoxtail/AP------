@@ -1,0 +1,57 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "colFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rowFaces": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "cell": "NONE",
+    "highlight": {
+      "expr": "a-b",
+      "cmp": ">",
+      "value": 0
+    },
+    "colVar": "민수",
+    "rowVar": "지우"
+  },
+  "caption": "서로 다른 두 주사위에서 민수가 이기는 칸.",
+  "sourceQuote": "전체 순서쌍은 6×8=48가지이다.\n민수가 1을 내면 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체 경우",
+      "mappedTo": "chart.colFaces",
+      "sourceQuote": "전체 순서쌍은 6×8=48가지이다."
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 주사위의 눈",
+      "mappedTo": "chart.rowFaces",
+      "sourceQuote": "전체 순서쌍은 6×8=48가지이다."
+    },
+    {
+      "id": "c3",
+      "condition": "민수가 이기는 조건",
+      "mappedTo": "chart.highlight",
+      "sourceQuote": "더 큰 수가 나오면 이기고"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 주사위에서 민수가 이기는 칸."
+  ]
+}

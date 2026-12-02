@@ -21,12 +21,12 @@
 | 15 | EXEMPT | BENEFICIAL · 미작성 | 조건 텍스트로 충분 | 직행/경유의 시각적 관계 |
 | 16 | BENEFICIAL · 미작성 | BENEFICIAL · 미작성 | 메뉴 합·곱의 배치 | 메뉴 합·곱의 시각적 관계 |
 | 17 | EXEMPT | EXEMPT | 조건 텍스트로 충분 | 텍스트 계산으로 충분 |
-| 18 | EXEMPT | BENEFICIAL · 미작성 | 조건 텍스트로 충분 | 독립 사건 분기의 시각적 관계 |
-| 19 | EXEMPT | BENEFICIAL · 미작성 | 조건 텍스트로 충분 | 여사건의 시각적 관계 |
-| 20 | EXEMPT | BENEFICIAL · 미작성 | 조건 텍스트로 충분 | 닮음 조건 비교의 시각적 관계 |
+| 18 | EXEMPT | BENEFICIAL · JSON 초안 | 조건 텍스트로 충분 | 독립 사건 분기의 시각적 관계 |
+| 19 | EXEMPT | BENEFICIAL · JSON 초안 | 조건 텍스트로 충분 | 여사건의 시각적 관계 |
+| 20 | EXEMPT | BENEFICIAL · JSON 초안 | 조건 텍스트로 충분 | 닮음 조건 비교의 시각적 관계 |
 | 21 | BENEFICIAL · 미작성 | BENEFICIAL · 미작성 | 넓이 차의 배치 | 넓이 차의 시각적 관계 |
 | 22 | BENEFICIAL · JSON 초안 | BENEFICIAL · JSON 초안 | 일의 자리 분기의 배치 | 일의 자리 분기의 시각적 관계 |
 | 23 | EXEMPT | BENEFICIAL · 미작성 | 조건 텍스트로 충분 | 승리 순서쌍의 시각적 관계 |
-| 24 | EXEMPT | BENEFICIAL · 미작성 | 조건 텍스트로 충분 | undefined의 시각적 관계 |
+| 24 | EXEMPT | BENEFICIAL · JSON 초안 | 조건 텍스트로 충분 | undefined의 시각적 관계 |
 
-제작용 JSON 초안 18개. 필요 축 초안 35개. 미작성 17개. 정적 mappedTo/sourceQuote 검사는 생성된 JSON에 한함. 렌더·연결 없음.
+제작용 JSON 초안 22개. 필요 축 초안 35개. 미작성 13개. 정적 mappedTo/sourceQuote 검사는 생성된 JSON에 한함. 렌더·연결 없음.

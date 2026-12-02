@@ -1,0 +1,69 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "A 지각",
+          "p": "1/4",
+          "children": [
+            {
+              "label": "B 지각",
+              "p": "1/3"
+            },
+            {
+              "label": "B 정시",
+              "p": "2/3"
+            }
+          ]
+        },
+        {
+          "label": "A 정시",
+          "p": "3/4",
+          "children": [
+            {
+              "label": "B 지각",
+              "p": "1/3"
+            },
+            {
+              "label": "B 정시",
+              "p": "2/3"
+            }
+          ]
+        }
+      ]
+    },
+    "highlightPaths": [
+      [
+        "A 지각",
+        "B 정시"
+      ],
+      [
+        "A 정시",
+        "B 지각"
+      ]
+    ],
+    "showPathProbability": true,
+    "pathColumn": true
+  },
+  "caption": "한 학생만 지각하는 두 경로를 비교한다.",
+  "sourceQuote": "A만 늦을 확률은 1/4×2/3=1/6이다.\nB만 늦을",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A 지각·정시 확률",
+      "mappedTo": "chart.root",
+      "sourceQuote": "늦을 확률은 각각 1/4, 1/3이다."
+    },
+    {
+      "id": "c2",
+      "condition": "정확히 한 명",
+      "mappedTo": "chart.highlightPaths",
+      "sourceQuote": "정확히 한 학생만 늦을 확률은"
+    }
+  ],
+  "newVisualInformation": [
+    "한 학생만 지각하는 두 경로를 비교한다."
+  ]
+}
