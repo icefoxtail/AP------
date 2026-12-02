@@ -1,0 +1,708 @@
+{
+  "sourceArchiveFile": "similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사.js",
+  "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+  "reviewStatus": "review_required",
+  "notes": [
+    "24문항 의미 4-slot 및 변형·결정 단계 작성. compact dictionary ID, UID, PT/TPL/RPM ACTIVE 및 2022 바인딩은 미확정.",
+    "독립검수 및 전체 지정 필독 확인 미완료. 원본은 첨부 5쪽이며 sourceQid 인쇄순번만 임시 연결됨.",
+    "ADVANCED_CANDIDATE 4문항, CONFIRMATION_CANDIDATE 20문항은 작성자 후보 분류이며 원본 난도 비교 독립검수 필요."
+  ],
+  "items": [
+    {
+      "ordinal": 1,
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 삼각형의 세 변 길이"
+        ],
+        "goal": [
+          "대응 꼭짓점 순서와 닮음 판정"
+        ],
+        "method": [
+          "세 쌍의 대응변 비를 계산하고 SSS 닮음"
+        ],
+        "condition": [
+          "대응 순서 보존"
+        ]
+      },
+      "decisiveMethod": "세 쌍의 대응변 비를 계산하고 SSS 닮음",
+      "variationAxis": "공통변이 있는 배치에서 독립된 두 삼각형으로 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "두 삼각형 ABC와 DEF에서 AB=10cm, AC=12cm, BC=13cm이고 ",
+        "solution": "AB:EF=10:15=2:3이다.\nAC:ED=12:18=2:3이다.\nBC:FD=1"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 2,
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 쌍의 평행선, AF와 EF"
+        ],
+        "goal": [
+          "FC 길이"
+        ],
+        "method": [
+          "AE를 구하고 두 닮음비로 AC 역산"
+        ],
+        "condition": [
+          "A,E,F,C 순서"
+        ]
+      },
+      "decisiveMethod": "AE를 구하고 두 닮음비로 AC 역산",
+      "variationAxis": "원본의 목표 EF에서 FC로 전환",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "△ABC의 변 AB 위에 D, 변 AC 위에 E와 F가 A, E, F, C 순으로",
+        "solution": "AE=12−4=8cm이다.\n△ADE∽△ABF이므로 AD:AB=AE:AF=8:12="
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 3,
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "직각삼각형, 빗변과 투영 선분"
+        ],
+        "goal": [
+          "직각변 AB 길이"
+        ],
+        "method": [
+          "AA 닮음으로 AB²=BD·BC"
+        ],
+        "condition": [
+          "수선의 발 D"
+        ]
+      },
+      "decisiveMethod": "AA 닮음으로 AB²=BD·BC",
+      "variationAxis": "구하는 투영에서 직각변 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "∠A=90°인 △ABC에서 A에서 빗변 BC에 내린 수선의 발을 D라 한다. BD",
+        "solution": "△ABD와 △CBA는 ∠B를 공유하고 각각 직각을 가진다.\n따라서 △ABD∽△CB"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 4,
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "세 평행선, 전체와 일부 구간"
+        ],
+        "goal": [
+          "둘째 직선의 아래 구간 길이"
+        ],
+        "method": [
+          "전체에서 부분을 빼고 대응비 이용"
+        ],
+        "condition": [
+          "평행선과 대응 순서"
+        ]
+      },
+      "decisiveMethod": "전체에서 부분을 빼고 대응비 이용",
+      "variationAxis": "위 구간 대신 아래 구간 목표",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "세 평행선 l, m, n을 두 직선이 차례대로 가로지른다. 첫째 직선에서 l과 n",
+        "solution": "첫째 직선에서 l과 m 사이는 15−6=9cm이다.\n두 직선에서 평행선 사이의 대"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 5,
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "삼각형 중점, 무게중심, 평행선, GH"
+        ],
+        "goal": [
+          "EF 길이"
+        ],
+        "method": [
+          "무게중심 2:3 비와 중점 연결"
+        ],
+        "condition": [
+          "D,E 중점, H,F 교점"
+        ]
+      },
+      "decisiveMethod": "무게중심 2:3 비와 중점 연결",
+      "variationAxis": "원본 EF→GH 방향을 반대로",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "△ABC에서 BC, CA의 중점을 각각 D, E라 하고 AD와 BE의 교점을 G라",
+        "solution": "G는 무게중심이므로 AG:AD=2:3이다.\n△AGH∽△ADB이므로 GH:DB=2:"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 6,
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "세 중점, 큰 둘레, 중점 삼각형 두 변"
+        ],
+        "goal": [
+          "원래 삼각형의 한 변"
+        ],
+        "method": [
+          "작은 둘레를 반으로 구해 나머지 변 역산"
+        ],
+        "condition": [
+          "중점 연결 정리"
+        ]
+      },
+      "decisiveMethod": "작은 둘레를 반으로 구해 나머지 변 역산",
+      "variationAxis": "둘레 전체에서 개별 변으로 목표 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "△ABC의 세 변 AB, BC, CA의 중점을 각각 D, E, F라 한다. △AB",
+        "solution": "중점 연결 정리에 따라 △DEF의 둘레는 △ABC 둘레의 절반이다.\nDE+DF+E"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 7,
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "평행사변형과 두 중점, AEF 넓이"
+        ],
+        "goal": [
+          "DNF 넓이"
+        ],
+        "method": [
+          "대각선 등분과 공유 밑변의 높이비"
+        ],
+        "condition": [
+          "중점, 평행"
+        ]
+      },
+      "decisiveMethod": "대각선 등분과 공유 밑변의 높이비",
+      "variationAxis": "주어진 영역과 목표 역전",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "평행사변형 ABCD에서 BC, CD의 중점을 각각 M, N이라 한다. 대각선 BD",
+        "solution": "BM∥AD, BM:AD=1:2이므로 △BME∽△DAE에서 BE:ED=1:2이다.\n"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 8,
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "원 위 세 점, 지름 중점, 무게중심과 길이"
+        ],
+        "goal": [
+          "AC 길이"
+        ],
+        "method": [
+          "중선 길이→반지름→이등변 각→피타고라스"
+        ],
+        "condition": [
+          "원 위 점, G 무게중심"
+        ]
+      },
+      "decisiveMethod": "중선 길이→반지름→이등변 각→피타고라스",
+      "variationAxis": "반지름과 무게중심으로 현 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "원의 지름 AB의 중점을 O라 하고 원 위에서 A, B와 다른 점 C를 잡는다. ",
+        "solution": "O는 AB의 중점이므로 CO는 중선이다.\n무게중심에서 CG:GO=2:1이므로 CO"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 9,
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "연속 무게중심과 AGB 넓이"
+        ],
+        "goal": [
+          "HBC 넓이"
+        ],
+        "method": [
+          "무게중심의 3등분 넓이 관계 두 차례 적용"
+        ],
+        "condition": [
+          "G와 H의 소속 삼각형 구별"
+        ]
+      },
+      "decisiveMethod": "무게중심의 3등분 넓이 관계 두 차례 적용",
+      "variationAxis": "주어진 넓이와 목표 역전",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "△ABC의 무게중심을 G, △GBC의 무게중심을 H라 한다. △AGB의 넓이가 2",
+        "solution": "삼각형의 무게중심과 세 꼭짓점을 연결하면 넓이가 같은 세 삼각형이 생긴다.\n따라서"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 10,
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "직각삼각형의 변 위 정사각형, 둘레와 넓이"
+        ],
+        "goal": [
+          "나머지 정사각형 넓이"
+        ],
+        "method": [
+          "둘레→한 변→피타고라스 제곱 관계"
+        ],
+        "condition": [
+          "∠C 직각, 제곱 단위"
+        ]
+      },
+      "decisiveMethod": "둘레→한 변→피타고라스 제곱 관계",
+      "variationAxis": "넓이에서 둘레가 아닌 둘레에서 넓이",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "∠C=90°인 △ABC의 각 변을 한 변으로 하는 정사각형을 삼각형 바깥에 그렸다",
+        "solution": "AB=28÷4=7cm이다.\nAB 위 정사각형의 넓이는 7²=49cm²이다.\n피타고"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 11,
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 정사각형의 변과 일직선 배치"
+        ],
+        "goal": [
+          "AE 길이"
+        ],
+        "method": [
+          "BE 합과 피타고라스 정리"
+        ],
+        "condition": [
+          "B,C,E 순서 및 직각"
+        ]
+      },
+      "decisiveMethod": "BE 합과 피타고라스 정리",
+      "variationAxis": "빗변을 직접 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "정사각형 ABCD와 CEFG의 한 변의 길이가 각각 12cm, 4cm이다. B,C",
+        "solution": "AB=BC=12cm이고 CE=4cm이다.\nBE=12+4=16cm이다.\nAB⊥BE이"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 12,
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "한 변 15, 두 변 조합"
+        ],
+        "goal": [
+          "15가 직각변인 조합"
+        ],
+        "method": [
+          "피타고라스 조건과 빗변 위치 확인"
+        ],
+        "condition": [
+          "15는 빗변 아님"
+        ]
+      },
+      "decisiveMethod": "피타고라스 조건과 빗변 위치 확인",
+      "variationAxis": "성립 불가능 판정에서 직각변 조건 판정",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "한 변의 길이가 15cm인 직각삼각형을 만들려고 한다. 15cm인 변이 직각을 끼",
+        "solution": "15cm인 변이 직각변이어야 하므로 다른 변 하나가 빗변이어야 한다.\n① 15²+"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 13,
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "세 음료 분류의 개수"
+        ],
+        "goal": [
+          "과일음료가 아닌 선택 수"
+        ],
+        "method": [
+          "겹치지 않는 두 분류를 더함"
+        ],
+        "condition": [
+          "한 병 선택"
+        ]
+      },
+      "decisiveMethod": "겹치지 않는 두 분류를 더함",
+      "variationAxis": "직접 분류에서 제외 분류",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 1,
+      "sourceEvidence": {
+        "content": "매점에 탄산음료 4종류, 차 음료 6종류, 과일음료 7종류가 한 종류씩 준비되어 ",
+        "solution": "과일음료가 아닌 것은 탄산음료 또는 차 음료이다.\n두 종류의 분류는 겹치지 않는다"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 14,
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "4와 6의 배수, 1~60"
+        ],
+        "goal": [
+          "정확히 한 조건을 만족하는 개수"
+        ],
+        "method": [
+          "공통 배수를 두 분류에서 각각 제거"
+        ],
+        "condition": [
+          "중복 제외"
+        ]
+      },
+      "decisiveMethod": "공통 배수를 두 분류에서 각각 제거",
+      "variationAxis": "합집합에서 정확히 하나 조건으로 변형",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "1부터 60까지의 자연수 중에서 4의 배수와 6의 배수 중 정확히 한 조건만 만족",
+        "solution": "4의 배수는 15개이고 6의 배수는 10개이다.\n두 조건을 모두 만족하는 수는 1"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 15,
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "서로 다른 숫자 카드, 두 자리 홀수"
+        ],
+        "goal": [
+          "가능한 자연수 개수"
+        ],
+        "method": [
+          "일의 자리 먼저 결정, 십의 자리 0과 중복 제외"
+        ],
+        "condition": [
+          "0은 첫자리 불가, 카드 재사용 불가"
+        ]
+      },
+      "decisiveMethod": "일의 자리 먼저 결정, 십의 자리 0과 중복 제외",
+      "variationAxis": "짝수에서 홀수로 변경, 일의 자리 0 경우 제거",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "0부터 6까지 서로 다른 숫자가 적힌 일곱 장의 카드에서 두 장을 골라 한 번씩 ",
+        "solution": "일의 자리는 1,3,5 중 하나이다.\n각각의 경우 십의 자리에 0과 이미 사용한 "
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 16,
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "직행 도로 2, AB 3, 총 17"
+        ],
+        "goal": [
+          "BC 도로 수"
+        ],
+        "method": [
+          "직행 제거 후 경유 곱을 역산"
+        ],
+        "condition": [
+          "재방문 금지"
+        ]
+      },
+      "decisiveMethod": "직행 제거 후 경유 곱을 역산",
+      "variationAxis": "총 경로수 대신 도로 수 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "마을 A와 B 사이에는 서로 다른 도로 3개, A와 C 사이에는 2개가 있다. B",
+        "solution": "B를 거치지 않고 C로 가는 방법은 2가지이다.\nB를 거쳐 C로 가는 방법은 17"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 17,
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "메뉴 표, 덮밥·면·음료 분류"
+        ],
+        "goal": [
+          "식사와 음료 선택 수"
+        ],
+        "method": [
+          "식사 분류 합 후 음료 선택 곱"
+        ],
+        "condition": [
+          "식사 한 종류, 음료 한 종류"
+        ]
+      },
+      "decisiveMethod": "식사 분류 합 후 음료 선택 곱",
+      "variationAxis": "합의 법칙이 적용되는 메뉴 단계 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "다음은 식당의 메뉴판이다.\n\n| 덮밥 | 면 | 음료 |\n| --- | --- |",
+        "solution": "덮밥은 4종류이고 면은 2종류이다.\n식사는 두 분류 중 하나만 고르므로 4+2=6"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 18,
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 번 던진 주사위"
+        ],
+        "goal": [
+          "눈의 합 7의 확률"
+        ],
+        "method": [
+          "순서쌍 36개 중 해당 6개 열거"
+        ],
+        "condition": [
+          "독립 시행, 공정한 주사위"
+        ]
+      },
+      "decisiveMethod": "순서쌍 36개 중 해당 6개 열거",
+      "variationAxis": "두 눈의 배수 관계에서 합 조건",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "공정한 주사위 한 개를 독립적으로 두 번 던진다. 첫 번째 눈과 두 번째 눈의 합",
+        "solution": "두 번 던져 얻는 순서쌍은 6×6=36가지이다.\n합이 7인 순서쌍은 (1,6),("
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 19,
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "독립인 두 학생의 지각 확률"
+        ],
+        "goal": [
+          "정확히 한 학생 지각 확률"
+        ],
+        "method": [
+          "A만/B만의 서로 배반인 두 경로 합"
+        ],
+        "condition": [
+          "독립, 정확히 한 명"
+        ]
+      },
+      "decisiveMethod": "A만/B만의 서로 배반인 두 경로 합",
+      "variationAxis": "동시 사건에서 정확히 한 사건",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "두 학생 A, B가 약속 시간에 늦을 확률은 각각 1/4, 1/3이다. 두 학생의",
+        "solution": "A만 늦을 확률은 1/4×2/3=1/6이다.\nB만 늦을 확률은 3/4×1/3=1/"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 20,
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "한 번 자유투 성공 확률"
+        ],
+        "goal": [
+          "두 번 중 적어도 한 실패"
+        ],
+        "method": [
+          "두 번 모두 성공의 여사건"
+        ],
+        "condition": [
+          "독립 시행"
+        ]
+      },
+      "decisiveMethod": "두 번 모두 성공의 여사건",
+      "variationAxis": "성공의 여사건에서 실패의 여사건",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "어떤 선수가 한 번의 자유투에 성공할 확률은 3/5이다. 서로 독립인 두 번의 자",
+        "solution": "적어도 한 번 실패하는 사건의 여사건은 두 번 모두 성공하는 사건이다.\n두 번 모"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 21,
+      "sourceOrdinal": 21,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "기준 삼각형과 세 후보의 두 변·각"
+        ],
+        "goal": [
+          "닮은 삼각형과 조건"
+        ],
+        "method": [
+          "대응변 비와 끼인각의 SAS 확인"
+        ],
+        "condition": [
+          "대응 순서, 끼인각"
+        ]
+      },
+      "decisiveMethod": "대응변 비와 끼인각의 SAS 확인",
+      "variationAxis": "기준과 후보의 위치 및 비 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "△ABC에서 AB=8cm, AC=12cm, ∠BAC=60°이다. 다음 세 삼각형 ",
+        "solution": "AB:DE=8:6=4:3이다.\nAC:DF=12:9=4:3이다.\n두 대응 변 사이의"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 22,
+      "sourceOrdinal": 22,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "이등변삼각형, 평행선, 변 길이"
+        ],
+        "goal": [
+          "사다리꼴 넓이"
+        ],
+        "method": [
+          "높이 피타고라스, 닮음비 제곱, 넓이 차"
+        ],
+        "condition": [
+          "AC=AD, BE∥CD"
+        ]
+      },
+      "decisiveMethod": "높이 피타고라스, 닮음비 제곱, 넓이 차",
+      "variationAxis": "길이 합에서 한 변 직접 제시",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "이등변삼각형 ACD에서 AC=AD=20cm, CD=24cm이다. AC 위에 B, ",
+        "solution": "A에서 CD에 내린 수선의 발을 M이라 하면 CM=12cm이다.\nAM²=20²−1"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 23,
+      "sourceOrdinal": 23,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "서로 다른 카드 세 장"
+        ],
+        "goal": [
+          "짝수 수와 5의 배수 수의 합"
+        ],
+        "method": [
+          "일의 자리 0과 비영인 경우 분리해 곱"
+        ],
+        "condition": [
+          "첫자리 0 금지, 재사용 금지"
+        ]
+      },
+      "decisiveMethod": "일의 자리 0과 비영인 경우 분리해 곱",
+      "variationAxis": "홀수에서 짝수로 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "0부터 5까지의 숫자가 하나씩 적힌 여섯 장의 카드에서 서로 다른 세 장을 골라 ",
+        "solution": "짝수이면 일의 자리는 0,2,4이다.\n일의 자리가 0이면 백의 자리 5가지, 십의"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    },
+    {
+      "ordinal": 24,
+      "sourceOrdinal": 24,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "서로 다른 면수의 공정한 주사위"
+        ],
+        "goal": [
+          "첫 학생 승리 확률"
+        ],
+        "method": [
+          "직사각 순서쌍 표에서 작은 둘째 눈을 열거"
+        ],
+        "condition": [
+          "독립, 동점 무승부"
+        ]
+      },
+      "decisiveMethod": "직사각 순서쌍 표에서 작은 둘째 눈을 열거",
+      "variationAxis": "같은 면수에서 6×8 비대칭",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "서로 독립인 두 공정한 주사위에 각각 1부터 6까지, 1부터 8까지의 자연수가 한",
+        "solution": "전체 순서쌍은 6×8=48가지이다.\n민수가 1을 내면 이기는 경우가 0가지이다.\n"
+      },
+      "keyResolutionStatus": "UNRESOLVED",
+      "reviewStatus": "review_required"
+    }
+  ]
+}
