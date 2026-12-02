@@ -44,7 +44,7 @@
           ]
         },
         "outputType": "POINT",
-      "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "A",
@@ -332,24 +332,14 @@
         ]
       }
     ],
-    "dimensions": [
-      {
-        "id": "dDB",
-        "from": "D",
-        "to": "B",
-        "label": "3",
-        "unit": "cm",
-        "style": "CURVE",
-        "side": "RIGHT"
-      }
-    ]
+    "dimensions": []
   },
   "coordinateCanvas": {
     "width": 560,
     "height": 480
   },
-  "caption": "중심각 120°를 제외한 240° 고리 부채꼴의 둘레는 바깥 호 8π, 안쪽 호 4π, 곧은 구간 3+3의 합이다.",
-  "accessibilityDescription": "중심 O에서 오른쪽 120도 부채꼴을 뺀 고리 모양 색칠 부분이다. 바깥 반지름은 6센티미터, 안쪽은 3센티미터이며 두 큰 호와 양쪽 직선 구간을 강조했다.",
+  "caption": "OD=DB=3cm이므로 안쪽 반지름은 3cm, 바깥 반지름은 6cm이며 240° 고리의 둘레는 8π+4π+3+3이다.",
+  "accessibilityDescription": "중심 O에서 오른쪽 120도 부채꼴을 뺀 고리 모양이다. OD=DB=3cm이므로 바깥 반지름은 6cm, 안쪽 반지름은 3cm이며 두 큰 호와 양쪽 직선 구간이 둘레다.",
   "sourceQuote": "색칠한 부분의 둘레의 길이를 구하는 과정",
   "sourceConditions": [
     {
@@ -368,7 +358,7 @@
         "sOD",
         "sDB",
         "eqR",
-        "dDB"
+        "caption"
       ]
     },
     {
