@@ -543,7 +543,12 @@ window.questionBank = [
     "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사1/q18-solution-korean.svg?v=20261130-ko1",
     "solutionImageAlt": "포물선과 직선의 교점은 A와 B이다. 두 점을 지나는 수평선이 포물선과 각각 C와 D에서 다시 만난다. AC와 BD의 길이는 각각 4와 6이고 두 삼각형의 높이는 5로 같다.",
     "solutionImageCaption": "두 삼각형의 밑변 길이와 넓이의 비",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/25_강남여고_1학기_기말_고1_유사1/q18-problem.svg",
+    "imageAlt": "포물선 y=x²−2x와 직선 y=x+4의 교점은 왼쪽부터 A, B이다. 포물선에서 A와 같은 높이의 다른 점은 C이고, B와 같은 높이의 다른 점은 D이다. AC와 BD는 수평 선분이다.",
+    "imageCaption": "포물선 y=x²−2x와 직선 y=x+4의 교점을 왼쪽부터 A, B로 표시하고, 각각과 같은 높이에서 포물선에 다시 만나는 점을 C, D로 나타냈다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_1학기_기말_고1_유사1/q18-problem.plan.json"
   },
   {
     "id": 19,
