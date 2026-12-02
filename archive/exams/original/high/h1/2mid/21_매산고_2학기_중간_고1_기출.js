@@ -402,7 +402,12 @@ window.questionBank = [
     "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
     "subUnit": "합성함수",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_매산고_2학기_중간_고1_기출/q11-solution.svg",
+    "solutionImageAlt": "첫째 그림에서 1은 1로, 2는 3으로, 3은 2로 간다. 둘째 그림에서 1은 3으로, 2는 2로, 3은 1로 간다. 두 그림의 화살표를 따라 1의 대응과 1에 도착하는 값을 비교한다.",
+    "solutionImageCaption": "두 경우에서 함수 h가 각 수를 어디로 보내는지 비교한다. 두 그림의 화살표를 따라 1에서 나가는 값과 1로 오는 값을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산고_2학기_중간_고1_기출/q11-solution.plan.json"
   },
   {
     "id": 12,

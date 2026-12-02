@@ -2,73 +2,196 @@
   "capability": "composite-panels-v1",
   "panels": [
     {
-      "caption": { "text": "첫째 경우의 h 대응" },
+      "caption": {
+        "text": "첫째 경우"
+      },
       "plan": {
         "capability": "set-diagram-figure-v1",
         "diagram": {
           "kind": "MAPPING",
           "columns": [
-            { "id": "X", "elements": ["1", "2", "3"] },
-            { "id": "Y", "name": "X", "elements": ["1", "2", "3"] }
+            {
+              "id": "X",
+              "elements": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "id": "Y",
+              "name": "X",
+              "elements": [
+                "1",
+                "2",
+                "3"
+              ]
+            }
           ],
           "arrows": [
-            { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 0 } },
-            { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 2 } },
-            { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 1 } }
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 1
+              }
+            }
           ],
-          "arrowGroups": [{ "name": "h", "from": "X", "to": "Y" }],
-          "highlight": { "arrows": [0] }
+          "arrowGroups": [
+            {
+              "name": "h",
+              "from": "X",
+              "to": "Y"
+            }
+          ],
+          "highlight": {
+            "arrows": [
+              0
+            ]
+          }
         }
       }
     },
     {
-      "caption": { "text": "둘째 경우의 h 대응" },
+      "caption": {
+        "text": "둘째 경우"
+      },
       "plan": {
         "capability": "set-diagram-figure-v1",
         "diagram": {
           "kind": "MAPPING",
           "columns": [
-            { "id": "X", "elements": ["1", "2", "3"] },
-            { "id": "Y", "name": "X", "elements": ["1", "2", "3"] }
+            {
+              "id": "X",
+              "elements": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "id": "Y",
+              "name": "X",
+              "elements": [
+                "1",
+                "2",
+                "3"
+              ]
+            }
           ],
           "arrows": [
-            { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 2 } },
-            { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 1 } },
-            { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 0 } }
+            {
+              "from": {
+                "column": 0,
+                "element": 0
+              },
+              "to": {
+                "column": 1,
+                "element": 2
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 1
+              },
+              "to": {
+                "column": 1,
+                "element": 1
+              }
+            },
+            {
+              "from": {
+                "column": 0,
+                "element": 2
+              },
+              "to": {
+                "column": 1,
+                "element": 0
+              }
+            }
           ],
-          "arrowGroups": [{ "name": "h", "from": "X", "to": "Y" }],
-          "highlight": { "arrows": [0, 2] }
+          "arrowGroups": [
+            {
+              "name": "h",
+              "from": "X",
+              "to": "Y"
+            }
+          ],
+          "highlight": {
+            "arrows": [
+              0,
+              2
+            ]
+          }
         }
       }
     }
   ],
-  "caption": "f와 g가 서로 다른 두 경우의 h=f∘g이다. 두 경우 모두 h(1)과 h⁻¹(1)이 같으므로 비는 1이다.",
-  "accessibilityDescription": "첫째 경우 h는 1을 1로, 2를 3으로, 3을 2로 보낸다. 둘째 경우 h는 1을 3으로, 2를 2로, 3을 1로 보낸다. 두 경우 모두 1의 상과 역상은 같은 수이다.",
+  "caption": "두 경우에서 함수 h가 각 수를 어디로 보내는지 비교한다. 두 그림의 화살표를 따라 1에서 나가는 값과 1로 오는 값을 확인한다.",
+  "accessibilityDescription": "첫째 그림에서 1은 1로, 2는 3으로, 3은 2로 간다. 둘째 그림에서 1은 3으로, 2는 2로, 3은 1로 간다. 두 그림의 화살표를 따라 1의 대응과 1에 도착하는 값을 비교한다.",
   "sourceConditions": [
     {
       "id": "finite-bijection",
       "condition": "X={1,2,3}에서 f,g는 역함수가 있으므로 순열이고, f(1)=g(1)=2이며 f와 g는 서로 다르다.",
-      "mappedTo": ["panels[0].plan.diagram.columns", "panels[1].plan.diagram.columns"]
+      "mappedTo": [
+        "panels[0].plan.diagram.columns",
+        "panels[1].plan.diagram.columns"
+      ]
     },
     {
       "id": "first-composition",
       "condition": "첫째 경우 f=(2,1,3), g=(2,3,1)이므로 h=f∘g=(1,3,2)이다.",
-      "mappedTo": ["panels[0].plan.diagram.arrows[0]", "panels[0].plan.diagram.arrows[1]", "panels[0].plan.diagram.arrows[2]"]
+      "mappedTo": [
+        "panels[0].plan.diagram.arrows[0]",
+        "panels[0].plan.diagram.arrows[1]",
+        "panels[0].plan.diagram.arrows[2]"
+      ]
     },
     {
       "id": "second-composition",
       "condition": "둘째 경우 f=(2,3,1), g=(2,1,3)이므로 h=f∘g=(3,2,1)이다.",
-      "mappedTo": ["panels[1].plan.diagram.arrows[0]", "panels[1].plan.diagram.arrows[1]", "panels[1].plan.diagram.arrows[2]"]
+      "mappedTo": [
+        "panels[1].plan.diagram.arrows[0]",
+        "panels[1].plan.diagram.arrows[1]",
+        "panels[1].plan.diagram.arrows[2]"
+      ]
     },
     {
       "id": "same-image-preimage",
       "condition": "두 경우 모두 h(1)=h⁻¹(1)이며 각각 1과 3으로 같다.",
-      "mappedTo": ["panels[0].plan.diagram.highlight.arrows", "panels[1].plan.diagram.highlight.arrows"]
+      "mappedTo": [
+        "panels[0].plan.diagram.highlight.arrows",
+        "panels[1].plan.diagram.highlight.arrows"
+      ]
     }
   ],
   "newVisualInformation": [
-    "첫째 경우의 순열 h에서 1이 1로 되돌아오는 고정점을 강조한다.",
-    "둘째 경우의 순열 h에서 1과 3이 서로 교환되는 두 화살표를 강조한다.",
-    "서로 다른 두 경우 모두 h(1)과 1의 역상이 일치한다는 근거를 나란히 비교한다."
+    "첫째 경우의 대응을 화살표로 표시한다.",
+    "둘째 경우의 대응을 화살표로 표시한다.",
+    "두 경우를 나란히 보고 1에서 나가는 화살표와 1로 들어오는 화살표를 비교한다."
   ]
 }
