@@ -318,3 +318,58 @@ test('published metadata survives a source and map move until a single authorita
   assert.equal(movedRow(recovered).metadata.difficultyBucket, 5);
   assert.equal(movedRow(recovered).metadataShardSource, BETA);
 });
+
+test('legacy v0 and malformed compact inputs retry independently of published UIDs and metadata', t => {
+  const f = fixture(t);
+  f.identity([ALPHA, BETA], [row(ALPHA, 1), row(BETA, 2, 1), row(LEGACY, 3, 1)]);
+  f.write(sourcePath(ALPHA), 'window.questionBank = [');
+  f.source(BETA, [question(2)]);
+  f.source(LEGACY, [{ id: 3, content: 'legacy question' }]);
+  f.shard(ALPHA, [{ ...row(ALPHA, 1), templateKey: 'PUBLISHED_ALPHA' }]);
+  f.shard(BETA, [{ ...row(BETA, 2, 1), difficultyBucket: 2 }]);
+  f.shard(LEGACY, [{ ...row(LEGACY, 3, 1), templateKey: 'PUBLISHED_LEGACY' }]);
+  const legacyCompact = {
+    schemaVersion: 'archive-meta-4slot-v0', sourceArchiveFile: LEGACY,
+    candidates: ['preserve original evidence'],
+    items: [{ ordinal: 1, questionUid: uid(3), method: ['keep raw'] }],
+  };
+  const originalSlot = { ordinal: 1, questionUid: uid(2), given: ['keep last authored compact'] };
+  f.write(itemsPath(LEGACY), JSON.stringify(legacyCompact));
+  f.slots(BETA, [originalSlot]);
+  const from = f.commit();
+  const initial = f.cli('--from', from, '--to', from, '--source', ALPHA, '--source', BETA, '--source', LEGACY);
+  assert.deepEqual(initial.counts, { added: 0, updated: 0, preserved: 3, retired: 0 });
+  assert.equal(impact(initial, ALPHA).status, 'PUBLISHED_BASELINE_PRESERVED');
+  assert.equal(stateFile(initial, ALPHA).rows[0].metadata.templateKey, 'PUBLISHED_ALPHA');
+  assert.ok(!Object.hasOwn(stateFile(initial, ALPHA).rows[0], 'question'));
+  assert.equal(impact(initial, LEGACY).status, 'PRIOR_UIDS_PRESERVED_UNENROLLED');
+  assert.deepEqual(impact(initial, LEGACY).pending, [{ reason: 'LEGACY_COMPACT_V0', paths: [itemsPath(LEGACY)] }]);
+  assert.deepEqual(stateFile(initial, LEGACY).compact, legacyCompact);
+  assert.equal(stateFile(initial, LEGACY).rows[0].metadata.templateKey, 'PUBLISHED_LEGACY');
+  assert.ok(!Object.hasOwn(stateFile(initial, LEGACY).rows[0], 'compact'));
+
+  const malformed = '{"broken":';
+  f.write(itemsPath(BETA), malformed);
+  f.source(BETA, [question(2, { content: 'current source survives invalid compact' })]);
+  f.shard(BETA, [{ ...row(BETA, 2, 1), difficultyBucket: 4 }]);
+  const to = f.commit();
+  const partial = runArchiveUidShadow({ root: f.root, state: initial.state, to });
+  const retained = stateFile(partial, BETA);
+  assert.equal(impact(partial, BETA).status, 'COMPACT_UID_RETRY');
+  assert.equal(retained.compactRaw, malformed);
+  assert.equal(retained.rows[0].question.content, 'current source survives invalid compact');
+  assert.equal(retained.rows[0].metadata.difficultyBucket, 4);
+  assert.deepEqual(retained.rows[0].compact, originalSlot);
+  assert.deepEqual(uidChange(partial, 2).changedFields, ['question', 'metadata']);
+  assert.equal(partial.counts.retired, 0);
+
+  f.source(ALPHA, [question(1)]);
+  f.slots(BETA, [{ ...originalSlot, given: ['new valid compact'] }]);
+  f.slots(LEGACY, [{ ordinal: 1, method: ['valid legacy compact'] }]);
+  const repaired = f.commit();
+  const recovered = runArchiveUidShadow({ root: f.root, state: partial.state, to: repaired });
+  assert.equal(recovered.state.retry.length, 0);
+  assert.equal(stateFile(recovered, ALPHA).rows[0].question.questionUid, uid(1));
+  assert.deepEqual(stateFile(recovered, BETA).rows[0].compact.given, ['new valid compact']);
+  assert.ok(!Object.hasOwn(stateFile(recovered, LEGACY).rows[0], 'compact'));
+});

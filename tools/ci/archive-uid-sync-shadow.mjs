@@ -214,17 +214,25 @@ function affectedFiles(scope, impacts, retry, before, target, activeRows) {
   return scope.filter(file => affected.has(file));
 }
 
-function readFileInputs(current, file, { compact }) {
-  const bank = current.readBank(file);
-  const published = current.readShard(file);
-  const compactText = current.read(compact);
-  const compactDoc = compactText === undefined ? null : JSON.parse(compactText);
-  if (compactText !== undefined && (compactDoc?.schemaVersion !== 'archive-meta-4slot-compact-v1' ||
-      compactDoc.sourceArchiveFile !== file || !Array.isArray(compactDoc.items) ||
-      compactDoc.items.some(item => !item || typeof item !== 'object' || Array.isArray(item)))) {
-    throw new Error('INVALID_COMPACT_FILE');
+function readCompact(current, file, compactPath) {
+  let text;
+  try { text = current.read(compactPath); }
+  catch { return { compact: null, compactIssue: 'COMPACT_READ_FAILED' }; }
+  if (text === undefined) return { compact: null };
+  let compact;
+  try { compact = JSON.parse(text); }
+  catch { return { compact: null, compactRaw: text, compactIssue: 'INVALID_COMPACT_JSON' }; }
+  if (compact?.sourceArchiveFile === file && compact.schemaVersion === 'archive-meta-4slot-v0') {
+    return { compact, compactIssue: 'LEGACY_COMPACT_V0' };
   }
-  return { bank, published, compact: compactDoc };
+  if (compact?.schemaVersion !== 'archive-meta-4slot-compact-v1' || compact.sourceArchiveFile !== file ||
+      !Array.isArray(compact.items) || compact.items.some(item => !item || typeof item !== 'object' || Array.isArray(item))) {
+    return { compact, compactIssue: 'INVALID_COMPACT_FILE' };
+  }
+  if (current.enrolled.has(file) && compact.items.some(item => !UID.test(item.questionUid))) {
+    return { compact, compactIssue: 'INVALID_EXPLICIT_COMPACT_UID' };
+  }
+  return { compact };
 }
 
 // The legacy baseline uses the already published UID. It never joins by current JS or compact ordinal.
@@ -291,11 +299,32 @@ function metadataAtUid({ row, question, file, snap, before, previous, registry, 
   };
 }
 
+function fileProjection(snap, file, input, rows, { enrolled, bank, published, compactInput, metadataExceptions }) {
+  const { compact } = compactInput;
+  return {
+    lastGoodCommit: snap.commit, sourceBlob: snap.tree.get(input.js)?.oid ?? null,
+    enrolled, rows, ...compactInput,
+    observed: {
+      questions: bank?.length ?? 0,
+      explicitUids: (bank ?? []).map(row => row.questionUid).filter(uid => UID.test(uid)).sort(),
+      shardUids: [...published.keys()].sort(),
+      compactItems: Array.isArray(compact?.items) ? compact.items.length : 0,
+    },
+    metadataExceptions,
+  };
+}
+
 function candidates(root, snap, files, inputs, entries, before) {
   const prepared = new Map();
   const errors = new Map();
   for (const file of files) {
-    try { prepared.set(file, readFileInputs(snap, file, inputs.get(file))); }
+    try {
+      const published = snap.readShard(file);
+      const compactInput = readCompact(snap, file, inputs.get(file).compact);
+      const input = { published, compactInput };
+      prepared.set(file, input);
+      input.bank = snap.readBank(file);
+    }
     catch (error) { errors.set(file, error.message); }
   }
   const previousByUid = indexRows(entries);
@@ -318,23 +347,23 @@ function candidates(root, snap, files, inputs, entries, before) {
     if (!explicitOwners.has(uid)) explicitOwners.set(uid, new Set());
     explicitOwners.get(uid).add(file);
   }
-  const selected = [...prepared].filter(([file, { bank }]) => snap.enrolled.has(file) && bank?.length).map(([file]) => file);
+  const selected = [...prepared].filter(([file, { bank }]) => snap.enrolled.has(file) && bank?.length && !errors.has(file))
+    .map(([file]) => file);
   const registry = selected.length ? registryAtSnapshot(root, snap.commit) : undefined;
   const result = selected.length ? previewUidMetadata(root, selected, { snapshot: snap.commit, registry }) : null;
   const projections = new Map(selected.map(file => [file, []]));
   for (const row of result?.projected ?? []) projections.get(row.sourceArchiveFile).push(row);
   for (const { sourceArchiveFile, error } of result?.errors ?? []) errors.set(sourceArchiveFile, error);
   const next = new Map();
-  for (const [file, { bank, published, compact }] of prepared) {
-    if (errors.has(file)) continue;
+  for (const [file, { bank, published, compactInput }] of prepared) {
     const prior = entries.get(file);
     try {
+      if (errors.has(file)) throw new Error(errors.get(file));
       const enrolled = snap.enrolled.has(file) || (prior?.enrolled === true && bank === null);
       if (prior?.enrolled && !enrolled) throw new Error('SOURCE_ENROLLMENT_MISSING');
       if (enrolled && bank === null && !prior) throw new Error('ENROLLED_SOURCE_MISSING');
       const projected = projections.get(file) ?? [];
       if (enrolled && bank?.length && projected.length !== bank.length) throw new Error('INCOMPLETE_METADATA_PROJECTION');
-      if (enrolled && compact?.items.some(item => !UID.test(item.questionUid))) throw new Error('INVALID_EXPLICIT_COMPACT_UID');
       let metadataExceptions = 0;
       const rows = enrolled ? projected.map(row => {
         const question = bank[row.sourceOrdinal - 1];
@@ -352,14 +381,19 @@ function candidates(root, snap, files, inputs, entries, before) {
       if (enrolled && rows.some(row => explicitOwners.get(row.questionUid)?.size > 1)) {
         throw new Error('UID_PRESENT_IN_MULTIPLE_CANARY_SOURCES');
       }
-      next.set(file, {
-        lastGoodCommit: snap.commit, sourceBlob: snap.tree.get(inputs.get(file).js)?.oid ?? null,
-        enrolled, rows, compact,
-        observed: { questions: bank?.length ?? 0, explicitUids: explicitByFile.get(file),
-          shardUids: [...published.keys()].sort(), compactItems: compact?.items.length ?? 0 },
-        metadataExceptions,
-      });
-    } catch (error) { errors.set(file, error.message); }
+      next.set(file, fileProjection(snap, file, inputs.get(file), rows, { enrolled, bank, published, compactInput, metadataExceptions }));
+    } catch (error) {
+      errors.set(file, error.message);
+      if (!before && !prior) {
+        const rows = legacyRows(snap, file, published);
+        if (rows.length) next.set(file, {
+          ...fileProjection(snap, file, inputs.get(file), rows, {
+            enrolled: snap.enrolled.has(file), bank: null, published, compactInput, metadataExceptions: 0,
+          }),
+          publishedBaselineOnly: true,
+        });
+      }
+    }
   }
   return { next, errors, explicitOwners, registry: result && { status: result.registryStatus, errors: result.registryErrors } };
 }
@@ -380,16 +414,25 @@ function bindCompacts(entries, previous, inputs, { errors, ownerHints, onlyFiles
   const claims = new Map();
   const outsideByUid = new Map();
   const oldRows = indexRows(previous);
-  for (const [file, entry] of entries) for (const item of entry.compact?.items ?? []) {
-    if (!UID.test(item.questionUid)) continue;
-    if (!claims.has(item.questionUid)) claims.set(item.questionUid, []);
-    claims.get(item.questionUid).push({ file, item, path: inputs.get(file).compact, enrolled: entry.enrolled });
+  const issueByPath = new Map();
+  const pendingByFile = new Map();
+  for (const [file, entry] of entries) {
+    const { compact: compactPath } = inputs.get(file);
+    if (entry.compactIssue) {
+      issueByPath.set(compactPath, entry.compactIssue);
+      pendingByFile.set(file, [{ reason: entry.compactIssue, paths: [compactPath] }]);
+      continue;
+    }
+    for (const item of entry.compact?.items ?? []) {
+      if (!UID.test(item.questionUid)) continue;
+      if (!claims.has(item.questionUid)) claims.set(item.questionUid, []);
+      claims.get(item.questionUid).push({ file, item, path: compactPath, enrolled: entry.enrolled });
+    }
   }
   for (const entry of previous.values()) for (const pending of entry.pendingCompact ?? []) {
     if (pending.outsideSources) outsideByUid.set(pending.questionUid, pending.outsideSources);
   }
   const changed = new Set();
-  const pendingByFile = new Map();
   for (const [file, entry] of entries) {
     if (!entry.enrolled || errors?.has(file) || (onlyFiles && !onlyFiles.has(file))) continue;
     const pending = [];
@@ -407,21 +450,30 @@ function bindCompacts(entries, previous, inputs, { errors, ownerHints, onlyFiles
       else if (options.length > 1) reason = 'COMPACT_UID_MULTIPLE_CLAIMS';
       else if (choice && !choice.enrolled) reason = 'COMPACT_SOURCE_UNENROLLED';
       else if (choice && errors?.has(choice.file)) reason = 'COMPACT_SOURCE_RETRY';
+      else if (!entry.compactIssue && issueByPath.has(prior?.compactPath)) reason = 'COMPACT_SOURCE_RETRY';
       if (reason) pending.push({ questionUid: uid, reason,
         ...(outsideSources.length && { outsideSources }), paths: options.map(option => option.path) });
-      const compact = (reason ? prior?.compact : choice?.item) ?? null;
-      const compactPath = (reason ? prior?.compactPath : choice?.path) ?? null;
+      const preserve = reason || entry.compactIssue;
+      const compact = (preserve ? prior?.compact : choice?.item) ?? null;
+      const compactPath = (preserve ? prior?.compactPath : choice?.path) ?? null;
       if (!isDeepStrictEqual(prior?.compact ?? null, compact) || (prior?.compactPath ?? null) !== compactPath) changed.add(file);
       return { ...row, compact, compactPath };
     });
     const next = { ...entry, rows };
     if (pending.length) {
-      pendingByFile.set(file, pending);
+      pendingByFile.set(file, [...(pendingByFile.get(file) ?? []), ...pending]);
       next.pendingCompact = pending;
     } else delete next.pendingCompact;
     entries.set(file, next);
   }
   return { pendingByFile, changed };
+}
+
+function addCompactRetry(retry, pendingByFile) {
+  for (const [file, pending] of pendingByFile) {
+    const previous = retry.get(file);
+    if (typeof previous !== 'string') retry.set(file, [...(previous ?? []), ...pending]);
+  }
 }
 
 function reportUidChanges(previous, current, retired) {
@@ -516,7 +568,7 @@ export function runArchiveUidShadow({ root = ROOT, from, to, sources, enrolled =
   const baseCompacts = bindCompacts(entries, priorEntries, inputs, {
     errors: bootstrap.errors, ownerHints: [before.owners], onlyFiles: new Set(bootstrap.next.keys()),
   });
-  for (const [file, pending] of baseCompacts.pendingByFile) retry.set(file, pending);
+  addCompactRetry(retry, baseCompacts.pendingByFile);
   const oldRows = indexRows(entries);
   if ([...retired].some(([uid, record]) => record?.row?.questionUid !== uid || oldRows.has(uid))) {
     throw new Error('INVALID_SHADOW_RETIRE_HISTORY');
@@ -560,22 +612,22 @@ export function runArchiveUidShadow({ root = ROOT, from, to, sources, enrolled =
   const nextRetry = new Map(errors);
   for (const [file, pending] of retirementPending) nextRetry.set(file, pending);
   const compactProjection = bindCompacts(resulting, entries, inputs, { errors, ownerHints: [before.owners, target.owners] });
-  for (const [file, pending] of compactProjection.pendingByFile) {
-    nextRetry.set(file, [...(nextRetry.get(file) ?? []), ...pending]);
-  }
+  addCompactRetry(nextRetry, compactProjection.pendingByFile);
   const uidChanges = reportUidChanges(oldRows, indexRows(resulting), retired);
   return {
     schemaVersion: VERSION, mode: 'read-only-source-canary', from: start, to: end,
     registry: registry ?? bootstrap.registry ?? null,
     files: scope.map(file => {
       const entry = resulting.get(file);
-      const status = errors.has(file) ? (entries.has(file) ? 'LAST_GOOD_PRESERVED' : 'NO_LAST_GOOD') :
+      const status = errors.has(file) ? (entry?.publishedBaselineOnly ? 'PUBLISHED_BASELINE_PRESERVED' :
+        entries.has(file) ? 'LAST_GOOD_PRESERVED' : 'NO_LAST_GOOD') :
         retirementPending.has(file) ? 'RETIREMENT_PENDING' : !entry?.enrolled ? 'PRIOR_UIDS_PRESERVED_UNENROLLED' :
           compactProjection.pendingByFile.has(file) ? 'COMPACT_UID_RETRY' : next.has(file) ? 'PROJECTED' :
             compactProjection.changed.has(file) ? 'COMPACT_REPROJECTED' : 'UNCHANGED';
       return { sourceArchiveFile: file, ...impacts.get(file), status, retried: retry.has(file),
         ...(entry && { lastGoodCommit: entry.lastGoodCommit, observed: entry.observed,
           activeUids: entry.rows.length, metadataExceptions: entry.metadataExceptions }),
+        ...(entry?.compactIssue && { compactIssue: entry.compactIssue }),
         ...(nextRetry.has(file) && { pending: nextRetry.get(file) }) };
     }),
     uidChanges,
