@@ -901,6 +901,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-169",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/25_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "아래로 열린 하나의 포물선에 기울기가 다른 세 직선이 각각 서로 다른 접점에서 만나는 모습.",
+    "solutionImageCaption": "f(x)=−3x²−2x−1/3에는 m=−1,0,1의 직선 y=−6x+1, y=0, y=6x+5가 각각 한 점에서 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고1_유사/q20-solution.plan.json"
   }
 ];

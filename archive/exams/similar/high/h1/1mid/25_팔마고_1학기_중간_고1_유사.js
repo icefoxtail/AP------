@@ -491,7 +491,12 @@ window.questionBank = [
     "image": "assets/images/25_팔마고_1학기_중간_고1_유사/q17-problem.svg",
     "imageAlt": "밑변의 길이 6, 높이 4인 이등변삼각형에 밑변과 평행한 윗변을 가진 직사각형이 내접한 한 예를 나타낸다.",
     "imageCaption": "밑변의 길이 6, 높이 4인 이등변삼각형에 밑변과 평행한 윗변을 가진 직사각형이 내접한 한 예를 나타낸다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/25_팔마고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "밑변 6, 높이 4인 이등변삼각형 안에 가로 3, 세로 2인 최대 넓이의 직사각형을 표시한다.",
+    "solutionImageCaption": "직사각형 넓이 S(x)=3x(4−x)/2는 x=2에서 최대 6이므로 이때 직사각형의 폭은 3, 높이는 2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_1학기_중간_고1_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
