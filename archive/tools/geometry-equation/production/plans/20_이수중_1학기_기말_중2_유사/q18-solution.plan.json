@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      10,
+      -16,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-7",
+          "3/2"
+        ],
+        "domain": [
+          "-5",
+          "9"
+        ],
+        "label": "y=(3x-14)/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-20/3",
+          "4/3"
+        ],
+        "domain": [
+          "-5",
+          "9"
+        ],
+        "label": "y=(4x-20)/3",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "-4",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "분모를 없앤 두 직선의 유일한 공통점은 (2,−4)이다. 기울기가 가까워도 두 직선은 일치하지 않는다.",
+  "accessibilityDescription": "서로 기울기가 다른 두 직선과 공통해 (2,−4).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 정리식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "3x - 2y = 14"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 정리식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "4x - 3y = 20"
+    },
+    {
+      "id": "c3",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x=2, \\; y=-4"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 기울기가 다른 두 직선과 공통해 (2,−4)."
+  ]
+}

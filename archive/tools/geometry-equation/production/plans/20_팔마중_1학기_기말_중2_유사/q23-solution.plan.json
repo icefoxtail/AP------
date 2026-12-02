@@ -1,0 +1,93 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "첫째 자리",
+        "color": "BLUE",
+        "integerPoints": {
+          "range": [
+            "0",
+            "6"
+          ]
+        }
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "둘째 자리",
+        "color": "WARM",
+        "integerPoints": {
+          "range": [
+            "0",
+            "6"
+          ]
+        }
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "셋째 자리",
+        "color": "GREEN",
+        "integerPoints": {
+          "range": [
+            "0",
+            "6"
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "세 줄은 서로 독립인 부등식이다. 첫째는 최대 정수 4, 둘째는 최소 자연수 4, 셋째는 최소 자연수 2를 읽는다. 넷째 자리는 연립식에서 따로 계산한 4이다.",
+  "accessibilityDescription": "세 독립 부등식의 열린·닫힌 경계와 정수 후보를 비교한 수직선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 자리",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "x \\le 4"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 자리",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "x > 3"
+    },
+    {
+      "id": "c3",
+      "condition": "셋째 자리",
+      "mappedTo": "numberLine.rows[2]",
+      "sourceQuote": "x > 1"
+    }
+  ],
+  "newVisualInformation": [
+    "세 독립 부등식의 열린·닫힌 경계와 정수 후보를 비교한 수직선."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "9",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "10",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "가능한 범위",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "경계",
+        "points": [
+          {
+            "id": "P0",
+            "value": "9",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "10",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "6≤a−3<7에서 9≤a<10이다. 9는 허용되지만 10에서는 자연수 해가 7개가 된다.",
+  "accessibilityDescription": "a의 왼쪽 닫힌 끝점 9와 오른쪽 열린 끝점 10을 구분한 수직선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "하한 9, 상한 10",
+      "mappedTo": "numberLine.rows[0].pieces[0]",
+      "sourceQuote": "9 &\\le a < 10"
+    },
+    {
+      "id": "c2",
+      "condition": "최솟값",
+      "mappedTo": "numberLine.rows[1].points[0]",
+      "sourceQuote": "$a$의 최솟값은 $9$이다."
+    },
+    {
+      "id": "c3",
+      "condition": "7번째 자연수 제외",
+      "mappedTo": "numberLine.rows[1].points[1]",
+      "sourceQuote": "6 &\\le a - 3 < 7"
+    }
+  ],
+  "newVisualInformation": [
+    "a의 왼쪽 닫힌 끝점 9와 오른쪽 열린 끝점 10을 구분한 수직선."
+  ]
+}

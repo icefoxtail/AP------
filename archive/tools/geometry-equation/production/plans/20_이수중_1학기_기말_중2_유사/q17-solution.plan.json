@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -6,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-3"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=5-3x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "10/3",
+          "-4/3"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=(10-4x)/3",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=3-x",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "1",
+          "y": "2",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "세 식은 (1,2)에서 만난다. 마지막 식은 a=2를 대입한 뒤의 직선이다.",
+  "accessibilityDescription": "주어진 두 조건과 확정된 매개변수 식의 공통 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "3x+y=5"
+    },
+    {
+      "id": "c2",
+      "condition": "공통 조건",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "4x+3y=10"
+    },
+    {
+      "id": "c3",
+      "condition": "확정 a",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "2(1) + 2a &= 6 \\implies 2a = 4 \\implies a = 2"
+    },
+    {
+      "id": "c4",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "공통해 $(1, 2)$"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 조건과 확정된 매개변수 식의 공통 교점."
+  ]
+}
