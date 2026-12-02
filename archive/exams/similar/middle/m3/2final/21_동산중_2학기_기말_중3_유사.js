@@ -94,7 +94,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_기말_중3_유사/q02-problem.plan.json",
+    "image": "assets/images/21_동산중_2학기_기말_중3_유사/q2-problem.svg",
+    "imageAlt": "원 O에서 현 AB, AC에 내린 수선의 발 M, N, 주어진 길이 AB=12cm, BC=8cm와 OM=ON이 표시되어 있다.",
+    "imageCaption": "원 O에서 현 AB와 AC에 내린 수선의 발 M, N과 AB=12cm, BC=8cm, OM=ON을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -142,7 +146,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_기말_중3_유사/q03-problem.plan.json",
+    "image": "assets/images/21_동산중_2학기_기말_중3_유사/q3-problem.svg",
+    "imageAlt": "원 O의 반지름 OC를 수직으로 이등분하는 현 AB와 교점 H, 현의 길이 6√3cm가 표시되어 있다.",
+    "imageCaption": "원 O에서 반지름 OC를 수직으로 이등분하는 현 AB와 교점 H, AB=6√3cm를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 4,
@@ -594,7 +602,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_동산중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_기말_중3_유사/q12-problem.plan.json",
+    "image": "assets/images/21_동산중_2학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "원 O의 지름 AB와 할선 AC, BD가 만나는 점 P, 주어진 중심각 ∠COD=60°와 구할 각 ∠CPD=x°가 표시되어 있다.",
+    "imageCaption": "원 O의 지름 AB와 두 할선 AC, BD의 교점 P, 중심각 ∠COD=60° 및 구할 각 ∠CPD=x°를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 13,

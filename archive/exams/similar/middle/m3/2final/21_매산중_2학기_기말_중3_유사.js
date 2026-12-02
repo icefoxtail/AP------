@@ -1052,12 +1052,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_매산중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q21-problem.plan.json",
     "solutionImage": "assets/images/21_매산중_2학기_기말_중3_유사/q21-solution.svg",
     "solutionImageAlt": "아벨로스 내부에 직각삼각형 AGB의 두 변 AG, BG를 더 그리고 수선 CG와 밑변 AC, CB의 곱의 관계를 강조한다.",
     "solutionImageCaption": "해설 그림: 지름에 대한 직각과 빗변에 내린 수선 CG로 CG²=AC·CB를 이용해 아벨로스 넓이 πr²를 구한다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_2학기_기말_중3_유사/q21-solution.plan.json",
+    "image": "assets/images/21_매산중_2학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "지름 AB 위 점 C가 두 작은 반원의 공통 끝점이다. 큰 반원의 호 위 점 G에서 내린 수선 CG가 보이고, 큰 반원에서 작은 두 반원을 뺀 영역이 표시되어 있다.",
+    "imageCaption": "큰 반원과 두 작은 반원 사이 아벨로스 영역. CG는 지름 AB에 수직이며 길이는 2r이다.",
+    "imageSize": "full"
   },
   {
     "id": 22,
