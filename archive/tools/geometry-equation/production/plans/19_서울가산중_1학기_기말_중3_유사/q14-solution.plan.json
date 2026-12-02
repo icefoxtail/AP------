@@ -1,0 +1,13 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-2,2,-31,24],
+    "curves":[
+      {"id":"narrow","kind":"Y_OF_X","coefficients":["0","0","-7"],"domain":["-2","2"],"label":"y=-7x^2"},
+      {"id":"other","kind":"Y_OF_X","coefficients":["0","0","5"],"domain":["-2","2"],"label":"y=5x^2"}
+    ],"axisTickValues":{"x":[],"y":[]}},
+  "caption":"해설: |a|=7인 포물선은 |a|=5인 포물선보다 축에 더 가깝다.",
+  "accessibilityDescription":"원점을 공유한 두 포물선의 폭을 비교하는 그림으로 계수의 절댓값이 7인 곡선이 더 좁다.",
+  "sourceQuote":"그래프의 폭이 가장 좁은 것을 고르면?",
+  "sourceConditions":[{"id":"width","condition":"보기 ③의 |a|=7과 보기 ①의 |a|=5를 비교","mappedTo":["graphPlan.curves[0]","graphPlan.curves[1]"]}],
+  "newVisualInformation":["계수 절댓값 증가에 따른 포물선 폭의 차이"]
+}

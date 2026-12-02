@@ -1,0 +1,91 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "R", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "P1", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "-2" }, { "kind": "integer", "value": "-2" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "P2", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "-2" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "P3", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "2" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "P4", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "-2" }, { "kind": "integer", "value": "2" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "outer", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"],
+        "args": { "radius": { "kind": "integer", "value": "6" } },
+        "outputType": "CIRCLE", "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": ["O", "R", "P1", "P2", "P3", "P4"],
+  "hiddenPointNames": ["O", "R", "P1", "P2", "P3", "P4"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": ["outer"],
+  "displaySegments": [
+    { "id": "s12", "refs": ["P1", "P2"] },
+    { "id": "s23", "refs": ["P2", "P3"] },
+    { "id": "s34", "refs": ["P3", "P4"] },
+    { "id": "s41", "refs": ["P4", "P1"] },
+    { "id": "sOR", "refs": ["O", "R"], "dashed": true }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      { "id": "radiusA", "ownerSegment": "sOR", "text": "a" },
+      { "id": "sideB", "ownerSegment": "s34", "text": "b" }
+    ]
+  },
+  "coordinateCanvas": { "width": 560, "height": 460 },
+  "caption": "원기둥의 윗면을 내려다본 모식도이다. 원형 밑면의 반지름은 a, 중앙의 정사각형 관통구멍 한 변은 b이다.",
+  "accessibilityDescription": "원 모양의 밑면 안쪽 중앙에 네 변이 같은 정사각형 구멍이 있다. 원의 반지름 a와 정사각형 한 변 b만 나타내고, 길이의 실제 값과 a-b의 답은 공개하지 않는다.",
+  "sourceQuote": "한 모서리의 길이가 $b$인 정육면체 모양의 구멍을 뚫었다.",
+  "sourceConditions": [
+    {
+      "id": "cylinder_base",
+      "condition": "원기둥 밑면은 반지름 a인 원이다. 실측 길이는 주어지지 않아 도형 좌표 6은 모식도용 비례값일 뿐이다.",
+      "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "mathPlan.nodes[6].args.radius", "displayCircles[0]", "displaySegments[4]", "planeMarks.expressionLabels[0]"]
+    },
+    {
+      "id": "square_through_hole",
+      "condition": "높이가 b인 원기둥을 한 변 b의 정육면체 모양 구멍이 위아래로 관통하므로 윗면에서는 정사각형의 네 변이 보인다. 모식도 측정값 4는 문제의 b값이 아니다.",
+      "mappedTo": ["mathPlan.nodes[2]", "mathPlan.nodes[3]", "mathPlan.nodes[4]", "mathPlan.nodes[5]", "displaySegments[0]", "displaySegments[1]", "displaySegments[2]", "displaySegments[3]", "planeMarks.expressionLabels[1]"]
+    },
+    {
+      "id": "non_disclosure",
+      "condition": "발문은 a,b가 유리수이고 겉넓이가 140π+18이라고 줄 뿐 각 길이와 a-b를 제시하지 않는다. 문제 그림은 실제 수치·겉넓이 분해·정답을 선공개하지 않는다.",
+      "mappedTo": ["planeMarks.expressionLabels", "hiddenPointNames", "caption", "accessibilityDescription"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 입체 PNG의 상단 정육면체 모서리가 원기둥 밖으로 튀어나와 보이는 원근 표현을 보완하는 정확한 수직 윗면 모식도: 원의 폐곡선과 네 정사각형 경계를 별도 그리기 필드로 제공한다.",
+    "주어진 문자 a는 원 중심에서 원주까지 점선 반지름에, 문자 b는 정사각형의 위쪽 변에 실제 라벨로 붙인다. 원·정사각형의 수치는 그림 배치용일 뿐 학생에게 공개하지 않는다."
+  ]
+}

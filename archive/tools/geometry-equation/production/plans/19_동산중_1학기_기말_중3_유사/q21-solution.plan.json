@@ -1,0 +1,62 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-1",
+      "-4",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -5,
+      1
+    ],
+    "viewport": [
+      -5,
+      1,
+      -8,
+      5
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -2,
+        "y": 3
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -2
+      ],
+      "y": [
+        3
+      ]
+    }
+  },
+  "caption": "해설: y=-(x+2)²+3은 a<0, p<0, q>0을 나타내는 대표 예.",
+  "accessibilityDescription": "곡선 방향과 꼭짓점 위치가 각각 부호 판정에 대응",
+  "sourceQuote": "이차함수 $y = a(x - p)^2 + q$의 그래프가 오른쪽 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "sample",
+      "condition": "정확한 원그림 계수는 없으므로 대표 함수로만 작성",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "왼쪽 위 꼭짓점 (-2,3)",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "곡선 방향과 꼭짓점 위치가 각각 부호 판정에 대응"
+  ]
+}

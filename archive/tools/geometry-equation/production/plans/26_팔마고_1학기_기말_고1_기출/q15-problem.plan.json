@@ -1,0 +1,57 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      { "id": "U1", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "4" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "U2", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "4" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "U3", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "4" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "L1", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "L2", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "L3", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "s1", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["U1"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "s2", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["U2"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "s3", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["U3"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "s4", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["L1"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "s5", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["L2"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "s6", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["L3"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" }
+    ]
+  },
+  "displayPoints": ["U1", "U2", "U3", "L1", "L2", "L3"],
+  "hiddenPointNames": ["U1", "U2", "U3", "L1", "L2", "L3"],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "displayLines": [],
+  "displaySegments": [],
+  "planeMarks": {
+    "textLabels": [
+      { "id": "upperRow", "at": "U1", "text": "윗줄", "labelKind": "TEXT", "anchor": "W" },
+      { "id": "lowerRow", "at": "L1", "text": "아랫줄", "labelKind": "TEXT", "anchor": "W" }
+    ]
+  },
+  "coordinateCanvas": { "width": 560, "height": 360 },
+  "caption": "한 줄에 세 좌석씩, 두 줄로 배치된 여섯 좌석을 나타낸 그림이다.",
+  "accessibilityDescription": "위쪽 줄에 좌석 세 개, 아래쪽 줄에 좌석 세 개가 나란히 있다. 사람을 아직 배치하지 않아 이웃한 자리의 위치만 읽을 수 있다.",
+  "sourceQuote": "한 줄에 $3$개씩 모두 $6$개의 좌석이 있는 케이블카",
+  "sourceConditions": [
+    {
+      "id": "two_rows_three_seats",
+      "condition": "서로 마주 보는 두 줄에 각각 세 좌석이 있고, 같은 줄에서 양옆으로 붙은 좌석만 이웃이다. 둥근 테두리는 실제 의자 모양이 아닌 좌석 자리의 모식도다.",
+      "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "mathPlan.nodes[2]", "mathPlan.nodes[3]", "mathPlan.nodes[4]", "mathPlan.nodes[5]", "displayPoints", "displayCircles", "planeMarks.textLabels[0]", "planeMarks.textLabels[1]"]
+    },
+    {
+      "id": "six_distinct_seats_no_assignments",
+      "condition": "여섯 원이 각각 좌석 하나이며 A, B, C, D의 착석 위치나 배치 가짓수는 문제에 주어지지 않았으므로 표시하지 않는다.",
+      "mappedTo": ["mathPlan.nodes[6]", "mathPlan.nodes[7]", "mathPlan.nodes[8]", "mathPlan.nodes[9]", "mathPlan.nodes[10]", "mathPlan.nodes[11]", "hiddenPointNames", "caption"]
+    }
+  ],
+  "newVisualInformation": [
+    "흐린 케이블카 사진에서 세기 어려운 여섯 좌석을 위아래 두 줄의 3개씩 분리하여 보여 준다.",
+    "문제의 이웃 기준을 판단할 수 있는 자리의 배치만 제공하며 정답·착석 사례·배열 개수를 선노출하지 않는다."
+  ]
+}

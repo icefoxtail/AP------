@@ -1,0 +1,38 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"18"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-6"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"P","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints":["A","B","C","D","E","F","P","G"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[
+    {"id":"sAF","refs":["A","F"]},{"id":"sFB","refs":["F","B"]},{"id":"sAE","refs":["A","E"]},{"id":"sEC","refs":["E","C"]},
+    {"id":"sBC","refs":["B","C"]},{"id":"sEF","refs":["E","F"]},{"id":"sAP","refs":["A","P"]},{"id":"sPG","refs":["P","G"]},{"id":"sGD","refs":["G","D"]}
+  ],
+  "planeMarks": {
+    "equalLengths":[{"id":"mAB","count":1,"segments":["sAF","sFB"]},{"id":"mAC","count":2,"segments":["sAE","sEC"]}],
+    "parallels":[{"id":"pEF","count":1,"segments":["sBC","sEF"]}]
+  },
+  "coordinateCanvas":{"width":650,"height":480},
+  "caption":"양쪽 변의 중점 E, F를 이은 평행선이 중선 AD와 만나는 P는 중점이고, 무게중심 G가 AD를 2:1로 나눈다.",
+  "accessibilityDescription":"삼각형 ABC에서 E와 F는 양쪽 변의 중점, EF는 BC에 평행, P는 AD의 중점이다. 중선 위에는 A, P, G, D가 이 순서로 놓인다.",
+  "sourceQuote":"무게중심 $G$는 중선을 $2 : 1$로 나누므로",
+  "sourceConditions":[
+    {"id":"midAB","condition":"F는 AB의 중점","mappedTo":"planeMarks.equalLengths[0]"},
+    {"id":"midAC","condition":"E는 AC의 중점","mappedTo":"planeMarks.equalLengths[1]"},
+    {"id":"parallel","condition":"EF는 BC에 평행","mappedTo":"planeMarks.parallels[0]"},
+    {"id":"pMiddle","condition":"AP는 AD의 절반","mappedTo":"mathPlan.nodes[6]"},
+    {"id":"centroid","condition":"AG는 AD의 2/3","mappedTo":"mathPlan.nodes[7]"}
+  ],
+  "newVisualInformation":["P와 G를 중선 위의 서로 다른 두 점으로 표시해 AP:PG:GD=3:1:2 순서를 확인하게 한다.","중점 표시 두 묶음과 EF∥BC를 한 도형에 보여 주어 AP=AD/2와 AG=2AD/3을 구별한다."]
+}

@@ -176,7 +176,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-004",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/22_제일고_1학기_기말_고2_수학I_유사/q4-problem.svg",
+    "imageAlt": "외접원을 가진 삼각형 ABC에서 각 A는 60도, 각 C는 75도, 변 BC는 6루트3으로 표시되어 있다.",
+    "imageCaption": "삼각형 ABC의 두 내각과 변 BC의 길이, 외접원의 위치를 함께 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_제일고_1학기_기말_고2_수학I_유사/q04-problem.plan.json"
   },
   {
     "id": 5,

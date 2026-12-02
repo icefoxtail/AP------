@@ -1,0 +1,63 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-2",
+          "-4",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "-2(x+1)^2",
+    "referenceLines": [
+      {
+        "id": "l",
+        "y": "-2",
+        "intersectionX": [
+          "-2",
+          "0"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "a=-1이면 포물선의 최댓값은 0이고, a=1이면 식은 항상 -2이므로 두 경계 모두 모든 실수 x에서 0 이하이다.",
+  "accessibilityDescription": "a=-1일 때 아래로 열린 포물선이 (-1,0)에서 x축에 접한다. a=1일 때 수평선 y=-2는 x축 아래에 있다.",
+  "sourceQuote": "최댓값 $-a-1$을 가진다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "(a-1)(x+1)^2-a-1에서 a=-1이면 -2(x+1)^2",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.requiredPoints.0"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a=1이면 식은 항상 -2",
+      "mappedTo": "graphPlan.referenceLines.0"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 a=0,2 예시에 없던 허용 범위의 두 닫힌 경계를 실제 그래프에 표시한다.",
+    "a=-1의 x축 접점과 a=1의 퇴화 일차 아닌 상수 그래프를 비교한다."
+  ]
+}

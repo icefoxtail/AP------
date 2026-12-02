@@ -1,0 +1,13 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-4,4,-1,11],
+    "curves":[
+      {"id":"candidate","kind":"Y_OF_X","coefficients":["0","0","1/2"],"domain":["-3","3"],"label":"y=(1/2)x^2"},
+      {"id":"reference","kind":"Y_OF_X","coefficients":["0","0","3/4"],"domain":["-3","3"],"label":"y=(3/4)x^2"}
+    ],"axisTickValues":{"x":[],"y":[]}},
+  "caption":"해설: 같은 원점을 가진 포물선에서 a=1/2가 a=3/4보다 폭이 넓다.",
+  "accessibilityDescription":"원점을 공유하는 위로 열린 포물선 두 개 중 계수 1/2의 곡선이 3/4의 곡선보다 넓다.",
+  "sourceQuote":"그래프보다 폭이 넓다",
+  "sourceConditions":[{"id":"width","condition":"0<a<3/4이며 보기 ④ a=1/2","mappedTo":["graphPlan.curves[0]","graphPlan.curves[1]"]}],
+  "newVisualInformation":["이차항 계수가 작을수록 넓어지는 포물선의 폭"]
+}

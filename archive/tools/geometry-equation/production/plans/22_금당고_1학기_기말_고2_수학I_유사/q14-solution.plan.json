@@ -1,4 +1,5 @@
 {
+  "sourceQuote": "길이가 $6$인 선분 $\\mathrm{AB}$를 지름으로 하는 반원 ",
   "capability": "construction-spike-v1",
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
@@ -22,8 +23,8 @@
   "caption": "지름 AB=6의 중점 O를 표시한다. 원주각 ACB는 직각이고 OA=OB=OC=3이므로 중심각과 두 밑각을 연결해 코사인법칙을 적용한다.",
   "accessibilityDescription": "반원 위 삼각형 ABC의 꼭짓점 C에 직각 표시가 있고, 지름 중점 O로부터 세 점에 이어진 반지름이 보인다. 두 밑각 α,β의 위치는 원문과 같다.",
   "sourceConditions": [
-    {"id": "c1", "condition": "AB=6인 반원의 지름과 C의 위치를 보존한다.", "mappedTo": ["AB", "arcAB", "AC", "BC"]},
-    {"id": "c2", "condition": "O가 지름의 중점이고 OA=OB=OC=3, ∠ACB=90°이다.", "mappedTo": ["O", "OA", "OB", "OC", "rC"]}
+    {"id": "c1", "condition": "AB=6인 반원의 지름과 C의 위치를 보존한다.", "mappedTo": ["displaySegments[0]","planeMarks.arcs[0]","displaySegments[1]","displaySegments[2]","planeMarks.dimensions[0]"]},
+    {"id": "c2", "condition": "O가 지름의 중점이고 OA=OB=OC=3, ∠ACB=90°이다.", "mappedTo": ["mathPlan.nodes[2]","displaySegments[3]","displaySegments[4]","displaySegments[5]","rightAngles[0]"]}
   ],
   "newVisualInformation": ["지름 중점 O와 세 반지름", "반원에서 생기는 C의 직각 표식"]
 }

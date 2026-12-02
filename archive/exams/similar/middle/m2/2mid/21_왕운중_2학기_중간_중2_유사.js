@@ -959,7 +959,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD에서 F는 DC를 8과 6으로 나눈다. A,F,E가 일직선, E는 BC의 연장선 위에 있으며 CE는 15/2이다.",
+    "solutionImageCaption": "직사각형의 밑변은 4:3으로 분할되고 두 평행한 높이에서 닮음비 3:4를 읽는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1132,6 +1137,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_왕운중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 내심 D의 변 AB까지 수선 길이는 4, 빗변의 중점인 외심 E에서 B까지 길이는 10이다. AB=12, AC=16이다.",
+    "solutionImageCaption": "외심에서 빗변 끝까지의 반지름과 내심에서 직각변까지의 반지름을 함께 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_중간_중2_유사/q24-solution.plan.json"
   }
 ];

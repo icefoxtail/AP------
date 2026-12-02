@@ -1,0 +1,19 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sBD","refs":["B","D"]},{"id":"sDC","refs":["D","C"]},{"id":"sAD","refs":["A","D"]}],
+  "rightAngles":[{"id":"rA","refs":["B","A","C"]},{"id":"rD","refs":["B","D","A"]}],
+  "planeMarks":{"expressionLabels":[{"id":"vBD","ownerSegment":"sBD","text":"4"},{"id":"vAD","ownerSegment":"sAD","text":"8"},{"id":"vDC","ownerSegment":"sDC","text":"16"}]},
+  "coordinateCanvas":{"width":670,"height":470},
+  "caption":"직각삼각형의 빗변에 내린 높이는 8이고 빗변은 4와 16으로 나뉘므로 넓이는 (4+16)×8/2이다.",
+  "accessibilityDescription":"직각삼각형 ABC에서 A의 직각과 높이 AD의 직각을 보인다. 빗변 BC 위의 D를 기준으로 BD는 4, DC는 16, 높이 AD는 8이다.",
+  "sourceQuote":"직각삼각형의 닮음에 의해",
+  "sourceConditions":[{"id":"rightA","condition":"각 A가 직각","mappedTo":"rightAngles[0]"},{"id":"perpD","condition":"AD는 BC에 수직","mappedTo":"rightAngles[1]"},{"id":"givenHeight","condition":"AD=8","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"derivedCD","condition":"AD²=BD×CD에서 CD=16","mappedTo":"planeMarks.expressionLabels[2]"}],
+  "newVisualInformation":["높이의 제곱 8²=4×16이 성립하는 직각 두 곳을 표시한다.","풀이에서 새로 구한 DC=16과 전체 밑변 BC=20을 같은 삼각형에서 읽을 수 있다."]
+}

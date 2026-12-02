@@ -1,0 +1,20 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["7", "-6", "1"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-1, 7],
+    "viewport": [-1, 7, -3, 10],
+    "requiredPoints": [{"id": "V", "x": 3, "y": -2}, {"id": "C", "x": 0, "y": 7}],
+    "axisTickValues": {"x": [3], "y": [-2, 7]}
+  },
+  "caption": "꼭짓점 (3,−2)와 y절편 (0,7)을 함께 확인하면 포물선의 계수 a=1이다.",
+  "accessibilityDescription": "아래로 볼록한 포물선의 꼭짓점 V는 (3,−2), y절편 C는 (0,7)이다.",
+  "sourceQuote": "그래프의 꼭짓점이 $(3, -2)$이므로",
+  "sourceConditions": [
+    {"id": "vertex", "condition": "꼭짓점 (3,−2)", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]},
+    {"id": "intercept", "condition": "y절편 (0,7)", "mappedTo": ["graphPlan.requiredPoints[1]"]}
+  ],
+  "newVisualInformation": ["꼭짓점과 y절편 두 조건을 같은 축 위에서 비교한다."]
+}

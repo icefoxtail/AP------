@@ -1,0 +1,64 @@
+{
+  "exam": "26_팔마중_2학기_기말_중1_기출",
+  "stage": "05_P_S_48_AXIS_AUDIT_PLAN_ONLY",
+  "source": "archive/exams/original/middle/m1/2final/26_팔마중_2학기_기말_중1_기출.js",
+  "sourceGitBlobShaAtStart": "0ac23aaaae45b4c120225c559933c611bbdf46fd",
+  "sourceHeadAtStart": "6220d787fffbc525ec036238ecb01667cdd16f4b",
+  "sourceTreeAtStart": "cbf5ece1507c2eecc208db1391a6d70c1ed649e7",
+  "planRoot": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_기말_중1_기출",
+  "decisionVocabulary": {
+    "REQUIRED": "새 SVG 해설 시각정보가 실질적으로 필요함. 본 단계는 plan만 완성.",
+    "EXEMPT": "해당 축의 새 SVG는 불필요. 기존 문제 PNG/표는 그대로 이용할 수 있음.",
+    "DEFERRED": "필요성 또는 정본 데이터가 미확정되어 구체적인 plan을 보류; 원문에서 안 보이는 것을 추정하지 않음."
+  },
+  "preservation": {
+    "questionIds": 24,
+    "objective": 20,
+    "subjective": 4,
+    "sourcePngIds": [2,3,6,7,8,9,10,11,12,17,19,20,21,22],
+    "apTableIds": [14,15,16,18,24],
+    "jsAndSourceAssetsChanged": false,
+    "noHandwrittenAnswerTranscription": true
+  },
+  "axes": [
+    {"id":1,"P":{"decision":"EXEMPT","existing":"TEXT","reason":"세 개의 정의 조건으로 육각기둥을 유일하게 판정할 수 있어 문제 그림은 필요하지 않음."},"S":{"decision":"REQUIRED","reason":"면 8개를 밑면 2개와 옆면 6개로 나누는 입체 구조를 본다.","plan":"q01-solution.plan.json"}},
+    {"id":2,"P":{"decision":"EXEMPT","existing":"PNG:q2.png","reason":"원본 반원의 점 A,B,C,D,O와 평행·30°·호 6cm가 문제 PNG에 존재해 교체 중복이 불필요."},"S":{"decision":"REQUIRED","reason":"평행선과 이등변삼각형에서 각 30°→120°를 유도하고 두 호의 비를 비교한다.","plan":"q02-solution.plan.json"}},
+    {"id":3,"P":{"decision":"EXEMPT","existing":"PNG:q3.png","reason":"정육각형과 어두운 부채꼴, 3cm 치수를 보존한 문제 PNG가 있다."},"S":{"decision":"REQUIRED","reason":"정육각형 내각 120°가 곧 색칠 부채꼴 중심각임을 보인다.","plan":"q03-solution.plan.json"}},
+    {"id":4,"P":{"decision":"EXEMPT","existing":"TEXT","reason":"정다면체에 관한 ㄱ~ㄹ 명제의 참거짓 판정으로 원본 도형 없음."},"S":{"decision":"EXEMPT","reason":"정육각형 3×120°=360°와 정십이면체의 정오각형·모인 면 개수는 현재 단계별 문장만으로 설명 완료; 도형은 판단 기준을 반복함."}},
+    {"id":5,"P":{"decision":"EXEMPT","existing":"TEXT","reason":"회전체와 축단면 명칭의 다섯 쌍을 판별하는 문제로 별도 문제 그림 없음."},"S":{"decision":"REQUIRED","reason":"원뿔을 축 포함 평면으로 자르면 이등변삼각형이 된다는 핵심 오개념을 단면으로 설명.","plan":"q05-solution.plan.json"}},
+    {"id":6,"P":{"decision":"EXEMPT","existing":"PNG:q6.png","reason":"직사각형과 회전축 l, 4cm·6cm가 원본 PNG에 보존됨."},"S":{"decision":"REQUIRED","reason":"회전 후 원기둥의 반지름 4와 높이 6을 연결해 겉넓이의 두 항을 분해.","plan":"q06-solution.plan.json"}},
+    {"id":7,"P":{"decision":"EXEMPT","existing":"PNG:q7.png","reason":"정사각형 ABCD의 두 원호와 회색·흰색 영역, 변 길이 4cm가 PNG에 있음."},"S":{"decision":"REQUIRED","reason":"두 90° 활꼴의 합인 흰 렌즈를 정사각형에서 빼는 영역 계산을 보임.","plan":"q07-solution.plan.json"}},
+    {"id":8,"P":{"decision":"EXEMPT","existing":"PNG:q8.png","reason":"직육면체 A~H, 절단 평면 BGD, 8·4·6cm가 PNG에 있음."},"S":{"decision":"REQUIRED","reason":"삼각뿔 G-BCD의 밑면 삼각형 BCD와 수직 높이 6cm를 입체에서 구별.","plan":"q08-solution.plan.json"}},
+    {"id":9,"P":{"decision":"EXEMPT","existing":"PNG:q9.png","reason":"정사각뿔의 밑변12·옆면 높이14가 원본 PNG에 있음."},"S":{"decision":"REQUIRED","reason":"14cm는 사각뿔의 수직 높이가 아니라 옆면 삼각형의 높이라는 점을 표시.","plan":"q09-solution.plan.json"}},
+    {"id":10,"P":{"decision":"EXEMPT","existing":"PNG:q10.png","reason":"구 1/4 절단 후 남은 입체와 반지름6cm가 PNG에 있음."},"S":{"decision":"REQUIRED","reason":"남은 곡면 3/4과 새 반원 절단면 두 개의 겉넓이를 분리.","plan":"q10-solution.plan.json"}},
+    {"id":11,"P":{"decision":"EXEMPT","existing":"PNG:q11.png","reason":"원기둥 안의 지름4cm인 공 3개를 PNG가 보여 줌."},"S":{"decision":"REQUIRED","reason":"원기둥 높이12cm의 유도와 원기둥 부피에서 구 3개를 빼는 공간 구조를 보여 줌.","plan":"q11-solution.plan.json"}},
+    {"id":12,"P":{"decision":"EXEMPT","existing":"PNG:q12.png","reason":"반지름4cm 원과 한 변20cm 정삼각형이 원본 그림에 존재함."},"S":{"decision":"REQUIRED","reason":"중심 궤적을 직선 3개(합60cm)와 바깥 120° 원호 3개(합8πcm)로 분해.","plan":"q12-solution.plan.json"}},
+    {"id":13,"P":{"decision":"EXEMPT","existing":"TEXT","reason":"다섯 자료값이 문장으로 전부 주어짐."},"S":{"decision":"EXEMPT","reason":"x=80 대입 후 정렬과 세 번째 중앙값 확인은 작은칠판의 숫자 나열이 가장 직접적임."}},
+    {"id":14,"P":{"decision":"EXEMPT","existing":"AP_TABLE","reason":"두 학생의 6회 점수표가 공식 Table Engine으로 구현되어 있으므로 SVG 대체 불필요."},"S":{"decision":"EXEMPT","reason":"두 학생 평균·중앙값·최빈값 비교는 기존 표와 정렬된 수치 해설로 충분; 그래프 중복 불필요."}},
+    {"id":15,"P":{"decision":"EXEMPT","existing":"AP_TABLE_STEM_LEAF","reason":"줄기·잎 자료 16개가 공식 표로 전부 보임."},"S":{"decision":"EXEMPT","reason":"큰 값 순서 35,32,28,27,25와 오류 설명이 이미 숫자 한 줄씩 제공됨."}},
+    {"id":16,"P":{"decision":"EXEMPT","existing":"AP_TABLE","reason":"0~25권의 계급·도수를 공식 도수분포표로 보존."},"S":{"decision":"EXEMPT","reason":"누락 도수 A와 10번째 값의 계급 판정은 기존 표와 합계 계산만으로 설명됨."}},
+    {"id":17,"P":{"decision":"EXEMPT","existing":"PNG:q17.png","reason":"7개 막대의 계급 경계와 도수 격자가 원본 PNG에 존재해 교체 불필요."},"S":{"decision":"REQUIRED","reason":"40km 이상 세 계급 도수를 묶어 6명/25명=24%임을 강조.","plan":"q17-solution.plan.json"}},
+    {"id":18,"P":{"decision":"EXEMPT","existing":"AP_TABLE","reason":"키·도수·상대도수와 미지수 A~D가 표 엔진에 정확히 존재함."},"S":{"decision":"EXEMPT","reason":"A=0.1, B=0.2, C=40, D=1은 표 셀 계산으로 명확하며 그래프는 새 정보 없음."}},
+    {"id":19,"P":{"decision":"EXEMPT","existing":"PNG:q19.png","reason":"A/B 두 학교의 상대도수 다각형과 눈금·범례가 PNG에 이미 있음."},"S":{"decision":"EXEMPT","reason":"현재 해설이 B의 10~12와 12~14 상대도수 0.20+0.05를 짚고 인원수 미상 논리를 설명함. 같은 그래프 재생성은 중복."}},
+    {"id":20,"P":{"decision":"EXEMPT","existing":"PNG:q20.png","reason":"찢어진 원래 상대도수 그래프 자체가 문제 조건. 보이지 않는 구간을 채운 새 P그림은 답 노출·오복원 위험.","doNotRestore":["hiddenPolyline","hiddenTicks","hiddenClassValues"]},"S":{"decision":"EXEMPT","reason":"보이는 세 상대도수 0.06·0.14·0.24와 지문 45cm 이상 0.30을 1에서 빼는 해설이 충분. 원본에 없는 선·눈금·값을 그리지 않음.","doNotRestore":["hiddenPolyline","hiddenTicks","hiddenClassValues"]}},
+    {"id":21,"P":{"decision":"EXEMPT","existing":"PNG:q21.png","reason":"원뿔 전개도 문제의 모선10·밑면 반지름4가 원본 PNG에 있음."},"S":{"decision":"REQUIRED","reason":"전개된 부채꼴의 호 8π와 밑면 원 둘레8π의 대응으로 중심각을 구하는 과정을 그림으로 연결.","plan":"q21-solution.plan.json"}},
+    {"id":22,"P":{"decision":"EXEMPT","existing":"PNG:q22.png","reason":"원뿔 그릇 A와 원기둥 그릇 B, 반지름3·2cm 및 높이8·x 표시가 원본에 있음."},"S":{"decision":"REQUIRED","reason":"원뿔 물 부피24π와 옮긴 원기둥 물기둥 부피4πx가 같음을 비교. B의 실제 전체 용기 높이는 가정하지 않음.","plan":"q22-solution.plan.json"}},
+    {"id":23,"P":{"decision":"EXEMPT","existing":"TEXT","reason":"다섯 변량이 수식으로 완전하고 도형·그래프 조건 없음."},"S":{"decision":"EXEMPT","reason":"평균=중앙값의 자연수 경우 나눔 x=3 또는 8은 수식 검산으로 완결되며 그림은 중복."}},
+    {"id":24,"P":{"decision":"EXEMPT","existing":"AP_TABLE","reason":"통학시간 도수분포표와 전체25명이 Table Engine으로 구현되어 있음."},"S":{"decision":"EXEMPT","reason":"15분 이상 학생5명→미지 4명→5~10분 12명→상대도수0.48의 표 계산이며 별도 SVG는 같은 값을 반복."}}
+  ],
+  "totals": {
+    "questions":24,"pAxes":24,"sAxes":24,"axes":48,
+    "newPPlans":0,"newSPlans":14,"newFormalPlans":14,
+    "pExistingPng":14,"pExistingApTable":5,"pTextOnly":5,
+    "pSvgExempt":24,"sSvgRequired":14,"sSvgExempt":10,"deferredAxes":0
+  },
+  "quality": {
+    "planLintShallow":{"status":"PASS","passed":14,"total":14},
+    "planLintFull":{"status":"PARTIAL_ENV_BLOCKED","passed":9,"envBlocked":5,"blockedQids":[2,3,7,9,12],"reason":"ENOENT: .tmp/apmath-visual-engine/dependencies/NotoSansKR.ttf"},
+    "sourceVsPlan":"STATIC_REVIEWED_RENDER_PENDING",
+    "drawnFeatureParity":"NOT_RUN_NO_SVG",
+    "svgRender":"NOT_RUN_USER_SCOPE",
+    "pngScreenReview":"NOT_RUN_USER_SCOPE",
+    "studentScreenAndA4":"NOT_RUN_USER_SCOPE"
+  }
+}

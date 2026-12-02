@@ -1,0 +1,94 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": { "kind": "integer", "value": "1" },
+          "b": { "kind": "integer", "value": "6" },
+          "c": { "kind": "integer", "value": "3" }
+        },
+        "outputType": "LINE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": { "kind": "integer", "value": "6" },
+          "b": { "kind": "integer", "value": "1" },
+          "c": { "kind": "integer", "value": "18" }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": { "length": { "kind": "integer", "value": "1" } },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "LINE_INTERSECTION",
+        "inputs": ["L", "M"],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "axisTickValues": { "x": [], "y": [] },
+  "displayLines": ["L", "M"],
+  "displayPoints": ["O", "I"],
+  "coordinateLabels": ["I"],
+  "lineLabels": [
+    { "nodeId": "L", "text": "x+6y+3=0", "labelAt": "END" },
+    { "nodeId": "M", "text": "6x+y+18=0", "labelAt": "START" }
+  ],
+  "coordinateCanvas": { "width": 620, "height": 460 },
+  "caption": "a=6일 때 원래 직선 l은 x+6y+3=0, 평행·대칭이동한 직선 l′은 6x+y+18=0이다. 두 직선은 x축 위 (-3,0)에서 만난다.",
+  "accessibilityDescription": "기울기가 서로 다른 두 직선이 x축의 음의 방향에서 교차한다. 두 직선의 식과 교점 I(-3,0)이 표시되어 있다.",
+  "sourceQuote": "두 직선 $l$, $l'$의 교점이 $x$축 위에 있을 때",
+  "sourceConditions": [
+    {
+      "id": "source-after-solving-a",
+      "condition": "교점이 x축 위이면 x=-3이고 a=6이다. 그 경우 원래 직선은 x+6y+3=0이다.",
+      "mappedTo": ["L", "lineLabels[0]"]
+    },
+    {
+      "id": "transformed-line",
+      "condition": "원래 좌표 (x,y)의 이동·y=x 대칭 후 역변환을 대입하면 l′:ax+y+2a+6=0이고 a=6일 때 6x+y+18=0이다.",
+      "mappedTo": ["M", "lineLabels[1]"]
+    },
+    {
+      "id": "intersection-on-axis",
+      "condition": "두 직선에 y=0을 대입하면 x=-3이다. 점 I는 두 직선의 정확한 LINE_INTERSECTION 연산으로 얻는다.",
+      "mappedTo": ["I", "O", "L", "M"]
+    }
+  ],
+  "newVisualInformation": [
+    "변환 전후의 두 직선이 각각 정확한 일차방정식을 따라 그려지고 x축의 같은 점에서 만나는 사실을 보인다.",
+    "해설로 이미 구한 a=6의 한 경우만 표시하며, 미지 a가 임의의 값을 가질 때에도 동일한 그림인 것으로 오인하지 않도록 caption에 범위를 한정한다."
+  ]
+}

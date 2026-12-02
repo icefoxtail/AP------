@@ -109,7 +109,7 @@ window.questionBank = [
     "sourceQid": 3,
     "variationType": "EXAM_FOLLOWUP",
     "provenance": "SIMILAR_OF:archive/exams/original/middle/m3/1mid/26_연향중_1학기_중간_중3_수학.js#q3",
-    "solutionPlanRef": "archive/exams/similar/middle/m3/1mid/26_연향중_1학기_중간_중3_유사2_plans/q03-solution.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_연향중_1학기_중간_중3_유사2/q03-solution-reviewed.plan.json",
     "choices": [
       "$90$",
       "$110$",
@@ -117,7 +117,11 @@ window.questionBank = [
       "$150$",
       "$180$"
     ],
-    "answer": "③"
+    "answer": "③",
+    "solutionImage": "assets/images/26_연향중_1학기_중간_중3_유사2/q3-solution.svg",
+    "solutionImageAlt": "sqrt(72x)가 자연수가 되는 150 이하 자연수의 위치를 수직선에 표시하고, 조건에 맞는 점들을 나타낸다.",
+    "solutionImageCaption": "sqrt(72x)가 자연수가 되는 조건과 150 이하의 수직선",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,

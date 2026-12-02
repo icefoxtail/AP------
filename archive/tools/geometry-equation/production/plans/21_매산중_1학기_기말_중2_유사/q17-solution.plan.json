@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -10,
+      260,
+      -30,
+      950
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "6"
+        ],
+        "domain": [
+          "0",
+          "150"
+        ],
+        "label": "y=6x",
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "150",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "250"
+        ],
+        "label": "y=3x+150",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "150",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "50",
+          "y": "300",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "150",
+          "y": "900",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "250",
+          "y": "900",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "C",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 4,
+      "y": 1
+    }
+  },
+  "caption": "형과 동생의 위치–시간",
+  "accessibilityDescription": "가로축은 시간(초), 세로축은 위치(m). 두 위치가 같은 시각은 50초, 위치는 300m이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "형의 위치식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "형의 속력은 $\\dfrac{900}{150} = 6\\text{m/s}$이"
+    },
+    {
+      "id": "c2",
+      "condition": "동생의 위치식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "동생의 속력은 $\\dfrac{750}{250} = 3\\text{m/s}$"
+    },
+    {
+      "id": "c3",
+      "condition": "따라잡는 시각",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "$6x = 3x + 150 \\implies 3x = 150 \\implie"
+    }
+  ],
+  "newVisualInformation": [
+    "가로축은 시간(초), 세로축은 위치(m). 두 위치가 같은 시각은 50초, 위치는 300m이다."
+  ]
+}

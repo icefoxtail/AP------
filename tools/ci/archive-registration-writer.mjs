@@ -4,6 +4,7 @@ import { sourceQualityHoldDependencyPaths } from '../../archive/tools/source-qua
 import { inferRegistrationMode, REGISTRATION_MODE_ENV } from '../../archive/tools/meta-foundation/registration-mode.mjs';
 import { canonicalParentRetryRequests, canonicalParentRetryDependencies } from '../../archive/tools/meta-foundation/canonical-parent-retry.mjs';
 import { hasShards, assembleMetadataFile } from '../../archive/tools/meta-foundation/question-metadata-format.mjs';
+import { configuredUidEnrollmentSources } from '../../archive/tools/intelligence/question-uid-backfill-evidence.mjs';
 // One preparation transaction for the existing registration producers. This script never commits or pushes.
 // Each successful lane stages its allowlisted output. Native `git diff`/reset guards then see that index as
 // their baseline; a single final push helper commits the consistent result, requests and cursors together.
@@ -14,11 +15,16 @@ import vm from 'node:vm';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {checkStagedRegistrationWhitespace} from './archive-registration-whitespace.mjs';
+import {compilePatterns} from './archive-registration-path-patterns.mjs';
+import {planMetadataRegistration, planSourceRegistration} from './archive-registration-source-scope.mjs';
+import {LEAF_INDEX, readLeafIndex, retireRegisteredLeaves} from '../../archive/tools/archive2-registration-source-leaves.mjs';
+import svgSource from '../../archive/tools/collect-svg-accessibility-source-index.cjs';
+import {readGeneratedApprovalManifest} from '../../archive/tools/generated-meta/active-generated-approval-source.mjs';
 import assessmentPacks from './refresh-archive-assessment-packs.cjs';
 
 export const VERSION = 'archive-registration-writer-v1';
 export const STATE = '.archive-meta-register/auto/writer-state.json';
-export { inferRegistrationMode };
+export { compilePatterns, inferRegistrationMode };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const json = v => JSON.stringify(v, null, 2) + '\n';
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -28,19 +34,7 @@ const git = (root, ...args) => execFileSync('git', args, {cwd:root, encoding:'ut
 const read = (root, rel, fallback) => fs.existsSync(path.join(root, rel)) ? JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')) : fallback;
 const specs = (root, rel) => fs.readFileSync(path.join(root, rel), 'utf8').split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));
 
-// Existing path lists use literal paths, directory prefixes and Git's non-glob-mode `*` (including '/').
-// The pattern list is compiled once (a Set for literals, prefixes, one RegExp per wildcard) instead of building a RegExp per
-// pattern per file: assessing the six lanes over the ~60k tracked paths took 40 s of pure CPU, several times per run.
-// matchesReference below keeps the original one-line definition; a test proves both agree on the real index.
-export function compilePatterns(patterns) {
-  const prefixes=[],literals=new Set(),wild=[];
-  for(const pattern of patterns) {
-    if(pattern.endsWith('/'))prefixes.push(pattern);
-    else if(!pattern.includes('*'))literals.add(pattern);
-    else wild.push(new RegExp('^' + pattern.split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*') + '$'));
-  }
-  return file => literals.has(file) || prefixes.some(p=>file.startsWith(p)) || wild.some(re=>re.test(file));
-}
+// Reference implementation for tests on the actual archive index.
 export function matchesReference(file, patterns) {
   return patterns.some(pattern => pattern.endsWith('/') ? file.startsWith(pattern)
     : new RegExp('^' + pattern.split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*') + '$').test(file));
@@ -66,25 +60,74 @@ export function indexRows(root) {
 // The SVG authoring engine is most of archive/tools (3,184 of 4,363 files) and no registration producer imports it, yet every edit
 // to it re-ran the whole registration (12-14 minutes). A test computes the producers' import chains and fails if one reaches it.
 export const CODE_TREE='archive/tools/';
+const PATH_PATTERN_TOOL='tools/ci/archive-registration-path-patterns.mjs';
+const SCOPED_SOURCE_TOOL='tools/ci/archive-registration-refresh-sources.mjs';
+const SCOPED_METADATA_TOOL='tools/ci/archive-registration-refresh-metadata.mjs';
+const SOURCE_SCOPE_ENV='ARCHIVE_REGISTRATION_SOURCE_SCOPE';
+const METADATA_SCOPE_ENV='ARCHIVE_REGISTRATION_METADATA_SCOPE';
+const SHARED_PROOF_ENV='ARCHIVE_REGISTRATION_SHARED_VERIFIED';
+const QUESTION_INDEX_REPORT='archive/question-index-report.md';
 // Trees under archive/tools that no registration lane runs or imports (the SVG authoring engine, audit and import harnesses, pilots).
 // An edit there changes no registration result. The test computes every lane's script closure and fails if one reaches an excluded tree.
-export const EXCLUDED_CODE_DIRS=['archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
+export const EXCLUDED_CODE_DIRS=['archive/tools/pipeline-core/tests/','archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
   'archive/tools/function-family/','archive/tools/similar-import/','archive/tools/high1-svg-audit/','archive/tools/js-bank-cleanup/','archive/tools/r2e/',
   'archive/tools/aistudio-similar/','archive/tools/tag-enrichment/','archive/tools/assessment-mock/','archive/tools/scan_dynamic_intake_v1/',
   'archive/tools/completion/','archive/tools/meta-os/','archive/tools/set-visual-pilot/'];
 // Tools only the student-index lane runs, and tools only the generated lane runs: the other lanes ignore edits to them.
-export const STUDENT_INDEX_ONLY_TOOLS=['archive/tools/build-svg-accessibility-index.cjs','archive/tools/svg-quality-report.cjs','archive/tools/svg-language-contract.cjs',
-  'archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
+const SVG_ACCESSIBILITY_TOOLS=['archive/tools/build-svg-accessibility-index.cjs','archive/tools/svg-quality-report.cjs',
+  'archive/tools/svg-language-contract.cjs','archive/tools/collect-svg-accessibility-source-index.cjs','archive/tools/uid-solution-image-roster.cjs'];
+const EXTENSION_KEY_TOOLS=['archive/tools/build-archive2-extension-keys.mjs','archive/tools/archive2-extension-key-extract.cjs'];
+export const STUDENT_INDEX_ONLY_TOOLS=[...SVG_ACCESSIBILITY_TOOLS,...EXTENSION_KEY_TOOLS];
 export const GENERATED_ONLY_TOOLS=['archive/tools/generated-meta/','archive/tools/sealed-crosswalk-digests.cjs','archive/tools/generated-meta-retention-gate.cjs'];
 export const LANE_EXCLUDED_INPUTS={reviewed:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],semantic:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],
-  shared:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],generated:STUDENT_INDEX_ONLY_TOOLS,studentIndexes:GENERATED_ONLY_TOOLS};
+  shared:[...STUDENT_INDEX_ONLY_TOOLS,...GENERATED_ONLY_TOOLS],generated:STUDENT_INDEX_ONLY_TOOLS};
 export function fingerprint(rows, patterns, exclude) {
   const hit=compilePatterns(patterns),skip=exclude?.length?compilePatterns(exclude):null;
   return sha(rows.filter(r=>r.path!==STATE&&hit(r.path)&&!(skip&&skip(r.path))).sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0)
     .map(r=>`${r.path}\0${r.mode}\0${r.blob}\n`).join(''));
 }
-const inputFingerprint=(rows,lane)=>sha(json({patterns:lane.inputs,...(lane.excludeInputs?.length?{exclude:lane.excludeInputs}:{}),
+export const inputFingerprint=(rows,lane)=>sha(json({patterns:lane.inputs,...(lane.excludeInputs?.length?{exclude:lane.excludeInputs}:{}),
   parameters:lane.parameters||{},files:fingerprint(rows,lane.inputs,lane.excludeInputs)}));
+function sourceOnlyLaneDelta(lane,rows,cached,sourceEdits) {
+  if(cached?.enabled!==true||!sourceEdits?.length||fingerprint(rows,lane.outputs)!==cached.outputDigest)return false;
+  const priorBlobs=new Map(sourceEdits.map(edit=>['archive/exams/'+edit.sourceFile,edit.beforeBlob]));
+  const priorRows=rows.map(row=>priorBlobs.has(row.path)?{...row,blob:priorBlobs.get(row.path)}:row);
+  return inputFingerprint(priorRows,lane)===cached.inputDigest;
+}
+function retainSvgIndex(root,sourceEdits) {
+  const priorBlobs=new Map(sourceEdits.map(edit=>['archive/exams/'+edit.sourceFile,edit.beforeBlob]));
+  for(const file of priorBlobs.keys()) {
+    const before=git(root,'cat-file','blob',priorBlobs.get(file));
+    const after=fs.readFileSync(path.join(root,file),'utf8');
+    // The published index rows bind asset bytes, roles, and source/question
+    // references. The full source-byte roster is a separate build receipt.
+    const uses=text=>svgSource.collectQuestionAssetRefsForFile(text,file)
+      .map(({sourceExamSha256,sourceExamGitBlobSha,...binding})=>binding);
+    if(JSON.stringify(uses(before))!==JSON.stringify(uses(after)))return false;
+  }
+  return true;
+}
+function retainGeneratedIndex(root,sourceEdits) {
+  // QID9 drafts bind historical blobs and consumer sync resolves existing
+  // paths. The active approval producer only reads fresh bytes at its source.
+  const active=readGeneratedApprovalManifest(root).originalSourceExam;
+  return /^archive\/exams\/original\/.+\.js$/.test(active||'')
+    &&!sourceEdits.some(edit=>'archive/exams/'+edit.sourceFile===active);
+}
+function deferSemanticSourceLeaves(root,lane,rows,state,sharedLane) {
+  const cached=state.lanes[lane.id],shared=state.lanes.shared;
+  if(cached?.enabled!==true||shared?.enabled!==true||(state.blockedLanes||[]).includes(lane.id)
+    ||!sharedLane||!fs.existsSync(path.join(root,LEAF_INDEX))
+    ||inputFingerprint(rows,sharedLane)!==shared.inputDigest||fingerprint(rows,sharedLane.outputs)!==shared.outputDigest)return false;
+  const index=readLeafIndex(root);
+  if(!index.sources.length||!index.sources.every(source=>source.answerSolutionOnly))return false;
+  const priorBlobs=new Map(index.sources.map(source=>['archive/exams/'+source.sourceFile,source.baseSourceBlob]));
+  if(index.baseQuestionIndexReportBlob)priorBlobs.set(QUESTION_INDEX_REPORT,index.baseQuestionIndexReportBlob);
+  const priorRows=rows.map(row=>priorBlobs.has(row.path)?{...row,blob:priorBlobs.get(row.path)}:row);
+  // Preserve the semantic lane's previous proof and cursor. Any independent
+  // metadata, inbox/consumer, retry or code work takes the normal route.
+  return inputFingerprint(priorRows,lane)===cached.inputDigest&&fingerprint(priorRows,lane.outputs)===cached.outputDigest;
+}
 // Refusal/pending records are named like their request, so .gitignore (for example `*textbook*`) can match them.
 // Those two directories alone are listed without the ignore rules; every other ignored file stays unlisted.
 const RECORD_DIRS=['.archive-meta-register/rejected/','.archive-meta-register/pending-supplement/'];
@@ -141,26 +184,34 @@ export function registrationPictureInputs(root) {
 }
 export function nativeLanes(root) {
   const config=read(root,'.archive-meta-register/auto/config.json',{});
+  const explicitQuestionUidEnrollments=[...configuredUidEnrollmentSources(config)].sort();
   const parentRetry=canonicalParentRetryRequests(root)[0]||null;
   const shared=specs(root,'tools/ci/archive-pages-registration.paths');
+  const sharedWithoutLeaves=shared.filter(output=>!LEAF_INDEX.startsWith(output));
   const reviewed=specs(root,'tools/ci/archive-meta-register-commit.paths');
   const reviewedScoped=specs(root,'tools/ci/archive-meta-register-trigger-paths.txt').filter(p=>!p.includes('*'));
-  const auto=[...shared,'.archive-meta-register/auto/state.json','.archive-meta-register/auto/requests/*.json',
+  const auto=[...sharedWithoutLeaves,'.archive-meta-register/auto/state.json','.archive-meta-register/auto/requests/*.json',
     '.archive-meta-register/auto/receipts/*.json','.archive-meta-register/auto/last-verification.json'];
-  const generated=[...shared,'archive/generated/lite/v1/','archive/data/generated-lite-consumer/v1/',
+  const generated=[...sharedWithoutLeaves.filter(output=>output!==QUESTION_INDEX_REPORT),'archive/generated/lite/v1/','archive/data/generated-lite-consumer/v1/',
     'archive/assets/generated-lite/','archive/data/meta-foundation/crosswalks/sealed-digests.v1.json'];
   const fourSlot=['archive/data/item-4slot-index.json','.archive-meta-register/auto/4slot/last-verification.json',
     '.archive-meta-register/auto/4slot/receipts/*.json'];
-  const studentIndexes=['archive/data/svg-accessibility-index.js','archive/data/archive2-extension-keys.json'];
+  const svgAccessibility='archive/data/svg-accessibility-index.js';
+  const extensionKeys='archive/data/archive2-extension-keys.json';
+  const checkoutAttributes=['.gitattributes','*/.gitattributes'];
+  const extensionInputs=['archive/data/meta-foundation/extensions/*.json',
+    ...['extension-meta','extension-l3','extension-l4'].flatMap(dir=>[
+      'archive/generated/lite/v1/'+dir+'/*.json','archive/generated/lite/v1/*/'+dir+'/*.json',
+    ])];
   // Advancing the accessibility coverage base can discard prior unmanifested derived rows. Retain the
   // committed compiler's fixed base, then record that parameter with this lane's byte-bound proof.
   let accessibilityBase=read(root,STATE,{lanes:{}}).lanes?.studentIndexes?.parameters?.accessibilityBase;
   if(!accessibilityBase) {
-    const context={};vm.runInNewContext(fs.readFileSync(path.join(root,studentIndexes[0]),'utf8'),context,{timeout:5000});
+    const context={};vm.runInNewContext(fs.readFileSync(path.join(root,svgAccessibility),'utf8'),context,{timeout:5000});
     accessibilityBase=context.APSvgAccessibilityIndex?.buildScope?.baseRef;
   }
   if(!/^[a-f0-9]{40}$/.test(accessibilityBase||''))throw Error('ACCESSIBILITY_FIXED_COVERAGE_BASE_REQUIRED');
-  const code=['archive/tools/','archive/build_db.py','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-build-db.mjs','tools/ci/archive-registration-whitespace.mjs',
+  const code=['archive/tools/','archive/build_db.py','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-build-db.mjs','tools/ci/archive-registration-whitespace.mjs',PATH_PATTERN_TOOL,
     'tools/ci/archive-pages-registration.paths','tools/ci/archive-meta-register-commit.paths',
     'tools/ci/archive-pages-registration-derive.sh','archive/archive2-core.js','archive/archive2-canonical.js',
     'archive/problem-bank-meta.js','archive/question-binding.js','archive/meta-foundation-runtime.js','archive/mixer-selector.js',
@@ -172,9 +223,12 @@ export function nativeLanes(root) {
     'archive/data/archive2-canonical-projection-policy.json',
     'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json'];
   const cmd=(program,...args)=>({program,args});
-  const sharedCommands=[cmd('bash','tools/ci/archive-pages-registration-derive.sh','materialize'),
-    cmd('node','archive/tools/verify-archive-registration.mjs'),
-    cmd('node','archive/tools/build-archive2-catalog.mjs','--check')];
+  // The build-db wrapper already runs parity, catalog and readiness checks on
+  // the final shared output, including when it reuses generation.
+  const sharedCommands=[{...cmd('bash','tools/ci/archive-pages-registration-derive.sh','materialize'),timeoutMs:35*60_000}];
+  const scopedCommands=[{...cmd('node',SCOPED_SOURCE_TOOL),timeoutMs:35*60_000}];
+  const sourceLeafCommands=[{...cmd('node',SCOPED_SOURCE_TOOL,'--prepare-leaves'),timeoutMs:35*60_000}];
+  const scopedMetadataCommands=[{...cmd('node',SCOPED_METADATA_TOOL),timeoutMs:35*60_000}];
   const lanes=[
     {id:'reviewed',inputs:[...code,...registration,'.archive-meta-register/inbox/',
       'tools/ci/reviewed-meta-register-pass.sh','tools/ci/register-reviewed-meta-requests.mjs',
@@ -194,7 +248,10 @@ export function nativeLanes(root) {
     {id:'semantic',digestContinuation:true,inputs:[...code,...registration,...canonicalParentRetryDependencies(root),'.archive-meta-register/auto/config.json','.archive-meta-register/auto/state.json',
       'tools/ci/archive-main-auto-meta-pass.sh','tests/archive-question-identity-contract.test.mjs',
       'tests/archive-question-identity-runtime.test.mjs'],outputs:auto,enabled:config.enabled===true,
-      commands:[{...cmd('bash','tools/ci/archive-main-auto-meta-pass.sh'),...(parentRetry?{env:{ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:parentRetry.path,ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:parentRetry.sha256}}:{})}],
+      // The semantic pass builds the DB before and after registration. On production
+      // data the first build alone can take ~20 minutes, so the generic 25-minute
+      // subprocess limit kills a healthy second build and rolls back its receipts.
+      commands:[{...cmd('bash','tools/ci/archive-main-auto-meta-pass.sh'),timeoutMs:60*60_000,...(parentRetry?{env:{ARCHIVE_CANONICAL_PARENT_RETRY_REQUEST:parentRetry.path,ARCHIVE_CANONICAL_PARENT_RETRY_SHA256:parentRetry.sha256}}:{})}],
       finalCommands:({env})=>fs.existsSync(path.join(env.RUNNER_TEMP,'archive-main-auto-meta/report.json'))
         ?[cmd('node','archive/tools/meta-foundation/auto-register-merged-source.mjs','--verify','--report',path.join(env.RUNNER_TEMP,'archive-main-auto-meta/report.json'))]:[],
       continuation:({root,env})=>{
@@ -210,8 +267,11 @@ export function nativeLanes(root) {
     // no longer rebuilds the whole database (the 313-picture merge #2765 left every shared output byte-identical after 387 s).
     {id:'shared',inputs:[...code,...registration,...registrationPictureInputs(root),'archive/data/legacy-similar-reviewed/',
       'archive/data/legacy-similar-visual-rebind/','archive/data/generated-lite-consumer/v1/',
-      'archive/db.js','archive/question-index.js','archive/question-identity.js'],outputs:shared,required:true,
-      commands:sharedCommands,finalCommands:sharedCommands},
+      'archive/db.js','archive/question-index.js','archive/question-identity.js',
+      'tools/ci/archive-registration-source-scope.mjs','tools/ci/archive-registration-verify-sources.mjs',
+      SCOPED_SOURCE_TOOL,SCOPED_METADATA_TOOL],outputs:shared,required:true,
+      ...(explicitQuestionUidEnrollments.length ? {parameters:{explicitQuestionUidEnrollments}} : {}),
+      commands:sharedCommands,scopedCommands,sourceLeafCommands,scopedMetadataCommands,finalCommands:sharedCommands},
     {id:'generated',inputs:[...code,'alive/06_EXECUTION/H1_SCHOOL_EXPANSION/',
       'archive/exams/','archive/generated/lite/v1/','archive/assets/generated-lite/',
       'archive/data/generated-source-import-roots-v1.json','archive/data/evidence-authority/v1/',
@@ -226,12 +286,13 @@ export function nativeLanes(root) {
       finalCommands:[cmd('node','archive/tools/generated-meta/rebuild-main-source-consumer.mjs','--check'),
         cmd('node','archive/tools/generated-meta/verify-qid9-main-source-projection.mjs')]},
     {id:'studentIndexes',inputs:['archive/exams/','archive/generated/','archive/textbook/','archive/assets/',
-      'archive/data/svg-accessibility-manifest.v1.json','archive/data/meta-foundation/extensions/',
-      'archive/data/generated-source-import-roots-v1.json',...code],outputs:studentIndexes,required:true,
+      'archive/data/svg-accessibility-manifest.v1.json',...checkoutAttributes,...SVG_ACCESSIBILITY_TOOLS],
+      outputs:[svgAccessibility],required:true,
       parameters:{accessibilityBase},
-      commands:[cmd('node','archive/tools/build-svg-accessibility-index.cjs','--base',accessibilityBase),
-        cmd('node','archive/tools/build-archive2-extension-keys.mjs')]},
-    {id:'assessmentPacks',inputs:['tools/ci/archive-registration-whitespace.mjs','tools/ci/archive-registration-writer.mjs',
+      commands:[cmd('node','archive/tools/build-svg-accessibility-index.cjs','--base',accessibilityBase)]},
+    {id:'extensionKeys',inputs:[...extensionInputs,...checkoutAttributes,...EXTENSION_KEY_TOOLS],
+      outputs:[extensionKeys],required:true,commands:[cmd('node','archive/tools/build-archive2-extension-keys.mjs')]},
+    {id:'assessmentPacks',inputs:['tools/ci/archive-registration-whitespace.mjs','tools/ci/archive-registration-writer.mjs',PATH_PATTERN_TOOL,
       ...assessmentPacks.assessmentPackInputs(root)],outputs:assessmentPacks.ASSESSMENT_PACK_OUTPUTS,required:true,
       commands:[cmd('node','tools/ci/refresh-archive-assessment-packs.cjs'),
         cmd('node','tools/ci/refresh-archive-assessment-packs.cjs','--check')]},
@@ -242,7 +303,7 @@ export function nativeLanes(root) {
       'archive/data/meta-foundation/canonical/','archive/data/meta-foundation/compiled/','archive/tools/meta-foundation/',
       'archive/data/meta-foundation/runtime/',
       'archive/assets/','docs/architecture/4slot/','archive/item-4slot.js','tools/4slot/',
-      'tools/ci/archive-four-slot-pass.sh','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-whitespace.mjs','.archive-meta-register/auto/config.json'],
+      'tools/ci/archive-four-slot-pass.sh','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-whitespace.mjs',PATH_PATTERN_TOOL,'.archive-meta-register/auto/config.json'],
       // Preserve the existing independent 4slot failure policy; failed output is rolled back and
       // retryable, while validated ordinary exam publication can continue with the prior index.
       // digestOnly: no screen or Worker reads archive/data/item-4slot-index.json and publication does not need it, so a merge run skips
@@ -474,6 +535,11 @@ export function renderRegistrationSummary(result) {
   if(shown.length<lanes.length)lines.push('',`${lanes.length-shown.length} additional lane records are in report.json.`);
   const deferredIds=lanes.filter(r=>r.status==='DEFERRED_TO_DIGEST').map(r=>cell(r.id,40));
   if(deferredIds.length)lines.push('',`Left for the scheduled or manual run (no screen reads it, not needed to publish): ${deferredIds.join(', ')}. It was NOT recomputed in this merge run.`);
+  const scoped=lanes.find(lane=>lane.id==='shared'&&lane.preparation==='SCOPED_SOURCE');
+  if(scoped&&Array.isArray(scoped.sourceEdits)) {
+    const changedUids=scoped.sourceEdits.reduce((count,row)=>count+(row.changedUids?.length||0),0);
+    lines.push('',`Scoped shared preparation: ${scoped.sourceEdits.length} registered source files and ${changedUids} edited UIDs.`);
+  }
   if(result.backlogDeferred===true)lines.push('','Queued registration work remains (not needed in this merge run). The scheduled or manual digest run continues it; this is not a completed registration.');
   // A malformed instrumentation object must never turn a finished preparation into a failed run.
   try { lines.push(...renderInstrumentation(lanes,cell)); }
@@ -495,10 +561,12 @@ export function checkRegistration({root=ROOT,work,lanes=nativeLanes(root),env=pr
   return report;
 }
 
-export async function prepareRegistration({root=ROOT,work,execute=executeCommands,lanes=nativeLanes(root),env=process.env}={}) {
-  root=path.resolve(root);assertClean(root);reassembleMetadata(root);
+export async function prepareRegistration({root=ROOT,work,execute=executeCommands,lanes=nativeLanes(root),env=process.env,requiredOnly=false}={}) {
+  const prepareStarted=performance.now();
+  root=path.resolve(root);assertClean(root);
   if(env.GITHUB_ACTIONS==='true'&&(env.GITHUB_EVENT_NAME==='pull_request'||env.GITHUB_REF!=='refs/heads/main'))throw Error('MAIN_ONLY_WRITER');
   if(new Set(lanes.map(l=>l.id)).size!==lanes.length||lanes.some((l,i)=>l.id==='fourSlot'&&i!==lanes.length-1))throw Error('INVALID_LANE_ORDER');
+  if(requiredOnly)lanes=lanes.filter(lane=>lane.required);
   work=evidenceDir(root,work,env);
   const registration=inferRegistrationMode(env);
   const inputSha=git(root,'rev-parse','HEAD').trim(),before=indexRows(root),old=stateAt(root);
@@ -512,21 +580,94 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
   const laneState=new Map();
   // A retry gets fresh native reports; an earlier attempt's PASS may never certify the new snapshot.
   const nativeWork=path.join(work,'native');fs.rmSync(nativeWork,{recursive:true,force:true});fs.mkdirSync(nativeWork,{recursive:true});
-  const buildPrepareId=crypto.randomUUID();
+  // Only the shared lane calls build_db in the required pass. A final shared
+  // rebuild already means its inputs or outputs changed, invalidating reuse.
+  // The long pass starts a separate prepare, so it cannot consume this cache.
+  const buildPrepareId=requiredOnly?'':crypto.randomUUID();
   const writerEnv={...env,RUNNER_TEMP:nativeWork,RELEASE_EVIDENCE_DIR:path.join(work,'shared'),
     ARCHIVE_REGISTRATION_BUILD_PREPARE_ID:buildPrepareId,
-    ARCHIVE_REGISTRATION_BUILD_CACHE_DIR:path.join(work,'build-cache',buildPrepareId),
+    ARCHIVE_REGISTRATION_BUILD_CACHE_DIR:buildPrepareId?path.join(work,'build-cache',buildPrepareId):'',
+    [SOURCE_SCOPE_ENV]:'',
+    [METADATA_SCOPE_ENV]:'',
+    ARCHIVE_REGISTRATION_ACTIVE_LEAVES:'',
+    [SHARED_PROOF_ENV]:'',
     GITHUB_STEP_SUMMARY:path.join(work,'native-step-summary.md'),
     [REGISTRATION_MODE_ENV]:registration,
     NODE_OPTIONS:env.NODE_OPTIONS||'--max-old-space-size=6144'};
   fs.mkdirSync(writerEnv.RELEASE_EVIDENCE_DIR,{recursive:true});
-  let sharedPassed=true,finalChecked=false;
+  let sharedPassed=true,finalChecked=false,metadataAssembled=false;
+  const sharedLane=lanes.find(lane=>lane.id==='shared');
+  const hasSourceLeaves=()=>fs.existsSync(path.join(root,LEAF_INDEX));
   const environmentFor=(lane,record,rows=indexRows(root))=>{
+    if(lane.id==='semantic'&&sharedLane&&registration==='merge'
+      &&!hasSourceLeaves()&&assess(rows,old,[sharedLane],registration).publishable)
+      return {...writerEnv,[SHARED_PROOF_ENV]:'true'};
     if(!lane.scopedInputs)return writerEnv;
     const scopedInputDigest=fingerprint(rows,lane.scopedInputs);
     record.scopedInputDigest=scopedInputDigest;
     record.scopedValidationRequired=record.scopedValidationRequired||old.lanes[lane.id]?.scopedInputDigest!==scopedInputDigest;
     return {...writerEnv,ARCHIVE_META_SCOPED:String(record.scopedValidationRequired)};
+  };
+  const runLane=async(lane,record,rows,executionEnv)=>{
+    const runNative=async()=>{
+      const result=await execute({root,work,lane,env:executionEnv,prior:laneState});
+      if(lane===sharedLane&&hasSourceLeaves())retireRegisteredLeaves(root);
+      return result;
+    };
+    if(lane!==sharedLane||!lane.scopedCommands||registration!=='merge'||(old.blockedLanes||[]).includes('shared'))return runNative();
+    let plan,metadataPlan;
+    try {
+      const inputs={root,work,currentRows:rows,cachedShared:old.lanes.shared,sharedLane:lane,
+        inputFingerprint,outputFingerprint:fingerprint};
+      plan=await planSourceRegistration(inputs);
+      if(!plan&&lane.scopedMetadataCommands)metadataPlan=await planMetadataRegistration(inputs);
+    } catch(error) {
+      record.scopedFallback=String(error.message).slice(0,200);
+    }
+    if(!metadataPlan&&(!plan||plan.sources.some(source=>source.identityInputsUnchanged!==true)))
+      return runNative();
+    const scopeFile=path.join(work,metadataPlan?'metadata-scope.json':'source-scope.json');
+    if(plan&&lane.sourceLeafCommands&&plan.sources.every(source=>source.indexInputsUnchanged===true)) {
+      try {
+        fs.writeFileSync(scopeFile,json({...plan,baselineDir:path.join(nativeWork,'source-leaves'),
+          baseQuestionIndexReportBlob:rows.find(row=>row.path===QUESTION_INDEX_REPORT)?.blob}));
+        const leafLane={...lane,logId:'shared-source-leaves',commands:lane.sourceLeafCommands};
+        const result=await execute({root,work,lane:leafLane,env:{...executionEnv,[SOURCE_SCOPE_ENV]:scopeFile},prior:laneState});
+        record.preparation='SCOPED_SOURCE_LEAVES';
+        record.sourceEdits=plan.sources;
+        return result;
+      } catch(error) {
+        if(/^UNEXPECTED_|^IMMUTABLE_|^EXISTING_CROSSWALK/.test(error.message))throw error;
+        record.leafFallback=String(error.message).slice(0,200);
+        rollbackUnstaged(root,lane.outputs);
+      }
+    }
+    if(hasSourceLeaves())return runNative();
+    try {
+      if(metadataPlan) {
+        fs.writeFileSync(scopeFile,json(metadataPlan));
+      } else {
+        const baselineDir=path.join(nativeWork,'source-scope');
+        for(const output of ['archive/data/archive2-catalog.json','archive/data/archive2-catalog-evidence.json']) {
+          const target=path.join(baselineDir,output);
+          fs.mkdirSync(path.dirname(target),{recursive:true});
+          fs.copyFileSync(path.join(root,output),target);
+        }
+        fs.writeFileSync(scopeFile,json({...plan,baselineDir}));
+      }
+      const scopedLane={...lane,logId:'shared-scoped',commands:metadataPlan?lane.scopedMetadataCommands:lane.scopedCommands};
+      const scopeEnv=metadataPlan?METADATA_SCOPE_ENV:SOURCE_SCOPE_ENV;
+      const result=await execute({root,work,lane:scopedLane,env:{...executionEnv,[scopeEnv]:scopeFile},prior:laneState});
+      record.preparation=metadataPlan?'SCOPED_METADATA':'SCOPED_SOURCE';
+      if(metadataPlan)record.metadataChanges=metadataPlan.metadataChanges;
+      else record.sourceEdits=plan.sources;
+      return result;
+    } catch(error) {
+      if(/^UNEXPECTED_|^IMMUTABLE_|^EXISTING_CROSSWALK/.test(error.message))throw error;
+      record.scopedFallback=String(error.message).slice(0,200);
+      rollbackUnstaged(root,lane.outputs);
+      return runNative();
+    }
   };
 
   const rollbackShared=()=>{
@@ -563,6 +704,7 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
         report.lanes.push(finalRecord);
         try {
           const result=await execute({root,work,lane:finalLane,env:executionEnv,prior:laneState});
+          if(lane===sharedLane&&hasSourceLeaves())retireRegisteredLeaves(root);
           const finalInstrumentation=regenerated?laneInstrumentation({laneId:lane.id,nativeWork,sharedEvidence:writerEnv.RELEASE_EVIDENCE_DIR,root,result}):undefined;
           if(finalInstrumentation)finalRecord.instrumentation=finalInstrumentation;
           // AutoMeta's native verify persists its deterministic last-verification record.
@@ -594,19 +736,46 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     // 4slot consumes the final verified identity map, or the preserved baseline after shared rollback.
     if(lane.id==='studentIndexes'||lane.id==='fourSlot')await finishShared();
     const current=indexRows(root),assessment=assess(current,old,[lane],registration).lanes[0];
-    const needed=assessment.needed;
+    const needed=assessment.needed||lane.id==='studentIndexes'&&registration==='digest'
+      &&old.lanes[lane.id]?.rosterAuditPending===true;
     // A lane that does not run keeps the queued-work flag it had: skipping it never erases remaining backlog.
     const record={...assessment,status:needed?'RUNNING':'NO_OP',needed,verifiedInputDigest:assessment.inputDigest,
-      verifiedOutputDigest:assessment.outputDigest,needsContinuation:!needed&&old.lanes[lane.id]?.needsContinuation===true};
+      verifiedOutputDigest:assessment.outputDigest,needsContinuation:!needed&&old.lanes[lane.id]?.needsContinuation===true,
+      rosterAuditPending:!needed&&old.lanes[lane.id]?.rosterAuditPending===true};
     report.lanes.push(record);laneState.set(lane.id,record);
     if(lane.enabled===false){record.status='DISABLED';continue;}
     // Stale but left to the scheduled or manual run: nothing runs and nothing is claimed (see assess).
     if(assessment.deferredToDigest){record.status='DEFERRED_TO_DIGEST';continue;}
     if(!needed)continue;
+    if(lane.id==='semantic'&&registration==='merge'&&deferSemanticSourceLeaves(root,lane,current,old,sharedLane)) {
+      record.status='DEFERRED_TO_DIGEST';
+      record.reason='REGISTERED_ANSWER_SOLUTION_SOURCE_LEAVES';
+      continue;
+    }
+    if(['studentIndexes','generated'].includes(lane.id)&&registration==='merge'&&!(old.blockedLanes||[]).includes(lane.id)
+      &&laneState.get('shared')?.preparation==='SCOPED_SOURCE_LEAVES'
+      &&laneState.get('shared')?.status==='VERIFIED') {
+      try {
+        const edits=laneState.get('shared').sourceEdits;
+        const svg=lane.id==='studentIndexes';
+        if(sourceOnlyLaneDelta(lane,current,old.lanes[lane.id],edits)
+          &&(svg?retainSvgIndex(root,edits):retainGeneratedIndex(root,edits))) {
+          Object.assign(record,{status:'VERIFIED',preparation:svg?'UNCHANGED_SVG_BINDINGS':'UNCHANGED_GENERATED_APPROVAL_SOURCE',
+            rosterAuditPending:svg,changedCount:0});
+          continue;
+        }
+      } catch(error) {
+        record.scopeFallback=String(error.message).slice(0,200);
+      }
+    }
+    if(!metadataAssembled) {
+      reassembleMetadata(root);
+      metadataAssembled=true;
+    }
     const started=Date.now();
     try {
       const executionEnv=environmentFor(lane,record,current);
-      const result=await execute({root,work,lane,env:executionEnv,prior:laneState});
+      const result=await runLane(lane,record,current,executionEnv);
       const instrumentation=laneInstrumentation({laneId:lane.id,nativeWork,sharedEvidence:writerEnv.RELEASE_EVIDENCE_DIR,root,result});
       const files=unstaged(root);guardFiles(files,lane.outputs,lane.id.toUpperCase());stage(root,files);
       checkPreserved(root,before,initialSeals);
@@ -632,6 +801,7 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
       if(!proofMatches(lane,result,rows))throw Error('FINAL_DEPENDENCY_DRIFT:'+lane.id);
       next.lanes[lane.id]={enabled:true,inputDigest:result.verifiedInputDigest,outputDigest:result.verifiedOutputDigest,
         needsContinuation:result.needsContinuation===true,...(lane.parameters?{parameters:lane.parameters}:{}),
+        ...(result.rosterAuditPending?{rosterAuditPending:true}:{}),
         ...(lane.scopedInputs?{scopedInputDigest:result.scopedInputDigest}:{})};
     } else if(result.status==='DEFERRED_TO_DIGEST') {
       // Keep the committed proof untouched (next.lanes already holds it) and keep an earlier block mark.
@@ -667,6 +837,7 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     throw error;
   }
   report.changedPaths=changed(root);report.safeToPersist=true;
+  report.prepareDurationMs=Math.round(performance.now()-prepareStarted);
   const failed=report.lanes.some(r=>['FAILED','ROLLED_BACK','STALE_DEPENDENCY'].includes(r.status));
   report.status=failed?'PREPARED_WITH_FAILURES':report.needed?'PREPARED_WITH_PENDING':report.changedPaths.length?(ready.backlogDeferred?'PREPARED_WITH_BACKLOG':'PREPARED'):(ready.backlogDeferred?'NO_OP_WITH_BACKLOG':'NO_OP');
   // The whole allowlist is listed: a write onto a newer tip may carry any of the derived files.
@@ -683,8 +854,7 @@ async function main() {
     else throw Error('UNKNOWN_OR_VALUELESS_ARGUMENT:'+args[i]);
   }
   // --required-only: prepare just the lanes publication needs (first save of a two-save run); the others stay needed for the full pass.
-  if(requiredOnly&&!check)options.lanes=nativeLanes(options.root?path.resolve(options.root):ROOT).filter(lane=>lane.required);
-  const result=check?checkRegistration(options):await prepareRegistration(options);
+  const result=check?checkRegistration(options):await prepareRegistration({...options,requiredOnly});
   console.log(json(result));
   if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,
     `writer_status=${result.status}\nsafe_to_persist=${result.safeToPersist}\nregistration_ready=${result.registrationReady}\npublishable=${result.publishable}\nneeded=${result.needed}\ninput_sha=${result.inputSha}\ninput_digest=${result.inputDigest}\noutput_digest=${result.outputDigest}\n`);

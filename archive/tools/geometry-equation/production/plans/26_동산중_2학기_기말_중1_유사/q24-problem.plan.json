@@ -1,0 +1,68 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "series": [
+      {
+        "name": "여학생",
+        "relativeFrequencies": [
+          "0.04",
+          "0.20",
+          "0.40",
+          "0.24",
+          "0.12"
+        ]
+      },
+      {
+        "name": "남학생",
+        "relativeFrequencies": [
+          "0.02",
+          "0.08",
+          "0.26",
+          "0.38",
+          null
+        ]
+      }
+    ],
+    "xTitle": "횟수(회)",
+    "yTitle": "상대도수",
+    "grid": true
+  },
+  "caption": "윗몸 일으키기 횟수의 상대도수",
+  "accessibilityDescription": "원본 PNG와 같은 자료를 쓰며 남학생의 마지막 계급 값은 표시하지 않는다. 두 집단의 상대도수 다각형을 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "sourceGraph",
+      "condition": "원본 q24 PNG의 계급 경계와 여학생 자료",
+      "mappedTo": [
+        "chart.boundaries",
+        "chart.series[0].relativeFrequencies"
+      ],
+      "sourceQuote": "여학생과 남학생의 윗몸 일으키기 횟수에 대한 상대도수 분포이다."
+    },
+    {
+      "id": "missing",
+      "condition": "남학생 마지막 계급의 가려진 값은 null",
+      "mappedTo": "chart.series[1].relativeFrequencies[4]",
+      "sourceQuote": "남학생 그래프의 일부가 가려져 있다."
+    },
+    {
+      "id": "knownB",
+      "condition": "남학생의 읽을 수 있는 앞 네 계급",
+      "mappedTo": "chart.series[1].relativeFrequencies",
+      "sourceQuote": "30회 이상 50회 미만 두 계급의 상대도수는 0.26, 0.38이다."
+    }
+  ],
+  "newVisualInformation": [
+    "문제에 제공된 두 집단의 다각형과 미상 계급을 보존한다."
+  ]
+}

@@ -95,7 +95,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-068",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕의중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_왕의중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/21_왕의중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원 중심 O에서 현 AB에 내린 수선의 발 T가 현의 중점이며, 직각삼각형 OTA에서 빗변 10과 수선 6으로 AT 8을 계산하는 구조다.",
+    "solutionImageCaption": "해설 그림: 직각삼각형 OTA에서 AT=8을 얻고, T가 현 AB의 중점이므로 AB=16이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,

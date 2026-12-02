@@ -617,7 +617,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-164",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "두 반지름 2인 원의 교점이 원점 O와 P(2,2)이다. x축과 수평선 y=2를 함께 비교하며 원점은 조건에서 제외된다.",
+    "solutionImageCaption": "z=x+yi로 두면 첫째 조건은 x축 또는 중심 (2,0)의 반지름 2인 원, 둘째 조건은 y=2 또는 중심 (0,2)의 반지름 2인 원이다. 두 조건의 공통 후보는 O(0,0)과 P(2,2)이며 z≠0으로 원점은 제외한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -750,7 +755,13 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-170",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선 꼭짓점 V(2,-3), 왼쪽 구간의 끝점 (-2,13),(0,1), 오른쪽 구간의 끝점 (4,1),(6,13)이 표시되어 있다.",
+    "solutionImageCaption": "조건을 만족하는 두 구간은 [−2,0]과 [4,6]이다. 각 구간에서 최소 1, 최대 13을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -794,7 +805,17 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-168",
     "sourceQid": 18,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "포물선의 점 A,B,P,Q와 수선의 발 R, 평행한 두 직선, BR 길이 2와 QR 길이 12, R의 직각표식.",
+    "solutionImageCaption": "해설에서 m=2인 경우: BR=2, QR=12, 직각삼각형 BQR의 넓이가 12이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q18-solution.plan.json",
+    "image": "assets/images/26_효천고_1학기_중간_고1_유사/q18-problem.svg",
+    "imageAlt": "포물선과 그 위 A B P Q, Q의 수선의 발 R, 서로 평행한 AQ와 PB, 직각 QRB를 나타낸 예시.",
+    "imageCaption": "a=4인 임의 예시로 A, B, P, Q, R과 PB∥AQ, QR⊥x축의 주어진 관계만 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -1060,7 +1081,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-169",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q25-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=x²+4와 직선 y=−4x가 한 점 T(−2,8)에서 접하고 꼭짓점 V(0,4)가 표시된다.",
+    "solutionImageCaption": "항상 접할 조건에서 a=4,b=−2를 얻는다. k=0일 때 y=x²+4와 y=−4x는 T(−2,8)에서 접한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q25-solution.plan.json"
   },
   {
     "id": 26,

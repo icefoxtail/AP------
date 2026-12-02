@@ -91,7 +91,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-03-TANGENT",
     "subUnit": "원과 접선",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "image": "assets/images/25_제일고_2학기_기말_고1_기출/q3-problem.svg",
+    "imageAlt": "좌표평면에 원 x²+y²=25와 원 위의 점 T(3,4)를 표시한 발문 조건도. 접선은 표시하지 않았다.",
+    "imageCaption": "원점 O를 중심으로 하는 반지름 5의 원과 주어진 점 T(3,4)를 표시한다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고1_기출/q03-problem.plan.json"
   },
   {
     "id": 4,
@@ -187,7 +192,12 @@ window.questionBank = [
     "subUnit": "도형의 이동 핵심 개념",
     "subUnitConfidence": "rule_inferred",
     "subUnitClassificationDepth": "complete_rule",
-    "solutionImageCaption": "PA=PA'이므로 AP+BP=A'P+PB≥A'B이고 A', P, B가 한 직선 위일 때 같으므로 최솟값은 A'B=2√5이다(정답 ②)."
+    "solutionImageCaption": "PA=PA'이므로 AP+BP=A'P+PB≥A'B이고 A', P, B가 한 직선 위일 때 같으므로 최솟값은 A'B=2√5이다(정답 ②).",
+    "image": "assets/images/25_제일고_2학기_기말_고1_기출/q6-problem.svg",
+    "imageAlt": "좌표평면에 점 A(2,1), B(5,4)와 직선 y=x만 표시한 발문 조건도. 대칭점과 최소 경로는 표시하지 않았다.",
+    "imageCaption": "주어진 두 점 A(2,1), B(5,4)와 직선 y=x를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고1_기출/q06-problem.plan.json"
   },
   {
     "id": 7,

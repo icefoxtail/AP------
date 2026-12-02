@@ -1140,11 +1140,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/15_신흥중_2학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/15_신흥중_2학기_기말_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/15_신흥중_2학기_기말_중3_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 15_신흥중_2학기_기말_중3_유사 23번 해설 그림. 반지름 8인 외접원과 BH=2√7, AH⊥BC",
     "solutionImageCaption": "반지름 8인 외접원과 BH=2√7, AH⊥BC",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/15_신흥중_2학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "15_신흥중_2학기_기말_중3_유사 23번 문제 그림. 반지름 8인 외접원과 BH=2√7, AH⊥BC",
+    "imageCaption": "반지름 8인 외접원과 BH=2√7, AH⊥BC",
+    "imageSize": "full"
   },
   {
     "id": 24,

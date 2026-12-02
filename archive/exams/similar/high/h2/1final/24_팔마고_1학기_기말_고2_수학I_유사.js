@@ -88,7 +88,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-002",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q2-problem.svg",
+    "imageAlt": "삼각형 ABC의 꼭짓점 A와 B의 각에 각각 45도와 30도, 변 BC에 길이 6을 나타낸다.",
+    "imageCaption": "삼각형 ABC의 ∠A=45°, ∠B=30°, BC=6",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q02-problem.plan.json"
   },
   {
     "id": 3,
@@ -616,7 +621,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-038",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q14-solution.svg",
+    "solutionImageAlt": "코사인곡선과 탄젠트 함수의 서로 다른 세 점근선 x=π/4, 7π/12, 11π/12이 만나며 각각 다른 세 y값을 만든다.",
+    "solutionImageCaption": "y=2cos2x+1과 tan(3x−π/4)의 세 대표 수직점근선이 만나는 높이",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -660,7 +670,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q15-problem.svg",
+    "imageAlt": "좌표평면 단위원에서 A는 양의 y축 위, P는 제1사분면, Q는 P의 원점대칭점이며 A와 P를 이은 직선이 보인다.",
+    "imageCaption": "단위원 위의 점 A, P와 P의 원점 대칭인 점 Q 및 직선 AP",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
@@ -933,6 +948,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-028",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/24_팔마고_1학기_기말_고2_수학I_유사/q22-problem.svg",
+    "imageAlt": "원 위에 네 점 A B C D가 순서대로 있고 사각형의 네 변에 4, 5, 3, 4가 각각 표시되어 있다.",
+    "imageCaption": "한 원에 내접하는 사각형 ABCD와 네 변 AB=4, BC=5, CD=3, DA=4",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_팔마고_1학기_기말_고2_수학I_유사/q22-problem.plan.json"
   }
 ];

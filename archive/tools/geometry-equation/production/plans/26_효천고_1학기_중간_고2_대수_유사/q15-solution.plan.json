@@ -1,0 +1,53 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-8, 1, -2, 4],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "log(-4/x)/log(2)",
+        "domain": ["-8", "-1/2"],
+        "label": "f",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": ["1", "1", "5", "0"],
+        "domain": ["-9/2", "-1/2"],
+        "label": "g",
+        "color": "WARM"
+      },
+      {
+        "id": "mid",
+        "kind": "LINE",
+        "coefficients": ["8/3", "2/3"],
+        "domain": ["-7", "0"],
+        "label": "2x-3y+8=0",
+        "style": "DASHED",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": { "x": ["-4", "-5/2", "-1"], "y": ["1", "2"] },
+    "overlays": {
+      "points": [
+        { "id": "A", "x": "-4", "y": "0" },
+        { "id": "B", "x": "-1", "y": "2" },
+        { "id": "M", "x": "-5/2", "y": "1" }
+      ]
+    }
+  },
+  "caption": "a=5/3일 때 두 로그곡선의 교점 A(-4,0), B(-1,2)와 중점 M(-5/2,1)이 직선 2x-3y+8=0 위에 놓인다.",
+  "accessibilityDescription": "파란색과 주황색 로그곡선이 두 점에서 만나고, 두 교점의 중점이 녹색 점선 직선 위에 있다.",
+  "sourceQuote": "$a=\\dfrac53$이면 $x^2+5x+4=0$의 두 근이",
+  "sourceConditions": [
+    { "id": "first", "condition": "y=log₂(-4/x), x<0", "mappedTo": ["graphPlan.curves[0]"] },
+    { "id": "second", "condition": "a=5/3일 때 y=log₂(x+5), x>-5", "mappedTo": ["graphPlan.curves[1]"] },
+    { "id": "line", "condition": "중점은 2x-3y+8=0 위에 있다", "mappedTo": ["graphPlan.curves[2]"] },
+    { "id": "points", "condition": "교점 (-4,0), (-1,2), 중점 (-5/2,1)", "mappedTo": ["graphPlan.overlays.points"] }
+  ],
+  "newVisualInformation": ["두 교점과 중점 조건 직선을 같은 좌표평면에서 대조한다."]
+}

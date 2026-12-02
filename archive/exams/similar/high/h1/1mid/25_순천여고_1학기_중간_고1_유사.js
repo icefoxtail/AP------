@@ -668,7 +668,12 @@ window.questionBank = [
     "solutionImage": "assets/images/25_순천여고_1학기_중간_고1_유사/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 지름 AB와 현 CD가 P에서 만난다. CP=10, DP=8이고 AB=26이다. 두 현의 교점 관계로 AP와 PB의 곱을 구하고, 두 길이의 합은 지름과 같다.",
     "solutionImageCaption": "지름 AB와 현 CD가 P에서 만난다. CP=10, DP=8이고 AB=26이다. 두 현의 교점 관계로 AP와 PB의 곱을 구하고, 두 길이의 합은 지름과 같다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/25_순천여고_1학기_중간_고1_유사/q20-problem.svg",
+    "imageAlt": "가로 지름 A-O-P-B와 이를 가로지르는 현 C-P-D가 원 안에서 만나며 반지름 AO=13, CP=10, PD=8을 표시한다.",
+    "imageCaption": "반지름 13인 원의 지름과 현이 P에서 만나고 CP=10, DP=8인 주어진 조건의 원 그림이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고1_유사/q20-problem.plan.json"
   },
   {
     "id": 21,

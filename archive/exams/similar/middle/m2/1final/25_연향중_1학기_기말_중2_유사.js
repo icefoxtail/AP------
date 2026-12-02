@@ -603,7 +603,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "두 직선의 절편을 각각 (-4,0)과 (0,-4)로 표시하여 같은 수 -4임을 비교한다.",
+    "solutionImageCaption": "첫 직선의 x절편과 둘째 직선의 y절편은 모두 -4",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -790,7 +795,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 17,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "예시로 양의 기울기와 음의 y절편을 갖는 직선을 그린다. 이 직선은 제1, 3, 4사분면을 지나며 제2사분면을 지나지 않는다.",
+    "solutionImageCaption": "a>0, b<0인 직선의 대표 개형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -838,7 +848,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "두 직선과 y축으로 둘러싸인 삼각형의 세 꼭짓점은 (0,-8), (0,4), (9,1)이며 높이는 교점에서 y축에 내린 수평 거리이다.",
+    "solutionImageCaption": "y축 위 밑변 12와 수평 높이 9",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -931,7 +946,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "시간 x(분)와 물의 온도 y(섭씨)의 관계를 시작점 (0,100), 관측점 (15,55), 목표점 (25,25)으로 표시한다. 서로 다른 단위이므로 축 배율을 조정하였다.",
+    "solutionImageCaption": "일정한 온도 감소와 25도에 도달하는 시각",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1013,7 +1033,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "기울기가 -4로 같은 두 원래 직선과 이동 후 공통 직선을 표시한다. 원래 y절편은 2와 0, 공통 y절편은 -6이다.",
+    "solutionImageCaption": "두 직선이 이동 후 같은 직선이 되는 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

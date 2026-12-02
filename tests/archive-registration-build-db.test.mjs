@@ -6,9 +6,30 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {runBuildDb,VALIDATION_COMMANDS} from '../tools/ci/archive-registration-build-db.mjs';
+import {nativeLanes} from '../tools/ci/archive-registration-writer.mjs';
 
 const sourceRoot=path.resolve(import.meta.dirname,'..');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+
+test('the shared producer and its generation cache each enforce the same read-only gates',()=>{
+  const commands=nativeLanes(sourceRoot).find(lane=>lane.id==='shared').commands;
+  assert.deepEqual(commands.map(command=>[command.program,...command.args]),[
+    ['bash','tools/ci/archive-pages-registration-derive.sh','materialize']
+  ]);
+  const build=fs.readFileSync(path.join(sourceRoot,'archive/build_db.py'),'utf8');
+  const expectedChecks=[
+    'build-basic-scope-parent-links.mjs','verify-archive-registration.mjs',
+    'build-archive2-catalog.mjs','refresh-runtime-source-readiness.mjs'
+  ];
+  for(const name of expectedChecks) {
+    const checks=VALIDATION_COMMANDS.filter(([,script])=>path.basename(script)===name);
+    assert.equal(checks.length,1,name);
+    const buildCall=build.split(/\r?\n/).filter(line=>line.includes(`"${name}"`));
+    assert.equal(buildCall.length,1,name);
+    assert.equal(buildCall[0].includes('"--check"'),checks[0].includes('--check'),name);
+  }
+});
+
 function fixture(t) {
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'registration-build-test-'));
   t.after(()=>fs.rmSync(tmp,{recursive:true,force:true}));

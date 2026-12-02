@@ -1,0 +1,68 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "30",
+      "-5"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      6
+    ],
+    "viewport": [
+      -1,
+      7,
+      -2,
+      50
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "V",
+        "x": 3,
+        "y": 45
+      },
+      {
+        "id": "B",
+        "x": 6,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: 높이 h=-5(t-3)²+45의 꼭짓점은 (3,45)이므로 최고 높이는 45m이다.",
+  "accessibilityDescription": "시간 0초부터 6초까지 물체 높이 곡선과 최대점 (3,45)를 나타낸다.",
+  "sourceQuote": "최대 몇",
+  "sourceConditions": [
+    {
+      "id": "motion",
+      "condition": "h(t)=-5t²+30t",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "시작, 최대, 착지 시점 (0,0),(3,45),(6,0)",
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "시간-높이 포물선과 최대 높이 45m"
+  ]
+}

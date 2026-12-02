@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      1,
+      -14,
+      25
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "15",
+          "18",
+          "3"
+        ],
+        "domain": [
+          "-7",
+          "1"
+        ],
+        "label": "y=3(x+3)^2-12"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-3",
+          "y": "-12",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-5",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점과 양쪽 x절편의 좌우 대칭을 표현한다.",
+  "accessibilityDescription": "꼭짓점 (−3,−12)과 x절편 (−5,0), (−1,0)이 대칭이다.",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프의 꼭짓점의 좌표가 $(-3, -12)$이고 $x$절편 중 하나가 $-1$일 ",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=3(x+3)^2-12",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점과 양쪽 x절편의 좌우 대칭을 표현한다."
+  ]
+}

@@ -848,7 +848,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_2학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "첫째 주사위 x와 둘째 주사위 y가 1부터 6까지인 6곱하기6 순서쌍 표에서 y=x인 대각선 여섯 칸과 y=x+2인 네 칸을 구별하여 강조한 해설 표이다.",
+    "solutionImageCaption": "가로 x, 세로 y의 36칸에서 y=x인 여섯 칸과 y=x+2인 네 칸을 서로 다른 진하기로 표시한다. 두 집합은 겹치지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1009,6 +1014,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_신흥중_2학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "두 주사위 a와 b의 눈을 가로세로로 배치한 36칸 덧셈표에서 합이 2, 6 또는 10인 아홉 칸을 강조하여 정사각형 A에서 C에 도착하는 경우를 나타낸다.",
+    "solutionImageCaption": "정사각형 꼭짓점 A에서 C로 가는 두 주사위의 눈의 합은 4로 나눈 나머지가 2이다. 36칸 중 합이 2, 6, 10인 아홉 칸을 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_2학기_기말_중2_유사/q23-solution.plan.json"
   }
 ];

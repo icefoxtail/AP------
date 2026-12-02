@@ -1,0 +1,32 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [6, 4, 9, 8, 4, 5, 3, 11, 3, 4, 9],
+    "xTitle": "읽은 도서 권수(권)",
+    "marks": {
+      "meanLine": { "value": "6", "label": "평균" }
+    }
+  },
+  "caption": "11명의 독서 권수를 점으로 나타내어 평균 6권과 중앙값 5권·최빈값 4권의 차이를 살피는 해설 그림",
+  "accessibilityDescription": "도서 권수 3, 3, 4, 4, 4, 5, 6, 8, 9, 9, 11을 각각 점으로 나타낸다. 평균선은 6권에 있고 4권 위의 점은 세 개다.",
+  "sourceConditions": [
+    { "id": "source_count", "condition": "도서 권수 자료 11개", "mappedTo": "chart.values" },
+    { "id": "source_6", "condition": "6권", "mappedTo": "chart.values[0]" },
+    { "id": "source_4a", "condition": "4권 첫째", "mappedTo": "chart.values[1]" },
+    { "id": "source_9a", "condition": "9권 첫째", "mappedTo": "chart.values[2]" },
+    { "id": "source_8", "condition": "8권", "mappedTo": "chart.values[3]" },
+    { "id": "source_4b", "condition": "4권 둘째", "mappedTo": "chart.values[4]" },
+    { "id": "source_5", "condition": "5권", "mappedTo": "chart.values[5]" },
+    { "id": "source_3a", "condition": "3권 첫째", "mappedTo": "chart.values[6]" },
+    { "id": "source_11", "condition": "11권", "mappedTo": "chart.values[7]" },
+    { "id": "source_3b", "condition": "3권 둘째", "mappedTo": "chart.values[8]" },
+    { "id": "source_4c", "condition": "4권 셋째", "mappedTo": "chart.values[9]" },
+    { "id": "source_9b", "condition": "9권 둘째", "mappedTo": "chart.values[10]" },
+    { "id": "derived_mean", "condition": "평균 66/11=6", "mappedTo": "chart.marks.meanLine" }
+  ],
+  "newVisualInformation": [
+    "4권의 도수가 셋으로 가장 많고 자료의 6번째 값은 5권이라는 사실을 점의 쌓임과 순서로 보여 준다.",
+    "각 변량의 산술평균 6권을 세로선으로 표시하여 중앙값·최빈값과 비교하게 한다."
+  ]
+}

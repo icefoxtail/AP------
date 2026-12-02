@@ -27,18 +27,39 @@
         "color": "WARM"
       }
     ],
-    "zAxis": true
+    "zAxis": true,
+    "symmetry": [
+      {
+        "curve": "X",
+        "pair": [
+          "48",
+          "56"
+        ]
+      }
+    ]
   },
   "sourceConditions": [
     {
-      "id": "probq08",
-      "condition": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q8c1",
+      "condition": "평균 52, 표준편차 5",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q8c2",
+      "condition": "길이 8인 최적 구간은 평균 기준 [48,56] 대칭, a=50",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades",
+        "chart.symmetry"
+      ]
     }
   ],
   "newVisualInformation": [
     "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영"
   ],
   "caption": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영",
-  "accessibilityDescription": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영"
+  "accessibilityDescription": "N(52,5²), 길이 8을 고정한 최적 구간 [48,56]의 평균 52 기준 좌우 대칭 음영",
+  "sourceQuote": "P(a-2\\le X\\le a+6)"
 }

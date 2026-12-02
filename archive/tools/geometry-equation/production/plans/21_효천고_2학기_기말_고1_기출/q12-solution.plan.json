@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -40,
+      40,
+      -1,
+      4
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 6
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "left",
+        "kind": "SQRT",
+        "radicand": [
+          "4",
+          "-1"
+        ],
+        "offset": "-4",
+        "abs": true,
+        "domain": [
+          "-40",
+          "0"
+        ],
+        "color": "BLUE",
+        "hideLabel": true
+      },
+      {
+        "id": "right",
+        "kind": "SQRT",
+        "radicand": [
+          "4",
+          "1"
+        ],
+        "offset": "-4",
+        "abs": true,
+        "domain": [
+          "0",
+          "40"
+        ],
+        "color": "BLUE",
+        "label": "y=abs(f(x))"
+      },
+      {
+        "id": "level",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-40",
+          "40"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-32",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "32",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "n=2일 때 수평선은 두 바깥쪽 가지와 가운데 꼭대기에서 만나므로 교점이 세 개이다.",
+  "sourceQuote": "$n=2$이면 $|x|=0$이므로",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "절댓값 무리함수와 수평선의 교점 수가 3인 자연수 n을 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "left",
+      "condition": "x≤0에서 y=|√(4−x)−4|이다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "right",
+      "condition": "x≥0에서 y=|√(x+4)−4|이다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "level",
+      "condition": "n=2인 실제 경계 수평선을 표시한다.",
+      "mappedTo": "graphPlan.curves[2]"
+    },
+    {
+      "id": "points",
+      "condition": "|x|=32 또는 |x|=0에서 세 교점이 성립한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "scale",
+      "condition": "넓은 가로 범위에서 높이 2와 꼭대기를 읽도록 세로 축척을 확대하며 눈금은 쓰지 않는다.",
+      "mappedTo": "graphPlan.axisScale"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 n=1의 네 교점 예시 대신 실제 n=2의 세 교점 (−32,2),(0,2),(32,2)을 나타낸다."
+  ]
+}

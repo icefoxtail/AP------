@@ -1,0 +1,19 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["0", "8", "-2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-1.5, 5.5], "viewport": [-1.5, 5.5, -2, 10],
+    "requiredPoints": [{"id": "V", "x": 2, "y": 8}, {"id": "O", "x": 0, "y": 0}, {"id": "B", "x": 4, "y": 0}],
+    "axisTickValues": {"x": [2, 4], "y": [8]},
+    "overlays": {"lines": [{"id": "axis", "x": "2", "style": "DASHED"}]}
+  },
+  "caption": "y=−2x²+8x의 꼭짓점 V(2,8), 대칭축 x=2와 두 x절편 (0,0), (4,0)을 표시한다.",
+  "accessibilityDescription": "위로 볼록한 포물선은 원점과 (4,0)을 지나며 꼭짓점은 (2,8), 세로 점선 대칭축은 x=2이다.",
+  "sourceQuote": "이차함수 $y = -2x^2 + 8x$에 대하여 다음 물음의 과정을 서술하고 답하시오.",
+  "sourceConditions": [
+    {"id": "formula", "condition": "y=−2x²+8x=−2(x−2)²+8", "mappedTo": "graphPlan.coefficients"},
+    {"id": "vertex", "condition": "꼭짓점 (2,8), 축 x=2", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.overlays.lines[0]"]},
+    {"id": "roots", "condition": "y=0일 때 x=0 또는 x=4", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.requiredPoints[2]"]}
+  ],
+  "newVisualInformation": ["서술형의 3가지 그래프 정보(꼭짓점·축·x절편)를 하나의 좌표평면에 그린다."]
+}

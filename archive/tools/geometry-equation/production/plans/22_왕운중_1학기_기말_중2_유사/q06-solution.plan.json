@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -7,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=2x-4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=2x+1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "위로 5만큼 평행이동",
+  "accessibilityDescription": "같은 x=2에서 원래 높이 0과 이동 후 높이 5의 수직 거리이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원래 식과 이동식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "평행이동한 식은 $y=2x-4+n$이다.  \n점 $(2, 5)"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점과 이동량",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "점 $(2, 5)$를 지나므로 $5 = 2(2)-4+n \\im"
+    }
+  ],
+  "newVisualInformation": [
+    "이동량 5를 수직 보조선 길이로 나타낸다."
+  ]
+}

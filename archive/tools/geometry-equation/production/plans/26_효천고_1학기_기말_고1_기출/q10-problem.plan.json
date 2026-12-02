@@ -1,0 +1,59 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      { "id": "S", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "T", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "21" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "P1", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "P2", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "P3", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "9" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "P4", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "12" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "P5", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "15" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "P6", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "18" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "r1", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["P1"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "r2", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["P2"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "r3", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["P3"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "r4", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["P4"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "r5", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["P5"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" },
+      { "id": "r6", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["P6"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" }
+    ]
+  },
+  "displayPoints": ["S", "T", "P1", "P2", "P3", "P4", "P5", "P6"],
+  "hiddenPointNames": ["S", "T", "P1", "P2", "P3", "P4", "P5", "P6"],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": ["r1", "r2", "r3", "r4", "r5", "r6"],
+  "displayLines": [],
+  "displaySegments": [],
+  "planeMarks": {
+    "textLabels": [
+      { "id": "startLabel", "at": "S", "text": "출발", "labelKind": "TEXT", "anchor": "W" },
+      { "id": "finishLabel", "at": "T", "text": "도착", "labelKind": "TEXT", "anchor": "E" }
+    ]
+  },
+  "coordinateCanvas": { "width": 720, "height": 320 },
+  "caption": "출발점과 도착점 사이에 돌 여섯 개를 차례대로 놓은 징검다리이다.",
+  "accessibilityDescription": "왼쪽 출발점부터 오른쪽 도착점까지의 순서에서 둥근 돌 여섯 개가 한 줄로 놓인다. 출발점과 도착점은 돌에 포함되지 않는다.",
+  "sourceQuote": "6개의 돌을 놓아 만든 징검다리가 있다.",
+  "sourceConditions": [
+    {
+      "id": "six_stones_between_ends",
+      "condition": "서로 구별되는 여섯 돌을 출발과 도착 사이에 한 줄로 놓은 모식도로, 돌 중심의 동일 간격은 실제 거리 수치가 아니라 그림 배치이다.",
+      "mappedTo": ["mathPlan.nodes[2]", "mathPlan.nodes[3]", "mathPlan.nodes[4]", "mathPlan.nodes[5]", "mathPlan.nodes[6]", "mathPlan.nodes[7]", "mathPlan.nodes[8]", "mathPlan.nodes[9]", "mathPlan.nodes[10]", "mathPlan.nodes[11]", "mathPlan.nodes[12]", "mathPlan.nodes[13]", "displayCircles"]
+    },
+    {
+      "id": "outside_start_finish",
+      "condition": "출발과 도착은 여섯 돌 밖에 있어 이동 구간은 일곱 칸이다. 한 번에 한 칸이나 두 칸을 건널 수 있다는 규칙은 화살표나 경우 수로 선노출하지 않는다.",
+      "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "displayPoints", "hiddenPointNames", "planeMarks.textLabels[0]", "planeMarks.textLabels[1]", "caption"]
+    }
+  ],
+  "newVisualInformation": [
+    "원본의 저대비 사진 대신 한 줄의 돌 여섯 개와 양 끝의 관계를 정확한 원 중심 배열로 제공한다.",
+    "문제에 없는 경로 개수나 점프 선택을 그리지 않아 풀이를 먼저 보여 주지 않는다."
+  ]
+}

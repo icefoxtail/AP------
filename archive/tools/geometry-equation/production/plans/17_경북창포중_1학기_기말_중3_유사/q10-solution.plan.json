@@ -1,0 +1,148 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -11,
+      11,
+      -2,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/9"
+        ],
+        "domain": [
+          "-11",
+          "11"
+        ],
+        "label": "y=(1/9)x^2"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "0"
+        ],
+        "domain": [
+          "-11",
+          "11"
+        ],
+        "label": "y=9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-9",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-3",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "9",
+          "y": "9",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "s2",
+          "from": "C",
+          "to": "D"
+        }
+      ]
+    }
+  },
+  "caption": "해설: 세 선분 각각 길이 6, 바깥 x절편 ±9.",
+  "accessibilityDescription": "세 선분 각각 길이 6, 바깥 x절편 ±9.",
+  "sourceQuote": "$y = 9$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=x^2의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "curve1",
+      "condition": "y=(1/9)x^2의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "curve2",
+      "condition": "y=9의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 선분 각각 길이 6, 바깥 x절편 ±9"
+  ]
+}

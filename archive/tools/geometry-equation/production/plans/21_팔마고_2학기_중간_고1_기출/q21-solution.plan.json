@@ -1,0 +1,48 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "합성함수 $y=(g\\circ f)(x)$의 그래프",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      { "coefficients": ["1"] },
+      { "coefficients": ["2", "-1"] }
+    ],
+    "breakpoints": [
+      { "x": "1", "y": "1" }
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": ["0", "2"],
+      "states": ["CLOSED", "CLOSED"]
+    },
+    "requiredPoints": [
+      { "id": "A", "x": "0", "y": "1" },
+      { "id": "B", "x": "1", "y": "1" },
+      { "id": "C", "x": "2", "y": "0" }
+    ],
+    "regions": [
+      { "id": "R", "upper": "f", "lower": "axis", "from": "0", "to": "1", "label": "1" },
+      { "id": "T", "upper": "f", "lower": "axis", "from": "1", "to": "2", "label": "1/2" }
+    ],
+    "axisTickValues": { "x": ["1", "2"], "y": ["1"] }
+  },
+  "hiddenPointNames": ["A", "B", "C"],
+  "caption": "합성함수 g(f(x))의 그래프와 두 좌표축으로 둘러싸인 직사각형·삼각형의 넓이",
+  "accessibilityDescription": "합성함수의 그래프는 0부터 1까지 높이 1인 수평선이고 1부터 2까지 0으로 내려가며, 두 구간의 축 위 넓이를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "domain",
+      "condition": "두 함수 f, g의 정의역은 0≤x≤2이다.",
+      "mappedTo": "graphPlan.sourceDomain"
+    },
+    {
+      "id": "composition",
+      "condition": "해설에서 g(f(x))는 0≤x≤1에서 1, 1≤x≤2에서 2−x이다.",
+      "mappedTo": "graphPlan.pieces"
+    }
+  ],
+  "newVisualInformation": [
+    "x=1에서 이어지는 합성함수의 꺾임점과 두 구간의 그래프를 한 좌표축에 나타낸다.",
+    "풀이에서 합하는 직사각형과 삼각형 넓이를 서로 다른 두 영역으로 표시한다."
+  ]
+}

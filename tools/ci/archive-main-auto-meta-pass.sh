@@ -67,7 +67,12 @@ if [[ "${ARCHIVE_REGISTRATION_MODE:-}" == merge ]] && (( ${#retry_args[@]} == 0 
   fi
 fi
 stage build-db-before
-node tools/ci/archive-registration-build-db.mjs > "$work/build-before.log" 2>&1
+if [[ "${ARCHIVE_REGISTRATION_MODE:-}" == merge && "${ARCHIVE_REGISTRATION_SHARED_VERIFIED:-}" == true ]] &&
+   [[ -z "$(git diff --name-only)" && -z "$(git ls-files --others --exclude-standard)" ]]; then
+  echo 'SHARED_SNAPSHOT_VERIFIED: reuse the writer-verified DB and catalog before applying metadata.' > "$work/build-before.log"
+else
+  node tools/ci/archive-registration-build-db.mjs > "$work/build-before.log" 2>&1
+fi
 stage auto-register-write
 node archive/tools/meta-foundation/auto-register-merged-source.mjs --write --report "$report" "${retry_args[@]}"
 # Existing build can reach its manifest fixed point on the second pass.

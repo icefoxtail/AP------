@@ -1,0 +1,59 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "짝수",
+          "children": [
+            {
+              "label": "끝 0: 20개"
+            },
+            {
+              "label": "끝 2: 16개"
+            },
+            {
+              "label": "끝 4: 16개"
+            }
+          ]
+        },
+        {
+          "label": "5의 배수",
+          "children": [
+            {
+              "label": "끝 0: 20개"
+            },
+            {
+              "label": "끝 5: 16개"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "caption": "짝수와 5의 배수를 각각 일의 자리별로 나누어 센다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "짝수 경우",
+      "mappedTo": "chart.root.children[0]",
+      "sourceQuote": "짝수이면 일의 자리는 0,2,4이다."
+    },
+    {
+      "id": "c2",
+      "condition": "5의 배수 경우",
+      "mappedTo": "chart.root.children[1]",
+      "sourceQuote": "5의 배수이면 일의 자리는 0 또는 5이다."
+    },
+    {
+      "id": "c3",
+      "condition": "0일 때와 아닐 때",
+      "mappedTo": "chart.root",
+      "sourceQuote": "일의 자리가 0이면 20개, 5이면 16개"
+    }
+  ],
+  "newVisualInformation": [
+    "짝수와 5의 배수를 각각 일의 자리별로 나누어 센다."
+  ]
+}

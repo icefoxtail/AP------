@@ -663,7 +663,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산여고_2학기_중간_고2_수학II_유사/q15-solution.svg",
+    "solutionImageAlt": "수직 점근선 x=-2와 수평 점근선 y=4를 가지는 유리함수의 두 가지가 그려져 있다. 곡선은 높이 4를 지나지 않는다.",
+    "solutionImageCaption": "해설: y=(4x+1)/(x+2)=4−7/(x+2)의 치역에서 4가 빠지므로 y=t와의 교점 개수가 t=4에서만 달라진다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_중간_고2_수학II_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

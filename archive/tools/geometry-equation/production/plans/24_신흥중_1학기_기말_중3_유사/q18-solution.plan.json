@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-2",
+          "1/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "-3",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "3",
+          "y": "-3",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "y=x²/3-2x의 x절편은 0과 6이고 꼭짓점은 (3,-3)이다.",
+  "accessibilityDescription": "위로 열린 포물선의 x절편 0과 6 및 꼭짓점 (3,-3)을 표시한 해설 그림.",
+  "sourceQuote": "의 그래프에 대한 설명으로 옳지 않은 것은?",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=x²/3-2x",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "roots",
+      "condition": "x절편 (0,0)과 (6,0)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 (3,-3)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "틀린 x절편 진술을 실제 두 교점과 대조한다."
+  ]
+}

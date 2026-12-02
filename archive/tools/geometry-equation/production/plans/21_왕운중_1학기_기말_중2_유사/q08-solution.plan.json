@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -9,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3/2",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-3",
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-3/2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "3/2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "일치하는 두 직선",
+  "accessibilityDescription": "a=2,b=-12이면 두 식은 같은 직선 y=3x-3/2가 되어 해가 무수히 많다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "계수비 일치",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "해가 무수히 많으므로  \n$\\dfrac{6}{b} = \\dfr"
+    },
+    {
+      "id": "c2",
+      "condition": "공통 직선의 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "a = 2$  \n따라서 $ab = 2 \\times (-12) "
+    }
+  ],
+  "newVisualInformation": [
+    "a=2,b=-12이면 두 식은 같은 직선 y=3x-3/2가 되어 해가 무수히 많다."
+  ]
+}

@@ -1,7 +1,6 @@
 {
   "capability": "number-line-figure-v1",
   "numberLine": {
-    "axisVariable": false,
     "rows": [
       {
         "kind": "SET",
@@ -70,7 +69,8 @@
           }
         ]
       }
-    ]
+    ],
+    "variable": "t"
   },
   "numberLineCaption": {
     "text": "시간 t에서 Q의 속도 부호"
@@ -80,18 +80,32 @@
   "sourceConditions": [
     {
       "id": "P",
-      "condition": "0≤t≤2, v₁=3t²/4+2>0, P의 이동거리 6",
-      "mappedTo": "caption"
+      "condition": "Q의 두 대표 해 m=3,6을 공통 시간 구간 [0,2]에서 비교한다. P의 이동거리 6은 해설의 비교값이며 이 수직선은 Q의 부호만 그린다.",
+      "mappedTo": [
+        "numberLine.rows"
+      ]
     },
     {
       "id": "Q1",
-      "condition": "m=3이면 v₂(t)=3t−6≤0, 영점 t=2",
-      "mappedTo": "numberLine.rows[0].pieces;numberLine.rows[3].points[Z2]"
+      "condition": "m=3이면 0≤t<2에서 v₂<0이고 t=2에서 v₂=0이다.",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.3.points.1"
+      ]
     },
     {
       "id": "Q2",
-      "condition": "m=6이면 v₂(t)=6t−6, 영점 t=1 전후 부호 변화",
-      "mappedTo": "numberLine.rows[1,2].pieces;numberLine.rows[3].points[Z1]"
+      "condition": "m=6이면 0≤t<1에서 v₂<0, 1<t≤2에서 v₂>0이고 t=1에서 v₂=0이다.",
+      "mappedTo": [
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.pieces",
+        "numberLine.rows.3.points.0"
+      ]
+    },
+    {
+      "id": "source-quote",
+      "condition": "실수 $m$에 대하여 수직선 위를 움직이는 두 점 $P$, $Q$의 ",
+      "mappedTo": "numberLine.rows"
     }
   ],
   "newVisualInformation": [

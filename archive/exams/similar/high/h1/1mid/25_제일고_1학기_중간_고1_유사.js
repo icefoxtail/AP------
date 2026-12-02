@@ -433,7 +433,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-13-QUADRATIC_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_제일고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "파란 y=x²와 초록 y=x²−4x+9는 동일한 주황 직선에 서로 다른 위치에서 접한다. 두 접점에 점 표식이 있다.",
+    "solutionImageCaption": "항등식으로 구한 직선 y=5x/2−25/16은 k=0과 k=1을 대입한 두 포물선에 각각 접한다. 이 두 사례는 모든 k에 관한 해설의 시각적 예시다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_중간_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,

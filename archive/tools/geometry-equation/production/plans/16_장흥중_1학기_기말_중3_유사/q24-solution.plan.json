@@ -1,0 +1,22 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["3", "-8", "2"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-1, 5],
+    "viewport": [-1, 5, -6, 7],
+    "requiredPoints": [{"id": "V", "x": 2, "y": -5}, {"id": "C", "x": 0, "y": 3}],
+    "axisTickValues": {"x": [2], "y": [-5, 3]},
+    "overlays": {"lines": [{"id": "axis", "x": "2", "style": "DASHED"}]}
+  },
+  "caption": "y=2(x−2)²−5의 대칭축 x=2, 꼭짓점 (2,−5), y절편 3을 같은 그래프에 표시한다.",
+  "accessibilityDescription": "아래로 볼록한 포물선의 꼭짓점 V는 (2,−5), 대칭축은 세로 점선 x=2, y절편은 C(0,3)이다.",
+  "sourceQuote": "꼭짓점의 좌표는 $(2, -5)$이다.",
+  "sourceConditions": [
+    {"id": "vertex", "condition": "꼭짓점 (2,−5)와 축 x=2", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.overlays.lines[0]"]},
+    {"id": "intercept", "condition": "y절편 3", "mappedTo": ["graphPlan.requiredPoints[1]"]},
+    {"id": "range", "condition": "a=2>0이므로 y≥−5", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": ["서술형의 꼭짓점·축·치역·절편 관계를 동시에 읽을 수 있다."]
+}

@@ -1,0 +1,74 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "유리함수",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": {
+              "value": "6",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "무리함수",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "9",
+              "state": "OPEN"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 사분면 조건의 공통 범위"
+  },
+  "caption": "유리함수는 k>6, 무리함수는 0<k<9일 때 조건을 만족한다. 두 열린 범위의 공통 정수를 수직선에서 확인한다.",
+  "accessibilityDescription": "두 매개변수 범위와 공통 범위가 세 줄로 놓이며 열린 양 끝 사이에 정수점 두 개가 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 함수가 지정 사분면을 지나는 정수 k의 개수를 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "rational",
+      "condition": "유리함수의 조건 k>6.",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "sqrt",
+      "condition": "무리함수의 조건 0<k<9.",
+      "mappedTo": "numberLine.rows[1]"
+    },
+    {
+      "id": "intersection",
+      "condition": "정수 $k$는 $7,8$ 두 개이다.",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=7 대표 그래프에서는 보이지 않는 두 조건의 열린 끝점과 공통 정수 7,8을 수직선의 실제 결과 줄에서 비교한다."
+  ]
+}

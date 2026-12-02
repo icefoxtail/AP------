@@ -87,7 +87,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/22_매산여고_1학기_기말_고1_기출/q2-solution.svg",
+    "solutionImageAlt": "기울기는 1로 같지만 y절편은 각각 마이너스 2분의 1과 1로 다른 두 직선이 평행하다. a=1이면 두 직선이 일치하여 평행선 두 개로 세지 않는다.",
+    "solutionImageCaption": "a=-2일 때 서로 다른 평행선 y=x-1/2과 y=x+1의 위치를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_매산여고_1학기_기말_고1_기출/q02-solution.plan.json"
   },
   {
     "id": 3,

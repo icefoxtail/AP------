@@ -1,0 +1,60 @@
+{
+  "capability": "quadratic-inequality-chain-v1",
+  "inequality": {
+    "coefficients": [
+      "4",
+      "-9",
+      "3"
+    ],
+    "comparator": "<=",
+    "variable": "a",
+    "domain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        null
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    }
+  },
+  "graphCaption": {
+    "text": "양수 구간 교점의 조건"
+  },
+  "numberLineCaption": {
+    "text": "두 교점이 생기는 범위"
+  },
+  "caption": "3a²−9a+4≤0인 범위에서는 양수 x에서도 교점이 생긴다. 두 근이 포함되므로 매개변수 a의 최소와 최대가 각각 존재한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "서로 다른 두 교점을 갖게 하는 a의 최댓값과 최솟값을 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "quote",
+      "condition": "\\(3a^2-9a+4\\le0\\)이다.",
+      "mappedTo": "inequality.coefficients"
+    },
+    {
+      "id": "sign",
+      "condition": "끝점에서 F(3a)−G(3a)≥0이므로 닫힌 범위이다.",
+      "mappedTo": "inequality.comparator"
+    },
+    {
+      "id": "domain",
+      "condition": "양수 x의 교점을 위해 a>0이다.",
+      "mappedTo": "inequality.domain"
+    },
+    {
+      "id": "variable",
+      "condition": "이차부등식의 변수는 a이다.",
+      "mappedTo": "inequality.variable"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 a=3/2 그래프 예시에서 보이지 않는 매개변수 a의 두 닫힌 경계를 이차부등식 그래프와 수직선으로 나타낸다."
+  ]
+}

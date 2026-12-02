@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -2,
+      24
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=-x^2+8x+2"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=3x+6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "4",
+          "y": "18",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: 정수 k=2에서 포물선 꼭짓점 (4,18)은 직선 y=3x+6 위에 놓인다.",
+  "accessibilityDescription": "아래로 열린 포물선의 꼭짓점 V(4,18)과 그 점을 지나는 직선이다.",
+  "sourceQuote": "그래프의 꼭짓점이 직선",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "k=2를 대입한 y=-x²+8x+2",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "3x-y+6=0 즉 y=3x+6",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "두 그래프의 만남 V(4,18)",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "직선 위의 꼭짓점 관계와 정수 k=2의 수학 검산"
+  ]
+}

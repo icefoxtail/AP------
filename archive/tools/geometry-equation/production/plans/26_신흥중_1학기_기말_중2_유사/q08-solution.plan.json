@@ -1,0 +1,68 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -12,
+      13
+    ],
+    "curves": [
+      {
+        "id": "first",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=3x-2",
+        "color": "BLUE"
+      },
+      {
+        "id": "second",
+        "kind": "LINE",
+        "coefficients": [
+          "5/2",
+          "3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=3x+5/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-2",
+        "5/2"
+      ]
+    }
+  },
+  "caption": "a=9일 때 기울기 3이 같은 두 직선은 서로 평행하고 만나지 않는다",
+  "accessibilityDescription": "두 직선 y=3x-2와 y=3x+5/2가 다른 y절편과 같은 기울기를 가져 만나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "line1",
+      "condition": "a=9이면 첫 방정식은 y=3x-2이다.",
+      "sourceQuote": "두 일차방정식 $ax - 3y = 6$, $-6x + 2y = ",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "line2",
+      "condition": "둘째 방정식은 y=3x+5/2이다.",
+      "sourceQuote": "두 일차방정식 $ax - 3y = 6$, $-6x + 2y = ",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 3이 동일하나 y절편이 -2와 5/2로 다른 두 직선을 실제로 평행하게 그린다."
+  ]
+}

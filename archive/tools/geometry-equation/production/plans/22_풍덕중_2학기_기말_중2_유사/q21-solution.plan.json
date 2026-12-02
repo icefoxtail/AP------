@@ -1,0 +1,31 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind":"TREE",
+    "root":{"children":[
+      {"label":"A승","p":"1/2"},
+      {"label":"B승","p":"1/2","children":[
+        {"label":"A승","p":"1/2"},
+        {"label":"B승","p":"1/2"}
+      ]}
+    ]},
+    "highlightPaths":[
+      {"path":["A승"],"color":"BLUE"},
+      {"path":["B승","A승"],"color":"BLUE"}
+    ],
+    "showPathProbability":true,
+    "pathColumn":true
+  },
+  "caption": "A가 바로 이기거나 B 다음 A가 이기는 경우는 1/2+1/4=3/4이다. B 최종 승리 확률은 1/4이다.",
+  "accessibilityDescription": "A가 두 번 이기고 B가 한 번 이긴 중단 시점부터 다음 경기 A승 또는 B승으로 갈라지고, B승인 경우 한 경기를 더 한다. A의 두 최종 승리 경로를 강조한다.",
+  "sourceConditions": [
+    {"id":"wins_so_far","condition":"중단 시 A 2승 B 1승, 선착 3승","mappedTo":"chart.root.children"},
+    {"id":"fair_game","condition":"실력이 같고 무승부 없음, 매 경기 이길 확률 1/2","mappedTo":"chart.root.children[0].p"},
+    {"id":"a_wins","condition":"A 최종 승리 경로 A 또는 B-A","mappedTo":"chart.highlightPaths"},
+    {"id":"b_wins","condition":"B는 남은 두 경기를 연속 승리해야 함","mappedTo":"chart.root.children[1].children[1]"}
+  ],
+  "newVisualInformation": [
+    "A는 한 번 이기면 끝나지만 B는 연속 두 번 이겨야 끝난다는 비대칭 분기를 시각화한다.",
+    "A의 최종 승리 두 경로가 1/2와 1/4이고 B의 한 경로가 1/4임을 보여 상금 3:1 배분 근거를 제공한다."
+  ]
+}

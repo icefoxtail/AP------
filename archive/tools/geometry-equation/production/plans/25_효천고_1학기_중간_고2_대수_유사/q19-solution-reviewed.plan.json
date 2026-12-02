@@ -1,0 +1,128 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -2,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "10",
+        "coefficients": [
+          "1",
+          "1",
+          "-34771/10000",
+          "0"
+        ],
+        "domain": [
+          "38/10",
+          "9"
+        ],
+        "color": "BLUE",
+        "label": "f"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "10",
+        "shiftX": "-1",
+        "coefficients": [
+          "1",
+          "1",
+          "44771/10000"
+        ],
+        "domain": [
+          "-2",
+          "0"
+        ],
+        "color": "WARM",
+        "label": "g"
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "69542/10000",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "8"
+        ],
+        "color": "GREEN",
+        "label": "y=-x+2k"
+      },
+      {
+        "id": "sym",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "8"
+        ],
+        "color": "ROSE",
+        "style": "DASHED",
+        "label": "y=x+1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "64771/10000",
+          "y": "4771/10000"
+        },
+        {
+          "id": "B",
+          "x": "-5229/10000",
+          "y": "74771/10000"
+        }
+      ]
+    }
+  },
+  "caption": "풀이값 k≈3.4771에서 두 곡선의 교점 A와 B는 y=x+1에 대하여 서로 대칭이다.",
+  "accessibilityDescription": "증가하는 지수곡선과 로그곡선의 점 A, B는 기울기 마이너스 1인 녹색 직선에 놓이고, 두 점의 중점은 직선 y=x+1에 있다.",
+  "newVisualInformation": [
+    "정답 판정 뒤 k=3.4771 근사 모델의 A, B 배치와 두 곡선의 대칭축 y=x+1을 함께 제시한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "log",
+      "condition": "k≈3.4771일 때 y=log(x−k)이며 A의 좌표는 (k+3,k−3)",
+      "mappedTo": "graphPlan.curves[f]"
+    },
+    {
+      "id": "exp",
+      "condition": "g(x)=10^(x+1)+k+1이며 B의 좌표는 (k−4,k+4)",
+      "mappedTo": "graphPlan.curves[g]"
+    },
+    {
+      "id": "line",
+      "condition": "두 점은 y=−x+2k의 직선 위에 있고 AB=7√2",
+      "mappedTo": "graphPlan.curves[l]"
+    },
+    {
+      "id": "sym",
+      "condition": "f와 g의 그래프는 직선 y=x+1에 대하여 대칭",
+      "mappedTo": "graphPlan.curves[sym]"
+    },
+    {
+      "id": "points",
+      "condition": "A(k+3,k−3), B(k−4,k+4)이며 x좌표 차가 7이다",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "sourceQuote": "두 곡선 $y = f(x)$와 $y = g(x)$는 직선"
+}

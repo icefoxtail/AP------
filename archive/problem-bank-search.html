@@ -192,7 +192,7 @@ function render(){
   }
   if(row.sourceKind==='generated'){
    const preview=document.createElement('button');preview.textContent='문제 보기';preview.onclick=()=>previewGenerated(row,preview);card.append(preview);
-   const select=document.createElement('a');select.textContent=' 생성 문항 선택';select.href='generated-bank.html?uid='+encodeURIComponent(row.uid);card.append(select);
+   const select=document.createElement('a');select.textContent=' 생성 문항 선택';select.href='generated-bank.html?uid='+encodeURIComponent(row.uid)+'&select=1';card.append(select);
   }else{
    const uid=row.questionUid||row.uid;
    if(uid&&row.sourceKind!=='generated'){

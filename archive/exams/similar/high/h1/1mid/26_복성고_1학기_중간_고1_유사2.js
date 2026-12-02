@@ -49,7 +49,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q1-solution.svg",
+    "solutionImageAlt": "이차함수 그래프와 보기의 세 직선을 함께 그렸으며 접점 두 개와 x축의 다른 교점이 실제 점으로 표시된다.",
+    "solutionImageCaption": "포물선 y=(x−2)²−1은 y=−1과 (2,−1)에서, y=2x−6과 (3,0)에서 접하지만 y=0과 두 점에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -222,6 +227,11 @@ window.questionBank = [
     ],
     "answer": "③",
     "solution": "모서리 길이의 합은 $4(a+b+c)=48$이므로 $a+b+c=12$이다. 공간대각선은 세 모서리가 직교하므로 그 길이의 제곱은 $a^2+b^2+c^2=50$이다. $(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ca)$에서 $144=50+2(ab+bc+ca)$이다. 따라서 겉넓이 $2(ab+bc+ca)=94$이다.",
+    "image": "assets/images/26_복성고_1학기_중간_고1_유사2/q5-problem.svg",
+    "imageAlt": "세 방향의 모서리 a,b,c와 공간대각선 √50을 선과 치수로 표시한 직육면체이다.",
+    "imageCaption": "서로 수직인 모서리 a,b,c와 공간대각선 √50을 나타낸 직육면체이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q05-problem.plan.json",
     "score": 3.5,
     "points": 3.5,
     "difficultyBucket": 3,
@@ -244,7 +254,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q5-solution.svg",
+    "solutionImageAlt": "직육면체의 a,b,c 방향과 공간대각선 √50, 모서리 길이 합 a+b+c=12가 표시되어 겉넓이 계산의 기준이 된다.",
+    "solutionImageCaption": "모서리 세 길이의 합은 12이고 공간대각선 제곱은 50이므로 겉넓이 12²−50=94이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -344,7 +359,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q7-solution.svg",
+    "solutionImageAlt": "수직선에 1부터 17/4까지의 닫힌 구간과 그 안에 든 정수 1,2,3,4 네 점이 표시되어 있다.",
+    "solutionImageCaption": "첫째 포물선의 교점 조건 k≥1과 둘째 포물선의 교점 조건 k≤17/4의 공통 정수는 1,2,3,4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -654,7 +674,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q13-solution.svg",
+    "solutionImageAlt": "꼭짓점 (8,−16)과 x절편 (4,0),(12,0), 주어진 함수값을 갖는 점 (3,9)을 실제 포물선 위에 표시하였다.",
+    "solutionImageCaption": "y=(x−8)²−16은 양의 두 영점 4,12를 갖고 f(3)=9이므로 두 근의 합은 16이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -785,6 +810,11 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "$BP=u$, $BQ=v$라 하자. 닮음으로 $v=\\alpha(1-u/\\beta)$이다. 넓이 $S(u)=uv=\\alpha u-(\\alpha/\\beta)u^2=-(\\alpha/\\beta)(u-\\beta/2)^2+\\alpha\\beta/4$이므로 넓이가 최대일 때 $u=\\beta/2$, $v=\\alpha/2$이다. 이때 직사각형 둘레는 $2(u+v)=\\alpha+\\beta$이다. 근과 계수의 관계에 의해 $\\alpha+\\beta=7$이므로 답은 $7$이다.",
+    "image": "assets/images/26_복성고_1학기_중간_고1_유사2/q16-problem.svg",
+    "imageAlt": "A,B,C로 이루어진 직각삼각형에서 AB=α, BC=β, 직각 B와 내접 직사각형 BPDQ, 빗변 위 D를 표시한다. 직사각형의 미지 변 길이나 최적 위치는 쓰지 않는다.",
+    "imageCaption": "직각삼각형 ABC의 빗변 AC 위에 점 D가 있고, BPDQ가 안쪽 직사각형인 문제 배치이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q16-problem.plan.json",
     "score": 4.3,
     "points": 4.3,
     "difficultyBucket": 4,
@@ -947,6 +977,11 @@ window.questionBank = [
     ],
     "answer": "②",
     "solution": "접선 조건으로 원의 중심은 $(r,5-r)$이다. $BC$ 위 교점의 $x$좌표는 $r\\pm\\sqrt{r^2-(5-r)^2}=r\\pm\\sqrt{10r-25}$이다. 더 먼 교점 $Q$의 좌표가 $4$이므로 $r+\\sqrt{10r-25}=4$이다. $0<r<4$에서 제곱하면 $10r-25=(4-r)^2$, 즉 $r^2-18r+41=0$이다. 해는 $r=9\\pm2\\sqrt{10}$이고 $0<r<5$에서 $r=9-2\\sqrt{10}$이다. 이때 $r^2=18r-41$이므로 $r^3-17r^2+25r+50=r(r^2)-17r^2+25r+50=2r+9=27-4\\sqrt{10}$이다. 따라서 $p=27$, $q=-4$이고 $p-q=31$이다.",
+    "image": "assets/images/26_복성고_1학기_중간_고1_유사2/q19-problem.svg",
+    "imageAlt": "정사각형 ABCD 안쪽 중심을 가진 원이 좌변 AB와 윗변 AD에 접하고 아랫변 BC와 서로 다른 두 점 P,Q에서 만난다. BQ=4, 중심에서 위쪽 접점까지 반지름 r을 표시한다.",
+    "imageCaption": "한 변 5인 정사각형 ABCD에 접하고 BC와 P,Q에서 만나는 원, BQ=4와 미지 반지름 r의 문제 도식이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q19-problem.plan.json",
     "score": 4.8,
     "points": 4.8,
     "difficultyBucket": 4,
@@ -973,7 +1008,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q19-solution.svg",
+    "solutionImageAlt": "한 변 5인 정사각형과 두 변 AB,AD에 접하는 원에서 중심의 위치, 반지름 9−2√10, BC 위 두 교점 P,Q 및 BQ=4가 표시된다.",
+    "solutionImageCaption": "원 중심 (r,5−r), BQ=4에서 r=9−2√10이므로 원과 정사각형의 접점·교점이 정해진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1167,7 +1207,13 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_복성고_1학기_중간_고1_유사2/q23-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선에서 꼭짓점 x=2와 두 구간 [0,3],[2,5]의 비교점 x=0,3,5가 실제 곡선 위에 표시된다.",
+    "solutionImageCaption": "f(x)=−(x−2)²+25/3의 축은 x=2이며, [0,3]의 왼쪽 끝과 [2,5]의 오른쪽 끝에서 각각 최솟값을 얻는다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_복성고_1학기_중간_고1_유사2/q23-solution.plan.json"
   },
   {
     "id": 24,

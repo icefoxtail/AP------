@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "자연수 범위",
+        "pieces": [
+          {
+            "lo": { "value": "0", "state": "OPEN" },
+            "hi": { "value": "7", "state": "CLOSED" }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "실근을 갖는 자연수 k" },
+  "caption": "판별식 D=28-4k가 0 이상이고 k가 자연수이므로 0<k≤7이다. 끝점 7을 포함한 자연수 1,2,3,4,5,6,7의 7개를 나타낸다.",
+  "accessibilityDescription": "수직선 위 0은 열린 끝점, 7은 닫힌 끝점이고, 그 사이 가능한 자연수 1부터 7까지의 일곱 정수점이 강조되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "x²+4x+k-3=0의 판별식 16-4(k-3)=28-4k≥0은 k≤7을 뜻하며 중근인 k=7도 포함된다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "s2",
+      "condition": "k는 자연수이므로 0보다 큰 정수여야 하고, 허용 범위 안의 자연수는 1~7의 일곱 개이다.",
+      "mappedTo": ["numberLine.variable", "numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "실근을 허용하는 판별식의 경계 7은 닫힌 점으로 포함되고, 0은 자연수가 아니므로 열린 점으로 제외된다는 차이를 보여 준다.",
+    "허용 구간의 정수점 1부터 7까지를 실제 눈금 위에서 세어 일곱 개임을 확인한다."
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kA",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kC",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "a1",
+        "circle": "kA",
+        "center": "A",
+        "from": "B",
+        "to": "D",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "a2",
+        "circle": "kC",
+        "center": "C",
+        "from": "D",
+        "to": "B",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "len",
+        "ownerSegment": "sAB",
+        "text": "6",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "lensA",
+        "fill": "BLUE",
+        "shapes": [
+          {
+            "segment": {
+              "center": "A",
+              "from": "B",
+              "to": "D",
+              "side": "CCW"
+            }
+          }
+        ]
+      },
+      {
+        "id": "lensC",
+        "fill": "WARM",
+        "shapes": [
+          {
+            "segment": {
+              "center": "C",
+              "from": "D",
+              "to": "B",
+              "side": "CCW"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "공통 렌즈를 현 BD로 나눈 두 활꼴을 서로 다른 색으로 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "한 변이 6cm인 정사각형 ABCD",
+      "mappedTo": "planeMarks.expressionLabels",
+      "condition": "한 변 6cm"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "A와 C를 각각 중심으로 하고 반지름이 6cm",
+      "mappedTo": "planeMarks.arcs",
+      "condition": "두 사분원 호"
+    },
+    {
+      "id": "c3",
+      "sourceQuote": "공통부분은 활꼴 두 개로 나뉜다.",
+      "mappedTo": "planeMarks.regions",
+      "condition": "공통 렌즈를 두 활꼴로 분리"
+    }
+  ],
+  "newVisualInformation": [
+    "공통 렌즈를 현 BD로 나눈 두 활꼴을 서로 다른 색으로 나타낸다."
+  ]
+}

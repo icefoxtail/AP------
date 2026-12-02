@@ -875,7 +875,12 @@ window.questionBank = [
     "level": "중",
     "layoutTag": "grid",
     "wide": false,
-    "metaEvidenceDebt": "EVIDENCE_DEBT: current H15 high1 crosswalk has no exact active L4 for a linear system whose solution is constrained by quadrant signs. H1-RPM-041 is DIRECT_ACTIVE but its L4 is specifically a quadratic system; H1-RPM-044 is RPM_ONLY. Keep the exact active system PT/TPL only and do not assert those L4s."
+    "metaEvidenceDebt": "EVIDENCE_DEBT: current H15 high1 crosswalk has no exact active L4 for a linear system whose solution is constrained by quadrant signs. H1-RPM-041 is DIRECT_ACTIVE but its L4 is specifically a quadratic system; H1-RPM-044 is RPM_ONLY. Keep the exact active system PT/TPL only and do not assert those L4s.",
+    "solutionImage": "assets/images/19_순천고_1학기_중간_고1_기출/q19-solution.svg",
+    "solutionImageAlt": "a가 1보다 작은 구간, -2보다 큰 구간, 그리고 양 끝점 -2와 1을 제외한 공통 범위를 세 줄의 수직선으로 비교한다.",
+    "solutionImageCaption": "x=1-a>0에서 a<1, y=-a-2<0에서 a>-2이다. 두 열린 구간의 교집합은 -2<a<1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_순천고_1학기_중간_고1_기출/q19-solution.plan.json"
   },
   {
     "id": 20,

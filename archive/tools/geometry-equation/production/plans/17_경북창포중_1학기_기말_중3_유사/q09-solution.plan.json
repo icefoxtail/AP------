@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -1,
+      14
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=bx^2-ac"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: a=1,b=2,c=-3인 결과 곡선 y=2x²+3.",
+  "accessibilityDescription": "a=1,b=2,c=-3인 결과 곡선 y=2x²+3.",
+  "sourceQuote": "$y = ax^2 + bx + c$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=bx^2-ac의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=1,b=2,c=-3인 결과 곡선 y=2x²+3"
+  ]
+}

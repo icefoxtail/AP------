@@ -179,11 +179,11 @@ window.questionBank = [
     "sourceQid": null,
     "variationType": "CONDITION",
     "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_매산고_2학기_중간_고2_미적분I_유사_plans/q04-problem.plan.json",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q04-solution.plan.json",
     "solutionImage": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q4-solution.svg",
     "solutionImageAlt": "x=0의 두 접근 화살표와 x=2의 왼쪽 접근 화살표가 각각 빈 점 (0,1), (2,2)로 다가간다. 채운 점 (0,-2), (2,1)과 차이가 보인다.",
     "solutionImageCaption": "x=0에서는 양쪽 극한이 1이지만 함수값은 -2다. x=2에서는 좌극한이 2지만 함수값은 1이고, (1,3)에서 최솟값 1을 갖는다.",
-    "solutionImageSize": "medium"
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -275,7 +275,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q6-solution.svg",
+    "solutionImageAlt": "아래로 내려갔다 다시 올라가는 포물선의 양쪽 점 A(-4,-5), B(0,-5)는 같은 높이이며 가운데 꼭짓점 C(-2,-9)에서 수평 접선을 생각할 수 있다.",
+    "solutionImageCaption": "구간 [-4,0]의 두 끝 함숫값은 -5로 같고, 중간 c=-2에서 접선의 기울기가 0이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -322,11 +327,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q07-solution.plan.json",
     "solutionImage": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q7-solution.svg",
     "solutionImageAlt": "포물선 y=x제곱-6x+11은 (3,2)에서 가장 낮고 x=1, x=5의 두 끝점에서 높이 6으로 같다.",
     "solutionImageCaption": "구간 [1,5]에서 포물선의 꼭짓점 (3,2)가 최솟값이고 양 끝 (1,6), (5,6)이 최댓값이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -701,7 +706,12 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q15-problem.svg",
+    "imageAlt": "A(-3,0), B(3,0)를 잇는 밑변 위에 O와 Q가 있고, 포물선 위의 P에서 A, B, Q를 잇는 세 선분이 그려져 있다. P에서 두 각이 같은 호 표식으로 나타난다.",
+    "imageCaption": "곡선 y=9-x^2 위의 P에서 각 APB를 둘로 나누는 PQ와 x축 위 A, O, Q, B. 그림은 허용된 값 t=5/2의 대표 경우이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q15-problem.plan.json"
   },
   {
     "id": 16,

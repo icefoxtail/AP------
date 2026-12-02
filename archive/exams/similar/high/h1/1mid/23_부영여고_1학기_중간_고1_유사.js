@@ -352,7 +352,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_부영여고_1학기_중간_고1_유사/q8-solution.svg",
+    "solutionImageAlt": "0≤x≤5에서 y=(x−2)²−6의 최솟값은 꼭짓점 −6, 최댓값은 오른쪽 끝점의 3이다.",
+    "solutionImageCaption": "0≤x≤5에서 y=(x−2)²−6의 최솟값은 꼭짓점 −6, 최댓값은 오른쪽 끝점의 3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -572,7 +577,12 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_부영여고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "정수 범위 −2≤k<2의 대표값 k=0에서 직선 y=2x는 첫 포물선과 두 점에서 만나고, 둘째 포물선과 만나지 않는다.",
+    "solutionImageCaption": "정수 범위 −2≤k<2의 대표값 k=0에서 직선 y=2x는 첫 포물선과 두 점에서 만나고, 둘째 포물선과 만나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -616,7 +626,12 @@ window.questionBank = [
     "integrationPattern": "INTERDEPENDENT",
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_부영여고_1학기_중간_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "f(1)>0에서 k>7/4, 판별식 11−4k≥0에서 k≤11/4이다. 왼쪽 경계는 열리고 오른쪽은 닫힌다.",
+    "solutionImageCaption": "f(1)>0에서 k>7/4, 판별식 11−4k≥0에서 k≤11/4이다. 왼쪽 경계는 열리고 오른쪽은 닫힌다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -660,7 +675,17 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_부영여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "P가 움직일 수 있는 a∈[0,4]에서 3a²+6b=3(a−2)²+36은 a=2에서 최솟값 36을 갖는다.",
+    "solutionImageCaption": "P가 움직일 수 있는 a∈[0,4]에서 3a²+6b=3(a−2)²+36은 a=2에서 최솟값 36을 갖는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q15-solution.plan.json",
+    "image": "assets/images/23_부영여고_1학기_중간_고1_유사/q15-problem.svg",
+    "imageAlt": "주어진 선분 A(0,8)~B(4,0) 위를 움직이는 P의 모식도이다. P의 내부 위치는 임의이며 최솟값을 주는 a값을 표시하지 않는다.",
+    "imageCaption": "주어진 선분 A(0,8)~B(4,0) 위를 움직이는 P의 모식도이다. P의 내부 위치는 임의이며 최솟값을 주는 a값을 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
@@ -706,7 +731,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_부영여고_1학기_중간_고1_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_부영여고_1학기_중간_고1_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/23_부영여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "k=6일 때 A의 가로좌표는 1+√7, B는 1−√7이고 두 수선 AC, BD가 각 삼각형의 높이이다. [AOC]−[DOB]=22.",
+    "solutionImageCaption": "k=6일 때 A의 가로좌표는 1+√7, B는 1−√7이고 두 수선 AC, BD가 각 삼각형의 높이이다. [AOC]−[DOB]=22.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -946,6 +976,11 @@ window.questionBank = [
     "integrationPattern": "CASE_BRANCH",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_부영여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "가로축의 일반 변수 x는 매개변수 k를 뜻한다. 최솟값 함수 m(k)는 k<0에서 7k, 0≤k≤6에서 −k²+7k, k>6에서 36−5k이며 수평선 10과 k=2,5에서 만난다.",
+    "solutionImageCaption": "가로축의 일반 변수 x는 매개변수 k를 뜻한다. 최솟값 함수 m(k)는 k<0에서 7k, 0≤k≤6에서 −k²+7k, k>6에서 36−5k이며 수평선 10과 k=2,5에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_부영여고_1학기_중간_고1_유사/q22-solution.plan.json"
   }
 ];

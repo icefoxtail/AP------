@@ -393,8 +393,12 @@ window.questionBank = [
     "sourceQid": 7,
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js#q7",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q07-solution.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_제일고_2학기_기말_고1_유사/q07-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q07-solution.plan.json",
+    "image": "assets/images/24_제일고_2학기_기말_고1_유사/q7-problem.svg",
+    "imageAlt": "큰 정삼각형의 세 변 중점을 연결하여 작은 정삼각형 넷으로 분할했다. 가운데는 A, 바깥쪽의 세 칸은 B·C·D이고 큰 삼각형 아래 바깥 공간에 E가 있다.",
+    "imageCaption": "변의 중점을 연결해 나눈 정삼각형 내부의 가운데 영역 A와 세 모서리 영역 B·C·D, 바깥 영역 E를 나타낸 문제 배치다. 색 배정과 경우의 수는 밝히지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 8,
@@ -970,7 +974,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js#q17",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_제일고_2학기_기말_고1_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/24_제일고_2학기_기말_고1_유사/q17-solution.svg",
+    "solutionImageAlt": "유리함수의 두 가지와 오른쪽 위로 기울어진 대칭 직선이 두 교점 A, B를 만든다. 중심 (−2,1)과 A B 사이의 선분이 표시되어 대칭성과 거리를 함께 읽을 수 있다.",
+    "solutionImageCaption": "유리함수의 중심은 (−2,1)이고 양의 기울기 대칭축은 y=x+3이다. 교점 A, B는 중심에서 각각 (±3√2, ±3√2) 떨어져 선분 AB의 길이는 12다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1231,6 +1239,10 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/24_제일고_2학기_기말_고1_기출.js#q22",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/24_제일고_2학기_기말_고1_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_제일고_2학기_기말_고1_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/24_제일고_2학기_기말_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "두 무리함수 곡선 위의 네 점 A B C D를 x=4와 x=9의 두 수직변으로 묶고, A와 C, B와 D를 직선으로 연결해 만든 사다리꼴의 내부를 연하게 표시한다. 곡선과 직선 변을 구분할 수 있다.",
+    "solutionImageCaption": "풀이로 결정된 n=4에서 A·B는 x=4, C·D는 x=9 위에 있다. 두 수직변 AB와 CD의 길이는 각각 2(√3−1), 3(√3−1)이며, 직선 변으로 이은 사다리꼴 ACDB의 넓이는 25(√3−1)/2이다.",
+    "solutionImageSize": "full"
   }
 ];

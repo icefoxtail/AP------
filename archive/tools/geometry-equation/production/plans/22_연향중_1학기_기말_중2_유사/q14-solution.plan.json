@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      3,
+      -9,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-5"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=-5x+3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=5x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3/5",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "반대 부호의 기울기",
+  "accessibilityDescription": "주어진 직선의 기울기는 -5이고 비교 직선의 기울기는 5이다. 두 직선은 평행하지 않다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y=-5x+3$이다.  \n① $y=0$이면 $x=\\dfrac{"
+    },
+    {
+      "id": "c2",
+      "condition": "두 절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "① $y=0$이면 $x=\\dfrac{3}{5}$ (참)  \n②"
+    },
+    {
+      "id": "c3",
+      "condition": "비교 직선",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "평행하지 않다. (거짓)  \n따라서 정답은 ⑤이다."
+    }
+  ],
+  "newVisualInformation": [
+    "반대 기울기와 절편을 표시한다."
+  ]
+}

@@ -888,7 +888,12 @@ window.questionBank = [
     "solutionImage": "assets/images/25_팔마고_2학기_기말_고1_유사3/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 아래로 볼록한 포물선과 점선 직선이 그려져 있고 포물선의 꼭짓점 V와 두 그래프의 교점 K가 표시되어 있으며 K 오른쪽 포물선이 강조되어 있다.",
     "solutionImageCaption": "f(x)=(x−2)²+1은 꼭짓점 V(2,1)의 포물선이고 x≥2에서 증가한다. 일대일대응이려면 정의역 x≥k가 증가하는 부분에만 있어야 하므로 k≥2이고, 치역 [f(k), ∞)가 공역 [2k, ∞)와 같아야 하므로 f(k)=2k이다. 초록 점선 y=2x와의 교점은 x=1, 5인데 k≥2인 것은 k=5이고 점 K(5,10)이다(주황 부분이 정의역 x≥5). 따라서 k=5이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/25_팔마고_2학기_기말_고1_유사3/q20-problem.svg",
+    "imageAlt": "위로 열린 포물선은 왼쪽에서 감소하다가 가장 낮은 위치를 지난 후 오른쪽에서 증가한다. 정의역의 미지 경계 k와 그 값은 그림에 표시하지 않는다.",
+    "imageCaption": "문제에 주어진 함수 f(x)=x²−4x+5의 전체 개형을 나타낸다. 정의역의 시작점 k, 공역의 경계 2k, 구해야 할 k의 값은 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_팔마고_2학기_기말_고1_유사3/q20-problem.plan.json"
   },
   {
     "id": 21,

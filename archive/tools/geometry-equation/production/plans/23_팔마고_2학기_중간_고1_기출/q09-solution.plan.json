@@ -1,0 +1,88 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "A",
+        "points": [
+          {
+            "id": "P",
+            "value": "3",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "Q",
+            "value": "5",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "a=9",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "a=25",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-5",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "5",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "GREEN"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 경계에서의 포함 관계"
+  },
+  "caption": "a=9이면 3은 열린 끝점이므로 A와 B는 서로소이고, a=25이면 5는 아직 B에 속하지 않으므로 포함 관계에는 a>25가 필요하다.",
+  "accessibilityDescription": "같은 수직선 눈금으로 집합 A의 3과 5, 열린구간 (-3,3), 열린구간 (-5,5)를 비교한다. 3과 5의 열린 끝점 여부가 경계를 결정한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A={3,5}",
+      "mappedTo": "numberLine.rows.0.points"
+    },
+    {
+      "id": "c2",
+      "condition": "자연수 $a$의 최댓값은 $m=9$이다.",
+      "mappedTo": "numberLine.rows.1.pieces.0"
+    },
+    {
+      "id": "c3",
+      "condition": "a=25일 때 5는 열린 끝점으로 제외된다",
+      "mappedTo": "numberLine.rows.2.pieces.0"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 a=4,36 예시 대신 a=9와 a=25의 정확한 열린 끝점을 대조한다.",
+    "최대 m=9와 최소 n=26이 서로 다른 경계 조건에서 나온다는 것을 보여 준다."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "POLAR_POINT", "inputs": ["O","A"], "args": {"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"60"},"turn":"CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "C", "op": "POLAR_POINT", "inputs": ["O","A"], "args": {"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"120"},"turn":"CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "D", "op": "POLAR_POINT", "inputs": ["O","A"], "args": {"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"180"},"turn":"CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "E", "op": "POLAR_POINT", "inputs": ["O","A"], "args": {"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"240"},"turn":"CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "F", "op": "POLAR_POINT", "inputs": ["O","A"], "args": {"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"300"},"turn":"CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "K", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius":{"kind":"integer","value":"4"}}, "outputType": "CIRCLE", "factRole": "GIVEN"}
+    ]
+  },
+  "coordinateCanvas": {"width": 560, "height": 500},
+  "displayPoints": ["O","A","B","C","D","E","F"],
+  "hiddenPointNames": ["O","A","B","C","D","E","F"],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": ["K"],
+  "displaySegments": [
+    {"id":"rA","refs":["O","A"]},
+    {"id":"rB","refs":["O","B"]},
+    {"id":"rC","refs":["O","C"]},
+    {"id":"rD","refs":["O","D"]},
+    {"id":"rE","refs":["O","E"]},
+    {"id":"rF","refs":["O","F"]}
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {"id":"n1","at":[2.16,1.25],"text":"1","factRole":"GIVEN"},
+      {"id":"n2","at":[0,2.5],"text":"2","factRole":"GIVEN"},
+      {"id":"n3","at":[-2.16,1.25],"text":"3","factRole":"GIVEN"},
+      {"id":"n4","at":[-2.16,-1.25],"text":"4","factRole":"GIVEN"},
+      {"id":"n5","at":[0,-2.5],"text":"5","factRole":"GIVEN"},
+      {"id":"n6","at":[2.16,-1.25],"text":"6","factRole":"GIVEN"}
+    ]
+  },
+  "sourceQuote": "원판의 각 영역에 $1$부터 $6$까지의 자연수가 각각 하나씩",
+  "caption": "같은 크기의 여섯 부채꼴에 1부터 6까지의 숫자가 하나씩 적힌 회전 원판의 예시 배치를 나타낸다.",
+  "accessibilityDescription": "원판은 중심에서 바깥 둘레까지 이어지는 여섯 반지름으로 같은 크기 여섯 영역으로 나뉘며, 각 구획에 숫자 1부터 6까지가 한 번씩 표시되어 있다. 숫자의 둘레 순서는 예시다.",
+  "sourceConditions": [
+    {"id":"equalSix", "condition":"원판은 정확히 60도씩 여섯 같은 구획으로 나뉜다.", "mappedTo":["mathPlan.nodes[2].args.angleDeg","mathPlan.nodes[3].args.angleDeg","mathPlan.nodes[4].args.angleDeg","mathPlan.nodes[5].args.angleDeg","mathPlan.nodes[6].args.angleDeg","displaySegments","displayCircles"]},
+    {"id":"numbers", "condition":"숫자 1, 2, 3, 4, 5, 6이 각각 한 영역 안에 한 번씩 들어간다.", "mappedTo":"planeMarks.textLabels"},
+    {"id":"blind", "condition":"구해야 할 확률이나 유리한 두 시행의 순서쌍은 문제 그림에 표시하지 않는다.", "mappedTo":"planeMarks.textLabels"}
+  ],
+  "newVisualInformation": ["기존 직접 연결된 6×6 주사위 표와 달리 실제 발문인 여섯 동일 부채꼴 원판을 그린다.", "6개의 영역마다 숫자 하나를 분리해서 표기하며 확률·정답·유리한 순서쌍은 표시하지 않는다."]
+}

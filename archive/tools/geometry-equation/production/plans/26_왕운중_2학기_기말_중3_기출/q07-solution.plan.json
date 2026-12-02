@@ -1,0 +1,46 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"X","op":"TRANSLATE_POINT","inputs":["O"],"args":{"dx":{"kind":"integer","value":"1"},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"k","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"expression","op":"div","args":[{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"9"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"2"}]}]},{"kind":"integer","value":"2"}]}},"outputType":"CIRCLE","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"-9","denominator":"2"},{"kind":"rational","numerator":"9","denominator":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"rational","numerator":"9","denominator":"2"},{"kind":"rational","numerator":"9","denominator":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"expression","op":"div","args":[{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"9"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"2"}]}]},{"kind":"integer","value":"2"}]},"angleDeg":{"kind":"integer","value":"270"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"D","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"expression","op":"div","args":[{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"9"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"2"}]}]},{"kind":"integer","value":"2"}]},"angleDeg":{"kind":"integer","value":"90"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "axisTickValues":{"x":[],"y":[]},
+  "displayLines":[],
+  "displayCircles":["k"],
+  "displaySegments":[
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sAC","refs":["A","C"]},
+    {"id":"sBC","refs":["B","C"]},
+    {"id":"sOA","refs":["O","A"]},
+    {"id":"sOB","refs":["O","B"]},
+    {"id":"sCD","refs":["C","D"],"dashed":true}
+  ],
+  "displayPoints":["O","A","B","C","D"],
+  "hiddenPointNames":["O","A","B","C","D"],
+  "hiddenPointStyle":"NONE",
+  "rightAngles":[{"id":"rO","refs":["A","O","B"]}],
+  "planeMarks":{
+    "angles":[{"id":"aAudience","refs":["A","C","B"],"value":45,"label":"45","style":"ARC","factRole":"GIVEN"}],
+    "dimensions":[{"id":"dStage","from":"A","to":"B","label":"9","unit":"m","side":"ABOVE","style":"CURVE","factRole":"GIVEN"}],
+    "facts":[{"kind":"ON_CIRCLE","circle":"k","points":["A","B","C","D"]}]
+  },
+  "coordinateCanvas":{"width":480,"height":420},
+  "caption":"무대 길이 9m가 중심각 90°의 빗변이다. 반지름 r에 대해 2r²=81, 지름은 9√2m이다.",
+  "accessibilityDescription":"원형 극장의 원에서 길이 9미터인 무대의 두 끝을 원주 위의 관객 자리에서 바라보는 각이 45도다. 중심에서 무대 양 끝으로 이은 두 반지름은 직각이고 지름은 무대의 2배가 아닌 9루트2미터가 된다.",
+  "sourceQuote":"무대의 길이가 $9\\rm\\,m$인 원형 극장",
+  "sourceConditions":[
+    {"id":"c1","condition":"원의 현인 무대 길이 9m","mappedTo":["sAB","dStage"]},
+    {"id":"c2","condition":"무대 양 끝을 보는 원주각 45°","mappedTo":["sAC","sBC","aAudience"]},
+    {"id":"c3","condition":"그 호의 중심각 90° 및 직각삼각형","mappedTo":["sOA","sOB","rO"]}
+  ],
+  "newVisualInformation":["중심과 무대 양 끝을 이어 만든 직각삼각형","지름의 위치를 점선으로 안내"]
+}

@@ -1,0 +1,322 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "X",
+    "Q",
+    "P",
+    "A",
+    "B"
+  ],
+  "displayCircles": [
+    "circ"
+  ],
+  "displayLines": [],
+  "displaySegments": [
+    {
+      "id": "OQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "PQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    },
+    {
+      "id": "OA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "OB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "PA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "PB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    },
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "tA",
+      "refs": [
+        "O",
+        "A",
+        "P"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "tB",
+      "refs": [
+        "O",
+        "B",
+        "P"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "majorAB",
+        "circle": "circ",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "color": "BLUE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "r6",
+        "ownerSegment": "OA",
+        "text": "6",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "d6",
+        "ownerSegment": "PQ",
+        "text": "6",
+        "unit": "cm",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "op12",
+        "ownerSegment": "OP",
+        "text": "12",
+        "unit": "cm",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aAOP",
+        "refs": [
+          "A",
+          "O",
+          "P"
+        ],
+        "value": 60,
+        "label": "60",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBOP",
+        "refs": [
+          "B",
+          "O",
+          "P"
+        ],
+        "value": 60,
+        "label": "60",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "hiddenPointNames": [
+    "X"
+  ],
+  "hiddenPointStyle": "NONE",
+  "caption": "반지름 6 cm인 원에 원 밖의 점 P에서 그은 두 접선 PA, PB와 원을 감싸는 큰 호 AB를 표시한 단면 그림이다. 원 가장자리 Q에서 P까지의 최단 거리는 6 cm이다. 풀이 확인: ∠AOB의 작은 중심각 120°와 큰 호 240°, 실의 길이 12√3+8π cm.",
+  "accessibilityDescription": "점 P가 원의 오른쪽에 있으며 접선 PA, PB는 각각 위아래의 접점 A, B에서 반지름 OA, OB와 수직이다. 실은 두 접선과 A에서 B까지 왼쪽을 지나는 큰 호를 따라 놓인다. 풀이 단계의 결론은 ∠AOB의 작은 중심각 120°와 큰 호 240°, 실의 길이 12√3+8π cm이다.",
+  "newVisualInformation": [
+    "반지름 6 cm와 최단 거리 6 cm에서 얻는 OP 12 cm",
+    "두 접선의 직각과 원을 감싼 큰 호 AB",
+    "두 60도 중심각과 남은 큰 호 240도",
+    "풀이에서 검산한 관계: ∠AOB의 작은 중심각 120°와 큰 호 240°, 실의 길이 12√3+8π cm"
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem-source",
+      "condition": "밑면인 원의 반지름의 길이가 $6\\rm,cm$인 원기둥을 실로 감아 점 $P$에서 팽팽하게 들어 올렸다. 점 $P$와 원기둥 밑면의 최단 거리가 $6\\rm,cm$일 때, 실 전체의 길이는?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution-derivation",
+      "condition": "단면인 원의 중심을 $O$, 실이 원에 닿는 두 접점을 각각 $A, B$라 하자. 원의 반지름은 $6\\rm,cm$이고 점 $P$에서 원까지의 최단 거리가 $6\\rm,cm$이므로 $$\\overline{OP} = 6 + 6 = 12\\rm,cm$$ 접점에서 반지름과 접선은 수직이므로 $\\angle OAP = 90^\\circ$이다. 직각삼각형 $OAP$에서 $$\\overline{OA} : \\overline{OP} = 6 : 12 = 1 : 2$$ 따라서 $\\angle AOP = 60^\\circ$이고, 피타고라스 정리에 의하여 $$\\overline{PA} = \\sqrt{12^2 - 6^2} = \\sqrt{144 - 36} = \\sqrt{108} = 6\\sqrt{3}\\rm,cm$$ 마찬가지로 $\\overline{PB} = 6\\sqrt{3}\\rm,cm$이다. 작은 중심각은 $\\angle AOB = 2 \\times 60^\\circ = 120^\\circ$이므로 실이 원을 감싸는 큰 호의 중심각은 $$360^\\circ - 120^\\circ = 240^\\circ$$ 반지름이 $6\\rm,cm$인 원의 둘레는 $2\\pi \\times 6 = 12\\pi\\rm,cm$이므로 큰 호의 길이는 $$12\\pi \\times \\dfrac{240^\\circ}{360^\\circ} = 12\\pi \\times \\dfrac{2}{3} = 8\\pi\\rm,cm$$ 따라서 실 전체의 길이는 $$\\overline{PA} + \\overline{PB} + (\\text{큰 호}) = 6\\sqrt{3} + 6\\sqrt{3} + 8\\pi = (12\\sqrt{3} + 8\\pi)\\rm,cm$$",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    }
+  ],
+  "sourceQuote": "단면인 원의 중심을 $O$, 실이 원에 닿는 두 접점을 각각"
+}

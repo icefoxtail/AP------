@@ -1027,7 +1027,11 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_순천고_1학기_기말_고1_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_순천고_1학기_기말_고1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "원 안에 꼭짓점 네 개가 놓인 직사각형. 가로 120, 세로 50, 대각선 130 및 두 직각 표식이 보인다.",
+    "solutionImageCaption": "직사각형의 변이 120, 50이고 대각선이 원의 지름 130인 관계를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

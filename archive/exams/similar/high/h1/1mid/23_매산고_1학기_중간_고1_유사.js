@@ -319,7 +319,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-13-QUADRATIC_GRAPH",
     "subUnit": "이차함수의 그래프",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/23_매산고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "k=2일 때 첫 포물선은 x축과 A(1,0), B(3,0)에서 만나고 둘째 포물선은 T(4,0)에서 접한다.",
+    "solutionImageCaption": "k=2일 때 첫 포물선은 x축과 A(1,0), B(3,0)에서 만나고 둘째 포물선은 T(4,0)에서 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산고_1학기_중간_고1_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -539,6 +544,11 @@ window.questionBank = [
     "subUnitKey": "H15-SA-13-QUADRATIC_APPLICATION",
     "subUnit": "이차함수의 활용",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/23_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "t=8/3에서 C(8/3,32/9)의 접선 기울기는 −4/3이며, [ABO]=512/27, [ACD]=128/27로 넓이 비가 4이다.",
+    "solutionImageCaption": "t=8/3에서 C(8/3,32/9)의 접선 기울기는 −4/3이며, [ABO]=512/27, [ACD]=128/27로 넓이 비가 4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산고_1학기_중간_고1_유사/q20-solution-first.plan.json"
   }
 ];

@@ -1,0 +1,209 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "0" },
+            { "kind": "integer", "value": "0" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "TRANSLATE_POINT",
+        "inputs": ["R"],
+        "args": {
+          "dx": { "kind": "integer", "value": "1" },
+          "dy": { "kind": "integer", "value": "0" }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kRight",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": ["R"],
+        "args": { "radius": { "kind": "integer", "value": "6" } },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": ["R", "X"],
+        "args": {
+          "length": { "kind": "integer", "value": "6" },
+          "angleDeg": { "kind": "integer", "value": "45" },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": ["R", "X"],
+        "args": {
+          "length": { "kind": "integer", "value": "6" },
+          "angleDeg": { "kind": "integer", "value": "135" },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "POLAR_POINT",
+        "inputs": ["R", "X"],
+        "args": {
+          "length": { "kind": "integer", "value": "6" },
+          "angleDeg": { "kind": "integer", "value": "205" },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": ["R", "X"],
+        "args": {
+          "length": { "kind": "integer", "value": "6" },
+          "angleDeg": { "kind": "integer", "value": "305" },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lPQ",
+        "op": "LINE_THROUGH",
+        "inputs": ["P", "Q"],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "LINE_REFLECTION",
+        "inputs": ["R", "lPQ"],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kLeft",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": ["O"],
+        "args": { "radius": { "kind": "integer", "value": "6" } },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lPD",
+        "op": "LINE_THROUGH",
+        "inputs": ["P", "D"],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "setA",
+        "op": "INTERSECTION",
+        "inputs": ["lPD", "kLeft"],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SELECT_POINT",
+        "inputs": ["setA"],
+        "args": {},
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": ["O", "Q"],
+          "sign": -1
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lQC",
+        "op": "LINE_THROUGH",
+        "inputs": ["Q", "C"],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "setB",
+        "op": "INTERSECTION",
+        "inputs": ["lQC", "kLeft"],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "SELECT_POINT",
+        "inputs": ["setB"],
+        "args": {},
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": ["O", "P"],
+          "sign": 1
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "axisTickValues": { "x": [], "y": [] },
+  "displayLines": [],
+  "displayCircles": ["kLeft", "kRight"],
+  "displaySegments": [
+    { "id": "sAD", "refs": ["A", "D"] },
+    { "id": "sBC", "refs": ["B", "C"] },
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sPQ", "refs": ["P", "Q"] },
+    { "id": "sDC", "refs": ["D", "C"] }
+  ],
+  "displayPoints": ["O", "R", "A", "B", "P", "Q", "C", "D"],
+  "pointNames": { "R": "O'" },
+  "planeMarks": {
+    "angles": [
+      { "id": "aD", "refs": ["P", "D", "C"], "value": 85, "label": "85", "style": "ARC", "factRole": "GIVEN" },
+      { "id": "aC", "refs": ["D", "C", "Q"], "value": 80, "label": "80", "style": "ARC", "factRole": "GIVEN" },
+      { "id": "aX", "refs": ["P", "A", "B"], "value": 95, "label": "x", "style": "ARC", "factRole": "CONCLUSION" },
+      { "id": "aY", "refs": ["A", "B", "Q"], "value": 100, "label": "y", "style": "ARC", "factRole": "CONCLUSION" }
+    ]
+  },
+  "coordinateCanvas": { "width": 640, "height": 470 },
+  "caption": "두 원이 P, Q에서 만나고 A–P–D와 B–Q–C가 각각 일직선이다. 원에 내접하는 사각형의 맞은각으로 x=95°, y=100°를 얻는다.",
+  "accessibilityDescription": "두 원이 P와 Q에서 겹친다. 왼쪽 원에는 A,P,Q,B가, 오른쪽 원에는 P,D,C,Q가 놓이고 A,P,D 및 B,Q,C가 일직선이다. D의 각은 85도, C의 각은 80도이다.",
+  "sourceQuote": "다음 그림에서 $\\angle x+\\angle y$의 값은?",
+  "sourceConditions": [
+    { "id": "c1", "condition": "두 원이 서로 다른 두 점 P와 Q에서 만남", "mappedTo": ["kLeft", "kRight", "sPQ"] },
+    { "id": "c2", "condition": "A, P, D가 한 직선 위에 있음", "mappedTo": ["lPD", "sAD"] },
+    { "id": "c3", "condition": "B, Q, C가 한 직선 위에 있음", "mappedTo": ["lQC", "sBC"] },
+    { "id": "c4", "condition": "오른쪽 원의 원주각 D=85도, C=80도", "mappedTo": ["aD", "aC"] }
+  ],
+  "newVisualInformation": [
+    "공통현 PQ에 대한 원의 중심 대칭 작도로 두 원의 정확한 교점 P,Q를 유지",
+    "내접사각형 APQB에서 x=95도, y=100도, 합 195도 도출"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -4,
+      6
+    ],
+    "curves": [
+      {
+        "id": "representative",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=x+1",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1"
+      ],
+      "y": [
+        "1"
+      ]
+    }
+  },
+  "caption": "a=1,b=-1인 부호 대표 예: 1·2·3사분면을 지나는 양의 기울기와 양의 y절편",
+  "accessibilityDescription": "대표 직선 y=x+1은 1,2,3사분면을 지나고 y절편 1, x절편 -1을 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "sign",
+      "condition": "주어진 직선 ax+by+1=0은 1·2·3사분면을 지난다.",
+      "sourceQuote": "일차방정식 $ax + by + 1 = 0$의 그래프가 제$1, ",
+      "mappedTo": "graphPlan.curves[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "원문에 특정 계수가 없으므로 a=1,b=-1을 부호를 설명하는 대표 예로 택하고 세 사분면 통과와 양의 y절편을 보인다."
+  ]
+}

@@ -626,7 +626,12 @@ window.questionBank = [
       "sourcePdfFile": "2019_순여고1_1중간.pdf",
       "sourcePdfSha256": "417CB9B02CD9D94EF32F999032BE6D156F74555FF36166CAC685111D9436145E",
       "sourcePage": 3
-    }
+    },
+    "solutionImage": "assets/images/19_순천여고_1학기_중간_고1_기출/q12-solution.svg",
+    "solutionImageAlt": "1과 6을 포함한 닫힌 구간 안에 자연수 1, 2, 3, 4, 5, 6 여섯 개를 표시한 수직선이다.",
+    "solutionImageCaption": "판별식 D=24-4k≥0에서 k≤6이다. 자연수 조건을 함께 적용하면 k=1,2,3,4,5,6으로 모두 여섯 개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_순천여고_1학기_중간_고1_기출/q12-solution.plan.json"
   },
   {
     "questionType": "객관식",

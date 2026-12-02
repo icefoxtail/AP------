@@ -1,0 +1,138 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "8",
+          "0",
+          "-1"
+        ]
+      },
+      {
+        "coefficients": [
+          "7"
+        ]
+      },
+      {
+        "coefficients": [
+          "-1",
+          "4"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "7"
+      },
+      {
+        "x": "2",
+        "y": "7"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      3
+    ],
+    "viewport": [
+      -3,
+      4,
+      -1,
+      13
+    ],
+    "functionName": "g",
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": 7
+      },
+      {
+        "id": "B",
+        "x": 2,
+        "y": 7
+      },
+      {
+        "id": "C",
+        "x": 0,
+        "y": 7
+      },
+      {
+        "id": "D",
+        "x": 3,
+        "y": 11
+      }
+    ],
+    "regions": [
+      {
+        "id": "S1",
+        "upper": "f",
+        "lower": "axis",
+        "from": "-1",
+        "to": "0",
+        "fill": "LIGHT",
+        "label": "7"
+      },
+      {
+        "id": "S2",
+        "upper": "f",
+        "lower": "axis",
+        "from": "0",
+        "to": "2",
+        "fill": "MEDIUM",
+        "label": "14"
+      },
+      {
+        "id": "S3",
+        "upper": "f",
+        "lower": "axis",
+        "from": "2",
+        "to": "3",
+        "fill": "LIGHT",
+        "label": "9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        0,
+        2,
+        3
+      ],
+      "y": [
+        7,
+        11
+      ]
+    }
+  },
+  "caption": "g(x)=f'(x)의 연결점과 적분 구간",
+  "accessibilityDescription": "도함수의 두 연결점과 세 구간의 양의 넓이를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "연속 조건에서 a=7, b=8이므로 도함수는 8−x², 7, 4x−1로 연결된다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.breakpoints",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "−1부터 0까지 넓이 7, 0부터 2까지 14, 2부터 3까지 9이다.",
+      "mappedTo": [
+        "graphPlan.regions",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "f(-1)=2−7, f(3)=2+14+9를 부호 있는 넓이로 비교한다."
+  ],
+  "sourceQuote": "미분가능한 함수 $f(x)$의 도함수가 연속이고 $f'(x)=\\beg"
+}

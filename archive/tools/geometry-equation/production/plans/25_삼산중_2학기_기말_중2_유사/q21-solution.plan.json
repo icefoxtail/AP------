@@ -1,0 +1,23 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "EXPR",
+    "cellExpr": "2x+y",
+    "colVar": "x",
+    "rowVar": "y",
+    "highlight": { "expr": "2x+y", "cmp": "<", "value": 9 }
+  },
+  "caption": "주사위 눈 x, y에 대하여 2x+y<9인 순서쌍 12개를 강조한 표",
+  "accessibilityDescription": "서로 다른 두 주사위의 x와 y가 각각 1부터 6인 36칸 표에서 2x+y가 9보다 작은 열두 칸을 강조한다.",
+  "sourceConditions": [
+    { "id": "dice_xy", "condition": "서로 다른 두 주사위의 눈 x, y", "mappedTo": "chart.colVar" },
+    { "id": "dice_expression", "condition": "2x+y", "mappedTo": "chart.cellExpr" },
+    { "id": "dice_inequality", "condition": "2x+y<9", "mappedTo": "chart.highlight" }
+  ],
+  "newVisualInformation": [
+    "x를 1부터 6까지 놓고 가능한 y의 수가 6, 4, 2, 0, 0, 0으로 달라짐을 격자에서 읽을 수 있다.",
+    "전체 36칸과 조건을 만족하는 12칸을 구별하여 확률 1/3의 근거를 보인다."
+  ]
+}

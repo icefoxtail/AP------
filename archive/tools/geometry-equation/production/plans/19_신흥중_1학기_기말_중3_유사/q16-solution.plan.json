@@ -1,0 +1,69 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "caseUp",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x^2-2"
+      },
+      {
+        "id": "caseDown",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-x^2+2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: m,n의 부호가 반대인 두 독립 대표 사례가 모두 네 사분면을 지난다.",
+  "accessibilityDescription": "두 그림은 합성함수가 아니라 각각의 독립된 가능 사례",
+  "sourceQuote": "이차함수 $y = mx^2 + n$의 그래프가 모든 사분면을 지난다고 한다.",
+  "sourceConditions": [
+    {
+      "id": "case1",
+      "condition": "m>0,n<0의 예 y=x²-2",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "case2",
+      "condition": "m<0,n>0의 예 y=-x²+2",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 그림은 합성함수가 아니라 각각의 독립된 가능 사례"
+  ]
+}

@@ -537,7 +537,12 @@ window.questionBank = [
     "solutionImage": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 제2사분면의 직각삼각형에서 수평변 길이 5, 수직변 12, 빗변 13과 직각 표식을 보인다.",
     "solutionImageCaption": "P(-5,12)에서 x축에 수선을 내리면 5-12-13 직각삼각형이 되어 사인·코사인·탄젠트의 부호와 크기를 읽을 수 있다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q12-problem.svg",
+    "imageAlt": "좌표축에서 원점과 제2사분면의 P(-5,12)를 잇는 선분이 그려져 있다.",
+    "imageCaption": "원점 O에서 제2사분면의 주어진 점 P(-5,12)로 향하는 동경 OP.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고2_수학I_유사/q12-problem.plan.json"
   },
   {
     "id": 13,

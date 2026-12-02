@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["1", "-4", "1"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-1, 5], "viewport": [-1.5, 5.5, -5, 8],
+    "requiredPoints": [{"id": "V", "x": 2, "y": -3}, {"id": "C", "x": 0, "y": 1}],
+    "axisTickValues": {"x": [2], "y": [-3, 1]}
+  },
+  "caption": "해설: a=1이므로 (x-2)²-3=x²-4x+1.",
+  "accessibilityDescription": "꼭짓점 (2,-3)에서 왼쪽으로 2만큼 이동한 y절편 높이가 1이므로 이차항 계수는 1이다.",
+  "sourceQuote": "$y = ax^2 + bx + c$의 꼴로 나타내시오",
+  "sourceConditions": [
+    {"id": "vertex", "condition": "V=(2,-3)", "mappedTo": ["graphPlan.requiredPoints[0]"]},
+    {"id": "intercept", "condition": "C=(0,1) → a=1", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.coefficients"]}
+  ],
+  "newVisualInformation": ["꼭짓점형의 계수가 y절편과 연결되는 시각적 근거"]
+}

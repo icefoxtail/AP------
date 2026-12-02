@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -5,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=x/2-3",
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "4"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "label": "y=4x+3",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "주어진 두 일차함수와 좌표축",
+  "accessibilityDescription": "문제에 제시된 y=x/2-3, y=4x+3 두 직선만 그렸다. 구하는 직선과 기울기 또는 도출한 절편 좌표는 표시하지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "첫째 직선은 y=x/2-3이다.",
+      "sourceQuote": "일차함수 $y = \\frac{1}{2}x - 3$의 그래프와 $",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "h",
+      "condition": "둘째 직선은 y=4x+3이다.",
+      "sourceQuote": "일차함수 $y = \\frac{1}{2}x - 3$의 그래프와 $",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 직선과 x축·y축의 교차 관계만 보인다. 정답 직선·그 기울기·유도 좌표 라벨은 없다."
+  ]
+}

@@ -1,0 +1,3423 @@
+{
+  "sourceArchiveFile": "similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사.js",
+  "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+  "reviewStatus": "review_required",
+  "notes": [
+    "24문항 의미 4-slot 및 변형·결정 단계 작성. compact dictionary ID, UID, PT/TPL/RPM ACTIVE 및 2022 바인딩은 미확정.",
+    "독립검수 및 전체 지정 필독 확인 미완료. 원본은 첨부 5쪽이며 sourceQid 인쇄순번만 임시 연결됨.",
+    "ADVANCED_CANDIDATE 4문항, CONFIRMATION_CANDIDATE 20문항은 작성자 후보 분류이며 원본 난도 비교 독립검수 필요.",
+    "2026-12-02: 24문항 의미 4-slot 발문/해설 대조 완료. 숫자 용어 ID, 인용, QBODY/QFULL, UID 결속 및 공식 compact validator는 미완료.",
+    "2026-12-02: 현재 ACTIVE 레지스트리 및 2022 중2 RPM 직접 판정 후보 24개를 finalContentReview에 추가. 14개 정확한 바인딩 후보, 10개 EVIDENCE_DEBT. 이 상태는 정식 등록 승인 아님.",
+    "2026-12-02 후속: 24문항 기존 ACTIVE PT/TPL 및 parent 대조 완료. 정확한 legacy binding 14, canonical parent 기준 기존 binding 후보 4, add-only 2022 binding 요청 후보 6. 신규 PT/TPL 키를 불필요하게 만들지 않음.",
+    "4-slot stage-local 원문 인용/사전 ID/유사 UID/QBODY/QFULL 24문항 작성. 공식 validator V8 in-memory FAIL 0, WARN 1; compact import 및 독립 승인 미실행.",
+    "원본 준비 문서의 순번·배점 24/24 대조. 원본 사진 및 JS 실물 미확인, q20 동일 계산 구조 변형 확인 필요. 원본 sourceUid 확정 금지.",
+    "2026-12-02 후속: 원본 브랜치 JS 실물 24/24 번호·점수·형식·과정 대응 및 q20 목표 사건 반전 확인. 원본/유사 UID·원본 QBODY 후보 결속 24/24. 실제 identity 등록 및 원본 사진 검수와 구분.",
+    "공식 grade-binding planner 및 register-type-judgment의 registryChanges 검증 함수 V8 실행: 신규 바인딩 3, pack scope 1, 기존 중복 0. 공식 compactItem 24/24 투영; 운영 compact import 및 등록기 dry-run 미실행. 기존 JS/plan 보존."
+  ],
+  "items": [
+    {
+      "ordinal": 1,
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 삼각형의 세 변 길이"
+        ],
+        "goal": [
+          "대응 꼭짓점 순서와 닮음 판정"
+        ],
+        "method": [
+          "세 쌍의 대응변 비를 계산하고 SSS 닮음"
+        ],
+        "condition": [
+          "대응 순서 보존"
+        ]
+      },
+      "decisiveMethod": "세 쌍의 대응변 비를 계산하고 SSS 닮음",
+      "variationAxis": "공통변이 있는 배치에서 독립된 두 삼각형으로 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "두 삼각형 ABC와 DEF에서 AB=10cm, AC=12cm, BC=13cm이고 ",
+        "solution": "AB:EF=10:15=2:3이다.\nAC:ED=12:18=2:3이다.\nBC:FD=1"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_e9774eda5127872077f0a9ec376f8e6b5e47ad244daaa8ea2a3a1bf9dbab8374"
+    },
+    {
+      "ordinal": 2,
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 쌍의 평행선, AF와 EF"
+        ],
+        "goal": [
+          "FC 길이"
+        ],
+        "method": [
+          "AE를 구하고 두 닮음비로 AC 역산"
+        ],
+        "condition": [
+          "A,E,F,C 순서"
+        ]
+      },
+      "decisiveMethod": "AE를 구하고 두 닮음비로 AC 역산",
+      "variationAxis": "원본의 목표 EF에서 FC로 전환",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "△ABC의 변 AB 위에 D, 변 AC 위에 E와 F가 A, E, F, C 순으로",
+        "solution": "AE=12−4=8cm이다.\n△ADE∽△ABF이므로 AD:AB=AE:AF=8:12="
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_f176b3fd8a12b0a66c2fa7e309a76ff74297ec9d746dfeb6ec05790e2ad25657"
+    },
+    {
+      "ordinal": 3,
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "직각삼각형, 빗변과 투영 선분"
+        ],
+        "goal": [
+          "직각변 AB 길이"
+        ],
+        "method": [
+          "AA 닮음으로 AB²=BD·BC"
+        ],
+        "condition": [
+          "수선의 발 D"
+        ]
+      },
+      "decisiveMethod": "AA 닮음으로 AB²=BD·BC",
+      "variationAxis": "구하는 투영에서 직각변 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "∠A=90°인 △ABC에서 A에서 빗변 BC에 내린 수선의 발을 D라 한다. BD",
+        "solution": "△ABD와 △CBA는 ∠B를 공유하고 각각 직각을 가진다.\n따라서 △ABD∽△CB"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_97fa05524d8d6637fa910dff5482a44ce0855ec85629806aa4a87162931a495c"
+    },
+    {
+      "ordinal": 4,
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "세 평행선, 전체와 일부 구간"
+        ],
+        "goal": [
+          "둘째 직선의 아래 구간 길이"
+        ],
+        "method": [
+          "전체에서 부분을 빼고 대응비 이용"
+        ],
+        "condition": [
+          "평행선과 대응 순서"
+        ]
+      },
+      "decisiveMethod": "전체에서 부분을 빼고 대응비 이용",
+      "variationAxis": "위 구간 대신 아래 구간 목표",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "세 평행선 l, m, n을 두 직선이 차례대로 가로지른다. 첫째 직선에서 l과 n",
+        "solution": "첫째 직선에서 l과 m 사이는 15−6=9cm이다.\n두 직선에서 평행선 사이의 대"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_e57dda1cfb703e61a96419be9433319a765a4c369e9adb0c762f03b42d216fd5"
+    },
+    {
+      "ordinal": 5,
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "삼각형 중점, 무게중심, 평행선, GH"
+        ],
+        "goal": [
+          "EF 길이"
+        ],
+        "method": [
+          "무게중심 2:3 비와 중점 연결"
+        ],
+        "condition": [
+          "D,E 중점, H,F 교점"
+        ]
+      },
+      "decisiveMethod": "무게중심 2:3 비와 중점 연결",
+      "variationAxis": "원본 EF→GH 방향을 반대로",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "△ABC에서 BC, CA의 중점을 각각 D, E라 하고 AD와 BE의 교점을 G라",
+        "solution": "G는 무게중심이므로 AG:AD=2:3이다.\n△AGH∽△ADB이므로 GH:DB=2:"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_857e839fa9dccc754f6d942f165ab95947c6559033fb1ba3bf454c21e84959f0"
+    },
+    {
+      "ordinal": 6,
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "세 중점, 큰 둘레, 중점 삼각형 두 변"
+        ],
+        "goal": [
+          "원래 삼각형의 한 변"
+        ],
+        "method": [
+          "작은 둘레를 반으로 구해 나머지 변 역산"
+        ],
+        "condition": [
+          "중점 연결 정리"
+        ]
+      },
+      "decisiveMethod": "작은 둘레를 반으로 구해 나머지 변 역산",
+      "variationAxis": "둘레 전체에서 개별 변으로 목표 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "△ABC의 세 변 AB, BC, CA의 중점을 각각 D, E, F라 한다. △AB",
+        "solution": "중점 연결 정리에 따라 △DEF의 둘레는 △ABC 둘레의 절반이다.\nDE+DF+E"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_b9defaa38db386889d939cf0c73cff1c4ffeb183576374727bedb391141a4f08"
+    },
+    {
+      "ordinal": 7,
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "평행사변형과 두 중점, AEF 넓이"
+        ],
+        "goal": [
+          "DNF 넓이"
+        ],
+        "method": [
+          "대각선 등분과 공유 밑변의 높이비"
+        ],
+        "condition": [
+          "중점, 평행"
+        ]
+      },
+      "decisiveMethod": "대각선 등분과 공유 밑변의 높이비",
+      "variationAxis": "주어진 영역과 목표 역전",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "평행사변형 ABCD에서 BC, CD의 중점을 각각 M, N이라 한다. 대각선 BD",
+        "solution": "BM∥AD, BM:AD=1:2이므로 △BME∽△DAE에서 BE:ED=1:2이다.\n"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_b393b893afcd5a11c301bc3321aade428ed38f8aeb4fb77414c9650c20ffaa65"
+    },
+    {
+      "ordinal": 8,
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "원 위 세 점, 지름 중점, 무게중심과 길이"
+        ],
+        "goal": [
+          "AC 길이"
+        ],
+        "method": [
+          "중선 길이→반지름→이등변 각→피타고라스"
+        ],
+        "condition": [
+          "원 위 점, G 무게중심"
+        ]
+      },
+      "decisiveMethod": "중선 길이→반지름→이등변 각→피타고라스",
+      "variationAxis": "반지름과 무게중심으로 현 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "원의 지름 AB의 중점을 O라 하고 원 위에서 A, B와 다른 점 C를 잡는다. ",
+        "solution": "O는 AB의 중점이므로 CO는 중선이다.\n무게중심에서 CG:GO=2:1이므로 CO"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_975cb48f31805628faabd617139eb4f417392f74800a91eccf0e71230a58d02a"
+    },
+    {
+      "ordinal": 9,
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "연속 무게중심과 AGB 넓이"
+        ],
+        "goal": [
+          "HBC 넓이"
+        ],
+        "method": [
+          "무게중심의 3등분 넓이 관계 두 차례 적용"
+        ],
+        "condition": [
+          "G와 H의 소속 삼각형 구별"
+        ]
+      },
+      "decisiveMethod": "무게중심의 3등분 넓이 관계 두 차례 적용",
+      "variationAxis": "주어진 넓이와 목표 역전",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "△ABC의 무게중심을 G, △GBC의 무게중심을 H라 한다. △AGB의 넓이가 2",
+        "solution": "삼각형의 무게중심과 세 꼭짓점을 연결하면 넓이가 같은 세 삼각형이 생긴다.\n따라서"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_c706b793eeceb70e73aeb164f73454dfbd040b389411f5095572ef2a356d7b71"
+    },
+    {
+      "ordinal": 10,
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "직각삼각형의 변 위 정사각형, 둘레와 넓이"
+        ],
+        "goal": [
+          "나머지 정사각형 넓이"
+        ],
+        "method": [
+          "둘레→한 변→피타고라스 제곱 관계"
+        ],
+        "condition": [
+          "∠C 직각, 제곱 단위"
+        ]
+      },
+      "decisiveMethod": "둘레→한 변→피타고라스 제곱 관계",
+      "variationAxis": "넓이에서 둘레가 아닌 둘레에서 넓이",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "∠C=90°인 △ABC의 각 변을 한 변으로 하는 정사각형을 삼각형 바깥에 그렸다",
+        "solution": "AB=28÷4=7cm이다.\nAB 위 정사각형의 넓이는 7²=49cm²이다.\n피타고"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_a7258290a753febc013fd095774956b584096e1db65cbe3466454d9747b66aa2"
+    },
+    {
+      "ordinal": 11,
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 정사각형의 변과 일직선 배치"
+        ],
+        "goal": [
+          "AE 길이"
+        ],
+        "method": [
+          "BE 합과 피타고라스 정리"
+        ],
+        "condition": [
+          "B,C,E 순서 및 직각"
+        ]
+      },
+      "decisiveMethod": "BE 합과 피타고라스 정리",
+      "variationAxis": "빗변을 직접 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "정사각형 ABCD와 CEFG의 한 변의 길이가 각각 12cm, 4cm이다. B,C",
+        "solution": "AB=BC=12cm이고 CE=4cm이다.\nBE=12+4=16cm이다.\nAB⊥BE이"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_7fe4f8fb42c653bc41ead49bb06956485f34f126bcb4fe200c627965281f1f2d"
+    },
+    {
+      "ordinal": 12,
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "한 변 15, 두 변 조합"
+        ],
+        "goal": [
+          "15가 직각변인 조합"
+        ],
+        "method": [
+          "피타고라스 조건과 빗변 위치 확인"
+        ],
+        "condition": [
+          "15는 빗변 아님"
+        ]
+      },
+      "decisiveMethod": "피타고라스 조건과 빗변 위치 확인",
+      "variationAxis": "성립 불가능 판정에서 직각변 조건 판정",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "한 변의 길이가 15cm인 직각삼각형을 만들려고 한다. 15cm인 변이 직각을 끼",
+        "solution": "15cm인 변이 직각변이어야 하므로 다른 변 하나가 빗변이어야 한다.\n① 15²+"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_9b725fd6d7bde0c8bb6529ab9fb17daa7bf4660cce2dcb36551938a48ed6c0cc"
+    },
+    {
+      "ordinal": 13,
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "세 음료 분류의 개수"
+        ],
+        "goal": [
+          "과일음료가 아닌 선택 수"
+        ],
+        "method": [
+          "겹치지 않는 두 분류를 더함"
+        ],
+        "condition": [
+          "한 병 선택"
+        ]
+      },
+      "decisiveMethod": "겹치지 않는 두 분류를 더함",
+      "variationAxis": "직접 분류에서 제외 분류",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 1,
+      "sourceEvidence": {
+        "content": "매점에 탄산음료 4종류, 차 음료 6종류, 과일음료 7종류가 한 종류씩 준비되어 ",
+        "solution": "과일음료가 아닌 것은 탄산음료 또는 차 음료이다.\n두 종류의 분류는 겹치지 않는다"
+      },
+      "keyResolutionStatus": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa"
+    },
+    {
+      "ordinal": 14,
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "4와 6의 배수, 1~60"
+        ],
+        "goal": [
+          "정확히 한 조건을 만족하는 개수"
+        ],
+        "method": [
+          "공통 배수를 두 분류에서 각각 제거"
+        ],
+        "condition": [
+          "중복 제외"
+        ]
+      },
+      "decisiveMethod": "공통 배수를 두 분류에서 각각 제거",
+      "variationAxis": "합집합에서 정확히 하나 조건으로 변형",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "1부터 60까지의 자연수 중에서 4의 배수와 6의 배수 중 정확히 한 조건만 만족",
+        "solution": "4의 배수는 15개이고 6의 배수는 10개이다.\n두 조건을 모두 만족하는 수는 1"
+      },
+      "keyResolutionStatus": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04"
+    },
+    {
+      "ordinal": 15,
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "서로 다른 숫자 카드, 두 자리 홀수"
+        ],
+        "goal": [
+          "가능한 자연수 개수"
+        ],
+        "method": [
+          "일의 자리 먼저 결정, 십의 자리 0과 중복 제외"
+        ],
+        "condition": [
+          "0은 첫자리 불가, 카드 재사용 불가"
+        ]
+      },
+      "decisiveMethod": "일의 자리 먼저 결정, 십의 자리 0과 중복 제외",
+      "variationAxis": "짝수에서 홀수로 변경, 일의 자리 0 경우 제거",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "0부터 6까지 서로 다른 숫자가 적힌 일곱 장의 카드에서 두 장을 골라 한 번씩 ",
+        "solution": "일의 자리는 1,3,5 중 하나이다.\n각각의 경우 십의 자리에 0과 이미 사용한 "
+      },
+      "keyResolutionStatus": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_11a697500cf4ce333bbdacfa96b0e3557d1bd332d81ba6265dea6acdea967d31"
+    },
+    {
+      "ordinal": 16,
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "직행 도로 2, AB 3, 총 17"
+        ],
+        "goal": [
+          "BC 도로 수"
+        ],
+        "method": [
+          "직행 제거 후 경유 곱을 역산"
+        ],
+        "condition": [
+          "재방문 금지"
+        ]
+      },
+      "decisiveMethod": "직행 제거 후 경유 곱을 역산",
+      "variationAxis": "총 경로수 대신 도로 수 역산",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "마을 A와 B 사이에는 서로 다른 도로 3개, A와 C 사이에는 2개가 있다. B",
+        "solution": "B를 거치지 않고 C로 가는 방법은 2가지이다.\nB를 거쳐 C로 가는 방법은 17"
+      },
+      "keyResolutionStatus": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c"
+    },
+    {
+      "ordinal": 17,
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "메뉴 표, 덮밥·면·음료 분류"
+        ],
+        "goal": [
+          "식사와 음료 선택 수"
+        ],
+        "method": [
+          "식사 분류 합 후 음료 선택 곱"
+        ],
+        "condition": [
+          "식사 한 종류, 음료 한 종류"
+        ]
+      },
+      "decisiveMethod": "식사 분류 합 후 음료 선택 곱",
+      "variationAxis": "합의 법칙이 적용되는 메뉴 단계 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "다음은 식당의 메뉴판이다.\n\n| 덮밥 | 면 | 음료 |\n| --- | --- |",
+        "solution": "덮밥은 4종류이고 면은 2종류이다.\n식사는 두 분류 중 하나만 고르므로 4+2=6"
+      },
+      "keyResolutionStatus": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157"
+    },
+    {
+      "ordinal": 18,
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "두 번 던진 주사위"
+        ],
+        "goal": [
+          "눈의 합 7의 확률"
+        ],
+        "method": [
+          "순서쌍 36개 중 해당 6개 열거"
+        ],
+        "condition": [
+          "독립 시행, 공정한 주사위"
+        ]
+      },
+      "decisiveMethod": "순서쌍 36개 중 해당 6개 열거",
+      "variationAxis": "두 눈의 배수 관계에서 합 조건",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 2,
+      "sourceEvidence": {
+        "content": "공정한 주사위 한 개를 독립적으로 두 번 던진다. 첫 번째 눈과 두 번째 눈의 합",
+        "solution": "두 번 던져 얻는 순서쌍은 6×6=36가지이다.\n합이 7인 순서쌍은 (1,6),("
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_d234f8d65a5b3b4ff0a61622241ad27c1e1773a6c4f03ef2eae1e5f0e1ae3f1f"
+    },
+    {
+      "ordinal": 19,
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "독립인 두 학생의 지각 확률"
+        ],
+        "goal": [
+          "정확히 한 학생 지각 확률"
+        ],
+        "method": [
+          "A만/B만의 서로 배반인 두 경로 합"
+        ],
+        "condition": [
+          "독립, 정확히 한 명"
+        ]
+      },
+      "decisiveMethod": "A만/B만의 서로 배반인 두 경로 합",
+      "variationAxis": "동시 사건에서 정확히 한 사건",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "두 학생 A, B가 약속 시간에 늦을 확률은 각각 1/4, 1/3이다. 두 학생의",
+        "solution": "A만 늦을 확률은 1/4×2/3=1/6이다.\nB만 늦을 확률은 3/4×1/3=1/"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_b5b96437d160e4d1e92f51ea59ef4271185a8b8c6b00ce9a0284c86e8b7d1ed2"
+    },
+    {
+      "ordinal": 20,
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "semanticFourSlot": {
+        "given": [
+          "한 번 자유투 성공 확률"
+        ],
+        "goal": [
+          "두 번 중 적어도 한 실패"
+        ],
+        "method": [
+          "두 번 모두 성공의 여사건"
+        ],
+        "condition": [
+          "독립 시행"
+        ]
+      },
+      "decisiveMethod": "두 번 모두 성공의 여사건",
+      "variationAxis": "성공의 여사건에서 실패의 여사건",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "어떤 선수가 한 번의 자유투에 성공할 확률은 3/5이다. 서로 독립인 두 번의 자",
+        "solution": "적어도 한 번 실패하는 사건의 여사건은 두 번 모두 성공하는 사건이다.\n두 번 모"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_d384d3c7afc4d7df06925e4b7e5753e7de22113b23a004c8c5b5449bbeaa3928"
+    },
+    {
+      "ordinal": 21,
+      "sourceOrdinal": 21,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "기준 삼각형과 세 후보의 두 변·각"
+        ],
+        "goal": [
+          "닮은 삼각형과 조건"
+        ],
+        "method": [
+          "대응변 비와 끼인각의 SAS 확인"
+        ],
+        "condition": [
+          "대응 순서, 끼인각"
+        ]
+      },
+      "decisiveMethod": "대응변 비와 끼인각의 SAS 확인",
+      "variationAxis": "기준과 후보의 위치 및 비 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "△ABC에서 AB=8cm, AC=12cm, ∠BAC=60°이다. 다음 세 삼각형 ",
+        "solution": "AB:DE=8:6=4:3이다.\nAC:DF=12:9=4:3이다.\n두 대응 변 사이의"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_bb7f751d14327316ab50589aa65fb3100b415ef23628bc99903ed566b78c4438"
+    },
+    {
+      "ordinal": 22,
+      "sourceOrdinal": 22,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "이등변삼각형, 평행선, 변 길이"
+        ],
+        "goal": [
+          "사다리꼴 넓이"
+        ],
+        "method": [
+          "높이 피타고라스, 닮음비 제곱, 넓이 차"
+        ],
+        "condition": [
+          "AC=AD, BE∥CD"
+        ]
+      },
+      "decisiveMethod": "높이 피타고라스, 닮음비 제곱, 넓이 차",
+      "variationAxis": "길이 합에서 한 변 직접 제시",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "이등변삼각형 ACD에서 AC=AD=20cm, CD=24cm이다. AC 위에 B, ",
+        "solution": "A에서 CD에 내린 수선의 발을 M이라 하면 CM=12cm이다.\nAM²=20²−1"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_e35cf22e69a2614448f29bc9cecede4c32ec97be4574f138a67f8dd9e03e995c"
+    },
+    {
+      "ordinal": 23,
+      "sourceOrdinal": 23,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "서로 다른 카드 세 장"
+        ],
+        "goal": [
+          "짝수 수와 5의 배수 수의 합"
+        ],
+        "method": [
+          "일의 자리 0과 비영인 경우 분리해 곱"
+        ],
+        "condition": [
+          "첫자리 0 금지, 재사용 금지"
+        ]
+      },
+      "decisiveMethod": "일의 자리 0과 비영인 경우 분리해 곱",
+      "variationAxis": "홀수에서 짝수로 변경",
+      "classification": "CONFIRMATION_CANDIDATE",
+      "difficultyBucketCandidate": 4,
+      "sourceEvidence": {
+        "content": "0부터 5까지의 숫자가 하나씩 적힌 여섯 장의 카드에서 서로 다른 세 장을 골라 ",
+        "solution": "짝수이면 일의 자리는 0,2,4이다.\n일의 자리가 0이면 백의 자리 5가지, 십의"
+      },
+      "keyResolutionStatus": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_1025b1fcd484e7b18955d80df662c771539cc76b40739722bdd8a60c25de6d46"
+    },
+    {
+      "ordinal": 24,
+      "sourceOrdinal": 24,
+      "format": "서술형",
+      "semanticFourSlot": {
+        "given": [
+          "서로 다른 면수의 공정한 주사위"
+        ],
+        "goal": [
+          "첫 학생 승리 확률"
+        ],
+        "method": [
+          "직사각 순서쌍 표에서 작은 둘째 눈을 열거"
+        ],
+        "condition": [
+          "독립, 동점 무승부"
+        ]
+      },
+      "decisiveMethod": "직사각 순서쌍 표에서 작은 둘째 눈을 열거",
+      "variationAxis": "같은 면수에서 6×8 비대칭",
+      "classification": "ADVANCED_CANDIDATE",
+      "difficultyBucketCandidate": 3,
+      "sourceEvidence": {
+        "content": "서로 독립인 두 공정한 주사위에 각각 1부터 6까지, 1부터 8까지의 자연수가 한",
+        "solution": "전체 순서쌍은 6×8=48가지이다.\n민수가 1을 내면 이기는 경우가 0가지이다.\n"
+      },
+      "keyResolutionStatus": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+      "reviewStatus": "review_required",
+      "questionUid": "qid_v1_ce7c9bb8bd10c43bc13c17d7081ac140827d1ea369c6a39596da3f48edc17220"
+    }
+  ],
+  "finalContentReview": {
+    "status": "CONTENT_STAGE_HANDOFF_PENDING_INDEPENDENT_REVIEW_AND_REGISTRATION",
+    "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+    "mathRecalculation": {
+      "matched": 24,
+      "total": 24,
+      "blindFrozen": false
+    },
+    "semanticFourSlot": {
+      "reviewed": 24,
+      "total": 24,
+      "submissionFile": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사.4slot-draft.json",
+      "submissionBlobSha": "f1b970f765148e6e911e71a4151ebc49886708cc",
+      "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+      "validator": {
+        "kind": "OFFICIAL_SOURCE_V8_IN_MEMORY",
+        "validatorGitBlobSha": "f475bcb009080160489e189aa9e920e9cabb7613",
+        "dictionaryGitBlobSha": "07920194882d3924ac50e8bbffc5b723c3fc5e89",
+        "fail": [],
+        "warn": [
+          "#13 only 4 distinct terms"
+        ],
+        "stats": {
+          "items": 24,
+          "examItems": 24,
+          "quotes": 234
+        },
+        "nativeCLI": "NOT_RUN",
+        "sourceBlobHashCheck": "NOT_RUN_NATIVE_FS"
+      },
+      "termCandidates": 8,
+      "uidCandidates": 24,
+      "compactBinding": "NOT_IMPORTED",
+      "independentReview": "UNREVIEWED"
+    },
+    "registryEvidence": {
+      "taxonomyGitBlobSha": "5bd3fb5f810de7cba063c2cbb5162cd44a9ec5b0",
+      "bindingGitBlobSha": "fb84c325582dd3315dbbdf42d027b6a754490c3f",
+      "rpmCrosswalkGitBlobSha": "7a8fb4b9395377897937e3dbc2f0702ce76e88ee",
+      "parentAuthorityGitBlobSha": "b1d8e54c9f1e12a49617e042e14ea0636b6061b4"
+    },
+    "provenance": "SOURCE_JS_BRANCH_VERIFIED_IDENTITY_PENDING",
+    "registration": "NOT_RUN",
+    "directMetaCandidates": [
+      {
+        "ordinal": 1,
+        "rpmPrimaryRecordId": "M2-RPM-206",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "삼각형의 닮음",
+          "l4": "SSS"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null,
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "도형의 닮음"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "세 쌍의 대응변 비를 계산하고 SSS 닮음",
+        "questionUid": "qid_v1_e9774eda5127872077f0a9ec376f8e6b5e47ad244daaa8ea2a3a1bf9dbab8374",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "5071cd586a0c7a9f778534bc0b0d5537633a89c2d9b93ac56fa3a02965694918"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "4c1fc04bf6130afb19397a3f335ebd3774b4514dba0ca6c241d3b8bf944d7f01"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "projectionSubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "AB:EF=10:15=2:3이다.\nAC:ED=12:18=2:3이다.\nBC:FD=1",
+          "decisiveMethod": "세 쌍의 대응변 비를 계산하고 SSS 닮음",
+          "problemTypeDefinition": "AA·SAS·SSS 등 삼각형의 닮음 성립 또는 판정 자체가 decisive step인 유형.",
+          "templateDefinition": "AA·SAS·SSS 등으로 두 삼각형의 닮음을 새로 판정한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 2,
+        "rpmPrimaryRecordId": "M2-RPM-213",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "비례 활용",
+          "l4": "미지 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "AE를 구하고 두 닮음비로 AC 역산",
+        "questionUid": "qid_v1_f176b3fd8a12b0a66c2fa7e309a76ff74297ec9d746dfeb6ec05790e2ad25657",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "821b3138924da6617f1800ebf6324027f96de6d89b50f9b91697885d683dce03"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "016e6bfc4c1c2bfeb73ca138c1c1b3333cbbfa54dbc65f1850e745b6963ad624"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "projectionSubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "AE=12−4=8cm이다.\n△ADE∽△ABF이므로 AD:AB=AE:AF=8:12=",
+          "decisiveMethod": "AE를 구하고 두 닮음비로 AC 역산",
+          "problemTypeDefinition": "평행선에 의해 나뉘는 선분의 길이비와 비례 관계를 이용하는 유형.",
+          "templateDefinition": "삼각형 내부 평행선과 중점연결 구조의 선분비를 이용한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 3,
+        "rpmPrimaryRecordId": "M2-RPM-207",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "닮음의 활용",
+          "l4": "길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null,
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "도형의 닮음"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "AA 닮음으로 AB²=BD·BC",
+        "questionUid": "qid_v1_97fa05524d8d6637fa910dff5482a44ce0855ec85629806aa4a87162931a495c",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "044261f2d94d7c1ba4181f7353a86d4762b76be98303c7d03fd3fff8bae907cd"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "159ea074f8fd83cebdb019d4003dd93480a698d2c1b0dd447bdba9f4f89a329e"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "projectionSubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "△ABD와 △CBA는 ∠B를 공유하고 각각 직각을 가진다.\n따라서 △ABD∽△CB",
+          "decisiveMethod": "AA 닮음으로 AB²=BD·BC",
+          "problemTypeDefinition": "AA·SAS·SSS 등 삼각형의 닮음 성립 또는 판정 자체가 decisive step인 유형.",
+          "templateDefinition": "성립한 삼각형 닮음으로 길이·넓이 등 목표값을 계산한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 4,
+        "rpmPrimaryRecordId": "M2-RPM-211",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "평행선 사이 선분비",
+          "l4": "여러 평행선"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "전체에서 부분을 빼고 대응비 이용",
+        "questionUid": "qid_v1_e57dda1cfb703e61a96419be9433319a765a4c369e9adb0c762f03b42d216fd5",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ae8bd4b1cee6b747eb6e9e819827f28476bf25e616920331cb2071f812d01b12"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ac3be6a08811ea2a7fee8ea5b3812ff58558cd3762bd735c50ae38bcba773367"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "projectionSubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "첫째 직선에서 l과 m 사이는 15−6=9cm이다.\n두 직선에서 평행선 사이의 대",
+          "decisiveMethod": "전체에서 부분을 빼고 대응비 이용",
+          "problemTypeDefinition": "평행선에 의해 나뉘는 선분의 길이비와 비례 관계를 이용하는 유형.",
+          "templateDefinition": "삼각형 이외의 평행선·사각형·교차선 구조에서 선분비를 이용한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 5,
+        "rpmPrimaryRecordId": "M2-RPM-215",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "삼각형의 무게중심",
+          "l3": "중선과 무게중심",
+          "l4": "2:1 비"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"삼각형의 무게중심\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "",
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "삼각형의 무게중심"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+        "debt": "현행 동일 parent binding 확인. RPM 원행과 등록기의 직접 판정 경로 검증 필요.",
+        "decisiveMethod": "무게중심 2:3 비와 중점 연결",
+        "questionUid": "qid_v1_857e839fa9dccc754f6d942f165ab95947c6559033fb1ba3bf454c21e84959f0",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "054a09d7cb17bd90d91d2f98deeba611ef1a94ae4b2ebe6bfe3605df77e81a6c"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c523dec23aef9a91c369f2c69e77cd3d21c7a61e2955db96ddde4caa26dab1c2"
+          }
+        ],
+        "difficultyBucket": 4,
+        "rpmLegacySubUnitKey": "",
+        "projectionSubUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "bindingDecisionBasis": "기존 RPM 행 세부단원 공란. canonical effectiveParent는 삼각형의 무게중심이며 ACTIVE binding L1/L2가 동일. 원 RPM 행 유지, direct judgment 학생 세부단원 후보 분리.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "G는 무게중심이므로 AG:AD=2:3이다.\n△AGH∽△ADB이므로 GH:DB=2:",
+          "decisiveMethod": "무게중심 2:3 비와 중점 연결",
+          "problemTypeDefinition": "중선의 교점이 각 중선을 꼭짓점 쪽에서 2:1로 나누는 성질과 중선에 따른 넓이 분할을 이용한다.",
+          "templateDefinition": "삼각형의 중점연결선 평행 관계와 무게중심의 중선 2:1 분할을 함께 사용하여 도형 관계를 판정한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 6,
+        "rpmPrimaryRecordId": "M2-RPM-209",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "삼각형과 평행선",
+          "l4": "기본 비례"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "작은 둘레를 반으로 구해 나머지 변 역산",
+        "questionUid": "qid_v1_b9defaa38db386889d939cf0c73cff1c4ffeb183576374727bedb391141a4f08",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "4b075df0e19f018edd331207b4f0f5ffa4b03648c7c9a5d47229cab3326e0601"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "fa63d15b125fda93b53c00030ce254f3c62b5e818bb49e567a3e5139735ba5fe"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "projectionSubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "중점 연결 정리에 따라 △DEF의 둘레는 △ABC 둘레의 절반이다.\nDE+DF+E",
+          "decisiveMethod": "작은 둘레를 반으로 구해 나머지 변 역산",
+          "problemTypeDefinition": "평행선에 의해 나뉘는 선분의 길이비와 비례 관계를 이용하는 유형.",
+          "templateDefinition": "세 변의 중점을 이은 삼각형의 길이비·넓이비와 중선 관계를 이용해 성질을 판단한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 7,
+        "rpmPrimaryRecordId": "M2-RPM-214",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "비례 활용",
+          "l4": "선분비를 이용한 복합도형"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "평행선 사이의 선분의 길이의 비"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "대각선 등분과 공유 밑변의 높이비",
+        "questionUid": "qid_v1_b393b893afcd5a11c301bc3321aade428ed38f8aeb4fb77414c9650c20ffaa65",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ba79563823cdfd83def4c8797f69fb96510bfe9c4216d48b7754a124f52749bb"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "b6b90f22b6dc36df39819650e11e570ffd332e0a1a8a1e5f37a6b453e3d52ed4"
+          }
+        ],
+        "difficultyBucket": 4,
+        "rpmLegacySubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "projectionSubUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "BM∥AD, BM:AD=1:2이므로 △BME∽△DAE에서 BE:ED=1:2이다.\n",
+          "decisiveMethod": "대각선 등분과 공유 밑변의 높이비",
+          "problemTypeDefinition": "평행선에 의해 나뉘는 선분의 길이비와 비례 관계를 이용하는 유형.",
+          "templateDefinition": "삼각형 이외의 평행선·사각형·교차선 구조에서 선분비를 이용한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 8,
+        "rpmPrimaryRecordId": "M2-RPM-223",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "도형에의 활용",
+          "l4": "평면도형 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "피타고라스 정리"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+        "debt": "현행 동일 parent binding 확인. RPM 원행과 등록기의 직접 판정 경로 검증 필요.",
+        "decisiveMethod": "중선 길이→반지름→이등변 각→피타고라스",
+        "questionUid": "qid_v1_975cb48f31805628faabd617139eb4f417392f74800a91eccf0e71230a58d02a",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c60b9865f43fc92cedfb300d64fcf918012db714e1dab6dbb6e838e194836a1a"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "8abda8ed55597b9c322a07bdca1f3c0b58fce638ba29123b581e614620368f98"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+        "projectionSubUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "bindingDecisionBasis": "canonical legacySubUnitMappings에서 PYTHAGOREAN_APPLICATION 및 PYTHAGOREAN_THEOREM이 같은 피타고라스 정리 parent. 기존 ACTIVE theorem binding 재사용 후보. 원 RPM 응용 leaf 유지.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "O는 AB의 중점이므로 CO는 중선이다.\n무게중심에서 CG:GO=2:1이므로 CO",
+          "decisiveMethod": "중선 길이→반지름→이등변 각→피타고라스",
+          "problemTypeDefinition": "직각삼각형에서 세 변 길이의 제곱 관계 또는 역을 이용하여 길이·직각 여부·관련 도형의 넓이를 구하는 유형. RHS/RHA 합동 유형과 구별한다.",
+          "templateDefinition": "직각삼각형의 두 변을 사용하여 나머지 한 변이나 높이를 제곱 관계로 구한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 9,
+        "rpmPrimaryRecordId": "M2-RPM-218",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "삼각형의 무게중심",
+          "l3": "넓이와 무게중심",
+          "l4": "무게중심을 이용한 복합도형"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"삼각형의 무게중심\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "",
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "삼각형의 무게중심"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+        "debt": "현행 동일 parent binding 확인. RPM 원행과 등록기의 직접 판정 경로 검증 필요.",
+        "decisiveMethod": "무게중심의 3등분 넓이 관계 두 차례 적용",
+        "questionUid": "qid_v1_c706b793eeceb70e73aeb164f73454dfbd040b389411f5095572ef2a356d7b71",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "3e5fe7cffcd9fc58407d89838b95f1cabf35f1f9caee52dc1370200c1b3a642b"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "fe5bf7034d9cb62791ca9f41719056957d5beaf560c744cdc05b0a5617fb16dd"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "",
+        "projectionSubUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "bindingDecisionBasis": "기존 RPM 행 세부단원 공란. canonical effectiveParent는 삼각형의 무게중심이며 ACTIVE binding L1/L2가 동일. 원 RPM 행 유지, direct judgment 학생 세부단원 후보 분리.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "삼각형의 무게중심과 세 꼭짓점을 연결하면 넓이가 같은 세 삼각형이 생긴다.\n따라서",
+          "decisiveMethod": "무게중심의 3등분 넓이 관계 두 차례 적용",
+          "problemTypeDefinition": "중선의 교점이 각 중선을 꼭짓점 쪽에서 2:1로 나누는 성질과 중선에 따른 넓이 분할을 이용한다.",
+          "templateDefinition": "무게중심을 지나는 중선의 높이비와 밑변의 등분 관계로 부분삼각형의 넓이를 구한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 10,
+        "rpmPrimaryRecordId": "M2-RPM-219",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "피타고라스 정리",
+          "l4": "직각삼각형의 변 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "피타고라스 정리"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "둘레→한 변→피타고라스 제곱 관계",
+        "questionUid": "qid_v1_a7258290a753febc013fd095774956b584096e1db65cbe3466454d9747b66aa2",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "9a77f569cd27d2260dc93b691a094ae1308231d99c79ddbcbee064839474fdbc"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "4dc2d5a86718b52bb9fcc99f07ae3403662b8c2fdedfc0e716d1daf261078ac3"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "projectionSubUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "AB=28÷4=7cm이다.\nAB 위 정사각형의 넓이는 7²=49cm²이다.\n피타고",
+          "decisiveMethod": "둘레→한 변→피타고라스 제곱 관계",
+          "problemTypeDefinition": "직각삼각형에서 세 변 길이의 제곱 관계 또는 역을 이용하여 길이·직각 여부·관련 도형의 넓이를 구하는 유형. RHS/RHA 합동 유형과 구별한다.",
+          "templateDefinition": "직각삼각형 세 변의 제곱 관계를 반원·정사각형 등 도형의 넓이 관계로 옮겨 계산한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 11,
+        "rpmPrimaryRecordId": "M2-RPM-223",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "도형에의 활용",
+          "l4": "평면도형 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "피타고라스 정리"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_CANONICAL_PARENT_BINDING_MATCH",
+        "debt": "현행 동일 parent binding 확인. RPM 원행과 등록기의 직접 판정 경로 검증 필요.",
+        "decisiveMethod": "BE 합과 피타고라스 정리",
+        "questionUid": "qid_v1_7fe4f8fb42c653bc41ead49bb06956485f34f126bcb4fe200c627965281f1f2d",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "fa3b63bb672e67d12df434e287f6f16b2b41534c1bd81fee719682c190653033"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "53ede48783786cc2873ddf4665c5854c279654200cfaaf89289ab6a265a49e8c"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+        "projectionSubUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "bindingDecisionBasis": "canonical legacySubUnitMappings에서 PYTHAGOREAN_APPLICATION 및 PYTHAGOREAN_THEOREM이 같은 피타고라스 정리 parent. 기존 ACTIVE theorem binding 재사용 후보. 원 RPM 응용 leaf 유지.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "AB=BC=12cm이고 CE=4cm이다.\nBE=12+4=16cm이다.\nAB⊥BE이",
+          "decisiveMethod": "BE 합과 피타고라스 정리",
+          "problemTypeDefinition": "직각삼각형에서 세 변 길이의 제곱 관계 또는 역을 이용하여 길이·직각 여부·관련 도형의 넓이를 구하는 유형. RHS/RHA 합동 유형과 구별한다.",
+          "templateDefinition": "직각삼각형의 두 변을 사용하여 나머지 한 변이나 높이를 제곱 관계로 구한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 12,
+        "rpmPrimaryRecordId": "M2-RPM-221",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "피타고라스 정리의 역",
+          "l4": "직각삼각형 판정"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY",
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "피타고라스 정리"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "피타고라스 조건과 빗변 위치 확인",
+        "questionUid": "qid_v1_9b725fd6d7bde0c8bb6529ab9fb17daa7bf4660cce2dcb36551938a48ed6c0cc",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "d3cf8c637b3cc4176ab34760a299e9068743ab5125e9bb02cf488a00cebb72e2"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "cd0e53414b187efc189a1cac7e6c662e68e08b85dcadc906cb035321f17ba40d"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "projectionSubUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "15cm인 변이 직각변이어야 하므로 다른 변 하나가 빗변이어야 한다.\n① 15²+",
+          "decisiveMethod": "피타고라스 조건과 빗변 위치 확인",
+          "problemTypeDefinition": "직각삼각형에서 세 변 길이의 제곱 관계 또는 역을 이용하여 길이·직각 여부·관련 도형의 넓이를 구하는 유형. RHS/RHA 합동 유형과 구별한다.",
+          "templateDefinition": "가장 긴 변의 제곱을 다른 두 변의 제곱의 합과 비교하여 직각삼각형 여부를 판정한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 13,
+        "rpmPrimaryRecordId": "M2-RPM-225",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "단계별 선택"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+        "templateKey": "TPL_M2_BASIC_COUNTING_ADD_CASES",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [],
+        "status": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+        "debt": "기존 ACTIVE PT/TPL 재사용. 2022 중2 경우의 수 add-only binding 정식 등록 필요.",
+        "decisiveMethod": "겹치지 않는 두 분류를 더함",
+        "questionUid": "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "bbb64074f43a679af6fbb9ac2268ae47d530b54177a494a53b372b4dd3dd330c"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "8f06f0066a7ca2b4ce74ea600e10d8a9cb0771e3dce559f2b7641f703193f1e6"
+          }
+        ],
+        "difficultyBucket": 1,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "bindingDecisionBasis": "두 배타적 분류에 주어진 종류 수를 더한다.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "과일음료가 아닌 것은 탄산음료 또는 차 음료이다.\n두 종류의 분류는 겹치지 않는다",
+          "decisiveMethod": "겹치지 않는 두 분류를 더함",
+          "problemTypeDefinition": "서로 겹치지 않는 여러 조건의 경우를 독립적으로 열거한 다음 합의 법칙으로 전체 경우의 수를 구하는 중등 유형.",
+          "templateDefinition": "주사위의 눈 합처럼 서로 겹치지 않는 조건별 순서쌍을 열거하고 경우의 수를 더한다.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 14,
+        "rpmPrimaryRecordId": "M2-RPM-226",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "중복 없이 세기"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_SET_CARDINALITY",
+        "templateKey": "TPL_TWO_SET_INCLUSION_EXCLUSION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [],
+        "status": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+        "debt": "기존 ACTIVE PT/TPL 재사용. 2022 중2 경우의 수 add-only binding 정식 등록 필요.",
+        "decisiveMethod": "공통 배수를 두 분류에서 각각 제거",
+        "questionUid": "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c62f21da490da43dfb357ee5ba58451edfd6e6450da6110313b78e541ade13a1"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "1288361a36b49a88ad2778dceb0d3aa35d4d569b8573eea9805cd3bea440afb5"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "bindingDecisionBasis": "두 배수 집합에서 공통 원소를 각각 빼 정확히 하나에 속하는 원소 수를 구한다. 중2 풀이에는 집합 기호·고등 선행공식을 요구하지 않는다.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "4의 배수는 15개이고 6의 배수는 10개이다.\n두 조건을 모두 만족하는 수는 1",
+          "decisiveMethod": "공통 배수를 두 분류에서 각각 제거",
+          "problemTypeDefinition": "집합의 원소의 개수와 포함배제 관계를 이용하여 개수를 구하는 문제 유형.",
+          "templateDefinition": "두 집합의 포함배제 원리를 이용하여 합집합·교집합 또는 특정 영역의 원소 수를 구한다.",
+          "ownerPack": "SETS_PROPOSITIONS"
+        }
+      },
+      {
+        "ordinal": 15,
+        "rpmPrimaryRecordId": "M2-RPM-227",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "배열과 선택",
+          "l4": "순서가 있는 경우"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS",
+            "L1": "확률",
+            "L2": "경우의 수"
+          }
+        ],
+        "status": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+        "debt": "기존 ACTIVE PT/TPL 재사용. 2022 중2 경우의 수 add-only binding 정식 등록 필요.",
+        "decisiveMethod": "일의 자리 먼저 결정, 십의 자리 0과 중복 제외",
+        "questionUid": "qid_v1_11a697500cf4ce333bbdacfa96b0e3557d1bd332d81ba6265dea6acdea967d31",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "da10d80448e3b7b0360cc0327ebc3f2681f99c8d281d374c1cb37315254f6dee"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "8cc1e3f28b6f706a71683ea685c3cbca124d53fa05335fc51f18c380ec19f4a0"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "일의 자리는 1,3,5 중 하나이다.\n각각의 경우 십의 자리에 0과 이미 사용한 ",
+          "decisiveMethod": "일의 자리 먼저 결정, 십의 자리 0과 중복 제외",
+          "problemTypeDefinition": "서로 다른 대상의 배열, 원순열, 같은 것이 있는 순열 등 순열 구조를 이용해 경우의 수를 구하는 문제유형.",
+          "templateDefinition": "일반 순열 또는 조건이 있는 배열의 반복 가능한 풀이 구조.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 16,
+        "rpmPrimaryRecordId": "M2-RPM-225",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "단계별 선택"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+        "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [],
+        "status": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+        "debt": "기존 ACTIVE PT/TPL 재사용. 2022 중2 경우의 수 add-only binding 정식 등록 필요.",
+        "decisiveMethod": "직행 제거 후 경유 곱을 역산",
+        "questionUid": "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "102019d68bfe38275b486d5423969b8817740a85f1c583a7d3f631d145cf7bf3"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "8e01e51fcb7b3cf1264ffe5cee9f89107a2d6bd0aaee49b1adee795401abf689"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "bindingDecisionBasis": "직행/경유의 합과 두 구간의 곱을 역산한다.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "B를 거치지 않고 C로 가는 방법은 2가지이다.\nB를 거쳐 C로 가는 방법은 17",
+          "decisiveMethod": "직행 제거 후 경유 곱을 역산",
+          "problemTypeDefinition": "서로 겹치지 않는 여러 조건의 경우를 독립적으로 열거한 다음 합의 법칙으로 전체 경우의 수를 구하는 중등 유형.",
+          "templateDefinition": "배타적인 경우는 더하고 연속 선택은 곱하여 전체 경우의 수를 구한다.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 17,
+        "rpmPrimaryRecordId": "M2-RPM-225",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "단계별 선택"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+        "templateKey": "TPL_M2_BASIC_COUNTING_CASE_SPLIT_SUM_PRODUCT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [],
+        "status": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+        "debt": "기존 ACTIVE PT/TPL 재사용. 2022 중2 경우의 수 add-only binding 정식 등록 필요.",
+        "decisiveMethod": "식사 분류 합 후 음료 선택 곱",
+        "questionUid": "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "1c00c6260b876879e27fd5d894814ea40ffce39a616b747b016b15293f103680"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "9e5a4d1881e0190a121174df8faa525b213a6fa836e869afab11ce50ba724051"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "bindingDecisionBasis": "배타적 식사 분류는 합, 연속 선택은 곱으로 센다.",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "덮밥은 4종류이고 면은 2종류이다.\n식사는 두 분류 중 하나만 고르므로 4+2=6",
+          "decisiveMethod": "식사 분류 합 후 음료 선택 곱",
+          "problemTypeDefinition": "서로 겹치지 않는 여러 조건의 경우를 독립적으로 열거한 다음 합의 법칙으로 전체 경우의 수를 구하는 중등 유형.",
+          "templateDefinition": "배타적인 경우는 더하고 연속 선택은 곱하여 전체 경우의 수를 구한다.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 18,
+        "rpmPrimaryRecordId": "M2-RPM-232",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 뜻",
+          "l4": "확률 계산"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS",
+            "L1": "확률",
+            "L2": "확률"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "순서쌍 36개 중 해당 6개 열거",
+        "questionUid": "qid_v1_d234f8d65a5b3b4ff0a61622241ad27c1e1773a6c4f03ef2eae1e5f0e1ae3f1f",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "0f46d52432cb4e4f98653565dbeb03f0b8e190dc813a6d955ddb86b9eedf79c5"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "5e41c0cf19bf158e9fbd5540925903665bd030e3350b666cf20bbd2a3bf0656f"
+          }
+        ],
+        "difficultyBucket": 2,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "두 번 던져 얻는 순서쌍은 6×6=36가지이다.\n합이 7인 순서쌍은 (1,6),(",
+          "decisiveMethod": "순서쌍 36개 중 해당 6개 열거",
+          "problemTypeDefinition": "확률의 뜻과 기본 성질, 사건의 관계·덧셈정리·여사건 등을 이용해 확률을 구하는 문제유형.",
+          "templateDefinition": "경우의 수의 비 또는 확률의 정의·기본 성질로 확률을 계산하는 반복 가능한 풀이 구조.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 19,
+        "rpmPrimaryRecordId": "M2-RPM-235",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 활용",
+          "l4": "경우를 나누어 구하는 확률"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS",
+            "L1": "확률",
+            "L2": "확률"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "A만/B만의 서로 배반인 두 경로 합",
+        "questionUid": "qid_v1_b5b96437d160e4d1e92f51ea59ef4271185a8b8c6b00ce9a0284c86e8b7d1ed2",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "bb0113da0dc192d74b3fd4483344dfb35a7e1eb30c2383ee1ae6c3e16fe06d6d"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "2535bedfa25449c23eef0b2ff6da3f8d2a21bd6b1a83256b4e125e26c7782a11"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "A만 늦을 확률은 1/4×2/3=1/6이다.\nB만 늦을 확률은 3/4×1/3=1/",
+          "decisiveMethod": "A만/B만의 서로 배반인 두 경로 합",
+          "problemTypeDefinition": "확률의 뜻과 기본 성질, 사건의 관계·덧셈정리·여사건 등을 이용해 확률을 구하는 문제유형.",
+          "templateDefinition": "사건의 관계, 덧셈정리, 여사건을 이용하는 반복 가능한 풀이 구조.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 20,
+        "rpmPrimaryRecordId": "M2-RPM-233",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 성질",
+          "l4": "여사건"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS",
+            "L1": "확률",
+            "L2": "확률"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "두 번 모두 성공의 여사건",
+        "questionUid": "qid_v1_d384d3c7afc4d7df06925e4b7e5753e7de22113b23a004c8c5b5449bbeaa3928",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "606a992b92e8130eb8e2e2fae0da84b91ea60ff589f02b6e4ff26b6468b1c2df"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "76314a24b299e04527428bd67e06dd5b9615f8f844a48e6eff21af78a56431e6"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "적어도 한 번 실패하는 사건의 여사건은 두 번 모두 성공하는 사건이다.\n두 번 모",
+          "decisiveMethod": "두 번 모두 성공의 여사건",
+          "problemTypeDefinition": "확률의 뜻과 기본 성질, 사건의 관계·덧셈정리·여사건 등을 이용해 확률을 구하는 문제유형.",
+          "templateDefinition": "사건의 관계, 덧셈정리, 여사건을 이용하는 반복 가능한 풀이 구조.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 21,
+        "rpmPrimaryRecordId": "M2-RPM-205",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "삼각형의 닮음",
+          "l4": "SAS"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null,
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "도형의 닮음"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "대응변 비와 끼인각의 SAS 확인",
+        "questionUid": "qid_v1_bb7f751d14327316ab50589aa65fb3100b415ef23628bc99903ed566b78c4438",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "7d19291ff607d674ff5be4440b6a034fdcccd8dd972686366cbf74cd3d64c6a2"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "7434db90837113300edaaf3f84c6970304a3346e73f68c4fc85f5d9741b82bf1"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "projectionSubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "AB:DE=8:6=4:3이다.\nAC:DF=12:9=4:3이다.\n두 대응 변 사이의",
+          "decisiveMethod": "대응변 비와 끼인각의 SAS 확인",
+          "problemTypeDefinition": "AA·SAS·SSS 등 삼각형의 닮음 성립 또는 판정 자체가 decisive step인 유형.",
+          "templateDefinition": "AA·SAS·SSS 등으로 두 삼각형의 닮음을 새로 판정한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 22,
+        "rpmPrimaryRecordId": "M2-RPM-208",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "닮음의 활용",
+          "l4": "넓이·부피 비"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_SIMILAR_FIGURES",
+        "templateKey": "TPL_SIMILAR_FIGURES_AREA_VOLUME",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null,
+            "L1": "도형의 닮음과 피타고라스 정리",
+            "L2": "도형의 닮음"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "높이 피타고라스, 닮음비 제곱, 넓이 차",
+        "questionUid": "qid_v1_e35cf22e69a2614448f29bc9cecede4c32ec97be4574f138a67f8dd9e03e995c",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "d3b9bfeb93a135ad999be0437958610f46f353ea1d12b6ae2f58ec26155613d8"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "6ed1bb3887362f24e93f93cdc8652c9eda1c0056de78f99fe0cfdae287957be7"
+          }
+        ],
+        "difficultyBucket": 4,
+        "rpmLegacySubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "projectionSubUnitKey": "M2-06-SIMILAR_FIGURE",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "A에서 CD에 내린 수선의 발을 M이라 하면 CM=12cm이다.\nAM²=20²−1",
+          "decisiveMethod": "높이 피타고라스, 닮음비 제곱, 넓이 차",
+          "problemTypeDefinition": "닮음비·대응변·각·넓이비·축척 등의 닮은 도형 관계를 이용하는 유형.",
+          "templateDefinition": "닮음비에서 넓이·부피 또는 도형량의 비를 도출한다.",
+          "ownerPack": "MIDDLE_GEOMETRY"
+        }
+      },
+      {
+        "ordinal": 23,
+        "rpmPrimaryRecordId": "M2-RPM-227",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "배열과 선택",
+          "l4": "순서가 있는 경우"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS",
+            "L1": "확률",
+            "L2": "경우의 수"
+          }
+        ],
+        "status": "ACTIVE_TYPE_BINDING_EXTENSION_REQUIRED",
+        "debt": "기존 ACTIVE PT/TPL 재사용. 2022 중2 경우의 수 add-only binding 정식 등록 필요.",
+        "decisiveMethod": "일의 자리 0과 비영인 경우 분리해 곱",
+        "questionUid": "qid_v1_1025b1fcd484e7b18955d80df662c771539cc76b40739722bdd8a60c25de6d46",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "15753064fed28c2571d268eeb670e77374775f51b1d7fe469120cf49fca00adf"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "8e926f5c614996d695ad3f92776672b9289746d9f757efb6ce336f42bb7aa745"
+          }
+        ],
+        "difficultyBucket": 4,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "짝수이면 일의 자리는 0,2,4이다.\n일의 자리가 0이면 백의 자리 5가지, 십의",
+          "decisiveMethod": "일의 자리 0과 비영인 경우 분리해 곱",
+          "problemTypeDefinition": "서로 다른 대상의 배열, 원순열, 같은 것이 있는 순열 등 순열 구조를 이용해 경우의 수를 구하는 문제유형.",
+          "templateDefinition": "일반 순열 또는 조건이 있는 배열의 반복 가능한 풀이 구조.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      },
+      {
+        "ordinal": 24,
+        "rpmPrimaryRecordId": "M2-RPM-235",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 활용",
+          "l4": "경우를 나누어 구하는 확률"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS",
+            "L1": "확률",
+            "L2": "확률"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·identity map 결속 미실행",
+        "decisiveMethod": "직사각 순서쌍 표에서 작은 둘째 눈을 열거",
+        "questionUid": "qid_v1_ce7c9bb8bd10c43bc13c17d7081ac140827d1ea369c6a39596da3f48edc17220",
+        "uidStatus": "DETERMINISTIC_CANDIDATE_NOT_REGISTERED",
+        "fingerprints": [
+          {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "fbc1d2c67b9a67bcc1aaf2af9cb0bf5f2956d16e811dc2ee9fa15f3422840c30"
+          },
+          {
+            "scope": "QFULL",
+            "algo": "sha256-canonical-json-v1",
+            "value": "ca3d5f28d9b41da784a96c05f0fa761c5e4028314d8eb21a8848fa6f675c2fe5"
+          }
+        ],
+        "difficultyBucket": 3,
+        "rpmLegacySubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "projectionSubUnitKey": "M2-08-PROBABILITY_BASIC",
+        "bindingDecisionBasis": "RPM crosswalk exact subunit",
+        "currentDecision": "DIRECT_JUDGMENT_STAGE_LOCAL",
+        "typeEvidence": {
+          "sourceQuote": "전체 순서쌍은 6×8=48가지이다.\n민수가 1을 내면 이기는 경우가 0가지이다.\n",
+          "decisiveMethod": "직사각 순서쌍 표에서 작은 둘째 눈을 열거",
+          "problemTypeDefinition": "확률의 뜻과 기본 성질, 사건의 관계·덧셈정리·여사건 등을 이용해 확률을 구하는 문제유형.",
+          "templateDefinition": "경우의 수의 비 또는 확률의 정의·기본 성질로 확률을 계산하는 반복 가능한 풀이 구조.",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        }
+      }
+    ],
+    "registryExtensionProposals": [
+      {
+        "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json",
+        "collection": "bindings",
+        "match": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "problemTypeKey": "PT_COUNTING_ARRANGEMENT"
+        },
+        "before": null,
+        "after": {
+          "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "subUnitLabelKo": "경우의 수와 확률",
+          "supportingItemCount": 2,
+          "supportingQuestionUids": [
+            "qid_v1_1025b1fcd484e7b18955d80df662c771539cc76b40739722bdd8a60c25de6d46",
+            "qid_v1_11a697500cf4ce333bbdacfa96b0e3557d1bd332d81ba6265dea6acdea967d31"
+          ],
+          "status": "ACTIVE",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        },
+        "status": "PROPOSED_NOT_REGISTERED",
+        "ordinals": [
+          15,
+          23
+        ]
+      },
+      {
+        "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json",
+        "collection": "bindings",
+        "match": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT"
+        },
+        "before": null,
+        "after": {
+          "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "subUnitLabelKo": "경우의 수와 확률",
+          "supportingItemCount": 3,
+          "supportingQuestionUids": [
+            "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
+            "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
+            "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157"
+          ],
+          "status": "ACTIVE",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        },
+        "status": "PROPOSED_NOT_REGISTERED",
+        "ordinals": [
+          13,
+          16,
+          17
+        ]
+      },
+      {
+        "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/bindings.json",
+        "collection": "bindings",
+        "match": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "problemTypeKey": "PT_SET_CARDINALITY"
+        },
+        "before": null,
+        "after": {
+          "problemTypeKey": "PT_SET_CARDINALITY",
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "subUnitLabelKo": "경우의 수와 확률",
+          "supportingItemCount": 1,
+          "supportingQuestionUids": [
+            "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04"
+          ],
+          "status": "ACTIVE",
+          "ownerPack": "SETS_PROPOSITIONS"
+        },
+        "status": "PROPOSED_NOT_REGISTERED",
+        "ordinals": [
+          14
+        ]
+      }
+    ],
+    "packScopeExtensionProposal": {
+      "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/pack.json",
+      "before": {
+        "schemaVersion": "meta-foundation-pack-v1",
+        "packId": "SETS_PROPOSITIONS",
+        "packVersion": "1.0.3",
+        "canonicalStatus": "ACTIVE",
+        "schemaAuthority": "docs/rules/01_CANONICAL/JS아카이브_문항메타_파운데이션_운영규칙_v1.md",
+        "ownerPack": "SETS_PROPOSITIONS",
+        "curricula": [
+          "2015",
+          "2022"
+        ],
+        "standardCourses": [
+          "수학(하)",
+          "공통수학2"
+        ],
+        "ownedStandardUnitDomains": [
+          "H15-SB-01",
+          "H15-SB-02",
+          "H22-C2-05",
+          "H22-C2-06"
+        ],
+        "activeItemEvidenceCount": 363,
+        "problemTypeCount": 26,
+        "templateCount": 107,
+        "crossConceptReferenceCount": 20,
+        "conditionRegistryCount": 6,
+        "bindingCount": 60,
+        "aliasCount": 9,
+        "outOfGroupRoutingCount": 7,
+        "productionJsMutation": false,
+        "promotionReviewDisposition": "INDEPENDENT_REVIEWED_PINPOINT_CORRECTED_STAGE4_APPLIED",
+        "notes": [
+          "Promoted after independent pinpoint correction of the integrated SETS_PROPOSITIONS candidate.",
+          "The 370-item evidence ledger remains promotion history; production JS stays the item metadata source of truth.",
+          "Shared CrossConcept definitions are owned by Concept Shards and are not duplicated in this Pack.",
+          "CONDITION_CORE is referenced only and is not duplicated in this Pack.",
+          "No production exam JS was modified by this canonical promotion tree."
+        ]
+      },
+      "after": {
+        "schemaVersion": "meta-foundation-pack-v1",
+        "packId": "SETS_PROPOSITIONS",
+        "packVersion": "1.0.3",
+        "canonicalStatus": "ACTIVE",
+        "schemaAuthority": "docs/rules/01_CANONICAL/JS아카이브_문항메타_파운데이션_운영규칙_v1.md",
+        "ownerPack": "SETS_PROPOSITIONS",
+        "curricula": [
+          "2015",
+          "2022"
+        ],
+        "standardCourses": [
+          "수학(하)",
+          "공통수학2",
+          "중2 수학"
+        ],
+        "ownedStandardUnitDomains": [
+          "H15-SB-01",
+          "H15-SB-02",
+          "H22-C2-05",
+          "H22-C2-06"
+        ],
+        "activeItemEvidenceCount": 363,
+        "problemTypeCount": 26,
+        "templateCount": 107,
+        "crossConceptReferenceCount": 20,
+        "conditionRegistryCount": 6,
+        "bindingCount": 60,
+        "aliasCount": 9,
+        "outOfGroupRoutingCount": 7,
+        "productionJsMutation": false,
+        "promotionReviewDisposition": "INDEPENDENT_REVIEWED_PINPOINT_CORRECTED_STAGE4_APPLIED",
+        "notes": [
+          "Promoted after independent pinpoint correction of the integrated SETS_PROPOSITIONS candidate.",
+          "The 370-item evidence ledger remains promotion history; production JS stays the item metadata source of truth.",
+          "Shared CrossConcept definitions are owned by Concept Shards and are not duplicated in this Pack.",
+          "CONDITION_CORE is referenced only and is not duplicated in this Pack.",
+          "No production exam JS was modified by this canonical promotion tree."
+        ]
+      },
+      "status": "PROPOSED_NOT_REGISTERED"
+    },
+    "sourcePreparationEvidence": {
+      "path": "docs/operations/2026-palma-m2-2final-original-preparation-20261202.md",
+      "blobSha": "a48b6ff0a598f5472af4e35f2b3c5d810d0bf7ae",
+      "branch": "work/2026-palma-m2-2final-original",
+      "ordinalAndPointsMatched": 24,
+      "sourcePoints": 100,
+      "sourcePhotosReadThisReview": false,
+      "sourceJsRegistered": false,
+      "q20Note": "目标事件从至少一次成功反转为至少一次失败；投篮种类及成功率改变，结果相同属于有意义的事件反转。",
+      "sourceJsAvailableOnBranch": true,
+      "sourceJsBlobSha": "da20f895978f6c9999a2d313ffd94e7523022087",
+      "sourceJsPath": "archive/exams/original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+      "q20Disposition": "KEEP_EVENT_COMPLEMENT_REVERSAL"
+    },
+    "independentBlindReview": "NOT_RUN_REQUIRES_SEPARATE_REVIEWER",
+    "sourceProvenanceDraft": {
+      "status": "BRANCH_SOURCE_VERIFIED_NOT_REGISTERED",
+      "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+      "sourceGitBlobSha": "da20f895978f6c9999a2d313ffd94e7523022087",
+      "sourceBranch": "work/2026-palma-m2-2final-original",
+      "targetGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+      "records": [
+        {
+          "sourceOrdinal": 1,
+          "targetOrdinal": 1,
+          "targetUid": "qid_v1_e9774eda5127872077f0a9ec376f8e6b5e47ad244daaa8ea2a3a1bf9dbab8374",
+          "sourceUidCandidate": "qid_v1_9be74588de6b4588ba2da3126213fe659918020eae8b8fa3f8c7212d72310f3e",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "4c4c9aae5b23ec4bd7c71a251cbb5422249cb3b6e37473a41de9f06156a99fc8"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 2,
+          "targetOrdinal": 2,
+          "targetUid": "qid_v1_f176b3fd8a12b0a66c2fa7e309a76ff74297ec9d746dfeb6ec05790e2ad25657",
+          "sourceUidCandidate": "qid_v1_dd94f16475d2696a1643c46f4a6be60eb2ccb8bfc0ccd366b21b6655d97ca71b",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "00f65be82c29b54fb453a0c75681240eadcfc0be2b1403091041b94dee61ecde"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 3,
+          "targetOrdinal": 3,
+          "targetUid": "qid_v1_97fa05524d8d6637fa910dff5482a44ce0855ec85629806aa4a87162931a495c",
+          "sourceUidCandidate": "qid_v1_6d32996ee36733ec9552c6159f2e137e3d307736205ddd457558c45c507d1154",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "b899b249c3188f2426e3fa1c3944cd1f484731eef1b452b2b168abe416197bf7"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 4,
+          "targetOrdinal": 4,
+          "targetUid": "qid_v1_e57dda1cfb703e61a96419be9433319a765a4c369e9adb0c762f03b42d216fd5",
+          "sourceUidCandidate": "qid_v1_25ddc52cecf8f4c549c17c70ede793dc5832dc6c634b0c58ace687d060a7671a",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c0ee1a92dbf633920c85829994420e300f6583e7e619345551b5c8e828d2e435"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 5,
+          "targetOrdinal": 5,
+          "targetUid": "qid_v1_857e839fa9dccc754f6d942f165ab95947c6559033fb1ba3bf454c21e84959f0",
+          "sourceUidCandidate": "qid_v1_6be30d22cfe3fe239c020c648b5940bcebe687189b176c0426757102d5966673",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "a4a22ec12c99732d10bb0ec7d9f5f343485621e374c91ef9687d4259c41e655c"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 6,
+          "targetOrdinal": 6,
+          "targetUid": "qid_v1_b9defaa38db386889d939cf0c73cff1c4ffeb183576374727bedb391141a4f08",
+          "sourceUidCandidate": "qid_v1_2552f05a161fdc9f0770ae233dcff11195ca460db5aef44d29e0ffb5826af018",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "3492afe6c791ec07c04b90a5e39dc87d3138124d089f8e4984bdfc53f24c273b"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 7,
+          "targetOrdinal": 7,
+          "targetUid": "qid_v1_b393b893afcd5a11c301bc3321aade428ed38f8aeb4fb77414c9650c20ffaa65",
+          "sourceUidCandidate": "qid_v1_7dd62463e6c20af6bf2dd233ac8d311008887d8038c1979b91ca79beb3878f6b",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "08ad97ffb7cc3c9d6c08f7993f9987e3a8670cbf9795cac827b53a8695b41a06"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 8,
+          "targetOrdinal": 8,
+          "targetUid": "qid_v1_975cb48f31805628faabd617139eb4f417392f74800a91eccf0e71230a58d02a",
+          "sourceUidCandidate": "qid_v1_dd300827d35bcebfd047eef3bea28da8e09b9fc19cab271d18bc2511f276de13",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "26bc0cf39d08f790b3a1a2a886f9a19b1c1dd8f626d844fb17f8c259c17191a4"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 9,
+          "targetOrdinal": 9,
+          "targetUid": "qid_v1_c706b793eeceb70e73aeb164f73454dfbd040b389411f5095572ef2a356d7b71",
+          "sourceUidCandidate": "qid_v1_e95182315eb6133706bcac17f01c7646a175a7b36d020ba613b49688809430f9",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "e735aa06b9b8486b97b8ad575285fa41cc19e5db938183f9c5fabfb408f27b32"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 10,
+          "targetOrdinal": 10,
+          "targetUid": "qid_v1_a7258290a753febc013fd095774956b584096e1db65cbe3466454d9747b66aa2",
+          "sourceUidCandidate": "qid_v1_f5103368dc7f78a5bda8b7b3ad59873eee36d9d50632298ae78af4b4240788e4",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "db3d00c7d2093cf7022943036728cb0125cdcf2d988e06b1caf484f3ebf6581d"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 11,
+          "targetOrdinal": 11,
+          "targetUid": "qid_v1_7fe4f8fb42c653bc41ead49bb06956485f34f126bcb4fe200c627965281f1f2d",
+          "sourceUidCandidate": "qid_v1_91eea5c5d17feb77fe43145722a71816b7bb6932fe89eabda6af8a0fec3a9ac9",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "71e47d04586f4d1b55cbb0012a33687ffa49b7cc9bf9d550bdc6dd963eaece16"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 12,
+          "targetOrdinal": 12,
+          "targetUid": "qid_v1_9b725fd6d7bde0c8bb6529ab9fb17daa7bf4660cce2dcb36551938a48ed6c0cc",
+          "sourceUidCandidate": "qid_v1_6a5d5aecd8c6178e9e5bbf7286701e7a114686618ad9e6ad24fc7c4142b67949",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "a8ac1df8e49fa80b1559fa47374263c557057f5b1487657e24a7f7eb72635765"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 13,
+          "targetOrdinal": 13,
+          "targetUid": "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
+          "sourceUidCandidate": "qid_v1_52948c9408ee8be7e1cb4e426bc974b8649062d0d607ad3b96485c2f71b751dd",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "7fe8cae2d84f50a46a40f9583eba3525226f2de333a1127c472d28166314a0aa"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 3,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 14,
+          "targetOrdinal": 14,
+          "targetUid": "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04",
+          "sourceUidCandidate": "qid_v1_8a375442831134e01cfca4018c6e5650023632d534fb48eb243a9c76d8455c51",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "04dc6fdc2c5c2d71b0e336d40fef1c567fdcc738e339dbddcc2dd3a163dcac03"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 3,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 15,
+          "targetOrdinal": 15,
+          "targetUid": "qid_v1_11a697500cf4ce333bbdacfa96b0e3557d1bd332d81ba6265dea6acdea967d31",
+          "sourceUidCandidate": "qid_v1_961771fcfeca91f38faf942d21ae5cf6454a3c8aa4aa9ec5ceb2395bd013be3e",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "98a5de3b54942e2c103990795a7a0cecf0575c2dbcd84c72ead1629e1eab4a8a"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 16,
+          "targetOrdinal": 16,
+          "targetUid": "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
+          "sourceUidCandidate": "qid_v1_c35f9c131e72c89bc9fe9bdd56e4e92bea6df7a120eafdb068128551755b9e32",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "5af06c2d2e89d35368efebcfb47e73178058ac456e12958eb7c1e2cf5c3163b0"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 17,
+          "targetOrdinal": 17,
+          "targetUid": "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157",
+          "sourceUidCandidate": "qid_v1_8fe707d2dfe09311553138343720f3a7f22b0c70bd849b1712e29fcf09383b75",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "052b2df746f8c9147eb871e949d8852524dda462a7c34cb86e7f27703fc879c4"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 18,
+          "targetOrdinal": 18,
+          "targetUid": "qid_v1_d234f8d65a5b3b4ff0a61622241ad27c1e1773a6c4f03ef2eae1e5f0e1ae3f1f",
+          "sourceUidCandidate": "qid_v1_bfa8ef79166dd8fe737afc3b32416bbff7d69efe38889c4640687a514149e805",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c47277b7df742cb014dd9816d0822fba44b31f0342d29dc949001032765223c7"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 19,
+          "targetOrdinal": 19,
+          "targetUid": "qid_v1_b5b96437d160e4d1e92f51ea59ef4271185a8b8c6b00ce9a0284c86e8b7d1ed2",
+          "sourceUidCandidate": "qid_v1_74e44481ab9a52e5f4a1ad749f60ca5ae94d70864d20a2b1ed888373022a1837",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "32eb3a5a33c756ccf681fb5eebea923d2a3d7800a9cdc857ff22fe70e8de3bdd"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 20,
+          "targetOrdinal": 20,
+          "targetUid": "qid_v1_d384d3c7afc4d7df06925e4b7e5753e7de22113b23a004c8c5b5449bbeaa3928",
+          "sourceUidCandidate": "qid_v1_49bffa817fc2088f428b4d9efeb7ca8969089969050c0413d652819038369f88",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "e15b88d25028dcac17296345be8825c4276bde5a3fd45519c8a791cbce04b338"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 21,
+          "targetOrdinal": 21,
+          "targetUid": "qid_v1_bb7f751d14327316ab50589aa65fb3100b415ef23628bc99903ed566b78c4438",
+          "sourceUidCandidate": "qid_v1_3d24bdc6f6494d6d35d6fc85bbbcc832d16a5cf9d60b3e1a455eec493c10b33b",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "7ffaf285ba91da9b580f3b63117f84184a232a454538f8bf5fa55477fbd6f125"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 22,
+          "targetOrdinal": 22,
+          "targetUid": "qid_v1_e35cf22e69a2614448f29bc9cecede4c32ec97be4574f138a67f8dd9e03e995c",
+          "sourceUidCandidate": "qid_v1_0e1e619f5db2c2c82f773bf63ff2d191ebc06a7422cce0c0dc23ea72bae904fe",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "cd3a6b967aa52df8ae9fc99b0b7fe3884aa0b8e3533184e4a43eca271459fa2e"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 23,
+          "targetOrdinal": 23,
+          "targetUid": "qid_v1_1025b1fcd484e7b18955d80df662c771539cc76b40739722bdd8a60c25de6d46",
+          "sourceUidCandidate": "qid_v1_8ec60d22a3e19971e1725fd32efdfdaca7f9703dda98ad0d04108283053b418f",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "2f41b0be21e3c701baf303c94e0ec9b0e8ae81be2b97429b657ab339cbd24f0d"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 24,
+          "targetOrdinal": 24,
+          "targetUid": "qid_v1_ce7c9bb8bd10c43bc13c17d7081ac140827d1ea369c6a39596da3f48edc17220",
+          "sourceUidCandidate": "qid_v1_5b09d5c014ef8dda6b63854e07afab5dd57095146835e635e0010dfe6c8fd8e3",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "308ea255ae4bb0eff8c7d6abb11c450b241b8aee5b223ad44623a6f20fa2baaa"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        }
+      ],
+      "metadataShardProbes": [
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "work/2026-palma-m2-2final-original",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "work/2026-palma-m2-2final-similar1",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        }
+      ]
+    },
+    "compactProjection": {
+      "status": "OFFICIAL_COMPACT_ITEM_PROJECTION_NOT_IMPORTED",
+      "sourceArchiveFile": "similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사.js",
+      "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+      "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+      "sourceDraftGitBlobSha": "f1b970f765148e6e911e71a4151ebc49886708cc",
+      "officialImporterGitBlobSha": "a17e23e658b9bb275866340296dc1e128ea11b93",
+      "items": [
+        {
+          "ordinal": 1,
+          "format": "단일 정답",
+          "given": [
+            158,
+            215,
+            328
+          ],
+          "goal": [
+            613,
+            132
+          ],
+          "method": [
+            192,
+            578,
+            439
+          ],
+          "condition": [
+            439,
+            29
+          ],
+          "candidates": [
+            "SSS닮음"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "format": "단일 정답",
+          "given": [
+            158,
+            180,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            192,
+            440,
+            578
+          ],
+          "condition": [
+            29,
+            180
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 3,
+          "format": "단일 정답",
+          "given": [
+            161,
+            718,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            192,
+            578,
+            439
+          ],
+          "condition": [
+            344,
+            179,
+            161
+          ],
+          "candidates": [
+            "AA닮음",
+            "직각삼각형의빗변"
+          ]
+        },
+        {
+          "ordinal": 4,
+          "format": "단일 정답",
+          "given": [
+            180,
+            143,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            440,
+            578
+          ],
+          "condition": [
+            29,
+            180
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 5,
+          "format": "단일 정답",
+          "given": [
+            158,
+            188,
+            181,
+            180,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            186,
+            192,
+            441
+          ],
+          "condition": [
+            188,
+            180
+          ],
+          "candidates": [
+            "무게중심의중선분할"
+          ]
+        },
+        {
+          "ordinal": 6,
+          "format": "단일 정답",
+          "given": [
+            158,
+            188,
+            214,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            441,
+            721,
+            214
+          ],
+          "condition": [
+            188
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 7,
+          "format": "단일 정답",
+          "given": [
+            163,
+            188,
+            310,
+            181,
+            213
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            192,
+            440,
+            752,
+            213
+          ],
+          "condition": [
+            188,
+            310
+          ],
+          "candidates": [
+            "넓이비"
+          ]
+        },
+        {
+          "ordinal": 8,
+          "format": "단일 정답",
+          "given": [
+            152,
+            708,
+            186,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            191,
+            153,
+            159,
+            195,
+            186
+          ],
+          "condition": [
+            708,
+            188,
+            186
+          ],
+          "candidates": [
+            "무게중심의중선분할"
+          ]
+        },
+        {
+          "ordinal": 9,
+          "format": "단일 정답",
+          "given": [
+            158,
+            186,
+            213
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            186,
+            213
+          ],
+          "condition": [
+            186
+          ],
+          "candidates": [
+            "무게중심의넓이분할",
+            "넓이비"
+          ]
+        },
+        {
+          "ordinal": 10,
+          "format": "단일 정답",
+          "given": [
+            161,
+            166,
+            214,
+            213
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            214,
+            195,
+            213
+          ],
+          "condition": [
+            344,
+            166
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 11,
+          "format": "단일 정답",
+          "given": [
+            166,
+            215,
+            627
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            286,
+            195
+          ],
+          "condition": [
+            29,
+            627,
+            315
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 12,
+          "format": "단일 정답",
+          "given": [
+            161,
+            215,
+            344
+          ],
+          "goal": [
+            132
+          ],
+          "method": [
+            195,
+            239
+          ],
+          "condition": [
+            344,
+            161
+          ],
+          "candidates": [
+            "직각변"
+          ]
+        },
+        {
+          "ordinal": 13,
+          "format": "단일 정답",
+          "given": [
+            129,
+            320
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            372,
+            323
+          ],
+          "condition": [
+            323
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 14,
+          "format": "단일 정답",
+          "given": [
+            1,
+            12
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            16,
+            472,
+            647
+          ],
+          "condition": [
+            323,
+            297
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 15,
+          "format": "단일 정답",
+          "given": [
+            559,
+            680,
+            1
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            293,
+            371
+          ],
+          "condition": [
+            375,
+            377,
+            680
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 16,
+          "format": "단일 정답",
+          "given": [
+            390,
+            129
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            293,
+            372,
+            371,
+            64
+          ],
+          "condition": [
+            391,
+            390
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 17,
+          "format": "단일 정답",
+          "given": [
+            129,
+            320
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            372,
+            371
+          ],
+          "condition": [
+            394
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 18,
+          "format": "단일 정답",
+          "given": [
+            250,
+            286
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            402,
+            294,
+            516
+          ],
+          "condition": [
+            250,
+            286
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 19,
+          "format": "단일 정답",
+          "given": [
+            130,
+            633
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            293,
+            253,
+            523,
+            522
+          ],
+          "condition": [
+            633,
+            521
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 20,
+          "format": "단일 정답",
+          "given": [
+            130,
+            250
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            253,
+            523
+          ],
+          "condition": [
+            250,
+            361
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 21,
+          "format": "서술",
+          "given": [
+            158,
+            215,
+            609
+          ],
+          "goal": [
+            613,
+            439
+          ],
+          "method": [
+            192,
+            578,
+            439
+          ],
+          "condition": [
+            609,
+            29
+          ],
+          "candidates": [
+            "SAS닮음"
+          ]
+        },
+        {
+          "ordinal": 22,
+          "format": "서술",
+          "given": [
+            159,
+            215,
+            180,
+            167
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            195,
+            752,
+            192,
+            721,
+            213
+          ],
+          "condition": [
+            180,
+            159
+          ],
+          "candidates": [
+            "넓이비"
+          ]
+        },
+        {
+          "ordinal": 23,
+          "format": "서술",
+          "given": [
+            1,
+            679,
+            12,
+            559
+          ],
+          "goal": [
+            129,
+            286
+          ],
+          "method": [
+            293,
+            371,
+            372
+          ],
+          "condition": [
+            375,
+            377,
+            679,
+            12
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 24,
+          "format": "서술",
+          "given": [
+            250,
+            1,
+            28
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            402,
+            293,
+            372,
+            516
+          ],
+          "condition": [
+            633,
+            28
+          ],
+          "candidates": []
+        }
+      ],
+      "independentApproval": "NOT_RUN",
+      "note": "공식 compactItem 함수의 실제 출력. 등록 승인·reviewedBy를 꾸미지 않으며 운영 경로 미작성."
+    },
+    "registrationPreflight": {
+      "status": "STATIC_OFFICIAL_FUNCTIONS_PASS_REGISTRATION_NOT_RUN",
+      "gradeBindingPlannerGitBlobSha": "9bd8088b49a7d1b052cbd3e1f288339106ea07c5",
+      "registrarGitBlobSha": "a186838766a11a2169ebaa974154ff7628be2307",
+      "tagMasterGitBlobSha": "c9adf854560c9e7c3a1730a8e7339f5a13f24af9",
+      "bindingsPlanned": 3,
+      "packScopeChanges": 1,
+      "existingBindingConflicts": 0,
+      "metadataShardProbes": [
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "work/2026-palma-m2-2final-original",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "work/2026-palma-m2-2final-similar1",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        }
+      ],
+      "blockedBy": [
+        "신규 시험지 실제 메타/identity row 및 before 값 미확정",
+        "독립 승인 및 등록기 dry-run 미실행",
+        "원본 JS는 별도 브랜치, main 미등록"
+      ]
+    }
+  }
+}

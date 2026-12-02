@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": { "value": "-1/2", "state": "CLOSED" },
+            "hi": { "value": "13/4", "state": "CLOSED" }
+          }
+        ],
+        "integerPoints": true,
+        "label": "해의 범위"
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "절댓값 부등식의 정수해" },
+  "caption": "절댓값 부등식의 해는 -1/2≤x≤13/4이며, 이 범위의 정수 0, 1, 2, 3의 합은 6이다.",
+  "accessibilityDescription": "수직선 위에 양 끝점을 포함하는 -1/2에서 13/4까지의 구간을 표시하고 구간 안의 정수 0, 1, 2, 3을 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "absolute-value-solution-interval",
+      "condition": "|x-7|≥3|x-2|를 양변 제곱 또는 경계별 부등식으로 풀면 -1/2≤x≤13/4가 된다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "integer-sum",
+      "condition": "해가 되는 정수는 0, 1, 2, 3으로 합이 6이다.",
+      "mappedTo": ["numberLine.rows[0].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "절댓값 두 항의 범위 분리로 얻은 닫힌 구간의 양 끝과 그 안의 네 정수를 한 눈금축에 나타낸다."
+  ]
+}

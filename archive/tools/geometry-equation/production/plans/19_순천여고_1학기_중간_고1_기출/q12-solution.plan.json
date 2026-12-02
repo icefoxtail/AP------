@@ -1,0 +1,25 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 자연수",
+        "pieces": [{ "lo": { "value": "1", "state": "CLOSED" }, "hi": { "value": "6", "state": "CLOSED" } }],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "실근을 갖는 자연수 k" },
+  "caption": "판별식 D=24-4k≥0에서 k≤6이다. 자연수 조건을 함께 적용하면 k=1,2,3,4,5,6으로 모두 여섯 개이다.",
+  "accessibilityDescription": "1과 6을 포함한 닫힌 구간 안에 자연수 1, 2, 3, 4, 5, 6 여섯 개를 표시한 수직선이다.",
+  "sourceConditions": [
+    { "id": "s1", "condition": "D=24-4k≥0에서 k≤6이며 k는 자연수이다.", "mappedTo": ["numberLine.rows[0].pieces[0]"] },
+    { "id": "s2", "condition": "허용되는 자연수 k는 1부터 6까지 여섯 개이다.", "mappedTo": ["numberLine.rows[0].integerPoints"] }
+  ],
+  "newVisualInformation": [
+    "실근 조건이 정한 상한 6과 자연수의 하한 1을 두 닫힌 끝점으로 보여 준다.",
+    "가능한 자연수 1부터 6까지를 수직선 위의 정수점 여섯 개로 직접 확인한다."
+  ]
+}

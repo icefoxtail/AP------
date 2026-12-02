@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      6,
+      -5,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-3/4"
+        ],
+        "domain": [
+          "-5",
+          "6"
+        ],
+        "label": "y=-3x/4+3",
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-3/4"
+        ],
+        "domain": [
+          "-5",
+          "6"
+        ],
+        "label": "y=-3x/4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "평행과 절편",
+  "accessibilityDescription": "두 직선의 기울기는 같고 절편은 다르므로 만나지 않는다. 원래 직선의 x절편 4, y절편 3.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기울기가 같은 두 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "③ $y = -\\dfrac{3}{4}x$와 기울기가 $-\\dfrac{3}"
+    },
+    {
+      "id": "c2",
+      "condition": "두 절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "④ $x$절편은 $4$, $y$절편은 $3$이다. (참)"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선의 기울기는 같고 절편은 다르므로 만나지 않는다. 원래 직선의 x절편 4, y절편 3."
+  ]
+}

@@ -177,7 +177,7 @@
         "id": "dBP",
         "from": "B",
         "to": "P",
-        "label": "3",
+        "label": "3k",
         "side": "BELOW",
         "style": "ARROW",
         "factRole": "GIVEN"
@@ -186,7 +186,7 @@
         "id": "dPQ",
         "from": "P",
         "to": "Q",
-        "label": "1",
+        "label": "k",
         "side": "BELOW",
         "style": "ARROW",
         "factRole": "GIVEN"
@@ -195,7 +195,7 @@
         "id": "dQC",
         "from": "Q",
         "to": "C",
-        "label": "2",
+        "label": "2k",
         "side": "BELOW",
         "style": "ARROW",
         "factRole": "GIVEN"
@@ -206,34 +206,30 @@
     "width": 420,
     "height": 340
   },
-  "caption": "BC 위에 B-P-Q-C 순서로 점이 있고 구간비 3:1:2, AB=4, AQ=2√2가 주어졌다.",
-  "accessibilityDescription": "BC 위에 B-P-Q-C 순서로 점이 있고 구간비 3:1:2, AB=4, AQ=2√2가 주어졌다.",
+  "caption": "BC 위 B-P-Q-C의 구간비 3:1:2를 3k,k,2k로 나타내고 AB=4, AQ=2√2를 표시한다.",
+  "accessibilityDescription": "삼각형 ABC의 밑변에서 B,P,Q,C가 순서대로 놓이며 BP,PQ,QC의 비는 3:1:2이다. AB=4, AQ=2√2가 주어져 있다.",
   "newVisualInformation": [
-    "세 내분 구간의 길이 표식과 AB, AQ의 발문 수치"
+    "세 내분 구간의 비 3:1:2를 3k,k,2k로 표시하고 AB, AQ만 발문 길이로 표시"
   ],
   "sourceConditions": [
     {
       "id": "g21a",
       "condition": "BP:PQ:QC=3:1:2, AB=4, AQ=2√2",
       "mappedTo": [
-        "AB",
-        "AQ",
-        "dBP",
-        "dPQ",
-        "dQC",
-        "eAB",
-        "aq"
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.expressionLabels",
+        "planeMarks.dimensions"
       ]
     },
     {
       "id": "g21b",
       "condition": "sin(QAP):sin(APQ)=1:2√2",
       "mappedTo": [
-        "A",
-        "P",
-        "Q"
+        "mathPlan.nodes",
+        "displaySegments"
       ]
     }
   ],
-  "sourceQuote": "삼각형 $ABC$가 다음 조건을 만족시킬 때, 삼각형 $ABC$의 외접원의 반지름의 길이를 구하는 과정을 서술하시오.\n\n(가) 변 $BC$를 $B$에 가까운 쪽부터 $3 : 1 : 2$로 나누는 두 점을 각각 $P$, $Q$라 한다.  \n(나) $\\sin(\\angle QAP) : \\sin(\\angle APQ) = 1 : 2\\sqrt{2}$  \n(다) $\\overline{AB} = 4$, $\\overline{AQ} = 2\\sqrt{2}$"
+  "sourceQuote": "삼각형 $ABC$가 다음 조건을 만족시킬 때, 삼각형 $ABC$의 외"
 }

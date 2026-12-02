@@ -1,0 +1,81 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "3",
+          "4",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "1",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "1",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "19",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "축 x=-1과 두 주어진 점에서 얻은 y=2(x+1)²+1은 (2,19)를 지난다.",
+  "accessibilityDescription": "축 x=-1의 포물선과 세 점 (0,3), (1,9), (2,19)을 표시한 해설 그림.",
+  "sourceQuote": "축의 방정식이 $x=-1$이고 $y$축과 만나는 점",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=2(x+1)²+1",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "axis",
+      "condition": "대칭축 x=-1",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "given",
+      "condition": "주어진 두 점 (0,3), (1,9)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "result",
+      "condition": "계산한 점 (2,19)",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "대칭축과 세 점의 세로 위치를 한 그림에서 비교한다."
+  ]
+}

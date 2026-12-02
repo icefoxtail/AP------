@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -10,
+      2,
+      -4,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "-2",
+          "-1"
+        ],
+        "amplitude": "2",
+        "domain": [
+          "-10",
+          "-2"
+        ],
+        "color": "BLUE",
+        "label": "y=2*sqrt(-x-2)"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "-1/2"
+        ],
+        "domain": [
+          "-10",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=-x/2+1"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/2"
+        ],
+        "domain": [
+          "-10",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "y=x/2+1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-6",
+          "y": "4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "a=-1/2이면 직선은 T(-6,4)에서 무리함수와 접하고, a=1/2이면 무리함수의 시작점 (-2,0)에서 만난다. 두 경계 모두 해가 존재한다.",
+  "accessibilityDescription": "왼쪽으로 열린 무리함수와 두 직선을 같은 좌표축에 나타낸다. 한 직선은 접점 T에서, 다른 직선은 무리함수 시작점에서 만난다.",
+  "sourceQuote": "$-\\dfrac12\\le a\\le\\dfrac12$이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$-\\dfrac12\\le a\\le\\dfrac12$이다.",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "radical",
+      "condition": "y=2√(-x-2), x≤-2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "lower",
+      "condition": "a=-1/2, 접점 (-6,4)",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "upper",
+      "condition": "a=1/2, 교점 (-2,0)은 무리함수의 시작점",
+      "mappedTo": [
+        "graphPlan.curves[0].domain",
+        "graphPlan.curves[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 a=0 대표 그림에 없던 양쪽 허용 경계의 접점 및 정의역 시작점 교차를 동시에 보여 준다."
+  ]
+}

@@ -87,28 +87,28 @@ test("reviewed path-and-ordinal scope links materialize verified UID assignments
   }
 });
 
-test("normal registration sync refreshes parent links and then rebuilds the bound catalog", () => {
+test("normal registration sync closes the catalog and parents once and independently checks the results", () => {
   const source = read("archive/build_db.py");
   const start = source.indexOf("def run_archive_registration_sync():");
   assert.ok(start >= 0, "registration sync entrypoint exists");
   const sync = source.slice(start);
   const runtimeRename = sync.indexOf("sync-runtime-source-path-renames.mjs");
-  const parentLinks = sync.indexOf("build-basic-scope-parent-links.mjs");
   const projections = [...sync.matchAll(/build-archive2-ready-catalog\.mjs/g)]
     .map((match) => match.index);
+  const parentCheck = sync.indexOf('build-basic-scope-parent-links.mjs", "--check"');
+  const crosswalkBuild = sync.indexOf("build-archive2-crosswalk-inventory.mjs");
+  const registrationCheck = sync.indexOf("verify-archive-registration.mjs");
   const catalogCheck = sync.indexOf('build-archive2-catalog.mjs", "--check"');
-  const [intermediateProjection, finalProjection] = projections;
 
-  assert.ok(runtimeRename >= 0 && runtimeRename < parentLinks,
-    "runtime input renames must finish before parent links are regenerated");
-  assert.equal(projections.length, 2,
-    "registration uses one bounded intermediate and one bounded final catalog/readiness closure");
-  assert.ok(runtimeRename < intermediateProjection && intermediateProjection < parentLinks,
-    "intermediate catalog/readiness must settle renamed runtime inputs before parent links bind their authority");
-  assert.ok(finalProjection > parentLinks,
-    "the final catalog/readiness fixed point must be rebuilt after parent links change");
-  assert.ok(catalogCheck > finalProjection,
-    "the generated final catalog must then pass the stale check");
+  assert.equal(projections.length, 1, "the ready-catalog command owns the bounded parent rebound");
+  const [projection] = projections;
+  assert.ok(runtimeRename >= 0 && runtimeRename < projection,
+    "runtime input renames must finish before parent links bind their authority");
+  assert.equal(sync.indexOf('build-basic-scope-parent-links.mjs"]'), -1,
+    "the pipeline must not independently rewrite the already verified parent links");
+  assert.ok(projection < parentCheck && parentCheck < crosswalkBuild &&
+    crosswalkBuild < registrationCheck && registrationCheck < catalogCheck,
+    "the existing parent, registration and catalog checks must still surround the crosswalk build");
   const readinessWrite = sync.indexOf('refresh-runtime-source-readiness.mjs", "--write"');
   const readinessCheck = sync.indexOf('refresh-runtime-source-readiness.mjs", "--check"');
   assert.equal(readinessWrite, -1,

@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "11",
+          "-12",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "3",
+        "y": "-7",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "3",
+          "y": "-7",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "OT",
+          "from": "O",
+          "to": "T",
+          "dashed": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "원점의 꼭짓점이 오른쪽 3, 아래로 7만큼 이동하여 (3,-7)이 된다.",
+  "accessibilityDescription": "이동 전 원점과 이동 후 꼭짓점 (3,-7)을 점선으로 연결한 포물선 해설 그림.",
+  "sourceQuote": "이차함수 $y=2x^2$의 그래프를 $x$축의 방향으로",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "이동한 그래프 y=2(x-3)²-7",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "before",
+      "condition": "이동 전 꼭짓점 (0,0)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "after",
+      "condition": "이동 후 꼭짓점 (3,-7)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "segment",
+      "condition": "두 꼭짓점의 이동 대응",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점 이동을 점선으로 연결하여 평행이동량을 확인한다."
+  ]
+}

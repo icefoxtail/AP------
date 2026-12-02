@@ -4,7 +4,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const archiveDir = path.resolve(scriptDir, '../..');
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== '--root' || !args[1] || args[1].startsWith('--'))) {
+    throw new Error('usage: build-question-identity-runtime.mjs [--root <checkout>]');
+}
+const archiveDir = args.length ? path.resolve(args[1], 'archive') : path.resolve(scriptDir, '../..');
 const mapPath = path.join(archiveDir, 'data', 'question_identity_map.json');
 const outputPath = path.join(archiveDir, 'question-identity.js');
 

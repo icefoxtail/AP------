@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "n",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          { "lo": { "value": "4", "state": "OPEN" }, "hi": { "value": "12", "state": "OPEN" } }
+        ],
+        "label": "각의 범위"
+      },
+      {
+        "kind": "POINTS",
+        "band": false,
+        "label": "가능한 홀수",
+        "points": [
+          { "id": "p5", "value": "5", "hideName": true, "style": "FILLED" },
+          { "id": "p7", "value": "7", "hideName": true, "style": "FILLED" },
+          { "id": "p9", "value": "9", "hideName": true, "style": "FILLED" },
+          { "id": "p11", "value": "11", "hideName": true, "style": "FILLED" }
+        ]
+      }
+    ]
+  },
+  "caption": "n=8θ/π는 4보다 크고 12보다 작은 홀수여야 하므로 가능한 값은 5, 7, 9, 11이다.",
+  "accessibilityDescription": "n의 열린 구간 4에서 12와 그 안의 홀수 5, 7, 9, 11을 같은 수직선 기준으로 보여 주며 네 가지 해를 빠짐없이 구분한다.",
+  "sourceConditions": [
+    { "id": "range", "condition": "π/2<θ<3π/2에서 n=8θ/π이므로 4<n<12", "mappedTo": "numberLine.rows[0].pieces" },
+    { "id": "odd", "condition": "동경의 y축 대칭에서 8θ=(2k+1)π이므로 n은 홀수", "mappedTo": "numberLine.rows[1].points" }
+  ],
+  "newVisualInformation": [
+    "열린 경계 4와 12 사이의 네 후보를 같은 눈금에서 분리",
+    "끝점이 아니라 정확한 내부 홀수 네 개만 가능함을 시각적으로 구별"
+  ]
+}

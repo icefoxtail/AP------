@@ -48,7 +48,12 @@ window.questionBank = [
     "image": "assets/images/21_신흥중_2학기_기말_중2_유사/q1-problem.svg",
     "imageAlt": "삼각형 ABC의 중선 AD와 무게중심 G. AD=15cm, AG=x, GD=y이다.",
     "imageCaption": "삼각형 ABC의 중선 AD와 무게중심 G. AD=15cm, AG=x, GD=y이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "중선 AD=15에서 AG=10, GD=5인 2:1 내분을 나타낸다. D는 BC의 중점이며 G는 무게중심이다. AG=10cm, GD=5cm로 중선 2:1을 읽는다.",
+    "solutionImageCaption": "중선 AD=15에서 AG=10, GD=5인 2:1 내분을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -182,7 +187,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-101",
     "sourceQid": 4,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "수선 AH로 5-12-13 직각삼각형과 사다리꼴의 둘레 46cm를 설명한다. AD와 BC는 평행하고 C,D는 직각이다. A에서 H를 내리고 BH=5, HC=8, CD=12를 표시한다.",
+    "solutionImageCaption": "사다리꼴의 수선 AH와 피타고라스 정리를 적용하는 직각삼각형을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -364,7 +374,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "무게중심의 중선 2:1과 외접원의 반지름 AD=12를 연결한다. D는 빗변 중점, G는 무게중심이다. GD=4, AD=12=외접원 반지름을 표시한다.",
+    "solutionImageCaption": "중선의 내분과 빗변 중점에서 외접원 반지름을 연결한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -586,7 +601,12 @@ window.questionBank = [
     "integrationPattern": "DIRECT",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "첫째 주사위 눈 a와 둘째 주사위 눈 b의 모든 36가지 경우에서 주사위 눈의 차가 1 또는 4 조건에 맞는 14칸을 강조한 표이다.",
+    "solutionImageCaption": "주사위 눈의 차가 1 또는 4 조건을 만족하는 순서쌍을 주사위 36칸 표에서 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -851,7 +871,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-107",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "첫째 주사위 눈 a와 둘째 주사위 눈 b의 모든 36가지 경우에서 두 주사위 눈의 합을 5로 나눈 나머지가 3 조건에 맞는 7칸을 강조한 표이다.",
+    "solutionImageCaption": "두 주사위 눈의 합을 5로 나눈 나머지가 3 조건을 만족하는 순서쌍을 주사위 36칸 표에서 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1052,6 +1077,11 @@ window.questionBank = [
     "image": "assets/images/21_신흥중_2학기_기말_중2_유사/q24-problem.svg",
     "imageAlt": "AB=AC인 이등변삼각형 ABC이고 밑변 BC의 길이는 16cm이다.",
     "imageCaption": "AB=AC인 이등변삼각형 ABC이고 밑변 BC의 길이는 16cm이다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_신흥중_2학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "수선 AH=6, BH=8에서 AB=10을 구한다. AB=AC이며 밑변 16, 넓이 48이다. 수선 AH와 반밑변 BH, 빗변 AB 길이를 표시한다.",
+    "solutionImageCaption": "이등변삼각형의 수선과 반밑변으로 직각삼각형을 구성한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

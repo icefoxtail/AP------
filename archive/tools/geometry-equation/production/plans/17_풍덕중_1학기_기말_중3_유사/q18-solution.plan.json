@@ -1,0 +1,24 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-0.5, 7, -0.5, 6],
+    "curves": [
+      {"id": "wide", "kind": "Y_OF_X", "coefficients": ["0", "0", "1/9"], "domain": ["-1/2", "7"], "color": "BLUE", "label": "y=x^2/9"},
+      {"id": "narrow", "kind": "Y_OF_X", "coefficients": ["0", "0", "1"], "domain": ["-1/2", "7/2"], "color": "GREEN", "label": "y=x^2"},
+      {"id": "height", "kind": "LINE", "coefficients": ["4", "0"], "domain": ["-1/2", "7"], "color": "WARM", "label": "y=4"}
+    ],
+    "axisTickValues": {"x": [2, 6], "y": [4]},
+    "overlays": {
+      "points": [{"id": "A", "x": "6", "y": "4"}, {"id": "B", "x": "2", "y": "4"}],
+      "segments": [{"id": "AB", "from": "A", "to": "B"}]
+    }
+  },
+  "caption": "해설: k=4에서 A=(6,4), B=(2,4), 두 점 거리 4.",
+  "accessibilityDescription": "두 위쪽 포물선과 수평선 y=4가 만나는 제1사분면의 A, B 사이 수평 선분 길이가 4이다.",
+  "sourceQuote": "$\\overline{\\mathrm{AB}} = 4$",
+  "sourceConditions": [
+    {"id": "parabolas", "condition": "y=x²/9와 y=x²", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "height", "condition": "2√k=4, k=4 → A=(6,4), B=(2,4)", "mappedTo": ["graphPlan.curves[2]", "graphPlan.overlays.points", "graphPlan.overlays.segments[0]"]}
+  ],
+  "newVisualInformation": ["두 포물선의 같은 높이 수평 교점과 선분 AB=4"]
+}

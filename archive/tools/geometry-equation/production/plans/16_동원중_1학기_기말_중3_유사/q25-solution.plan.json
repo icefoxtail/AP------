@@ -1,0 +1,21 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-1, 6, -7, 8],
+    "curves": [
+      {"id": "v", "kind": "Y_OF_X", "coefficients": ["-1", "-3", "1"], "domain": ["-1", "6"], "color": "BLUE", "label": "v(a)"},
+      {"id": "l", "kind": "LINE", "coefficients": ["-5", "2"], "domain": ["-1", "6"], "color": "WARM", "label": "y=2a-5"}
+    ],
+    "axisTickValues": {"x": ["1", "4"], "y": ["-3", "3"]},
+    "overlays": {"points": [{"id": "P", "x": "1", "y": "-3", "coordinates": true}, {"id": "Q", "x": "4", "y": "3", "coordinates": true}]}
+  },
+  "caption": "해설: 꼭짓점 높이 v(a)=a²-3a-1과 직선 2a-5의 교점 중 제1사분면 Q를 선택한다.",
+  "accessibilityDescription": "매개변수 a에 따른 꼭짓점 높이 곡선과 직선이 (1,-3), (4,3)에서 만난다. 제1사분면의 교점은 (4,3)이다.",
+  "sourceQuote": "꼭짓점이 일차함수 $y = 2x - 5$의 그래프 위에 있고 제 $1$사분면",
+  "sourceConditions": [
+    {"id": "vertex-height", "condition": "원래 포물선 꼭짓점의 높이 a²-3a-1을 변수 a의 곡선으로 표현", "mappedTo": "graphPlan.curves[0]"},
+    {"id": "line", "condition": "꼭짓점이 위치할 y=2a-5", "mappedTo": "graphPlan.curves[1]"},
+    {"id": "quadrant", "condition": "두 교점 중 제1사분면 (4,3)만 답", "mappedTo": "graphPlan.overlays.points[1]"}
+  ],
+  "newVisualInformation": ["교점 두 개 중 사분면 제한을 만족하는 점을 선택하는 과정"]
+}

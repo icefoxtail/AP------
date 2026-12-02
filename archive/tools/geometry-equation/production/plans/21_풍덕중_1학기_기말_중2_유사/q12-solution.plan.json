@@ -1,0 +1,201 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "18",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "24",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lM",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "M",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "LINE_REFLECTION",
+        "inputs": [
+          "D",
+          "lM"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "D",
+    "M",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCD"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "e1",
+        "count": 1,
+        "segments": [
+          "sBC",
+          "sDA"
+        ]
+      }
+    ]
+  },
+  "caption": "ㄴ 조건의 반례: 한 쌍의 대변만 평행하고 두 옆변은 같은 길이인 등변사다리꼴이다.",
+  "accessibilityDescription": "ㄴ 조건의 반례: 한 쌍의 대변만 평행하고 두 옆변은 같은 길이인 등변사다리꼴이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 반례의 평행 및 같은 옆변",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "ㄴ. 평행한 변과 길이가 같은 변이 다르므로 등변사다리꼴일 수 있다."
+    },
+    {
+      "id": "c2",
+      "condition": "평행하지 않은 옆변의 같은 길이",
+      "mappedTo": "planeMarks.equalLengths",
+      "sourceQuote": "등변사다리꼴일 수 있다. (X)  \nㄷ. 두 대각선이 서로 다른 것을"
+    },
+    {
+      "id": "c3",
+      "condition": "한 쌍의 평행한 변",
+      "mappedTo": "planeMarks.parallels",
+      "sourceQuote": "ㄴ. 평행한 변과 길이가 같은 변이 다르므로 등변사다리꼴일 수 있다."
+    }
+  ],
+  "newVisualInformation": [
+    "ㄴ 조건의 반례: 한 쌍의 대변만 평행하고 두 옆변은 같은 길이인 등변사다리꼴이다."
+  ]
+}

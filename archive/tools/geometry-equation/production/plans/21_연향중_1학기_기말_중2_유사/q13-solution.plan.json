@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -7,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-4",
+          "5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "옳은 보기의 직선",
+  "accessibilityDescription": "보기 ②의 두 점과 y절편이 y=x-3 위에 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "옳은 보기의 식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "② 기울기는 $\\dfrac{0 - (-5)}{3 - (-2)}"
+    },
+    {
+      "id": "c2",
+      "condition": "두 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "(3, 0)$을 대입하면 $y = x - 3$ (참)  \n③ "
+    }
+  ],
+  "newVisualInformation": [
+    "보기 ②의 두 점과 y절편이 y=x-3 위에 놓인다."
+  ]
+}

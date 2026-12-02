@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -6,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=2x-4",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "-4",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 2와 세로 4에서 얻는 기울기",
+  "accessibilityDescription": "두 주어진 점에 보조선을 더해 기울기2, y절편 -4를 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "points",
+      "condition": "두 주어진 점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(0, -4)$, $(2, 0)$을 지나는 직선을 그래프"
+    },
+    {
+      "id": "slope",
+      "condition": "기울기 삼각형",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.segments"
+      ],
+      "sourceQuote": "기울기는  \n$\\dfrac{0-(-4)}{2-0} = \\dfrac"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 그림에 변화량 2,4를 추가한다."
+  ]
+}

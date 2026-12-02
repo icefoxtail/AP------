@@ -1,0 +1,83 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "t",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "h(t)=3",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "g(t)=1",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-4",
+              "state": "OPEN"
+            }
+          },
+          {
+            "lo": {
+              "value": "-2",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "18",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "두 조건의 공통 정수"
+  },
+  "caption": "수평선 교점이 세 개이고 수직선 교점의 높이가 양수인 두 조건의 공통 범위에서 정수 t를 읽는다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "g(t)+h(t)=4가 되는 모든 정수 t를 찾는다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "quote",
+      "condition": "세 치역에 모두 속하는 \\(-1<t<4\\)이다.",
+      "mappedTo": "numberLine.rows[0]"
+    },
+    {
+      "id": "positive",
+      "condition": "f(t)>0인 범위는 t<−4 또는 −2<t<18이다.",
+      "mappedTo": "numberLine.rows[1]"
+    },
+    {
+      "id": "intersection",
+      "condition": "두 조건의 공통 범위에서 정수 0,1,2,3을 엔진이 계산해 표시한다.",
+      "mappedTo": "numberLine.rows[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 t=2 한 예시에서 확인하지 못한 양 끝 열린 경계와 공통 정수 전체를 수직선으로 표시한다."
+  ]
+}

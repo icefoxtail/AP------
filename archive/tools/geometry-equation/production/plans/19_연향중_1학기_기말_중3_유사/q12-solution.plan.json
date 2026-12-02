@@ -1,0 +1,12 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-6,3,-2,23],
+    "curves":[{"id":"f","kind":"Y_OF_X","coefficients":["12","12","3"],"domain":["-9/2","1/2"],"label":"y=3(x+2)^2"}],
+    "axisTickValues":{"x":["-2"],"y":["12"]},
+    "overlays":{"points":[{"id":"V","x":"-2","y":"0","coordinates":true},{"id":"I","x":"0","y":"12","coordinates":true}]}},
+  "caption":"해설: 꼭짓점 (-2,0)에서 p=-2, y절편 12에서 a=3이므로 a+p=1이다.",
+  "accessibilityDescription":"꼭짓점 V(-2,0)과 y절편 I(0,12)를 가진 y=3(x+2)² 포물선이다.",
+  "sourceQuote":"$a + p$의 값은?",
+  "sourceConditions":[{"id":"derived","condition":"12=4a, a=3, p=-2","mappedTo":["graphPlan.curves[0]","graphPlan.overlays.points"]}],
+  "newVisualInformation":["꼭짓점의 x좌표와 y절편에서 계수를 복원하는 풀이"]
+}

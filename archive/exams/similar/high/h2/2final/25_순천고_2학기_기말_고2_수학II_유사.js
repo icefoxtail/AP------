@@ -1345,7 +1345,12 @@ window.questionBank = [
     "answer": "①",
     "solution": "$f$의 최고차항 계수가 $1$이므로 $f'$는 최고차항 계수가 $3$인 이차식이다.\n(가)에서 $f'$의 꼭짓점의 $x$좌표가 $1$이므로\n$f'(x)=3(x-1)^2+c$이다.\n(나)의 $f'(3)=0$을 대입하면\n$12+c=0$, $c=-12$이다.\n따라서\n$f'(x)=3(x-1)^2-12$\n$=3(x+1)(x-3)$이다.\n\n적분하면\n$f(x)=x^3-3x^2-9x+C$이다.\n$f(1)=C-11$이므로\n$h(x)=f(x)-f(1)=x^3-3x^2-9x+11$이라 놓는다.\n\n$h'(x)=3(x+1)(x-3)$이다.\n$x<-1$에서 증가, $-1<x<3$에서 감소, $x>3$에서 증가하므로\n$h(-1)=16$은 극댓값,\n$h(3)=-16$은 극솟값이다.\n\n$\\lvert h(x)\\rvert=f(-2)$의 실근 개수를 살펴본다.\n우변 $k=f(-2)$는 $k\\ge0$이어야 한다.\n\n① $k=0$: $h(x)=0$의 서로 다른 근은 $3$개이다.\n② $0<k<16$: $h(x)=k$와 $h(x)=-k$는 각각 서로 다른 실근 $3$개를 가지므로 총 $6$개이다.\n③ $k=16$: 각 방정식이 극점에서 한 번 접하므로 각각 서로 다른 실근 $2$개를 가져 총 $4$개이다.\n④ $k>16$: 각 방정식은 실근을 하나씩 가지므로 총 $2$개이다.\n\n따라서 실근이 $4$개이려면 $f(-2)=16$이다.\n$f(-2)=-8-12+18+C=C-2$에서\n$C-2=16$, $C=18$이다.\n\n따라서\n$f(2)=8-12-18+18=-4$이므로 정답은 ①이다.",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_수학II_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_순천고_2학기_기말_고2_수학II_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고2_수학II_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고2_수학II_유사/q20-solution.svg",
+    "solutionImageAlt": "삼차함수 그래프 위 극댓점과 극솟점에 각각 접하는 두 수평선을 그린 해설용 그림",
+    "solutionImageCaption": "h(x)=f(x)−f(1)의 극댓값 16·극솟값 −16과 수평선 y=±16의 접점·교점",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 21,

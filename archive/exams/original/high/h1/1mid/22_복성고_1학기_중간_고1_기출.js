@@ -341,7 +341,12 @@ window.questionBank = [
     "answer": "②",
     "solution": "각 문장을 하나씩 판단한다.\nㄱ. 중점은 선분을 $1:1$로 내분하므로 옳다.\nㄴ. $3:1$ 내분점은 선분 위에 있으므로 $BA$의 외분점이 될 수 없어 옳지 않다.\nㄷ. $x^2+y^2+Ax+By+C=0$은 상수에 따라 실수인 원을 나타내지 않을 수 있으므로 항상 옳지 않다.\nㄹ. 수직선 $x=c$는 $y=mx+n$ 꼴로 나타낼 수 없으므로 옳지 않다.\n항상 옳은 것은 ㄱ 하나이므로 개수는 $1$이다.\n정답은 ②이다.",
     "problemTypeNullReason": "ACTIVE_H1_META_LOOKUP_NO_EXACT_PT_OR_TEMPLATE:PURE_2015_COORDINATE_GEOMETRY",
-    "templateNullReason": "ACTIVE_H1_META_LOOKUP_NO_EXACT_PT_OR_TEMPLATE:PURE_2015_COORDINATE_GEOMETRY"
+    "templateNullReason": "ACTIVE_H1_META_LOOKUP_NO_EXACT_PT_OR_TEMPLATE:PURE_2015_COORDINATE_GEOMETRY",
+    "solutionImage": "assets/images/22_복성고_1학기_중간_고1_기출/q8-solution.svg",
+    "solutionImageAlt": "같은 기준점 A=0, B=4에 대한 두 수직선이다. 위쪽에서는 내분점 P=3이 A와 B 사이에, 아래쪽에서는 BA를 1:3으로 외분하는 Q=6이 B 오른쪽에 놓여 서로 다르다.",
+    "solutionImageCaption": "예시 좌표 A=0, B=4를 놓으면 AP:PB=3:1인 내분점 P는 3이고, BQ:QA=1:3인 외분점 Q는 6이다. P와 Q는 같은 점이 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_복성고_1학기_중간_고1_기출/q08-solution.plan.json"
   },
   {
     "id": 9,

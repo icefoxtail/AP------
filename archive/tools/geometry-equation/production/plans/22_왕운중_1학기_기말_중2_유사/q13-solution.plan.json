@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -13,
+      20
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=3x-6",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=3x",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=3x+4",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "B",
+          "to": "O",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "세 평행선과 두 절편",
+  "accessibilityDescription": "y=3x-6은 (2,0), (0,-6)을 지나 제1,3,4사분면을 지난다. 비교 직선들과 기울기는 같다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정리한 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y=3x-6$이다.  \n① $y$축과의 교점은 $(0, -6)"
+    },
+    {
+      "id": "c2",
+      "condition": "절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "x$절편은 $2$이다. (참)  \n③ 제1, 3, 4사분면을 "
+    },
+    {
+      "id": "c3",
+      "condition": "평행 및 이동",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "기울기가 $3$으로 같고 $y$절편이 다르므로 평행하다. (참"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 해설의 잘못 표기된 ①·③ 설명과 별도로 실제 그래프와 올바른 두 절편을 나타낸다."
+  ]
+}

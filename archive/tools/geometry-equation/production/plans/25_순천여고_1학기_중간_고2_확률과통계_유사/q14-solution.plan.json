@@ -1,0 +1,19 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {"cols": 5, "rows": 3},
+    "points": {"A":[0,3],"B":[5,0],"P":[3,2]},
+    "from": "A", "to": "B",
+    "forbidden": [[[3,3],[4,3]],[[2,2],[2,1]]],
+    "counts": true
+  },
+  "caption": "끊긴 두 길을 제외하고 A에서 각 교차점까지 오는 최단 경로의 수를 누적하면 P에는 4, B에는 40이 표시된다. P를 통과하는 24가지를 따로 빼면 16가지이다.",
+  "accessibilityDescription": "끊긴 도로를 피해 진행하는 경로 수가 격자 교차점마다 수로 적혀 있으며 경유점 P의 값은 4, 도착점 B의 값은 40이다.",
+  "sourceQuote": "그림과 같은 도로망에서 $A$ 지점에서 출발하여 $B$ 지점까지 최단 거리로 갈 때",
+  "sourceConditions": [
+    {"id":"grid","condition":"5×3 격자와 동일한 두 끊긴 도로","mappedTo":["lattice.grid","lattice.forbidden"]},
+    {"id":"P","condition":"A에서 P까지 4경로","mappedTo":["lattice.points.P","lattice.counts"]},
+    {"id":"B","condition":"A에서 B까지 총 40경로를 엔진이 재계산","mappedTo":["lattice.points.B","lattice.counts"]}
+  ],
+  "newVisualInformation": ["모든 교차점의 누적 최단 경로 수","P까지 4개와 B까지 전체 40개를 직접 읽을 수 있는 해설 도로망"]
+}

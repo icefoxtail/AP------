@@ -32,7 +32,12 @@ window.questionBank = [
     "subUnitKey": "H15-SA-09-COORDINATE_METRIC",
     "subUnit": "좌표와 거리",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/22_순천여고_1학기_기말_고1_기출/q1-solution.svg",
+    "solutionImageAlt": "점 A는 마이너스 1, 1이고, 그 위의 H에서 오른쪽으로 이동한 B는 2, 5이다. 직각삼각형의 세로변은 4, 가로변은 3, 빗변은 5이며 직각이 H에 표시된다.",
+    "solutionImageCaption": "두 점의 세로 차이는 4, 거리는 5이다. 양수 a를 택하면 가로 차이는 3이어서 점 (a,5)는 (2,5)가 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_순천여고_1학기_기말_고1_기출/q01-solution.plan.json"
   },
   {
     "id": 2,

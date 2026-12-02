@@ -1,0 +1,48 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      6,
+      8,
+      10,
+      6,
+      12,
+      10,
+      8,
+      10,
+      7,
+      10,
+      11,
+      10
+    ],
+    "step": 1,
+    "xTitle": "변량",
+    "marks": {
+      "highlight": [
+        {
+          "value": 10,
+          "color": "BLUE"
+        }
+      ]
+    }
+  },
+  "caption": "10번 해설: 계산에 필요한 자료 강조",
+  "accessibilityDescription": "10번 풀이에서 평균과 중앙값 또는 최빈값를 표시한 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "given-data",
+      "condition": "다음 자료의 최빈값은?\n\n$$6,\\ 8,\\ 10,\\ 6,\\ 12,\\ 10,\\ 8,\\ 10,\\ 7,\\ 10,\\ 11,\\ 10$$",
+      "mappedTo": "chart.values[0]"
+    },
+    {
+      "id": "solution",
+      "condition": "주어진 자료에서 각 수의 등장 횟수(도수)를 조사하면 다음과 같다.\n\n- $6$: $2$회  \n- $7$: $1$회  \n- $8$: $2$회  \n- $10$: $5$회  \n- $11$: $1$회  \n- $12$: $1$회 가장 많이 나타난 변량은 $5$회 나타난 $10$이므로 최빈값은 $10$이다.",
+      "mappedTo": "chart"
+    }
+  ],
+  "newVisualInformation": [
+    "12개 변량의 주어진 위치와 도수를 도식으로 보인다.",
+    "가장 자주 나타나는 변량 10의 다섯 점을 강조한다."
+  ]
+}

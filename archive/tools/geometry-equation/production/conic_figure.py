@@ -12,7 +12,7 @@ FINAL SVG.
         | {kind: "HYPERBOLA", center: [h, k], aSquared, bSquared, transverse: "X"|"Y"},   # (x-h)^2/a2-(y-k)^2/b2=1 | (y-k)^2/a2-(x-h)^2/b2=1
         | {kind: "CIRCLE", center: [h, k], rSquared},                                      # (x-h)^2+(y-k)^2=r2
         | {kind: "ELLIPSE", center: [h, k], aSquared, bSquared, major: "X"|"Y"},           # (x-h)^2/a2+(y-k)^2/b2=1 (a2 along `major`, a2 > b2)
-   conics: [{id, ...one of the shapes above}, ...]     # instead of `conic`: one or two curves, each with an id
+   conics: [{id, ...one of the shapes above}, ...]     # instead of `conic`: one to four curves, each with an id
    points: [{id, kind: FOCUS|VERTEX|CENTER|ORIGIN|POINT|ON_CONIC|LINE_CONIC|LINE_LINE|FOOT|CONIC_CONIC|TANGENT_FROM, label?: bool,
              curve?: id,                                # which curve a curve-bound point or line belongs to (required with two curves)
              curves?: [id, id],                         # CONIC_CONIC: the which-th (1..4, x then y ascending) meeting of the two curves
@@ -44,7 +44,7 @@ CONIC_KEYS={'kind','vertex','p','axis'}
 HYPERBOLA_KEYS={'kind','center','aSquared','bSquared','transverse'}
 CIRCLE_KEYS={'kind','center','rSquared'}
 ELLIPSE_KEYS={'kind','center','aSquared','bSquared','major'}
-MAX_CURVES=2
+MAX_CURVES=4
 SEGMENT_KEYS={'id','from','to','label','dashed'}
 POLYGON_KEYS={'id','points','fill'}
 LINE_KEYS={'id','role','label','dashed','hidden','x','y','slope','intercept','through','sign','tangent','at','curve'}
@@ -443,7 +443,7 @@ def _round_point(par,raw):
 
 
 def _curves(plan):
-    """{id: curve} of the plan: the single `conic` (id None) or the one or two entries of `conics`."""
+    """{id: curve} of the plan: the single `conic` (id None) or the one to four entries of `conics`."""
     if 'conic' in plan and 'conics' in plan: _fail('CONIC_PLAN_CONFLICT')
     if 'conics' not in plan: return {None:_conic(plan.get('conic'))}
     rows=plan['conics']

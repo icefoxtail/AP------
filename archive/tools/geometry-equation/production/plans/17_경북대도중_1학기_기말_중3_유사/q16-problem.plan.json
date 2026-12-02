@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -2,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=(1/2)x^2+3"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "5",
+          "coordinates": false
+        },
+        {
+          "id": "Q",
+          "x": "2",
+          "y": "2",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "P",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "문제: 같은 x좌표의 점 P,Q를 잇는 예시 수직 선분. 최소 위치 비노출.",
+  "accessibilityDescription": "같은 x좌표의 점 P,Q를 잇는 예시 수직 선분. 최소 위치 비노출.",
+  "sourceQuote": "$y = \\dfrac{1}{2}x^2 + 3$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=(1/2)x^2+3의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "curve1",
+      "condition": "y=x의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "문제에 주어진 점과 도형의 상대적 위치(미지 좌표·정답은 가림)",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 x좌표의 점 P,Q를 잇는 예시 수직 선분. 최소 위치 비노출"
+  ]
+}

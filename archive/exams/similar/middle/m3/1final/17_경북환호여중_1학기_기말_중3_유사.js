@@ -278,7 +278,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "꼭짓점 (0,-5), 통과점 (3,4), 점 (-4,11)이 포물선 위에 표시되어 있다.",
+    "solutionImageCaption": "꼭짓점과 통과점을 이용해 이차항 계수를 정하고 세 번째 점의 높이를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -373,7 +378,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북환호여중_1학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "포물선 위의 B,C 및 y=8 위의 A,D로 이루어진 한 변 4의 정사각형.",
+    "solutionImageCaption": "포물선 y=x²와 직선 y=8 사이의 정사각형은 대칭이며 한 변의 길이는 4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -509,7 +519,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "꼭짓점 (-2,5)을 기준으로 포물선이 왼쪽에서 올라가고 오른쪽에서 내려간다.",
+    "solutionImageCaption": "꼭짓점 왼쪽에서는 증가하고 오른쪽에서는 감소하므로 x<2 전체가 증가 구간은 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -1095,7 +1110,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북환호여중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 y=-3x²와 두 점 (-2,-12), (3,-27).",
+    "solutionImageCaption": "점 (-2,−12)로 이차항 계수를 −3으로 정하면 다른 점의 높이는 −27이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북환호여중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

@@ -1,0 +1,65 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "첫째 식",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "param": {
+                "mul": "2/3",
+                "add": "1"
+              },
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "둘째 식",
+        "color": "WARM"
+      }
+    ],
+    "parameter": {
+      "name": "a",
+      "value": "3"
+    }
+  },
+  "caption": "두 해집합의 열린 경계가 일치",
+  "accessibilityDescription": "첫째 해는 x>3이고 둘째 해는 x>(3+2a)/3이다. 두 열린 끝점이 같아지도록 a=3을 놓은 경우를 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫째 해의 열린 끝점 3",
+      "mappedTo": "numberLine.rows[0].pieces[0]",
+      "sourceQuote": "-2x < -6 \\implies x > 3$  \n$2(x-a)"
+    },
+    {
+      "id": "second",
+      "condition": "둘째 해의 매개변수 경계와 일치값",
+      "mappedTo": [
+        "numberLine.rows[1].pieces[0]",
+        "numberLine.parameter"
+      ],
+      "sourceQuote": "두 일차부등식의 해가 같으므로 $\\dfrac{3+2a}{3} "
+    }
+  ],
+  "newVisualInformation": [
+    "두 식의 해가 같다는 말이 같은 방향·같은 끝점이라는 뜻임을 나란히 보인다."
+  ]
+}

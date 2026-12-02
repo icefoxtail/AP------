@@ -1,0 +1,51 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {
+    "kind": "CONE",
+    "radius": 4,
+    "slant": 16,
+    "dims": [
+      {
+        "part": "slant"
+      },
+      {
+        "part": "radius"
+      },
+      {
+        "part": "arc"
+      },
+      {
+        "part": "angle"
+      }
+    ]
+  },
+  "solidCaption": {
+    "text": "원뿔의 전개도"
+  },
+  "caption": "원뿔 옆면의 부채꼴 전개도",
+  "accessibilityDescription": "밑면 반지름 4와 모선 16의 원뿔을 펼친 전개도이다. 부채꼴 중심각은 90도이고 호 길이는 밑면 둘레와 같다.",
+  "sourceConditions": [
+    {
+      "id": "radius",
+      "condition": "밑면 반지름",
+      "mappedTo": "net.radius",
+      "sourceQuote": "밑면 반지름이 4cm인 원뿔의 꼭짓점"
+    },
+    {
+      "id": "slant",
+      "condition": "계산한 모선 길이",
+      "mappedTo": "net.slant",
+      "sourceQuote": "모선의 길이를 l이라 하면"
+    },
+    {
+      "id": "angle",
+      "condition": "회전 네 번에 대응하는 중심각",
+      "mappedTo": "net.dims[3]",
+      "sourceQuote": "펼친 옆면 부채꼴의 중심각은 360÷4=90도이다."
+    }
+  ],
+  "newVisualInformation": [
+    "부채꼴의 호 길이와 밑면 둘레가 같으며 중심각과 모선 길이를 함께 보여 준다."
+  ]
+}

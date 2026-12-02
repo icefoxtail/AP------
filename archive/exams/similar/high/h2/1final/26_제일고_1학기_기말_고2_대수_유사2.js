@@ -527,7 +527,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "sourceQid": 13,
     "variationType": "CONFIRMATION",
-    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_제일고_1학기_기말_고2_대수.js#q13"
+    "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_제일고_1학기_기말_고2_대수.js#q13",
+    "solutionImage": "assets/images/26_제일고_1학기_기말_고2_대수_유사2/q13-solution.svg",
+    "solutionImageAlt": "B에서 C까지 8, C에서 A까지 10, A에서 B까지 14인 둔각삼각형의 변 길이를 해설 도식으로 제시한다.",
+    "solutionImageCaption": "해설에서 사인비 4:5:7과 둘레 32로 구한 세 변 8,10,14의 삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사2/q13-solution-reviewed.plan.json"
   },
   {
     "id": 14,
@@ -699,7 +704,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_1학기_기말_고2_대수_유사2/q17-solution.svg",
     "solutionImageAlt": "접선과 반지름으로 이루는 직각삼각형 OAP에서 AM=12/5, PM=16/5를 삼각형 넓이로 확인한다.",
     "solutionImageCaption": "접선과 반지름으로 이루는 직각삼각형 OAP에서 AM=12/5, PM=16/5를 삼각형 넓이로 확인한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_제일고_1학기_기말_고2_대수_유사2/q17-problem.svg",
+    "imageAlt": "중심 O의 원 밖 점 P에서 두 접선이 원에 닿는 A,B와 원심선 OP가 접점 현 AB와 만나는 M을 표시한다.",
+    "imageCaption": "원 밖의 점 P에서 그은 두 접선 PA,PB와 반지름 3, PA=4 및 교점 M",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사2/q17-problem.plan.json"
   },
   {
     "id": 18,
@@ -779,7 +789,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_제일고_1학기_기말_고2_대수_유사2/q19-solution.svg",
     "solutionImageAlt": "두 직선 위의 P(1,√3), Q(1,−√3)를 원점 O와 연결하면 OP=OQ=2, PQ=2√3이며 코사인법칙으로 끼인각 120도를 얻는다.",
     "solutionImageCaption": "두 직선 위의 P(1,√3), Q(1,−√3)를 원점 O와 연결하면 OP=OQ=2, PQ=2√3이며 코사인법칙으로 끼인각 120도를 얻는다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_제일고_1학기_기말_고2_대수_유사2/q19-problem.svg",
+    "imageAlt": "원점에서 교차하는 기울기 √3과 −√3의 두 직선, 오른쪽 두 반직선 사이의 둔각을 θ로 나타낸다.",
+    "imageCaption": "서로 다른 두 직선 y=√3x와 y=−√3x가 이루는 둔각 θ",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_기말_고2_대수_유사2/q19-problem.plan.json"
   },
   {
     "id": 20,

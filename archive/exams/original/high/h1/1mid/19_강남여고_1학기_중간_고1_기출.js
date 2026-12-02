@@ -445,7 +445,12 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/19_강남여고_1학기_중간_고1_기출/q10-solution.svg",
+    "solutionImageAlt": "수직선 위 0은 열린 끝점, 7은 닫힌 끝점이고, 그 사이 가능한 자연수 1부터 7까지의 일곱 정수점이 강조되어 있다.",
+    "solutionImageCaption": "판별식 D=28-4k가 0 이상이고 k가 자연수이므로 0<k≤7이다. 끝점 7을 포함한 자연수 1,2,3,4,5,6,7의 7개를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_강남여고_1학기_중간_고1_기출/q10-solution.plan.json"
   },
   {
     "id": 11,

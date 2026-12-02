@@ -1,0 +1,25 @@
+{
+  "capability":"solid-figure-v1",
+  "unit":"cm",
+  "solids":[{"id":"wetpart","kind":"FRUSTUM","base":{"kind":"RECT","width":5,"depth":5},"topScale":0.6,"height":3.872983346207417,"names":"........"}],
+  "highlights":[
+    {"solid":"wetpart","face":"bottom","fill":"MEDIUM"},
+    {"solid":"wetpart","face":"side0","fill":"LIGHT"},
+    {"solid":"wetpart","face":"side1","fill":"LIGHT"},
+    {"solid":"wetpart","face":"side2","fill":"LIGHT"},
+    {"solid":"wetpart","face":"side3","fill":"LIGHT"}
+  ],
+  "dims":[
+    {"edge":["wetpart#b0","wetpart#b1"],"label":"5"},
+    {"edge":["wetpart#t0","wetpart#t1"],"label":"3"}
+  ],
+  "solidCaption":{"text":"물에 닿는 다섯 면"},
+  "caption":"아랫정사각형 5×5와 네 사다리꼴 옆면의 넓이만 더한다. 위쪽 물의 수면은 종이가 아니다.",
+  "sourceQuote":"물이 채워진 부분의 모양이 사각뿔대가 되었다.",
+  "sourceConditions":[
+    {"id":"bases","condition":"아랫변 5cm, 윗변 3cm인 사각뿔대","mappedTo":["solids[0].base","solids[0].topScale","dims[0]","dims[1]"]},
+    {"id":"slant-height","condition":"사다리꼴 면의 높이 4cm: 수직 높이 sqrt(4²−1²)=sqrt(15)cm","mappedTo":"solids[0].height"},
+    {"id":"wet-faces","condition":"물과 닿는 종이는 밑면 하나와 사다리꼴 옆면 넷, 윗수면 제외","mappedTo":"highlights"}
+  ],
+  "newVisualInformation":["물에 젖는 정확한 다섯 종이 면만 강조하고 위쪽 열린 수면은 강조하지 않는다."]
+}

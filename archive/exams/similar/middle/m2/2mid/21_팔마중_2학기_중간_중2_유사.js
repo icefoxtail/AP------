@@ -627,7 +627,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_팔마중_2학기_중간_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD 안의 P를 네 꼭짓점에 연결해 넓이 11, 13, 19, 17인 네 삼각형을 구분한다.",
+    "solutionImageCaption": "평행사변형 안의 점에서 네 꼭짓점으로 연결한 삼각형들의 넓이 관계를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_2학기_중간_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,

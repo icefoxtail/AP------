@@ -1,0 +1,64 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "TREE",
+    "root": {
+      "children": [
+        {
+          "label": "성공",
+          "p": "3/5",
+          "children": [
+            {
+              "label": "성공",
+              "p": "3/5"
+            },
+            {
+              "label": "실패",
+              "p": "2/5"
+            }
+          ]
+        },
+        {
+          "label": "실패",
+          "p": "2/5",
+          "children": [
+            {
+              "label": "성공",
+              "p": "3/5"
+            },
+            {
+              "label": "실패",
+              "p": "2/5"
+            }
+          ]
+        }
+      ]
+    },
+    "highlightPaths": [
+      [
+        "성공",
+        "성공"
+      ]
+    ],
+    "showPathProbability": true,
+    "pathColumn": true
+  },
+  "caption": "두 번 모두 성공하는 여사건의 경로.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "성공 확률",
+      "mappedTo": "chart.root",
+      "sourceQuote": "성공할 확률은 3/5이다."
+    },
+    {
+      "id": "c2",
+      "condition": "여사건",
+      "mappedTo": "chart.highlightPaths",
+      "sourceQuote": "여사건은 두 번 모두 성공하는 사건이다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 번 모두 성공하는 여사건의 경로."
+  ]
+}

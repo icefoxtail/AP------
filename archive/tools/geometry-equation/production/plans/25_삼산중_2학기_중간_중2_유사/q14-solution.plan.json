@@ -1,0 +1,303 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "32",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "89",
+              "denominator": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-18",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "89",
+              "denominator": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "N"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCN",
+      "refs": [
+        "C",
+        "N"
+      ]
+    },
+    {
+      "id": "sND",
+      "refs": [
+        "N",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sMD",
+      "refs": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "id": "sNB",
+      "refs": [
+        "N",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 460
+  },
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pBase",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sCN"
+        ]
+      },
+      {
+        "id": "pLegs",
+        "count": 2,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eHalfBase",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sCN"
+        ]
+      },
+      {
+        "id": "eLeg",
+        "count": 2,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aBNC",
+        "refs": [
+          "B",
+          "N",
+          "C"
+        ],
+        "value": 46,
+        "label": "46",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aADM",
+        "refs": [
+          "A",
+          "D",
+          "M"
+        ],
+        "value": 22,
+        "label": "22",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aAMD",
+        "refs": [
+          "A",
+          "M",
+          "D"
+        ],
+        "value": 46,
+        "label": "46",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBMD",
+        "refs": [
+          "B",
+          "M",
+          "D"
+        ],
+        "value": 134,
+        "label": "134",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "caption": "△AMD와 △CNB가 SAS로 합동이므로 AMD=46°이고, A-M-B가 일직선이어서 BMD=134°이다.",
+  "accessibilityDescription": "평행사변형 ABCD의 변 AB 중점 M과 CD 중점 N을 표시한다. BNC각과 AMD각은 46도, ADM각 22도, M에서 이웃한 BMD각은 134도이다.",
+  "sourceConditions": [
+    {
+      "id": "midpoints",
+      "condition": "M은 AB 중점이고 N은 CD 중점이다.",
+      "sourceQuote": "두 변 $AB$, $CD$의 중점을 각각 $M$, $N$이라 하",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "angle",
+      "condition": "BNC=46°, ADM=22°, 합동으로 AMD=46°, 이웃각 BMD=134°이다.",
+      "sourceQuote": "$\\angle BNC = 46^\\circ$, $\\angle AD",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 삼각형 AMD·CNB의 SAS 대응과 일직선 위 보각 46°·134°"
+  ]
+}

@@ -1,0 +1,998 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "[그림1]"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "C"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "D"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "F",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "E"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cA",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "A"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cB",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "B"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cC",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "C"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cD",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "D"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cE",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "E"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cF",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "F"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "hiddenPointStyle": "NONE",
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFA",
+            "refs": [
+              "F",
+              "A"
+            ]
+          },
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "sOC",
+            "refs": [
+              "O",
+              "C"
+            ]
+          },
+          {
+            "id": "sOD",
+            "refs": [
+              "O",
+              "D"
+            ]
+          },
+          {
+            "id": "sOE",
+            "refs": [
+              "O",
+              "E"
+            ]
+          },
+          {
+            "id": "sOF",
+            "refs": [
+              "O",
+              "F"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 720,
+          "height": 600
+        },
+        "planeMarks": {
+          "regions": [
+            {
+              "id": "tri1",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "polygon": [
+                    "O",
+                    "A",
+                    "B"
+                  ]
+                }
+              ],
+              "factRole": "GIVEN",
+              "label": "S",
+              "labelPlacement": "AUTO_LEADER"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "6",
+              "style": "CURVE",
+              "side": "ABOVE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "[그림2]"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "C"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "D"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "F",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "E"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "60"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cA",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "A"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cB",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "B"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cC",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "C"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cD",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "D"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cE",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "E"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "cF",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "F"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "6"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "hiddenPointNames": [
+          "O",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "hiddenPointStyle": "NONE",
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFA",
+            "refs": [
+              "F",
+              "A"
+            ]
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 640,
+          "height": 520
+        },
+        "planeMarks": {
+          "arcs": [
+            {
+              "id": "arcAO",
+              "circle": "cF",
+              "center": "F",
+              "from": "O",
+              "to": "A",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcOA",
+              "circle": "cB",
+              "center": "B",
+              "from": "O",
+              "to": "A",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcBO",
+              "circle": "cA",
+              "center": "A",
+              "from": "O",
+              "to": "B",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcOB",
+              "circle": "cC",
+              "center": "C",
+              "from": "O",
+              "to": "B",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcCO",
+              "circle": "cB",
+              "center": "B",
+              "from": "O",
+              "to": "C",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcOC",
+              "circle": "cD",
+              "center": "D",
+              "from": "O",
+              "to": "C",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcDO",
+              "circle": "cC",
+              "center": "C",
+              "from": "O",
+              "to": "D",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcOD",
+              "circle": "cE",
+              "center": "E",
+              "from": "O",
+              "to": "D",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcEO",
+              "circle": "cD",
+              "center": "D",
+              "from": "O",
+              "to": "E",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcOE",
+              "circle": "cF",
+              "center": "F",
+              "from": "O",
+              "to": "E",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcFO",
+              "circle": "cE",
+              "center": "E",
+              "from": "O",
+              "to": "F",
+              "side": "MINOR"
+            },
+            {
+              "id": "arcOF",
+              "circle": "cA",
+              "center": "A",
+              "from": "O",
+              "to": "F",
+              "side": "MINOR"
+            }
+          ],
+          "regions": [
+            {
+              "id": "pA",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "O",
+                    "steps": [
+                      {
+                        "to": "A",
+                        "arc": {
+                          "center": "B",
+                          "side": "MINOR"
+                        }
+                      },
+                      {
+                        "to": "O",
+                        "arc": {
+                          "center": "F",
+                          "side": "MINOR"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pB",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "O",
+                    "steps": [
+                      {
+                        "to": "B",
+                        "arc": {
+                          "center": "C",
+                          "side": "MINOR"
+                        }
+                      },
+                      {
+                        "to": "O",
+                        "arc": {
+                          "center": "A",
+                          "side": "MINOR"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pC",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "O",
+                    "steps": [
+                      {
+                        "to": "C",
+                        "arc": {
+                          "center": "D",
+                          "side": "MINOR"
+                        }
+                      },
+                      {
+                        "to": "O",
+                        "arc": {
+                          "center": "B",
+                          "side": "MINOR"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pD",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "O",
+                    "steps": [
+                      {
+                        "to": "D",
+                        "arc": {
+                          "center": "E",
+                          "side": "MINOR"
+                        }
+                      },
+                      {
+                        "to": "O",
+                        "arc": {
+                          "center": "C",
+                          "side": "MINOR"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pE",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "O",
+                    "steps": [
+                      {
+                        "to": "E",
+                        "arc": {
+                          "center": "F",
+                          "side": "MINOR"
+                        }
+                      },
+                      {
+                        "to": "O",
+                        "arc": {
+                          "center": "D",
+                          "side": "MINOR"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pF",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "loop": {
+                    "start": "O",
+                    "steps": [
+                      {
+                        "to": "F",
+                        "arc": {
+                          "center": "A",
+                          "side": "MINOR"
+                        }
+                      },
+                      {
+                        "to": "O",
+                        "arc": {
+                          "center": "E",
+                          "side": "MINOR"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dAB2",
+              "from": "A",
+              "to": "B",
+              "label": "6",
+              "style": "CURVE",
+              "side": "ABOVE"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "한 변의 길이가 6인 정육각형에서 [그림1] 정삼각형 S와 [그림2] 6개의 꽃잎 모양 색칠 부분",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "regular hexagon side 6, equilateral triangle S in [그림1], 6 petals in [그림2]"
+    }
+  ],
+  "newVisualInformation": [
+    "꽃잎 한 개가 정삼각형과 부채꼴의 차 두 개로 이루어짐"
+  ],
+  "columns": 1
+}

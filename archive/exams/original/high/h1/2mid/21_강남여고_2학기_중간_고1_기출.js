@@ -108,7 +108,12 @@ window.questionBank = [
     "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
     "subUnit": "함수의 뜻과 대응",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_강남여고_2학기_중간_고1_기출/q3-solution.svg",
+    "solutionImageAlt": "정의역의 마이너스 일과 일은 모두 공역의 일로 향하고, 영은 영으로 향하는 함수 대응도이다.",
+    "solutionImageCaption": "② f(x)=x²: 정의역의 세 원소는 모두 Y의 원소에 하나씩 대응한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_강남여고_2학기_중간_고1_기출/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -889,7 +894,12 @@ window.questionBank = [
     "subUnitKey": "H15-SB-03-COMPOSITE_FUNCTION",
     "subUnit": "합성함수",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_강남여고_2학기_중간_고1_기출/q25-solution.svg",
+    "solutionImageAlt": "집합 X의 다섯 원소에 대한 함수 g의 대응도이며 2에서 5, 3에서 1, 4에서 2로 향하는 세 화살표가 강조되어 있다.",
+    "solutionImageCaption": "f와 교환하는 g의 대응: g(2), g(3), g(4)를 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_강남여고_2학기_중간_고1_기출/q25-solution.plan.json"
   },
   {
     "id": 26,

@@ -1,0 +1,33 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"T","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-8"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"outer","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"10"}},"outputType":"CIRCLE","factRole":"GIVEN"},
+      {"id":"inner","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["O","T","A","B"],
+  "displayLines": [],
+  "displayCircles": ["outer","inner"],
+  "displaySegments": [
+    {"id":"sOT","refs":["O","T"]},
+    {"id":"sOA","refs":["O","A"]},
+    {"id":"sAB","refs":["A","B"]}
+  ],
+  "rightAngles": [{"id":"rT","refs":["O","T","A"]}],
+  "planeMarks": {"expressionLabels":[{"id":"eOT","ownerSegment":"sOT","text":"6"},{"id":"eOA","ownerSegment":"sOA","text":"10"},{"id":"eAB","ownerSegment":"sAB","text":"x"}]},
+  "caption": "문제 그림: 반지름 10과 6의 동심원, 작은 원의 접점 T, 큰 원의 현 AB와 수선 OT를 나타낸다.",
+  "accessibilityDescription": "동심원 두 개의 공통 중심 O에서 작은 원의 접점 T까지 수선이 그려져 있고, 큰 원의 현 AB가 접점 T를 지난다. 현의 길이는 x로 표시되어 있다.",
+  "sourceConditions": [
+    {"id":"radii","condition":"반지름의 길이가 각각 $10\\rm,cm, 6\\rm,cm$인 두 동심원","mappedTo":["mathPlan.nodes","displayCircles","planeMarks.expressionLabels"]},
+    {"id":"tangent","condition":"작은 원에 접하는 직선이 큰 원과 만나는 두 점을 각각 $A, B$라 하고, 접점을 $T$라 할 때","mappedTo":["displaySegments","rightAngles"]}
+  ],
+  "newVisualInformation": ["두 동심원의 반지름과 현 AB의 접점 T에서 생기는 직각을 동시에 보여 준다. 구해야 하는 길이 16은 표시하지 않는다."],
+  "sourceQuote": "두 동심원에서 작은 원에 접하는 직선이 큰 원과"
+}

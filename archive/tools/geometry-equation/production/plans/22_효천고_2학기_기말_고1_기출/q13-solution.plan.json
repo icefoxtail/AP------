@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f0",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2/4",
+        "domainStates": [
+          "CLOSED",
+          "NONE"
+        ]
+      },
+      {
+        "id": "f4",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=x^2/4+1",
+        "domainStates": [
+          "CLOSED",
+          "NONE"
+        ]
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "P",
+          "x": "4",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "증가 함수와 역함수의 공통점은 y=x 위에 있으므로 원함수의 두 경계값만 비교한다. k=0은 두 고정점, k=4는 한 고정점을 갖는다.",
+  "accessibilityDescription": "두 경계의 원함수와 직선 y=x를 비교한다. k=0의 곡선은 원점과 다른 한 점에서 만나고 k=4의 곡선은 한 점에서 접한다.",
+  "sourceQuote": "작은 근까지 $0$ 이상이어야 하므로",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "f는 x≥0에서 증가하므로 역함수와의 교점은 y=x 위에 있다.",
+      "mappedTo": [
+        "graphPlan.curves[0].domain",
+        "graphPlan.curves[1].domain",
+        "graphPlan.curves[2].coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "k=0이면 고정점 x=0,4가 모두 정의역에 속한다.",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "k=4에서는 x=2가 중근이다.",
+      "mappedTo": [
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=3의 두 교점 예시에 더하여 정의역 경계 k=0과 판별식 경계 k=4의 포함 여부를 원함수와 y=x의 교점 비교로 설명한다."
+  ]
+}

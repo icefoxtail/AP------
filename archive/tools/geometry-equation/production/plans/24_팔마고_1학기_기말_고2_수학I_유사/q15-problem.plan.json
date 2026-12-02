@@ -1,21 +1,339 @@
 {
   "capability": "construction-spike-v1",
-  "mathPlan": { "schemaVersion": "construction-spike-v1", "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false }, "nodes": [
-    { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
-    { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "1" }] }, "outputType": "POINT", "factRole": "GIVEN" },
-    { "id": "P", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "rational", "numerator": "4", "denominator": "5" }, { "kind": "rational", "numerator": "3", "denominator": "5" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
-    { "id": "Q", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "rational", "numerator": "-4", "denominator": "5" }, { "kind": "rational", "numerator": "-3", "denominator": "5" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
-    { "id": "X", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "1" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
-    { "id": "N", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-1" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
-    { "id": "M", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "-1" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
-    { "id": "k", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": { "kind": "integer", "value": "1" } }, "outputType": "CIRCLE", "factRole": "GIVEN" }
-  ] },
-  "displayPoints": ["O", "A", "P", "Q", "X", "N", "M"], "hiddenPointNames": ["X", "N", "M"], "hiddenPointStyle": "NONE", "displayLines": [], "displayCircles": ["k"],
-  "displaySegments": [{ "id": "xaxis", "refs": ["N", "X"], "arrow": "END" }, { "id": "yaxis", "refs": ["M", "A"], "arrow": "END" }, { "id": "sAP", "refs": ["A", "P"] }, { "id": "sOQ", "refs": ["O", "Q"] }, { "id": "sOP", "refs": ["O", "P"], "dashed": true }],
-  "planeMarks": { "expressionLabels": [{ "id": "x", "ownerSegment": "xaxis", "text": "x", "factRole": "GIVEN" }, { "id": "y", "ownerSegment": "yaxis", "text": "y", "factRole": "GIVEN" }], "facts": [{ "kind": "ON_CIRCLE", "circle": "k", "points": ["A", "P", "Q"] }] },
-  "coordinateCanvas": { "width": 540, "height": 510 },
-  "caption": "단위원 위의 점 A, P와 P의 원점 대칭인 점 Q 및 직선 AP",
-  "accessibilityDescription": "좌표평면 단위원에서 A는 양의 y축 위, P는 제1사분면, Q는 P의 원점대칭점이며 A와 P를 이은 직선이 보인다.",
-  "sourceConditions": [{ "id": "q15", "condition": "단위원 위 P는 제1사분면, A=(0,1), 직선 AP의 기울기는 음수이고 tan α=1/2, Q는 P의 원점대칭이다.", "mappedTo": "PRESERVED_ARCHIVE_BANK" }],
-  "newVisualInformation": ["원 위의 P와 원점 대칭 Q", "기울기 음수인 AP", "x축과 y축의 방향"]
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "4",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-4",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-3",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5",
+              "denominator": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "P",
+    "Q",
+    "X",
+    "N",
+    "M",
+    "H"
+  ],
+  "hiddenPointNames": [
+    "X",
+    "N",
+    "M",
+    "H"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "xaxis",
+      "refs": [
+        "N",
+        "X"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "yaxis",
+      "refs": [
+        "M",
+        "A"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sAP",
+      "refs": [
+        "A",
+        "P"
+      ]
+    },
+    {
+      "id": "sOQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sPH",
+      "refs": [
+        "P",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "x",
+        "ownerSegment": "xaxis",
+        "text": "x",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "y",
+        "ownerSegment": "yaxis",
+        "text": "y",
+        "factRole": "GIVEN"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "ON_CIRCLE",
+        "circle": "k",
+        "points": [
+          "A",
+          "P",
+          "Q"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "alpha",
+        "refs": [
+          "N",
+          "H",
+          "A"
+        ],
+        "label": "α",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "side": "INNER",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "theta",
+        "refs": [
+          "X",
+          "O",
+          "Q"
+        ],
+        "label": "θ",
+        "labelKind": "MATH",
+        "style": "ARC",
+        "side": "OUTER",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 540,
+    "height": 510
+  },
+  "caption": "단위원에서 A와 P를 지나는 직선의 예각 α와 원점 대칭인 Q의 동경 각 θ",
+  "accessibilityDescription": "단위원 위 A와 P를 이은 직선의 연장선이 양의 x축과 만나는 곳에 예각 α를 표시하고, 양의 x축에서 Q의 동경까지 큰 각 θ를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "q15",
+      "condition": "단위원 위 P는 제1사분면, A=(0,1), 직선 AP의 기울기는 음수이고 tan α=1/2, Q는 P의 원점대칭이다.",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles[0]",
+        "displaySegments",
+        "planeMarks.facts[0]",
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원 위의 P와 원점 대칭 Q",
+    "기울기 음수인 AP",
+    "x축과 y축의 방향",
+    "AP의 연장선과 x축 사이 예각 α",
+    "양의 x축에서 OQ까지 반시계 방향 각 θ"
+  ],
+  "sourceQuote": "좌표평면 위의 원 $x^2 + y^2 = 1$ 위의 제$1$사분면에 "
 }

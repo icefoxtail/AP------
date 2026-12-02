@@ -1,0 +1,301 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "5"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "2"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "5"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "D"
+        ],
+        "value": 22.5,
+        "label": "22.5",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "ADC45",
+        "refs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAD",
+        "ownerSegment": "sAD",
+        "text": "10",
+        "unit": "cm"
+      },
+      {
+        "id": "lBD",
+        "ownerSegment": "sBD",
+        "text": "10",
+        "unit": "cm"
+      },
+      {
+        "id": "lDC",
+        "ownerSegment": "sDC",
+        "text": "5sqrt(2)"
+      },
+      {
+        "id": "lCA",
+        "ownerSegment": "sCA",
+        "text": "5sqrt(2)"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "e1",
+        "count": 1,
+        "segments": [
+          "sAD",
+          "sBD"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 360
+  },
+  "rightAngles": [
+    {
+      "id": "r1",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "caption": "해설 그림: 이등변삼각형 ABD의 외각 ∠ADC=45°로부터 CD=AC=5√2cm를 표시한다.",
+  "accessibilityDescription": "이등변삼각형 ABD의 외각 ∠ADC=45°로부터 CD=AC=5√2cm를 표시한다.",
+  "newVisualInformation": [
+    "이등변삼각형 ABD의 외각 ∠ADC=45°로부터 CD=AC=5√2cm를 표시한다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "problem",
+      "condition": "직각삼각형 $ABC$ ($\\angle C = 90^\\circ$)의 변 $BC$ 위의 점 $D$에 대하여 $\\overline{BD} = \\overline{AD} = 10\\text{ cm}$이고 $\\angle B = 22.5^\\circ$일 때, 선분 $\\overline{CD}$와 선분 $\\overline{AC}$의 길이 $x, y$의 값은?",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks"
+      ]
+    },
+    {
+      "id": "solution",
+      "condition": "$\\overline{AD} = \\overline{BD}$이므로 $\\triangle ABD$는 이등변삼각형이다. 따라서 밑각의 크기가 같으므로 $$\\angle BAD = \\angle B = 22.5^\\circ$$ 삼각형의 한 외각의 크기는 이웃하지 않는 두 내각의 크기의 합과 같으므로 $$\\angle ADC = \\angle B + \\angle BAD = 22.5^\\circ + 22.5^\\circ = 45^\\circ$$ 직각삼각형 $ADC$에서 $\\angle C = 90^\\circ$, $\\angle ADC = 45^\\circ$이므로 $\\triangle ADC$는 직각이등변삼각형이다. 빗변 $\\overline{AD} = 10\\text{ cm}$이므로 두 직각변의 길이는 $$x = \\overline{CD} = \\overline{AD} \\times \\cos 45^\\circ = 10 \\times \\dfrac{\\sqrt{2}}{2} = 5\\sqrt{2}\\text{ cm}$$ $$y = \\overline{AC} = \\overline{AD} \\times \\sin 45^\\circ = 10 \\times \\dfrac{\\sqrt{2}}{2} = 5\\sqrt{2}\\text{ cm}$$ 따라서 $x = y = 5\\sqrt{2}\\text{ cm}$이다. 그러므로 정답은 ①이다.",
+      "mappedTo": [
+        "planeMarks",
+        "displaySegments"
+      ]
+    }
+  ],
+  "sourceQuote": "$\\overline{AD} = \\overline{BD}$이"
+}

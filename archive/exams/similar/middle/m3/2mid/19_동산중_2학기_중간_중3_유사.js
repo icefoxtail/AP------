@@ -93,11 +93,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-044",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q02-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q02-problem.plan.json",
     "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q02-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 2번 해설 그림. 꼭짓점식에 점 (1,0)을 대입해 결정한 y=(x+2)²−9",
     "solutionImageCaption": "해설 관계: 꼭짓점식에 점 (1,0)을 대입해 결정한 y=(x+2)²−9",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_동산중_2학기_중간_중3_유사/q2-problem.svg",
+    "imageAlt": "동산중 2번 문제 그림. 제시된 꼭짓점 (−2,−9)와 영점 (1,0)의 원래 이차함수 그래프",
+    "imageCaption": "문제 조건: 제시된 꼭짓점 (−2,−9)와 영점 (1,0)의 원래 이차함수 그래프",
+    "imageSize": "full"
   },
   {
     "id": 3,
@@ -550,11 +554,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-010",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q12-problem.plan.json",
     "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 12번 해설 그림. 피타고라스 관계 7²+(4√2)²=9²인 직각삼각형",
     "solutionImageCaption": "해설 관계: 피타고라스 관계 7²+(4√2)²=9²인 직각삼각형",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_동산중_2학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "동산중 12번 문제 그림. 직각삼각형의 빗변 9와 한 직각변 7, 미지수 x의 위치",
+    "imageCaption": "문제 조건: 직각삼각형의 빗변 9와 한 직각변 7, 미지수 x의 위치",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -649,11 +657,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-012",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q14-problem.plan.json",
     "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 14번 해설 그림. 연속 빗변 제곱 2s²,3s²,4s²,5s²의 피타고라스 사슬",
     "solutionImageCaption": "해설 관계: 연속 빗변 제곱 2s²,3s²,4s²,5s²의 피타고라스 사슬",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_동산중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "동산중 14번 문제 그림. AB=BC=CD=DE=EF인 연속 직각삼각형과 AF=15",
+    "imageCaption": "문제 조건: AB=BC=CD=DE=EF인 연속 직각삼각형과 AF=15",
+    "imageSize": "full"
   },
   {
     "id": 15,
@@ -698,11 +710,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-013",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q15-problem.plan.json",
     "solutionImage": "assets/images/19_동산중_2학기_중간_중3_유사/q15-solution.svg",
     "solutionImageAlt": "해설 그림: 동산중 15번 해설 그림. AD=BD=6, DC=2√3을 합쳐 BC를 구하고 밑변·높이로 넓이 계산",
     "solutionImageCaption": "해설 관계: AD=BD=6, DC=2√3을 합쳐 BC를 구하고 밑변·높이로 넓이 계산",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_동산중_2학기_중간_중3_유사/q15-problem.svg",
+    "imageAlt": "동산중 15번 문제 그림. AD⊥BC, AD=BD, AB=6√2 및 ∠C=60°인 두 직각삼각형",
+    "imageCaption": "문제 조건: AD⊥BC, AD=BD, AB=6√2 및 ∠C=60°인 두 직각삼각형",
+    "imageSize": "full"
   },
   {
     "id": 16,

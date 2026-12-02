@@ -1,0 +1,22 @@
+{
+  "capability": "exponential-affine-spike-v1",
+  "graphPlan": {
+    "family": "exponential-affine",
+    "base": "3",
+    "shiftX": "-2",
+    "coefficients": ["1", "1", "-3"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-4, 0],
+    "viewport": [-5, 1, -5, 10],
+    "axisTickValues": {"x": [], "y": ["-3", "6"]},
+    "overlays": {"points": [{"id": "P", "curveX": "0", "coordinates": true}]}
+  },
+  "caption": "점근선 y=−3과 주어진 점 (0,6)을 이용하면 평행이동된 지수곡선은 y=3^(x+2)−3이다.",
+  "accessibilityDescription": "밑 3의 증가하는 지수함수가 점 (0,6)을 지나고 수평점근선 y=−3에 가까워진다.",
+  "sourceQuote": "함수 $y = 3^{x-a} + b$의 그래프의 점근선이 직선 $y = -3$",
+  "sourceConditions": [
+    {"id": "asymptote", "condition": "수평점근선 y=−3에서 b=−3", "mappedTo": ["graphPlan.coefficients"]},
+    {"id": "point", "condition": "(0,6)을 지나므로 a=−2", "mappedTo": ["graphPlan.shiftX", "graphPlan.overlays.points"]}
+  ],
+  "newVisualInformation": ["주어진 점과 수평점근선의 위치", "a=−2의 수평 이동과 밑 3의 증가 방향"]
+}

@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -7,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "5/4"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=5x/4-5",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "-5",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "length": true,
+          "dashed": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 4, 세로 5의 기울기 삼각형",
+  "accessibilityDescription": "두 주어진 점 사이에서 x가 4 증가할 때 y가 5 증가한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "두 주어진 점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(0, -5)$, $(4, 0)$을 지나는 직선의 기"
+    },
+    {
+      "id": "slope",
+      "condition": "기울기 5/4",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.segments"
+      ],
+      "sourceQuote": "\\dfrac{0-(-5)}{4-0} = \\dfrac{5}{4}"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 두 점 그림에 가로·세로 변화량을 추가한다."
+  ]
+}

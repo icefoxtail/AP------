@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "6",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "음수로 나눈 뒤의 해집합",
+  "accessibilityDescription": "6에서 열린 끝점을 두고 왼쪽으로 이어지는 범위이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등호 반전과 경계",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "므로  \n$x < 6$"
+    }
+  ],
+  "newVisualInformation": [
+    "경계 6의 제외와 해의 방향을 수직선으로 구별한다."
+  ]
+}

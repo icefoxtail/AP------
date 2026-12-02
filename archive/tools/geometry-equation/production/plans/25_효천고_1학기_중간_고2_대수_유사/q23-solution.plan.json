@@ -1,0 +1,20 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-1, 7, -1, 4],
+    "curves": [
+      { "id": "h", "kind": "EXPRESSION", "expression": "abs(cos(x)+sin(x))+cos(x)-sin(x)+sqrt(2)", "domain": ["0", "2*pi"], "label": "h(x)", "color": "BLUE", "weight": "BOLD" },
+      { "id": "k", "kind": "EXPRESSION", "expression": "2*sqrt(2)", "domain": ["0", "2*pi"], "label": "y=k", "color": "WARM", "style": "DASHED" }
+    ],
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "caption": "두 삼각함수 중 큰 값을 택한 h(x)와 높이 2√2의 직선이 만나는 경우를 그렸다.",
+  "accessibilityDescription": "0 이상 2파이 미만의 구간에서 h(x)는 두 삼각함수 중 큰 함숫값이다. 높이 2루트2인 수평선이 만나는 서로 다른 점은 세 곳이다.",
+  "sourceQuote": "구간별로 $h(x)$를 조사하면:",
+  "sourceConditions": [
+    { "id": "max", "condition": "h(x)=max(2cos x+√2,−2sin x+√2)", "mappedTo": "graphPlan.curves[h]" },
+    { "id": "level", "condition": "세 교점이 생기는 해설값 k=2√2", "mappedTo": "graphPlan.curves[k]" }
+  ],
+  "newVisualInformation": ["큰 값 함수의 꺾이는 점과 k=2√2의 세 교점을 비교한다."]
+}

@@ -1,0 +1,76 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      13,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "label": "y=10-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "-3/4"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "y=9-3x/4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "삼각형과 사각형 개수의 공통해",
+  "accessibilityDescription": "x는 삼각형 개수, y는 사각형 개수이다. x+y=10과 3x+4y=36의 교점은 (4,6)이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "도형 수와 성냥개비 수",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "3x+4y=36\\end{cases}$  \n$y=10-x$를 둘"
+    },
+    {
+      "id": "c2",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x=4$  \n따라서 만들 수 있는 삼각형은 $4$개이다."
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 그래프에 공통해 좌표를 추가한다."
+  ]
+}

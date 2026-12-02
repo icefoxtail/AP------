@@ -1,0 +1,140 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -2,
+      4
+    ],
+    "curves": [
+      {
+        "id": "left",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "0"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD",
+        "label": "y=0"
+      },
+      {
+        "id": "right",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "2"
+        ],
+        "amplitude": "1",
+        "offset": "0",
+        "domain": [
+          "0",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=sqrt(2*x)",
+        "hideLabels": [
+          "start"
+        ]
+      },
+      {
+        "id": "lo",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "WARM",
+        "label": "y=x"
+      },
+      {
+        "id": "hi",
+        "kind": "LINE",
+        "coefficients": [
+          "1/2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "color": "ROSE",
+        "style": "DASHED",
+        "label": "y=x+1/2"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-1/2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "1/2",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "k=0에서는 원점과 (2,2)에서 만나고, k=1/2에서는 왼쪽 가지의 교점과 오른쪽 가지의 접점만 존재한다.",
+  "accessibilityDescription": "왼쪽 x축 위 가지와 오른쪽 제곱근 가지에 두 경계 직선을 겹쳐 그린다. 각각 서로 다른 교점은 두 개뿐이므로 두 경계를 제외한다.",
+  "sourceQuote": "양의 서로 다른 두 해를 가지려면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x<0이면 y=0, x≥0이면 y=√(2x)이다.",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[0].domain",
+        "graphPlan.curves[1].radicand",
+        "graphPlan.curves[1].domain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "k=0에서는 원점과 (2,2)의 두 교점뿐이다.",
+      "mappedTo": [
+        "graphPlan.curves[2].coefficients",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "k=1/2에서는 (-1/2,0)과 (1/2,1)의 두 교점뿐이다.",
+      "mappedTo": [
+        "graphPlan.curves[3].coefficients",
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.points[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 내부 대표값 그림에 없는 양쪽 탈락 경계를 비교한다. 원점은 두 조각이 만나는 하나의 점이고 상한에서는 오른쪽 가지에 접한다."
+  ]
+}

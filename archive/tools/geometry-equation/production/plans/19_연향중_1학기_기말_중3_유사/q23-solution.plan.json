@@ -1,0 +1,17 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-1,3,-1,8],
+    "curves":[{"id":"line","kind":"LINE","coefficients":["6","-3"],"domain":["0","2"],"label":"y=-3x+6"}],
+    "axisTickValues":{"x":["1","2"],"y":["3","6"]},
+    "overlays":{"points":[
+      {"id":"O","x":"0","y":"0","coordinates":true},{"id":"P","x":"1","y":"3","coordinates":true},
+      {"id":"Q","x":"1","y":"0","coordinates":true},{"id":"R","x":"0","y":"3","coordinates":true}
+    ],"segments":[{"id":"OQ","from":"O","to":"Q"},{"id":"QP","from":"Q","to":"P"},
+      {"id":"PR","from":"P","to":"R"},{"id":"RO","from":"R","to":"O"}],
+      "polygons":[{"id":"area","points":["O","Q","P","R"],"fill":"LIGHT"}]}},
+  "caption":"해설: S=x(6-3x)=-3(x-1)²+3에서 P(1,3)일 때 최대 넓이 3이다.",
+  "accessibilityDescription":"원점 O에서 직선 위의 최대 넓이 위치 P(1,3)까지 두 축에 내린 수선이 직사각형을 이룬다.",
+  "sourceQuote":"직사각형 $\\mathrm{ORPQ}$의 넓이가 최대가 되는 점",
+  "sourceConditions":[{"id":"maximum","condition":"직선 y=-3x+6과 최댓값 x=1, P(1,3)","mappedTo":["graphPlan.curves[0]","graphPlan.overlays.points","graphPlan.overlays.segments","graphPlan.overlays.polygons[0]"]}],
+  "newVisualInformation":["면적을 최대로 만드는 높이 3과 폭 1의 직사각형"]
+}

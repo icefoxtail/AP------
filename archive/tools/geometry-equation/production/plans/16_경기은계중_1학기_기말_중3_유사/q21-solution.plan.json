@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      8,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "9",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=(x-3)^2"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "8"
+        ],
+        "label": "y=16"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "7",
+          "y": "16",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "수평선 y=16과 포물선의 두 교점.",
+  "accessibilityDescription": "꼭짓점 (3,0), y절편 (0,9)인 포물선이 (-1,16),(7,16)을 지나 두 k값의 차는 8이다.",
+  "sourceQuote": "아래 그림과 같이 꼭짓점이 $(3, 0)$이고 $y$축과 점 $(0,",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "꼭짓점 (3,0)과 y절편 (0,9)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "y=16의 두 교점 k=-1,7",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "꼭짓점 (3,0), y절편 (0,9)인 포물선이 (-1,16),(7,16)을 지나 두 k값의 차는 8이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "수평선의 두 교점 x좌표 -1과 7, 차이 8"
+  ]
+}

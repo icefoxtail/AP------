@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "24"
+            },
+            {
+              "kind": "expression",
+              "op": "add",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "24"
+                },
+                {
+                  "kind": "expression",
+                  "op": "mul",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "24"
+                    },
+                    {
+                      "kind": "expression",
+                      "op": "sqrt",
+                      "args": [
+                        {
+                          "kind": "integer",
+                          "value": "3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "angleUp",
+        "refs": [
+          "D",
+          "A",
+          "B"
+        ],
+        "value": 60,
+        "label": "60",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      },
+      {
+        "id": "angleDown",
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "value": 45,
+        "label": "45",
+        "factRole": "GIVEN",
+        "style": "ARC"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "givenDistance",
+        "ownerSegment": "sAD",
+        "text": "24"
+      },
+      {
+        "id": "low",
+        "ownerSegment": "sDC",
+        "text": "24",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "high",
+        "ownerSegment": "sBD",
+        "text": "24sqrt(3)",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "equalLengths": []
+  },
+  "rightAngles": [
+    {
+      "id": "rightTop",
+      "refs": [
+        "B",
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "rightLow",
+      "refs": [
+        "C",
+        "D",
+        "A"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "19_이수중_2학기_기말_중3_유사 7번 풀이 관계의 원과 선분 도식",
+  "accessibilityDescription": "7번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "sourceQuote": "다음 그림과 같이 $24\\text{ m}$ 떨어",
+  "newVisualInformation": [
+    "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "q7_solution_1",
+      "condition": "displaySegments sAD",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "q7_solution_2",
+      "condition": "displaySegments sAB",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "q7_solution_3",
+      "condition": "displaySegments sAC",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q7_solution_4",
+      "condition": "displaySegments sBD",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "q7_solution_5",
+      "condition": "displaySegments sDC",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "q7_solution_6",
+      "condition": "rightAngles rightTop",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "q7_solution_7",
+      "condition": "rightAngles rightLow",
+      "mappedTo": "rightAngles[1]"
+    },
+    {
+      "id": "q7_solution_8",
+      "condition": "angles angleUp",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "q7_solution_9",
+      "condition": "angles angleDown",
+      "mappedTo": "planeMarks.angles[1]"
+    },
+    {
+      "id": "q7_solution_10",
+      "condition": "expressionLabels givenDistance",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "q7_solution_11",
+      "condition": "expressionLabels low",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "q7_solution_12",
+      "condition": "expressionLabels high",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    }
+  ]
+}

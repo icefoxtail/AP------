@@ -1,0 +1,49 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-4",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "2",
+        "y": "0"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "아래로 열린 포물선과 x축 위의 꼭짓점 좌표 (2,0)를 나타낸다.",
+  "accessibilityDescription": "아래로 열린 포물선의 x축 위 꼭짓점 좌표 (2,0)와 그 점에서 최고값을 이루는 개형을 확인한다.",
+  "newVisualInformation": [
+    "아래로 열린 포물선의 개형",
+    "x축 위의 꼭짓점 V(2,0)와 좌표 표기"
+  ],
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 식을 완전제곱식으로 바꾼 포물선",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점이 x축 위에 있다는 조건으로 확인한 V(2,0)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "sourceQuote": "이차함수 $y = -x^2 + 4x - 2a + 4$의 그래프의 꼭짓점이 $x$축 위에 있"
+}

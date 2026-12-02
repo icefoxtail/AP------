@@ -1,0 +1,104 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      38,
+      -200,
+      2000
+    ],
+    "axisScale": {
+      "x": 1,
+      "y": 0.02
+    },
+    "curves": [
+      {
+        "id": "younger",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "50"
+        ],
+        "domain": [
+          "0",
+          "36"
+        ],
+        "color": "BLUE",
+        "label": "y=50x"
+      },
+      {
+        "id": "older",
+        "kind": "LINE",
+        "coefficients": [
+          "-1800",
+          "150"
+        ],
+        "domain": [
+          "12",
+          "24"
+        ],
+        "color": "WARM",
+        "label": "y=150(x-12)"
+      }
+    ],
+    "axisTitles": {
+      "x": "시간(분)",
+      "y": "거리(m)"
+    },
+    "axisTickValues": {
+      "x": [
+        "12",
+        "18",
+        "24",
+        "36"
+      ],
+      "y": [
+        "900",
+        "1800"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "Meet",
+          "x": "18",
+          "y": "900",
+          "unnamed": true,
+          "coordinates": true,
+          "labelDirection": "NE"
+        }
+      ]
+    }
+  },
+  "caption": "두 사람이 이동한 거리 그래프는 동생이 출발한 지 18분에 900미터 지점에서 만난다.",
+  "accessibilityDescription": "동생은 출발 후 36분에 1800미터에 도달하고 형은 12분에 출발해 24분에 도달한다. 두 그래프의 교점은 18분, 900미터이다.",
+  "sourceQuote": "동생은 출발한 지 $36$분 만에 도서관에 도착",
+  "sourceConditions": [
+    {
+      "id": "younger-speed",
+      "condition": "동생은 36분 동안 1800m를 일정한 속력으로 이동",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients",
+        "graphPlan.curves[0].domain"
+      ]
+    },
+    {
+      "id": "older-speed",
+      "condition": "형은 12분 후 출발해 24분에 1800m 도착",
+      "mappedTo": [
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.curves[1].domain"
+      ]
+    },
+    {
+      "id": "meet",
+      "condition": "50t=150(t-12)의 교점 t=18, 거리900m",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "문제 그래프에 표시되지 않은 두 사람의 첫 만남을 (18,900)의 교점으로 표시한다.",
+    "출발 시각 12분, 도착 시각 24·36분, 만난 시각 18분을 같은 시간축에서 비교한다."
+  ]
+}

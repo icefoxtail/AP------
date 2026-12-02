@@ -1,0 +1,33 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "SOURCE_COORDINATE_AXES_v1", "unit": "source-coordinate", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "1" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "4" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "Q", "op": "DIVISION_POINT", "inputs": ["A", "B"], "args": { "m": { "kind": "integer", "value": "3" }, "n": { "kind": "integer", "value": "1" }, "mode": "EXTERNAL" }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["A", "B", "Q"],
+  "displaySegments": [{ "id": "sAB", "refs": ["A", "B"] }, { "id": "sBQ", "refs": ["B", "Q"] }],
+  "displayLines": [],
+  "displayCircles": [],
+  "coordinateCanvas": { "width": 640, "height": 420 },
+  "planeMarks": {
+    "expressionLabels": [
+      { "id": "lAB", "ownerSegment": "sAB", "text": "2t", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "lBQ", "ownerSegment": "sBQ", "text": "t", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "caption": "외분점은 A,B를 지난 쪽에 놓인다. AB:BQ=2:1에서 좌표 변화량을 비교한다. Q의 최종 좌표는 숨긴다.",
+  "accessibilityDescription": "외분점은 A,B를 지난 쪽에 놓인다. AB:BQ=2:1에서 좌표 변화량을 비교한다. Q의 최종 좌표는 숨긴다.",
+  "coordinateLabels": ["A", "B"],
+  "sourceQuote": "좌표평면 위의 두 점 $A(3,1)$, $B(6,4)$에 대하여",
+  "sourceConditions": [
+    { "id": "given-points", "condition": "좌표평면 위의 두 점 $A(3,1)$, $B(6,4)$", "mappedTo": ["mathPlan.nodes", "coordinateLabels"] },
+    { "id": "external-ratio", "condition": "선분 $AB$를 $3:1$로 외분하는 점 $Q$", "mappedTo": ["mathPlan.nodes", "displayPoints", "displaySegments"] },
+    { "id": "solution-order", "condition": "외분점은 선분 밖에 있으므로 점의 순서는 \\(A-B-Q\\)이다.", "mappedTo": ["displaySegments", "planeMarks.expressionLabels"] }
+  ],
+  "newVisualInformation": ["외분점 Q가 B 바깥쪽에 놓이고 AB:BQ=2:1인 길이 관계가 두 선분으로 보인다."]
+}

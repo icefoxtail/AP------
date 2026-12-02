@@ -1,0 +1,20 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-2, 2, -3, 9],
+    "curves": [
+      {"id": "up", "kind": "Y_OF_X", "coefficients": ["0", "0", "2"], "domain": ["-2", "2"], "color": "BLUE", "label": "y=2x^2"},
+      {"id": "down", "kind": "Y_OF_X", "coefficients": ["0", "0", "-1/2"], "domain": ["-2", "2"], "color": "WARM", "label": "y=-x^2/2"},
+      {"id": "candidate", "kind": "Y_OF_X", "coefficients": ["0", "0", "3/4"], "domain": ["-2", "2"], "color": "GREEN", "label": "y=3x^2/4"}
+    ],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "caption": "해설: 0<3/4<2이므로 정답 포물선은 위쪽 기준 포물선보다 폭이 넓다.",
+  "accessibilityDescription": "y=2x²와 y=-x²/2 사이에 y=3x²/4를 겹쳐, 정답 함수가 첫째 포물선보다 완만하고 x축 위에 놓임을 보여 준다.",
+  "sourceQuote": "빗금 친 부분에 있는 이차함수의 그래프는?",
+  "sourceConditions": [
+    {"id": "reference", "condition": "두 기준 이차함수", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
+    {"id": "answer", "condition": "⑤의 양의 계수 3/4가 2보다 작아 기준 곡선의 아래쪽", "mappedTo": ["graphPlan.curves[2]"]}
+  ],
+  "newVisualInformation": ["기준 포물선·선택지 정답 포물선의 동일 좌표축 폭 비교"]
+}

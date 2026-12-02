@@ -721,7 +721,13 @@ window.questionBank = [
     "category": "거리의 최댓값과 최솟값",
     "originalCategory": "좌표평면과 직선의 방정식",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/23_제일고_1학기_중간_고1_기출/q17-solution.svg",
+    "solutionImageAlt": "가로축은 실수 k, 세로축은 거리 AB의 제곱이다. 위로 열린 포물선 AB²=2k²+4k+34의 가장 낮은 점 V는 (−1,32)이다.",
+    "solutionImageCaption": "두 점 사이의 거리 제곱은 AB²=2(k+1)²+32이다. 포물선의 꼭짓점 k=−1에서 제곱이 32로 최소이므로 길이도 √32로 최소다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_제일고_1학기_중간_고1_기출/q17-solution.plan.json"
   },
   {
     "id": 18,

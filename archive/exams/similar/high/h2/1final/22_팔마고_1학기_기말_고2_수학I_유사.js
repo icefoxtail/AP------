@@ -397,7 +397,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-009",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/22_팔마고_1학기_기말_고2_수학I_유사/q9-problem.svg",
+    "imageAlt": "AB와 CD가 평행한 이등변사다리꼴 ABCD의 대각선 AC, BD가 한 점에서 교차하며, 둔각 한 개가 120도로 표시되어 있다.",
+    "imageCaption": "양쪽 빗변이 같은 사다리꼴 ABCD에서 두 대각선이 이루는 120도 각을 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마고_1학기_기말_고2_수학I_유사/q09-problem.plan.json"
   },
   {
     "id": 10,
@@ -529,7 +534,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-012",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/22_팔마고_1학기_기말_고2_수학I_유사/q12-problem.svg",
+    "imageAlt": "반지름 6인 원의 둘레에 A, B, C가 있고 각 A는 45도, 각 B는 60도이다. 중심 O에서 A로 반지름이 그어져 있다.",
+    "imageCaption": "반지름이 6인 원에 내접하는 삼각형 ABC와 주어진 두 내각을 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마고_1학기_기말_고2_수학I_유사/q12-problem.plan.json"
   },
   {
     "id": 13,
@@ -705,7 +715,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-020",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/22_팔마고_1학기_기말_고2_수학I_유사/q16-problem.svg",
+    "imageAlt": "정삼각형 ABC에서 B, P, Q, C가 이 순서로 일직선에 놓여 BC를 삼등분하고, A에서 P와 Q를 연결해 꼭짓점 A의 각 QAP를 세타로 나타낸다.",
+    "imageCaption": "정삼각형 ABC의 밑변 BC 위에 세 등분점 P, Q를 잡고 선분 AP, AQ와 그 사이 각 θ를 표시한다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마고_1학기_기말_고2_수학I_유사/q16-problem.plan.json"
   },
   {
     "id": 17,
@@ -837,7 +852,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-023",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/22_팔마고_1학기_기말_고2_수학I_유사/q19-problem.svg",
+    "imageAlt": "왼쪽 C1은 정삼각형이고 오른쪽 C2는 원래 세 변 각각의 가운데 3분의 1에 바깥쪽으로 뾰족한 정삼각형 모양이 생긴 열두 변의 닫힌 도형이다.",
+    "imageCaption": "첫 단계의 정삼각형 C₁과 세 변의 가운데 부분을 바깥쪽으로 삼각형으로 바꾼 C₂를 나란히 보여 준다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마고_1학기_기말_고2_수학I_유사/q19-problem.plan.json"
   },
   {
     "id": 20,

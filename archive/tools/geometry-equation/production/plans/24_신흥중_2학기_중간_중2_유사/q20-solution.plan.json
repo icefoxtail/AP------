@@ -1,0 +1,353 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1357"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "902"
+            },
+            {
+              "kind": "integer",
+              "value": "1560"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "767"
+            },
+            {
+              "kind": "rational",
+              "numerator": "885",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1357"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1802"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "1357"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1625"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "I",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBAI",
+        "refs": [
+          "B",
+          "A",
+          "I"
+        ],
+        "value": 30,
+        "label": "b",
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aIAC",
+        "refs": [
+          "I",
+          "A",
+          "C"
+        ],
+        "value": 30,
+        "label": "b",
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aABI",
+        "refs": [
+          "A",
+          "B",
+          "I"
+        ],
+        "value": 37,
+        "label": "a",
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aIBC",
+        "refs": [
+          "I",
+          "B",
+          "C"
+        ],
+        "value": 37,
+        "label": "a",
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aADB",
+        "refs": [
+          "A",
+          "D",
+          "B"
+        ],
+        "value": 76,
+        "label": "76",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aAEB",
+        "refs": [
+          "A",
+          "E",
+          "B"
+        ],
+        "value": 83,
+        "label": "83",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aACB",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "value": 46,
+        "label": "46",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 540
+  },
+  "caption": "내심 I를 지나는 두 각 이등분선의 연장선과 ∠ADB=76°, ∠AEB=83°로부터 ∠C=46°를 구한다.",
+  "accessibilityDescription": "삼각형 ABC의 내심 I를 지나도록 AD와 BE를 긋는다. A의 두 반각은 각각 b도, B의 두 반각은 각각 a도이다. D에서의 각은 76도, E에서의 각은 83도이며 C의 내각은 46도다.",
+  "sourceConditions": [
+    {
+      "id": "incenter",
+      "condition": "I는 삼각형 ABC의 내심이다.",
+      "sourceQuote": "$\\triangle ABC$의 내심 $I$에 대하여",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "dOnBC",
+      "condition": "AI의 연장선과 BC의 교점은 D다.",
+      "sourceQuote": "$\\overline{AI}$의 연장선이 변 $BC$와 만나는 점",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displaySegments[3]"
+      ]
+    },
+    {
+      "id": "eOnAC",
+      "condition": "BI의 연장선과 AC의 교점은 E다.",
+      "sourceQuote": "$\\overline{BI}$의 연장선이 변 $AC$와 만나는 점",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "displaySegments[4]"
+      ]
+    },
+    {
+      "id": "givenD",
+      "condition": "∠ADB=76°이다.",
+      "sourceQuote": "$\\angle ADB=76^\\circ$",
+      "mappedTo": "planeMarks.angles[4]"
+    },
+    {
+      "id": "givenE",
+      "condition": "∠AEB=83°이다.",
+      "sourceQuote": "$\\angle AEB=83^\\circ$",
+      "mappedTo": "planeMarks.angles[5]"
+    },
+    {
+      "id": "bHalf",
+      "condition": "A의 두 반각은 b도이다.",
+      "sourceQuote": "$\\angle BAI=\\angle CAI=b$",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "aHalf",
+      "condition": "B의 두 반각은 a도이다.",
+      "sourceQuote": "$\\angle ABI=\\angle CBI=a$",
+      "mappedTo": [
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "angleC",
+      "condition": "연립해 a+b=67°에서 ∠C=46°이다.",
+      "sourceQuote": "$\\angle C=180^\\circ-134^\\circ=46^\\circ$",
+      "mappedTo": "planeMarks.angles[6]"
+    }
+  ],
+  "newVisualInformation": [
+    "AD와 BE가 내심 I에서 만나 각각 반대변의 D와 E에 닿는 구조를 실제 나눗셈 작도점과 선분으로 고정한다.",
+    "A의 두 반각 b, B의 두 반각 a를 같은 각 호로 묶고, D의 76°·E의 83°에서 남는 C의 46° 각 호를 표시한다."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["0", "8", "-2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-1, 5], "viewport": [-2, 6, -3, 10],
+    "requiredPoints": [{"id": "V", "x": 2, "y": 8}],
+    "axisTickValues": {"x": [2], "y": [8]}
+  },
+  "caption": "해설: y의 최솟값 m=-2(k-2)²+8을 다시 k의 포물선으로 보고 최댓값 8을 찾는다.",
+  "accessibilityDescription": "매개변수 k에 대한 최솟값 m의 그래프는 꼭짓점 (2,8)을 가진 아래로 열린 포물선이다.",
+  "sourceQuote": "최솟값을 $m$이라 할 때",
+  "sourceConditions": [
+    {"id": "min", "condition": "원래 함수의 최솟값 m=-2k²+8k", "mappedTo": "graphPlan.coefficients"},
+    {"id": "max", "condition": "m의 최댓값은 k=2에서 8", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.axisTickValues"]}
+  ],
+  "newVisualInformation": ["원래 함수의 최솟값을 다시 이차함수로 보는 두 단계 최적화"]
+}

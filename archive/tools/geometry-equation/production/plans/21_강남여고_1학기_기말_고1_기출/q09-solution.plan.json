@@ -1,0 +1,26 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      { "kind": "SET", "label": "왼쪽 경계", "color": "BLUE", "pieces": [{ "lo": { "value": "-3", "state": "CLOSED" }, "hi": null }] },
+      { "kind": "SET", "label": "오른쪽 경계", "color": "WARM", "pieces": [{ "lo": null, "hi": { "value": "4", "state": "CLOSED" } }] },
+      { "kind": "RESULT", "label": "전체 해" },
+      { "kind": "POINTS", "within": 3, "label": "정수", "points": [
+        { "id": "n3", "value": "-3", "hideName": true }, { "id": "n2", "value": "-2", "hideName": true },
+        { "id": "n1", "value": "-1", "hideName": true }, { "id": "z0", "value": "0", "hideName": true },
+        { "id": "p1", "value": "1", "hideName": true }, { "id": "p2", "value": "2", "hideName": true },
+        { "id": "p3", "value": "3", "hideName": true }, { "id": "p4", "value": "4", "hideName": true }
+      ] }
+    ]
+  },
+  "numberLineCaption": { "text": "절댓값 부등식의 양쪽 경계와 정수해" },
+  "caption": "|x+1|+|x−2|≤7은 세 구간을 나누어 풀면 −3≤x≤4이다. 양 끝을 포함하므로 정수해는 −3부터 4까지 여덟 개이다.",
+  "accessibilityDescription": "수직선에서 −3 이상과 4 이하를 나타내는 두 범위가 겹친 구간을 표시한다. 마지막 줄에는 −3부터 4까지 여덟 정수를 점으로 나타낸다.",
+  "sourceConditions": [
+    { "id": "left", "condition": "x<−1인 경우 1−2x≤7에서 x≥−3이므로 전체 왼쪽 경계는 −3이다.", "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"] },
+    { "id": "right", "condition": "x>2인 경우 2x−1≤7에서 x≤4이므로 전체 오른쪽 경계는 4이다.", "mappedTo": ["numberLine.rows[1].pieces[0].lo", "numberLine.rows[1].pieces[0].hi"] },
+    { "id": "whole", "condition": "가운데 −1≤x≤2에서는 절댓값 합이 3이고, 전체 해는 −3≤x≤4이며 정수는 여덟 개이다.", "mappedTo": ["numberLine.rows[2].kind", "numberLine.rows[3].within", "numberLine.rows[3].points"] }
+  ],
+  "newVisualInformation": ["세 구간별 계산에서 얻은 전체 왼쪽·오른쪽 경계를 같은 수직선으로 모은다.", "구간에 포함되는 여덟 정수를 실제 점으로 확인한다."]
+}

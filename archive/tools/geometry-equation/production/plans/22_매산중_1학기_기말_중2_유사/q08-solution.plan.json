@@ -1,0 +1,118 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.5,
+      2,
+      -2,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "12"
+        ],
+        "domain": [
+          "0",
+          "1/2"
+        ],
+        "label": "y=12x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "4"
+        ],
+        "domain": [
+          "1/2",
+          "3/2"
+        ],
+        "label": "y=4x+4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "2",
+        "4",
+        "8"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1/2",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3/2",
+          "y": "10",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "B",
+          "axis": "BOTH"
+        },
+        {
+          "id": "g2",
+          "from": "C",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 5,
+      "y": 1
+    }
+  },
+  "caption": "자전거와 도보의 이동 거리",
+  "accessibilityDescription": "x는 출발 후 시간, y는 이동 거리(km)이다. 1/2시간에 6km를 자전거로 이동한 뒤 1시간 동안 4km를 걸어 도착한다.",
+  "sourceConditions": [
+    {
+      "id": "rate",
+      "condition": "자전거 12km/h, 도보 4km/h",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "시속 $12\\text{ km}$로 자전거를 타고 가다가 도중에"
+    },
+    {
+      "id": "distance",
+      "condition": "자전거 6km, 도보 4km와 총시간",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ],
+      "sourceQuote": "자전거를 타고 간 거리는 $x = 10-4 = 6\\text{ "
+    }
+  ],
+  "newVisualInformation": [
+    "교통수단 변경에 따른 기울기 차이와 이동 거리·시간 분할을 표시한다."
+  ]
+}

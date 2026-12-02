@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "첫째",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-2",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "label": "둘째",
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "a=0이면 두 부등식의 해가 모두 x≤−2로 일치한다.",
+  "accessibilityDescription": "두 줄의 닫힌 경계 −2와 왼쪽 해집합이 일치한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 부등식의 해",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "6x \\le -12 \\implies x \\le -2$  \n둘째"
+    },
+    {
+      "id": "c2",
+      "condition": "a=0에서 둘째 해 일치",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "두 해가 같으므로 $4a - 2 = -2 \\implies 4a"
+    }
+  ],
+  "newVisualInformation": [
+    "두 줄의 닫힌 경계 −2와 왼쪽 해집합이 일치한다."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "18",
+        "sd": "4",
+        "label": "X"
+      }
+    ],
+    "ticks": [
+      "14",
+      "18",
+      "26"
+    ],
+    "shades": [
+      {
+        "from": "14",
+        "to": "26"
+      }
+    ]
+  },
+  "caption": "정규분포를 따르는 X에서 14 이상 26 이하인 구간을 나타낸 그림이다.",
+  "accessibilityDescription": "평균 18, 표준편차 4인 정규분포 곡선에서 X가 14부터 26까지인 구간을 회색으로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "distribution",
+      "condition": "X는 N(18,4²)를 따르고 P(14≤X≤26)을 구한다.",
+      "mappedTo": [
+        "chart.curves",
+        "chart.ticks",
+        "chart.shades"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문에 주어진 확률 구간을 곡선 아래에 표시한다."
+  ]
+}

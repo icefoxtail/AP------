@@ -1,0 +1,29 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 5, -1, 5],
+    "curves": [
+      { "id": "exp", "kind": "EXPONENTIAL", "base": "4", "coefficients": ["1", "1", "0"], "domain": ["0", "2"], "label": "y=4^x", "color": "BLUE" },
+      { "id": "log", "kind": "LOGARITHMIC", "base": "4", "coefficients": ["1", "1", "0", "0"], "domain": ["1/4", "5"], "label": "g", "color": "WARM" },
+      { "id": "line", "kind": "LINE", "coefficients": ["5", "-1"], "domain": ["0", "5"], "label": "y=-x+5", "color": "GREEN", "style": "DASHED" }
+    ],
+    "axisTickValues": { "x": ["1", "4"], "y": ["1", "4"] },
+    "overlays": {
+      "points": [{ "id": "A", "x": "1", "y": "4" }, { "id": "B", "x": "4", "y": "1" }, { "id": "C", "x": "1", "y": "0" }, { "id": "D", "x": "1", "y": "1" }],
+      "segments": [{ "id": "AB", "from": "A", "to": "B" }, { "id": "AC", "from": "A", "to": "C" }, { "id": "BC", "from": "B", "to": "C" }, { "id": "BD", "from": "B", "to": "D", "dashed": true }],
+      "rightAngles": [{ "at": "D", "from": ["A", "B"] }]
+    }
+  },
+  "caption": "A(1,4), B(4,1), C(1,0)의 삼각형에서 AB=3√2, AC=4, B에서 AC까지 거리는 3이다.",
+  "accessibilityDescription": "서로 역함수인 지수곡선과 로그곡선 위에 A와 B가 있고 기울기 마이너스 1의 녹색 선 위에 있다. 점 C는 A 바로 아래이며, 점 B에서 AC로 그은 수평 점선은 직각을 이룬다.",
+  "sourceQuote": "실제로 $\\alpha=1$이면 $A=(1,4)$, $B=(4,1)$, $C=(1,0)$이므로",
+  "sourceConditions": [
+    { "id": "exponential", "condition": "A는 y=4^x 위의 점", "mappedTo": "graphPlan.curves[exp]" },
+    { "id": "logarithm", "condition": "B,C는 y=log₄x 위의 점", "mappedTo": "graphPlan.curves[log]" },
+    { "id": "negative_slope", "condition": "AB는 기울기 −1인 직선에 놓임", "mappedTo": "graphPlan.curves[line]" },
+    { "id": "triangle", "condition": "A(1,4), B(4,1), C(1,0)과 수직 밑변 AC", "mappedTo": "graphPlan.overlays.segments" },
+    { "id": "perpendicular", "condition": "BD⊥AC이고 수평거리 BD=3", "mappedTo": "graphPlan.overlays.rightAngles" }
+  ],
+  "newVisualInformation": ["정답 확인에 사용한 세 점 및 삼각형 ABC와 넓이 계산의 실제 높이 BD를 동시에 보여 준다."]
+}

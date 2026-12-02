@@ -1204,7 +1204,11 @@ window.questionBank = [
       "generator": "GEN2_HIGH_SIMILAR_20261101"
     },
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_확률과통계_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_확률과통계_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_확률과통계_유사/q21-solution.svg",
+    "solutionImageAlt": "표준정규분포에서 z=-1부터 z=1까지의 중앙 영역을 칠했다.",
+    "solutionImageCaption": "표준정규분포에서 −1과 1 사이 대칭 영역의 확률은 0.68이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,

@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -50,
+      1600
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "600",
+          "160"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "label": "y=160x+600",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "600",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "1400",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "target",
+          "slope": "0",
+          "intercept": "1400",
+          "style": "DASHED",
+          "label": "y=1400"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 40,
+      "y": 1
+    },
+    "axisTitles": {
+      "x": "시간(h)",
+      "y": "방류량(t)"
+    }
+  },
+  "caption": "오후 2시 이후 누적 방류량",
+  "accessibilityDescription": "오후 2시를 x=0으로 잡고 이미 방류한 600t에서 시간당 160t씩 증가한다. (5,1400)은 오후 7시에 해당한다.",
+  "sourceConditions": [
+    {
+      "id": "initial",
+      "condition": "오후 2시 기준 누적 600t",
+      "sourceQuote": "오늘 정오에 수문을 열어 $600\\,\\mathrm{t}$의 물을 ",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "rate",
+      "condition": "시간당 160t 누적",
+      "sourceQuote": "160x + 600  \n$$\n\n(2) 전체 방류량이 $1400\\,",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "target",
+      "condition": "1400t에 도달한 시점",
+      "sourceQuote": "전체 양이 $1400\\,\\mathrm{t}$가 되는 시각은 오후 ",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "시간 원점과 누적량 절편, 목표 수평선의 교점을 분리한다."
+  ]
+}

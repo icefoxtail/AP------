@@ -617,7 +617,12 @@ window.questionBank = [
     "sourceOrdinal": 12,
     "sourceArchiveFile": "original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|매산여고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js","sourceOrdinal":12,"sourceQid":12,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_매산여고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json"},
-    "difficultyReason": "Bucket 4: two implication conditions constrain one parameter"
+    "difficultyReason": "Bucket 4: two implication conditions constrain one parameter",
+    "solutionImage": "assets/images/20_매산여고_2학기_중간_고1_기출/q12-solution.svg",
+    "solutionImageAlt": "a의 수직선에 1/2을 포함하는 닫힌 점, 2를 포함하지 않는 열린 점, 그 사이의 구간이 표시된다.",
+    "solutionImageCaption": "r의 해 1과 2에서 p가 모두 참이려면 a≥1/2이고, q의 해 5에서 p가 거짓이려면 a<2이다. 따라서 1/2≤a<2이며, 1/2은 닫고 2는 연다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산여고_2학기_중간_고1_기출/q12-solution.plan.json"
   
   },
   {
@@ -721,7 +726,12 @@ window.questionBank = [
     "sourceOrdinal": 14,
     "sourceArchiveFile": "original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|매산여고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js","sourceOrdinal":14,"sourceQid":14,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_매산여고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json"},
-    "difficultyReason": "Bucket 3: interval containment and least natural endpoint"
+    "difficultyReason": "Bucket 3: interval containment and least natural endpoint",
+    "solutionImage": "assets/images/20_매산여고_2학기_중간_고1_기출/q14-solution.svg",
+    "solutionImageAlt": "두 수직선 줄에서 파란 p의 범위는 -8부터 8까지, 주황 q의 범위는 2부터 8까지다. 양 끝은 닫혔고 오른쪽 끝 8이 일치해 q가 p에 포함된다.",
+    "solutionImageCaption": "q는 [2,8]이고 p는 [-k,k]이다. p가 q의 필요조건이면 q의 모든 해가 p 안에 있어야 한다. k=8에서 [-8,8]이 [2,8]을 포함하고 두 오른쪽 끝점이 일치한다. k<8은 x=8을 포함하지 못한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산여고_2학기_중간_고1_기출/q14-solution.plan.json"
   
   },
   {
@@ -820,7 +830,12 @@ window.questionBank = [
     "sourceOrdinal": 16,
     "sourceArchiveFile": "original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|매산여고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js","sourceOrdinal":16,"sourceQid":16,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_매산여고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json"},
-    "difficultyReason": "Bucket 2: direct truth-set complement relation"
+    "difficultyReason": "Bucket 2: direct truth-set complement relation",
+    "solutionImage": "assets/images/20_매산여고_2학기_중간_고1_기출/q16-solution.svg",
+    "solutionImageAlt": "진리집합 P와 Q는 서로 겹치지 않는 두 원으로 그려져 있고, P의 바깥에 놓인 Q 원만 색칠되어 있다.",
+    "solutionImageCaption": "p⇒~q는 P∩Q=∅을 뜻한다. 따라서 Q의 모든 원소는 P 바깥에 있으므로 Q⊂P^c이며 P^c∩Q=Q이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산여고_2학기_중간_고1_기출/q16-solution.plan.json"
   
   },
   {
@@ -913,7 +928,12 @@ window.questionBank = [
     "sourceOrdinal": 18,
     "sourceArchiveFile": "original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js",
     "provenance": {"sourceId":"2020|매산여고|h1|2mid","sourceArchiveFile":"original/high/h1/2mid/20_매산여고_2학기_중간_고1_기출.js","sourceOrdinal":18,"sourceQid":18,"sourceType":"ORIGINAL_EXAM","sourceIntakeEvidence":"archive\\analysis\\20_매산여고_2학기_중간_고1_기출\\h1-fast-lane-c-20261013\\source-intake\\source-intake.evidence.json"},
-    "difficultyReason": "Bucket 4: quadratic candidates filtered by set equality"
+    "difficultyReason": "Bucket 4: quadratic candidates filtered by set equality",
+    "solutionImage": "assets/images/20_매산여고_2학기_중간_고1_기출/q18-solution.svg",
+    "solutionImageAlt": "A에만 2, 교집합에 5, B에만 -3과 10이 놓인 벤다이어그램. 공통 부분은 칠하지 않고 양쪽 차집합을 색칠한다.",
+    "solutionImageCaption": "a=3이면 A∩B={2,5}여서 탈락한다. a=-2일 때 A={2,5}, B={5,-3,10}이므로 공통 5를 제외한 대칭차는 {2,-3,10}이고 원소 합은 9이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산여고_2학기_중간_고1_기출/q18-solution.plan.json"
   
   },
   {

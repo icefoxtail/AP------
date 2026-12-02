@@ -1,0 +1,21 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SLOTS",
+    "slots": [
+      {"count": "6", "title": "단위순서"},
+      {"count": "2", "title": "묶음내"},
+      {"count": "4", "title": "첫팔마"},
+      {"count": "3", "title": "둘째"},
+      {"count": "2", "title": "셋째"}
+    ]
+  },
+  "caption": "순천여고 2명을 한 단위로 묶어 비팔마 3단위의 3! 배열, 묶음 내 2! 배열, 남은 네 빈자리의 팔마고 3명 순차 배치 4×3×2를 곱한다.",
+  "accessibilityDescription": "경우의 수 다섯 칸에 순서대로 6, 2, 4, 3, 2가 표시되고 곱셈 기호로 연결되어 있다.",
+  "sourceConditions": [
+    {"id": "otherGroups", "condition": "순천여고 2명 묶음과 제일고 2명: 3! 배열", "mappedTo": "chart.slots[0].count"},
+    {"id": "within", "condition": "순천여고 묶음 내부: 2! 배열", "mappedTo": "chart.slots[1].count"},
+    {"id": "gaps", "condition": "비팔마 세 단위 사이·양쪽 네 빈자리 중 세 곳을 골라 팔마고 세 명을 4×3×2로 배치", "mappedTo": ["chart.slots[2].count", "chart.slots[3].count", "chart.slots[4].count"]}
+  ],
+  "newVisualInformation": ["서로 다른 다섯 순차 선택 단계", "분리 배치의 곱셈 구조 3!×2!×4×3×2"]
+}

@@ -1,0 +1,85 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "4",
+          "-2/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "-(2/3)x+4",
+    "requiredPoints": [],
+    "viewport": [
+      -2,
+      8,
+      -2,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "4",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": false
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "O",
+            "A",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "두 좌표축과 직선이 만드는 도형",
+  "accessibilityDescription": "주어진 직선과 좌표축으로 둘러싸인 삼각형만 표시한다. 미지의 직선은 그리지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "주어진 함수",
+      "mappedTo": "graphPlan.pieces",
+      "sourceQuote": "일차함수 $y = -\\dfrac{2}{3}x + 4$의 그래프"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 영역",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "둘러싸인 도형의 넓이를 함수 $y = mx$의 그래프가 이등분"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 직선과 좌표축으로 둘러싸인 삼각형만 표시한다. 미지의 직선은 그리지 않는다."
+  ]
+}

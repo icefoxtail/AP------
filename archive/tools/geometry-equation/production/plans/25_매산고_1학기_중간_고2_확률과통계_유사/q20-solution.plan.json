@@ -1,0 +1,81 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A",
+        "name": "A",
+        "count": "81"
+      },
+      {
+        "id": "B",
+        "name": "B",
+        "count": "768"
+      }
+    ],
+    "universe": {
+      "name": "U",
+      "count": "1296"
+    },
+    "elements": [
+      {
+        "text": "33",
+        "in": [
+          "A"
+        ]
+      },
+      {
+        "text": "48",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "720",
+        "in": [
+          "B"
+        ]
+      },
+      {
+        "text": "495",
+        "in": []
+      }
+    ],
+    "shade": "(A∪B)^c"
+  },
+  "caption": "전체 1296개 가운데 A=홀수 곱 81개, B=9의 배수가 아닌 곱 768개, 교집합 48개다. 둘 모두 아닌 바깥 영역은 495개다.",
+  "accessibilityDescription": "전체 경우 1296개를 두 사건의 벤다이어그램으로 나누어 A만 33개, 교집합 48개, B만 720개, 밖 495개를 표시하고 바깥 영역을 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "universe",
+      "condition": "6종류에서 길이4 순서쌍 6^4=1296",
+      "mappedTo": "diagram.universe"
+    },
+    {
+      "id": "odd",
+      "condition": "A=곱이 홀수, 3^4=81",
+      "mappedTo": "diagram.sets[0]"
+    },
+    {
+      "id": "not9",
+      "condition": "B=3의 배수가 0개 또는 1개, 768",
+      "mappedTo": "diagram.sets[1]"
+    },
+    {
+      "id": "partition",
+      "condition": "A만33, A∩B 48, B만720, 둘 다 아님495",
+      "mappedTo": "diagram.elements"
+    },
+    {
+      "id": "answer",
+      "condition": "18의 배수인 경우는 두 사건의 합집합 여집합",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "포함배제에서 교집합 48개가 한 번만 빼지는 구조",
+    "정답에 해당하는 두 사건 밖 영역 495개"
+  ]
+}

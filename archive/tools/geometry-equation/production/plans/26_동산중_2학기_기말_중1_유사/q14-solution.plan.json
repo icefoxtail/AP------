@@ -1,0 +1,55 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "SPHERE",
+      "radius": 6,
+      "cut": {
+        "kind": "THREE_QUARTERS"
+      }
+    },
+    {
+      "kind": "SPHERE",
+      "radius": 6,
+      "cut": {
+        "kind": "QUARTER"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "center"
+    },
+    {
+      "solid": "s2",
+      "radius": "center"
+    }
+  ],
+  "caption": "남은 입체와 제거한 조각",
+  "accessibilityDescription": "왼쪽은 구의 네 조각 중 세 조각, 오른쪽은 제거한 한 조각이며 각 반원 단면이 보인다.",
+  "sourceConditions": [
+    {
+      "id": "r",
+      "condition": "구의 반지름",
+      "mappedTo": "solids[0].radius",
+      "sourceQuote": "반지름 6cm인 구를 중심을 지나는"
+    },
+    {
+      "id": "cut",
+      "condition": "한 조각을 제거한 구",
+      "mappedTo": "solids[0].cut.kind",
+      "sourceQuote": "그중 한 조각을 제거하고 나머지 세 조각을"
+    },
+    {
+      "id": "removed",
+      "condition": "제거한 1/4 조각의 두 반원 단면",
+      "mappedTo": "solids[1].cut.kind",
+      "sourceQuote": "새로 드러난 평면은 반지름 6cm인 반원 두 개이다."
+    }
+  ],
+  "newVisualInformation": [
+    "남은 입체의 두 단면과 제거한 조각의 대응 관계를 나란히 보여 준다."
+  ]
+}

@@ -376,7 +376,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-156",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "큰 직사각형의 위쪽 띠에는 가로로 긴 타일 5장이, 아래쪽 띠에는 세로로 긴 타일 6장이 빈틈없이 이어져 있다. 위아래 띠의 타일 방향과 수가 구분되어 보인다.",
+    "solutionImageCaption": "짧은 변 x, 긴 변 y로 보면 6x=5y이고 둘레는 2(7x+y)=164이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -513,7 +518,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "아래로 4만큼 평행이동한 직선은 x절편 (-2,0)을 지나며 a=-2이다.",
+    "solutionImageCaption": "아래로 4만큼 평행이동한 직선은 x절편 (-2,0)을 지나며 a=-2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -653,7 +663,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "두 점 (-2,1),(3,11)을 지난 일차함수는 y=2x+5이며 (1,7)을 지난다.",
+    "solutionImageCaption": "두 점 (-2,1),(3,11)을 지난 일차함수는 y=2x+5이며 (1,7)을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -702,7 +717,17 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 15,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "기울기가 양수이고 y절편이 음수인 대표 직선이 제1·3·4사분면을 지난다. 제2사분면은 지나지 않는다.",
+    "solutionImageCaption": "a<0, b<0이므로 ab>0, a+b<0인 대표 직선은 제2사분면을 지나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-solution.plan.json",
+    "image": "assets/images/26_왕운중_1학기_기말_중2_유사/q15-problem.svg",
+    "imageAlt": "왼쪽 위에서 오른쪽 아래로 내려오는 직선이 y축의 양의 부분을 지나며 1, 2, 4사분면을 통과한다. 임의 계수의 정확한 수치는 표시하지 않는다.",
+    "imageCaption": "문제의 y=bx-a가 1·2·4사분면을 지나는 부호 조건을 보여 주는 대표 개형이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q15-problem.plan.json"
   },
   {
     "id": 16,
@@ -795,7 +820,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "직선 y=4x/3-2/3의 x절편은 1/2이고 y절편은 -2/3이다.",
+    "solutionImageCaption": "직선 y=4x/3-2/3의 x절편은 1/2이고 y절편은 -2/3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -845,7 +875,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "BC=4, 삼각형 넓이 8이므로 A=(2,7), B=(0,3), C=(4,3)이다.",
+    "solutionImageCaption": "BC=4, 삼각형 넓이 8이므로 A=(2,7), B=(0,3), C=(4,3)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -891,7 +926,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "x=9인 y축 평행 수직선 위에서 두 점 P(9,5), Q(9,7)가 나란히 y좌표만 달리하며 표시된다.",
+    "solutionImageCaption": "a=3일 때 두 점 (9,5), (9,7)은 수직선 x=9 위에 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -937,7 +977,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "a=2이면 두 직선이 일치하고 b가 4가 아니면 셋째 직선이 평행하다.",
+    "solutionImageCaption": "a=2이면 두 직선이 일치하고 b가 4가 아니면 셋째 직선이 평행하다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1061,7 +1106,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "잘못 본 기울기와 절편을 나누어 보면 원래 직선은 y=2x/5+8이다.",
+    "solutionImageCaption": "잘못 본 기울기와 절편을 나누어 보면 원래 직선은 y=2x/5+8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1103,6 +1153,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "a=4/3에서 세 직선이 (-3,0)에서 만나며, a=1,-2일 때는 각각 평행쌍이 생긴다.",
+    "solutionImageCaption": "a=4/3에서 세 직선이 (-3,0)에서 만나며, a=1,-2일 때는 각각 평행쌍이 생긴다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕운중_1학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

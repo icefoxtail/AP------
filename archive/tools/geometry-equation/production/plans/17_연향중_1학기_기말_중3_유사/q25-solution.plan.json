@@ -1,0 +1,23 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["0", "20", "-4"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [0, 5],
+    "viewport": [-1, 6, -2, 28],
+    "axisVariable": "t",
+    "axisTitles": {"x": "t", "y": "S"},
+    "requiredPoints": [{"id": "V", "x": 2.5, "y": 25}],
+    "axisTickValues": {"x": [2.5], "y": [25]}
+  },
+  "caption": "이동 시간 t가 0~5초인 동안 삼각형 넓이 S(t)=-4(t-5/2)²+25는 t=5/2에서 최대 25cm²이다.",
+  "accessibilityDescription": "가로축 시간 t, 세로축 넓이 S인 아래로 열린 포물선의 꼭짓점 V는 (5/2,25)이다.",
+  "sourceQuote": "\\triangle\\mathrm{PBQ}$의 넓이의 최댓값",
+  "sourceConditions": [
+    {"id": "motion", "condition": "AP=4t, BQ=2t, PB=20-4t", "mappedTo": ["graphPlan.coefficients", "caption"]},
+    {"id": "area", "condition": "S=1/2(20-4t)(2t)=-4t²+20t", "mappedTo": ["graphPlan.coefficients"]},
+    {"id": "maximum", "condition": "t=5/2, S=25", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.axisTickValues"]}
+  ],
+  "newVisualInformation": ["움직이는 도형의 넓이를 시간의 이차함수로 바꾼 뒤 최댓값을 꼭짓점에서 읽는다."]
+}

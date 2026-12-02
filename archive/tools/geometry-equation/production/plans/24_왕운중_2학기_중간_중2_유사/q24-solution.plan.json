@@ -1,0 +1,364 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "C",
+          "A",
+          "B"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBC",
+          "lAD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "D",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEB",
+      "refs": [
+        "E",
+        "B"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "A",
+        "E",
+        "D"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eACAE",
+        "count": 1,
+        "segments": [
+          "sAC",
+          "sAE"
+        ]
+      },
+      {
+        "id": "eDCDE",
+        "count": 2,
+        "segments": [
+          "sDC",
+          "sDE"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aCAD",
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aDAB",
+        "refs": [
+          "D",
+          "A",
+          "B"
+        ],
+        "noLabel": true,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "6",
+        "style": "CURVE",
+        "value": "6",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "style": "CURVE",
+        "value": "10",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "8",
+        "style": "CURVE",
+        "value": "8",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dBE",
+        "from": "B",
+        "to": "E",
+        "label": "4",
+        "style": "CURVE",
+        "value": "4",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dDC",
+        "from": "D",
+        "to": "C",
+        "label": "3",
+        "style": "CURVE",
+        "value": "3",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "두 직각삼각형의 RHA 합동과 피타고라스로 얻는 DC 3",
+  "accessibilityDescription": "ABC는 C에서 직각이고 AB는 10, AC는 6이다. 각의 이등분선 AD에 따라 내린 DE로 두 직각삼각형이 합동이다. BC 8, BE 4에서 BD²=BE²+DE²로 DC가 3임을 보인다.",
+  "sourceQuote": "$\\triangle ABC$의 넓이에서 $\\dfrac{1}{2",
+  "sourceConditions": [
+    {
+      "id": "rightTriangle",
+      "condition": "C=90도이며 AB10, AC6이 주어졌다.",
+      "sourceQuote": "\\angle C=90^\\circ$인 직각삼각형 $ABC$에서 ",
+      "mappedTo": [
+        "rightAngles[0]",
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "bisector",
+      "condition": "AD는 A각을 이등분한다.",
+      "sourceQuote": "\\angle CAD=\\angle EAD$이므로 $\\triang",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "foot",
+      "condition": "E는 D에서 AB에 내린 수선의 발이다.",
+      "sourceQuote": "수선의 발을 $E$라 하면 $\\triangle ACD$와 $\\",
+      "mappedTo": [
+        "mathPlan.nodes[7]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "rha",
+      "condition": "AC=AE, DC=DE이다.",
+      "sourceQuote": "\\overline{AE}=\\overline{AC}=6$, $\\",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "pythagoras",
+      "condition": "BC8, BE4이고 DC3을 구한다.",
+      "sourceQuote": "(8-t)^2=4^2+t^2 \\implies 64-16t+t^",
+      "mappedTo": [
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]",
+        "planeMarks.dimensions[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AD 각의 이등분, D에서 AB에 내린 수선 E, AC=AE·DC=DE와 BC=8·BE=4·DC=3의 단계별 길이 정보를 보인다."
+  ]
+}

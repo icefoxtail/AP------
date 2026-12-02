@@ -507,7 +507,12 @@ window.questionBank = [
     "image": "assets/images/25_제일고_1학기_중간_고2_유사/q17-problem.svg",
     "imageAlt": "AB는 반원의 지름이고 호 BC를 B 쪽에서 삼등분한 점이 D, 호 CD의 중점이 E이다. ∠BAC는 45°이며 미지의 BC²는 표시하지 않는다.",
     "imageCaption": "AB는 반원의 지름이고 호 BC를 B 쪽에서 삼등분한 점이 D, 호 CD의 중점이 E이다. ∠BAC는 45°이며 미지의 BC²는 표시하지 않는다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/25_제일고_1학기_중간_고2_유사/q17-solution.svg",
+    "solutionImageAlt": "지름 AB의 위쪽 반원에 B, D, E, C 순서로 점이 있고 중심 O에서 C, D, E에 점선 반지름을 그었다. 중심각 BOC는 90도, COD는 60도, COE는 30도이다.",
+    "solutionImageCaption": "호 BC의 중심각 90°, 호 CD의 중심각 60°, 호 CE의 중심각 30°를 보조 반지름과 각호로 나타낸 해설 그림이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_중간_고2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

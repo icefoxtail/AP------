@@ -1,0 +1,61 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"M","op":"MIDPOINT","inputs":["A","B"],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"N","op":"MIDPOINT","inputs":["B","C"],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"TRANSLATE_POINT","inputs":["N"],"args":{"dx":{"kind":"integer","value":"0"},"dy":{"kind":"integer","value":"-4"}},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"TRANSLATE_POINT","inputs":["C"],"args":{"dx":{"kind":"integer","value":"0"},"dy":{"kind":"integer","value":"-4"}},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"k","op":"CIRCLE_CENTER_RADIUS","inputs":["M"],"args":{"radius":{"kind":"integer","value":"10"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "axisTickValues":{"x":[],"y":[]},
+  "displayLines":[],
+  "displayCircles":["k"],
+  "displaySegments":[
+    {"id":"sAC","refs":["A","C"]},
+    {"id":"sCB","refs":["C","B"]},
+    {"id":"sAB","refs":["A","B"]},
+    {"id":"sMN","refs":["M","N"]},
+    {"id":"sND","refs":["N","D"]},
+    {"id":"sCE","refs":["C","E"]},
+    {"id":"sED","refs":["E","D"]},
+    {"id":"sAD","refs":["A","D"]},
+    {"id":"sCD","refs":["C","D"]},
+    {"id":"sBD","refs":["B","D"]}
+  ],
+  "displayPoints":["A","B","C","M","N","D","E"],
+  "rightAngles":[
+    {"id":"rC","refs":["A","C","B"]},
+    {"id":"rE","refs":["C","E","D"]},
+    {"id":"rD","refs":["A","D","B"]}
+  ],
+  "planeMarks":{
+    "angles":[
+      {"id":"aB","refs":["A","B","C"],"value":36.869897645844,"noLabel":true,"equalGroup":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"aD","refs":["A","D","C"],"value":36.869897645844,"label":"x","equalGroup":1,"style":"ARC","factRole":"CONCLUSION"}
+    ],
+    "dimensions":[
+      {"id":"dBC","from":"C","to":"B","label":"16","style":"CURVE","side":"BELOW","factRole":"GIVEN"},
+      {"id":"dAC","from":"A","to":"C","label":"12","style":"CURVE","side":"LEFT","factRole":"GIVEN"},
+      {"id":"dND","from":"N","to":"D","label":"4","style":"CURVE","side":"RIGHT","factRole":"GIVEN"}
+    ],
+    "facts":[{"kind":"ON_CIRCLE","circle":"k","points":["A","B","C","D"]}]
+  },
+  "coordinateCanvas":{"width":560,"height":470},
+  "caption":"AD²+BD²=AB²로 D가 지름 AB의 원 위에 있음을 알면 ∠ABC=∠ADC=x, sin x=12/20=3/5이다.",
+  "accessibilityDescription":"직각삼각형 ABC의 BC는 16, AC는 12이다. AB의 중점 M과 BC의 중점 N을 잇고, N 아래 D를 4만큼 정한다. 보조선 BD를 이으면 A,B,C,D가 AB를 지름으로 하는 원 위에 있으므로 두 원주각 ABC와 ADC가 같다.",
+  "sourceQuote":"직각삼각형 $ABC$가 있다.",
+  "sourceConditions":[
+    {"id":"c1","condition":"∠BCA=90°, BC=16, AC=12","mappedTo":["rC","dBC","dAC"]},
+    {"id":"c2","condition":"M,N은 두 변의 중점, ND=CE=4","mappedTo":["M","N","D","E","dND"]},
+    {"id":"c3","condition":"AD²+BD²=AB²이므로 ∠ADB=90°, A B C D는 한 원 위","mappedTo":["sAD","sBD","rD","k"]},
+    {"id":"c4","condition":"같은 호 AC를 보는 ∠ABC=∠ADC","mappedTo":["aB","aD"]}
+  ],
+  "newVisualInformation":["보조선 BD 및 AB를 지름으로 하는 풀이용 원","두 원주각 ABC와 ADC의 같은 각 표시"]
+}

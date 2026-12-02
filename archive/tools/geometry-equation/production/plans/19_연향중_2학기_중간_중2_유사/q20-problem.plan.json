@@ -1,0 +1,22 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"12"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"9"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"18"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","C","D","E","F","G","H"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBE","refs":["B","E"]},{"id":"sEG","refs":["E","G"]},{"id":"sAH","refs":["A","H"]},{"id":"sGH","refs":["G","H"]},{"id":"sBC","refs":["B","C"]},{"id":"sCG","refs":["C","G"]},{"id":"sCH","refs":["C","H"]},{"id":"sBD","refs":["B","D"]},{"id":"sDF","refs":["D","F"]},{"id":"sFG","refs":["F","G"]},{"id":"sDE","refs":["D","E"]}],
+  "planeMarks":{"equalLengths":[{"id":"eqD","count":1,"segments":["sBD","sDF"]},{"id":"eqE","count":2,"segments":["sBE","sEG"]}],"parallels":[{"id":"par1","count":1,"segments":["sBC","sGH"]}],"expressionLabels":[{"id":"labDE","ownerSegment":"sDE","text":"3","factRole":"GIVEN"}]},
+  "coordinateCanvas":{"width":720,"height":510},
+  "caption":"큰 삼각형 AGH에서 B, C는 중점, 작은 삼각형 BFG에서 D, E는 중점이다. △BFG:△CGH의 넓이비는 주어진 1:3이며 BC는 미지 길이다.",
+  "accessibilityDescription":"삼각형 AGH의 두 변 위 중점 B와 C, 삼각형 BFG의 두 변 위 중점 D와 E, DE 3을 표시한다. BC와 GH가 평행하고 F가 GH 위에 있다.",
+  "sourceQuote":"$\\overline{DE} = 3\\text{ cm}$이고",
+  "sourceConditions":[{"id":"c1","condition":"D는 BF의 중점","mappedTo":"planeMarks.equalLengths[0]"},{"id":"c2","condition":"E는 BG의 중점","mappedTo":"planeMarks.equalLengths[1]"},{"id":"c3","condition":"B,C는 AG,AH의 중점","mappedTo":"planeMarks.parallels[0]"},{"id":"c4","condition":"DE=3","mappedTo":"planeMarks.expressionLabels[0]"}],
+  "newVisualInformation":["도형 설명만 있는 문제에서 두 차례 중점연결 구조 B-C, D-E와 평행 관계를 그림으로 제공한다.","BFG와 CGH가 공유하는 직선 GH 위 F의 위치를 보이되 구하는 BC 길이는 적지 않는다."]
+}

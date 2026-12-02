@@ -95,7 +95,13 @@ window.questionBank = [
     "subUnitKey": "H15-SB-01-SET_OPERATION",
     "subUnit": "집합의 연산",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/24_제일고_2학기_중간_고1_기출/q3-solution.svg",
+    "solutionImageAlt": "두 벤다이어그램을 비교한다. 왼쪽은 A 안에 B, 오른쪽은 B 안에 A가 들어 있다.",
+    "solutionImageCaption": "①에서는 B가 A에 포함되고 나머지 보기에서는 A가 B에 포함된다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_제일고_2학기_중간_고1_기출/q03-solution.plan.json"
   },
   {
     "id": 4,
