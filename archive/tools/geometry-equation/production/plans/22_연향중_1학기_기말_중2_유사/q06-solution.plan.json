@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -4,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "1/2",
+          "4/3"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=4x/3+1/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "4/3"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=4x/3+2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "1/2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "절편이 다른 평행선의 대표 예",
+  "accessibilityDescription": "a=-8,b=-3인 대표 예시이다. 두 직선의 기울기는 4/3으로 같고 절편은 다르다. b=-3/4이면 일치한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행 조건",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "-8$  \n$\\dfrac{3}{2b} \\ne -2 \\impli"
+    },
+    {
+      "id": "c2",
+      "condition": "일치 제외 조건의 대표 예",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "b \\ne -\\dfrac{3}{2} \\implies b \\ne"
+    }
+  ],
+  "newVisualInformation": [
+    "해가 없는 평행 관계를 대표 예시로 보여 준다."
+  ]
+}
