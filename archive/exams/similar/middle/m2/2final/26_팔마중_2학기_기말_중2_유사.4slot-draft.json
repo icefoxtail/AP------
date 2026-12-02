@@ -1,0 +1,2378 @@
+{
+  "schemaVersion": "archive-meta-4slot-v0",
+  "sourceArchiveFile": "similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사.js",
+  "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "judgedBy": {
+    "agent": "GPT-6.2",
+    "run": "palma-m2-2final-similar1-content-review",
+    "at": "2026-12-02"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "두 삼각형"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AB=10cm"
+          },
+          {
+            "term": "변",
+            "src": "stem",
+            "quote": "AC=12cm"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대응점",
+            "src": "stem",
+            "quote": "대응하는 꼭짓점 순서"
+          },
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "나타낸 것은"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "SSS 닮음",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "AB:EF=10:15=2:3",
+            "evidenceType": "IMPLIED",
+            "justification": "세 대응변의 비를 비교"
+          },
+          {
+            "term": "SSS닮음",
+            "src": "solution",
+            "quote": "SSS 닮음",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "닮음조건",
+            "src": "stem",
+            "quote": "닮은 삼각형"
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "대응하는 꼭짓점 순서"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "세 쌍의 대응변 비를 계산하고 SSS 닮음"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 2,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "△ABC의 변 AB"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "DF∥BC, DE∥BF"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AF=12cm, EF=4cm"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "FC의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "△ADE∽△ABF",
+            "evidenceType": "IMPLIED",
+            "justification": "두 평행 관계에서 닮음을 활용"
+          },
+          {
+            "term": "평행선과선분의길이의비",
+            "src": "solution",
+            "quote": "AD:AB=AE:AF",
+            "evidenceType": "IMPLIED",
+            "justification": "대응변의 비가 같다"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "AF:AC=2:3",
+            "evidenceType": "IMPLIED",
+            "justification": "비례식으로 전체 길이 역산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "A, E, F, C 순"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "DF∥BC, DE∥BF"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "AE를 구하고 두 닮음비로 AC 역산"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 3,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "∠A=90°인 △ABC"
+          },
+          {
+            "term": "수선의발",
+            "src": "stem",
+            "quote": "수선의 발을 D"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "BD=5cm, BC=20cm"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AB의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "△ABD∽△CBA",
+            "evidenceType": "IMPLIED",
+            "justification": "공통각과 직각으로 닮음"
+          },
+          {
+            "term": "AA닮음",
+            "src": "solution",
+            "quote": "∠B를 공유하고 각각 직각",
+            "evidenceType": "IMPLIED",
+            "justification": "두 대응각이 같다"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "BD:AB=AB:BC",
+            "evidenceType": "IMPLIED",
+            "justification": "대응변 비로 직각변 계산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "∠A=90°"
+          },
+          {
+            "term": "빗변",
+            "src": "stem",
+            "quote": "빗변 BC"
+          },
+          {
+            "term": "수선",
+            "src": "stem",
+            "quote": "내린 수선"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "AA 닮음으로 AB²=BD·BC"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 4,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "세 평행선"
+          },
+          {
+            "term": "직선",
+            "src": "stem",
+            "quote": "n을 두 직선이 "
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "길이는 15cm"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "m과 n 사이의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "평행선과선분의길이의비",
+            "src": "solution",
+            "quote": "평행선 사이의 대응 선분의 비",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "9:6=12:x",
+            "evidenceType": "IMPLIED",
+            "justification": "대응 길이로 비례식"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "차례대로 가로지른다"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "세 평행선"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "전체에서 부분을 빼고 대응비 이용"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 5,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "△ABC에서"
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "중점을 각각 D, E"
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "교점을 G"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "BC에 평행한 직선"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "GH=8cm"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "EF의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "G는 무게중심",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무게중심의중선분할",
+            "src": "solution",
+            "quote": "AG:AD=2:3",
+            "evidenceType": "IMPLIED",
+            "justification": "중선을 2대1로 나누는 성질"
+          },
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "△AGH∽△ADB",
+            "evidenceType": "IMPLIED",
+            "justification": "평행선으로 닮음"
+          },
+          {
+            "term": "중점연결정리",
+            "src": "solution",
+            "quote": "E는 AC의 중점이고 EF∥CD",
+            "evidenceType": "IMPLIED",
+            "justification": "중점 연결의 절반 관계"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "중점을 각각 D, E"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "BC에 평행한 직선"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "무게중심 2:3 비와 중점 연결"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 6,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "△ABC의 세 변"
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "중점을 각각 D, E, F"
+          },
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "둘레가 36cm"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "DE=7cm, DF=5cm"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AB의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "중점연결정리",
+            "src": "solution",
+            "quote": "중점 연결 정리",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "둘레는 △ABC 둘레의 절반",
+            "evidenceType": "IMPLIED",
+            "justification": "길이비 1대2"
+          },
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "DE+DF+EF=18cm",
+            "evidenceType": "IMPLIED",
+            "justification": "둘레에서 두 변을 빼 나머지 계산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "세 변 AB, BC, CA의 중점"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "작은 둘레를 반으로 구해 나머지 변 역산"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 7,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "평행사변형",
+            "src": "stem",
+            "quote": "평행사변형 ABCD"
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "중점을 각각 M, N"
+          },
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "대각선 BD"
+          },
+          {
+            "term": "교점",
+            "src": "stem",
+            "quote": "교점을 각각 E, F"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 14cm²"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "△DNF의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "△BME∽△DAE",
+            "evidenceType": "IMPLIED",
+            "justification": "두 평행 관계에서 닮음"
+          },
+          {
+            "term": "평행선과선분의길이의비",
+            "src": "solution",
+            "quote": "BE:ED=1:2",
+            "evidenceType": "IMPLIED",
+            "justification": "대각선 분할비"
+          },
+          {
+            "term": "넓이비",
+            "src": "solution",
+            "quote": "높이가 같고 밑변이 같으므로",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 높이와 밑변에서 넓이 비교"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "높이는 A의 절반",
+            "evidenceType": "IMPLIED",
+            "justification": "같은 밑변의 넓이는 높이에 비례"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "중점을 각각 M, N"
+          },
+          {
+            "term": "대각선",
+            "src": "stem",
+            "quote": "대각선 BD"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "대각선 등분과 공유 밑변의 높이비"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 8,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "원",
+            "src": "stem",
+            "quote": "원 위에서"
+          },
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "원의 지름 AB"
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "무게중심 G"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "OG=5cm, BC=24cm"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AC의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "중선",
+            "src": "solution",
+            "quote": "CO는 중선",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무게중심의중선분할",
+            "src": "solution",
+            "quote": "CG:GO=2:1",
+            "evidenceType": "IMPLIED",
+            "justification": "중선 분할로 반지름 계산"
+          },
+          {
+            "term": "반지름",
+            "src": "solution",
+            "quote": "CO는 반지름",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "이등변삼각형",
+            "src": "solution",
+            "quote": "이등변삼각형이다",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "AC²=30²−24²",
+            "evidenceType": "IMPLIED",
+            "justification": "직각삼각형 변 계산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "지름",
+            "src": "stem",
+            "quote": "원의 지름 AB"
+          },
+          {
+            "term": "중점",
+            "src": "stem",
+            "quote": "중점을 O"
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "무게중심 G"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "중선 길이→반지름→이등변 각→피타고라스"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 9,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "△ABC의 무게중심"
+          },
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "무게중심을 G"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 27cm²"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "△HBC의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "무게중심",
+            "src": "solution",
+            "quote": "삼각형의 무게중심",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "무게중심의넓이분할",
+            "src": "solution",
+            "quote": "넓이가 같은 세 삼각형",
+            "evidenceType": "IMPLIED",
+            "justification": "등면적 분할을 두 번 적용"
+          },
+          {
+            "term": "넓이비",
+            "src": "solution",
+            "quote": "△GBC의 1/3",
+            "evidenceType": "IMPLIED",
+            "justification": "작은 삼각형 넓이비"
+          }
+        ],
+        "condition": [
+          {
+            "term": "무게중심",
+            "src": "stem",
+            "quote": "△GBC의 무게중심을 H"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "무게중심의 3등분 넓이 관계 두 차례 적용"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 10,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "∠C=90°인 △ABC"
+          },
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "정사각형을 삼각형 바깥"
+          },
+          {
+            "term": "둘레",
+            "src": "stem",
+            "quote": "둘레가 28cm"
+          },
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "넓이가 24cm²"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "BC 위 정사각형의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "둘레",
+            "src": "solution",
+            "quote": "AB=28÷4=7cm",
+            "evidenceType": "IMPLIED",
+            "justification": "둘레를 변 길이로 환원"
+          },
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "피타고라스 정리",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "넓이",
+            "src": "solution",
+            "quote": "BC²=49−24=25",
+            "evidenceType": "IMPLIED",
+            "justification": "변의 제곱을 정사각형 넓이로 해석"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "∠C=90°"
+          },
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "한 변으로 하는 정사각형"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "둘레→한 변→피타고라스 제곱 관계"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 11,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "정사각형",
+            "src": "stem",
+            "quote": "정사각형 ABCD와 CEFG"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "12cm, 4cm"
+          },
+          {
+            "term": "일직선",
+            "src": "stem",
+            "quote": "한 직선 위"
+          }
+        ],
+        "goal": [
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AE의 길이"
+          }
+        ],
+        "method": [
+          {
+            "term": "합",
+            "src": "solution",
+            "quote": "BE=12+4=16cm",
+            "evidenceType": "IMPLIED",
+            "justification": "인접 길이의 합"
+          },
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "AE²=12²+16²",
+            "evidenceType": "IMPLIED",
+            "justification": "직각삼각형 빗변 계산"
+          }
+        ],
+        "condition": [
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "B,C,E가 이 순서로"
+          },
+          {
+            "term": "일직선",
+            "src": "stem",
+            "quote": "한 직선 위"
+          },
+          {
+            "term": "배치",
+            "src": "stem",
+            "quote": "직선의 같은 쪽"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "BE 합과 피타고라스 정리"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 12,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "직각삼각형",
+            "src": "stem",
+            "quote": "직각삼각형을 만들려고"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "15cm인 변"
+          },
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "직각을 끼고 있는 변"
+          }
+        ],
+        "goal": [
+          {
+            "term": "판정",
+            "src": "stem",
+            "quote": "길이 xcm, ycm의 조합"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "15²+8²=289=17²",
+            "evidenceType": "IMPLIED",
+            "justification": "세 변의 제곱 관계 비교"
+          },
+          {
+            "term": "역",
+            "src": "solution",
+            "quote": "조건을 만족한다",
+            "evidenceType": "IMPLIED",
+            "justification": "제곱 관계의 역으로 직각 판정"
+          }
+        ],
+        "condition": [
+          {
+            "term": "직각",
+            "src": "stem",
+            "quote": "직각을 끼고 있는 변"
+          },
+          {
+            "term": "빗변",
+            "src": "stem",
+            "quote": "직각을 끼고 있는 변"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "피타고라스 조건과 빗변 위치 확인"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 13,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "탄산음료 4종류"
+          },
+          {
+            "term": "분류",
+            "src": "stem",
+            "quote": "차 음료 6종류"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "고르는 경우의 수"
+          }
+        ],
+        "method": [
+          {
+            "term": "합의법칙",
+            "src": "solution",
+            "quote": "합의 법칙",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "제외",
+            "src": "solution",
+            "quote": "과일음료가 아닌 것은",
+            "evidenceType": "IMPLIED",
+            "justification": "제외한 분류를 세지 않는다"
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "과일음료가 아닌 병"
+          },
+          {
+            "term": "중복불허",
+            "src": "stem",
+            "quote": "한 병을 고를 때"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "겹치지 않는 두 분류를 더함"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 14,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "1부터 60까지의 자연수"
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "4의 배수와 6의 배수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "수의 개수"
+          }
+        ],
+        "method": [
+          {
+            "term": "최소공배수",
+            "src": "solution",
+            "quote": "12의 배수로 5개",
+            "evidenceType": "IMPLIED",
+            "justification": "최소공배수 12"
+          },
+          {
+            "term": "포함배제의원리",
+            "src": "solution",
+            "quote": "두 조건을 모두 만족",
+            "evidenceType": "IMPLIED",
+            "justification": "공통 배수를 각각 제외"
+          },
+          {
+            "term": "대칭차집합",
+            "src": "solution",
+            "quote": "15−5=10개",
+            "evidenceType": "IMPLIED",
+            "justification": "정확히 하나에 속한 부분의 합"
+          }
+        ],
+        "condition": [
+          {
+            "term": "제외",
+            "src": "stem",
+            "quote": "정확히 한 조건만 만족"
+          },
+          {
+            "term": "범위",
+            "src": "stem",
+            "quote": "1부터 60까지"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "공통 배수를 두 분류에서 각각 제거"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 15,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "자릿수",
+            "src": "stem",
+            "quote": "두 자리 홀수"
+          },
+          {
+            "term": "홀수",
+            "src": "stem",
+            "quote": "두 자리 홀수"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "가능한 자연수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "자연수의 개수"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "일의 자리는 1,3,5",
+            "evidenceType": "IMPLIED",
+            "justification": "일의 자리부터 경우 분류"
+          },
+          {
+            "term": "곱의법칙",
+            "src": "solution",
+            "quote": "3×5=15개",
+            "evidenceType": "IMPLIED",
+            "justification": "각 자리 선택 수의 곱"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중복불허",
+            "src": "stem",
+            "quote": "두 장을 골라 한 번씩"
+          },
+          {
+            "term": "자리제한",
+            "src": "stem",
+            "quote": "두 자리 홀수"
+          },
+          {
+            "term": "홀수",
+            "src": "stem",
+            "quote": "두 자리 홀수"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "일의 자리 먼저 결정, 십의 자리 0과 중복 제외"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 16,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "경로",
+            "src": "stem",
+            "quote": "서로 다른 도로 3개"
+          },
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "방법이 모두 17가지"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "도로는 몇 개인가"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "B를 거치지 않고",
+            "evidenceType": "IMPLIED",
+            "justification": "직행과 경유 분리"
+          },
+          {
+            "term": "합의법칙",
+            "src": "solution",
+            "quote": "17−2=15가지",
+            "evidenceType": "IMPLIED",
+            "justification": "합의 법칙 역산"
+          },
+          {
+            "term": "곱의법칙",
+            "src": "solution",
+            "quote": "3×x=15",
+            "evidenceType": "IMPLIED",
+            "justification": "구간 선택 수 곱"
+          },
+          {
+            "term": "일차방정식",
+            "src": "solution",
+            "quote": "3×x=15",
+            "evidenceType": "IMPLIED",
+            "justification": "미지수 일차방정식"
+          }
+        ],
+        "condition": [
+          {
+            "term": "재방문금지",
+            "src": "stem",
+            "quote": "같은 마을을 두 번 지나지 않고"
+          },
+          {
+            "term": "경로",
+            "src": "stem",
+            "quote": "다른 마을이나 교차점은 없다"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "직행 제거 후 경유 곱을 역산"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 17,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "메뉴판이다"
+          },
+          {
+            "term": "분류",
+            "src": "stem",
+            "quote": "덮밥 또는 면"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "선택은 몇 가지"
+          }
+        ],
+        "method": [
+          {
+            "term": "합의법칙",
+            "src": "solution",
+            "quote": "4+2=6가지",
+            "evidenceType": "IMPLIED",
+            "justification": "겹치지 않는 식사 분류 합"
+          },
+          {
+            "term": "곱의법칙",
+            "src": "solution",
+            "quote": "6×3=18가지",
+            "evidenceType": "IMPLIED",
+            "justification": "식사와 음료 선택 수 곱"
+          }
+        ],
+        "condition": [
+          {
+            "term": "조건",
+            "src": "stem",
+            "quote": "식사 한 종류"
+          },
+          {
+            "term": "중복불허",
+            "src": "stem",
+            "quote": "음료 한 종류"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "식사 분류 합 후 음료 선택 곱"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 18,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립적으로 두 번"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "눈의 합이 7"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "7일 확률은? ["
+          }
+        ],
+        "method": [
+          {
+            "term": "순서쌍",
+            "src": "solution",
+            "quote": "순서쌍은 6×6=36가지",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "열거",
+            "src": "solution",
+            "quote": "(1,6),(2,5),(3,4)",
+            "evidenceType": "IMPLIED",
+            "justification": "조건 만족 순서쌍 열거"
+          },
+          {
+            "term": "수학적확률",
+            "src": "solution",
+            "quote": "6/36=1/6",
+            "evidenceType": "IMPLIED",
+            "justification": "유리한 경우와 전체 경우의 비"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "독립적으로 두 번"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "눈의 합이 7"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "순서쌍 36개 중 해당 6개 열거"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 19,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "각각 1/4, 1/3"
+          },
+          {
+            "term": "독립사건",
+            "src": "stem",
+            "quote": "서로 독립"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "늦을 확률은"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "A만 늦을 확률",
+            "evidenceType": "IMPLIED",
+            "justification": "어느 학생만 늦는지 분류"
+          },
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "1/4×2/3",
+            "evidenceType": "IMPLIED",
+            "justification": "정시는 지각의 여사건"
+          },
+          {
+            "term": "확률의곱셈정리",
+            "src": "solution",
+            "quote": "3/4×1/3=1/4",
+            "evidenceType": "IMPLIED",
+            "justification": "독립사건 확률 곱"
+          },
+          {
+            "term": "확률의덧셈정리",
+            "src": "solution",
+            "quote": "1/6+1/4=5/12",
+            "evidenceType": "IMPLIED",
+            "justification": "배반인 두 경우 확률 합"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립사건",
+            "src": "stem",
+            "quote": "서로 독립"
+          },
+          {
+            "term": "배반사건",
+            "src": "stem",
+            "quote": "정확히 한 학생만 늦을"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "A만/B만의 서로 배반인 두 경로 합"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 20,
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "확률은 3/5"
+          },
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립인 두 번"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "적어도 한 번 실패할 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "여사건",
+            "src": "solution",
+            "quote": "여사건은 두 번 모두 성공",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "확률의곱셈정리",
+            "src": "solution",
+            "quote": "3/5×3/5=9/25",
+            "evidenceType": "IMPLIED",
+            "justification": "독립인 두 성공 확률 곱"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립인 두 번"
+          },
+          {
+            "term": "적어도",
+            "src": "stem",
+            "quote": "적어도 한 번"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "두 번 모두 성공의 여사건"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 21,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "삼각형",
+            "src": "stem",
+            "quote": "△ABC에서"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AB=8cm, AC=12cm"
+          },
+          {
+            "term": "끼인각",
+            "src": "stem",
+            "quote": "∠BAC=60°"
+          }
+        ],
+        "goal": [
+          {
+            "term": "대응점",
+            "src": "stem",
+            "quote": "대응 꼭짓점의 순서"
+          },
+          {
+            "term": "닮음조건",
+            "src": "stem",
+            "quote": "닮음 조건과 그 근거"
+          }
+        ],
+        "method": [
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "SAS 닮음",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "SAS닮음",
+            "src": "solution",
+            "quote": "SAS 닮음",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "비례식",
+            "src": "solution",
+            "quote": "AB:DE=8:6=4:3",
+            "evidenceType": "IMPLIED",
+            "justification": "대응변 길이비 비교"
+          }
+        ],
+        "condition": [
+          {
+            "term": "끼인각",
+            "src": "stem",
+            "quote": "∠BAC=60°"
+          },
+          {
+            "term": "순서",
+            "src": "stem",
+            "quote": "대응 꼭짓점의 순서"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "대응변 비와 끼인각의 SAS 확인"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 22,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "이등변삼각형",
+            "src": "stem",
+            "quote": "이등변삼각형 ACD"
+          },
+          {
+            "term": "길이",
+            "src": "stem",
+            "quote": "AC=AD=20cm, CD=24cm"
+          },
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "BE∥CD"
+          },
+          {
+            "term": "사다리꼴",
+            "src": "stem",
+            "quote": "사다리꼴 BCDE"
+          }
+        ],
+        "goal": [
+          {
+            "term": "넓이",
+            "src": "stem",
+            "quote": "사다리꼴 BCDE의 넓이"
+          }
+        ],
+        "method": [
+          {
+            "term": "피타고라스정리",
+            "src": "solution",
+            "quote": "AM²=20²−12²",
+            "evidenceType": "IMPLIED",
+            "justification": "높이 계산"
+          },
+          {
+            "term": "삼각형넓이공식",
+            "src": "solution",
+            "quote": "24×16÷2=192cm²",
+            "evidenceType": "IMPLIED",
+            "justification": "큰 삼각형 넓이"
+          },
+          {
+            "term": "닮음",
+            "src": "solution",
+            "quote": "△ABE∽△ACD",
+            "evidenceType": "IMPLIED",
+            "justification": "평행선과 닮음"
+          },
+          {
+            "term": "넓이비",
+            "src": "solution",
+            "quote": "넓이비는 1:16",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "닮음비",
+            "src": "solution",
+            "quote": "닮음비는 5:20=1:4",
+            "evidenceType": "NAMED"
+          }
+        ],
+        "condition": [
+          {
+            "term": "평행",
+            "src": "stem",
+            "quote": "BE∥CD"
+          },
+          {
+            "term": "이등변삼각형",
+            "src": "stem",
+            "quote": "AC=AD=20cm"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "높이 피타고라스, 닮음비 제곱, 넓이 차"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 23,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "세 자리 자연수"
+          },
+          {
+            "term": "짝수",
+            "src": "stem",
+            "quote": "짝수인 자연수"
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "5의 배수"
+          },
+          {
+            "term": "자릿수",
+            "src": "stem",
+            "quote": "세 자리 자연수"
+          }
+        ],
+        "goal": [
+          {
+            "term": "개수",
+            "src": "stem",
+            "quote": "자연수의 개수"
+          },
+          {
+            "term": "합",
+            "src": "stem",
+            "quote": "a+b를 구하고"
+          }
+        ],
+        "method": [
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "일의 자리가 0이면",
+            "evidenceType": "IMPLIED",
+            "justification": "일의 자리 0과 비영 분리"
+          },
+          {
+            "term": "곱의법칙",
+            "src": "solution",
+            "quote": "백의 자리 5가지, 십의 자리 4가지",
+            "evidenceType": "IMPLIED",
+            "justification": "자리별 선택 수 곱"
+          },
+          {
+            "term": "합의법칙",
+            "src": "solution",
+            "quote": "a=20+16+16=52",
+            "evidenceType": "IMPLIED",
+            "justification": "경우별 개수 합"
+          }
+        ],
+        "condition": [
+          {
+            "term": "중복불허",
+            "src": "stem",
+            "quote": "서로 다른 세 장"
+          },
+          {
+            "term": "자리제한",
+            "src": "stem",
+            "quote": "세 자리 자연수"
+          },
+          {
+            "term": "짝수",
+            "src": "stem",
+            "quote": "짝수인 자연수"
+          },
+          {
+            "term": "배수",
+            "src": "stem",
+            "quote": "5의 배수"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "일의 자리 0과 비영인 경우 분리해 곱"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    },
+    {
+      "sourceOrdinal": 24,
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "term": "독립시행",
+            "src": "stem",
+            "quote": "서로 독립인 두"
+          },
+          {
+            "term": "자연수",
+            "src": "stem",
+            "quote": "1부터 6까지, 1부터 8까지"
+          },
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "더 큰 수가 나오면"
+          }
+        ],
+        "goal": [
+          {
+            "term": "확률",
+            "src": "stem",
+            "quote": "민수가 이길 확률"
+          }
+        ],
+        "method": [
+          {
+            "term": "순서쌍",
+            "src": "solution",
+            "quote": "전체 순서쌍은 6×8=48가지",
+            "evidenceType": "NAMED"
+          },
+          {
+            "term": "경우분류",
+            "src": "solution",
+            "quote": "민수가 1을 내면",
+            "evidenceType": "IMPLIED",
+            "justification": "첫째 눈별 승리 경우 분류"
+          },
+          {
+            "term": "합의법칙",
+            "src": "solution",
+            "quote": "0+1+2+3+4+5=15가지",
+            "evidenceType": "IMPLIED",
+            "justification": "첫째 눈별 경우 합"
+          },
+          {
+            "term": "수학적확률",
+            "src": "solution",
+            "quote": "15/48=5/16",
+            "evidenceType": "IMPLIED",
+            "justification": "유리한 경우의 비"
+          }
+        ],
+        "condition": [
+          {
+            "term": "독립사건",
+            "src": "stem",
+            "quote": "서로 독립인 두"
+          },
+          {
+            "term": "대소비교",
+            "src": "stem",
+            "quote": "같은 수이면 무승부"
+          }
+        ]
+      },
+      "reasons": {
+        "method": "직사각 순서쌍 표에서 작은 둘째 눈을 열거"
+      },
+      "steps": [],
+      "scenarioNote": ""
+    }
+  ],
+  "candidates": [
+    {
+      "term": "SSS닮음",
+      "en": "SSS_SIMILARITY",
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "닮음조건",
+      "note": "세 대응변 비가 같은 닮음 조건",
+      "usedIn": [
+        1
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "AA닮음",
+      "en": "AA_SIMILARITY",
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "닮음조건",
+      "note": "두 대응각이 같은 닮음 조건",
+      "usedIn": [
+        3
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "SAS닮음",
+      "en": "SAS_SIMILARITY",
+      "synonyms": [],
+      "kind": "조건",
+      "parent": "닮음조건",
+      "note": "두 대응변 비와 끼인각이 같은 닮음 조건",
+      "usedIn": [
+        21
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "빗변",
+      "en": "HYPOTENUSE",
+      "synonyms": [],
+      "kind": "대상",
+      "parent": "직각삼각형",
+      "note": "직각의 대변",
+      "usedIn": [
+        3,
+        12
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "넓이비",
+      "en": "AREA_RATIO",
+      "synonyms": [],
+      "kind": "대상",
+      "parent": "넓이",
+      "note": "두 도형의 넓이의 비",
+      "usedIn": [
+        7,
+        9,
+        22
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "무게중심의중선분할",
+      "en": "CENTROID_MEDIAN_RATIO",
+      "synonyms": [],
+      "kind": "방법",
+      "parent": "무게중심",
+      "note": "중선을 꼭짓점 쪽부터 2:1로 나누는 성질",
+      "usedIn": [
+        5,
+        8
+      ],
+      "status": "CANDIDATE"
+    },
+    {
+      "term": "무게중심의넓이분할",
+      "en": "CENTROID_AREA_PARTITION",
+      "synonyms": [],
+      "kind": "방법",
+      "parent": "무게중심",
+      "note": "삼각형을 등면적 세 부분으로 나누는 성질",
+      "usedIn": [
+        9
+      ],
+      "status": "CANDIDATE"
+    }
+  ],
+  "selfCheck": {
+    "items": 24,
+    "quotesChecked": 227,
+    "quotesNotFound": 0,
+    "notes": "Stage-local; 독립 검토·공식 import/compact 등록 미완료. 현행 사전 ID 투영은 비공식 stage-local이며 후보 ID 발급·독립 승인 없음.",
+    "validator": {
+      "kind": "OFFICIAL_SOURCE_V8_IN_MEMORY",
+      "validatorGitBlobSha": "f475bcb009080160489e189aa9e920e9cabb7613",
+      "dictionaryGitBlobSha": "07920194882d3924ac50e8bbffc5b723c3fc5e89",
+      "fail": [],
+      "warn": [
+        "candidate 빗변 is already in dictionary (직각삼각형)"
+      ],
+      "stats": {
+        "items": 24,
+        "examItems": 24,
+        "quotes": 227
+      },
+      "nativeCLI": "NOT_RUN",
+      "sourceBlobHashCheck": "NOT_RUN_NATIVE_FS"
+    }
+  },
+  "dictionaryIdProjection": [
+    {
+      "ordinal": 1,
+      "slots": {
+        "given": [
+          158,
+          215,
+          328
+        ],
+        "goal": [
+          613,
+          132
+        ],
+        "method": [
+          192,
+          578
+        ],
+        "condition": [
+          439,
+          29
+        ]
+      }
+    },
+    {
+      "ordinal": 2,
+      "slots": {
+        "given": [
+          158,
+          180,
+          215
+        ],
+        "goal": [
+          215
+        ],
+        "method": [
+          192,
+          440,
+          578
+        ],
+        "condition": [
+          29,
+          180
+        ]
+      }
+    },
+    {
+      "ordinal": 3,
+      "slots": {
+        "given": [
+          161,
+          718,
+          215
+        ],
+        "goal": [
+          215
+        ],
+        "method": [
+          192,
+          578
+        ],
+        "condition": [
+          344,
+          161,
+          179
+        ]
+      }
+    },
+    {
+      "ordinal": 4,
+      "slots": {
+        "given": [
+          180,
+          143,
+          215
+        ],
+        "goal": [
+          215
+        ],
+        "method": [
+          440,
+          578
+        ],
+        "condition": [
+          29,
+          180
+        ]
+      }
+    },
+    {
+      "ordinal": 5,
+      "slots": {
+        "given": [
+          158,
+          188,
+          181,
+          180,
+          215
+        ],
+        "goal": [
+          215
+        ],
+        "method": [
+          186,
+          192,
+          441
+        ],
+        "condition": [
+          188,
+          180
+        ]
+      }
+    },
+    {
+      "ordinal": 6,
+      "slots": {
+        "given": [
+          158,
+          188,
+          214,
+          215
+        ],
+        "goal": [
+          215
+        ],
+        "method": [
+          441,
+          721,
+          214
+        ],
+        "condition": [
+          188
+        ]
+      }
+    },
+    {
+      "ordinal": 7,
+      "slots": {
+        "given": [
+          163,
+          188,
+          310,
+          181,
+          213
+        ],
+        "goal": [
+          213
+        ],
+        "method": [
+          192,
+          440,
+          752
+        ],
+        "condition": [
+          188,
+          310
+        ]
+      }
+    },
+    {
+      "ordinal": 8,
+      "slots": {
+        "given": [
+          152,
+          708,
+          186,
+          215
+        ],
+        "goal": [
+          215
+        ],
+        "method": [
+          191,
+          153,
+          159,
+          195
+        ],
+        "condition": [
+          708,
+          188,
+          186
+        ]
+      }
+    },
+    {
+      "ordinal": 9,
+      "slots": {
+        "given": [
+          158,
+          186,
+          213
+        ],
+        "goal": [
+          213
+        ],
+        "method": [
+          186
+        ],
+        "condition": [
+          186
+        ]
+      }
+    },
+    {
+      "ordinal": 10,
+      "slots": {
+        "given": [
+          161,
+          166,
+          214,
+          213
+        ],
+        "goal": [
+          213
+        ],
+        "method": [
+          214,
+          195,
+          213
+        ],
+        "condition": [
+          344,
+          166
+        ]
+      }
+    },
+    {
+      "ordinal": 11,
+      "slots": {
+        "given": [
+          166,
+          215,
+          627
+        ],
+        "goal": [
+          215
+        ],
+        "method": [
+          286,
+          195
+        ],
+        "condition": [
+          29,
+          627,
+          315
+        ]
+      }
+    },
+    {
+      "ordinal": 12,
+      "slots": {
+        "given": [
+          161,
+          215,
+          344
+        ],
+        "goal": [
+          132
+        ],
+        "method": [
+          195,
+          239
+        ],
+        "condition": [
+          344,
+          161
+        ]
+      }
+    },
+    {
+      "ordinal": 13,
+      "slots": {
+        "given": [
+          129,
+          320
+        ],
+        "goal": [
+          129
+        ],
+        "method": [
+          372,
+          323
+        ],
+        "condition": [
+          323,
+          375
+        ]
+      }
+    },
+    {
+      "ordinal": 14,
+      "slots": {
+        "given": [
+          1,
+          12
+        ],
+        "goal": [
+          129
+        ],
+        "method": [
+          16,
+          472,
+          647
+        ],
+        "condition": [
+          323,
+          297
+        ]
+      }
+    },
+    {
+      "ordinal": 15,
+      "slots": {
+        "given": [
+          559,
+          680,
+          1
+        ],
+        "goal": [
+          129
+        ],
+        "method": [
+          293,
+          371
+        ],
+        "condition": [
+          375,
+          377,
+          680
+        ]
+      }
+    },
+    {
+      "ordinal": 16,
+      "slots": {
+        "given": [
+          390,
+          129
+        ],
+        "goal": [
+          129
+        ],
+        "method": [
+          293,
+          372,
+          371,
+          64
+        ],
+        "condition": [
+          391,
+          390
+        ]
+      }
+    },
+    {
+      "ordinal": 17,
+      "slots": {
+        "given": [
+          129,
+          320
+        ],
+        "goal": [
+          129
+        ],
+        "method": [
+          372,
+          371
+        ],
+        "condition": [
+          394,
+          375
+        ]
+      }
+    },
+    {
+      "ordinal": 18,
+      "slots": {
+        "given": [
+          250,
+          286
+        ],
+        "goal": [
+          130
+        ],
+        "method": [
+          402,
+          294,
+          516
+        ],
+        "condition": [
+          250,
+          286
+        ]
+      }
+    },
+    {
+      "ordinal": 19,
+      "slots": {
+        "given": [
+          130,
+          633
+        ],
+        "goal": [
+          130
+        ],
+        "method": [
+          293,
+          253,
+          523,
+          522
+        ],
+        "condition": [
+          633,
+          521
+        ]
+      }
+    },
+    {
+      "ordinal": 20,
+      "slots": {
+        "given": [
+          130,
+          250
+        ],
+        "goal": [
+          130
+        ],
+        "method": [
+          253,
+          523
+        ],
+        "condition": [
+          250,
+          361
+        ]
+      }
+    },
+    {
+      "ordinal": 21,
+      "slots": {
+        "given": [
+          158,
+          215,
+          609
+        ],
+        "goal": [
+          613,
+          439
+        ],
+        "method": [
+          192,
+          578
+        ],
+        "condition": [
+          609,
+          29
+        ]
+      }
+    },
+    {
+      "ordinal": 22,
+      "slots": {
+        "given": [
+          159,
+          215,
+          180,
+          167
+        ],
+        "goal": [
+          213
+        ],
+        "method": [
+          195,
+          752,
+          192,
+          721
+        ],
+        "condition": [
+          180,
+          159
+        ]
+      }
+    },
+    {
+      "ordinal": 23,
+      "slots": {
+        "given": [
+          1,
+          679,
+          12,
+          559
+        ],
+        "goal": [
+          129,
+          286
+        ],
+        "method": [
+          293,
+          371,
+          372
+        ],
+        "condition": [
+          375,
+          377,
+          679,
+          12
+        ]
+      }
+    },
+    {
+      "ordinal": 24,
+      "slots": {
+        "given": [
+          250,
+          1,
+          28
+        ],
+        "goal": [
+          130
+        ],
+        "method": [
+          402,
+          293,
+          372,
+          516
+        ],
+        "condition": [
+          633,
+          28
+        ]
+      }
+    }
+  ]
+}
