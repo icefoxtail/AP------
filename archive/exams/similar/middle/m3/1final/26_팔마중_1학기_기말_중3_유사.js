@@ -904,7 +904,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "꼭짓점 (3,-9)이 직선 y=-3x 위에 놓이고 포물선이 점 (1,-1)을 지나는 장면이다.",
+    "solutionImageCaption": "점 (1,-1)을 지나고 꼭짓점 (3,-9)이 y=-3x 위에 놓인 이차함수의 해설 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1071,7 +1076,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_팔마중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/26_팔마중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "위로 열린 주어진 포물선과 공통 꼭짓점에서 아래로 열린 구한 포물선, 점 (-3,-4), y절편을 표시한다.",
+    "solutionImageCaption": "공통 꼭짓점 (-2,0)과 점 (-3,-4)로 구한 y=-4(x+2)²의 y절편 -16.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
