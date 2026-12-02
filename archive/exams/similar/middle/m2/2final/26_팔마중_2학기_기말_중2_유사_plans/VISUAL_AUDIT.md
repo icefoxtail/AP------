@@ -40,3 +40,10 @@ q16은 평행 다중 도로망 기능 미지원으로 다중 도로를 실제로
 - 현재 JS의 발문·보기·정답·해설을 함께 읽고 수학 재계산: 24/24 일치(정답을 보지 않은 별도 R1 블라인드 동결은 아님). 정답값 순서: △EFD, 6, 10, 8, 6, 12, 7, 18, 9, 25, 20, (8,17), 10, 15, 15, 5, 18, 1/6, 5/12, 16/25, △ABC∽△DEF(SAS), 180, 88, 5/16. 문항 및 정답 배열 유지.
 - 35개 plan JSON의 수학 구성 및 표시 조건을 원격 소스에서 검토. P의 명시적 정답 수치/정답 색 표시 없음. q16 개략도 제한 보존. 공식 schema/lint, 렌더, 학생 화면 검증은 NOT_RUN이며 실제 SVG의 정답 노출 여부는 미확정.
 - 원본 JS 예상 경로를 main 및 `work/2026-palma-m2-2final-original`에서 조회했으나 404. 원본 사진 직접 대조 및 정식 provenance/UID 미완료. PT/TPL/RPM 및 compact 4-slot 결속 미완료. 이 기록은 최종 출고 승인이나 별도 블라인드 검수 증거가 아니다.
+
+## 2026-12-02 SVG 제작·실물·학생 화면 검증 완료
+- 공식 `plan-lint` `--shallow` 35/35 OK · full 35/35 OK.
+- `render-plan.mjs --accept-scored 1 --exam-batch 4` 35/35 `ARCHIVE_BOUND` (문제용 14, 해설용 21).
+- `svg-language-contract` 35/35 PASS, Chromium PNG 35종 전수 육안 검수 통과.
+- `image`/`solutionImage` 14P/21S 연결(`solutionImageScale: 90` 5건 포함: Q01, Q02, Q04, Q09, Q21 해설), `engine.html` (`mode=exam|sol`, PC 1280px 및 모바일 390px) `broken=0`, `shrunk=0`, `pageErrors=0`.
+- `q08-S`(97점)와 `q21-P`(97점)는 `score-table-v3` 기준 `SCORED_PASS`(90점 이상) 통과분이며 PNG 전수 검수에서 가독성 결함 없음을 확인함.

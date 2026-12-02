@@ -255,19 +255,9 @@
         "to": "E",
         "label": "20",
         "unit": "cm",
-        "side": "RIGHT",
-        "style": "CURVE",
+        "side": "LEFT",
+        "style": "INLINE",
         "factRole": "CONCLUSION"
-      }
-    ],
-    "rightAngles": [
-      {
-        "id": "rB",
-        "refs": [
-          "A",
-          "B",
-          "E"
-        ]
       }
     ]
   },
@@ -289,11 +279,25 @@
     {
       "id": "c3",
       "condition": "직각",
-      "mappedTo": "planeMarks.rightAngles",
+      "mappedTo": "rightAngles",
       "sourceQuote": "AB⊥BE이므로"
     }
   ],
   "newVisualInformation": [
     "직각삼각형 ABE의 두 직각변과 빗변."
-  ]
+  ],
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "E"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  }
 }

@@ -149,8 +149,9 @@
         "label": "5",
         "unit": "cm",
         "side": "BELOW",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO"
       },
       {
         "id": "dBC",
@@ -159,27 +160,9 @@
         "label": "20",
         "unit": "cm",
         "side": "BELOW",
-        "style": "CURVE",
+        "style": "BAR",
         "factRole": "GIVEN",
-        "offset": 2
-      }
-    ],
-    "rightAngles": [
-      {
-        "id": "rA",
-        "refs": [
-          "B",
-          "A",
-          "C"
-        ]
-      },
-      {
-        "id": "rD",
-        "refs": [
-          "A",
-          "D",
-          "C"
-        ]
+        "offset": "AUTO"
       }
     ]
   },
@@ -189,7 +172,7 @@
     {
       "id": "c1",
       "condition": "직각과 수선",
-      "mappedTo": "planeMarks.rightAngles",
+      "mappedTo": "rightAngles",
       "sourceQuote": "∠A=90°인 △ABC"
     },
     {
@@ -201,5 +184,23 @@
   ],
   "newVisualInformation": [
     "빗변과 수선의 발에 주어진 길이."
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "A",
+        "D",
+        "C"
+      ]
+    }
   ]
 }

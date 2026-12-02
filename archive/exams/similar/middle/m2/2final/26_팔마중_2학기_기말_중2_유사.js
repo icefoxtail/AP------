@@ -26,7 +26,16 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q01-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q01-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q01-problem.svg",
+    "imageAlt": "두 삼각형에 주어진 세 변의 길이.",
+    "imageCaption": "두 삼각형에 주어진 세 변의 길이.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q01-solution.svg",
+    "solutionImageAlt": "같은 색으로 두 삼각형의 대응변을 연결한다.",
+    "solutionImageCaption": "같은 색으로 두 삼각형의 대응변을 연결한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 2,
@@ -51,7 +60,16 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q02-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q02-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q02-problem.svg",
+    "imageAlt": "두 쌍의 평행선과 주어진 길이.",
+    "imageCaption": "두 쌍의 평행선과 주어진 길이.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q02-solution.svg",
+    "solutionImageAlt": "AE와 AF의 비로 FC를 역산하는 도형.",
+    "solutionImageCaption": "AE와 AF의 비로 FC를 역산하는 도형.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 3,
@@ -76,7 +94,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q03-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q03-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q03-problem.svg",
+    "imageAlt": "빗변과 수선의 발에 주어진 길이.",
+    "imageCaption": "빗변과 수선의 발에 주어진 길이.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q03-solution.svg",
+    "solutionImageAlt": "직각삼각형의 닮음으로 구한 AB.",
+    "solutionImageCaption": "직각삼각형의 닮음으로 구한 AB.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -101,7 +127,16 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q04-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q04-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q04-problem.svg",
+    "imageAlt": "세 평행선을 가로지르는 두 직선의 구간 길이.",
+    "imageCaption": "세 평행선을 가로지르는 두 직선의 구간 길이.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q04-solution.svg",
+    "solutionImageAlt": "대응 구간의 비로 아래 구간의 길이를 구한다.",
+    "solutionImageCaption": "대응 구간의 비로 아래 구간의 길이를 구한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 5,
@@ -126,7 +161,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q05-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q05-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q05-problem.svg",
+    "imageAlt": "중점과 무게중심을 지나는 평행선.",
+    "imageCaption": "중점과 무게중심을 지나는 평행선.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q05-solution.svg",
+    "solutionImageAlt": "무게중심의 비와 중점 연결로 EF를 구한다.",
+    "solutionImageCaption": "무게중심의 비와 중점 연결로 EF를 구한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -151,7 +194,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q06-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q06-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q06-problem.svg",
+    "imageAlt": "세 중점으로 만든 삼각형.",
+    "imageCaption": "세 중점으로 만든 삼각형.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q06-solution.svg",
+    "solutionImageAlt": "중점 연결에서 EF와 AB의 길이 관계.",
+    "solutionImageCaption": "중점 연결에서 EF와 AB의 길이 관계.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -176,7 +227,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q07-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q07-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q07-problem.svg",
+    "imageAlt": "평행사변형 안에서 넓이가 주어진 삼각형.",
+    "imageCaption": "평행사변형 안에서 넓이가 주어진 삼각형.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q07-solution.svg",
+    "solutionImageAlt": "대각선의 세 등분과 높이의 비를 비교한다.",
+    "solutionImageCaption": "대각선의 세 등분과 높이의 비를 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -201,7 +260,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q08-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q08-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q08-problem.svg",
+    "imageAlt": "원의 지름과 중선 위의 무게중심.",
+    "imageCaption": "원의 지름과 중선 위의 무게중심.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q08-solution.svg",
+    "solutionImageAlt": "중선에서 반지름을 구해 직각삼각형을 확인한다.",
+    "solutionImageCaption": "중선에서 반지름을 구해 직각삼각형을 확인한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -226,7 +293,16 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q09-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q09-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q09-problem.svg",
+    "imageAlt": "두 무게중심과 주어진 넓이.",
+    "imageCaption": "두 무게중심과 주어진 넓이.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q09-solution.svg",
+    "solutionImageAlt": "무게중심에 의한 동일 넓이 분할.",
+    "solutionImageCaption": "무게중심에 의한 동일 넓이 분할.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 10,
@@ -251,7 +327,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q10-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q10-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q10-problem.svg",
+    "imageAlt": "직각삼각형 바깥에 놓인 세 정사각형.",
+    "imageCaption": "직각삼각형 바깥에 놓인 세 정사각형.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "빗변의 제곱에서 한 직각변의 제곱을 빼는 넓이 관계.",
+    "solutionImageCaption": "빗변의 제곱에서 한 직각변의 제곱을 빼는 넓이 관계.",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -276,7 +360,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q11-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q11-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q11-problem.svg",
+    "imageAlt": "크기가 다른 두 정사각형의 배치.",
+    "imageCaption": "크기가 다른 두 정사각형의 배치.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q11-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABE의 두 직각변과 빗변.",
+    "solutionImageCaption": "직각삼각형 ABE의 두 직각변과 빗변.",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -346,7 +438,11 @@ window.questionBank = [
     "points": 3,
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q14-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "A는 4의 배수, B는 6의 배수인 경우를 나타낸다. 공통 부분은 빼고 센다.",
+    "solutionImageCaption": "A는 4의 배수, B는 6의 배수인 경우를 나타낸다. 공통 부분은 빼고 센다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -370,7 +466,11 @@ window.questionBank = [
     "points": 4,
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q15-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "일의 자리별로 십의 자리 후보 다섯 개를 분리한다.",
+    "solutionImageCaption": "일의 자리별로 십의 자리 후보 다섯 개를 분리한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -395,7 +495,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q16-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q16-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q16-problem.svg",
+    "imageAlt": "도로 여러 개를 연결선 하나와 개수로 묶어 나타낸 개략도이다.",
+    "imageCaption": "도로 여러 개를 연결선 하나와 개수로 묶어 나타낸 개략도이다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "직행과 B를 경유하는 연결을 서로 구분한 도로 묶음 개략도이다.",
+    "solutionImageCaption": "직행과 B를 경유하는 연결을 서로 구분한 도로 묶음 개략도이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -442,7 +550,11 @@ window.questionBank = [
     "points": 4,
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q18-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "합이 7인 칸을 강조한 주사위 결과표.",
+    "solutionImageCaption": "합이 7인 칸을 강조한 주사위 결과표.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -466,7 +578,11 @@ window.questionBank = [
     "points": 4,
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q19-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q19-solution.svg",
+    "solutionImageAlt": "한 학생만 지각하는 두 경로를 비교한다.",
+    "solutionImageCaption": "한 학생만 지각하는 두 경로를 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -490,7 +606,11 @@ window.questionBank = [
     "points": 5,
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q20-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "두 번 모두 성공하는 여사건의 경로.",
+    "solutionImageCaption": "두 번 모두 성공하는 여사건의 경로.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -509,7 +629,16 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q21-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q21-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q21-problem.svg",
+    "imageAlt": "네 삼각형의 주어진 두 변과 각을 비교한다.",
+    "imageCaption": "네 삼각형의 주어진 두 변과 각을 비교한다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "대응하는 두 변의 길이비와 끼인각을 비교한다.",
+    "solutionImageCaption": "대응하는 두 변의 길이비와 끼인각을 비교한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 22,
@@ -528,7 +657,15 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q22-problem.plan.json",
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q22-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "image": "assets/images/26_팔마중_2학기_기말_중2_유사/q22-problem.svg",
+    "imageAlt": "이등변삼각형과 구하려는 사다리꼴.",
+    "imageCaption": "이등변삼각형과 구하려는 사다리꼴.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "큰 삼각형의 높이와 닮음비에 따른 넓이 차.",
+    "solutionImageCaption": "큰 삼각형의 높이와 닮음비에 따른 넓이 차.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -546,7 +683,11 @@ window.questionBank = [
     "points": 5,
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q23-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "짝수와 5의 배수를 각각 일의 자리별로 나누어 센다.",
+    "solutionImageCaption": "짝수와 5의 배수를 각각 일의 자리별로 나누어 센다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -564,6 +705,10 @@ window.questionBank = [
     "points": 5,
     "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q24-solution.plan.json",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "서로 다른 두 주사위에서 민수가 이기는 칸.",
+    "solutionImageCaption": "서로 다른 두 주사위에서 민수가 이기는 칸.",
+    "solutionImageSize": "full"
   }
 ];

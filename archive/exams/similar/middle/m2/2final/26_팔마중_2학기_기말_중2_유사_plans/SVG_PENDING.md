@@ -1,39 +1,41 @@
-# SVG_PENDING — 작성 초안
+# SVG_PENDING — 26 팔마중 중2 2학기 기말 유사1
 
-35개 plan JSON, 48축 감사 초안. 전부 `SVG_TO_CREATE`, `PLAN_LINT_NOT_RUN`, `RENDER_NOT_RUN`, `VISUAL_QA_NOT_RUN` 및 미연결. JS에는 실제 존재할 planRef만 연결. image/solutionImage는 생성하지 않음. q16은 다중 도로 개략도로 범위를 제한. 독립검수 및 schema/공식 lint 완료 전 Codex 인계 완료로 표시하지 말 것.
+공식 `plan-lint`(shallow/full 35/35 OK), `render-plan.mjs --accept-scored 1 --exam-batch 4` (35/35 `ARCHIVE_BOUND`), `svg-language-contract` (35/35 PASS), PNG 전수 실물 검수 및 JS 연결 완료.
 
-- q1-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q01-problem.plan.json
-- q2-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q02-problem.plan.json
-- q3-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q03-problem.plan.json
-- q4-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q04-problem.plan.json
-- q5-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q05-problem.plan.json
-- q6-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q06-problem.plan.json
-- q7-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q07-problem.plan.json
-- q8-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q08-problem.plan.json
-- q9-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q09-problem.plan.json
-- q10-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q10-problem.plan.json
-- q11-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q11-problem.plan.json
-- q16-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q16-problem.plan.json
-- q21-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q21-problem.plan.json
-- q22-P: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q22-problem.plan.json
-- q1-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q01-solution.plan.json
-- q2-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q02-solution.plan.json
-- q3-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q03-solution.plan.json
-- q4-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q04-solution.plan.json
-- q5-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q05-solution.plan.json
-- q6-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q06-solution.plan.json
-- q7-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q07-solution.plan.json
-- q8-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q08-solution.plan.json
-- q9-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q09-solution.plan.json
-- q10-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q10-solution.plan.json
-- q11-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q11-solution.plan.json
-- q14-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q14-solution.plan.json
-- q15-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q15-solution.plan.json
-- q16-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q16-solution.plan.json
-- q18-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q18-solution.plan.json
-- q19-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q19-solution.plan.json
-- q20-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q20-solution.plan.json
-- q21-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q21-solution.plan.json
-- q22-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q22-solution.plan.json
-- q23-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q23-solution.plan.json
-- q24-S: archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q24-solution.plan.json
+| 축 | 상태 | 경로 / 자산 | 비고 |
+| --- | --- | --- | --- |
+| q01-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q01-problem.svg` | size=full |
+| q01-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q01-solution.svg` | size=full, scale=90 |
+| q02-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q02-problem.svg` | size=full |
+| q02-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q02-solution.svg` | size=full, scale=90 |
+| q03-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q03-problem.svg` | size=full |
+| q03-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q03-solution.svg` | size=full |
+| q04-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q04-problem.svg` | size=full |
+| q04-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q04-solution.svg` | size=full, scale=90 |
+| q05-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q05-problem.svg` | size=full |
+| q05-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q05-solution.svg` | size=full |
+| q06-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q06-problem.svg` | size=full |
+| q06-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q06-solution.svg` | size=full |
+| q07-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q07-problem.svg` | size=full |
+| q07-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q07-solution.svg` | size=full |
+| q08-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q08-problem.svg` | size=full |
+| q08-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q08-solution.svg` | size=full, score=97 |
+| q09-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q09-problem.svg` | size=full |
+| q09-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q09-solution.svg` | size=full, scale=90 |
+| q10-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q10-problem.svg` | size=full |
+| q10-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q10-solution.svg` | size=full |
+| q11-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q11-problem.svg` | size=full |
+| q11-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q11-solution.svg` | size=full |
+| q14-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q14-solution.svg` | size=full |
+| q15-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q15-solution.svg` | size=full |
+| q16-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q16-problem.svg` | size=full |
+| q16-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q16-solution.svg` | size=full |
+| q18-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q18-solution.svg` | size=full |
+| q19-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q19-solution.svg` | size=full |
+| q20-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q20-solution.svg` | size=full |
+| q21-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q21-problem.svg` | size=full, score=97 |
+| q21-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q21-solution.svg` | size=full, scale=90 |
+| q22-problem | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q22-problem.svg` | size=full |
+| q22-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q22-solution.svg` | size=full |
+| q23-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q23-solution.svg` | size=full |
+| q24-solution | ARCHIVE_BOUND / LINKED | `assets/images/26_팔마중_2학기_기말_중2_유사/q24-solution.svg` | size=full |

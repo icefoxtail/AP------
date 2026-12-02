@@ -182,8 +182,10 @@
         "label": "20",
         "unit": "cm",
         "side": "LEFT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO",
+        "offsetPx": 60
       },
       {
         "id": "dCD",
@@ -192,8 +194,10 @@
         "label": "24",
         "unit": "cm",
         "side": "BELOW",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO",
+        "offsetPx": 56
       },
       {
         "id": "dAB",
@@ -201,9 +205,10 @@
         "to": "B",
         "label": "5",
         "unit": "cm",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO"
       },
       {
         "id": "dAM",
@@ -212,7 +217,7 @@
         "label": "16",
         "unit": "cm",
         "side": "RIGHT",
-        "style": "CURVE",
+        "style": "INLINE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
@@ -222,8 +227,9 @@
         "label": "12",
         "unit": "cm",
         "side": "BELOW",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "offset": "AUTO"
       }
     ],
     "parallels": [
@@ -260,7 +266,8 @@
           }
         ],
         "label": "12",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelPlacement": "LEADER"
       },
       {
         "id": "rg2",
@@ -277,16 +284,6 @@
         ],
         "label": "180",
         "factRole": "CONCLUSION"
-      }
-    ],
-    "rightAngles": [
-      {
-        "id": "rM",
-        "refs": [
-          "A",
-          "M",
-          "C"
-        ]
       }
     ]
   },
@@ -314,5 +311,19 @@
   ],
   "newVisualInformation": [
     "큰 삼각형의 높이와 닮음비에 따른 넓이 차."
-  ]
+  ],
+  "rightAngles": [
+    {
+      "id": "rM",
+      "refs": [
+        "A",
+        "M",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  }
 }

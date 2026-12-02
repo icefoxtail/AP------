@@ -155,8 +155,10 @@
         "label": "20",
         "unit": "cm",
         "side": "LEFT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO",
+        "offsetPx": 60
       },
       {
         "id": "dCD",
@@ -174,9 +176,10 @@
         "to": "B",
         "label": "5",
         "unit": "cm",
-        "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO"
       }
     ],
     "parallels": [
@@ -240,5 +243,9 @@
   ],
   "newVisualInformation": [
     "이등변삼각형과 구하려는 사다리꼴."
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  }
 }

@@ -138,7 +138,7 @@
             },
             {
               "kind": "integer",
-              "value": "-19"
+              "value": "-22"
             }
           ]
         },
@@ -157,7 +157,7 @@
             },
             {
               "kind": "integer",
-              "value": "-19"
+              "value": "-22"
             }
           ]
         },
@@ -197,7 +197,7 @@
             },
             {
               "kind": "integer",
-              "value": "-19"
+              "value": "-22"
             }
           ]
         },
@@ -216,7 +216,7 @@
             },
             {
               "kind": "integer",
-              "value": "-19"
+              "value": "-22"
             }
           ]
         },
@@ -374,7 +374,7 @@
         "to": "E",
         "label": "6",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "BELOW",
         "style": "CURVE",
         "factRole": "GIVEN"
       },
@@ -466,16 +466,6 @@
         "style": "ARC",
         "factRole": "GIVEN"
       }
-    ],
-    "rightAngles": [
-      {
-        "id": "rJ",
-        "refs": [
-          "K",
-          "J",
-          "L"
-        ]
-      }
     ]
   },
   "caption": "네 삼각형의 주어진 두 변과 각을 비교한다.",
@@ -496,7 +486,7 @@
     {
       "id": "c3",
       "condition": "직각 후보",
-      "mappedTo": "planeMarks.rightAngles",
+      "mappedTo": "rightAngles",
       "sourceQuote": "∠KJL=90°"
     }
   ],
@@ -506,5 +496,15 @@
   "coordinateCanvas": {
     "width": 720,
     "height": 600
-  }
+  },
+  "rightAngles": [
+    {
+      "id": "rJ",
+      "refs": [
+        "K",
+        "J",
+        "L"
+      ]
+    }
+  ]
 }

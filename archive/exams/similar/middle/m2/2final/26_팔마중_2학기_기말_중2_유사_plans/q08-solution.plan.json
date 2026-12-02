@@ -215,16 +215,6 @@
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
       }
-    ],
-    "rightAngles": [
-      {
-        "id": "rC",
-        "refs": [
-          "A",
-          "C",
-          "B"
-        ]
-      }
     ]
   },
   "caption": "중선에서 반지름을 구해 직각삼각형을 확인한다.",
@@ -245,11 +235,25 @@
     {
       "id": "c3",
       "condition": "직각",
-      "mappedTo": "planeMarks.rightAngles",
+      "mappedTo": "rightAngles",
       "sourceQuote": "∠ACB는 90°이다."
     }
   ],
   "newVisualInformation": [
     "중선에서 반지름을 구해 직각삼각형을 확인한다."
-  ]
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 480
+  }
 }

@@ -208,9 +208,11 @@
         "to": "F",
         "label": "12",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "side": "RIGHT",
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO",
+        "offsetPx": 56
       },
       {
         "id": "dEF",
@@ -219,8 +221,9 @@
         "label": "4",
         "unit": "cm",
         "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO"
       },
       {
         "id": "dAE",
@@ -228,9 +231,10 @@
         "to": "E",
         "label": "8",
         "unit": "cm",
-        "side": "LEFT",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "side": "RIGHT",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "offset": "AUTO"
       },
       {
         "id": "dFC",
@@ -239,8 +243,9 @@
         "label": "6",
         "unit": "cm",
         "side": "RIGHT",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
+        "style": "BAR",
+        "factRole": "CONCLUSION",
+        "offset": "AUTO"
       }
     ]
   },
@@ -262,5 +267,9 @@
   ],
   "newVisualInformation": [
     "AE와 AF의 비로 FC를 역산하는 도형."
-  ]
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  }
 }
