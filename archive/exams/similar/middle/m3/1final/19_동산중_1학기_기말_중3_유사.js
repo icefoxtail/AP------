@@ -1141,6 +1141,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_동산중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_1학기_기말_중3_유사/q25-problem.plan.json",
+    "image": "assets/images/19_동산중_1학기_기말_중3_유사/q25-problem.svg",
+    "imageAlt": "교점과 수선의 발로 생기는 PQRS의 구조를 정답 비노출로 제시",
+    "imageCaption": "문제: 두 곡선 교점 P,S와 x축으로 내린 발 Q,R. 좌표·넓이는 미표시.",
+    "imageSize": "full"
   }
 ];

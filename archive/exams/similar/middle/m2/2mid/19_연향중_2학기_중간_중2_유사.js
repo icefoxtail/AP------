@@ -960,7 +960,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/19_연향중_2학기_중간_중2_유사/q20-problem.svg",
+    "imageAlt": "삼각형 AGH의 두 변 위 중점 B와 C, 삼각형 BFG의 두 변 위 중점 D와 E, DE 3을 표시한다. BC와 GH가 평행하고 F가 GH 위에 있다.",
+    "imageCaption": "큰 삼각형 AGH에서 B, C는 중점, 작은 삼각형 BFG에서 D, E는 중점이다. △BFG:△CGH의 넓이비는 주어진 1:3이며 BC는 미지 길이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_유사/q20-problem.plan.json"
   },
   {
     "id": 21,
