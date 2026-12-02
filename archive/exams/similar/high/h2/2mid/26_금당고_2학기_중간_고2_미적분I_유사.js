@@ -183,7 +183,7 @@ window.questionBank = [
     "solutionImageAlt": "제1사분면에서 오른쪽으로 갈수록 낮아지는 유리함수 곡선에 x=2, x=5인 두 점 A, B가 표시되어 있다. A의 높이는 8, B의 높이는 2이다.",
     "solutionImageCaption": "구간 [2,5]에서 감소하는 유리함수 y=8/(x-1)과 양 끝점 A, B의 위치를 비교한 해설 그래프.",
     "solutionImageSize": "medium",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q04-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q04-solution-reviewed.plan.json"
   },
   {
     "id": 5,
