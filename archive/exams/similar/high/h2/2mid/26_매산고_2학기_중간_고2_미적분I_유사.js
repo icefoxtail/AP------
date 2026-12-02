@@ -88,7 +88,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-060",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_매산고_2학기_중간_고2_미적분I_유사/q2-solution.svg",
+    "solutionImageAlt": "삼차함수 곡선 위 A(2,-5)는 x축 아래, B(3,1)는 x축 위에 있고 두 점의 x좌표와 y좌표에 점선 가이드가 있다.",
+    "solutionImageCaption": "f(2)=-5, f(3)=1이므로 연속인 삼차함수는 x=2와 x=3 사이에서 x축과 만난다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_2학기_중간_고2_미적분I_유사/q02-solution.plan.json"
   },
   {
     "id": 3,

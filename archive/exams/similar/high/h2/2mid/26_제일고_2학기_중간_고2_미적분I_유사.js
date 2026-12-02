@@ -139,7 +139,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_제일고_2학기_중간_고2_미적분I_유사/q3-solution.svg",
+    "solutionImageAlt": "A(1,4)와 B(4,-11)를 잇는 직선 y=-5x+9의 기울기가 평균변화율이다.",
+    "solutionImageCaption": "f(x)=−x²+5의 A(1,4), B(4,−11)을 잇는 할선의 평균변화율을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_2학기_중간_고2_미적분I_유사/q03-solution.plan.json"
   },
   {
     "id": 4,

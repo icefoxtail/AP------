@@ -659,7 +659,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-060",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_팔마고_2학기_중간_고2_미적분I_유사/q15-solution.svg",
+    "solutionImageAlt": "구간 [-2,6]에서 주어진 아홉 정수점의 함수값을 직선으로 연결한 한 가지 가능한 짝함수 겸 4주기 함수이다. 각 인접 정수 사이에 영점이 한 개씩 있음을 보인다. 원래 함수의 구체적인 모양을 확정하는 그림은 아니다.",
+    "solutionImageCaption": "대표 연속 개형: x=−2,…,6의 정수점에서 함수값은 4,−2,3,−2,4,−2,3,−2,4이며 인접한 8개 구간마다 부호가 바뀐다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_2학기_중간_고2_미적분I_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
