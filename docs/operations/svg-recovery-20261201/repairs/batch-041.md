@@ -2,15 +2,15 @@
 
 - Batch source: docs/operations/svg-recovery-20261201/batch-041.md (preserved)
 - Render baseline: 646badd54759dedc4c5317fd68ca63d0f8485b3b
-- Latest main used for source JS, plans, AUTHOR_GUIDE and lint engine: e41373a499be1c422c5dade682bacfb1f6b9d854
-- Handoff branch base after fast-forwarding remote peer receipts: 2ef75141884ae603090b9b034bb032aa8d9645b6
+- Latest main used for source JS, plans, AUTHOR_GUIDE and lint engine: eae88d3156559679f7bc7902c0765141004ca0de
+- Handoff branch base after fast-forwarding remote peer receipts: 777fb7bc4e7f5178eaf202feac03d551ab6413c1
 - Scope: all 28 plan paths below were absent from the handoff branch and unchanged on main since the render baseline. Current source JS was re-read from latest main; each plan started from latest-main bytes.
 - AUTHOR_GUIDE: current archive/tools/geometry-equation/production/AUTHOR_GUIDE.md. Contracts used: SOURCE_COORDINATE_AXES_v1, PLANE_FIGURE_v1, multi-curve, ellipse-figure, composite-panels-v1, piecewise-polynomial reference lines, angle/region label placement and graph overlays.
 
 ## Final official plan-lint
 
 - Script from latest main: archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs
-- Engine/main basis: e41373a499be1c422c5dade682bacfb1f6b9d854
+- Engine/main basis: eae88d3156559679f7bc7902c0765141004ca0de
 - Shallow: 28 plans; OK 28, FAIL 0, SKIP 0 (exit 0).
 - Full: 28 plans; OK 28, FAIL 0, SKIP 0 (exit 0).
 - During repair, shallow first caught an undisplayed helper source point in the OAD/OBD panels; each panel now defines only its displayed exact vertices. Full lint then caught missing publication text after both Dongshan q4 dimensions were removed; the dimensions were restored and canvas enlarged. Both final reruns passed.
