@@ -1,0 +1,134 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -11,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=2x-4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=-x+2",
+        "color": "BLUE"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=3x-6",
+        "color": "BLUE"
+      },
+      {
+        "id": "k",
+        "kind": "LINE",
+        "coefficients": [
+          "-10",
+          "5"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=5x-10",
+        "color": "BLUE"
+      },
+      {
+        "id": "m",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=3x-3",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "다섯 직선의 x절편 비교",
+  "accessibilityDescription": "①부터 ④까지는 x축 위 (2,0)을 공통으로 지나고 ⑤는 (1,0)을 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "①~④의 공통 x절편",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.curves[2]",
+        "graphPlan.curves[3]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "①~④에 $y=0$을 대입하면 모두 $x=2$이다.  \n⑤ $"
+    },
+    {
+      "id": "c2",
+      "condition": "⑤의 다른 x절편",
+      "mappedTo": [
+        "graphPlan.curves[4]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "0=3x-3$에서는 $x=1$이다.  \n따라서 $x$절편이 다"
+    }
+  ],
+  "newVisualInformation": [
+    "다섯 직선이 x축을 만나는 두 위치를 비교한다."
+  ]
+}

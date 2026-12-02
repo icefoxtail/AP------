@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "2",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "2를 포함하는 왼쪽 해집합",
+  "accessibilityDescription": "-7로 나누면 부등호가 뒤집혀 2 이하가 된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등호 반전과 닫힌 경계",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "-7x \\ge -14 \\implies x \\le 2$  \n따라"
+    }
+  ],
+  "newVisualInformation": [
+    "경계 2를 포함하는 해의 방향을 표시한다."
+  ]
+}

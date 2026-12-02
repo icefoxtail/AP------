@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -15,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x-5",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x-3",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "위로 2만큼 이동하여 일치",
+  "accessibilityDescription": "기울기는 -3으로 같고 y절편 -5를 2만큼 올리면 -3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행이동 전후의 식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "y = ax - 5 + 2 = ax - 3$  \n이 식이 $y"
+    },
+    {
+      "id": "c2",
+      "condition": "수직 이동량",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ],
+      "sourceQuote": "+2$만큼 평행이동하면 일차함수 $y = -3x + b$의 그"
+    }
+  ],
+  "newVisualInformation": [
+    "이동량과 두 절편을 구분한다."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -9,
+      4,
+      -6,
+      2
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "-1/2"
+        ],
+        "domain": [
+          "-8",
+          "3"
+        ],
+        "label": "y=-x/2-3",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "O",
+          "length": true,
+          "dashed": false
+        },
+        {
+          "id": "height",
+          "from": "B",
+          "to": "O",
+          "length": true,
+          "dashed": false
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "O"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "삼각형 ABO의 밑변과 높이",
+  "accessibilityDescription": "두 절편 (-6,0),(0,-3)과 원점으로 만든 직각삼각형의 밑변은 6, 높이는 3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선 및 x절편",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "A(-6, 0)$  \n$x = 0$을 대입하면 $y = -3$"
+    },
+    {
+      "id": "c2",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "B(0, -3)$  \n따라서 $\\overline{OA} = 6"
+    },
+    {
+      "id": "c3",
+      "condition": "밑변·높이와 영역",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons[0]"
+      ],
+      "sourceQuote": "OA} = 6$, $\\overline{OB} = 3$이므로  "
+    }
+  ],
+  "newVisualInformation": [
+    "기존 색칠 삼각형에 절편 좌표와 길이를 명시한다."
+  ]
+}
