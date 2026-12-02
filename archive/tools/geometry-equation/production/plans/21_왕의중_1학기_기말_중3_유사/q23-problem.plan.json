@@ -1,0 +1,81 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-8",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "1",
+        "y": "-9",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "Y",
+          "x": "0",
+          "y": "-8",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "coordinateBand": {
+      "hide": [
+        "V"
+      ]
+    }
+  },
+  "caption": "문제 그림: x절편 (−2,0),(4,0), y절편 (0,−8)을 표시한 포물선.",
+  "accessibilityDescription": "포물선은 x축과 (−2,0),(4,0)에서, y축과 (0,−8)에서 만난다. 구할 일반형 계수는 그림에 표시하지 않는다.",
+  "sourceQuote": "$x$축과 $(-2, 0)$, $(4, 0)$에서 만나고",
+  "sourceConditions": [
+    {
+      "id": "roots",
+      "condition": "주어진 두 x절편",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "intercept",
+      "condition": "주어진 y절편",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "shape",
+      "condition": "세 점에 의해 결정되는 포물선",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    }
+  ],
+  "newVisualInformation": [
+    "원본 SVG 없이 글로 주어진 세 교점을 정확한 곡선에 묶으며 문제의 계수는 노출하지 않는다."
+  ]
+}

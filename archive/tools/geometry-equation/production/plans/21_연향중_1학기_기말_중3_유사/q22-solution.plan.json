@@ -1,0 +1,127 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "2",
+        "y": "9",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "guides": [
+        {
+          "id": "height",
+          "from": "A",
+          "axis": "x"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "coordinateBand": {
+    "hide": [
+      "V"
+    ]
+  },
+  "caption": "해설: 꼭짓점 A(2,9), 두 x절편 B(−1,0), C(5,0), 삼각형 넓이 27.",
+  "accessibilityDescription": "아래로 열리는 포물선의 꼭짓점과 두 x축 교점을 이은 삼각형 ABC, 계산된 세 점 좌표와 높이 점선.",
+  "newVisualInformation": [
+    "풀이에서 계산한 꼭짓점·두 교점·세 변·밑변에 대한 높이를 실제 엔진 필드에 연결한다."
+  ],
+  "sourceQuote": "이차함수 $y=-x^2+4x+5$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 이차함수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 A",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "roots",
+      "condition": "x축 교점 B,C",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "triangle",
+      "condition": "삼각형 ABC",
+      "mappedTo": "graphPlan.overlays.polygons[0]"
+    },
+    {
+      "id": "height",
+      "condition": "높이 9",
+      "mappedTo": "graphPlan.overlays.guides[0]"
+    }
+  ],
+  "coordinatePlacement": "PANEL"
+}

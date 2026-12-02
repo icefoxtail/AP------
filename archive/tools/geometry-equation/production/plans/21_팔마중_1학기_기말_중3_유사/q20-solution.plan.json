@@ -1,0 +1,94 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "8",
+          "-2",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "-1",
+        "y": "9",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "8",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: A(−4,0), B(2,0), C(0,8)이므로 밑변 6·높이 8, 넓이 24이다.",
+  "accessibilityDescription": "삼각형 ABC의 꼭짓점 세 좌표와 원래 이차함수 곡선을 함께 표시해 넓이 24를 설명한다.",
+  "sourceQuote": "$\\triangle\\mathrm{ABC}$의 넓이는?",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 이차식",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "points",
+      "condition": "세 절편 계산 좌표",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "triangle",
+      "condition": "세 변을 이용한 넓이",
+      "mappedTo": "graphPlan.overlays.segments[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "AB=6과 C의 높이 8을 실점·선분으로 검증한다."
+  ],
+  "coordinatePlacement": "PANEL"
+}

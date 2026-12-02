@@ -1,29 +1,63 @@
 {
-  "figureType": "coordinate_parabola",
-  "axes": {
-    "xRange": [
-      -3,
-      3
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "0",
+          "-5/2"
+        ]
+      }
     ],
-    "yRange": [
-      -12,
-      2
-    ]
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "O",
+        "x": "0",
+        "y": "0"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "2",
+          "y": "-10",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
   },
-  "parabola": {
-    "expr": "-2.5*x^2",
-    "vertex": [
-      0,
-      0
-    ]
-  },
-  "markers": [
-    [
-      2,
-      -10
-    ]
+  "caption": "원점이 꼭짓점인 아래로 열린 포물선과 주어진 점 (2,−10)을 표시한다.",
+  "accessibilityDescription": "원점이 꼭짓점인 아래로 열린 포물선 위에 주어진 점 (2,−10)을 표시한다.",
+  "newVisualInformation": [
+    "주어진 점과 이를 지나는 실제 포물선의 계수를 엔진 필드에 묶는다."
   ],
-  "labels": [
-    "(2, -10)"
+  "sourceQuote": "원점을 꼭짓점으로 하고 점 $(2, -10)$을 지나는 그래프",
+  "sourceConditions": [
+    {
+      "id": "vertex",
+      "condition": "원점이 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "given",
+      "condition": "(2,-10)을 지남",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "curve",
+      "condition": "주어진 포물선",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    }
   ]
 }
