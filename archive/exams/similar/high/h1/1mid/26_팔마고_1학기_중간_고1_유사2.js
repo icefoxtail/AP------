@@ -267,7 +267,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_팔마고_1학기_중간_고1_유사2/q5-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선에 수평 접선 y=1과 기울기 -4인 접선이 각각 T(1,1), U(-1,5)에서 닿는다. 두 직선은 모두 P(0,1)을 지난다.",
+    "solutionImageCaption": "해설: 점 P(0,1)을 지나는 두 접선 y=1과 y=-4x+1은 각각 T(1,1), U(-1,5)에서 포물선에 접한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_중간_고1_유사2/q05-solution.plan.json"
   },
   {
     "id": 6,
