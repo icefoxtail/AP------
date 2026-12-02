@@ -4,6 +4,7 @@
 - 작업 시작 branch HEAD: f73276ddd6d51d7cc994cd915c8271ae2857ad16. 진행 중 peer D의 batch 14–20·26 rerender 기록을 fast-forward로 보존했으며, 검사 직전 branch HEAD는 cf4dfb99180ded142299d99b967e47032f288378.
 - 기준 latest main SHA: b8c1322d13a6f229137ae4c1b80da60f343dda3e. 현재 main 전진분에는 이 배치 대상 plan, 실제 AUTHOR_GUIDE, 공식 plan-lint 변경이 없음을 확인했다.
 - 대상 60건: 이번 실행 plan 32건 수정, latest main에 이미 변경된 16건 건너뜀, 원격 수리 브랜치의 기존 수정 2건 보존, plan-only 보류 10건.
+- plan 수리 commit SHA: 4e868e5f49e05a90bfe89ba8080f872bc2b25c73 (위 32개 plan과 본 receipt를 함께 담은 commit).
 - 실제 archive/tools/geometry-equation/production/AUTHOR_GUIDE.md를 확인했다 (SHA-256 1d23daf14d7333dc43c5a48b0d405d4f320499eb21c5fa3ddcef52307b794a57). pointNameLeader, construction canvas/axisTickValues, plane-figure callouts, solid view yaw 계약을 적용했다.
 - 공식 검사기: archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs (engine root D:/AP-worktrees/svg-recovery-main-e6-lint, --jobs 1). 32개 수정 plan: shallow 32/32 OK, FAIL 0, SKIP 0, exit 0; full 32/32 OK, FAIL 0, SKIP 0, exit 0 (둘 다 main b8c1322d13a6f229137ae4c1b80da60f343dda3e).
 - full은 기본 deep mode(--shallow 없이 실행), shallow는 --shallow 옵션으로 실행했다. 두 실행은 같은 32개 수정 plan만 대상으로 했다.
