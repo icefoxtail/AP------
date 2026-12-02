@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -5,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=3x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=3x+3",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "위로 3만큼 평행이동",
+  "accessibilityDescription": "같은 x=1에서 원래 높이 3과 이동 후 높이 6의 차는 3이다.",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "원래 직선과 이동 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "$y=3x$의 그래프를 $y$축의 방향으로 $k$만큼 평행이동"
+    },
+    {
+      "id": "point",
+      "condition": "점 (1,6)에서 이동량 3",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "점 $(1, 6)$을 지나므로 $6 = 3(1)+k \\impl"
+    }
+  ],
+  "newVisualInformation": [
+    "평행이동의 수직 거리 3을 보여 준다."
+  ]
+}
