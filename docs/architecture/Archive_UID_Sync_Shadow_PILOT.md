@@ -1,0 +1,19 @@
+# Archive UID 증분 동기화 섀도 실행
+
+로컬 Git의 두 커밋에서 대상 시험지 JS, 메타 샤드, 4slot compact를 비교한다. 명령은 표준 출력에 JSON을 내보낸다. 기존 운영 writer와 배포는 별도로 동작한다.
+
+```powershell
+$from = (git rev-parse 'HEAD~1').Trim()
+$to = (git rev-parse HEAD).Trim()
+node tools/ci/archive-uid-sync-shadow.mjs --from $from --to $to --enrolled > shadow-first.json
+node tools/ci/archive-uid-sync-shadow.mjs --state-in shadow-first.json --to $to > shadow-next.json
+```
+
+두 SHA는 전체 Git 커밋 해시로 지정한다. `--enrolled`는 두 커밋에서 UID 전환이 등록된 파일을 선택하며, 이어서 실행하면 이전 범위도 유지한다. 특정 시험지를 진단하려면 새 실행에서 `--enrolled` 대신 `--source original/.../시험지.js`를 파일별로 반복한다. 저장한 JSON에는 시험지와 메타 값이 담겨 있으므로 로컬 증거로 보관한다.
+
+- `files[].changed`는 커밋 사이의 Git 변경과 앞뒤 blob을, `uidChanges`는 추가·갱신·보존·retire를 보여준다. 아직 미등록인 소스에서는 시작 커밋의 기존 UID·메타를 보존하고 현재 compact의 작성값을 UID 추정 없이 별도로 기록한다.
+- JS와 identity map이 같은 커밋에서 이동했더라도 새 위치에 샤드 행이 도착할 때까지 확인된 기존 발행 행을 유지한다. 현행 샤드가 양쪽에서 빠진 구간에는 마지막 정상 메타를 이어 쓴다. 한 UID가 현재 두 샤드에 동시에 있으면 해당 파일을 재시도 대상으로 남긴다. 한 곳에만 정본 행이 있으면 기존 메타 소유권과 명시적 필드 삭제 규칙을 적용한다.
+- 명시 UID가 범위 안에서 이동하면 기존 작성 compact를 같은 UID에 유지한다. `sourceArchiveFile`은 문항의 현 위치이고 `compactPath`는 작성 원본의 경로다. 같은 UID의 compact가 여러 곳에 있거나 출처가 범위 밖이면 해당 UID의 마지막 정상 4칸을 유지하고 재시도 대상을 남긴다.
+- `state.cursor`는 읽은 목표 SHA다. 실패한 파일은 `state.retry`로 별도 추적한다. 현재 입력을 읽거나 투영하지 못하면 해당 파일의 마지막 정상 투영이 유지된다. 다음 SHA에 해당 파일의 변경이 없어도 재시도한다. 이어서 실행할 때는 저장한 범위와 증거 SHA가 해당 cursor의 이력과 일치하는지 확인한다.
+- `retirements`는 이전에 명시 확인된 UID가 정상 파싱한 JS에서 빠지거나 Git에서 파일이 삭제된 경우를 보여준다. 이동이 의심되면 해당 후보를 보류한다. 기본 실행은 후보를 표시한다. `--max-retire <개수>`를 지정하면 확인된 후보 전체가 지정한 상한 이내인 경우에만 섀도 활성 상태에서 제외하고 전체 기존 행을 `state.retired`에 남긴다. 이 상한은 로컬 시뮬레이션 입력이다.
+- 이 실행의 범위는 지정 시험지와 대응 입력이다. 레지스트리 참조 상태는 메타 투영의 `registry`에 표시한다. 전체 DB·카탈로그·4slot 인덱스 재생성과 학생 화면 검증은 해당 운영 단계에서 따로 다룬다.
