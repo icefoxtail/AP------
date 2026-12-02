@@ -3,10 +3,12 @@
 - 원본: docs/operations/svg-recovery-20261201/batch-040.md (수정하지 않음).
 - 작업 시작 시 원격 codex/svg-recovery-handoff: 9948064116ff741813528d32163ceb82b125d163. 다른 작업자의 receipt 3건을 fast-forward로 먼저 반영했다.
 - plan 수리 commit SHA: 2a635aad8f975ce2dd05ad9d64717445ffdceeaf.
-- 최신 main 기준 SHA: e6b0b87eba888e7e764561e261f9a67afe4761e6. 원본 렌더 기준 SHA: 652a0279256cff2a2283e2f76a7a12413f704e06.
+- 최신 main 기준 SHA: 4dddd00de7af758ced7950b02033f5dc9b1cba93. 원본 렌더 기준 SHA: 652a0279256cff2a2283e2f76a7a12413f704e06.
+- 푸시 전 원격 main이 4dddd00de7af758ced7950b02033f5dc9b1cba93으로 전진했음을 확인했다. 전진분은 이번 대상 plan, AUTHOR_GUIDE, plan-lint를 바꾸지 않았고 이 최신 main에서 22개 shallow/full을 다시 통과시켰다.
+- 원격 handoff도 c395b933ea (peer F 27·28 재렌더 receipt)까지 전진해 merge로 보존했다.
 - 실제 AUTHOR_GUIDE.md를 기준 main에서 확인했다 (SHA-256 1d23daf14d7333dc43c5a48b0d405d4f320499eb21c5fa3ddcef52307b794a57). solid view, WEDGE, graph overlays/callouts/curveX, axis tick, graph viewport, construction canvas, graph regions capability 계약을 대조했다.
 - 총 46건: 이번 plan 수정 20건(이 가운데 6건은 엔진 기능 의존이 남음), 기존 handoff 수리 6건 보존, 최신 main 해결 1건, 입력 무효 14건, plan을 바꾸지 않은 보류 5건.
-- 공식 검사기: archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs. 기준 engine root는 최신 main checkout (e6b0b87eba888e7e764561e261f9a67afe4761e6), jobs=1. 최종 목록은 수정 plan 20개와 변경하지 않은 로그 보류 plan 2개를 포함한 22개다. shallow 22/22 OK, FAIL 0, SKIP 0, exit 0. full/default deep 22/22 OK, FAIL 0, SKIP 0, exit 0.
+- 공식 검사기: archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs. 기준 engine root는 최신 main checkout (4dddd00de7af758ced7950b02033f5dc9b1cba93), jobs=1. 최종 목록은 수정 plan 20개와 변경하지 않은 로그 보류 plan 2개를 포함한 22개다. shallow 22/22 OK, FAIL 0, SKIP 0, exit 0. full/default deep 22/22 OK, FAIL 0, SKIP 0, exit 0.
 - q082 q2, q117 q2에 로그 curveX 점을 넣어 본 시도는 shallow lint에서 PIECEWISE_POLY_IRRATIONAL_FORM_UNSUPPORTED로 실패했다. 실패본은 보존하지 않고 두 plan을 최신 main과 동일한 내용으로 복원했다. 두 현행 plan은 최종 shallow/full에 포함해 모두 OK였다. 원 렌더에서 같은 OVERLAY_LINE_MISMATCH:v가 반복되어 엔진 담당 검토가 필요하다.
 - 화면 렌더, Chromium 확인, 시험지 JS 연결, main 병합은 요청 범위 밖이므로 NOT_RUN. 수정한 plan의 화면 효과는 렌더 담당 후속 확인이다.
 
