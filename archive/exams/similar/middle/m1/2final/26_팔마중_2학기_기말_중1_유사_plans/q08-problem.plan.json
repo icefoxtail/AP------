@@ -1,0 +1,75 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 9,
+        "depth": 6
+      },
+      "height": 4,
+      "names": "EFGHABCD"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "A",
+        "B"
+      ],
+      "label": "x"
+    },
+    {
+      "edge": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "edge": [
+        "A",
+        "E"
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "C",
+      "role": "REF"
+    },
+    {
+      "from": "A",
+      "to": "F",
+      "role": "REF"
+    },
+    {
+      "from": "C",
+      "to": "F",
+      "role": "REF"
+    }
+  ],
+  "caption": "삼각뿔 밑면은 직육면체 윗면의 절반이며 높이는 수직 모서리이다.",
+  "sourceConditions": [
+    {
+      "id": "c8",
+      "sourceQuote": "윗면의 세 꼭짓점을 밑면으로",
+      "mappedTo": "highlights",
+      "condition": "삼각뿔 밑면은 직육면체 윗면의 절반이며 높이는 수직 모서리이다."
+    }
+  ],
+  "newVisualInformation": [
+    "삼각뿔 밑면은 직육면체 윗면의 절반이며 높이는 수직 모서리이다."
+  ]
+}

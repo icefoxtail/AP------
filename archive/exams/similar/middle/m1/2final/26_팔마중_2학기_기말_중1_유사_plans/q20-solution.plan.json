@@ -1,0 +1,42 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "series": [
+      {
+        "name": "참가자",
+        "relativeFrequencies": [
+          "0.10",
+          "0.15",
+          "0.20",
+          "0.30",
+          "0.25"
+        ]
+      }
+    ],
+    "xTitle": "기록",
+    "yTitle": "상대도수",
+    "grid": true
+  },
+  "caption": "누락된 두 계급을 복원한 분포를 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c20",
+      "sourceQuote": "40 이상 50 미만의 상대도수는",
+      "mappedTo": "chart.series[0].relativeFrequencies",
+      "condition": "누락된 두 계급을 복원한 분포를 확인한다."
+    }
+  ],
+  "newVisualInformation": [
+    "누락된 두 계급을 복원한 분포를 확인한다."
+  ]
+}

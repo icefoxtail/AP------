@@ -1,0 +1,44 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          3,
+          7,
+          5,
+          8,
+          2
+        ]
+      }
+    ],
+    "xTitle": "독서시간(분)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "highlightClasses": [
+      2,
+      3
+    ]
+  },
+  "caption": "20분 이상 40분 미만의 두 계급을 묶어 읽는다.",
+  "sourceConditions": [
+    {
+      "id": "c17",
+      "sourceQuote": "도수는 차례로 3, 7, 5, 8, 2명",
+      "mappedTo": "chart.series[0].frequencies",
+      "condition": "20분 이상 40분 미만의 두 계급을 묶어 읽는다."
+    }
+  ],
+  "newVisualInformation": [
+    "20분 이상 40분 미만의 두 계급을 묶어 읽는다."
+  ]
+}
