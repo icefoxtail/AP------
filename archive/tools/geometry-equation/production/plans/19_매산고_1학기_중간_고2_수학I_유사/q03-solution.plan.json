@@ -1,0 +1,66 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      3,
+      -5,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "3",
+        "coefficients": [
+          "5",
+          "1",
+          "-4"
+        ],
+        "shiftX": "1",
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=5*3^(x-1)-4",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "-4"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "as",
+          "slope": "0",
+          "intercept": "-4",
+          "style": "DASHED",
+          "label": "y=-4"
+        }
+      ]
+    }
+  },
+  "caption": "지수함수 y=5·3^(x-1)-4가 왼쪽에서 수평선 y=-4에 가까워지는 해설 그래프.",
+  "accessibilityDescription": "증가하는 지수곡선의 왼쪽 가지가 점선 y=-4에 접근하고 두 선은 만나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "y=5·3^(x-1)-4",
+      "mappedTo": "graphPlan.curves.f"
+    },
+    {
+      "id": "asymptote",
+      "condition": "x가 음의 무한대로 갈 때 y가 -4로 접근",
+      "mappedTo": "graphPlan.overlays.lines.as"
+    }
+  ],
+  "newVisualInformation": [
+    "함수의 증가 형태",
+    "그래프와 수평 점근선이 만나지 않음"
+  ]
+}

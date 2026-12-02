@@ -1,0 +1,86 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "중선 AD (cm)",
+        "points": [
+          {
+            "id": "A",
+            "value": "0",
+            "showValue": false
+          },
+          {
+            "id": "D",
+            "value": "27",
+            "showValue": false
+          },
+          {
+            "id": "G",
+            "divides": {
+              "from": "A",
+              "to": "D",
+              "ratio": [
+                "2",
+                "1"
+              ]
+            },
+            "showValue": false
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A2",
+            "value": "0",
+            "showValue": false,
+            "hideName": true
+          },
+          {
+            "id": "H",
+            "value": "24",
+            "showValue": false
+          },
+          {
+            "id": "D2",
+            "value": "27",
+            "showValue": false,
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "pointNames": {
+    "H": "G'"
+  },
+  "caption": "AG=18이므로 GD=9, AD=27이다. G'은 GD를 G에서부터 2:1로 나누어 GG'=6, 따라서 AG'=24이다.",
+  "accessibilityDescription": "첫째 수직선에는 A, G, D를, 둘째 수직선에는 같은 눈금에서 G′를 표시하여 AG=18, GG′=6, G′D=3의 관계를 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "AG=18cm",
+      "mappedTo": "numberLine.rows[0].points[2].divides"
+    },
+    {
+      "id": "median",
+      "condition": "G는 ABC의 무게중심이므로 AG:GD=2:1, AD=27",
+      "mappedTo": [
+        "numberLine.rows[0].points[1].value",
+        "numberLine.rows[0].points[2].divides"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "G'은 BCG의 무게중심이므로 GG':G'D=2:1, G'의 위치는 24",
+      "mappedTo": "numberLine.rows[1].points[1].value"
+    }
+  ],
+  "newVisualInformation": [
+    "G와 G′의 이름을 서로 다른 점 줄에 배치해 가까운 라벨 겹침을 피하면서 18, 6, 3의 연속 구간을 비교한다."
+  ]
+}

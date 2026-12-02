@@ -1,0 +1,46 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-1",
+      "-2",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      1
+    ],
+    "viewport": [
+      -3,
+      1,
+      -4,
+      4
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "문제: 제2사분면 꼭짓점의 아래로 열린 대표 포물선. 계수·좌표는 드러내지 않는다.",
+  "accessibilityDescription": "꼭짓점이 제2사분면에 있고 아래로 열린 포물선의 개형을 나타낸다.",
+  "sourceQuote": "이차함수 $y = a(x - p)^2 + q$의 그래프가 오른쪽 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "shape",
+      "condition": "계수의 부호로 정해지는 아래로 열린 모양과 제2사분면 꼭짓점만 표현하며, 정확한 값을 표시하지 않는다.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.domain",
+        "graphPlan.viewport"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점의 사분면과 포물선의 열리는 방향만 보이는 대표 개형"
+  ]
+}
