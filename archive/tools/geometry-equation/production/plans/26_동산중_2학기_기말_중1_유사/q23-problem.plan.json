@@ -1,61 +1,310 @@
 {
-  "capability": "solid-figure-v1",
-  "unit": "cm",
-  "solids": [
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displaySegments": [
     {
-      "kind": "CONE",
-      "radius": 9,
-      "height": 12
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
     },
     {
-      "kind": "CONE",
-      "radius": 3,
-      "height": 4
+      "id": "bc",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "cd",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "da",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "dp",
+      "refs": [
+        "D",
+        "P"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "cp",
+      "refs": [
+        "C",
+        "P"
+      ],
+      "dashed": true
     }
   ],
-  "dims": [
-    {
-      "solid": "s1",
-      "radius": "bottom"
-    },
-    {
-      "solid": "s1",
-      "height": true
-    },
-    {
-      "solid": "s1",
-      "slant": true
-    },
-    {
-      "solid": "s2",
-      "radius": "bottom"
-    },
-    {
-      "solid": "s2",
-      "height": true
-    },
-    {
-      "solid": "s2",
-      "slant": true
-    }
-  ],
-  "caption": "큰 원뿔과 잘라 낸 작은 원뿔",
-  "accessibilityDescription": "주어진 큰 원뿔과 작은 원뿔을 같은 배율로 나란히 표시한다.",
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "trapezoid",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "abLen",
+        "from": "A",
+        "to": "B",
+        "label": "9",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "CURVE"
+      },
+      {
+        "id": "dcLen",
+        "from": "D",
+        "to": "C",
+        "label": "3",
+        "unit": "cm",
+        "side": "ABOVE",
+        "style": "CURVE"
+      },
+      {
+        "id": "adLen",
+        "from": "A",
+        "to": "D",
+        "label": "8",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE"
+      },
+      {
+        "id": "bcLen",
+        "from": "B",
+        "to": "C",
+        "label": "10",
+        "unit": "cm",
+        "side": "RIGHT",
+        "style": "CURVE"
+      },
+      {
+        "id": "dpLen",
+        "from": "D",
+        "to": "P",
+        "label": "4",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE"
+      },
+      {
+        "id": "cpLen",
+        "from": "C",
+        "to": "P",
+        "label": "5",
+        "unit": "cm",
+        "side": "RIGHT",
+        "style": "CURVE"
+      }
+    ],
+    "angles": [
+      {
+        "id": "aRight",
+        "refs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "value": 90,
+        "label": "90",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dRight",
+        "refs": [
+          "A",
+          "D",
+          "C"
+        ],
+        "value": 90,
+        "label": "90",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 560
+  },
+  "caption": "회전축 AD와 직각사다리꼴",
+  "accessibilityDescription": "주어진 사다리꼴과 점 P까지의 연장선을 표시한다. AD와 BC의 전체 길이 또는 회전 후의 부피는 표시하지 않는다.",
   "sourceConditions": [
     {
-      "id": "large",
-      "condition": "큰 원뿔의 반지름·높이",
-      "mappedTo": "solids[0]",
-      "sourceQuote": "밑면 반지름 9cm, 높이 12cm, 모선 15cm"
+      "id": "parallel",
+      "condition": "두 밑변과 회전축의 수직 관계",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ],
+      "sourceQuote": "두 밑변 AB와 DC는 AD에 수직이다."
     },
     {
-      "id": "small",
-      "condition": "잘라 낸 작은 원뿔의 반지름·높이",
-      "mappedTo": "solids[1]",
-      "sourceQuote": "높이 4cm, 밑면 반지름 3cm, 모선 5cm"
+      "id": "dimensions",
+      "condition": "AB 9, DC 3, AD 8, BC 10",
+      "mappedTo": "planeMarks.dimensions",
+      "sourceQuote": "AB=9cm, DC=3cm, AD=8cm"
+    },
+    {
+      "id": "extension",
+      "condition": "연장선에서 DP 4, CP 5",
+      "mappedTo": [
+        "displaySegments[4]",
+        "displaySegments[5]",
+        "planeMarks.dimensions[4]",
+        "planeMarks.dimensions[5]"
+      ],
+      "sourceQuote": "DP=4cm, CP=5cm이다."
+    },
+    {
+      "id": "axis",
+      "condition": "회전축 AD",
+      "mappedTo": "displaySegments[3]",
+      "sourceQuote": "직선 AD를 회전축으로 하여 한 바퀴 돌릴 때"
     }
   ],
   "newVisualInformation": [
-    "두 원뿔의 주어진 반지름, 높이, 모선 길이를 대응시킨다."
+    "회전 전 단면과 연장선의 주어진 치수만 표시한다."
   ]
 }
