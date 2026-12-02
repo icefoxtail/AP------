@@ -341,6 +341,21 @@ test('targeted sync enrols a selected source list with one successful map write'
   assert.deepEqual(JSON.parse(f.read(mapPath)).explicitSourceFiles, [sourceFile]);
 });
 
+test('default writer enrols only the configured source and reuses the enrolled map', t => {
+  const f = fixture(t);
+  assert.equal(f.backfill(true).status, 'WRITTEN');
+  const before = f.read(mapPath);
+  assert.equal(syncQuestionIdentityMap({ root: f.root }).status, 'NO_CHANGE');
+  assert.equal(f.read(mapPath), before);
+  f.write('.archive-meta-register/auto/config.json', { explicitQuestionUidEnrollments: [sourceFile] });
+  assert.equal(syncQuestionIdentityMap({ root: f.root }).explicitChanges, 1);
+  assert.deepEqual(JSON.parse(f.read(mapPath)).explicitSourceFiles, [sourceFile]);
+  const registered = f.read(mapPath);
+  f.write(catalogPath, 'a malformed catalogue no longer needed for migration');
+  assert.equal(syncQuestionIdentityMap({ root: f.root }).status, 'NO_CHANGE');
+  assert.equal(f.read(mapPath), registered);
+});
+
 function movementFixture(t) {
   const f = fixture(t);
   const destination = 'original/middle/m1/1final/uid-destination.js';
