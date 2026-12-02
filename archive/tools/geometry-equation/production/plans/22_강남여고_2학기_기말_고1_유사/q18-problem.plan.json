@@ -1,0 +1,131 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "다음 그림과 같이 두 함수 $y = \\sqrt{x + 1}$, $y = \\sqrt{x}$의 그래프가 $y$축에 평행한 직선",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      19,
+      0,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "SQRT",
+        "radicand": [
+          "1",
+          "1"
+        ],
+        "offset": "0",
+        "domain": [
+          "0",
+          "19"
+        ],
+        "color": "BLUE",
+        "label": "y=f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "0",
+          "1"
+        ],
+        "offset": "0",
+        "domain": [
+          "0",
+          "19"
+        ],
+        "color": "WARM",
+        "label": "y=g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "17"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "v1",
+          "x": "1",
+          "label": "x=1"
+        },
+        {
+          "id": "v2",
+          "x": "2",
+          "label": "x=2"
+        }
+      ],
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "sqrt(2)"
+        },
+        {
+          "id": "Q1",
+          "x": "1",
+          "y": "1"
+        },
+        {
+          "id": "P2",
+          "x": "2",
+          "y": "sqrt(3)"
+        },
+        {
+          "id": "Q2",
+          "x": "2",
+          "y": "sqrt(2)"
+        }
+      ],
+      "segments": [
+        {
+          "id": "P1Q1",
+          "from": "P1",
+          "to": "Q1"
+        },
+        {
+          "id": "P2Q2",
+          "from": "P2",
+          "to": "Q2"
+        }
+      ]
+    }
+  },
+  "caption": "원문에서 빠진 두 제곱근 곡선과 세로선 x=1,2의 대표 교점 P₁,Q₁,P₂,Q₂를 그렸다. 17개 구간의 합이나 a,b 값은 노출하지 않는다.",
+  "accessibilityDescription": "위쪽 y=√(x+1)과 아래쪽 y=√x가 증가하고, x=1과 x=2의 세로선에서 각각 위쪽 P와 아래쪽 Q를 세로 선분이 연결한다.",
+  "sourceConditions": [
+    {
+      "id": "s18p1",
+      "condition": "원문 위쪽 곡선은 √(x+1), 아래쪽은 √x",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "s18p2",
+      "condition": "Pk,Qk는 x=k의 수직선과 두 그래프의 교점",
+      "mappedTo": [
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.lines.1",
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2",
+        "graphPlan.overlays.points.3",
+        "graphPlan.overlays.segments.0",
+        "graphPlan.overlays.segments.1"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정답을 드러내지 않은 상태에서 Pk와 Qk의 위치와 수직 간격이 원문상 요구되는 그림임을 복원한다."
+  ]
+}

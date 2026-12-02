@@ -1,0 +1,376 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "DA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "EF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "FG",
+      "refs": [
+        "F",
+        "G"
+      ]
+    },
+    {
+      "id": "GH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "HE",
+      "refs": [
+        "H",
+        "E"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I"
+  ],
+  "hiddenPointStyle": "NONE",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 500
+  },
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "width",
+        "from": "A",
+        "to": "B",
+        "label": "10",
+        "unit": "m",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "height",
+        "from": "B",
+        "to": "C",
+        "label": "6",
+        "unit": "m",
+        "side": "RIGHT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "path",
+        "from": "I",
+        "to": "A",
+        "label": "1",
+        "unit": "m",
+        "side": "BELOW",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "regions": [
+      {
+        "id": "pathRegion",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "E",
+              "F",
+              "G",
+              "H"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "gardenRegion",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ]
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "roadArea",
+        "at": [
+          12.5,
+          4
+        ],
+        "text": "길 넓이 36m²",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "길 넓이 (10+2x)(6+2x)−60=36에서 x=1m이다. 길의 폭을 1m로 표시했다.",
+  "accessibilityDescription": "길 넓이 (10+2x)(6+2x)−60=36에서 x=1m이다. 길의 폭을 1m로 표시했다.",
+  "newVisualInformation": [
+    "원문 길이·면적 조건을 실제 평면 점 좌표·선분·치수·영역에 결속했다."
+  ],
+  "sourceQuote": "가로, 세로의 길이가 각각 $10\\text{ m}$, $6\\text{ m}$인 직사각형 모양의 화단이 있다. 이 화단의 둘레 밖으로 폭이 일정한 길을 만들어서 길의 넓이가 $36\\text{ m}^2$가 되게 하려고 한다. 길의 폭을 구하면? [4점]",
+  "sourceConditions": [
+    {
+      "id": "flowerbed",
+      "condition": "화단 10m × 6m",
+      "mappedTo": [
+        "mathPlan.nodes[1].args.coordinates",
+        "mathPlan.nodes[2].args.coordinates",
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "road",
+      "condition": "길의 폭과 주변 영역",
+      "mappedTo": [
+        "planeMarks.dimensions[2]",
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "길 면적36m²",
+      "mappedTo": "planeMarks.textLabels[0]"
+    }
+  ]
+}

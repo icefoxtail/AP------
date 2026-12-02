@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      -25,
+      7
+    ],
+    "curves": [
+      {
+        "id": "original",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "shifted",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-7",
+          "12",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "4"
+        ],
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "2",
+          "y": "5",
+          "coordinates": true
+        }
+      ],
+      "lines": []
+    }
+  },
+  "caption": "f(x)=−3x²과 g(x)=−3(x−2)²+5는 폭이 같고 평행이동으로 포개진다.",
+  "accessibilityDescription": "f(x)와 g(x)의 두 아래로 볼록한 포물선은 같은 폭이고 서로 평행이동 관계다.",
+  "newVisualInformation": [
+    "두 실제 함수의 계수·평행이동과 교점 또는 기준점을 엔진의 독립 곡선·점 데이터로 결속한다."
+  ],
+  "sourceQuote": "이차함수의 그래프 중에서 이차함수 $y=-3x^2$의 그래프를 평행이동하여 완전히 포갤 수 있는 것은? [3점]",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "원포물선 y=−3x²",
+      "mappedTo": "graphPlan.curves[0].coefficients"
+    },
+    {
+      "id": "shifted",
+      "condition": "동일 이차계수 −3인 평행이동",
+      "mappedTo": "graphPlan.curves[1].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "평행이동 꼭짓점(2,5)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ]
+}

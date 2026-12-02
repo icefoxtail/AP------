@@ -1,0 +1,457 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "다음 그림과 같은 토너먼트 방식으로 매산고 $1$학년 축구 동아리 리그를 치르려고 한다. 결승전 전까지 왼쪽 조 $2$팀(첫 경기 후 바로 결승 진출)과 오른쪽 ",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "L1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "LW",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "-5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "RW1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "RW2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "RW",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "FINAL",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "L1",
+    "L2",
+    "LW",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "RW1",
+    "RW2",
+    "RW",
+    "FINAL"
+  ],
+  "hiddenPointNames": [
+    "L1",
+    "L2",
+    "LW",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "RW1",
+    "RW2",
+    "RW",
+    "FINAL"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "e0",
+      "refs": [
+        "L1",
+        "LW"
+      ]
+    },
+    {
+      "id": "e1",
+      "refs": [
+        "L2",
+        "LW"
+      ]
+    },
+    {
+      "id": "e2",
+      "refs": [
+        "R1",
+        "RW1"
+      ]
+    },
+    {
+      "id": "e3",
+      "refs": [
+        "R2",
+        "RW1"
+      ]
+    },
+    {
+      "id": "e4",
+      "refs": [
+        "R3",
+        "RW2"
+      ]
+    },
+    {
+      "id": "e5",
+      "refs": [
+        "R4",
+        "RW2"
+      ]
+    },
+    {
+      "id": "e6",
+      "refs": [
+        "RW1",
+        "RW"
+      ]
+    },
+    {
+      "id": "e7",
+      "refs": [
+        "RW2",
+        "RW"
+      ]
+    },
+    {
+      "id": "e8",
+      "refs": [
+        "LW",
+        "FINAL"
+      ]
+    },
+    {
+      "id": "e9",
+      "refs": [
+        "RW",
+        "FINAL"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "txt0",
+        "at": [
+          -15,
+          8.6
+        ],
+        "text": "T1"
+      },
+      {
+        "id": "txt1",
+        "at": [
+          -15,
+          6.6
+        ],
+        "text": "T2"
+      },
+      {
+        "id": "txt2",
+        "at": [
+          -15,
+          3.6
+        ],
+        "text": "T3"
+      },
+      {
+        "id": "txt3",
+        "at": [
+          -15,
+          1.6
+        ],
+        "text": "T4"
+      },
+      {
+        "id": "txt4",
+        "at": [
+          -15,
+          -2.4
+        ],
+        "text": "T5"
+      },
+      {
+        "id": "txt5",
+        "at": [
+          -15,
+          -4.4
+        ],
+        "text": "T6"
+      },
+      {
+        "id": "txt6",
+        "at": [
+          -4,
+          8.8
+        ],
+        "text": "left"
+      },
+      {
+        "id": "txt7",
+        "at": [
+          1,
+          -2
+        ],
+        "text": "right"
+      },
+      {
+        "id": "txt8",
+        "at": [
+          8,
+          3.5
+        ],
+        "text": "final"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 650,
+    "height": 480
+  },
+  "caption": "왼쪽 두 팀은 첫 경기 승자가 곧 결승으로, 오른쪽 네 팀은 두 개의 첫 경기 승자가 다음 경기를 거쳐 결승으로 향하는 비대칭 대진표이다. 대진 슬롯만 표시한다.",
+  "accessibilityDescription": "대진표에 T1과 T2가 왼쪽 조, T3부터 T6까지가 오른쪽 조로 표시되어 있다. 경기 경로에는 left, right, final 표기가 보인다.",
+  "sourceConditions": [
+    {
+      "id": "m09p0",
+      "condition": "왼쪽 두 팀이 첫 경기 후 바로 결승에 진출하는 경로",
+      "mappedTo": [
+        "mathPlan.nodes.0",
+        "mathPlan.nodes.1",
+        "mathPlan.nodes.2",
+        "displaySegments.0",
+        "displaySegments.1",
+        "displaySegments.8"
+      ]
+    },
+    {
+      "id": "m09p1",
+      "condition": "오른쪽 네 팀이 순서 구별 없는 두 쌍으로 첫 경기를 치름",
+      "mappedTo": [
+        "mathPlan.nodes.3",
+        "mathPlan.nodes.4",
+        "mathPlan.nodes.5",
+        "mathPlan.nodes.6",
+        "displaySegments.2",
+        "displaySegments.3",
+        "displaySegments.4",
+        "displaySegments.5"
+      ]
+    },
+    {
+      "id": "m09p2",
+      "condition": "오른쪽 두 승자는 한 경기를 더 거쳐 결승에 진출함",
+      "mappedTo": [
+        "displaySegments.6",
+        "displaySegments.7",
+        "displaySegments.9"
+      ]
+    },
+    {
+      "id": "m09p3",
+      "condition": "좌우 팀 이름은 정답 대진이 아니라 빈 슬롯",
+      "mappedTo": [
+        "planeMarks.textLabels.0",
+        "planeMarks.textLabels.1",
+        "planeMarks.textLabels.2",
+        "planeMarks.textLabels.3",
+        "planeMarks.textLabels.4",
+        "planeMarks.textLabels.5"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원본 이미지가 누락된 상태에서 문장에 명시된 왼쪽 1경기·오른쪽 3경기·결승으로 이어지는 분기 구조를 빈 팀 슬롯의 실제 선분 연결로 보인다.",
+    "경우의 수나 특정 팀의 선택은 표시하지 않아 문제의 답이 드러나지 않는다."
+  ]
+}

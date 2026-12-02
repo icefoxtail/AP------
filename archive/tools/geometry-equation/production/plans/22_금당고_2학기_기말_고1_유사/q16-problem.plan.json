@@ -1,0 +1,908 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "남학생 $2$명과 여학생 $2$명이 함께 독서실을 등록하려고 한다. 그림과 같이 남은 $7$개의 좌석(연속한 $3$석 $A",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A1a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1c",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A1d",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2c",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A2d",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3c",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A3d",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B1a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B1b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B1c",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B1d",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B2a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B2b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B2c",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B2d",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1c",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C1d",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C2a",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C2b",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C2c",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "20"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C2d",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A1a",
+    "A1b",
+    "A1c",
+    "A1d",
+    "A2a",
+    "A2b",
+    "A2c",
+    "A2d",
+    "A3a",
+    "A3b",
+    "A3c",
+    "A3d",
+    "B1a",
+    "B1b",
+    "B1c",
+    "B1d",
+    "B2a",
+    "B2b",
+    "B2c",
+    "B2d",
+    "C1a",
+    "C1b",
+    "C1c",
+    "C1d",
+    "C2a",
+    "C2b",
+    "C2c",
+    "C2d"
+  ],
+  "hiddenPointNames": [
+    "A1a",
+    "A1b",
+    "A1c",
+    "A1d",
+    "A2a",
+    "A2b",
+    "A2c",
+    "A2d",
+    "A3a",
+    "A3b",
+    "A3c",
+    "A3d",
+    "B1a",
+    "B1b",
+    "B1c",
+    "B1d",
+    "B2a",
+    "B2b",
+    "B2c",
+    "B2d",
+    "C1a",
+    "C1b",
+    "C1c",
+    "C1d",
+    "C2a",
+    "C2b",
+    "C2c",
+    "C2d"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {
+      "id": "e00",
+      "refs": [
+        "A1a",
+        "A1b"
+      ]
+    },
+    {
+      "id": "e01",
+      "refs": [
+        "A1b",
+        "A1c"
+      ]
+    },
+    {
+      "id": "e02",
+      "refs": [
+        "A1c",
+        "A1d"
+      ]
+    },
+    {
+      "id": "e03",
+      "refs": [
+        "A1d",
+        "A1a"
+      ]
+    },
+    {
+      "id": "e10",
+      "refs": [
+        "A2a",
+        "A2b"
+      ]
+    },
+    {
+      "id": "e11",
+      "refs": [
+        "A2b",
+        "A2c"
+      ]
+    },
+    {
+      "id": "e12",
+      "refs": [
+        "A2c",
+        "A2d"
+      ]
+    },
+    {
+      "id": "e13",
+      "refs": [
+        "A2d",
+        "A2a"
+      ]
+    },
+    {
+      "id": "e20",
+      "refs": [
+        "A3a",
+        "A3b"
+      ]
+    },
+    {
+      "id": "e21",
+      "refs": [
+        "A3b",
+        "A3c"
+      ]
+    },
+    {
+      "id": "e22",
+      "refs": [
+        "A3c",
+        "A3d"
+      ]
+    },
+    {
+      "id": "e23",
+      "refs": [
+        "A3d",
+        "A3a"
+      ]
+    },
+    {
+      "id": "e30",
+      "refs": [
+        "B1a",
+        "B1b"
+      ]
+    },
+    {
+      "id": "e31",
+      "refs": [
+        "B1b",
+        "B1c"
+      ]
+    },
+    {
+      "id": "e32",
+      "refs": [
+        "B1c",
+        "B1d"
+      ]
+    },
+    {
+      "id": "e33",
+      "refs": [
+        "B1d",
+        "B1a"
+      ]
+    },
+    {
+      "id": "e40",
+      "refs": [
+        "B2a",
+        "B2b"
+      ]
+    },
+    {
+      "id": "e41",
+      "refs": [
+        "B2b",
+        "B2c"
+      ]
+    },
+    {
+      "id": "e42",
+      "refs": [
+        "B2c",
+        "B2d"
+      ]
+    },
+    {
+      "id": "e43",
+      "refs": [
+        "B2d",
+        "B2a"
+      ]
+    },
+    {
+      "id": "e50",
+      "refs": [
+        "C1a",
+        "C1b"
+      ]
+    },
+    {
+      "id": "e51",
+      "refs": [
+        "C1b",
+        "C1c"
+      ]
+    },
+    {
+      "id": "e52",
+      "refs": [
+        "C1c",
+        "C1d"
+      ]
+    },
+    {
+      "id": "e53",
+      "refs": [
+        "C1d",
+        "C1a"
+      ]
+    },
+    {
+      "id": "e60",
+      "refs": [
+        "C2a",
+        "C2b"
+      ]
+    },
+    {
+      "id": "e61",
+      "refs": [
+        "C2b",
+        "C2c"
+      ]
+    },
+    {
+      "id": "e62",
+      "refs": [
+        "C2c",
+        "C2d"
+      ]
+    },
+    {
+      "id": "e63",
+      "refs": [
+        "C2d",
+        "C2a"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 320
+  },
+  "planeMarks": {
+    "textLabels": [
+      {
+        "id": "A1",
+        "at": [
+          1,
+          7
+        ],
+        "text": "A1"
+      },
+      {
+        "id": "A2",
+        "at": [
+          3,
+          7
+        ],
+        "text": "A2"
+      },
+      {
+        "id": "A3",
+        "at": [
+          5,
+          7
+        ],
+        "text": "A3"
+      },
+      {
+        "id": "B1",
+        "at": [
+          9,
+          7
+        ],
+        "text": "B1"
+      },
+      {
+        "id": "B2",
+        "at": [
+          11,
+          7
+        ],
+        "text": "B2"
+      },
+      {
+        "id": "C1",
+        "at": [
+          15,
+          7
+        ],
+        "text": "C1"
+      },
+      {
+        "id": "C2",
+        "at": [
+          19,
+          7
+        ],
+        "text": "C2"
+      }
+    ]
+  },
+  "caption": "연속한 A1–A2–A3 좌석 세 개, 연속한 B1–B2 두 개, 떨어진 C1과 C2 단독석을 각각 실제 칸으로 배치했다. 남녀의 선택이나 정답은 표시하지 않는다.",
+  "accessibilityDescription": "A1 A2 A3 세 칸이 맞닿아 있고 오른쪽으로 떨어진 B1 B2 두 칸이 맞닿아 있다. 그보다 더 오른쪽에 서로 떨어진 단독 C1 C2가 있다.",
+  "sourceConditions": [
+    {
+      "id": "d16p0",
+      "condition": "A1,A2,A3는 연속한 세 좌석",
+      "mappedTo": [
+        "planeMarks.textLabels.0",
+        "planeMarks.textLabels.1",
+        "planeMarks.textLabels.2",
+        "displaySegments.0",
+        "displaySegments.4",
+        "displaySegments.8"
+      ]
+    },
+    {
+      "id": "d16p1",
+      "condition": "B1,B2는 연속한 두 좌석",
+      "mappedTo": [
+        "planeMarks.textLabels.3",
+        "planeMarks.textLabels.4",
+        "displaySegments.12",
+        "displaySegments.16"
+      ]
+    },
+    {
+      "id": "d16p2",
+      "condition": "C1,C2는 서로 떨어진 각각 단독석",
+      "mappedTo": [
+        "planeMarks.textLabels.5",
+        "planeMarks.textLabels.6",
+        "displaySegments.20",
+        "displaySegments.24"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "가로 세 칸 그룹, 두 칸 그룹, 고립 한 칸씩의 실제 인접 관계를 구분할 수 있다."
+  ]
+}

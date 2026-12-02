@@ -1,0 +1,144 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "점 $P$의 $x$좌표를 $t$ ($t \\ne 0$)라 하자. (1) $t > 0$일 때: $P\\left(t, \\dfrac{9}{t}\\right)$, $Q(t, ",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      7,
+      -7,
+      7
+    ],
+    "curves": [
+      {
+        "id": "positive",
+        "kind": "RATIONAL",
+        "numerator": [
+          "9",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "1/2",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "fpos(x)"
+      },
+      {
+        "id": "negative",
+        "kind": "RATIONAL",
+        "numerator": [
+          "4",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "-1/2"
+        ],
+        "color": "BLUE",
+        "label": "fneg(x)"
+      },
+      {
+        "id": "diag",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-5",
+          "7"
+        ],
+        "color": "WARM",
+        "label": "y=-x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "sqrt(6)",
+          "y": "3*sqrt(6)/2"
+        },
+        {
+          "id": "Q",
+          "x": "sqrt(6)",
+          "y": "-sqrt(6)"
+        },
+        {
+          "id": "R",
+          "x": "-2*sqrt(6)/3",
+          "y": "-sqrt(6)"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PQ",
+          "from": "P",
+          "to": "Q"
+        },
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R"
+        },
+        {
+          "id": "RP",
+          "from": "R",
+          "to": "P"
+        }
+      ]
+    }
+  },
+  "caption": "등호 조건 |t|=√6의 양수 가지를 택하면 P=(√6,3√6/2), Q=(√6,−√6), R=(−2√6/3,−√6)로 △PQR 넓이는 25/2이다.",
+  "accessibilityDescription": "양수 가지 y=9/x와 음수 가지 y=4/x, 대각선 y=−x 위 점 Q 및 수직 PQ·수평 QR과 삼각형 닫는 변 RP가 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "b21s0",
+      "condition": "양·음 정의역별 유리함수 두 조각과 직선 y=-x",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1",
+        "graphPlan.curves.2"
+      ]
+    },
+    {
+      "id": "b21s1",
+      "condition": "최소 조건 t=√6에서의 P,Q,R 좌표",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2"
+      ]
+    },
+    {
+      "id": "b21s2",
+      "condition": "PQ 수직, QR 수평 및 삼각형 닫는 RP",
+      "mappedTo": [
+        "graphPlan.overlays.segments.0",
+        "graphPlan.overlays.segments.1",
+        "graphPlan.overlays.segments.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "극소 면적의 두 직각 변과 양·음 쌍곡선 분기를 실제 세 점의 배치로 나타낸다."
+  ]
+}

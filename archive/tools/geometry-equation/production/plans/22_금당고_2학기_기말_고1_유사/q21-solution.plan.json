@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "sourceQuote": "서술형 2. 함수 $f(x) = \\dfrac{ax - 1}{bx + c}$는 두 직선 $y = x + 1$, $y = -x",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      11,
+      -7,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-1",
+          "2"
+        ],
+        "denominator": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "11"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "vx",
+          "x": "1",
+          "label": "x=1"
+        },
+        {
+          "id": "hy",
+          "slope": "0",
+          "intercept": "2",
+          "label": "y=2"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "3"
+        }
+      ],
+      "circles": [
+        {
+          "id": "C1",
+          "center": [
+            "1+2*sqrt(2)",
+            "2+2*sqrt(2)"
+          ],
+          "radiusSquared": "6"
+        },
+        {
+          "id": "C2",
+          "center": [
+            "1+2*sqrt(2)",
+            "2-2*sqrt(2)"
+          ],
+          "radiusSquared": "10"
+        }
+      ]
+    }
+  },
+  "caption": "해설의 f(x)=2+1/(x−1)과 점근선의 교점 (1,2), 통과점 (2,3), 중심거리가 4인 두 접원의 서로 다른 중심 및 반지름 제곱 6과 10을 실제 두 원으로 표시한다.",
+  "accessibilityDescription": "쌍곡선의 중심은 (1,2)다. 그로부터 같은 거리 4에 있으나 각각 중심 (1+2√2,2+2√2), (1+2√2,2−2√2)를 갖는 반지름 √6과 √10의 원 두 개가 곡선에 각각 두 곳에서 접한다.",
+  "sourceConditions": [
+    {
+      "id": "d21s0",
+      "condition": "두 대칭축 교점이 (1,2)이고 f(2)=3",
+      "mappedTo": [
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.lines.1",
+        "graphPlan.overlays.points.0",
+        "graphPlan.curves.0"
+      ]
+    },
+    {
+      "id": "d21s1",
+      "condition": "k=4인 두 원의 중심은 (1+2√2,2±2√2)",
+      "mappedTo": [
+        "graphPlan.overlays.circles.0.center",
+        "graphPlan.overlays.circles.1.center"
+      ]
+    },
+    {
+      "id": "d21s2",
+      "condition": "두 반지름 제곱은 6,10",
+      "mappedTo": [
+        "graphPlan.overlays.circles.0.radiusSquared",
+        "graphPlan.overlays.circles.1.radiusSquared"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "중심거리는 같지만 접하는 위치에 따라 두 원의 반지름이 달라지는 쌍곡선 기하를 보여 준다."
+  ]
+}
