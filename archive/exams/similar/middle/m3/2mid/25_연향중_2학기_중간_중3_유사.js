@@ -572,12 +572,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q12-problem.plan.json",
     "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q12-solution.svg",
     "solutionImageAlt": "12번 풀이에서 도출한 길이·각도와 추가 보조선이 표시된 그림이다.",
     "solutionImageCaption": "원 O의 반지름 6, 호 AB:BC:CA=3:4:2 — 해설에서 구한 길이·각 또는 수선 및 등거리 관계",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q12-solution.plan.json",
+    "image": "assets/images/25_연향중_2학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "점 A, B, C는 원 O 위에 있고 OA는 반지름 6 cm이다. 세 호의 비는 AB:BC:CA=3:4:2이다.",
+    "imageCaption": "반지름이 6 cm인 원 O에 내접한 삼각형 ABC와 호 AB:BC:CA=3:4:2를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -929,7 +933,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_연향중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "원 O의 외부점 A에서 두 접선이 T와 T′에 닿는다. B, C를 지나 E에서 접하는 직선 BC를 표시한다. AO=13 cm, OT=5 cm이고 AT=AT′=12 cm이다.",
+    "solutionImageCaption": "원 O의 외부점 A에서 접선 AT와 AT′를 그었다. BC는 E에서 접하며 AO=13 cm, OT=5 cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_중간_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

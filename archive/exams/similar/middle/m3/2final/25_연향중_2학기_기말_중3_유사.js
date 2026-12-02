@@ -559,12 +559,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q11-problem.plan.json",
     "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q11-solution.svg",
     "solutionImageAlt": "원 O, 원 밖의 점 P, 선분 PA·PB와 현 AC·BC를 보인다. P를 꼭짓점으로 한 주어진 각도 표식과 원 위 호 BA의 표식이 표시되어 있다.",
     "solutionImageCaption": "원 O와 원 밖의 점 P에서 A·B로 이어지는 두 선분 PA·PB, 현 AC·BC를 보인다. ∠APB=40°와 호 BA의 140 표식을 함께 표시한다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q11-solution-reviewed.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q11-solution-reviewed.plan.json",
+    "image": "assets/images/25_연향중_2학기_기말_중3_유사/q11-problem.svg",
+    "imageAlt": "PA와 PB는 원 O의 접선이고 ∠APB=40°이다. 점 C는 작은 호 AB 위에 있으며 현 AC와 BC를 잇는다.",
+    "imageCaption": "원 밖의 점 P에서 원 O에 그은 두 접선 PA, PB와 작은 호 AB 위의 C를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -1044,12 +1048,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/25_연향중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q21-problem.plan.json",
     "solutionImage": "assets/images/25_연향중_2학기_기말_중3_유사/q21-solution.svg",
     "solutionImageAlt": "25_연향중_2학기_기말_중3_유사 21번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
     "solutionImageCaption": "25_연향중_2학기_기말_중3_유사 21번 해설의 보조 관계와 독립 계산으로 얻은 결론",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_2학기_기말_중3_유사/q21-solution.plan.json",
+    "image": "assets/images/25_연향중_2학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "원 O의 현 AB에서 M은 중점이고 CM은 AB에 수직이다. C, M, O는 한 직선에 놓이며 AM=BM=12 cm, CA=6√5 cm이다.",
+    "imageCaption": "원 O의 현 AB와 중점 M, 직선 C–M–O 및 수직선 CM을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 22,
