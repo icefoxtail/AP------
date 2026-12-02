@@ -998,7 +998,11 @@ window.questionBank = [
     "followupKind": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_순천고_1학기_중간_고2_대수.js#q22",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_순천고_1학기_중간_고2_대수_유사2_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_중간_고2_대수_유사2/q22-solution.plan.json",
+    "solutionImage": "assets/images/26_순천고_1학기_중간_고2_대수_유사2/q22-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 T의 꼭짓점은 2, 25이고 왼쪽 끝점은 마이너스 1, 16이다. 이 정의역에서 진수는 16 이상 25 이하이다.",
+    "solutionImageCaption": "−1≤x≤4에서 진수 T(x)=25−(x−2)²은 x=−1에서 16, x=2에서 25이다.",
+    "solutionImageSize": "full"
   },
   {
     "curriculum": "2022",

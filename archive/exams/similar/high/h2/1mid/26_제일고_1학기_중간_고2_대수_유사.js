@@ -1037,7 +1037,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_제일고_1학기_중간_고2_대수.js#q18",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_제일고_1학기_중간_고2_대수_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_제일고_1학기_중간_고2_대수_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_제일고_1학기_중간_고2_대수_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_제일고_1학기_중간_고2_대수_유사/q18-solution.svg",
+    "solutionImageAlt": "x=2의 좌우에 갈라진 대칭 로그곡선과 점선 y=2. x축의 A(1,0), B(3,0)와 윗변의 C(-7,2), D(11,2)를 잇는 사다리꼴의 네 변을 표시한다.",
+    "solutionImageCaption": "y=log_3|x-2|의 두 가지와 x=2 점근선, y=2 수평선을 그린다. A(1,0), B(3,0), C(-7,2), D(11,2)가 만든 사다리꼴의 밑변은 2와 18, 높이는 2이므로 넓이는 20이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
