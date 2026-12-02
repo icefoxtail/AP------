@@ -1,18 +1,18 @@
 {
   "schemaVersion": "experience-ledger-v1",
   "sourceArchiveFile": "archive/exams/similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사.js",
-  "sourceGitBlobSha": "5e1de3e82e24817d23f6163bad4c078f18b98baf",
+  "sourceGitBlobSha": "7db276e9cab6eb0afaf4f20fa74d4aba7e43aab7",
   "originalArchiveFile": "archive/exams/original/middle/m1/2final/26_동산중_2학기_기말_중1_기출.js",
   "originalGitBlobSha": "8e273c08ac59174639bc95ed98c70ea8dd071e0a",
   "compact4slotFile": "archive/data/item-4slot/similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사.4slot.json",
-  "compact4slotBlobSha": "2f1a037222fd672e2724037c0bcd5fd84584079d",
+  "compact4slotBlobSha": "fddaeccac6a28645f6237261f508e2e5b5ebf084",
   "approval": {
     "type": "DRAFT_SINGLE_MODEL",
     "status": "NOT_REGISTERED"
   },
   "review": {
     "status": "UNREVIEWED",
-    "note": "원본 JS와 변형 JS 전수 대응 및 정답 노출 상태 재계산; 독립 블라인드·실물 이미지 대조·공식 validator NOT_RUN. 난도 값 동일은 실질 난도 동등 승인 아님. UID는 정본 경로 해시 규칙 적용 후보, 등록 검증 별도 필요."
+    "note": "발문·보기 분리 재계산 및 원본 JS/해설 비교. 이전 답안 노출 이력으로 독립 블라인드 승인 아님. q3/22/23 사고 구조 보완. q19/20/21/24 시각 자료 읽기 부담 차이 잔존. 공식 native 검사는 미완료."
   },
   "items": [
     {
@@ -56,15 +56,15 @@
       "sourceQuestionUid": "qid_v1_12937d037555d75d8741588de8a54955a9c21433d66b76fce71f6760d1539ba2",
       "variationType": "EXAM_FOLLOWUP",
       "experienceType": "CONFIRMATION",
-      "variationAxis": "복합 도형의 영역 차를 직각 부채꼴과 활꼴의 차로 변형",
-      "decisiveMethod": "부채꼴4π, 직각삼각형8, 차16−4π",
+      "variationAxis": "겹치는 두 도형의 공통부분에서 두 비공통부분의 합을 빼도록 목표 변경",
+      "decisiveMethod": "직각으로 45도 결정, 두 넓이 8π 동일, 각각의 비공통 4π−8, 공통 4π+8, 차24−4π",
       "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
       "rpmPrimaryRecordId": "M1-RPM-206",
       "sourceDifficultyBucket": 4,
       "difficultyBucket": 4,
       "reviewStatus": "UNREVIEWED",
-      "evidenceDebt": "원본 겹침 관계 추론 대비 단순화 가능"
+      "evidenceDebt": "원본의 결정적 사고 복원; 원본 실물 PNG 대조 및 별도 블라인드 검수 NOT_RUN"
     },
     {
       "ordinal": 4,
@@ -379,15 +379,15 @@
       "sourceQuestionUid": "qid_v1_fa833a2d2f4637b713e9c375a6a46f4159599bc97649205163d3e6a1c8c718f2",
       "variationType": "EXAM_FOLLOWUP",
       "experienceType": "CONFIRMATION",
-      "variationAxis": "환형 부채꼴의 각·두 반지름·두 직선 조건 변경",
-      "decisiveMethod": "두 호21π/2, 직선8",
+      "variationAxis": "남긴 각과 잘라 낸 각을 3x:5x 조건으로 제시",
+      "decisiveMethod": "8x=360, 남긴 각135°, 두 호 합21π/2와 직선8",
       "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
       "templateKey": "TPL_M1_CIRCLE_COMPOSITE_ARC_PERIMETER",
       "rpmPrimaryRecordId": "M1-RPM-205",
       "sourceDifficultyBucket": 3,
       "difficultyBucket": 3,
       "reviewStatus": "UNREVIEWED",
-      "evidenceDebt": "원본 각도 추론 대비 중심각 조건 제시로 부담 감소 가능"
+      "evidenceDebt": "원본의 결정적 사고 복원; 원본 실물 PNG 대조 및 별도 블라인드 검수 NOT_RUN"
     },
     {
       "ordinal": 23,
@@ -396,15 +396,15 @@
       "sourceQuestionUid": "qid_v1_d48bac1858dfc0b350a857b73aae601eed1d0b1b902ebec96afc302bafca6e52",
       "variationType": "EXAM_FOLLOWUP",
       "experienceType": "CONFIRMATION",
-      "variationAxis": "회전으로 얻는 원뿔대의 조건을 큰 원뿔과 작은 원뿔로 표현",
-      "decisiveMethod": "겉넓이120π+90π=210π, 부피324π−12π=312π",
+      "variationAxis": "직각사다리꼴의 변 길이 및 연장 길이로 원뿔대 회전 조건 재설계",
+      "decisiveMethod": "큰 원뿔 높이12, 모선15, 작은 원뿔 높이4, 모선5; 겉넓이210π, 부피312π",
       "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
       "templateKey": "TPL_M1_SOLID_FIGURE_MEASURE_FRUSTUM",
       "rpmPrimaryRecordId": "M1-RPM-219",
       "sourceDifficultyBucket": 4,
       "difficultyBucket": 4,
       "reviewStatus": "UNREVIEWED",
-      "evidenceDebt": "원본 회전 도형 추론 대비 치수 직접 제시 가능; TPL은 겉넓이 중심, 부피는 추가 결정 단계"
+      "evidenceDebt": "원본의 결정적 사고 복원; 원본 실물 PNG 대조 및 별도 블라인드 검수 NOT_RUN"
     },
     {
       "ordinal": 24,
