@@ -1,0 +1,159 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -1,
+      7
+    ],
+    "curves": [
+      {
+        "id": "L",
+        "kind": "LINE",
+        "coefficients": [
+          "13/4",
+          "-3/4"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "color": "BLUE",
+        "label": "y=(13-3*x)/4"
+      },
+      {
+        "id": "L1",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-3/4"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=(8-3*x)/4"
+      },
+      {
+        "id": "L2",
+        "kind": "LINE",
+        "coefficients": [
+          "9/2",
+          "-3/4"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "style": "DASHED",
+        "color": "WARM",
+        "label": "y=(18-3*x)/4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "y": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "P2",
+          "x": "1",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "P3",
+          "x": "2",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "P4",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "P5",
+          "x": "2",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "P6",
+          "x": "3",
+          "y": "1",
+          "unnamed": true
+        },
+        {
+          "id": "P7",
+          "x": "3",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "P8",
+          "x": "4",
+          "y": "1",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "중심 (a,b)의 정수 후보는 직선 3a+4b=13에서 거리 1 이하인 두 평행 경계 사이의 점 8개이다. 경계도 포함한다.",
+  "accessibilityDescription": "가운데 직선과 두 평행 경계, 그 사이에서 주사위 눈 조건을 만족하는 여덟 정수 좌표를 점으로 표시한다. 축 눈금은 중심 좌표 a,b로 읽는다.",
+  "sourceQuote": "원의 중심에서 직선까지의 거리가",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원 중심 (a,b)의 직선까지 거리는 |3a+4b-13|/5이다.",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "거리≤1은 8≤3a+4b≤18과 동치이다.",
+      "mappedTo": [
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.curves[2].coefficients"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "a,b는 1부터 6까지의 정수이며 해당 점 8개만 표시한다.",
+      "mappedTo": [
+        "graphPlan.axisTickValues",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "거리 부등식이 두 평행선 사이의 정수 중심 후보를 고르는 문제라는 것을 보여 준다. 원 전체가 아니라 가능한 중심들의 그림이다."
+  ]
+}
