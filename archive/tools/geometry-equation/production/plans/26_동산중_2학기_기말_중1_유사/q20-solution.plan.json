@@ -4,56 +4,63 @@
     "kind": "FREQUENCY_POLYGON",
     "boundaries": [
       "10",
-      "14",
-      "18",
-      "22",
-      "26",
-      "30"
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70"
     ],
     "series": [
       {
-        "name": "기록",
+        "name": "거리",
         "frequencies": [
-          3,
-          8,
-          11,
           6,
-          2
+          9,
+          12,
+          7,
+          5,
+          1
         ]
       }
     ],
-    "xTitle": "기록(초)",
+    "xTitle": "거리(m)",
     "yTitle": "도수(명)",
     "grid": true,
     "showEndValues": true,
-    "showValues": true
+    "showValues": true,
+    "classSums": [
+      {
+        "from": 0,
+        "to": 2,
+        "label": "27",
+        "unit": "명"
+      }
+    ]
   },
-  "caption": "각 계급의 도수와 양 끝 점",
-  "accessibilityDescription": "각 꼭짓점에 도수 값을 표시하고 양 끝의 0도 표시한다.",
+  "caption": "40m 미만인 세 계급의 도수",
+  "accessibilityDescription": "처음 세 계급의 도수 6,9,12와 합 27을 구분하여 보여 준다.",
   "sourceConditions": [
     {
-      "id": "midpoints",
-      "condition": "계급값 간격 4초",
+      "id": "classes",
+      "condition": "계급의 경계",
       "mappedTo": "chart.boundaries",
-      "sourceQuote": "계급값 12, 16, 20, 24, 28초"
+      "sourceQuote": "계급의 경계는 10, 20, 30, 40, 50, 60, 70m이다."
     },
     {
       "id": "counts",
-      "condition": "도수 및 양 끝 점",
-      "mappedTo": [
-        "chart.series[0].frequencies",
-        "chart.showEndValues"
-      ],
-      "sourceQuote": "도수가 각각 3, 8, 11, 6, 2명이다."
+      "condition": "원본 PNG에서 읽은 도수",
+      "mappedTo": "chart.series[0].frequencies",
+      "sourceQuote": "왼쪽부터 도수는 6, 9, 12, 7, 5, 1명이다."
     },
     {
       "id": "sum",
-      "condition": "다섯 도수의 합을 읽는 근거",
-      "mappedTo": "chart.showValues",
-      "sourceQuote": "전체 학생 수는 3+8+11+6+2=30명이다."
+      "condition": "40m 미만 누적 도수",
+      "mappedTo": "chart.classSums[0]",
+      "sourceQuote": "40m 미만은 처음 세 계급이므로"
     }
   ],
   "newVisualInformation": [
-    "다섯 실제 계급의 도수와 양 끝 0을 함께 읽을 수 있다."
+    "처음 세 계급의 합 27을 괄호로 표시하고 실제 계급과 양 끝점을 구별한다."
   ]
 }
