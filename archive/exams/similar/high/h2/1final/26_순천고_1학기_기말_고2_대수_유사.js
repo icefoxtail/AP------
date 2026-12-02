@@ -994,7 +994,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-101",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_순천고_1학기_기말_고2_대수_유사/q22-solution.svg",
+    "solutionImageAlt": "0부터 3π까지 사인곡선과 y=1/2, y=-1 직선을 함께 보여 주며 두 구간과 고립해 한 점을 구분한다.",
+    "solutionImageCaption": "해는 [π/6,5π/6] ∪ {3π/2} ∪ [13π/6,17π/6]이다. y=1/2와 y=−1의 교점을 그래프에서 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_순천고_1학기_기말_고2_대수_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

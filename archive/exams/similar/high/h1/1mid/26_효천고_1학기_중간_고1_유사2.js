@@ -369,7 +369,12 @@ window.questionBank = [
     ],
     "answer": "⑤",
     "solution": "두 식을 연립하면 $x^2-8x+7-k=0$이다.\n그래프가 접할 때 교점의 $x$좌표는 하나이므로 판별식이 $0$이다.\n$D=(-8)^2-4(7-k)=36+4k=0$에서 $k=-9$이다. 정답은 ⑤이다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q9-solution.svg",
+    "solutionImageAlt": "파란 포물선의 꼭짓점 V와 주황색 직선이 만나는 유일한 접점 T를 표시한 좌표평면이다.",
+    "solutionImageCaption": "포물선 y=x²−6x+7과 직선 y=2x−9가 T(4,−1)에서 접하고, 포물선의 꼭짓점은 V(3,−2)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -706,7 +711,12 @@ window.questionBank = [
     ],
     "answer": "①",
     "solution": "꼭짓점은 $(1,1)$이다. 최솟값 $5$는 꼭짓점의 함수값보다 크므로 구간은 꼭짓점을 포함하지 않는다.\n구간이 꼭짓점 오른쪽에 있을 때 최솟값은 왼쪽 끝 $x=k$에서 갖는다. $(k-1)^2+1=5$와 $k>1$에서 $k=3$이다. 오른쪽 끝 $6$에서의 값은 $f(6)=26$으로 조건에 맞는다.\n구간이 꼭짓점 왼쪽에 있을 때 최솟값은 오른쪽 끝 $x=k+3$에서 갖는다. $(k+2)^2+1=5$와 $k+3<1$에서 $k=-4$이다. 왼쪽 끝에서 $f(-4)=26$으로 조건에 맞는다.\n두 경우 외에는 없으므로 모든 $k$의 곱은 $3\\times(-4)=-12$이다. 정답은 ①이다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q17-solution.svg",
+    "solutionImageAlt": "꼭짓점 V를 사이에 두고 포물선의 왼쪽과 오른쪽에 길이가 각각 3인 두 닫힌 구간을 다른 색으로 강조하고, 양 끝의 함수값 5와 26을 표시한다.",
+    "solutionImageCaption": "f(x)=(x−1)²+1에서 왼쪽 구간 [−4,−1]과 오른쪽 구간 [3,6]의 양 끝 높이는 각각 26과 5이며, 두 구간은 꼭짓점 V(1,1)을 피한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q17-solution.plan.json"
   },
   {
     "id": 18,

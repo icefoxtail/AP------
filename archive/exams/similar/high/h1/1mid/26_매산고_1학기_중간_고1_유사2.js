@@ -545,7 +545,12 @@ window.questionBank = [
       "variationType": "EXAM_FOLLOWUP",
       "createdAt": "2026-11-25",
       "createdAtSource": "GPT direct authored"
-    }
+    },
+    "solutionImage": "assets/images/26_매산고_1학기_중간_고1_유사2/q11-solution.svg",
+    "solutionImageAlt": "한 직선 y=2x+2에 서로 다른 두 포물선이 각각 접한다. k=0인 포물선의 접점은 (2,6), k=8인 포물선의 접점은 (-2,-2)이다.",
+    "solutionImageCaption": "해설: k=0에서 (2,6), k=8에서 (-2,-2)를 접점으로 갖는 두 포물선과 같은 직선 y=2x+2를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_중간_고1_유사2/q11-solution.plan.json"
   },
   {
     "id": 12,
