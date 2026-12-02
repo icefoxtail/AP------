@@ -271,7 +271,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_가람중_1학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q06-problem.plan.json",
+    "image": "assets/images/16_가람중_1학기_기말_중3_유사/q6-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점 V가 제2사분면에 있다.",
+    "imageCaption": "위로 열린 포물선의 꼭짓점 V는 y축 왼쪽, x축 위쪽에 있다.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -959,7 +963,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_가람중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q22-problem.plan.json",
+    "image": "assets/images/16_가람중_1학기_기말_중3_유사/q22-problem.svg",
+    "imageAlt": "위로 열린 포물선의 꼭짓점 V는 (1,-2)이고 y축과 B(0,1)에서 만난다.",
+    "imageCaption": "꼭짓점 (1,-2)과 y절편 (0,1)을 지나는 포물선을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 23,

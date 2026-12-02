@@ -414,7 +414,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q09-problem.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q9-problem.svg",
+    "imageAlt": "기울기 3/4, y절편 3인 직선 위의 P와 수선의 발 A, y축 점 B 및 원점 O가 사다리꼴을 이룬다. P의 미지 좌표는 표시하지 않는다.",
+    "imageCaption": "주어진 직선 위의 P와 x축의 A, y절편 B로 만든 사다리꼴 PBOA.",
+    "imageSize": "full"
   },
   {
     "id": 10,
@@ -1050,12 +1054,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q22-problem.plan.json",
     "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q22-solution.svg",
     "solutionImageAlt": "t=3에서 P(3,-2), Q(9/2,-2), 수평거리 PQ=3/2로 최소가 된다.",
     "solutionImageCaption": "최소 수평거리 PQ와 Q(9/2,-2).",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q22-solution.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q22-problem.svg",
+    "imageAlt": "포물선 y=x²-4x+1 위의 점 P와 직선 y=2x-11 위의 점 Q가 같은 높이에 있고, 선분 PQ는 수평이다.",
+    "imageCaption": "포물선 위의 점 P와 직선 위의 점 Q를 같은 높이의 수평 선분으로 이은 그림이다.",
+    "imageSize": "full"
   },
   {
     "id": 23,
@@ -1104,12 +1112,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q23-solution.svg",
     "solutionImageAlt": "넓이 S(x)=-3x²+18x는 x=3에서 27로 최대가 되며 이때 가로=9, 세로=3이다.",
     "solutionImageCaption": "직사각형 넓이 함수 S(x)의 최고점.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q23-solution.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "삼각형 ABC의 밑변 BC 위에 H가 있고 AH는 BC에 수직이다. AH=6, BH=12, CH=6이며 삼각형 안에 직사각형 PQRS가 놓여 있다.",
+    "imageCaption": "삼각형 ABC 안에 직사각형 PQRS가 있다. AH⊥BC이고 AH=6, BH=12, CH=6이다.",
+    "imageSize": "full"
   },
   {
     "id": 24,
