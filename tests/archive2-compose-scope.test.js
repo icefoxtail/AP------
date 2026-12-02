@@ -1931,3 +1931,55 @@ test('세부 조건(개념·유형·풀이)을 실제로 고른 경우도 조건
   assert.ok(filters.scopeQuestionUids.includes(record.questionUid), 'the selection travels as the scope UID list');
   assert.equal(core.matches(record, filters, { canonicalAuthority: catalog.canonicalAuthority }), true, 'the server replay accepts the saved question');
 });
+
+test('saved-paper revision follows the original UIDs after Q7/Q8 trade places and Q7 is corrected', async () => {
+  const { projectExplicitQuestionIdentities } = await import('../archive/tools/intelligence/sync-question-identity-map-v1.mjs');
+  const file = 'similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사.js';
+  const rows = catalog.records.filter(row => row.sourceFile === file).sort((a, b) => a.sourceOrdinal - b.sourceOrdinal);
+  const original = archiveSource.evaluate(read('exams/' + file), file);
+  assert.equal(rows.length, original.length);
+  const questions = original.map((question, i) => ({ ...question, questionUid: rows[i].questionUid }));
+  const savedRows = [rows[6], rows[7]];
+  const uids = savedRows.map(row => row.questionUid);
+  const paper = {
+    id: '00000000-0000-4000-8000-000000000708',
+    snapshot_hash: 'a'.repeat(64),
+    snapshot: {
+      meta: { title: 'UID 재배열 검증', questionUids: uids },
+      questions: savedRows.map(row => ({
+        questionUid: row.questionUid, sourceFingerprint: row.sourceFingerprint,
+        sourceArchiveFile: file, sourceOrdinal: row.sourceOrdinal
+      })),
+      selectionFilters: { sourceFiles: [file], scopeQuestionUids: uids }
+    }
+  };
+  const revisedSolution = questions[6].solution + '\n계산 결과를 원래 식에 대입해 확인한다.';
+  [questions[6], questions[7]] = [questions[7], questions[6]];
+  questions[6] = { ...questions[6], id: 7 };
+  questions[7] = { ...questions[7], id: 8, solution: revisedSolution };
+
+  const byUid = new Map(rows.map(row => [row.questionUid, row]));
+  const identities = projectExplicitQuestionIdentities(file, questions, rows);
+  const newRecords = identities.map(identity => ({
+    ...byUid.get(identity.questionUid), sourceOrdinal: identity.sourceOrdinal,
+    sourceQuestionNo: identity.sourceQuestionNo, sourceFingerprint: identity.sourceFingerprint
+  }));
+  const js = 'window.questionBank=' + JSON.stringify(questions) + ';';
+  const data = { ...catalog, records: newRecords, sourceHashes: [[file, await archiveSource.digest(js)]],
+    canonicalAuthority: { ...catalog.canonicalAuthority,
+      identityByUid: Object.fromEntries(identities.map(row => [row.questionUid, { ...row, status: 'VERIFIED' }])) }
+  };
+  const { w } = harness(data);
+  w.applySavedPaperRevision(paper);
+  assert.deepEqual(plain(w.state.selected.map(row => row.questionUid)), uids);
+  assert.deepEqual(plain(w.state.selected.map(row => row.sourceOrdinal)), [8, 7]);
+  const restored = await archiveSource.restore(w.state.selected, data, {
+    baseUrl: 'https://uid-reorder.test/archive/', fetcher: async () => ({ ok: true, text: async () => js })
+  });
+  assert.deepEqual(restored.map(row => row.questionUid), uids);
+  assert.equal(restored[0].content, original[6].content);
+  assert.equal(restored[0].solution, revisedSolution);
+  assert.equal(restored[1].content, original[7].content);
+  assert.equal(restored[1].solution, original[7].solution);
+  assert.deepEqual(paper.snapshot.questions.map(row => row.sourceOrdinal), [7, 8]);
+});

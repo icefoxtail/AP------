@@ -128,6 +128,9 @@ function main() {
   const currentIdentityRaw = fs.readFileSync(outputPath, 'utf8');
   const currentIdentity = JSON.parse(currentIdentityRaw);
   const { raw: headIdentityRaw, value: headIdentity } = readHeadIdentity();
+  if ([currentIdentity, headIdentity].some(map => map.explicitSourceFiles?.length || map.retiredExplicitQuestionUids?.length)) {
+    throw new Error('cannot fingerprint-migrate an identity map with enrolled UID sources; use sync-question-identity-map-v1.mjs');
+  }
   const currentQuestions = readCurrentQuestions(currentIdentity);
   const headQuestionCache = new Map();
   const oldBySourceAndContent = new Map();
