@@ -8,15 +8,15 @@
 
 | 번호 | 문제 P 판정 | 해설 S 판정 | 원시 조건에서 독립 검산·구조 판정 |
 |---|---|---|---|
-| q01 | KEEP | PLAN_PENDING | AD=15 → AG=10, GD=5 → 2AG+GD=25; 해설 중선 2:1 시각화 필요 |
+| q01 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | AD=15 → AG=10, GD=5 → 2AG+GD=25; 해설 중선 2:1 시각화 필요 |
 | q02 | KEEP | EXEMPT | 17²−15²=64 → x=8; 기존 직각삼각형으로 충분 |
 | q03 | EXEMPT | EXEMPT | ①②③⑤ 피타고라스 성립, ④ 8²+15²=289≠18²=324 |
-| q04 | KEEP | PLAN_PENDING | 밑변 차 5, 높이 12, 둘레 13+13+12+8=46; 해설 수선 발 H 필요 |
-| q05 | KEEP | PLAN_PENDING | GBC=ABC/3, G′BD=GBC/6=ABC/18=4, AGC=24; 이중 무게중심의 넓이 분할 |
+| q04 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | 밑변 차 5, 높이 12, 둘레 13+13+12+8=46; 해설 수선 발 H 필요 |
+| q05 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | GBC=ABC/3, G′BD=GBC/6=ABC/18=4, AGC=24; 이중 무게중심의 넓이 분할 |
 | q06 | EXEMPT | EXEMPT | 13이 빗변이면 x²=25, x가 빗변이면 x²=313, 차 288 |
-| q07 | KEEP | PLAN_PENDING | 두 합동 직각삼각형의 빗변 13, ∠ACE=90° → 169/2; 대응 도형 전개 도움 |
-| q08 | KEEP | PLAN_PENDING | GD=4 → AD=12=외접 반지름, 넓이=144π |
-| q09 | KEEP | PLAN_PENDING | r=h/3 및 r=S/s → BC=(15+9)/2=12, DE=2BC/3=8; 내심·무게중심 동높이 |
+| q07 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | 두 합동 직각삼각형의 빗변 13, ∠ACE=90° → 169/2; 대응 도형 전개 도움 |
+| q08 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | GD=4 → AD=12=외접 반지름, 넓이=144π |
+| q09 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | r=h/3 및 r=S/s → BC=(15+9)/2=12, DE=2BC/3=8; 내심·무게중심 동높이 |
 | q10 | EXEMPT | EXEMPT | 1부터 15까지 홀수는 8개 |
 | q11 | EXEMPT | EXEMPT | 서로 다른 학년에서 대표 1명: 5+6=11 |
 | q12 | KEEP_ABSTRACT | SOURCE_CONDITION_DEBT | 3×5=15는 경로 연결·반복 방문 없음이 전제; 기존 SVG는 3가지→5가지 추상 대응도이고 교차·중복 제한을 검증할 도로망 없음 |
@@ -26,12 +26,12 @@
 | q16 | EXEMPT | EXEMPT | 볼펜 15자루 중 검정 6·초록 0 → 2/5 |
 | q17 | EXEMPT | EXEMPT | 서로 다른 두 주머니 4/10×5/8=1/4 |
 | q18 | EXEMPT | EXEMPT | 복원추출 여사건 1−(3/4)²=7/16 |
-| q19 | MISMATCH_EXISTING | PLAN | 정오각형 A→D는 시계 3칸; 두 눈 합 3(2가지)·8(5가지) → 7/36. 기존 그림은 A,B,C,D 네 원소 대응도: E·오각형·순환 이동이 없다 |
+| q19 | MISMATCH_EXISTING / PLAN_WRITTEN (교체 NOT_RUN) | PLAN | 정오각형 A→D는 시계 3칸; 두 눈 합 3(2가지)·8(5가지) → 7/36. 기존 그림은 A,B,C,D 네 원소 대응도: E·오각형·순환 이동이 없다 |
 | q20 | EXEMPT | PLAN | x+y≤6, |x−y|≤1인 (x,y) 7개 → 7/36 |
-| q21 | KEEP | PLAN_PENDING | 두 정사각형의 변 7·8, BE=15·EF=8 → BF=17; 해설 빗변 보조선 |
+| q21 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | 두 정사각형의 변 7·8, BE=15·EF=8 → BF=17; 해설 빗변 보조선 |
 | q22 | EXEMPT | EXEMPT | 포도맛 0개이므로 q=0, pq=0 |
 | q23 | EXEMPT | EXEMPT | 서로 다른 두 카드 조합 15개; 큰 수 짝수 2·4·6별 1+3+5=9 → 3/5 |
-| q24 | KEEP | PLAN_PENDING | 넓이48·밑변16 → 높이6, 반밑변8, 같은 변 AB=10; 해설 수선 |
+| q24 | KEEP | PLAN_WRITTEN (공식 검사 NOT_RUN) | 넓이48·밑변16 → 높이6, 반밑변8, 같은 변 AB=10; 해설 수선 |
 
 ## 공식 제작용 plan과 이후 조치
 
@@ -41,3 +41,18 @@
 - `PLAN_PENDING` 각 S축은 현재 JS의 결정적 기하 관계로 별도 작성·공식 shallow/full lint가 필요하다. 이번 실행에서는 로컬 executor 연결 중단 때문에 그 단계가 미완료이고 출고 완료로 보고하지 않는다.
 - 문제 그림 오류·조건 부족은 기존 JS/SVG를 이번 범위에서 조용히 교체하지 않고 위 표에 남겼다. 해결은 해당 문항의 최소 수정 프로토콜 소유자에게 연결한다.
 - PLAN_ONLY 경계: 실제 렌더, 렌더 복구, 신규 SVG/PNG, 학생 PC·390px·A4·인쇄, 픽셀 패리티 및 게시·등록·배포는 모두 **NOT_RUN**.
+
+
+### 2026-12-02 — 지정 2시험지 전체 plan 후보 작성 완료 (Draft)
+- q01-S: `780f270bafad1b80809c0da9e4d53958e7d394f4`
+- q04-S: `7900d05e95d0589da173639d3de1d486bb41defa`
+- q05-S: `3c88bb61c753a3622e52c69f4f6aa29a15510b5e`
+- q07-S: `a7325c3228d2a381750686d21a572ca0a2b2477f`
+- q08-S: `6666116279e2a6bd4836d12b7d97605e3aaf0498`
+- q09-S: `e4098a382e998d0bf65c38f475a8196be8b61d7c`
+- q21-S: `e15b8ee1a883927bb56793c10a70b7945b12aae5`
+- q24-S: `b715342fd0c8411a4d0f93016a035ffd69c7f290`
+- q19-P: `c12459f96b4d7377b76b026e37cd71907dc6b696` — 시계 방향 정오각형의 5꼭짓점, 모든 변 길이 1, 이동 방향만 표시. 기존 잘못된 SVG 및 연결 변경은 NOT_RUN.
+- 기존 통계 plan 3개 시작 HEAD와 최종 blob 일치. 원격 JSON 12/12 파싱, 원문 인용 28/28, 실재 매핑 73/73, 신규 독립 수학 수치 74/74. 신규 후보 9/9 작성. 남은 일반 PLAN_PENDING 0.
+- 현행 AUTHOR_GUIDE blob `20ffcaf22119e78134ba6cd307d3a0351afd8637` 기준 §3-8/3-9. 공식 shallow/full lint·관련 비렌더 테스트·정규 git diff·실제 출력 패리티 NOT_RUN. 기존 전체 45문항 독립 수학 감사 계승, 이번 신규 45문항 독립 전수 풀이 검산이라고 주장하지 않는다.
+- 기존 원문·조건 근거 부채 유지: q12-S 반복 방문 조건, q19-P 기존 자산 불일치(복원 plan 작성). JS/엔진/기존 SVG/PNG 변경 없음. 전체 열린 PR 전수 충돌 최신 재검증은 미완료, #956 EVIDENCE_DEBT 유지.
