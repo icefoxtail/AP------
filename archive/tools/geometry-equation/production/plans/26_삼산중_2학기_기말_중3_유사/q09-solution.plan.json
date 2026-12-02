@@ -1,0 +1,51 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      4,
+      6,
+      6,
+      8,
+      8,
+      10,
+      10,
+      12
+    ],
+    "xTitle": "기록",
+    "marks": {
+      "highlight": [
+        {
+          "value": 6,
+          "color": "BLUE"
+        },
+        {
+          "value": 8,
+          "color": "BLUE"
+        },
+        {
+          "value": 10,
+          "color": "BLUE"
+        }
+      ],
+      "meanLine": {
+        "value": "8"
+      }
+    }
+  },
+  "caption": "같은 빈도의 세 값",
+  "accessibilityDescription": "같은 빈도의 세 값",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "같은 빈도의 세 값",
+      "mappedTo": [
+        "chart"
+      ],
+      "sourceQuote": "전체 자료의 최빈값"
+    }
+  ],
+  "newVisualInformation": [
+    "추가 후 세 값의 같은 빈도를 표시한다."
+  ]
+}

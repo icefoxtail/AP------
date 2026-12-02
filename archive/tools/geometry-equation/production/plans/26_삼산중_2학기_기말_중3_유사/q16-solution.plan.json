@@ -1,0 +1,118 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "A"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "points": [
+            {
+              "x": 1,
+              "y": 7
+            },
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 3,
+              "y": 6
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 5,
+              "y": 2
+            }
+          ],
+          "xRange": [
+            0,
+            8
+          ],
+          "yRange": [
+            0,
+            8
+          ],
+          "xStep": 1,
+          "yStep": 1,
+          "xTitle": "x",
+          "yTitle": "y",
+          "grid": true,
+          "trendArrow": {
+            "direction": "DOWN"
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "B"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "points": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 7
+            }
+          ],
+          "xRange": [
+            0,
+            8
+          ],
+          "yRange": [
+            0,
+            8
+          ],
+          "xStep": 1,
+          "yStep": 1,
+          "xTitle": "x",
+          "yTitle": "y",
+          "grid": true,
+          "trendArrow": {
+            "direction": "UP"
+          }
+        }
+      }
+    }
+  ],
+  "caption": "상반된 상관관계",
+  "accessibilityDescription": "상반된 상관관계",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "상반된 상관관계",
+      "mappedTo": [
+        "panels"
+      ],
+      "sourceQuote": "두 종류의 자료를 조사하여"
+    }
+  ],
+  "newVisualInformation": [
+    "감소와 증가의 경향을 구분한다."
+  ]
+}

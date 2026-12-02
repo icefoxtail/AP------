@@ -1,0 +1,74 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "수정 전"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "DOT_PLOT",
+          "values": [
+            6,
+            7,
+            8,
+            8,
+            9,
+            10
+          ],
+          "xTitle": "기록",
+          "marks": {
+            "medianLine": {
+              "value": "8"
+            }
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "수정 후"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "DOT_PLOT",
+          "values": [
+            6,
+            7,
+            8,
+            8,
+            9,
+            52
+          ],
+          "xTitle": "기록",
+          "marks": {
+            "medianLine": {
+              "value": "8"
+            }
+          },
+          "axisBreak": {
+            "from": 10,
+            "to": 52
+          }
+        }
+      }
+    }
+  ],
+  "caption": "수정 전후의 가운데 위치",
+  "accessibilityDescription": "수정 전후의 가운데 위치",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "수정 전후의 가운데 위치",
+      "mappedTo": [
+        "panels"
+      ],
+      "sourceQuote": "수정 전후의 평균과 중앙값"
+    }
+  ],
+  "newVisualInformation": [
+    "극단값과 무관하게 중앙 두 자료가 같은 것을 보여 준다."
+  ]
+}
