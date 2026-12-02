@@ -653,7 +653,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 직각이등변삼각형의 AC 삼등분점 D와 각 DBC=x",
     "solutionImageCaption": "해설: 직각이등변삼각형의 AC 삼등분점 D와 각 DBC=x",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_동산중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "∠C=90°이고 AC=BC인 삼각형 ABC, AC의 C 쪽 삼등분점 D, 구할 각 ∠DBC=x를 표시한다.",
+    "imageCaption": "직각이등변삼각형 ABC에서 D는 AC를 3등분할 때 C에 가까운 점이고 ∠DBC=x이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_중간_중3_유사/q14-problem.plan.json"
   },
   {
     "id": 15,
@@ -851,7 +856,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q18-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에서 BC=6cm, tan B=5/3에 대응하는 변의 비",
     "solutionImageCaption": "해설: 직각삼각형 ABC에서 BC=6cm, tan B=5/3에 대응하는 변의 비",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_동산중_2학기_중간_중3_유사/q18-problem.svg",
+    "imageAlt": "∠C=90°인 삼각형 ABC에서 주어진 tan B=5/3과 BC=6cm를 표시한다.",
+    "imageCaption": "직각삼각형 ABC에서 tan B=5/3, BC=6cm를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_중간_중3_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -954,7 +964,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 직각삼각형 ABC에서 각 B=30도, AB=12, A의 이등분선 AD",
     "solutionImageCaption": "해설: 직각삼각형 ABC에서 각 B=30도, AB=12, A의 이등분선 AD",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_동산중_2학기_중간_중3_유사/q20-problem.svg",
+    "imageAlt": "∠C=90°인 삼각형 ABC에서 주어진 ∠B=30°, AB=12와 ∠A의 이등분선 AD를 나타낸다.",
+    "imageCaption": "직각삼각형 ABC에서 ∠B=30°, AB=12이고 AD는 ∠A의 이등분선이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_중간_중3_유사/q20-problem.plan.json"
   },
   {
     "id": 21,
@@ -1106,7 +1121,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_동산중_2학기_중간_중3_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 해설 도형: 포물선 위의 A(0,2), 꼭짓점 B(4,10)과 수선의 발 C(4,0)가 이루는 사다리꼴 OABC",
     "solutionImageCaption": "해설: 포물선 위의 A(0,2), 꼭짓점 B(4,10)과 수선의 발 C(4,0)가 이루는 사다리꼴 OABC",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_동산중_2학기_중간_중3_유사/q23-problem.svg",
+    "imageAlt": "포물선과 원점 O, y절편 A, 꼭짓점 B, 수선의 발 C를 표시한다.",
+    "imageCaption": "이차함수 그래프와 점 O, A, B, C가 이루는 사각형 OABC를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_동산중_2학기_중간_중3_유사/q23-problem.plan.json"
   },
   {
     "id": 24,

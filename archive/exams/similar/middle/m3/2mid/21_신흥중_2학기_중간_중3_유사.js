@@ -203,7 +203,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "해설: 실제 3차원 정육면체 모델의 AG 공간 대각선과 GE 밑면 대각선",
+    "solutionImageCaption": "해설 도식: 실제 3차원 정육면체 모델의 AG 공간 대각선과 GE 밑면 대각선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_2학기_중간_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
