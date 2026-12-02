@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      9,
+      -5,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "label": "y=x/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1/4"
+        ],
+        "domain": [
+          "-3",
+          "9"
+        ],
+        "label": "y=x/4-3",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "아래로 3만큼 평행이동",
+  "accessibilityDescription": "x=4에서 이동 전 높이 1, 이동 후 높이 -2로 3만큼 감소한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이동 전후 두 그래프",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "평행이동한 식은 $y=ax-3$이다.  \n이 그래프가 점 $("
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점과 이동량",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "-2 = 4a-3 \\implies 4a=1 \\implies a"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 x에서 수직 거리 3을 표시한다."
+  ]
+}
