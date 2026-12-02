@@ -25,8 +25,32 @@
   "accessibilityDescription": "파란색 감소함수 f는 (3,3)에서 직선에서 아래로 휘는 포물선으로 이어진다. 따뜻한 색의 역함수 g는 점선 y=x에 대해 대칭이며 A(0,6), B(3,3), C(6,0)에서 f와 만난다.",
   "newVisualInformation": ["f(x)=-x+6 (x<3)와 f(x)=-x^2/3+2x (x>=3)의 구간별 곡선", "역함수의 y=x 대칭 두 가지", "교점 (0,6), (3,3), (6,0)", "축으로 이어지는 점선 가이드"],
   "sourceConditions": [
-    {"id": "c1", "condition": "역함수가 존재하며 두 그래프의 교점은 x좌표 0, 3, 6의 세 점이다.", "mappedTo": ["graphPlan.curves", "graphPlan.overlays.points"]},
-    {"id": "c2", "condition": "연속조건과 감소조건으로 f(x)=-x+6 (x<3), f(x)=-x^2/3+2x (x>=3)이다.", "mappedTo": ["graphPlan.curves[0]", "graphPlan.curves[1]"]},
-    {"id": "c3", "condition": "y=f(x)와 역함수는 y=x에 대하여 대칭이다.", "mappedTo": ["graphPlan.curves[2]", "graphPlan.curves[3]", "graphPlan.curves[4]"]}
+    {
+      "id": "c1",
+      "condition": "역함수가 존재하며 두 그래프의 교점은 x좌표 0, 3, 6의 세 점이다.",
+      "mappedTo": [
+        "graphPlan.curves",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "연속조건과 감소조건으로 f(x)=-x+6 (x<3), f(x)=-x^2/3+2x (x>=3)이다.",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "y=f(x)와 역함수는 y=x에 대하여 대칭이다.",
+      "mappedTo": [
+        "graphPlan.curves.2",
+        "graphPlan.curves.3",
+        "graphPlan.curves.4"
+      ]
+    }
   ]
+,
+  "sourceQuote": "그 교점의 $x$좌표가 각각 $0, 3, 6$일 때"
 }
