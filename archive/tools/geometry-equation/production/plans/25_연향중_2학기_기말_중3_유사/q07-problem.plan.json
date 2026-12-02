@@ -44,7 +44,7 @@
           ]
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "A",
@@ -269,7 +269,7 @@
     ],
     "expressionLabels": []
   },
-  "caption": "원 안에서 두 현 AB, CD가 교차하며 호 AC와 BD가 같은 그림",
+  "caption": "원 O 안에서 두 현 AB와 CD가 P에서 교차하고 호 AC와 BD는 같다.",
   "sourceQuote": "다음 그림의 원 $O$에서 $\\wideparen{AC} = \\wideparen{BD}$이고 $\\angle ABC = 35^\\circ$일 때, 두 현 $\\overline{AB}$와 $\\overline{CD}$의 교점 $P$에 대하여 $\\angle APC$의 크기는? [3점]",
   "sourceConditions": [
     {
@@ -318,12 +318,14 @@
       "mappedTo": "planeMarks.arcs[1]"
     }
   ],
-  "accessibilityDescription": "25_연향중_2학기_기말_중3_유사 7번 문제의 주어진 조건을 점, 선분, 원, 각도 표식으로 설명하는 그림",
+  "accessibilityDescription": "원 O에 내접한 사각형 ABCD의 두 현 AB와 CD가 P에서 만난다. ∠ABC=35°이고 호 AC와 BD의 크기가 같으며, 구하는 ∠APC는 x로 표시한다.",
   "newVisualInformation": [
     "주어진 관계와 구해야 할 요소를 엔진 도형의 그리기 필드에 대응"
   ],
   "hiddenPointNames": [
     "X"
   ],
-  "hiddenPointStyle": "NONE"
+  "unmarkedPointNames": [
+    "X"
+  ]
 }
