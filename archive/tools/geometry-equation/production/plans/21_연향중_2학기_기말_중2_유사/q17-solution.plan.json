@@ -1,0 +1,64 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid": {
+      "cols": 5,
+      "rows": 3
+    },
+    "points": {
+      "A": [
+        0,
+        0
+      ],
+      "P": [
+        3,
+        1
+      ],
+      "B": [
+        5,
+        3
+      ]
+    },
+    "from": "A",
+    "to": "B",
+    "viaPoints": [
+      "P"
+    ],
+    "counts": "segments"
+  },
+  "caption": "P에서 새로 세기: A→P 4가지, P→B 6가지이므로 전체 24가지이다.",
+  "accessibilityDescription": "가로 5칸 세로 3칸 격자에서 A(0,0), P(3,1), B(5,3)를 순서대로 거친다. P에서 새로 세는 구간별 누적 수로 두 구간의 경로 수를 비교한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 구간 가로3 세로1",
+      "sourceQuote": "P$까지는 가로 $3$칸, 세로 $1$칸이고, $P$에서 $B$까",
+      "mappedTo": [
+        "lattice.points.A",
+        "lattice.points.P"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "두 번째 구간 가로2 세로2",
+      "sourceQuote": "B$까지는 가로 $2$칸, 세로 $2$칸일 때, 이동하는 방법의 ",
+      "mappedTo": [
+        "lattice.points.P",
+        "lattice.points.B"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "반드시 P를 거치며 각 구간별 경로 수를 계산",
+      "sourceQuote": "로 구하여 곱의 법칙을 적용한다.  \n1. $A$ 지점에서 $P$",
+      "mappedTo": [
+        "lattice.viaPoints",
+        "lattice.counts"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "경유점 P에서 경로 수를 새로 세는 구간별 누적수를 표시한다.",
+    "전체 경로 수는 두 구간의 4와 6의 곱임을 구분한다."
+  ]
+}
