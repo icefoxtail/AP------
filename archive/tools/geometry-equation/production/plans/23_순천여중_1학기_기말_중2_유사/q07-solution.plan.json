@@ -1,0 +1,79 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      6,
+      -3,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=4-x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "2"
+        ],
+        "domain": [
+          "1",
+          "6"
+        ],
+        "label": "y=2x-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "3",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 식을 만족하는 교점 (3,1)",
+  "accessibilityDescription": "두 직선이 (3,1)에서 만난다. 이 교점의 x와 y의 차는 2이다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "A와 B의 두 식",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "두 수 $x$, $y$에 대하여 식 $\\text{A}$는 $x+y"
+    },
+    {
+      "id": "solution",
+      "condition": "공통 해 (3,1)",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "대입하면 $y=1$  \n따라서 $x-y = 3-1 = 2$"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 중립 A,B 직선에 정확한 교점과 식을 추가한다."
+  ]
+}
