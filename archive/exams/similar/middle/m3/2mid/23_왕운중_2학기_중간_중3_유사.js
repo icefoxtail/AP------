@@ -286,7 +286,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/23_왕운중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점은 (3, 4)이고, 주어진 점 (0, -5)를 지난다. y절편을 좌표 표기와 점으로 강조했다.",
+    "solutionImageCaption": "꼭짓점 (3, 4)을 지나며 주어진 y절편 (0, -5)를 표시한 아래로 열린 포물선이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_왕운중_2학기_중간_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
