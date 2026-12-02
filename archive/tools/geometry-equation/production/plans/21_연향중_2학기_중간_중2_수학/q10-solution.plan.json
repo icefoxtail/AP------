@@ -242,7 +242,8 @@
         "to": "E",
         "label": "2",
         "unit": "cm",
-        "side": "RIGHT"
+        "side": "AUTO",
+        "style": "CURVE"
       },
       {
         "id": "tangentBD10",
@@ -269,6 +270,32 @@
             ]
           }
         ]
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "repairAName",
+        "at": "A",
+        "text": "A",
+        "labelKind": "MATH",
+        "factRole": "GIVEN",
+        "anchor": "NE"
+      },
+      {
+        "id": "repairBName",
+        "at": "B",
+        "text": "B",
+        "labelKind": "MATH",
+        "factRole": "GIVEN",
+        "anchor": "SW"
+      },
+      {
+        "id": "repairEName",
+        "at": "E",
+        "text": "E",
+        "labelKind": "MATH",
+        "factRole": "GIVEN",
+        "anchor": "S"
       }
     ]
   },
@@ -302,8 +329,8 @@
     "width": 720,
     "height": 550
   },
-  "caption": "두 직각삼각형 BDI와 BEI의 넓이 합인 DBEI는 20 cm²",
-  "accessibilityDescription": "직각삼각형 ABC 내부의 내접원은 AB와 BC에 각각 D와 E에서 접하고 중심 I에서 두 접점으로 반지름이 내려간다. 색칠은 넓이를 묻는 DBEI 영역에만 있다.",
+  "caption": "내심에서 두 접점으로 내린 반지름과 접선 길이, 색칠한 부분의 넓이를 나타낸다.",
+  "accessibilityDescription": "직각삼각형 안에 내접원이 놓이고 두 접점으로 반지름이 내려간다. 넓이를 묻는 사각형만 색칠했다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -354,5 +381,10 @@
   "newVisualInformation": [
     "원본 스캔의 DBEI 음영이 현행 문제 SVG에서 사라진 결함을 실제 다각형 영역으로 복구한다.",
     "해설용에만 접선 길이와 반지름·넓이 값을 표시한다."
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "E"
   ]
 }

@@ -239,14 +239,26 @@
         "from": "A",
         "to": "B",
         "label": "4",
-        "side": "LEFT"
+        "side": "AUTO",
+        "style": "CURVE"
       },
       {
         "id": "BC4",
         "from": "B",
         "to": "C",
         "label": "4",
-        "side": "LEFT"
+        "side": "AUTO",
+        "style": "CURVE"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "repairBName",
+        "at": "B",
+        "text": "B",
+        "labelKind": "MATH",
+        "factRole": "GIVEN",
+        "anchor": "W"
       }
     ]
   },
@@ -314,5 +326,8 @@
   "newVisualInformation": [
     "원문 조건에서 유도된 마름모를 정사각형으로 잘못 단정하지 않는다.",
     "문제용 기존 SVG는 그대로 두고 해설에만 직각 및 실제 치수 4를 넣는다."
+  ],
+  "hiddenPointNames": [
+    "B"
   ]
 }
