@@ -542,16 +542,6 @@
     }
   ],
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "unitSide",
-        "from": "P00",
-        "to": "P30",
-        "label": "1",
-        "side": "BELOW",
-        "factRole": "GIVEN"
-      }
-    ],
     "regions": [
       {
         "id": "center",
@@ -568,6 +558,18 @@
         ],
         "factRole": "GIVEN"
       }
+    ],
+    "textLabels": [
+      {
+        "id": "digitRange",
+        "at": [
+          0.5,
+          1.15
+        ],
+        "text": "숫자 1~9",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
     ]
   },
   "caption": "서로 다른 숫자 1부터 9까지를 적는 3×3 자리 중 회전해도 위치가 변하지 않는 중앙 칸을 표시한 문제 도식이다.",
@@ -576,7 +578,7 @@
     {
       "id": "nine",
       "condition": "1부터 9까지 서로 다른 숫자를 3×3 정사각형 칸에 넣음",
-      "mappedTo": "mathPlan.nodes;displaySegments"
+      "mappedTo": "mathPlan.nodes;displaySegments;planeMarks.textLabels.0"
     },
     {
       "id": "center",

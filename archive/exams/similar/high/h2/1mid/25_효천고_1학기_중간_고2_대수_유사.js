@@ -486,7 +486,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-086",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고2_대수_유사/q11-solution.svg",
+    "solutionImageAlt": "좌우로 대칭인 지수 곡선은 x=1에서 최솟값 3을 갖는다. 높이 3인 점선은 꼭짓점과 접하므로 그보다 아래 수평선은 만나지 않는다.",
+    "solutionImageCaption": "절댓값 지수함수의 가장 낮은 점은 (1, 3)이며 수평선 y=3이 닿는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고2_대수_유사/q11-solution.plan.json"
   },
   {
     "id": 12,

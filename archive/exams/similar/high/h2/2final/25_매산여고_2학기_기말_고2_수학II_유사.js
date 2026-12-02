@@ -821,7 +821,11 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q16-solution.svg",
+    "solutionImageAlt": "파란 삼차곡선의 극댓점은 영에서 높이 27, 극솟점은 x가 4에서 높이 마이너스 5이다. 두 기준선 높이 5와 마이너스 5가 각각 세 점과 두 점에서 만난다.",
+    "solutionImageCaption": "f(x)=x³−6x²+27은 (0,27)에서 극대, (4,−5)에서 극소이다. y=5는 세 번, y=−5는 두 번 만나므로 |f(x)|=5의 서로 다른 근은 다섯 개이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

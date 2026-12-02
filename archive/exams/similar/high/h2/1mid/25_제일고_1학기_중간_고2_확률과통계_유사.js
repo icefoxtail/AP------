@@ -446,7 +446,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_제일고_1학기_중간_고2_확률과통계_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_1학기_중간_고2_확률과통계_유사/q10-problem.plan.json",
+    "image": "assets/images/25_제일고_1학기_중간_고2_확률과통계_유사/q10-problem.svg",
+    "imageAlt": "아홉 칸으로 된 3행 3열 정사각형 격자에서 가운데 칸만 연하게 강조했고 숫자와 경우의 수는 적지 않았다.",
+    "imageCaption": "서로 다른 숫자 1부터 9까지를 적는 3×3 자리 중 회전해도 위치가 변하지 않는 중앙 칸을 표시한 문제 도식이다.",
+    "imageSize": "full"
   },
   {
     "id": 11,
