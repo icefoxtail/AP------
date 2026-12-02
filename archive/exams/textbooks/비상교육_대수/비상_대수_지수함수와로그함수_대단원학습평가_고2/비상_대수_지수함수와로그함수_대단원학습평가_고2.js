@@ -235,7 +235,17 @@ window.questionBank = [
     "content": "두 함수 $y=2^x$, $y=4\\times 2^x$의 그래프와 두 직선 $y=1$, $y=4$로 둘러싸인 도형의 넓이를 구하시오.",
     "choices": [],
     "answer": "$6$",
-    "solution": "같은 높이 $y$에서 $y=2^x$의 그래프는 $x=\\log_2 y$이고, $y=4\\times 2^x=2^{x+2}$의 그래프는 $x=\\log_2 y-2$이다. 즉 두 그래프 사이의 가로 거리는 $y$의 값에 관계없이 $2$이다.\n따라서 두 그래프와 두 직선 $y=1,\\ y=4$로 둘러싸인 도형은 밑변의 길이가 $2$, 높이가 $4-1=3$인 평행사변형과 넓이가 같다.\n$$2\\times 3=6$$"
+    "solution": "같은 높이 $y$에서 $y=2^x$의 그래프는 $x=\\log_2 y$이고, $y=4\\times 2^x=2^{x+2}$의 그래프는 $x=\\log_2 y-2$이다. 즉 두 그래프 사이의 가로 거리는 $y$의 값에 관계없이 $2$이다.\n따라서 두 그래프와 두 직선 $y=1,\\ y=4$로 둘러싸인 도형은 밑변의 길이가 $2$, 높이가 $4-1=3$인 평행사변형과 넓이가 같다.\n$$2\\times 3=6$$",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_대단원학습평가_고2/q8-solution.svg",
+    "solutionImageAlt": "지수함수 y=2^x와 y=4·2^x 사이를 가로지르는 두 직선 y=1, y=4. 각 높이의 두 곡선 사이 수평 길이가 2이며 높이 차가 3이다.",
+    "solutionImageCaption": "y=1과 y=4에서 두 지수곡선의 수평 거리 2를 확인한다. 수직 높이는 3이므로 둘러싸인 넓이는 2×3=6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_지수함수와로그함수_대단원학습평가_고2/q08-solution.plan.json",
+    "image": "assets/images/비상_대수_지수함수와로그함수_대단원학습평가_고2/q8-problem.svg",
+    "imageAlt": "두 지수곡선 y=2^x, y=4×2^x와 두 수평선 y=1, y=4가 나타나 있다.",
+    "imageCaption": "지수함수 y=2^x, y=4×2^x 및 y=1, y=4의 두 수평선 사이에 놓인 경계 곡선.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_지수함수와로그함수_대단원학습평가_고2/q08-problem.plan.json"
   },
   {
     "id": 9,

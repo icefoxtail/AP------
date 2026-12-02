@@ -745,7 +745,12 @@ window.questionBank = [
     "image": "assets/images/비상_대수_수열_익힘책_고2/q26-problem.svg",
     "imageAlt": "첫째 타일은 가로 1·세로 2의 직사각형이고, 둘째 타일은 한 변이 2인 정사각형이다. 타일 내부에 불필요한 면 채움은 없다.",
     "imageCaption": "첫째 타일은 가로 1·세로 2의 직사각형이고, 둘째 타일은 한 변이 2인 정사각형이다. 타일 내부에 불필요한 면 채움은 없다.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/비상_대수_수열_익힘책_고2/q26-solution.svg",
+    "solutionImageAlt": "왼쪽 위 그림은 오른쪽 끝 폭 1을 세운 타일 하나로 채우고, 오른쪽 위 그림은 폭 2를 정사각형 하나로 채우며, 아래 그림은 폭 2를 누운 직사각형 둘로 채운다. 각 패널의 제목은 남은 구간의 길이를 표시한다.",
+    "solutionImageCaption": "바닥의 오른쪽 끝에 놓이는 모양은 세로 타일 1장, 2×2 정사각형 1장, 눕힌 타일 2장으로 정확히 세 가지다. 따라서 a_(n+2)=a_(n+1)+2a_n.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_수열_익힘책_고2/q26-solution.plan.json"
   },
   {
     "id": 27,

@@ -667,7 +667,12 @@ window.questionBank = [
     "content": "두 함수 $y=\\log_3 x$, $y=\\log_3 \\frac{x}{27}$의 그래프와 두 직선 $x=1$, $x=5$로 둘러싸인 도형의 넓이를 구하시오.",
     "choices": [],
     "answer": "$12$",
-    "solution": "[풀이 전략]\n$\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선은 $y$축 방향으로 평행이동한 관계이다. 두 곡선 사이의 세로 길이가 일정하다.\n[단계별 풀이]\n$y=\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선의 $y$좌표의 차는 항상 $3$이다.\n두 곡선과 $x=1$, $x=5$로 둘러싸인 도형은 가로 $5-1=4$, 세로 $3$인 직사각형과 넓이가 같다.\n넓이는 $4\\times3=12$이다.\n[결론]\n$12$"
+    "solution": "[풀이 전략]\n$\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선은 $y$축 방향으로 평행이동한 관계이다. 두 곡선 사이의 세로 길이가 일정하다.\n[단계별 풀이]\n$y=\\log_3\\frac{x}{27}=\\log_3x-3$이므로 두 곡선의 $y$좌표의 차는 항상 $3$이다.\n두 곡선과 $x=1$, $x=5$로 둘러싸인 도형은 가로 $5-1=4$, 세로 $3$인 직사각형과 넓이가 같다.\n넓이는 $4\\times3=12$이다.\n[결론]\n$12$",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_익힘책_고2/q23-solution.svg",
+    "solutionImageAlt": "로그함수 y=log₃x와 그보다 3만큼 아래에 있는 y=log₃x−3 곡선, 세로 경계 x=1과 x=5를 표시한다. x=1에서 두 곡선 사이를 잇는 선분의 길이는 3이다.",
+    "solutionImageCaption": "log₃(x/27)=log₃x−3이므로 두 곡선의 세로 간격은 항상 3이다. x=1부터 5까지 가로 폭 4인 띠의 넓이는 4×3=12이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_지수함수와로그함수_익힘책_고2/q23-solution.plan.json"
   },
   {
     "id": 24,
