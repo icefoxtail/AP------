@@ -616,7 +616,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/20_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "y=-3x²과 왼쪽 1 위쪽 5 이동한 포물선을 겹쳐 놓았다.",
+    "solutionImageCaption": "왼쪽 1, 위쪽 5의 평행이동 뒤 꼭짓점 (−1,5)을 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_연향중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,

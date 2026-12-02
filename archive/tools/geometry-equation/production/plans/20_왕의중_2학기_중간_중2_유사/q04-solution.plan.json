@@ -1,8 +1,8 @@
 {
   "capability":"multi-curve-figure-v1",
   "graphPlan":{"family":"multi-curve","curves":[{"id":"sample","kind":"LINE","coefficients":["1","-1"],"domain":["-3","3"]}]},
-  "caption":"ab>0이면 기울기가 음수이고 bc<0이면 y절편이 양수다. 예시 y=−x+1은 제1·2·4사분면만 지난다.",
-  "accessibilityDescription":"기울기가 음수이고 y절편이 양수인 직선의 대표 예시 y=−x+1이 좌표평면의 제1, 제2, 제4사분면을 지나고 제3사분면은 지나지 않는 모습이다.",
+  "caption":"기울기가 음수이고 y절편이 양수인 직선 y=−x+1을 나타낸다.",
+  "accessibilityDescription":"직선 y=−x+1은 제1, 제2, 제4사분면을 지나고 제3사분면은 지나지 않는다.",
   "sourceConditions":[{"id":"c1","condition":"ab>0 ⇒ −a/b<0","mappedTo":"graphPlan.curves[0].coefficients"},{"id":"c2","condition":"bc<0 ⇒ −c/b>0","mappedTo":"graphPlan.curves[0].coefficients"}],
   "newVisualInformation":["조건에서 얻는 기울기 음수와 y절편 양수를 구체적인 직선 예시로 분리해 보여 준다.","교점이나 정답 숫자 대신 직선이 세 사분면을 가로지르는 방향을 설명한다."]
 }

@@ -191,7 +191,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 4,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/20_왕의중_2학기_중간_중2_유사/q4-solution.svg",
+    "solutionImageAlt": "직선 y=−x+1은 제1, 제2, 제4사분면을 지나고 제3사분면은 지나지 않는다.",
+    "solutionImageCaption": "기울기가 음수이고 y절편이 양수인 직선 y=−x+1을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_왕의중_2학기_중간_중2_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
