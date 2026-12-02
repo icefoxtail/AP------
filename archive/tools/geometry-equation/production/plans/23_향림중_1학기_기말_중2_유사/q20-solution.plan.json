@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      11,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-3/4"
+        ],
+        "domain": [
+          "-2",
+          "11"
+        ],
+        "label": "y=-3x/4+5",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "4",
+          "y": "5",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "length": true,
+          "dashed": true
+        },
+        {
+          "id": "fall",
+          "from": "H",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 4 증가, 세로 3 감소",
+  "accessibilityDescription": "직선 y=-3x/4+5에서 x가 4 증가하면 y는 3 감소하며 x=8일 때 y=-1이다.",
+  "sourceConditions": [
+    {
+      "id": "rate",
+      "condition": "증가 4와 감소 3",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.segments"
+      ],
+      "sourceQuote": "$x$의 값이 $4$만큼 증가할 때 $y$의 값이 $3$만큼 "
+    },
+    {
+      "id": "point",
+      "condition": "x=8에서 y=-1",
+      "mappedTo": "graphPlan.overlays.points[3]",
+      "sourceQuote": "$b = -\\dfrac{3}{4}(8) + 5 = -6 + 5"
+    }
+  ],
+  "newVisualInformation": [
+    "변화량의 부호 및 목표 점의 높이를 함께 보여 준다."
+  ]
+}
