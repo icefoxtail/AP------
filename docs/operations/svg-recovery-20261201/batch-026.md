@@ -1,0 +1,33 @@
+# SVG 26배치 렌더 실패·게시 보류
+
+렌더 성공 47건, 실패 13건. main 반영 41건, 게시 보류 6건.
+렌더 기준 `652a0279256cff2a2283e2f76a7a12413f704e06`.
+
+## 렌더 실패
+
+| 문항 키 | 시험지 JS | 문항 ID | 역할 | Plan 경로 | 당시 사유 |
+| --- | --- | --- | --- | --- | --- |
+| `21_금당중_1학기_기말_중3_유사-q11-solution` | `archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사.js` | `11` | 해설 | `archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q11-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["O-coordinates"],"suppressed":[]}} |
+| `21_금당중_1학기_기말_중3_유사-q15-solution` | `archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사.js` | `15` | 해설 | `archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q15-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["curve-shift-equation"],"suppressed":[]}} |
+| `21_매산중_1학기_기말_중3_유사-q9-solution` | `archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사.js` | `9` | 해설 | `archive/tools/geometry-equation/production/plans/21_매산중_1학기_기말_중3_유사/q09-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["relation","road-x"],"suppressed":[]}} |
+| `21_매산중_1학기_기말_중3_유사-q15-solution` | `archive/exams/similar/middle/m3/1final/21_매산중_1학기_기말_중3_유사.js` | `15` | 해설 | `archive/tools/geometry-equation/production/plans/21_매산중_1학기_기말_중3_유사/q15-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["curve-moved-equation"],"suppressed":[]}} |
+| `21_신흥중_1학기_기말_중3_유사-q13-solution` | `archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사.js` | `13` | 해설 | `archive/tools/geometry-equation/production/plans/21_신흥중_1학기_기말_중3_유사/q13-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["C-coordinates","D-coordinates"],"suppressed":[]}} |
+| `21_연향중_1학기_기말_중3_유사-q17-solution` | `archive/exams/similar/middle/m3/1final/21_연향중_1학기_기말_중3_유사.js` | `17` | 해설 | `archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q17-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["B-coordinates"],"suppressed":[]}} |
+| `21_연향중_1학기_기말_중3_유사-q22-solution` | `archive/exams/similar/middle/m3/1final/21_연향중_1학기_기말_중3_유사.js` | `22` | 해설 | `archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q22-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["tick-x--1-label","tick-x-5-label"],"suppressed":[]}} |
+| `21_왕운중_1학기_기말_중3_유사-q19-solution` | `archive/exams/similar/middle/m3/1final/21_왕운중_1학기_기말_중3_유사.js` | `19` | 해설 | `archive/tools/geometry-equation/production/plans/21_왕운중_1학기_기말_중3_유사/q19-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["tick-y-200-label","required-point-1-name"],"suppressed":[]}} |
+| `21_왕의중_1학기_기말_중3_유사-q23-problem` | `archive/exams/similar/middle/m3/1final/21_왕의중_1학기_기말_중3_유사.js` | `23` | 문제 | `archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q23-problem.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["L-coordinates"],"suppressed":[]}} |
+| `21_왕의중_1학기_기말_중3_유사-q11-solution` | `archive/exams/similar/middle/m3/1final/21_왕의중_1학기_기말_중3_유사.js` | `11` | 해설 | `archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q11-solution.plan.json` | compose · PUBLICATION_TEXT_NOT_READY · {"status":"RENDERED_LAYOUT_FAIL","detail":{"errors":["PUBLICATION_TEXT_NOT_READY"]}} |
+| `21_왕의중_1학기_기말_중3_유사-q23-solution` | `archive/exams/similar/middle/m3/1final/21_왕의중_1학기_기말_중3_유사.js` | `23` | 해설 | `archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q23-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["L-coordinates","Y-coordinates"],"suppressed":[]}} |
+| `21_팔마중_1학기_기말_중3_유사-q20-solution` | `archive/exams/similar/middle/m3/1final/21_팔마중_1학기_기말_중3_유사.js` | `20` | 해설 | `archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["C-coordinates"],"suppressed":[]}} |
+| `21_팔마중_1학기_기말_중3_유사-q23-solution` | `archive/exams/similar/middle/m3/1final/21_팔마중_1학기_기말_중3_유사.js` | `23` | 해설 | `archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q23-solution.plan.json` | compose · LAYOUT_INVENTORY_INCOMPLETE · {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["dCut-label","dX-label"],"suppressed":[]}} |
+
+## 게시 보류
+
+| 문항 키 | 시험지 JS | 문항 ID | 역할 | Plan 경로 | 당시 사유 |
+| --- | --- | --- | --- | --- | --- |
+| `21_신흥중_1학기_기말_중3_유사-q12-problem` | `archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사.js` | `12` | 문제 | `archive/tools/geometry-equation/production/plans/21_신흥중_1학기_기말_중3_유사/q12-problem.plan.json` | AUTOMATIC_BLOCK\|CLEAR_SOLUTION_CLUE:svg/2:desc\|CLEAR_SOLUTION_CLUE:final:imageAlt |
+| `21_왕의중_1학기_기말_중3_유사-q20-problem` | `archive/exams/similar/middle/m3/1final/21_왕의중_1학기_기말_중3_유사.js` | `20` | 문제 | `archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q20-problem.plan.json` | AUTOMATIC_BLOCK\|CLEAR_SOLUTION_CLUE:svg/2:desc\|CLEAR_SOLUTION_CLUE:final:imageAlt |
+| `21_풍덕중_1학기_기말_중3_유사-q20-problem` | `archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사.js` | `20` | 문제 | `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q20-problem.plan.json` | AUTOMATIC_BLOCK\|USER_DECISION_REQUIRED |
+| `21_연향중_1학기_기말_중3_유사-q18-problem` | `archive/exams/similar/middle/m3/1final/21_연향중_1학기_기말_중3_유사.js` | `18` | 문제 | `archive/tools/geometry-equation/production/plans/21_연향중_1학기_기말_중3_유사/q18-problem.plan.json` | 점 B는 좌표만 보이고 이름이 빠져 있으며, A·B·O와 포물선이 축 바로 옆에 극도로 뭉쳐 두 폭에서 삼각형 구분과 판독이 어렵다. |
+| `21_풍덕중_1학기_기말_중3_유사-q19-problem` | `archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사.js` | `19` | 문제 | `archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q19-problem.plan.json` | x축 위 (5,0) 점에 발문과 alt가 명명한 C 표시가 빠져 사각형 OABC의 꼭짓점 이름과 도형의 대응이 불완전하다. |
+| `21_금당중_1학기_기말_중3_유사-q9-problem` | `archive/exams/similar/middle/m3/1final/21_금당중_1학기_기말_중3_유사.js` | `9` | 문제 | `archive/tools/geometry-equation/production/plans/21_금당중_1학기_기말_중3_유사/q09-problem.plan.json` | STUDENT_LANGUAGE_FAILED |

@@ -33,3 +33,7 @@
 - [연결 재시도 411건](svg-recovery-20261128/binding-retry.tsv)은 첫 렌더에서 입력 검증을 통과하지 못한 작업 목록이다. observedOrdinal은 당시 매니페스트 값이다. 새 item을 만들 때 현재 시험지의 ID 값과 타입을 확인한다. 전체 674건의 기준 목록은 엔진 실행 기준 커밋의 archive/tools/geometry-equation/ops/claude-batch/PLAN_REPAIR_TARGETS_20261128.txt에 있다.
 - [게시 후속 123건](svg-recovery-20261128/publication-follow-up.tsv)은 수리 Plan 성공분 131건에서 PR #3470이 추가한 SVG 8건을 산출물 SHA-256으로 대조해 뺀 목록이다. SHA-256은 당시 산출물 판본의 식별 근거로 사용한다. 변경된 입력을 다시 렌더한 경우 새 판본을 기록한다.
 - 수리본 220건의 Plan 변경 목록은 70a6d69f484215b2769d77019e300231116d5947과 994a077ead326b449cb16eb8c6f6dd2d572f3ddf 각각의 부모 대비 Git diff에서 추가·수정된 .plan.json을 합쳐 복원한다. 저장된 렌더 SVG를 사용할 수 없으면 후속 목록에 해당하는 항목만 공식 엔진으로 다시 만들고 ARCHIVE_BOUND를 확인한다.
+
+## 2026-12-01 후속 배치
+
+[배치별 플랜 수리 인계](svg-recovery-20261201/README.md)에서 렌더 배치의 최신 작업 목록과 플랜 수리·lint 기록 경로를 확인합니다.
