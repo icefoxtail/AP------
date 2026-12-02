@@ -15,6 +15,26 @@
       -5,
       36
     ],
+    "requiredPoints": [
+      {
+        "id": "R1",
+        "x": 2,
+        "y": 32,
+        "marker": "NONE"
+      },
+      {
+        "id": "R2",
+        "x": -2,
+        "y": 0,
+        "marker": "NONE"
+      },
+      {
+        "id": "R3",
+        "x": 6,
+        "y": 0,
+        "marker": "NONE"
+      }
+    ],
     "overlays": {
       "polygons": [
         {
@@ -30,20 +50,17 @@
         {
           "id": "PA",
           "x": "2",
-          "y": "32",
-          "unnamed": true
+          "y": "32"
         },
         {
           "id": "PB",
           "x": "-2",
-          "y": "0",
-          "unnamed": true
+          "y": "0"
         },
         {
           "id": "PC",
           "x": "6",
-          "y": "0",
-          "unnamed": true
+          "y": "0"
         }
       ]
     },
@@ -57,40 +74,12 @@
       }
     ],
     "breakpoints": [],
-    "axisTickValues": {
-      "x": [],
-      "y": []
-    },
-    "requiredPoints": [
-      {
-        "id": "A",
-        "x": 2,
-        "y": 32
-      },
-      {
-        "id": "B",
-        "x": -2,
-        "y": 0
-      },
-      {
-        "id": "C",
-        "x": 6,
-        "y": 0
-      }
-    ],
-    "coordinateBand": {
-      "hide": [
-        "A",
-        "B",
-        "C"
-      ]
-    },
-    "formula": "-2x^2+8x+24"
+    "axisSqueeze": true
   },
-  "caption": "포물선과 꼭짓점 A, x축과의 교점 B, C로 만든 삼각형 ABC.",
-  "accessibilityDescription": "주어진 포물선 위의 꼭짓점 A와 x축 교점 B, C로 만든 삼각형을 나타낸다. 좌표값은 표시하지 않는다.",
+  "caption": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
+  "accessibilityDescription": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
   "newVisualInformation": [
-    "포물선 위 세 점이 이루는 삼각형의 모양. 꼭짓점과 근의 정확한 좌표는 표시하지 않는다."
+    "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC"
   ],
   "sourceConditions": [
     {
@@ -103,5 +92,10 @@
       "condition": "그림은 이차함수 $y = -2x^2 + 8x + 24$의 그래프이다. 꼭짓점을 $\\mathrm{A}$, $x$축과의 두 교점을 각각 $\\mathrm{B}$, $\\mathrm{C}$라 할 때, $\\triangle\\mathrm{ABC}$의 넓이를 구하여라.",
       "mappedTo": "PROBLEM_AXIS_INDEPENDENT_REVIEW"
     }
-  ]
+  ],
+  "pointNames": {
+    "PA": "A",
+    "PB": "B",
+    "PC": "C"
+  }
 }
