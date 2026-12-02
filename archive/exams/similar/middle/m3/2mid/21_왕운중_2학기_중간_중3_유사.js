@@ -290,11 +290,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_중간_중3_유사/q06-problem.plan.json",
     "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q06-solution.svg",
     "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 아래 그림과 같이 기울기가 $\\frac{1}{3}$이고 점 $(-3, 2)$를 지나는 직선이 $x$축, $y$축과 만나는 점을 각각 $\\text{A}$, $\\text{B}$라 하자. $\\angle\\text{BAO}=a^\\circ$, $\\angle\\text{ABO}=b^\\circ$라고 할 때, $\\cos",
     "solutionImageCaption": "해설 관계: 아래 그림과 같이 기울기가 $\\frac{1}{3}$이고 점 $(-3, 2)$를 지나는 직선이 $x$축, $y$축과 만나는 점을 각각 $\\text{A}$, $\\text{B}$라 하자. $\\angle\\text{BAO}=a^\\circ$, $\\angle\\text{ABO}=b^\\circ$라고 할 때, $\\cos",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_왕운중_2학기_중간_중3_유사/q6-problem.svg",
+    "imageAlt": "기울기 1/3인 직선이 주어진 점 (−3,2)를 지나고, 축과 만나는 점 A, B와 각 a, b를 표시한다.",
+    "imageCaption": "기울기 1/3인 직선이 점 (−3,2)를 지나며 두 축과 A, B에서 만난다.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -978,11 +982,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_왕운중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_중간_중3_유사/q20-problem.plan.json",
     "solutionImage": "assets/images/21_왕운중_2학기_중간_중3_유사/q20-solution.svg",
     "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 그림과 같이 $80\\text{ m}$ 떨어진 두 지점 $\\text{B}$와 $\\text{C}$에서 산의 꼭대기 $\\text{A}$지점을 올려다본 각의 크기가 각각 $45^\\circ$와 $60^\\circ$이다(단, $\\text{A}$에서 지면에 내린 수선의 발 $\\text{D}$에 대해 $\\text{B}$",
     "solutionImageCaption": "해설 관계: 그림과 같이 $80\\text{ m}$ 떨어진 두 지점 $\\text{B}$와 $\\text{C}$에서 산의 꼭대기 $\\text{A}$지점을 올려다본 각의 크기가 각각 $45^\\circ$와 $60^\\circ$이다(단, $\\text{A}$에서 지면에 내린 수선의 발 $\\text{D}$에 대해 $\\text{B}$",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_왕운중_2학기_중간_중3_유사/q20-problem.svg",
+    "imageAlt": "B, C에서 산 정상 A를 바라보는 각은 각각 45°, 60°이며 B, C, D는 순서대로 한 직선에 있다.",
+    "imageCaption": "두 관측 지점 B, C는 80m 떨어져 있고 산 정상 A의 높이를 구한다.",
+    "imageSize": "full"
   },
   {
     "id": 21,

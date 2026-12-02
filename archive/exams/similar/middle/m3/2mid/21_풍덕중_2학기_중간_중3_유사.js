@@ -287,11 +287,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_풍덕중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중3_유사/q06-problem.plan.json",
     "solutionImage": "assets/images/21_풍덕중_2학기_중간_중3_유사/q06-solution.svg",
     "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 오른쪽 원 $\\text{O}$에서 중심에서 현 $\\text{AB}$에 내린 수선의 발이 $\\text{M}$이고 $\\overline{\\text{AM}}=7\\text{ cm}$일 때, $x=\\overline{\\text{AB}}$의 값을 구하면?",
     "solutionImageCaption": "해설 관계: 오른쪽 원 $\\text{O}$에서 중심에서 현 $\\text{AB}$에 내린 수선의 발이 $\\text{M}$이고 $\\overline{\\text{AM}}=7\\text{ cm}$일 때, $x=\\overline{\\text{AB}}$의 값을 구하면?",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_풍덕중_2학기_중간_중3_유사/q6-problem.svg",
+    "imageAlt": "원 O에서 중심 O와 현 AB의 수선의 발 M, 주어진 AM=7cm를 표시한다.",
+    "imageCaption": "원 O에서 현 AB에 내린 수선의 발 M과 AM=7cm를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 7,
@@ -1110,11 +1114,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_풍덕중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/21_풍덕중_2학기_중간_중3_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 해설에 사용되는 해설 관계: 다음 그림과 같이 반지름의 길이가 $6\\text{ cm}$인 반원 $\\text{O}$에서 지름이 $\\overline{\\text{AB}}$이고 $\\angle\\text{ABC}=30^\\circ$일 때, 호 $\\text{BC}$와 현 $\\text{BC}$로 둘러싸인 색칠한 부분의 넓이를 구하시오.",
     "solutionImageCaption": "해설 관계: 다음 그림과 같이 반지름의 길이가 $6\\text{ cm}$인 반원 $\\text{O}$에서 지름이 $\\overline{\\text{AB}}$이고 $\\angle\\text{ABC}=30^\\circ$일 때, 호 $\\text{BC}$와 현 $\\text{BC}$로 둘러싸인 색칠한 부분의 넓이를 구하시오.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_풍덕중_2학기_중간_중3_유사/q23-problem.svg",
+    "imageAlt": "반지름 6cm인 반원에서 지름 AB와 점 C를 표시하고, 호 BC와 현 BC 사이의 영역을 색칠한다.",
+    "imageCaption": "반지름 6cm인 반원 O에서 지름 AB, ∠ABC=30°와 색칠한 부분을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 24,
