@@ -306,10 +306,15 @@
   "sourceConditions": [
     {
       "id": "rightTriangle",
-      "condition": "A가 직각이고 AB와 AC가 같은 길이이다.",
-      "sourceQuote": "$\\angle A=90^\\circ$, $\\overline{AB}",
+      "condition": "A가 직각이다.",
+      "sourceQuote": "$\\angle A=90^\\circ$",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "equalSides",
+      "condition": "AB와 AC가 같은 길이이다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$",
       "mappedTo": [
-        "rightAngles[0]",
         "planeMarks.equalLengths[0]",
         "displaySegments[0]",
         "displaySegments[1]"
