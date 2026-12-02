@@ -15,11 +15,9 @@
     "sourceDomain": {
       "kind": "ALL_REALS"
     },
-    "functionName": "f",
     "referenceCurves": [
       {
         "id": "g",
-        "name": "g",
         "coefficients": [
           "0",
           "0",
@@ -42,19 +40,26 @@
       "y": []
     }
   },
-  "caption": "a=-1인 모양 예시로, 기준 포물선보다 넓고 두 곡선 모두 아래로 열린다.",
+  "caption": "두 포물선은 모두 아래로 열린다. 더 좁은 곡선은 주어진 y=-4/3x², 더 넓은 곡선은 y=ax²를 나타낸다. 눈금과 a의 수치를 표시하지 않은 모식도이다.",
   "sourceQuote": "다음 그림과 같이 이차함수 $y=-\\dfrac{4}{3}x^2$",
-  "accessibilityDescription": "a=-1인 모양 예시로, 기준 포물선보다 넓고 두 곡선 모두 아래로 열린다.",
+  "accessibilityDescription": "아래로 열린 두 포물선의 모식도이다. 더 좁은 곡선은 주어진 y=-4/3x²이고 더 넓은 곡선은 y=ax²이다. 좌표 눈금과 계수 a의 수치는 표시하지 않았다.",
   "sourceConditions": [
     {
       "id": "q05-problem-current",
-      "condition": "다음 그림과 같이 이차함수 $y=-\\dfrac{4}{3}x^2$과 $y=ax^2$의 그래프가 모두 아래로 향하고, $y=ax^2$의 그래프의 폭이 더 넓을 때, 실수 $a$의 값의 범위는?",
+      "condition": "두 그래프 모두 아래로 열리고 y=ax² 쪽이 더 넓다는 발문의 질적 조건을 표시한다.",
       "mappedTo": [
-        "graphPlan"
+        "graphPlan.pieces",
+        "graphPlan.referenceCurves[0]"
       ]
+    },
+    {
+      "id": "q05-schematic",
+      "condition": "referenceCurves의 수치 계수는 보이는 수치 라벨이 없는 모식도 형상 선택일 뿐, 발문에 추가하는 고정 a 값이 아니다.",
+      "mappedTo": "graphPlan.referenceCurves[0]"
     }
   ],
   "newVisualInformation": [
-    "q05 문제 조건을 실제 점·선·각·호·라벨로 표시"
+    "더 좁은 곡선과 더 넓은 곡선을 발문의 함수와 대응시켜 아래로 열리는 방향과 상대 폭을 나타냄",
+    "발문에 없는 수치 눈금과 a 값은 학생용 그림에 표시하지 않음"
   ]
 }
