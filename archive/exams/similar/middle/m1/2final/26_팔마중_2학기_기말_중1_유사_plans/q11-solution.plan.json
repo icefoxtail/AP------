@@ -1,0 +1,35 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 3,
+      "height": 30,
+      "stack": {
+        "count": 5,
+        "radius": 3
+      }
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom"
+    }
+  ],
+  "caption": "같은 구 다섯 개의 한 줄 배치로 단위 빈 공간의 반복을 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c11",
+      "sourceQuote": "구를 제외한 빈 공간의 부피가",
+      "mappedTo": "solids[0].stack",
+      "condition": "같은 구 다섯 개의 한 줄 배치로 단위 빈 공간의 반복을 확인한다."
+    }
+  ],
+  "newVisualInformation": [
+    "같은 구 다섯 개의 한 줄 배치로 단위 빈 공간의 반복을 확인한다."
+  ],
+  "solidCaption": {
+    "text": "구 5개 (높이 30 cm)"
+  }
+}

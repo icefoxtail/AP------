@@ -1,0 +1,98 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 12,
+        "depth": 6
+      },
+      "height": 4,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#t0",
+        "#t1"
+      ],
+      "label": "x"
+    },
+    {
+      "edge": [
+        "#t1",
+        "#t2"
+      ]
+    },
+    {
+      "edge": [
+        "#b1",
+        "#t1"
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "#t0",
+        "#t1",
+        "#t2"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "#t0",
+      "to": "#t2",
+      "role": "REF"
+    },
+    {
+      "from": "#t0",
+      "to": "#b1",
+      "role": "REF"
+    },
+    {
+      "from": "#t2",
+      "to": "#b1",
+      "role": "REF"
+    }
+  ],
+  "caption": "삼각형 밑면과 그 꼭짓점에서 내려간 수직 모서리를 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "가로 x cm, 세로 6cm인 직사각형이고 높이는 4cm",
+      "mappedTo": "dims",
+      "condition": "길이 조건"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "윗면의 세 꼭짓점을 밑면으로",
+      "mappedTo": "highlights",
+      "condition": "삼각형 밑면"
+    },
+    {
+      "id": "c3",
+      "sourceQuote": "꼭대기와 윗면 사이의 수직거리는 4cm",
+      "condition": "삼각뿔 높이가 윗면에 수직",
+      "mappedTo": "marks.rightAngles"
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 밑면과 그 꼭짓점에서 내려간 수직 모서리를 구별한다."
+  ],
+  "marks": {
+    "rightAngles": [
+      {
+        "at": "#t1",
+        "refs": [
+          "#t0",
+          "#b1"
+        ]
+      }
+    ]
+  }
+}
