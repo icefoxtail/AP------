@@ -489,7 +489,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-041",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/19_금당고_1학기_중간_고2_수학I_유사/q11-solution.svg",
+    "solutionImageAlt": "지수함수 위 Q의 높이 4에서 수평으로 이동해 로그곡선 위 P의 x좌표 1/16을 읽는다.",
+    "solutionImageCaption": "Q(-2,4)에서 b=4를 구하고 로그곡선 위의 P(1/16,4)를 확인하는 해설 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_금당고_1학기_중간_고2_수학I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,

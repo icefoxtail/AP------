@@ -866,7 +866,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/19_연향중_2학기_중간_중2_유사/q18-problem.svg",
+    "imageAlt": "A-O-C-E와 B-O-D-F 순서의 두 교차 직선 위에 세 평행선분 AB, CD, EF가 놓이고 AO 6, OC 2, CE 6, CD 3, AB x, EF y를 표시한다.",
+    "imageCaption": "서로 평행한 AB, CD, EF를 두 직선 AE와 BF가 가로지르며 O에서 교차한다. 주어진 길이만 적고 x, y는 미지수로 둔다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_유사/q18-problem.plan.json"
   },
   {
     "id": 19,

@@ -645,7 +645,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_가산중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "같은 꼭짓점에서 아래로 열리지만 폭이 다른 두 포물선을 비교한다.",
+    "solutionImageCaption": "해설: 절댓값이 큰 계수 -6의 포물선이 더 좁다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_가산중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
