@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
  *
  * Initial UID contract: qid_v1_ + SHA-256(normalized source file + "#" +
  * 1-based source ordinal). Once source arrays have been edited, use the
- * fingerprint migration tool; never regenerate ordinal UIDs over a dirty
- * source snapshot.
+ * legacy migration tool for unenrolled sources. The incremental sync owns
+ * identities from explicitly enrolled sources.
  */
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const archiveDir = path.resolve(scriptDir, '../..');
@@ -100,6 +100,12 @@ function sortObject(object) {
 }
 
 function main() {
+    if (fs.existsSync(outputPath)) {
+        const existing = JSON.parse(fs.readFileSync(outputPath, 'utf8'));
+        if (existing.explicitSourceFiles?.length || existing.retiredExplicitQuestionUids?.length) {
+            throw new Error('cannot rebuild an identity map with enrolled UID sources; use sync-question-identity-map-v1.mjs');
+        }
+    }
     if (!fs.existsSync(inventoryPath)) throw new Error(`inventory missing: ${inventoryPath}`);
     if (!fs.existsSync(collisionReviewPath)) throw new Error(`collision review missing: ${collisionReviewPath}`);
 

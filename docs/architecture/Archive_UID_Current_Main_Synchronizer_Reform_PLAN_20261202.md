@@ -6,6 +6,21 @@
 >
 > **후속 작업자:** 구현 전에 최신 `main`, 관련 PR, 실제 호출 관계를 다시 읽고 이 문서의 **고정 원칙**과 **아직 결정되지 않은 기술 선택**을 구별한다. 설계를 개선할 수 있지만 사용자가 명시한 방향을 이전 승인·보류 시스템으로 되돌리지 않는다.
 
+### 격리 사본에서 파일럿 실행하기
+
+아래 경로는 P1·P2 및 증분 동기화의 무쓰기 비교에 사용한다. 첫 시험지의 UID를 연결할 때는 기존 `main` 판본을 보관한 작업 사본에서 실행한다.
+
+```powershell
+$exam = 'similar/high/h1/2final/24_강남여고_2학기_기말_고1_유사.js'
+node archive/tools/intelligence/backfill-question-uids.mjs $exam
+node archive/tools/intelligence/backfill-question-uids.mjs --write $exam
+node archive/tools/intelligence/sync-question-identity-map-v1.mjs --source $exam
+```
+
+첫 명령은 변경할 시험지·compact와 UID 연결 근거를 보여준다. 둘째는 해당 자료에 기존 UID를 넣고, 셋째는 위치 색인에 파일을 등록한다. 여러 파일의 위치 색인은 `--sources-file`에 시험지 경로의 JSON 배열을 주어 한 번에 갱신한다. 등록된 파일에서는 문항에 저장된 UID로 재배열과 수정을 따라간다. 이전 근거를 확인할 수 없는 파일은 사유를 확인하고 기존 자료를 유지한다.
+
+메타의 입력·삭제·충돌 처리와 실행법은 [필드별 소유권](Archive_UID_Metadata_Field_Ownership_PILOT.md)에 있다. 서로 다른 Git 판본에서 변경·보존·재시도·삭제 후보를 확인하는 방법은 [증분 섀도 실행](Archive_UID_Sync_Shadow_PILOT.md)에 있다. 쓰기 권한을 가진 운영 writer 전환은 아래 P5·P6의 검증 뒤에 진행한다.
+
 ## 0. 제일 먼저 읽을 모토 — 절대 흐려지면 안 되는 방향
 
 > **쉽게 · 넓게 · 빠르게 · 변화하게.**

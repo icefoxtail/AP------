@@ -246,6 +246,7 @@ const identityBySource = new Map(
     r,
   ]),
 );
+const enrolledUidSources = new Set(identity.explicitSourceFiles || []);
 const pathRenameTargets = new Set(
   (identity.verifiedPathRenameHistory || identity.incrementalSync?.renamedFiles || [])
     .map((row) => core.normalizeFile(row.to))
@@ -253,7 +254,8 @@ const pathRenameTargets = new Set(
 );
 if (
   metaByUid.size !== metadata.records.length ||
-  identityBySource.size !== identity.records.length
+  identityBySource.size !== identity.records.length ||
+  (enrolledUidSources.size && new Set(identity.records.map((row) => row.questionUid)).size !== identity.records.length)
 )
   throw new Error("duplicate canonical identity");
 const gradeCourseAllowlist = new Set(
@@ -401,6 +403,7 @@ for (const exam of exams) {
   if (!Array.isArray(bank)) throw new Error("source bank unavailable: " + file);
   if (bank.length !== Number(exam.qCount))
     throw new Error("catalog/source cardinality mismatch: " + file);
+  const enrolledUidSource = enrolledUidSources.has(file);
   const examRecords = [];
   // 번호 밀림(중간 문항 삭제 뒤 재번호) 감지의 재료: 같은 시험지에서 "행이 판정 당시에 본 지문(contentFingerprint)이 더는 자기 문항의 지금 지문이 아닌" 행의 UID와, 시험지 문항마다의 지금 지문.
   // UID가 자리 번호라 이런 행의 옛 지문이 다른 자리의 지금 지문과 같으면, 그 자리의 판정은 다른 문제에 대한 것이다(아래 shifted).
@@ -414,6 +417,9 @@ for (const exam of exams) {
   for (const [index, question] of bank.entries()) {
     const ordinal = index + 1;
     const id = identityBySource.get(file + "#" + ordinal);
+    const storedUidMatches = Boolean(id && Object.hasOwn(question, "questionUid") &&
+      typeof question.questionUid === "string" && /^qid_v1_[a-f0-9]{64}$/.test(question.questionUid) &&
+      question.questionUid === id.questionUid);
     const meta = id && metaByUid.get(id.questionUid);
     const fingerprint = hash(
       JSON.stringify({
@@ -433,7 +439,7 @@ for (const exam of exams) {
       id &&
       meta &&
       core.normalizeFile(meta.sourceArchiveFile) === file &&
-      meta.sourceOrdinal === ordinal;
+      (enrolledUidSource ? storedUidMatches : meta.sourceOrdinal === ordinal);
     const directNode = validJoin && paths.get(core.pathKey(meta));
     const foundationScoped = meta?.metadataRevision?.startsWith("meta-foundation:");
     const reviewedLegacySimilar = validJoin && meta?.sourceType === "LEGACY_SIMILAR" &&
@@ -470,14 +476,14 @@ for (const exam of exams) {
     }
     if (foundationScoped && meta?.foundationTaxonomyStatus === "CONFIRMED" && foundationValid !== true)
       metadataConflicts.push("foundationTaxonomy");
-    const formula = "qid_v1_" + hash(file + "#" + ordinal);
     // A normal source keeps the deterministic path+ordinal UID. A verified file rename
     // preserves the pre-rename UID and is authoritative only when the identity+metadata
     // join already points at the new source path and the identity sync recorded the rename.
+    const legacyUidMatches = !enrolledUidSource && id?.questionUid === "qid_v1_" + hash(file + "#" + ordinal);
     const verifiedPathRename =
-      Boolean(id && validJoin && pathRenameTargets.has(file));
+      Boolean(!enrolledUidSource && id && validJoin && pathRenameTargets.has(file));
     const identityStatus =
-      id && (id.questionUid === formula || verifiedPathRename)
+      (enrolledUidSource ? storedUidMatches : legacyUidMatches || verifiedPathRename)
         ? "VERIFIED"
         : "UNRESOLVED";
     const sourceGradeEvidence = core.Canonical.resolveSourceGrade({
@@ -522,8 +528,8 @@ for (const exam of exams) {
     const record = {
       sourceFile: file,
       sourceOrdinal: ordinal,
-      sourceQuestionNo: String(question.id ?? ""),
-      questionUid: id?.questionUid || "",
+      sourceQuestionNo: String(question.id ?? (enrolledUidSource ? question.number : "") ?? ""),
+      questionUid: enrolledUidSource && !storedUidMatches ? "" : id?.questionUid || "",
       sourceGrade: sourceGradeEvidence.grade,
       sourceGradeStatus: sourceGradeEvidence.status,
       sourceGradeReason: sourceGradeEvidence.reason,

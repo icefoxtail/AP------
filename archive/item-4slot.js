@@ -9,7 +9,8 @@
     for(const value of data.records){
       const r=JSON.parse(JSON.stringify(value));
       if(!/^qid_v1_[a-f0-9]{64}$/.test(r.questionUid)||byUid.has(r.questionUid)||r.registrationStatus!=='REGISTERED')throw Error('FOUR_SLOT_RECORD_INVALID');
-      if(!['EXACT_BLOB','UNCHANGED_STUDENT_PAYLOAD','REGISTERED_RENDERER_CONTINUITY','SCOPED_REVIEWED_RENDERER','EXISTING_REGISTERED_VECTOR_CONTINUITY','M1S2_PROBLEM_RENDERER_CONTINUITY','M3S2_EXISTING_LAYOUT_CONTINUITY','M3_E052_Q5_COMPLETE_GIVEN_EXISTING_VECTOR'].includes(r.sourceBinding))throw Error('FOUR_SLOT_SOURCE_BINDING_INVALID');
+      if(!['EXPLICIT_QUESTION_UID','EXACT_BLOB','UNCHANGED_STUDENT_PAYLOAD','REGISTERED_RENDERER_CONTINUITY','SCOPED_REVIEWED_RENDERER','EXISTING_REGISTERED_VECTOR_CONTINUITY','M1S2_PROBLEM_RENDERER_CONTINUITY','M3S2_EXISTING_LAYOUT_CONTINUITY','M3_E052_Q5_COMPLETE_GIVEN_EXISTING_VECTOR'].includes(r.sourceBinding))throw Error('FOUR_SLOT_SOURCE_BINDING_INVALID');
+      if(r.sourceBinding==='EXPLICIT_QUESTION_UID'&&r.sourceUidBinding!==r.sourceBinding)throw Error('FOUR_SLOT_SOURCE_BINDING_INVALID');
       if(r.sourceBinding==='REGISTERED_RENDERER_CONTINUITY'){
         const ref=r.rendererContinuityRef;
         if(!ref||typeof ref!=='object'||Array.isArray(ref)||Object.keys(ref).sort().join(',')!=='path,sha256'||
