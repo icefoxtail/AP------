@@ -759,7 +759,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_연향중_2학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "산점도에서 청결도 점수 x와 편의성 점수 y를 나타내고, x≤2인 여섯 점을 강조한 해설 그림이다.",
+    "solutionImageCaption": "해설: x≤2인 6점의 y합 21, 평균 21/6=3.5 관계를 확인하는 그림",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
