@@ -853,7 +853,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-088",
     "sourceQid": 17,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_풍덕중_2학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "풍덕중 17번 풀이 관계을 수학 도형·통계 분포로 나타낸 그림. 상대적으로 함께 증가하는 두 양의 양의 상관관계 개념.",
+    "solutionImageCaption": "풍덕중 중3 2학기 기말 17번 해설: 상대적으로 함께 증가하는 두 양의 양의 상관관계 개념",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

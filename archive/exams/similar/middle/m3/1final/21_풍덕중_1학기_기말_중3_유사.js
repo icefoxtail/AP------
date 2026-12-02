@@ -1110,6 +1110,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/21_풍덕중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "포물선에서 원점과 A(8,0), P(4,−8)을 잇는 삼각형을 강조하고 높이 8을 표시한다.",
+    "solutionImageCaption": "해설: a=−4, P(4,−8), 삼각형 OPA의 넓이 32.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];
