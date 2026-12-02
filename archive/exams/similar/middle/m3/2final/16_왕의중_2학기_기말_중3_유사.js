@@ -455,7 +455,12 @@ window.questionBank = [
     "solutionImage": "assets/images/16_왕의중_2학기_기말_중3_유사/q09-solution.svg",
     "solutionImageAlt": "해설 그림: 16_왕의중_2학기_기말_중3_유사 9번 풀이의 기하 보조 관계을 점, 선분, 원, 각도 표식으로 설명하는 그림",
     "solutionImageCaption": "16_왕의중_2학기_기말_중3_유사 9번 해설의 보조 관계와 독립 계산으로 얻은 결론",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/16_왕의중_2학기_기말_중3_유사/q9-problem.svg",
+    "imageAlt": "지름 16cm가 표시된 원과 그 안에 내접한 정팔각형을 나타낸다.",
+    "imageCaption": "지름이 16cm인 원에 내접한 정팔각형이다. 중심에서 꼭짓점으로 잇는 보조선은 그리지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_왕의중_2학기_기말_중3_유사/q09-problem.plan.json"
   },
   {
     "id": 10,

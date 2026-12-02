@@ -560,7 +560,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/16_창포중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "두 포물선 위의 A, B, C와 선분 AB, AC를 표시한다. AB의 길이는 2/3, AC의 길이는 1/6이다.",
+    "solutionImageCaption": "A(1/3,1/9), B(−1/3,1/9), C(1/3,−1/18)에서 AB=2/3, AC=1/6이므로 AB:AC=4:1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -1083,7 +1088,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_창포중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "가로축은 매개변수 k, 세로축은 최솟값 m이다. m(k)는 k=2에서 최댓값 8을 갖는다.",
+    "solutionImageCaption": "m(k)=−2k²+8k=−2(k−2)²+8이므로 m의 최댓값은 8이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1127,7 +1137,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_창포중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/16_창포중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "꼭짓점 A와 수선의 발 H, 원점 O의 이름을 표시한다. OH=4, AH=6인 직각삼각형의 넓이는 12이다.",
+    "solutionImageCaption": "O, H, A를 이름으로 표시하고 OH=4, AH=6을 이용해 넓이 12와 A(4,6)을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_창포중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

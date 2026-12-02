@@ -1039,7 +1039,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "꼭짓점이 각각 (-3,0)과 (3,0)인 두 포물선이 y축의 (0,18)을 공통으로 지난다.",
+    "solutionImageCaption": "해설: 이동 전후 두 포물선의 y절편은 18로 같다. p=0은 제외되므로 p=6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1182,6 +1187,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "가로축 a, 세로축 꼭짓점 높이 v(a)이다. 곡선과 직선의 두 교점 중 (4,3)만 제1사분면에 있다.",
+    "solutionImageCaption": "꼭짓점 높이 v(a)=a²−3a−1과 직선 2a−5의 교점은 (1,−3), (4,3)이며 제1사분면 점은 (4,3)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q25-solution.plan.json"
   }
 ];
