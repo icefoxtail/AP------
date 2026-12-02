@@ -5,7 +5,9 @@
   "notes": [
     "24문항 의미 4-slot 및 변형·결정 단계 작성. compact dictionary ID, UID, PT/TPL/RPM ACTIVE 및 2022 바인딩은 미확정.",
     "독립검수 및 전체 지정 필독 확인 미완료. 원본은 첨부 5쪽이며 sourceQid 인쇄순번만 임시 연결됨.",
-    "ADVANCED_CANDIDATE 4문항, CONFIRMATION_CANDIDATE 20문항은 작성자 후보 분류이며 원본 난도 비교 독립검수 필요."
+    "ADVANCED_CANDIDATE 4문항, CONFIRMATION_CANDIDATE 20문항은 작성자 후보 분류이며 원본 난도 비교 독립검수 필요.",
+    "2026-12-02: 24문항 의미 4-slot 발문/해설 대조 완료. 숫자 용어 ID, 인용, QBODY/QFULL, UID 결속 및 공식 compact validator는 미완료.",
+    "2026-12-02: 현재 ACTIVE 레지스트리 및 2022 중2 RPM 직접 판정 후보 24개를 finalContentReview에 추가. 14개 정확한 바인딩 후보, 10개 EVIDENCE_DEBT. 이 상태는 정식 등록 승인 아님."
   ],
   "items": [
     {
@@ -704,5 +706,753 @@
       "keyResolutionStatus": "UNRESOLVED",
       "reviewStatus": "review_required"
     }
-  ]
+  ],
+  "finalContentReview": {
+    "status": "PARTIAL",
+    "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+    "mathRecalculation": {
+      "matched": 24,
+      "total": 24,
+      "blindFrozen": false
+    },
+    "semanticFourSlot": {
+      "reviewed": 24,
+      "total": 24,
+      "compactBinding": "NOT_RUN"
+    },
+    "registryEvidence": {
+      "taxonomyGitBlobSha": "5bd3fb5f810de7cba063c2cbb5162cd44a9ec5b0",
+      "bindingGitBlobSha": "fb84c325582dd3315dbbdf42d027b6a754490c3f",
+      "rpmCrosswalkGitBlobSha": "7a8fb4b9395377897937e3dbc2f0702ce76e88ee",
+      "parentAuthorityGitBlobSha": "b1d8e54c9f1e12a49617e042e14ea0636b6061b4"
+    },
+    "provenance": "EVIDENCE_DEBT_ORIGINAL_JS_NOT_FOUND",
+    "registration": "NOT_RUN",
+    "directMetaCandidates": [
+      {
+        "ordinal": 1,
+        "rpmPrimaryRecordId": "M2-RPM-206",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "삼각형의 닮음",
+          "l4": "SSS"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "세 쌍의 대응변 비를 계산하고 SSS 닮음"
+      },
+      {
+        "ordinal": 2,
+        "rpmPrimaryRecordId": "M2-RPM-213",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "비례 활용",
+          "l4": "미지 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "AE를 구하고 두 닮음비로 AC 역산"
+      },
+      {
+        "ordinal": 3,
+        "rpmPrimaryRecordId": "M2-RPM-207",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "닮음의 활용",
+          "l4": "길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "AA 닮음으로 AB²=BD·BC"
+      },
+      {
+        "ordinal": 4,
+        "rpmPrimaryRecordId": "M2-RPM-211",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "평행선 사이 선분비",
+          "l4": "여러 평행선"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "전체에서 부분을 빼고 대응비 이용"
+      },
+      {
+        "ordinal": 5,
+        "rpmPrimaryRecordId": "M2-RPM-215",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "삼각형의 무게중심",
+          "l3": "중선과 무게중심",
+          "l4": "2:1 비"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"삼각형의 무게중심\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "",
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "EVIDENCE_DEBT",
+        "debt": "RPM 행과 정확한 세부단원 바인딩 불일치; 현행 parent 계약 및 등록기 검증 필요",
+        "decisiveMethod": "무게중심 2:3 비와 중점 연결"
+      },
+      {
+        "ordinal": 6,
+        "rpmPrimaryRecordId": "M2-RPM-209",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "삼각형과 평행선",
+          "l4": "기본 비례"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "작은 둘레를 반으로 구해 나머지 변 역산"
+      },
+      {
+        "ordinal": 7,
+        "rpmPrimaryRecordId": "M2-RPM-214",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "평행선 사이의 선분의 길이의 비",
+          "l3": "비례 활용",
+          "l4": "선분비를 이용한 복합도형"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"평행선 사이의 선분의 길이의 비\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "대각선 등분과 공유 밑변의 높이비"
+      },
+      {
+        "ordinal": 8,
+        "rpmPrimaryRecordId": "M2-RPM-223",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "도형에의 활용",
+          "l4": "평면도형 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "EVIDENCE_DEBT",
+        "debt": "RPM 행과 정확한 세부단원 바인딩 불일치; 현행 parent 계약 및 등록기 검증 필요",
+        "decisiveMethod": "중선 길이→반지름→이등변 각→피타고라스"
+      },
+      {
+        "ordinal": 9,
+        "rpmPrimaryRecordId": "M2-RPM-218",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "삼각형의 무게중심",
+          "l3": "넓이와 무게중심",
+          "l4": "무게중심을 이용한 복합도형"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"삼각형의 무게중심\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "",
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "EVIDENCE_DEBT",
+        "debt": "RPM 행과 정확한 세부단원 바인딩 불일치; 현행 parent 계약 및 등록기 검증 필요",
+        "decisiveMethod": "무게중심의 3등분 넓이 관계 두 차례 적용"
+      },
+      {
+        "ordinal": 10,
+        "rpmPrimaryRecordId": "M2-RPM-219",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "피타고라스 정리",
+          "l4": "직각삼각형의 변 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "둘레→한 변→피타고라스 제곱 관계"
+      },
+      {
+        "ordinal": 11,
+        "rpmPrimaryRecordId": "M2-RPM-223",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "도형에의 활용",
+          "l4": "평면도형 길이"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_APPLICATION",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_SIDE_LENGTH",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "status": "EVIDENCE_DEBT",
+        "debt": "RPM 행과 정확한 세부단원 바인딩 불일치; 현행 parent 계약 및 등록기 검증 필요",
+        "decisiveMethod": "BE 합과 피타고라스 정리"
+      },
+      {
+        "ordinal": 12,
+        "rpmPrimaryRecordId": "M2-RPM-221",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "피타고라스 정리",
+          "l3": "피타고라스 정리의 역",
+          "l4": "직각삼각형 판정"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"피타고라스 정리\"]",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_CONVERSE",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-07",
+            "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+            "ownerPack": "MIDDLE_GEOMETRY"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "피타고라스 조건과 빗변 위치 확인"
+      },
+      {
+        "ordinal": 13,
+        "rpmPrimaryRecordId": "M2-RPM-225",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "단계별 선택"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_COUNTING",
+        "templateKey": null,
+        "activePT": true,
+        "activeTPLParent": false,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "EVIDENCE_DEBT",
+        "debt": "합·곱·중복 계산에 맞는 TPL 추가 판정/등록 필요",
+        "decisiveMethod": "겹치지 않는 두 분류를 더함"
+      },
+      {
+        "ordinal": 14,
+        "rpmPrimaryRecordId": "M2-RPM-226",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "중복 없이 세기"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_COUNTING",
+        "templateKey": null,
+        "activePT": true,
+        "activeTPLParent": false,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "EVIDENCE_DEBT",
+        "debt": "합·곱·중복 계산에 맞는 TPL 추가 판정/등록 필요",
+        "decisiveMethod": "공통 배수를 두 분류에서 각각 제거"
+      },
+      {
+        "ordinal": 15,
+        "rpmPrimaryRecordId": "M2-RPM-227",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "배열과 선택",
+          "l4": "순서가 있는 경우"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "status": "EVIDENCE_DEBT",
+        "debt": "RPM 행과 정확한 세부단원 바인딩 불일치; 현행 parent 계약 및 등록기 검증 필요",
+        "decisiveMethod": "일의 자리 먼저 결정, 십의 자리 0과 중복 제외"
+      },
+      {
+        "ordinal": 16,
+        "rpmPrimaryRecordId": "M2-RPM-225",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "단계별 선택"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_COUNTING",
+        "templateKey": null,
+        "activePT": true,
+        "activeTPLParent": false,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "EVIDENCE_DEBT",
+        "debt": "합·곱·중복 계산에 맞는 TPL 추가 판정/등록 필요",
+        "decisiveMethod": "직행 제거 후 경유 곱을 역산"
+      },
+      {
+        "ordinal": 17,
+        "rpmPrimaryRecordId": "M2-RPM-225",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "합의 법칙과 곱의 법칙",
+          "l4": "단계별 선택"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_COUNTING",
+        "templateKey": null,
+        "activePT": true,
+        "activeTPLParent": false,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "EVIDENCE_DEBT",
+        "debt": "합·곱·중복 계산에 맞는 TPL 추가 판정/등록 필요",
+        "decisiveMethod": "식사 분류 합 후 음료 선택 곱"
+      },
+      {
+        "ordinal": 18,
+        "rpmPrimaryRecordId": "M2-RPM-232",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 뜻",
+          "l4": "확률 계산"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "순서쌍 36개 중 해당 6개 열거"
+      },
+      {
+        "ordinal": 19,
+        "rpmPrimaryRecordId": "M2-RPM-235",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 활용",
+          "l4": "경우를 나누어 구하는 확률"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "A만/B만의 서로 배반인 두 경로 합"
+      },
+      {
+        "ordinal": 20,
+        "rpmPrimaryRecordId": "M2-RPM-233",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 성질",
+          "l4": "여사건"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "두 번 모두 성공의 여사건"
+      },
+      {
+        "ordinal": 21,
+        "rpmPrimaryRecordId": "M2-RPM-205",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "삼각형의 닮음",
+          "l4": "SAS"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "대응변 비와 끼인각의 SAS 확인"
+      },
+      {
+        "ordinal": 22,
+        "rpmPrimaryRecordId": "M2-RPM-208",
+        "rpmPath": {
+          "majorUnit": "도형의 닮음과 피타고라스 정리",
+          "midUnit": "도형의 닮음",
+          "l3": "닮음의 활용",
+          "l4": "넓이·부피 비"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"도형의 닮음과 피타고라스 정리\",\"도형의 닮음\"]",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "problemTypeKey": "PT_SIMILAR_FIGURES",
+        "templateKey": "TPL_SIMILAR_FIGURES_AREA_VOLUME",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-06",
+            "subUnitKey": "M2-06-SIMILAR_FIGURE",
+            "ownerPack": null
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "높이 피타고라스, 닮음비 제곱, 넓이 차"
+      },
+      {
+        "ordinal": 23,
+        "rpmPrimaryRecordId": "M2-RPM-227",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "경우의 수",
+          "l3": "배열과 선택",
+          "l4": "순서가 있는 경우"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"경우의 수\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [],
+        "otherUnitBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "status": "EVIDENCE_DEBT",
+        "debt": "RPM 행과 정확한 세부단원 바인딩 불일치; 현행 parent 계약 및 등록기 검증 필요",
+        "decisiveMethod": "일의 자리 0과 비영인 경우 분리해 곱"
+      },
+      {
+        "ordinal": 24,
+        "rpmPrimaryRecordId": "M2-RPM-235",
+        "rpmPath": {
+          "majorUnit": "확률",
+          "midUnit": "확률",
+          "l3": "확률의 활용",
+          "l4": "경우를 나누어 구하는 확률"
+        },
+        "effectiveParentKey": "[\"2022\",\"M2-2\",\"확률\",\"확률\"]",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "activePT": true,
+        "activeTPLParent": true,
+        "exactBindings": [
+          {
+            "standardCourse": "중2 수학",
+            "standardUnitKey": "M2-08",
+            "subUnitKey": "M2-08-PROBABILITY_BASIC",
+            "ownerPack": "PROBABILITY_STATISTICS"
+          }
+        ],
+        "otherUnitBindings": [],
+        "status": "DIRECT_CANDIDATE_KEY_BINDING_MATCH",
+        "debt": "공식 등록기·UID 결속 미실행",
+        "decisiveMethod": "직사각 순서쌍 표에서 작은 둘째 눈을 열거"
+      }
+    ]
+  }
 }
