@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -5,
+      4
+    ],
+    "curves": [
+      {
+        "id": "sample",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-2",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "a>0, b<0인 직선의 대표 개형",
+  "accessibilityDescription": "예시로 양의 기울기와 음의 y절편을 갖는 직선을 그린다. 이 직선은 제1, 3, 4사분면을 지나며 제2사분면을 지나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "slope",
+      "condition": "a>0,b<0을 나타낸 대표 직선(예시 a=1,b=-2)",
+      "sourceQuote": "a > b$이므로 $a > 0,\\ b < 0$이다.  \n따라서 $",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "부호 조건이 만드는 사분면 개형을 표시한다. 예시 계수는 원문에 주어진 값이 아니다."
+  ]
+}
