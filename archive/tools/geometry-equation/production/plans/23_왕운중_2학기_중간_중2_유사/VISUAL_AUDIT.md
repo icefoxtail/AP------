@@ -21,7 +21,7 @@
 | 11 | KEEP | EXEMPT — AB=CD=9, ABEF 마름모의 둘레 36cm; ① |
 | 12 | KEEP | EXEMPT — 149=90+∠BIC/2, ∠A=56°; ② |
 | 13 | KEEP | EXEMPT — 닮음비 2:1, 대응각 비교의 틀린 보기 ④ |
-| 14 | KEEP | PLAN_REVIEW — EF∥BD, DF/DC=BE/BC ⇒ △ABE=△AFD=△DBF; ②·⑤, 면적 대응 S 후보 |
+| 14 | KEEP | PLAN_WRITTEN — 공식 검사 NOT_RUN; — EF∥BD, DF/DC=BE/BC ⇒ △ABE=△AFD=△DBF; ②·⑤, 면적 대응 S 후보 |
 | 15 | BLOCKED_CONTENT | BLOCKED_CONTENT — 조건 부족·해설 각 추론 불성립. 자세한 반례는 아래 OPEN 참조 |
 | 16 | KEEP | EXEMPT — ∠A=84°, ∠IAC=42°, ∠HAC=28° ⇒ ∠IAH=14°; ① |
 | 17 | EXEMPT | EXEMPT — 사각형 판정: 민준·도윤 참; ⑤ |
@@ -29,7 +29,7 @@
 | 19 | KEEP | EXEMPT — ④ 한 쌍의 평행변 외의 두 변만 같은 등변사다리꼴 반례 |
 | 20 | KEEP | EXEMPT — 외심의 반지름·수선, ∠BOC=94°, ∠BOD=47°; ② |
 | 21 | KEEP | EXEMPT — 2x−1=x+6 ⇒ x=7; 3y−2=14−y ⇒ y=4 |
-| 22 | KEEP | PLAN_REVIEW — △ABC=63=(9/2)(PM+PN), PM+PN=14cm; 면적 분할 S 후보 |
+| 22 | KEEP | BLOCKED_CONTENT — AB=AC=9이면 최대 넓이 40.5cm²; 63cm² 불가능. 기존 JS·P 유지, S plan 미작성. |
 | 23 | KEEP | PLAN_REVIEW — ∠DAC=60°, 이등분 30°, AD∥BE ⇒ ∠E=30°; 각 대응 S 후보 |
 | 24 | KEEP | EXEMPT — 외접 R=10, 내접 r=4, 차의 넓이 84πcm² |
 
@@ -53,3 +53,9 @@
 - 신규 `plan.json` 0개: 로컬 저장소가 없고 앞서 정책상 거부된 부분 체크아웃을 재시도/우회하지 않으므로 공식 shallow/full lint·비렌더 Node 테스트를 실증할 수 없다. 불확실한 plan을 검증된 것처럼 생산 파일로 올리지 않는다.
 - `sourceQuote` 12~40자, `sourceConditions.mappedTo`의 실제 JSON 경로, `newVisualInformation`은 **후속 제작 시 검사 필요 / 현재 N/A**. 공식 shallow/full lint·수학 자동검사·XML 파서/신규 정적 패리티·git diff 및 cached diff 모두 **NOT_RUN**.
 - 기존 JS·SVG·PNG·메타·4-slot·레거시 `_plans`, Draft #4014·#3964, #956 EVIDENCE_DEBT 및 타 작업 보존. 엔진 변경, 렌더·복구, PNG/SVG 생성, JS 이미지 연결, 학생 화면·모바일·A4·인쇄·배포 검증 전부 **NOT_RUN**.
+
+
+### 2026-12-02 후속 PLAN_ONLY
+- q14-S: 실제 JSON blob 224c3a53aa7e620c5cceaa77adf20e50cdf5031d; 원격 exact true; sourceQuote 4/4, mappedTo 8/8, 독립 수학 수치 3/3.
+- q22-S CONTENT_CONFLICT_SOURCE: ∠B=∠C, AB=AC=9이므로 S=(81/2)sin A≤40.5cm²<63cm². 기존 계산 14cm를 실제 도형으로 작도할 수 없다. JS·기존 P 및 q15 P/S 충돌 보존.
+- 실제 현행 AUTHOR_GUIDE blob 20ffcaf22119e78134ba6cd307d3a0351afd8637 §3-8. 공식 shallow/full lint·비렌더 테스트·정규 Git diff·출력 패리티 NOT_RUN. 기존 JS/자산·타 PR 보존.
