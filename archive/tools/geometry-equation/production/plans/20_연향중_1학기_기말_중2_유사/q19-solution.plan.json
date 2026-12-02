@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      3,
+      -3,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=x+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "5",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "두 좌표축과 만나는 점에서 절편을 구분한다.",
+  "accessibilityDescription": "x축 교점 (-5,0)과 y축 교점 (0,5).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "0 &= x + 5 \\implies x = -5  \n\\end{al"
+    },
+    {
+      "id": "c2",
+      "condition": "x절편",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x = -5  \n\\end{aligned}\n$$\n\n  \n$y$절편은"
+    },
+    {
+      "id": "c3",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "y &= 0 + 5 = 5  \n\\end{aligned}\n$$\n\n "
+    }
+  ],
+  "newVisualInformation": [
+    "x축 교점 (-5,0)과 y축 교점 (0,5)."
+  ]
+}

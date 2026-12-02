@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -5,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "y=3x+4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "1",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "10",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기 3을 결정한 직선에서 두 번째 점의 y좌표를 읽는다.",
+  "accessibilityDescription": "같은 직선 위의 (-1,1)과 (2,10).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기울기 결정",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 3x + 4$이고, 점 $(2, q)$를 대입하면  \n\n"
+    },
+    {
+      "id": "c2",
+      "condition": "주어진 점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "점 $(-1, 1)$을 $y=px+4$에 대입하면  \n\n\n$$\n\\"
+    },
+    {
+      "id": "c3",
+      "condition": "두 번째 점",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "q &= 3(2) + 4 = 10  \n\\\\ q - p &= 10 "
+    }
+  ],
+  "newVisualInformation": [
+    "같은 직선 위의 (-1,1)과 (2,10)."
+  ]
+}
