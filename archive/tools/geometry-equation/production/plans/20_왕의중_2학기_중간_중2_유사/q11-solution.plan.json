@@ -1,0 +1,18 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"POLAR_POINT","inputs":["O","A"],"args":{"length":{"kind":"integer","value":"8"},"angleDeg":{"kind":"integer","value":"90"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"C","op":"POLAR_POINT","inputs":["O","B"],"args":{"length":{"kind":"integer","value":"8"},"angleDeg":{"kind":"integer","value":"120"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["O","A","B","C"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sOA","refs":["O","A"]},{"id":"sOB","refs":["O","B"]},{"id":"sOC","refs":["O","C"]},{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCA","refs":["C","A"]}],
+  "planeMarks":{"equalLengths":[{"id":"radii","count":1,"segments":["sOA","sOB","sOC"]}],"angles":[{"id":"aAOB","refs":["A","O","B"],"value":90,"label":"90","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},{"id":"aBOC","refs":["B","O","C"],"value":120,"label":"120","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},{"id":"aCOA","refs":["C","O","A"],"value":150,"label":"150","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"},{"id":"aC","refs":["A","C","B"],"value":45,"label":"45","arcs":1,"style":"ARC","factRole":"DERIVED_INTERMEDIATE"}]},
+  "coordinateCanvas":{"width":720,"height":600},
+  "caption":"외심 O의 세 중심각은 3:4:5로 90°·120°·150°이고, 호 AB의 원주각 ∠ACB는 중심각 90°의 절반인 45°이다.",
+  "accessibilityDescription":"삼각형 ABC의 외심 O 주위에 중심각 90도, 120도, 150도를 나누어 표시하고, 호 AB를 보는 C의 원주각 45도를 표시한다.",
+  "sourceQuote":"세 중심각의 합은 $360^\\circ$이므로",
+  "sourceConditions":[{"id":"c1","condition":"중심각 AOB=90°","mappedTo":"planeMarks.angles[0]"},{"id":"c2","condition":"중심각 BOC=120°","mappedTo":"planeMarks.angles[1]"},{"id":"c3","condition":"중심각 COA=150°","mappedTo":"planeMarks.angles[2]"},{"id":"c4","condition":"원주각 ACB=45°","mappedTo":"planeMarks.angles[3]"}],
+  "newVisualInformation":["중심 O 주위의 360도를 정확히 90·120·150도의 세 중심각으로 분할한다.","호 AB의 중심각 90도와 같은 호를 보는 원주각 C의 45도를 위치로 대응시킨다."]
+}

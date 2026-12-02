@@ -1,50 +1,52 @@
 {
-  "status": "READY",
-  "pattern": "construction-spike-v1",
-  "viewBox": "0 0 360 280",
-  "elements": [
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
     {
-      "type": "cuboid_3d",
-      "id": "box_ABCDEFGH",
-      "vertices": [
-        "A",
-        "B",
-        "C",
-        "D",
-        "E",
-        "F",
-        "G",
-        "H"
-      ],
-      "diagonal": [
-        "A",
-        "G"
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 1.4285714285714286,
+        "depth": 0.8571428571428571
+      },
+      "height": 4.714285714285714,
+      "names": "ABCDEFGH"
+    }
+  ],
+  "segments": [
+    {
+      "from": "A",
+      "to": "G",
+      "style": "DASHED",
+      "role": "REF"
+    }
+  ],
+  "solidCaption": {
+    "text": "직육면체와 공간대각선"
+  },
+  "caption": "직육면체 ABCDEFGH와 공간대각선 AG를 나타낸다.",
+  "accessibilityDescription": "직육면체 ABCDEFGH에서 꼭짓점 A와 마주 보는 G를 잇는 공간대각선 AG가 점선으로 표시되어 있다.",
+  "sourceConditions": [
+    {
+      "id": "solid",
+      "condition": "모서리의 합 4(a+b+c)=28, 겉넓이 2(ab+bc+ca)=24",
+      "mappedTo": [
+        "solids[0].base",
+        "solids[0].height"
       ]
     },
     {
-      "type": "label",
-      "pos": [
-        180,
-        240
-      ],
-      "text": "$a$"
+      "id": "diagonal",
+      "condition": "발문이 구하도록 한 공간대각선은 A와 G를 이음",
+      "mappedTo": "segments[0]"
     },
     {
-      "type": "label",
-      "pos": [
-        290,
-        195
-      ],
-      "text": "$b$"
-    },
-    {
-      "type": "label",
-      "pos": [
-        300,
-        110
-      ],
-      "text": "$c$"
+      "id": "representative",
+      "condition": "모델의 예시 치수 10/7,6/7,33/7은 합 7, ab+bc+ca=12를 만족하지만 문제에 값으로 표시하지 않음",
+      "mappedTo": "solids[0]"
     }
   ],
-  "note": "꼭짓점 A에서 맞은편 꼭짓점 G까지의 공간대각선 AG가 표시된 직육면체 상자 도식"
+  "newVisualInformation": [
+    "원문의 빠진 상자 그림에서 꼭짓점 A와 G가 마주 보는 공간대각선임을 보여 준다."
+  ]
 }

@@ -1,0 +1,36 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["1", "-4", "1"]}],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "functionName": "f",
+    "formula": "x^2-4x+1",
+    "referenceCurves": [
+      {"id": "g", "name": "g", "coefficients": ["22", "-10", "1"], "intersectionX": ["7/2"]},
+      {"id": "base", "name": "h", "pieces": [{"coefficients": ["-3"]}], "breakpoints": [], "sourceDomain": {"kind": "INTERVAL", "range": ["2", "5"], "states": ["CLOSED", "CLOSED"]}, "intersectionX": ["2"]}
+    ],
+    "regions": [
+      {"id": "S1", "upper": "axis", "lower": "f", "from": "2-sqrt(3)", "to": "2", "fill": "LIGHT"},
+      {"id": "S2", "upper": "axis", "lower": "base", "from": "2", "to": "5-sqrt(3)", "fill": "LIGHT"},
+      {"id": "S3", "upper": "g", "lower": "base", "from": "5-sqrt(3)", "to": "5", "fill": "LIGHT"}
+    ],
+    "overlays": {"points": [{"id": "P", "x": "2", "y": "-3"}, {"id": "Q", "x": "5", "y": "-3"}]},
+    "requiredPoints": [{"id": "V1", "x": "2", "y": "-3", "marker": "NONE"}, {"id": "V2", "x": "5", "y": "-3", "marker": "NONE"}, {"id": "XL", "x": "2-sqrt(3)", "y": "0", "marker": "NONE"}, {"id": "XR", "x": "5-sqrt(3)", "y": "0", "marker": "NONE"}],
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "figureRole": "problem",
+  "pointNames": {"P": "P", "Q": "Q"},
+  "caption": "두 평행이동 포물선의 왼쪽 가지와 x축·꼭짓점 높이 사이에 낀 어두운 부분. 넓이는 표시하지 않는다.",
+  "accessibilityDescription": "y=x²−4x+1, y=x²−10x+22의 포물선과 꼭짓점 P, Q 및 x축과 두 왼쪽 가지 사이의 연한 음영 영역을 보여 준다.",
+  "sourceQuote": "다음 그림은 두 이차함수 $y = x^2 - 4x + 1$과 $y = x^2 - 10x + 22$의 그래프이다.",
+  "sourceConditions": [
+    {"id": "first-curve", "condition": "첫째 포물선 y=x²−4x+1", "mappedTo": "graphPlan.pieces[0]"},
+    {"id": "second-curve", "condition": "둘째 포물선 y=x²−10x+22", "mappedTo": "graphPlan.referenceCurves[0]"},
+    {"id": "vertices", "condition": "P=(2,−3), Q=(5,−3)는 두 포물선의 꼭짓점", "mappedTo": "graphPlan.requiredPoints"},
+    {"id": "shaded", "condition": "왼쪽 가지 사이에서 y=−3부터 x축까지인 음영을 세 곡선 띠로 정확히 분할", "mappedTo": "graphPlan.regions"},
+    {"id": "base", "condition": "아래 경계 P-Q의 높이 y=−3", "mappedTo": "graphPlan.referenceCurves[1]"}
+  ],
+  "newVisualInformation": ["정답 면적을 적지 않고 원본과 같은 왼쪽 가지 사이 음영 경계를 실제 regions로 표시"]
+}

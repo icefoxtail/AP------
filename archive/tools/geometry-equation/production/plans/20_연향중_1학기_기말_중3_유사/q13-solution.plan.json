@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -23,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "-6",
+          "-3"
+        ],
+        "domain": [
+          "-5",
+          "3"
+        ],
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-1",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "왼쪽 1, 위쪽 5의 평행이동 뒤 꼭짓점 (−1,5)을 보여 준다.",
+  "accessibilityDescription": "y=-3x²과 왼쪽 1 위쪽 5 이동한 포물선을 겹쳐 놓았다.",
+  "sourceQuote": "다음 중 이차함수 $y = -3x^2 - 6x + 2$의 그래프에 대한 설명으로 틀린 것은? [5점]",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-3x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=-3(x+1)^2+5",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 1, 위쪽 5의 평행이동 뒤 꼭짓점 (−1,5)을 보여 준다."
+  ]
+}

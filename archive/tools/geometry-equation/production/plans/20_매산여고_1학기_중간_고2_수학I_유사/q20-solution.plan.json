@@ -1,0 +1,20 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric", "function": "SIN", "coefficients": ["4", "0"], "ratePi": "1/8", "phasePi": "0",
+    "sourceDomain": {"kind": "INTERVAL", "range": ["0", "8"], "states": ["CLOSED", "CLOSED"]},
+    "domain": [0, 8], "viewport": [-0.7, 8.7, -0.8, 5.2], "equalUnits": true,
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "points": [{"id": "O", "x": "0", "y": "0"}, {"id": "A", "x": "4", "y": "4"}, {"id": "B", "x": "8", "y": "0"}],
+      "segments": [{"id": "oa", "from": "O", "to": "A"}, {"id": "ab", "from": "A", "to": "B"}, {"id": "ob", "from": "O", "to": "B"}],
+      "lines": [{"id": "top", "slope": "0", "intercept": "4", "label": "y=4"}]
+    }
+  },
+  "pointNames": {"O": "O", "A": "A", "B": "B"},
+  "caption": "직각이등변삼각형 OAB의 넓이가 16이 되는 해설 사례에서 정점 A는 (4,4), B는 (8,0)이고 곡선은 y=4sin(πx/8)이다.",
+  "accessibilityDescription": "한 주기의 절반인 사인 곡선 아래 O(0,0), A(4,4), B(8,0)가 직각이등변삼각형을 이루지만 A의 직각 표식은 엔진에 그려지지 않는다.",
+  "sourceConditions": [{"id": "source", "condition": "f=a sin bx (0≤x≤π/b), A는 y=a 위, B는 오른쪽 x절편, ∠OAB=π/2, 삼각형 넓이 16", "mappedTo": "graphPlan.overlays"}],
+  "newVisualInformation": ["풀이로 정한 정확한 a=4, b=π/8 사례", "세 선분은 있으나 ∠OAB의 직각 사각형 표식은 미지원"],
+  "sourceQuote": "점 $\\mathrm{A}$는 최댓값 지점이므로 $\\math"
+}
