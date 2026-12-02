@@ -1,7 +1,7 @@
-// DRAFT: 첨부된 2026-12-01 원본 사진 기반 신규 유사1 콘텐츠 초안. 출고/병합 금지.
-// sourceQid는 원본 인쇄 문항 번호 임시 대응(서술형 1~4 → 21~24); 원본 JS 등록 및 UID 확인 필요.
-// PT/TPL/RPM/4-slot, 공식 native target/judge, 독립검수 및 SVG plan 미완료.
+// DRAFT: 첨부 사진 기반 유사1. 독립 검수 및 공식 검사 전 출고·병합 금지.
+// sourceQid는 인쇄 순번의 임시 대응; 원본 JS/UID 결속 미완료. PT/TPL/RPM 및 compact 4-slot 미확정.
 window.examTitle = "26_팔마중_2학기_기말_중2_유사";
+window.examDisplayTitle = "26년 팔마중 중2 2학기 기말 유사문제";
 window.questionBank = [
   {
     "id": 1,
@@ -22,7 +22,11 @@ window.questionBank = [
     "solution": "AB:EF=10:15=2:3이다.\nAC:ED=12:18=2:3이다.\nBC:FD=13:19.5=2:3이다.\nA↔E, B↔F, C↔D가 대응한다.\nSSS 닮음으로 △ABC∽△EFD이다.\n따라서 정답은 ④이다.",
     "sourceQid": 1,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q01-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q01-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 2,
@@ -43,7 +47,11 @@ window.questionBank = [
     "solution": "AE=12−4=8cm이다.\n△ADE∽△ABF이므로 AD:AB=AE:AF=8:12=2:3이다.\n△ADF∽△ABC이므로 AF:AC=2:3이다.\nAC=12×3/2=18cm이다.\nFC=18−12=6cm이다.\n따라서 정답은 ②이다.",
     "sourceQid": 2,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q02-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q02-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 3,
@@ -64,7 +72,11 @@ window.questionBank = [
     "solution": "△ABD와 △CBA는 ∠B를 공유하고 각각 직각을 가진다.\n따라서 △ABD∽△CBA이다.\nBD:AB=AB:BC이므로 AB²=5×20=100이다.\n길이는 양수이므로 AB=10cm이다.\n따라서 정답은 ④이다.",
     "sourceQid": 3,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q03-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q03-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 4,
@@ -85,7 +97,11 @@ window.questionBank = [
     "solution": "첫째 직선에서 l과 m 사이는 15−6=9cm이다.\n두 직선에서 평행선 사이의 대응 선분의 비는 같다.\n둘째 직선의 m과 n 사이를 x라 하면 9:6=12:x이다.\n9x=72이므로 x=8cm이다.\n따라서 정답은 ②이다.",
     "sourceQid": 4,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q04-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q04-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 5,
@@ -106,7 +122,11 @@ window.questionBank = [
     "solution": "G는 무게중심이므로 AG:AD=2:3이다.\n△AGH∽△ADB이므로 GH:DB=2:3이다.\nDB=8×3/2=12cm이다.\nE는 AC의 중점이고 EF∥CD이므로 EF=CD/2이다.\nD는 BC의 중점이므로 CD=DB=12cm이다.\nEF=6cm이다.\n따라서 정답은 ④이다.",
     "sourceQid": 5,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q05-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q05-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 6,
@@ -127,7 +147,11 @@ window.questionBank = [
     "solution": "중점 연결 정리에 따라 △DEF의 둘레는 △ABC 둘레의 절반이다.\nDE+DF+EF=18cm이다.\nEF=18−7−5=6cm이다.\nEF는 AB와 평행하고 길이가 AB의 절반이다.\nAB=12cm이다.\n따라서 정답은 ⑤이다.",
     "sourceQid": 6,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q06-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q06-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 7,
@@ -148,7 +172,11 @@ window.questionBank = [
     "solution": "BM∥AD, BM:AD=1:2이므로 △BME∽△DAE에서 BE:ED=1:2이다.\nDN∥AB, DN:AB=1:2이므로 △DNF∽△BAF에서 DF:FB=1:2이다.\n따라서 BD의 순서 B,E,F,D에서 BE=EF=FD이다.\n△AEF와 △AFD는 높이가 같고 밑변이 같으므로 넓이가 14cm²로 같다.\n대각선 BD에 대한 A와 C의 높이는 같다.\nN은 DC의 중점이므로 N에서 BD까지의 높이는 A의 절반이다.\n같은 밑변 FD를 가진 △DNF의 넓이는 14÷2=7cm²이다.\n따라서 정답은 ②이다.",
     "sourceQid": 7,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q07-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q07-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 8,
@@ -166,10 +194,14 @@ window.questionBank = [
       "30cm"
     ],
     "answer": "③",
-    "solution": "O는 AB의 중점이므로 CO는 중선이다.\n무게중심에서 CG:GO=2:1이므로 CO=3×5=15cm이다.\nCO는 반지름이므로 AB=30cm이다.\n지름에 대한 원주각 ∠ACB는 90°이다.\nAC²=30²−24²=324이므로 AC=18cm이다.\n따라서 정답은 ③이다.",
+    "solution": "O는 AB의 중점이므로 CO는 중선이다.\n무게중심에서 CG:GO=2:1이므로 CO=3×5=15cm이다.\nCO는 반지름이므로 AB=30cm이다.\nOA=OC=OB이므로 △AOC와 △BOC는 이등변삼각형이다.\n∠ACO=∠CAO, ∠OCB=∠CBO이므로 ∠ACB=∠CAB+∠ABC이다.\n삼각형의 내각의 합이 180°이므로 ∠ACB는 90°이다.\nAC²=30²−24²=324이므로 AC=18cm이다.\n따라서 정답은 ③이다.",
     "sourceQid": 8,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q08-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q08-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 9,
@@ -190,7 +222,11 @@ window.questionBank = [
     "solution": "삼각형의 무게중심과 세 꼭짓점을 연결하면 넓이가 같은 세 삼각형이 생긴다.\n따라서 △GBC의 넓이는 △AGB와 같은 27cm²이다.\nH도 △GBC의 무게중심이므로 △HBC의 넓이는 △GBC의 1/3이다.\n27÷3=9cm²이다.\n따라서 정답은 ④이다.",
     "sourceQid": 9,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q09-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q09-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 10,
@@ -211,7 +247,11 @@ window.questionBank = [
     "solution": "AB=28÷4=7cm이다.\nAB 위 정사각형의 넓이는 7²=49cm²이다.\n피타고라스 정리에 따라 AC²+BC²=AB²이다.\nBC²=49−24=25이다.\n따라서 구하는 넓이는 25cm²이다.\n따라서 정답은 ①이다.",
     "sourceQid": 10,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q10-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q10-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 11,
@@ -232,7 +272,11 @@ window.questionBank = [
     "solution": "AB=BC=12cm이고 CE=4cm이다.\nBE=12+4=16cm이다.\nAB⊥BE이므로 △ABE는 직각삼각형이다.\nAE²=12²+16²=400이다.\nAE=20cm이다.\n따라서 정답은 ③이다.",
     "sourceQid": 11,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q11-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q11-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 12,
@@ -241,19 +285,21 @@ window.questionBank = [
     "curriculum": "2022",
     "difficultyBucket": 2,
     "questionType": "객관식",
-    "content": "한 변의 길이가 15cm인 직각삼각형의 나머지 두 변의 길이 xcm, ycm의 조합으로 불가능한 것은? [4점]",
+    "content": "한 변의 길이가 15cm인 직각삼각형을 만들려고 한다. 15cm인 변이 직각을 끼고 있는 변이 되도록 하는 나머지 두 변의 길이 xcm, ycm의 조합은? [4점]",
     "choices": [
-      "x=20, y=24",
       "x=8, y=17",
       "x=9, y=12",
-      "x=20, y=25",
-      "x=36, y=39"
+      "x=20, y=24",
+      "x=7, y=16",
+      "x=12, y=18"
     ],
     "answer": "①",
-    "solution": "가장 긴 변을 빗변으로 놓고 제곱의 합을 확인한다.\n① 15²+20²=625≠24²=576이다.\n② 15²+8²=289=17²이다.\n③ 9²+12²=225=15²이다.\n④ 15²+20²=625=25²이다.\n⑤ 15²+36²=1521=39²이다.\n따라서 ①만 직각삼각형이 될 수 없다.\n따라서 정답은 ①이다.",
+    "solution": "15cm인 변이 직각변이어야 하므로 다른 변 하나가 빗변이어야 한다.\n① 15²+8²=289=17²이므로 조건을 만족한다.\n② 9²+12²=15²이지만 15cm인 변이 빗변이다.\n③ 15²+20²=625≠24²이다.\n④ 15²+7²=274≠16²이다.\n⑤ 15²+12²=369≠18²이다.\n따라서 정답은 ①이다.",
     "sourceQid": 12,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 13,
@@ -274,7 +320,9 @@ window.questionBank = [
     "solution": "과일음료가 아닌 것은 탄산음료 또는 차 음료이다.\n두 종류의 분류는 겹치지 않는다.\n합의 법칙에 따라 4+6=10가지이다.\n따라서 정답은 ③이다.",
     "sourceQid": 13,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 3
+    "points": 3,
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 14,
@@ -283,19 +331,22 @@ window.questionBank = [
     "curriculum": "2022",
     "difficultyBucket": 2,
     "questionType": "객관식",
-    "content": "1부터 60까지의 자연수 중에서 4의 배수 또는 6의 배수인 수의 개수는? [3점]",
+    "content": "1부터 60까지의 자연수 중에서 4의 배수와 6의 배수 중 정확히 한 조건만 만족하는 수의 개수는? [3점]",
     "choices": [
+      "10",
       "15",
       "20",
-      "21",
       "25",
       "30"
     ],
     "answer": "②",
-    "solution": "4의 배수는 60÷4=15개이다.\n6의 배수는 60÷6=10개이다.\n두 조건을 동시에 만족하는 수는 12의 배수로 5개이다.\n중복된 5개를 한 번 빼면 15+10−5=20개이다.\n따라서 정답은 ②이다.",
+    "solution": "4의 배수는 15개이고 6의 배수는 10개이다.\n두 조건을 모두 만족하는 수는 12의 배수로 5개이다.\n4의 배수 중 6의 배수가 아닌 수는 15−5=10개이다.\n6의 배수 중 4의 배수가 아닌 수는 10−5=5개이다.\n구하는 개수는 10+5=15개이다.\n따라서 정답은 ②이다.",
     "sourceQid": 14,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 3
+    "points": 3,
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q14-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 15,
@@ -316,7 +367,10 @@ window.questionBank = [
     "solution": "일의 자리는 1,3,5 중 하나이다.\n각각의 경우 십의 자리에 0과 이미 사용한 숫자는 올 수 없다.\n십의 자리에 가능한 숫자는 7−2=5개이다.\n3×5=15개이다.\n따라서 정답은 ②이다.",
     "sourceQid": 15,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q15-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 16,
@@ -325,19 +379,23 @@ window.questionBank = [
     "curriculum": "2022",
     "difficultyBucket": 2,
     "questionType": "객관식",
-    "content": "마을 A와 B 사이에는 서로 다른 도로 3개, B와 C 사이에는 5개, A와 C 사이에는 2개가 있다. 도로는 양방향이고 다른 마을이나 교차점은 없다. A에서 출발하여 같은 마을을 두 번 지나지 않고 C로 가는 방법은 몇 가지인가? [4점]",
+    "content": "마을 A와 B 사이에는 서로 다른 도로 3개, A와 C 사이에는 2개가 있다. B와 C 사이에도 여러 도로가 있다. 도로는 양방향이고 다른 마을이나 교차점은 없다. A에서 같은 마을을 두 번 지나지 않고 C로 가는 방법이 모두 17가지일 때 B와 C 사이의 도로는 몇 개인가? [4점]",
     "choices": [
-      "5",
-      "8",
-      "10",
-      "15",
-      "17"
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
     ],
     "answer": "⑤",
-    "solution": "B를 거치지 않고 C로 가는 방법은 2가지이다.\nB를 거쳐 C로 가는 방법은 3×5=15가지이다.\n두 경우는 서로 겹치지 않는다.\n2+15=17가지이다.\n따라서 정답은 ⑤이다.",
+    "solution": "B를 거치지 않고 C로 가는 방법은 2가지이다.\nB를 거쳐 C로 가는 방법은 17−2=15가지이다.\nA에서 B로 가는 도로는 3개이다.\nB에서 C로 가는 도로 수를 x라 하면 3×x=15이다.\n따라서 x=5이다.\n따라서 정답은 ⑤이다.",
     "sourceQid": 16,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q16-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q16-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 17,
@@ -346,7 +404,7 @@ window.questionBank = [
     "curriculum": "2022",
     "difficultyBucket": 2,
     "questionType": "객관식",
-    "content": "식사 메뉴는 덮밥 3종류, 곁들임 메뉴 4종류, 음료 2종류로 구성되어 있다. 덮밥 한 종류를 고르고, 곁들임 메뉴와 음료 중에서 한 종류만 추가할 때 가능한 선택은 몇 가지인가? [4점]",
+    "content": "다음은 식당의 메뉴판이다.\n\n| 덮밥 | 면 | 음료 |\n| --- | --- | --- |\n| 채소덮밥 | 잔치국수 | 보리차 |\n| 버섯덮밥 | 비빔국수 | 사과주스 |\n| 달걀덮밥 |  | 우유 |\n| 두부덮밥 |  |  |\n\n덮밥 또는 면 중에서 식사 한 종류를 고르고 음료 한 종류를 함께 고를 때 가능한 선택은 몇 가지인가? [4점]",
     "choices": [
       "18",
       "21",
@@ -355,10 +413,12 @@ window.questionBank = [
       "36"
     ],
     "answer": "①",
-    "solution": "추가로 고를 수 있는 것은 곁들임 4종류 또는 음료 2종류이다.\n추가 메뉴는 4+2=6가지이다.\n덮밥 3가지 각각에 대해 추가 메뉴를 6가지 고를 수 있다.\n3×6=18가지이다.\n따라서 정답은 ①이다.",
+    "solution": "덮밥은 4종류이고 면은 2종류이다.\n식사는 두 분류 중 하나만 고르므로 4+2=6가지이다.\n각 식사에 음료 3종류 중 하나를 고를 수 있다.\n6×3=18가지이다.\n따라서 정답은 ①이다.",
     "sourceQid": 17,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "layoutTag": "wide",
+    "wide": true
   },
   {
     "id": 18,
@@ -379,7 +439,10 @@ window.questionBank = [
     "solution": "두 번 던져 얻는 순서쌍은 6×6=36가지이다.\n합이 7인 순서쌍은 (1,6),(2,5),(3,4),(4,3),(5,2),(6,1)이다.\n총 6가지이므로 확률은 6/36=1/6이다.\n따라서 정답은 ⑤이다.",
     "sourceQid": 18,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q18-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 19,
@@ -400,7 +463,10 @@ window.questionBank = [
     "solution": "A만 늦을 확률은 1/4×2/3=1/6이다.\nB만 늦을 확률은 3/4×1/3=1/4이다.\n두 경우는 동시에 일어나지 않는다.\n1/6+1/4=5/12이다.\n따라서 정답은 ③이다.",
     "sourceQid": 19,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q19-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 20,
@@ -421,7 +487,10 @@ window.questionBank = [
     "solution": "적어도 한 번 실패하는 사건의 여사건은 두 번 모두 성공하는 사건이다.\n두 번 모두 성공할 확률은 3/5×3/5=9/25이다.\n구하는 확률은 1−9/25=16/25이다.\n따라서 정답은 ③이다.",
     "sourceQid": 20,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q20-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 21,
@@ -436,7 +505,11 @@ window.questionBank = [
     "solution": "AB:DE=8:6=4:3이다.\nAC:DF=12:9=4:3이다.\n두 대응 변 사이의 끼인각 ∠BAC와 ∠EDF는 모두 60°이다.\n따라서 SAS 닮음에 의해 △ABC∽△DEF이다.",
     "sourceQid": 21,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q21-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q21-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 22,
@@ -451,7 +524,11 @@ window.questionBank = [
     "solution": "A에서 CD에 내린 수선의 발을 M이라 하면 CM=12cm이다.\nAM²=20²−12²=256이므로 AM=16cm이다.\n△ACD의 넓이는 24×16÷2=192cm²이다.\nBE∥CD이므로 △ABE∽△ACD이고 닮음비는 5:20=1:4이다.\n넓이비는 1:16이므로 △ABE의 넓이는 192÷16=12cm²이다.\n사다리꼴 BCDE의 넓이는 192−12=180cm²이다.",
     "sourceQid": 22,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "problemPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q22-problem.plan.json",
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q22-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 23,
@@ -466,7 +543,10 @@ window.questionBank = [
     "solution": "짝수이면 일의 자리는 0,2,4이다.\n일의 자리가 0이면 백의 자리 5가지, 십의 자리 4가지로 20개이다.\n일의 자리가 2 또는 4이면 백의 자리 4가지, 십의 자리 4가지로 각각 16개이다.\na=20+16+16=52이다.\n5의 배수이면 일의 자리는 0 또는 5이다.\n일의 자리가 0이면 20개, 5이면 16개이므로 b=36이다.\n따라서 a+b=52+36=88이다.",
     "sourceQid": 23,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q23-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   },
   {
     "id": 24,
@@ -481,6 +561,9 @@ window.questionBank = [
     "solution": "전체 순서쌍은 6×8=48가지이다.\n민수가 1을 내면 이기는 경우가 0가지이다.\n민수가 2,3,4,5,6을 내면 이기는 경우는 차례대로 1,2,3,4,5가지이다.\n이기는 경우는 0+1+2+3+4+5=15가지이다.\n확률은 15/48=5/16이다.",
     "sourceQid": 24,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "solutionPlanRef": "archive/exams/similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사_plans/q24-solution.plan.json",
+    "layoutTag": "grid",
+    "wide": false
   }
 ];
