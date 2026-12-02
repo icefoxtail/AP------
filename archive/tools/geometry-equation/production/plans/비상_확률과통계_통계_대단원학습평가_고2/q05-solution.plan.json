@@ -5,13 +5,13 @@
     "pieces": [{"coefficients": ["0", "1/5"]}, {"coefficients": ["2/3", "-2/15"]}],
     "breakpoints": [{"x": "2", "y": "2/5"}],
     "sourceDomain": {"kind": "INTERVAL", "range": ["0", "5"], "states": ["CLOSED", "CLOSED"]},
-    "requiredPoints": [{"id": "A", "x": "2", "y": "2/5"}, {"id": "B", "x": "1", "y": "1/5"}],
-    "regions": [{"id": "S", "upper": "f", "lower": "axis", "from": "0", "to": "1", "fill": "LIGHT", "label": "1/10"}],
+    "requiredPoints": [{"id":"A","x":"2","y":"2/5"},{"id":"B","x":"1","y":"1/5","marker":"NONE"}],
+    "regions": [{"id":"S","upper":"f","lower":"axis","from":"0","to":"1","fill":"LIGHT"}],
     "overlays": {"points": [{"id": "P", "curveX": "2", "unnamed": true}], "guides": [{"id": "peakGuides", "from": "P", "axis": "BOTH"}]},
-    "axisTickValues": {"x": ["1", "2", "5"], "y": ["1/5", "2/5"]},
+    "axisTickValues": {"x": ["1", "2", "5"], "y": ["1/5"]},
     "axisTitles": {"x": "x", "y": "f(x)"}
   },
-  "caption": "원본의 (0,0), (2,a), (5,0)을 지나도록 높이 a=2/5를 구한 뒤, 0부터 b=1까지 확률밀도 아래 넓이 1/10을 표시한다.",
+  "caption": "원본의 (0,0), (2,a), (5,0)을 지나도록 높이 a=2/5를 구한 뒤, 0부터 b=1까지 확률은 1/10임을 캡션과 음영으로 나타낸다.",
   "accessibilityDescription": "0에서 2까지 증가하고 2에서 5까지 감소하는 삼각형 모양의 확률밀도함수와, 0부터 1까지의 확률 1/10에 해당하는 밑부분을 나타낸다.",
   "sourceQuote": "전체 그래프와 x축으로 둘러싸인 넓이는",
   "sourceConditions": [
