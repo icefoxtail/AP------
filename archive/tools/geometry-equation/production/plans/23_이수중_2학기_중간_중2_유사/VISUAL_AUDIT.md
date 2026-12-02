@@ -28,7 +28,7 @@
 | 18 | KEEP | EXEMPT — AD:AC=AE:AB=1:2, DE:CB=1:2 ⇒ BC=10cm; ③ |
 | 19 | KEEP | EXEMPT — AD:AB=8:12=2:3, DE:BC=10:15; ④ |
 | 20 | KEEP | EXEMPT — 중선 여섯 등넓이 삼각형, 꼭짓점 등거리는 외심; ⑤ |
-| 21 | KEEP | PLAN_REVIEW — ∠BOC=2∠A=148°, ∠BIC=90°+A/2=127°; 외심·내심 S 비교 후보 |
+| 21 | KEEP | PLAN_WRITTEN — 공식 검사 NOT_RUN; — ∠BOC=2∠A=148°, ∠BIC=90°+A/2=127°; 외심·내심 S 비교 후보 |
 | 22 | KEEP | PLAN_WRITTEN — `q22-solution.plan.json` (공식 lint/출력 NOT_RUN), △ADE≡△CDE(SAS), ∠DCE=24°, 외각 ∠BEC=69° |
 | 23 | KEEP | PLAN_WRITTEN — 공식 검사 NOT_RUN; — 12h=84 ⇒ h=7, ED=BF=4, EBFD 평행사변형 넓이28; 면적 S 후보 |
 | 24 | KEEP | EXEMPT — AB²=BD·BC, 144=9BC ⇒ BC=16, CD=7 |
@@ -61,3 +61,7 @@
 - q04-S: 실제 JSON blob f24b18b94f11dd1b2e22d8bb142fc3707aae5d62; 원격 exact true; sourceQuote 4/4, mappedTo 9/9, 독립 수학 수치 5/5.
 - q23-S: 실제 JSON blob 65dfce4408bdef3fbbcca35f88d439c2d28517ce; 원격 exact true; sourceQuote 5/5, mappedTo 11/11, 독립 수학 수치 13/13.
 - 실제 현행 AUTHOR_GUIDE blob 20ffcaf22119e78134ba6cd307d3a0351afd8637 §3-8. 공식 shallow/full lint·비렌더 테스트·정규 Git diff·출력 패리티 NOT_RUN. 기존 JS/자산·타 PR 보존.
+
+
+### 2026-12-02 q21-S 후속
+- q21-solution.plan.json blob 634ffa882697ab7cca44b319439e0fc271e9ed8e; 원격 exact true, sourceQuote 4/4, mappedTo 10/10, 독립 수치 12/12. AUTHOR_GUIDE §3-16의 columns:1 및 §3-8, 동일 대표 삼각형 두 패널로 외심/내심을 분리했다. 공식 lint·비렌더 테스트·정규 Git diff·출력 패리티 NOT_RUN.
