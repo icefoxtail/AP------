@@ -214,9 +214,28 @@
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "<서술형 1> 원 모양의 호수의 넓이를 구하기 위하여 호수의 가장자리 세 지점 $\\mathrm{A, B, C}$에서 거리와 각을 측정하였더니 $\\overline{\\mathrm{AB}} = 14\\,\\mathrm{m}$, $\\overline{\\mathrm{AC}} = 10\\,\\mathrm{m}$, $\\angle\\mathrm{BAC} = 60^\\circ$이었다. 다음 물음에 답하시오.\n\n(1) $\\overline{\\mathrm{BC}}$의 길이를 구하시오. [4.0점]\n\n(2) $\\triangle\\mathrm{ABC}$의 외접원의 반지름의 길이를 구하시오. [4.0점]\n\n(3) 호수의 넓이를 구하시오. [2.0점]",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "id": "c1",
+      "condition": "세 지점이 한 원 위에 존재",
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "AB=14m, AC=10m",
+      "mappedTo": [
+        "planeMarks.expressionLabels"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "각 A=60도",
+      "mappedTo": [
+        "planeMarks.angles[0]"
+      ]
     }
-  ]
+  ],
+  "sourceQuote": "<서술형 1> 원 모양의 호수의 넓이를 구하기 위하여 호수의 가장자리 세"
 }

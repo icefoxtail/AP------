@@ -20,7 +20,7 @@
 
 1. [루트 작업 안내](../../AGENTS.md), [현행 룰북](../rules/RULEBOOK_CURRENT.md), [공통 판단](common.md), [방법·목표 검토](outcome-method-review.md), [문항 JS 한 흐름](question-js-flow.md)
 2. **제작 핵심:** [GPT 유사 난도 믹서](gpt-similar-difficulty-mixer.md), [ALIVE Master v9.1](../../alive/01_CANONICAL/ALIVE_MASTER_RULEBOOK_v9.1_STABLE.md) §6·7·9·11·13·14·17·19·22·23, [ALIVE 유사·심화 Spec](../../alive/04_VISUAL/ALIVE_SIMILAR_ADVANCED_VISUAL_REGEN_SPEC_v1.0.md) §2·3·4·16~18·22·28, [QID9 사고 경험 참고](../../alive/06_EXECUTION/ALIVE_GPT_QID9_ONE_SOURCE_CURRENT.md)
-3. **검수·메타:** [보기·정답](similar-choices.md), [메타](metadata.md), [메타 동반 파일 계약](../architecture/JS_Archive_Metadata_Required_On_Create_Edit_Review_CURRENT_v1.md)
+3. **검수·메타:** [보기·정답](similar-choices.md), 공식 [목표 정답 배열 생성·판정 CLI](../../archive/tools/similar-import/choice-order-check.mjs)와 [공통 판정 모듈](../../archive/tools/similar-import/choice-order-lib.mjs)(두 실제 소스의 `target`/`judge`, `drawTargetAnswers`/`chooseTargetAnswers` 및 `answerDistribution` 계약 필독), [메타](metadata.md), [메타 동반 파일 계약](../architecture/JS_Archive_Metadata_Required_On_Create_Edit_Review_CURRENT_v1.md)
 4. **그림·출고:** [Visual/SVG](visual-svg.md), [시험지 출고](exam-release.md), SVG plan이 있으면 [엔진 AUTHOR_GUIDE](../../archive/tools/geometry-equation/production/AUTHOR_GUIDE.md)
 5. **중등 작업이면:** [중등 유사 생성 라인 계약](../rules/02_PIPELINES/gpt-reservation/MIDDLE_SIMILAR_LINE1_GENERATOR_CURRENT.md), [독립검수 라인 계약](../rules/02_PIPELINES/gpt-reservation/MIDDLE_SIMILAR_LINE2_REVIEWER_CURRENT.md)을 읽어 중등 학년/교육과정/검수 요건을 확인한다. **고2 작업이면:** [고등 유사 생성 라인 계약](../rules/02_PIPELINES/gpt-reservation/HIGH_SIMILAR_LINE1_GENERATOR_CURRENT.md)을 읽어 과목 경계를 확인한다. 이 예약 라인들의 **생성자/검수자 권한·예약 대기열을 변경하는 것이 아니며**, 본 문서는 사용자가 직접 지정한 별도 GPT 1종 제작·병합 경로다.
 6. `archive/exams/similar/`와 `archive/data/item-4slot/`를 편집하면 해당 하위 `AGENTS.md`도 확인한다.
@@ -56,9 +56,41 @@
 
 ## 3. 수학·보기·해설 검수
 
+### 3-1. 보기 작성 전 공식 스크립트로 목표 정답 번호를 확정 (필수)
+
+정답 번호 선택의 정본은 `similar-choices.md`와 `choice-order-lib.mjs`이다. 모델은 정답 번호를 임의로 고르거나 자체 난수·균등 배열·수동 배열을 공식 스크립트 결과로 대체하지 않는다. 적용 대상은 이 경로에서 새로 보기를 작성하는 모든 객관식이며, 원본 기출의 보기는 수정하지 않는다.
+
+1. 원본에서 실제 객관식 수 N(서술형·단답형 제외)을 확정하고, 신규 시험지의 고유 파일명 stem(확장자 제외)을 seed로 고정한다. **첫 객관식 보기를 작성하기 전에** 최신 정본 CLI를 실제 실행한다.
+
+   ```sh
+   node archive/tools/similar-import/choice-order-check.mjs target --count <N> --seed "<신규시험지stem>"
+   ```
+
+   관례상 보기 순서를 반드시 유지해야 하는 문항의 정답 위치가 이미 확정된 경우에만 근거를 기록하고 `--lock 3=2,7=5`처럼 객관식 순번(1부터)=정답 번호를 지정한다. 임의의 편의를 위한 lock·seed 재추첨은 금지한다. 출력 배열의 길이·번호 범위·종료 코드 0을 확인하고 객관식 순번과 실제 문항 번호의 대응을 기록한다.
+
+2. 각 문항의 발문과 수학적 정답 **값**을 먼저 확정한 뒤, 스크립트가 지정한 자리에 정답 값을 놓고 앞뒤의 오답을 실제 오답 경로에서 만들어 크기순(오름 또는 내림)으로 구성한다. 정답 값·난도·수학적 타당성을 배열에 맞추려고 훼손하지 않는다. 관례적 보기 순서와 충돌하면 합당한 lock 근거로 공식 CLI를 다시 실행하고 기록한다. 해설의 정답 번호와 보기별 판단도 같은 배열에 맞춘다.
+3. 이미 작성된 유사시험지의 분포 결함은 공식 CLI의 기존 시험지 모드로 목표 배열을 받는다.
+
+   ```sh
+   node archive/tools/similar-import/choice-order-check.mjs target "<신규시험지JS경로>"
+   ```
+
+   기존 정답 배열이 기준을 통과하면 유지한다. 필요한 경우 `--lock 3,7`로 실제 고정이 필요한 객관식 순번만 고정한다. 변경 대상 문항만 정답 값을 유지하면서 타당한 오답을 다시 짓거나 문장형 보기 순서를 조정한다. 단순 정렬로 정답 번호를 옮기지 않는다. 수정된 발문·보기의 메타 결속도 갱신한다.
+
+4. 최종 JS 저장 후 같은 공식 CLI로 전 문항을 판정한다.
+
+   ```sh
+   node archive/tools/similar-import/choice-order-check.mjs judge "<신규시험지JS경로>"
+   ```
+
+   객관식 10문항 이상에서는 한 번호 30% 초과, 미출현 번호, 같은 번호 3연속 이상, 길이 3~6인 패턴의 연속 반복, 한 칸씩 순환하는 5개 이상 연속이 모두 결함이다. 수 보기 순서·중복은 결함이며 생김새 누설은 경고라도 실제 문항을 검토한다. 기준 수치의 정본은 공통 모듈이며 이 문서에서 별도 균등 분배 조건을 추가하지 않는다.
+5. 보고·Experience Ledger에 실행 명령, seed/lock, 스크립트 판본 또는 Git SHA, 목표/최종 정답 번호 열, 번호별 도수, judge 종료 코드·결함·경고와 수정 내역을 남긴다. 공식 스크립트를 실행할 수 없는 환경이면 가능한 저작 초안을 브랜치에 보존하되 `TARGET_NOT_RUN` / `JUDGE_NOT_RUN`으로 기록한다. 임의 배열로 완성 또는 검수 PASS를 선언하지 않고 실행 가능한 후속 작업자에게 넘긴다. 공식 판정 실패 상태로 출고·운영병합하지 않는다.
+
+### 3-2. 독립 재풀이·보기 및 해설 검수
+
 - **독립 재풀이:** 최종 발문·5개 보기·필수 그림만 보고, 의도한 정답과 해설을 가린 채 다시 푼다. 정답 유일성·복수 정답 여부·교육과정·계산·해설의 흐름을 확인한다.
 - **오답 경로:** 보기 5개는 실제 일어날 수 있는 부호·계수·공식·조건 해석 실수에서 유도한다. 계산으로 자연스럽게 나오지 않는 수를 단순히 정답 주변에 늘어놓지 않는다. 정답만 표현 형태가 달라 보이지 않게 한다.
-- 수치형 보기는 크기순, 객관식 JS 정답은 `①`~`⑤` 번호만 사용한다. 정답 번호 배열의 반복·쏠림과 선택지 중복을 도구로 검사한다.
+- 수치형 보기는 크기순, 객관식 JS 정답은 `①`~`⑤` 번호만 사용한다. §3-1에서 생성한 목표 배열을 준수하고 최종 공식 judge로 반복·쏠림과 선택지 중복을 검사한다.
 - 해설은 학생이 **답을 모르는 상태에서** 조건부터 따라갈 수 있는 판서형 단계로 쓰고, 갑자기 정답을 꺼내 역확인하지 않는다. 서술형은 완결된 모범답안을 작성한다.
 - 난도 분포·고난도 위치·전체 풀이 부담이 원본과 실질적으로 같은지 마지막에 재확인한다.
 
@@ -109,7 +141,7 @@
 | --- | --- |
 | 선정 | 학년·고2 과목·연도·학교·원본 경로·이번 제작 세트(유사1/유사2)·신규 파일 |
 | 2026 진도 | 선택 범위의 기출 수·유사1 완료·유사2 완료·각 세트 진행 중 |
-| 제작 | 문항 수, 객관식/서술형, 배점 합계, `CONFIRMATION/ADVANCED` |
+| 제작 | 문항 수, 객관식/서술형, 배점 합계, `CONFIRMATION/ADVANCED`, 공식 target 명령·seed/lock·목표/최종 배열·번호별 도수·judge 결과 |
 | 난도 | 원본·이번 유사 세트의 1~5 분포, 원본 대비 차이, 독립 검산 완료 수 |
 | 메타 | PT/TPL ACTIVE·바인딩, 4칸 파일, 신규 키 필요, 검수/승인 상태 |
 | SVG | **문제용/해설용 각각** REQUIRED·BENEFICIAL·EXEMPT, 유효 제작용 plan·lint(shallow/full)·렌더·PNG·JS 연결 수, `NOT_RUN` 목록 |

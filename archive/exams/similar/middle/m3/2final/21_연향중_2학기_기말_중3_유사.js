@@ -193,7 +193,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-064",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "이등변삼각형 ABD의 외각 ∠ADC=45°로부터 CD=AC=5√2cm를 표시한다.",
+    "solutionImageCaption": "해설 그림: 이등변삼각형 ABD의 외각 ∠ADC=45°로부터 CD=AC=5√2cm를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -289,7 +294,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-066",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "꼭짓점 A에서 BC로 내린 수선 AH가 만든 두 직각삼각형과 높이 h를 보여 준다.",
+    "solutionImageCaption": "해설 그림: 꼭짓점 A에서 BC로 내린 수선 AH가 만든 두 직각삼각형과 높이 h를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -337,7 +347,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q07-problem.plan.json",
+    "image": "assets/images/21_연향중_2학기_기말_중3_유사/q7-problem.svg",
+    "imageAlt": "지면 삼각형 BCD에 각 B 60도와 각 D 45도, 탑의 단면 ABC에 각 B 30도와 직각 C를 나눠 보여 준다.",
+    "imageCaption": "지면 삼각형 BCD와 탑의 수직 단면 ABC에 주어진 길이와 각을 나누어 나타냈다.",
+    "imageSize": "full"
   },
   {
     "id": 8,
@@ -433,7 +447,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-078-S2P-68F6",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "지름 AB에 대한 원주각 ∠ACB=90°와 남은 각 ∠ABC=62°를 표시한다.",
+    "solutionImageCaption": "해설 그림: 지름 AB에 대한 원주각 ∠ACB=90°와 남은 각 ∠ABC=62°를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -481,7 +500,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-077-S2P-E468",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "교각의 보각 ∠AQB=100°, 삼각형 ABQ의 각 ∠ABQ=50°를 통해 ∠P=20°임을 보인다.",
+    "solutionImageCaption": "해설 그림: 교각의 보각 ∠AQB=100°, 삼각형 ABQ의 각 ∠ABQ=50°를 통해 ∠P=20°임을 보인다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -530,7 +555,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-079-S2P-5150",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "호 CA의 중심각 150°를 2로 나눈 원주각 ∠ABC=75°를 표시한다.",
+    "solutionImageCaption": "해설 그림: 호 CA의 중심각 150°를 2로 나눈 원주각 ∠ABC=75°를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -578,7 +608,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075-S2P-03BC",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "삼각형의 외각에서 ∠ADB=40°를 구하고 같은 호를 보는 ∠ACB=40°를 표시한다.",
+    "solutionImageCaption": "해설 그림: 삼각형의 외각에서 ∠ADB=40°를 구하고 같은 호를 보는 ∠ACB=40°를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -627,7 +663,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "호 AD의 원주각 30°와 중심각 60°를 연결해 호 2π에서 반지름 6cm를 구한다.",
+    "solutionImageCaption": "해설 그림: 호 AD의 원주각 30°와 중심각 60°를 연결해 호 2π에서 반지름 6cm를 구한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -675,7 +716,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-075",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "지름에 대한 원주각 90°를 바탕으로 ∠DBC=38°를 표시한다.",
+    "solutionImageCaption": "해설 그림: 지름에 대한 원주각 90°를 바탕으로 ∠DBC=38°를 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -909,7 +955,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/21_연향중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/21_연향중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "대각선 BD에서 BP:PD=1:2, BO:BD=1:2이므로 PO=BD/6인 구간을 강조한다.",
+    "solutionImageCaption": "해설 그림: 대각선 BD에서 BP:PD=1:2, BO:BD=1:2이므로 PO=BD/6인 구간을 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_연향중_2학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,

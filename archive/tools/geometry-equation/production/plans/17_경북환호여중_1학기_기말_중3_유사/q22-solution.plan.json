@@ -1,0 +1,61 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      -5,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "-6",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=(x-3)^2-4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "-4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "완전제곱식 (x−3)²−4에서 꼭짓점은 (3,−4)이다.",
+  "accessibilityDescription": "위로 열린 포물선의 최저점 V(3,-4)와 대칭축 x=3을 나타낸다.",
+  "sourceQuote": "[서술형1] 이차함수 $y = x^2 - 6x + 5$를 ",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "원래 함수는 y=x²−6x+5이다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "완전제곱으로 얻은 꼭짓점 (3,−4)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "완전제곱 결과의 꼭짓점과 포물선의 대칭"
+  ]
+}

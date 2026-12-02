@@ -7,7 +7,7 @@
         "id": "X",
         "mean": "80",
         "sd": "2",
-        "label": "X"
+        "label": "표본평균"
       }
     ],
     "ticks": [
@@ -20,18 +20,37 @@
         "to": null
       }
     ],
-    "zAxis": true
+    "zAxis": true,
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.5+0.4332"
+      }
+    ]
   },
   "caption": "표본평균 N(80,2²)의 X̄≥77, z≥−1.5 오른쪽 누적 면적",
   "sourceConditions": [
     {
-      "id": "N11",
-      "condition": "표본평균 N(80,2²)의 X̄≥77, z≥−1.5 오른쪽 누적 면적",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q11c1",
+      "condition": "모집단 N(80,10²), n=25로 표본평균 N(80,2²)",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q11c2",
+      "condition": "77은 z=−1.5; 오른쪽 누적 영역",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades.0",
+        "chart.zAxis",
+        "chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "표본평균 N(80,2²)의 X̄≥77, z≥−1.5 오른쪽 누적 면적"
   ],
-  "accessibilityDescription": "표본평균 N(80,2²)의 X̄≥77, z≥−1.5 오른쪽 누적 면적"
+  "accessibilityDescription": "표본평균 N(80,2²)의 X̄≥77, z≥−1.5 오른쪽 누적 면적",
+  "sourceQuote": "P(\\overline X\\ge77)"
 }

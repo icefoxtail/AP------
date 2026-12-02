@@ -1,0 +1,47 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [
+      {"id":"example","kind":"Y_OF_X","coefficients":["1","-2","-4"],"domain":["-2","2"],"hideLabel":true}
+    ],
+    "viewport": [
+      -2,
+      2,
+      -19,
+      3
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "-1/2",
+        "1/2",
+        "1"
+      ],
+      "y": []
+    }
+  },
+  "caption": "문제: 위로 볼록하고 두 근이 (-1,-1/2), (0,1/2)에 하나씩 있는 대표 포물선.",
+  "accessibilityDescription": "실제 원본 외형은 미확인이며 해설의 부호 조건만 만족하는 문제 개형",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 다음 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "representative",
+      "condition": "원그림 부재. 레거시 -4x²-2x+1이 해설의 곡률·근 구간에 맞는 사례",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "bounds",
+      "condition": "해설의 두 근 구간을 알리는 눈금",
+      "mappedTo": [
+        "graphPlan.axisTickValues.x"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "실제 원본 외형은 미확인이며 해설의 부호 조건만 만족하는 문제 개형"
+  ]
+}

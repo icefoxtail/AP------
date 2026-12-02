@@ -1,0 +1,426 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "분리된 직각삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "16"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFD",
+            "refs": [
+              "F",
+              "D"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          },
+          {
+            "id": "rF",
+            "refs": [
+              "D",
+              "F",
+              "E"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "hyp",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sDE"
+              ]
+            },
+            {
+              "id": "leg",
+              "count": 2,
+              "segments": [
+                "sCA",
+                "sFD"
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "caption": "빗변 AB=DE와 한 변 AC=DF인 두 직각삼각형.",
+        "accessibilityDescription": "두 직각삼각형 ABC와 DEF는 각각 C,F에서 직각이고 빗변 AB와 DE, 변 AC와 DF가 같다."
+      }
+    },
+    {
+      "caption": {
+        "text": "뒤집어 포갠 그림"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          },
+          {
+            "id": "sEA",
+            "refs": [
+              "E",
+              "A"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ],
+            "factRole": "DERIVED_INTERMEDIATE"
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "caption": "C(F)를 겹치고 B-C-E가 일직선이 된 배치.",
+        "accessibilityDescription": "뒤집어 포갠 상태로 삼각형 ABE와 가운데 수직선 AC를 보인다."
+      }
+    }
+  ],
+  "caption": "직각 C,F와 AB=DE, AC=DF 조건을 두 단계로 나타낸다.",
+  "accessibilityDescription": "첫 패널은 길이 조건 두 쌍을 가진 직각삼각형 두 개, 둘째는 한 변을 포개 B-C-E가 직선이 된 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "right",
+      "condition": "C와 F는 각각 직각이다.",
+      "sourceQuote": "두 직각삼각형 $ABC$와 $DEF$($\\ang",
+      "mappedTo": [
+        "panels[0].plan.rightAngles[0]",
+        "panels[0].plan.rightAngles[1]"
+      ]
+    },
+    {
+      "id": "equal",
+      "condition": "AB=DE와 AC=DF이다.",
+      "sourceQuote": "\\overline{AB} = \\overline{DE}$, $",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.equalLengths[0]",
+        "panels[0].plan.planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "overlay",
+      "condition": "뒤집어 C와 F를 겹친 B-C-E 배치를 나타낸다.",
+      "sourceQuote": "세 점 $B$, $C(F)$, $E$는 한 직선",
+      "mappedTo": "panels[1].plan.displaySegments[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 두 직각삼각형을 하나의 패널에서 비교한다.",
+    "뒤집어 포개는 발문 절차를 정답 공개 없이 두 번째 패널에 보인다."
+  ],
+  "columns": 1
+}

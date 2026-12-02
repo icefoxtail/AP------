@@ -1,0 +1,43 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "두 실근",
+        "band": false,
+        "points": [
+          { "id": "L", "value": "-1", "hideName": true },
+          { "id": "O", "value": "0", "showValue": false },
+          { "id": "R", "value": "1/2", "hideName": true }
+        ],
+        "spans": [
+          { "from": "L", "to": "O", "label": "1", "style": "BRACE", "side": "ABOVE" },
+          { "from": "O", "to": "R", "label": "0.5", "style": "BRACE", "side": "ABOVE" }
+        ]
+      }
+    ]
+  },
+  "caption": "두 근이 −1과 1/2로 원점의 양쪽에 있고 절댓값의 합은 3/2이다.",
+  "accessibilityDescription": "수직선 위에 −1, 0, 1/2 세 점이 차례로 있다. −1에서 0까지 거리는 1, 0에서 1/2까지 거리는 1/2로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "left-root",
+      "condition": "p=1/2, q=−1/2에서 첫째 방정식의 음의 근은 −1이다.",
+      "mappedTo": "numberLine.rows[0].points[0].value"
+    },
+    {
+      "id": "right-root",
+      "condition": "p=1/2, q=−1/2에서 첫째 방정식의 양의 근은 1/2이다.",
+      "mappedTo": "numberLine.rows[0].points[2].value"
+    },
+    {
+      "id": "absolute-sum",
+      "condition": "부호가 다른 두 근의 절댓값의 합은 원점까지 거리의 합 1+1/2이다.",
+      "mappedTo": "numberLine.rows[0].spans"
+    }
+  ],
+  "newVisualInformation": [
+    "부호가 다른 두 근이 원점 양쪽에 있다는 사실과 절댓값의 합 3/2를 두 거리 괄호로 표시한다."
+  ]
+}

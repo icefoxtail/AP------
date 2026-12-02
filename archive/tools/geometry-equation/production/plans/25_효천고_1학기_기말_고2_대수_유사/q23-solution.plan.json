@@ -501,28 +501,18 @@
   },
   "caption": "해설: θ₁+θ₂/2=90°에서 θ₃=180°−θ₁, CO₂=2Rcosθ₁ 관계를 본다.",
   "accessibilityDescription": "해설: θ₁+θ₂/2=90°에서 θ₃=180°−θ₁, CO₂=2Rcosθ₁ 관계를 본다.",
-  "sourceQuote": "두 원의 반지름의 길이를 $R$이라 하자. $\\triangle O_1 O_2 C$는 $\\overline{O_1 C} = \\overline{O_1 O_2} = R$인 이등변삼각형이므로 $\\angle O_1 O_2 C = 90^\\circ - \\frac{\\theta_2}{2}$이다.  \n세 점 $C, O_2, D$가 한 직선 위에 있으므로 $\\theta_3 = 180^\\circ - \\left(90^\\circ - \\frac{\\theta_2}{2}\\right) = 90^\\circ + \\frac{\\theta_2}{2}$이다.  \n조건 $\\theta_3 = \\theta_1 + \\theta_2$에 대입하면 $\\theta_1 + \\frac{\\theta_2}{2} = 90^\\circ$이고, 따라서 $\\theta_3 = 180^\\circ - \\theta_1$이다.  \n한편 $\\triangle O_1 O_2 C$에서 코사인법칙에 의해  \n$$\\overline{CO_2}^2 = 2R^2(1 - \\cos\\theta_2) = 4R^2\\sin^2\\frac{\\theta_2}{2} \\implies \\overline{CO_2} = 2R\\sin\\frac{\\theta_2}{2} = 2R\\cos\\theta_1$$  \n따라서 구하는 값은 $\\overline{CO_2} \\times \\overline{O_2 D} = 2R^2\\cos\\theta_1$이다.  \n$\\triangle O_1 AB$와 $\\triangle O_1 O_2 D$에서 각각 코사인법칙을 적용하면  \n$$\\overline{AB}^2 = 16 = 2R^2(1 - \\cos\\theta_1), \\quad \\overline{O_1 D}^2 = 72 = 2R^2(1 - \\cos\\theta_3) = 2R^2(1 + \\cos\\theta_1)$$  \n두 식을 변변 빼면 $72 - 16 = 4R^2\\cos\\theta_1 \\implies 4R^2\\cos\\theta_1 = 56$이므로  \n$$\\overline{CO_2} \\times \\overline{O_2 D} = 2R^2\\cos\\theta_1 = 28$$",
+  "sourceQuote": "반지름의 길이가 $\\overline{O_1 O_2}$인 두 원 $C_",
   "sourceConditions": [
     {
       "id": "src23problem",
       "condition": "두 원 반지름=O1O2, AB=4, O1D=6√2, θ3=θ1+θ2 및 각 이름",
       "mappedTo": [
-        "O1",
-        "O2",
-        "A",
-        "B",
-        "C",
-        "D",
-        "sAB",
-        "sAO1",
-        "sO1O2",
-        "sO2C",
-        "sO2D",
-        "sO1C",
-        "sO1B",
-        "sO1D",
-        "c1",
-        "c2"
+        "mathPlan.nodes",
+        "displaySegments",
+        "planeMarks.angles",
+        "planeMarks.expressionLabels",
+        "planeMarks.facts",
+        "displayCircles"
       ]
     }
   ],

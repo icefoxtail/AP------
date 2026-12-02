@@ -771,7 +771,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_풍덕중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_풍덕중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "위로 열린 이차함수의 꼭짓점은 (-1,-3), y절편은 -2이므로 선형 그래프에서 얻은 계수와 일치한다.",
+    "solutionImageCaption": "해설: 직선 기울기 a=2, 절편 b=-2에서 y=x²+2x-2의 꼭짓점은 (-1,-3).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -1072,7 +1077,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_풍덕중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/17_풍덕중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "꼭짓점 (2,-3)에서 왼쪽으로 2만큼 이동한 y절편 높이가 1이므로 이차항 계수는 1이다.",
+    "solutionImageCaption": "해설: a=1이므로 (x-2)²-3=x²-4x+1.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,
@@ -1113,6 +1123,10 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_풍덕중_1학기_기말_중3_유사_plans/q25-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_풍덕중_1학기_기말_중3_유사/q25-problem.plan.json",
+    "image": "assets/images/17_풍덕중_1학기_기말_중3_유사/q25-problem.svg",
+    "imageAlt": "아래로 열린 y=-x²+2x+8에서 x축의 두 교점을 A, B, y축의 교점을 C라고 이름 붙이고 삼각형 ABC의 세 변을 연결했다.",
+    "imageCaption": "문제: 주어진 포물선과 좌표축의 교점 A·B·C 및 삼각형만 표시하고 좌표·넓이는 숨긴다.",
+    "imageSize": "full"
   }
 ];

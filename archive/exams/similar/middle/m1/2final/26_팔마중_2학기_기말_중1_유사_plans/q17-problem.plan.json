@@ -1,0 +1,40 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "series": [
+      {
+        "frequencies": [
+          3,
+          7,
+          5,
+          8,
+          2
+        ]
+      }
+    ],
+    "xTitle": "시간(분)",
+    "yTitle": "도수(명)",
+    "grid": true
+  },
+  "caption": "주어진 도수를 계급별 히스토그램으로 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "c17",
+      "sourceQuote": "도수는 차례로 3, 7, 5, 8, 2명",
+      "mappedTo": "chart.series[0].frequencies",
+      "condition": "주어진 도수를 계급별 히스토그램으로 나타낸다."
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 도수를 계급별 히스토그램으로 나타낸다."
+  ]
+}

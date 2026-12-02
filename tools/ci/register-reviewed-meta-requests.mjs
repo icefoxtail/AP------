@@ -40,6 +40,8 @@ import { AUDIT_PRESERVATION_SCHEMA, AUDIT_SOURCE_PRESERVATION_SCHEMA, DIFFICULTY
   basicPreservationDescriptor, difficultyBeforeBindings, nativeRegistryDependencyDescriptor,
   nativeRegistryDependencies, orderNativeRequests, attachNativeRegistryVersionDependencies } from './archive-pr-native-preview.mjs';
 
+class PendingSupplementConflict extends Error {}
+
 export function acceptPendingSupplement(opt, requestAbs, error) {
   const bytes=fs.readFileSync(requestAbs),doc=JSON.parse(bytes.toString('utf8'));
   if(doc.approval?.type!=='META_PIPELINE_AUDIT')return null;
@@ -51,7 +53,7 @@ export function acceptPendingSupplement(opt, requestAbs, error) {
   const access=verifyStudentAccess(opt.root,doc);
   const dir=path.join(opt.root,'.archive-meta-register/pending-supplement');
   const name=path.basename(requestAbs),target=path.join(dir,name);
-  if(fs.existsSync(target)&&!fs.readFileSync(target).equals(bytes))throw Error('pending supplement request conflict: '+name);
+  if(fs.existsSync(target)&&!fs.readFileSync(target).equals(bytes))throw new PendingSupplementConflict('pending supplement request conflict: '+name);
   fs.mkdirSync(dir,{recursive:true});
   fs.writeFileSync(target,bytes);
   const receipt={schemaVersion:'archive-meta-provisional-approval-v1',request:name,requestSha256:sha256(bytes),
@@ -243,6 +245,20 @@ export function recordRejection(opt, requestAbs, { error, exitCode = null, stage
   if (process.env.GITHUB_ACTIONS) console.log(`::error title=Reviewed meta request rejected (${stage})::${name}: ${error.replace(/[\r\n%]/g, " ")}`);
 }
 
+function settleRequestRefusal(opt, requestAbs, refusal, { log, allowSupplement = true } = {}) {
+  let { error } = refusal;
+  try {
+    const pending = allowSupplement && acceptPendingSupplement(opt, requestAbs, error);
+    if (pending) return { pending };
+  } catch (cause) {
+    // A same-name submission can be rejected without changing the earlier pending request or its receipt.
+    if (cause instanceof PendingSupplementConflict) error = `${cause.message}; ${error}`.slice(0, 600);
+    else if (!(cause instanceof SyntaxError)) throw cause;
+  }
+  recordRejection(opt, requestAbs, { ...refusal, error }, { log });
+  return { error };
+}
+
 // The parsed request when it is a plain direct type judgment (see isTypeBatchRequest), else null.
 function typeBatchDocument(runtime, requestAbs) {
   try {
@@ -347,13 +363,12 @@ export function registerRequests(opt, { log = console.log } = {}) {
     }
     const error = summarizeFailure(run.stderr || "", run.stdout || "");
     if (fingerprint() !== before) { dirtied = { request: rel, error }; rejected.push({ request: rel, name, error, exitCode: run.status, treeChanged: true }); break; }
-    let pending=null;
-    try { if(!dependencyError.includes('REGISTRY_DEPENDENCY_NOT_APPLIED:'))pending=acceptPendingSupplement(opt,requestAbs,error); } catch(e) {
-      if(!(e instanceof SyntaxError))throw e;
-    }
+    const outcome = settleRequestRefusal(opt, requestAbs, { error, exitCode: run.status }, {
+      log, allowSupplement: !dependencyError.includes('REGISTRY_DEPENDENCY_NOT_APPLIED:'),
+    });
+    const { pending } = outcome;
     if(pending){pendingSupplement.push(pending);log(`[register] USER_APPROVED_PENDING_SUPPLEMENT ${name}: ${error}`);continue;}
-    recordRejection(opt, requestAbs, { error, exitCode: run.status }, { log });
-    rejected.push({ request: rel, name, error, exitCode: run.status });
+    rejected.push({ request: rel, name, error: outcome.error, exitCode: run.status });
   }
   } finally { batch?.flush(); }
   return { applied, rejected, pendingSupplement, dirtied };
@@ -378,17 +393,14 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (opt.resetDerived) { resetDerived(opt); console.log("[register] derived registration paths restored to HEAD"); process.exit(0); }
   if (opt.reject) {
     if (!opt.error) { console.error("usage error: --reject needs --error"); process.exit(1); }
-    let pending=null;
-    try { pending=acceptPendingSupplement(opt,path.resolve(opt.root,opt.reject),opt.error.slice(0,600)); }
-    catch(error){if(!(error instanceof SyntaxError))throw error;}
+    const { pending, error } = settleRequestRefusal(opt, path.resolve(opt.root, opt.reject), { error: opt.error.slice(0, 600), stage: opt.stage });
     if(pending){
       if(opt.pendingFile)fs.writeFileSync(opt.pendingFile,`.archive-meta-register/pending-supplement/${pending.request}\n`);
       if(opt.summaryFile)fs.appendFileSync(opt.summaryFile,`\n- USER_APPROVED_PENDING_SUPPLEMENT ${pending.request}: ${pending.releaseStatus}\n`);
       process.exit(0);
     }
     if(opt.pendingFile)fs.writeFileSync(opt.pendingFile,'');
-    recordRejection(opt, path.resolve(opt.root, opt.reject), { error: opt.error.slice(0, 600), stage: opt.stage });
-    if (opt.summaryFile) fs.appendFileSync(opt.summaryFile, `\n- REJECTED (${opt.stage}) \`${path.basename(opt.reject)}\`: ${opt.error.replace(/\|/g, "\\|").slice(0, 600)}\n`);
+    if (opt.summaryFile) fs.appendFileSync(opt.summaryFile, `\n- REJECTED (${opt.stage}) \`${path.basename(opt.reject)}\`: ${error.replace(/\|/g, "\\|")}\n`);
     process.exit(0);
   }
   if (!opt.appliedFile || !opt.rejectedFile) { console.error("usage error: --applied-file and --rejected-file are required"); process.exit(1); }

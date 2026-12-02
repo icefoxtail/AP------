@@ -80,25 +80,36 @@
     {
       "id": "curve",
       "condition": "y=−2x²+8x",
-      "mappedTo": "graphPlan.pieces[0].coefficients"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients"
+      ]
     },
     {
       "id": "line",
       "condition": "y=−2mx, m=5 in solution",
-      "mappedTo": "graphPlan.referenceLines[line].slope=−10"
+      "mappedTo": [
+        "graphPlan.referenceLines.0.slope"
+      ]
     },
     {
       "id": "intersection",
       "condition": "x=0, m+4=9",
-      "mappedTo": "graphPlan.referenceLines[line].intersectionX;graphPlan.requiredPoints[O,T]"
+      "mappedTo": [
+        "graphPlan.referenceLines.0.intersectionX",
+        "graphPlan.requiredPoints"
+      ]
     },
     {
       "id": "area",
       "condition": "area=(m+4)^3/3=729/3=243",
-      "mappedTo": "graphPlan.regions[S] between x=0 and x=9;caption"
+      "mappedTo": [
+        "graphPlan.regions.0",
+        "graphPlan.referenceLines.0"
+      ]
     }
   ],
   "newVisualInformation": [
     "해설에서 구한 m의 값만 사용한다. 원문이 요구하는 곡선 사이의 면적에 한하여 채우며 다른 영역은 흰 바탕이다."
-  ]
+  ],
+  "sourceQuote": "곡선 $y=-2x^2+8x$과 직선 $y=-2mx$로 둘러싸인 도형의"
 }

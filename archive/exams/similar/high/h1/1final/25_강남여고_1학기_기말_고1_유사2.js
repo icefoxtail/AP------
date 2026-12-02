@@ -335,7 +335,12 @@ window.questionBank = [
     "solutionImage": "assets/images/25_강남여고_1학기_기말_고1_유사2/q11-solution.followup.svg",
     "solutionImageAlt": "해설 그림: 두 경유지를 모두 거치는 18x=72이므로 x=4이고 전체 경우의 수는 72+17=89이다.",
     "solutionImageCaption": "두 경유지를 모두 거치는 18x=72이므로 x=4이고 전체 경우의 수는 72+17=89이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/25_강남여고_1학기_기말_고1_유사2/q11-problem.svg",
+    "imageAlt": "지점 A,B,C,D를 잇는 다섯 구간에 도로 개수를 숫자로 적은 도로망 개수 도식이다. BC 구간은 x개로 미정이다.",
+    "imageCaption": "도로망의 다섯 구간 도로 수: 3,2,3,4,x",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_1학기_기말_고1_유사2/q11-problem.plan.json"
   },
   {
     "id": 12,

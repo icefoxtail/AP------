@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "7/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "7/2를 제외한 왼쪽 해집합.",
+  "accessibilityDescription": "7/2를 제외한 왼쪽 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "부등식 해의 열린 경계",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$6x - 4x < 4 + 3 \\implies 2x < 7 \\impl"
+    }
+  ],
+  "newVisualInformation": [
+    "7/2를 제외한 왼쪽 해집합."
+  ]
+}

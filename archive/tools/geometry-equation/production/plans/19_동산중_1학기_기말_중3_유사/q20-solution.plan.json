@@ -1,0 +1,141 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -9,
+      17
+    ],
+    "curves": [
+      {
+        "id": "top",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=4x^2"
+      },
+      {
+        "id": "bottom",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-2x^2"
+      },
+      {
+        "id": "n",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-x^2/2"
+      },
+      {
+        "id": "dd",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=3x^2"
+      },
+      {
+        "id": "rr",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2/4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "leftBand",
+        "between": [
+          "top",
+          "bottom"
+        ],
+        "from": "-2",
+        "to": "0",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "rightBand",
+        "between": ["top", "bottom"],
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "해설: -2와 4 사이인 ㄴ,ㄷ,ㄹ의 포물선이 색칠 영역에 놓인다.",
+  "accessibilityDescription": "정답 세 후보의 전체 위치 관계를 해설에서 보임",
+  "sourceQuote": "두 이차함수 $y = 4x^2$과 $y = -2x^2$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "bounds",
+      "condition": "두 경계 y=-2x²와 y=4x²",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "candidates",
+      "condition": "선지 ㄴ·ㄷ·ㄹ의 계수 -1/2,3,1/4",
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.curves[3]",
+        "graphPlan.curves[4]"
+      ]
+    },
+    {
+      "id": "region",
+      "condition": "두 경계 사이",
+      "mappedTo": [
+        "graphPlan.regions[0]",
+        "graphPlan.regions[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정답 세 후보의 전체 위치 관계를 해설에서 보임"
+  ]
+}

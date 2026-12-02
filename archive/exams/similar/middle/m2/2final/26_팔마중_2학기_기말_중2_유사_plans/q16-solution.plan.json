@@ -1,0 +1,160 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "tAB",
+        "ownerSegment": "sAB",
+        "text": "도로 3개",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tBC",
+        "ownerSegment": "sBC",
+        "text": "도로 5개",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tAC",
+        "ownerSegment": "sAC",
+        "text": "도로 2개",
+        "labelKind": "TEXT"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "sAB",
+          "sBC"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "segments": [
+          "sAC"
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "직행과 B를 경유하는 연결을 서로 구분한 도로 묶음 개략도이다.",
+  "sourceQuote": "B를 거치지 않고 C로 가는 방법은 2가지이다.\nB를 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경유 경로",
+      "mappedTo": "planeMarks.segmentColors[0]",
+      "sourceQuote": "B를 거쳐 C로 가는 방법은 17−2=15가지이다."
+    },
+    {
+      "id": "c2",
+      "condition": "직행 경로",
+      "mappedTo": "planeMarks.segmentColors[1]",
+      "sourceQuote": "B를 거치지 않고 C로 가는 방법은 2가지이다."
+    },
+    {
+      "id": "c3",
+      "condition": "BC 도로 수",
+      "mappedTo": "planeMarks.expressionLabels[1]",
+      "sourceQuote": "따라서 x=5이다."
+    }
+  ],
+  "newVisualInformation": [
+    "직행과 B를 경유하는 연결을 서로 구분한 도로 묶음 개략도이다."
+  ]
+}

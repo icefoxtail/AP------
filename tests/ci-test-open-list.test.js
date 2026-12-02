@@ -79,7 +79,7 @@ test('CLI writes open-list.json, warns only for new failures, and exits 0 even o
     const run = spawnSync(process.execPath, [tool, '--dir', shards, '--baseline', baseline, '--sha', 'head', '--out', out, '--summary', summary, '--warn-new'], { encoding: 'utf8' });
     assert.strictEqual(run.status, 0, run.stderr);
     assert.deepStrictEqual(JSON.parse(fs.readFileSync(out, 'utf8')).entries.map(e => e.test), ['tests/a.test.js', 'tests/new.test.js']);
-    assert.deepStrictEqual(run.stdout.split('\n').filter(l => l.startsWith('::warning')), ['::warning title=New test failure (not on main)::tests/new.test.js']);
+    assert.deepStrictEqual(run.stdout.split('\n').filter(l => l.startsWith('::warning')), ['::warning title=New test OPEN (not on main)::tests/new.test.js']);
     assert.match(fs.readFileSync(summary, 'utf8'), /#### New: 1/);
     const baselineOut = path.join(dir, 'publishable.json');
     const partial = spawnSync(process.execPath, [tool, '--dir', shards, '--out', baselineOut, '--complete-only'], { encoding: 'utf8' });

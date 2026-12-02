@@ -126,6 +126,23 @@ function scanJavaScriptSource(source, sourceExamRef, options = {}) {
 function collectSvgAccessibilitySourceIndex(options = {}) {
   const repoRoot = path.resolve(options.repoRoot || path.resolve(__dirname, '../..'));
   const sourceRoots = Array.isArray(options.sourceRoots) ? options.sourceRoots : SOURCE_ROOTS;
+  const pilot = options.uidSolutionImages;
+  if (pilot) {
+    const { collectWithUidSnapshot } = require('./uid-solution-image-roster.cjs');
+    return collectWithUidSnapshot({
+      root:repoRoot, roots:sourceRoots, ...pilot,
+      fullScan:() => collectSvgAccessibilitySourceIndex({...options,uidSolutionImages:null}),
+      scan:scanJavaScriptSource, normalize:normalizeSvgAssetRef,
+      bank:(source,file) => {
+        const window = {};
+        const sandbox = {window,console:{log(){},warn(){},error(){}},URL,URLSearchParams};
+        vm.runInNewContext(String(source),sandbox,{filename:file,timeout:5000});
+        const banks = questionBanks(sandbox);
+        if (banks.length !== 1) throw Error('AMBIGUOUS_SOURCE_BANK');
+        return JSON.parse(JSON.stringify(banks[0]));
+      }
+    });
+  }
   const files = [...new Set(sourceRoots.flatMap(sourceRoot => walkJsFiles(repoRoot, sourceRoot)))].sort();
   const usesByAsset = new Map();
   const parseErrors = [];

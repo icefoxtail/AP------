@@ -3,37 +3,180 @@
   "graphPlan": {
     "family": "piecewise-discontinuous",
     "layout": "STACKED",
-    "xWindow": [-2, 2],
+    "xWindow": [
+      -2,
+      2
+    ],
     "functionName": "f",
     "pieces": [
-      { "coefficients": ["2", "1"], "domain": [-2, 0], "end": "OPEN" },
-      { "coefficients": ["0", "-2"], "domain": [0, 1], "end": "OPEN" },
-      { "coefficients": ["1", "1"], "domain": [1, 2], "start": "OPEN" }
+      {
+        "coefficients": [
+          "2",
+          "1"
+        ],
+        "domain": [
+          -2,
+          0
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "0",
+          "-2"
+        ],
+        "domain": [
+          0,
+          1
+        ],
+        "end": "OPEN"
+      },
+      {
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          1,
+          2
+        ],
+        "start": "OPEN"
+      }
     ],
     "jumpValues": [
-      { "x": "1", "y": "0" }
+      {
+        "x": "1",
+        "y": "0"
+      }
     ],
     "requiredPoints": [],
-    "axisTickValues": { "x": ["-1", "1"], "y": ["-2", "2"] },
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": [
+        "-2",
+        "2"
+      ]
+    },
     "referenceCurves": [
       {
         "id": "g",
         "name": "g",
         "pieces": [
-          { "coefficients": ["0", "-2", "-1"], "domain": [-2, 0], "end": "OPEN" },
-          { "coefficients": ["0", "2"], "domain": [0, 1], "start": "OPEN" },
-          { "coefficients": ["-3", "0", "1"], "domain": [1, 2], "start": "OPEN" }
+          {
+            "coefficients": [
+              "0",
+              "-2",
+              "-1"
+            ],
+            "domain": [
+              -2,
+              0
+            ],
+            "end": "OPEN"
+          },
+          {
+            "coefficients": [
+              "0",
+              "2"
+            ],
+            "domain": [
+              0,
+              1
+            ],
+            "start": "OPEN"
+          },
+          {
+            "coefficients": [
+              "-3",
+              "0",
+              "1"
+            ],
+            "domain": [
+              1,
+              2
+            ],
+            "start": "OPEN"
+          }
         ],
         "jumpValues": [
-          { "x": "0", "y": "-2" }
+          {
+            "x": "0",
+            "y": "-2"
+          }
         ],
         "requiredPoints": [
-          { "id": "Vg", "x": -1, "y": 1 }
+          {
+            "id": "Vg",
+            "x": -1,
+            "y": 1
+          }
         ],
-        "axisTickValues": { "x": ["-1", "1"], "y": ["-2", "2"] }
+        "axisTickValues": {
+          "x": [
+            "-1",
+            "1"
+          ],
+          "y": [
+            "-2",
+            "2"
+          ]
+        }
       }
     ]
   },
   "caption": "x=0과 x=1에서 불연속인 두 함수 y=f(x)와 y=g(x)의 그래프.",
-  "accessibilityDescription": "위쪽에는 x=0, x=1에서 열린 점과 닫힌 점이 표시된 구간별 일차함수 f(x)의 그래프가, 아래쪽에는 같은 x 구간 위에 구간별 이차·일차함수 g(x)의 그래프가 놓여 있다."
+  "accessibilityDescription": "위쪽에는 x=0, x=1에서 열린 점과 닫힌 점이 표시된 구간별 일차함수 f(x)의 그래프가, 아래쪽에는 같은 x 구간 위에 구간별 이차·일차함수 g(x)의 그래프가 놓여 있다.",
+  "sourceQuote": "그래프가 다음 그림과 같을 때",
+  "sourceConditions": [
+    {
+      "id": "f0",
+      "condition": "f의 x=0 왼쪽 끝 (0,2) OPEN, 오른쪽 시작 (0,0) CLOSED.",
+      "mappedTo": [
+        "graphPlan.pieces.0",
+        "graphPlan.pieces.1"
+      ]
+    },
+    {
+      "id": "f1",
+      "condition": "f의 x=1 양쪽 끝 (1,−2),(1,2) OPEN, 실제 값 (1,0).",
+      "mappedTo": [
+        "graphPlan.pieces.1",
+        "graphPlan.pieces.2",
+        "graphPlan.jumpValues.0"
+      ]
+    },
+    {
+      "id": "g0",
+      "condition": "g의 x=0 양쪽 극한은 0이며 실제 값 −2.",
+      "mappedTo": [
+        "graphPlan.referenceCurves.0.pieces.0",
+        "graphPlan.referenceCurves.0.pieces.1",
+        "graphPlan.referenceCurves.0.jumpValues.0"
+      ]
+    },
+    {
+      "id": "g1",
+      "condition": "g의 x=1 왼쪽 끝 (1,2) CLOSED, 오른쪽 (1,−2) OPEN.",
+      "mappedTo": [
+        "graphPlan.referenceCurves.0.pieces.1",
+        "graphPlan.referenceCurves.0.pieces.2",
+        "graphPlan.referenceCurves.0.axisTickValues"
+      ]
+    },
+    {
+      "id": "frame",
+      "condition": "동일 x창의 위아래 패널과 각 함수 눈금을 보존.",
+      "mappedTo": [
+        "graphPlan.layout",
+        "graphPlan.xWindow",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "f,g의 x=0,1 경계에서 네 일방 접근값과 실제 함수값을 각 패널에서 읽을 수 있게 한다. 보기의 합·차·곱·몫 계산은 표시하지 않는다."
+  ]
 }

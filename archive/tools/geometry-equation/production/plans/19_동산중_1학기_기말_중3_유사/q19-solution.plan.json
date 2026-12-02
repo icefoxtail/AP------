@@ -1,0 +1,69 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -1,
+      18
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=2x^2+3"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=4x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: 위로 열린 두 그래프의 폭과 높이 차이를 비교.",
+  "accessibilityDescription": "계수가 작은 포물선의 폭이 더 넓고 y절편이 3인 까닭",
+  "sourceQuote": "이차함수 $y = 2x^2 + 3$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "문제 곡선 y=2x²+3",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "g",
+      "condition": "선지의 비교 곡선 y=4x²",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "계수가 작은 포물선의 폭이 더 넓고 y절편이 3인 까닭"
+  ]
+}

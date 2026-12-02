@@ -382,7 +382,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_연향중_2학기_중간_중2_유사/q8-problem.svg",
+    "imageAlt": "ADP, BCP, CDP 내부에 주어진 넓이 21, 15, 19를 각각 표시한다. 단위는 제곱센티미터이다.",
+    "imageCaption": "평행사변형 ABCD의 내부점 P를 각 꼭짓점과 이은 도형이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q08-problem.plan.json"
   },
   {
     "id": 9,

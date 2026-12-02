@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -4,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-3/4"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=-3x/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "2/5"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=2x/5+1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "-3",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "1",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "13/5",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "가장 완만한 직선과 다음 후보",
+  "accessibilityDescription": "절댓값이 가장 작은 기울기 2/5와 다음으로 작은 3/4의 두 직선을 동일 좌표 단위에서 비교한다. 나머지는 기존 절댓값 계산으로 판단한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "가장 작은 두 기울기의 절댓값",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "가장 작은 값은 $0.4$이므로 정답은 ④이다."
+    },
+    {
+      "id": "c2",
+      "condition": "각 직선의 동일 가로 변화",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "기울기의 절댓값이 가장 작은 것이다.  \n각 직선의 기울기의 "
+    }
+  ],
+  "newVisualInformation": [
+    "두 후보의 기울기 차이를 같은 축척에서 비교한다."
+  ]
+}

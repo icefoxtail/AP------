@@ -1,0 +1,109 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 3
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 3
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 5,
+        "y": 1
+      }
+    ],
+    "xRange": [
+      "0",
+      "6"
+    ],
+    "yRange": [
+      "0",
+      "6"
+    ],
+    "xStep": "1",
+    "yStep": "1",
+    "xTitle": "x",
+    "yTitle": "y",
+    "grid": true,
+    "equalUnits": true,
+    "refLines": [
+      {
+        "kind": "LINE",
+        "a": 1,
+        "b": 1,
+        "c": 6,
+        "label": "x+y=6",
+        "style": "DASHED"
+      }
+    ]
+  },
+  "caption": "양의 정수 좌표를 가지며 x+y가 6 이하인 도착점 15개를 점으로 표시했다. 점들의 배열이 행마다 5, 4, 3, 2, 1개임을 보여 준다.",
+  "accessibilityDescription": "가로세로 눈금이 같은 좌표평면에서 x와 y가 각각 1 이상이고 x+y가 6 이하인 정수 격자점 열다섯 개를 표시했다. 점선 x+y=6이 가장 바깥 경계이다.",
+  "sourceConditions": [
+    {
+      "id": "directions",
+      "condition": "원점에서 양의 x, 양의 y 방향으로 1씩 이동",
+      "mappedTo": "chart.points;chart.xRange;chart.yRange"
+    },
+    {
+      "id": "moves",
+      "condition": "최대 6회 이동하므로 x+y≤6, 제1사분면이므로 x,y≥1",
+      "mappedTo": "chart.points;chart.refLines[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "도착 가능한 15개 서로 다른 제1사분면 정수 좌표를 5+4+3+2+1의 삼각형 모양으로 그려 중복 경로와 도착점의 차이를 보여 준다."
+  ]
+}

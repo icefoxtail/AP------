@@ -663,7 +663,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/17_신흥중_2학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/17_신흥중_2학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/17_신흥중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD 안의 큰 원은 세 변에 접하며, 작은 원은 삼각형 ABF에 내접한다. AB는 12, BF는 9, AF는 15이고 작은 원의 반지름은 3이다.",
+    "solutionImageCaption": "큰 원의 접선 길이로 BF와 AF를 구하고, 직각삼각형 ABF의 내접원 반지름을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_신흥중_2학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,

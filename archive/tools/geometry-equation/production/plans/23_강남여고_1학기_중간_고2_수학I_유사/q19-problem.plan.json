@@ -1,0 +1,121 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      13,
+      -6,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "sin(pi*x/12)",
+        "domain": [
+          "0",
+          "12"
+        ],
+        "color": "BLUE",
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        }
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "3*sqrt(3)*cos(pi*(x-2)/6)",
+        "domain": [
+          "0",
+          "12"
+        ],
+        "color": "WARM",
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "g"
+        }
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "-3*sqrt(3)/2",
+          "style": "DASHED",
+          "label": "y=-b/2",
+          "labelValues": {
+            "b": "3*sqrt(3)"
+          }
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "-3*sqrt(3)/2"
+        },
+        {
+          "id": "B",
+          "x": "10",
+          "y": "-3*sqrt(3)/2"
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "sqrt(3)/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": true
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "두 주기곡선 f,g, 기준선 y=-b/2, 한 변 4인 정삼각형 ABC를 나타낸다. a,b와 꼭짓점의 수치 좌표는 표시하지 않는다.",
+  "accessibilityDescription": "두 주기곡선 f,g, 기준선 y=-b/2, 한 변 4인 정삼각형 ABC를 나타낸다. a,b와 꼭짓점의 수치 좌표는 표시하지 않는다.",
+  "sourceQuote": "$a > 3$인 실수 $a$와 양수 $b$에 대하여",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "두 주기곡선의 개형, 매개변수 수치는 숨김",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "기준선의 A,B와 곡선 f 위 C, 정삼각형",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정삼각형과 두 곡선의 위치 관계, 주어진 변 4"
+  ]
+}

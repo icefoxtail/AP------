@@ -8,6 +8,7 @@ import unifiedUnits from "../archive2-unified-units.js";
 import { materializePackageShards } from "./materialize-archive-package-shards.mjs";
 import catalogEvidence from "./archive2-catalog-evidence.cjs";
 import { isDeepStrictEqual } from "node:util";
+import { loadRegisteredLeaves, prepareRegisteredLeaves } from "./archive2-registration-source-leaves.mjs";
 import problemBankMeta from "../problem-bank-meta.js";
 import examSourceReader from "../exam-source-reader.js";
 import { classifyMetaBinding, loadRebinds, rebindHolds, textFingerprint } from "./meta-foundation/text-binding-lib.mjs";
@@ -27,17 +28,37 @@ const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../..",
 );
+const processStarted = performance.now();
 const normalizedText = (source) => source.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
 const read = (file) => normalizedText(fs.readFileSync(path.join(root, file), "utf8"));
 const hash = (value) => crypto.createHash("sha256").update(value).digest("hex");
 const packageOnly = process.argv.includes("--package-only");
 const refreshingCanonicalProjection = process.argv.includes("--refresh-canonical-projection");
+const sourceScopeFile = process.env.ARCHIVE_REGISTRATION_SOURCE_SCOPE;
+const leafOnly = process.argv.includes("--prepare-source-leaves");
+const leafRoot = process.env.ARCHIVE_REGISTRATION_ACTIVE_LEAVES;
+if (leafRoot && (!path.isAbsolute(leafRoot) || sourceScopeFile || leafOnly) || leafOnly && !sourceScopeFile)
+  throw new Error("CATALOG_REGISTERED_LEAF_MODE_INVALID");
+const activeLeaves = leafRoot ? loadRegisteredLeaves(leafRoot) : null;
+const sourceScope = activeLeaves
+  ? { baselineDir: leafRoot, sources: [...activeLeaves.values()].map(leaf => ({
+      sourceFile: leaf.sourceFile, afterSha256: leaf.sourceRawSha256,
+    })) }
+  : sourceScopeFile ? JSON.parse(fs.readFileSync(sourceScopeFile, "utf8")) : null;
+const selectedSources = new Map((sourceScope?.sources || []).map(source => [source.sourceFile, source]));
+if (sourceScope && (packageOnly || refreshingCanonicalProjection || !path.isAbsolute(sourceScope.baselineDir)
+  || !selectedSources.size || selectedSources.size !== sourceScope.sources.length
+  || [...selectedSources.keys()].some(file => !/^original\/.+\.js$/.test(file)
+    || core.normalizeFile(file) !== file || file.split("/").includes(".."))))
+  throw new Error("CATALOG_SOURCE_SCOPE_INVALID");
 if (packageOnly && (refreshingCanonicalProjection || process.argv.includes("--check")))
   throw new Error("--package-only cannot be combined with --check or --refresh-canonical-projection");
 if (refreshingCanonicalProjection && process.argv.includes("--check"))
   throw new Error("--refresh-canonical-projection is a write path and cannot be combined with --check");
-const metadata = JSON.parse(read("archive/data/question_metadata.json"));
-const identity = JSON.parse(read("archive/data/question_identity_map.json"));
+const metadataText = read("archive/data/question_metadata.json");
+const metadata = JSON.parse(metadataText);
+const identityText = read("archive/data/question_identity_map.json");
+const identity = JSON.parse(identityText);
 const sourceQualityHolds = loadSourceQualityHolds({ root, identity });
 // 문항별 중단원 지정표(정본)에서 카탈로그 필드 reviewedMiddleParentKey를 파생한다. 본문 지문(assignmentFingerprint)이
 // 판정 당시와 같은 문항에만 싣고, 달라진 문항은 싣지 않는다(예전 규칙으로 떨어진다).
@@ -246,6 +267,7 @@ const identityBySource = new Map(
     r,
   ]),
 );
+const enrolledUidSources = new Set(identity.explicitSourceFiles || []);
 const pathRenameTargets = new Set(
   (identity.verifiedPathRenameHistory || identity.incrementalSync?.renamedFiles || [])
     .map((row) => core.normalizeFile(row.to))
@@ -253,7 +275,8 @@ const pathRenameTargets = new Set(
 );
 if (
   metaByUid.size !== metadata.records.length ||
-  identityBySource.size !== identity.records.length
+  identityBySource.size !== identity.records.length ||
+  (enrolledUidSources.size && new Set(identity.records.map((row) => row.questionUid)).size !== identity.records.length)
 )
   throw new Error("duplicate canonical identity");
 const gradeCourseAllowlist = new Set(
@@ -362,6 +385,38 @@ const records = [],
   sourceHashes = [],
   sourceRawHashes = [],
   health = {};
+const catalogIndexVersion = ({ sourceHashes, sourceRawHashes, identityDigest, taxonomy, exams, records,
+  coreMetaFilterAuthoritySha256, coreMetaFilterOptions }) => hash(JSON.stringify([
+  core.VERSION, sourceHashes, sourceRawHashes, hash(metadataText), identityDigest, taxonomy, exams, records,
+  coreMetaFilterAuthoritySha256, coreMetaFilterOptions,
+]));
+const canonicalCatalogRecord = row => Object.fromEntries(
+  Object.keys(row).sort().filter(key => row[key] != null).map(key => [key, row[key]]),
+);
+const catalogRecordDigest = row => hash(JSON.stringify(canonicalCatalogRecord(row)));
+
+function loadSourceScopeBaseline() {
+  if (!sourceScope) return null;
+  const previous = catalogEvidence.readCatalog({ root: sourceScope.baselineDir });
+  const previousBySource = new Map();
+  const untouchedDigests = new Map();
+  for (const record of previous.records) {
+    if (!previousBySource.has(record.sourceFile)) previousBySource.set(record.sourceFile, []);
+    previousBySource.get(record.sourceFile).push(record);
+    if (!selectedSources.has(record.sourceFile))
+      untouchedDigests.set(record.sourceFile + "#" + record.sourceOrdinal, catalogRecordDigest(record));
+  }
+  const previousExams = new Map(previous.exams.map(exam => [core.normalizeFile(exam.file), exam]));
+  const normalizedHashes = new Map(previous.sourceHashes);
+  const rawHashes = new Map(previous.sourceRawHashes);
+  if (previousExams.size !== exams.length || [...selectedSources].some(([file, scope]) => !previousExams.has(file)
+    || (!activeLeaves && (rawHashes.get(file) || normalizedHashes.get(file)) !== scope.beforeSha256)))
+    throw new Error("CATALOG_SCOPED_BASELINE_SOURCE_MISMATCH");
+  return { previousBySource, previousExams, normalizedHashes, rawHashes, untouchedDigests };
+}
+const sourceBaseline = leafOnly ? null : loadSourceScopeBaseline();
+const leafProjections = new Map();
+const projectionStarted = performance.now();
 const count = (name) => {
   health[name] = (health[name] || 0) + 1;
 };
@@ -386,13 +441,40 @@ const families = {
 };
 for (const exam of exams) {
   const file = core.normalizeFile(exam.file);
+  const selectedSource = selectedSources.get(file);
+  if (leafOnly && !selectedSource) continue;
+  if (sourceBaseline && !selectedSource) {
+    const cachedExam = sourceBaseline.previousExams.get(file);
+    const cachedRows = sourceBaseline.previousBySource.get(file);
+    const sourceSha = sourceBaseline.normalizedHashes.get(file);
+    if (!cachedExam || cachedRows?.length !== Number(exam.qCount) || !sourceSha)
+      throw new Error("CATALOG_SCOPED_BASELINE_SOURCE_MISSING: " + file);
+    Object.assign(exam, cachedExam);
+    sourceHashes.push([file, sourceSha]);
+    if (sourceBaseline.rawHashes.has(file)) sourceRawHashes.push([file, sourceBaseline.rawHashes.get(file)]);
+    for (const record of cachedRows) {
+      delete record.metaHintUnit;
+      delete record.automatic;
+      records.push(record);
+    }
+    continue;
+  }
   const sourceBytes = fs.readFileSync(path.join(root, "archive/exams/", file));
   const source = normalizedText(sourceBytes.toString("utf8"));
   const normalizedHash = hash(source), rawHash = hash(sourceBytes);
+  if (selectedSource && rawHash !== selectedSource.afterSha256) throw new Error("CATALOG_SCOPED_SOURCE_CHANGED");
   sourceHashes.push([file, normalizedHash]);
   // Browser restoration keeps its existing normalized-text contract. Native
   // receipts bind exact bytes; record only hashes that differ from that text.
   if (rawHash !== normalizedHash) sourceRawHashes.push([file, rawHash]);
+  if (activeLeaves) {
+    const leaf = activeLeaves.get(file);
+    if (!leaf || leaf.sourceSha256 !== normalizedHash || leaf.records.length !== Number(exam.qCount))
+      throw new Error("CATALOG_REGISTERED_LEAF_SOURCE_MISMATCH: " + file);
+    Object.assign(exam, leaf.exam);
+    for (const row of leaf.records) records.push(row);
+    continue;
+  }
   const scope = { window: {}, console: { log() {}, warn() {}, error() {} } };
   vm.createContext(scope);
   vm.runInContext(source, scope, { filename: file, timeout: 3000 });
@@ -401,6 +483,7 @@ for (const exam of exams) {
   if (!Array.isArray(bank)) throw new Error("source bank unavailable: " + file);
   if (bank.length !== Number(exam.qCount))
     throw new Error("catalog/source cardinality mismatch: " + file);
+  const enrolledUidSource = enrolledUidSources.has(file);
   const examRecords = [];
   // 번호 밀림(중간 문항 삭제 뒤 재번호) 감지의 재료: 같은 시험지에서 "행이 판정 당시에 본 지문(contentFingerprint)이 더는 자기 문항의 지금 지문이 아닌" 행의 UID와, 시험지 문항마다의 지금 지문.
   // UID가 자리 번호라 이런 행의 옛 지문이 다른 자리의 지금 지문과 같으면, 그 자리의 판정은 다른 문제에 대한 것이다(아래 shifted).
@@ -414,6 +497,9 @@ for (const exam of exams) {
   for (const [index, question] of bank.entries()) {
     const ordinal = index + 1;
     const id = identityBySource.get(file + "#" + ordinal);
+    const storedUidMatches = Boolean(id && Object.hasOwn(question, "questionUid") &&
+      typeof question.questionUid === "string" && /^qid_v1_[a-f0-9]{64}$/.test(question.questionUid) &&
+      question.questionUid === id.questionUid);
     const meta = id && metaByUid.get(id.questionUid);
     const fingerprint = hash(
       JSON.stringify({
@@ -433,7 +519,7 @@ for (const exam of exams) {
       id &&
       meta &&
       core.normalizeFile(meta.sourceArchiveFile) === file &&
-      meta.sourceOrdinal === ordinal;
+      (enrolledUidSource ? storedUidMatches : meta.sourceOrdinal === ordinal);
     const directNode = validJoin && paths.get(core.pathKey(meta));
     const foundationScoped = meta?.metadataRevision?.startsWith("meta-foundation:");
     const reviewedLegacySimilar = validJoin && meta?.sourceType === "LEGACY_SIMILAR" &&
@@ -470,14 +556,14 @@ for (const exam of exams) {
     }
     if (foundationScoped && meta?.foundationTaxonomyStatus === "CONFIRMED" && foundationValid !== true)
       metadataConflicts.push("foundationTaxonomy");
-    const formula = "qid_v1_" + hash(file + "#" + ordinal);
     // A normal source keeps the deterministic path+ordinal UID. A verified file rename
     // preserves the pre-rename UID and is authoritative only when the identity+metadata
     // join already points at the new source path and the identity sync recorded the rename.
+    const legacyUidMatches = !enrolledUidSource && id?.questionUid === "qid_v1_" + hash(file + "#" + ordinal);
     const verifiedPathRename =
-      Boolean(id && validJoin && pathRenameTargets.has(file));
+      Boolean(!enrolledUidSource && id && validJoin && pathRenameTargets.has(file));
     const identityStatus =
-      id && (id.questionUid === formula || verifiedPathRename)
+      (enrolledUidSource ? storedUidMatches : legacyUidMatches || verifiedPathRename)
         ? "VERIFIED"
         : "UNRESOLVED";
     const sourceGradeEvidence = core.Canonical.resolveSourceGrade({
@@ -522,8 +608,8 @@ for (const exam of exams) {
     const record = {
       sourceFile: file,
       sourceOrdinal: ordinal,
-      sourceQuestionNo: String(question.id ?? ""),
-      questionUid: id?.questionUid || "",
+      sourceQuestionNo: String(question.id ?? (enrolledUidSource ? question.number : "") ?? ""),
+      questionUid: enrolledUidSource && !storedUidMatches ? "" : id?.questionUid || "",
       sourceGrade: sourceGradeEvidence.grade,
       sourceGradeStatus: sourceGradeEvidence.status,
       sourceGradeReason: sourceGradeEvidence.reason,
@@ -687,6 +773,20 @@ for (const exam of exams) {
     ...new Set(examRecords.flatMap((r) => r.courseFamilies)),
   ];
   exam.gradeConflict = examRecords.some((r) => r.gradeConflict);
+  if (leafOnly) leafProjections.set(file, {
+    sourceFile: file, sourceSha256: normalizedHash, sourceRawSha256: rawHash, exam,
+    records: examRecords.map(canonicalCatalogRecord),
+  });
+}
+if (leafOnly) {
+  const projectionMs = Math.round(performance.now() - projectionStarted);
+  const result = prepareRegisteredLeaves({ root, sources: sourceScope.sources, projections: leafProjections,
+    baseQuestionIndexReportBlob: sourceScope.baseQuestionIndexReportBlob });
+  console.log(JSON.stringify({ status: "SCOPED_SOURCE_LEAVES_PREPARED", projectionMs,
+    inputPreparationMs: Math.round(projectionStarted - processStarted),
+    metadataInputBytes: Buffer.byteLength(metadataText), identityInputBytes: Buffer.byteLength(identityText),
+    catalogAssemblies: 0, ...result }));
+  process.exit(0);
 }
 // 단원 힌트(metaHintUnit)는 문항이 다 만들어진 뒤 싣는다: 여러 단원에 걸친 PT는 "같은 학년에서 같은 PT를 가진, 이미 단원이 정해진 문항"이 가장 많은 단원을
 // 따르므로(unit-hint-lib.mjs) 먼저 그 문항 수를 세고, 그다음 힌트를 정한다. 센 값은 이 자리에서만 쓰고 저장하지 않는다(힌트 없이 통합 단원 층이 정한 단원만 센다).
@@ -759,20 +859,22 @@ for (const record of records) {
 }
 for (const exam of exams)
   exam.automaticCount = automaticCountBySource.get(core.normalizeFile(exam.file)) || 0;
-const indexVersion = hash(
-  JSON.stringify([
-    core.VERSION,
-    sourceHashes,
-    sourceRawHashes,
-    hash(read("archive/data/question_metadata.json")),
-    identity.identityDigest,
-    taxonomy,
-    exams,
-    records,
-    coreMetaFilterAuthoritySha256,
-    coreMetaFilterOptions,
-  ]),
-);
+// Canonicalize the transport fields before hashing and packing. Reading the
+// same prepared rows from the packed catalog must not make their column order
+// or its representation of an absent field observable in the generation.
+for (let index = 0; index < records.length; index++) {
+  const row = canonicalCatalogRecord(records[index]);
+  if (sourceBaseline && !selectedSources.has(row.sourceFile)
+    && hash(JSON.stringify(row)) !== sourceBaseline.untouchedDigests.get(row.sourceFile + "#" + row.sourceOrdinal))
+    throw new Error("CATALOG_NON_TARGET_RECORD_CHANGED: " + row.sourceFile + "#" + row.sourceOrdinal);
+  records[index] = row;
+}
+sourceBaseline?.previousBySource.clear();
+sourceBaseline?.untouchedDigests.clear();
+const indexVersion = catalogIndexVersion({
+  sourceHashes, sourceRawHashes, identityDigest: identity.identityDigest, taxonomy, exams, records,
+  coreMetaFilterAuthoritySha256, coreMetaFilterOptions,
+});
 const catalog = {
   schemaVersion: core.VERSION,
   taxonomyVersion: core.TAXONOMY_VERSION,
@@ -975,6 +1077,7 @@ const indexBucketPrefix = core.Canonical.SOURCE_VERIFICATION_INDEX_BUCKET_PREFIX
 const indexBucketDir = path.join(root, "archive", indexBucketPrefix);
 const topIndexTarget = path.join(root, "archive", topIndexPath);
 const recordsBySource = new Map();
+const resolvedExamBySource = new Map(resolvedCatalog.exams.map(exam => [core.normalizeFile(exam.file), exam]));
 for (const record of resolvedCatalog.records) {
   const sourceFile = core.normalizeFile(record.sourceFile);
   if (!sourceFile) throw new Error("Canonical source shard row has no source file");
@@ -1023,7 +1126,7 @@ const compactMixedAssignments = (rows) => (Array.isArray(rows) ? rows : []).map(
 const mixedEmitSchema = readMixedEmitSchema(root);
 const mixedRecordsByUid = new Map();
 for (const [sourceFile, sourceRows] of sourceRecords) {
-  const exam = resolvedCatalog.exams.find((row) => core.normalizeFile(row.file) === sourceFile);
+  const exam = resolvedExamBySource.get(sourceFile);
   if (!exam || Number(exam.qCount) !== sourceRows.length)
     throw new Error(`Canonical source shard count does not match exam: ${sourceFile}`);
   const orderedRows = sourceRows.sort((a, b) => Number(a.sourceOrdinal) - Number(b.sourceOrdinal));
@@ -1345,26 +1448,30 @@ if (packageOnly) {
   if (actualCompactManifest !== compactManifestText)
     throw new Error("Archive 2.0 canonical compact input manifest is stale");
 } else {
-  fs.writeFileSync(target, packedText);
-  fs.writeFileSync(evidenceTarget, evidenceText);
-  fs.writeFileSync(overrideIndexTarget, overrideIndexText);
+  const writeOutput = (file, content) => {
+    if (!sourceScope || !fs.existsSync(file) || fs.readFileSync(file, "utf8") !== content)
+      fs.writeFileSync(file, content);
+  };
+  writeOutput(target, packedText);
+  writeOutput(evidenceTarget, evidenceText);
+  writeOutput(overrideIndexTarget, overrideIndexText);
   fs.mkdirSync(sourceShardDir, { recursive: true });
   fs.mkdirSync(mixedSourceShardDir, { recursive: true });
   fs.mkdirSync(mixedUidBucketDir, { recursive: true });
   fs.mkdirSync(indexBucketDir, { recursive: true });
   for (const [bucketPath, bucketText] of indexBucketTexts)
-    fs.writeFileSync(path.join(root, "archive", bucketPath), bucketText);
-  fs.writeFileSync(topIndexTarget, topIndexText);
+    writeOutput(path.join(root, "archive", bucketPath), bucketText);
+  writeOutput(topIndexTarget, topIndexText);
   for (const [shardPath, shardText] of shardTexts)
-    fs.writeFileSync(path.join(root, "archive", shardPath), shardText);
+    writeOutput(path.join(root, "archive", shardPath), shardText);
   for (const [shardPath, shardText] of mixedSourceShardTexts)
-    fs.writeFileSync(path.join(root, "archive", shardPath), shardText);
+    writeOutput(path.join(root, "archive", shardPath), shardText);
   for (const [bucketPath, bucketText] of mixedUidBucketTexts)
-    fs.writeFileSync(path.join(root, "archive", bucketPath), bucketText);
-  fs.writeFileSync(mixedContextTarget, mixedContextText);
-  fs.writeFileSync(sourceIndexTarget, sourceIndexText);
-  fs.writeFileSync(manifestTarget, JSON.stringify(manifest) + "\n");
-  fs.writeFileSync(compactManifestTarget, compactManifestText);
+    writeOutput(path.join(root, "archive", bucketPath), bucketText);
+  writeOutput(mixedContextTarget, mixedContextText);
+  writeOutput(sourceIndexTarget, sourceIndexText);
+  writeOutput(manifestTarget, JSON.stringify(manifest) + "\n");
+  writeOutput(compactManifestTarget, compactManifestText);
 }
 console.log(JSON.stringify({
   indexVersion,
@@ -1375,7 +1482,8 @@ console.log(JSON.stringify({
   mixedUidBucketCount: mixedUidBucketRows.length,
   mixedLookupRecordCount: mixedRecordsByUid.size,
   mixedLookupContextBytes: Buffer.byteLength(mixedContextText),
-  metaHint: hintStats,
-  reviewedMiddleParent: reviewedMiddleStats,
+  ...(sourceScope
+    ? { sourceScope: [...selectedSources.keys()], reusedSources: exams.length - selectedSources.size }
+    : { metaHint: hintStats, reviewedMiddleParent: reviewedMiddleStats }),
   ...catalog.health,
 }, null, 2));

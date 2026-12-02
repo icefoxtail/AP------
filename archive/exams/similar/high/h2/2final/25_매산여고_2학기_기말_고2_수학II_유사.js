@@ -460,7 +460,11 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q9-solution.svg",
+    "solutionImageAlt": "삼차함수가 왼쪽 극댓점 (−1,12)에서 내려오고 오른쪽 극솟점 (2,−15)에서 다시 올라간다.",
+    "solutionImageCaption": "f(x)=2x³−3x²−12x+5는 x=−1에서 극대 12, x=2에서 극소 −15를 갖는다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 10,
@@ -710,7 +714,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q14-solution.svg",
+    "solutionImageAlt": "시간 t의 수직선 위 0부터4까지 속도가 음수이고 4에서 영, 4부터7까지 양수이다. 각 구간을 따로 표시한다.",
+    "solutionImageCaption": "속도 v(t)=2t−8은 0≤t<4에서 음수, 4<t≤7에서 양수이므로 이동거리를 두 구간의 절댓값 적분으로 나눈다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -920,7 +928,11 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q18-solution.svg",
+    "solutionImageAlt": "삼차함수 곡선 위 A부터 B까지 이동하는 점 P의 수선의 발 H가 y=4 위에 있다. A,P,H가 만든 직각삼각형의 내부만 연하게 칠했다.",
+    "solutionImageCaption": "A(0,4)의 접선 l:y=4와 곡선은 B(5,4)에서 다시 만나며, 넓이 최대일 때 P의 x=15/4, H=(15/4,4)이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -1023,7 +1035,11 @@ window.questionBank = [
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q20-solution.svg",
+    "solutionImageAlt": "시간 0,1,2를 표시한 수직선 위에 m=3일 때 음속도 구간과 m=6일 때 t=1 전후 음속도·양속도 구간을 나눠 그렸다.",
+    "solutionImageCaption": "Q의 v₂(t)=mt−6에서 m=3이면 0≤t<2에서 음수, m=6이면 t=1을 경계로 음수에서 양수로 바뀐다. P의 이동거리는 6이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

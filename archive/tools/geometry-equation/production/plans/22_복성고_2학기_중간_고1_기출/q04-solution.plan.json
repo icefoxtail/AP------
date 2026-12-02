@@ -1,0 +1,107 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P1",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "1" }, { "kind": "integer", "value": "1" }] },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P2",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "2" }] },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P3",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "4" }] },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P4",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "1" }] },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P5",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "4" }, { "kind": "integer", "value": "3" }] },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V2",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": { "kind": "integer", "value": "1" },
+          "b": { "kind": "integer", "value": "0" },
+          "c": { "kind": "integer", "value": "-2" }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["P1", "P2", "P3", "P4", "P5"],
+  "hiddenPointNames": ["P1", "P2", "P3", "P4", "P5"],
+  "displayLines": ["V2"],
+  "displaySegments": [],
+  "displayCircles": [],
+  "lineLabels": [{ "nodeId": "V2", "text": "x=2" }],
+  "axisTickValues": { "x": ["1", "2", "3", "4"], "y": ["1", "2", "3", "4"] },
+  "coordinateCanvas": { "width": 520, "height": 400 },
+  "caption": "①의 다섯 점과 세로선 x=2를 겹쳐, 동일한 x에 두 개의 y가 대응하는 경우를 확인한다.",
+  "accessibilityDescription": "다섯 점 중 x가 2인 두 점은 높이 2와 높이 4에 있다. x=2인 세로선이 두 점을 모두 지나므로 이 점들의 집합은 함수의 그래프가 아니다.",
+  "sourceQuote": "같은 $x$값에 두 개 이상의 $y$값이 대응하면 안 된다.",
+  "sourceConditions": [
+    {
+      "id": "five_given_points",
+      "condition": "선택지 ①은 (1,1), (2,2), (2,4), (3,1), (4,3)의 다섯 점으로 구성된다.",
+      "mappedTo": [
+        "mathPlan.nodes[0].args.coordinates",
+        "mathPlan.nodes[1].args.coordinates",
+        "mathPlan.nodes[2].args.coordinates",
+        "mathPlan.nodes[3].args.coordinates",
+        "mathPlan.nodes[4].args.coordinates",
+        "displayPoints"
+      ]
+    },
+    {
+      "id": "vertical_line_test",
+      "condition": "같은 x=2에 y=2와 y=4인 서로 다른 점이 있어 함수의 수직선 판정에 실패한다.",
+      "mappedTo": [
+        "mathPlan.nodes[1].args.coordinates",
+        "mathPlan.nodes[2].args.coordinates",
+        "mathPlan.nodes[5].args.a",
+        "mathPlan.nodes[5].args.b",
+        "mathPlan.nodes[5].args.c",
+        "displayLines[0]",
+        "lineLabels[0].text"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "이미 연결된 문제 PNG에는 없는 해설용 x=2 판정선을 다섯 점 위에 겹쳐 표시한다.",
+    "(2,2)와 (2,4)가 하나의 세로선 위에 있음을 점과 직선 자체로 보여 준다."
+  ]
+}

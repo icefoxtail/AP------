@@ -1,0 +1,28 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-8, 12, -1, 12],
+    "curves": [
+      { "id": "absf", "kind": "RATIONAL", "numerator": ["8", "3"], "denominator": ["-2", "1"], "domain": ["-8", "12"], "abs": true, "color": "BLUE", "hideLabel": true },
+      { "id": "alphaLevel", "kind": "LINE", "coefficients": ["11", "0"], "domain": ["-8", "12"], "color": "WARM", "label": "y=11", "style": "DASHED" }
+    ],
+    "overlays": {
+      "points": [
+        { "id": "betaFolded", "x": "1", "y": "11", "coordinates": true },
+        { "id": "gammaFolded", "x": "15/4", "y": "11", "coordinates": true }
+      ]
+    },
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "caption": "|f(x)|는 f(x)의 음수 가지를 x축에 대하여 접은 그래프이다. y=11과의 두 양의 교점은 (1,11), (15/4,11)이다.",
+  "accessibilityDescription": "유리함수 f의 음수 부분을 x축에 대하여 위로 접은 절댓값 그래프와 수평선 y=11이 양의 x좌표 1, 15/4에서 만난다.",
+  "sourceConditions": [
+    { "id": "absoluteValue", "condition": "a=3일 때 |f(x)|=α의 양의 해는 (0,2), (2,∞)에 하나씩 있다. β=1에서 α=|f(1)|=11이다.", "mappedTo": "graphPlan.curves[0], graphPlan.overlays.points[0]" },
+    { "id": "secondRoot", "condition": "x>2에서는 f(x)>3이므로 |f(x)|=11은 f(x)=11과 같고 γ=15/4이다.", "mappedTo": "graphPlan.curves[1], graphPlan.overlays.points[1]" }
+  ],
+  "newVisualInformation": [
+    "음수 가지가 절댓값에 의해 위로 접혀 |f(x)|의 두 양의 교점이 같은 높이 y=11에 놓인다.",
+    "β=1과 γ=15/4를 같은 수평선 위에서 비교한다."
+  ]
+}

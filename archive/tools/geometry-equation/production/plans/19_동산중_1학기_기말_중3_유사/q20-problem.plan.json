@@ -1,0 +1,25 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-2, 2, -9, 17],
+    "curves": [
+      {"id":"upper","kind":"Y_OF_X","coefficients":["0","0","4"],"domain":["-2","2"],"label":"y=4x^2"},
+      {"id":"lower","kind":"Y_OF_X","coefficients":["0","0","-2"],"domain":["-2","2"],"label":"y=-2x^2"}
+    ],
+    "axisTickValues": {"x":[],"y":[]},
+    "regions": [
+      {"id":"leftShaded","between":["upper","lower"],"from":"-2","to":"0","fill":"LIGHT"},
+      {"id":"rightShaded","between":["upper","lower"],"from":"0","to":"2","fill":"LIGHT"}
+    ]
+  },
+  "caption": "문제에서 주어진 두 포물선 사이의 색칠한 영역. 보기의 후보 그래프는 표시하지 않는다.",
+  "accessibilityDescription": "원점에서 만나는 위쪽 포물선 y=4x²과 아래쪽 포물선 y=-2x² 사이를 색칠했다. 보기의 네 후보는 그리지 않았다.",
+  "sourceQuote": "두 이차함수 $y = 4x^2$과 $y = -2x^2$의 그래프",
+  "sourceConditions": [
+    {"id":"given-curves","condition":"발문에 제시한 y=4x², y=-2x²","mappedTo":["graphPlan.curves[0]","graphPlan.curves[1]"]},
+    {"id":"region","condition":"발문의 색칠한 부분과 해설의 두 곡선 사이 영역을 접점 x=0에서 분리","mappedTo":["graphPlan.regions[0]","graphPlan.regions[1]"]}
+  ],
+  "newVisualInformation": ["두 상반된 포물선과 두 곡선 사이의 공통 영역을 후보 정답 노출 없이 보인다"]
+}

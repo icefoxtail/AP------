@@ -203,21 +203,16 @@
       );
     return cache.get(key);
   }
-  // 문항 UID가 원본 위치와 맞는가. 보통은 "qid_v1_" + sha256(파일#순번)이다. 파일을 개명한 시험지는 개명 전 UID를 그대로 둔다
-  // (카탈로그 만들기가 그렇게 VERIFIED로 싣고 Worker도 같은 기준으로 통과시킨다). 그 경우는 카탈로그의 identityByUid가
-  // 이 UID를 VERIFIED로 같은 파일·같은 순번에 묶고 있을 때만 맞는 것으로 본다. 복원(restore)과 준비된 문항 재사용(stillRestorable)이
-  // 이 한 함수를 같이 쓴다.
+  // 번호 이동·파일 개명 후에는 현재 UID 색인의 위치를 사용한다. 색인 근거가 없는 옛 자료는 기존 산식을 따른다.
   async function uidMatchesSource(record, catalog) {
-    if ("qid_v1_" + (await digest(record.sourceFile + "#" + record.sourceOrdinal)) === record.questionUid) return true;
     const identity = catalog?.canonicalAuthority?.identityByUid?.[record.questionUid];
-    const norm = core?.normalizeFile || ((value) => String(value ?? ""));
-    return Boolean(
-      identity &&
-        identity.status === "VERIFIED" &&
-        String(identity.questionUid || record.questionUid) === String(record.questionUid) &&
+    if (identity?.status === "VERIFIED") {
+      const norm = core?.normalizeFile || ((value) => String(value ?? ""));
+      return String(identity.questionUid || record.questionUid) === String(record.questionUid) &&
         norm(identity.sourceArchiveFile) === norm(record.sourceFile) &&
-        Number(identity.sourceOrdinal) === Number(record.sourceOrdinal),
-    );
+        Number(identity.sourceOrdinal) === Number(record.sourceOrdinal);
+    }
+    return "qid_v1_" + (await digest(record.sourceFile + "#" + record.sourceOrdinal)) === record.questionUid;
   }
   async function restore(records, catalog, options = {}) {
     options = options && typeof options === "object" ? options : {};

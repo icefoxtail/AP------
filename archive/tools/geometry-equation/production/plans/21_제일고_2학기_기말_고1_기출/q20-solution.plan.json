@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      12,
+      -1,
+      6
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "-2",
+          "2"
+        ],
+        "domain": [
+          "1",
+          "11"
+        ],
+        "color": "BLUE",
+        "label": "y=g(x)"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "11"
+        ],
+        "color": "WARM",
+        "style": "DASHED",
+        "label": "y=4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "9",
+          "y": "4",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "PX",
+          "from": "P",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "f(4)=1/7이므로 g(x)=4가 되는 점 P에서 x축으로 내린 점선을 따라 입력 x=9를 읽는다.",
+  "sourceQuote": "따라서 $\\sqrt{2(x-1)}=4$이고",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 함수의 정의역은 x≥1이고 합성함수의 역함숫값을 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "g",
+      "condition": "g(x)=√(2x−2), x≥1.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "f",
+      "condition": "f(g(x))=1/7에서 g(x)=4.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "intersection",
+      "condition": "g(9)=4, f(4)=1/7이며 두 입력은 각각 정의역에 속한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "input",
+      "condition": "교점의 가로좌표는 합성함수의 입력이다.",
+      "mappedTo": "graphPlan.overlays.guides"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 x=3 예시 대신 실제 목표 y=4와 교점 (9,4), 입력을 읽는 수직 가이드."
+  ]
+}

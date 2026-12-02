@@ -1,0 +1,66 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "5",
+          "-2",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "g",
+    "formula": "x^2-2x+5",
+    "referenceLines": [
+      {
+        "id": "l",
+        "y": "4",
+        "intersectionX": [
+          "1"
+        ]
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "T",
+        "x": 1,
+        "y": 4
+      }
+    ],
+    "sampleNote": "a=2",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "이 치역은 최솟값부터 위쪽으로 끊김 없이 이어진다.",
+  "caption": "경계 a=2에서 g의 꼭짓점 T(1,4)가 y=4에 접하고, a=-2에서는 y축 대칭으로 같은 최솟값을 갖는다.",
+  "accessibilityDescription": "a=2의 포물선 g와 높이 4의 수평선, 꼭짓점에서의 접점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=2를 g(x)=x²-ax+5에 대입",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.sampleNote"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "g의 최솟값이 4인 경계",
+      "mappedTo": [
+        "graphPlan.referenceLines.0",
+        "graphPlan.requiredPoints.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 f의 부호 그림에 없던 g의 치역 경계와 접점을 나타낸다."
+  ]
+}

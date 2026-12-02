@@ -179,11 +179,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q04-solution-reviewed.plan.json",
     "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q4-solution.svg",
     "solutionImageAlt": "제1사분면에서 오른쪽으로 갈수록 낮아지는 유리함수 곡선에 x=2, x=5인 두 점 A, B가 표시되어 있다. A의 높이는 8, B의 높이는 2이다.",
     "solutionImageCaption": "구간 [2,5]에서 감소하는 유리함수 y=8/(x-1)과 양 끝점 A, B의 위치를 비교한 해설 그래프.",
-    "solutionImageSize": "medium"
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q04-solution-reviewed.plan.json"
   },
   {
     "id": 5,
@@ -316,11 +316,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q07-solution-reviewed.plan.json",
     "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q7-solution.svg",
-    "solutionImageAlt": "포물선의 구간 [0,3] 위에 왼쪽 점 (0,-1), 오른쪽 점 (3,8)이 표시되고 두 점을 잇는 기울기 3의 직선이 그려져 있다.",
+    "solutionImageAlt": "포물선의 구간 [0,3] 위에 왼쪽 점 A(0,-1), 오른쪽 점 B(3,8)이 표시되고 두 점을 잇는 기울기 3의 직선이 그려져 있다.",
     "solutionImageCaption": "함수 y=x²-1의 두 점 (0,-1), (3,8)을 잇는 할선의 기울기가 구간 [0,3]의 평균변화율인 해설 그래프.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -499,11 +499,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q11-solution-reviewed.plan.json",
     "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q11-solution.svg",
-    "solutionImageAlt": "왼쪽으로 이어지는 직선 2x-1과 가운데 포물선 x제곱-4는 (-1,-3)에서 이어지고, 가운데 포물선과 오른쪽으로 이어지는 직선 2x-1은 (3,5)에서 이어진다. 포물선의 꼭짓점은 (0,-4)이다.",
+    "solutionImageAlt": "왼쪽 직선 2x-1과 가운데 포물선 x제곱-4는 (-1,-3)에서 이어지고, 가운데 포물선과 오른쪽 직선 2x-1은 (3,5)에서 이어진다. 포물선의 꼭짓점은 (0,-4)이다.",
     "solutionImageCaption": "b=4, a=2, c=-1일 때 x=-1과 x=3에서 세 구간의 함수값이 이어지는 연속함수이다.",
-    "solutionImageSize": "medium"
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -597,7 +597,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q13-solution.svg",
+    "solutionImageAlt": "그래프 x=0과 x=1의 왼쪽 가지에 접근 화살표와 점선 가이드를 그려 각각 y=-1, y=2로 수렴함을 보여 준다.",
+    "solutionImageCaption": "t가 양의 무한대로 가면 입력값은 1의 왼쪽, 음의 무한대로 가면 0의 왼쪽에서 접근한다. 두 좌극한은 2와 -1이다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q13-solution-reviewed.plan.json"
   },
   {
     "id": 14,
@@ -643,7 +648,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H2-M2-RPM-065",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q14-solution.svg",
+    "solutionImageAlt": "왼쪽 곡선 y=x제곱+9가 (3,18)에 닿고 오른쪽 직선 y=6x이 그 점에서 같은 방향으로 이어진다. x=3과 y=18의 눈금이 표시된다.",
+    "solutionImageCaption": "x=3에서 왼쪽 f(x)=x^2+9와 오른쪽 f(x)=6x는 값 18, 접선 기울기 6으로 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q14-solution-reviewed.plan.json"
   },
   {
     "id": 15,
@@ -741,7 +751,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-M2-RPM-049",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h2/2mid/26_금당고_2학기_중간_고2_미적분I_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q16-solution.svg",
+    "solutionImageAlt": "쌍곡선의 양의 가지 위 P(2,2)에서 직각을 이루는 두 직선 OP와 l이 교차하며, 직선 l은 (4,0)의 Q와 (0,4)의 R을 지나는 점과 두 삼각형 OPQ, OPR의 경계를 나타낸다.",
+    "solutionImageCaption": "t=2에서 P(2,2), Q(4,0), R(0,4). OP의 기울기 1과 l의 기울기 -1은 서로 수직이고 두 삼각형의 넓이 관계를 읽을 수 있다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q16-solution-reviewed.plan.json"
   },
   {
     "id": 17,
@@ -838,7 +853,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q18-solution.svg",
+    "solutionImageAlt": "파란색 함수 f와 따뜻한 색의 역함수 g가 점선 y=x에 대하여 대칭이다. 두 그래프의 교점 A(0,6), B(3,3), C(6,0)와 두 축의 3, 6 눈금이 표시된다.",
+    "solutionImageCaption": "파란색 f는 B의 왼쪽에서 직선, 오른쪽에서 포물선이다. 주황색 역함수 g는 B에서 왼쪽 위로 이어지는 포물선과 오른쪽 아래로 이어지는 직선이다. 점선 y=x에 대한 대칭과 교점 A(0,6), B(3,3), C(6,0)를 표시했다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q18-solution-reviewed.plan.json"
   },
   {
     "id": 19,
@@ -887,7 +907,12 @@ window.questionBank = [
     "integrationPattern": "DEEP_COMPOSITE",
     "rpmPrimaryRecordId": "H2-M2-RPM-055",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_금당고_2학기_중간_고2_미적분I_유사/q19-solution.svg",
+    "solutionImageAlt": "왼쪽 포물선은 (1,0)에서 x축에 닿은 뒤 (4,9)까지 올라가고, 그 점에서 이어지는 오른쪽 포물선은 (7,0)에서 x축에 닿은 뒤 다시 올라간다.",
+    "solutionImageCaption": "조건을 만족하는 대표적인 경우 k=1, a=6에서 g(x)는 x=4에서 이어지는 두 포물선이고 x축과 x=1, x=7에서 만난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_2학기_중간_고2_미적분I_유사/q19-solution-reviewed.plan.json"
   },
   {
     "id": 20,

@@ -1,0 +1,52 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CONE_FRUSTUM",
+      "radius": 9,
+      "topRadius": 3,
+      "height": 8
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom"
+    },
+    {
+      "radius": "top"
+    },
+    {
+      "height": true
+    },
+    {
+      "slant": true
+    }
+  ],
+  "caption": "직각사다리꼴을 회전한 원뿔대",
+  "accessibilityDescription": "큰 원뿔에서 작은 원뿔을 제거한 원뿔대의 두 반지름과 남은 높이와 모선을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "frustum",
+      "condition": "두 원뿔의 차로 만들어진 회전체",
+      "mappedTo": [
+        "solids[0].radius",
+        "solids[0].topRadius",
+        "solids[0].height"
+      ],
+      "sourceQuote": "회전체는 원뿔대이다. 큰 원뿔은 반지름 9cm"
+    },
+    {
+      "id": "height",
+      "condition": "높이 AD 8cm와 모선 BC 10cm",
+      "mappedTo": [
+        "dims[2]",
+        "dims[3]"
+      ],
+      "sourceQuote": "AD=8cm, BC=10cm이다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 밑면 반지름 9와 3, 높이 8, 모선 10인 원뿔대의 경계를 표시한다."
+  ]
+}

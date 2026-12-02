@@ -74,20 +74,28 @@
     {
       "id": "transform",
       "condition": "x³−x²+2=2x²−a ⇒ y=x³−3x²+2 intersects y=−a",
-      "mappedTo": "graphPlan.pieces[0].coefficients;graphPlan.referenceLines"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.referenceLines"
+      ]
     },
     {
       "id": "extrema",
       "condition": "g(0)=2 and g(2)=−2",
-      "mappedTo": "graphPlan.requiredPoints[H,L]"
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
     },
     {
       "id": "range",
       "condition": "−2<−a<2 for three distinct real roots",
-      "mappedTo": "graphPlan.referenceLines[max,min] as boundary levels"
+      "mappedTo": [
+        "graphPlan.referenceLines"
+      ]
     }
   ],
   "newVisualInformation": [
     "극댓값과 극솟값의 두 경계 높이를 따로 그려 수평선이 곡선을 세 번 가로지르는 이유를 보여준다. 두 직선은 파라미터 범위의 경계선이며 동일한 y=−a를 동시에 주장하지 않는다."
-  ]
+  ],
+  "sourceQuote": "방정식 $x^3-x^2+2=2x^2-a$가 서로 다른 세 실근을 갖도"
 }

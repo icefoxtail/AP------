@@ -78,14 +78,30 @@
   ],
   "sourceConditions": [
     {
-      "id": "probq12pair",
-      "condition": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
-      "mappedTo": "panels[0].plan.chart,panels[1].plan.chart"
+      "id": "q12c1",
+      "condition": "표본평균 N(60,2²)에서 56 이하, z=−2; 표 확률 0.02",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "q12c2",
+      "condition": "불량 상자 B(2500,0.02) 근사 N(50,7²), 36 이하, z=−2",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사"
   ],
   "caption": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
-  "accessibilityDescription": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사"
+  "accessibilityDescription": "1차 표본평균 N(60,2²)의 X̄≤56과 2차 불량개수 근사 N(50,7²)의 Y≤36을 별도 패널로 묘사",
+  "sourceQuote": "한 상자의 무게가 $504$ g 이하"
 }

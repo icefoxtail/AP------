@@ -1,0 +1,100 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      {
+        "id": "A", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [
+          { "kind": "rational", "numerator": "25", "denominator": "2" },
+          { "kind": "expression", "op": "mul", "args": [{ "kind": "rational", "numerator": "5", "denominator": "2" }, { "kind": "expression", "op": "sqrt", "args": [{ "kind": "integer", "value": "11" }] }] }
+        ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "B", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "C", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [
+          { "kind": "rational", "numerator": "25", "denominator": "2" },
+          { "kind": "expression", "op": "mul", "args": [{ "kind": "rational", "numerator": "-5", "denominator": "2" }, { "kind": "expression", "op": "sqrt", "args": [{ "kind": "integer", "value": "11" }] }] }
+        ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "D", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "25" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "E", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [
+          { "kind": "rational", "numerator": "25", "denominator": "3" },
+          { "kind": "expression", "op": "mul", "args": [{ "kind": "rational", "numerator": "5", "denominator": "3" }, { "kind": "expression", "op": "sqrt", "args": [{ "kind": "integer", "value": "11" }] }] }
+        ] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "F", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "10" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "G", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [
+          { "kind": "rational", "numerator": "25", "denominator": "3" },
+          { "kind": "expression", "op": "mul", "args": [{ "kind": "rational", "numerator": "-5", "denominator": "3" }, { "kind": "expression", "op": "sqrt", "args": [{ "kind": "integer", "value": "11" }] }] }
+        ] },
+        "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E", "F", "G"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "sAE", "refs": ["A", "E"] },
+    { "id": "sBE", "refs": ["B", "E"] },
+    { "id": "sBG", "refs": ["B", "G"] },
+    { "id": "sGC", "refs": ["G", "C"] },
+    { "id": "sCD", "refs": ["C", "D"] },
+    { "id": "sDA", "refs": ["D", "A"] },
+    { "id": "sBF", "refs": ["B", "F"] },
+    { "id": "sFD", "refs": ["F", "D"] },
+    { "id": "sCF", "refs": ["C", "F"] },
+    { "id": "sFE", "refs": ["F", "E"] },
+    { "id": "sAF", "refs": ["A", "F"], "dashed": true },
+    { "id": "sFG", "refs": ["F", "G"], "dashed": true }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      { "id": "e1", "count": 1, "segments": ["sBE", "sBF", "sBG"] }
+    ],
+    "parallels": [
+      { "id": "p1", "count": 1, "segments": ["sDA", "sBG"] }
+    ],
+    "expressionLabels": [
+      { "id": "lab10", "ownerSegment": "sBF", "text": "10", "factRole": "GIVEN" },
+      { "id": "lab15", "ownerSegment": "sCD", "text": "15", "factRole": "GIVEN" },
+      { "id": "lab25", "ownerSegment": "sFD", "text": "15", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "coordinateCanvas": { "width": 680, "height": 500 },
+  "caption": "마름모의 대각선 BD로 △ABF≡△CBF를 보고, AF의 연장선과 BC가 만나는 G에서 BG=BE=10을 얻는다. AD∥BG이므로 BF:FD=BG:AD=10:15, BD=10+15=25이다.",
+  "accessibilityDescription": "마름모 ABCD에서 F는 BD 위, E는 AB 위에 있고 C, F, E가 일직선이다. 해설의 보조 직선 AF를 G까지 연장하고, BE와 BF 및 BG의 길이가 같음을 표시한다.",
+  "sourceQuote": "세 점 $C, F, E$는 한 직선 위에 있다.",
+  "sourceConditions": [
+    { "id": "c1", "condition": "마름모의 AD∥BC", "mappedTo": "planeMarks.parallels[0]" },
+    { "id": "c4", "condition": "BC=CD=15", "mappedTo": "planeMarks.expressionLabels[1]" },
+    { "id": "c2", "condition": "BE=BF=10", "mappedTo": "planeMarks.equalLengths[0]" },
+    { "id": "c3", "condition": "C,F,E는 한 직선", "mappedTo": "displaySegments" }
+  ],
+  "newVisualInformation": [
+    "기존 문제 그림에 없던 직선 AF의 연장과 점 G를 추가해 합동에서 얻는 BG=BE=10을 시각화한다.",
+    "새로운 평행선 닮음 BF:FD=BG:AD=10:15을 표시하여 전체 BD=25로 연결한다."
+  ]
+}

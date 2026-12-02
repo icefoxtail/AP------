@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -4,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-4",
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "1",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "quadrants": [
+        {
+          "id": "q1",
+          "quadrant": 1,
+          "label": "제1사분면"
+        },
+        {
+          "id": "q2",
+          "quadrant": 2,
+          "label": "제2사분면"
+        },
+        {
+          "id": "q3",
+          "quadrant": 3,
+          "label": "제3사분면"
+        },
+        {
+          "id": "q4",
+          "quadrant": 4,
+          "label": "제4사분면"
+        }
+      ]
+    }
+  },
+  "caption": "양의 기울기와 양의 절편의 대표 예",
+  "accessibilityDescription": "대표 예 y=x+1은 제1·2·3사분면을 지나고 제4사분면은 지나지 않는다. 수치는 예시이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기울기와 절편의 부호",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "기울기 $ab > 0$, $y$절편 $\\dfrac{b}{a} "
+    },
+    {
+      "id": "c2",
+      "condition": "사분면",
+      "mappedTo": "graphPlan.overlays.quadrants",
+      "sourceQuote": "사분면을 지나고 제$4$사분면을 지나지 않는다.  \n따라서 정"
+    }
+  ],
+  "newVisualInformation": [
+    "대표 예 y=x+1은 제1·2·3사분면을 지나고 제4사분면은 지나지 않는다. 수치는 예시이다."
+  ]
+}

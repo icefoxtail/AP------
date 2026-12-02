@@ -1,0 +1,112 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "A"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "points": [
+            {
+              "x": 1,
+              "y": 7
+            },
+            {
+              "x": 2,
+              "y": 6
+            },
+            {
+              "x": 3,
+              "y": 6
+            },
+            {
+              "x": 4,
+              "y": 3
+            },
+            {
+              "x": 5,
+              "y": 2
+            }
+          ],
+          "xRange": [
+            0,
+            8
+          ],
+          "yRange": [
+            0,
+            8
+          ],
+          "xStep": 1,
+          "yStep": 1,
+          "xTitle": "x",
+          "yTitle": "y",
+          "grid": true
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "B"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "points": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 7
+            }
+          ],
+          "xRange": [
+            0,
+            8
+          ],
+          "yRange": [
+            0,
+            8
+          ],
+          "xStep": 1,
+          "yStep": 1,
+          "xTitle": "x",
+          "yTitle": "y",
+          "grid": true
+        }
+      }
+    }
+  ],
+  "caption": "두 자료를 같은 범위에 표시",
+  "accessibilityDescription": "두 자료를 같은 범위에 표시",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "두 자료를 같은 범위에 표시",
+      "mappedTo": [
+        "panels"
+      ],
+      "sourceQuote": "두 종류의 자료를 조사하여"
+    }
+  ],
+  "newVisualInformation": [
+    "두 순서쌍 자료를 산점도로 옮긴다."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -3,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x+1",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=x-1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "a=b=1인 대표 예시에서 y=x+1은 제4사분면을 지나지 않고 y=x−1은 제2사분면을 지나지 않는다.",
+  "accessibilityDescription": "양의 기울기를 가진 두 직선 y=x+1과 y=x−1을 비교한다. 위 직선은 제4사분면, 아래 직선은 제2사분면을 지나지 않는 대표적인 위치관계이다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "a,b가 양수일 때 두 직선의 기울기는 양수이고 절편의 부호가 반대이다.",
+      "sourceQuote": "일차함수 $y=ax+b$의 그래프가 제4사분면을 지나지 않을 ",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=b=1의 명시적 예에서 절편의 부호에 따라 통과하지 않는 사분면이 달라지는 그래프 비교"
+  ]
+}

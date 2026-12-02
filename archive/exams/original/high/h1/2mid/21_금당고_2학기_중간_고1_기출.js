@@ -317,7 +317,12 @@ window.questionBank = [
     "subUnitKey": "H15-SB-02-PROPOSITION_BASIC",
     "subUnit": "명제와 진리집합",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_금당고_2학기_중간_고1_기출/q9-solution.svg",
+    "solutionImageAlt": "매개변수 k의 수직선에서 마이너스 삼부터 일까지의 닫힌 구간을 표시하여 판별식이 영 이하인 범위를 나타낸다.",
+    "solutionImageCaption": "모든 실수 x에서 x²−2kx−2k+3≥0일 조건은 D=4(k+3)(k−1)≤0이므로 −3≤k≤1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_금당고_2학기_중간_고1_기출/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -465,7 +470,12 @@ window.questionBank = [
     "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
     "subUnit": "함수의 뜻과 대응",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_금당고_2학기_중간_고1_기출/q13-solution.svg",
+    "solutionImageAlt": "집합 2, 4, 6, 8의 대응도에서 h는 2를 2로, 4를 8로, 6을 4로, 8을 6으로 보내며 마지막 화살표가 강조되어 있다.",
+    "solutionImageCaption": "항등함수 f, 상수함수 g에서 조건을 대입해 결정한 일대일대응 h.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_금당고_2학기_중간_고1_기출/q13-solution.plan.json"
   },
   {
     "id": 14,

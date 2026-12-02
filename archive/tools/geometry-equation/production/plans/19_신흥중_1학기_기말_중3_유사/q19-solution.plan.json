@@ -1,0 +1,60 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-5",
+      "6",
+      "9"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      0.5
+    ],
+    "viewport": [
+      -1,
+      0.6,
+      -7,
+      6
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -0.3333333333333333,
+        "y": -6
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        -6
+      ]
+    }
+  },
+  "caption": "해설: f(k)=9(k+1/3)²-6의 최솟값은 꼭짓점 -6이다.",
+  "accessibilityDescription": "두 단계 최댓값·최솟값의 마지막 과정을 시각화",
+  "sourceQuote": "이차함수 $y = -x^2 - 6kx + 6k - 5$의 최댓값을 $f(k)$라 할 때",
+  "sourceConditions": [
+    {
+      "id": "derive",
+      "condition": "원래 이차식의 최대 높이 f(k)=9k²+6k-5",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "minimum",
+      "condition": "k=-1/3에서 f=-6",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 단계 최댓값·최솟값의 마지막 과정을 시각화"
+  ]
+}

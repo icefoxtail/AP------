@@ -1,0 +1,45 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "농도 8% 이상",
+        "color": "BLUE",
+        "pieces": [{ "lo": { "value": "200", "state": "CLOSED" }, "hi": null }]
+      },
+      {
+        "kind": "SET",
+        "label": "농도 12% 이하",
+        "color": "WARM",
+        "pieces": [{ "lo": null, "hi": { "value": "400", "state": "CLOSED" } }]
+      },
+      { "kind": "RESULT", "label": "증발량 범위" }
+    ]
+  },
+  "numberLineCaption": { "text": "두 농도 조건의 공통 증발량" },
+  "caption": "소금 48g은 그대로이다. 농도 8% 이상은 증발량 x≥200g, 12% 이하는 x≤400g이므로 공통 구간은 200≤x≤400이다.",
+  "accessibilityDescription": "첫 수직선은 증발량 200g부터 오른쪽을, 둘째 수직선은 400g까지 왼쪽을 나타낸다. 두 경계는 포함되고 마지막 줄에 200g에서 400g까지의 공통 구간이 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "소금의 양 48g은 일정하며 8% 이상 조건 0.08≤48/(800−x)에서 x≥200이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi", "numberLine.rows[0].color"]
+    },
+    {
+      "id": "c2",
+      "condition": "12% 이하 조건 48/(800−x)≤0.12에서 x≤400이다.",
+      "mappedTo": ["numberLine.rows[1].pieces[0].lo", "numberLine.rows[1].pieces[0].hi", "numberLine.rows[1].color"]
+    },
+    {
+      "id": "c3",
+      "condition": "두 반직선의 교집합인 닫힌 구간 200≤x≤400을 마지막 결과 줄에서 계산한다.",
+      "mappedTo": ["numberLine.rows[2].kind", "numberLine.rows[2].label"]
+    }
+  ],
+  "newVisualInformation": [
+    "두 농도 조건으로부터 계산한 증발량의 서로 반대 방향인 반직선을 같은 눈금 위에 구분한다.",
+    "200g과 400g의 닫힌 경계를 갖는 교집합을 마지막 줄에 엔진이 직접 계산해 보인다."
+  ]
+}

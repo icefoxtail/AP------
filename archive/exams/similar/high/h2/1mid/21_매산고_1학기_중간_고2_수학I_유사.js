@@ -180,7 +180,12 @@ window.questionBank = [
     "solutionImage": "assets/images/21_매산고_1학기_중간_고2_수학I_유사/q04-solution.svg",
     "solutionImageAlt": "해설 그림: 반지름 6, 중심각 π/6인 부채꼴을 음영 표시했다. 곡선 호 AB 옆에는 해설에서 계산한 길이 π가 표시되어 있다.",
     "solutionImageCaption": "해설의 호 길이 π 및 부채꼴 넓이 3π를 얻는 반지름 6, 중심각 π/6의 도식",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_매산고_1학기_중간_고2_수학I_유사/q4-problem.svg",
+    "imageAlt": "중심 O, 두 끝점 A와 B를 가진 작은 부채꼴. 반지름 OA에 6, 중심각 AOB에 π/6이 표시되어 있다. 호의 길이와 넓이는 아직 표시하지 않았다.",
+    "imageCaption": "반지름이 6이고 중심각이 π/6인 부채꼴",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_매산고_1학기_중간_고2_수학I_유사/q04-problem.plan.json"
   },
   {
     "id": 5,

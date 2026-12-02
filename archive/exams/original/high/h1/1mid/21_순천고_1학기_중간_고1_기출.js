@@ -717,7 +717,12 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "answer": "①",
-    "solution": "두 식의 해가 오직 한 쌍의 순서쌍이어야 한다는 조건에 주목한다.\n첫째 식에서 $x+y=-2$이고,\n둘째 식에서 $x^2+y^2=a+1$이다.\n$xy$는\n$2xy=(x+y)^2-(x^2+y^2)$\n$=4-(a+1)=3-a$이므로\n$xy=\\dfrac{3-a}{2}$이다.\n$x$, $y$를 근으로 하는 이차방정식은\n$t^2+2t+\\dfrac{3-a}{2}=0$이다.\n서로 다른 두 근을 가지면 $(x,y)$와 $(y,x)$의 두 순서쌍이 생긴다.\n따라서 오직 한 순서쌍이 되려면 두 근이 같아 $x=y$이어야 한다.\n$x+y=-2$와 $x=y$에서\n$x=y=-1$이다.\n둘째 식에 대입하면 $1+1=a+1$이므로 $a=1$이다.\n$b=-1$, $c=-1$이므로\n$ab-2c=1\\cdot(-1)-2(-1)$\n$=-1+2=1$이다.\n정답은 ①이다."
+    "solution": "두 식의 해가 오직 한 쌍의 순서쌍이어야 한다는 조건에 주목한다.\n첫째 식에서 $x+y=-2$이고,\n둘째 식에서 $x^2+y^2=a+1$이다.\n$xy$는\n$2xy=(x+y)^2-(x^2+y^2)$\n$=4-(a+1)=3-a$이므로\n$xy=\\dfrac{3-a}{2}$이다.\n$x$, $y$를 근으로 하는 이차방정식은\n$t^2+2t+\\dfrac{3-a}{2}=0$이다.\n서로 다른 두 근을 가지면 $(x,y)$와 $(y,x)$의 두 순서쌍이 생긴다.\n따라서 오직 한 순서쌍이 되려면 두 근이 같아 $x=y$이어야 한다.\n$x+y=-2$와 $x=y$에서\n$x=y=-1$이다.\n둘째 식에 대입하면 $1+1=a+1$이므로 $a=1$이다.\n$b=-1$, $c=-1$이므로\n$ab-2c=1\\cdot(-1)-2(-1)$\n$=-1+2=1$이다.\n정답은 ①이다.",
+    "solutionImage": "assets/images/21_순천고_1학기_중간_고1_기출/q17-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=x²+2x+1이 x축의 T(-1,0)에 한 번만 접한다. 이 접촉은 x와 y가 같은 값 -1이 되는 중근 상황을 설명한다.",
+    "solutionImageCaption": "두 해 x, y가 보조 방정식 t²+2t+(3−a)/2=0의 근이다. a=1이면 (t+1)²=0이 되어 그래프가 -1에서 x축에 한 번만 닿는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_순천고_1학기_중간_고1_기출/q17-solution.plan.json"
   },
   {
     "id": 18,

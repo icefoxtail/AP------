@@ -1,0 +1,53 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "4" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-3" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "lBC", "op": "LINE_THROUGH", "inputs": ["B", "C"], "args": {}, "outputType": "LINE", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "H", "op": "PERPENDICULAR_FOOT", "inputs": ["A", "lBC"], "args": {}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "H"],
+  "displaySegments": [
+    { "id": "sAB", "refs": ["A", "B"] },
+    { "id": "sAC", "refs": ["A", "C"] },
+    { "id": "sBH", "refs": ["B", "H"] },
+    { "id": "sHC", "refs": ["H", "C"] },
+    { "id": "sAH", "refs": ["A", "H"], "dashed": true }
+  ],
+  "rightAngles": [{ "id": "rH", "refs": ["A", "H", "C"] }],
+  "planeMarks": {
+    "equalLengths": [
+      { "id": "iso", "count": 1, "segments": ["sAB", "sAC"] },
+      { "id": "halves", "count": 2, "segments": ["sBH", "sHC"] }
+    ],
+    "dimensions": [
+      { "id": "dBC", "from": "B", "to": "C", "label": "6", "side": "BELOW", "style": "CURVE", "factRole": "CONCLUSION" },
+      { "id": "dAH", "from": "A", "to": "H", "label": "4", "side": "LEFT", "style": "CURVE", "factRole": "GIVEN" }
+    ],
+    "expressionLabels": [
+      { "id": "eAB", "ownerSegment": "sAB", "text": "5" },
+      { "id": "eAC", "ownerSegment": "sAC", "text": "5" }
+    ]
+  },
+  "coordinateCanvas": { "width": 640, "height": 520 },
+  "sourceQuote": "밑변으로 할 때 높이는 $4$이다.",
+  "caption": "b=c인 이등변삼각형에서 가장 긴 밑변 a=6은 높이 4에 의해 반씩 나뉜다. 두 같은 변은 각각 5여서 둘레는 16이다.",
+  "accessibilityDescription": "A가 위, B와 C가 아래인 이등변삼각형이다. A에서 BC에 수직으로 내린 높이 AH는 4, 밑변 BC는 6, 같은 변 AB와 AC는 각각 5이며 H에는 직각 표식이 있다.",
+  "sourceConditions": [
+    { "id": "isosceles", "condition": "(가)의 인수분해로 b=c이므로 AB=AC이다.", "mappedTo": "planeMarks.equalLengths[0].segments" },
+    { "id": "base", "condition": "(나)의 5a=6b와 높이 4를 결합해 a=6이다.", "mappedTo": "planeMarks.dimensions[0].label" },
+    { "id": "height", "condition": "가장 긴 변 BC를 밑변으로 할 때 높이는 4이다.", "mappedTo": "planeMarks.dimensions[1].label" },
+    { "id": "foot", "condition": "A에서 BC에 내린 수선의 발 H는 BC의 중점이면서 ∠AHC=90°이다.", "mappedTo": "rightAngles[0].refs" },
+    { "id": "halves", "condition": "이등변삼각형의 꼭짓점에서 밑변에 내린 수선이므로 BH=HC=3이다.", "mappedTo": "planeMarks.equalLengths[1].segments" },
+    { "id": "sides", "condition": "피타고라스에서 (a/2)²+4²=b², a=6이므로 b=c=5이다.", "mappedTo": "planeMarks.expressionLabels" }
+  ],
+  "newVisualInformation": [
+    "최장변 6이 수선의 발에서 양분되고 높이 4와 같은 변 5가 직각삼각형을 이룬다는 관계를 표식으로 보여 준다.",
+    "인수분해·일차식으로 얻은 이등변삼각형이 실제 5-5-6 모양이며 둘레 16임을 해설 그림에서 확인한다."
+  ]
+}

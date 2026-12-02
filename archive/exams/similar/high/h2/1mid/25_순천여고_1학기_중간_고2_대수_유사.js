@@ -132,7 +132,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-080",
     "sourceQid": 3,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천여고_1학기_중간_고2_대수_유사/q3-solution.svg",
+    "solutionImageAlt": "증가하는 지수곡선 f와 그보다 오른쪽 네 칸, 위쪽 세 칸에 놓인 증가 지수곡선 g를 한 좌표평면에 나타냈다.",
+    "solutionImageCaption": "y축 대칭 뒤 y=3^x+2가 되고, 오른쪽 4·위쪽 3만큼 평행이동한 y=3^(x−4)+5와 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_대수_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -396,7 +401,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-098",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천여고_1학기_중간_고2_대수_유사/q9-solution.svg",
+    "solutionImageAlt": "제2사분면 점 P는 원점에서 왼쪽 네 칸 위쪽 세 칸에 있으며 원점과의 거리 5인 직각삼각형이 그려져 있다.",
+    "solutionImageCaption": "제2사분면의 동경 OP를 3-4-5 직각삼각형으로 나타내면 sinθ=3/5이고 cosθ=−4/5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_대수_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -440,7 +450,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-087",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천여고_1학기_중간_고2_대수_유사/q10-solution.svg",
+    "solutionImageAlt": "x가 마이너스 2보다 큰 구간에서 증가하는 로그곡선이 점 마이너스 1, 1을 지나고 x가 마이너스 2인 수직선에 가까워진다.",
+    "solutionImageCaption": "로그곡선 y=2log(x+2)+1은 (-1,1)을 지나고 수직점근선 x=−2를 갖는다. x≥0에서는 제4사분면을 지나지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_대수_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -792,7 +807,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-094",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천여고_1학기_중간_고2_대수_유사/q18-solution.svg",
+    "solutionImageAlt": "x가 1에서 5까지인 두 주기에서 삼각파는 높이 1과 0 사이를 오르내리고 밑 75의 로그곡선은 천천히 증가한다.",
+    "solutionImageCaption": "x=1부터 5까지의 대표 구간에서 주기 2인 삼각파와 g(x)=log₇₅x를 비교한다. 전체 74교점의 계산에는 같은 주기 관계를 x=75까지 반복한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_대수_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -919,7 +939,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-085",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천여고_1학기_중간_고2_대수_유사/q21-solution.svg",
+    "solutionImageAlt": "가로축 t가 0보다 크고 9 이하인 범위의 위로 열린 포물선이 t=3에서 가장 낮고 t=9에서 가장 높게 끝난다.",
+    "solutionImageCaption": "t=3^x를 놓으면 0<t≤9에서 y=t²−6t−5=(t−3)²−14이다. 최솟값은 t=3에서 −14, 최댓값은 t=9에서 22이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_대수_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

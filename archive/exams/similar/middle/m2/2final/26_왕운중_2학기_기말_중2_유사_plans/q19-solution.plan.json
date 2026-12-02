@@ -1,0 +1,53 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "l0",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "5"
+        ],
+        "domain": [
+          "-2",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "y=5x+4"
+      },
+      {
+        "id": "l1",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "5"
+        ],
+        "domain": [
+          "-2",
+          "1"
+        ],
+        "color": "WARM",
+        "label": "y=5x+1"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "1"
+      ],
+      "y": [
+        "1",
+        "4"
+      ]
+    }
+  },
+  "caption": "주어진 직선 y=5x+4와 평행하지만 일치하지 않아 교점이 생기지 않는 직선 예시 y=5x+1"
+}

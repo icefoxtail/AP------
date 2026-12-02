@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -1,
+      9
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "2",
+          "49/5",
+          "-49/10"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=-4.9t^2+9.8t+2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "1",
+          "y": "69/10",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: x=1초에서 최고 높이 6.9m.",
+  "accessibilityDescription": "x=1초에서 최고 높이 6.9m.",
+  "sourceQuote": "$2,\\text{m}$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-4.9t^2+9.8t+2의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x=1초에서 최고 높이 6.9m"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -12,
+      19
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "a=1"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "-10",
+          "5/2"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "a=5/2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "0",
+          "y": "-6",
+          "coordinates": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "모든 사분면 통과 여부를 y절편의 부호로 비교.",
+  "accessibilityDescription": "a=1인 곡선은 y절편 -6으로 제3사분면을 지나고 a=5/2인 경계곡선은 원점을 통과한다.",
+  "sourceQuote": "이차함수 $y = ax^2 - 4ax + 4a - 10$의 그래프가 ",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "a=1은 0<a<5/2의 대표 경우",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "a=5/2이면 y절편 0으로 부적합",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "a=1인 곡선은 y절편 -6으로 제3사분면을 지나고 a=5/2인 경계곡선은 원점을 통과한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "사분면 통과 범위 0<a<5/2를 대표 그래프와 경계 그래프로 비교"
+  ]
+}

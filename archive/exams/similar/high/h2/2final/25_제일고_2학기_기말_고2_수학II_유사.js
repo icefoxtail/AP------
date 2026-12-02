@@ -51,7 +51,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q1",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q01-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q01-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q01-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q1-solution.svg",
+    "solutionImageAlt": "포물선의 두 끝점이 같은 높이에 있으며 중간 x=3에서 최솟값을 갖는다.",
+    "solutionImageCaption": "두 끝점의 높이가 5로 같고 x=3에서 접선의 기울기가 0이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -102,7 +106,12 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q2",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q02-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q02-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q02-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q2-solution.svg",
+    "solutionImageAlt": "위로 열린 도함수 그래프가 x=-1과 x=4에서 x축을 지난다.",
+    "solutionImageCaption": "도함수의 포물선은 −1과 4 사이에서 x축 아래에 있어 f가 감소한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 3,
@@ -153,7 +162,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q3",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q3-solution.svg",
+    "solutionImageAlt": "삼차함수는 0에서 국소 최대 5, 2에서 국소 최소 -7을 갖는다.",
+    "solutionImageCaption": "삼차함수의 극대 (0,5)와 극소 (2,−7)의 높이 차를 비교한다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 4,
@@ -210,7 +223,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q4",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q04-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q04-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q4-solution.svg",
+    "solutionImageAlt": "사차곡선은 x=-1에서 -7, x=0에서 0, x=3에서 -135의 극값을 갖는다.",
+    "solutionImageCaption": "사차함수의 W형 개형에서 두 극솟값 −7, −135와 극댓값 0을 비교한다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 5,
@@ -319,7 +336,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q6",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q06-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q06-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q06-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q6-solution.svg",
+    "solutionImageAlt": "아래로 내려간 포물선과 x축 사이의 0에서 4까지 영역이 칠해져 있다.",
+    "solutionImageCaption": "0≤x≤4에서 포물선 y=x²−4x가 x축 아래에 있어 그 사이의 넓이를 적분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -379,7 +400,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q7",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q07-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q07-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q07-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q7-solution.svg",
+    "solutionImageAlt": "t=0~4는 x축 위를 옅게 칠하고, t=4~7은 x축 아래의 음수 영역을 짙게 칠했다.",
+    "solutionImageCaption": "양의 속도 영역 0≤t≤4와 음의 속도 영역 4≤t≤7을 나눠 적분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -893,7 +918,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q16",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q16-solution.svg",
+    "solutionImageAlt": "함수는 (0,32)에서 내려가 (4,0)을 거쳐 (6,32)로 올라간다.",
+    "solutionImageCaption": "[0,t]의 최댓값 32, 최솟값 0을 결정하는 세 특징점이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 17,
@@ -949,7 +978,12 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q17",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q17-solution.svg",
+    "solutionImageAlt": "열린 구간 -1에서 3 사이의 위로 열린 포물선으로 최솟점은 (1,8)이다.",
+    "solutionImageCaption": "정의역 (−1,3) 안에서 도함수 f′의 극솟값은 x=1에서 8이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 18,
@@ -1061,7 +1095,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q19",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q19-solution.svg",
+    "solutionImageAlt": "-3/2에서 0까지 두 곡선 사이 넓이를 x=-1을 기준으로 두 부분으로 나누어 표시했다.",
+    "solutionImageCaption": "두 곡선 f와 g 사이의 영역을 x=−1 기준으로 나누어 적분한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -1164,7 +1202,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q21",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q21-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q21-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q21-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q21-solution.svg",
+    "solutionImageAlt": "아래로 내려가는 삼차함수가 -1에서 극소 -4, 1에서 극대 4를 갖는다.",
+    "solutionImageCaption": "R의 y좌표 함수는 t=−1에서 극소 -4, t=1에서 극대 4이다.",
+    "solutionImageSize": "medium"
   },
   {
     "id": 22,
@@ -1268,6 +1310,10 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_제일고_2학기_기말_고2_수학II.js#q23",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q23-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_제일고_2학기_기말_고2_수학II_유사_plans/q23-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_제일고_2학기_기말_고2_수학II_유사/q23-solution.plan.json",
+    "solutionImage": "assets/images/25_제일고_2학기_기말_고2_수학II_유사/q23-solution.svg",
+    "solutionImageAlt": "삼차함수 F는 -1에서 극소 -5/3, 3에서 극대 9를 갖는다.",
+    "solutionImageCaption": "F의 극솟값 −5/3과 극댓값 9 사이의 수평선은 그래프와 세 점에서 만난다.",
+    "solutionImageSize": "medium"
   }
 ];

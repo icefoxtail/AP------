@@ -852,7 +852,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_2학기_중간_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "AD와 BC가 평행한 사다리꼴에서 M,N은 옆변 중점이고, 대각선 BD, AC가 중점선 MN을 각각 P,Q에서 만난다.",
+    "solutionImageCaption": "사다리꼴의 두 대각선이 중점연결선과 만나는 위치를 절반 길이로 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -946,7 +951,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_풍덕중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "A,G,G',D가 같은 중선 위에 있고 G와 G'은 각각 삼각형 ABC와 GBC의 무게중심이다. GG'은 4, G'D는 2이다.",
+    "solutionImageCaption": "두 삼각형의 무게중심이 같은 중선 위에서 차례로 2대1로 나누는 길이를 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -994,7 +1004,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-084",
     "sourceQid": 21,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/21_풍덕중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 D와 E는 두 변의 중점이고, G는 무게중심이다. E를 지나 BC에 평행한 선은 AD의 중점 F를 만나 작은 삼각형 GEF를 만든다.",
+    "solutionImageCaption": "중점연결선 FE와 무게중심 G가 만드는 작은 삼각형의 넓이비를 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_풍덕중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

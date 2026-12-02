@@ -1,0 +1,42 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {
+    "kind": "CONE",
+    "radius": 5,
+    "slant": 12,
+    "dims": [
+      {
+        "part": "slant",
+        "label": "l"
+      },
+      {
+        "part": "radius"
+      },
+      {
+        "part": "angle"
+      },
+      {
+        "part": "arc"
+      }
+    ]
+  },
+  "caption": "원뿔 전개도의 부채꼴 호와 밑면 원 둘레가 같은 관계를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "원뿔의 밑면 반지름은 5cm",
+      "mappedTo": "net.radius",
+      "condition": "밑면 반지름"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "옆면을 펼친 부채꼴의 중심각은 $150^\\circ$",
+      "mappedTo": "net.dims[2]",
+      "condition": "주어진 중심각"
+    }
+  ],
+  "newVisualInformation": [
+    "원뿔 전개도의 부채꼴 호와 밑면 원 둘레가 같은 관계를 나타낸다."
+  ]
+}

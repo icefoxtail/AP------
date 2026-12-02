@@ -1,0 +1,229 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "sqrt",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "20"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sHC",
+      "refs": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dBH",
+        "from": "B",
+        "to": "H",
+        "label": "4",
+        "unit": "cm",
+        "value": "4",
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dHC",
+        "from": "H",
+        "to": "C",
+        "label": "5",
+        "unit": "cm",
+        "value": "5",
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 440
+  },
+  "caption": "직각삼각형 ABC의 빗변 BC에 내린 수선 AH와 주어진 길이 BH, HC",
+  "accessibilityDescription": "삼각형 ABC에서 A는 직각이고 H는 빗변 BC 위의 수선발이다. B, H, C가 이 순서이며 BH는 4센티미터, HC는 5센티미터이다. 구하는 AB 길이는 표시하지 않았다.",
+  "sourceQuote": "직각삼각형 $ABC$에서 꼭짓점 $A$로부터",
+  "sourceConditions": [
+    {
+      "id": "rightA",
+      "condition": "∠A=90°로 주어진 직각삼각형이다.",
+      "sourceQuote": "$\\angle A=90^\\circ$인 직각삼각형 $ABC$",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "heightH",
+      "condition": "A에서 BC에 내린 수선의 발은 H이다.",
+      "sourceQuote": "빗변 $BC$에 내린 수선의 발을 $H$",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displaySegments[4]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "lengthBH",
+      "condition": "BH=4cm가 주어졌다.",
+      "sourceQuote": "$\\overline{BH}=4\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "lengthHC",
+      "condition": "HC=5cm가 주어졌다.",
+      "sourceQuote": "$\\overline{HC}=5\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "직각 A와 수선 AH, 빗변 위 B–H–C의 순서와 제시된 BH=4cm·HC=5cm만 나타낸다. AB의 값은 보이지 않는다."
+  ]
+}

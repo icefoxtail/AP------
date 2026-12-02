@@ -1,0 +1,91 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "3",
+      "-8",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      1,
+      7
+    ],
+    "viewport": [
+      0,
+      8,
+      -15,
+      2
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": -4
+      },
+      {
+        "id": "B",
+        "x": 7,
+        "y": -4
+      },
+      {
+        "id": "C",
+        "x": 4,
+        "y": -13
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1,
+        4,
+        7
+      ],
+      "y": [
+        -13,
+        -4
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "L",
+          "slope": "0",
+          "intercept": "-4"
+        },
+        {
+          "id": "T",
+          "slope": "0",
+          "intercept": "-13"
+        }
+      ]
+    }
+  },
+  "caption": "롤의 정리: 양 끝 함숫값과 수평 접선",
+  "accessibilityDescription": "구간 [1,7]에서 양 끝점의 높이가 같고 x=4에서 접선이 수평이다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "f(x)=x²−8x+3, f(1)=f(7)=−4",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints",
+        "graphPlan.domain"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "f'(4)=0, f(4)=−13",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝점을 잇는 수평선과 x=4에서의 수평 접선을 비교한다."
+  ],
+  "sourceQuote": "함수 $f(x)=x^2-8x+3$에 대하여 닫힌구간 $[1,7]$에서"
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=-2x+3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=-2x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기 -2인 평행한 두 직선",
+  "accessibilityDescription": "주어진 두 점을 지나는 직선과 원점을 지나는 비교 직선이 평행함을 보인다.",
+  "sourceConditions": [
+    {
+      "id": "points",
+      "condition": "두 주어진 점",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "두 점 $(0, 3)$, $(2, -1)$을 지나는 일차함수의 그"
+    },
+    {
+      "id": "parallel",
+      "condition": "같은 기울기 -2의 두 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "기울기가 $-2$로 같고 $y$절편이 다르므로 평행하다. (참) "
+    }
+  ],
+  "newVisualInformation": [
+    "기존 P에 비교 직선을 추가한다."
+  ]
+}

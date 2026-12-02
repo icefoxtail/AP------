@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      2,
+      -18,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "4"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "f3",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "-3",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ]
+    }
+  },
+  "caption": "a=3에서 두 방정식과 비례식 y=2x가 (−3,−6)에서 만난다.",
+  "accessibilityDescription": "a=3에서 두 방정식과 비례식 y=2x가 (−3,−6)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "비례 직선",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "$x : y = 1 : 2$이므로 $y = 2x$  \n첫째 식에 대입"
+    },
+    {
+      "id": "c2",
+      "condition": "첫째 방정식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "첫째 식에 대입하면 $x - 2x = a \\implies x = -a"
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 방정식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "둘째 식에 대입하면 $4x - 2x = -9 + a \\implies "
+    },
+    {
+      "id": "c4",
+      "condition": "공통점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$x = -a$를 대입하면 $-2a = -9 + a \\implies "
+    }
+  ],
+  "newVisualInformation": [
+    "a=3에서 두 방정식과 비례식 y=2x가 (−3,−6)에서 만난다."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"16"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","D","E","F"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sBC","refs":["B","C"]},{"id":"sDF","refs":["D","F"]},{"id":"sEB","refs":["E","B"]},{"id":"sEC","refs":["E","C"]}],
+  "rightAngles":[{"id":"rA","refs":["B","A","C"]},{"id":"rF","refs":["D","F","B"]}],
+  "planeMarks":{"expressionLabels":[{"id":"lAB","ownerSegment":"sAB","text":"12"},{"id":"lDF","ownerSegment":"sDF","text":"4"},{"id":"lEB","ownerSegment":"sEB","text":"10"},{"id":"lAC","ownerSegment":"sAC","text":"16"}]},
+  "coordinateCanvas":{"width":660,"height":470},
+  "caption":"외심에서 빗변 끝까지의 반지름과 내심에서 직각변까지의 반지름을 함께 표시한다.",
+  "accessibilityDescription":"직각삼각형 ABC에서 내심 D의 변 AB까지 수선 길이는 4, 빗변의 중점인 외심 E에서 B까지 길이는 10이다. AB=12, AC=16이다.",
+  "sourceQuote":"내접원의 반지름의 길이를 $r$",
+  "sourceConditions":[{"id":"right","condition":"A=90°","mappedTo":"rightAngles[0]"},{"id":"given","condition":"AB=12","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"incircle","condition":"내심 D에서 변 AB까지 거리 r=4","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"circum","condition":"외심 E에서 B까지 거리 R=10","mappedTo":"planeMarks.expressionLabels[2]"}],
+  "newVisualInformation":["D에서 AB에 내린 수선의 길이 4와 E에서 B까지의 길이 10을 대비한다.","빗변 BC=20, 다른 직각변 AC=16이 되는 12-16-20 구조를 한 그림에서 확인한다."]
+}

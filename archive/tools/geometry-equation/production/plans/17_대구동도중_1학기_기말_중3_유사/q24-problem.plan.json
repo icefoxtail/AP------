@@ -1,0 +1,292 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "AB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "DA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "PQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "AP",
+      "refs": [
+        "A",
+        "P"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "EQ",
+      "refs": [
+        "E",
+        "Q"
+      ],
+      "arrow": "END"
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "6",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "LEFT",
+        "value": "6"
+      },
+      {
+        "id": "dAD",
+        "from": "A",
+        "to": "D",
+        "label": "12",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "ABOVE",
+        "value": "12"
+      },
+      {
+        "id": "dBE",
+        "from": "B",
+        "to": "E",
+        "label": "2",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "BELOW",
+        "value": "2"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 450
+  },
+  "figureRole": "problem",
+  "caption": "t=2초의 예시 배치: P는 A에서 B 방향, Q는 E에서 C 방향으로 움직인다.",
+  "accessibilityDescription": "직사각형 ABCD에서 AB=6cm, AD=12cm, BE=2cm이고 P,Q가 각 변 위에서 움직이는 대표 예시.",
+  "sourceQuote": "그림과 같이 $\\overline{\\mathrm{AB}} =",
+  "sourceConditions": [
+    {
+      "id": "rectangle",
+      "condition": "직사각형 ABCD, AB=6cm, AD=12cm",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "lengths",
+      "condition": "AB=6, AD=12, BE=2 주어진 길이",
+      "mappedTo": "planeMarks.dimensions"
+    },
+    {
+      "id": "paths",
+      "condition": "A→B의 P와 E→C의 Q 이동 방향",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "sample",
+      "condition": "대표 예시 t=2초에서 P(0,4),Q(6,0)",
+      "mappedTo": "mathPlan.nodes[5]"
+    },
+    {
+      "id": "rightAngle",
+      "condition": "∠PBQ는 직각",
+      "mappedTo": "rightAngles[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "정답 시각을 쓰지 않은 비최적 대표 배치와 세 변 길이·이동 방향"
+  ]
+}

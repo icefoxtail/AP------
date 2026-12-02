@@ -801,7 +801,12 @@ window.questionBank = [
     "sourceOrdinal": 11,
     "sourceIdentity": "original/high/h1/1mid/19_효천고_1학기_중간_고1_기출.js#11",
     "sourceJsPath": "archive/exams/original/high/h1/1mid/19_효천고_1학기_중간_고1_기출.js",
-    "sourceInputSha256": "B23996B5940EDEA0891276DACFF433C5440EB33129130CF9B21EA71FC0B5F11A"
+    "sourceInputSha256": "B23996B5940EDEA0891276DACFF433C5440EB33129130CF9B21EA71FC0B5F11A",
+    "solutionImage": "assets/images/19_효천고_1학기_중간_고1_기출/q11-solution.svg",
+    "solutionImageAlt": "열린 점 4 오른쪽이 두 번째 방정식의 허근 범위이고, 별도 줄에 표시한 후보 2는 범위 밖, 후보 5는 범위 안이다.",
+    "solutionImageCaption": "첫 방정식의 중근 후보 k=2,5 중 두 번째 방정식이 허근을 갖는 k>4 범위에 들어가는 것은 5뿐이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_효천고_1학기_중간_고1_기출/q11-solution.plan.json"
   },
   {
     "questionUid": "qid_v1_6f9cc399c7fe2a9fe54ea2e1e59cac0a0417bb2bc139dec29633d39dfc88205e",

@@ -1,0 +1,278 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "expression",
+              "op": "mul",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "4"
+                },
+                {
+                  "kind": "expression",
+                  "op": "sqrt",
+                  "args": [
+                    {
+                      "kind": "integer",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_THROUGH_3",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "P",
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [],
+    "expressionLabels": [
+      {
+        "id": "givenPA",
+        "ownerSegment": "sPA",
+        "text": "4"
+      },
+      {
+        "id": "givenAB",
+        "ownerSegment": "sAB",
+        "text": "8"
+      },
+      {
+        "id": "givenPC",
+        "ownerSegment": "sPC",
+        "text": "6"
+      },
+      {
+        "id": "derivedCD",
+        "ownerSegment": "sCD",
+        "text": "2",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "equalLengths": []
+  },
+  "rightAngles": [],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "19_이수중_2학기_기말_중3_유사 16번 풀이 관계의 원과 선분 도식",
+  "accessibilityDescription": "16번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "sourceQuote": "오른쪽 그림과 같이 원 밖의 한 점 $P$에서 ",
+  "newVisualInformation": [
+    "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "q16_solution_1",
+      "condition": "displayCircles circ",
+      "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "q16_solution_2",
+      "condition": "displaySegments sPA",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "q16_solution_3",
+      "condition": "displaySegments sAB",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "q16_solution_4",
+      "condition": "displaySegments sPC",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q16_solution_5",
+      "condition": "displaySegments sCD",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "q16_solution_6",
+      "condition": "expressionLabels givenPA",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "q16_solution_7",
+      "condition": "expressionLabels givenAB",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "q16_solution_8",
+      "condition": "expressionLabels givenPC",
+      "mappedTo": "planeMarks.expressionLabels[2]"
+    },
+    {
+      "id": "q16_solution_9",
+      "condition": "expressionLabels derivedCD",
+      "mappedTo": "planeMarks.expressionLabels[3]"
+    }
+  ]
+}

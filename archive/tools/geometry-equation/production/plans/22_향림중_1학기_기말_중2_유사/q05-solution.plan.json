@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      21,
+      -1,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1/4"
+        ],
+        "domain": [
+          "0",
+          "20"
+        ],
+        "label": "y=5-x/4",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "16",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "12",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "0",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true,
+          "marker": "OPEN",
+          "color": "ROSE"
+        }
+      ]
+    }
+  },
+  "caption": "자연수 조건을 만족하는 네 점",
+  "accessibilityDescription": "x+4y=20 위에서 (16,1),(12,2),(8,3),(4,4)는 자연수해이며 (0,5)는 제외된다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "방정식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "x + 4y = 20$의 해의 개수는?"
+    },
+    {
+      "id": "c2",
+      "condition": "네 자연수해",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "따라서 해는 $(16, 1), (12, 2), (8, 3), "
+    }
+  ],
+  "newVisualInformation": [
+    "연속적인 직선 위에서 네 자연수해와 제외되는 x=0의 경계점을 구별한다."
+  ]
+}

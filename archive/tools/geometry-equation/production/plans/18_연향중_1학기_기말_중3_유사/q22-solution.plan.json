@@ -1,0 +1,20 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["-10", "6", "-1"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-1, 7],
+    "viewport": [-1, 7, -19, 2],
+    "requiredPoints": [{"id": "V", "x": 3, "y": -1}],
+    "axisTickValues": {"x": [3], "y": [-1]}
+  },
+  "caption": "예: k=-6일 때 y=-(x-3)²-1의 꼭짓점이 x축 아래에 있어 x축과 만나지 않는다. 일반적으로 k<-5이다.",
+  "accessibilityDescription": "아래로 열린 포물선의 최고점 V(3,-1)마저 x축 아래에 있으므로 곡선 전체가 x축과 만나지 않는다.",
+  "sourceQuote": "평행이동하였더니 $x$축과 만나지 않았다",
+  "sourceConditions": [
+    {"id": "translation", "condition": "원래 식에서 4 아래로 이동한 y=-(x-3)²+k+5", "mappedTo": ["graphPlan.coefficients", "caption"]},
+    {"id": "sample", "condition": "조건 k<-5의 대표 예 k=-6", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": ["최댓값이 0보다 작으면 x축과 교차하지 않는다는 조건을 대표 사례로 확인한다."]
+}

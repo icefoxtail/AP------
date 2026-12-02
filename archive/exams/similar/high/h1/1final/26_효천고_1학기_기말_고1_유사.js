@@ -1009,7 +1009,11 @@ window.questionBank = [
     "sourceQid": 18,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_효천고_1학기_기말_고1_유사_plans/q18-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_효천고_1학기_기말_고1_유사_plans/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_기말_고1_유사/q18-solution.plan.json",
+    "solutionImage": "assets/images/26_효천고_1학기_기말_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "아래로 열린 f, 위로 열린 g, 둘에 접하는 점선 y=-2x를 함께 표시하고 두 꼭짓점과 두 접점을 찍은 그래프.",
+    "solutionImageCaption": "f(x)=-(x+1)²/2와 g(x)=(x-4)²/8은 각각 (-1,0),(4,0)을 꼭짓점으로 하며 직선 y=-2x에 (1,-2),(-4,8)에서 접한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,

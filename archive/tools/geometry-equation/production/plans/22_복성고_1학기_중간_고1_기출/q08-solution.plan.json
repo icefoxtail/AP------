@@ -1,0 +1,50 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "AB의 내분",
+        "points": [
+          { "id": "A", "value": "0" },
+          { "id": "B", "value": "4" },
+          { "id": "P", "divides": { "from": "A", "to": "B", "ratio": ["3", "1"] }, "showValue": true }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "BA의 외분",
+        "points": [
+          { "id": "A", "value": "0" },
+          { "id": "B", "value": "4" },
+          { "id": "Q", "value": "6" }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "내분점 P와 외분점 Q의 위치" },
+  "caption": "예시 좌표 A=0, B=4를 놓으면 AP:PB=3:1인 내분점 P는 3이고, BQ:QA=1:3인 외분점 Q는 6이다. P와 Q는 같은 점이 아니다.",
+  "accessibilityDescription": "같은 기준점 A=0, B=4에 대한 두 수직선이다. 위쪽에서는 내분점 P=3이 A와 B 사이에, 아래쪽에서는 BA를 1:3으로 외분하는 Q=6이 B 오른쪽에 놓여 서로 다르다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "발문의 ㄴ은 AB를 3:1로 내분하는 점이 BA를 1:3으로 외분하는 점과 같다고 주장한다. 예시로 A=0, B=4를 택한다.",
+      "mappedTo": ["numberLine.rows[0].points[0].value", "numberLine.rows[0].points[1].value", "numberLine.rows[1].points[0].value", "numberLine.rows[1].points[1].value"]
+    },
+    {
+      "id": "c2",
+      "condition": "AP:PB=3:1이므로 P=(1·0+3·4)/4=3이고 선분 AB 안쪽에 있다.",
+      "mappedTo": ["numberLine.rows[0].points[2].divides", "numberLine.rows[0].points[2].showValue"]
+    },
+    {
+      "id": "c3",
+      "condition": "BA를 1:3으로 외분한 점은 Q=(3·B−1·A)/(3−1)=6이므로 B 밖에 있다. BQ:QA=2:6=1:3이다.",
+      "mappedTo": ["numberLine.rows[1].points[2].value", "numberLine.rows[1].points[2].id"]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 두 끝점을 사용하여 3:1 내분점 P가 AB 안쪽에, BA의 1:3 외분점 Q가 B 바깥에 있다는 순서 차이를 두 줄에서 대비한다.",
+    "A=0, B=4는 임의로 잡은 설명용 예시이며 원문의 실제 좌표로 주장하지 않는다."
+  ]
+}

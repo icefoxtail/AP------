@@ -1,0 +1,61 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "box",
+      "kind": "CYLINDER",
+      "radius": 2,
+      "height": 12,
+      "stack": {
+        "count": 3,
+        "radius": 2
+      }
+    }
+  ],
+  "dims": [
+    {
+      "solid": "box",
+      "radius": "bottom",
+      "label": "2"
+    },
+    {
+      "solid": "box",
+      "height": true,
+      "label": "12",
+      "side": "RIGHT"
+    }
+  ],
+  "solidCaption": {
+    "text": "지름 4cm인 공 3개가 꼭 맞는 원기둥"
+  },
+  "caption": "반지름이 2cm인 공 세 개를 원기둥 안에 쌓으면 원기둥 높이는 4×3=12cm가 된다. 빈 공간은 원기둥 부피에서 공 셋의 부피를 뺀다.",
+  "accessibilityDescription": "반지름 2센티미터, 높이 12센티미터인 원기둥 안에 같은 크기 공 세 개가 바닥에서 위로 차례대로 맞닿아 있다.",
+  "sourceQuote": "원기둥 안에 지름의 길이가 $4\\,\\mathrm{cm}$인 공 3개가 꼭 맞게",
+  "sourceConditions": [
+    {
+      "id": "balls",
+      "condition": "지름 4cm인 공 3개를 수직으로 쌓음",
+      "mappedTo": "solids[0].stack"
+    },
+    {
+      "id": "radius",
+      "condition": "원기둥 반지름은 공 반지름과 같은 2cm",
+      "mappedTo": [
+        "solids[0].radius",
+        "dims[0]"
+      ]
+    },
+    {
+      "id": "height",
+      "condition": "원기둥 높이는 3×4=12cm",
+      "mappedTo": [
+        "solids[0].height",
+        "dims[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원기둥과 공 셋의 부피를 뺄셈으로 비교하는 공간 구조를 보여 준다."
+  ]
+}

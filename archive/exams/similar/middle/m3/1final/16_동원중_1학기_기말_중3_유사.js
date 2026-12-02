@@ -696,7 +696,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "직선 y=-2x+12가 x축의 6과 y축의 12를 지나며 두 축과 직각삼각형을 이룬다.",
+    "solutionImageCaption": "해설: a=10을 대입한 직선의 두 절편으로 삼각형 넓이 36을 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -980,7 +985,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_동원중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "꼭짓점 (4,-2)에서 아래로 열리는 포물선이 x축 아래에 있고 x가 음수와 양수인 부분을 모두 지난다.",
+    "solutionImageCaption": "해설: y=-3(x-4)²-2의 꼭짓점과 음의 함수값으로 제3·4사분면 통과를 확인한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_동원중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

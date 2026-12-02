@@ -10,8 +10,8 @@ import {registerApprovedGeneratedMeta,metaSha256,sha256Bytes,gitBlobSha} from '.
 import gate from '../generated-meta-retention-gate.cjs';
 import {crosswalkDigestAccepted,crosswalkDigestStatus,crosswalkDigestIsSealed,sealCrosswalkDigest,CROSSWALK_DIR} from '../sealed-crosswalk-digests.cjs';
 import { loadEvidenceAuthorityIndex, readHotEvidenceAuthority } from '../evidence-authority-v1.mjs';
+import { APPROVAL_DIRECTORY as DIR, readGeneratedApprovalManifest } from './active-generated-approval-source.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../../..');
-const DIR='alive/06_EXECUTION/H1_SCHOOL_EXPANSION/2025/25_팔마고_2학기_중간_고1/';
 const INDEX='archive/data/generated-lite-consumer/v1/index.json';
 const CROS='archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json';
 const SRCROOT='archive/generated/lite/v1/2022/H1/';
@@ -478,7 +478,7 @@ function auditNewProjection({root,index,expectedUids,approvedPackageItems,visual
 }
 const main=()=>{
  const mode=process.argv.includes('--write')?'write':'check';
- const manifest=json(DIR+'GPT_QID9_EXAM_MANIFEST.json');
+ const manifest=readGeneratedApprovalManifest(root);
  const allApprovedRows=eligibleApprovedQids(manifest);
  requireTrue(allApprovedRows.every(row=>Number.isInteger(row.qid)&&row.qid>=1&&row.qid<=23),'UNSUPPORTED_APPROVED_QID9_SCOPE:'+allApprovedRows.filter(row=>row.qid<1||row.qid>23).map(row=>row.qid).join('|'));
  const manifestRows=allApprovedRows;

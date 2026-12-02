@@ -1,0 +1,17 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{"coefficients": ["21", "12", "2"]}],
+    "breakpoints": [],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "requiredPoints": [{"id": "V", "x": "-3", "y": "3"}],
+    "overlays": {"points": [{"id": "P", "x": "-2", "y": "5", "unnamed": false, "coordinates": true}, {"id": "Q", "x": "0", "y": "21", "unnamed": false, "coordinates": true}]},
+    "axisTickValues": {"x": [], "y": []}
+  },
+  "caption": "축 x=−3을 갖는 위로 열린 포물선과 좌표 (−3,3), (−2,5), (0,21)을 표시한다.",
+  "accessibilityDescription": "축 x=−3에 대칭인 위로 열린 포물선이 좌표 (−3,3)을 꼭짓점으로 하고 좌표 (−2,5), (0,21)을 지난다.",
+  "newVisualInformation": ["축 x=−3에 대칭인 위로 열린 포물선", "V(−3,3), P(−2,5), Q(0,21)의 좌표 표기"],
+  "sourceConditions": [{"id": "curve", "condition": "원문 축과 두 점으로 결정한 포물선", "mappedTo": "graphPlan.pieces[0].coefficients"}, {"id": "vertex", "condition": "축 x=−3에서 확인한 꼭짓점 V(−3,3)", "mappedTo": "graphPlan.requiredPoints[0]"}, {"id": "point1", "condition": "원문 점 P(−2,5)", "mappedTo": "graphPlan.overlays.points[1]"}, {"id": "point2", "condition": "원문 점 Q(0,21)", "mappedTo": "graphPlan.overlays.points[2]"}],
+  "sourceQuote": "축의 방정식이 $x = -3$이고, 두 점 $(-2, 5)$, $(0, 21)$을 지나는 "
+}

@@ -1,0 +1,42 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "직선 $y=4ax-10$과 함수 $y=f(x)$",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["-15/2", "-1", "1/2"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-1, 7],
+    "viewport": [-2, 8, -12, 12],
+    "requiredPoints": [
+      { "id": "A", "x": 1, "y": -8 },
+      { "id": "B", "x": 5, "y": 0 }
+    ],
+    "axisTickValues": { "x": [], "y": [] },
+    "lines": [
+      { "id": "L", "slope": "2", "intercept": "-10", "through": ["A", "B"] }
+    ]
+  },
+  "caption": "f(x)=(x−1)²/2−8의 꼭짓점 A(1,−8)는 구간 1≤x≤5의 최솟점이자 직선 y=2x−10과의 첫 교점이다. 둘째 교점은 B(5,0)이다.",
+  "accessibilityDescription": "위로 열린 포물선의 꼭짓점 A(1,-8)와 교점 B(5,0)을 기울기 2, 절편 -10인 직선이 지난다. 첫 교점이 구간 최솟점이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "f(x)-(4ax-10)=a(x-1)(x-5)에서 f(x)=a(x²-2x+5)-10이고 최솟값 -8을 써 a=1/2이다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.sourceDomain"]
+    },
+    {
+      "id": "s2",
+      "condition": "원래 교점의 x좌표는 1과 5이고 실제 좌표는 A(1,-8), B(5,0)이다.",
+      "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]", "graphPlan.lines[0].through"]
+    },
+    {
+      "id": "s3",
+      "condition": "a=1/2일 때 직선은 y=2x-10이고 두 점을 지난다.",
+      "mappedTo": ["graphPlan.lines[0].slope", "graphPlan.lines[0].intercept"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 q21 문제 PNG는 조건 글 상자다. 새 해설 그래프는 포물선 꼭짓점이 첫 교점과 일치하는 결정적 관계를 실제 A 점으로 나타낸다.",
+    "구간 [1,5]의 끝 x=1이 최솟점을 포함하고, 다른 교점 B(5,0)까지 같은 직선 위에 있는 것을 보인다."
+  ]
+}

@@ -27,18 +27,41 @@
         "color": "WARM"
       }
     ],
-    "zAxis": true
+    "zAxis": true,
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.5-0.3413"
+      },
+      {
+        "shade": 1,
+        "text": "0.5-0.4332"
+      }
+    ]
   },
   "caption": "판별식 (X−16)(X−26)≥0의 두 꼬리 P(X≤16)+P(X≥26)를 정규근사 곡선에 별도 음영",
   "sourceConditions": [
     {
-      "id": "N17",
-      "condition": "판별식 (X−16)(X−26)≥0의 두 꼬리 P(X≤16)+P(X≥26)를 정규근사 곡선에 별도 음영",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q17c1",
+      "condition": "이항 B(100,1/5)의 정규근사 N(20,4²)",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q17c2",
+      "condition": "판별식 (X−16)(X−26)≥0, 양쪽 꼬리 0.1587,0.0668",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels",
+        "chart.zAxis"
+      ]
     }
   ],
   "newVisualInformation": [
     "판별식 (X−16)(X−26)≥0의 두 꼬리 P(X≤16)+P(X≥26)를 정규근사 곡선에 별도 음영"
   ],
-  "accessibilityDescription": "판별식 (X−16)(X−26)≥0의 두 꼬리 P(X≤16)+P(X≥26)를 정규근사 곡선에 별도 음영"
+  "accessibilityDescription": "판별식 (X−16)(X−26)≥0의 두 꼬리 P(X≤16)+P(X≥26)를 정규근사 곡선에 별도 음영",
+  "sourceQuote": "t^2-2Xt+42X-416=0"
 }

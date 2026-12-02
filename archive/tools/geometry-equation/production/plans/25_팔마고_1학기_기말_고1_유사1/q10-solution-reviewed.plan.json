@@ -1,0 +1,71 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "7",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "B",
+            "value": "8",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "C",
+            "value": "9",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "D",
+            "value": "10",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "E",
+            "value": "11",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "F",
+            "value": "12",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ],
+        "label": "가능한 정수"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "예각삼각형의 정수 변"
+  },
+  "caption": "세 변 길이 x, 8, 10인 삼각형의 예각 조건",
+  "accessibilityDescription": "세 변의 길이가 x, 8, 10인 삼각형이 예각삼각형이 되도록 하는 정수 x의 위치를 수직선에 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 변 x,8,10이 예각삼각형일 조건 6<x<√164",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "x=7,8,9,10,11,12 여섯 점을 수직선 위에 실제 후보점으로 배치한다."
+  ]
+}

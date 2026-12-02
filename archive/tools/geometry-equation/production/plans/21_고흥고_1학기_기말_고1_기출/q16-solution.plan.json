@@ -1,0 +1,87 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "3" },
+            { "kind": "integer", "value": "-4" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "6" },
+            { "kind": "integer", "value": "-4" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": ["C"],
+        "args": { "radius": { "kind": "integer", "value": "3" } },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "axisTickValues": { "x": [], "y": [] },
+  "displayCircles": ["K"],
+  "displayPoints": ["C", "R"],
+  "coordinateLabels": ["C"],
+  "displaySegments": [
+    { "id": "rad", "refs": ["C", "R"] }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "radius3",
+        "from": "C",
+        "to": "R",
+        "label": "3",
+        "side": "ABOVE",
+        "style": "ARROW",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": { "width": 620, "height": 500 },
+  "caption": "반지름이 3이 되는 경계 k=8에서 중심 C(3,-4)와 반지름 CR=3을 나타낸 해설용 원이다. 일반적인 반지름은 r²=25-2k이므로 k≤8이다.",
+  "accessibilityDescription": "좌표평면에서 중심 C가 (3,-4)인 원의 경계 사례를 나타낸다. 오른쪽으로 그린 반지름 CR의 길이가 3이며, 이 경계에서 k는 8이다.",
+  "sourceQuote": "반지름의 길이가 $3$ 이상인 원",
+  "sourceConditions": [
+    {
+      "id": "completed-square",
+      "condition": "(x-3)^2+(y+4)^2=25-2k이므로 중심은 (3,-4)이다.",
+      "mappedTo": ["C", "K"]
+    },
+    {
+      "id": "boundary-radius",
+      "condition": "r≥3의 경계는 r=3, k=8이다. 그림은 이 경계 하나만 보인다.",
+      "mappedTo": ["rad", "planeMarks.dimensions[0]"]
+    }
+  ],
+  "newVisualInformation": [
+    "완전제곱에서 얻은 중심 (3,-4)와 반지름 3인 경계 원을 실제 도형으로 대응한다.",
+    "반지름 CR=3을 선분과 치수선으로 표시한다. 일반적인 k의 원을 한 사례로 오인하지 않도록 caption에 경계 사례임을 적는다."
+  ]
+}

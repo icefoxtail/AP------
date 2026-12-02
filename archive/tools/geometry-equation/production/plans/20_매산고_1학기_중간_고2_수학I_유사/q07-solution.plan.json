@@ -1,4 +1,5 @@
 {
+  "sourceQuote": "그래프에 대한 설명으로 옳은 것은?",
   "capability": "exponential-affine-spike-v1",
   "graphPlan": {
     "family": "exponential-affine", "base": "2", "shiftX": "2",
@@ -8,6 +9,6 @@
   },
   "caption": "밑이 2인 감소 지수함수의 절편과 수평 점근선을 통해 그래프가 지나는 사분면을 판단한다.",
   "accessibilityDescription": "왼쪽에서 높은 지수곡선이 오른쪽으로 내려가며 y=-3에 접근하고 y축은 1에서 만난다.",
-  "sourceConditions": [{"id": "source", "condition": "y=2^{-x+2}-3의 그래프가 지나는 사분면", "mappedTo": "EXPONENTIAL_GRAPH"}],
+  "sourceConditions": [{"id": "source", "condition": "y=2^{-x+2}-3의 그래프가 지나는 사분면", "mappedTo": ["graphPlan.base", "graphPlan.coefficients", "graphPlan.shiftX", "graphPlan.viewport"]}],
   "newVisualInformation": ["감소 곡선과 y=-3 점근선", "x축과 y축의 교차 위치"]
 }

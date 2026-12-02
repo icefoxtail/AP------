@@ -1,0 +1,61 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "0",
+      "2"
+    ],
+    "denominator": [
+      "-3",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -6,
+      8
+    ],
+    "viewport": [
+      -6,
+      8,
+      -6,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "formulaTex": "\\frac{6}{x-3}+2",
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "curveX": "0"
+        }
+      ]
+    }
+  },
+  "caption": "k=6일 때 그래프는 원점에서 x축과 만나고 x<0이면 y>0이므로 제3사분면을 지나지 않는다.",
+  "sourceQuote": "이 구간에 실제 수가 있으려면",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "경계 k=6을 대입하면 y=2x/(x-3)",
+      "mappedTo": [
+        "graphPlan.numerator",
+        "graphPlan.denominator",
+        "graphPlan.formulaTex"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "k=6이면 x절편은 0이므로 제3사분면의 진입 경계",
+      "mappedTo": "graphPlan.overlays.points.0"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=7 그래프와 비교할 수 있는 제외 경계 k=6에서 원점과 제3사분면 부재를 실제 곡선으로 보여 준다."
+  ]
+}

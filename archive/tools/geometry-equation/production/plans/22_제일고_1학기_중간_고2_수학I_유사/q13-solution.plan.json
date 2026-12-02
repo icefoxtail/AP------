@@ -9,10 +9,11 @@
   },
   "caption":"둘레가 24일 때 부채꼴 넓이 S=12r−r²은 r=6에서 최대 36이다.",
   "accessibilityDescription":"0<r<12에서 아래로 열린 포물선 S=12r−r²의 꼭짓점은 (6,36)이다.",
+  "sourceQuote":"둘레의 길이가 $24$인 부채꼴의 넓이가 최대일 때,",
   "sourceConditions":[
     {"id":"perimeter","condition":"2r+l=24, 0<r<12; 곡선 표본 창은 0≤r≤12이며 열린 끝점 표식은 생략","mappedTo":"graphPlan.domain"},
     {"id":"area","condition":"S=r(24−2r)/2=12r−r²","mappedTo":"graphPlan.coefficients"},
-    {"id":"maximum","condition":"최대 넓이는 r=6에서 36","mappedTo":"graphPlan.axisTickValues"}
+    {"id":"maximum","condition":"최대 넓이는 r=6에서 36","mappedTo":"graphPlan.coefficients,graphPlan.axisTickValues.x,graphPlan.axisTickValues.y"}
   ],
   "newVisualInformation":["넓이의 최댓값이 포물선 꼭짓점에 나타난다."]
 }

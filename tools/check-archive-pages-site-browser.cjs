@@ -117,6 +117,13 @@ async function waitForChromePage(browser, tempProfile, {
   }
 }
 
+function cdpFailure(method, stage, error) {
+  const code = Number.isInteger(error?.code) ? String(error.code) : 'unknown';
+  const reason = error?.message === 'Inspected target navigated or closed'
+    ? '; target navigated or closed' : '';
+  return new Error(`CDP ${method} failed during ${stage} (code ${code}${reason})`);
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const siteRoot = path.resolve(option(args, '--site-root', path.join(repoRoot, '_site')));
@@ -148,17 +155,18 @@ async function main() {
       socket.addEventListener('error', reject, { once: true });
     });
     let commandId = 0;
+    let stage = 'browser setup';
     const pending = new Map();
     socket.addEventListener('message', (event) => {
       const message = JSON.parse(event.data);
       const waiter = pending.get(message.id);
       if (!waiter) return;
       pending.delete(message.id);
-      message.error ? waiter.reject(new Error(JSON.stringify(message.error))) : waiter.resolve(message.result);
+      message.error ? waiter.reject(cdpFailure(waiter.method, waiter.stage, message.error)) : waiter.resolve(message.result);
     });
     const send = (method, params = {}) => new Promise((resolve, reject) => {
       const id = ++commandId;
-      pending.set(id, { resolve, reject });
+      pending.set(id, { resolve, reject, method, stage });
       socket.send(JSON.stringify({ id, method, params }));
     });
     const evaluate = async (expression) => {
@@ -231,6 +239,7 @@ async function main() {
       };
       window.print=()=>{window.__pagesSmokePrintCount=(window.__pagesSmokePrintCount||0)+1;};
     })();` });
+    stage = 'public hub';
     await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}` });
     await waitFor("document.querySelector('a[href=\\\"apmath-home/\\\"]') && document.title", 'the public hub under the project base path');
     const hub = await evaluate("({title:document.title,apmath:!!document.querySelector('a[href=\\\"apmath-home/\\\"]'),eie:!!document.querySelector('a[href=\\\"eie-home/\\\"]'),cmath:!!document.querySelector('a[href=\\\"cmath-home/\\\"]')})");
@@ -246,6 +255,7 @@ async function main() {
     ];
     const frontendChecks = [];
     for (const [route, label, selector] of frontendRoutes) {
+      stage = label;
       await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}${route}` });
       await waitFor(`document.readyState==='complete'&&document.querySelector(${JSON.stringify(selector)})`, label);
       const result = await evaluate(`({title:document.title,failedScripts:window.__pagesSmokeScriptErrors||[],target:!!document.querySelector(${JSON.stringify(selector)})})`);
@@ -254,6 +264,7 @@ async function main() {
       frontendChecks.push({ route, title: result.title, scripts: 'loaded' });
     }
 
+    stage = 'Archive 2 canonical files';
     const archiveWorkspace = `http://127.0.0.1:${port}${basePath}archive/workspace.html?view=home`;
     await send('Page.navigate', { url: archiveWorkspace });
     await waitFor('window.Archive2Canonical && window.Archive2Canonical.loadInputBundle', 'Archive 2.0 runtime modules');
@@ -292,6 +303,7 @@ async function main() {
     const sourceFile = 'original/high/h2/1final/22_매산고_1학기_기말_고2_기하_기출.js';
     const archive1Modes = [];
     for (const mode of ['exam', 'sol', 'ans']) {
+      stage = `Archive 1 ${mode} render`;
       const params = new URLSearchParams({ data: `exams/${sourceFile}`, mode });
       await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}archive/engine.html?${params}` });
       await waitFor(`typeof AppState!=='undefined'&&AppState.mode===${JSON.stringify(mode)}&&AppState.data.length>0&&JSON.parse(document.documentElement.dataset.apPrintReadiness||'{}').state==='RENDER_READY'`, `Archive 1 ${mode} original exam render`);
@@ -304,6 +316,29 @@ async function main() {
     if (renderedImages > 0 && examImageRequests.length < 1)
       throw new Error('Archive 1 rendered exam images but none was requested from img.wangjiedu.com (exam images are served from R2)');
 
+    stage = 'student similar-question lookup';
+    await send('Page.navigate', { url: `http://127.0.0.1:${port}${basePath}apmath/student/` });
+    await waitFor(`location.pathname === ${JSON.stringify(basePath + 'apmath/student/')} && window.StudentSelfStudyType && window.StudentSelfStudyView`, 'student similar-question modules');
+    const studentType = await evaluate(`(async()=>{
+      const type = window.StudentSelfStudyType;
+      const index = await type.loadIndex(window.fetch.bind(window), location.href);
+      if (!index?.shards.length) throw new Error('packaged student-type index could not be loaded');
+      const selected = index.shards.find(row => row.ck.startsWith('중2|')) || index.shards[0];
+      const response = await fetch(new URL(type.INDEX_PATH.replace('index.json', selected.path), location.href));
+      if (!response.ok) throw new Error('packaged student-type shard HTTP ' + response.status);
+      const shard = type.decodeShard(await response.json());
+      const candidates = shard?.rows.filter(row => [shard.byTpl.get(row.tpl), shard.byPt.get(row.pt)]
+        .some(peers => peers?.some(peer => peer.offer && peer.file !== row.file))) || [];
+      for (const row of candidates.slice(0, 3)) {
+        const exam = { assignment_id: 'pages-student-type-smoke', archive_file: row.file, is_submitted: true };
+        if (!type.canOffer(index, exam, [row.ordinal])) continue;
+        const result = await type.loadRound({ index, exam, wrongNumbers: [row.ordinal], exams: [], studentId: 'pages-smoke',
+          fetchImpl: window.fetch.bind(window), baseUrl: location.href, storage: null, refresher: null });
+        if (!result.failed && result.questions.length) return { shard: selected.path, questions: result.questions.length };
+      }
+      throw new Error('student similar-question lookup could not open a question from the staged site');
+    })()`);
+
     console.log('ARCHIVE_PAGES_SITE_CHROME_PASS ' + JSON.stringify({
       basePath, hub, frontendChecks, canonicalProjectionVersion: canonical.canonicalProjectionVersion,
       canonicalMasterRecords: canonical.canonicalMasterRecords,
@@ -311,6 +346,7 @@ async function main() {
       sourceShardStatus: canonical.sourceShardStatus,
       generatedConsumerRows: canonical.generatedConsumerRows,
       generatedShardStatus: canonical.generatedShardStatus,
+      studentType,
       archive1Modes,
       examImageRequestsFromR2: examImageRequests.length,
       apiMode: 'in-memory GET fixtures; non-read-only methods rejected',
@@ -325,7 +361,7 @@ async function main() {
   }
 }
 
-module.exports = { waitForChromePage };
+module.exports = { waitForChromePage, cdpFailure };
 if (require.main === module) {
   main().catch((error) => {
     console.error('ARCHIVE_PAGES_SITE_CHROME_FAIL', error);

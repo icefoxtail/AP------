@@ -1,0 +1,1238 @@
+{
+  "schemaVersion": "wangun-m2-2final-stage7-semantic-metadata-draft-v1",
+  "status": "STAGE_DRAFT_REGISTRY_GAPS",
+  "branch": "work/wangun-m2-2final-stage1-20261201",
+  "parentHead": "5ad4374713c769973959548d9d832ac194dbc8ef",
+  "sourcePath": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+  "sourceGitBlobSha": "f36bf4cd928a724ec5af4d3533f2b5afdcd53c67",
+  "questionCount": 24,
+  "originalPngCount": 18,
+  "sourcePreservation": "NO_JS_OR_ASSET_CHANGE",
+  "authorities": {
+    "rpm": "docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json",
+    "crosswalk": "archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/middle2.json",
+    "taxonomyPacks": [
+      "middle2",
+      "middle-geometry",
+      "probability-statistics"
+    ],
+    "registryIndex": "archive/data/meta-foundation/canonical/registry_index.json",
+    "fourSlotDictionary": "docs/architecture/4slot/term-dictionary-v1.6.json",
+    "svgPlanGuide": "archive/tools/geometry-equation/production/AUTHOR_GUIDE.md"
+  },
+  "reviewNotes": [
+    {
+      "qid": 9,
+      "kind": "SOURCE_UNIT_ERROR",
+      "status": "KEEP_FOR_FINAL_QA",
+      "finding": "DE×(1/EF) is dimensionless: choice ⑤ prints cm although the value is 13/11; original question and answer unchanged."
+    },
+    {
+      "qid": 18,
+      "kind": "MATHEMATICAL_ASSUMPTION_GAP",
+      "status": "REVIEW_BEFORE_FINAL_QA",
+      "finding": "P(A)=0.2 and P(B)=0.4 alone do not determine P(A∩not B). Existing 0.12 requires independence, absent from the stem; no student-facing edit."
+    },
+    {
+      "qid": 19,
+      "kind": "INTERSECTION_SEMANTIC_AMBIGUITY",
+      "status": "KEEP_FOR_FINAL_QA",
+      "finding": "If unique intersection is required: 30/36 = choice ①. If coincident lines with infinitely many common points count: 31/36 = choice ④ (current answer)."
+    }
+  ],
+  "summary": {
+    "rpmPrimaryJudged": 24,
+    "ptTplJudged": 24,
+    "fullyRegistryValidated": 5,
+    "registryOrTemplateGaps": 19,
+    "missingTpl": [
+      8,
+      10,
+      14
+    ],
+    "problemAxes": {
+      "keepPng": 18,
+      "exempt": 6
+    },
+    "solutionAxes": {
+      "required": 3,
+      "beneficial": 14,
+      "exempt": 7
+    },
+    "productionSvgPlansWritten": 0,
+    "engineLint": "NOT_RUN_NO_PRODUCTION_PLAN",
+    "render": "NOT_RUN_STAGE7_PLAN_ONLY"
+  },
+  "items": [
+    {
+      "ordinal": 1,
+      "sourceQuestionNo": "1",
+      "rpmPrimaryRecordId": "M2-RPM-205",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "도형의 닮음",
+        "l3": "삼각형의 닮음",
+        "l4": "SAS"
+      },
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+      "decisiveStep": "대응각과 두 변의 끼인각을 각각 적용해 ㄹ·ㅁ·ㅂ의 닮음을 판별",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": true,
+        "status": "VALID",
+        "issues": []
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q1.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q01-solution.plan.json",
+          "sourceQuote": "두 삼각형의 닮음에서 대응하는 꼭짓점은 $A\\leftright",
+          "newVisualInformation": "대응각과 SAS 닮음 성립을 보기 ㄹ·ㅁ·ㅂ별로 구분",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "sourceQuestionNo": "2",
+      "rpmPrimaryRecordId": "M2-RPM-208",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "도형의 닮음",
+        "l3": "닮음의 활용",
+        "l4": "넓이·부피 비"
+      },
+      "problemTypeKey": "PT_SIMILAR_FIGURES",
+      "templateKey": "TPL_SIMILAR_FIGURES_AREA_VOLUME",
+      "decisiveStep": "세 대응변 2:1 확인 후 넓이비를 제곱해 4:1 계산",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": true,
+        "status": "VALID",
+        "issues": []
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q2.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q02-solution.plan.json",
+          "sourceQuote": "세 쌍의 대응변의 길이의 비가 같으므로 $\\triangle A",
+          "newVisualInformation": "세 대응변 2:1 표식과 넓이비 4:1의 관계",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "sourceQuestionNo": "3",
+      "rpmPrimaryRecordId": "M2-RPM-207",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "도형의 닮음",
+        "l3": "닮음의 활용",
+        "l4": "길이"
+      },
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "decisiveStep": "두 쌍의 각으로 닮음을 만든 뒤 BC와 CE 길이 산출",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": true,
+        "status": "VALID",
+        "issues": []
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q3.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q03-solution.plan.json",
+          "sourceQuote": "두 쌍의 대응각이 같으므로 $\\triangle BAC\\sim\\",
+          "newVisualInformation": "두 삼각형 BAC·BED의 대응 꼭짓점과 CE 길이",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 4,
+      "sourceQuestionNo": "4",
+      "rpmPrimaryRecordId": "M2-RPM-207",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "도형의 닮음",
+        "l3": "닮음의 활용",
+        "l4": "길이"
+      },
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "decisiveStep": "공통각·두 변의 비로 닮음을 인정하고 x 계산",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": true,
+        "status": "VALID",
+        "issues": []
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q4.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q04-solution.plan.json",
+          "sourceQuote": "두 쌍의 변의 길이의 비가 같고 그 끼인각이 같으므로 $\\tr",
+          "newVisualInformation": "공통각 및 두 변의 비로 얻는 닮음관계",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 5,
+      "sourceQuestionNo": "5",
+      "rpmPrimaryRecordId": "M2-RPM-223",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "피타고라스 정리",
+        "l3": "도형에의 활용",
+        "l4": "평면도형 길이"
+      },
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
+      "decisiveStep": "피타고라스와 같은 삼각형의 두 넓이식을 비교하여 bh 오류 검출",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "RPM_ONLY",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q5.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q05-solution.plan.json",
+          "sourceQuote": "피타고라스 정리에 의해 $b^2=6^2+8^2$이다.",
+          "newVisualInformation": "빗변의 수선과 정사각형 길이 및 bh=48 넓이식",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 6,
+      "sourceQuestionNo": "6",
+      "rpmPrimaryRecordId": "M2-RPM-213",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "평행선 사이의 선분의 길이의 비",
+        "l3": "비례 활용",
+        "l4": "미지 길이"
+      },
+      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+      "decisiveStep": "평행선의 선분비를 x와 y에 따로 적용",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q6.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q06-solution.plan.json",
+          "sourceQuote": "$DE\\parallel BC$이므로 $\\triangle ADE",
+          "newVisualInformation": "평행선 위 두 삼각형의 AD:AB=2:3 비율",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 7,
+      "sourceQuestionNo": "7",
+      "rpmPrimaryRecordId": "M2-RPM-212",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "평행선 사이의 선분의 길이의 비",
+        "l3": "평행선 사이 선분비",
+        "l4": "사다리꼴"
+      },
+      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+      "decisiveStep": "사다리꼴 두 내부 평행선의 길이 증가분을 EG:AB와 비교",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q7.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q07-solution.plan.json",
+          "sourceQuote": "사다리꼴에서 윗변과 아랫변의 길이 차는 평행선 사이의 닮음에 ",
+          "newVisualInformation": "사다리꼴 내부 두 평행선 길이 차가 EG에 비례하는 관계",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 8,
+      "sourceQuestionNo": "8",
+      "rpmPrimaryRecordId": "M2-RPM-218",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "삼각형의 무게중심",
+        "l3": "넓이와 무게중심",
+        "l4": "무게중심을 이용한 복합도형"
+      },
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": null,
+      "decisiveStep": "두 부분삼각형의 무게중심·중점연결·평행을 병행 검증",
+      "difficultyBucket": 4,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": false,
+        "tplParentMatch": null,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "NO_ACTIVE_TPL_SELECTED",
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q8.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "REQUIRED",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q08-solution.plan.json",
+          "sourceQuote": "무게중심은 중선을 꼭짓점 쪽에서 $2:1$로 나누므로 $AG:",
+          "newVisualInformation": "삼각형 ABD와 ACD의 무게중심 G·H 및 EM∥FN·GH∥BC",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 9,
+      "sourceQuestionNo": "9",
+      "rpmPrimaryRecordId": "M2-RPM-218",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "삼각형의 무게중심",
+        "l3": "넓이와 무게중심",
+        "l4": "무게중심을 이용한 복합도형"
+      },
+      "problemTypeKey": "PT_TRIANGLE_ANGLE_BISECTOR",
+      "templateKey": "TPL_TRIANGLE_ANGLE_BISECTOR_SIDE_RATIO",
+      "decisiveStep": "무게중심으로 빗변 중점을 구하고 두 각 이등분선 정리로 DE/EF 계산",
+      "difficultyBucket": 5,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q9.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "REQUIRED",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q09-solution.plan.json",
+          "sourceQuote": "피타고라스 정리에 의해 $BC^2=6^2+8^2=36+64=100$이다.",
+          "newVisualInformation": "중점 E에서 나뉜 양쪽 삼각형 ABE·ACE의 각 이등분선과 DE·EF",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 10,
+      "sourceQuestionNo": "10",
+      "rpmPrimaryRecordId": "M2-RPM-217",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "삼각형의 무게중심",
+        "l3": "넓이와 무게중심",
+        "l4": "넓이 분할"
+      },
+      "problemTypeKey": "PT_M2_CENTROID",
+      "templateKey": null,
+      "decisiveStep": "무게중심 높이 1/3과 삼등분 밑변을 곱하여 부분 넓이 계산",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": false,
+        "tplParentMatch": null,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "NO_ACTIVE_TPL_SELECTED",
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q10.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q10-solution.plan.json",
+          "sourceQuote": "무게중심은 중선을 꼭짓점 쪽에서 $2:1$로 나누므로 $CG:",
+          "newVisualInformation": "무게중심의 높이 1/3과 AM:AB=1:3의 넓이비",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 11,
+      "sourceQuestionNo": "11",
+      "rpmPrimaryRecordId": "M2-RPM-219",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "피타고라스 정리",
+        "l3": "피타고라스 정리",
+        "l4": "직각삼각형의 변 길이"
+      },
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+      "decisiveStep": "세 변 위 정사각형의 넓이 합 관계에서 x=62",
+      "difficultyBucket": 1,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "RPM_ONLY",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q11.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "engineCapability": null,
+          "planPath": null,
+          "sourceQuote": null,
+          "newVisualInformation": null,
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 12,
+      "sourceQuestionNo": "12",
+      "rpmPrimaryRecordId": "M2-RPM-223",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "피타고라스 정리",
+        "l3": "도형에의 활용",
+        "l4": "평면도형 길이"
+      },
+      "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+      "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
+      "decisiveStep": "세 직각삼각형의 제곱합을 소거하여 x²=25",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-07",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "RPM_ONLY",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q12.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q12-solution.plan.json",
+          "sourceQuote": "$\\triangle ABC$에서 피타고라스 정리에 의해 $AB",
+          "newVisualInformation": "세 직각삼각형의 제곱식에서 공통 항 소거",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 13,
+      "sourceQuestionNo": "13",
+      "rpmPrimaryRecordId": "M2-RPM-208",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "도형의 닮음",
+        "l3": "닮음의 활용",
+        "l4": "넓이·부피 비"
+      },
+      "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+      "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+      "decisiveStep": "정사각형 변 길이 5·4와 닮음으로 CP를 구해 삼각형 넓이 계산",
+      "difficultyBucket": 4,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": true,
+        "status": "VALID",
+        "issues": []
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q13.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q13-solution.plan.json",
+          "sourceQuote": "따라서 두 직각삼각형 $BCP$, $BEF$는 닮음이다.",
+          "newVisualInformation": "두 정사각형과 닮은 삼각형의 CP·GP 길이 및 GPF 넓이",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 14,
+      "sourceQuestionNo": "14",
+      "rpmPrimaryRecordId": "M2-RPM-226",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "경우의 수",
+        "l3": "합의 법칙과 곱의 법칙",
+        "l4": "중복 없이 세기"
+      },
+      "problemTypeKey": "PT_M2_COUNTING",
+      "templateKey": null,
+      "decisiveStep": "카드의 조건별 원소 개수를 각각 직접 열거하여 비교",
+      "difficultyBucket": 1,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": false,
+        "tplParentMatch": null,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "NO_ACTIVE_TPL_SELECTED",
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "RPM_ONLY",
+      "visual": {
+        "problem": {
+          "status": "EXEMPT",
+          "existingAsset": null,
+          "reason": "도형·좌표 정보가 없는 텍스트 문제"
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "engineCapability": null,
+          "planPath": null,
+          "sourceQuote": null,
+          "newVisualInformation": null,
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 15,
+      "sourceQuestionNo": "15",
+      "rpmPrimaryRecordId": "M2-RPM-232",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "확률",
+        "l3": "확률의 뜻",
+        "l4": "확률 계산"
+      },
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "decisiveStep": "5×5×5 쌓기나무의 내부·면·모서리·꼭짓점 개수를 비교",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q15.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "solid-figure-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q15-solution.plan.json",
+          "sourceQuote": "색칠된 면이 정확히 한 면인 쌓기나무는 각 겉면의 가운데 $3",
+          "newVisualInformation": "색칠 면 0·1·2·3개인 쌓기나무의 위치별 분류",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 16,
+      "sourceQuestionNo": "16",
+      "rpmPrimaryRecordId": "M2-RPM-232",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "확률",
+        "l3": "확률의 뜻",
+        "l4": "확률 계산"
+      },
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
+      "decisiveStep": "서로 다른 두 주사위 36가지에서 4개 확률 명제 각각 검증",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "EXEMPT",
+          "existingAsset": null,
+          "reason": "도형·좌표 정보가 없는 텍스트 문제"
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "engineCapability": null,
+          "planPath": null,
+          "sourceQuote": null,
+          "newVisualInformation": null,
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 17,
+      "sourceQuestionNo": "17",
+      "rpmPrimaryRecordId": "M2-RPM-227",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "경우의 수",
+        "l3": "배열과 선택",
+        "l4": "순서가 있는 경우"
+      },
+      "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+      "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+      "decisiveStep": "두 사람을 묶어 3!×2 가지 좌석배치 후 전체 4!로 나눔",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "EXEMPT",
+          "existingAsset": null,
+          "reason": "도형·좌표 정보가 없는 텍스트 문제"
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "engineCapability": null,
+          "planPath": null,
+          "sourceQuote": null,
+          "newVisualInformation": null,
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 18,
+      "sourceQuestionNo": "18",
+      "rpmPrimaryRecordId": "M2-RPM-236",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "확률",
+        "l3": "확률의 활용",
+        "l4": "연속 시행"
+      },
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+      "decisiveStep": "B 불합격 여사건과 A 합격을 곱하나 독립 근거는 발문에 없음",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "EXEMPT",
+          "existingAsset": null,
+          "reason": "도형·좌표 정보가 없는 텍스트 문제"
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "engineCapability": null,
+          "planPath": null,
+          "sourceQuote": null,
+          "newVisualInformation": null,
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 19,
+      "sourceQuestionNo": "19",
+      "rpmPrimaryRecordId": "M2-RPM-235",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "확률",
+        "l3": "확률의 활용",
+        "l4": "경우를 나누어 구하는 확률"
+      },
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "decisiveStep": "a≠3의 30가지와 a=3,b=2 일치 1가지를 구분",
+      "difficultyBucket": 4,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q19.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "REQUIRED",
+          "engineCapability": "piecewise-polynomial-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q19-solution.plan.json",
+          "sourceQuote": "기울기가 다른 경우인 $a\\ne3$에서는 두 직선이 한 점에서 만난다.",
+          "newVisualInformation": "두 직선의 기울기 다름·평행·일치 세 경우를 좌표평면에서 비교",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN",
+          "specialConstraint": "교점의 의미(유일한 교점/공통점 포함)를 q19 검수에서 확정 후 해설용 3상태 그래프 설계"
+        }
+      }
+    },
+    {
+      "ordinal": 20,
+      "sourceQuestionNo": "20",
+      "rpmPrimaryRecordId": "M2-RPM-235",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "확률",
+        "l3": "확률의 활용",
+        "l4": "경우를 나누어 구하는 확률"
+      },
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "decisiveStep": "주사위 눈의 곱을 5로 나눈 나머지 2인 순서쌍 6가지 셈",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q20.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q20-solution.plan.json",
+          "sourceQuote": "정오각형을 한 바퀴 돌면 $5$칸이므로 이동한 칸 수를 $5$",
+          "newVisualInformation": "정오각형을 따라 5칸 주기로 이동하는 경우",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 21,
+      "sourceQuestionNo": "서술형 1",
+      "rpmPrimaryRecordId": "M2-RPM-211",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "평행선 사이의 선분의 길이의 비",
+        "l3": "평행선 사이 선분비",
+        "l4": "여러 평행선"
+      },
+      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+      "decisiveStep": "세 평행선 사이의 선분비 8:6을 두 사선의 구간에 각각 대응",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q21.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q21-solution.plan.json",
+          "sourceQuote": "따라서 평행선 사이에서 사선이 나뉘는 길이의 비는 어느 사선에서나 같다.",
+          "newVisualInformation": "세 평행선과 사선 세 개에서 위·아래 구간 대응",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 22,
+      "sourceQuestionNo": "서술형 2",
+      "rpmPrimaryRecordId": "M2-RPM-213",
+      "rpmPath": {
+        "majorUnit": "도형의 닮음과 피타고라스 정리",
+        "midUnit": "평행선 사이의 선분의 길이의 비",
+        "l3": "비례 활용",
+        "l4": "미지 길이"
+      },
+      "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+      "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+      "decisiveStep": "엇각으로 닮음을 보인 뒤 대응변 2:3의 비례식으로 x·y 계산",
+      "difficultyBucket": 2,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-06",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "KEEP_EXISTING_PNG",
+          "existingAsset": "assets/images/26_왕운중_2학기_기말_중2_기출/q22.png",
+          "reason": "원본 문항 그림 18개를 그대로 재사용; 엔진 재제작은 추가 필요성 확인 전까지 하지 않음"
+        },
+        "solution": {
+          "status": "BENEFICIAL",
+          "engineCapability": "construction-spike-v1",
+          "planPath": "archive/exams/original/middle/m2/2final/plans/26_왕운중_2학기_기말_중2_기출/q22-solution.plan.json",
+          "sourceQuote": "두 쌍의 대응각이 각각 같으므로 $\\triangle ADE\\s",
+          "newVisualInformation": "모래시계 닮음삼각형의 대응각 및 대응변",
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 23,
+      "sourceQuestionNo": "서술형 3",
+      "rpmPrimaryRecordId": "M2-RPM-235",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "확률",
+        "l3": "확률의 활용",
+        "l4": "경우를 나누어 구하는 확률"
+      },
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+      "decisiveStep": "두 주사위의 십·일의 자리에서 4의 배수 아홉 개를 나열",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "EXEMPT",
+          "existingAsset": null,
+          "reason": "도형·좌표 정보가 없는 텍스트 문제"
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "engineCapability": null,
+          "planPath": null,
+          "sourceQuote": null,
+          "newVisualInformation": null,
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "ordinal": 24,
+      "sourceQuestionNo": "서술형 4",
+      "rpmPrimaryRecordId": "M2-RPM-235",
+      "rpmPath": {
+        "majorUnit": "확률",
+        "midUnit": "확률",
+        "l3": "확률의 활용",
+        "l4": "경우를 나누어 구하는 확률"
+      },
+      "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+      "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+      "decisiveStep": "홀짝 두 배반 경우의 확률을 곱하고 더함",
+      "difficultyBucket": 3,
+      "difficultyConfidence": "high",
+      "unit": {
+        "curriculum": "2022",
+        "standardCourse": "중2 수학",
+        "standardUnitKey": "M2-08",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC"
+      },
+      "typeValidation": {
+        "ptActive": true,
+        "tplActive": true,
+        "tplParentMatch": true,
+        "activeBindingExact": false,
+        "status": "PENDING_REGISTRY_OR_TPL",
+        "issues": [
+          "CURRICULUM_BINDING_GAP"
+        ]
+      },
+      "rpmCrosswalkReferenceStatus": "DIRECT_BINDING_GAP",
+      "visual": {
+        "problem": {
+          "status": "EXEMPT",
+          "existingAsset": null,
+          "reason": "도형·좌표 정보가 없는 텍스트 문제"
+        },
+        "solution": {
+          "status": "EXEMPT",
+          "engineCapability": null,
+          "planPath": null,
+          "sourceQuote": null,
+          "newVisualInformation": null,
+          "planWritten": false,
+          "renderStatus": "NOT_RUN"
+        }
+      }
+    }
+  ]
+}

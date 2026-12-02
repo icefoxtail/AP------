@@ -1,0 +1,32 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"V0","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"V1","op":"POLAR_POINT","inputs":["O","V0"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"72"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"V2","op":"POLAR_POINT","inputs":["O","V0"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"144"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"V3","op":"POLAR_POINT","inputs":["O","V0"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"216"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"V4","op":"POLAR_POINT","inputs":["O","V0"],"args":{"length":{"kind":"integer","value":"4"},"angleDeg":{"kind":"integer","value":"288"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O","V0","V1","V2","V3","V4"],
+  "hiddenPointNames": ["V0","V1","V2","V3","V4"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {"id":"e01","refs":["V0","V1"]},{"id":"e12","refs":["V1","V2"]},{"id":"e23","refs":["V2","V3"]},{"id":"e34","refs":["V3","V4"]},{"id":"e40","refs":["V4","V0"]},
+    {"id":"r0","refs":["O","V0"]},{"id":"r1","refs":["O","V1"]},{"id":"r2","refs":["O","V2"]},{"id":"r3","refs":["O","V3"]},{"id":"r4","refs":["O","V4"]}
+  ],
+  "caption": "정오각형의 중심과 다섯 꼭짓점을 잇는 선으로 합동인 삼각형 영역 다섯 개를 구분한 문제 그림이다.",
+  "accessibilityDescription": "중심에서 정오각형의 꼭짓점 다섯 곳으로 선분이 이어져 동일한 크기의 삼각형 다섯 영역이 형성되어 있다.",
+  "sourceQuote": "정오각형을 중심에서 각 꼭짓점을 잇는 선분으로 $5$등분한 $5$개의 합동인 삼각형 영역",
+  "sourceConditions": [
+    {"id":"five","condition":"꼭짓점이 중심에서 72도 간격으로 있는 정오각형","mappedTo":["mathPlan.nodes[2].args.angleDeg","mathPlan.nodes[3].args.angleDeg","mathPlan.nodes[4].args.angleDeg","mathPlan.nodes[5].args.angleDeg"]},
+    {"id":"sectors","condition":"중심에서 다섯 꼭짓점을 잇는 선분으로 5개 합동 삼각형","mappedTo":"displaySegments"}
+  ],
+  "newVisualInformation": ["정오각형을 이루는 동일 반지름의 다섯 꼭짓점","중심으로부터 분할된 다섯 삼각형의 원순열 자리 관계"]
+}

@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      0,
+      8
+    ],
+    "curves": [
+      {
+        "id": "g1",
+        "kind": "SQRT",
+        "radicand": [
+          "-4",
+          "2"
+        ],
+        "offset": "2",
+        "domain": [
+          "2",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=sqrt(2x-4)+2"
+      },
+      {
+        "id": "g2",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "-2",
+          "1/2"
+        ],
+        "domain": [
+          "4",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=(x-2)^2/2+2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "l0",
+          "slope": "1",
+          "intercept": "0",
+          "style": "DASHED"
+        },
+        {
+          "id": "l1",
+          "slope": "1",
+          "intercept": "1/2"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "2",
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "4",
+          "y": "4",
+          "unnamed": true
+        },
+        {
+          "id": "T",
+          "x": "5/2",
+          "y": "3",
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "3+sqrt(2)",
+          "y": "7/2+sqrt(2)",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "sourceQuote": "직선 $y=x+t$와의 교점 수를 센다.",
+  "caption": "g의 두 조각과 y=x, y=x+1/2를 비교한다. t=0에서는 (2,2), (4,4), t=1/2에서는 (5/2,3)의 접점과 x=3+√2인 교점이 생긴다.",
+  "accessibilityDescription": "x=2부터 4까지의 무리함수 조각과 x=4부터 이어지는 이차함수 조각 위에 두 평행한 직선을 그려 각 직선의 교점 두 개를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=2이고 g는 2≤x≤4에서 f, x>4에서 역함수",
+      "mappedTo": [
+        "graphPlan.curves.0",
+        "graphPlan.curves.1"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "t=0, t=1/2에서 교점 개수 2",
+      "mappedTo": [
+        "graphPlan.overlays.lines.0",
+        "graphPlan.overlays.lines.1"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "t=0 교점과 t=1/2 접점 및 나머지 교점",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2",
+        "graphPlan.overlays.points.3"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 t=1/4의 세 교점 예시와 달리 h(t)=2가 되는 두 경계를 한 그래프에서 비교한다. 표시 범위 내 g의 두 조각은 연결점 (4,4)을 공유하며 점을 중복 계산하지 않는다."
+  ]
+}

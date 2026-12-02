@@ -456,7 +456,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "꼭짓점과 주어진 통과점으로 계수 결정.",
+    "solutionImageCaption": "해설: 꼭짓점과 주어진 통과점으로 계수 결정.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -597,7 +602,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북대도중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q13-problem.plan.json",
+    "image": "assets/images/17_경북대도중_1학기_기말_중3_유사/q13-problem.svg",
+    "imageAlt": "삼각형 ABO의 경계와 포물선. 넓이 답 비노출.",
+    "imageCaption": "문제: 삼각형 ABO의 경계와 포물선. 넓이 답 비노출.",
+    "imageSize": "full"
   },
   {
     "id": 14,
@@ -738,7 +747,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북대도중_1학기_기말_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q16-problem.plan.json",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "x=1인 최소 수직 선분 길이 5/2.",
+    "solutionImageCaption": "해설: x=1인 최소 수직 선분 길이 5/2.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q16-solution.plan.json",
+    "image": "assets/images/17_경북대도중_1학기_기말_중3_유사/q16-problem.svg",
+    "imageAlt": "같은 x좌표의 점 P,Q를 잇는 예시 수직 선분. 최소 위치 비노출.",
+    "imageCaption": "문제: 같은 x좌표의 점 P,Q를 잇는 예시 수직 선분. 최소 위치 비노출.",
+    "imageSize": "full"
   },
   {
     "id": 17,
@@ -1060,7 +1078,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "완전제곱식의 꼭짓점 V(2,3).",
+    "solutionImageCaption": "해설: 완전제곱식의 꼭짓점 V(2,3).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

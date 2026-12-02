@@ -1,0 +1,276 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-4330127019",
+              "denominator": "500000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-5",
+              "denominator": "1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-1118385807",
+              "denominator": "200000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "4145187863",
+              "denominator": "500000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "radii",
+        "count": 1,
+        "segments": [
+          "sOA",
+          "sOB",
+          "sOC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aOBC",
+        "refs": [
+          "O",
+          "B",
+          "C"
+        ],
+        "value": 28,
+        "label": "28",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBCO",
+        "refs": [
+          "B",
+          "C",
+          "O"
+        ],
+        "value": 28,
+        "label": "28",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aACO",
+        "refs": [
+          "A",
+          "C",
+          "O"
+        ],
+        "value": 47,
+        "label": "47",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aOAC",
+        "refs": [
+          "O",
+          "A",
+          "C"
+        ],
+        "value": 47,
+        "label": "47",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBAO",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 15,
+        "label": "15",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aABO",
+        "refs": [
+          "A",
+          "B",
+          "O"
+        ],
+        "value": 15,
+        "label": "15",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "caption": "외심에서 세 반지름이 같아 각의 쌍을 맞추면 x=15°이다.",
+  "accessibilityDescription": "OA=OB=OC이므로 B와 C에서 28도 각쌍, A와 C에서 47도 각쌍, A와 B에서 15도 각쌍을 각각 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "radii",
+      "condition": "OA=OB=OC인 외심 반지름이다.",
+      "sourceQuote": "점 $O$는 외심이므로 $\\overline{OA",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "pair",
+      "condition": "OBC와 BCO는 28도, ACO와 OAC는 47도이다.",
+      "sourceQuote": "\\angle BCO = \\angle OBC = 2",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "x",
+      "condition": "BAO와 ABO는 각각 15도이다.",
+      "sourceQuote": "x + 75 = 90 \\implies x = 1",
+      "mappedTo": [
+        "planeMarks.angles[4]",
+        "planeMarks.angles[5]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "외심에서 연결한 세 반지름의 길이가 같음을 보인다.",
+    "28°·47°·15° 대응 밑각을 분리해 표시한다."
+  ]
+}

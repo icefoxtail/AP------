@@ -1,0 +1,87 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "series": [
+      {
+        "name": "여학생",
+        "relativeFrequencies": [
+          "0.04",
+          "0.20",
+          "0.40",
+          "0.24",
+          "0.12"
+        ]
+      },
+      {
+        "name": "남학생",
+        "relativeFrequencies": [
+          "0.02",
+          "0.08",
+          "0.26",
+          "0.38",
+          "0.26"
+        ]
+      }
+    ],
+    "xTitle": "횟수(회)",
+    "yTitle": "상대도수",
+    "grid": true,
+    "highlightPoints": [
+      {
+        "series": 0,
+        "class": 3,
+        "tone": 1,
+        "showValue": true
+      },
+      {
+        "series": 0,
+        "class": 4,
+        "tone": 1,
+        "showValue": true
+      },
+      {
+        "series": 1,
+        "class": 4,
+        "tone": 2,
+        "showValue": true
+      }
+    ],
+    "classSums": [
+      {
+        "series": 0,
+        "from": 3,
+        "to": 4,
+        "label": "0.36"
+      }
+    ]
+  },
+  "caption": "여학생 40회 이상과 복원한 남학생 50회 이상",
+  "accessibilityDescription": "여학생의 마지막 두 계급과 복원한 남학생의 마지막 계급을 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "A",
+      "condition": "여학생 40회 이상 두 계급 합",
+      "mappedTo": "chart.classSums[0]",
+      "sourceQuote": "0.24+0.12=0.36"
+    },
+    {
+      "id": "B",
+      "condition": "남학생의 마지막 계급 복원",
+      "mappedTo": "chart.series[1].relativeFrequencies",
+      "sourceQuote": "50회 이상은 $1-0.74=0.26$이다."
+    }
+  ],
+  "newVisualInformation": [
+    "여학생의 대상 두 계급 합과 가려진 남학생 마지막 계급의 복원값을 표시한다."
+  ]
+}

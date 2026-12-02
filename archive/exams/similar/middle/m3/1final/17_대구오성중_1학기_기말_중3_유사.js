@@ -552,7 +552,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "y=-3(x-2)²의 꼭짓점은 (2,0)이고 y축과 (0,-12)에서 만난다. 보기의 (0,-3)과 다르다.",
+    "solutionImageCaption": "꼭짓점 (2,0)과 실제 y절편 (0,-12).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -598,7 +603,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "y=-3x²/4+5는 (-2,2)를 지나고 꼭짓점 V(0,5)를 갖는다.",
+    "solutionImageCaption": "점 (-2,2)를 지나는 포물선과 꼭짓점 (0,5).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -690,7 +700,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "y=(x+2)²/2-8의 꼭짓점은 (-2,-8)이고 (2,0)을 지나며 y절편은 -6이다.",
+    "solutionImageCaption": "축 x=-2와 점 (2,0)을 이용한 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -874,7 +889,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q19-problem.plan.json",
+    "image": "assets/images/17_대구오성중_1학기_기말_중3_유사/q19-problem.svg",
+    "imageAlt": "원점과 정사각형의 윗꼭짓점 A,D를 지나는 아래로 열린 포물선. B는 (2,0), 한 변의 길이는 4이며 미지 계수는 숨긴다.",
+    "imageCaption": "포물선이 O,A,D를 지나고 B의 x좌표가 2인 정사각형 ABCD.",
+    "imageSize": "full"
   },
   {
     "id": 20,
@@ -966,7 +985,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "a=1인 곡선은 y절편 -6으로 제3사분면을 지나고 a=5/2인 경계곡선은 원점을 통과한다.",
+    "solutionImageCaption": "모든 사분면 통과 여부를 y절편의 부호로 비교.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1011,7 +1035,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "t=3에서 P(3,-2), Q(9/2,-2), 수평거리 PQ=3/2로 최소가 된다.",
+    "solutionImageCaption": "최소 수평거리 PQ와 Q(9/2,-2).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1060,7 +1089,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_대구오성중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/17_대구오성중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "넓이 S(x)=-3x²+18x는 x=3에서 27로 최대가 되며 이때 가로=9, 세로=3이다.",
+    "solutionImageCaption": "직사각형 넓이 함수 S(x)의 최고점.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_대구오성중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

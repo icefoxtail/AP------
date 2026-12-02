@@ -60,7 +60,12 @@ window.questionBank = [
     "difficultyBoundaryFlag": "NONE",
     "legacyLevelCompatibility": "NORMAL",
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/21_제일고_1학기_기말_고1_기출/q1-solution.svg",
+    "solutionImageAlt": "첫 줄에는 1을 포함하여 오른쪽으로 이어지는 범위, 둘째 줄에는 2를 제외하여 왼쪽으로 이어지는 범위가 있고, 결과 줄에는 1을 포함하고 2를 제외하는 구간의 정수 1만 표시한다.",
+    "solutionImageCaption": "x-1≤2x-2에서 x≥1, 2x-2<-3x+8에서 x<2이다. 공통 범위 1≤x<2의 정수는 1뿐이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_제일고_1학기_기말_고1_기출/q01-solution.plan.json"
   },
   {
     "id": 2,

@@ -1,45 +1,107 @@
 {
-  "capability": "stat-chart-figure-v1",
-  "chart": {
-    "kind": "NORMAL_CURVE",
-    "curves": [
-      {
-        "id": "Z",
-        "mean": "0",
-        "sd": "1",
-        "label": "Z"
-      }
-    ],
-    "ticks": [
-      "-1.96",
-      "0",
-      "1.64"
-    ],
-    "shades": [
-      {
-        "from": null,
-        "to": "-1.96",
-        "color": "BLUE"
-      },
-      {
-        "from": "0",
-        "to": "1.64",
-        "color": "WARM"
-      }
-    ],
-    "xLabel": "z",
-    "zAxis": true
-  },
-  "caption": "f(0)=0.95를 제외하면 f(2.4)≤0.025, 정규분포 왼쪽 꼬리 z≤−1.96과 주어진 z=1.64의 기준값",
+  "capability": "composite-panels-v1",
+  "caption": "f(0)은 z≤1.64의 누적 확률이고 f(2.4)의 허용 상한은 z≤−1.96의 누적 확률이다.",
   "sourceConditions": [
     {
-      "id": "N20",
-      "condition": "f(0)=0.95를 제외하면 f(2.4)≤0.025, 정규분포 왼쪽 꼬리 z≤−1.96과 주어진 z=1.64의 기준값",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q20c1",
+      "condition": "f(0)=P(Z≤1.64)=0.95(발문 표 기준)",
+      "mappedTo": [
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.areaLabels"
+      ]
+    },
+    {
+      "id": "q20c2",
+      "condition": "f(2.4)≤0.025의 경계 z=−1.96; 왼쪽 꼬리",
+      "mappedTo": [
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
-    "f(0)=0.95를 제외하면 f(2.4)≤0.025, 정규분포 왼쪽 꼬리 z≤−1.96과 주어진 z=1.64의 기준값"
+    "두 누적 확률을 별도 곡선에 표시하여 0.95와 0.025의 영역을 혼동하지 않는다."
   ],
-  "accessibilityDescription": "f(0)=0.95를 제외하면 f(2.4)≤0.025, 정규분포 왼쪽 꼬리 z≤−1.96과 주어진 z=1.64의 기준값"
+  "accessibilityDescription": "f(0)은 z≤1.64의 누적 확률이고 f(2.4)의 허용 상한은 z≤−1.96의 누적 확률이다.",
+  "sourceQuote": "$f(0)+f(2.4)\\le0.975$",
+  "panels": [
+    {
+      "caption": {
+        "text": "m=0의 누적 확률"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "Z",
+              "mean": "0",
+              "sd": "1",
+              "label": "Z"
+            }
+          ],
+          "ticks": [
+            "0",
+            "1.64"
+          ],
+          "shades": [
+            {
+              "from": null,
+              "to": "1.64"
+            }
+          ],
+          "zAxis": true,
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.95",
+              "source": "TABLE"
+            }
+          ],
+          "xLabel": "z"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "m=2.4의 경계 확률"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "NORMAL_CURVE",
+          "curves": [
+            {
+              "id": "Z",
+              "mean": "0",
+              "sd": "1",
+              "label": "Z"
+            }
+          ],
+          "ticks": [
+            "-1.96",
+            "0"
+          ],
+          "shades": [
+            {
+              "from": null,
+              "to": "-1.96"
+            }
+          ],
+          "zAxis": true,
+          "areaLabels": [
+            {
+              "shade": 0,
+              "text": "0.025",
+              "source": "TABLE"
+            }
+          ],
+          "xLabel": "z"
+        }
+      }
+    }
+  ]
 }

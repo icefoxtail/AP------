@@ -688,7 +688,12 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
     "image": "assets/images/26_삼산중_1학기_기말_중3_유사/q15-problem.svg",
     "imageAlt": "이차함수 그래프와 x축과의 교점 A(-2, 0), C(4, 0), y축과의 교점 (0, -8), 꼭짓점 B로 이루어진 삼각형 ABC.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "A(-2,0), B(1,-9), C(4,0), 밑변6 높이9로 삼각형 넓이27.",
+    "solutionImageCaption": "A(-2,0), B(1,-9), C(4,0), 밑변6 높이9로 삼각형 넓이27.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -786,7 +791,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 17,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "작은 정사각형 넓이36, 전체 (x+6)²=121이므로 양수 x=5.",
+    "solutionImageCaption": "작은 정사각형 넓이36, 전체 (x+6)²=121이므로 양수 x=5.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -934,7 +944,12 @@ window.questionBank = [
     "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
     "image": "assets/images/26_삼산중_1학기_기말_중3_유사/q20-problem.svg",
     "imageAlt": "위로 볼록하고 대칭축이 x=1이며 x축과 점 (-2, 0)에서 만나는 이차함수의 그래프.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "대칭축1에서 다른 근4, y=a(x+2)(x-4), a<0, b=-2a, c=-8a.",
+    "solutionImageCaption": "대칭축1에서 다른 근4, y=a(x+2)(x-4), a<0, b=-2a, c=-8a.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1020,7 +1035,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/26_삼산중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "밑면 (x-6)(x-2), 높이3, 3(x-6)(x-2)=420에서 x=16, 세로20.",
+    "solutionImageCaption": "밑면 (x-6)(x-2), 높이3, 3(x-6)(x-2)=420에서 x=16, 세로20.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_삼산중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

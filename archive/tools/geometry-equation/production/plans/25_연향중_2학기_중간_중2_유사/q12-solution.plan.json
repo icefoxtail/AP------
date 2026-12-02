@@ -1,0 +1,298 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "7353417099",
+              "denominator": "1000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1859911979",
+              "denominator": "100000000"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lineAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hPerp",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "D",
+          "lineAB"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lineAB",
+          "hPerp"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDH",
+      "refs": [
+        "D",
+        "H"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "D"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aCAD",
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "value": 34.214,
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "equalGroup": 1
+      },
+      {
+        "id": "aDAB",
+        "refs": [
+          "D",
+          "A",
+          "B"
+        ],
+        "value": 34.214,
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "equalGroup": 1
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "20",
+        "style": "CURVE"
+      },
+      {
+        "id": "dCD",
+        "from": "C",
+        "to": "D",
+        "label": "5",
+        "style": "CURVE"
+      },
+      {
+        "id": "dDH",
+        "from": "D",
+        "to": "H",
+        "label": "5",
+        "style": "CURVE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "equalHeights",
+        "count": 1,
+        "segments": [
+          "sDC",
+          "sDH"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "caption": "RHA 합동으로 DH=CD=5이고, 삼각형 ABD의 넓이는 50이다.",
+  "accessibilityDescription": "D에서 AB에 수선을 내린 발 H를 새로 나타낸다. CD와 DH가 같은 5cm이며 AB=20cm이므로 삼각형 ABD의 넓이는 50cm²이다.",
+  "sourceConditions": [
+    {
+      "id": "foot",
+      "condition": "D에서 AB에 내린 수선의 발은 H이다.",
+      "sourceQuote": "점 $D$에서 변 $AB$에 내린 수선의 발을 ",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "sameheight",
+      "condition": "RHA 합동으로 DH=CD=5이다.",
+      "sourceQuote": "\\overline{DH} = \\overline{CD} = 5",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "planeMarks.dimensions[2]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "AB=20, DH=5이므로 삼각형 ABD 넓이는 50이다.",
+      "sourceQuote": "\\triangle ABD$는 밑변이 $\\over",
+      "mappedTo": "displaySegments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서만 수선발 H와 직각 표식을 더해 RHA 합동을 보인다.",
+    "밑변 20과 높이 5의 면적 관계를 드러낸다."
+  ]
+}

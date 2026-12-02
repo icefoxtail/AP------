@@ -402,9 +402,9 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q9",
     "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q09-problem.plan.json",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q09-solution-reviewed.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q09-solution.plan.json",
     "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q9-solution.svg",
-    "solutionImageAlt": "등변사다리꼴 ABCD의 대각선 전체 AC와 BD의 길이는 각각 10이고 두 대각선 사이 예각은 60도이다.",
+    "solutionImageAlt": "같은 길이 10인 두 대각선과 그 사이 60도 예각을 호로 표시한다.",
     "solutionImageCaption": "대각선이 각각 10이고, 대각선 사이의 예각은 60°인 등변사다리꼴",
     "solutionImageSize": "full"
   },
@@ -448,10 +448,10 @@ window.questionBank = [
     "variationType": "CONFIRMATION",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1final/26_금당고_1학기_기말_고2_대수.js#q10",
     "problemPlanRef": "archive/exams/similar/high/h2/1final/26_금당고_1학기_기말_고2_대수_유사2_plans/q10-problem.plan.json",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q10-solution-reviewed.plan.json",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고2_대수_유사2/q10-solution.plan.json",
     "solutionImage": "assets/images/26_금당고_1학기_기말_고2_대수_유사2/q10-solution.svg",
-    "solutionImageAlt": "t가 양수일 때 AB=AC=5t, BC=2t인 대표 이등변삼각형으로 변의 길이 비 AB:AC:BC=5:5:2를 나타낸다.",
-    "solutionImageCaption": "사인법칙으로 얻은 변의 비 a:b:c=2:5:5를 AB=AC=5t, BC=2t (t>0)로 나타낸 이등변삼각형",
+    "solutionImageAlt": "AB와 AC의 길이가 5, BC의 길이가 2인 이등변삼각형이다.",
+    "solutionImageCaption": "사인법칙으로 얻은 변의 비 a:b:c=2:5:5의 이등변삼각형",
     "solutionImageSize": "full"
   },
   {

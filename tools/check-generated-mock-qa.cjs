@@ -303,15 +303,27 @@ async function attachTarget(port, targetId) {
   return { target, socket, send, evaluate };
 }
 
-async function waitForPopup(port, parentId, pathname, timeoutMs = 30000) {
+async function popupPageIds(port) {
+  const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+  return new Set(targets.filter(item => item.type === 'page' && item.id).map(item => item.id));
+}
+
+async function waitForPopup(port, parentId, pathname, mode, existingIds, timeoutMs = 30000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
     const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
-    const target = targets.find(item => item.type === 'page' && item.id !== parentId && item.url.includes(pathname));
+    const target = targets.find(item => {
+      if (item.type !== 'page' || !item.id || item.id === parentId || existingIds.has(item.id)) return false;
+      if (item.openerId && item.openerId !== parentId) return false;
+      try {
+        const url = new URL(item.url);
+        return url.pathname.endsWith(pathname) && url.searchParams.get('mode') === mode;
+      } catch { return false; }
+    });
     if (target) return target;
     await sleep(100);
   }
-  throw new Error(`Timed out waiting for the ${pathname} output tab.`);
+  throw new Error(`Timed out waiting for a new ${pathname} output tab in ${mode} mode.`);
 }
 
 async function waitFor(evaluate, expression, label, timeoutMs = 20000) {
@@ -650,8 +662,9 @@ async function runQA(opts, local) {
     const previewBeforePrint = regenerated.map(({ qid, uid, purpose, difficulty, stem, stemSource, choices, choiceSources, mathSources, renderedMathSources, images }) => ({
       qid, uid, purpose, difficulty, stem, stemSource, choices, choiceSources, mathSources, renderedMathSources, images
     }));
+    const beforeExamPopup = await popupPageIds(session.port);
     await evaluate("document.getElementById('print-mock').click(); true");
-    const examTarget=await waitForPopup(session.port,session.targetId,'/archive/mixed_engine.html');
+    const examTarget=await waitForPopup(session.port,session.targetId,'/archive/mixed_engine.html','exam',beforeExamPopup);
     const examPage=await attachTarget(session.port,examTarget.id);
     const expectedQpp = 4;
     const expectedPages = Math.ceil(sourceCount / expectedQpp);
@@ -730,8 +743,9 @@ async function runQA(opts, local) {
     assert(teacherButtons.visible && !teacherButtons.answerDisabled && !teacherButtons.solutionDisabled,
       'Teacher answer/solution controls were not available after a current preview.', teacherButtons);
 
+    const beforeAnswerPopup = await popupPageIds(session.port);
     await evaluate("document.getElementById('mock-answer-key').click(); true");
-    const answerTarget = await waitForPopup(session.port, session.targetId, '/archive/mixed_engine.html');
+    const answerTarget = await waitForPopup(session.port, session.targetId, '/archive/mixed_engine.html', 'ans', beforeAnswerPopup);
     const answerPage = await attachTarget(session.port, answerTarget.id);
     await waitFor(answerPage.evaluate, "AppState?.mode==='ans' && document.querySelector('#print-area .page')", 'answer output render');
     const answerOutput = await answerPage.evaluate(`(()=>({
@@ -753,8 +767,9 @@ async function runQA(opts, local) {
     await answerPage.evaluate('window.close(); true').catch(() => {}); answerPage.socket.close();
 
     await waitFor(evaluate, "!document.getElementById('mock-answer-key').disabled && !document.getElementById('mock-solution-sheet').disabled", 'teacher controls ready after answer output');
+    const beforeSolutionPopup = await popupPageIds(session.port);
     await evaluate("document.getElementById('mock-solution-sheet').click(); true");
-    const solutionTarget = await waitForPopup(session.port, session.targetId, '/archive/mixed_engine.html');
+    const solutionTarget = await waitForPopup(session.port, session.targetId, '/archive/mixed_engine.html', 'sol', beforeSolutionPopup);
     const solutionPage = await attachTarget(session.port, solutionTarget.id);
     await waitFor(solutionPage.evaluate, "AppState?.mode==='sol' && document.querySelector('#print-area .page')", 'solution output render');
     const solutionOutput = await solutionPage.evaluate(`(()=>{
@@ -850,7 +865,7 @@ async function runQA(opts, local) {
   }
 }
 
-module.exports = { validatePool, missingSourceNumbersMatch, sourceCoverageMatches };
+module.exports = { validatePool, missingSourceNumbersMatch, sourceCoverageMatches, popupPageIds, waitForPopup };
 
 if (require.main === module) {
   main().catch(error => { console.error('GENERATED_MOCK_REAL_CHROME_QA_FAIL', error.stack || error); process.exitCode = 1; });

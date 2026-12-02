@@ -1,0 +1,12 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-2,4,-5,7],
+    "curves":[{"id":"f","kind":"Y_OF_X","coefficients":["1","5","-2"],"domain":["-3/4","3"],"label":"y=-2x^2+5x+1"}],
+    "axisTickValues":{"x":["-1/2","2"],"y":[]},
+    "overlays":{"points":[{"id":"A","x":"2","y":"3","coordinates":true},{"id":"B","x":"-1/2","y":"-2","coordinates":true}]}},
+  "caption":"해설: f(2)=3>0이고 f(-1/2)=-2<0이므로 ⑤가 틀렸다.",
+  "accessibilityDescription":"아래로 열린 포물선의 x=2에서 높이가 양수, x=-1/2에서 높이가 음수인 두 점을 비교한다.",
+  "sourceQuote":"다음 중 옳지 않은 것은?",
+  "sourceConditions":[{"id":"signs","condition":"대표식 -2x²+5x+1은 현행 기존 그림의 부호 조건을 만족하며 f(2)>0, f(-1/2)<0","mappedTo":["graphPlan.curves[0]","graphPlan.overlays.points"]}],
+  "newVisualInformation":["보기 ④와 ⑤의 대입점이 x축 위·아래에 놓이는 관계"]
+}

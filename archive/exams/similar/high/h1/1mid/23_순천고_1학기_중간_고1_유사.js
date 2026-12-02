@@ -352,7 +352,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-061",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천고_1학기_중간_고1_유사/q8-solution.svg",
+    "solutionImageAlt": "서로 기울기가 다른 두 직선이 점 P(마이너스 2,11)에서 만나는 그림이다.",
+    "solutionImageCaption": "k=0인 y=−3x+5와 k=1인 y=−x+9의 예시 두 직선은 P(−2,11)을 함께 지난다. 모든 k에 대한 증명은 계수 비교로 한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천고_1학기_중간_고1_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -572,7 +577,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천고_1학기_중간_고1_유사/q13-solution.svg",
+    "solutionImageAlt": "포물선 아래의 점 P에서 출발한 기울기가 다른 두 직선이 각기 서로 다른 한 점에서 포물선에 접한다.",
+    "solutionImageCaption": "점 P(1,−2)를 지나는 서로 다른 두 직선이 포물선 y=x²+2x+3에 접한다. 판별식에서 두 기울기의 곱은 −16이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천고_1학기_중간_고1_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -792,7 +803,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_순천고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "닫힌 구간 마이너스 5부터 5까지의 아래로 열린 이차함수와 왼쪽 끝 L, 꼭짓점 V, 오른쪽 끝 R을 표시한다.",
+    "solutionImageCaption": "x²+y²=25에서 −5≤x≤5이고 y²+4x=−(x−2)²+29이다. 최대 29, 최소 −20을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천고_1학기_중간_고1_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -837,7 +854,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-029",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천고_1학기_중간_고1_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천고_1학기_중간_고1_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/23_순천고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "빗변 AB가 D에서 AD와 DB로 나뉘고 CD는 AB에 수직이며 길이 b가 표시되어 있다.",
+    "solutionImageCaption": "직각삼각형 ACB에서 높이 CD=b를 빗변 AB에 내리면 두 부분 AD와 DB의 곱이 CD²와 같다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천고_1학기_중간_고1_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -883,7 +905,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/23_순천고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/23_순천고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "가로축 x, 세로축 두 직사각형 넓이의 합 S인 아래로 열린 포물선, 꼭짓점 V가 (12,144)이다.",
+    "solutionImageCaption": "두 직사각형 넓이의 합 S(x)=−x²+24x는 0<x<24에서 x=12일 때 144로 최대다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_순천고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

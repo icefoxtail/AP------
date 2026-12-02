@@ -1,0 +1,64 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "-8/3",
+      "-4/9"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -7,
+      2
+    ],
+    "viewport": [
+      -7,
+      2,
+      -9,
+      5
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -3,
+        "y": 4
+      },
+      {
+        "id": "O",
+        "x": 0,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: 경계 a=-4/9일 때 y절편은 0, 제1사분면의 점은 없다.",
+  "accessibilityDescription": "꼭짓점 (-3,4)과 원점을 지나는 아래로 열린 경계 포물선이다.",
+  "sourceQuote": "제1사분면을 지나지 않는다고",
+  "sourceConditions": [
+    {
+      "id": "boundary",
+      "condition": "a=-4/9인 등호 경계의 함수 y=-(4/9)(x+3)²+4",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "꼭짓점 (-3,4), y절편 0",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "제1사분면 비통과의 경계인 y절편 0"
+  ]
+}

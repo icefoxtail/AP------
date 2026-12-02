@@ -1,0 +1,108 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -6,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-2",
+          "1"
+        ],
+        "denominator": [
+          "1",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=(x-2)/(x+1)",
+        "color": "BLUE"
+      },
+      {
+        "id": "t",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "3"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=3x-2",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "4"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=4x-1",
+        "color": "GREEN",
+        "style": "DASHED"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "절편 n=−2의 경계에서는 m=3인 직선이 T에서 접한다. 절편 n=−1의 반례 m=4에서는 교점이 없다. 접선과 교점 없는 직선을 비교한다.",
+  "accessibilityDescription": "유리함수와 두 직선 중 실선은 점 T에서 접하고 점선은 두 가지 모두와 만나지 않는다.",
+  "sourceQuote": "$D_{\\min}=-12(n+2)$이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "모든 실수 m에 대하여 교점이 존재하는 절편 n의 최대를 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "rational",
+      "condition": "원래 유리함수 y=(x−2)/(x+1).",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "boundary",
+      "condition": "n=−2일 때 D=(m−3)²이므로 m=3에서 중근이며 직선은 y=3x−2이다.",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "tangent",
+      "condition": "중근 x=0에서 y=−2이고 접점 T가 성립한다.",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "counterexample",
+      "condition": "n=−1, m=4를 택하면 D=−12이므로 직선 y=4x−1은 실교점이 없는 반례이다.",
+      "mappedTo": "graphPlan.curves[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "한 경계 직선만 있는 기존 SVG와 달리 경계의 접점 T와 n이 경계를 넘은 교점 없는 반례를 같은 축에서 구별한다."
+  ]
+}

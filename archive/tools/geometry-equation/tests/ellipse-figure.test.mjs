@@ -450,7 +450,7 @@ const mixPlan=()=>({...base(),
   lines:[{id:'t1',tangent:true,at:'P',curve:'c1'},{id:'t2',tangent:true,at:'P',curve:'c2'}]});
 
 test('conics plans check their shape and the solver refuses bad curves, tangents and counts',async()=>{
-  refused({...mixPlan(),conics:[...mixPlan().conics,{id:'c3',kind:'CIRCLE',center:['0','0'],rSquared:'1'}]},'CONIC_TOO_MANY_CURVES');
+  refused({...mixPlan(),conics:[...mixPlan().conics,...[3,4,5].map(n=>({id:'c'+n,kind:'CIRCLE',center:['0','0'],rSquared:String(n)}))]},'CONIC_TOO_MANY_CURVES');
   refused({...mixPlan(),conic:mixPlan().conics[0]},'CONIC_PLAN_CONFLICT');
   refused({...mixPlan(),ellipse:{center:['0','0']}},'CONIC_PLAN_CONFLICT');
   await solverRefused({...mixPlan(),lines:[{id:'t',slope:'0',intercept:'3',tangent:true,curve:'c1'}]},'CONIC_TANGENT_CLAIM_FALSE');
@@ -711,4 +711,164 @@ test('conic names keep their own visible leaders without revealing coordinates',
   refused({...plan,pointNameLeader:['Q']},'CONIC_POINT_NAME_LEADER_INVALID');
   refused({...plan,points:[{...plan.points[0],coordinates:true},plan.points[1]]},'CONIC_POINT_NAME_LEADER_INVALID');
   refused({...plan,points:[{...plan.points[0],label:false},plan.points[1]]},'CONIC_POINT_NAME_LEADER_INVALID');
+});
+
+// These cases share a single coordinate frame, including both hyperbola branches.
+test('three and four conics preserve curve inventory and point ownership',async()=>{
+  const fixtures=[
+    {
+      "caption": "두 쌍곡선과 공통 초점을 지름의 양 끝으로 하는 원",
+      "accessibilityDescription": "같은 두 초점을 갖는 두 쌍곡선과 그 초점을 지름의 양 끝으로 하는 원이 있고 제1사분면 교점 P, Q와 두 삼각형이 표시되어 있다.",
+      "conics": [
+        {
+          "id": "h1",
+          "kind": "HYPERBOLA",
+          "center": [
+            "0",
+            "0"
+          ],
+          "aSquared": "9",
+          "bSquared": "16",
+          "transverse": "X"
+        },
+        {
+          "id": "h2",
+          "kind": "HYPERBOLA",
+          "center": [
+            "0",
+            "0"
+          ],
+          "aSquared": "16",
+          "bSquared": "9",
+          "transverse": "X"
+        },
+        {
+          "id": "c",
+          "kind": "CIRCLE",
+          "center": [
+            "0",
+            "0"
+          ],
+          "rSquared": "25"
+        }
+      ],
+      "points": [
+        {
+          "id": "F",
+          "kind": "FOCUS",
+          "curve": "h1",
+          "side": 1
+        },
+        {
+          "id": "F'",
+          "kind": "FOCUS",
+          "curve": "h1",
+          "side": -1
+        },
+        {
+          "id": "P",
+          "kind": "CONIC_CONIC",
+          "curves": [
+            "h1",
+            "c"
+          ],
+          "which": 4
+        },
+        {
+          "id": "Q",
+          "kind": "CONIC_CONIC",
+          "curves": [
+            "h2",
+            "c"
+          ],
+          "which": 4
+        }
+      ]
+    },
+    {
+      "caption": "쌍곡선 위 한 점을 중심으로 한 원과 두 초점 중심 원",
+      "accessibilityDescription": "쌍곡선 위 점 P를 중심으로 한 원이 두 초점 F, F′를 중심으로 한 원에 각각 외접한다.",
+      "conics": [
+        {
+          "id": "h",
+          "kind": "HYPERBOLA",
+          "center": [
+            "0",
+            "0"
+          ],
+          "aSquared": "9",
+          "bSquared": "16",
+          "transverse": "X"
+        },
+        {
+          "id": "c1",
+          "kind": "CIRCLE",
+          "center": [
+            "5",
+            "0"
+          ],
+          "rSquared": "36"
+        },
+        {
+          "id": "c2",
+          "kind": "CIRCLE",
+          "center": [
+            "-5",
+            "0"
+          ],
+          "rSquared": "144"
+        },
+        {
+          "id": "c",
+          "kind": "CIRCLE",
+          "center": [
+            "6",
+            "4*sqrt(3)"
+          ],
+          "rSquared": "1"
+        }
+      ],
+      "points": [
+        {
+          "id": "F",
+          "kind": "FOCUS",
+          "curve": "h",
+          "side": 1
+        },
+        {
+          "id": "F'",
+          "kind": "FOCUS",
+          "curve": "h",
+          "side": -1
+        },
+        {
+          "id": "P",
+          "kind": "ON_CONIC",
+          "curve": "h",
+          "x": "6",
+          "sign": "POS"
+        }
+      ]
+    }
+  ];
+  for(const [index,fields] of fixtures.entries()){
+    const plan={...base(),...fields};
+    const model=await solveEllipseFigure(plan);
+    assert.equal(model.conics.length,index+3);
+    const drawn=await renderEllipseSvg({plan,model,identity,typographyPolicy:policy});
+    const audit=await auditEllipseSvg({plan,svg:drawn.svg});
+    assert.equal(audit.status,'PASS',JSON.stringify(audit.errors));
+    const selected=index===0?'h2-neg':'c2';
+    const removed=drawn.svg.replace(new RegExp('<path id="curve-'+selected+'"[^>]*\/>'),'');
+    assert.notEqual(removed,drawn.svg);
+    const missing=await auditEllipseSvg({plan,svg:removed});
+    assert.equal(missing.status,'FAIL');
+    assert.ok(missing.errors.some(error=>/CURVE|HYPERBOLA/.test(error)),JSON.stringify(missing.errors));
+    const owner=index===0?'h2':'c2';
+    const moved=drawn.svg.replace('data-curve-id="'+owner+'"','data-curve-id="undeclared"');
+    assert.notEqual(moved,drawn.svg);
+    const mismatched=await auditEllipseSvg({plan,svg:moved});
+    assert.equal(mismatched.status,'FAIL');
+    assert.ok(mismatched.errors.some(error=>/CURVE|HYPERBOLA/.test(error)),JSON.stringify(mismatched.errors));
+  }
 });

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "palma-m1-2026-stage4-static-validation-v1",
+  "date": "2026-12-01",
+  "repository": "icefoxtail/AP------",
+  "draftPr": 4099,
+  "base": "c9c465edad399a893ddbaf7c2b5bc36d5ed64d78",
+  "startingHead": "14699b66f5db9977a31d3fc3567b71e4193a006b",
+  "stage4SourceGitBlobSha": "0ac23aaaae45b4c120225c559933c611bbdf46fd",
+  "checks": {
+    "sourceFieldsProtection": {
+      "status": "PASS",
+      "denominator": 24,
+      "fields": [
+        "id",
+        "questionType",
+        "standardCourse",
+        "layoutTag",
+        "wide",
+        "content",
+        "choices",
+        "answer",
+        "solution",
+        "image"
+      ],
+      "changedFields": 0
+    },
+    "questionStructure": {
+      "status": "PASS",
+      "questions": 24,
+      "multipleChoice": 20,
+      "subjective": 4,
+      "imagesLinked": 14
+    },
+    "jsSyntax": {
+      "status": "PASS",
+      "command": "node --check <target JS>"
+    },
+    "apTableEngine": {
+      "status": "PASS",
+      "command": "node tools/check-ap-tables.cjs --files '26_팔마중_2학기_기말_중1_기출.js'",
+      "files": 1,
+      "tables": 5,
+      "failed": 0
+    },
+    "officialMetadataRegistry": {
+      "status": "PASS",
+      "denominator": 24,
+      "activePt": 24,
+      "activeTpl": 24,
+      "parentPairs": 24,
+      "exact2022M1UnitBindings": 24,
+      "independentlyRegisteredRpmPrimary": 24,
+      "masterKeys": 24
+    },
+    "officialFourSlotStatic": {
+      "status": "PASS",
+      "denominator": 24,
+      "termReferences": 185,
+      "validator": "tools/4slot/build-4slot-runtime.cjs validateCompact + validateItem",
+      "errors": 0
+    },
+    "officialAutoRegistrarPlan": {
+      "status": "DISABLED_DRY_RUN",
+      "command": "node archive/tools/meta-foundation/auto-register-merged-source.mjs --plan",
+      "output": {
+        "status": "DISABLED",
+        "processed": 0,
+        "results": []
+      },
+      "reason": "선별 sparse checkout에 .archive-meta-register/auto/config.json 및 정본 신규 UID/공용 projection이 아직 없고, auto-register는 main 머지 등록 단계여서 이 PR 단독 등록 실행이 아니다.",
+      "registrationResult": "NOT_RUN_FOR_TARGET"
+    }
+  },
+  "debt": [
+    {
+      "scope": "24 source UID registrations",
+      "status": "REGISTER_PENDING",
+      "reason": "신규 시험지의 공식 identity map 및 metadata projection은 main merge 등록기/Actions 담당",
+      "nextAction": "승인·병합 과정에서 UID 생성과 소형 의미 메타 materialization, 4slot consumer parity 확인"
+    },
+    {
+      "scope": "4slot independent review",
+      "status": "UNREVIEWED",
+      "reason": "작성자 자신의 24문항 판단 외 별도 독립 검수 이력 없음",
+      "nextAction": "R1/R2/R3 또는 기술 담당의 독립 24문항 판정 검수"
+    },
+    {
+      "scope": "Consumer/Search and SVG",
+      "status": "NOT_RUN",
+      "reason": "현재 단계 범위 밖",
+      "nextAction": "후속 단계"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      4,
+      -15,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=3x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "3"
+        ],
+        "domain": [
+          "-7",
+          "3"
+        ],
+        "label": "y=3x+6",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-6",
+          "y": "-12",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "평행이동한 직선 위의 두 점",
+  "accessibilityDescription": "원래 직선과 위로 6만큼 옮긴 직선, 그 위의 두 점 (-4,-6),(-6,-12)를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "shift",
+      "condition": "두 평행 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "6$만큼 평행이동한 그래프가 두 점 $(a, b)$와 $(b, 3"
+    },
+    {
+      "id": "points",
+      "condition": "(a,b), (b,3a)의 확정 좌표",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "따라서 상수 $a, b$의 값은  \n$$  \na = -4, \\qu"
+    }
+  ],
+  "newVisualInformation": [
+    "두 순서쌍이 같은 이동 직선에 놓임을 확인한다."
+  ]
+}

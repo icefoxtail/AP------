@@ -1,0 +1,88 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "F", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "7" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "A", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "7" }, { "kind": "integer", "value": "16" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "D", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "rational", "numerator": "7", "denominator": "2" }, { "kind": "integer", "value": "8" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "E", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "integer", "value": "3" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      },
+      {
+        "id": "C", "op": "SOURCE_POINT", "inputs": [],
+        "args": { "coordinates": [{ "kind": "rational", "numerator": "7", "denominator": "2" }, { "kind": "integer", "value": "0" }] },
+        "outputType": "POINT", "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": ["A", "B", "C", "D", "E", "F"],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    { "id": "sAD", "refs": ["A", "D"] },
+    { "id": "sDB", "refs": ["D", "B"] },
+    { "id": "sBE", "refs": ["B", "E"] },
+    { "id": "sEC", "refs": ["E", "C"] },
+    { "id": "sCF", "refs": ["C", "F"] },
+    { "id": "sFA", "refs": ["F", "A"] },
+    { "id": "sDC", "refs": ["D", "C"] },
+    { "id": "sDE", "refs": ["D", "E"] },
+    { "id": "sCA", "refs": ["C", "A"] },
+    { "id": "sDF", "refs": ["D", "F"], "dashed": true }
+  ],
+  "planeMarks": {
+    "parallels": [
+      { "id": "p1", "count": 1, "segments": ["sDC", "sFA"] }
+    ],
+    "regions": [
+      {
+        "id": "rSmall", "fill": "LIGHT", "label": "12", "unit": "cm^2",
+        "labelName": "△DBE", "factRole": "GIVEN",
+        "shapes": [{ "polygon": ["D", "B", "E"] }]
+      },
+      {
+        "id": "rTarget", "fill": "WARM", "label": "16", "unit": "cm^2",
+        "labelName": "□ADEC", "factRole": "CONCLUSION",
+        "shapes": [{ "polygon": ["A", "D", "E", "C"] }]
+      }
+    ]
+  },
+  "coordinateCanvas": { "width": 640, "height": 490 },
+  "caption": "DC∥AF에서 △ADC와 △FDC의 넓이가 같으므로 □ADEC=△DEF이다. BE:EF=3:4이고 △DBE=12이므로 △DEF=16이다.",
+  "accessibilityDescription": "삼각형 ABF 안에 D, E, C가 표시되어 있고 DC와 AF는 평행하다. 아래쪽 삼각형 DBE의 넓이 12와, 같은 높이를 이용해 얻은 사각형 ADEC의 넓이 16을 서로 다른 색으로 강조한다.",
+  "sourceQuote": "변 $BF$ 위의 점 $E$에 대하여",
+  "sourceConditions": [
+    { "id": "c1", "condition": "DC∥AF", "mappedTo": "planeMarks.parallels[0]" },
+    { "id": "c2", "condition": "BE:EF=3:4", "mappedTo": "mathPlan.nodes" },
+    { "id": "c3", "condition": "△DBE의 넓이 12cm²", "mappedTo": "planeMarks.regions[0]" }
+  ],
+  "newVisualInformation": [
+    "기준 삼각형 DBE와 구하려는 사각형 ADEC의 영역을 분리해 보여 준다.",
+    "DC∥AF인 등적변형과 BE:EF=3:4를 연결하여 사각형의 넓이 16을 표시한다."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "capability": "lattice-path-figure-v1",
+  "lattice": {
+    "grid":{"cols":3,"rows":2},
+    "points":{"A":[0,0],"P":[2,1],"B":[3,2]},
+    "from":"A",
+    "to":"B",
+    "forbidden":[["P",[3,1]]],
+    "viaPoints":["P"],
+    "counts":"segments"
+  },
+  "caption": "A에서 P까지 3개, P에서 B까지는 오른쪽 첫 도로가 막혀 1개이므로 전체 3개이다.",
+  "accessibilityDescription": "가로 세 칸 세로 두 칸의 도로망에 A, P, B가 있고, P에서 오른쪽으로 가는 도로가 끊겨 있다. A에서 P는 세 길, P에서 B는 한 길이다.",
+  "sourceQuote": "오른쪽으로 곧바로 가는 도로는 공사 중이어서",
+  "sourceConditions": [
+    {"id":"grid","condition":"가로 3칸 세로 2칸","mappedTo":"lattice.grid"},
+    {"id":"ap","condition":"A에서 P까지 가로 2칸 세로 1칸","mappedTo":"lattice.points.P"},
+    {"id":"pb","condition":"P에서 B까지 가로 1칸 세로 1칸","mappedTo":"lattice.points.B"},
+    {"id":"blocked","condition":"P 바로 오른쪽 도로 통행 불가","mappedTo":"lattice.forbidden[0]"},
+    {"id":"via","condition":"P를 반드시 경유","mappedTo":"lattice.viaPoints[0]"},
+    {"id":"segment_counts","condition":"각 구간 최단경로를 다시 센다","mappedTo":"lattice.counts"}
+  ],
+  "newVisualInformation": [
+    "P 바로 오른쪽 막힌 도로를 표시하여 P-B의 두 최단 이동 순서 중 오른쪽 먼저 가는 경로를 제외한다.",
+    "A-P 세 경로와 P-B 한 경로를 구간별로 세어 3×1의 구조를 나타낸다."
+  ]
+}

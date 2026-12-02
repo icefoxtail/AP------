@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -13,
+      32
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "x^3-6*x^2+27",
+        "domain": [
+          "-5/2",
+          "6"
+        ],
+        "color": "BLUE",
+        "weight": "BOLD",
+        "label": "f"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "-5/2",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "y=5"
+      },
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "0"
+        ],
+        "domain": [
+          "-5/2",
+          "6"
+        ],
+        "color": "ROSE",
+        "label": "y=-5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "4"
+      ],
+      "y": [
+        "-5",
+        "5",
+        "27"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "27"
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "-5"
+        },
+        {
+          "id": "C",
+          "x": "-2",
+          "y": "-5"
+        }
+      ]
+    }
+  },
+  "sourceQuote": "극댓값 $27$, 극솟값 $m$인 삼차함수",
+  "caption": "f(x)=x³−6x²+27은 (0,27)에서 극대, (4,−5)에서 극소이다. y=5는 세 번, y=−5는 두 번 만나므로 |f(x)|=5의 서로 다른 근은 다섯 개이다.",
+  "accessibilityDescription": "파란 삼차곡선의 극댓점은 영에서 높이 27, 극솟점은 x가 4에서 높이 마이너스 5이다. 두 기준선 높이 5와 마이너스 5가 각각 세 점과 두 점에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "풀이에서 f=x³−6x²+27이 정해진다.",
+      "mappedTo": [
+        "graphPlan.curves.0.expression"
+      ]
+    },
+    {
+      "id": "upper",
+      "condition": "|f(x)|=5의 첫 기준선은 y=5이다.",
+      "mappedTo": [
+        "graphPlan.curves.1.coefficients"
+      ]
+    },
+    {
+      "id": "lower",
+      "condition": "|f(x)|=5의 두 번째 기준선은 y=−5이다.",
+      "mappedTo": [
+        "graphPlan.curves.2.coefficients"
+      ]
+    },
+    {
+      "id": "extremum",
+      "condition": "극솟점은 (4,−5)로 접하고 극댓점은 (0,27)이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points.0",
+        "graphPlan.overlays.points.1",
+        "graphPlan.overlays.points.2"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 실근을 가진 높이 5와 접선 포함 두 실근을 가진 높이 −5의 교차 구조",
+    "도함수로 구한 두 극점과 x=−2의 교점을 한 좌표계에 표시"
+  ]
+}

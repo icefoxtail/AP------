@@ -886,6 +886,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-033",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/high/h1/1mid/21_매산고_1학기_중간_고1_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/21_매산고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "x=2,7에서 방향이 바뀌는 조각함수 g와 기울기 −1인 직선이 A, B, Q의 세 점에서 만난다. P는 (2,0)이다.",
+    "solutionImageCaption": "k=7인 경우 직선 y=−x+7은 g와 A(1,6), B(3,4), C=Q(7,0)에서 만나며 삼각형 ABP의 넓이는 5다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산고_1학기_중간_고1_유사/q20-solution-k07.plan.json"
   }
 ];

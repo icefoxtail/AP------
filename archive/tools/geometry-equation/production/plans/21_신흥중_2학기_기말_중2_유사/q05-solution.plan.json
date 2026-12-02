@@ -1,0 +1,275 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Gp",
+        "op": "CENTROID",
+        "inputs": [
+          "G",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G",
+    "Gp"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sGGp",
+      "refs": [
+        "G",
+        "Gp"
+      ]
+    },
+    {
+      "id": "sGpD",
+      "refs": [
+        "Gp",
+        "D"
+      ]
+    },
+    {
+      "id": "sGB",
+      "refs": [
+        "G",
+        "B"
+      ]
+    },
+    {
+      "id": "sGC",
+      "refs": [
+        "G",
+        "C"
+      ]
+    },
+    {
+      "id": "sGpB",
+      "refs": [
+        "Gp",
+        "B"
+      ]
+    },
+    {
+      "id": "sGpC",
+      "refs": [
+        "Gp",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "mid",
+        "count": 1,
+        "segments": [
+          "sBD",
+          "sDC"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "small",
+        "shapes": [
+          {
+            "polygon": [
+              "Gp",
+              "B",
+              "D"
+            ]
+          }
+        ],
+        "fill": "WARM",
+        "label": "4",
+        "unit": "cm^2",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "target",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "G",
+              "C"
+            ]
+          }
+        ],
+        "fill": "BLUE",
+        "label": "24",
+        "unit": "cm^2",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "두 무게중심이 만드는 서로 다른 넓이의 영역을 비교한다.",
+  "accessibilityDescription": "두 무게중심의 넓이 분할로 4cm²에서 24cm²를 얻는다. 두 무게중심 G와 G′를 각각 CENTROID로 작도한다. G′BD의 넓이 4와 AGC의 넓이 24를 영역으로 구별한다.",
+  "sourceQuote": "삼각형 $ABC$에서 점 $D$는 변 $BC$의 중점이고, 점 $",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 무게중심 G와 G′를 각각 CENTROID로 작도한다.",
+      "sourceQuote": "중심이며, 점 $G'$는 삼각형 $GBC$의 무게중심이다. 삼각형",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "pointNames.Gp"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "G′BD의 넓이 4와 AGC의 넓이 24를 영역으로 구별한다.",
+      "sourceQuote": "'BD$의 넓이가 $4\\text{ cm}^2$일 때, 삼각형 $A",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 무게중심 G와 G′를 각각 CENTROID로 작도한다.",
+    "G′BD의 넓이 4와 AGC의 넓이 24를 영역으로 구별한다."
+  ],
+  "pointNames": {
+    "Gp": "G'"
+  }
+}

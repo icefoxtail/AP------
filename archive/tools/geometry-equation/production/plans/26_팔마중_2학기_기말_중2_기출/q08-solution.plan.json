@@ -1,0 +1,291 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "18",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "24",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O",
+    "G"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    },
+    {
+      "id": "sOG",
+      "refs": [
+        "O",
+        "G"
+      ]
+    },
+    {
+      "id": "sCG",
+      "refs": [
+        "C",
+        "G"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "a1",
+        "circle": "k",
+        "center": "O",
+        "to": "C",
+        "side": "MINOR",
+        "highlight": false,
+        "from": "A"
+      },
+      {
+        "id": "a2",
+        "circle": "k",
+        "center": "O",
+        "to": "B",
+        "side": "MINOR",
+        "highlight": false,
+        "from": "C"
+      },
+      {
+        "id": "a3",
+        "circle": "k",
+        "center": "O",
+        "to": "A",
+        "side": "CW",
+        "highlight": false,
+        "from": "B"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "label": "6",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "8",
+        "unit": "cm",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dCO",
+        "from": "C",
+        "to": "O",
+        "label": "5",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "expressionLabels": [],
+    "callouts": [
+      {
+        "id": "cOG",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "G"
+        ],
+        "at": "RIGHT",
+        "orientation": "VERTICAL",
+        "scale": 2,
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dOG",
+            "from": "O",
+            "to": "G",
+            "label": "5/3",
+            "unit": "cm",
+            "side": "RIGHT",
+            "style": "CURVE",
+            "factRole": "CONCLUSION"
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "caption": "지름을 갖는 직각삼각형의 중선",
+  "accessibilityDescription": "지름과 직각, 반지름인 중선, 무게중심이 나누는 구간을 연결한다.",
+  "sourceQuote": "AB$가 원의 중심 $O$를 지나므로 지름이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "원과 지름",
+      "mappedTo": "planeMarks.arcs",
+      "sourceQuote": "AB$가 원의 중심 $O$를 지나므로 지름이다."
+    },
+    {
+      "id": "c2",
+      "condition": "직각",
+      "mappedTo": "rightAngles",
+      "sourceQuote": "angle ACB=90^\\circ$이다."
+    },
+    {
+      "id": "c3",
+      "condition": "중선 분할",
+      "mappedTo": "planeMarks.dimensions[3]",
+      "sourceQuote": "OG=\\frac13 CO=\\frac53\\mathrm{cm}$이므로 정답은"
+    }
+  ],
+  "newVisualInformation": [
+    "지름과 직각, 반지름인 중선, 무게중심이 나누는 구간을 연결한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
+  ]
+}

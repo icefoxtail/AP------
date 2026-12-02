@@ -1,0 +1,101 @@
+{
+  "capability": "rational-spike-v1",
+  "graphPlan": {
+    "family": "rational",
+    "numerator": [
+      "-3",
+      "1"
+    ],
+    "denominator": [
+      "3",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -10,
+      4
+    ],
+    "viewport": [
+      -10,
+      4,
+      -6,
+      8
+    ],
+    "equalUnits": true,
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "1",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "-3+sqrt(6)",
+          "y": "1-sqrt(6)",
+          "coordinates": true
+        },
+        {
+          "id": "Q",
+          "x": "-3-sqrt(6)",
+          "y": "1+sqrt(6)",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AP",
+          "from": "A",
+          "to": "P"
+        },
+        {
+          "id": "AQ",
+          "from": "A",
+          "to": "Q"
+        }
+      ]
+    }
+  },
+  "caption": "등호가 성립하는 두 점은 중심 A에 대하여 대칭이며 각각 가로 차와 세로 차의 절댓값이 √6으로 같다.",
+  "sourceQuote": "\\(u^2=6\\)일 때 등호가 성립하므로",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "g(x)의 그래프 위 점과 A(−3,1) 사이의 거리의 최솟값을 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "curve",
+      "condition": "f(x)=3x에서 g(x)=(x−3)/(x+3)이다.",
+      "mappedTo": [
+        "graphPlan.numerator",
+        "graphPlan.denominator"
+      ]
+    },
+    {
+      "id": "equal",
+      "condition": "u²=6일 때 등호가 성립하므로 두 점의 가로·세로 차 절댓값이 √6이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "distances",
+      "condition": "두 점과 중심을 잇는 선분 AP,AQ는 길이가 같다.",
+      "mappedTo": "graphPlan.overlays.segments"
+    },
+    {
+      "id": "scale",
+      "condition": "거리 관계를 바르게 읽도록 x축과 y축의 단위 길이를 같게 한다.",
+      "mappedTo": "graphPlan.equalUnits"
+    }
+  ],
+  "newVisualInformation": [
+    "일반 곡선 위 한 점 대신 실제 두 최소 거리 점과 중심 연결 선분을 표시한다."
+  ]
+}

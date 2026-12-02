@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      5,
+      -2,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-1/3"
+        ],
+        "domain": [
+          "-6",
+          "5"
+        ],
+        "label": "y=-x/3+3",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-3",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "vertical",
+          "x": "-3",
+          "label": "x=-3"
+        }
+      ]
+    }
+  },
+  "caption": "수직 직선 x=-3과 다른 직선의 교점",
+  "accessibilityDescription": "점 (-3,0)을 지나는 세로 직선과 x+3y=9가 (-3,4)에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "vertical",
+      "condition": "세로선",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "점 $(-3, 0)$을 지나고 $y$축에 평행한 직선의 방정식과 "
+    },
+    {
+      "id": "intersect",
+      "condition": "교점",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "따라서 교점은 $(-3, 4)$이므로 $a=-3$, $b=4$이고"
+    }
+  ],
+  "newVisualInformation": [
+    "세로선과 사선의 공통 x좌표"
+  ]
+}

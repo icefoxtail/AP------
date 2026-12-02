@@ -1,0 +1,110 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -8,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "2"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-4",
+          "6"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "2"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-4",
+          "6"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "10",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "2",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "C",
+          "dashed": true,
+          "length": true
+        },
+        {
+          "id": "rise",
+          "from": "C",
+          "to": "B",
+          "dashed": true,
+          "length": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기 2인 평행 직선에서 x가 4 증가할 때 y가 8 증가하므로 k=10이다.",
+  "accessibilityDescription": "기울기가 같은 두 직선과 가로 4, 세로 8의 증가량.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행한 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "기울기가 $2$로 같다.  \n$\\dfrac{k - 2}{3 -"
+    },
+    {
+      "id": "c2",
+      "condition": "증가량",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "k - 2 = 8 \\implies k = 10$  \n따라서 정"
+    },
+    {
+      "id": "c3",
+      "condition": "두 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "두 점 $(-1, 2)$와 $(3, k)$를 지나는 일차함수의"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기가 같은 두 직선과 가로 4, 세로 8의 증가량."
+  ]
+}

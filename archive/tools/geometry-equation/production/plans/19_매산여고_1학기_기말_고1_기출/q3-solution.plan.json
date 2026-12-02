@@ -29,9 +29,18 @@
   ],
   "sourceConditions": [
     {
-      "id": "source",
-      "condition": "연립부등식 $-x-7\\leq 3x+1<6+2x$의 해가 $a\\leq x<b$일 때, $a-b$의 값을 구하면? (3.7점)",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "id": "lowerBound",
+      "condition": "−x−7≤3x+1에서 x≥−2이므로 −2는 포함되는 왼쪽 경계이다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0].lo"
+      ]
+    },
+    {
+      "id": "upperBound",
+      "condition": "3x+1<6+2x에서 x<5이므로 5는 제외되는 오른쪽 경계이다.",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0].hi"
+      ]
     }
   ]
 }

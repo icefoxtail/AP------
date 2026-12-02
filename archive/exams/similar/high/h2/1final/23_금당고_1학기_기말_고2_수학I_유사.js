@@ -321,7 +321,12 @@ window.questionBank = [
     "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q07-solution.svg",
     "solutionImageAlt": "해설 그림: 폭 1, 양쪽 세로 길이 √k와 √(k+1)인 사다리꼴을 직선 변으로 연결하여 S_k를 계산한다.",
     "solutionImageCaption": "폭 1, 양쪽 세로 길이 √k와 √(k+1)인 사다리꼴을 직선 변으로 연결하여 S_k를 계산한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q7-problem.svg",
+    "imageAlt": "세로인 두 변이 평행하고 아래 밑변 길이는 1, 윗변은 기울어진 직선인 사다리꼴을 보인다.",
+    "imageCaption": "y=√x 위 x=4, x=5의 두 점과 x축의 두 점을 꼭짓점으로 하는 사다리꼴의 대표 사례이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_기말_고2_수학I_유사/q07-problem.plan.json"
   },
   {
     "id": 8,
@@ -820,6 +825,11 @@ window.questionBank = [
     "solutionImage": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q18-solution.svg",
     "solutionImageAlt": "해설 그림: 내접원의 중심 I에서 OA의 접점 P까지 내린 수직 반지름과 중심 O에서 I까지의 선분으로 반각 관계를 보인다.",
     "solutionImageCaption": "내접원의 중심 I에서 OA의 접점 P까지 내린 수직 반지름과 중심 O에서 I까지의 선분으로 반각 관계를 보인다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/23_금당고_1학기_기말_고2_수학I_유사/q18-problem.svg",
+    "imageAlt": "OA와 OB가 1이며 cos θ=7/25인 부채꼴에 내접한 원과 접점 P, 수선의 발 H를 보인다.",
+    "imageCaption": "OA와 OB가 1이며 cos θ=7/25인 부채꼴에 내접한 원과 접점 P, 수선의 발 H를 보인다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_기말_고2_수학I_유사/q18-problem.plan.json"
   }
 ];

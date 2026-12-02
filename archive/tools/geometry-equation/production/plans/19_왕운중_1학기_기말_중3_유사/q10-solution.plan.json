@@ -1,0 +1,30 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false},
+    "nodes": [
+      {"id": "O", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "6"}]}, "outputType": "POINT", "factRole": "GIVEN"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "9"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "inner", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "6"}}, "outputType": "CIRCLE", "factRole": "GIVEN"},
+      {"id": "outer", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": {"radius": {"kind": "integer", "value": "9"}}, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["O", "A", "B"], "hiddenPointNames": ["A", "B"], "hiddenPointStyle": "NONE",
+  "displaySegments": [{"id": "r6", "refs": ["O", "A"]}, {"id": "r9", "refs": ["O", "B"]}],
+  "displayLines": [], "displayCircles": ["inner", "outer"],
+  "coordinateCanvas": {"width": 420, "height": 370},
+  "planeMarks": {"expressionLabels": [
+    {"id": "r6-label", "ownerSegment": "r6", "text": "6"},
+    {"id": "r9-label", "ownerSegment": "r9", "text": "9"}
+  ]},
+  "caption": "반지름 6 cm의 원과, 넓이가 45π cm² 증가한 뒤 반지름 9 cm의 동심원. 반지름 차는 3 cm이다.",
+  "accessibilityDescription": "중심 O가 같은 두 원의 반지름이 각각 6과 9로 표시된다. 반지름이 늘어난 길이는 9 빼기 6으로 3이다.",
+  "sourceQuote": "반지름의 길이가 $6,\\text{cm}$인 원에서 반지름의 길이를 $x,\\text{cm}$만큼 늘였더니 넓이가 $45\\pi,\\text{cm}^2$만큼 더 늘었다",
+  "sourceConditions": [
+    {"id": "initial", "condition": "처음 원의 반지름 6", "mappedTo": ["mathPlan.nodes[3]", "planeMarks.expressionLabels[0]"]},
+    {"id": "area", "condition": "넓이 차 45π로부터 9²−6²=45, x=3", "mappedTo": ["mathPlan.nodes[4]", "planeMarks.expressionLabels[1]"]}
+  ],
+  "newVisualInformation": ["넓이 차의 정수 양의 해인 새 반지름 9를 원의 두 번째 반경으로 나타낸다."]
+}

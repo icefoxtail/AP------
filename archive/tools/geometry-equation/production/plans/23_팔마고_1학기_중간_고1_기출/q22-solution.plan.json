@@ -1,0 +1,51 @@
+{
+  "capability": "construction-spike-v1",
+  "caption": "세제곱의 합 조건에서 세 변의 길이가 같아진 정삼각형을 표시한다.",
+  "accessibilityDescription": "삼각형의 세 변이 같은 길이가 되어 정삼각형이 되며 세 변에 같은 길이 눈금을 표시한 해설 그림이다.",
+  "sourceQuote": "삼각형의 세 변의 길이 $a$, $b$, $c$에 대하여",
+  "sourceConditions": [
+    {
+      "id": "cubic-identity",
+      "condition": "양의 변 길이 a,b,c가 a³+b³+c³=3abc를 만족하므로 세 제곱 차의 합이 0이고 a=b=c이다. 원문에 없는 길이 값은 부여하지 않는다.",
+      "mappedTo": ["displaySegments[0]", "displaySegments[1]", "displaySegments[2]", "planeMarks.equalLengths[0]", "planeMarks.expressionLabels[0]"]
+    },
+    {
+      "id": "representative-triangle",
+      "condition": "길이 비만 나타내는 대표 정삼각형이다. 길이 4는 계산·문항의 조건이나 답이 아니라 작도 내부의 비례척도이다.",
+      "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "mathPlan.nodes[2]"]
+    }
+  ],
+  "newVisualInformation": [
+    "인수분해로 결론 낸 a=b=c를 세 변의 동일 눈금으로 실제 표시한다.",
+    "한 변을 원문의 변수 a로 실제 라벨링하여 둘레 l=3a 계산에서 사용하는 기준 변을 보여 준다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {"id": "A", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "0"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "B", "op": "SOURCE_POINT", "inputs": [], "args": {"coordinates": [{"kind": "integer", "value": "4"}, {"kind": "integer", "value": "0"}]}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"},
+      {"id": "C", "op": "POLAR_POINT", "inputs": ["A", "B"], "args": {"length": {"kind": "integer", "value": "4"}, "angleDeg": {"kind": "integer", "value": "60"}, "turn": "CCW"}, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints": ["A", "B", "C"],
+  "hiddenPointNames": ["A", "B", "C"],
+  "hiddenPointStyle": "NONE",
+  "displaySegments": [
+    {"id": "sAB", "refs": ["A", "B"]},
+    {"id": "sBC", "refs": ["B", "C"]},
+    {"id": "sCA", "refs": ["C", "A"]}
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {"id": "sideA", "ownerSegment": "sAB", "text": "a", "factRole": "DERIVED_INTERMEDIATE"}
+    ],
+    "equalLengths": [
+      {"id": "eq", "count": 1, "segments": ["sAB", "sBC", "sCA"]}
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "17",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "30",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "caption": "큰 수를 뽑아야 하는 횟수",
+  "accessibilityDescription": "동점 없이 30회 비교한 경우 x는 17 이상 30 이하인 정수이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "전체 비교 횟수",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "30$회에 걸쳐서 카드를 뽑아 비교하여 점수를 받을 때, $B"
+    },
+    {
+      "id": "c2",
+      "condition": "최소 횟수",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo",
+      "sourceQuote": "x \\ge 17$  \n따라서 $17$번 이상 뽑아야 하므로 정"
+    }
+  ],
+  "newVisualInformation": [
+    "횟수의 최소 경계와 최대 30을 포함하는 정수 범위를 표시한다."
+  ]
+}

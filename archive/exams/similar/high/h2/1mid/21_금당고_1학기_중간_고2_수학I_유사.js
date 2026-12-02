@@ -929,7 +929,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-027",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_금당고_1학기_중간_고2_수학I_유사/q21-solution.svg",
+    "solutionImageAlt": "원점 O 중심의 단위원 제2사분면에 P(−4/5,3/5)가 있고, x축의 수선의 발 Q(−4/5,0)까지 내려가 직각삼각형 OPQ를 만든다.",
+    "solutionImageCaption": "해설: 제2사분면의 단위원 위 점 P는 세로좌표가 3/5이고 가로좌표가 −4/5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_금당고_1학기_중간_고2_수학I_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

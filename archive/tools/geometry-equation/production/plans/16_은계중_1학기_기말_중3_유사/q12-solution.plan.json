@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-2", "3", "1/2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-7, 1], "viewport": [-7, 2, -8, 3],
+    "requiredPoints": [{"id": "V", "x": -3, "y": -6.5}, {"id": "C", "x": 0, "y": -2}],
+    "axisTickValues": {"x": [-3], "y": [-6.5, -2]}
+  },
+  "caption": "해설: y=(x+3)²/2-13/2의 꼭짓점과 y절편 -2를 비교한다.",
+  "accessibilityDescription": "꼭짓점 (-3,-13/2)에서 y절편 (0,-2)까지 포물선이 상승하며, 그 두 값으로 a=1/2를 계산한다.",
+  "sourceQuote": "이 이차함수의 식은?",
+  "sourceConditions": [
+    {"id": "vertex", "condition": "V=(-3,-13/2)", "mappedTo": ["graphPlan.requiredPoints[0]"]},
+    {"id": "intercept", "condition": "y절편 C=(0,-2), a=1/2", "mappedTo": ["graphPlan.requiredPoints[1]", "graphPlan.coefficients"]}
+  ],
+  "newVisualInformation": ["꼭짓점형의 계수 결정에 쓰이는 두 좌표의 시각적 관계"]
+}

@@ -1,0 +1,23 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "PAIR",
+    "colVar": "a",
+    "rowVar": "b",
+    "highlightGroups": [
+      { "cells": [[3, 1], [6, 2]], "tone": 1 }
+    ]
+  },
+  "caption": "두 직선이 일치하는 조건 a=3b의 순서쌍 (3,1), (6,2)를 강조한다.",
+  "accessibilityDescription": "두 번 던진 주사위의 첫 눈 a, 둘째 눈 b에 대한 36칸 표에서 a가 3b인 두 칸 (3,1), (6,2)를 강조한다.",
+  "sourceConditions": [
+    { "id": "dice", "condition": "첫 번째와 두 번째 주사위 눈 a, b", "mappedTo": ["chart.faces", "chart.colVar", "chart.rowVar"] },
+    { "id": "coincident", "condition": "ax+by=6b와 3x+y=6의 해가 무수히 많다", "mappedTo": "chart.highlightGroups[0].cells" }
+  ],
+  "newVisualInformation": [
+    "두 방정식의 계수비가 같은 경우 a=3b인 표의 정확한 두 자리를 표시한다.",
+    "(3,1)과 (6,2)를 전체 36개의 서로 다른 순서쌍에서 구별한다."
+  ]
+}

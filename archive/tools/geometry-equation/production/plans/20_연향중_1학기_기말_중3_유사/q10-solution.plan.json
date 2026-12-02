@@ -1,0 +1,84 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -18,
+      4
+    ],
+    "curves": [
+      {
+        "id": "n",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=-4x^2"
+      },
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=ax^2"
+      },
+      {
+        "id": "w",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/3"
+        ],
+        "domain": [
+          "-4",
+          "4"
+        ],
+        "label": "y=-x^2/3"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "figureRole": "solution",
+  "caption": "a=-1인 대표 사례에서 세 포물선의 폭이 −4, a, −1/3 순이다.",
+  "accessibilityDescription": "아래로 열린 세 포물선의 폭을 비교한다. 가운데 포물선은 a=-1인 예시이다.",
+  "sourceQuote": "세 이차함수 $y = ax^2$, $y = -4x^2$, $y = -\\dfrac{1}{3}x^2$의 그래프가 오른쪽 그림과 같을 ",
+  "sourceConditions": [
+    {
+      "id": "curve-n",
+      "condition": "식과 개형: y=-4x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-a",
+      "condition": "식과 개형: y=ax^2",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "curve-w",
+      "condition": "식과 개형: y=-x^2/3",
+      "mappedTo": "graphPlan.curves[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "a=-1인 대표 사례에서 세 포물선의 폭이 −4, a, −1/3 순이다."
+  ]
+}

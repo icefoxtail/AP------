@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -4,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-3",
+          "7"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1/2"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-3",
+          "7"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "공통 x절편과 기울기",
+  "accessibilityDescription": "두 직선은 (4,0)에서 만나고 첫 직선은 (-2,6), 둘째 직선은 (0,-2)를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "y = -x + 4$의 $x$절편은 $4$이므로 $y = \\d"
+    },
+    {
+      "id": "c2",
+      "condition": "공통 x절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$(4, 0)$을 지난다.  \n$0 = \\dfrac{1}{2}"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선은 (4,0)에서 만나고 첫 직선은 (-2,6), 둘째 직선은 (0,-2)를 지난다."
+  ]
+}

@@ -50,6 +50,16 @@ test('Question authority carries a fullwidth solution-image layout through its r
   assert.match(solution, /class="sol-image-wrap image-medium layout-fullwidth"/);
 });
 
+test('Question authority renders every ordered supplementary solution image', () => {
+  const solution = A.renderQuestionHTML(question({
+    solutionImages: ['s-absolute.svg'], solutionImagesAlt: ['절댓값 그래프'],
+    solutionImagesCaption: ['절댓값을 취한 뒤의 교점'], solutionImagesSize: ['full']
+  }), { ...renderOptions, mode: 'solution' });
+  assert.equal((solution.match(/class="sol-image-wrap/g) || []).length, 2);
+  assert.match(solution, /src="\/assets\/s-absolute\.svg" alt="절댓값 그래프"/);
+  assert.match(solution, /class="sol-image-caption">절댓값을 취한 뒤의 교점/);
+});
+
 test('Question authority emits a curated accessible name for an external problem SVG', () => {
   const description = '원과 접선의 위치 관계 & 교점';
   const exam = A.renderQuestionHTML(question({ image: 'diagrams/circle-tangent.svg' }), {

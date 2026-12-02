@@ -1,0 +1,327 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lineAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisAB",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "M",
+          "lineAB"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bisBC",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "N",
+          "lineBC"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "bisAB",
+          "bisBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "circle",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "N",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circle"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sBN",
+      "refs": [
+        "B",
+        "N"
+      ]
+    },
+    {
+      "id": "sNC",
+      "refs": [
+        "N",
+        "C"
+      ]
+    },
+    {
+      "id": "sOM",
+      "refs": [
+        "O",
+        "M"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sON",
+      "refs": [
+        "O",
+        "N"
+      ],
+      "dashed": true
+    },
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rM",
+      "refs": [
+        "A",
+        "M",
+        "O"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+      "id": "rN",
+      "refs": [
+        "B",
+        "N",
+        "O"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "midAB",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ]
+      },
+      {
+        "id": "midBC",
+        "count": 2,
+        "segments": [
+          "sBN",
+          "sNC"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 420
+  },
+  "caption": "현 AB와 BC의 수직이등분선이 O에서 만나며, O를 중심으로 원을 완성한다.",
+  "accessibilityDescription": "같은 원 위의 A, B, C에서 그은 두 현을 각각 이등분한 M과 N에 직각 표식을 두고, 수직이등분선 OM과 ON의 교점 O를 중심으로 원을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "arcPoints",
+      "condition": "원호 위의 서로 다른 세 점 A,B,C를 선택한다.",
+      "sourceQuote": "원호 위에 서로 다른 세 점 $A$, $B$, $C$를 잡고",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]"
+      ]
+    },
+    {
+      "id": "chords",
+      "condition": "AB와 BC 두 현을 잇는다.",
+      "sourceQuote": "두 현 $AB$, $BC$를 긋는다.",
+      "mappedTo": [
+        "displaySegments[0]",
+        "displaySegments[1]",
+        "displaySegments[2]",
+        "displaySegments[3]"
+      ]
+    },
+    {
+      "id": "bisectors",
+      "condition": "각 현의 중점에서 수선을 세워 수직이등분선을 나타낸다.",
+      "sourceQuote": "각 현의 수직이등분선 위에 있다.",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "mathPlan.nodes[8]",
+        "rightAngles[0]",
+        "rightAngles[1]",
+        "planeMarks.equalLengths[0]",
+        "planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "center",
+      "condition": "두 현의 수직이등분선의 교점이 원의 중심이다.",
+      "sourceQuote": "두 현 $AB$, $BC$의 수직이등분선의 교점이 원의 중심",
+      "mappedTo": "mathPlan.nodes[9]"
+    },
+    {
+      "id": "completedCircle",
+      "condition": "중심 O, 반지름 OA인 원을 완성한다.",
+      "sourceQuote": "$\\overline{OA}$를 반지름으로 하여 원을 완성한다.",
+      "mappedTo": [
+        "mathPlan.nodes[10]",
+        "displayCircles[0]",
+        "displaySegments[6]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AB와 BC의 두 현에 각각 중점 M,N, 같은 길이 눈금 및 직각 표식을 실제 그림 요소로 구분한다.",
+    "두 수직이등분선 OM과 ON이 만나는 원의 중심 O, 반지름 OA 및 완성된 원을 풀이에 표시한다."
+  ]
+}

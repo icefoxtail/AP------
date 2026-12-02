@@ -1,0 +1,102 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -8,
+      15
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=-3x+5",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "11",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "3",
+          "y": "11",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "length": true,
+          "dashed": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 증가 5, 세로 감소 15",
+  "accessibilityDescription": "x=-2일 때 y=11, x=3일 때 y=-4이다. 가로 5 증가에 세로 15 감소한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "일차함수",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y = -3x + 5$의 그래프에서 $x$의 값이 $-2$에서"
+    },
+    {
+      "id": "c2",
+      "condition": "가로 변화",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "3 - (-2) = 5$  \n기울기가 $-3$이므로  \n$\\d"
+    },
+    {
+      "id": "c3",
+      "condition": "세로 변화",
+      "mappedTo": "graphPlan.overlays.segments[1]",
+      "sourceQuote": "-3 \\times 5 = -15$  \n정답은 ⑤이다."
+    }
+  ],
+  "newVisualInformation": [
+    "부호가 음수인 y의 변화량을 직선의 변화 삼각형으로 표현한다."
+  ]
+}

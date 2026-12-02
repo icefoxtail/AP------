@@ -2,6 +2,52 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { pythonWorker } from '../production/worker.mjs';
+import { sharedExponentialTickSpec } from '../production/construction-candidate-svg-v1.mjs';
+
+const sharedTickCurves = ['f', 'g'].map(id => ({
+  id, kind: 'EXPONENTIAL', shiftX: '0', coefficients: ['1', '1', '0'], branches: [{side: 'FUNCTION'}],
+}));
+const sharedTickPlan = {
+  capability: 'multi-curve-figure-v1',
+  graphPlan: {multiCurveFeatures: {curves: sharedTickCurves}},
+};
+const sharedTickSpec = {
+  viewport: {xMin: -1, xMax: 2, yMin: -2, yMax: 16},
+  objects: [
+    {id: 'f-f', kind: 'FUNCTION_GRAPH', domain: [-1, 2], branch: 'CURVE_f'},
+    {id: 'f-g', kind: 'FUNCTION_GRAPH', domain: [-1, 2], branch: 'CURVE_g'},
+    {id: 'unrelated', kind: 'SEGMENT'},
+  ],
+};
+
+test('a blocked tick at a proven shared exponential intercept retries with canonical curve IDs', () => {
+  const result = sharedExponentialTickSpec(sharedTickPlan, sharedTickSpec, ['tick-y-1-label']);
+  assert.deepEqual(result.objects.map(object => object.id), ['f', 'g', 'unrelated']);
+  assert.deepEqual(result.objects.slice(0, 2).map(object => object.branch), ['CURVE_f', 'CURVE_g']);
+  assert.deepEqual(sharedTickSpec.objects.map(object => object.id), ['f-f', 'f-g', 'unrelated']);
+  assert.equal(sharedExponentialTickSpec(sharedTickPlan, sharedTickSpec, []), null);
+  assert.equal(sharedExponentialTickSpec(sharedTickPlan, sharedTickSpec, ['tick-y-2-label']), null);
+});
+
+test('a curve off the axis or an unproven owner cannot enter the tick retry', () => {
+  const attempt = (plan, spec = sharedTickSpec) => sharedExponentialTickSpec(plan, spec, ['tick-y-1-label']);
+  const shifted = structuredClone(sharedTickPlan);
+  shifted.graphPlan.multiCurveFeatures.curves[1].shiftX = '1';
+  assert.equal(attempt(shifted), null);
+  const differentIntercept = structuredClone(sharedTickPlan);
+  differentIntercept.graphPlan.multiCurveFeatures.curves[1].coefficients[2] = '1';
+  assert.equal(attempt(differentIntercept), null);
+  const third = structuredClone(sharedTickPlan);
+  third.graphPlan.multiCurveFeatures.curves.push({...sharedTickCurves[0], id: 'h'});
+  assert.equal(attempt(third), null);
+  const offAxis = structuredClone(sharedTickSpec);
+  offAxis.objects[1].domain = [0.1, 2];
+  assert.equal(attempt(sharedTickPlan, offAxis), null);
+  assert.equal(attempt(sharedTickPlan, {...sharedTickSpec, viewport: {...sharedTickSpec.viewport, yMin: 2}}), null);
+  const spoof = structuredClone(sharedTickSpec);
+  spoof.objects[1].kind = 'SEGMENT';
+  assert.equal(attempt(sharedTickPlan, spoof), null);
+});
 
 // EXT-20261129 (eng-unsupported): multi-curve EXPRESSION rows draw any explicit y=f(x) of the bounded grammar
 // (transcendental products, quotients, sums, compositions) that no coefficient kind carries.

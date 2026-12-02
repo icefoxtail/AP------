@@ -581,7 +581,13 @@ window.questionBank=[
     "subUnitKey": "H15-SB-03-FUNCTION_RELATION",
     "subUnit": "함수의 뜻과 대응",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/21_제일고_2학기_중간_고1_기출/q16-solution.svg",
+    "solutionImageAlt": "정의역과 공역이 0, 1, 2, 3인 세 함수의 대응도이다. f는 0을 2로, 1을 0으로, 2를 1로, 3을 3으로 보내고 마지막 화살표를 강조한다. g는 모두 2로 보내며 h는 각 원소를 그대로 보낸다.",
+    "solutionImageCaption": "h(2)=2에서 g는 모두 2로 간다. f(0)=2, f(1)=0, f(2)=1이고 일대일대응의 남는 값은 f(3)=3이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_제일고_2학기_중간_고1_기출/q16-solution.plan.json"
   },
   {
     "id": 17,

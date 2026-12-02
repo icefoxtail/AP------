@@ -1,0 +1,147 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -1,
+      17
+    ],
+    "curves": [
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=x",
+        "color": "BLUE"
+      },
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=3x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "5"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "wall",
+          "x": "5",
+          "label": "x=5"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "15",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "triangle",
+        "between": [
+          "lower",
+          "upper"
+        ],
+        "from": "0",
+        "to": "5",
+        "fill": "LIGHT",
+        "label": "S=25"
+      }
+    ]
+  },
+  "caption": "교점 (0,0), (5,5), (5,15)으로 만든 삼각형의 넓이 25",
+  "accessibilityDescription": "직선 y=x, y=3x와 수직선 x=5의 교점 세 개를 표시한다. 세로 밑변은 10, 가로 높이는 5이므로 넓이는 25이다.",
+  "sourceConditions": [
+    {
+      "id": "lower",
+      "condition": "일차함수 y=x가 경계이다.",
+      "sourceQuote": "두 일차함수 $y=x$, $y=3x$의 그래프와 직선",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "upper",
+      "condition": "일차함수 y=3x가 경계이다.",
+      "sourceQuote": "두 일차함수 $y=x$, $y=3x$의 그래프와 직선",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "wall",
+      "condition": "직선 x=5가 세 번째 경계이다.",
+      "sourceQuote": "그래프와 직선 $x=5$로 둘러싸인 도형의 넓이는?",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "region",
+      "condition": "세 직선으로 둘러싸인 삼각형 영역을 표시한다.",
+      "sourceQuote": "그래프와 직선 $x=5$로 둘러싸인 도형의 넓이는?",
+      "mappedTo": "graphPlan.regions[0]"
+    },
+    {
+      "id": "intersections",
+      "condition": "교점 (0,0), (5,5), (5,15)를 해설에서 구한다.",
+      "sourceQuote": "그래프와 직선 $x=5$로 둘러싸인 도형의 넓이는?",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ]
+    },
+    {
+      "id": "base",
+      "condition": "x=5에 놓인 밑변의 길이는 15-5=10이다.",
+      "sourceQuote": "그래프와 직선 $x=5$로 둘러싸인 도형의 넓이는?",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 일차함수와 x=5의 세 교점 좌표, x=5 위의 세로 밑변, 넓이 S=25를 해설에 표시한다."
+  ]
+}

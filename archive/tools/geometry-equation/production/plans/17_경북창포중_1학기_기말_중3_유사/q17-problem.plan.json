@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "problem",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -2,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=ax^2+bx+c"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "4",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "s2",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "s3",
+          "from": "D",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "문제: 사각형 ABCD의 외곽. 미지 꼭짓점의 수치 비노출.",
+  "accessibilityDescription": "사각형 ABCD의 외곽. 미지 꼭짓점의 수치 비노출.",
+  "sourceQuote": "$y = ax^2 + bx + c$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=ax^2+bx+c의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "문제에 주어진 점과 도형의 상대적 위치(미지 좌표·정답은 가림)",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "사각형 ABCD의 외곽. 미지 꼭짓점의 수치 비노출"
+  ]
+}

@@ -277,7 +277,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-021",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_매산중_1학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_매산중_1학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "같은 12개 타일의 외곽 가로가 2x+1, 세로가 x+3임을 해설 치수선으로 표시한다.",
+    "solutionImageCaption": "넓이 2x²+7x+3=(2x+1)(x+3), 따라서 가로·세로 합 3x+4.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -1006,7 +1012,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-021",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_매산중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_매산중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "변 x와 y인 정사각형 안에 연립식의 합과 차를 표시한 풀이 그림이다.",
+    "solutionImageCaption": "4(x+y)=56, x²−y²=84에서 x+y=14, x−y=6인 두 정사각형.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
@@ -1168,7 +1180,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 26,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_매산중_1학기_기말_중3_유사_plans/q26-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/23_매산중_1학기_기말_중3_유사_plans/q26-problem.plan.json",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중3_유사/q26-solution.svg",
+    "solutionImageAlt": "2x²를 x축 대칭한 -2x²와 이것을 오른쪽3, 아래4만큼 이동한 최종 그래프를 비교한다.",
+    "solutionImageCaption": "x축 대칭 후 (3,-4)만큼 평행이동한 포물선과 꼭짓점 (3,-4).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중3_유사/q26-solution.plan.json"
   },
   {
     "id": 27,

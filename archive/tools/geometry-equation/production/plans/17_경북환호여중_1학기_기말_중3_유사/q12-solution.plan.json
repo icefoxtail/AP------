@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      2,
+      4,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "49/5",
+          "-49/10"
+        ],
+        "domain": [
+          "0",
+          "2"
+        ],
+        "label": "y=-4.9x^2+9.8x+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "1",
+          "y": "99/10",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "5",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "공의 높이는 1초 때 9.9m로 가장 높다.",
+  "accessibilityDescription": "시간 0초부터 2초까지 아래로 열린 높이 그래프와 최고점 (1,9.9).",
+  "sourceQuote": "지상 $5,\\text{m}$의 높이에서 지면에 수직인 방향",
+  "sourceConditions": [
+    {
+      "id": "motion",
+      "condition": "높이 함수 y=−4.9x²+9.8x+5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "maximum",
+      "condition": "최고점은 (1,9.9)이다.",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "launch",
+      "condition": "시작 높이는 5m이다.",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "시간-높이 관계의 최고점과 출발점"
+  ]
+}

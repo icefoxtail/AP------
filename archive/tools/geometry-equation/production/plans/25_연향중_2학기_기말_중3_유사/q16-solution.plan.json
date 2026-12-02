@@ -1,0 +1,29 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [2, 3, 4, 0, 4, 1, 4, 6],
+    "xTitle": "턱걸이 횟수(회)",
+    "marks": {
+      "medianLine": { "value": "3.5", "label": "중앙값" }
+    }
+  },
+  "caption": "8명의 턱걸이 기록을 점으로 나타내고 중앙값 3.5회와 최빈값 4회의 차이를 보여 주는 해설 그림",
+  "accessibilityDescription": "0, 1, 2, 3, 4, 4, 4, 6회의 기록을 값별로 점을 쌓아 그린다. 중앙값 3.5는 3과 4 사이에 있고 4의 점은 세 개다.",
+  "sourceConditions": [
+    { "id": "source_count", "condition": "턱걸이 기록 8개", "mappedTo": "chart.values" },
+    { "id": "source_2", "condition": "2회", "mappedTo": "chart.values[0]" },
+    { "id": "source_3", "condition": "3회", "mappedTo": "chart.values[1]" },
+    { "id": "source_4a", "condition": "4회 첫째", "mappedTo": "chart.values[2]" },
+    { "id": "source_0", "condition": "0회", "mappedTo": "chart.values[3]" },
+    { "id": "source_4b", "condition": "4회 둘째", "mappedTo": "chart.values[4]" },
+    { "id": "source_1", "condition": "1회", "mappedTo": "chart.values[5]" },
+    { "id": "source_4c", "condition": "4회 셋째", "mappedTo": "chart.values[6]" },
+    { "id": "source_6", "condition": "6회", "mappedTo": "chart.values[7]" },
+    { "id": "derived_median", "condition": "중앙값 (3+4)/2=3.5", "mappedTo": "chart.marks.medianLine" }
+  ],
+  "newVisualInformation": [
+    "4회 기록이 세 번 반복되어 최빈값이 되는 이유를 점의 세로 개수로 보여 준다.",
+    "3회와 4회 사이의 중앙값 3.5회를 별도 선으로 표시하여 ㄴ의 참·거짓을 이해하도록 돕는다."
+  ]
+}

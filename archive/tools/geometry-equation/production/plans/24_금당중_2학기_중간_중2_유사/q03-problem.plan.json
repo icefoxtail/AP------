@@ -1,0 +1,294 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lMN",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "M",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lMN",
+          "lAC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "N"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAM",
+      "refs": [
+        "A",
+        "M"
+      ]
+    },
+    {
+      "id": "sMB",
+      "refs": [
+        "M",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAN",
+      "refs": [
+        "A",
+        "N"
+      ]
+    },
+    {
+      "id": "sNC",
+      "refs": [
+        "N",
+        "C"
+      ]
+    },
+    {
+      "id": "sMN",
+      "refs": [
+        "M",
+        "N"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eAMMB",
+        "count": 1,
+        "segments": [
+          "sAM",
+          "sMB"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "pMNBC",
+        "count": 1,
+        "segments": [
+          "sMN",
+          "sBC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "label": "9",
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "13",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAM",
+        "from": "A",
+        "to": "M",
+        "label": "x",
+        "style": "CURVE",
+        "side": "ABOVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dMN",
+        "from": "M",
+        "to": "N",
+        "label": "y",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "삼각형 ABC에서 중점 M과 BC에 평행한 MN",
+  "accessibilityDescription": "삼각형 ABC의 변 AB 위에 중점 M이 있고, M을 지나 BC와 평행한 선분 MN이 변 AC와 점 N에서 만난다. AB는 9센티미터, BC는 13센티미터이며 AM은 x, MN은 y로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "midpoint",
+      "condition": "M은 AB의 중점이다.",
+      "sourceQuote": "점 $M$은 변 $AB$의 중점이고",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "parallel",
+      "condition": "MN은 BC에 평행하고 N은 AC 위에 있다.",
+      "sourceQuote": "변 $BC$에 평행한 직선이 변 $AC$와 만나는 점을 $N$",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "planeMarks.parallels[0]",
+        "displaySegments[5]"
+      ]
+    },
+    {
+      "id": "lengthAB",
+      "condition": "AB=9cm이다.",
+      "sourceQuote": "$\\overline{AB} = 9\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "lengthBC",
+      "condition": "BC=13cm이다.",
+      "sourceQuote": "$\\overline{BC} = 13\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[1]"
+    },
+    {
+      "id": "unknownAM",
+      "condition": "AM의 길이를 x라고 한다.",
+      "sourceQuote": "$\\overline{AM} = x\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[2]"
+    },
+    {
+      "id": "unknownMN",
+      "condition": "MN의 길이를 y라고 한다.",
+      "sourceQuote": "$\\overline{MN} = y\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "M이 AB의 중점이라는 사실을 같은 길이 쌍표식으로 보이고 N은 AC 위의 MN∥BC 교점으로 그린다.",
+    "문제의 주어진 AB=9, BC=13과 미지 길이 AM=x, MN=y만 표시하고 x+y의 값과 해설상 중점연결 길이는 공개하지 않는다."
+  ]
+}

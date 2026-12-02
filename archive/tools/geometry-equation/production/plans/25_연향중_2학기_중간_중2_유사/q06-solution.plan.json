@@ -1,0 +1,145 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "lineA",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=6-x"
+      },
+      {
+        "id": "lineB",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=2x-6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "axisWall",
+          "x": "0",
+          "label": "x=0"
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "triangle",
+        "between": [
+          "lineA",
+          "lineB"
+        ],
+        "from": "0",
+        "to": "4",
+        "fill": "LIGHT",
+        "label": "S=24"
+      }
+    ]
+  },
+  "caption": "세 교점 (0,6), (0,-6), (4,2)와 삼각형 넓이 24",
+  "accessibilityDescription": "두 직선은 (4,2)에서 만나고 y축 위의 절편은 6과 -6이다. 밑변 12, 높이 4로 삼각형 넓이는 24이다.",
+  "sourceConditions": [
+    {
+      "id": "intercepts",
+      "condition": "두 y절편은 (0,6),(0,-6)이다.",
+      "sourceQuote": "$x = 0$을 두 직선에 대입하면 $y$절편은 각각 $(0, 6)",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "intersection",
+      "condition": "두 직선의 교점은 (4,2)이다.",
+      "sourceQuote": "교점 $(4, 2)$에서 $y$축($x = 0$)까지의 거리",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    },
+    {
+      "id": "base",
+      "condition": "y축 위 밑변의 길이는 12이다.",
+      "sourceQuote": "밑변의 길이는 $6 - (-6) = 12$ 두 직선 $x + ",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    },
+    {
+      "id": "area",
+      "condition": "밑변 12, 높이 4의 넓이는 24이다.",
+      "sourceQuote": "거리는 $4$이므로 $\\therefore (\\text{",
+      "mappedTo": "graphPlan.regions[0]"
+    },
+    {
+      "id": "lineA",
+      "condition": "첫째 직선은 x+y=6이다.",
+      "sourceQuote": "두 직선 $x + y = 6$과 $2x - y = 6$을 연",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "lineB",
+      "condition": "둘째 직선은 2x-y=6이다.",
+      "sourceQuote": "$2x - y = 6$을 연립하여 풀면 $3x = 1",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "y절편 두 점과 두 직선의 교점 (4,2)를 풀이 과정의 정확한 좌표로 표시한다.",
+    "밑변 12와 가로 높이 4의 삼각형 영역에 넓이 24를 나타낸다."
+  ]
+}

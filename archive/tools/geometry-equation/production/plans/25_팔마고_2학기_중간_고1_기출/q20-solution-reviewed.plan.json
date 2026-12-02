@@ -1,0 +1,18 @@
+{
+  "capability": "composite-panels-v1",
+  "sourceQuote": "영어 학원을 다니는 학생이 17명",
+  "panels": [
+    {"caption":{"text":"두 학원 모두 7명"},"plan":{"capability":"set-diagram-figure-v1","diagram":{"kind":"VENN","universe":{"name":"U","count":"30"},"sets":[{"id":"E","count":"17"},{"id":"M","count":"20"}],"elements":[{"text":"10명","in":["E"]},{"text":"7명","in":["E","M"]},{"text":"13명","in":["M"]}],"shade":"E∩M"}}},
+    {"caption":{"text":"두 학원 모두 17명"},"plan":{"capability":"set-diagram-figure-v1","diagram":{"kind":"VENN","universe":{"name":"U","count":"30"},"sets":[{"id":"E","count":"17"},{"id":"M","count":"20"}],"subset":["E","M"],"elements":[{"text":"17명","in":["E","M"]},{"text":"3명","in":["M"]},{"text":"10명","in":[]}],"shade":"E∩M"}}}
+  ],
+  "caption": "30명 중 영어 학원 17명과 수학 학원 20명의 겹침이 최소 7명 또는 최대 17명인 양 끝 경우를 비교한다.",
+  "accessibilityDescription": "두 벤다이어그램에서 영어 학원에 다니는 집합 E와 수학 학원에 다니는 집합 M을 비교한다. 왼쪽은 두 집합이 일부 겹치고 오른쪽은 E가 M 안에 완전히 들어간다. 두 그림 모두 공통 영역만 색칠되어 있다.",
+  "sourceConditions": [
+    {"id":"total","condition":"전체 30명","mappedTo":["panels[0].plan.diagram.universe.count","panels[1].plan.diagram.universe.count"]},
+    {"id":"english","condition":"영어 학원 17명","mappedTo":["panels[0].plan.diagram.sets[0].count","panels[1].plan.diagram.sets[0].count"]},
+    {"id":"math","condition":"수학 학원 20명","mappedTo":["panels[0].plan.diagram.sets[1].count","panels[1].plan.diagram.sets[1].count"]},
+    {"id":"minimum","condition":"교집합 최솟값 7명; 영어만 10명, 수학만 13명","mappedTo":["panels[0].plan.diagram.elements[0].text","panels[0].plan.diagram.elements[1].text","panels[0].plan.diagram.elements[2].text"]},
+    {"id":"maximum","condition":"교집합 최댓값 17명; 영어 집합 E⊂수학 집합 M, 수학만 3명, 어느 학원도 다니지 않음 10명","mappedTo":["panels[1].plan.diagram.subset","panels[1].plan.diagram.elements[0].text","panels[1].plan.diagram.elements[1].text","panels[1].plan.diagram.elements[2].text"]}
+  ],
+  "newVisualInformation":["전체 30명을 고정하고 겹치는 학생 수 7명과 17명의 두 극단을 벤 영역의 실제 인원으로 비교한다.","최대 겹침에서는 영어 집합 전체가 수학 집합에 포함되고 10명이 두 학원 모두 다니지 않음을 subset 필드와 실제 영역으로 보여 준다."]
+}

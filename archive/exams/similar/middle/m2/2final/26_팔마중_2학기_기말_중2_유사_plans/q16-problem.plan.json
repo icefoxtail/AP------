@@ -1,0 +1,145 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "tAB",
+        "ownerSegment": "sAB",
+        "text": "도로 3개",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tBC",
+        "ownerSegment": "sBC",
+        "text": "도로 수 미지",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tAC",
+        "ownerSegment": "sAC",
+        "text": "도로 2개",
+        "labelKind": "TEXT"
+      }
+    ]
+  },
+  "caption": "도로 여러 개를 연결선 하나와 개수로 묶어 나타낸 개략도이다.",
+  "sourceQuote": "마을 A와 B 사이에는 서로 다른 도로 3개, A와 C",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A–B 도로 수",
+      "mappedTo": "planeMarks.expressionLabels[0]",
+      "sourceQuote": "A와 B 사이에는 서로 다른 도로 3개"
+    },
+    {
+      "id": "c2",
+      "condition": "B–C 도로 수 미지",
+      "mappedTo": "planeMarks.expressionLabels[1]",
+      "sourceQuote": "B와 C 사이에도 여러 도로가 있다."
+    },
+    {
+      "id": "c3",
+      "condition": "A–C 도로 수",
+      "mappedTo": "planeMarks.expressionLabels[2]",
+      "sourceQuote": "A와 C 사이에는 2개가 있다."
+    }
+  ],
+  "newVisualInformation": [
+    "도로 여러 개를 연결선 하나와 개수로 묶어 나타낸 개략도이다."
+  ]
+}

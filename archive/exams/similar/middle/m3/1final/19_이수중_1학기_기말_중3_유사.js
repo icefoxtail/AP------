@@ -505,7 +505,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선에 꼭짓점, 두 x절편, y절편이 표시된다.",
+    "solutionImageCaption": "해설: 축은 x=2, 꼭짓점은 (2,-4), x절편은 -2와 6이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -553,7 +558,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_이수중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_이수중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(1,-1)이 제4사분면에 있는 위로 열린 대표 포물선이다.",
+    "solutionImageCaption": "해설: a>0, b<0이면 꼭짓점이 제4사분면인 위로 열린 포물선이다(대표 예: a=1, b=-1).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -601,7 +611,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_이수중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_이수중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "꼭짓점 V(-2,4)을 갖는 아래로 열린 대표 포물선이다.",
+    "solutionImageCaption": "해설: a<0, p<0, q>0의 대표 포물선은 제2사분면에 꼭짓점이 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -691,7 +706,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "아래로 열리는 포물선 두 개의 꼭짓점과 평행이동 전후 위치를 보인다.",
+    "solutionImageCaption": "해설: 원래 꼭짓점 (3,4)를 (-1,-7)만큼 옮기면 (2,-3)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -737,7 +757,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_이수중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "x절편 두 점과 포물선의 꼭짓점이 만드는 삼각형의 세 꼭짓점이다.",
+    "solutionImageCaption": "해설: A(-4,0), B(4,0), C(0,-16)으로 밑변 8, 높이 16, 넓이 64이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -951,7 +976,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_이수중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_1학기_기말_중3_유사/q21-problem.plan.json",
+    "image": "assets/images/19_이수중_1학기_기말_중3_유사/q21-problem.svg",
+    "imageAlt": "아래로 볼록한 두 포물선이 원점을 공유하며, a가 붙은 곡선이 4가 붙은 곡선보다 넓다.",
+    "imageCaption": "문제: y=4x²보다 폭이 넓은 y=ax²의 대표 개형. 계수 a의 값은 그림에서 직접 정하지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 22,

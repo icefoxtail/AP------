@@ -1,0 +1,54 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "parameter": { "name": "a", "value": "-1" },
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째",
+        "color": "BLUE",
+        "pieces": [
+          { "lo": null, "hi": { "value": "3", "state": "OPEN" } }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째",
+        "color": "WARM",
+        "pieces": [
+          { "lo": { "param": { "mul": "1", "add": "1" }, "state": "CLOSED" }, "hi": null }
+        ]
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통",
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "세 정수해의 공통 범위" },
+  "caption": "첫째 부등식은 x<3, 둘째 부등식은 x≥a+1이다. a=-1인 경우 공통 구간의 정수점 0, 1, 2를 표시한다.",
+  "accessibilityDescription": "첫째 수직선은 3에서 열린 원을 놓고 왼쪽으로, 둘째 수직선은 a+1에서 닫힌 원을 놓고 오른쪽으로 칠한다. a=-1의 경우 두 해집합의 공통 범위에 정수점 0, 1, 2 세 개가 있다.",
+  "sourceConditions": [
+    {
+      "id": "first-inequality",
+      "condition": "3x-2<x+4에서 x<3이며 3은 포함되지 않음",
+      "mappedTo": ["numberLine.rows[0].pieces[0].hi", "numberLine.rows[0].color"]
+    },
+    {
+      "id": "second-inequality",
+      "condition": "2x-1≥x+a에서 x≥a+1이며 a+1은 포함됨",
+      "mappedTo": ["numberLine.parameter", "numberLine.rows[1].pieces[0].lo"]
+    },
+    {
+      "id": "three-integers",
+      "condition": "연립부등식을 만족하는 정수 x가 세 개여야 함",
+      "mappedTo": ["numberLine.rows[2].integerPoints", "numberLine.rows[2].kind"]
+    }
+  ],
+  "newVisualInformation": [
+    "x<3의 열린 오른쪽 경계와 x≥a+1의 닫힌 왼쪽 경계를 서로 다른 색의 두 줄로 대응시킨다.",
+    "a=-1인 검산 사례에서 공통 구간 [0,3)의 정수점 0, 1, 2를 마지막 수직선에 모두 표시한다."
+  ]
+}

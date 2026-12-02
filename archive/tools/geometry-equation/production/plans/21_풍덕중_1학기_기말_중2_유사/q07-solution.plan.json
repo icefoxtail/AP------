@@ -1,0 +1,39 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "integerPoints": {
+          "range": [
+            "1",
+            "4"
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "4는 제외되며 자연수 해는 1, 2, 3이다.",
+  "accessibilityDescription": "4는 제외되며 자연수 해는 1, 2, 3이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "열린 경계 4",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$x - 3x > -5 - 3 \\implies -2x > -8 \\im"
+    }
+  ],
+  "newVisualInformation": [
+    "4는 제외되며 자연수 해는 1, 2, 3이다."
+  ]
+}

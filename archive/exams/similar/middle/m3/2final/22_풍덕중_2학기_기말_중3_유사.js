@@ -48,7 +48,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 1,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "원 O 위의 두 점 A, B와 호 AB를 바라보는 원 위의 점을 잡았다. 원주각에는 28, 중심각에는 x가 적혀 있다. 풀이 단계의 결론은 중심각 ∠AOB = 56°이다.",
+    "solutionImageCaption": "원 O에서 호 AB에 대한 원주각 28과 같은 호에 대한 중심각 x를 나타낸 그림이다. 풀이 확인: 중심각 ∠AOB = 56°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -96,7 +102,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 2,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q02-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q2-solution.svg",
+    "solutionImageAlt": "원 O 안에 원주각 30과 60을 표시하고, 그에 대응하는 두 호를 서로 다른 색으로 강조하였다. 한 호 옆에는 3cm, 다른 호 옆에는 x cm가 적혀 있다. 풀이 단계의 결론은 호 CD의 길이 x = 6 cm이다.",
+    "solutionImageCaption": "한 원에서 원주각 30과 60이 각각 다른 두 호를 바라보는 그림이다. 두 호의 길이는 각각 3cm와 x cm로 주어져 있다. 풀이 확인: 호 CD의 길이 x = 6 cm.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q02-solution.plan.json"
   },
   {
     "id": 3,
@@ -144,7 +156,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 3,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "원 위에 사각형 ABCD를 그렸다. 각 A에는 85, 각 B에는 115가 적혀 있고, 각 C에는 y, 각 D에는 x가 적혀 있다. 풀이 단계의 결론은 x = 65°, y = 95°이다.",
+    "solutionImageCaption": "원에 내접하는 사각형 ABCD에서 두 각 A와 B의 크기와 나머지 두 각 x, y를 나타낸 그림이다. 풀이 확인: x = 65°, y = 95°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -239,7 +257,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 5,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "점 A에서 원에 접하는 직선 AT를 오른쪽으로 그리고, 원 위의 점 B, C를 잡아 현 AB와 두 현 CA, CB를 그렸다. 각 ACB에는 62, 접선과 현 AB가 이루는 각에는 x가 적혀 있다. 풀이 단계의 결론은 접선과 현이 이루는 각 x = 62°이다.",
+    "solutionImageCaption": "직선 AT가 점 A에서 원 O에 접하고, 원 위의 점 C가 현 AB를 바라보는 그림이다. 풀이 확인: 접선과 현이 이루는 각 x = 62°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -287,7 +311,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "원 위에 네 점 A, B, C, D를 잡고 현 AC와 BD를 그어 원 안의 점 P에서 만나게 하였다. 각 BAC에는 55, 각 ACD에는 45, 각 APD에는 x가 적혀 있다. 풀이 단계의 결론은 교차하는 두 현의 각 x = 100°이다.",
+    "solutionImageCaption": "한 원 위의 네 점 A, B, C, D에 대하여 두 현 AC와 BD가 만나는 점 P를 나타낸 그림이다. 풀이 확인: 교차하는 두 현의 각 x = 100°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -336,7 +366,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "원의 지름 AB와 원 위의 점 C가 삼각형을 이루고, 점 A의 각은 30도, 호 AC 옆에는 16 cm, 호 BC 옆에는 x cm가 적혀 있다. 풀이 단계의 결론은 호 BC의 길이 x = 8 cm이다.",
+    "solutionImageCaption": "원 O의 지름 AB와 원 위의 점 C로 이루어진 직각삼각형 ABC에서 각 BAC가 30도, 호 AC의 길이가 16 cm, 호 BC의 길이가 x cm로 표시되어 있다. 풀이 확인: 호 BC의 길이 x = 8 cm.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -384,7 +419,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 8,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "원 위에 점 A, B, C가 있고 세 호 옆에 각각 4, 5, 9가 적혀 있으며, 점 A에서 호 BC를 바라보는 각이 x로 표시되어 있다. 풀이 단계의 결론은 원주각 x = 50°이다.",
+    "solutionImageCaption": "원 O 위의 세 점 A, B, C가 삼각형을 이루고, 세 호 AB, BC, CA의 길이 비가 4 대 5 대 9로 표시되어 있으며 점 A의 원주각은 x이다. 풀이 확인: 원주각 x = 50°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -432,7 +473,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 9,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "왼쪽과 오른쪽에 두 원이 겹쳐 있고 위아래 교점을 잇는 공통현이 있다. 위쪽 직선 위에 세 점, 아래쪽 직선 위에 세 점이 놓여 두 내접사각형을 이루고, 오른쪽 두 내각은 82도와 75도, 왼쪽 두 내각은 x와 y로 표시되어 있다. 풀이 단계의 결론은 x = 98°, y = 105°, x+y = 203°이다.",
+    "solutionImageCaption": "두 원 O, O'가 두 점 P, Q에서 만나고, 두 사각형이 각각 한 원에 내접한다. 오른쪽 원의 두 내각 82도와 75도, 왼쪽 원에서 구하는 두 내각 x와 y가 표시되어 있다. 풀이 확인: x = 98°, y = 105°, x+y = 203°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -480,7 +527,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "반원의 지름 AB 위에 원 위의 점 C와 D가 있고, 호 AD와 호 DC에는 같은 색의 호 표시가 있다. 점 B의 각은 30도이고, 두 현 AC와 BD가 만나는 점 P의 각은 x로 적혀 있다. 풀이 단계의 결론은 교차하는 현의 각 x = 60°이다.",
+    "solutionImageCaption": "지름 AB를 가진 반원 O 위에 점 C, D가 있고 호 AD와 호 DC가 같은 색의 호로 표시되어 있다. 각 ABD는 30도이며 두 현 AC와 BD의 교점 P에서 각 CPB가 x로 표시되어 있다. 풀이 확인: 교차하는 현의 각 x = 60°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -528,7 +580,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 11,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "원 O의 오른쪽 외부 점 P에서 위아래 접점 A와 B로 그은 두 접선이 40도를 이루고, 왼쪽 큰 호 ACB 위에 C가 있다. 큰 호 두 부분의 비가 4대7로 표시되며 각 ABC를 x로 묻는다. 풀이 단계의 결론은 작은 호 AB의 중심각 140°, 큰 호 ACB 220°, 호 AC 80°, ∠ABC = 40°이다.",
+    "solutionImageCaption": "점 P에서 그은 두 접선 PA, PB의 끼인각 40도와 큰 호 ACB 위의 점 C가 호 AC:CB=4:7로 나뉘는 관계를 나타낸 그림이다. 풀이 확인: 작은 호 AB의 중심각 140°, 큰 호 ACB 220°, 호 AC 80°, ∠ABC = 40°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -717,7 +774,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-081",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "수직선 위쪽 줄에는 4, 5, 9, 12가 차례로, 아래쪽 줄에는 9, 13, 17, 18, 25가 차례로 점으로 표시되어 있다. 각 줄에는 값이 정해지지 않은 자료 a가 하나씩 더 있다. 풀이 단계의 결론은 (가) a≥9, (나) a≤13, 공통 범위 9≤a≤13이다.",
+    "solutionImageCaption": "두 집단의 자료를 수직선 위에 나타낸 그림이다. 자료 (가)는 4, 5, 9, 12와 값이 정해지지 않은 a로, 자료 (나)는 9, 13, 17, 18, 25와 a로 이루어져 있다. 풀이 확인: (가) a≥9, (나) a≤13, 공통 범위 9≤a≤13.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -908,7 +970,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "원 안에 육각형이 내접해 있고 꼭짓점 A, C, E의 안쪽에 각을 나타내는 부채꼴 표식이 칠해져 있다. 풀이 단계의 결론은 원에 내접하는 육각형의 교대 내각 ∠A+∠C+∠E = 360°이다.",
+    "solutionImageCaption": "원 위에 여섯 개의 점 A, B, C, D, E, F가 순서대로 놓여 내접하는 육각형을 이루고 꼭짓점 A, C, E의 내각이 표시되어 있는 그림이다. 풀이 확인: 원에 내접하는 육각형의 교대 내각 ∠A+∠C+∠E = 360°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -957,7 +1024,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "원의 지름 CB를 점 P 쪽으로 연장한 직선과 점 A에서 그은 접선이 만나고, 두 선분 AP와 AC에 같은 길이 표시가 있다. 점 A에서 접선과 현 AC 사이의 각이 x로 적혀 있다. 풀이 단계의 결론은 접선과 현 사이의 각 x = 60°이다.",
+    "solutionImageCaption": "원 O 위의 점 A에서 그은 접선과 지름 CB의 연장선이 점 P에서 만나고, 선분 AP와 선분 AC의 길이가 같다. 접선과 현 AC가 이루는 각이 x로 표시되어 있다. 풀이 확인: 접선과 현 사이의 각 x = 60°.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1006,7 +1079,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-074",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/22_풍덕중_2학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_풍덕중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "원 위에 네 꼭짓점을 가진 사각형이 있고 두 대각선이 원 안의 점 E에서 만난다. 호 BC 옆에 1/6이 적혀 있고, 점 B와 점 E의 두 각에 호 표시가, 점 C의 각에 x가 있다. 풀이 단계의 결론은 ∠ACD = 30°이다.",
+    "solutionImageCaption": "원에 내접하는 사각형의 네 꼭짓점이 A, B, C, D이고 두 대각선이 점 E에서 만난다. 호 BC가 원 둘레의 1/6임을 나타내는 호 표시와 두 각의 호 표시가 있고, 구하는 각 ACD가 x로 표시되어 있다. 풀이 확인: ∠ACD = 30°.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

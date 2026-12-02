@@ -1,0 +1,41 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "$5\\le x\\le8$에서 이차함수 $f(x)$의",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["-16", "-4", "2"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [-5.5, 8.5],
+    "viewport": [-6, 9, -24, 90],
+    "requiredPoints": [
+      { "id": "A", "x": -2, "y": 0 },
+      { "id": "B", "x": 4, "y": 0 },
+      { "id": "C", "x": 8, "y": 80 },
+      { "id": "D", "x": -5, "y": 54 }
+    ],
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "caption": "두 영점 -2, 4와 구간 5≤x≤8의 끝 x=8에서 최대 80을 확인한다. f(x)=2(x+2)(x-4)이고 f(-5)=54이다.",
+  "accessibilityDescription": "위로 열린 포물선이 x축과 -2, 4에서 만나고 오른쪽 구간의 x=8에서 함수값 80, 왼쪽 x=-5에서 54를 갖는다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "발문의 영점 -2, 4와 최고차항 a>0에서 f(x)=a(x+2)(x-4)이다. 최댓값 80으로 a=2를 얻는다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]"]
+    },
+    {
+      "id": "s2",
+      "condition": "5≤x≤8에서 a>0인 f는 증가하므로 f(8)=80이 구간 최댓값이다.",
+      "mappedTo": ["graphPlan.domain", "graphPlan.requiredPoints[2]"]
+    },
+    {
+      "id": "s3",
+      "condition": "구하려는 값은 f(-5)=2(-3)(-9)=54이다.",
+      "mappedTo": ["graphPlan.requiredPoints[3]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 q18 문제 PNG는 조건 문장 상자일 뿐 곡선을 포함하지 않는다. 새 해설 그래프는 두 근과 오른쪽 증가 구간의 끝점을 함께 보여 준다.",
+    "구간 최댓값의 위치 C(8,80)와 구하려는 함수값 D(-5,54)를 서로 다른 x 위치의 실제 곡선 위 점으로 대응시킨다."
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -28,
+      6,
+      -17,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1/4"
+        ],
+        "domain": [
+          "-26",
+          "4"
+        ],
+        "color": "BLUE",
+        "label": "y=-x/4"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "5/3",
+          "-1/6"
+        ],
+        "domain": [
+          "-26",
+          "4"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "f3",
+        "kind": "LINE",
+        "coefficients": [
+          "-12",
+          "-17/20"
+        ],
+        "domain": [
+          "-26",
+          "4"
+        ],
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "-20",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "비례 조건과 첫째 식의 교점은 (−20,5)이다. a=−17/20인 둘째 식도 이 점을 지난다.",
+  "accessibilityDescription": "세 직선이 공통점 (−20,5)에서 만나는 관계.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "비례 조건",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "-\\dfrac{1}{4}p\\right)$를 첫 번째 식 $x+6y"
+    },
+    {
+      "id": "c2",
+      "condition": "첫째 직선",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "x+6y=10$에 대입하면  \n\n\n$$\n\\begin{aligned"
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 직선",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "a = -\\dfrac{17}{20}  \n\\end{aligned}\n"
+    },
+    {
+      "id": "c4",
+      "condition": "교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$x = -20$, $y = -\\dfrac{1}{4}(-20) ="
+    }
+  ],
+  "newVisualInformation": [
+    "세 직선이 공통점 (−20,5)에서 만나는 관계."
+  ]
+}

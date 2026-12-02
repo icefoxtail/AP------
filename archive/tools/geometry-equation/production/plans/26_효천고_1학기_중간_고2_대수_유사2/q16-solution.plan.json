@@ -1,0 +1,25 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [-2, 5, 10, 40],
+    "curves": [
+      { "id": "left", "kind": "EXPRESSION", "expression": "20-2^x", "domain": ["-2", "3"], "label": "f", "color": "BLUE" },
+      { "id": "right", "kind": "EXPONENTIAL", "base": "2", "coefficients": ["1", "1", "4"], "domain": ["3", "5"], "hideLabel": true, "color": "BLUE" },
+      { "id": "twelve", "kind": "LINE", "coefficients": ["12", "0"], "domain": ["-2", "5"], "label": "y=12", "color": "WARM", "style": "DASHED" },
+      { "id": "twenty", "kind": "LINE", "coefficients": ["20", "0"], "domain": ["-2", "5"], "label": "y=20", "color": "GREEN", "style": "DASHED" }
+    ],
+    "axisTickValues": { "x": ["3"], "y": ["12", "20"] },
+    "overlays": { "points": [{ "id": "K", "x": "3", "y": "12" }] }
+  },
+  "caption": "조각함수의 두 가지는 (3,12)에서 만나며 높이 12와 20을 경계로 수평선 교점 개수가 달라진다.",
+  "accessibilityDescription": "왼쪽에서는 지수곡선이 높이 20을 향해 감소하다가 3, 12에 도달한다. 오른쪽에서는 증가하며 높이 20을 지나간다. 높이 12는 한 점, 높이 12 초과 20 미만은 두 점에서 만난다.",
+  "sourceQuote": "따라서 수평선 $y=c$와의 교점 수는",
+  "sourceConditions": [
+    { "id": "left_branch", "condition": "x≤3일 때 f(x)=20−2^x", "mappedTo": "graphPlan.curves[left]" },
+    { "id": "right_branch", "condition": "x>3일 때 f(x)=2^x+4", "mappedTo": "graphPlan.curves[right]" },
+    { "id": "cut12", "condition": "수평선 y=12는 정확히 한 교점", "mappedTo": "graphPlan.curves[twelve]" },
+    { "id": "cut20", "condition": "수평선 y=20은 한 교점", "mappedTo": "graphPlan.curves[twenty]" }
+  ],
+  "newVisualInformation": ["수평선의 높이가 12와 20을 지날 때 두 조각 그래프의 교점 개수가 어떻게 바뀌는지 보인다."]
+}

@@ -1,0 +1,265 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "1247",
+              "denominator": "1345"
+            },
+            {
+              "kind": "rational",
+              "numerator": "504",
+              "denominator": "1345"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "2494",
+              "denominator": "1345"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "5500530717",
+              "denominator": "2433138625"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2223149544",
+              "denominator": "2433138625"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "6489353084",
+              "denominator": "2433138625"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "fourEqual",
+        "count": 1,
+        "segments": [
+          "sBD",
+          "sDE",
+          "sEA",
+          "sAC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aABC",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 22,
+        "label": "22",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "caption": "B에서 22°를 이루는 두 변 위의 D,E를 지나고 BD=DE=EA=AC인 도형",
+  "accessibilityDescription": "B에서 출발하는 두 반직선 BA와 BC는 22도를 이루고, D는 BA 위, E는 BC 위에 있다. BD, DE, EA, AC 네 선분에 같은 길이 눈금이 있으며 구하는 ∠EAC 값은 쓰지 않았다.",
+  "sourceConditions": [
+    {
+      "id": "dOnBA",
+      "condition": "D는 선분 BA 위에 있다.",
+      "sourceQuote": "선분 $BA$ 위에 점 $D$가 있고",
+      "mappedTo": [
+        "mathPlan.nodes[1]",
+        "displaySegments[2]",
+        "displaySegments[3]"
+      ]
+    },
+    {
+      "id": "eOnBC",
+      "condition": "E는 선분 BC 위에 있다.",
+      "sourceQuote": "선분 $BC$ 위에 점 $E$가 있으며",
+      "mappedTo": [
+        "mathPlan.nodes[2]",
+        "displaySegments[4]",
+        "displaySegments[5]"
+      ]
+    },
+    {
+      "id": "equalFour",
+      "condition": "BD=DE=EA=AC",
+      "sourceQuote": "$\\overline{BD}=\\overline{DE}",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "displaySegments[6]",
+        "displaySegments[7]",
+        "displaySegments[8]"
+      ]
+    },
+    {
+      "id": "angleB",
+      "condition": "∠B=22°",
+      "sourceQuote": "$\\angle B=22^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "선분 BA·BC 위의 D와 E의 순서 및 BD=DE=EA=AC의 네 길이 등식 관계를 실제 선분·동일 눈금으로 표시한다.",
+    "문제축에서는 주어진 22°만 각 호로 보여 주고 구하는 ∠EAC의 크기를 미리 공개하지 않는다."
+  ]
+}

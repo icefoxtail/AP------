@@ -1,0 +1,70 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "yKind": "RELATIVE",
+    "series": [
+      {
+        "name": "학교 A",
+        "relativeFrequencies": [
+          "0.12",
+          "0.28",
+          "0.32",
+          "0.18",
+          "0.10"
+        ]
+      },
+      {
+        "name": "학교 B",
+        "relativeFrequencies": [
+          "0.08",
+          "0.16",
+          "0.24",
+          "0.32",
+          "0.20"
+        ]
+      }
+    ],
+    "highlightPoints": [
+      {
+        "series": 1,
+        "class": 3,
+        "tone": 2,
+        "showValue": true
+      },
+      {
+        "series": 0,
+        "class": 1,
+        "tone": 1,
+        "showValue": true
+      },
+      {
+        "series": 1,
+        "class": 1,
+        "tone": 1,
+        "showValue": true
+      }
+    ],
+    "grid": true,
+    "xTitle": "시간(분)",
+    "yTitle": "상대도수"
+  },
+  "caption": "학교 B의 40~50분(0.32)과 두 학교의 20~30분(0.28, 0.16) 상대도수를 강조한 그림",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "highlighting class 40~50 for B (0.32) and 20~30 for A (0.28), B (0.16)"
+    }
+  ],
+  "newVisualInformation": [
+    "총학생수 역산 지점과 비교 계급 지점 강조"
+  ]
+}

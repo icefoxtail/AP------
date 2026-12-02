@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -10,
+      160,
+      -10,
+      470
+    ],
+    "curves": [
+      {
+        "id": "fragrance",
+        "kind": "LINE",
+        "coefficients": [
+          "450",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "150"
+        ],
+        "label": "y=-2x+450",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "15",
+        "25",
+        "150"
+      ],
+      "y": [
+        "150",
+        "400",
+        "420"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "target",
+          "slope": "0",
+          "intercept": "150",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "15",
+          "y": "420",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "25",
+          "y": "400",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "150",
+          "y": "150",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "15일 420mL와 25일 400mL에서 하루 2mL 감소, 150mL에 150일",
+  "accessibilityDescription": "주어진 (15,420), (25,400)을 지나는 감소 직선과 수평선 y=150이 만나는 점 (150,150)을 보인다.",
+  "sourceConditions": [
+    {
+      "id": "data1",
+      "condition": "15일 후 양은 420mL이다.",
+      "sourceQuote": "[서술형 2] 방향제의 양이 일정한 속력으로 줄어들어 개봉한 지",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "data2",
+      "condition": "25일 후 양은 400mL이다.",
+      "sourceQuote": "[서술형 2] 방향제의 양이 일정한 속력으로 줄어들어 개봉한 지",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "line",
+      "condition": "일차함수는 y=-2x+450이다.",
+      "sourceQuote": "[서술형 2] 방향제의 양이 일정한 속력으로 줄어들어 개봉한 지",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "target",
+      "condition": "150mL인 날은 150일이다.",
+      "sourceQuote": "[서술형 2] 방향제의 양이 일정한 속력으로 줄어들어 개봉한 지",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 관측값에서 도출한 감소 직선을 그리고 목표 y=150 수평선과 교점 (150,150)을 실제 보조선·점으로 보인다."
+  ]
+}

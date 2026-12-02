@@ -786,7 +786,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선의 최고점 V는 (2,6)에 있으며 그 오른쪽에서 감소한다.",
+    "solutionImageCaption": "감소 구간 x>2인 포물선의 축은 x=2이고 꼭짓점은 (2,6)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

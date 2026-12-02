@@ -816,7 +816,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "직사각형 ABCD의 대각선 AC 위에 수선의 발 H를 더하여 EH와 BE의 길이 4 및 두 직각을 표시하고, 삼각형 AEC의 넓이 30을 강조한다.",
+    "solutionImageCaption": "각의 이등분선 AE 위 E에서 대각선 AC에 내린 수선 EH를 보이면 BE=EH=4이고 삼각형 AEC의 넓이는 30cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -1179,6 +1184,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_동산중_2학기_중간_중2_유사/q25-solution.svg",
+    "solutionImageAlt": "사다리꼴 ABCE의 윗변 AE와 아래쪽 CD에 같은 길이 표시가 있고, 교점 F에서 생긴 두 합동삼각형을 색으로 구분하며, A에서 BD에 내린 높이 AG는 6이고 BD는 9이다.",
+    "solutionImageCaption": "AE∥BD와 AE=CD로 두 삼각형 AEF, DCF가 합동이고 이를 교환하면 사다리꼴 ABCE의 넓이가 삼각형 ABD의 넓이 27cm²와 같다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중2_유사/q25-solution.plan.json"
   }
 ];

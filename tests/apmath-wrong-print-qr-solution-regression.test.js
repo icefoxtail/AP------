@@ -49,7 +49,7 @@ function loadEngineExports() {
         }
     };
 
-    return new Function(script)();
+    return new Function('APRenderText', script)(require('../archive/render-text.js'));
 }
 
 const E = loadEngineExports();

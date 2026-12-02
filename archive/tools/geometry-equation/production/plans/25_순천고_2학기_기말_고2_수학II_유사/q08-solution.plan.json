@@ -1,6 +1,6 @@
 {
   "capability": "piecewise-polynomial-spike-v1",
-  "sourceQuote": "$f(x)=3x^2-6x=3x(x-2)$이므로",
+  "sourceQuote": "함수 $f(x)=3x^2-6x$에 대해 $\\displaystyle\\i",
   "caption": "y=3x²−6x는 x=0에서 부호가 바뀌므로 [−1,0], [0,2]의 두 부분의 넓이를 따로 칠해 더한다.",
   "graphPlan": {
     "family": "piecewise-polynomial",
@@ -78,7 +78,11 @@
     {
       "id": "c1",
       "condition": "함수 $f(x)=3x^2-6x$에 대해 $\\displaystyle\\int_{-1}^{2}|f(x)|dx$의 값은? [3.7점]",
-      "mappedTo": "graphPlan"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.regions",
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [

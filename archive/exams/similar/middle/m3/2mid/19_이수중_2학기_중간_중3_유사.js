@@ -354,11 +354,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중3_유사/q08-problem.plan.json",
     "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q08-solution.svg",
     "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 8번 해설 그림. 빗변 9, 직각변 √56와 x",
     "solutionImageCaption": "빗변 9, 직각변 √56와 x",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_이수중_2학기_중간_중3_유사/q8-problem.svg",
+    "imageAlt": "19_이수중_2학기_중간_중3_유사 8번 문제 그림. 빗변 9, 직각변 √56와 x",
+    "imageCaption": "빗변 9, 직각변 √56와 x",
+    "imageSize": "full"
   },
   {
     "id": 9,
@@ -646,11 +650,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/19_이수중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_중간_중3_유사/q14-problem.plan.json",
     "solutionImage": "assets/images/19_이수중_2학기_중간_중3_유사/q14-solution.svg",
     "solutionImageAlt": "해설 그림: 19_이수중_2학기_중간_중3_유사 14번 해설 그림. 빗변 12, 예각 60°와 두 미지 직각변",
     "solutionImageCaption": "빗변 12, 예각 60°와 두 미지 직각변",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/19_이수중_2학기_중간_중3_유사/q14-problem.svg",
+    "imageAlt": "19_이수중_2학기_중간_중3_유사 14번 문제 그림. 빗변 12, 예각 60°와 두 미지 직각변",
+    "imageCaption": "빗변 12, 예각 60°와 두 미지 직각변",
+    "imageSize": "full"
   },
   {
     "id": 15,

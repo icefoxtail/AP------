@@ -1,0 +1,12 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"problem",
+  "graphPlan":{"family":"multi-curve","viewport":[-6,3,-2,23],
+    "curves":[{"id":"f","kind":"Y_OF_X","coefficients":["12","12","3"],"domain":["-9/2","1/2"],"label":"y=a(x-p)^2"}],
+    "axisTickValues":{"x":["-2"],"y":["12"]},
+    "overlays":{"points":[{"id":"V","x":"-2","y":"0","coordinates":false},{"id":"I","x":"0","y":"12","coordinates":false}]}},
+  "caption":"문제: 꼭짓점과 y절편을 눈금으로 읽을 수 있는 포물선이며 a와 p의 값은 적지 않는다.",
+  "accessibilityDescription":"x축 위의 왼쪽 꼭짓점을 지나고 y축 위쪽에서 다시 y축을 지나는 포물선이다.",
+  "sourceQuote":"다음 그림과 같은 이차함수 $y = a(x - p)^2$의 그래프에서",
+  "sourceConditions":[{"id":"legacy","condition":"레거시 q12 plan의 꼭짓점 (-2,0)과 y절편 (0,12); 실제 학생용 현행 JS에는 그림 연결 없음","mappedTo":["graphPlan.curves[0]","graphPlan.axisTickValues","graphPlan.overlays.points"]}],
+  "newVisualInformation":["문제 그림의 두 주어진 위치를 답 계수 없이 표시"]
+}

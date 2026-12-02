@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -5,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=x-2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1/2",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=x-1/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-1/2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "교점이 없는 두 평행선",
+  "accessibilityDescription": "x-y=2와 2x-2y=1을 y에 대해 정리하면 같은 기울기 1과 서로 다른 절편을 얻는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 식의 계수와 다른 상수",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ],
+      "sourceQuote": "2x-2y=4$이고 둘째 식은 $2x-2y=1$이다.  \n$x"
+    },
+    {
+      "id": "c2",
+      "condition": "해가 없음",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "계수의 비는 같지만 상수항의 비가 다르므로 해가 없다."
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선이 만나지 않는 이유를 개형으로 보여 준다."
+  ]
+}

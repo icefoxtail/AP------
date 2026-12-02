@@ -1,0 +1,42 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-7"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"7"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"-6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"-6"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"6"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"5"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "displayPoints":["A","B","C","D","E","F","H"],
+  "hiddenPointNames":["E","F","H"],
+  "hiddenPointStyle":"NONE",
+  "displaySegments":[
+    {"id":"sAD","refs":["A","D"],"dashed":true},
+    {"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},
+    {"id":"sAE","refs":["A","E"]},{"id":"sEF","refs":["E","F"]},{"id":"sFD","refs":["F","D"]},
+    {"id":"sCH","refs":["C","H"],"dashed":true}
+  ],
+  "planeMarks":{
+    "dimensions":[
+      {"id":"d14","from":"A","to":"D","label":"14","unit":"cm","side":"ABOVE","style":"CURVE"},
+      {"id":"d10","from":"B","to":"C","label":"10","unit":"cm","side":"BELOW","style":"CURVE"},
+      {"id":"d6","from":"C","to":"H","label":"6","unit":"cm","side":"RIGHT","style":"CURVE"}
+    ],
+    "parallels":[{"id":"p1","count":1,"segments":["sBC","sAD","sEF"]}]
+  },
+  "coordinateCanvas":{"width":590,"height":465},
+  "caption":"원본의 한 변 AD를 축으로 잡는 예시다. 축 양쪽에 합동인 사다리꼴 두 개가 생겨 면적은 72×2=144cm²이다.",
+  "sourceQuote":"회전축을 포함하는 평면으로 자른 단면의 넓이를 구한 것은?",
+  "sourceConditions":[
+    {"id":"bases","condition":"사다리꼴 AD=14cm, BC=10cm, 높이 6cm","mappedTo":["sAD","sBC","sCH","d14","d10","d6"]},
+    {"id":"rotation","condition":"한 변 AD를 회전축으로 삼은 경우 축 위아래 사다리꼴 두 개가 거울 대칭","mappedTo":["sAB","sBC","sCD","sAE","sEF","sFD"]},
+    {"id":"area","condition":"사다리꼴 한 개 72cm², 축 단면 합계 144cm²","mappedTo":["sAD","sBC","sEF"]}
+  ],
+  "newVisualInformation":["회전축 양쪽에 같은 면적의 사다리꼴이 생기는 이유를 정확한 선분과 길이 표식으로 보여 준다."]
+}

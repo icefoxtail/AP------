@@ -1098,7 +1098,12 @@ window.questionBank = [
       "transcriptionStatus": "SOURCE_ONLY_300DPI_VISUALLY_REVIEWED"
     },
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/21_효천고_1학기_중간_고1_기출/q12-solution.svg",
+    "solutionImageAlt": "원기둥의 원형 밑면 중심에서 테두리까지의 반지름 r과 아래 밑면에서 위 밑면까지의 높이 h가 서로 다른 치수선으로 표시된다. 해설의 부피는 πr²h이고 겉넓이는 2πr(r+h)이다.",
+    "solutionImageCaption": "해설에서 부피를 π(x+2)²(x+5)로 인수분해하므로 r=x+2, h=x+5이다. r은 밑면의 반지름, h는 두 밑면 사이의 높이를 가리킨다. 도형의 수치 비율(3:6)은 위치를 보이기 위한 예시이며 특정 x 값을 주장하지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_효천고_1학기_중간_고1_기출/q12-solution.plan.json"
   },
   {
     "id": 13,

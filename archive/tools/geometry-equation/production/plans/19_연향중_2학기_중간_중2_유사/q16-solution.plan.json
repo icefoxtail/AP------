@@ -1,0 +1,23 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"8"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints":["A","B","C","D"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAD","refs":["A","D"]},{"id":"sDB","refs":["D","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sCB","refs":["C","B"]},{"id":"sCD","refs":["C","D"]}],
+  "rightAngles":[{"id":"rC","refs":["A","C","B"]},{"id":"rD","refs":["A","D","C"]}],
+  "planeMarks":{"expressionLabels":[{"id":"labAD","ownerSegment":"sAD","text":"4","factRole":"GIVEN"},{"id":"labCD","ownerSegment":"sCD","text":"8","factRole":"GIVEN"},{"id":"labDB","ownerSegment":"sDB","text":"16","factRole":"DERIVED_INTERMEDIATE"}]},
+  "coordinateCanvas":{"width":620,"height":480},
+  "caption":"빗변의 수선발 D에서 닮음으로 CD²=AD×DB, 즉 64=4×DB이므로 DB=16, AB=4+16=20이다.",
+  "accessibilityDescription":"직각삼각형 ABC에서 빗변 AB 위의 D로 내린 높이 CD가 8이고, AD는 4, 닮음으로 구한 DB는 16이다. C와 D의 직각을 표시한다.",
+  "sourceQuote":"\\overline{DB} = 16\\text{ cm}$",
+  "sourceConditions":[{"id":"c1","condition":"∠ACB=90°","mappedTo":"rightAngles[0]"},{"id":"c2","condition":"CD⊥AB","mappedTo":"rightAngles[1]"},{"id":"c3","condition":"AD=4","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"c4","condition":"CD=8","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"c5","condition":"DB=16 (닮음 계산)","mappedTo":"planeMarks.expressionLabels[2]"}],
+  "newVisualInformation":["C에서 빗변으로 내린 높이 CD와 두 직각이 세 닮은 삼각형을 형성하는 모습을 표시한다.","CD²=AD×DB에서 얻은 DB=16을 AD=4 옆에 표시해 AB=20의 분할을 보여 준다."]
+}

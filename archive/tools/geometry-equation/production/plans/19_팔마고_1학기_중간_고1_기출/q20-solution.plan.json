@@ -1,0 +1,43 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "실수부 조건",
+        "pieces": [
+          { "lo": { "value": "0", "state": "OPEN" }, "hi": null }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "허수부 0 후보",
+        "within": 1,
+        "points": [
+          { "id": "A", "value": "-2-2*sqrt(2)", "hideName": true, "showValue": true },
+          { "id": "B", "value": "-2+2*sqrt(2)", "hideName": true, "showValue": true }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "두 후보와 음의 실수 조건" },
+  "caption": "허수부가 0이면 k=-2±2√2이다. 이때 실수부는 -4k이므로 음의 실수가 되려면 k>0이다. 따라서 -2-2√2는 제외하고 -2+2√2만 채택한다.",
+  "accessibilityDescription": "첫 줄은 0을 포함하지 않는 양의 k 범위이다. 둘째 줄의 두 후보 가운데 음수인 마이너스 2 마이너스 2루트2는 제외 표시, 양수인 마이너스 2 플러스 2루트2는 범위 안 표시이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "허수부 (-k²-4k+4)/2=0에서 k²+4k-4=0이므로 두 후보는 -2-2√2와 -2+2√2이다.",
+      "mappedTo": ["numberLine.rows[1].points[0].value", "numberLine.rows[1].points[1].value"]
+    },
+    {
+      "id": "s2",
+      "condition": "허수부 0인 후보에서는 실수부 (k²-4k-4)/2=-4k이고, 음의 실수라는 조건은 k>0에 정확히 대응한다.",
+      "mappedTo": ["numberLine.variable", "numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi", "numberLine.rows[1].within"]
+    }
+  ],
+  "newVisualInformation": [
+    "허수부를 0으로 만드는 두 무리수 후보의 수직선 위치와 실수부를 음수로 만드는 열린 양의 범위를 분리해 보여 준다.",
+    "POINTS within 판정을 사용해 음수 후보에는 제외 표시를, 양수 후보에는 범위 안 표시를 자동 부여하여 최종 선택 이유를 확인한다."
+  ]
+}

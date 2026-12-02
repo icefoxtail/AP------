@@ -1,0 +1,55 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "axisVariable": "k",
+    "coefficients": [
+      "3",
+      "-6",
+      "-1"
+    ],
+    "domain": [
+      -7,
+      1
+    ],
+    "viewport": [
+      -7,
+      1,
+      -4,
+      14
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -3,
+        "y": 12
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "figureRole": "solution",
+  "caption": "m=−(k+3)²+12의 그래프에서 꼭짓점은 k=−3, m=12이다.",
+  "accessibilityDescription": "가로축 변수 k와 세로축 최솟값 m에 대하여 아래로 열린 포물선의 꼭짓점 (-3,12).",
+  "sourceQuote": "이차함수 $y = x^2 + 2kx - 6k + 3$의 최",
+  "sourceConditions": [
+    {
+      "id": "minimum",
+      "condition": "x에 대한 최소값 m=−k²−6k+3",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "top",
+      "condition": "m의 최댓값은 k=−3에서 12이다.",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "매개변수 k에 따른 최소값 m의 포물선 관계"
+  ]
+}

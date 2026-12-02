@@ -1,0 +1,73 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "2",
+          "2",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "-2",
+          "-4",
+          "-1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "-1",
+        "y": "1"
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "functionName": "f",
+    "requiredPoints": [
+      {
+        "id": "P",
+        "x": -1,
+        "y": 1
+      }
+    ],
+    "sampleNote": "a=2, b=-4",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "sourceQuote": "실제로 두 치역이 $y>1$과 $y\\le1$로",
+  "caption": "a=2, b=-4일 때 왼쪽 조각의 치역은 y>1, 오른쪽은 y≤1이고 연결점 (-1,1)에서 전체 치역이 이어진다.",
+  "accessibilityDescription": "왼쪽은 x²+2x+2, 오른쪽은 -x²-4x-2인 감소 그래프이며 왼쪽 포물선의 꼭짓점은 연결점 (-1,1)이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=2인 왼쪽 조각",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.sampleNote"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "b=-4인 오른쪽 조각",
+      "mappedTo": "graphPlan.pieces.1.coefficients"
+    },
+    {
+      "id": "c3",
+      "condition": "경계값 1, x=-1은 오른쪽 조각에 속함",
+      "mappedTo": [
+        "graphPlan.breakpoints.0",
+        "graphPlan.requiredPoints.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최대 a+b=-2가 실제로 성립하는 경계에서 조각의 연결 및 왼쪽 꼭짓점을 나타낸다."
+  ]
+}

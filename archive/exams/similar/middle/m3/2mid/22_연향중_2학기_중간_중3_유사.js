@@ -46,7 +46,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q1-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 변 AC 옆의 17, 변 AB 옆의 15, 변 BC 옆의 8, 꼭짓점 B의 직각 표시가 보인다.",
+    "solutionImageCaption": "세 변의 길이가 17, 15, 8인 직각삼각형 ABC 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -138,7 +143,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q03-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q3-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 꼭짓점 A에 직각 표시가 있고, 변 AB에 12, 변 AC에 5, 변 BC에 13이 적혀 있다. 빗변 BC 위의 점 H에서 AH가 수직으로 만나며, 각 CAH에 x가 적혀 있다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 변 AB가 12, 변 AC가 5, 변 BC가 13이고, 점 A에서 빗변 BC에 내린 수선 AH가 그려진 그림. 각 CAH는 x로 표시되어 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q03-solution.plan.json"
   },
   {
     "id": 4,
@@ -322,7 +332,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "빗변 AC=8, 각 A=35°인 직각삼각형. sin35°=0.57, cos35°=0.82는 원문의 근삿값이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -370,7 +385,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "부러진 나무의 남은 수직 부분과 기울어진 윗부분이 보이고, 기울어진 부분이 지면과 만나는 곳에 30도 각 표시가 있다. 밑동에서 꼭대기가 닿은 지점까지 12미터가 적혀 있다.",
+    "solutionImageCaption": "지면에 수직으로 서 있던 나무가 부러져 꼭대기가 지면과 30도의 각을 이루고, 밑동에서 꼭대기가 닿은 지점까지의 수평 거리가 12미터인 그림. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -419,7 +439,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 변 AB에 14가 적혀 있고, 꼭짓점 B에 105도, 꼭짓점 C에 45도의 각 표시가 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 변 AB의 길이가 14이고 각 B가 105도, 각 C가 45도인 그림. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -467,7 +492,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "지면 위의 두 지점 B와 C 사이에 8미터가 적혀 있고, B에서 꼭대기 A를 보는 각은 60도, C에서 보는 각은 45도이다. 탑의 꼭대기에서 지면으로 수선이 내려져 있다.",
+    "solutionImageCaption": "두 지점 B와 C가 8미터 떨어져 있고, B에서 탑의 꼭대기 A를 올려다본 각이 60도, C에서 올려다본 각이 45도인 그림. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -515,7 +545,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "두 변 AB와 AC의 길이가 각각 10 cm, 두 밑각이 75°인 이등변삼각형.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -563,7 +598,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "평행사변형 ABCD가 있고 변 BC의 중점 M이 표시되어 있으며, 대각선 AC와 선분 AM이 그려져 있다. 변 AB 옆에 6 cm, 변 AD 옆에 8 cm, 꼭짓점 D의 각에 60이 적혀 있다.",
+    "solutionImageCaption": "평행사변형 ABCD에서 변 BC의 중점 M을 잡고 대각선 AC와 선분 AM을 함께 그린 그림이다. 변 AB가 6 cm, 변 AD가 8 cm, 각 D가 60도로 주어져 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -607,7 +647,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "원의 중심 O는 현 AB의 수직이등분선 위에 있으며 수선의 발 M은 현의 중점이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -653,7 +698,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원의 중심에서 아래쪽 현에 수선을 내린 그림으로, 수선의 발에 직각 표시가 있고 수선 옆에 8 cm, 현 아래에 30 cm, 반지름 옆에 x cm가 적혀 있다.",
+    "solutionImageCaption": "원 O의 현 AB에 중심 O에서 내린 수선의 발이 M이고, OM=8 cm, AB=30 cm, 반지름 OA의 길이가 x cm로 표시되어 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -699,7 +749,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원 위의 세 점 A, B, C를 이은 삼각형이 있고, 아래쪽 꼭짓점 B에 65도의 각 표시가 있다. 원의 중심 O가 표시되어 있다.",
+    "solutionImageCaption": "원 O에 삼각형 ABC가 내접하고 있고, 꼭짓점 B의 각이 65도로 표시되어 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -747,7 +802,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "CONDITION",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "점과 선분, 각도와 길이 표식을 통해 주어진 기하 관계를 확인할 수 있다.",
+    "solutionImageCaption": "원 O의 두 같은 길이 현 AB와 CD, 중심에서 내린 수선 OM, ON을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -795,7 +855,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 안에 원 O가 내접해 있고 원 O가 세 변에 접한다. 변 AB 위에 점 D, 변 BC 위에 점 E가 있으며 선분 DE가 원 O에 접한다. 세 변의 길이 8 cm, 5 cm, 7 cm가 표시되어 있다.",
+    "solutionImageCaption": "삼각형 ABC의 내접원 O가 세 변에 접하고, 변 AB 위의 점 D와 변 BC 위의 점 E를 잇는 직선 DE가 원 O에 접하는 그림이다. 세 변의 길이는 각각 8 cm, 5 cm, 7 cm로 주어져 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -841,7 +906,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "원 O의 외부에 점 P가 있고, P에서 원에 그은 두 접선이 점 A와 B에서 원에 닿는다. 선분 PA, PB, 현 AB, 반지름 OA가 그려져 있으며 PA는 12 cm, OA는 5 cm로 표시되어 있다.",
+    "solutionImageCaption": "원 O의 외부 점 P에서 그은 두 접선 PA, PB와 두 접점 A, B를 잇는 현 AB를 나타낸 그림이다. 선분 PA와 반지름 OA의 길이는 각각 12 cm, 5 cm로 주어져 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -927,7 +997,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 꼭짓점 B에서의 내각은 30도이다. 변 AB의 길이는 6 센티미터, 밑변 BC의 길이는 8루트3 센티미터로 표시되어 있다.",
+    "solutionImageCaption": "변 AB의 길이가 6 센티미터, 변 BC의 길이가 8루트3 센티미터이고 각 B가 30도인 삼각형 ABC를 나타낸 그림이다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -969,6 +1044,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/22_연향중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "각 A가 직각인 삼각형 ABC 안에 원 O가 내접해 있다. 원과 세 변의 접점 D, E, F가 표시되어 있고, 변 BC가 점 E에 의해 나뉘며 BE는 4 cm, CE는 6 cm로 적혀 있다.",
+    "solutionImageCaption": "직각삼각형 ABC의 내접원 O가 세 변과 만나는 점을 D, E, F로 나타낸 그림이다. 변 BC 위의 점 E에 대하여 BE와 CE의 길이가 각각 4 cm, 6 cm로 주어져 있다. 해설에서는 주어진 도형의 관계를 활용한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_연향중_2학기_중간_중3_유사/q21-solution.plan.json"
   }
 ];

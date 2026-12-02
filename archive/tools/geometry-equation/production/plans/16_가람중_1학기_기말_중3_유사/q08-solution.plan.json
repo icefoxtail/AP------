@@ -1,0 +1,9 @@
+{
+  "capability":"polynomial-spike-v1",
+  "graphPlan":{"family":"polynomial","coefficients":["-9","-20","-5"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[-5,1],"viewport":[-6,2,-12,13],"requiredPoints":[{"id":"V","x":-2,"y":11}],"axisTickValues":{"x":[-2],"y":[11]}},
+  "caption":"y=-5(x+2)²+11의 최고점은 (-2,11)이고 최솟값은 없다.",
+  "accessibilityDescription":"위로 볼록한 포물선이 점 (-2,11)에서 가장 높고 양쪽으로 내려간다.",
+  "sourceQuote":"최댓값과 최솟값을 아래 <보기>에서 모두 고른 것은?",
+  "sourceConditions":[{"id":"curve","condition":"y=-5(x+2)²+11","mappedTo":["graphPlan.coefficients"]},{"id":"vertex","condition":"최댓값 11, x=-2","mappedTo":["graphPlan.requiredPoints[0]"]}],
+  "newVisualInformation":["최댓값의 존재와 아래로 무한히 이어지는 두 가지를 표시한다."]
+}

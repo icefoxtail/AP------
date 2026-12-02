@@ -45,11 +45,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_풍덕중_2학기_중간_중3_유사_plans/q01-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_중간_중3_유사/q01-problem.plan.json",
     "solutionImage": "assets/images/22_풍덕중_2학기_중간_중3_유사/q01-solution.svg",
     "solutionImageAlt": "해설 그림: 직각삼각형 ABC에서 ∠B=90°, AB=12, BC=5, AC=13이다.",
     "solutionImageCaption": "풍덕중 1번 해설: 직각삼각형 ABC에서 ∠B=90°, AB=12, BC=5, AC=13이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_풍덕중_2학기_중간_중3_유사/q1-problem.svg",
+    "imageAlt": "직각삼각형 ABC에서 ∠B=90°, AB=12, BC=5, AC=13이다.",
+    "imageCaption": "풍덕중 1번 문제: 직각삼각형 ABC에서 ∠B=90°, AB=12, BC=5, AC=13이다.",
+    "imageSize": "full"
   },
   {
     "id": 2,

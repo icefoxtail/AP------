@@ -1,0 +1,22 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"14"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"12"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["A","B","C","H"],"hiddenPointNames":["A","B","C","H"],"hiddenPointStyle":"NONE",
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sBC","refs":["B","C"]},{"id":"sAH","refs":["A","H"],"dashed":true}],
+  "planeMarks":{"dimensions":[{"id":"base12","from":"B","to":"C","label":"12","unit":"cm","style":"CURVE","side":"BELOW"},{"id":"height14","from":"A","to":"H","label":"14","unit":"cm","style":"CURVE","side":"RIGHT"}]},
+  "coordinateCanvas":{"width":490,"height":450},
+  "caption":"정사각뿔의 옆면 한 개만 펼친 이등변삼각형이다. 삼각형 밑변은 12cm, 높이는 14cm이며 이런 옆면이 네 개 있다.",
+  "accessibilityDescription":"정사각뿔 옆면을 나타낸 이등변삼각형의 밑변에 12센티미터, 꼭짓점에서 밑변으로 내린 점선 높이에 14센티미터가 표시되어 있다.",
+  "sourceQuote":"옆면은 높이가 $14\\,\\mathrm{cm}$인 이등변삼각형인 정사각뿔",
+  "sourceConditions":[
+    {"id":"base","condition":"옆면 한 개 밑변 길이 12cm","mappedTo":["sBC","base12"]},
+    {"id":"slant-height","condition":"옆면의 삼각형 높이 14cm","mappedTo":["sAH","height14"]},
+    {"id":"four-faces","condition":"정사각뿔에는 같은 옆면 4개가 있음; 도식은 한 개 대표","mappedTo":["sAB","sAC"]}
+  ],
+  "newVisualInformation":["정사각뿔의 수직 높이가 아닌 옆면 삼각형의 높이 14cm를 넓이 계산에 사용한다는 것을 분명히 한다."]
+}

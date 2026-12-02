@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      4,
+      -6,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "1"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=x+6",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "9/2",
+          "1/4"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=x/4+9/2",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "3"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=3x+10",
+        "color": "GREEN"
+      },
+      {
+        "id": "k",
+        "kind": "LINE",
+        "coefficients": [
+          "4/3",
+          "-4/3"
+        ],
+        "domain": [
+          "-5",
+          "4"
+        ],
+        "label": "y=-4x/3+4/3",
+        "color": "ROSE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "네 직선의 공통 교점",
+  "accessibilityDescription": "a=-4,b=3일 때 네 직선 모두 (-2,4)를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 주어진 직선과 공통해",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[3]",
+        "graphPlan.overlays.points[0]"
+      ],
+      "sourceQuote": "공통해는 $(-2, 4)$이다.  \n$x+ay=-18$에 $("
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 직선의 확정 계수",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "-2+4a=-18 \\implies 4a=-16 \\implies"
+    },
+    {
+      "id": "c3",
+      "condition": "셋째 직선의 확정 계수",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "-2b-4=-10 \\implies -2b=-6 \\implies"
+    }
+  ],
+  "newVisualInformation": [
+    "네 방정식의 공통해를 하나의 교점으로 표시한다."
+  ]
+}

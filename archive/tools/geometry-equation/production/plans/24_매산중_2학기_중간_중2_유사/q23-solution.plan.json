@@ -1,0 +1,495 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "① 두 대각선의 길이"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "O",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "A",
+                "C"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "O"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dAO",
+              "from": "A",
+              "to": "O",
+              "label": "12",
+              "unit": "cm",
+              "style": "BAR",
+              "factRole": "GIVEN",
+              "side": "LEFT"
+            },
+            {
+              "id": "dBO",
+              "from": "B",
+              "to": "O",
+              "label": "7",
+              "unit": "cm",
+              "style": "BAR",
+              "factRole": "GIVEN",
+              "side": "BELOW"
+            },
+            {
+              "id": "dAC",
+              "from": "A",
+              "to": "C",
+              "label": "24",
+              "unit": "cm",
+              "style": "BAR",
+              "factRole": "CONCLUSION",
+              "side": "RIGHT"
+            },
+            {
+              "id": "dBD",
+              "from": "B",
+              "to": "D",
+              "label": "14",
+              "unit": "cm",
+              "style": "BAR",
+              "factRole": "CONCLUSION",
+              "side": "ABOVE"
+            }
+          ]
+        },
+        "rightAngles": [
+          {
+            "id": "rAOB",
+            "refs": [
+              "A",
+              "O",
+              "B"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "② 같은 높이의 두 삼각형"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "P"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          },
+          {
+            "id": "sDP",
+            "refs": [
+              "D",
+              "P"
+            ],
+            "emphasis": "ACCENT"
+          },
+          {
+            "id": "sBP",
+            "refs": [
+              "B",
+              "P"
+            ],
+            "emphasis": "BOLD"
+          },
+          {
+            "id": "sPC",
+            "refs": [
+              "P",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [],
+          "regions": [
+            {
+              "id": "rDBP",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "polygon": [
+                    "D",
+                    "B",
+                    "P"
+                  ]
+                }
+              ],
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "rDPC",
+              "fill": "MEDIUM",
+              "shapes": [
+                {
+                  "polygon": [
+                    "D",
+                    "P",
+                    "C"
+                  ]
+                }
+              ],
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        }
+      }
+    }
+  ],
+  "caption": "마름모의 대각선 넓이 공식과 같은 높이를 가진 두 삼각형의 넓이비를 확인한다.",
+  "accessibilityDescription": "첫째 패널은 대각선 교점 O에서 직각을 이루는 마름모와 두 대각선 길이를, 둘째 패널은 변 BC의 점 P를 지나며 삼각형 DBP를 강조한 마름모를 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "p1half",
+      "condition": "AO=12cm, BO=7cm에서 AC=24cm, BD=14cm를 확인한다.",
+      "sourceQuote": "$\\overline{AC}=2\\times 12=24\\text{ cm}$",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.dimensions[2]",
+        "panels[0].plan.planeMarks.dimensions[3]"
+      ]
+    },
+    {
+      "id": "p2ratio",
+      "condition": "BP:PC=3:2인 점 P에서 높이가 같은 두 삼각형 DBP와 DPC의 넓이비가 3:2이다.",
+      "sourceQuote": "$\\overline{BP}:\\overline{PC}=3:2$",
+      "mappedTo": [
+        "panels[1].plan.mathPlan.nodes[4]",
+        "panels[1].plan.displaySegments[6]"
+      ]
+    },
+    {
+      "id": "p2area",
+      "condition": "마름모 전체 넓이 140cm²의 절반인 삼각형 DBC 넓이 70cm²에서 3/5을 취해 삼각형 DBP는 42cm²이다.",
+      "sourceQuote": "$\\triangle DBP=70\\times\\dfrac{3}{3+2}",
+      "mappedTo": [
+        "panels[1].plan.planeMarks.regions[0]",
+        "panels[1].plan.planeMarks.regions[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 패널에서 AO와 BO를 합한 전체 두 대각선 길이 24cm와 14cm를 계산된 치수 호로 더한다.",
+    "둘째 패널에서 삼각형 DBP와 DPC를 별도 면적 영역으로 구분하고 BP:PC=3:2의 실제 내분 위치를 보여 같은 높이의 두 삼각형 넓이비를 설명한다."
+  ]
+}

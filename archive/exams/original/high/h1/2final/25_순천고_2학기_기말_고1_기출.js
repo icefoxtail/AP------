@@ -678,7 +678,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-07-FUNCTION_COMPOSITION",
     "subUnit": "합성함수",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_순천고_2학기_기말_고1_기출/q22-solution.svg",
+    "solutionImageAlt": "x가 -3보다 작으면 y=x+4, -3 이상 -1 미만이면 y=2x+7, -1 이상이면 y=4x+9인 연속 조각별 직선 그래프다. 두 꺾임점은 (-3,1)과 (-1,5)이다.",
+    "solutionImageCaption": "합성함수 f(f(x))는 x=-3과 x=-1에서 꺾이며 세 구간 모두 이어진다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_2학기_기말_고1_기출/q22-solution.plan.json"
   },
   {
     "id": 23,

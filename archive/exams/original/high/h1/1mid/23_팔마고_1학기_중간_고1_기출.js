@@ -898,6 +898,11 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "level": "중",
     "layoutTag": "subjective-2up",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/23_팔마고_1학기_중간_고1_기출/q22-solution.svg",
+    "solutionImageAlt": "삼각형의 세 변이 같은 길이가 되어 정삼각형이 되며 세 변에 같은 길이 눈금을 표시한 해설 그림이다.",
+    "solutionImageCaption": "세제곱의 합 조건에서 세 변의 길이가 같아진 정삼각형을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_팔마고_1학기_중간_고1_기출/q22-solution.plan.json"
   }
 ];

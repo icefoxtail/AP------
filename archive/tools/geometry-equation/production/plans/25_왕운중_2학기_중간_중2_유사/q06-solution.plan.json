@@ -1,0 +1,112 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -6,
+      7
+    ],
+    "curves": [
+      {
+        "id": "upper",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "6/5"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=6*x/5+2",
+        "color": "BLUE"
+      },
+      {
+        "id": "lower",
+        "kind": "LINE",
+        "coefficients": [
+          "-2/5",
+          "6/5"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=6*x/5-2/5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "U",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "L",
+          "x": "0",
+          "y": "-2/5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "shift",
+          "from": "L",
+          "to": "U"
+        }
+      ]
+    }
+  },
+  "caption": "기울기 6/5인 평행한 두 직선과 위쪽으로 12/5 이동",
+  "accessibilityDescription": "두 직선의 기울기가 모두 6/5이다. 한 직선의 y절편 -2/5에서 다른 직선의 y절편 2까지 세로 차이는 12/5이며 위쪽으로 이동하면 일치한다.",
+  "sourceConditions": [
+    {
+      "id": "slopes",
+      "condition": "해가 없으므로 공통 기울기는 6/5이다.",
+      "sourceQuote": "해가 없으므로 기울기가 같아야 하여 $a = 6$이다. 해가 ",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "upper",
+      "condition": "첫째 직선의 y절편은 2이다.",
+      "sourceQuote": "$y = \\dfrac{6}{5}x + 2$, $y = \\dfrac",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "lower",
+      "condition": "둘째 직선의 y절편은 -2/5이다.",
+      "sourceQuote": "$y = \\dfrac{6}{5}x - \\dfrac{2}{5}$의 그래프",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "shift",
+      "condition": "y방향 평행이동 거리는 12/5이다.",
+      "sourceQuote": "$2 - \\left(-\\dfrac{2}{5}\\right) = \\dfr",
+      "mappedTo": "graphPlan.overlays.segments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 평행 직선의 서로 다른 y절편을 좌표점으로 비교한다.",
+    "y축 위 세로 이동량 12/5를 연결 선분과 해설 캡션으로 표현한다."
+  ]
+}

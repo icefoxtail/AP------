@@ -1,0 +1,26 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["-2", "0", "-3"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-4, 2],
+    "viewport": [-4, 2, -35, 22],
+    "requiredPoints": [],
+    "axisTickValues": {"x": [-1], "y": [-5, -1]},
+    "overlays": {
+      "lines": [{"id": "line", "slope": "6", "intercept": "5"}],
+      "points": [{"id": "P", "curveX": "-1", "coordinates": true}, {"id": "Q", "x": "-1", "y": "-1", "coordinates": true}],
+      "segments": [{"id": "PQ", "from": "P", "to": "Q", "dashed": true}]
+    }
+  },
+  "caption": "t=-1에서 P(-1,-5), Q(-1,-1)이므로 두 그래프의 수직 거리는 최소 4이다.",
+  "accessibilityDescription": "아래로 열린 포물선 y=-3x²-2와 상승하는 직선 y=6x+5 사이에 P와 Q를 잇는 세로 점선이 있다.",
+  "sourceQuote": "\\overline{\\mathrm{PQ}}$의 길이의 최솟값을 구하여라",
+  "sourceConditions": [
+    {"id": "parabola", "condition": "y=-3x²-2", "mappedTo": ["graphPlan.coefficients"]},
+    {"id": "line", "condition": "y=6x+5", "mappedTo": ["graphPlan.overlays.lines[0]"]},
+    {"id": "minimum", "condition": "t=-1에서 P=(-1,-5), Q=(-1,-1)", "mappedTo": ["graphPlan.overlays.points[0]", "graphPlan.overlays.points[1]", "graphPlan.overlays.segments[0]"]}
+  ],
+  "newVisualInformation": ["두 함수값의 차가 최솟값이 되는 세로선분 PQ를 표시한다."]
+}

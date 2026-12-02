@@ -308,7 +308,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-136",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고1_유사/q7-solution.svg",
+    "solutionImageAlt": "직육면체의 세 모서리 a,b,c, 대각선 9와 합 a+b+c=15를 표시하여 겉넓이를 계산하는 두 식의 관계를 보여 준다.",
+    "solutionImageCaption": "모서리 길이의 합 a+b+c=15와 공간대각선 제곱 a²+b²+c²=81을 비교한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고1_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -396,7 +401,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-153",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고1_유사/q9-solution.svg",
+    "solutionImageAlt": "세 변이 서로 같은 길이인 정삼각형 ABC에서 밑변 AB가 6이고 C에서 AB의 중점으로 내린 높이는 3√3이며 직각 표시가 있다.",
+    "solutionImageCaption": "세 변이 같은 정삼각형에서 한 변 6, 높이 3√3, 넓이 9√3을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고1_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -883,7 +893,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-161",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_효천고_1학기_중간_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "수직선에서 k=6/5와 k=2는 열린 경계이고, k가 2보다 큰 쪽의 첫 정수 3이 표시되어 있다.",
+    "solutionImageCaption": "5k−6>0에 k≠2를 함께 적용하여 가능한 가장 작은 정수는 3임을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_중간_고1_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

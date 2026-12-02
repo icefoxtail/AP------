@@ -1,0 +1,20 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve", "viewport": [-3.5, 5.5, -1, 11],
+    "curves": [{"id": "parabola", "kind": "Y_OF_X", "coefficients": ["8", "2", "-1"], "domain": ["-7/2", "11/2"], "color": "BLUE", "label": "y=-x^2+2x+8"}],
+    "axisTickValues": {"x": [], "y": []},
+    "overlays": {
+      "points": [{"id": "A", "x": "-2", "y": "0", "coordinates": false}, {"id": "B", "x": "4", "y": "0", "coordinates": false}, {"id": "C", "x": "0", "y": "8", "coordinates": false}],
+      "segments": [{"id": "AB", "from": "A", "to": "B"}, {"id": "AC", "from": "A", "to": "C"}, {"id": "BC", "from": "B", "to": "C"}]
+    }
+  },
+  "caption": "문제: 주어진 포물선과 좌표축의 교점 A·B·C 및 삼각형만 표시하고 좌표·넓이는 숨긴다.",
+  "accessibilityDescription": "아래로 열린 y=-x²+2x+8에서 x축의 두 교점을 A, B, y축의 교점을 C라고 이름 붙이고 삼각형 ABC의 세 변을 연결했다.",
+  "sourceQuote": "이차함수 $y = -x^2 + 2x + 8$의 그래프와 $x$축의 교점",
+  "sourceConditions": [
+    {"id": "curve", "condition": "주어진 이차함수 -x²+2x+8", "mappedTo": ["graphPlan.curves[0]"]},
+    {"id": "intersections", "condition": "교점 A·B는 x축, C는 y축; 좌표는 문제 그림에 쓰지 않음", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.segments"]}
+  ],
+  "newVisualInformation": ["좌표축과의 세 교점, 삼각형 밑변의 기하 관계; 정답 수치 미표시"]
+}

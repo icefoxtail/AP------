@@ -1,0 +1,150 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      10,
+      -1,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "f"
+        }
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "ln(x-3)/ln(2)",
+        "domain": [
+          "13/4",
+          "10"
+        ],
+        "color": "WARM",
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "g"
+        }
+      },
+      {
+        "id": "l",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "9"
+        ],
+        "label": {
+          "hidden": true,
+          "reason": "ANSWER",
+          "name": "l"
+        }
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "7"
+        },
+        {
+          "id": "B",
+          "x": "7",
+          "y": "2"
+        },
+        {
+          "id": "C",
+          "x": "9",
+          "y": "0"
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "4"
+        },
+        {
+          "id": "E",
+          "x": "4",
+          "y": "0"
+        }
+      ],
+      "segments": [
+        {
+          "id": "OA",
+          "from": "O",
+          "to": "A"
+        },
+        {
+          "id": "OB",
+          "from": "O",
+          "to": "B"
+        },
+        {
+          "id": "DE",
+          "from": "D",
+          "to": "E"
+        }
+      ]
+    }
+  },
+  "caption": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
+  "accessibilityDescription": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
+  "sourceQuote": "$2 < 2+b < a$인 두 상수 $a$, $b$",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "문자 매개변수를 가진 두 곡선 및 직선의 개형; 풀이 수치는 중립 이름으로 숨김",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "A,B,C의 순서와 D,E의 축 교점",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "triangles",
+      "condition": "AOB와 DOE를 이루는 선분",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제의 점·직선·두 곡선의 상대 위치만 표시"
+  ]
+}

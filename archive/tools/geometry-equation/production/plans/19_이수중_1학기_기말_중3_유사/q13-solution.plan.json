@@ -1,0 +1,58 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "-4",
+      "-1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -5,
+      1
+    ],
+    "viewport": [
+      -6,
+      2,
+      -6,
+      6
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -2,
+        "y": 4
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: a<0, p<0, q>0의 대표 포물선은 제2사분면에 꼭짓점이 있다.",
+  "accessibilityDescription": "꼭짓점 V(-2,4)을 갖는 아래로 열린 대표 포물선이다.",
+  "sourceQuote": "부호로 알맞은 것을",
+  "sourceConditions": [
+    {
+      "id": "representative",
+      "condition": "a=-1, p=-2, q=4인 대표 예시로 실제 원래 계수는 아님",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "vertex",
+      "condition": "꼭짓점이 제2사분면",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "개구 방향과 제2사분면 꼭짓점의 부호 판단"
+  ]
+}

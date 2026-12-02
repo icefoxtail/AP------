@@ -1,0 +1,65 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70"
+    ],
+    "series": [
+      {
+        "name": "글라이더",
+        "frequencies": [
+          6,
+          9,
+          12,
+          7,
+          5,
+          1
+        ]
+      }
+    ],
+    "total": 40,
+    "xTitle": "거리(m)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "highlightClasses": [
+      {
+        "class": 4,
+        "tone": 2
+      }
+    ]
+  },
+  "caption": "50m는 [50,60) 계급에 속하며 그 도수는 5명이다. 수정된 보기 ⑤는 6명이라 했으므로 틀리고, 최대 도수 12명을 말한 ③만 참이다.",
+  "sourceConditions": [
+    {
+      "id": "classes",
+      "condition": "계급 경계 10,20,30,40,50,60,70m",
+      "mappedTo": [
+        "chart.boundaries"
+      ]
+    },
+    {
+      "id": "freq",
+      "condition": "각 계급 도수 6,9,12,7,5,1",
+      "mappedTo": [
+        "chart.series[0].frequencies"
+      ]
+    },
+    {
+      "id": "fifty",
+      "condition": "50m는 다섯째 계급 [50,60)에 포함되어 도수가 5명",
+      "mappedTo": [
+        "chart.highlightClasses"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "50m는 [50,60) 계급에 속하며 그 도수는 5명이다. 수정된 보기 ⑤는 6명이라 했으므로 틀리고, 최대 도수 12명을 말한 ③만 참이다."
+  ]
+}

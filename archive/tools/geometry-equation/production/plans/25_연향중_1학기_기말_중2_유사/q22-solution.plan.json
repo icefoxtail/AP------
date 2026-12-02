@@ -1,0 +1,119 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -13,
+      10
+    ],
+    "curves": [
+      {
+        "id": "first",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-4"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=-4x+2",
+        "color": "BLUE"
+      },
+      {
+        "id": "second",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-4"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=-4x",
+        "color": "GREEN"
+      },
+      {
+        "id": "merged",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "-4"
+        ],
+        "domain": [
+          "-4",
+          "2"
+        ],
+        "label": "y=-4x-6",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 직선이 이동 후 같은 직선이 되는 관계",
+  "accessibilityDescription": "기울기가 -4로 같은 두 원래 직선과 이동 후 공통 직선을 표시한다. 원래 y절편은 2와 0, 공통 y절편은 -6이다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫 원래 직선",
+      "sourceQuote": "일차함수 $y = -4x + 2$의 그래프를 $y$축의 방향으로 ",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "a=-2인 두 번째 원래 직선",
+      "sourceQuote": "2a = -4 \\implies a = -2$  \n$2 + p = ",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "shared",
+      "condition": "p=-8, 두 이동 후 공통 직선",
+      "sourceQuote": "2 + p = -6 \\implies p = -8$  \n$\\ther",
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "세 평행선의 y절편 차이로 -8 및 -6 이동을 비교한다."
+  ]
+}
