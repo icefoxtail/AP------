@@ -1,0 +1,89 @@
+{
+  "capability": "ellipse-figure-v1",
+  "sourceQuote": "첫 번째 식을 인수분해하면",
+  "conic": {
+    "kind": "CIRCLE",
+    "center": [
+      "0",
+      "0"
+    ],
+    "rSquared": "40"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "slope": "1",
+      "intercept": "0",
+      "label": "y=x"
+    },
+    {
+      "id": "l2",
+      "slope": "-1/2",
+      "intercept": "0",
+      "label": "y=-x/2"
+    }
+  ],
+  "points": [
+    {
+      "id": "A",
+      "kind": "LINE_CONIC",
+      "line": "l1",
+      "which": 1,
+      "coordinates": true
+    },
+    {
+      "id": "B",
+      "kind": "LINE_CONIC",
+      "line": "l1",
+      "which": 2,
+      "coordinates": true
+    },
+    {
+      "id": "C",
+      "kind": "LINE_CONIC",
+      "line": "l2",
+      "which": 1,
+      "coordinates": true
+    },
+    {
+      "id": "D",
+      "kind": "LINE_CONIC",
+      "line": "l2",
+      "which": 2,
+      "coordinates": true
+    }
+  ],
+  "caption": "가로 좌표를 a, 세로 좌표를 b로 읽는다. a²+b²=40인 원과 두 직선 b=a, b=−a/2의 교점이 각각 두 개씩 생겨 네 순서쌍을 얻는다.",
+  "accessibilityDescription": "원점을 중심으로 하는 반지름 √40의 원에 서로 다른 두 지름 방향의 직선을 그린다. 각 직선과 원의 교점 두 개, 총 네 개를 정확한 좌표와 함께 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "S1",
+      "condition": "a²+b²=40은 원점을 중심으로 하는 원이다.",
+      "mappedTo": [
+        "conic"
+      ]
+    },
+    {
+      "id": "S2",
+      "condition": "(a−b)(a+2b)=0에서 b=a 또는 b=−a/2이다.",
+      "mappedTo": [
+        "lines[0]",
+        "lines[1]"
+      ]
+    },
+    {
+      "id": "S3",
+      "condition": "두 직선과 원은 각각 두 점에서 만나며 서로 겹치지 않는 네 해를 갖는다.",
+      "mappedTo": [
+        "points[0]",
+        "points[1]",
+        "points[2]",
+        "points[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 인수의 경우를 서로 다른 지름 방향으로 구분한다.",
+    "각 직선과 원의 정확한 네 교점 좌표를 엔진이 계산하도록 선언한다."
+  ]
+}
