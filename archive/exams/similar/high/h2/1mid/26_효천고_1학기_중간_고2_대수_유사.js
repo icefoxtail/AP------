@@ -908,7 +908,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/1mid/26_효천고_1학기_중간_고2_대수.js#q16",
     "problemPlanRef": "archive/exams/similar/high/h2/1mid/26_효천고_1학기_중간_고2_대수_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/1mid/26_효천고_1학기_중간_고2_대수_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고2_대수_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고2_대수_유사/q16-solution.svg",
+    "solutionImageAlt": "왼쪽 감소 지수곡선과 오른쪽 증가 지수곡선이 높이 8에서 이어지고, 높이 8과 16의 점선으로 교점 수 변화를 나타낸다.",
+    "solutionImageCaption": "조각함수 f의 경계 (3,8)과 높이 8,16의 수평선을 비교한다. y=8에서는 교점 1개, 8<y<16에서는 2개, y≥16에서는 1개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,

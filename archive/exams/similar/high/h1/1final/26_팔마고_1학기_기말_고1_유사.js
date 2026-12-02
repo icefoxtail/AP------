@@ -690,7 +690,11 @@ window.questionBank = [
     "sourceQid": 12,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q12-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q12-solution-a8.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q12-solution.svg",
+    "solutionImageAlt": "a=8일 때 고정된 닫힌 구간과 두 근 사이의 닫힌 구간, 공통 정수점 두 개를 그린다.",
+    "solutionImageCaption": "대표 정수 a=8에서 1≤x≤9와 (x−a)(x−4a−2)≤0의 공통 정수는 8,9 두 개다. 가능한 a는 0과 8이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -811,7 +815,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_팔마고_1학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마고_1학기_기말_고1_유사/q14-solution-k5.plan.json",
+    "solutionImage": "assets/images/26_팔마고_1학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "k=5에서 고정 닫힌 구간과 열린 이동 구간의 교집합, 공통 정수점을 실제 수직선에 표시한다.",
+    "solutionImageCaption": "대표 정수 k=5에서 −3≤x≤2와 k−4<x<k+4의 공통 정수 합은 2이다. k=2,5만 |p|=2를 만족한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
