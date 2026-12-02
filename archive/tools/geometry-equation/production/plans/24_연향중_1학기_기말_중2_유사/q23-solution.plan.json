@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      17,
+      -3,
+      52
+    ],
+    "curves": [
+      {
+        "id": "A",
+        "kind": "LINE",
+        "coefficients": [
+          "48",
+          "-8"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=48-8x",
+        "color": "BLUE"
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "30",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "15"
+        ],
+        "label": "y=30-2x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "0",
+          "y": "48",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "6",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "R",
+          "x": "0",
+          "y": "30",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "S",
+          "x": "15",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "T",
+          "x": "3",
+          "y": "24",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 3,
+      "y": 1
+    },
+    "axisTitles": {
+      "x": "시간(분)",
+      "y": "물의 양(L)"
+    }
+  },
+  "caption": "두 물통의 물이 남아 있는 동안의 교점 (3,24)",
+  "accessibilityDescription": "물통 A의 배수 구간 0~6분, B의 배수 구간 0~15분과 두 양이 24L로 같은 3분 시점을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "A의 초기량 48L 및 6분 배수",
+      "sourceQuote": "물통 $A$는 $6$분 만에 물이 모두 빠졌고, 물통 $B$는 $",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "b",
+      "condition": "B의 초기량 30L 및 15분 배수",
+      "sourceQuote": "물통 $B$는 $15$분 만에 물이 모두 빠졌다. 다음 물음에 답",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.points[3]"
+      ]
+    },
+    {
+      "id": "equal",
+      "condition": "배수 중 양이 같아지는 시점",
+      "sourceQuote": "B$에 남아 있는 물의 양이 같아지는지 구하시오. [3점]",
+      "mappedTo": "graphPlan.overlays.points[4]"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 P의 두 감소 직선에 계산된 교점 및 각 실제 배수 정의역을 표시한다."
+  ]
+}
