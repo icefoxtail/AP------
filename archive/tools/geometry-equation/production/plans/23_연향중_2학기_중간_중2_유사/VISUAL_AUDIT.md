@@ -27,16 +27,23 @@
 | 18 | KEEP — 기존 문제 SVG 보존 | EXEMPT — DF:FE=BG:GC → x=10; DE:BC=AE:AC → y=6; 합16; ② |
 | 19 | KEEP — 기존 문제 SVG 보존 | EXEMPT — 평행선 비례로 a=8, b=15, 합23; ⑤ |
 | 20 | KEEP — 기존 문제 SVG 보존 | EXEMPT — ∠CAD의 엇각은 ∠ACE, ∠ABC 아님; ③ |
-| 21 | PLAN_REVIEW — 새 문제 도판 후보 | EXEMPT — BD=12,CE=5 ⇒ AB²=12²+5²=169, 넓이169/2cm² |
+| 21 | PLAN — q21-problem.plan.json, 수선발·직각·등변·주어진 길이 (공식 lint NOT_RUN) | EXEMPT — BD=12,CE=5 ⇒ AB²=12²+5²=169, 넓이169/2cm² |
 | 22 | KEEP — 기존 문제 SVG 보존 | EXEMPT — 외접 R=17/2, 내접 r=3 ⇒ 합325π/4cm² |
 | 23 | KEEP — 기존 문제 SVG 보존 | EXEMPT — CBE=AEB=43°, B=86°, C=94° |
 | 24 | KEEP — 기존 문제 SVG 보존 | EXEMPT — DE=3, BC=11 ⇒ AE=8; AFCE 마름모 둘레32cm |
 
 ## 집계와 기술 부채
 
-- P 24축: KEEP 17, EXEMPT 4, PLAN_REVIEW 3.
+- P 24축: KEEP 17, EXEMPT 4, PLAN 1, PLAN_REVIEW 2.
 - S 24축: EXEMPT 23, PLAN 0, PLAN_REVIEW 1.
-- q08-P(평행사변형과 내부점), q11-P(중첩 정사각형), q21-P(직각이등변·두 수선발), q02-S(각 관계 사슬)는 시각적 도움이 있어 PLAN_REVIEW. 선행 엔진 capability 실증·lint 전 제작 완료로 세지 않음.
+- q08-P(평행사변형과 내부점), q11-P(중첩 정사각형), q02-S(각 관계 사슬)는 시각적 도움이 있어 PLAN_REVIEW. 선행 엔진 capability 실증·lint 전 제작 완료로 세지 않음.
 - 확정한 엔진 미지원 0건. 실제 capability로 구현 중 불가능이 확인되면 해당 `qid`·축·필요 연산·거절 코드를 `ENGINE_CAPABILITY_PENDING`으로 기록하고 엔진 수리/수정은 이 PLAN_ONLY 사이클에서 하지 않는다.
 - 원본 JS·SVG·PNG·asset·4-slot·메타·레거시 `_plans` 불변. 렌더·복구·SVG/PNG 생성·JS 이미지 연결·학생 화면·모바일·A4·인쇄·배포 검증 전부 **NOT_RUN**.
 - 실행 차단: 로컬 저장소 미체크아웃이며 앞선 부분 체크아웃 복원 요청은 실행 정책 거부. 이번에는 복원·우회 시도하지 않음. GitHub 연결 읽기만으로 독립 감사 가능; 저장소 공식 `plan-lint` shallow/full 및 관련 Node 비렌더 테스트, `git diff --check`는 **NOT_RUN**. 병합 조건 미충족.
+
+## 2026-12-02 q21-P 후속 작성
+
+- `q21-problem.plan.json` 신규 production 초안, blob `678d4b00d1aed197b923fd95cbc38d101d00dd95` 원격 readback exact. 현행 main AUTHOR_GUIDE §3-8 (`20ffcaf22119e78134ba6cd307d3a0351afd8637`) 대조. 원문 JS blob `e904ef8f1032089981180549c4dd83d665606ed6` 불변.
+- 대표 좌표 A=(0,0), B=(-5,12), C=(12,5), l:y=0. D,E는 PERPENDICULAR_FOOT로 작도. AB²=AC²=169, AB·AC=0, BD=12, CE=5, D-A-E 순서, BC 전체가 l 위쪽 반평면임을 독립 검산. 학생 도판에는 정답·도출 길이·좌표를 표시하지 않는다. 주어진 길이 12,5만 치수 표시. 원문 연속 sourceQuote 6/6, mappedTo 18/18, newVisualInformation 2항 정적 대조.
+- 연향 1/4 plan 작성, 남은 q02-S/q08-P/q11-P 3축; 신흥 q07-P/q12-P 2축. 총 #4014 3/8 작성, 5축 잔여. 기존 q03-S 축 배율 OPEN.
+- 현재 허용된 로컬 Git 체크아웃 없음. 가용 약 30GB, Node v22.16.0, gh CLI 없음. 이전 거절/취소된 복원 재시도·우회 없음. 공식 shallow/full lint, 비렌더 테스트, 정규 git diff, 출력 패리티 NOT_RUN. Draft 유지. 기존 엔진·자산·JS 및 다른 작업 불변.
