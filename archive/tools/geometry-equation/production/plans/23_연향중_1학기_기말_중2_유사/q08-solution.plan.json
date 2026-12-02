@@ -1,0 +1,111 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -7,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5/2"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=5x/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "5/2"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=5x/2+2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "7",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "move",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ]
+    }
+  },
+  "caption": "위로 2만큼 평행이동",
+  "accessibilityDescription": "x=2에서 원래 그래프의 값은 5, 이동한 그래프의 값은 7이며 두 점의 높이 차는 2이다.",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "원래 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$5x-2y=0$을 $y$에 대하여 정리하면 $y=\\dfrac"
+    },
+    {
+      "id": "shift",
+      "condition": "위로 2만큼 이동",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "$y$축의 방향으로 $2$만큼 평행이동한 그래프의 식은 $y="
+    },
+    {
+      "id": "point",
+      "condition": "x=2에서 k=7",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.guides[0]"
+      ],
+      "sourceQuote": "$k = \\dfrac{5}{2}(2) + 2 = 5 + 2 ="
+    }
+  ],
+  "newVisualInformation": [
+    "같은 x값에서 이동 전후 높이와 차를 보인다."
+  ]
+}
