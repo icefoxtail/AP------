@@ -106,18 +106,6 @@
       }
     ]
   },
-  "dims": [
-    {
-      "from": "A",
-      "to": "C",
-      "label": "2sqrt(3)"
-    },
-    {
-      "from": "C",
-      "to": "H",
-      "label": "sqrt(5)"
-    }
-  ],
   "marks": {
     "rightAngles": [
       {
@@ -139,17 +127,17 @@
       }
     ]
   },
-  "caption": "교선 l을 공유하는 두 평면 α·β와 정삼각형 ABC 및 정사영 AHB",
+  "caption": "교선 l=AB를 공유하는 두 평면 α·β, 정삼각형 ABC(AC=2√3), CH=√5와 정사영 AHB.",
   "solidCaption": {
     "text": "164번 유형 · 8번 그림"
   },
-  "accessibilityDescription": "교선 l을 공유하는 두 평면 α·β와 정삼각형 ABC 및 정사영 AHB. ABC는 평면 α의 정삼각형; 교선 l=AB; H는 C에서 평면 β에 내린 수선의 발; 두 삼각형 ABC와 AHB.",
+  "accessibilityDescription": "교선 l=AB를 공유하는 두 평면 α·β, 정삼각형 ABC(AC=2√3), CH=√5와 정사영 AHB.",
   "sourceQuote": "[그림: 교선 $l$을 공유하는 두 평면 $\\alpha, \\beta$에서 평면 $\\alpha$ 위의 정삼각형 $\\mathrm{ABC}$와 점 $\\mathrm{C}$에서 평면 $\\beta$에 내린 수선의 발 $\\mathrm{H}$, 그리고 평면 $\\beta$ 위에 만들어진 삼각형 $\\mathrm{AHB}$를 나타낸 입체도형]",
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "ABC는 평면 α의 정삼각형",
-      "mappedTo": "space.points"
+      "condition": "ABC는 평면 α의 정삼각형, AC=2√3",
+      "mappedTo": "space.points;caption"
     },
     {
       "id": "c2",
@@ -158,8 +146,8 @@
     },
     {
       "id": "c3",
-      "condition": "H는 C에서 평면 β에 내린 수선의 발",
-      "mappedTo": "marks.rightAngles"
+      "condition": "H는 C에서 평면 β에 내린 수선의 발, CH=√5",
+      "mappedTo": "marks.rightAngles;caption"
     },
     {
       "id": "c4",

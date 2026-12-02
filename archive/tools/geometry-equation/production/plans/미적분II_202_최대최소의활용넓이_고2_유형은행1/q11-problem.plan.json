@@ -164,7 +164,18 @@
         "id": "L",
         "op": "SOURCE_POINT",
         "inputs": [],
-        "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "1" }] },
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
@@ -172,7 +183,18 @@
         "id": "R",
         "op": "SOURCE_POINT",
         "inputs": [],
-        "args": { "coordinates": [{ "kind": "integer", "value": "8" }, { "kind": "integer", "value": "1" }] },
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "1"
+            }
+          ]
+        },
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
@@ -180,7 +202,18 @@
         "id": "U",
         "op": "SOURCE_POINT",
         "inputs": [],
-        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "10" }] },
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
         "outputType": "POINT",
         "factRole": "GIVEN"
       },
@@ -188,7 +221,18 @@
         "id": "V",
         "op": "SOURCE_POINT",
         "inputs": [],
-        "args": { "coordinates": [{ "kind": "integer", "value": "2" }, { "kind": "integer", "value": "0" }] },
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
         "outputType": "POINT",
         "factRole": "GIVEN"
       }
@@ -281,19 +325,31 @@
     },
     {
       "id": "sLD",
-      "refs": ["L", "D"]
+      "refs": [
+        "L",
+        "D"
+      ]
     },
     {
       "id": "sER",
-      "refs": ["E", "R"]
+      "refs": [
+        "E",
+        "R"
+      ]
     },
     {
       "id": "sUG",
-      "refs": ["U", "G"]
+      "refs": [
+        "U",
+        "G"
+      ]
     },
     {
       "id": "sVD",
-      "refs": ["V", "D"]
+      "refs": [
+        "V",
+        "D"
+      ]
     }
   ],
   "displayLines": [],
@@ -326,9 +382,12 @@
       }
     ]
   },
-  "coordinateCanvas": {"width": 720, "height": 560},
-  "caption": "넓이가 32cm²인 인쇄 영역과 좌우 2cm, 위아래 1cm의 여백을 가진 종이",
-  "accessibilityDescription": "종이 안의 직사각형 인쇄 영역 넓이는 32cm²이며 왼쪽과 오른쪽 여백은 각각 2cm, 위와 아래 여백은 각각 1cm이다.",
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 600
+  },
+  "caption": "넓이 32 cm²인 인쇄 영역은 x cm×32/x cm이고, 종이는 (x+4) cm×(32/x+2) cm이며 여백은 좌우 2 cm, 위아래 1 cm이다.",
+  "accessibilityDescription": "인쇄 영역은 x cm×32/x cm이고 넓이는 32 cm²이다. 바깥 종이는 (x+4) cm×(32/x+2) cm이며, 좌우 여백은 각각 2 cm, 위아래 여백은 각각 1 cm이다.",
   "sourceConditions": [
     {
       "id": "c1",
@@ -343,12 +402,12 @@
     {
       "id": "c3",
       "condition": "인쇄 면적 32cm², 가로 x, 세로 32/x",
-      "mappedTo": "displaySegments[4..7]"
+      "mappedTo": "displaySegments[4..7];caption"
     },
     {
       "id": "c4",
       "condition": "종이 바깥 가로 x+4, 세로 32/x+2",
-      "mappedTo": "displaySegments[0..3]"
+      "mappedTo": "displaySegments[0..3];caption"
     }
   ],
   "newVisualInformation": [

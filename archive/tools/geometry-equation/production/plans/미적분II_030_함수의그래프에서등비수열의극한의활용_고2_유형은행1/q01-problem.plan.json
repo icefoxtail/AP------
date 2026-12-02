@@ -45,17 +45,6 @@
       "y": []
     },
     "overlays": {
-      "lines": [
-        {
-          "id": "nline",
-          "x": "1"
-        },
-        {
-          "id": "nextline",
-          "x": "2",
-          "style": "DASHED"
-        }
-      ],
       "points": [
         {
           "id": "P",
@@ -112,8 +101,8 @@
       ]
     }
   },
-  "caption": "n=1 대표: 지수곡선 두 개와 x=1, x=2에서의 두 세로 길이를 비교한다.",
-  "accessibilityDescription": "y=5^x와 y=2^x가 오른쪽으로 갈수록 벌어지며 x=1에서 상하의 교점 P_n,Q_n이 수직선분으로 연결되어 있다.",
+  "caption": "대표 n=1에서 y=5^x, y=2^x와 x=1,2의 세로 길이 선분을 비교한다.",
+  "accessibilityDescription": "두 지수곡선 y=5^x와 y=2^x 위의 Pₙ,Qₙ 및 Pₙ₊₁,Qₙ₊₁을 각각 수직 선분으로 잇는다. 그림은 n=1의 대표 예다.",
   "sourceQuote": "[그림: 두 지수곡선을 그리고, 수직선 $x=n$ 위에 $P_n(n,5^n)$과 $Q_n(n,2^n)$을 찍어 잇는다.]",
   "sourceConditions": [
     {
@@ -124,7 +113,7 @@
     {
       "id": "c2",
       "condition": "x=n 및 x=n+1에서의 두 교점 n=1 대표",
-      "mappedTo": "graphPlan.overlays.points[0..3];graphPlan.overlays.lines[0..1]"
+      "mappedTo": "graphPlan.overlays.points[0..3];graphPlan.overlays.segments[0..1]"
     },
     {
       "id": "c3",

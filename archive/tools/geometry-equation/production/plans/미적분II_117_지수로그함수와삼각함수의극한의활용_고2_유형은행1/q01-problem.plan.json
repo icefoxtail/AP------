@@ -44,7 +44,8 @@
         },
         {
           "id": "P",
-          "curveX": "1"
+          "curveX": "1",
+          "unnamed": true
         }
       ],
       "segments": [
@@ -72,6 +73,14 @@
             "P"
           ]
         }
+      ],
+      "callouts": [
+        {
+          "id": "cP",
+          "point": "P",
+          "text": "P",
+          "direction": "NW"
+        }
       ]
     }
   },
@@ -87,7 +96,7 @@
     {
       "id": "c2",
       "condition": "P=(x,3^x−1), 대표 x=1",
-      "mappedTo": "graphPlan.overlays.points[2]"
+      "mappedTo": "graphPlan.overlays.points[2];graphPlan.overlays.callouts[0]"
     },
     {
       "id": "c3",
