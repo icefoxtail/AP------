@@ -920,7 +920,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_동산중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_동산중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/18_동산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점 V는 (3,−2), y절편 C는 (0,7)이다.",
+    "solutionImageCaption": "꼭짓점 (3,−2)와 y절편 (0,7)을 함께 확인하면 포물선의 계수 a=1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_동산중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1014,7 +1019,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/18_동산중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점은 V(3,9), x절편은 O(0,0)와 R(6,0)이다. 왼쪽 가지는 제2사분면으로 들어가지 않는다.",
+    "solutionImageCaption": "경계값 a=−1에서는 꼭짓점 (3,9)인 포물선이 원점을 지나고, x가 음수일 때 y는 양수가 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_동산중_1학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
