@@ -1,0 +1,299 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "-9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "E"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCF",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "sFE",
+      "refs": [
+        "F",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sBG",
+      "refs": [
+        "B",
+        "G"
+      ]
+    },
+    {
+      "id": "sGE",
+      "refs": [
+        "G",
+        "E"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "midBC",
+        "count": 1,
+        "segments": [
+          "sBD",
+          "sDC"
+        ]
+      },
+      {
+        "id": "midCE",
+        "count": 2,
+        "segments": [
+          "sCF",
+          "sFE"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "parallel",
+        "count": 1,
+        "segments": [
+          "sBG",
+          "sDF"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBG",
+        "from": "B",
+        "to": "G",
+        "value": 12,
+        "label": "12",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      },
+      {
+        "id": "dGE",
+        "from": "G",
+        "to": "E",
+        "value": 6,
+        "label": "6",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "GIVEN",
+        "unit": "cm"
+      },
+      {
+        "id": "dDF",
+        "from": "D",
+        "to": "F",
+        "value": 9,
+        "label": "9",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "무게중심의 내분과 중점연결정리로 DF=9cm를 나타낸다.",
+  "accessibilityDescription": "무게중심의 내분과 중점연결정리로 DF=9cm를 나타낸다. D,E는 각각 BC,AC의 중점이고 G는 무게중심이다. BG=12, GE=6으로 BE=18이고 DF∥BE이다. F는 CE의 중점이고 DF=9이다.",
+  "sourceQuote": "삼각형 $ABC$에서 점 $G$는 삼각형 $ABC$의 무게중심이고",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "D,E는 각각 BC,AC의 중점이고 G는 무게중심이다.",
+      "sourceQuote": "중심이고, 변 $BC$의 중점을 $D$, 변 $AC$의 중점을 $",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "BG=12, GE=6으로 BE=18이고 DF∥BE이다.",
+      "sourceQuote": " 잡았다. $\\overline{GE} = 6\\text{ cm}$일",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.parallels[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "F는 CE의 중점이고 DF=9이다.",
+      "sourceQuote": " 삼각형의 중점연결정리에 의하여  \n$$\\begin{aligned",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "planeMarks.equalLengths[1]",
+        "planeMarks.dimensions[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "BG=12, GE=6으로 BE=18이고 DF∥BE이다.",
+    "F는 CE의 중점이고 DF=9이다."
+  ]
+}
