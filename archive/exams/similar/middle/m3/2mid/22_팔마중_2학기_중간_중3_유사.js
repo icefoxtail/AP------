@@ -501,12 +501,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_팔마중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마중_2학기_중간_중3_유사/q10-problem.plan.json",
     "solutionImage": "assets/images/22_팔마중_2학기_중간_중3_유사/q10-solution.svg",
     "solutionImageAlt": "풀이의 도형 관계를 확인한다. 지면 A, B, C가 한 직선에 있고 AB=120m, 꼭대기 D에 대한 올려다본 각은 A에서 45°, B에서 60°이다.",
     "solutionImageCaption": "문항 10 해설: 지면 A, B, C가 한 직선에 있고 AB=120m, 꼭대기 D에 대한 올려다본 각은 A에서 45°, B에서 60°이다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마중_2학기_중간_중3_유사/q10-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/22_팔마중_2학기_중간_중3_유사/q10-solution.plan.json",
+    "image": "assets/images/22_팔마중_2학기_중간_중3_유사/q10-problem.svg",
+    "imageAlt": "지면 위의 A, B, C는 한 직선에 있고, 건물 CD는 C에서 지면에 수직이다. A와 B에서 꼭대기 D를 올려다보는 각은 각각 45°, 60°이다.",
+    "imageCaption": "지면 위의 A, B, C는 한 직선에 있고, 건물 CD는 C에서 지면에 수직이다. A와 B에서 꼭대기 D를 올려다보는 각은 각각 45°, 60°이다.",
+    "imageSize": "full"
   },
   {
     "id": 11,
