@@ -118,10 +118,10 @@ window.questionBank = [
     ],
     "content": "한 외각의 크기가 $36^\\circ$이고 한 변의 길이가 5cm인 정다각형이 있다. 한 꼭짓점 O와 그에 이웃한 두 꼭짓점 A, B를 잡았다. O를 중심으로 반지름 OA, OB와 짧은 호 AB로 이루어진 부채꼴의 넓이는? [4점]",
     "choices": [
+      "$2\\pi$",
+      "$2.5\\pi$",
       "$4\\pi$",
-      "$5\\pi$",
-      "$6\\pi$",
-      "$8\\pi$",
+      "$6.25\\pi$",
       "$10\\pi$"
     ],
     "answer": "⑤",
@@ -675,7 +675,7 @@ window.questionBank = [
     "tags": [
       "합계 복원 및 계급 범위"
     ],
-    "content": "학생 28명의 독서 시간을 조사한 표이다. 다음 설명 중 옳지 않은 것은?\n\n| 시간(분) | 학생 수(명) |\n| --- | --- |\n| 0 이상 ~ 10 미만 | 4 |\n| 10 이상 ~ 20 미만 | 9 |\n| 20 이상 ~ 30 미만 | A |\n| 30 이상 ~ 40 미만 | 5 |\n| 40 이상 ~ 50 미만 | 2 |\n| 합계 | 28 |\n\n[4점]",
+    "content": "학생 28명의 독서 시간을 조사한 표이다. 다음 설명 중 옳지 않은 것은?\n\n| 시간(분) | 학생 수(명) |\n| --- | --- |\n| 0 이상 ~ 10 미만 | 4 |\n| 10 이상 ~ 20 미만 | 9 |\n| 20 이상 ~ 30 미만 | $A$ |\n| 30 이상 ~ 40 미만 | 5 |\n| 40 이상 ~ 50 미만 | 2 |\n| 합계 | 28 |\n\n[4점]",
     "choices": [
       "A=8이다.",
       "계급의 크기는 10분이다.",
@@ -703,7 +703,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate",
     "subUnitConfidence": "candidate_evidence",
     "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
-    "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_FREQUENCY_AUDIT",
+    "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_READ",
     "rpmPrimaryRecordId": "M1-RPM-231",
     "difficultyBucket": 2,
     "difficultyConfidence": "high",
@@ -761,7 +761,7 @@ window.questionBank = [
     "tags": [
       "도수·상대도수 관계 양방향"
     ],
-    "content": "학생들의 등교 시간을 조사하여 아래 표를 만들었다. 빈칸 A, B, C를 구하여 A+B+C의 값을 구하면?\n\n| 시간(분) | 학생 수(명) | 상대도수 |\n| --- | --- | --- |\n| 0 이상 ~ 10 미만 | 18 | A |\n| 10 이상 ~ 20 미만 | 24 | 0.2 |\n| 20 이상 ~ 30 미만 | B | 0.3 |\n| 30 이상 ~ 40 미만 | 42 | C |\n\n[4점]",
+    "content": "학생들의 등교 시간을 조사하여 아래 표를 만들었다. 빈칸 A, B, C를 구하여 A+B+C의 값을 구하면?\n\n| 시간(분) | 학생 수(명) | 상대도수 |\n| --- | --- | --- |\n| 0 이상 ~ 10 미만 | 18 | $A$ |\n| 10 이상 ~ 20 미만 | 24 | 0.2 |\n| 20 이상 ~ 30 미만 | $B$ | 0.3 |\n| 30 이상 ~ 40 미만 | 42 | $C$ |\n\n[4점]",
     "choices": [
       "24.5",
       "30.5",
@@ -832,7 +832,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate",
     "subUnitConfidence": "candidate_evidence",
     "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
-    "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY_FROM_RELATIVE",
+    "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
     "rpmPrimaryRecordId": "M1-RPM-229",
     "difficultyBucket": 4,
     "difficultyConfidence": "medium",
@@ -988,7 +988,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate",
     "subUnitConfidence": "candidate_evidence",
     "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
-    "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY_FROM_RELATIVE",
+    "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
     "rpmPrimaryRecordId": "M1-RPM-229",
     "difficultyBucket": 3,
     "difficultyConfidence": "medium",
@@ -1003,7 +1003,7 @@ window.questionBank = [
     "tags": [
       "합계와 미지 도수 역산"
     ],
-    "content": "어느 반의 통학 시간 도수분포표이다. 통학 시간이 15분 이상인 학생은 전체의 24%이다. 통학 시간이 5분 이상 10분 미만인 계급의 상대도수를 구하고 풀이과정을 서술하시오.\n\n| 시간(분) | 학생 수(명) |\n| --- | --- |\n| 0 이상 ~ 5 미만 | 3 |\n| 5 이상 ~ 10 미만 | A |\n| 10 이상 ~ 15 미만 | 7 |\n| 15 이상 ~ 20 미만 | 4 |\n| 20 이상 ~ 25 미만 | 2 |\n\n[5점]",
+    "content": "어느 반의 통학 시간 도수분포표이다. 통학 시간이 15분 이상인 학생은 전체의 24%이다. 통학 시간이 5분 이상 10분 미만인 계급의 상대도수를 구하고 풀이과정을 서술하시오.\n\n| 시간(분) | 학생 수(명) |\n| --- | --- |\n| 0 이상 ~ 5 미만 | 3 |\n| 5 이상 ~ 10 미만 | $A$ |\n| 10 이상 ~ 15 미만 | 7 |\n| 15 이상 ~ 20 미만 | 4 |\n| 20 이상 ~ 25 미만 | 2 |\n\n[5점]",
     "choices": [],
     "solution": "15분 이상인 학생은 4+2=6명이다.\n6명이 전체의 24%이므로 전체 인원은 6÷0.24=25명이다.\nA=25-(3+7+4+2)=9명이다.\n따라서 구하는 상대도수는 9÷25=0.36이다.",
     "sourceQid": 24,

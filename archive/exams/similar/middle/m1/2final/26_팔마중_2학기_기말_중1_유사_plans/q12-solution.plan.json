@@ -86,136 +86,128 @@
       },
       {
         "id": "M",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "5"
-            },
-            {
-              "kind": "integer",
-              "value": "6"
-            }
-          ]
-        },
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "E",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "M"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "5"
-            },
-            {
-              "kind": "integer",
-              "value": "12"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "P",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "10"
-            },
-            {
-              "kind": "integer",
-              "value": "12"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "6"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "Q",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "B"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "16"
-            },
-            {
-              "kind": "integer",
-              "value": "6"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "R",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "16"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "6"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "S",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "10"
-            },
-            {
-              "kind": "integer",
-              "value": "-6"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-6"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "T",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "S"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "5"
-            },
-            {
-              "kind": "integer",
-              "value": "-6"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "-5"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "kB",
@@ -433,6 +425,12 @@
       "sourceQuote": "CD의 중점에 접할 때까지 바깥 둘레를 따라",
       "mappedTo": "planeMarks.arcs",
       "condition": "두 꼭짓점 회전"
+    },
+    {
+      "id": "c4",
+      "condition": "풀이에서 구한 반지름을 이용해 두 사분원의 실제 중심 경로를 구성한다.",
+      "sourceQuote": "$16+\\pi r=16+6\\pi$이므로 r=6이다.",
+      "mappedTo": "mathPlan.nodes"
     }
   ],
   "newVisualInformation": [
