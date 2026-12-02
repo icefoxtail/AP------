@@ -960,11 +960,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/21_금당중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_금당중_2학기_중간_중3_유사/q19-problem.plan.json",
     "solutionImage": "assets/images/21_금당중_2학기_중간_중3_유사/q19-solution.svg",
     "solutionImageAlt": "해설 그림: 풀이의 도형 관계를 확인한다. 내접원 O에 외접하는 사각형 ABCD에서 AB=7cm, AE=3cm, CD=8cm, CF=5cm이다.",
     "solutionImageCaption": "문항 19 해설: 내접원 O에 외접하는 사각형 ABCD에서 AB=7cm, AE=3cm, CD=8cm, CF=5cm이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_금당중_2학기_중간_중3_유사/q19-problem.svg",
+    "imageAlt": "내접원 O에 외접하는 사각형 ABCD에서 AB=7cm, AE=3cm, CD=8cm, CF=5cm이다.",
+    "imageCaption": "내접원 O에 외접하는 사각형 ABCD에서 AB=7cm, AE=3cm, CD=8cm, CF=5cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 20,
