@@ -1,145 +1,42 @@
 {
-  "capability": "construction-spike-v1",
-  "mathPlan": {
-    "schemaVersion": "construction-spike-v1",
-    "realization": {
-      "recipeId": "PLANE_FIGURE_v1",
-      "unit": "source-length",
-      "reflectionEquivalent": false
-    },
-    "nodes": [
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "net": {
+    "kind": "CONE",
+    "radius": 5,
+    "slant": 12,
+    "dims": [
       {
-        "id": "O",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+        "part": "slant",
+        "label": "l"
       },
       {
-        "id": "A",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "12"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+        "part": "radius"
       },
       {
-        "id": "B",
-        "op": "POLAR_POINT",
-        "inputs": [
-          "O",
-          "A"
-        ],
-        "args": {
-          "length": {
-            "kind": "integer",
-            "value": "12"
-          },
-          "angleDeg": {
-            "kind": "integer",
-            "value": "150"
-          },
-          "turn": "CCW"
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "part": "angle"
       },
       {
-        "id": "k",
-        "op": "CIRCLE_CENTER_RADIUS",
-        "inputs": [
-          "O"
-        ],
-        "args": {
-          "radius": {
-            "kind": "integer",
-            "value": "12"
-          }
-        },
-        "outputType": "CIRCLE",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "part": "arc"
       }
     ]
   },
-  "displayPoints": [
-    "O",
-    "A",
-    "B"
-  ],
-  "displaySegments": [
-    {
-      "id": "sOA",
-      "refs": [
-        "O",
-        "A"
-      ]
-    },
-    {
-      "id": "sOB",
-      "refs": [
-        "O",
-        "B"
-      ]
-    }
-  ],
-  "planeMarks": {
-    "arcs": [
-      {
-        "id": "a1",
-        "circle": "k",
-        "center": "O",
-        "from": "A",
-        "to": "B",
-        "side": "CCW"
-      }
-    ],
-    "angles": [
-      {
-        "id": "a2",
-        "refs": [
-          "A",
-          "O",
-          "B"
-        ],
-        "value": 150,
-        "label": "150",
-        "factRole": "GIVEN"
-      }
-    ]
-  },
-  "caption": "옆면 부채꼴의 호가 밑면 원의 둘레에 대응한다.",
+  "caption": "원뿔 전개도의 부채꼴 호와 밑면 원 둘레가 같은 관계를 나타낸다.",
   "sourceConditions": [
     {
-      "id": "c21",
-      "sourceQuote": "옆면 전개도는 반지름 l인 부채꼴",
-      "mappedTo": "planeMarks.arcs",
-      "condition": "옆면 부채꼴의 호가 밑면 원의 둘레에 대응한다."
+      "id": "c1",
+      "sourceQuote": "원뿔의 밑면 반지름은 5cm",
+      "mappedTo": "net.radius",
+      "condition": "밑면 반지름"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "옆면을 펼친 부채꼴의 중심각은 $150^\\circ$",
+      "mappedTo": "net.dims[2]",
+      "condition": "주어진 중심각"
     }
   ],
   "newVisualInformation": [
-    "옆면 부채꼴의 호가 밑면 원의 둘레에 대응한다."
+    "원뿔 전개도의 부채꼴 호와 밑면 원 둘레가 같은 관계를 나타낸다."
   ]
 }

@@ -32,18 +32,38 @@
     ],
     "xTitle": "독서시간(분)",
     "yTitle": "상대도수",
-    "grid": true
+    "grid": true,
+    "classSums": [
+      {
+        "series": 0,
+        "from": 2,
+        "to": 3,
+        "label": "0.60"
+      },
+      {
+        "series": 1,
+        "from": 0,
+        "to": 1,
+        "label": "0.50"
+      }
+    ]
   },
-  "caption": "동일 계급의 비율과 실제 인원 수를 구별한다.",
+  "caption": "A의 뒤 두 계급과 B의 앞 두 계급의 상대도수 합을 따로 묶는다.",
   "sourceConditions": [
     {
-      "id": "c19",
-      "sourceQuote": "A, B 두 학급의 주간 독서 시간의 상대도수",
-      "mappedTo": "chart.series",
-      "condition": "동일 계급의 비율과 실제 인원 수를 구별한다."
+      "id": "c1",
+      "sourceQuote": "A에서 20분 이상인 비율은 0.4+0.2=0.6",
+      "mappedTo": "chart.classSums[0]",
+      "condition": "A의 뒤 두 계급 합"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "B에서 20분 미만은 0.2+0.3=0.5",
+      "mappedTo": "chart.classSums[1]",
+      "condition": "B의 앞 두 계급 합"
     }
   ],
   "newVisualInformation": [
-    "동일 계급의 비율과 실제 인원 수를 구별한다."
+    "A의 뒤 두 계급과 B의 앞 두 계급의 상대도수 합을 따로 묶는다."
   ]
 }

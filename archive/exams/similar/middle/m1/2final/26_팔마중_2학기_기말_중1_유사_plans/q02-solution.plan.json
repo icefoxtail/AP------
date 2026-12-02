@@ -171,12 +171,34 @@
   "planeMarks": {
     "arcs": [
       {
-        "id": "a1",
+        "id": "aBD",
         "circle": "k",
         "center": "O",
         "from": "B",
+        "to": "D",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "aDC",
+        "circle": "k",
+        "center": "O",
+        "from": "D",
+        "to": "C",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "aCA",
+        "circle": "k",
+        "center": "O",
+        "from": "C",
         "to": "A",
-        "side": "CCW"
+        "side": "CCW",
+        "label": "18",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "highlight": false
       }
     ],
     "angles": [
@@ -189,7 +211,8 @@
         ],
         "value": 36,
         "label": "36",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "equalGroup": 1
       },
       {
         "id": "a3",
@@ -200,7 +223,8 @@
         ],
         "value": 36,
         "label": "36",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 1
       },
       {
         "id": "a4",
@@ -213,18 +237,50 @@
         "label": "108",
         "factRole": "DERIVED_INTERMEDIATE"
       }
+    ],
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sAC",
+          "sOD"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "e1",
+        "count": 1,
+        "segments": [
+          "sAO",
+          "sOC"
+        ]
+      }
     ]
   },
-  "caption": "평행선과 이등변삼각형으로 중심각을 분리한다.",
+  "caption": "반원에서 평행선의 각과 같은 반지름으로 중심각을 분리한다.",
   "sourceConditions": [
     {
-      "id": "c2",
+      "id": "c1",
       "sourceQuote": "선분 AC와 OD가 평행하고",
-      "mappedTo": "displaySegments",
-      "condition": "평행선과 이등변삼각형으로 중심각을 분리한다."
+      "mappedTo": "planeMarks.parallels",
+      "condition": "AC와 OD 평행"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "짧은 호 AC의 길이가 18cm일 때",
+      "mappedTo": "planeMarks.arcs[2]",
+      "condition": "호 AC의 길이 18cm"
+    },
+    {
+      "id": "c3",
+      "sourceQuote": "$\\angle BOD=36^\\circ$이다.",
+      "mappedTo": "planeMarks.angles[0]",
+      "condition": "주어진 중심각"
     }
   ],
   "newVisualInformation": [
-    "평행선과 이등변삼각형으로 중심각을 분리한다."
+    "반원에서 평행선의 각과 같은 반지름으로 중심각을 분리한다."
   ]
 }

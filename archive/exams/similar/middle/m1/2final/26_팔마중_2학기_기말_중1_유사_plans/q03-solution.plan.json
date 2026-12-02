@@ -128,18 +128,32 @@
         "label": "144",
         "factRole": "DERIVED_INTERMEDIATE"
       }
+    ],
+    "expressionLabels": [
+      {
+        "id": "len",
+        "ownerSegment": "sOA",
+        "text": "5",
+        "unit": "cm"
+      }
     ]
   },
-  "caption": "부채꼴 중심각과 정다각형의 내각이 일치한다.",
+  "caption": "외각에서 구한 내각과 부채꼴 반지름을 함께 나타낸다.",
   "sourceConditions": [
     {
-      "id": "c3",
-      "sourceQuote": "부채꼴의 중심각은",
+      "id": "c1",
+      "sourceQuote": "한 변의 길이가 5cm인 정다각형",
+      "mappedTo": "planeMarks.expressionLabels",
+      "condition": "부채꼴 반지름"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "$\\angle AOB=180^\\circ-36^\\circ=144^\\circ$",
       "mappedTo": "planeMarks.angles",
-      "condition": "부채꼴 중심각과 정다각형의 내각이 일치한다."
+      "condition": "외각에서 내각을 계산"
     }
   ],
   "newVisualInformation": [
-    "부채꼴 중심각과 정다각형의 내각이 일치한다."
+    "외각에서 구한 내각과 부채꼴 반지름을 함께 나타낸다."
   ]
 }

@@ -156,7 +156,8 @@
       "refs": [
         "B",
         "D"
-      ]
+      ],
+      "dashed": true
     }
   ],
   "planeMarks": {
@@ -167,7 +168,8 @@
         "center": "A",
         "from": "B",
         "to": "D",
-        "side": "CCW"
+        "side": "CCW",
+        "highlight": false
       },
       {
         "id": "a2",
@@ -175,20 +177,71 @@
         "center": "C",
         "from": "D",
         "to": "B",
-        "side": "CCW"
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "len",
+        "ownerSegment": "sAB",
+        "text": "6",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "lensA",
+        "fill": "BLUE",
+        "shapes": [
+          {
+            "segment": {
+              "center": "A",
+              "from": "B",
+              "to": "D",
+              "side": "CCW"
+            }
+          }
+        ]
+      },
+      {
+        "id": "lensC",
+        "fill": "WARM",
+        "shapes": [
+          {
+            "segment": {
+              "center": "C",
+              "from": "D",
+              "to": "B",
+              "side": "CCW"
+            }
+          }
+        ]
       }
     ]
   },
-  "caption": "공통부분을 대각선으로 나눠 두 활꼴을 확인한다.",
+  "caption": "공통 렌즈를 현 BD로 나눈 두 활꼴을 서로 다른 색으로 나타낸다.",
   "sourceConditions": [
     {
-      "id": "c7",
+      "id": "c1",
+      "sourceQuote": "한 변이 6cm인 정사각형 ABCD",
+      "mappedTo": "planeMarks.expressionLabels",
+      "condition": "한 변 6cm"
+    },
+    {
+      "id": "c2",
       "sourceQuote": "A와 C를 각각 중심으로 하고 반지름이 6cm",
       "mappedTo": "planeMarks.arcs",
-      "condition": "공통부분을 대각선으로 나눠 두 활꼴을 확인한다."
+      "condition": "두 사분원 호"
+    },
+    {
+      "id": "c3",
+      "sourceQuote": "공통부분은 활꼴 두 개로 나뉜다.",
+      "mappedTo": "planeMarks.regions",
+      "condition": "공통 렌즈를 두 활꼴로 분리"
     }
   ],
   "newVisualInformation": [
-    "공통부분을 대각선으로 나눠 두 활꼴을 확인한다."
+    "공통 렌즈를 현 BD로 나눈 두 활꼴을 서로 다른 색으로 나타낸다."
   ]
 }

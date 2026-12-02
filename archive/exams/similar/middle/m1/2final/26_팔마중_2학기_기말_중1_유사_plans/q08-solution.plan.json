@@ -10,66 +10,72 @@
         "depth": 6
       },
       "height": 4,
-      "names": "EFGHABCD"
+      "names": "........"
     }
   ],
   "dims": [
     {
       "edge": [
-        "A",
-        "B"
+        "#t0",
+        "#t1"
       ],
       "label": "x"
     },
     {
       "edge": [
-        "B",
-        "C"
+        "#t1",
+        "#t2"
       ]
     },
     {
       "edge": [
-        "A",
-        "E"
+        "#b1",
+        "#t1"
       ]
     }
   ],
   "highlights": [
     {
       "polygon": [
-        "A",
-        "B",
-        "C"
+        "#t0",
+        "#t1",
+        "#t2"
       ]
     }
   ],
   "segments": [
     {
-      "from": "A",
-      "to": "C",
+      "from": "#t0",
+      "to": "#t2",
       "role": "REF"
     },
     {
-      "from": "A",
-      "to": "F",
+      "from": "#t0",
+      "to": "#b1",
       "role": "REF"
     },
     {
-      "from": "C",
-      "to": "F",
+      "from": "#t2",
+      "to": "#b1",
       "role": "REF"
     }
   ],
-  "caption": "삼각뿔 밑면은 직육면체 윗면의 절반이며 높이는 수직 모서리이다.",
+  "caption": "삼각형 밑면과 그 꼭짓점에서 내려간 수직 모서리를 구별한다.",
   "sourceConditions": [
     {
-      "id": "c8",
+      "id": "c1",
+      "sourceQuote": "가로 x cm, 세로 6cm인 직사각형이고 높이는 4cm",
+      "mappedTo": "dims",
+      "condition": "길이 조건"
+    },
+    {
+      "id": "c2",
       "sourceQuote": "윗면의 세 꼭짓점을 밑면으로",
       "mappedTo": "highlights",
-      "condition": "삼각뿔 밑면은 직육면체 윗면의 절반이며 높이는 수직 모서리이다."
+      "condition": "삼각형 밑면"
     }
   ],
   "newVisualInformation": [
-    "삼각뿔 밑면은 직육면체 윗면의 절반이며 높이는 수직 모서리이다."
+    "삼각형 밑면과 그 꼭짓점에서 내려간 수직 모서리를 구별한다."
   ]
 }

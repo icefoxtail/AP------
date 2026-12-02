@@ -160,7 +160,8 @@
         "center": "A",
         "from": "B",
         "to": "D",
-        "side": "CCW"
+        "side": "CCW",
+        "highlight": false
       },
       {
         "id": "a2",
@@ -168,20 +169,89 @@
         "center": "C",
         "from": "D",
         "to": "B",
-        "side": "CCW"
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "len",
+        "ownerSegment": "sAB",
+        "text": "6",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "exclusive",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "B"
+                },
+                {
+                  "to": "D",
+                  "arc": {
+                    "center": "C",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          },
+          {
+            "loop": {
+              "start": "C",
+              "steps": [
+                {
+                  "to": "D"
+                },
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "A",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "C"
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },
-  "caption": "정사각형 안의 두 부채꼴 경계와 공통부분을 확인한다.",
+  "caption": "두 부채꼴 중 정확히 하나에 속하는 두 영역만 칠한다.",
   "sourceConditions": [
     {
-      "id": "c7",
+      "id": "c1",
+      "sourceQuote": "한 변이 6cm인 정사각형 ABCD",
+      "mappedTo": "planeMarks.expressionLabels",
+      "condition": "한 변 6cm"
+    },
+    {
+      "id": "c2",
       "sourceQuote": "A와 C를 각각 중심으로 하고 반지름이 6cm",
       "mappedTo": "planeMarks.arcs",
-      "condition": "정사각형 안의 두 부채꼴 경계와 공통부분을 확인한다."
+      "condition": "두 사분원 호"
+    },
+    {
+      "id": "c3",
+      "sourceQuote": "정확히 하나에만 속하는 부분의 넓이의 합",
+      "mappedTo": "planeMarks.regions",
+      "condition": "배타적 영역 표시"
     }
   ],
   "newVisualInformation": [
-    "정사각형 안의 두 부채꼴 경계와 공통부분을 확인한다."
+    "두 부채꼴 중 정확히 하나에 속하는 두 영역만 칠한다."
   ]
 }

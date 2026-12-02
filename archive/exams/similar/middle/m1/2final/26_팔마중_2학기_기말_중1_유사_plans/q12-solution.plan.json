@@ -85,6 +85,25 @@
         "factRole": "GIVEN"
       },
       {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
         "id": "E",
         "op": "SOURCE_POINT",
         "inputs": [],
@@ -227,6 +246,21 @@
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kE",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "E"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -235,6 +269,7 @@
     "B",
     "C",
     "D",
+    "M",
     "E",
     "P",
     "Q",
@@ -272,25 +307,36 @@
       ]
     },
     {
+      "id": "sME",
+      "refs": [
+        "M",
+        "E"
+      ],
+      "dashed": true
+    },
+    {
       "id": "sEP",
       "refs": [
         "E",
         "P"
-      ]
+      ],
+      "emphasis": "BOLD"
     },
     {
       "id": "sQR",
       "refs": [
         "Q",
         "R"
-      ]
+      ],
+      "emphasis": "BOLD"
     },
     {
       "id": "sST",
       "refs": [
         "S",
         "T"
-      ]
+      ],
+      "emphasis": "BOLD"
     }
   ],
   "planeMarks": {
@@ -301,7 +347,9 @@
         "center": "B",
         "from": "P",
         "to": "Q",
-        "side": "CW"
+        "side": "CW",
+        "highlight": true,
+        "label": "90"
       },
       {
         "id": "a2",
@@ -309,20 +357,85 @@
         "center": "C",
         "from": "R",
         "to": "S",
-        "side": "CW"
+        "side": "CW",
+        "highlight": true,
+        "label": "90"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "width",
+        "ownerSegment": "sAB",
+        "text": "10",
+        "unit": "cm"
+      },
+      {
+        "id": "height",
+        "ownerSegment": "sBC",
+        "text": "6",
+        "unit": "cm"
+      },
+      {
+        "id": "radius",
+        "ownerSegment": "sME",
+        "text": "r",
+        "unit": "cm"
+      },
+      {
+        "id": "len1",
+        "ownerSegment": "sEP",
+        "text": "5",
+        "unit": "cm"
+      },
+      {
+        "id": "len2",
+        "ownerSegment": "sQR",
+        "text": "6",
+        "unit": "cm"
+      },
+      {
+        "id": "len3",
+        "ownerSegment": "sST",
+        "text": "5",
+        "unit": "cm"
       }
     ]
   },
-  "caption": "중심 경로를 세 직선 부분과 두 사분원으로 분리한다.",
+  "hiddenPointNames": [
+    "M",
+    "E",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T"
+  ],
+  "hiddenPointStyle": "NONE",
+  "displayCircles": [
+    "kE"
+  ],
+  "caption": "중심 경로는 길이 5, 6, 5의 세 직선 구간과 두 사분원으로 나뉜다.",
   "sourceConditions": [
     {
-      "id": "c12",
-      "sourceQuote": "두 원호의 중심각 합은 180°이다.",
+      "id": "c1",
+      "sourceQuote": "가로 10cm, 세로 6cm인 직사각형 ABCD",
+      "mappedTo": "planeMarks.expressionLabels",
+      "condition": "직사각형 길이"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "AB의 중점에 접한 상태로 출발하여 B, C를 거쳐",
+      "mappedTo": "displaySegments",
+      "condition": "출발 중점 및 진행 경로"
+    },
+    {
+      "id": "c3",
+      "sourceQuote": "CD의 중점에 접할 때까지 바깥 둘레를 따라",
       "mappedTo": "planeMarks.arcs",
-      "condition": "중심 경로를 세 직선 부분과 두 사분원으로 분리한다."
+      "condition": "두 꼭짓점 회전"
     }
   ],
   "newVisualInformation": [
-    "중심 경로를 세 직선 부분과 두 사분원으로 분리한다."
+    "중심 경로는 길이 5, 6, 5의 세 직선 구간과 두 사분원으로 나뉜다."
   ]
 }

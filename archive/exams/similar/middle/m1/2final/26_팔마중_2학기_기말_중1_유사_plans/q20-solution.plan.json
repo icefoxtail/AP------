@@ -25,18 +25,38 @@
     ],
     "xTitle": "기록",
     "yTitle": "상대도수",
-    "grid": true
+    "grid": true,
+    "highlightPoints": [
+      {
+        "series": 0,
+        "class": 3,
+        "tone": 2,
+        "showValue": true
+      },
+      {
+        "series": 0,
+        "class": 4,
+        "tone": 1,
+        "showValue": true
+      }
+    ]
   },
-  "caption": "누락된 두 계급을 복원한 분포를 확인한다.",
+  "caption": "복원한 계급의 상대도수와 마지막 계급의 상대도수를 강조한다.",
   "sourceConditions": [
     {
-      "id": "c20",
-      "sourceQuote": "40 이상 50 미만의 상대도수는",
-      "mappedTo": "chart.series[0].relativeFrequencies",
-      "condition": "누락된 두 계급을 복원한 분포를 확인한다."
+      "id": "c1",
+      "sourceQuote": "40 이상 50 미만의 상대도수는 1-0.45-0.25=0.30",
+      "mappedTo": "chart.highlightPoints[0]",
+      "condition": "복원한 상대도수"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "마지막 계급의 상대도수는 0.25이다.",
+      "mappedTo": "chart.highlightPoints[1]",
+      "condition": "마지막 계급"
     }
   ],
   "newVisualInformation": [
-    "누락된 두 계급을 복원한 분포를 확인한다."
+    "복원한 계급의 상대도수와 마지막 계급의 상대도수를 강조한다."
   ]
 }
