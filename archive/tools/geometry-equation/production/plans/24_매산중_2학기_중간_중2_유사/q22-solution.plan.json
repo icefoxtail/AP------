@@ -1,0 +1,540 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "① 내심의 반각 x=28°"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-161"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "161"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "240"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "1288",
+                    "denominator": "15"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "I"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sAI",
+            "refs": [
+              "A",
+              "I"
+            ]
+          },
+          {
+            "id": "sBI",
+            "refs": [
+              "B",
+              "I"
+            ]
+          },
+          {
+            "id": "sCI",
+            "refs": [
+              "C",
+              "I"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aBAI",
+              "refs": [
+                "B",
+                "A",
+                "I"
+              ],
+              "value": 28,
+              "label": "28",
+              "style": "ARC",
+              "factRole": "CONCLUSION",
+              "arcs": 1,
+              "equalGroup": 1
+            },
+            {
+              "id": "aIAC",
+              "refs": [
+                "I",
+                "A",
+                "C"
+              ],
+              "value": 28,
+              "label": "28",
+              "style": "ARC",
+              "factRole": "CONCLUSION",
+              "arcs": 1,
+              "equalGroup": 1
+            },
+            {
+              "id": "aABI",
+              "refs": [
+                "A",
+                "B",
+                "I"
+              ],
+              "value": 28,
+              "label": "28",
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "arcs": 2,
+              "equalGroup": 2
+            },
+            {
+              "id": "aIBC",
+              "refs": [
+                "I",
+                "B",
+                "C"
+              ],
+              "value": 28,
+              "label": "28",
+              "style": "ARC",
+              "factRole": "GIVEN",
+              "arcs": 2,
+              "equalGroup": 2
+            },
+            {
+              "id": "aBCI",
+              "refs": [
+                "B",
+                "C",
+                "I"
+              ],
+              "value": 34,
+              "label": "34",
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "arcs": 3,
+              "equalGroup": 3
+            },
+            {
+              "id": "aICA",
+              "refs": [
+                "I",
+                "C",
+                "A"
+              ],
+              "value": 34,
+              "label": "34",
+              "style": "ARC",
+              "factRole": "GIVEN",
+              "arcs": 3,
+              "equalGroup": 3
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "② 중심각과 활꼴 넓이"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "232"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "k",
+              "op": "CIRCLE_THROUGH_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {},
+              "outputType": "CIRCLE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "C",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "k"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "sOC",
+            "refs": [
+              "O",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aAOB",
+              "refs": [
+                "A",
+                "O",
+                "B"
+              ],
+              "value": 128,
+              "label": "128",
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "aBOC",
+              "refs": [
+                "B",
+                "O",
+                "C"
+              ],
+              "value": 142,
+              "label": "142",
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ],
+          "dimensions": [],
+          "regions": [
+            {
+              "id": "segAC",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "segment": {
+                    "center": "O",
+                    "from": "A",
+                    "to": "C",
+                    "side": "MINOR"
+                  }
+                }
+              ],
+              "label": "9pi-18",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        },
+        "rightAngles": [
+          {
+            "id": "rAOC",
+            "refs": [
+              "A",
+              "O",
+              "C"
+            ]
+          }
+        ],
+        "hiddenPointNames": [
+          "O"
+        ]
+      }
+    }
+  ],
+  "caption": "① 내심으로 x=28°를 구하고 ② 중심각 128°, 142°와 반지름 6cm로 활꼴 넓이 9π−18cm²를 구한다.",
+  "accessibilityDescription": "첫째 패널은 이등분 각으로 x=28°를 설명한다. 둘째 패널은 AOB=128°, BOC=142°, AOC=90°인 원에서 반지름 6cm와 활꼴 넓이 9π−18cm²를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "s1_A",
+      "condition": "A는 두 반각 28의 합",
+      "sourceQuote": "$\\angle A=2x^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "s1_B",
+      "condition": "B는 두 반각 28의 합",
+      "sourceQuote": "$\\angle B=2\\times 28^\\circ=56^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[3]"
+    },
+    {
+      "id": "s1_C",
+      "condition": "C는 두 반각 34의 합",
+      "sourceQuote": "$\\angle C=2\\times 34^\\circ=68^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[5]"
+    },
+    {
+      "id": "s2_ab",
+      "condition": "ABO=BAO=26",
+      "sourceQuote": "$\\angle ABO=\\angle BAO=26^\\circ$",
+      "mappedTo": "panels[1].plan.planeMarks.angles[2]"
+    },
+    {
+      "id": "s2_bc",
+      "condition": "OBC=BCO=19",
+      "sourceQuote": "$\\angle OBC=\\angle BCO=19^\\circ$",
+      "mappedTo": "panels[1].plan.planeMarks.angles[3]"
+    },
+    {
+      "id": "s2_aob",
+      "condition": "AOB=128",
+      "sourceQuote": "26^\\circ\\times 2=128^\\circ",
+      "mappedTo": "panels[1].plan.planeMarks.angles[4]"
+    },
+    {
+      "id": "s2_boc",
+      "condition": "BOC=142",
+      "sourceQuote": "19^\\circ\\times 2=142^\\circ",
+      "mappedTo": "panels[1].plan.planeMarks.angles[5]"
+    },
+    {
+      "id": "s2_aoc",
+      "condition": "AOC=90",
+      "sourceQuote": "128^\\circ-142^\\circ=90^\\circ",
+      "mappedTo": "panels[1].plan.rightAngles[0]"
+    },
+    {
+      "id": "s2_r",
+      "condition": "반지름 6을 면적계산에 사용",
+      "sourceQuote": "$\\pi\\times 6^2\\times\\dfrac{90}{360}",
+      "mappedTo": "panels[1].plan.planeMarks.dimensions[0]"
+    },
+    {
+      "id": "s2_area",
+      "condition": "활꼴의 넓이 9pi-18",
+      "sourceQuote": "구하는 부분의 넓이는 $(9\\pi-18)\\text{ cm}^2$",
+      "mappedTo": "panels[1].plan.planeMarks.regions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "내심의 각 이등분을 1·2·3개 호로 구별하여 두 반각의 대응을 보여 준다.",
+    "원의 128°·142°·90° 중심각과 구하는 활꼴에 9pi-18의 면적 라벨을 연결한다."
+  ]
+}

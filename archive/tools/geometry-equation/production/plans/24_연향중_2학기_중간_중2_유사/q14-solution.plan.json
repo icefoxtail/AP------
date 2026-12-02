@@ -1,0 +1,279 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "36"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCD",
+        "op": "ANGLE_BISECTOR",
+        "inputs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "args": {
+          "mode": "INTERNAL"
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAB",
+          "lCD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eABAC",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aACD",
+        "refs": [
+          "A",
+          "C",
+          "D"
+        ],
+        "value": 36,
+        "label": "36",
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aDCB",
+        "refs": [
+          "D",
+          "C",
+          "B"
+        ],
+        "value": 36,
+        "label": "36",
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 72,
+        "label": "72",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 36,
+        "label": "36",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "닮음으로 구한 이등변삼각형의 꼭짓각 36도",
+  "accessibilityDescription": "AB와 AC가 같아 B각과 C각이 72도로 같고 CD가 C각을 둘로 나눠 각 BCD가 36도이다. 닮음 대응각인 각 A도 36도이다.",
+  "sourceQuote": "$\\overline{AB}=\\overline{AC}$인 이등변",
+  "sourceConditions": [
+    {
+      "id": "isosceles",
+      "condition": "AB=AC인 이등변삼각형이다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$인 이등변",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "bisector",
+      "condition": "CD는 C각의 내부 이등분선이며 D는 AB 위에 있다.",
+      "sourceQuote": "$\\angle C$의 이등분선이 변 $AB$와 만나는 점을 $",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "similarity",
+      "condition": "△ABC와 △CDB가 닮음이다.",
+      "sourceQuote": "$\\triangle ABC \\sim \\triangle CDB$",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "displaySegments[3]"
+      ]
+    },
+    {
+      "id": "answerAngle",
+      "condition": "닮음에서 ∠A=∠BCD=36°이다.",
+      "sourceQuote": "$\\triangle ABC \\sim \\triangle CDB",
+      "mappedTo": [
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "B각과 C각의 각도 관계 및 36° 반각을 보여 준다.",
+    "닮음의 대응각인 A각 36°는 해설에서만 표기한다."
+  ]
+}

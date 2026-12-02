@@ -1,0 +1,460 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "① AO=12, BO=7"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-12"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "O",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "A",
+                "C"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "O"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dAO",
+              "from": "A",
+              "to": "O",
+              "label": "12",
+              "unit": "cm",
+              "style": "BAR",
+              "factRole": "GIVEN",
+              "side": "LEFT"
+            }
+          ]
+        },
+        "rightAngles": [
+          {
+            "id": "rAOB",
+            "refs": [
+              "A",
+              "O",
+              "B"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "② BP:PC=3:2"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-7"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-10"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "P",
+              "op": "DIVISION_POINT",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {
+                "m": {
+                  "kind": "integer",
+                  "value": "3"
+                },
+                "n": {
+                  "kind": "integer",
+                  "value": "2"
+                },
+                "mode": "INTERNAL"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "P"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          },
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dAC",
+              "from": "A",
+              "to": "C",
+              "label": "14",
+              "unit": "cm",
+              "style": "BAR",
+              "factRole": "GIVEN",
+              "side": "RIGHT"
+            },
+            {
+              "id": "dBD",
+              "from": "B",
+              "to": "D",
+              "label": "20",
+              "unit": "cm",
+              "style": "BAR",
+              "factRole": "GIVEN",
+              "side": "ABOVE"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 384,
+          "height": 320
+        }
+      }
+    }
+  ],
+  "caption": "두 마름모의 주어진 대각선 길이와 선분의 내분비를 각각 나타낸다.",
+  "accessibilityDescription": "첫째 패널은 마름모의 대각선 반쪽 AO=12cm, BO=7cm를, 둘째 패널은 AC=14cm, BD=20cm와 BP:PC=3:2를 보인다.",
+  "sourceConditions": [
+    {
+      "id": "part1rhombus",
+      "condition": "첫째 마름모 ABCD의 두 대각선은 교점 O에서 서로 이등분하고 수직이다.",
+      "sourceQuote": "마름모 $ABCD$에서 두 대각선의 교점을",
+      "mappedTo": [
+        "panels[0].plan.mathPlan.nodes[4]",
+        "panels[0].plan.rightAngles[0]",
+        "panels[0].plan.displaySegments[0]",
+        "panels[0].plan.displaySegments[1]",
+        "panels[0].plan.displaySegments[2]",
+        "panels[0].plan.displaySegments[3]"
+      ]
+    },
+    {
+      "id": "part1ao",
+      "condition": "첫째 마름모에서 AO는 12cm이다.",
+      "sourceQuote": "$\\overline{AO}=12\\text{ cm}$",
+      "mappedTo": "panels[0].plan.planeMarks.dimensions[0]"
+    },
+    {
+      "id": "part1bo",
+      "condition": "첫째 마름모에서 BO는 7cm이다.",
+      "sourceQuote": "$\\overline{BO}=7\\text{ cm}$",
+      "mappedTo": "panels[0].plan.planeMarks.dimensions[1]"
+    },
+    {
+      "id": "part2ratio",
+      "condition": "둘째 마름모의 P는 BC를 BP:PC=3:2로 내분한다.",
+      "sourceQuote": "$\\overline{BP}:\\overline{PC}=3:2$",
+      "mappedTo": "panels[1].plan.mathPlan.nodes[4]"
+    },
+    {
+      "id": "part2ac",
+      "condition": "둘째 마름모의 AC는 14cm이다.",
+      "sourceQuote": "$\\overline{AC}=14\\text{ cm}$",
+      "mappedTo": "panels[1].plan.planeMarks.dimensions[0]"
+    },
+    {
+      "id": "part2bd",
+      "condition": "둘째 마름모의 BD는 20cm이다.",
+      "sourceQuote": "$\\overline{BD}=20\\text{ cm}$",
+      "mappedTo": "panels[1].plan.planeMarks.dimensions[1]"
+    },
+    {
+      "id": "part2rhombus",
+      "condition": "둘째 소문항의 ABCD도 네 변이 같은 마름모이다.",
+      "sourceQuote": "[서술형][수준별 3-②] 마름모 $ABCD$",
+      "mappedTo": [
+        "panels[1].plan.displaySegments[0]",
+        "panels[1].plan.displaySegments[1]",
+        "panels[1].plan.displaySegments[2]",
+        "panels[1].plan.displaySegments[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 소문항을 독립된 평면 패널로 분리하고, 첫째는 교점 O의 직각과 두 반대각선의 주어진 길이를 점·선·치수선으로 보인다.",
+    "둘째는 P를 BC의 3:2 정확한 내분점으로 생성하고 AC=14cm, BD=20cm 두 주어진 대각선 길이를 표시한다."
+  ]
+}

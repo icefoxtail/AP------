@@ -1,0 +1,308 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "168",
+              "denominator": "31"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "31"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "rational",
+              "numerator": "168",
+              "denominator": "31"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAC",
+          "lBD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pADBC",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "rOBC",
+        "fill": "LIGHT",
+        "factRole": "GIVEN",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rOCD",
+        "fill": "BLUE",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "C",
+              "D"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rAOB",
+        "fill": "BLUE",
+        "factRole": "CONCLUSION",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "O",
+              "B"
+            ]
+          }
+        ]
+      }
+    ],
+    "equalAreas": [
+      [
+        "rOCD",
+        "rAOB"
+      ]
+    ],
+    "textLabels": [
+      {
+        "id": "tDBC",
+        "at": "D",
+        "anchor": "NE",
+        "text": "△DBC=84cm²",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "△OBC=62cm²에서 △OCD=22cm²를 얻고, 평행선으로 △AOB=22cm²를 확인한다.",
+  "accessibilityDescription": "사다리꼴 ABCD에서 AD∥BC다. △DBC=84cm²와 △OBC=62cm²의 차는 △OCD=22cm²이고, 넓이가 같은 △AOB도 22cm²다.",
+  "sourceQuote": "$\\overline{AD}\\parallel\\overline",
+  "sourceConditions": [
+    {
+      "id": "shape",
+      "condition": "AD∥BC인 사다리꼴이며 O는 대각선의 교점이다.",
+      "sourceQuote": "$\\overline{AD}\\parallel\\overline",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[6]",
+        "planeMarks.parallels[0]"
+      ]
+    },
+    {
+      "id": "areas",
+      "condition": "△DBC=84cm², △OBC=62cm²는 발문의 주어진 넓이이다.",
+      "sourceQuote": "$\\triangle DBC$의 넓이가 $84\\text{ cm}^",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.textLabels[0]"
+      ]
+    },
+    {
+      "id": "derived",
+      "condition": "△OCD=84−62=22이고 △AOB=△OCD=22이다.",
+      "sourceQuote": "$\\triangle OCD=\\triangle DBC-\\tr",
+      "mappedTo": [
+        "planeMarks.regions[1]",
+        "planeMarks.regions[2]",
+        "planeMarks.equalAreas[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "발문에 공개된 구성과 해설에서 도출한 관계만 해당 축에 표시한다.",
+    "점·선분·표식의 실제 구성은 mathPlan 노드와 planeMarks에서 직접 연결한다."
+  ]
+}

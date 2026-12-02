@@ -1,0 +1,313 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lEF",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "E",
+          "lAD"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEF",
+          "lAC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sCF",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "sFA",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sGD",
+      "refs": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "efad",
+        "count": 1,
+        "segments": [
+          "sEF",
+          "sAG"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "midDC",
+        "count": 1,
+        "segments": [
+          "sDE",
+          "sEC"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "ef12",
+        "from": "E",
+        "to": "F",
+        "label": "12",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "AG=16cm에서 AD=24cm, 중점연결 EF=12cm를 얻는다.",
+  "accessibilityDescription": "중선 AD에서 AG=16cm, GD=8cm이므로 AD=24cm이다. DC의 중점 E를 지나는 EF는 AD의 절반이어서 12cm다.",
+  "sourceConditions": [
+    {
+      "id": "median",
+      "condition": "AD는 BC의 중선이며 G는 무게중심이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]"
+      ],
+      "sourceQuote": "$G$, 중선 $AD$와 변 $BC$의 교점을 $D$, 선분 "
+    },
+    {
+      "id": "mid",
+      "condition": "E는 DC의 중점이다.",
+      "mappedTo": [
+        "mathPlan.nodes[5]",
+        "planeMarks.equalLengths[0]"
+      ],
+      "sourceQuote": "DC$의 중점을 $E$라 하자. 점 $E$를 지나고 선분 $D"
+    },
+    {
+      "id": "parallel",
+      "condition": "EF는 DA에 평행하다.",
+      "mappedTo": [
+        "mathPlan.nodes[8]",
+        "planeMarks.parallels[0]"
+      ],
+      "sourceQuote": "DA$에 평행한 직선이 변 $AC$와 만나는 점을 $F$라 할"
+    },
+    {
+      "id": "ag",
+      "condition": "AG는 16cm이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]"
+      ],
+      "sourceQuote": "line{AG} = 16\\text{ cm}$이면 $\\overl"
+    },
+    {
+      "id": "derived",
+      "condition": "AD=24이며 EF=12이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ],
+      "sourceQuote": "line{EF} = \\dfrac{1}{2}\\overline{A"
+    }
+  ],
+  "newVisualInformation": [
+    "무게중심 G가 중선 AD를 2대1로 나누어 AD가 24가 되는 길이 관계를 표시한다.",
+    "DC의 중점 E를 지나는 평행선 EF가 AD의 절반이며 EF=12임을 선분 표식으로 보인다."
+  ]
+}

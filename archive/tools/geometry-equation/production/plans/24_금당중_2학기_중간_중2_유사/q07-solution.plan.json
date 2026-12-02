@@ -1,0 +1,366 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "sFB",
+      "refs": [
+        "F",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sGD",
+      "refs": [
+        "G",
+        "D"
+      ]
+    },
+    {
+      "id": "sBG",
+      "refs": [
+        "B",
+        "G"
+      ]
+    },
+    {
+      "id": "sGE",
+      "refs": [
+        "G",
+        "E"
+      ]
+    },
+    {
+      "id": "sCG",
+      "refs": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "sGF",
+      "refs": [
+        "G",
+        "F"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "dmid",
+        "count": 1,
+        "segments": [
+          "sBD",
+          "sDC"
+        ]
+      },
+      {
+        "id": "emid",
+        "count": 2,
+        "segments": [
+          "sCE",
+          "sEA"
+        ]
+      },
+      {
+        "id": "fmid",
+        "count": 3,
+        "segments": [
+          "sAF",
+          "sFB"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "ag2u",
+        "from": "A",
+        "to": "G",
+        "label": "2u",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "gdu",
+        "from": "G",
+        "to": "D",
+        "label": "u",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "cg2v",
+        "from": "C",
+        "to": "G",
+        "label": "2v",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ],
+    "regions": [
+      {
+        "id": "rafge",
+        "fill": "BLUE",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "F",
+              "G",
+              "E"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rgbc",
+        "fill": "BLUE",
+        "shapes": [
+          {
+            "polygon": [
+              "G",
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ],
+    "equalAreas": [
+      [
+        "rafge",
+        "rgbc"
+      ]
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "세 중선은 교점 G에서 각각 2:1로 나뉘고, 사각형 AFGE와 삼각형 GBC의 넓이는 같다.",
+  "accessibilityDescription": "세 중선이 G에서 만나며, 꼭짓점 쪽 부분은 나머지 부분의 두 배다. 사각형 AFGE와 삼각형 GBC는 넓이가 같다.",
+  "sourceConditions": [
+    {
+      "id": "medians",
+      "condition": "AD, BE, CF는 ABC의 중선이다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.equalLengths[0]"
+      ],
+      "sourceQuote": "BC$의 세 중선 $AD$, $BE$, $CF$의 교점인 무게"
+    },
+    {
+      "id": "centroid",
+      "condition": "세 중선의 교점은 무게중심 G이다.",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "displaySegments[7]",
+        "displaySegments[9]"
+      ],
+      "sourceQuote": " 교점인 무게중심을 $G$라 할 때, 다음 중 옳지 않은 것을"
+    },
+    {
+      "id": "twotoone",
+      "condition": "무게중심은 중선을 2:1로 나눈다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ],
+      "sourceQuote": "로부터 $2 : 1$로 나눈다. ① $\\overline{GA}"
+    },
+    {
+      "id": "equalareas",
+      "condition": "AFGE와 GBC의 넓이는 같다.",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]",
+        "planeMarks.equalAreas[0]"
+      ],
+      "sourceQuote": "uare AFGE = \\triangle GBC = \\dfrac"
+    }
+  ],
+  "newVisualInformation": [
+    "중선 세 개가 삼각형을 여섯 개의 같은 넓이 부분으로 나누며 AFGE와 GBC의 면적이 같은 색으로 묶인다.",
+    "AG:GD와 CG:GF의 실제 2:1 비율을 두 중선의 분할 선분 길이 표기로 드러낸다."
+  ],
+  "hiddenPointNames": [
+    "G"
+  ]
+}

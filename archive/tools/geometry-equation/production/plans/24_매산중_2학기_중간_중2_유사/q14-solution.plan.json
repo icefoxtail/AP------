@@ -1,0 +1,315 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEB",
+      "refs": [
+        "E",
+        "B"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pa1",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      },
+      {
+        "id": "pa2",
+        "count": 2,
+        "segments": [
+          "sAE",
+          "sDB"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "isoLegs",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sCD"
+        ]
+      },
+      {
+        "id": "isosceles",
+        "count": 2,
+        "segments": [
+          "sAC",
+          "sDB",
+          "sAE"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aBCA",
+        "refs": [
+          "B",
+          "C",
+          "A"
+        ],
+        "value": 39,
+        "label": "39",
+        "style": "ARC",
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aAEC",
+        "refs": [
+          "A",
+          "E",
+          "B"
+        ],
+        "value": 39,
+        "label": "39",
+        "style": "ARC",
+        "arcs": 1,
+        "equalGroup": 1,
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "caption": "등변사다리꼴의 두 대각선이 같고 ADBE가 평행사변형이므로 AE=AC, 따라서 ∠AEB=39°다.",
+  "accessibilityDescription": "AD와 BC가 평행한 등변사다리꼴 ABCD에서 E는 CB를 B 너머로 연장한 곳에 있다. AE와 DB가 평행하고 AE, DB, AC는 서로 같은 길이로 표시된다. ∠BCA와 ∠AEB는 둘 다 39도다.",
+  "sourceConditions": [
+    {
+      "id": "trap",
+      "condition": "AD는 BC와 평행한 등변사다리꼴이다.",
+      "sourceQuote": "$\\overline{AD}\\parallel\\overline{BC}$",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "iso",
+      "condition": "ABCD는 등변사다리꼴로 두 대각선이 같다.",
+      "sourceQuote": "등변사다리꼴 $ABCD$",
+      "mappedTo": [
+        "displaySegments[0]",
+        "displaySegments[2]",
+        "planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "parallel",
+      "condition": "AE는 DB와 평행하다.",
+      "sourceQuote": "$\\overline{AE}\\parallel\\overline{DB}$",
+      "mappedTo": "planeMarks.parallels[1]"
+    },
+    {
+      "id": "givenAngle",
+      "condition": "∠BCA=39°이다.",
+      "sourceQuote": "$\\angle BCA=39^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "parallelogram",
+      "condition": "ADBE는 평행사변형이므로 AE=DB다.",
+      "sourceQuote": "$\\overline{AE}=\\overline{DB}$",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "planeMarks.parallels[1]",
+        "planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "diagonal",
+      "condition": "등변사다리꼴의 두 대각선 DB=AC다.",
+      "sourceQuote": "$\\overline{DB}=\\overline{AC}$",
+      "mappedTo": "planeMarks.equalLengths[1]"
+    },
+    {
+      "id": "isoscelesAEC",
+      "condition": "AE=AC인 이등변삼각형 AEC다.",
+      "sourceQuote": "$\\overline{AE}=\\overline{AC}$",
+      "mappedTo": "planeMarks.equalLengths[1]"
+    },
+    {
+      "id": "answer",
+      "condition": "∠AEB=∠ACE=∠BCA=39°이다.",
+      "sourceQuote": "\\angle AEB=\\angle ACE=\\angle BCA",
+      "mappedTo": "planeMarks.angles[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "AD∥BC와 AE∥DB 두 독립 평행 관계를 각각 다른 개수의 화살표로 그리고, 평행사변형 ADBE를 선분으로 분명히 보여 준다.",
+    "등변사다리꼴에서 AC=DB이고 평행사변형에서 DB=AE인 길이 연결을 같은 눈금으로 표시해 ∠AEB=39°를 각 호로 나타낸다."
+  ]
+}

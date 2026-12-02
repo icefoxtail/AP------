@@ -1,0 +1,378 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-14"
+            },
+            {
+              "kind": "integer",
+              "value": "-12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "-12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "30"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sED",
+      "refs": [
+        "E",
+        "D"
+      ],
+      "emphasis": "ACCENT"
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pADBC",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aFAE",
+        "refs": [
+          "F",
+          "A",
+          "E"
+        ],
+        "value": 36.869897645844,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aFCB",
+        "refs": [
+          "F",
+          "C",
+          "B"
+        ],
+        "value": 36.869897645844,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dAF",
+        "from": "A",
+        "to": "F",
+        "label": "8",
+        "unit": "cm",
+        "value": "8",
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dFC",
+        "from": "F",
+        "to": "C",
+        "label": "12",
+        "unit": "cm",
+        "value": "12",
+        "side": "RIGHT",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "30",
+        "unit": "cm",
+        "value": "30",
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAE",
+        "from": "A",
+        "to": "E",
+        "label": "20",
+        "unit": "cm",
+        "value": "20",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "dED",
+        "from": "E",
+        "to": "D",
+        "label": "10",
+        "unit": "cm",
+        "value": "10",
+        "side": "ABOVE",
+        "style": "BAR",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "△AFE와 △CFB의 닮음비 2:3으로 AE=20cm, ED=10cm를 구하고 교점 F의 위치를 비교한다.",
+  "accessibilityDescription": "E는 AD 위에 있고, F는 BE와 AC의 교점이다. AF=8cm, CF=12cm에서 AE=20cm, AD=30cm이므로 ED=10cm다.",
+  "sourceConditions": [
+    {
+      "id": "pg",
+      "condition": "ABCD는 평행사변형으로 AD와 BC가 평행하고 길이가 같다.",
+      "sourceQuote": "평행사변형 $ABCD$에서",
+      "mappedTo": [
+        "displaySegments[0]",
+        "displaySegments[1]",
+        "displaySegments[2]",
+        "displaySegments[3]",
+        "planeMarks.parallels[0]"
+      ]
+    },
+    {
+      "id": "meet",
+      "condition": "E는 AD 위, F는 BE와 AC의 교점이다.",
+      "sourceQuote": "선분 $BE$와 대각선 $AC$의 교점",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "displaySegments[4]",
+        "displaySegments[5]"
+      ]
+    },
+    {
+      "id": "AF",
+      "condition": "AF는 8cm이다.",
+      "sourceQuote": "$\\overline{AF}=8\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "CF",
+      "condition": "CF는 12cm이다.",
+      "sourceQuote": "$\\overline{CF}=12\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[1]"
+    },
+    {
+      "id": "BC",
+      "condition": "BC는 30cm이다.",
+      "sourceQuote": "$\\overline{BC}=30\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[2]"
+    },
+    {
+      "id": "similar",
+      "condition": "평행과 맞꼭지각으로 두 삼각형 AFE와 CFB는 AA 닮음이다.",
+      "sourceQuote": "$\\triangle AFE \\sim \\triangle CFB$",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]",
+        "planeMarks.parallels[0]"
+      ]
+    },
+    {
+      "id": "ae",
+      "condition": "AE는 30×2/3=20cm이다.",
+      "sourceQuote": "$\\overline{AE}=30\\times\\dfrac{2}{3}",
+      "mappedTo": "planeMarks.dimensions[3]"
+    },
+    {
+      "id": "ed",
+      "condition": "ED는 30-20=10cm이다.",
+      "sourceQuote": "30-20=10\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[4]"
+    }
+  ],
+  "newVisualInformation": [
+    "AD와 BC의 평행 표시 및 ∠FAE, ∠FCB의 같은 각 호를 실제 점·선분 필드로 나타내 두 삼각형의 AA 닮음 대응을 보여 준다.",
+    "AF 8cm와 CF 12cm의 2:3 비율에서 얻은 AE 20cm, ED 10cm를 길이 필드로 함께 나타낸다."
+  ],
+  "hiddenPointNames": [
+    "F"
+  ]
+}

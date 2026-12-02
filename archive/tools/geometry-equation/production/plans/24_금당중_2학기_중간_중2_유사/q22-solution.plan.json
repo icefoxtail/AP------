@@ -1,0 +1,397 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "12"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lEO",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "O",
+          "lBD"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEO",
+          "lAD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lEO",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "O",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sEO",
+      "refs": [
+        "E",
+        "O"
+      ]
+    },
+    {
+      "id": "sOF",
+      "refs": [
+        "O",
+        "F"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rO",
+      "refs": [
+        "D",
+        "O",
+        "E"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rC",
+      "refs": [
+        "B",
+        "C",
+        "D"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "adbc",
+        "count": 1,
+        "segments": [
+          "sEA",
+          "sBC"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "midBD",
+        "count": 1,
+        "segments": [
+          "sBO",
+          "sOD"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "bo10",
+        "from": "B",
+        "to": "O",
+        "label": "10",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "do10",
+        "from": "D",
+        "to": "O",
+        "label": "10",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "bc16",
+        "from": "B",
+        "to": "C",
+        "label": "16",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dc12",
+        "from": "D",
+        "to": "C",
+        "label": "12",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "eo75",
+        "from": "E",
+        "to": "O",
+        "label": "15/2",
+        "style": "CURVE",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "BD의 중점 O에서 세운 수선과 닮음으로 EO=15/2cm를 구한다.",
+  "accessibilityDescription": "직사각형에서 O는 BD의 중점이고, OE는 BD에 수직이다. △DOE와 △BCD의 닮음비는 5:8이므로 EO=15/2cm다.",
+  "sourceConditions": [
+    {
+      "id": "rectangle",
+      "condition": "ABCD는 직사각형이다.",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]"
+      ],
+      "sourceQuote": "직사각형 $ABCD$에서 대각선 $\\overline{BD}$의"
+    },
+    {
+      "id": "midpoint",
+      "condition": "O는 BD의 중점이다.",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "planeMarks.equalLengths[0]"
+      ],
+      "sourceQuote": "D}$의 중점을 $O$라 하고, 점 $O$에서 $\\overli"
+    },
+    {
+      "id": "perpendicular",
+      "condition": "EO와 BD는 서로 수직이다.",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "rightAngles[0]"
+      ],
+      "sourceQuote": "D}$에 수직인 직선과 변 $AD$, 변 $BC$의 교점을 각"
+    },
+    {
+      "id": "givens",
+      "condition": "BO는 10, BC는 16, DC는 12이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ],
+      "sourceQuote": "line{BO} = 10\\text{ cm}$, $\\overli"
+    },
+    {
+      "id": "ratio",
+      "condition": "DOE와 BCD의 닮음비는 5:8이다.",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "planeMarks.equalLengths[0]"
+      ],
+      "sourceQuote": "16 = 5 : 8$ (3) $\\overline{EO} : \\"
+    },
+    {
+      "id": "answer",
+      "condition": "EO는 15/2이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[4]"
+      ],
+      "sourceQuote": "5}{8} = \\dfrac{15}{2}\\text{ (cm)}$"
+    }
+  ],
+  "newVisualInformation": [
+    "OE와 BD의 수직 관계, DO=BO 및 직사각형의 평행한 두 변으로 닮은 삼각형을 분명하게 구분한다.",
+    "DO=10과 BC=16을 통해 5대8 닮음비를 보이고 EO=15/2를 대응한 길이로 표시한다."
+  ],
+  "hiddenPointNames": [
+    "O"
+  ]
+}

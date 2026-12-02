@@ -1,0 +1,417 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "21"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "21"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lEF",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "E",
+          "F"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lEF"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFH",
+      "refs": [
+        "F",
+        "H"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "emphasis": "ACCENT"
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sBF",
+      "refs": [
+        "B",
+        "F"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "D",
+        "E",
+        "F"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pAHBE",
+        "count": 1,
+        "segments": [
+          "sAH",
+          "sBE"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "18",
+        "unit": "cm"
+      },
+      {
+        "id": "lBC",
+        "ownerSegment": "sBC",
+        "text": "21",
+        "unit": "cm"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBE",
+        "from": "B",
+        "to": "E",
+        "label": "12",
+        "value": "12",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "RIGHT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dCE",
+        "from": "C",
+        "to": "E",
+        "label": "9",
+        "value": "9",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "RIGHT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "dAH",
+        "from": "A",
+        "to": "H",
+        "label": "24",
+        "value": "24",
+        "unit": "cm",
+        "style": "BAR",
+        "side": "LEFT",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "직각삼각형의 닮음으로 BF=6cm, AF=12cm, AH=24cm를 구한다.",
+  "accessibilityDescription": "E는 BC 위의 점이고, F는 AB 위에서 ∠DEF=90°가 되도록 잡는다. BF=6cm, AF=12cm에서 AH=24cm를 얻는다.",
+  "sourceConditions": [
+    {
+      "id": "ab",
+      "condition": "AB=18cm인 직사각형이다.",
+      "sourceQuote": "$\\overline{AB}=18\\text{ cm}$",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "displaySegments[0]"
+      ]
+    },
+    {
+      "id": "bc",
+      "condition": "BC=21cm인 직사각형이다.",
+      "sourceQuote": "$\\overline{BC}=21\\text{ cm}$",
+      "mappedTo": [
+        "planeMarks.expressionLabels[1]",
+        "displaySegments[1]"
+      ]
+    },
+    {
+      "id": "ratio",
+      "condition": "E는 BC 위에서 BE:CE=4:3으로 나눈다.",
+      "sourceQuote": "$\\overline{BE}:\\overline{CE}=4:3$",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "right",
+      "condition": "∠DEF=90°이다.",
+      "sourceQuote": "$\\angle DEF=90^\\circ$",
+      "mappedTo": "rightAngles[1]"
+    },
+    {
+      "id": "hpoint",
+      "condition": "H는 AD와 EF 연장선의 교점이다.",
+      "sourceQuote": "$\\overline{EF}$의 연장선의 교점",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "mathPlan.nodes[8]",
+        "displaySegments[6]",
+        "displaySegments[7]"
+      ]
+    },
+    {
+      "id": "be",
+      "condition": "BE=12cm이다.",
+      "sourceQuote": "$\\overline{BE}=21\\times\\dfrac{4}{7}",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "ce",
+      "condition": "CE=9cm이다.",
+      "sourceQuote": "$\\overline{CE}=21\\times\\dfrac{3}{7}",
+      "mappedTo": "planeMarks.dimensions[1]"
+    },
+    {
+      "id": "bf",
+      "condition": "BF=6cm이다.",
+      "sourceQuote": "\\overline{BF}=6\\text{ cm}",
+      "mappedTo": "planeMarks.dimensions[2]"
+    },
+    {
+      "id": "af",
+      "condition": "AF=12cm이다.",
+      "sourceQuote": "18-6=12\\text{ cm}$",
+      "mappedTo": "planeMarks.dimensions[3]"
+    },
+    {
+      "id": "ah",
+      "condition": "AH=24cm이다.",
+      "sourceQuote": "\\overline{AH}=24\\text{ cm}",
+      "mappedTo": "planeMarks.dimensions[4]"
+    }
+  ],
+  "newVisualInformation": [
+    "∠DEF의 직각과 △CDE, △BFE의 대응 위치를 실제 점·선분으로 보이고 BF=6cm의 닮음 계산을 표현한다.",
+    "AD와 EF의 연장 교점 H 및 AH∥BE의 길이 관계를 표시해 AF:BF=AH:BE를 확인한다."
+  ],
+  "hiddenPointNames": [
+    "E"
+  ]
+}

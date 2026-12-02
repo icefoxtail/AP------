@@ -1,0 +1,333 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "72"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-65"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "65"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "260",
+              "denominator": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "rational",
+              "numerator": "959",
+              "denominator": "144"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "I",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAI",
+      "refs": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "sBI",
+      "refs": [
+        "B",
+        "I"
+      ]
+    },
+    {
+      "id": "sCI",
+      "refs": [
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sCO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 520
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "iso",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAC"
+        ]
+      },
+      {
+        "id": "radii",
+        "count": 2,
+        "segments": [
+          "sAO",
+          "sBO",
+          "sCO"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 84,
+        "label": "84",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBAO",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 42,
+        "label": "42",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aOBC",
+        "refs": [
+          "C",
+          "B",
+          "O"
+        ],
+        "value": 6,
+        "style": "ARC",
+        "ring": 1,
+        "factRole": "DERIVED_INTERMEDIATE",
+        "noLabel": true
+      },
+      {
+        "id": "aIBO",
+        "refs": [
+          "O",
+          "B",
+          "I"
+        ],
+        "value": 18,
+        "label": "18",
+        "style": "ARC",
+        "ring": 2,
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "aIBC",
+        "refs": [
+          "C",
+          "B",
+          "I"
+        ],
+        "value": 24,
+        "label": "24",
+        "style": "ARC",
+        "ring": 3,
+        "over": [
+          "aOBC",
+          "aIBO"
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "∠OBC=6°인 좁은 각과 구하는 ∠IBO=18°를 내심·외심의 반직선으로 비교한다.",
+  "accessibilityDescription": "B에서 BC, BO, BI를 차례로 그린다. ∠OBC는 6°, ∠IBO는 18°, ∠IBC는 24°이며 OA=OB=OC다.",
+  "sourceConditions": [
+    {
+      "id": "iso",
+      "condition": "AB=AC이다.",
+      "sourceQuote": "$\\overline{AB}=\\overline{AC}$",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "angleA",
+      "condition": "∠A=84°이다.",
+      "sourceQuote": "$\\angle A=84^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "bisect",
+      "condition": "내심이므로 ∠IBC=24°이다.",
+      "sourceQuote": "$\\angle IBC=\\dfrac{1}{2}\\angle ABC",
+      "mappedTo": "planeMarks.angles[4]"
+    },
+    {
+      "id": "radius",
+      "condition": "OA=OB=OC인 외심이다.",
+      "sourceQuote": "$\\overline{OA}=\\overline{OB}$",
+      "mappedTo": [
+        "planeMarks.equalLengths[1]",
+        "displaySegments[6]",
+        "displaySegments[7]",
+        "displaySegments[8]"
+      ]
+    },
+    {
+      "id": "angleBAO",
+      "condition": "정점 A의 반각은 42°이다.",
+      "sourceQuote": "$\\angle BAO=\\dfrac{1}{2}\\angle A",
+      "mappedTo": "planeMarks.angles[1]"
+    },
+    {
+      "id": "angleOBC",
+      "condition": "∠OBC=6°이다.",
+      "sourceQuote": "$\\angle OBC=48^\\circ-42^\\circ=6^\\circ$",
+      "mappedTo": "planeMarks.angles[2]"
+    },
+    {
+      "id": "answer",
+      "condition": "∠IBO=24°−6°=18°이다.",
+      "sourceQuote": "24^\\circ-6^\\circ=18^\\circ",
+      "mappedTo": "planeMarks.angles[3]"
+    }
+  ],
+  "newVisualInformation": [
+    "내심의 ∠IBC=24°를 외심 방향 BO의 6° 각과 구하는 18° 각으로 분리해 실제 중첩 각 호로 표시한다.",
+    "OA=OB=OC의 같은 길이 표식과 ∠BAO=42°를 통해 ∠OBC=6°가 되는 핵심 기하 관계를 드러낸다."
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "104"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "C",
+          "lBA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "A",
+          "H"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "180"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "K",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "E",
+          "lBA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "D",
+          "K"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sBA",
+      "refs": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "sFE",
+      "refs": [
+        "F",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqFour",
+        "count": 1,
+        "segments": [
+          "sBA",
+          "sAC",
+          "sCD",
+          "sCE"
+        ]
+      },
+      {
+        "id": "eqDEFE",
+        "count": 2,
+        "segments": [
+          "sDE",
+          "sFE"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aABC",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 38,
+        "label": "38",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "aCAD",
+        "refs": [
+          "C",
+          "A",
+          "D"
+        ],
+        "value": 76,
+        "label": "76",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aCDA",
+        "refs": [
+          "C",
+          "D",
+          "A"
+        ],
+        "value": 76,
+        "label": "76",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aDCE",
+        "refs": [
+          "D",
+          "C",
+          "E"
+        ],
+        "value": 114,
+        "label": "114",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aCDE",
+        "refs": [
+          "C",
+          "D",
+          "E"
+        ],
+        "value": 33,
+        "label": "33",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aEDF",
+        "refs": [
+          "E",
+          "D",
+          "F"
+        ],
+        "value": 71,
+        "label": "71",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 540
+  },
+  "caption": "네 등변과 점의 순서에서 구한 각 ABC 38도",
+  "accessibilityDescription": "B,A,D,F는 이 순서로 한 직선 위에, B,C,E도 이 순서로 놓인다. 네 선분의 길이 동일과 DE=FE를 표시하고, 71도에서 38도를 구하는 각 관계를 나타낸다.",
+  "sourceQuote": "$\\angle ABC=x$라 하면 $\\overline{AB}=",
+  "sourceConditions": [
+    {
+      "id": "equalFour",
+      "condition": "AB=AC=CD=CE이다.",
+      "sourceQuote": "\\overline{AB}=\\overline{AC}=\\overl",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[6]"
+      ]
+    },
+    {
+      "id": "equalOther",
+      "condition": "DE=FE이다.",
+      "sourceQuote": "\\overline{DE}=\\overline{FE}$이고 세 점",
+      "mappedTo": [
+        "mathPlan.nodes[8]",
+        "planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "order",
+      "condition": "B-A-D-F와 B-C-E는 지정된 순서로 일직선이다.",
+      "sourceQuote": "세 점 $B$, $A$, $D$와 세 점 $B$, $C$, $",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "mathPlan.nodes[7]",
+        "mathPlan.nodes[8]"
+      ]
+    },
+    {
+      "id": "angles",
+      "condition": "2x, 3x 각 관계와 EDF=71에서 x=38이다.",
+      "sourceQuote": "\\angle CDA=2x$, $\\angle ACD=180^\\c",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]",
+        "planeMarks.angles[4]",
+        "planeMarks.angles[5]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "B-A-D-F와 B-C-E의 실제 순서·두 등변 조건 묶음 및 x=38도, 2x=76도, 3x=114도, EDF=71도를 표시한다."
+  ]
+}

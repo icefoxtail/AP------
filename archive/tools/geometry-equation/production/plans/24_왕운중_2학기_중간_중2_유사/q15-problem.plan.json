@@ -1,0 +1,242 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "16"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "kSmall",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "P"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kLarge",
+        "op": "CIRCLE_THROUGH_POINT",
+        "inputs": [
+          "O",
+          "Q"
+        ],
+        "args": {},
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "P",
+    "Q"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "kSmall",
+    "kLarge"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "rgRing",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "Q",
+              "steps": [
+                {
+                  "to": "Q",
+                  "arc": {
+                    "center": "O",
+                    "side": "FULL"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "holes": [
+          {
+            "loop": {
+              "start": "P",
+              "steps": [
+                {
+                  "to": "P",
+                  "arc": {
+                    "center": "O",
+                    "side": "FULL"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dOP",
+        "from": "O",
+        "to": "P",
+        "label": "r",
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dPQ",
+        "from": "P",
+        "to": "Q",
+        "label": "3r",
+        "style": "CURVE",
+        "side": "BELOW",
+        "factRole": "GIVEN"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "tGa",
+        "at": [
+          0,
+          5
+        ],
+        "text": "(가)",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "tNa",
+        "at": [
+          0,
+          2
+        ],
+        "text": "(나)",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 520
+  },
+  "caption": "두 동심원의 고리 (가)와 작은 원 (나), 반지름 비 1:4",
+  "accessibilityDescription": "두 동심원에서 OP=r, PQ=3r이다. 고리 모양 바깥 부분은 (가), 작은 원은 (나)로 표시하되 넓이비는 문제 그림에 쓰지 않는다.",
+  "sourceQuote": "점 $O$를 중심으로 하는 두 동심원에서 작은 원 위의 점 $P",
+  "sourceConditions": [
+    {
+      "id": "concentric",
+      "condition": "두 원의 중심은 O이고 P, Q는 같은 반직선에 있다.",
+      "sourceQuote": "두 동심원에서 작은 원 위의 점 $P$와 큰 원 위의 점 $Q$",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "planeMarks.regions[0]"
+      ]
+    },
+    {
+      "id": "radiusratio",
+      "condition": "OP:PQ=1:3의 길이비를 r과 3r로 표시한다.",
+      "sourceQuote": "\\overline{OP}:\\overline{PQ}=1:3$이다.",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "regions",
+      "condition": "고리 (가)와 내부 원 (나)를 구별한다.",
+      "sourceQuote": "도넛 모양 부분 (가)와 작은 원 (나)의 넓이의 비는? [4점",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.textLabels[0]",
+        "planeMarks.textLabels[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 동심원에서 OP=r, PQ=3r 비율과 도넛 모양 고리 (가), 안쪽 원 (나)를 표시하되 넓이의 비는 표시하지 않는다."
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-27",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "38",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "36",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "DIVISION_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "9"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "mode": "INTERNAL"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAF",
+      "refs": [
+        "A",
+        "F"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pADBC",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aBAF",
+        "refs": [
+          "B",
+          "A",
+          "F"
+        ],
+        "value": 26.565051,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aFAD",
+        "refs": [
+          "F",
+          "A",
+          "D"
+        ],
+        "value": 26.565051,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aADE",
+        "refs": [
+          "A",
+          "D",
+          "E"
+        ],
+        "value": 63.434949,
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aEDC",
+        "refs": [
+          "E",
+          "D",
+          "C"
+        ],
+        "value": 63.434949,
+        "arcs": 2,
+        "equalGroup": 2,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "GIVEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAB",
+        "ownerSegment": "sAB",
+        "text": "9",
+        "unit": "cm"
+      },
+      {
+        "id": "lAD",
+        "ownerSegment": "sDA",
+        "text": "13",
+        "unit": "cm"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBF",
+        "from": "B",
+        "to": "F",
+        "label": "9",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "BELOW",
+        "offset": "AUTO",
+        "value": "9",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "dEC",
+        "from": "E",
+        "to": "C",
+        "label": "9",
+        "unit": "cm",
+        "style": "CURVE",
+        "side": "BELOW",
+        "offset": "AUTO",
+        "value": "9",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "B–E–F–C 순서에서 BF=9cm, CF=4cm, EF=5cm이므로 BF+CF+EF=18cm다.",
+  "accessibilityDescription": "각 이등분선이 변 BC를 만나는 점은 B,E,F,C 순이다. BF=9cm, CF=4cm, EF=5cm이므로 구하는 합은 18cm다.",
+  "sourceConditions": [
+    {
+      "id": "sideLengths",
+      "condition": "AB=9cm, AD=13cm인 평행사변형이다.",
+      "sourceQuote": "$\\overline{AB}=9\\text{ cm}$",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.expressionLabels[1]"
+      ]
+    },
+    {
+      "id": "parallelSides",
+      "condition": "AD와 BC는 평행하다.",
+      "sourceQuote": "평행사변형 $ABCD$에서",
+      "mappedTo": "planeMarks.parallels[0]"
+    },
+    {
+      "id": "bisectorAtA",
+      "condition": "AF는 각 A의 이등분선이다.",
+      "sourceQuote": "$\\angle A$의 이등분선과 변 $BC$의 교점",
+      "mappedTo": [
+        "displaySegments[4]",
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "bisectorAtD",
+      "condition": "DE는 각 D의 이등분선이다.",
+      "sourceQuote": "$\\angle D$의 이등분선과 변 $BC$의 교점",
+      "mappedTo": [
+        "displaySegments[5]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "segmentRelations",
+      "condition": "BF=9cm, CE=9cm이므로 CF=4cm, EF=5cm이다.",
+      "sourceQuote": "따라서 $\\overline{BF}=\\overline{AB}",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]",
+        "planeMarks.dimensions[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 A의 이등분선 AF와 각 D의 이등분선 DE를 서로 다른 호 표식으로 보인다.",
+    "변 BC 위에서 B-E-F-C의 위치와 BF·CE·CF·EF 네 선분 길이를 실제 치수 호로 드러낸다."
+  ]
+}
