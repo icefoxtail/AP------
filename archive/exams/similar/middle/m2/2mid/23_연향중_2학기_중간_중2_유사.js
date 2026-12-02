@@ -993,7 +993,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/23_연향중_2학기_중간_중2_유사/q21-problem.svg",
+    "imageAlt": "삼각형 ABC의 직각은 A이며 AB와 AC에 같은 길이 표시가 있다. BC와 만나지 않는 직선 l 위의 D와 E로 수선을 내려 각각 BD 12 cm, CE 5 cm를 표시한다.",
+    "imageCaption": "직각이등변삼각형 ABC와 꼭짓점 A를 지나는 직선 l, 두 수선의 발 D와 E를 나타낸다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중2_유사/q21-problem.plan.json"
   },
   {
     "id": 22,

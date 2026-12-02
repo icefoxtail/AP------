@@ -793,7 +793,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "이 그림은 ∠B=44°, ∠C=64°인 한 가지 예시이며 두 밑각이 같다고 가정하지 않는다. 내심각은 126°이고 ∠A는 72°이다.",
+    "solutionImageCaption": "내심각 126°인 설명용 삼각형에서 두 밑각이 서로 다름을 포함해 각 이등분 관계를 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -992,7 +997,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 20,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_향림중_2학기_중간_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "윗변 CD 길이가 6, 아랫변 AB 길이가 10인 등변사다리꼴에서 평행 표식과 두 옆변의 같은 길이 표식을 보여 준다.",
+    "solutionImageCaption": "평행한 두 밑변의 길이가 다른 등변사다리꼴 반례를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_향림중_2학기_중간_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

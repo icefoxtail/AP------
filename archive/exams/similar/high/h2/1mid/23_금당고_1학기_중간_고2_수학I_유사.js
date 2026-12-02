@@ -365,7 +365,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-034",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/23_금당고_1학기_중간_고2_수학I_유사/q8-problem.svg",
+    "imageAlt": "원점 중심 반지름 5인 원에서 하반원의 두 대표점과 원점에서 이어지는 동경을 나타낸다. 점의 정확한 좌표는 표시하지 않는다.",
+    "imageCaption": "반지름 5인 원에서 하반원에 놓인 두 점과 동경을 개략적으로 나타낸다. 점의 위치는 비례도가 아니며 좌표를 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_1학기_중간_고2_수학I_유사/q08-problem.plan.json"
   },
   {
     "id": 9,

@@ -18,22 +18,22 @@
       },
       {
         "id": "Y",
-        "op": "SOURCE_POINT",
-        "inputs": [],
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
         "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "1"
-            }
-          ]
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
         },
         "outputType": "POINT",
-        "factRole": "GIVEN"
+        "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "circ",
@@ -64,8 +64,9 @@
             "value": "1"
           },
           "c": {
-            "kind": "integer",
-            "value": "3"
+            "kind": "rational",
+            "numerator": "5",
+            "denominator": "2"
           }
         },
         "outputType": "LINE",
@@ -117,6 +118,19 @@
           ],
           "sign": -1
         }
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -162,8 +176,8 @@
       }
     ]
   },
-  "caption": "반지름 5인 원과 주어진 조건에 맞는 두 가능한 동경을 나타낸다. 교점의 좌표 수치는 표시하지 않는다.",
-  "accessibilityDescription": "반지름 5인 원과 두 가능한 동경. 각 교점의 좌표는 문자로만 주어진 조건이며 수치는 표시하지 않는다.",
+  "caption": "반지름 5인 원에서 하반원에 놓인 두 점과 동경을 개략적으로 나타낸다. 점의 위치는 비례도가 아니며 좌표를 표시하지 않는다.",
+  "accessibilityDescription": "원점 중심 반지름 5인 원에서 하반원의 두 대표점과 원점에서 이어지는 동경을 나타낸다. 점의 정확한 좌표는 표시하지 않는다.",
   "sourceQuote": "좌표평면에서 시초선을 원점에서 $x$축의 양의 방향",
   "sourceConditions": [
     {
@@ -177,7 +191,7 @@
     },
     {
       "id": "rays",
-      "condition": "주어진 삼각함수 조건과 맞는 두 가능한 동경",
+      "condition": "sin θ가 음수이므로 두 가능한 점이 하반원에 있음을 개략적으로 표시한다. 정확한 좌표는 표시하지 않는다.",
       "mappedTo": [
         "mathPlan.nodes[4]",
         "mathPlan.nodes[5]",
@@ -186,7 +200,5 @@
       ]
     }
   ],
-  "newVisualInformation": [
-    "두 가능한 동경과 원의 교점 위치, 주어진 반지름"
-  ]
+  "newVisualInformation": "주어진 반지름과 하반원에 놓이는 두 가능한 동경을 수치 좌표 없이 나타낸 개략도"
 }
