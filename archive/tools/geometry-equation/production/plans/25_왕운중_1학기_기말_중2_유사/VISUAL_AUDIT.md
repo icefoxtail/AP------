@@ -34,3 +34,5 @@
 - P EXEMPT 24; S BENEFICIAL 5, EXEMPT 19. 기존 P SVG blobs q13:dece86ae8554b513bc8303b761285d7378868212, q16:52fb87acfdce98d2d74cf669574106ac21fc6381: 원격 본문·title/desc·연결 경로 및 수식 라벨 글리프 정적 확인; 실제 가독성·픽셀·학생 화면 NOT_RUN. 연향 q08 f/g 중립 표기, 왕운 q13 이동 직선 g 중립 표기, 왕운 q16 좌표만 표시. q16 기존 축 배율은 UNEQUAL_UNIT_DECLARED; 신규 S는 기본 동일 단위 배율로 기울기 삼각형을 설계한다.
 - 기존 JS/SVG/PNG/메타/4slot/엔진 불변. 새로운 CONTENT_OPEN/ENGINE_CAPABILITY_PENDING 확인 0(기존 다른 시험지 OPEN 보존). 새 P plan 없음, 기존 P 실물의 정답 노출 검사는 NOT_RUN. 공식 shallow/full lint, 관련 비렌더 테스트, 정규 로컬 diff, 실제 DRAWN_FEATURE_PARITY 및 렌더/연결 NOT_RUN; 후속 Codex 담당.
 - 열린 PR 188건 제목·본문 및 변경 경로 187/188 조회 성공, 두 stem 직접 충돌 0. #956 GitHub 422 EVIDENCE_DEBT, 재시도·우회하지 않음. 신규 plan sourceQuote 원문 연속 12~40자 및 mappedTo 실재 경로 확인.
+
+- 최종 원격 HEAD a4a61cffbe5dcb4546d4f2ee33460a92d3ca4e54의 신규 plan 10개 재독: JSON 10/10, sourceQuote 24/24(12~40자 연속 원문), mappedTo 51/51 실제 경로, 독립 기울기·절편·교점·넓이·시간 좌표 산술 58/58 PASS. GraphPlan 축 배율 필드와 viewport/domain 범위를 대조하였다. GitHub compare 신규 12파일만 확인, main 261c203ae710647316be652c8093b28b5e3ef88b 변동 없음. 공식 lint·비렌더·정규 로컬 diff·실물 검수는 NOT_RUN. 해당 결과는 plan 보존 병합 근거이며 학생 출고 승인 아님.
