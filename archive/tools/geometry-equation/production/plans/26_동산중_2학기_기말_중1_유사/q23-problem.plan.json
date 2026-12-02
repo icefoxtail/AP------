@@ -1,0 +1,61 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CONE",
+      "radius": 9,
+      "height": 12
+    },
+    {
+      "kind": "CONE",
+      "radius": 3,
+      "height": 4
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s1",
+      "slant": true
+    },
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    },
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "slant": true
+    }
+  ],
+  "caption": "큰 원뿔과 잘라 낸 작은 원뿔",
+  "accessibilityDescription": "주어진 큰 원뿔과 작은 원뿔을 같은 배율로 나란히 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "large",
+      "condition": "큰 원뿔의 반지름·높이",
+      "mappedTo": "solids[0]",
+      "sourceQuote": "밑면 반지름 9cm, 높이 12cm, 모선 15cm"
+    },
+    {
+      "id": "small",
+      "condition": "잘라 낸 작은 원뿔의 반지름·높이",
+      "mappedTo": "solids[1]",
+      "sourceQuote": "높이 4cm, 밑면 반지름 3cm, 모선 5cm"
+    }
+  ],
+  "newVisualInformation": [
+    "두 원뿔의 주어진 반지름, 높이, 모선 길이를 대응시킨다."
+  ]
+}
