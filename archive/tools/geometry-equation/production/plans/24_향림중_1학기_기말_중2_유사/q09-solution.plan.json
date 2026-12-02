@@ -1,0 +1,163 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "120"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOA",
+      "refs": [
+        "O",
+        "A"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "hiddenPointNames": [
+    "O",
+    "A",
+    "B"
+  ],
+  "hiddenPointStyle": "NONE",
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "r",
+        "ownerSegment": "sOA",
+        "text": "4"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "short",
+        "circle": "k",
+        "center": "O",
+        "from": "A",
+        "to": "B",
+        "side": "CCW",
+        "highlight": true
+      },
+      {
+        "id": "long",
+        "circle": "k",
+        "center": "O",
+        "from": "B",
+        "to": "A",
+        "side": "CCW",
+        "highlight": true
+      }
+    ]
+  },
+  "caption": "반대 방향으로 이동해 한 바퀴를 채우는 두 호",
+  "accessibilityDescription": "두 사람의 속력비 1:2에 따라 만남까지의 두 호는 120도와 240도이다. 반지름 4km인 원 둘레 전체가 두 이동 거리의 합이다.",
+  "sourceConditions": [
+    {
+      "id": "radius",
+      "condition": "반지름 4",
+      "mappedTo": "planeMarks.expressionLabels[0]",
+      "sourceQuote": "반지름의 길이가 $4\\text{ km}$인 원 모양의 호수 둘레 "
+    },
+    {
+      "id": "meet",
+      "condition": "속력비 1:2로 분할한 원둘레",
+      "mappedTo": [
+        "mathPlan.nodes[2]",
+        "planeMarks.arcs[0]",
+        "planeMarks.arcs[1]"
+      ],
+      "sourceQuote": "두 사람이 이동한 거리의 합은 산책로 한 바퀴의 둘레의 길이와 같"
+    }
+  ],
+  "newVisualInformation": [
+    "처음 만날 때 두 이동 경로가 원 한 바퀴를 구성하는 관계를 표시한다."
+  ]
+}

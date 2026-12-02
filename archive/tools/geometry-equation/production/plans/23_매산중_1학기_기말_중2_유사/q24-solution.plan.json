@@ -1,144 +1,326 @@
 {
-  "capability": "multi-curve-figure-v1",
-  "graphPlan": {
-    "family": "multi-curve",
-    "viewport": [
-      -4,
-      5,
-      -2,
-      6
-    ],
-    "curves": [
-      {
-        "id": "f",
-        "kind": "LINE",
-        "coefficients": [
-          "1",
-          "0"
-        ],
-        "domain": [
-          "-4",
-          "5"
-        ],
-        "label": "y=1",
-        "color": "BLUE"
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "수준별 4-①"
       },
-      {
-        "id": "g",
-        "kind": "LINE",
-        "coefficients": [
-          "4",
-          "0"
-        ],
-        "domain": [
-          "-4",
-          "5"
-        ],
-        "label": "y=4",
-        "color": "WARM"
-      }
-    ],
-    "axisTickValues": {
-      "x": [],
-      "y": []
-    },
-    "overlays": {
-      "points": [
-        {
-          "id": "A",
-          "x": "-2",
-          "y": "1",
-          "coordinates": true,
-          "unnamed": true
-        },
-        {
-          "id": "B",
-          "x": "3",
-          "y": "1",
-          "coordinates": true,
-          "unnamed": true
-        },
-        {
-          "id": "C",
-          "x": "3",
-          "y": "4",
-          "coordinates": true,
-          "unnamed": true
-        },
-        {
-          "id": "D",
-          "x": "-2",
-          "y": "4",
-          "coordinates": true,
-          "unnamed": true
-        }
-      ],
-      "segments": [
-        {
-          "id": "base",
-          "from": "A",
-          "to": "B",
-          "length": true
-        },
-        {
-          "id": "height",
-          "from": "B",
-          "to": "C",
-          "length": true
-        }
-      ],
-      "polygons": [
-        {
-          "id": "rect",
-          "points": [
-            "A",
-            "B",
-            "C",
-            "D"
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -4,
+            5,
+            -2,
+            6
           ],
-          "fill": "LIGHT"
+          "curves": [
+            {
+              "id": "f",
+              "kind": "LINE",
+              "coefficients": [
+                "1",
+                "0"
+              ],
+              "domain": [
+                "-4",
+                "5"
+              ],
+              "label": "y=1",
+              "color": "BLUE"
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "4",
+                "0"
+              ],
+              "domain": [
+                "-4",
+                "5"
+              ],
+              "label": "y=4",
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "A",
+                "x": "-2",
+                "y": "1",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "3",
+                "y": "1",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "C",
+                "x": "3",
+                "y": "4",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "D",
+                "x": "-2",
+                "y": "4",
+                "coordinates": true,
+                "unnamed": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "base",
+                "from": "A",
+                "to": "B",
+                "length": true
+              },
+              {
+                "id": "height",
+                "from": "B",
+                "to": "C",
+                "length": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "rect",
+                "points": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ],
+                "fill": "LIGHT"
+              }
+            ],
+            "lines": [
+              {
+                "id": "left",
+                "x": "-2",
+                "label": "x=-2"
+              },
+              {
+                "id": "right",
+                "x": "3",
+                "label": "x=3"
+              }
+            ]
+          }
         }
-      ],
-      "lines": [
-        {
-          "id": "left",
-          "x": "-2",
-          "label": "x=-2"
-        },
-        {
-          "id": "right",
-          "x": "3",
-          "label": "x=3"
+      }
+    },
+    {
+      "caption": {
+        "text": "수준별 4-② (m=3, -1 예)"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -3,
+            3,
+            -3,
+            5
+          ],
+          "curves": [
+            {
+              "id": "f",
+              "kind": "LINE",
+              "coefficients": [
+                "1",
+                "2"
+              ],
+              "domain": [
+                "-2",
+                "2"
+              ],
+              "label": "y=2x+1",
+              "color": "BLUE"
+            },
+            {
+              "id": "g",
+              "kind": "LINE",
+              "coefficients": [
+                "1",
+                "-2"
+              ],
+              "domain": [
+                "-2",
+                "2"
+              ],
+              "label": "y=-2x+1",
+              "color": "WARM"
+            },
+            {
+              "id": "u",
+              "kind": "LINE",
+              "coefficients": [
+                "3",
+                "0"
+              ],
+              "domain": [
+                "-3",
+                "3"
+              ],
+              "label": "y=3",
+              "color": "GREEN"
+            },
+            {
+              "id": "d",
+              "kind": "LINE",
+              "coefficients": [
+                "-1",
+                "0"
+              ],
+              "domain": [
+                "-3",
+                "3"
+              ],
+              "label": "y=-1",
+              "color": "GREEN"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "O",
+                "x": "0",
+                "y": "1",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "A",
+                "x": "-1",
+                "y": "3",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "B",
+                "x": "1",
+                "y": "3",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "C",
+                "x": "-1",
+                "y": "-1",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "D",
+                "x": "1",
+                "y": "-1",
+                "coordinates": true,
+                "unnamed": true
+              },
+              {
+                "id": "H",
+                "x": "0",
+                "y": "3",
+                "coordinates": false,
+                "unnamed": true
+              },
+              {
+                "id": "K",
+                "x": "0",
+                "y": "-1",
+                "coordinates": false,
+                "unnamed": true
+              }
+            ],
+            "segments": [
+              {
+                "id": "height1",
+                "from": "O",
+                "to": "H",
+                "dashed": true,
+                "length": true
+              },
+              {
+                "id": "height2",
+                "from": "O",
+                "to": "K",
+                "dashed": true,
+                "length": true
+              }
+            ],
+            "polygons": [
+              {
+                "id": "upper",
+                "points": [
+                  "A",
+                  "B",
+                  "O"
+                ],
+                "fill": "LIGHT"
+              },
+              {
+                "id": "lower",
+                "points": [
+                  "C",
+                  "D",
+                  "O"
+                ],
+                "fill": "LIGHT"
+              }
+            ]
+          }
         }
-      ]
+      }
     }
-  },
-  "caption": "수준별 4-①: 네 직선이 만드는 직사각형",
-  "accessibilityDescription": "가로 5, 세로 3인 직사각형을 그린다. 이 plan은 수준별 4-①만 해당한다.",
+  ],
+  "caption": "수준별 4-①의 직사각형과 4-②의 상하 삼각형",
+  "accessibilityDescription": "첫 그림은 가로 5, 세로 3인 직사각형이다. 둘째 그림은 두 직선의 공통점 (0,1) 위아래에 m=3,-1인 경우를 예시한다. 밑변과 높이가 각각 2인 두 삼각형이며 m=1은 퇴화하여 제외한다. m=0,2도 조건을 만족한다.",
   "sourceConditions": [
     {
-      "id": "lines",
-      "condition": "주어진 네 직선",
+      "id": "rect",
+      "condition": "4-① 네 직선과 넓이",
       "mappedTo": [
-        "graphPlan.curves[0]",
-        "graphPlan.curves[1]",
-        "graphPlan.overlays.lines[0]",
-        "graphPlan.overlays.lines[1]"
+        "panels[0].plan.graphPlan.curves",
+        "panels[0].plan.graphPlan.overlays"
       ],
       "sourceQuote": "네 직선 $x=-2$, $x=3$, $y=1$, $y=4$의 그래"
     },
     {
-      "id": "area",
-      "condition": "가로5, 세로3",
+      "id": "tri",
+      "condition": "4-② 두 직선과 수평선의 위아래 경우",
       "mappedTo": [
-        "graphPlan.overlays.segments[0]",
-        "graphPlan.overlays.segments[1]",
-        "graphPlan.overlays.polygons[0]"
+        "panels[1].plan.graphPlan.curves",
+        "panels[1].plan.graphPlan.overlays.polygons",
+        "panels[1].plan.graphPlan.overlays.segments"
       ],
-      "sourceQuote": "가로의 길이는 $3-(-2)=5$, 세로의 길이는 $4-1=3$인"
+      "sourceQuote": "두 일차방정식 $y-2x-1=0$, $y+2x-1=0$의 그래프와"
+    },
+    {
+      "id": "boundary",
+      "condition": "두 삼각형의 공통점 y=1",
+      "mappedTo": "panels[1].plan.graphPlan.overlays.points[0]",
+      "sourceQuote": "$m=1$이면 삼각형이 만들어지지 않으므로 $m-1 \\ne 0$이"
     }
   ],
   "newVisualInformation": [
-    "수준별 4-①의 실제 넓이 영역을 표시한다. 4-②는 별도 경우 검토가 필요하다."
+    "두 수준별 선택 문항을 분리하여 직사각형과 삼각형의 넓이 구조를 각각 표시한다."
   ]
 }
