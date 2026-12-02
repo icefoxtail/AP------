@@ -286,7 +286,12 @@ window.questionBank = [
     content: "다음과 같이 물이 가득 들어 있는 반지름이 $4\\,\\mathrm{cm}$, 높이가 $12\\,\\mathrm{cm}$인 원기둥 모양의 그릇에 반지름이 $2\\,\\mathrm{cm}$인 공 3개가 들어 있다. 공 3개를 모두 뺐을 때, 그릇에 남아 있는 물의 높이는? [4점]",
     choices: ["$7\\,\\mathrm{cm}$", "$8\\,\\mathrm{cm}$", "$9\\,\\mathrm{cm}$", "$10\\,\\mathrm{cm}$", "$11\\,\\mathrm{cm}$"],
     answer: "④",
-    solution: "원기둥 그릇 전체의 부피는 $\\pi\\times4^2\\times12=192\\pi\\,\\mathrm{cm}^3$예요.\n반지름 $2$cm인 공 하나의 부피는 $\\dfrac43\\pi\\times2^3=\\dfrac{32\\pi}{3}\\,\\mathrm{cm}^3$예요.\n공 세 개의 부피 합은 $3\\times\\dfrac{32\\pi}{3}=32\\pi\\,\\mathrm{cm}^3$예요.\n처음 물의 부피는 그릇 부피에서 공의 부피를 뺀 $192\\pi-32\\pi=160\\pi\\,\\mathrm{cm}^3$예요.\n공을 꺼내도 물의 부피는 변하지 않아요.\n남은 물의 높이는 $160\\pi\\div(\\pi\\times4^2)=10$cm이므로 정답은 ④예요."
+    solution: "원기둥 그릇 전체의 부피는 $\\pi\\times4^2\\times12=192\\pi\\,\\mathrm{cm}^3$예요.\n반지름 $2$cm인 공 하나의 부피는 $\\dfrac43\\pi\\times2^3=\\dfrac{32\\pi}{3}\\,\\mathrm{cm}^3$예요.\n공 세 개의 부피 합은 $3\\times\\dfrac{32\\pi}{3}=32\\pi\\,\\mathrm{cm}^3$예요.\n처음 물의 부피는 그릇 부피에서 공의 부피를 뺀 $192\\pi-32\\pi=160\\pi\\,\\mathrm{cm}^3$예요.\n공을 꺼내도 물의 부피는 변하지 않아요.\n남은 물의 높이는 $160\\pi\\div(\\pi\\times4^2)=10$cm이므로 정답은 ④예요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q13-solution.svg",
+    "solutionImageAlt": "반지름 4센티미터, 높이 12센티미터의 원기둥 안에 반지름 2센티미터의 구 세 개가 세로로 담겨 있다. 세로 배열은 부피 계산용 대표 배치이며 원본 배치는 임의다.",
+    "solutionImageCaption": "원기둥과 반지름 2cm인 공 3개의 부피 차",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q13-solution.plan.json"
   },
   {
     id: 14, category: "구의 겉넓이", standardCourse: "중1 수학", questionType: "객관식",
@@ -468,7 +473,12 @@ window.questionBank = [
     content: "〈서술형 1〉 다음 그림에서 색칠한 부분의 둘레의 길이를 구하는 과정과 함께 서술하시오. [6점, 부분점수 있음]",
     choices: [],
     answer: "$(12\\pi+6)\\,\\mathrm{cm}$",
-    solution: "[1점] 색칠한 부분은 $120^\\circ$를 뺀 부분이므로 중심각은 $360^\\circ-120^\\circ=240^\\circ$예요.\n[1점] 같은 길이 표시에서 $OD=DB=3$cm이므로 안쪽 반지름은 $3$cm, 바깥쪽 반지름은 $6$cm예요.\n[1점] 바깥쪽 호의 길이는 $2\\pi\\times6\\times\\dfrac{240}{360}=8\\pi$cm예요.\n[1점] 안쪽 호의 길이는 $2\\pi\\times3\\times\\dfrac{240}{360}=4\\pi$cm예요.\n[1점] 양쪽의 곧은 선분은 각각 $6-3=3$cm이므로 합이 $3+3=6$cm예요.\n[1점] 따라서 색칠한 부분의 둘레는 $8\\pi+4\\pi+6=(12\\pi+6)$cm예요."
+    solution: "[1점] 색칠한 부분은 $120^\\circ$를 뺀 부분이므로 중심각은 $360^\\circ-120^\\circ=240^\\circ$예요.\n[1점] 같은 길이 표시에서 $OD=DB=3$cm이므로 안쪽 반지름은 $3$cm, 바깥쪽 반지름은 $6$cm예요.\n[1점] 바깥쪽 호의 길이는 $2\\pi\\times6\\times\\dfrac{240}{360}=8\\pi$cm예요.\n[1점] 안쪽 호의 길이는 $2\\pi\\times3\\times\\dfrac{240}{360}=4\\pi$cm예요.\n[1점] 양쪽의 곧은 선분은 각각 $6-3=3$cm이므로 합이 $3+3=6$cm예요.\n[1점] 따라서 색칠한 부분의 둘레는 $8\\pi+4\\pi+6=(12\\pi+6)$cm예요.",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_기출/q22-solution.svg",
+    "solutionImageAlt": "중심 O에서 오른쪽 120도 부채꼴을 뺀 고리 모양이다. OD=DB=3cm이므로 바깥 반지름은 6cm, 안쪽 반지름은 3cm이며 두 큰 호와 양쪽 직선 구간이 둘레다.",
+    "solutionImageCaption": "OD=DB=3cm이므로 안쪽 반지름은 3cm, 바깥 반지름은 6cm이며 240° 고리의 둘레는 8π+4π+3+3이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_동산중_2학기_기말_중1_기출/q22-solution.plan.json"
   },
   {
     id: 23, category: "회전체", standardCourse: "중1 수학", questionType: "서술형",

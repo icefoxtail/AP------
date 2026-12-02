@@ -608,7 +608,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕의중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "두 직선의 x절편은 A(3,0), B(-6,0), y절편은 C(0,-6), D(0,-3)이다. 절편 사이의 거리 비는 1대2이다.",
+    "solutionImageCaption": "절편 A(3,0), B(-6,0), C(0,-6), D(0,-3)에서 AO=3, OB=6, CD=3",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕의중_1학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -1134,6 +1139,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕의중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "두 세로선과 두 가로선이 이루는 직사각형을 보인다. 가로는 11/2, 세로 전체 구간은 4이다.",
+    "solutionImageCaption": "네 직선으로 둘러싸인 직사각형: 가로 11/2, 세로 4",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕의중_1학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

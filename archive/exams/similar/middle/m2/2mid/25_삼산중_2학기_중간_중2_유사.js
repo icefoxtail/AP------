@@ -48,7 +48,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 1,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q1-solution.svg",
+    "solutionImageAlt": "삼각형 ABC 안의 내심 I에서 BC에 내린 수선 ID가 5cm이다. C의 절반각 23도, A각 70도로 B각은 64도, 내심의 B쪽 각 IBD는 32도이다. AB에 내린 보조 수선 IH의 길이도 같다.",
+    "solutionImageCaption": "C=2×23°=46°, B=180°−70°−46°=64°이므로 IBD=32°이고 내심에서 AB까지 거리도 5cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q01-solution.plan.json"
   },
   {
     "id": 2,
@@ -96,7 +101,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 2,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q2-solution.svg",
+    "solutionImageAlt": "두 패널에 OAD와 OBD를 따로 그리고, 각 D의 직각과 대응하는 OA·OB, 공통변 OD를 나타낸다.",
+    "solutionImageCaption": "파란 OA와 OB는 같은 반지름이고 주황 OD는 공통이며, D의 두 직각으로 RHS 합동을 보인다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q02-solution.plan.json"
   },
   {
     "id": 3,

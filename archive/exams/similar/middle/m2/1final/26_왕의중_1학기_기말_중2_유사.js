@@ -423,7 +423,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-164",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_유사/q9-solution.svg",
+    "solutionImageAlt": "원래 직선 y=2x-5와 위로 7만큼 이동한 직선 y=2x+2가 평행하게 놓이고, 이동한 직선 위의 점 (-3, -4)가 표시되어 있다.",
+    "solutionImageCaption": "기울기가 같은 두 직선에서 위로 7만큼 이동한 그래프는 (-3, -4)를 지난다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -569,7 +574,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "y=2x+8과 y=-4x+8이 (0,8)에서 만나고 x축과 (-4,0), (2,0)에서 만난다. 삼각형의 밑변과 높이 보조선이 있다.",
+    "solutionImageCaption": "두 직선과 x축의 삼각형은 밑변 6, 높이 8이므로 넓이가 24이다",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -754,7 +764,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-172",
     "sourceQid": 16,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/26_왕의중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "대표 직선 y=x+1은 1,2,3사분면을 지나고 y절편 1, x절편 -1을 갖는다.",
+    "solutionImageCaption": "a=1,b=-1인 부호 대표 예: 1·2·3사분면을 지나는 양의 기울기와 양의 y절편",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_왕의중_1학기_기말_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,

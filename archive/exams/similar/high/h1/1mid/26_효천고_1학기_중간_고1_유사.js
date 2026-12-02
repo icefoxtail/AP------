@@ -967,7 +967,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-174",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "원점을 중심으로 하는 반지름 √40의 원에 서로 다른 두 지름 방향의 직선을 그린다. 각 직선과 원의 교점 두 개, 총 네 개를 정확한 좌표와 함께 표시한다.",
+    "solutionImageCaption": "가로 좌표를 a, 세로 좌표를 b로 읽는다. a²+b²=40인 원과 두 직선 b=a, b=−a/2의 교점이 각각 두 개씩 생겨 네 순서쌍을 얻는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사/q22-solution.plan.json"
   },
   {
     "id": 23,
