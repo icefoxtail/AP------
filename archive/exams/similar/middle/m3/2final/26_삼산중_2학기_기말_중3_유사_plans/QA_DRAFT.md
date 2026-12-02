@@ -38,3 +38,8 @@ ok   26_삼산중_2학기_기말_중3_유사.js  객관식 20
 | 22 | 30 | 반원 남은 호 | 일치 |
 | 23 | 180 | 제곱합을 평균과 분산으로 계산 | 일치 |
 | 24 | [{"added":[[70,80],[70,90],[90,80]],"same":3}] | 후보 조합 전수 탐색 | 일치 |
+
+## 후속 4-slot 재검증 (2026-12-02)
+현행 main cd7c1952a32cb929fe434e184de450bfe954c8ff; source JS blob f5ca3475567316644900f61f8d296291a29474f2 (불변). 공식 validateData (blob f475bcb009080160489e189aa9e920e9cabb7613) / 현행 사전 (blob 07920194882d3924ac50e8bbffc5b723c3fc5e89) 원격 소스 V8 실행, FS/시험지 reader/부분제출 호스트 어댑터 사용, native CLI NOT_RUN. 이전 FAIL 7건: #12 goal 점수: not in dictionary and not declared as candidate; #17 given 오각형: not in dictionary and not declared as candidate; #21 bad format 서술형; #21 goal 변의 개수: not in dictionary and not declared as candidate; #22 bad format 서술형; #23 bad format 서술형; #24 bad format 서술형. 문항별 given/goal/method/condition을 재판정하여 24문항 224인용, FAIL 0, WARN 2. 후보 서로다른점, 점수, 오각형, 같은쪽, 변의개수는 신규 ID를 만들지 않고 후보 선언. 외부 독립 승인 및 compact import NOT_RUN. 기존 archive/data 경로의 증거형 파일도 같은 초안으로 동기화하되 정식 compact가 아니므로 출고 HOLD. 공식 shallow/full lint 및 네이티브 target/judge NOT_RUN.
+- #9 only 4 distinct terms
+- #16 only 4 distinct terms
