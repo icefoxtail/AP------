@@ -357,7 +357,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-073",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_풍덕중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/23_풍덕중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "제7번 풀이. R=2r, 4r²=r²+27에서 작은 원의 반지름 r=3.",
+    "solutionImageCaption": "R=2r, 4r²=r²+27에서 작은 원의 반지름 r=3.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_풍덕중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
