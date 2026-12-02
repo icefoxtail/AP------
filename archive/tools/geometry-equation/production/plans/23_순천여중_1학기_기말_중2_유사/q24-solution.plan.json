@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -100,
+      1600,
+      -5,
+      65
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "60",
+          "-1/25"
+        ],
+        "domain": [
+          "0",
+          "1500"
+        ],
+        "label": "y=60-x/25",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "60",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "1500",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "T",
+          "x": "625",
+          "y": "35",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "target",
+          "slope": "0",
+          "intercept": "35",
+          "style": "DASHED",
+          "label": "y=35"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 25
+    },
+    "axisTitles": {
+      "x": "주행거리(km)",
+      "y": "남은 연료(L)"
+    }
+  },
+  "caption": "남은 연료 35L에 대응하는 주행거리 625km",
+  "accessibilityDescription": "처음 60L에서 1500km 주행 시 0L가 되는 직선이며 남은 연료 35L의 교점은 (625,35)이다.",
+  "sourceConditions": [
+    {
+      "id": "initial",
+      "condition": "1500km에서 연료 소모",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.curves[0]"
+      ],
+      "sourceQuote": "연비가 $25\\text{ km/L}$인 어떤 자동차의 연료 탱크에"
+    },
+    {
+      "id": "target",
+      "condition": "35L에 대응하는 625km",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.lines[0]"
+      ],
+      "sourceQuote": "남은 연료가 $35\\text{ L}$일 때 이 자동차가 주행한 거"
+    }
+  ],
+  "newVisualInformation": [
+    "연료 잔량의 감소와 목표 수평선의 교점을 그린다."
+  ]
+}
