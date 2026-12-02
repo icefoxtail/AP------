@@ -31,3 +31,10 @@
 
 ## 후속 검산 및 변경
 18개 기하 plan의 수치 작도 검산: 각/직각 32개, 호 15개 모두 수정 전 초안에서 수치 일치. q03 두 직선의 사이 관계 및 185도, q07 BD가 OC의 수직이등분선 및 120도, q08 외부 교점 양쪽 순서 및 24도, q21 38도 확인. 13개 통계 plan 자료 및 경계 검산: q19 7/14, q20 4/7, q24 8/13; q24 최빈값 4·6 각 6개. 위 결과는 수정 전 초안의 별도 수치 검산이며 공식 엔진 lint와 다름. q08은 중등 삼각형 내각합으로 설명을 교정. q09/q11은 원본 L3 보존을 위한 최소 수정. q23 전체 답안 표기 교정. q02/q11 ACTIVE TPL 재선정. 별도 모델 독립 블라인드 NOT_RUN. 최종 JS a12c30b1b4e22d1d6b998a1f4e29af0a3328c90d.
+
+## 최종 판본 검사 (2026-12-02)
+- 기준 main cd7c1952a32cb929fe434e184de450bfe954c8ff. ACTIVE PT 24/24, ACTIVE TPL 및 정확한 parent 24/24, 2015·중3 수학·대/소단원 ACTIVE binding 24/24, RPM crosswalk id·교육과정·단원/소단원 24/24. 조회한 taxonomy/bindings: middle3, middle-geometry, probability-statistics. 이는 원격 정본 등록부 대조이며 공식 등록기/의미 승인 아님.
+- 최종 JS a12c30b1b4e22d1d6b998a1f4e29af0a3328c90d: 24문항/100점, 객관식 번호 20/20 목표 일치. 현행 공식 judge 소스 V8 호환 실행 exit 0, 결함/경고 0; native Node CLI NOT_RUN. CLI f059b7ffce70d616b16a6c3653c099e777d562fa, lib 980ed921abe6172da362bd23584ee1ecfc40fb51.
+- 4SLOT_DRAFT: 24문항, 187/187 용어 ID·대표명·현행 사전(v1.6)·RETIRED 여부·칸 내부 중복·원문 인용 대조, sourceGitBlobSha 일치. 수정 문항의 근거 보완. canonical UID join, 공식 4-slot validator 및 독립 검수 NOT_RUN; 등록용 compact를 승인 상태로 만들지 않음.
+- 수정 plan 6개 별도 수치 재계산 18개 검사 모두 일치, quote/mappedTo/condition 정적 대조 오류 0. 전체 31 plan 작성 유지. 공식 shallow/full lint, 렌더, PNG 육안검수 및 학생 SVG 연결 NOT_RUN. 로컬 Node/Chromium 존재하나 완전 Git checkout 및 엔진 의존성 미확보. 필독 문서 전량 숙독 미완료(현행 AGENTS·제작 지시·시각/메타 계약 및 관련 capability 발췌 직접 확인).
+- 다른 시험지/공용 엔진 수정 금지 및 main 병합 금지 준수. 배치 통합 전 남은 검사 수행.
