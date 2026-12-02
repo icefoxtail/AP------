@@ -695,7 +695,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선 y=-3x²-2와 상승하는 직선 y=6x+5 사이에 P와 Q를 잇는 세로 점선이 있다.",
+    "solutionImageCaption": "t=-1에서 P(-1,-5), Q(-1,-1)이므로 두 그래프의 수직 거리는 최소 4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
