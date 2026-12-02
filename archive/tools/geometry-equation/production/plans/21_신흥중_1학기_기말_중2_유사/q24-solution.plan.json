@@ -1,0 +1,62 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CONE",
+      "radius": 2.4,
+      "height": 2.4,
+      "orientation": "APEX_DOWN",
+      "axis": {
+        "label": "회전축"
+      }
+    },
+    {
+      "id": "s2",
+      "kind": "CONE",
+      "radius": 2.4,
+      "height": 0.6,
+      "on": "s1"
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s2",
+      "radius": "center"
+    },
+    {
+      "solid": "s1",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "height": true
+    }
+  ],
+  "caption": "밑면을 맞붙인 두 원뿔",
+  "accessibilityDescription": "반지름 12/5, 높이 12/5와 3/5인 두 원뿔이 원형 밑면을 공유한다. 회전축은 세로 방향으로 나타냈다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "공통 반지름",
+      "mappedTo": [
+        "solids[0].radius",
+        "solids[1].radius"
+      ],
+      "sourceQuote": "회전 반지름 $r = \\left|-\\dfrac{12}{5}\\right|"
+    },
+    {
+      "id": "c2",
+      "condition": "높이의 합 3과 밑면 결합",
+      "mappedTo": [
+        "solids[0].height",
+        "solids[1].height",
+        "solids[1].on"
+      ],
+      "sourceQuote": "맞붙은 두 원뿔의 높이의 합 $h_1 + h_2 = 3$이므로"
+    }
+  ],
+  "newVisualInformation": [
+    "반지름 12/5, 높이 12/5와 3/5인 두 원뿔이 원형 밑면을 공유한다. 회전축은 세로 방향으로 나타냈다."
+  ]
+}

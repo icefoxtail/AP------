@@ -1,0 +1,115 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      3,
+      -4,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "2"
+        ],
+        "domain": [
+          "-5",
+          "2"
+        ],
+        "label": "y=2x+6",
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=2x+2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "0",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "R",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "수준별 3-2 넓이 차",
+  "accessibilityDescription": "두 삼각형 넓이 9와 1의 차인 사다리꼴 영역을 표시한다. 3-1 직사각형은 기존 문제 그림과 계산을 사용한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "큰 삼각형의 절편",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "(3-2) 직선 $l: y = 2x + 6$의 $x$절편은 $-3$, $"
+    },
+    {
+      "id": "c2",
+      "condition": "작은 삼각형의 절편",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "직선 $m: y = 2x + 6 - 4 = 2x + 2$의 $x$절편은"
+    },
+    {
+      "id": "c3",
+      "condition": "넓이 차",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "따라서 구하는 부분의 넓이는 $S_1 - S_2 = 9 - 1 = 8$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 삼각형 넓이 9와 1의 차인 사다리꼴 영역을 표시한다. 3-1 직사각형은 기존 문제 그림과 계산을 사용한다."
+  ]
+}

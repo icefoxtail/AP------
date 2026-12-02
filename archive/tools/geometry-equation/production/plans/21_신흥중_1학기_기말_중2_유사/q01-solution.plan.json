@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -4,
+      16
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "y=14-3x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "11",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "자연수 해 네 개",
+  "accessibilityDescription": "x,y가 자연수인 점 네 개를 연속 직선 위에 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "정리된 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "식을 $y$에 대하여 정리하면 $y = 14 - 3x$"
+    },
+    {
+      "id": "c2",
+      "condition": "자연수 조건",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$x, y$가 자연수이므로 $x \\ge 1$, $14 - 3x \\ge 1"
+    },
+    {
+      "id": "c3",
+      "condition": "순서쌍",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "따라서 순서쌍은 $(1, 11), (2, 8), (3, 5), (4, 2"
+    }
+  ],
+  "newVisualInformation": [
+    "x,y가 자연수인 점 네 개를 연속 직선 위에 표시한다."
+  ]
+}

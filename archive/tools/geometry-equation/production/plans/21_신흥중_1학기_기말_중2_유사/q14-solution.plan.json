@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      2,
+      -6,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "-4"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "label": "y=-4x+3",
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "label": "y=2x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/2",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "A",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 3,
+      "y": 1
+    }
+  },
+  "caption": "두 직선의 교점",
+  "accessibilityDescription": "연립방정식의 해 (1/2,1)에서 두 직선이 교차한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$\\begin{cases} 4x + y = 3 \\quad \\cdots \\"
+    },
+    {
+      "id": "c2",
+      "condition": "교점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "따라서 교점의 좌표는 $\\left(\\dfrac{1}{2}, 1\\right"
+    }
+  ],
+  "newVisualInformation": [
+    "연립방정식의 해 (1/2,1)에서 두 직선이 교차한다."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      4,
+      -2,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "0"
+        ],
+        "domain": [
+          "-7",
+          "4"
+        ],
+        "label": "y=6",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "x축과 평행한 직선",
+  "accessibilityDescription": "y축에 수직인 직선은 수평이며 (-5,6)을 지나므로 y=6이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "수평 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y$축에 수직인 직선은 $x$축에 평행하므로 $y = k$ 꼴이다."
+    },
+    {
+      "id": "c2",
+      "condition": "통과점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "점 $(-5, 6)$을 지나므로 $y$좌표는 항상 $6$이다."
+    }
+  ],
+  "newVisualInformation": [
+    "y축에 수직인 직선은 수평이며 (-5,6)을 지나므로 y=6이다."
+  ]
+}
