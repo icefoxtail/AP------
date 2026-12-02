@@ -819,7 +819,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_연향중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/25_연향중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "포물선의 꼭짓점 (−6,−7)과 직선 y=x−1이 같은 점을 지난다. 꼭짓점은 좌표 글자 없이 점으로 표시한다.",
+    "solutionImageCaption": "포물선의 꼭짓점 (−6,−7)이 직선 y=x−1 위에 놓인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_연향중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

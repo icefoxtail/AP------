@@ -19,26 +19,12 @@
       {
         "id": "vertex",
         "x": "-6",
-        "y": "-7"
+        "y": "-7",
+        "marker": "NONE"
       }
     ],
     "overlays": {
-      "points": [
-        {
-          "id": "V",
-          "x": "-6",
-          "y": "-7",
-          "coordinates": false,
-          "unnamed": true
-        },
-        {
-          "id": "V2",
-          "x": "-6",
-          "y": "-7",
-          "unnamed": false,
-          "coordinates": true
-        }
-      ],
+      "points": [{"id":"V","x":"-6","y":"-7","coordinates":false,"unnamed":true}],
       "lines": [
         {
           "id": "L",
@@ -52,12 +38,9 @@
       "y": []
     }
   },
-  "caption": "17번의 포물선과 주어진 점의 관계",
-  "accessibilityDescription": "17번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
-  "newVisualInformation": [
-    "함수 계수로 그린 포물선",
-    "필수 꼭짓점과 지정된 실제 점"
-  ],
+  "caption": "포물선의 꼭짓점 (−6,−7)이 직선 y=x−1 위에 놓인다.",
+  "accessibilityDescription": "포물선의 꼭짓점 (−6,−7)과 직선 y=x−1이 같은 점을 지난다. 꼭짓점은 좌표 글자 없이 점으로 표시한다.",
+  "newVisualInformation": ["포물선의 꼭짓점과 직선의 교점을 한 점으로 표시한다."],
   "sourceConditions": [
     {
       "id": "curve",
@@ -71,8 +54,8 @@
     },
     {
       "id": "point1",
-      "condition": "기하 점 V2=-6,-7",
-      "mappedTo": "graphPlan.overlays.points[1]"
+      "condition": "포물선의 꼭짓점이 비교 직선 위에 놓이는 점",
+      "mappedTo": "graphPlan.overlays.points[0]"
     },
     {
       "id": "line1",
