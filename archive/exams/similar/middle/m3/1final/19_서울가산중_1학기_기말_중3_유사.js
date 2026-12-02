@@ -933,6 +933,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_서울가산중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_서울가산중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_서울가산중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "같은 모양의 포물선 두 개와 y=5, y=-4가 둘러싼 가로 폭 5, 세로 높이 9의 영역이다.",
+    "solutionImageCaption": "두 포물선은 같은 모양이고 가로로 5만큼 떨어져 있다. y=5부터 y=-4까지의 높이는 9이므로 넓이는 5×9=45이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_서울가산중_1학기_기말_중3_유사/q20-solution.plan.json"
   }
 ];
