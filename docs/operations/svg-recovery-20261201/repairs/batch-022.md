@@ -5,7 +5,7 @@
 - 배치 원문: `docs/operations/svg-recovery-20261201/batch-022.md` — 렌더 기준 SHA `652a0279256cff2a2283e2f76a7a12413f704e06`, 보고된 main 반영 18건, 게시 보류 9건.
 - 수리 기준 main: `f2ff1b83ae8f4eae69e0f986987c3666d7466c7c` (`origin/main`). 이전 lint 기준 `a6ec884bbc122cb8b08c510d9918c1c4215566d5` 이후 배치 22 plan·JS 파일과 실제 `AUTHOR_GUIDE.md`에는 변경이 없음을 확인했다. 실제 가이드에서 사용한 계약은 `CURVE/AUTO` 치수, `pathLabels.anchor/side`, overlay point의 `labelDirection`, 좌표축 canvas 및 `textLabels.at`이다.
 - 작업 시작 시 handoff head: `a72afee939a01f4683e2eff40a74573b70f8c369`.
-- 수리 중 원격 handoff가 7a1d58ede61250a4a0a8f6d249e1913981ad56c까지 진행되어 fast-forward로 반영했다. 배치 37의 작업과 새로 올라온 배치 41·42 문서는 보존했다.
+- 수리 중 원격 handoff가 `b7a1d58ede61250a4a0a8f6d249e1913981ad56c`까지 진행되어 fast-forward로 반영했다. 배치 37의 작업과 새로 올라온 배치 41·42 문서는 보존했다.
 - plan 수정 34건. plan 파일을 handoff 브랜치에 누적하기 위해 main 파일에 있던 29개 plan은 전체 plan과 수리본을 추가했고, 브랜치에 있던 5개 plan은 갱신했다. 원본 batch 문서는 수정하지 않았다.
 - 최신 main 공식 `archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs` (engine root도 위 main SHA) 실행: 수정 plan 34개 shallow `OK 34/34`, `FAIL 0`, `SKIP 0`, exit 0; full `OK 34/34`, `FAIL 0`, `SKIP 0`, exit 0. `git diff --check` exit 0.
 - 재현이 안 된 `22_복성고_1학기_중간_고1_유사-q10-solution`의 main plan도 shallow/full 각각 `OK 1/1`, `FAIL 0`, `SKIP 0`, exit 0이다. 원래 기록된 `REALIZATION_RECIPE_REQUIRED`는 저장된 현행 plan에서 재현되지 않아 plan 수정 없이 renderer 재실행 대상으로 남긴다.
