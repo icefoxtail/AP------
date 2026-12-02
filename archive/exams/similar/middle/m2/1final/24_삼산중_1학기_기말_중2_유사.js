@@ -378,7 +378,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_삼산중_1학기_기말_중2_유사/q8-solution.svg",
+    "solutionImageAlt": "x절편 4, y절편 12인 직선과 두 축 사이의 삼각형을 표시한다.",
+    "solutionImageCaption": "두 축과 직선이 이루는 직각삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_삼산중_1학기_기말_중2_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -473,7 +478,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 10,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_삼산중_1학기_기말_중2_유사/q10-solution.svg",
+    "solutionImageAlt": "점 (-3,0)을 지나는 세로 직선과 x+3y=9가 (-3,4)에서 만난다.",
+    "solutionImageCaption": "수직 직선 x=-3과 다른 직선의 교점",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_삼산중_1학기_기말_중2_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -572,7 +582,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 12,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_삼산중_1학기_기말_중2_유사/q12-solution.svg",
+    "solutionImageAlt": "첫 조건의 예시 y=x-2와 둘째 조건의 예시 y=-x를 비교한다. 계수는 개형 예시이다.",
+    "solutionImageCaption": "양의 기울기·음의 절편과 음의 기울기·원점 통과",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_삼산중_1학기_기말_중2_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -861,7 +876,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 18,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_삼산중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "구하는 직선은 첫 직선과 (4,0), 둘째 직선과 (0,6)에서 만난다.",
+    "solutionImageCaption": "두 축 위의 공통 교점을 지나는 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_삼산중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -959,7 +979,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_삼산중_1학기_기말_중2_유사/q20-solution.svg",
+    "solutionImageAlt": "세 교점 (-2,6), (8,6), (2,2)과 높이의 발을 표시한다.",
+    "solutionImageCaption": "수평 밑변 10과 수직 높이 4",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_삼산중_1학기_기말_중2_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1085,7 +1110,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 23,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/24_삼산중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "(가),(나)는 (6,15), (나),(다)는 (-2,-9)에서 만난다. (가),(다)는 기울기가 2로 같아 평행하다.",
+    "solutionImageCaption": "두 교점과 서로 평행한 두 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_삼산중_1학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

@@ -1011,7 +1011,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "B각이 36도인 이등변삼각형 ABC에서 C각 이등분선이 AB와 D에서 만난다. BCD와 ACD는 각각 36도이고 A, C, D각은 72도로 나타나 BD와 CD, AC가 같은 길이이다.",
+    "solutionImageCaption": "B=36°이면 A=C=72°이고, C각 이등분으로 △BCD와 △ACD가 이등변이 되어 AC=CD=BD=7cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1135,6 +1140,16 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 24,
-    "variationType": "CONTEXT"
+    "variationType": "CONTEXT",
+    "solutionImage": "assets/images/25_삼산중_2학기_중간_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "우체국 A, 서점 B, 공원 C를 잇는 삼각형에서 도서관 O는 외심이다. OA, OB, OC가 같다는 세 번째 표시도 더했다.",
+    "solutionImageCaption": "도서관 O는 세 변의 수직이등분선의 교점인 외심이므로 OA=OB=OC이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q24-solution.plan.json",
+    "image": "assets/images/25_삼산중_2학기_중간_중2_유사/q24-problem.svg",
+    "imageAlt": "우체국 A, 서점 B, 공원 C의 위치와 AB, AC의 중점 M, N에서 각각 수직으로 그은 선이 만나는 도서관 O를 나타냈다. 외심이라는 이름은 표시하지 않는다.",
+    "imageCaption": "세 지점 A·B·C와 수직이등분선 두 개의 교점 O(도서관)를 표시했다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_삼산중_2학기_중간_중2_유사/q24-problem.plan.json"
   }
 ];
