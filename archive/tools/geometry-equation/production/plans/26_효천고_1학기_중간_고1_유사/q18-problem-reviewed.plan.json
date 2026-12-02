@@ -1,0 +1,125 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "17/2",
+          "-25/4",
+          "1"
+        ]
+      }
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      1,
+      6
+    ],
+    "viewport": [
+      0,
+      6,
+      -2,
+      5
+    ],
+    "axisFold": false,
+    "functionName": "f",
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "curveX": "2"
+        },
+        {
+          "id": "B",
+          "curveX": "17/4"
+        },
+        {
+          "id": "Q",
+          "curveX": "43/8"
+        },
+        {
+          "id": "R",
+          "axis": "x",
+          "value": "43/8"
+        },
+        {
+          "id": "P",
+          "curveX": "25/8"
+        }
+      ],
+      "segments": [
+        {
+          "id": "PB",
+          "from": "P",
+          "to": "B"
+        },
+        {
+          "id": "AQ",
+          "from": "A",
+          "to": "Q"
+        },
+        {
+          "id": "QR",
+          "from": "Q",
+          "to": "R",
+          "dashed": true
+        }
+      ],
+      "rightAngles": [
+        {
+          "at": "R",
+          "from": [
+            "B",
+            "Q"
+          ]
+        }
+      ]
+    },
+    "requiredPoints": [
+      {
+        "marker": "NONE",
+        "x": 3.125,
+        "y": -1.265625,
+        "id": "V"
+      }
+    ]
+  },
+  "caption": "포물선의 교점 A(2,0), B(a,0), 꼭짓점 P와 평행한 선분 AQ, PB 및 수선 QR의 위치 관계이다.",
+  "accessibilityDescription": "위로 열린 포물선이 가로축에서 A와 B를 지나고 꼭짓점은 P이다. A와 Q를 잇는 선분은 PB와 평행하며 Q에서 수선 QR을 가로축에 내렸다.",
+  "sourceQuote": "최고차항의 계수가 $1$인 이차함수",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "최고차항 계수가 1이고 A(2,0), B(a,0), a>2에서 x축과 만나며 P는 꼭짓점이다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "parallel",
+      "condition": "A를 지나 PB에 평행한 직선이 포물선과 만나는 다른 점은 Q이다.",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    },
+    {
+      "id": "foot",
+      "condition": "R은 Q에서 x축에 내린 수선의 발이다.",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.rightAngles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문자 조건을 나타내는 대표 배치이며 대표 숫자나 각 보기의 진위는 표시하지 않는다."
+  ]
+}
