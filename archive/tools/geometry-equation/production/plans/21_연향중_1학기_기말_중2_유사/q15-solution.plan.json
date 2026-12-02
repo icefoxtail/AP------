@@ -1,0 +1,70 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -5,
+      85
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "80",
+          "-8"
+        ],
+        "color": "BLUE",
+        "domain": {
+          "from": "0",
+          "to": "10",
+          "fromState": "CLOSED",
+          "toState": "CLOSED"
+        }
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "80",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "10",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "시간과 삼각형 넓이",
+  "accessibilityDescription": "0초에서 넓이 80, 10초에서 0이며 매초 8만큼 감소한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "넓이 관계",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "80 - 8x$  \n따라서 정답은 ④이다."
+    },
+    {
+      "id": "c2",
+      "condition": "이동 범위",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "점 $C$까지 초속 $2\\text{cm}$로 일정하게 움직이고"
+    }
+  ],
+  "newVisualInformation": [
+    "0초에서 넓이 80, 10초에서 0이며 매초 8만큼 감소한다."
+  ]
+}

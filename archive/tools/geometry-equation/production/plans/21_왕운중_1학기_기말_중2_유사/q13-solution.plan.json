@@ -1,0 +1,106 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -4,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3/2",
+          "-3/4"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-2",
+          "4"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-5"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-2",
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "3/2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "10",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "두 직선과 y축 사이 삼각형",
+  "accessibilityDescription": "두 y절편 사이의 길이는 17/2, 공통 x절편까지의 높이는 2이며 넓이는 17/2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "직선 $l$: $y = -5(x - 2) = -5x + 10$"
+    },
+    {
+      "id": "c2",
+      "condition": "밑변과 높이",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "두 직선과 $y$축으로 둘러싸인 삼각형의 밑변은 $y$축 위의"
+    }
+  ],
+  "newVisualInformation": [
+    "두 y절편 사이의 길이는 17/2, 공통 x절편까지의 높이는 2이며 넓이는 17/2이다."
+  ]
+}
