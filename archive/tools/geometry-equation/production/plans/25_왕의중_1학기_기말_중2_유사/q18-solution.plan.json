@@ -1,0 +1,213 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "P"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBP",
+      "refs": [
+        "B",
+        "P"
+      ]
+    },
+    {
+      "id": "sPC",
+      "refs": [
+        "P",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sPD",
+      "refs": [
+        "P",
+        "D"
+      ],
+      "emphasis": "BOLD"
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "ab",
+        "ownerSegment": "sAB",
+        "text": "10"
+      },
+      {
+        "id": "ad",
+        "ownerSegment": "sDA",
+        "text": "18"
+      },
+      {
+        "id": "bp",
+        "ownerSegment": "sBP",
+        "text": "10"
+      }
+    ]
+  },
+  "caption": "사다리꼴 ABPD의 평행한 두 변 BP=10, AD=18",
+  "accessibilityDescription": "평행한 BP와 AD의 길이는 각각 10과 18이고 높이는 AB=10이다. 사다리꼴 넓이는 140이다.",
+  "sourceConditions": [
+    {
+      "id": "dims",
+      "condition": "직사각형의 주어진 두 길이",
+      "sourceQuote": "직사각형 $ABCD$에서 $\\overline{AB} = 10\\te",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.expressionLabels[1]"
+      ]
+    },
+    {
+      "id": "move",
+      "condition": "5초 후 BP=10",
+      "sourceQuote": "점 $P$는 점 $B$를 출발하여 점 $C$까지 변 $BC$를 따",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "displaySegments[1]",
+        "displaySegments[2]"
+      ]
+    },
+    {
+      "id": "shape",
+      "condition": "사각형 ABPD의 경계",
+      "sourceQuote": "사각형 $ABPD$의 넓이가 $140\\text{ cm}^{2}$가",
+      "mappedTo": "displaySegments[5]"
+    }
+  ],
+  "newVisualInformation": [
+    "실제 평행변과 높이로 140= (10+18)×10/2를 보여 준다."
+  ]
+}
