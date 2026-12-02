@@ -789,12 +789,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/24_연향중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q16-problem.plan.json",
     "solutionImage": "assets/images/24_연향중_2학기_중간_중3_유사/q16-solution.svg",
     "solutionImageAlt": "16번 해설에서 필요한 선분·각·원 구조",
     "solutionImageCaption": "16번 해설에서 필요한 선분·각·원 구조",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_연향중_2학기_중간_중3_유사/q16-solution.plan.json",
+    "image": "assets/images/24_연향중_2학기_중간_중3_유사/q16-problem.svg",
+    "imageAlt": "원 O의 둘레에 접점 A와 B가 있고, 외부 점 P에서 그은 접선 PA와 PB가 각 접점에 닿는다. 중심에서 A와 B까지의 반지름이 그려져 OA에는 6cm가, P의 각에는 50°가 표시되어 있으며 큰 부채꼴 OAB가 색칠되어 있다.",
+    "imageCaption": "원 O의 접점 A, B에서 외부 점 P로 그은 접선 PA, PB와 반지름 OA, OB를 표시했다. ∠APB=50°, OA=6cm이며 큰 부채꼴 OAB를 색칠했다.",
+    "imageSize": "full"
   },
   {
     "id": 17,
