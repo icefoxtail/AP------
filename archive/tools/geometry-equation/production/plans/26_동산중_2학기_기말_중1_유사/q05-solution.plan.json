@@ -1,0 +1,34 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 4,
+      "side": 3,
+      "names": "...."
+    },
+    {
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 8,
+      "side": 3,
+      "names": "......"
+    }
+  ],
+  "caption": "정사면체와 정팔면체의 꼭짓점 비교",
+  "accessibilityDescription": "정사면체와 정팔면체를 같은 모서리 길이의 예시로 나란히 그린다.",
+  "sourceConditions": [
+    {
+      "id": "faces",
+      "condition": "정사면체와 정팔면체의 면 배열",
+      "mappedTo": [
+        "solids[0].faces",
+        "solids[1].faces"
+      ],
+      "sourceQuote": "정삼각형 3개가 한 꼭짓점에 모이는 정다면체는 정사면체이다."
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점에 모이는 정삼각형의 수가 다른 두 정다면체의 구조를 비교한다."
+  ]
+}
