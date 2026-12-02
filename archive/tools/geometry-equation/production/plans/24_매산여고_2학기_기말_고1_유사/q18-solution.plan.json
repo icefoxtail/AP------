@@ -1,0 +1,24 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "sourceQuote":"무리함수 $y=\\sqrt{|x+2|-3}$의 그래프와 직선 $y=x+k$",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[-9,6,-1,5],
+    "curves":[
+      {"id":"left","kind":"SQRT","radicand":["-5","-1"],"domain":["-9","-5"],"color":"BLUE","label":"y=sqrt(-x-5)"},
+      {"id":"right","kind":"SQRT","radicand":["-1","1"],"domain":["1","6"],"color":"BLUE","label":"y=sqrt(x-1)"},
+      {"id":"k5","kind":"LINE","coefficients":["5","1"],"domain":["-9","-5"],"style":"DASHED","color":"WARM","label":"y=x+5"},
+      {"id":"km","kind":"LINE","coefficients":["-3/4","1"],"domain":["1","23/4"],"style":"DASHED","color":"GREEN","label":"y=x-3/4"}
+    ],
+    "axisTickValues":{"x":["1"],"y":["1/2"]},
+    "overlays":{"points":[{"id":"L","x":"-5","y":"0","unnamed":true},{"id":"R","x":"5/4","y":"1/2","unnamed":true}]}
+  },
+  "caption":"원래 무리함수는 x≤−5와 x≥1의 두 부분으로 나뉜다. y=x+5는 왼쪽 끝점 (−5,0)에서 만나고, y=x−3/4는 오른쪽 가지에 접한다. 이 두 경계 사이의 k에서는 교점이 없다.",
+  "accessibilityDescription":"서로 떨어진 두 제곱근 그래프와 각각의 경계 직선 두 개가 표시된다. 왼쪽 직선은 끝점에서 만나고 오른쪽 직선은 한 점에서 접해 만남이 사라지는 경계를 보여 준다.",
+  "sourceConditions":[
+    {"id":"m18s1","condition":"|x+2|−3≥0에서 x≤−5 또는 x≥1, 양쪽 제곱근 조각","mappedTo":["graphPlan.curves.0","graphPlan.curves.1"]},
+    {"id":"m18s2","condition":"왼쪽 구간의 경계 k=5는 점 (−5,0)을 지난다","mappedTo":["graphPlan.curves.2","graphPlan.overlays.points.0"]},
+    {"id":"m18s3","condition":"오른쪽 구간의 최대 k=−3/4는 x=5/4, y=1/2에서 접한다","mappedTo":["graphPlan.curves.3","graphPlan.overlays.points.1","graphPlan.axisTickValues.y"]}
+  ],
+  "newVisualInformation":["원문 절댓값 안의 분리된 두 정의역을 실제 제곱근 곡선 두 개로 표현한다.","k=5의 끝점 접촉과 k=−3/4의 접선을 각각 별도의 직선·점 시각 필드로 보여 줘 교점이 없는 열린 구간의 이유를 설명한다."]
+}

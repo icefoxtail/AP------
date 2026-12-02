@@ -1,0 +1,29 @@
+{
+  "capability":"construction-spike-v1",
+  "sourceQuote":"영역 $\\mathrm{F}$는 나머지 다섯 영역과 모두 인접하고",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"O0","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"14"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O1","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"13"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O2","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"8"},{"kind":"integer","value":"-11"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O3","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-8"},{"kind":"integer","value":"-9"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"O4","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-12"},{"kind":"integer","value":"5"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I0","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I1","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"1"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I2","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"3"},{"kind":"integer","value":"-5"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I3","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"-4"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"I4","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-5"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["O0","O1","O2","O3","O4","I0","I1","I2","I3","I4"],
+  "hiddenPointNames":["O0","O1","O2","O3","O4","I0","I1","I2","I3","I4"],"hiddenPointStyle":"NONE",
+  "displaySegments":[
+    {"id":"outerA","refs":["O0","O1"]},{"id":"outerB","refs":["O1","O2"]},{"id":"outerC","refs":["O2","O3"]},{"id":"outerD","refs":["O3","O4"]},{"id":"outerE","refs":["O4","O0"]},
+    {"id":"innerA","refs":["I0","I1"]},{"id":"innerB","refs":["I1","I2"]},{"id":"innerC","refs":["I2","I3"]},{"id":"innerD","refs":["I3","I4"]},{"id":"innerE","refs":["I4","I0"]},
+    {"id":"radialA","refs":["O0","I0"]},{"id":"radialB","refs":["O1","I1"]},{"id":"radialC","refs":["O2","I2"]},{"id":"radialD","refs":["O3","I3"]},{"id":"radialE","refs":["O4","I4"]}
+  ],
+  "coordinateCanvas":{"width":650,"height":600},
+  "planeMarks":{"textLabels":[{"id":"A","at":[5,6.5],"text":"A"},{"id":"B","at":[7.5,-2.75],"text":"B"},{"id":"C","at":[-0.5,-7.25],"text":"C"},{"id":"D","at":[-7.5,-1.5],"text":"D"},{"id":"E","at":[-4,7],"text":"E"},{"id":"F","at":[0,0.2],"text":"F"}]},
+  "caption":"F를 둘러싼 A–B–C–D–E의 고리와 다섯 개의 서로 다른 사변형 영역을 그렸다. F는 A~E 모두와 변을 공유한다. 색칠이나 경우의 수는 표시하지 않았다.",
+  "accessibilityDescription":"안쪽 F는 오각형이고, 둘레의 A B C D E는 각기 다른 모양의 사변형이다. 다섯 영역은 A-B-C-D-E-A 순으로 이웃하며 F는 모두와 이웃한다. 답이나 색은 표시하지 않는다.",
+  "sourceConditions":[{"id":"h22p1","condition":"여섯 영역의 모양은 서로 다르고, F와 A~E는 모두 변을 공유하며 둘레 A-B-C-D-E-A가 고리를 이룸","mappedTo":["mathPlan.nodes","displaySegments.0","displaySegments.1","displaySegments.2","displaySegments.3","displaySegments.4","displaySegments.5","displaySegments.6","displaySegments.7","displaySegments.8","displaySegments.9","displaySegments.10","displaySegments.11","displaySegments.12","displaySegments.13","displaySegments.14"]},{"id":"h22p2","condition":"원문의 영역 이름 A,B,C,D,E,F만 표기하며 색 선택·정답을 표시하지 않음","mappedTo":["planeMarks.textLabels.0","planeMarks.textLabels.1","planeMarks.textLabels.2","planeMarks.textLabels.3","planeMarks.textLabels.4","planeMarks.textLabels.5"]}],
+  "newVisualInformation":["서로 다른 모양의 여섯 영역과 정확한 인접 그래프를 실제 분할선과 문자 라벨로 나타낸다."]
+}
