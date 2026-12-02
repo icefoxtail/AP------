@@ -813,11 +813,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-102",
     "sourceQid": 18,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_금당고_2학기_기말_고1_유사_plans/q18-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_금당고_2학기_기말_고1_유사/q18-problem.plan.json",
     "solutionImage": "assets/images/23_금당고_2학기_기말_고1_유사/q18-solution.svg",
     "solutionImageAlt": "해설 그림: 높이 2의 수평선과 g의 세 교점 U V W 및 f의 증가 구간 위에서 그 교점들의 입력값을 출력으로 갖는 세 점 P Q R을 표시한다.",
     "solutionImageCaption": "수평선 y=2가 g를 만나는 입력은 u=2/3, 3/2, 3이다. f(x)=u의 해는 x=1/3, 3/4, 3/2이며 합은 31/12이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/23_금당고_2학기_기말_고1_유사/q18-problem.svg",
+    "imageAlt": "검정 실선 f는 상승한 뒤 수평으로 이어진다. 검정 점선 g는 원점에서 상승·하강·상승하는 세 선분으로 이어진다.",
+    "imageCaption": "구간 [0,4]에서 f는 실선, g는 점선으로 나타낸다. 각 함수는 원문 그래프에 주어진 꼭짓점을 차례로 잇는다.",
+    "imageSize": "full"
   },
   {
     "id": 19,
