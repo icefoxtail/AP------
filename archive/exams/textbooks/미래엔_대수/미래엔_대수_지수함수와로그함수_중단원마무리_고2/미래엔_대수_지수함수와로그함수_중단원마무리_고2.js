@@ -139,7 +139,12 @@ window.questionBank = [
     "content": "함수 $y=2^x$의 그래프를 $x$축의 방향으로 $3$만큼, $y$축의 방향으로 $m$만큼 평행이동한 그래프가 원점을 지날 때, $m$의 값을 구하시오.",
     "choices": [],
     "answer": "$-\\frac{1}{8}$",
-    "solution": "$y=2^x$의 그래프를 $x$축의 방향으로 $3$만큼, $y$축의 방향으로 $m$만큼 평행이동한 그래프의 식은\n$$y=2^{x-3}+m$$\n이 그래프가 원점 $(0,\\ 0)$을 지나므로\n$$0=2^{-3}+m=\\frac{1}{8}+m$$\n따라서 $m=-\\frac{1}{8}$"
+    "solution": "$y=2^x$의 그래프를 $x$축의 방향으로 $3$만큼, $y$축의 방향으로 $m$만큼 평행이동한 그래프의 식은\n$$y=2^{x-3}+m$$\n이 그래프가 원점 $(0,\\ 0)$을 지나므로\n$$0=2^{-3}+m=\\frac{1}{8}+m$$\n따라서 $m=-\\frac{1}{8}$",
+    "solutionImage": "assets/images/미래엔_대수_지수함수와로그함수_중단원마무리_고2/q5-solution.svg",
+    "solutionImageAlt": "파란 y=2^x 곡선이 오른쪽으로 세 칸, 아래로 1/8칸 이동하여 주황 곡선이 되며 이동한 곡선은 원점에 닿는다.",
+    "solutionImageCaption": "y=2^x를 오른쪽 3, 아래 1/8만큼 이동하면 원점을 지난다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/미래엔_대수_지수함수와로그함수_중단원마무리_고2/q05-solution.plan.json"
   },
   {
     "id": 6,

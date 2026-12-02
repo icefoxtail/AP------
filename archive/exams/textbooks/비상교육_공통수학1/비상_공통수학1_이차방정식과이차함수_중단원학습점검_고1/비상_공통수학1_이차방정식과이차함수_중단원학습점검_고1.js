@@ -245,7 +245,12 @@ window.questionBank = [
     "content": "이차함수 $y=x^2+mx+4$의 그래프와 직선 $y=-2x+n$이 서로 다른 두 점에서 만나고, 두 교점 중 한 교점의 $x$좌표가 $2-\\sqrt{5}$이다. 이때 유리수 $m$, $n$의 값을 구하시오.",
     "choices": [],
     "answer": "$m=-6,\\ n=5$",
-    "solution": "[풀이 전략]\n두 식을 연립한 이차방정식의 계수가 유리수이고 한 근이 $2-\\sqrt{5}$이면 다른 한 근은 켤레인 $2+\\sqrt{5}$이다.\n[단계별 풀이]\n$x^2+mx+4=-2x+n$에서 $x^2+(m+2)x+4-n=0$이다. 계수가 유리수이다.\n한 근이 $2-\\sqrt{5}$이므로 다른 근은 $2+\\sqrt{5}$이다.\n두 근의 합: $4=-(m+2)$이므로 $m=-6$이다.\n두 근의 곱: $(2-\\sqrt{5})(2+\\sqrt{5})=-1=4-n$이므로 $n=5$이다.\n[결론]\n$m=-6,\\ n=5$"
+    "solution": "[풀이 전략]\n두 식을 연립한 이차방정식의 계수가 유리수이고 한 근이 $2-\\sqrt{5}$이면 다른 한 근은 켤레인 $2+\\sqrt{5}$이다.\n[단계별 풀이]\n$x^2+mx+4=-2x+n$에서 $x^2+(m+2)x+4-n=0$이다. 계수가 유리수이다.\n한 근이 $2-\\sqrt{5}$이므로 다른 근은 $2+\\sqrt{5}$이다.\n두 근의 합: $4=-(m+2)$이므로 $m=-6$이다.\n두 근의 곱: $(2-\\sqrt{5})(2+\\sqrt{5})=-1=4-n$이므로 $n=5$이다.\n[결론]\n$m=-6,\\ n=5$",
+    "solutionImage": "assets/images/비상_공통수학1_이차방정식과이차함수_중단원학습점검_고1/q8-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=x²−6x+4와 내려가는 직선 y=−2x+5가 서로 다른 두 점에서 교차한다.",
+    "solutionImageCaption": "m=−6, n=5인 포물선과 직선의 교점 x좌표는 2−√5, 2+√5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_공통수학1_이차방정식과이차함수_중단원학습점검_고1/q08-solution.plan.json"
   },
   {
     "id": 9,

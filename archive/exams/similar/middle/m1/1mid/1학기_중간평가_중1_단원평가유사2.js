@@ -399,7 +399,12 @@ window.questionBank = [
     "subUnitKey": "M1-02-INTEGER_RATIONAL_NUMBER",
     "subUnit": "정수와 유리수의 뜻",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/1학기_중간평가_중1_단원평가유사2/q14-solution.svg",
+    "solutionImageAlt": "수직선 왼쪽의 -8과 오른쪽의 -3이 표시되어 -3이 더 크다는 사실을 확인할 수 있다.",
+    "solutionImageCaption": "수직선에서 -8은 -3보다 왼쪽에 있으므로 -8<-3이다. 보기 ⑤의 -3<-8은 성립하지 않는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/1학기_중간평가_중1_단원평가유사2/q14-solution.plan.json"
   },
   {
     "id": 15,

@@ -111,7 +111,12 @@ window.questionBank = [
     "content": "곡선 $y=x^3-4x+1$에 접하고 직선 $y=-x$와 평행한 두 접선 사이의 거리를 구하시오.",
     "choices": [],
     "answer": "$2\\sqrt{2}$",
-    "solution": "직선 $y=-x$와 평행한 접선의 기울기는 $-1$이다.\n$y'=3x^2-4=-1$에서 $x^2=1$이므로 $x=\\pm 1$\n접점은 $x=1$일 때 $(1,\\ -2)$, $x=-1$일 때 $(-1,\\ 4)$이다.\n접선의 방정식은\n$y+2=-(x-1)$, 즉 $x+y+1=0$\n$y-4=-(x+1)$, 즉 $x+y-3=0$\n두 접선은 평행하므로 한 직선 위의 점 $(1,\\ -2)$와 다른 직선 $x+y-3=0$ 사이의 거리를 구하면\n$$\\frac{|1-2-3|}{\\sqrt{1^2+1^2}}=\\frac{4}{\\sqrt{2}}=2\\sqrt{2}$$"
+    "solution": "직선 $y=-x$와 평행한 접선의 기울기는 $-1$이다.\n$y'=3x^2-4=-1$에서 $x^2=1$이므로 $x=\\pm 1$\n접점은 $x=1$일 때 $(1,\\ -2)$, $x=-1$일 때 $(-1,\\ 4)$이다.\n접선의 방정식은\n$y+2=-(x-1)$, 즉 $x+y+1=0$\n$y-4=-(x+1)$, 즉 $x+y-3=0$\n두 접선은 평행하므로 한 직선 위의 점 $(1,\\ -2)$와 다른 직선 $x+y-3=0$ 사이의 거리를 구하면\n$$\\frac{|1-2-3|}{\\sqrt{1^2+1^2}}=\\frac{4}{\\sqrt{2}}=2\\sqrt{2}$$",
+    "solutionImage": "assets/images/비상_미적분1_미분_대단원학습평가_고2/q4-solution.svg",
+    "solutionImageAlt": "기울기가 모두 −1인 두 평행선, 아래 접점 A(1,−2), 윗접선의 점 B(−1,4), A에서 윗접선으로 내린 수선 AH, H의 직각 표식과 길이 2√2.",
+    "solutionImageCaption": "y=x³−4x+1의 x=1,−1에서 도출한 평행접선 y=−x−1과 y=−x+3. A(1,−2)에서 윗접선까지의 수선 AH는 길이 2√2다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_미적분1_미분_대단원학습평가_고2/q04-solution.plan.json"
   },
   {
     "id": 5,
