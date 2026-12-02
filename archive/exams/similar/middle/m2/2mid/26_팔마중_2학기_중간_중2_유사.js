@@ -1352,7 +1352,12 @@ window.questionBank = [
     "solutionImage": "assets/images/26_팔마중_2학기_중간_중2_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 팔마중 23번: 평행사변형 ABCD의 두 대각선 교점 O, BD 위 E·F의 BE=DF<BO, AE·EC·CF·FA 연결선, 중점 눈금. 해설: OA=OC 및 OE=OF이므로 AECF 두 대각선 AC/EF는 서로 이등분, 따라서 평행사변형.",
     "solutionImageCaption": "팔마중 23번: 평행사변형 ABCD의 두 대각선 교점 O, BD 위 E·F의 BE=DF<BO, AE·EC·CF·FA 연결선, 중점 눈금. 해설: OA=OC 및 OE=OF이므로 AECF 두 대각선 AC/EF는 서로 이등분, 따라서 평행사변형.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/26_팔마중_2학기_중간_중2_유사/q23-problem.svg",
+    "imageAlt": "평행사변형 ABCD의 두 대각선 교점 O와 BD 위의 E,F를 표시한다. 조건으로 주어진 BE=DF만 같은 길이 기호로 표시하고, AE, EC, CF, FA를 보조선으로 잇는다.",
+    "imageCaption": "평행사변형 ABCD와 대각선 교점 O, BD 위 E,F 및 주어진 BE=DF<BO를 나타낸다. AE, EC, CF, FA는 문항의 보조선이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/26_팔마중_2학기_중간_중2_유사/q23-problem.plan.json"
   },
   {
     "id": 24,
