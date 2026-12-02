@@ -2,48 +2,222 @@
   "capability": "composite-panels-v1",
   "panels": [
     {
-      "caption": { "text": "a=11/10: 네 변과 교점" },
+      "caption": {
+        "text": "a=11/10: 네 변과 교점"
+      },
       "plan": {
         "capability": "multi-curve-figure-v1",
         "graphPlan": {
           "family": "multi-curve",
-          "viewport": [-0.5, 4.5, -0.5, 4.5],
-          "curves": [
-            { "id": "r1", "kind": "RATIONAL", "numerator": ["-21/100", "11/10"], "denominator": ["-11/10", "1"], "domain": ["-1/2", "9/2"], "color": "BLUE" }
+          "viewport": [
+            -0.5,
+            4.5,
+            -0.5,
+            4.5
           ],
-          "axisTickValues": { "x": ["4"], "y": ["4"] },
+          "curves": [
+            {
+              "id": "r1",
+              "kind": "RATIONAL",
+              "numerator": [
+                "-21/100",
+                "11/10"
+              ],
+              "denominator": [
+                "-11/10",
+                "1"
+              ],
+              "domain": [
+                "-1/2",
+                "9/2"
+              ],
+              "color": "BLUE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "4"
+            ],
+            "y": [
+              "4"
+            ]
+          },
           "overlays": {
             "points": [
-              { "id": "O", "x": "0", "y": "0" }, { "id": "A", "x": "4", "y": "0" },
-              { "id": "B", "x": "4", "y": "4" }, { "id": "C", "x": "0", "y": "4" }
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "id": "A",
+                "x": "4",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "4"
+              },
+              {
+                "id": "C",
+                "x": "0",
+                "y": "4"
+              },
+              {
+                "id": "I",
+                "x": "0",
+                "y": "21/110",
+                "unnamed": true,
+                "color": "BLUE"
+              },
+              {
+                "id": "J",
+                "x": "21/110",
+                "y": "0",
+                "unnamed": true,
+                "color": "BLUE"
+              },
+              {
+                "id": "K",
+                "x": "4",
+                "y": "419/290",
+                "unnamed": true,
+                "color": "BLUE"
+              },
+              {
+                "id": "L",
+                "x": "419/290",
+                "y": "4",
+                "unnamed": true,
+                "color": "BLUE"
+              }
             ],
             "segments": [
-              { "id": "OA", "from": "O", "to": "A" }, { "id": "AB", "from": "A", "to": "B" },
-              { "id": "BC", "from": "B", "to": "C" }, { "id": "CO", "from": "C", "to": "O" }
+              {
+                "id": "OA",
+                "from": "O",
+                "to": "A"
+              },
+              {
+                "id": "AB",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "BC",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "id": "CO",
+                "from": "C",
+                "to": "O"
+              }
             ]
           }
         }
       }
     },
     {
-      "caption": { "text": "a=49/10: 윗변과 오른쪽 변만" },
+      "caption": {
+        "text": "a=49/10: 윗변과 오른쪽 변만"
+      },
       "plan": {
         "capability": "multi-curve-figure-v1",
         "graphPlan": {
           "family": "multi-curve",
-          "viewport": [-0.5, 4.5, -0.5, 4.5],
-          "curves": [
-            { "id": "r2", "kind": "RATIONAL", "numerator": ["-2301/100", "49/10"], "denominator": ["-49/10", "1"], "domain": ["-1/2", "9/2"], "color": "WARM" }
+          "viewport": [
+            -0.5,
+            4.5,
+            -0.5,
+            4.5
           ],
-          "axisTickValues": { "x": ["4"], "y": ["4"] },
+          "curves": [
+            {
+              "id": "r2",
+              "kind": "RATIONAL",
+              "numerator": [
+                "-2301/100",
+                "49/10"
+              ],
+              "denominator": [
+                "-49/10",
+                "1"
+              ],
+              "domain": [
+                "-1/2",
+                "9/2"
+              ],
+              "color": "WARM"
+            }
+          ],
+          "axisTickValues": {
+            "x": [
+              "4"
+            ],
+            "y": [
+              "4"
+            ]
+          },
           "overlays": {
             "points": [
-              { "id": "O", "x": "0", "y": "0" }, { "id": "A", "x": "4", "y": "0" },
-              { "id": "B", "x": "4", "y": "4" }, { "id": "C", "x": "0", "y": "4" }
+              {
+                "id": "O",
+                "x": "0",
+                "y": "0"
+              },
+              {
+                "id": "A",
+                "x": "4",
+                "y": "0"
+              },
+              {
+                "id": "B",
+                "x": "4",
+                "y": "4"
+              },
+              {
+                "id": "C",
+                "x": "0",
+                "y": "4"
+              },
+              {
+                "id": "K",
+                "x": "4",
+                "y": "341/90",
+                "unnamed": true,
+                "color": "WARM"
+              },
+              {
+                "id": "L",
+                "x": "341/90",
+                "y": "4",
+                "unnamed": true,
+                "color": "WARM"
+              }
             ],
             "segments": [
-              { "id": "OA", "from": "O", "to": "A" }, { "id": "AB", "from": "A", "to": "B" },
-              { "id": "BC", "from": "B", "to": "C" }, { "id": "CO", "from": "C", "to": "O" }
+              {
+                "id": "OA",
+                "from": "O",
+                "to": "A"
+              },
+              {
+                "id": "AB",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "BC",
+                "from": "B",
+                "to": "C"
+              },
+              {
+                "id": "CO",
+                "from": "C",
+                "to": "O"
+              }
             ]
           }
         }
@@ -53,9 +227,38 @@
   "caption": "a가 1보다 조금 클 때 네 변에서 각각 한 점, 5보다 조금 작을 때 윗변과 오른쪽 변에서만 한 점씩 만난다.",
   "accessibilityDescription": "정사각형 OABC의 둘레와 유리함수의 교점을 대표 매개변수 a=11/10과 a=49/10에서 나란히 비교하는 두 그래프이다.",
   "sourceConditions": [
-    { "id": "square", "sourceQuote": "정사각형 $\\mathrm{OABC}$의 둘레와 만나는 점의 개수", "condition": "정사각형 O(0,0), A(4,0), B(4,4), C(0,4)", "mappedTo": ["panels[0].plan.graphPlan.overlays.segments", "panels[1].plan.graphPlan.overlays.segments"] },
-    { "id": "near1", "condition": "a=11/10은 a→1+의 대표값이며 y=1/(x-a)+a와 경계 네 변에서 만나야 한다", "mappedTo": ["panels[0].plan.graphPlan.curves"] },
-    { "id": "near5", "condition": "a=49/10은 a→5-의 대표값이며 y=1/(x-a)+a와 x=4,y=4만 만나야 한다", "mappedTo": ["panels[1].plan.graphPlan.curves"] }
+    {
+      "id": "square",
+      "sourceQuote": "정사각형 $\\mathrm{OABC}$의 둘레와 만나는 점의 개수",
+      "condition": "정사각형 O(0,0), A(4,0), B(4,4), C(0,4)",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.overlays.segments",
+        "panels.1.plan.graphPlan.overlays.segments"
+      ]
+    },
+    {
+      "id": "near1",
+      "condition": "대표 a=11/10에서 x=0,y=0쪽 교점의 다른 좌표는 21/110, x=4,y=4쪽은 419/290으로 모두 0~4 내부이다.",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.curves",
+        "panels.0.plan.graphPlan.overlays.points.4",
+        "panels.0.plan.graphPlan.overlays.points.5",
+        "panels.0.plan.graphPlan.overlays.points.6",
+        "panels.0.plan.graphPlan.overlays.points.7"
+      ]
+    },
+    {
+      "id": "near5",
+      "condition": "대표 a=49/10에서 x=0,y=0쪽은 2301/490>4라 제외, x=4,y=4쪽 교점의 다른 좌표는 341/90이다.",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.curves",
+        "panels.1.plan.graphPlan.overlays.points.4",
+        "panels.1.plan.graphPlan.overlays.points.5"
+      ]
+    }
   ],
-  "newVisualInformation": ["매개변수의 두 극한에서 교점 수가 각각 4와 2인 경계 교차를 정사각형의 네 변과 직접 비교한다"]
+  "newVisualInformation": [
+    "정사각형 네 변에서 실제 교점 네 개와 두 개를 각각 색 점으로 표시한다. 대표값 비교이며 극한의 전체 증명은 해설 부등식과 함께 읽는다."
+  ],
+  "sourceQuote": "정사각형 $\\mathrm{OABC}$의 둘레와 만나는 점의 개"
 }
