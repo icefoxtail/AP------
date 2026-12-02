@@ -1,0 +1,82 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "label": "조건 가 후보",
+        "points": [
+          {
+            "id": "A",
+            "value": "3",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "B",
+            "value": "13",
+            "hideName": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "C",
+            "value": "23",
+            "hideName": true,
+            "style": "FILLED"
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "판별식 확인",
+        "points": [
+          {
+            "id": "D",
+            "value": "3",
+            "hideName": true,
+            "style": "CROSS"
+          },
+          {
+            "id": "E",
+            "value": "13",
+            "hideName": true,
+            "style": "CROSS"
+          },
+          {
+            "id": "F",
+            "value": "23",
+            "hideName": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "자연수 후보와 실근 조건"
+  },
+  "caption": "조건 (가)의 후보 3, 13, 23에 판별식 m²−180>0을 적용한다. 3과 13에서는 음수이고 23에서만 양수이므로 23만 남는다.",
+  "accessibilityDescription": "첫 줄에 세 자연수 후보를 표시하고 둘째 줄에서 두 탈락 후보를 엑스로, 남은 후보를 찬 점으로 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "candidates",
+      "condition": "$m=3,13,23$이다.",
+      "mappedTo": [
+        "numberLine.rows[0].points"
+      ]
+    },
+    {
+      "id": "discriminant",
+      "condition": "$m^2-180>0$",
+      "mappedTo": [
+        "numberLine.rows[1].points[0]",
+        "numberLine.rows[1].points[1]",
+        "numberLine.rows[1].points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 발문 조건 이미지와 별도로 세 후보의 판별식 통과 여부를 같은 수직선의 두 줄로 비교한다."
+  ]
+}
