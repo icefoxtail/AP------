@@ -56,3 +56,16 @@
 - 기존 통계 plan 3개 시작 HEAD와 최종 blob 일치. 원격 JSON 12/12 파싱, 원문 인용 28/28, 실재 매핑 73/73, 신규 독립 수학 수치 74/74. 신규 후보 9/9 작성. 남은 일반 PLAN_PENDING 0.
 - 현행 AUTHOR_GUIDE blob `20ffcaf22119e78134ba6cd307d3a0351afd8637` 기준 §3-8/3-9. 공식 shallow/full lint·관련 비렌더 테스트·정규 git diff·실제 출력 패리티 NOT_RUN. 기존 전체 45문항 독립 수학 감사 계승, 이번 신규 45문항 독립 전수 풀이 검산이라고 주장하지 않는다.
 - 기존 원문·조건 근거 부채 유지: q12-S 반복 방문 조건, q19-P 기존 자산 불일치(복원 plan 작성). JS/엔진/기존 SVG/PNG 변경 없음. 전체 열린 PR 전수 충돌 최신 재검증은 미완료, #956 EVIDENCE_DEBT 유지.
+
+
+### 2026-12-02 후속 2시험지 검증/실제 plan 보완
+- q04-S 최신 원격 blob `646219060466a46d8dddf91ea4350ae95cde23a7` (위 제작시 blob 기록은 이력).
+- q05-S 최신 원격 blob `5fd9cdfafa8fdbe8dcf715ce30c7f5c6580f343c` (위 제작시 blob 기록은 이력).
+- q08-S 최신 원격 blob `7356058b4af23ae7f6d78ed522828fe5530b710d` (위 제작시 blob 기록은 이력).
+- q09-S 최신 원격 blob `61fa1e44fe0d279e2e6fc4a24be84ab252de809e` (위 제작시 blob 기록은 이력).
+- q21-S 최신 원격 blob `4715f25c6ceb13eba867bf8f7a4e083b2f6dfc2f` (위 제작시 blob 기록은 이력).
+- q24-S 최신 원격 blob `638844d69f95f6a3321e17741afa898fb65965f3` (위 제작시 blob 기록은 이력).
+- q08-S AD=BD=CD=12 경로 눈금 및 ON_CIRCLE 선언. q09-S D,E를 공식 DIVISION_POINT(2:1)로 작도. q04/q05/q21/q24-S 최상위 정답 직접 노출 caption 중립화.
+- 현행 AUTHOR_GUIDE 20ffcaf22119e78134ba6cd307d3a0351afd8637 및 공식 lint 소스 7789808233e5b0cd9aed9348cc0a53fb6984b2b9 직접 읽음. 최신 원격 JSON 12/12, sourceQuote 28/28, mappedTo 77/77, newVisualInformation 26항, 독립 수치/경우표 179/179. 기존 통계 plan SHA 보존. 현행 공식 lint 및 비렌더 테스트·정규 git diff·main 단독 재현 NOT_RUN. 45문항 기존 전수 감사 계승.
+- main 845e4e25d941b3ad93368bfc465f41ac6d4f5e87 대비 이전 HEAD 380 behind/21 ahead, 원격 비교 24경로 plan/감사만. 최신·오래된 열린 PR 100+100 및 중간 6개 확인; 타 PR 204개/4354경로 직접 충돌 0, #956 기존 EVIDENCE_DEBT. 공식 Git diff 미대체.
+- 이전 HEAD 4ca76330075289a908e221df8e3f2fb3725128c4 CI SVG Engine Tests 실패 jobs 143151537012/143151537206/143151537207(독립 fixture 접근성, tick binding TypeError, ROOM_MARGIN, Cindy 경계 예외); 4개 테스트 파일 main/branch blob 일치, main 단독 실행 미확인. Archive2 guard job 143151403440은 merge 5a732e52dd91d52efe02c27104400b6f693f04ec 체크아웃에서 workflow 및 engine.html에 의해 기존 6-case UI 검사 활성화; UI contract FAIL, 6-case browser SUCCESS. 해당 파일은 본 PR 변경 경로가 아니나 main 상속 재현 미실행. 정확한 실패 분류 유지. 엔진·JS·SVG/PNG 변경 금지, 병합 없음.
