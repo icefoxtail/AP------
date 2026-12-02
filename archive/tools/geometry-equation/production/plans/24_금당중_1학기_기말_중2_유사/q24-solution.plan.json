@@ -1,0 +1,278 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "28",
+              "denominator": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "O"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "lAO",
+        "ownerSegment": "sAO",
+        "text": "2a"
+      },
+      {
+        "id": "lOC",
+        "ownerSegment": "sOC",
+        "text": "5a"
+      }
+    ],
+    "regions": [
+      {
+        "id": "left",
+        "fill": "BLUE",
+        "label": "14",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "A",
+              "B"
+            ]
+          }
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "right",
+        "fill": "BLUE",
+        "label": "14",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "D",
+              "C"
+            ]
+          }
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lower",
+        "fill": "LIGHT",
+        "label": "35",
+        "shapes": [
+          {
+            "polygon": [
+              "O",
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "caption": "같은 넓이 14인 두 삼각형과 OBC의 넓이 35",
+  "accessibilityDescription": "평행한 밑변과 AO:OC=2:5 조건에서 OAB와 ODC는 각각 14이고 OBC는 35이다.",
+  "sourceConditions": [
+    {
+      "id": "ratio",
+      "condition": "AO:OC=2:5",
+      "mappedTo": [
+        "planeMarks.expressionLabels[0]",
+        "planeMarks.expressionLabels[1]"
+      ],
+      "sourceQuote": "교점을 $O$라고 할 때, $\\overline{AO} : \\ove"
+    },
+    {
+      "id": "equal",
+      "condition": "OAB와 ODC 넓이 14",
+      "mappedTo": [
+        "planeMarks.regions[0]",
+        "planeMarks.regions[1]"
+      ],
+      "sourceQuote": "공통 부분인 $\\triangle OBC$의 넓이를 빼면 $\\tri"
+    },
+    {
+      "id": "result",
+      "condition": "OBC=35",
+      "mappedTo": "planeMarks.regions[2]",
+      "sourceQuote": "14 : \\triangle OBC = 2 : 5 \\implies "
+    }
+  ],
+  "newVisualInformation": [
+    "동일 넓이 두 영역 및 OBC 분리"
+  ]
+}

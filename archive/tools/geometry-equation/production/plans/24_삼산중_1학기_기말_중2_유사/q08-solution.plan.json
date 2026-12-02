@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -2,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "12",
+          "-3"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=-3x+12",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "12",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "O",
+          "to": "A",
+          "length": true
+        },
+        {
+          "id": "height",
+          "from": "O",
+          "to": "B",
+          "length": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "O",
+            "A",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "두 축과 직선이 이루는 직각삼각형",
+  "accessibilityDescription": "x절편 4, y절편 12인 직선과 두 축 사이의 삼각형을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "주어진 일차함수",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "일차함수 $y=-3x+12$의 그래프와 $x$축, $y$축으로 둘"
+    },
+    {
+      "id": "area",
+      "condition": "밑변4, 높이12",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.polygons[0]"
+      ],
+      "sourceQuote": "직각삼각형의 넓이는  \n$\\dfrac{1}{2} \\times 4 "
+    }
+  ],
+  "newVisualInformation": [
+    "넓이를 구하는 실제 영역"
+  ]
+}
