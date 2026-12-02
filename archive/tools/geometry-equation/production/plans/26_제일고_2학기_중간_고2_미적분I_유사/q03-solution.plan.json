@@ -40,16 +40,24 @@
           "intercept": "9"
         }
       ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
     }
   },
-  "caption": "구간 [1,4]의 두 점을 잇는 평균변화율의 할선.",
+  "caption": "f(x)=−x²+5의 A(1,4), B(4,−11)을 잇는 할선의 평균변화율을 나타낸다.",
   "accessibilityDescription": "A(1,4)와 B(4,-11)를 잇는 직선 y=-5x+9의 기울기가 평균변화율이다.",
   "sourceQuote": "함수 $f(x)=-x^2+5$에서 $x$의 값이 $1$에서 $4$",
   "sourceConditions": [
     {
       "id": "source",
       "condition": "함수 $f(x)=-x^2+5$에서 $x$의 값이 $1$에서 $4$까지",
-      "mappedTo": "ARCHIVE_SIMILAR_JS"
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.lines"
+      ]
     }
   ],
   "newVisualInformation": [
