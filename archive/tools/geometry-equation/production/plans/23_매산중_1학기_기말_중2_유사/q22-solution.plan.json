@@ -19,9 +19,8 @@
               "value": "0"
             },
             {
-              "kind": "rational",
-              "numerator": "2",
-              "denominator": "2"
+              "kind": "integer",
+              "value": "1"
             }
           ]
         },
@@ -113,9 +112,8 @@
               "value": "0"
             },
             {
-              "kind": "rational",
-              "numerator": "-2",
-              "denominator": "2"
+              "kind": "integer",
+              "value": "-1"
             }
           ]
         },
@@ -207,9 +205,8 @@
               "op": "mul",
               "args": [
                 {
-                  "kind": "rational",
-                  "numerator": "2",
-                  "denominator": "2"
+                  "kind": "integer",
+                  "value": "1"
                 },
                 {
                   "kind": "expression",
@@ -224,9 +221,8 @@
               ]
             },
             {
-              "kind": "rational",
-              "numerator": "2",
-              "denominator": "2"
+              "kind": "integer",
+              "value": "1"
             }
           ]
         },
@@ -318,9 +314,8 @@
               "op": "mul",
               "args": [
                 {
-                  "kind": "rational",
-                  "numerator": "2",
-                  "denominator": "2"
+                  "kind": "integer",
+                  "value": "1"
                 },
                 {
                   "kind": "expression",
@@ -335,9 +330,8 @@
               ]
             },
             {
-              "kind": "rational",
-              "numerator": "-2",
-              "denominator": "2"
+              "kind": "integer",
+              "value": "-1"
             }
           ]
         },
@@ -355,9 +349,8 @@
               "op": "mul",
               "args": [
                 {
-                  "kind": "rational",
-                  "numerator": "4",
-                  "denominator": "2"
+                  "kind": "integer",
+                  "value": "2"
                 },
                 {
                   "kind": "expression",
@@ -372,9 +365,8 @@
               ]
             },
             {
-              "kind": "rational",
-              "numerator": "2",
-              "denominator": "2"
+              "kind": "integer",
+              "value": "1"
             }
           ]
         },
@@ -466,9 +458,8 @@
               "op": "mul",
               "args": [
                 {
-                  "kind": "rational",
-                  "numerator": "4",
-                  "denominator": "2"
+                  "kind": "integer",
+                  "value": "2"
                 },
                 {
                   "kind": "expression",
@@ -483,9 +474,8 @@
               ]
             },
             {
-              "kind": "rational",
-              "numerator": "-2",
-              "denominator": "2"
+              "kind": "integer",
+              "value": "-1"
             }
           ]
         },
@@ -644,7 +634,7 @@
   ],
   "hiddenPointStyle": "NONE",
   "caption": "수준별 2-②: 한 변씩 공유하는 정육각형 세 개",
-  "accessibilityDescription": "세 정육각형의 성냥개비는 공유 변을 한 번만 세면 16개이다. 처음 6개 이후 한 육각형마다 5개씩 추가된다. 수준별 2-①은 계산만으로 충분하다.",
+  "accessibilityDescription": "세 정육각형의 성냥개비는 공유 변을 한 번만 세면 16개이다. 처음 6개 이후 한 육각형마다 5개씩 추가된다. 수준별 2-①은 계산만으로 충분하다. 공통 성냥개비 길이를 a로 둔 모식도이다.",
   "sourceConditions": [
     {
       "id": "chain",
@@ -661,5 +651,14 @@
   ],
   "newVisualInformation": [
     "공유 변을 중복 세지 않는 실제 육각형 연결 구조를 보여 준다."
-  ]
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "stick",
+        "ownerSegment": "e0",
+        "text": "a"
+      }
+    ]
+  }
 }
