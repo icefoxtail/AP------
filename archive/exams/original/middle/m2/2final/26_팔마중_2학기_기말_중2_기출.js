@@ -32,7 +32,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
-    "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA"
+    "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q01-solution.svg",
+    "solutionImageAlt": "공통변을 가진 두 직각삼각형의 대응변 비교",
+    "solutionImageCaption": "공통변을 가진 두 직각삼각형의 대응변 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -64,7 +68,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
-    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE"
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q02-solution.svg",
+    "solutionImageAlt": "두 번의 평행선 닮음과 선분 분할",
+    "solutionImageCaption": "두 번의 평행선 닮음과 선분 분할",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -94,7 +102,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
-    "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION"
+    "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q03-solution.svg",
+    "solutionImageAlt": "수선으로 나눈 직각삼각형의 닮음",
+    "solutionImageCaption": "수선으로 나눈 직각삼각형의 닮음",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -124,7 +136,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
-    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL"
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q04-solution.svg",
+    "solutionImageAlt": "세 평행선 사이 대응 구간",
+    "solutionImageCaption": "세 평행선 사이 대응 구간",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -157,7 +173,12 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_M2_CENTROID",
-    "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF"
+    "templateKey": "TPL_M2_CENTROID_MIDPOINT_PARALLEL_PROOF",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q05-solution.svg",
+    "solutionImageAlt": "무게중심과 두 평행선의 길이 관계",
+    "solutionImageCaption": "무게중심과 두 평행선의 길이 관계",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 6,
@@ -187,7 +208,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
-    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT"
+    "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_MIDPOINT",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q06-solution.svg",
+    "solutionImageAlt": "중점 연결 삼각형의 세 대응변",
+    "solutionImageCaption": "중점 연결 삼각형의 세 대응변",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -220,7 +245,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_M2_CENTROID",
-    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION"
+    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q07-solution.svg",
+    "solutionImageAlt": "대각선의 세 등분과 두 비교 영역",
+    "solutionImageCaption": "대각선의 세 등분과 두 비교 영역",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -253,7 +282,12 @@ window.questionBank = [
       "CC_TRIANGLE_CENTROID_MEDIAN_RATIO"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q08-solution.svg",
+    "solutionImageAlt": "지름을 갖는 직각삼각형의 중선",
+    "solutionImageCaption": "지름을 갖는 직각삼각형의 중선",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 9,
@@ -283,7 +317,12 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "problemTypeKey": "PT_M2_CENTROID",
-    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION"
+    "templateKey": "TPL_M2_CENTROID_AREA_PARTITION",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q09-solution.svg",
+    "solutionImageAlt": "중첩된 두 무게중심의 넓이 분할",
+    "solutionImageCaption": "중첩된 두 무게중심의 넓이 분할",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 10,
@@ -316,7 +355,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
-    "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER"
+    "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q10-solution.svg",
+    "solutionImageAlt": "직각삼각형 세 변 위 정사각형의 넓이",
+    "solutionImageCaption": "직각삼각형 세 변 위 정사각형의 넓이",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -346,7 +389,12 @@ window.questionBank = [
       "CC_SQUARE_PROPERTIES"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q11-solution.svg",
+    "solutionImageAlt": "두 정사각형과 빗변으로 만든 직각삼각형",
+    "solutionImageCaption": "두 정사각형과 빗변으로 만든 직각삼각형",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 12,
@@ -465,7 +513,11 @@ window.questionBank = [
       "COND_DISTINCT_DIGITS",
       "COND_PARITY_POSITION"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q15-solution.svg",
+    "solutionImageAlt": "일의 자리별 짝수 경우 분리",
+    "solutionImageCaption": "일의 자리별 짝수 경우 분리",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -493,7 +545,11 @@ window.questionBank = [
     "difficultyBucket": 2,
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q16-solution.svg",
+    "solutionImageAlt": "직행과 경유 도로 묶음 비교",
+    "solutionImageCaption": "직행과 경유 도로 묶음 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -553,7 +609,11 @@ window.questionBank = [
     ],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q18-solution.svg",
+    "solutionImageAlt": "두 주사위 순서쌍의 조건 비교",
+    "solutionImageCaption": "두 주사위 순서쌍의 조건 비교",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -584,7 +644,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION"
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q19-solution.svg",
+    "solutionImageAlt": "두 학생의 여사건과 동시 사건 (서로 영향을 주지 않는다고 가정)",
+    "solutionImageCaption": "두 학생의 여사건과 동시 사건 (서로 영향을 주지 않는다고 가정)",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -615,7 +679,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION"
+    "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q20-solution.svg",
+    "solutionImageAlt": "두 번 도전에서 여사건 분리 (서로 영향을 주지 않는다고 가정)",
+    "solutionImageCaption": "두 번 도전에서 여사건 분리 (서로 영향을 주지 않는다고 가정)",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -639,7 +707,11 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "NONE",
     "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
-    "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA"
+    "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q21-solution.svg",
+    "solutionImageAlt": "SAS 닮음의 대응변과 끼인각",
+    "solutionImageCaption": "SAS 닮음의 대응변과 끼인각",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -667,7 +739,12 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_SIMILAR_FIGURES",
-    "templateKey": "TPL_SIMILAR_FIGURES_AREA_VOLUME"
+    "templateKey": "TPL_SIMILAR_FIGURES_AREA_VOLUME",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q22-solution.svg",
+    "solutionImageAlt": "이등변삼각형의 높이와 닮음 넓이",
+    "solutionImageCaption": "이등변삼각형의 높이와 닮음 넓이",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 23,
@@ -694,7 +771,11 @@ window.questionBank = [
       "COND_PARITY_POSITION",
       "COND_DIVISIBILITY"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q23-solution.svg",
+    "solutionImageAlt": "홀수와 5의 배수 개수의 별도 집계",
+    "solutionImageCaption": "홀수와 5의 배수 개수의 별도 집계",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -719,6 +800,10 @@ window.questionBank = [
     "conditionKeys": [],
     "integrationPattern": "SEQUENTIAL",
     "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
-    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO"
+    "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중2_기출/q24-solution.svg",
+    "solutionImageAlt": "정팔면체 주사위 결과의 승패와 무승부",
+    "solutionImageCaption": "정팔면체 주사위 결과의 승패와 무승부",
+    "solutionImageSize": "full"
   }
 ];

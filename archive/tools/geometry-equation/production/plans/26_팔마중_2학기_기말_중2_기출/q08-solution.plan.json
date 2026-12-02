@@ -195,7 +195,7 @@
         "to": "C",
         "label": "6",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "LEFT",
         "style": "CURVE",
         "factRole": "GIVEN"
       },
@@ -215,35 +215,42 @@
         "to": "O",
         "label": "5",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "LEFT",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "dOG",
-        "from": "O",
-        "to": "G",
-        "label": "5/3",
-        "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "CONCLUSION"
       }
     ],
-    "rightAngles": [
+    "expressionLabels": [],
+    "callouts": [
       {
-        "id": "rC",
-        "refs": [
-          "A",
-          "C",
-          "B"
+        "id": "cOG",
+        "kind": "SEGMENT",
+        "path": [
+          "O",
+          "G"
+        ],
+        "at": "RIGHT",
+        "orientation": "VERTICAL",
+        "scale": 2,
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dOG",
+            "from": "O",
+            "to": "G",
+            "label": "5/3",
+            "unit": "cm",
+            "side": "RIGHT",
+            "style": "CURVE",
+            "factRole": "CONCLUSION"
+          }
         ]
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
   "caption": "지름을 갖는 직각삼각형의 중선",
   "accessibilityDescription": "지름과 직각, 반지름인 중선, 무게중심이 나누는 구간을 연결한다.",
@@ -258,7 +265,7 @@
     {
       "id": "c2",
       "condition": "직각",
-      "mappedTo": "planeMarks.rightAngles",
+      "mappedTo": "rightAngles",
       "sourceQuote": "angle ACB=90^\\circ$이다."
     },
     {
@@ -270,5 +277,15 @@
   ],
   "newVisualInformation": [
     "지름과 직각, 반지름인 중선, 무게중심이 나누는 구간을 연결한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rC",
+      "refs": [
+        "A",
+        "C",
+        "B"
+      ]
+    }
   ]
 }

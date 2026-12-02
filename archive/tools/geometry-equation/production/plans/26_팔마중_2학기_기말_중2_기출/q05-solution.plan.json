@@ -16,11 +16,11 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "3"
+              "value": "4"
             },
             {
               "kind": "integer",
-              "value": "9"
+              "value": "14"
             }
           ]
         },
@@ -204,22 +204,12 @@
   "planeMarks": {
     "dimensions": [
       {
-        "id": "dEF",
-        "from": "E",
-        "to": "F",
-        "label": "3",
-        "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "GIVEN"
-      },
-      {
         "id": "dDC",
         "from": "D",
         "to": "C",
         "label": "6",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "BELOW",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -229,7 +219,7 @@
         "to": "D",
         "label": "6",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "BELOW",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -239,7 +229,7 @@
         "to": "G",
         "label": "4",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "ABOVE",
         "style": "CURVE",
         "factRole": "CONCLUSION"
       }
@@ -276,11 +266,36 @@
         ],
         "color": "BLUE"
       }
+    ],
+    "callouts": [
+      {
+        "id": "cEF",
+        "kind": "SEGMENT",
+        "path": [
+          "F",
+          "E"
+        ],
+        "at": "RIGHT",
+        "scale": 1.5,
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dEF",
+            "from": "F",
+            "to": "E",
+            "label": "3",
+            "unit": "cm",
+            "side": "ABOVE",
+            "style": "CURVE",
+            "factRole": "GIVEN"
+          }
+        ]
+      }
     ]
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
   "caption": "무게중심과 두 평행선의 길이 관계",
   "accessibilityDescription": "중점 연결선과 무게중심을 지나는 선을 밑변과 같은 표식으로 연결하고 밑변의 두 반쪽을 나타낸다.",

@@ -232,7 +232,7 @@
         "to": "B",
         "label": "15",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "LEFT",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -242,8 +242,8 @@
         "to": "E",
         "label": "25",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
+        "side": "LEFT",
+        "style": "INLINE",
         "factRole": "GIVEN"
       },
       {
@@ -252,9 +252,11 @@
         "to": "E",
         "label": "20",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "offset": "AUTO",
+        "offsetPx": 56
       },
       {
         "id": "dCE",
@@ -262,9 +264,10 @@
         "to": "E",
         "label": "5",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "side": "BELOW",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "offset": "AUTO"
       },
       {
         "id": "dGF",
@@ -272,19 +275,9 @@
         "to": "F",
         "label": "5",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "ABOVE",
         "style": "CURVE",
         "factRole": "CONCLUSION"
-      }
-    ],
-    "rightAngles": [
-      {
-        "id": "rB",
-        "refs": [
-          "A",
-          "B",
-          "E"
-        ]
       }
     ],
     "segmentColors": [
@@ -306,8 +299,8 @@
     ]
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 520
+    "width": 720,
+    "height": 560
   },
   "caption": "두 정사각형과 빗변으로 만든 직각삼각형",
   "accessibilityDescription": "큰 정사각형의 변과 전체 밑변으로 직각삼각형을 표시하고 남는 길이를 작은 정사각형의 변과 연결한다.",
@@ -334,5 +327,15 @@
   ],
   "newVisualInformation": [
     "큰 정사각형의 변과 전체 밑변으로 직각삼각형을 표시하고 남는 길이를 작은 정사각형의 변과 연결한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rB",
+      "refs": [
+        "A",
+        "B",
+        "E"
+      ]
+    }
   ]
 }

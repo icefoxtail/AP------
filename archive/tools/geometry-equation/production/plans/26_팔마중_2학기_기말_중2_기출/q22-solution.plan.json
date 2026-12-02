@@ -201,9 +201,11 @@
         "to": "C",
         "label": "15",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "offset": "AUTO",
+        "offsetPx": 72
       },
       {
         "id": "dCK",
@@ -211,7 +213,7 @@
         "to": "K",
         "label": "9",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "BELOW",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -221,7 +223,7 @@
         "to": "D",
         "label": "9",
         "unit": "cm",
-        "side": "AUTO",
+        "side": "BELOW",
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -231,8 +233,8 @@
         "to": "K",
         "label": "12",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
+        "side": "RIGHT",
+        "style": "INLINE",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
@@ -241,9 +243,10 @@
         "to": "B",
         "label": "5",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "GIVEN"
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO"
       },
       {
         "id": "dBC",
@@ -251,19 +254,10 @@
         "to": "C",
         "label": "10",
         "unit": "cm",
-        "side": "AUTO",
-        "style": "CURVE",
-        "factRole": "GIVEN"
-      }
-    ],
-    "rightAngles": [
-      {
-        "id": "rK",
-        "refs": [
-          "A",
-          "K",
-          "C"
-        ]
+        "side": "LEFT",
+        "style": "BAR",
+        "factRole": "GIVEN",
+        "offset": "AUTO"
       }
     ],
     "parallels": [
@@ -291,7 +285,8 @@
         ],
         "label": "12",
         "unit": "cm^2",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelPlacement": "LEADER"
       },
       {
         "id": "rgBCDE",
@@ -313,8 +308,8 @@
     ]
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 520
+    "width": 720,
+    "height": 600
   },
   "caption": "이등변삼각형의 높이와 닮음 넓이",
   "accessibilityDescription": "밑변의 중점과 수선을 표시하고 작은 삼각형과 사다리꼴 영역을 분리한다.",
@@ -323,7 +318,7 @@
     {
       "id": "c1",
       "condition": "수선과 직각",
-      "mappedTo": "planeMarks.rightAngles",
+      "mappedTo": "rightAngles",
       "sourceQuote": "A$에서 $CD$에 내린 수선의 발을 $K$라 하자."
     },
     {
@@ -347,5 +342,15 @@
   ],
   "newVisualInformation": [
     "밑변의 중점과 수선을 표시하고 작은 삼각형과 사다리꼴 영역을 분리한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rK",
+      "refs": [
+        "A",
+        "K",
+        "C"
+      ]
+    }
   ]
 }

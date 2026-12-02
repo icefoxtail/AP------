@@ -172,24 +172,6 @@
         "style": "CURVE",
         "factRole": "DERIVED_INTERMEDIATE"
       }
-    ],
-    "rightAngles": [
-      {
-        "id": "rA",
-        "refs": [
-          "B",
-          "A",
-          "C"
-        ]
-      },
-      {
-        "id": "rD",
-        "refs": [
-          "A",
-          "D",
-          "C"
-        ]
-      }
     ]
   },
   "coordinateCanvas": {
@@ -203,7 +185,7 @@
     {
       "id": "c1",
       "condition": "두 직각",
-      "mappedTo": "planeMarks.rightAngles",
+      "mappedTo": "rightAngles",
       "sourceQuote": "angle ADC=\\angle BAC=90^\\circ$이고 $\\angle"
     },
     {
@@ -221,5 +203,23 @@
   ],
   "newVisualInformation": [
     "빗변 위 수선의 발과 두 구간을 표시하고 원래 직각과 수선의 직각을 함께 나타낸다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "A",
+        "D",
+        "C"
+      ]
+    }
   ]
 }
