@@ -24,7 +24,7 @@
 | 14 | EXEMPT — 두 이차방정식으로 조건 명시 | BENEFICIAL — q14-S 신규: 두 원과 두 수평 조건, 원점 제외 | 4 |
 | 15 | EXEMPT — 기존 q15-problem.svg: 주어진 두 x절편 재사용 | BENEFICIAL — q15-S 보완: 두 곡선 이동과 a=2 표본 표기 | 2 |
 | 16 | EXEMPT — 다항식 항등식과 보기 | EXEMPT — 차수·계수 비교로 네 이차식 | 2개 |
-| 17 | EXEMPT — 정의역과 극값 조건 명시 | BENEFICIAL — q17-S 기존 plan: 두 허용 구간의 끝점 | 2 |
+| 17 | EXEMPT — 정의역과 극값 조건 명시 | BENEFICIAL — q17-S 보완: 두 허용 구간의 끝점과 최솟값 1·최댓값 13의 수평 기준선 | 2 |
 | 18 | BENEFICIAL — q18-P 기존 plan 유지; #3735 q18 reviewed plan/JS/asset WIP 보존 | BENEFICIAL — q18-S 보완: 평행, 수선, a=6 사례 표기 | ㄱ,ㄷ |
 | 19 | EXEMPT — 인수정리 | EXEMPT — P(2)=0 | 10 |
 | 20 | EXEMPT — 조립제법 조건 명확 | EXEMPT — 계수와 몫·나머지 | 1/3,x³+x-1 |
@@ -32,7 +32,7 @@
 | 22 | EXEMPT — 두 이차방정식 텍스트 완결 | BENEFICIAL — q22-S 신규: 원과 두 직선 네 교점 | (±2√5,±2√5), (∓4√2,±2√2) |
 | 23 | EXEMPT — 나머지정리 | EXEMPT — 두 일차 조건 연립 | 2x+3 |
 | 24 | BLOCKED — 발문 일차인수의 최고차항 계수 미지정; JS 수정 금지 | BLOCKED — 같은 조건에서 14/3뿐 아니라 3 가능; 그림으로 해결 불가 | CONTENT_CONFLICT_SOURCE |
-| 25 | EXEMPT — 매개변수 접촉 조건 명시 | BENEFICIAL — q25-S 보완: k=0 사례를 실제 graphPlan.sampleNote로 명시 | 10 |
+| 25 | EXEMPT — 매개변수 접촉 조건 명시 | BENEFICIAL — q25-S 보완: k=0 표본과 접점 1개를 referenceLines.intersectionX로 명시 | 10 |
 | 26 | BENEFICIAL — q26-P 기존 plan: 연속 구간별 모양, 정답 미표시 | BENEFICIAL — q26-S 기존 합성 plan: 경계 및 중근 두 사례 | -9/2 |
 
 ## 원문 수학 결함 (q24)
@@ -45,3 +45,9 @@
 - 공식 shallow/full plan-lint, 관련 비렌더 테스트, 정규 git diff --check / --cached --check, 전체 DRAWN_FEATURE_PARITY: NOT_RUN. 완전한 허용 Git 체크아웃·공식 의존성·고정 글꼴 미확보.
 - RENDER_NOT_RUN, SVG/PNG 생성·교체 없음, JS 연결·변경 없음, 화면·인쇄·배포 미실행. 기존 Draft 렌더 게이트를 해제하지 않는다.
 - PLAN_ONLY 감사 및 계획 보완 기록이다. 사이클 완료/운영 병합 판정 아님.
+
+## 2026-12-02 후속 정적 보완
+
+- q17-S: y=1, y=13의 정확한 교점 목록 [0,4], [-2,6]을 추가해 최솟값·최댓값을 실제 표시 필드로 결속. q25-S: k=0에서 접선과 단일 교점 x=-2를 referenceLines로 선언. 두 plan의 원문 인용, 기존 좌표·문항 및 축 판정은 보존한다.
+- 원격 CI (이전 HEAD 2bd3d3c): SVG Engine Tests run 46791153883의 6개 분할 중 5 성공, lattice 접근성 실패 1; Archive2 Runtime Guard run 46791153701의 UI evidence 계약 실패는 이전 main과 동일. CI 및 Problem Bank Shared Meta 성공. 이 기록은 새 HEAD의 공식 plan-lint가 아니다.
+- 현행 완전 checkout 미확보로 공식 shallow/full lint·관련 비렌더 테스트·정규 Git diff 및 전체 DRAWN_FEATURE_PARITY는 NOT_RUN. 렌더 금지 유지.

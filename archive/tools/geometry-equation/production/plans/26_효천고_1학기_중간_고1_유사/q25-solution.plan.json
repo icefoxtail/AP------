@@ -33,17 +33,17 @@
       "x": [],
       "y": []
     },
-    "overlays": {
-      "lines": [
-        {
-          "id": "line",
-          "slope": "-4",
-          "intercept": "0",
-          "label": "y=-4x"
-        }
-      ]
-    },
-    "sampleNote": "k=0"
+    "sampleNote": "k=0",
+    "referenceLines": [
+      {
+        "id": "line",
+        "slope": "-4",
+        "intercept": "0",
+        "intersectionX": [
+          "-2"
+        ]
+      }
+    ]
   },
   "pointNames": {
     "V": "V",
@@ -57,18 +57,20 @@
       "condition": "D/4=(6b+12)k+b²−a가 모든 k에서 0이므로 b=−2,a=4이다.",
       "mappedTo": [
         "graphPlan.pieces",
-        "graphPlan.overlays.lines"
+        "graphPlan.referenceLines"
       ]
     },
     {
       "id": "S2",
       "condition": "k=0일 때 두 그래프의 접점은 (−2,8)이다.",
       "mappedTo": [
-        "graphPlan.requiredPoints"
+        "graphPlan.requiredPoints",
+        "graphPlan.referenceLines[0].intersectionX"
       ]
     }
   ],
   "newVisualInformation": [
-    "매개변수 한 사례에서 포물선과 직선의 접점이 하나뿐임을 실제 좌표계에서 보여 준다."
+    "매개변수 한 사례에서 포물선과 직선의 접점이 하나뿐임을 실제 좌표계에서 보여 준다.",
+    "접점 하나를 정확한 intersectionX로 선언하여 곡선과 직선의 중근을 검증하도록 한다."
   ]
 }
