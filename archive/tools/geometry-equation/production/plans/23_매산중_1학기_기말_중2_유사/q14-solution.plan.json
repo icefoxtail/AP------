@@ -1,0 +1,97 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -6,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "4/3"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "label": "y=4x/3-4",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "3",
+          "y": "-4",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "B",
+          "to": "H",
+          "length": true,
+          "dashed": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "A",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 절편과 기울기 삼각형",
+  "accessibilityDescription": "x절편 3, y절편 -4, 가로 변화 3과 세로 변화 4를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "line",
+      "condition": "확정된 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "기울기는 $\\dfrac{4}{3}$, $y$절편은 $-4$이다. "
+    },
+    {
+      "id": "intercepts",
+      "condition": "절편과 변화량",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
+      ],
+      "sourceQuote": "따라서 순서대로 $3$, $-4$, $\\dfrac{4}{3}$이므"
+    }
+  ],
+  "newVisualInformation": [
+    "정답 좌표는 해설에만 배치하고 기울기 삼각형을 추가한다."
+  ]
+}
