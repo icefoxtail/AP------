@@ -1,0 +1,76 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "①의 포함관계"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "subset": [
+            "B",
+            "A"
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "②~⑤의 포함관계"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "sets": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ],
+          "subset": [
+            "A",
+            "B"
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "①에서는 B가 A에 포함되고 나머지 보기에서는 A가 B에 포함된다.",
+  "accessibilityDescription": "두 벤다이어그램을 비교한다. 왼쪽은 A 안에 B, 오른쪽은 B 안에 A가 들어 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "다섯 식이 나타내는 포함관계를 같은 형태로 바꾼다.",
+      "mappedTo": [
+        "panels.0.plan.diagram.subset",
+        "panels.1.plan.diagram.subset"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "① A∪Bᶜ=U이면 B⊂A",
+      "mappedTo": "panels.0.plan.diagram.subset"
+    },
+    {
+      "id": "c3",
+      "condition": "②~⑤는 A⊂B",
+      "mappedTo": "panels.1.plan.diagram.subset"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 반대 방향의 포함관계를 두 중첩 원으로 비교한다."
+  ]
+}
