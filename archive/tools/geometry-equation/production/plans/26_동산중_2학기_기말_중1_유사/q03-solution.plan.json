@@ -1,0 +1,384 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "90"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "8"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "45"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kO",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "4"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "kA",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "A"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "8"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "O",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "ab",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "ac",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "cd",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "oc",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "arcs": [
+      {
+        "id": "semiBC",
+        "circle": "kO",
+        "center": "O",
+        "from": "B",
+        "to": "C",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "semiCA",
+        "circle": "kO",
+        "center": "O",
+        "from": "C",
+        "to": "A",
+        "side": "CCW",
+        "highlight": false
+      },
+      {
+        "id": "sectorBD",
+        "circle": "kA",
+        "center": "A",
+        "from": "B",
+        "to": "D",
+        "side": "CCW",
+        "highlight": false
+      }
+    ],
+    "regions": [
+      {
+        "id": "overlap",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "B"
+                },
+                {
+                  "to": "C",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "onlySemi",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "A",
+              "steps": [
+                {
+                  "to": "C",
+                  "arc": {
+                    "center": "O",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "A"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "onlySector",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "loop": {
+              "start": "C",
+              "steps": [
+                {
+                  "to": "D"
+                },
+                {
+                  "to": "B",
+                  "arc": {
+                    "center": "A",
+                    "side": "CW"
+                  }
+                },
+                {
+                  "to": "C",
+                  "arc": {
+                    "center": "O",
+                    "side": "CCW"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "right",
+        "refs": [
+          "A",
+          "O",
+          "C"
+        ],
+        "value": 90,
+        "label": "90",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "a45",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 45,
+        "label": "45",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "diam",
+        "from": "A",
+        "to": "B",
+        "label": "8",
+        "unit": "cm",
+        "side": "BELOW",
+        "style": "CURVE"
+      },
+      {
+        "id": "radius",
+        "from": "O",
+        "to": "C",
+        "label": "4",
+        "unit": "cm",
+        "side": "LEFT",
+        "style": "CURVE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 480
+  },
+  "caption": "공통부분과 나머지 두 영역",
+  "accessibilityDescription": "두 도형의 공통부분은 진하게, 각각 한 도형에만 속한 두 영역은 같은 연한 색으로 표시한다. 삼각형 AOC와 반원의 직각, 계산된 45도와 반지름 4를 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "diameter",
+      "condition": "지름 8cm의 반원",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.arcs[0]",
+        "planeMarks.arcs[1]"
+      ],
+      "sourceQuote": "지름 AB의 길이가 8cm인 반원"
+    },
+    {
+      "id": "perp",
+      "condition": "OC와 AB의 수직 관계",
+      "mappedTo": "planeMarks.angles[0]",
+      "sourceQuote": "반원 위의 점 C에서 OC는 AB에 수직이다."
+    },
+    {
+      "id": "sector",
+      "condition": "중심 A, 반지름 AB의 부채꼴",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "planeMarks.arcs[2]"
+      ],
+      "sourceQuote": "중심이 A이고 반지름이 AB인 작은 부채꼴"
+    },
+    {
+      "id": "equalOnly",
+      "condition": "넓이가 같은 두 도형의 나머지",
+      "mappedTo": [
+        "planeMarks.regions[1]",
+        "planeMarks.regions[2]"
+      ],
+      "sourceQuote": "두 도형의 넓이가 같으므로 각 도형에서 공통부분"
+    },
+    {
+      "id": "a45",
+      "condition": "이등변직각삼각형으로 45도 결정",
+      "mappedTo": "planeMarks.angles[1]",
+      "sourceQuote": "각 OAC는 45도이다."
+    }
+  ],
+  "newVisualInformation": [
+    "같은 색의 두 영역은 넓이가 같고 진한 부분은 공통부분이다."
+  ],
+  "hiddenPointNames": [
+    "D"
+  ],
+  "hiddenPointStyle": "NONE"
+}

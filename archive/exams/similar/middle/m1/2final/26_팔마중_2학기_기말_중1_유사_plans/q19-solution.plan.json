@@ -1,0 +1,69 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40"
+    ],
+    "series": [
+      {
+        "name": "A",
+        "relativeFrequencies": [
+          "0.1",
+          "0.3",
+          "0.4",
+          "0.2"
+        ]
+      },
+      {
+        "name": "B",
+        "relativeFrequencies": [
+          "0.2",
+          "0.3",
+          "0.2",
+          "0.3"
+        ]
+      }
+    ],
+    "xTitle": "독서시간(분)",
+    "yTitle": "상대도수",
+    "grid": true,
+    "classSums": [
+      {
+        "series": 0,
+        "from": 2,
+        "to": 3,
+        "label": "0.60"
+      },
+      {
+        "series": 1,
+        "from": 0,
+        "to": 1,
+        "label": "0.50"
+      }
+    ]
+  },
+  "caption": "A의 뒤 두 계급과 B의 앞 두 계급의 상대도수 합을 따로 묶는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "A에서 20분 이상인 비율은 0.4+0.2=0.6",
+      "mappedTo": "chart.classSums[0]",
+      "condition": "A의 뒤 두 계급 합"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "B에서 20분 미만은 0.2+0.3=0.5",
+      "mappedTo": "chart.classSums[1]",
+      "condition": "B의 앞 두 계급 합"
+    }
+  ],
+  "newVisualInformation": [
+    "A의 뒤 두 계급과 B의 앞 두 계급의 상대도수 합을 따로 묶는다."
+  ]
+}

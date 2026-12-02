@@ -1,0 +1,81 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "PRISM",
+      "base": {
+        "kind": "RECT",
+        "width": 9,
+        "depth": 6
+      },
+      "height": 4,
+      "names": "........"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#t0",
+        "#t1"
+      ],
+      "label": "x"
+    },
+    {
+      "edge": [
+        "#t1",
+        "#t2"
+      ]
+    },
+    {
+      "edge": [
+        "#b1",
+        "#t1"
+      ]
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "#t0",
+        "#t1",
+        "#t2"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "#t0",
+      "to": "#t2",
+      "role": "REF"
+    },
+    {
+      "from": "#t0",
+      "to": "#b1",
+      "role": "REF"
+    },
+    {
+      "from": "#t2",
+      "to": "#b1",
+      "role": "REF"
+    }
+  ],
+  "caption": "미지 길이 x를 기호로 표시한 직육면체 속 삼각뿔의 개략도이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "가로 x cm, 세로 6cm인 직사각형이고 높이는 4cm",
+      "mappedTo": "dims",
+      "condition": "길이 조건"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "윗면의 세 꼭짓점을 밑면으로",
+      "mappedTo": "highlights",
+      "condition": "삼각형 밑면"
+    }
+  ],
+  "newVisualInformation": [
+    "미지 길이 x를 기호로 표시한 직육면체 속 삼각뿔의 개략도이다."
+  ]
+}

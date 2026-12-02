@@ -1,0 +1,59 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 2,
+        "y": 16,
+        "name": "A"
+      },
+      {
+        "x": 4,
+        "y": 12,
+        "name": "B"
+      },
+      {
+        "x": 5,
+        "y": 10,
+        "name": "C"
+      },
+      {
+        "x": 1,
+        "y": 18
+      },
+      {
+        "x": 3,
+        "y": 15
+      }
+    ],
+    "xRange": [
+      0,
+      6
+    ],
+    "yRange": [
+      0,
+      20
+    ],
+    "xStep": 1,
+    "yStep": 2,
+    "xTitle": "연습(시간)",
+    "yTitle": "작업(초)",
+    "grid": true
+  },
+  "caption": "연습 시간과 작업 시간의 산점도",
+  "accessibilityDescription": "연습 시간과 작업 시간의 산점도",
+  "sourceQuote": "다음은 같은 작업을 연습한 시간 $x$(시간)와 작업을 마",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "다음은 같은 작업을 연습한 시간 $x$(시간)와 작업을 마치는 데 걸린 시간 $y$(초)의 기록이다. 각 점의 좌표는 $(x,y)$이다.\n$A(2,16), B(4,12), C(5,10), (1,18), (3,15)$\n이 자료에 대한 설명으로 옳은 것은? [4점]",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "주어진 다섯 순서쌍을 좌표평면에서 비교"
+  ]
+}

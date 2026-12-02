@@ -1,0 +1,48 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "SPHERE",
+      "radius": 4
+    },
+    {
+      "kind": "CYLINDER",
+      "radius": 4,
+      "height": 6
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s1",
+      "radius": "center"
+    },
+    {
+      "solid": "s2",
+      "height": true
+    },
+    {
+      "solid": "s2",
+      "radius": "bottom"
+    }
+  ],
+  "caption": "두 반구의 곡면과 원기둥 옆면",
+  "accessibilityDescription": "두 반구의 곡면을 합친 구와 원기둥을 나란히 나타낸다. 원기둥의 두 밑면은 더하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "sphere",
+      "condition": "반구의 곡면 두 개를 구 하나로 합침",
+      "mappedTo": "solids[0]",
+      "sourceQuote": "두 반구의 둥근 면을 합치면 구 한 개의 겉넓이와 같다."
+    },
+    {
+      "id": "cyl",
+      "condition": "원기둥의 치수",
+      "mappedTo": "solids[1]",
+      "sourceQuote": "반지름이 4cm, 높이가 6cm인 원기둥"
+    }
+  ],
+  "newVisualInformation": [
+    "두 반구의 곡면을 구 하나로 합쳐 계산하는 관계를 보여 준다."
+  ]
+}

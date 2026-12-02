@@ -1,0 +1,39 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DOT_PLOT",
+    "values": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      7,
+      7,
+      9,
+      10,
+      11
+    ],
+    "xTitle": "기록",
+    "marks": {
+      "medianLine": {
+        "value": "7"
+      }
+    }
+  },
+  "caption": "중앙값을 유지하는 경계 사례",
+  "accessibilityDescription": "중앙값을 유지하는 경계 사례",
+  "sourceQuote": "변량이 $10$개이므로 작은 쪽에서 다섯 번째와 여섯 번째",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "열 명의 기록을 나타내는 자연수 자료가 $1,2,4,5,7,7,9,10,11,a$이다. 이 자료의 중앙값이 $7$일 때, 가능한 $a$의 최솟값은? [5점]",
+      "mappedTo": [
+        "chart"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a가 최솟값일 때 가운데 두 점이 모두 7임을 확인"
+  ]
+}

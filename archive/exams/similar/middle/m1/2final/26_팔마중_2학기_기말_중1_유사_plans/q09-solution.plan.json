@@ -1,0 +1,168 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "H"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "10"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "H",
+    "T"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAT",
+      "refs": [
+        "A",
+        "T"
+      ]
+    },
+    {
+      "id": "sBT",
+      "refs": [
+        "B",
+        "T"
+      ]
+    },
+    {
+      "id": "sTH",
+      "refs": [
+        "T",
+        "H"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "rightAngles": [
+      {
+        "id": "r1",
+        "refs": [
+          "B",
+          "H",
+          "T"
+        ]
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "base",
+        "ownerSegment": "sAB",
+        "text": "8",
+        "unit": "cm"
+      },
+      {
+        "id": "height",
+        "ownerSegment": "sTH",
+        "text": "h",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "한 옆면의 밑변과 수직인 높이 h를 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "정사각형 밑면의 한 변이 8cm",
+      "mappedTo": "planeMarks.expressionLabels[0]",
+      "condition": "옆면 밑변"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "옆면을 이루는 이등변삼각형의 높이",
+      "mappedTo": "planeMarks.rightAngles",
+      "condition": "수직 높이"
+    }
+  ],
+  "newVisualInformation": [
+    "한 옆면의 밑변과 수직인 높이 h를 구별한다."
+  ],
+  "hiddenPointNames": [
+    "A",
+    "B",
+    "H",
+    "T"
+  ],
+  "hiddenPointStyle": "NONE"
+}
