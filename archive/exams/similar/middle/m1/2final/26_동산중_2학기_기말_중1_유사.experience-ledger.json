@@ -1,18 +1,18 @@
 {
   "schemaVersion": "experience-ledger-v1",
   "sourceArchiveFile": "archive/exams/similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사.js",
-  "sourceGitBlobSha": "7db276e9cab6eb0afaf4f20fa74d4aba7e43aab7",
+  "sourceGitBlobSha": "a2c4c9f6226a060062f3f33a016ca5f2c6d8f7e0",
   "originalArchiveFile": "archive/exams/original/middle/m1/2final/26_동산중_2학기_기말_중1_기출.js",
   "originalGitBlobSha": "8e273c08ac59174639bc95ed98c70ea8dd071e0a",
   "compact4slotFile": "archive/data/item-4slot/similar/middle/m1/2final/26_동산중_2학기_기말_중1_유사.4slot.json",
-  "compact4slotBlobSha": "fddaeccac6a28645f6237261f508e2e5b5ebf084",
+  "compact4slotBlobSha": "5048d99b2f561963f8b89ab891842a2a64b191b0",
   "approval": {
     "type": "DRAFT_SINGLE_MODEL",
     "status": "NOT_REGISTERED"
   },
   "review": {
     "status": "UNREVIEWED",
-    "note": "발문·보기 분리 재계산 및 원본 JS/해설 비교. 이전 답안 노출 이력으로 독립 블라인드 승인 아님. q3/22/23 사고 구조 보완. q19/20/21/24 시각 자료 읽기 부담 차이 잔존. 공식 native 검사는 미완료."
+    "note": "원본 PNG 16개 실물 대조 완료(기존 원본 자산 재사용 q19/20/24). q19/20/21/24 자료 해석 단계 복원. 별도 블라인드 검수 및 native 검사 미완료."
   },
   "items": [
     {
@@ -328,15 +328,15 @@
       "sourceQuestionUid": "qid_v1_0d77ac213473db1fedf57527f1f7c7cfe1891c3b850b8089e8fc5a8e7ae05741",
       "variationType": "EXAM_FOLLOWUP",
       "experienceType": "CONFIRMATION",
-      "variationAxis": "히스토그램 순위를 큰 쪽부터 누적하는 경계로 변경",
-      "decisiveMethod": "3+7=10, 11번째는 30~40 미만",
+      "variationAxis": "원본 히스토그램은 재사용하고 누적 방향을 큰 순서로 역전 및 경계 다음 순위 질문",
+      "decisiveMethod": "55~65세 2명 +45~55세 6명=8명, 9번째는 35~45세",
       "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
       "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_CUMULATIVE_CUTOFF",
       "rpmPrimaryRecordId": "M1-RPM-231",
       "sourceDifficultyBucket": 2,
       "difficultyBucket": 2,
       "reviewStatus": "UNREVIEWED",
-      "evidenceDebt": "원본 그래프 읽기 대비 발문 도수 명시로 난도 하락 가능"
+      "evidenceDebt": "원본 PNG/표 읽기 단계 복원 및 동일 답 번호 유지(서술형 q24 값 변경). 별도 블라인드 승인·native 검사는 미완료."
     },
     {
       "ordinal": 20,
@@ -345,15 +345,15 @@
       "sourceQuestionUid": "qid_v1_e5af273e09e01a0deef6d9dfb43a07578fe5f27f86c8482eddf833e6936a2184",
       "variationType": "EXAM_FOLLOWUP",
       "experienceType": "CONFIRMATION",
-      "variationAxis": "도수분포다각형 진술의 대상·빈도·계급 폭 변경",
-      "decisiveMethod": "폭4, 도수합30, 정답②",
+      "variationAxis": "원본 다각형 재사용, 최대 도수 판정 대신 40m 미만 누적 도수 판정",
+      "decisiveMethod": "도수 6+9+12=27, 나머지 선택지의 경계와 양 끝점 판정",
       "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
       "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_READ",
       "rpmPrimaryRecordId": "M1-RPM-231",
       "sourceDifficultyBucket": 2,
       "difficultyBucket": 2,
       "reviewStatus": "UNREVIEWED",
-      "evidenceDebt": "원본 다각형 읽기 대비 발문 데이터 명시로 난도 하락 가능"
+      "evidenceDebt": "원본 PNG/표 읽기 단계 복원 및 동일 답 번호 유지(서술형 q24 값 변경). 별도 블라인드 승인·native 검사는 미완료."
     },
     {
       "ordinal": 21,
@@ -362,15 +362,15 @@
       "sourceQuestionUid": "qid_v1_88251058800e9a9ab08499212efa4890e27502d31f55bcee188661f94eca62b9",
       "variationType": "EXAM_FOLLOWUP",
       "experienceType": "CONFIRMATION",
-      "variationAxis": "두 집단의 도수와 전체 인원을 바꾸어 상대도수 비교",
-      "decisiveMethod": "10/25=.40, 14/40=.35, A가 큼",
+      "variationAxis": "두 집단의 여러 계급에서 대상 두 계급을 합한 뒤 상대도수 비교",
+      "decisiveMethod": "A 6+4=10/25=.40; B 8+6=14/40=.35, A 높음",
       "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
       "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY",
       "rpmPrimaryRecordId": "M1-RPM-230-S2P-27B4",
       "sourceDifficultyBucket": 2,
       "difficultyBucket": 2,
       "reviewStatus": "UNREVIEWED",
-      "evidenceDebt": "원본 표 읽기 대비 데이터 요약으로 부담 감소 가능"
+      "evidenceDebt": "원본 PNG/표 읽기 단계 복원 및 동일 답 번호 유지(서술형 q24 값 변경). 별도 블라인드 승인·native 검사는 미완료."
     },
     {
       "ordinal": 22,
@@ -413,15 +413,15 @@
       "sourceQuestionUid": "qid_v1_9f1fe6b4edcbf365fc1cffcce56b7a5853380bb75ccc27aa1b986572c9e447b9",
       "variationType": "EXAM_FOLLOWUP",
       "experienceType": "CONFIRMATION",
-      "variationAxis": "상대도수 합과 전체 인원 역산을 복합화",
-      "decisiveMethod": "A:80×.60=48, B:18/.20=90; B 도수9,36,27,18",
+      "variationAxis": "원본의 가려진 두 집단 다각형 재사용, 여학생 두 계급의 상대도수 합으로 변형",
+      "decisiveMethod": "여학생 .24+.12=.36, 200×.36=72; 남학생 1−.74=.26, 65/.26=250",
       "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
       "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_POPULATION_RECONSTRUCTION",
       "rpmPrimaryRecordId": "M1-RPM-229-S2P-DEF2",
       "sourceDifficultyBucket": 4,
       "difficultyBucket": 4,
       "reviewStatus": "UNREVIEWED",
-      "evidenceDebt": "원본 그래프 읽기 대비 발문 데이터 명시로 난도 하락 가능"
+      "evidenceDebt": "원본 PNG/표 읽기 단계 복원 및 동일 답 번호 유지(서술형 q24 값 변경). 별도 블라인드 승인·native 검사는 미완료."
     }
   ]
 }
