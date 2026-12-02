@@ -1,0 +1,95 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      5,
+      -3,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3/4"
+        ],
+        "domain": [
+          "-6",
+          "4"
+        ],
+        "label": "y=3x/4+3",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "A",
+          "to": "H",
+          "dashed": true
+        },
+        {
+          "id": "rise",
+          "from": "H",
+          "to": "B",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "x절편에서 y절편까지 가로 4, 세로 3만큼 이동하므로 기울기는 3/4이다.",
+  "accessibilityDescription": "두 절편과 직각으로 이루어진 기울기의 가로·세로 변화량.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y = \\dfrac{3}{4}x + 3"
+    },
+    {
+      "id": "c2",
+      "condition": "두 절편",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$(-4, 0)$, $(0, 3)$"
+    },
+    {
+      "id": "c3",
+      "condition": "기울기",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "\\dfrac{3 - 0}{0 - (-4)} = \\dfrac{3}{4}"
+    }
+  ],
+  "newVisualInformation": [
+    "두 절편과 직각으로 이루어진 기울기의 가로·세로 변화량."
+  ]
+}

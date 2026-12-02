@@ -1,0 +1,163 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      9,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=4",
+        "color": "BLUE"
+      },
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=x",
+        "color": "WARM"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "8",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=-x+8",
+        "color": "GREEN"
+      },
+      {
+        "id": "j",
+        "kind": "LINE",
+        "coefficients": [
+          "4/3",
+          "2/3"
+        ],
+        "domain": [
+          "0",
+          "8"
+        ],
+        "label": "y=2x/3+4/3",
+        "color": "VIOLET"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "4",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "1",
+          "y": "2",
+          "coordinates": false,
+          "unnamed": false
+        },
+        {
+          "id": "B",
+          "x": "7",
+          "y": "2",
+          "coordinates": false,
+          "unnamed": false
+        },
+        {
+          "id": "C",
+          "x": "7",
+          "y": "6",
+          "coordinates": false,
+          "unnamed": false
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "6",
+          "coordinates": false,
+          "unnamed": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "k",
+          "x": "4",
+          "label": "x=4"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "NONE"
+        }
+      ]
+    }
+  },
+  "caption": "직사각형의 중심 (4,4)을 지나는 직선은 넓이를 이등분한다. 주어진 다섯 직선은 모두 그 점을 지난다.",
+  "accessibilityDescription": "직사각형 테두리와 중심을 지나는 다섯 직선의 예.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직사각형",
+      "mappedTo": "graphPlan.overlays.polygons[0]",
+      "sourceQuote": "$\\mathrm{A}(1, 2)$, $\\mathrm{B}(7, 2)$, $\\mathrm{C}(7, 6)$, $\\mathrm{D}(1, 6)$"
+    },
+    {
+      "id": "c2",
+      "condition": "중심",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "= (4, 4)$"
+    },
+    {
+      "id": "c3",
+      "condition": "세로선",
+      "mappedTo": "graphPlan.overlays.lines[0]",
+      "sourceQuote": "$x = 4$"
+    },
+    {
+      "id": "c4",
+      "condition": "나머지 네 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y = \\dfrac{2}{3}x + \\dfrac{4}{3}$"
+    }
+  ],
+  "newVisualInformation": [
+    "직사각형 테두리와 중심을 지나는 다섯 직선의 예."
+  ]
+}

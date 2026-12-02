@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-3",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "바른 해",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "잘못된 보기",
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "음수 −3으로 나누면 방향이 뒤집혀 −3보다 작은 수가 해이다.",
+  "accessibilityDescription": "같은 열린 경계에서 서로 반대 방향인 실제 해와 잘못된 보기.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "실제 해",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "x < -3"
+    },
+    {
+      "id": "c2",
+      "condition": "틀린 방향",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "$x > -3$은 옳지 않다"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 열린 경계에서 서로 반대 방향인 실제 해와 잘못된 보기."
+  ]
+}

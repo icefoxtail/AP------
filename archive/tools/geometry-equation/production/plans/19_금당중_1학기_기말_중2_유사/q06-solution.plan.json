@@ -1,0 +1,82 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      4,
+      -17,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "5/2"
+        ],
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "label": "y=(5x+2)/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "3/2"
+        ],
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "label": "y=(3x-6)/2",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-4",
+          "y": "-9",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "분모를 없앤 두 식의 공통해는 (−4,−9)이며 두 좌표의 곱은 36이다.",
+  "accessibilityDescription": "두 일차방정식의 유일한 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 정리식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$5x - 2y = -2$"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 정리식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "$3x - 2y = 6$"
+    },
+    {
+      "id": "c3",
+      "condition": "공통해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$a = -4, b = -9$"
+    }
+  ],
+  "newVisualInformation": [
+    "두 일차방정식의 유일한 교점."
+  ]
+}

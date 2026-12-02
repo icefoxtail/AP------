@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -7,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4/3",
+          "4/3"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=(4x+4)/3",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-5/6",
+          "4/3"
+        ],
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "label": "y=(8x-5)/6",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": []
+    }
+  },
+  "caption": "a=−4일 때 두 직선의 기울기는 같고 절편은 달라 교점이 없다.",
+  "accessibilityDescription": "기울기가 같은 두 직선의 서로 다른 y절편.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 식",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "ax + 3y = 4"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "8x - 6y = 5"
+    },
+    {
+      "id": "c3",
+      "condition": "해 없음 조건",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "\\dfrac{a}{8} = \\dfrac{3}{-6} \\ne \\dfrac{4}{5}"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기가 같은 두 직선의 서로 다른 y절편."
+  ]
+}

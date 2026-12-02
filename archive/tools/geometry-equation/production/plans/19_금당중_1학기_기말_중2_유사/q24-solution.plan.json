@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      6,
+      -10,
+      14
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=2x-1",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=-x+5",
+        "color": "WARM"
+      },
+      {
+        "id": "h",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=2x+3",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "Q",
+          "x": "2/3",
+          "y": "13/3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기 2인 두 직선은 서로 평행하고, 기울기 −1인 직선은 각각 다른 점에서 만난다.",
+  "accessibilityDescription": "세 직선의 평행 관계와 두 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행 조건",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 2x - 1$"
+    },
+    {
+      "id": "c2",
+      "condition": "다른 기울기",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "$y = -x + 5$"
+    },
+    {
+      "id": "c3",
+      "condition": "다른 절편",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "$y = 2x + 3$"
+    },
+    {
+      "id": "c4",
+      "condition": "두 교점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "서로 다르므로 한 점에서 만난다."
+    }
+  ],
+  "newVisualInformation": [
+    "세 직선의 평행 관계와 두 교점."
+  ]
+}
