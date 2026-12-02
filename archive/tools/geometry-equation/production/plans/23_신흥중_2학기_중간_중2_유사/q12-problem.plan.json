@@ -1,0 +1,447 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "74"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "T",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "38"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "R"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "T"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBA",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "34"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "U"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "37"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBE",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "V"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBE",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAD",
+          "lBE"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "I"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDC",
+      "refs": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sAI",
+      "refs": [
+        "A",
+        "I"
+      ]
+    },
+    {
+      "id": "sID",
+      "refs": [
+        "I",
+        "D"
+      ]
+    },
+    {
+      "id": "sBI",
+      "refs": [
+        "B",
+        "I"
+      ]
+    },
+    {
+      "id": "sIE",
+      "refs": [
+        "I",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aAEB",
+        "refs": [
+          "A",
+          "E",
+          "B"
+        ],
+        "value": 75,
+        "label": "75",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aADB",
+        "refs": [
+          "A",
+          "D",
+          "B"
+        ],
+        "value": 72,
+        "label": "72",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aBAI",
+        "refs": [
+          "B",
+          "A",
+          "I"
+        ],
+        "value": 34,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "equalGroup": 1,
+        "arcs": 1
+      },
+      {
+        "id": "aIAC",
+        "refs": [
+          "I",
+          "A",
+          "C"
+        ],
+        "value": 34,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "equalGroup": 1,
+        "arcs": 1
+      },
+      {
+        "id": "aABI",
+        "refs": [
+          "A",
+          "B",
+          "I"
+        ],
+        "value": 37,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "equalGroup": 2,
+        "arcs": 2
+      },
+      {
+        "id": "aIBC",
+        "refs": [
+          "I",
+          "B",
+          "C"
+        ],
+        "value": 37,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "noLabel": true,
+        "equalGroup": 2,
+        "arcs": 2
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "caption": "삼각형 ABC의 내심 I와 두 각의 이등분선이 변과 만나는 점 D, E를 나타낸다.",
+  "accessibilityDescription": "AI와 BI의 연장선은 각각 BC와 AC를 만나며 AEB는 75도, ADB는 72도이다. 이등분된 각은 같은 호 표식으로 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "incenter",
+      "condition": "I는 내심으로 AI와 BI가 각을 이등분한다.",
+      "sourceQuote": "의 내심을 $I$라 하고, $\\overline{AI}$의 ",
+      "mappedTo": [
+        "mathPlan.nodes[14]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]",
+        "planeMarks.angles[4]",
+        "planeMarks.angles[5]"
+      ]
+    },
+    {
+      "id": "D",
+      "condition": "AI 연장선과 BC의 교점 D.",
+      "sourceQuote": "연장선이 변 $BC$와 만나는 점을 $D$, $\\overl",
+      "mappedTo": [
+        "mathPlan.nodes[10]",
+        "displaySegments[5]",
+        "displaySegments[6]"
+      ]
+    },
+    {
+      "id": "E",
+      "condition": "BI 연장선과 AC의 교점 E.",
+      "sourceQuote": "연장선이 변 $AC$와 만나는 점을 $E$라 하자. $\\a",
+      "mappedTo": [
+        "mathPlan.nodes[13]",
+        "displaySegments[7]",
+        "displaySegments[8]"
+      ]
+    },
+    {
+      "id": "angles",
+      "condition": "AEB 75도 및 ADB 72도.",
+      "sourceQuote": "\\angle AEB=75^\\circ$, $\\angle AD",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "내심과 두 이등분선의 교차, 변과의 교점을 표시한다.",
+    "주어진 두 각만 숫자로 표시하고 이등분 표식은 수치 없이 표시한다."
+  ]
+}

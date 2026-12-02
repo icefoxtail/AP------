@@ -1,0 +1,358 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "10"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "rayA",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineAE",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "rayA"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineBD",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lineAE",
+          "lineBD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sED",
+      "refs": [
+        "E",
+        "D"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqADCD",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sCD"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "angDAE",
+        "refs": [
+          "D",
+          "A",
+          "E"
+        ],
+        "value": 24,
+        "label": "24",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "GIVEN",
+        "equalGroup": 1
+      },
+      {
+        "id": "angDCE",
+        "refs": [
+          "D",
+          "C",
+          "E"
+        ],
+        "value": 24,
+        "label": "24",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 1
+      },
+      {
+        "id": "angADE",
+        "refs": [
+          "A",
+          "D",
+          "E"
+        ],
+        "value": 45,
+        "label": "45",
+        "arcs": 2,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 2
+      },
+      {
+        "id": "angCDE",
+        "refs": [
+          "C",
+          "D",
+          "E"
+        ],
+        "value": 45,
+        "arcs": 2,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 2,
+        "noLabel": true
+      },
+      {
+        "id": "angBEC",
+        "refs": [
+          "B",
+          "E",
+          "C"
+        ],
+        "value": 69,
+        "label": "69",
+        "arcs": 3,
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 560
+  },
+  "caption": "정사각형의 대각선 위 공통변 DE와 두 대응각을 이용해 합동과 외각의 관계를 보여 준다.",
+  "accessibilityDescription": "정사각형 ABCD에서 B, E, D는 차례로 한 직선 위에 있다. AD와 CD에는 같은 길이 눈금, DE에는 공통변 강조, D의 두 각에는 같은 두 겹 호, A와 C의 24도 각에는 같은 한 겹 호를 표시한다. E에서 삼각형 CDE의 외각 BEC는 69도이다.",
+  "sourceQuote": "정사각형 $ABCD$에서 $\\angle DAE=24^\\circ$",
+  "sourceConditions": [
+    {
+      "id": "square",
+      "condition": "정사각형의 대표 좌표를 변 길이 10인 동형으로 두며 AD=CD를 표시한다.",
+      "sourceQuote": "정사각형 $ABCD$에서",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]",
+        "mathPlan.nodes[3]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "givenAngle",
+      "condition": "DAE=24도인 반직선과 BD의 교점 E를 작도한다.",
+      "sourceQuote": "$\\angle DAE=24^\\circ$가 되도록",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]",
+        "displaySegments[4]",
+        "displaySegments[5]",
+        "mathPlan.nodes[7]",
+        "planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "commonSide",
+      "condition": "DE가 두 삼각형의 공통변이다.",
+      "sourceQuote": "$\\overline{DE}$는 공통",
+      "mappedTo": "displaySegments[5]"
+    },
+    {
+      "id": "sas",
+      "condition": "대각선이 D의 직각을 이등분해 SAS 합동을 이루므로 DCE=24도이다.",
+      "sourceQuote": "(SAS 합동)이다. 따라서 대응각의 크기가 같으므로",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "exterior",
+      "condition": "B-E-D가 일직선이므로 BEC=45+24=69도이다.",
+      "sourceQuote": "삼각형의 한 외각의 크기는 그와 이웃하지 않는",
+      "mappedTo": [
+        "displaySegments[4]",
+        "displaySegments[5]",
+        "planeMarks.angles[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "AD=CD, 공통변 DE, D의 같은 45도 각을 실제 표식으로 표시해 SAS 합동의 대응을 드러낸다.",
+    "A와 C의 같은 24도 각 및 E의 외각 69도를 함께 표시해 외각 계산의 두 내각과 직선 B-E-D 관계를 구분한다."
+  ]
+}

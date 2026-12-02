@@ -1,0 +1,181 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "0"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "b": {
+            "kind": "integer",
+            "value": "-2"
+          },
+          "c": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "hits",
+        "op": "INTERSECTION",
+        "inputs": [
+          "l",
+          "circ"
+        ],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "SELECT_POINT",
+        "inputs": [
+          "hits"
+        ],
+        "args": {},
+        "branch": {
+          "kind": "SIDE_OF_ORIENTED_LINE",
+          "refs": [
+            "O",
+            "Y"
+          ],
+          "sign": -1
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "P",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "caption": "P가 제1사분면에 있고 Q가 O에 대한 대칭임을 나타낸 개략도다. 점의 방향과 좌표는 비례를 나타내지 않으며 수치 표식은 두지 않는다.",
+  "accessibilityDescription": "P가 제1사분면에 있고 Q가 O에 대한 대칭임을 나타낸 개략도다. 점의 방향과 좌표는 비례를 나타내지 않으며 수치 표식은 두지 않는다.",
+  "sourceQuote": "제$1$사분면 위의 점 $\\mathrm{P}$에 대",
+  "sourceConditions": [
+    {
+      "id": "quadrant",
+      "condition": "P는 제1사분면에 있다. 정확한 방향·좌표는 문제 그림에 넣지 않는다.",
+      "mappedTo": [
+        "mathPlan.nodes[5].branch",
+        "displaySegments[0]",
+        "caption"
+      ]
+    },
+    {
+      "id": "reflection",
+      "condition": "Q는 원점에 대한 P의 대칭점",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "displaySegments[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "P와 Q가 원점에 대한 대칭인 두 동경임을 수치 없이 개략적으로 보인다."
+  ],
+  "displayPoints": [
+    "O",
+    "P",
+    "Q"
+  ],
+  "displaySegments": [
+    {
+      "id": "OP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "OQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    }
+  ]
+}

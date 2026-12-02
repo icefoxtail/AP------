@@ -1,0 +1,387 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-60"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "0"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "k",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "60"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "24"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "O",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "60"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "108"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "sec",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "diam",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "E"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "sec",
+          "diam"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "D",
+    "E",
+    "A",
+    "B",
+    "C"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "k"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDO",
+      "refs": [
+        "D",
+        "O"
+      ]
+    },
+    {
+      "id": "sOE",
+      "refs": [
+        "O",
+        "E"
+      ]
+    },
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sOB",
+      "refs": [
+        "O",
+        "B"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqrad",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sOB",
+          "sOC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "theta1",
+        "refs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "value": 24,
+        "label": "θ",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH",
+        "equalGroup": 1
+      },
+      {
+        "id": "theta2",
+        "refs": [
+          "B",
+          "O",
+          "D"
+        ],
+        "value": 24,
+        "label": "θ",
+        "arcs": 1,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH",
+        "equalGroup": 1
+      },
+      {
+        "id": "twotheta1",
+        "refs": [
+          "O",
+          "B",
+          "C"
+        ],
+        "value": 48,
+        "label": "2θ",
+        "arcs": 2,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH",
+        "equalGroup": 2
+      },
+      {
+        "id": "twotheta2",
+        "refs": [
+          "B",
+          "C",
+          "O"
+        ],
+        "value": 48,
+        "label": "2θ",
+        "arcs": 2,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "labelKind": "MATH",
+        "equalGroup": 2
+      },
+      {
+        "id": "threetheta",
+        "refs": [
+          "C",
+          "O",
+          "E"
+        ],
+        "value": 72,
+        "label": "3θ",
+        "arcs": 3,
+        "style": "ARC",
+        "factRole": "CONCLUSION",
+        "labelKind": "MATH"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "arcBD",
+        "circle": "k",
+        "center": "O",
+        "from": "B",
+        "to": "D",
+        "side": "MINOR",
+        "color": "BLUE"
+      },
+      {
+        "id": "arcCE",
+        "circle": "k",
+        "center": "O",
+        "from": "C",
+        "to": "E",
+        "side": "MINOR",
+        "label": "24pi",
+        "labelKind": "MATH",
+        "unit": "cm",
+        "color": "WARM"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 700,
+    "height": 560
+  },
+  "caption": "할선과 지름이 만드는 두 호와 중심각의 관계를 나타낸다.",
+  "accessibilityDescription": "지름 위 외부점 A, 할선 A-B-C, 반지름 OB와 OC 및 AB의 같은 길이를 나타낸다. θ=24°인 대표 사례에서 BOD와 BAO는 θ, OBC와 BCO는 2θ, COE는 3θ이다. 호 BD의 길이는 8πcm, 호 CE의 길이는 24πcm이다.",
+  "sourceQuote": "원 $O$의 지름 $DE$에서 점 $D$ 쪽 연장선",
+  "sourceConditions": [
+    {
+      "id": "secant",
+      "condition": "지름과 할선의 교점 A 및 B,C의 순서를 작도.",
+      "sourceQuote": "($A$, $B$, $C$ 순서)에서 만나는 할선",
+      "mappedTo": [
+        "mathPlan.nodes[6]",
+        "mathPlan.nodes[7]",
+        "mathPlan.nodes[8]"
+      ]
+    },
+    {
+      "id": "equal",
+      "condition": "AB=OB=OC; 원문에 주어지지 않은 θ는 24도로 택한 대표 사례.",
+      "sourceQuote": "$\\overline{AB}=\\overline{OB}$",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "mathPlan.nodes[3]",
+        "mathPlan.nodes[4]",
+        "mathPlan.nodes[5]"
+      ]
+    },
+    {
+      "id": "arcBD",
+      "condition": "호 BD 길이 8πcm.",
+      "sourceQuote": "호 $BD$의 길이가 $8\\pi\\text{ cm}$",
+      "mappedTo": [
+        "planeMarks.arcs[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "triple",
+      "condition": "중심각 COE가 BOD의 세 배, 호 CE 24πcm.",
+      "sourceQuote": "한 원에서 호의 길이는 중심각의 크기에 정비례",
+      "mappedTo": [
+        "planeMarks.angles[4]",
+        "planeMarks.arcs[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 이등변삼각형의 θ 및 2θ 대응각을 실제 호 표식으로 나타낸다.",
+    "호 BD와 CE의 강조와 길이 라벨로 중심각 1:3과 호 길이 1:3을 연결한다."
+  ]
+}

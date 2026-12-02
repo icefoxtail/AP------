@@ -1,0 +1,379 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "U",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "44"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "V",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "64"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBU",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "U"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCV",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "V"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBU",
+          "lCV"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "W",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "22"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Z",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "C",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "32"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBW",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "W"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCZ",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "Z"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "I",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lBW",
+          "lCZ"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "I"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sBI",
+      "refs": [
+        "B",
+        "I"
+      ]
+    },
+    {
+      "id": "sCI",
+      "refs": [
+        "C",
+        "I"
+      ]
+    },
+    {
+      "id": "sAI",
+      "refs": [
+        "A",
+        "I"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aBIC",
+        "refs": [
+          "B",
+          "I",
+          "C"
+        ],
+        "value": 126,
+        "label": "126",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aA",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 72,
+        "label": "72",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "aABI",
+        "refs": [
+          "A",
+          "B",
+          "I"
+        ],
+        "value": 22,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "noLabel": true,
+        "equalGroup": 1,
+        "arcs": 1
+      },
+      {
+        "id": "aIBC",
+        "refs": [
+          "I",
+          "B",
+          "C"
+        ],
+        "value": 22,
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 1,
+        "arcs": 1
+      },
+      {
+        "id": "aBCI",
+        "refs": [
+          "B",
+          "C",
+          "I"
+        ],
+        "value": 32,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "noLabel": true,
+        "equalGroup": 2,
+        "arcs": 2
+      },
+      {
+        "id": "aICA",
+        "refs": [
+          "I",
+          "C",
+          "A"
+        ],
+        "value": 32,
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE",
+        "equalGroup": 2,
+        "arcs": 2
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 460
+  },
+  "caption": "내심각 126°인 설명용 삼각형에서 두 밑각이 서로 다름을 포함해 각 이등분 관계를 보인다.",
+  "accessibilityDescription": "이 그림은 ∠B=44°, ∠C=64°인 한 가지 예시이며 두 밑각이 같다고 가정하지 않는다. 내심각은 126°이고 ∠A는 72°이다.",
+  "sourceConditions": [
+    {
+      "id": "incenter",
+      "condition": "I는 삼각형 ABC의 내심이다.",
+      "sourceQuote": "점 $I$가 $\\triangle ABC$의 내심이고",
+      "mappedTo": [
+        "mathPlan.nodes[11]",
+        "displaySegments[3]",
+        "displaySegments[4]"
+      ]
+    },
+    {
+      "id": "given126",
+      "condition": "내심각 BIC는 126°이다.",
+      "sourceQuote": "$\\angle BIC=126^\\circ$일 때",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "bisectors",
+      "condition": "BI와 CI는 각각 B와 C의 각을 이등분한다. 예시의 개별 밑각은 원문 조건이 아니다.",
+      "sourceQuote": "내심 $I$의 성질에 의해",
+      "mappedTo": [
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]",
+        "planeMarks.angles[4]",
+        "planeMarks.angles[5]"
+      ]
+    },
+    {
+      "id": "angle72",
+      "condition": "126=90+A/2에서 A=72°를 구한다.",
+      "sourceQuote": "\\angle A=72^\\circ$",
+      "mappedTo": "planeMarks.angles[1]"
+    }
+  ],
+  "newVisualInformation": "한 가지 비대칭 삼각형 예시에서 내심각과 두 각 이등분선을 보이며, 밑각의 동일성을 가정하지 않는다."
+}

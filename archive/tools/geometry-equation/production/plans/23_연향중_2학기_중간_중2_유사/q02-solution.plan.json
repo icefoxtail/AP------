@@ -1,0 +1,358 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "F",
+          "C"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "146"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "E",
+          "F"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "112"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "E"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "78"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "D"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "10"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "44"
+          },
+          "turn": "CW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFC",
+      "refs": [
+        "F",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sDF",
+      "refs": [
+        "D",
+        "F"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    }
+  ],
+  "rightAngles": [],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eqChain",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAD",
+          "sDE",
+          "sEF",
+          "sFC"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aC",
+        "refs": [
+          "E",
+          "C",
+          "F"
+        ],
+        "value": 17,
+        "label": "t",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aFEC",
+        "refs": [
+          "F",
+          "E",
+          "C"
+        ],
+        "value": 17,
+        "label": "t",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aDFE",
+        "refs": [
+          "D",
+          "F",
+          "E"
+        ],
+        "value": 34,
+        "label": "2t",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aEDF",
+        "refs": [
+          "E",
+          "D",
+          "F"
+        ],
+        "value": 34,
+        "label": "2t",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aAED",
+        "refs": [
+          "A",
+          "E",
+          "D"
+        ],
+        "value": 51,
+        "label": "3t",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aDAE",
+        "refs": [
+          "D",
+          "A",
+          "E"
+        ],
+        "value": 51,
+        "label": "3t",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBAD",
+        "refs": [
+          "B",
+          "A",
+          "D"
+        ],
+        "value": 44,
+        "label": "44",
+        "style": "ARC",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 560
+  },
+  "caption": "같은 길이인 선분들이 만든 이등변삼각형의 각 관계를 차례로 나타낸다.",
+  "accessibilityDescription": "∠ECF와 ∠FEC는 t이고 ∠DFE와 ∠EDF는 2t이다. ∠AED와 ∠DAE는 3t이며, ∠BAD는 44°이다.",
+  "sourceConditions": [
+    {
+      "id": "t",
+      "condition": "EF=FC이므로 C와 FEC의 각은 t이다.",
+      "sourceQuote": "\\angle ECF=t$라 하면 $\\overline{EF}",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "twice",
+      "condition": "DFE와 EDF는 2t이다.",
+      "sourceQuote": "외각 $\\angle DFE=2t$이다. $\\overline",
+      "mappedTo": [
+        "planeMarks.angles[2]",
+        "planeMarks.angles[3]"
+      ]
+    },
+    {
+      "id": "triple",
+      "condition": "AED 및 DAE는 3t이다.",
+      "sourceQuote": "평각에서 $\\angle AED=180^\\circ-(180^",
+      "mappedTo": [
+        "planeMarks.angles[4]",
+        "planeMarks.angles[5]"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "condition": "t=17도이며 BAD=44도이다.",
+      "sourceQuote": "t=17^\\circ$이다. $\\therefore \\angl",
+      "mappedTo": "planeMarks.angles[6]"
+    }
+  ],
+  "newVisualInformation": [
+    "이등변삼각형의 t, 2t, 3t 각 사슬을 동일 도형에서 추적한다.",
+    "결론인 BAD의 44도 각을 별도로 표시한다."
+  ]
+}

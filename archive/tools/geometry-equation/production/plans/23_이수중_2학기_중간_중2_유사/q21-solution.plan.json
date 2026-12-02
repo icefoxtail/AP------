@@ -1,0 +1,572 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "외심 O"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "106"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "106"
+                },
+                "turn": "CW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "k",
+              "op": "CIRCLE_CENTER_RADIUS",
+              "inputs": [
+                "O"
+              ],
+              "args": {
+                "radius": {
+                  "kind": "integer",
+                  "value": "10"
+                }
+              },
+              "outputType": "CIRCLE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "O"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "k"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "sOC",
+            "refs": [
+              "O",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "radii",
+              "count": 1,
+              "segments": [
+                "sOA",
+                "sOB",
+                "sOC"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "aA",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "value": 74,
+              "label": "74",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aO",
+              "refs": [
+                "B",
+                "O",
+                "C"
+              ],
+              "value": 148,
+              "label": "148",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 360
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "내심 I"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "TRANSLATE_POINT",
+              "inputs": [
+                "A"
+              ],
+              "args": {
+                "dx": {
+                  "kind": "integer",
+                  "value": "0"
+                },
+                "dy": {
+                  "kind": "integer",
+                  "value": "-10"
+                }
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "10"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "106"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "10"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "106"
+                },
+                "turn": "CW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "rb",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "angleDeg": {
+                  "kind": "rational",
+                  "numerator": "53",
+                  "denominator": "2"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "rc",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "C",
+                "B"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "1"
+                },
+                "angleDeg": {
+                  "kind": "rational",
+                  "numerator": "53",
+                  "denominator": "2"
+                },
+                "turn": "CW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "lb",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "B",
+                "rb"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "lc",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "C",
+                "rc"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "I",
+              "op": "LINE_INTERSECTION",
+              "inputs": [
+                "lb",
+                "lc"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "I"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sBI",
+            "refs": [
+              "B",
+              "I"
+            ]
+          },
+          {
+            "id": "sCI",
+            "refs": [
+              "C",
+              "I"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aA",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "value": 74,
+              "label": "74",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "b1",
+              "refs": [
+                "C",
+                "B",
+                "I"
+              ],
+              "value": 26.5,
+              "label": "x",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH",
+              "equalGroup": 1
+            },
+            {
+              "id": "b2",
+              "refs": [
+                "I",
+                "B",
+                "A"
+              ],
+              "value": 26.5,
+              "label": "x",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH",
+              "equalGroup": 1
+            },
+            {
+              "id": "c1",
+              "refs": [
+                "A",
+                "C",
+                "I"
+              ],
+              "value": 26.5,
+              "label": "y",
+              "arcs": 2,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH",
+              "equalGroup": 2
+            },
+            {
+              "id": "c2",
+              "refs": [
+                "I",
+                "C",
+                "B"
+              ],
+              "value": 26.5,
+              "label": "y",
+              "arcs": 2,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH",
+              "equalGroup": 2
+            },
+            {
+              "id": "aI",
+              "refs": [
+                "B",
+                "I",
+                "C"
+              ],
+              "value": 127,
+              "label": "127",
+              "arcs": 3,
+              "style": "ARC",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 360
+        }
+      }
+    }
+  ],
+  "caption": "꼭짓점 A의 각이 74도인 대표 이등변삼각형에서 외심과 내심의 각을 비교한다.",
+  "accessibilityDescription": "동일한 대표 삼각형을 두 패널에 나타낸다. 외심에서는 반지름 OA, OB, OC가 같고 BOC가 148도이다. 내심에서는 B와 C의 내각이 이등분되며 BIC가 127도이다. 대표 이등변삼각형은 한 사례이며 일반 삼각형에서도 두 결과는 같다.",
+  "sourceQuote": "$\\triangle ABC$에서 $\\angle A=74^\\circ$",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "∠A=74도인 대표 이등변삼각형으로 두 패널을 동일하게 구성.",
+      "sourceQuote": "$\\angle A=74^\\circ$이고, 점 $O$",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.angles[0]",
+        "panels[1].plan.planeMarks.angles[0]"
+      ]
+    },
+    {
+      "id": "circumcenter",
+      "condition": "외심의 세 반지름 같음과 ∠BOC=148도.",
+      "sourceQuote": "$\\overline{OA}=\\overline{OB}=\\overline{O",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.equalLengths[0]",
+        "panels[0].plan.planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "incenter",
+      "condition": "B,C 각의 이등분선 교점 I와 ∠BIC=127도.",
+      "sourceQuote": "세 내각의 이등분선의 교점이므로",
+      "mappedTo": [
+        "panels[1].plan.mathPlan.nodes[8]",
+        "panels[1].plan.planeMarks.angles[1]",
+        "panels[1].plan.planeMarks.angles[2]",
+        "panels[1].plan.planeMarks.angles[3]",
+        "panels[1].plan.planeMarks.angles[4]",
+        "panels[1].plan.planeMarks.angles[5]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "외심과 내심을 별도 패널에 배치하여 서로 근접한 중심 점 이름의 혼동을 피한다.",
+    "외심의 같은 반지름 및 내심의 각 이등분을 실제 표시로 나타내고 두 결과각 148도와 127도를 비교한다."
+  ]
+}

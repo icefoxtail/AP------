@@ -1,0 +1,623 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "△BDM"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "M",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "5"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "B",
+          "D",
+          "M"
+        ],
+        "displaySegments": [
+          {
+            "id": "sBD",
+            "refs": [
+              "B",
+              "D"
+            ]
+          },
+          {
+            "id": "sDM",
+            "refs": [
+              "D",
+              "M"
+            ]
+          },
+          {
+            "id": "sMB",
+            "refs": [
+              "M",
+              "B"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rD",
+            "refs": [
+              "B",
+              "D",
+              "M"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dBD",
+              "from": "B",
+              "to": "D",
+              "label": "5",
+              "value": 5,
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "BELOW",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 380
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "△CEM"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "M",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "5"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "C",
+          "E",
+          "M"
+        ],
+        "displaySegments": [
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          },
+          {
+            "id": "sEM",
+            "refs": [
+              "E",
+              "M"
+            ]
+          },
+          {
+            "id": "sMC",
+            "refs": [
+              "M",
+              "C"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rE",
+            "refs": [
+              "C",
+              "E",
+              "M"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "dimensions": [
+            {
+              "id": "dCE",
+              "from": "C",
+              "to": "E",
+              "label": "5",
+              "value": 5,
+              "unit": "cm",
+              "style": "CURVE",
+              "side": "BELOW",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 380
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "전체 삼각형과 수선 발"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "15"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "integer",
+                        "value": "10"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "M",
+              "op": "MIDPOINT",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "lAB",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "A",
+                "B"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "lAC",
+              "op": "LINE_THROUGH",
+              "inputs": [
+                "A",
+                "C"
+              ],
+              "args": {},
+              "outputType": "LINE",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "D",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "M",
+                "lAB"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "E",
+              "op": "PERPENDICULAR_FOOT",
+              "inputs": [
+                "M",
+                "lAC"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "M",
+          "D",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAD",
+            "refs": [
+              "A",
+              "D"
+            ]
+          },
+          {
+            "id": "sDB",
+            "refs": [
+              "D",
+              "B"
+            ]
+          },
+          {
+            "id": "sAE",
+            "refs": [
+              "A",
+              "E"
+            ]
+          },
+          {
+            "id": "sEC",
+            "refs": [
+              "E",
+              "C"
+            ]
+          },
+          {
+            "id": "sBM",
+            "refs": [
+              "B",
+              "M"
+            ]
+          },
+          {
+            "id": "sMC",
+            "refs": [
+              "M",
+              "C"
+            ]
+          },
+          {
+            "id": "sMD",
+            "refs": [
+              "M",
+              "D"
+            ]
+          },
+          {
+            "id": "sME",
+            "refs": [
+              "M",
+              "E"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rD",
+            "refs": [
+              "A",
+              "D",
+              "M"
+            ],
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "rE",
+            "refs": [
+              "A",
+              "E",
+              "M"
+            ],
+            "factRole": "GIVEN"
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "midBC",
+              "count": 1,
+              "segments": [
+                "sBM",
+                "sMC"
+              ]
+            },
+            {
+              "id": "congruent",
+              "count": 2,
+              "segments": [
+                "sDB",
+                "sEC"
+              ]
+            },
+            {
+              "id": "remaining",
+              "count": 3,
+              "segments": [
+                "sAD",
+                "sAE"
+              ]
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "bd5",
+              "from": "B",
+              "to": "D",
+              "label": "5",
+              "style": "CURVE",
+              "factRole": "CONCLUSION"
+            },
+            {
+              "id": "ec5",
+              "from": "E",
+              "to": "C",
+              "label": "5",
+              "style": "CURVE",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "ad10",
+              "from": "A",
+              "to": "D",
+              "label": "10",
+              "style": "CURVE",
+              "factRole": "CONCLUSION"
+            },
+            {
+              "id": "ae10",
+              "from": "A",
+              "to": "E",
+              "label": "10",
+              "style": "CURVE",
+              "factRole": "CONCLUSION"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 380
+        }
+      }
+    }
+  ],
+  "caption": "합동에 쓰는 두 직각삼각형 BDM과 CEM을 따로 나타내고 원래 도형에서 M의 중점을 확인한다.",
+  "accessibilityDescription": "M은 BC의 중점이므로 BM=CM이고 AB=AC이므로 ∠B=∠C이다. △BDM과 △CEM은 직각이고 BD=CE=5cm이므로 RHA 합동이다. AD=AE=10cm여서 합은 20cm이다.",
+  "sourceConditions": [
+    {
+      "id": "separateBDM",
+      "condition": "직각삼각형 BDM을 별도 패널에 표시한다.",
+      "mappedTo": "panels[0].plan"
+    },
+    {
+      "id": "separateCEM",
+      "condition": "직각삼각형 CEM을 별도 패널에 표시한다.",
+      "mappedTo": "panels[1].plan"
+    },
+    {
+      "id": "whole",
+      "condition": "원래 삼각형에서 M의 중점과 수선의 발 D,E를 나타낸다.",
+      "mappedTo": "panels[2].plan"
+    }
+  ],
+  "newVisualInformation": [
+    "합동인 두 직각삼각형을 분리해 대응을 보이고 전체 도형과 연결한다."
+  ]
+}

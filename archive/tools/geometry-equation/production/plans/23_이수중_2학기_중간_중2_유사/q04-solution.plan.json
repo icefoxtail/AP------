@@ -1,0 +1,464 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "원래 △ABC"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rC",
+            "refs": [
+              "A",
+              "C",
+              "B"
+            ]
+          }
+        ],
+        "planeMarks": {},
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 380
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "원래 △DEF"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "F",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "D",
+          "E",
+          "F"
+        ],
+        "displaySegments": [
+          {
+            "id": "sDE",
+            "refs": [
+              "D",
+              "E"
+            ]
+          },
+          {
+            "id": "sEF",
+            "refs": [
+              "E",
+              "F"
+            ]
+          },
+          {
+            "id": "sFD",
+            "refs": [
+              "F",
+              "D"
+            ]
+          }
+        ],
+        "rightAngles": [
+          {
+            "id": "rF",
+            "refs": [
+              "D",
+              "F",
+              "E"
+            ]
+          }
+        ],
+        "planeMarks": {},
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 380
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "공통변을 붙인 △ABE"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-4"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "E",
+              "op": "POINT_REFLECTION",
+              "inputs": [
+                "B",
+                "C"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "E"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCE",
+            "refs": [
+              "C",
+              "E"
+            ]
+          },
+          {
+            "id": "sEA",
+            "refs": [
+              "E",
+              "A"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ],
+            "emphasis": "BOLD"
+          }
+        ],
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "hyp",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sEA"
+              ]
+            }
+          ],
+          "angles": [
+            {
+              "id": "baseB",
+              "refs": [
+                "A",
+                "B",
+                "C"
+              ],
+              "value": 56.309932474020215,
+              "label": "x",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH",
+              "equalGroup": 1
+            },
+            {
+              "id": "baseE",
+              "refs": [
+                "C",
+                "E",
+                "A"
+              ],
+              "value": 56.309932474020215,
+              "label": "x",
+              "arcs": 1,
+              "style": "ARC",
+              "factRole": "DERIVED_INTERMEDIATE",
+              "labelKind": "MATH",
+              "equalGroup": 1
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 380
+        },
+        "rightAngles": [
+          {
+            "id": "rBC",
+            "refs": [
+              "B",
+              "C",
+              "A"
+            ],
+            "factRole": "GIVEN"
+          },
+          {
+            "id": "rEC",
+            "refs": [
+              "A",
+              "C",
+              "E"
+            ],
+            "factRole": "GIVEN"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "두 직각삼각형을 따로 본 뒤 공통변을 붙인 도형에서 평각과 밑각의 관계를 확인한다.",
+  "accessibilityDescription": "원래 △ABC와 △DEF를 따로 나타낸 뒤 AC와 DF를 겹쳐 △ABE를 만든다. AB=DE, AC=DF이고 두 삼각형은 직각삼각형이므로 RHA 합동이다. 붙인 그림에서 C의 각은 평각이고 B,E의 밑각은 같다.",
+  "sourceQuote": "변 $AC$와 변 $DF$가 일치하도록 붙이고",
+  "sourceConditions": [
+    {
+      "id": "originalABC",
+      "condition": "첫 번째 원래 직각삼각형 ABC를 분리해 보인다.",
+      "mappedTo": "panels[0].plan"
+    },
+    {
+      "id": "originalDEF",
+      "condition": "두 번째 원래 직각삼각형 DEF를 분리해 보인다.",
+      "mappedTo": "panels[1].plan"
+    },
+    {
+      "id": "joined",
+      "condition": "AC와 DF를 겹쳐 붙인 뒤 평각과 같은 밑각을 나타낸다.",
+      "mappedTo": "panels[2].plan"
+    }
+  ],
+  "newVisualInformation": [
+    "두 원래 삼각형을 각각 확인한 뒤 붙인 삼각형에서 각 관계를 비교한다."
+  ]
+}

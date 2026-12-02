@@ -1,0 +1,374 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "24"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "I",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lCA",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "C",
+          "A"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "I",
+          "lAB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "I",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "I",
+          "lCA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "I",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sEC",
+      "refs": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "id": "sCF",
+      "refs": [
+        "C",
+        "F"
+      ]
+    },
+    {
+      "id": "sFA",
+      "refs": [
+        "F",
+        "A"
+      ]
+    },
+    {
+      "id": "sID",
+      "refs": [
+        "I",
+        "D"
+      ]
+    },
+    {
+      "id": "sIE",
+      "refs": [
+        "I",
+        "E"
+      ]
+    },
+    {
+      "id": "sIF",
+      "refs": [
+        "I",
+        "F"
+      ]
+    },
+    {
+      "id": "sIB",
+      "refs": [
+        "I",
+        "B"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 460
+  },
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eB",
+        "count": 1,
+        "segments": [
+          "sDB",
+          "sBE"
+        ]
+      },
+      {
+        "id": "eA",
+        "count": 2,
+        "segments": [
+          "sAD",
+          "sFA"
+        ]
+      },
+      {
+        "id": "eC",
+        "count": 3,
+        "segments": [
+          "sEC",
+          "sCF"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBE",
+        "from": "B",
+        "to": "E",
+        "label": "3",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "dIE",
+        "from": "I",
+        "to": "E",
+        "label": "4",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ],
+    "regions": [
+      {
+        "id": "rIBE",
+        "fill": "LIGHT",
+        "label": "6",
+        "unit": "cm^2",
+        "shapes": [
+          {
+            "polygon": [
+              "I",
+              "B",
+              "E"
+            ]
+          }
+        ],
+        "factRole": "CONCLUSION",
+        "labelPlacement": "LEADER"
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rD",
+      "refs": [
+        "A",
+        "D",
+        "I"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "B",
+        "E",
+        "I"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rF",
+      "refs": [
+        "C",
+        "F",
+        "I"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "caption": "내심에서 세 변에 내린 수선과 접점까지의 길이 관계를 나타낸다.",
+  "accessibilityDescription": "삼각형 ABC의 내심 I에서 세 변에 내린 수선의 발 D,E,F를 표시한다. B에서 두 접점까지의 거리는 3cm, IE는 4cm이며 △IBE 영역의 넓이는 6cm²이다.",
+  "sourceConditions": [
+    {
+      "id": "incenter",
+      "condition": "I는 내심이고 D,E,F는 세 변의 수선의 발이다.",
+      "sourceQuote": "점 $I$가 $\\triangle ABC$의 내심이고, 점 $I$",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "rightAngles[0]",
+        "rightAngles[1]",
+        "rightAngles[2]"
+      ]
+    },
+    {
+      "id": "sides",
+      "condition": "AB=11, BC=25, AC=30이며 삼각형 넓이 132로 내접원 반지름 4를 얻는다.",
+      "sourceQuote": "$\\overline{AB}=11\\text{ cm}$, $\\ove",
+      "mappedTo": [
+        "mathPlan.nodes[0]",
+        "mathPlan.nodes[1]",
+        "mathPlan.nodes[2]"
+      ]
+    },
+    {
+      "id": "area",
+      "condition": "BE=3, IE=4이고 이 두 선분은 수직이라 넓이는 6이다.",
+      "sourceQuote": "$\\triangle IBE$의 넓이는? [5점]",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.regions[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "접선 길이의 동일성과 내접원 반지름 4를 활용한 직각삼각형 IBE의 넓이 6"
+  ]
+}

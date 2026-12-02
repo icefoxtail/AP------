@@ -1,0 +1,83 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -4,
+      5
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "3",
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "3/4",
+          "4"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "asymF",
+          "x": "4/3",
+          "label": "l",
+          "style": "DASHED"
+        }
+      ],
+      "points": [
+        {
+          "id": "P",
+          "x": "4/3",
+          "y": "2",
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "첫째 함수의 점근선 l과 둘째 로그곡선이 만나는 위치를 나타낸다. 교점 좌표와 점근선의 수치는 표시하지 않는다.",
+  "accessibilityDescription": "첫째 함수의 점근선 l과 둘째 로그곡선이 만나는 위치를 나타낸다. 교점 좌표와 점근선의 수치는 표시하지 않는다.",
+  "sourceQuote": "함수 $y=\\log_2(3x-4)+5$의 그래프의 ",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫째 함수의 점근선",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "둘째 로그함수",
+      "mappedTo": [
+        "graphPlan.base",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "meet",
+      "condition": "두 대상이 만나는 위치",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수직 점근선과 로그곡선의 교점 위치만 제시"
+  ]
+}
