@@ -179,25 +179,33 @@
               "factRole": "GIVEN"
             },
             {
-              "id": "CD5",
-              "ownerSegment": "CD",
-              "text": "5",
-              "ownership": "NEAREST",
-              "factRole": "GIVEN"
-            },
-            {
               "id": "ABderived",
               "ownerSegment": "AB",
               "text": "9sqrt(3)",
               "ownership": "NEAREST",
               "factRole": "GIVEN"
-            },
+            }
+          ],
+          "dimensions": [
             {
               "id": "BDderived",
-              "ownerSegment": "BD",
-              "text": "4",
-              "ownership": "NEAREST",
-              "factRole": "GIVEN"
+              "from": "B",
+              "to": "D",
+              "label": "4",
+              "style": "CURVE",
+              "side": "AUTO",
+              "factRole": "GIVEN",
+              "offset": "AUTO"
+            },
+            {
+              "id": "CD5",
+              "from": "C",
+              "to": "D",
+              "label": "5",
+              "style": "CURVE",
+              "side": "AUTO",
+              "factRole": "GIVEN",
+              "offset": "AUTO"
             }
           ]
         },

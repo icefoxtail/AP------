@@ -15,23 +15,6 @@
       -5,
       36
     ],
-    "requiredPoints": [
-      {
-        "id": "A",
-        "x": 2,
-        "y": 32
-      },
-      {
-        "id": "B",
-        "x": -2,
-        "y": 0
-      },
-      {
-        "id": "C",
-        "x": 6,
-        "y": 0
-      }
-    ],
     "overlays": {
       "polygons": [
         {
@@ -73,12 +56,41 @@
         ]
       }
     ],
-    "breakpoints": []
+    "breakpoints": [],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 2,
+        "y": 32
+      },
+      {
+        "id": "B",
+        "x": -2,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 6,
+        "y": 0
+      }
+    ],
+    "coordinateBand": {
+      "hide": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "formula": "-2x^2+8x+24"
   },
-  "caption": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
-  "accessibilityDescription": "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC",
+  "caption": "포물선과 꼭짓점 A, x축과의 교점 B, C로 만든 삼각형 ABC.",
+  "accessibilityDescription": "주어진 포물선 위의 꼭짓점 A와 x축 교점 B, C로 만든 삼각형을 나타낸다. 좌표값은 표시하지 않는다.",
   "newVisualInformation": [
-    "동산중 23번 문제: 포물선 y=-2x^2+8x+24의 꼭짓점 A와 x축 교점 B, C로 이루어진 삼각형 ABC"
+    "포물선 위 세 점이 이루는 삼각형의 모양. 꼭짓점과 근의 정확한 좌표는 표시하지 않는다."
   ],
   "sourceConditions": [
     {
