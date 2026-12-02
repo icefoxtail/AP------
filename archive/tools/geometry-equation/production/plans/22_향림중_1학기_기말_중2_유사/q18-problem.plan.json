@@ -1,0 +1,66 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -7,
+      3,
+      -10,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "-3/2"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "hideLabel": true,
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 점을 지나는 직선",
+  "accessibilityDescription": "x축 위 (-4,0)과 y축 위 (0,-6)을 지나 오른쪽 아래로 향하는 직선이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 주어진 점과 직선",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points"
+      ],
+      "sourceQuote": "두 점 $(-4, 0)$, $(0, -6)$을 지날 때, 이 "
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 SVG의 접근성 설명 방향을 정확히 교정하고 주어진 두 점만 표시한다."
+  ]
+}
