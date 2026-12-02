@@ -1,6 +1,6 @@
 # SVG 33배치 렌더 실패·게시 보류
 
-렌더 성공 48건, 실패 12건. main 반영 15건, 게시 보류 33건.
+렌더 성공 48건, 실패 12건. main 반영 17건, 게시 보류 31건.
 렌더 기준 `652a0279256cff2a2283e2f76a7a12413f704e06`.
 
 ## 렌더 실패
@@ -26,8 +26,6 @@
 | --- | --- | --- | --- | --- | --- |
 | `19_왕운중_2학기_기말_중3_유사-q16-problem` | `archive/exams/similar/middle/m3/2final/19_왕운중_2학기_기말_중3_유사.js` | `16` | 문제 | `archive/tools/geometry-equation/production/plans/19_왕운중_2학기_기말_중3_유사/q16-problem.plan.json` | 1440·390 화면에서 PD=9의 숫자가 CD의 7 바로 위에 붙어 CD=9로 오인되며, PB 전체를 뜻하는 x는 부분 PD에 놓여 있다. 주어진 각 선분의 양 끝을 식별할 수 있도록 수정 후 재검 필요. |
 | `19_이수중_2학기_기말_중3_유사-q10-problem` | `archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사.js` | `10` | 문제 | `archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q10-problem.plan.json` | 1440·390 화면에서 현 AB 전체를 뜻하는 x가 MB 위에 놓여 MB=x로 오인된다. alt/desc에는 실제 없는 접선이 언급되고 원 O, 현 AB, 수선의 발 M과 OM=5, 반지름 13이 빠져 있어 수정 후 재검 필요. |
-| `19_동산중_2학기_중간_중3_유사-q14-problem` | `archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사.js` | `14` | 문제 | `archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q14-problem.plan.json` | SUSPICIOUS_ITEM_NOT_JUSTIFIED:b7398e15cb7bbeac4d0d4e30b91eae1a26d6a19783c04f1703f89b0d3308d88b\|SUSPICIOUS_ITEM_NOT_JUSTIFIED:2448f8b8c530835ac6fd3e20115b54fb03faa010af56e425005c58aa9fde3c04 |
-| `19_동산중_2학기_중간_중3_유사-q15-problem` | `archive/exams/similar/middle/m3/2mid/19_동산중_2학기_중간_중3_유사.js` | `15` | 문제 | `archive/tools/geometry-equation/production/plans/19_동산중_2학기_중간_중3_유사/q15-problem.plan.json` | SUSPICIOUS_ITEM_NOT_JUSTIFIED:2d93b9542149291e4184be185ce275f16fe608f3d98820b4e4eae1100a637188\|SUSPICIOUS_ITEM_NOT_JUSTIFIED:1bd121cf0be1221558e332d5223f48eb8a5eb866978f68f94b07abf1c4b84833 |
 | `19_신흥중_2학기_중간_중3_유사-q15-problem` | `archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사.js` | `15` | 문제 | `archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중3_유사/q15-problem.plan.json` | AD 전체 길이 16이 내부 점 F 아래인 AF 구간 옆에 위치해 AF=16으로 오인하기 쉽고 접힌 변 DE가 없어 접기 결과가 불명확하다. |
 | `19_신흥중_2학기_중간_중3_유사-q16-problem` | `archive/exams/similar/middle/m3/2mid/19_신흥중_2학기_중간_중3_유사.js` | `16` | 문제 | `archive/tools/geometry-equation/production/plans/19_신흥중_2학기_중간_중3_유사/q16-problem.plan.json` | STUDENT_LANGUAGE_FAILED |
 | `19_연향중_2학기_중간_중3_유사-q14-problem` | `archive/exams/similar/middle/m3/2mid/19_연향중_2학기_중간_중3_유사.js` | `14` | 문제 | `archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중3_유사/q14-problem.plan.json` | STUDENT_LANGUAGE_FAILED |
