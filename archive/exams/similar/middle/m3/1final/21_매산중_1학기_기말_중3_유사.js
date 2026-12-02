@@ -676,7 +676,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/21_매산중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "파란 f(x)는 원래 포물선이고 주황 g(x)는 왼쪽 1칸, 위쪽 4칸 이동한 그래프이다.",
+    "solutionImageCaption": "파란 f(x)는 원래 포물선이고 주황 g(x)는 왼쪽 1칸, 위쪽 4칸 이동한 그래프이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,

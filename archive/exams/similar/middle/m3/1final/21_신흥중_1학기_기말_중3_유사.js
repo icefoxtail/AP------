@@ -533,11 +533,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_신흥중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_신흥중_1학기_기말_중3_유사/q12-problem.plan.json",
     "solutionImage": "assets/images/21_신흥중_1학기_기말_중3_유사/q12-solution.svg",
     "solutionImageAlt": "해설 그림: 원점이 꼭짓점이며 (2,10)을 지나는 위로 열리는 포물선. 풀이 단계의 대칭 관계를 나타낸다.",
     "solutionImageCaption": "x축 대칭으로 얻은 포물선 y=5x²/2와 대칭점 (2,10)을 확인한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/21_신흥중_1학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "원점이 꼭짓점인 아래로 열린 포물선 위에 주어진 점 (2,−10)을 표시한다.",
+    "imageCaption": "원점이 꼭짓점인 아래로 열린 포물선과 주어진 점 (2,−10)을 표시한다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
