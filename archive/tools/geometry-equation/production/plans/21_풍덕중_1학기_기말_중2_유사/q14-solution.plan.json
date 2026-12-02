@@ -1,0 +1,304 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "-12",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-16",
+              "denominator": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "A",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B",
+          "O"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "POINT_REFLECTION",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBF",
+      "refs": [
+        "B",
+        "F"
+      ]
+    },
+    {
+      "id": "sFE",
+      "refs": [
+        "F",
+        "E"
+      ]
+    },
+    {
+      "id": "sED",
+      "refs": [
+        "E",
+        "D"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sCF",
+      "refs": [
+        "C",
+        "F"
+      ]
+    }
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAO",
+        "from": "A",
+        "to": "O",
+        "label": "3",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "dBO",
+        "from": "B",
+        "to": "O",
+        "label": "4",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "dBF",
+        "from": "B",
+        "to": "F",
+        "label": "6",
+        "unit": "cm",
+        "style": "CURVE"
+      },
+      {
+        "id": "dFE",
+        "from": "F",
+        "to": "E",
+        "label": "8",
+        "unit": "cm",
+        "style": "CURVE"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "e1",
+        "count": 1,
+        "segments": [
+          "sAO",
+          "sOC"
+        ]
+      },
+      {
+        "id": "e2",
+        "count": 2,
+        "segments": [
+          "sBO",
+          "sOD"
+        ]
+      }
+    ]
+  },
+  "caption": "대각선의 이등분으로 AO=3cm, BO=4cm이며, 바깥 평행사변형에서 BF=6cm, FE=8cm이다.",
+  "accessibilityDescription": "대각선의 이등분으로 AO=3cm, BO=4cm이며, 바깥 평행사변형에서 BF=6cm, FE=8cm이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "C에서 대칭인 E,F와 O에서 대칭인 A,C 및 B,D의 대표 구성",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "$\\overline{BC} = \\overline{CE}$이고 $\\ov"
+    },
+    {
+      "id": "c2",
+      "condition": "AO와 BF의 길이",
+      "mappedTo": "planeMarks.dimensions",
+      "sourceQuote": "따라서 $\\overline{AO} = \\dfrac{1}{2}\\over"
+    },
+    {
+      "id": "c3",
+      "condition": "BO와 FE의 길이",
+      "mappedTo": "planeMarks.dimensions",
+      "sourceQuote": "또 평행사변형 $BFED$에서 $\\overline{BD} = \\ove"
+    },
+    {
+      "id": "c4",
+      "condition": "대각선의 동일 길이 절반",
+      "mappedTo": "planeMarks.equalLengths",
+      "sourceQuote": "서로 이등분한다.  \n평행사변형 $ABCD$에서 $\\overline{"
+    }
+  ],
+  "newVisualInformation": [
+    "대각선의 이등분으로 AO=3cm, BO=4cm이며, 바깥 평행사변형에서 BF=6cm, FE=8cm이다."
+  ]
+}

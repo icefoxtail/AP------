@@ -1,0 +1,51 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "-1",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "a=−5일 때 두 해집합이 모두 x≤−1이다.",
+  "accessibilityDescription": "a=−5일 때 두 해집합이 모두 x≤−1이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 해집합",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$-3x + 2 \\ge -x + 4 \\implies -2x \\ge 2"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 경계 일치",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "두 해가 같으므로 $\\dfrac{a + 2}{3} = -1 \\impl"
+    }
+  ],
+  "newVisualInformation": [
+    "a=−5일 때 두 해집합이 모두 x≤−1이다."
+  ]
+}
