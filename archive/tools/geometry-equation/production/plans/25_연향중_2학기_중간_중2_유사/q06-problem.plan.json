@@ -1,0 +1,99 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "lineA",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=6-x"
+      },
+      {
+        "id": "lineB",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=2x-6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "axisWall",
+          "x": "0",
+          "label": "x=0"
+        }
+      ]
+    },
+    "regions": [
+      {
+        "id": "triangle",
+        "between": [
+          "lineA",
+          "lineB"
+        ],
+        "from": "0",
+        "to": "4",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "세 직선 x=0, x+y-6=0, 2x-y-6=0으로 둘러싸인 영역",
+  "accessibilityDescription": "x=0, x+y=6, 2x−y=6의 세 경계선과 그 안쪽 삼각형 영역을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "axis",
+      "condition": "세 경계 중 하나는 x=0이다.",
+      "sourceQuote": "세 직선 $x = 0$, $x + y - 6 = 0$, $",
+      "mappedTo": "graphPlan.overlays.lines[0]"
+    },
+    {
+      "id": "lineA",
+      "condition": "x+y-6=0을 y=6-x로 나타낸다.",
+      "sourceQuote": "$x + y - 6 = 0$, $2x - y - 6 = ",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "lineB",
+      "condition": "2x-y-6=0을 y=2x-6으로 나타낸다.",
+      "sourceQuote": "$2x - y - 6 = 0$으로 둘러싸인 도형의 넓이는",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "region",
+      "condition": "세 직선으로 둘러싸인 면적을 구한다.",
+      "sourceQuote": "$으로 둘러싸인 도형의 넓이는?",
+      "mappedTo": "graphPlan.regions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "서로 다른 두 직선과 x=0 경계를 같은 좌표축 위에 구별해 놓는다.",
+    "세 경계가 만드는 삼각형 내부만 옅게 나타내고 답이 되는 교점·넓이는 숨긴다."
+  ]
+}

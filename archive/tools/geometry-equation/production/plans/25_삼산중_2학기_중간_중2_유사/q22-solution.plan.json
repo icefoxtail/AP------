@@ -1,0 +1,421 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "(1) 두 대각선 이등분"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "-6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "5"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "O",
+              "op": "MIDPOINT",
+              "inputs": [
+                "A",
+                "C"
+              ],
+              "args": {},
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "O"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          },
+          {
+            "id": "sAO",
+            "refs": [
+              "A",
+              "O"
+            ]
+          },
+          {
+            "id": "sOC",
+            "refs": [
+              "O",
+              "C"
+            ]
+          },
+          {
+            "id": "sBO",
+            "refs": [
+              "B",
+              "O"
+            ]
+          },
+          {
+            "id": "sOD",
+            "refs": [
+              "O",
+              "D"
+            ]
+          }
+        ],
+        "coordinateLabels": [],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "eAC",
+              "count": 1,
+              "segments": [
+                "sAO",
+                "sOC"
+              ]
+            },
+            {
+              "id": "eBD",
+              "count": 2,
+              "segments": [
+                "sBO",
+                "sOD"
+              ]
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dAO",
+              "from": "A",
+              "to": "O",
+              "label": "5",
+              "style": "CURVE",
+              "unit": "cm"
+            },
+            {
+              "id": "dOB",
+              "from": "O",
+              "to": "B",
+              "label": "6",
+              "style": "CURVE",
+              "unit": "cm"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "(2) 두 쌍 대변 동등"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "7"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "D",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "9"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCD",
+            "refs": [
+              "C",
+              "D"
+            ]
+          },
+          {
+            "id": "sDA",
+            "refs": [
+              "D",
+              "A"
+            ]
+          }
+        ],
+        "coordinateLabels": [],
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 340
+        },
+        "planeMarks": {
+          "equalLengths": [
+            {
+              "id": "eABCD",
+              "count": 1,
+              "segments": [
+                "sAB",
+                "sCD"
+              ]
+            },
+            {
+              "id": "eADBC",
+              "count": 2,
+              "segments": [
+                "sDA",
+                "sBC"
+              ]
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dAB",
+              "from": "A",
+              "to": "B",
+              "label": "7",
+              "style": "CURVE",
+              "unit": "cm"
+            },
+            {
+              "id": "dAD",
+              "from": "A",
+              "to": "D",
+              "label": "9",
+              "style": "CURVE",
+              "unit": "cm"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "caption": "대각선이 서로를 이등분하거나 두 쌍의 대변 길이가 각각 같으면 평행사변형이다.",
+  "accessibilityDescription": "첫 패널에서 O가 AC와 BD의 공통 중점이며 OA=OC=5cm, OB=OD=6cm이다. 둘째 패널에서 AB=CD=7cm, AD=BC=9cm이다.",
+  "sourceConditions": [
+    {
+      "id": "bisect",
+      "condition": "두 대각선은 서로 다른 것을 이등분한다.",
+      "sourceQuote": "$\\overline{OA} = \\overline{OC} = 5",
+      "mappedTo": [
+        "panels[0].plan.planeMarks.equalLengths[0]",
+        "panels[0].plan.planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "opposite",
+      "condition": "두 쌍의 대변의 길이가 각각 같다.",
+      "sourceQuote": "$\\overline{AB} = \\overline{CD} = 7",
+      "mappedTo": [
+        "panels[1].plan.planeMarks.equalLengths[0]",
+        "panels[1].plan.planeMarks.equalLengths[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 대각선 이등분 조건과 두 쌍 대변 길이 같음 조건을 별도 패널로 구분한 평행사변형의 충분조건"
+  ],
+  "columns": 1
+}

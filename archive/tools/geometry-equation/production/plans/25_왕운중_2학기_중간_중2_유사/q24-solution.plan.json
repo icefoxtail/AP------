@@ -1,0 +1,361 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "12"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "13",
+              "denominator": "5"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2928736929",
+              "denominator": "250000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "73",
+              "denominator": "10"
+            },
+            {
+              "kind": "rational",
+              "numerator": "2928736929",
+              "denominator": "500000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lineAB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineAC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "perpD",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "M",
+          "lineAB"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "perpE",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "M",
+          "lineAC"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lineAB",
+          "perpD"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lineAC",
+          "perpE"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "M",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sDB",
+      "refs": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "id": "sBM",
+      "refs": [
+        "B",
+        "M"
+      ]
+    },
+    {
+      "id": "sMC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sEA",
+      "refs": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "id": "sMD",
+      "refs": [
+        "M",
+        "D"
+      ]
+    },
+    {
+      "id": "sME",
+      "refs": [
+        "M",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rD",
+      "refs": [
+        "M",
+        "D",
+        "B"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "M",
+        "E",
+        "C"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "mid",
+        "count": 1,
+        "segments": [
+          "sBM",
+          "sMC"
+        ]
+      },
+      {
+        "id": "heights",
+        "count": 2,
+        "segments": [
+          "sMD",
+          "sME"
+        ]
+      },
+      {
+        "id": "derived",
+        "count": 3,
+        "segments": [
+          "sDB",
+          "sCE"
+        ]
+      }
+    ],
+    "dimensions": [],
+    "callouts": [
+      {
+        "id": "adb",
+        "kind": "SEGMENT",
+        "path": [
+          "A",
+          "D",
+          "B"
+        ],
+        "at": "BELOW",
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dADc",
+            "from": "A",
+            "to": "D",
+            "label": "7.3",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dDBc",
+            "from": "D",
+            "to": "B",
+            "label": "4.7",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          },
+          {
+            "id": "dABc",
+            "from": "A",
+            "to": "B",
+            "label": "12",
+            "unit": "cm",
+            "side": "BELOW",
+            "style": "ARROW",
+            "offset": "AUTO"
+          }
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "caption": "AD=7.3cm, BD=CE=4.7cm, AB=12cm",
+  "accessibilityDescription": "두 수선발 D,E에서 직각을 이루며 BM=CM, MD=ME이다. 선분 A-D-B의 callout에는 AD=7.3, DB=4.7, AB=12를 따로 표시하고 CE=DB=4.7이다.",
+  "sourceConditions": [
+    {
+      "id": "right",
+      "condition": "D와 E는 M에서 각 변에 내린 수선발이다.",
+      "sourceQuote": "직각삼각형 $BDM$과 직각삼각형 $CEM$에서",
+      "mappedTo": [
+        "rightAngles[0]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "rhs",
+      "condition": "BM=CM이고 MD=ME이다.",
+      "sourceQuote": "\\overline{BM} = \\overline{CM}$ ($",
+      "mappedTo": [
+        "planeMarks.equalLengths[0]",
+        "planeMarks.equalLengths[1]"
+      ]
+    },
+    {
+      "id": "total",
+      "condition": "AB는 AD7.3과 DB4.7의 합인12이다.",
+      "sourceQuote": "\\overline{AB} = \\overline{AD} + \\",
+      "mappedTo": [
+        "planeMarks.callouts[0].dimensions[0]",
+        "planeMarks.callouts[0].dimensions[1]",
+        "planeMarks.callouts[0].dimensions[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "수선발 D,E의 직각과 빗변 BM=CM, 다른 변 MD=ME를 분리해 나타낸다.",
+    "BD=CE=4.7과 AB=7.3+4.7=12의 길이 결합을 표시한다."
+  ]
+}

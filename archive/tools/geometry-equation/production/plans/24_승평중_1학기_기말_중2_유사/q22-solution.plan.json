@@ -1,0 +1,136 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -19,
+      8,
+      -3,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "1/4"
+        ],
+        "domain": [
+          "-19",
+          "8"
+        ],
+        "label": "y=x/4+4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-4",
+          "8"
+        ],
+        "label": "y=-x+4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "-16",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "4",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "height",
+          "from": "O",
+          "to": "A",
+          "length": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "callouts": [
+        {
+          "id": "bc",
+          "point": "C",
+          "text": "BC=20",
+          "labelKind": "MATH",
+          "direction": "SE"
+        }
+      ]
+    }
+  },
+  "caption": "y축 위의 교점 A와 밑변 BC: 높이 4, 밑변 20",
+  "accessibilityDescription": "두 직선은 A(0,4)에서 만나며 x절편 B(-16,0), C(4,0)으로 만든 삼각형 넓이는 40이다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "두 직선 및 y축 교점",
+      "sourceQuote": "두 일차함수 $y=ax+4$ ($a>0$), $y=-x+b$의 그",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "base",
+      "condition": "밑변과 높이",
+      "sourceQuote": "삼각형 $ABC$의 넓이가 $40$이다. 이때 두 상수 $a$, ",
+      "mappedTo": [
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 개형에 풀이로 확정한 절편과 밑변·높이를 추가한다.",
+    "밑변 전체 BC=20을 오른쪽 끝 C의 지시선으로 가리킨다."
+  ]
+}
