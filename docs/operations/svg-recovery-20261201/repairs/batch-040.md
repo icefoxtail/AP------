@@ -2,6 +2,7 @@
 
 - 원본: docs/operations/svg-recovery-20261201/batch-040.md (수정하지 않음).
 - 작업 시작 시 원격 codex/svg-recovery-handoff: 9948064116ff741813528d32163ceb82b125d163. 다른 작업자의 receipt 3건을 fast-forward로 먼저 반영했다.
+- plan 수리 commit SHA: 2a635aad8f975ce2dd05ad9d64717445ffdceeaf.
 - 최신 main 기준 SHA: e6b0b87eba888e7e764561e261f9a67afe4761e6. 원본 렌더 기준 SHA: 652a0279256cff2a2283e2f76a7a12413f704e06.
 - 실제 AUTHOR_GUIDE.md를 기준 main에서 확인했다 (SHA-256 1d23daf14d7333dc43c5a48b0d405d4f320499eb21c5fa3ddcef52307b794a57). solid view, WEDGE, graph overlays/callouts/curveX, axis tick, graph viewport, construction canvas, graph regions capability 계약을 대조했다.
 - 총 46건: 이번 plan 수정 20건(이 가운데 6건은 엔진 기능 의존이 남음), 기존 handoff 수리 6건 보존, 최신 main 해결 1건, 입력 무효 14건, plan을 바꾸지 않은 보류 5건.
