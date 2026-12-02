@@ -1,0 +1,142 @@
+{
+  "capability": "composite-panels-v1",
+  "sourceQuote": "[서술형 2] 전체집합 $U$의 두 부분집합 $A$, $B$에 대하여",
+  "panels": [
+    {
+      "caption": {
+        "text": "합집합 밖 13명"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "universe": {
+            "name": "U",
+            "count": "120"
+          },
+          "sets": [
+            {
+              "id": "A",
+              "count": "54"
+            },
+            {
+              "id": "B",
+              "count": "83"
+            }
+          ],
+          "elements": [
+            {
+              "text": "24",
+              "in": [
+                "A"
+              ]
+            },
+            {
+              "text": "30",
+              "in": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "text": "53",
+              "in": [
+                "B"
+              ]
+            },
+            {
+              "text": "13",
+              "in": []
+            }
+          ],
+          "shade": "(A∪B)^c"
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "교집합 30명"
+      },
+      "plan": {
+        "capability": "set-diagram-figure-v1",
+        "diagram": {
+          "kind": "VENN",
+          "universe": {
+            "name": "U",
+            "count": "120"
+          },
+          "sets": [
+            {
+              "id": "A",
+              "count": "54"
+            },
+            {
+              "id": "B",
+              "count": "83"
+            }
+          ],
+          "elements": [
+            {
+              "text": "24",
+              "in": [
+                "A"
+              ]
+            },
+            {
+              "text": "30",
+              "in": [
+                "A",
+                "B"
+              ]
+            },
+            {
+              "text": "53",
+              "in": [
+                "B"
+              ]
+            },
+            {
+              "text": "13",
+              "in": []
+            }
+          ],
+          "shade": "A∩B"
+        }
+      }
+    }
+  ],
+  "caption": "전체 120명에서 두 집합 밖 13명을 빼면 합집합은 107명이고, 포함배제로 교집합은 30명이다.",
+  "accessibilityDescription": "두 집합의 벤다이어그램을 나란히 비교하며, 각 영역에 적힌 숫자는 학생 수를 나타낸다. 첫 패널은 두 집합 밖 13명, 둘째 패널은 교집합 30명을 강조한다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "n(U)=120, n(A)=54, n(B)=83",
+      "mappedTo": [
+        "panels[0].plan.diagram.universe.count",
+        "panels[0].plan.diagram.sets[0].count",
+        "panels[0].plan.diagram.sets[1].count"
+      ]
+    },
+    {
+      "id": "outside",
+      "condition": "n(A^c∩B^c)=13",
+      "mappedTo": [
+        "panels[0].plan.diagram.elements[3].text",
+        "panels[0].plan.diagram.elements[3].in",
+        "panels[0].plan.diagram.shade"
+      ]
+    },
+    {
+      "id": "intersection",
+      "condition": "n(A∩B)=54+83-(120-13)=30",
+      "mappedTo": [
+        "panels[1].plan.diagram.elements[1].text",
+        "panels[1].plan.diagram.elements[1].in",
+        "panels[1].plan.diagram.shade"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "여집합의 13명과 합집합 내부의 세 영역을 분리해 포함배제 공식의 각 항이 어디에서 세어지는지 보여 준다."
+  ]
+}

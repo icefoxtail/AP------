@@ -68,36 +68,6 @@
         "factRole": "GIVEN"
       },
       {
-        "id": "P",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "3"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
-        "id": "M",
-        "op": "MIDPOINT",
-        "inputs": [
-          "A",
-          "B"
-        ],
-        "args": {},
-        "outputType": "POINT",
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "l",
         "op": "SOURCE_LINE",
         "inputs": [],
@@ -122,8 +92,7 @@
   },
   "displayPoints": [
     "A",
-    "B",
-    "P"
+    "B"
   ],
   "displaySegments": [
     {
@@ -132,41 +101,24 @@
         "A",
         "B"
       ]
-    },
-    {
-      "id": "s2",
-      "refs": [
-        "P",
-        "A"
-      ]
-    },
-    {
-      "id": "s3",
-      "refs": [
-        "P",
-        "B"
-      ]
     }
   ],
-  "caption": "두 고정점 A,B에서 같은 거리에 있으면서 지정된 직선 위에 있는 점 P",
-  "accessibilityDescription": "문제에 주어진 두 점 A,B, 직선 조건 및 PA=PB인 점 P를 그렸다. P의 좌표는 표시하지 않는다.",
+  "caption": "문제에 주어진 두 점 A,B와 직선의 좌표 배치.",
+  "accessibilityDescription": "좌표평면에 점 A, B와 직선 2x−y−6=0을 표시한다.",
   "sourceConditions": [
     {
       "id": "given",
-      "condition": "문제에 주어진 두 점 A,B, 직선 조건 및 PA=PB인 점 P를 그렸다. P의 좌표는 표시하지 않는다.",
+      "condition": "문제에 주어진 점 A,B와 직선의 위치를 나타낸다.",
       "mappedTo": [
         "A",
         "B",
-        "P",
         "s1",
-        "s2",
-        "s3",
         "l"
       ]
     }
   ],
   "newVisualInformation": [
-    "문제에 명시된 위치·선·직각·같은 길이의 시각적 관계만 표시"
+    "주어진 두 점과 직선의 위치만 나타내고, 조건을 만족하는 점 P는 문제 그림에 표시하지 않는다."
   ],
   "displayLines": [
     "l"
@@ -175,16 +127,5 @@
     "A",
     "B"
   ],
-  "planeMarks": {
-    "equalLengths": [
-      {
-        "id": "eqPA",
-        "count": 1,
-        "segments": [
-          "s2",
-          "s3"
-        ]
-      }
-    ]
-  }
+  "planeMarks": {}
 }

@@ -1,0 +1,254 @@
+{
+  "capability": "construction-spike-v1",
+  "sourceQuote": "이동 후 좌표를 $(X,Y)$라 하면 원래 좌표는 $x=X-3$, $y=Y+4$이다.",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-3"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "TRANSLATE_POINT",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-4"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "-1"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Lp",
+        "op": "TRANSLATE_LINE",
+        "inputs": [
+          "L"
+        ],
+        "args": {
+          "dx": {
+            "kind": "integer",
+            "value": "3"
+          },
+          "dy": {
+            "kind": "integer",
+            "value": "-4"
+          }
+        },
+        "outputType": "LINE",
+        "factRole": "CONCLUSION"
+      },
+      {
+        "id": "ca",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "C"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "cb",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "D"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "5"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "Lp"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "distance",
+        "op": "SEGMENT_LENGTH",
+        "inputs": [
+          "A",
+          "H"
+        ],
+        "args": {},
+        "outputType": "SCALAR",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 590
+  },
+  "displayPoints": [
+    "C",
+    "D",
+    "A",
+    "B",
+    "H"
+  ],
+  "displayLines": [
+    "L",
+    "Lp"
+  ],
+  "displayCircles": [
+    "ca",
+    "cb"
+  ],
+  "displaySegments": [
+    {
+      "id": "CD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "AH",
+      "refs": [
+        "A",
+        "H"
+      ]
+    }
+  ],
+  "scalarLabels": [
+    {
+      "nodeId": "distance",
+      "ownerSegment": "AH",
+      "prefix": "d=",
+      "value": "7/5"
+    }
+  ],
+  "pointNames": {
+    "C": "C",
+    "D": "O"
+  },
+  "caption": "원의 중심 C(−3,4)를 O(0,0)으로 옮긴 (3,−4) 평행이동을 직선에도 적용하면 l과 l′은 평행하고 거리는 7/5이다.",
+  "accessibilityDescription": "중심 C에서 O로 평행이동한 두 원과 원래 직선 l, 옮겨진 평행 직선 l′을 함께 나타낸 좌표 그림이다.",
+  "sourceConditions": [
+    {
+      "id": "SC15A",
+      "condition": "반지름 5인 원의 중심이 (−3,4)에서 원점으로 (3,−4)만큼 이동한다.",
+      "mappedTo": [
+        "mathPlan.nodes.0",
+        "mathPlan.nodes.1",
+        "mathPlan.nodes.6",
+        "mathPlan.nodes.7",
+        "displayCircles",
+        "displaySegments.0"
+      ]
+    },
+    {
+      "id": "SC15B",
+      "condition": "직선 l은 (1,−1),(5,−4)를 지나며 같은 벡터로 이동한 직선은 l′이다. 두 직선 거리는 7/5이다.",
+      "mappedTo": [
+        "mathPlan.nodes.2",
+        "mathPlan.nodes.3",
+        "mathPlan.nodes.4",
+        "mathPlan.nodes.5",
+        "mathPlan.nodes.8",
+        "mathPlan.nodes.9",
+        "displayLines",
+        "displaySegments.1",
+        "scalarLabels.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원과 직선이 같은 이동 벡터를 적용받는다는 사실을 두 원의 중심 및 평행 직선의 위치로 제시한다.",
+    "평행 이동 뒤 두 직선 사이의 수선 거리 관계를 읽을 수 있게 한다."
+  ]
+}
