@@ -36,7 +36,10 @@ window.questionBank = [
     "solution": "중심각 $\\angle AOB=136^\\circ$가 보는 호는 작은 호 $AB$입니다.\n점 $C$는 큰 호 위에 있으므로 원주각 $\\angle ACB$도 작은 호 $AB$를 봅니다.\n같은 호를 보는 원주각의 크기는 중심각의 절반입니다.\n$\\angle ACB=136^\\circ\\div2=68^\\circ$입니다.\n따라서 정답은 ④입니다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q01-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -74,7 +77,10 @@ window.questionBank = [
       "CC_INSCRIBED_ANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q02-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -110,7 +116,9 @@ window.questionBank = [
     "solution": "수정 전후 자료의 합의 차는 $52-10=42$입니다.\n자료가 여섯 개이므로 평균은 $42\\div6=7$만큼 증가합니다.\n두 자료 모두 크기순으로 놓으면 가운데 두 수는 $8,8$입니다.\n따라서 중앙값은 두 경우 모두 $8$입니다.\n유난히 큰 값 하나의 변화는 평균에 크게 반영되지만 이 자료의 중앙값은 바뀌지 않습니다.\n따라서 정답은 ④입니다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q03-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -186,7 +194,10 @@ window.questionBank = [
       "CC_ISOSCELES_TRIANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q05-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -225,7 +236,10 @@ window.questionBank = [
       "CC_CIRCLE_SECTOR_AREA"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q06-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -263,7 +277,10 @@ window.questionBank = [
       "CC_INSCRIBED_ANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 8,
@@ -304,7 +321,10 @@ window.questionBank = [
     "conditionKeys": [
       "COND_PAIRWISE_DISTINCT_POINTS"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q08-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -342,7 +362,9 @@ window.questionBank = [
       "CC_MEAN"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q09-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -378,7 +400,9 @@ window.questionBank = [
     "solution": "자료가 $16$개이므로 중앙값은 $8$번째와 $9$번째 값의 평균입니다.\n줄기가 $1$인 자료는 네 개입니다.\n줄기가 $2$인 자료를 이어 세면 $8$번째는 $24$, $9$번째는 $26$입니다.\n중앙값은 $\\dfrac{24+26}{2}=25$입니다.\n$31$이 세 번으로 가장 자주 나오므로 최빈값은 $31$입니다.\n구하는 차는 $31-25=6$입니다.\n따라서 정답은 ⑤입니다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -414,7 +438,9 @@ window.questionBank = [
     "solution": "A반의 합은 $2+4+5+5+9=25$입니다.\nB반의 합도 $1+1+6+8+9=25$입니다.\n두 반의 평균은 모두 $25\\div5=5$시간입니다.\nA반의 가운데 값은 $5$, 가장 자주 나온 값도 $5$입니다.\nB반의 가운데 값은 $6$, 가장 자주 나온 값은 $1$입니다.\n따라서 B반의 최빈값이 $6$시간이라는 설명만 옳지 않습니다.\n따라서 정답은 ③입니다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -525,7 +551,10 @@ window.questionBank = [
     "solution": "세 평균이 같으므로 각각 $6$에서의 편차를 비교합니다.\nA의 편차 제곱합은 $16+4+0+4+16=40$이고 분산은 $40\\div5=8$입니다.\nB의 편차 제곱합은 $4+1+0+1+4=10$이고 분산은 $10\\div5=2$입니다.\nC의 편차 제곱합은 $9+9+0+9+9=36$이고 분산은 $36\\div5=7.2$입니다.\n분산이 가장 작은 영역은 B이고 그 분산은 $2$입니다.\n따라서 정답은 ④입니다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 15,
@@ -597,7 +626,11 @@ window.questionBank = [
     "solution": "A는 첫 번째 수가 증가할수록 두 번째 수가 대체로 감소합니다.\n따라서 A는 음의 상관관계입니다.\nB는 첫 번째 수가 증가할수록 두 번째 수가 대체로 증가합니다.\n따라서 B는 양의 상관관계입니다.\nㄱ은 시간이 늘수록 이동 거리가 늘어납니다.\nㄴ은 시간이 늘수록 남은 물의 양이 줄어듭니다.\nㄷ은 개수가 늘수록 총가격이 늘어납니다.\n따라서 A는 ㄴ, B는 ㄱ과 ㄷ에 해당합니다.\n따라서 정답은 ③입니다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q16-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94
   },
   {
     "id": 17,
@@ -636,7 +669,11 @@ window.questionBank = [
       "CC_ISOSCELES_TRIANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "DEEP_COMPOSITE"
+    "integrationPattern": "DEEP_COMPOSITE",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q17-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 18,
@@ -676,7 +713,11 @@ window.questionBank = [
     "conditionKeys": [
       "COND_PAIRWISE_DISTINCT_POINTS"
     ],
-    "integrationPattern": "DEEP_COMPOSITE"
+    "integrationPattern": "DEEP_COMPOSITE",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q18-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 19,
@@ -738,7 +779,7 @@ window.questionBank = [
     "layoutTag": "grid",
     "wide": false,
     "tags": [],
-    "content": "학생 10명의 두 차례 실기 점수를 순서쌍 $(x,y)$로 기록하였다. 다음 설명 중 옳은 것만 고른 것은?\n\n$(2,3),(3,4),(4,4),(5,4),(5,6),(6,6),(7,5),(8,8),(9,8),(10,9)$\n\n〈보기〉\nㄱ. 두 차례 점수에는 양의 상관관계가 있다.\nㄴ. 첫 번째 점수의 중앙값이 두 번째보다 크다.\nㄷ. 두 번째 점수가 첫 번째보다 높은 학생의 비율은 $\\dfrac3{10}$이다.\nㄹ. 두 점수 차이가 1 이하인 학생은 8명이다.\nㅁ. 두 점수가 모두 8 이상인 학생의 비율은 $\\dfrac3{10}$이다. [5점]",
+    "content": "학생 10명의 두 차례 실기 점수를 순서쌍 $(x,y)$로 기록하였다. 다음 설명 중 옳은 것만 고른 것은?\n\n$(2,3)$, $(3,4)$, $(4,4)$, $(5,4)$, $(5,6)$, $(6,6)$, $(7,5)$, $(8,8)$, $(9,8)$, $(10,9)$\n\n〈보기〉\nㄱ. 두 차례 점수에는 양의 상관관계가 있다.\nㄴ. 첫 번째 점수의 중앙값이 두 번째보다 크다.\nㄷ. 두 번째 점수가 첫 번째보다 높은 학생의 비율은 $\\dfrac3{10}$이다.\nㄹ. 두 점수 차이가 1 이하인 학생은 8명이다.\nㅁ. 두 점수가 모두 8 이상인 학생의 비율은 $\\dfrac3{10}$이다. [5점]",
     "choices": [
       "ㄱ, ㄴ, ㄷ",
       "ㄱ, ㄷ, ㅁ",
@@ -752,7 +793,10 @@ window.questionBank = [
       "CC_MEDIAN"
     ],
     "conditionKeys": [],
-    "integrationPattern": "REINTERPRETATION"
+    "integrationPattern": "REINTERPRETATION",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q20-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -782,7 +826,10 @@ window.questionBank = [
     "solution": "호 $ABCD$는 같은 길이의 작은 호 세 개로 이루어집니다.\n원주각 $\\angle AED$에 대응하는 호 $ABCD$의 중심각은 $2\\times54^\\circ=108^\\circ$입니다.\n한 변에 대응하는 중심각은 $108^\\circ\\div3=36^\\circ$입니다.\n중심 둘레의 각은 $360^\\circ$이므로 변의 개수는 $360\\div36=10$입니다.",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q21-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -814,7 +861,11 @@ window.questionBank = [
       "CC_INSCRIBED_ANGLE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q22-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 23,
@@ -880,6 +931,9 @@ window.questionBank = [
     "conditionKeys": [
       "COND_PAIRWISE_DISTINCT_POINTS"
     ],
-    "integrationPattern": "CASE_BRANCH"
+    "integrationPattern": "CASE_BRANCH",
+    "image": "assets/images/26_삼산중_2학기_기말_중3_유사/q24-problem.svg",
+    "solutionImage": "assets/images/26_삼산중_2학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageSize": "full"
   }
 ];

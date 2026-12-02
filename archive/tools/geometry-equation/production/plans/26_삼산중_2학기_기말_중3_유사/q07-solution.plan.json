@@ -96,7 +96,7 @@
           },
           "angleDeg": {
             "kind": "integer",
-            "value": "210"
+            "value": "270"
           },
           "turn": "CCW"
         },
@@ -111,7 +111,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "2"
+              "value": "1"
             },
             {
               "kind": "integer",
@@ -130,7 +130,7 @@
           "coordinates": [
             {
               "kind": "integer",
-              "value": "5"
+              "value": "4"
             },
             {
               "kind": "integer",
@@ -247,9 +247,9 @@
           "C"
         ],
         "value": 30,
-        "label": "30",
         "factRole": "GIVEN",
-        "style": "ARC"
+        "style": "ARC",
+        "noLabel": true
       },
       {
         "id": "aP",
@@ -261,7 +261,11 @@
         "value": 60,
         "label": "60",
         "factRole": "DERIVED_INTERMEDIATE",
-        "style": "ARC"
+        "style": "ARC",
+        "labelPlacement": "LEADER",
+        "angleDimension": {
+          "radiusFactor": 1.4
+        }
       },
       {
         "id": "aQ",
@@ -293,11 +297,41 @@
         "to": "E",
         "side": "MINOR"
       }
+    ],
+    "callouts": [
+      {
+        "id": "cB",
+        "kind": "ANGLE",
+        "vertex": "B",
+        "rays": [
+          "A",
+          "C"
+        ],
+        "at": "LEFT",
+        "radius": 1.5,
+        "gap": 2,
+        "link": "VERTEX",
+        "arcScale": "PROPORTIONAL",
+        "angles": [
+          {
+            "id": "aB2",
+            "refs": [
+              "A",
+              "B",
+              "C"
+            ],
+            "value": 30,
+            "label": "30",
+            "factRole": "GIVEN",
+            "style": "ARC"
+          }
+        ]
+      }
     ]
   },
   "coordinateCanvas": {
     "width": 720,
-    "height": 480
+    "height": 600
   },
   "caption": "예: 작은 원의 반지름을 1로 놓은 비례 모형",
   "accessibilityDescription": "작은 원의 원주각 30도와 중심각 60도, 큰 원의 중심각 80도를 표시하여 반지름의 비를 비교한다.",

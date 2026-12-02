@@ -243,7 +243,8 @@
         "value": 135,
         "label": "3x",
         "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "arcScale": "PROPORTIONAL"
       },
       {
         "id": "removedAngle",
@@ -256,7 +257,8 @@
         "value": 225,
         "label": "5x",
         "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "arcScale": "PROPORTIONAL"
       }
     ],
     "dimensions": [
@@ -266,8 +268,9 @@
         "to": "C",
         "label": "5",
         "unit": "cm",
-        "style": "CURVE",
-        "side": "BELOW"
+        "style": "BAR",
+        "side": "BELOW",
+        "offset": 3
       },
       {
         "id": "gap",
@@ -275,14 +278,15 @@
         "to": "A",
         "label": "4",
         "unit": "cm",
-        "style": "CURVE",
-        "side": "BELOW"
+        "style": "BAR",
+        "side": "BELOW",
+        "offset": 1
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 600,
-    "height": 480
+    "width": 720,
+    "height": 600
   },
   "caption": "남긴 띠와 두 중심각",
   "accessibilityDescription": "남긴 띠의 중심각은 3x도, 잘라 낸 쪽은 5x도이다. 안쪽 반지름 5cm와 반지름 차 4cm를 표시한다. x와 남긴 각의 수치는 표시하지 않는다.",

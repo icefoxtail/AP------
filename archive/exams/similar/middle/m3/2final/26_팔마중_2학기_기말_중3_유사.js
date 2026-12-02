@@ -46,7 +46,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q01-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q01-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 2,
@@ -92,7 +95,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q02-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q02-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -138,7 +144,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q03-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q03-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -184,7 +193,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q04-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q04-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -230,7 +242,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q05-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q05-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -276,7 +291,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q06-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q06-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -322,7 +340,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q07-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q07-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -368,7 +389,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q08-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q08-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -457,7 +481,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -502,7 +528,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -547,7 +575,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -680,7 +710,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 16,
@@ -814,7 +846,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q18-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q18-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 19,
@@ -860,7 +895,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q19-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -906,7 +944,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q20-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -946,7 +987,10 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q21-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -985,7 +1029,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
@@ -1028,7 +1074,7 @@ window.questionBank = [
   {
     "id": 24,
     "sourceQid": 24,
-    "content": "[서술형4] 학생 $30$명의 두 차례 공 던지기 성공 횟수를 조사했다. 아래 순서쌍은 (1차 성공 횟수, 2차 성공 횟수)이다. [4점, 부분점수 있음]\n$(1,2),(1,4),(2,1),(2,3),(2,5),(3,2),(3,4),(3,6),$\n$(4,1),(4,2),(4,4),(4,5),(4,6),(4,7),(5,3),(5,5),(5,7),(5,8),$\n$(6,2),(6,4),(6,5),(6,6),(6,7),(6,9),(7,5),(7,7),(7,8),(8,6),(8,8),(8,9)$\n(1) 1차 성공 횟수의 최빈값을 모두 구하시오. [1점]\n(2) 2차 성공 횟수가 $6$ 이상인 학생 중에서 1차 성공 횟수도 $6$ 이상인 학생의 비율을 구하는 과정을 서술하시오. [3점]",
+    "content": "[서술형4] 학생 $30$명의 두 차례 공 던지기 성공 횟수를 조사했다. 아래 순서쌍은 (1차 성공 횟수, 2차 성공 횟수)이다. [4점, 부분점수 있음]\n$(1,2)$, $(1,4)$, $(2,1)$, $(2,3)$, $(2,5)$, $(3,2)$, $(3,4)$, $(3,6)$, $(4,1)$, $(4,2)$, $(4,4)$, $(4,5)$, $(4,6)$, $(4,7)$, $(5,3)$, $(5,5)$, $(5,7)$, $(5,8)$, $(6,2)$, $(6,4)$, $(6,5)$, $(6,6)$, $(6,7)$, $(6,9)$, $(7,5)$, $(7,7)$, $(7,8)$, $(8,6)$, $(8,8)$, $(8,9)$\n(1) 1차 성공 횟수의 최빈값을 모두 구하시오. [1점]\n(2) 2차 성공 횟수가 $6$ 이상인 학생 중에서 1차 성공 횟수도 $6$ 이상인 학생의 비율을 구하는 과정을 서술하시오. [3점]",
     "choices": [],
     "answer": "(1) $4$회, $6$회 (2) $\\dfrac8{13}$",
     "solution": "(1) 순서쌍의 첫 번째 값별 도수를 세면 $1,2,3,4,5,6,7,8$회에 대해 차례대로 $2,3,3,6,4,6,3,3$명입니다.\n가장 큰 도수는 $6$명이므로 최빈값은 $4$회와 $6$회입니다.\n(2) 두 번째 값이 $6$ 이상인 기록을 고릅니다.\n첫 번째 값 $3,4,5,6,7,8$별로 각각 $1,2,2,3,2,3$명이므로 모두 $13$명입니다.\n그중 첫 번째 값도 $6$ 이상인 학생은 $3+2+3=8$명입니다.\n따라서 구하는 비율은 $\\dfrac8{13}$입니다.",
@@ -1063,6 +1109,9 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "image": "assets/images/26_팔마중_2학기_기말_중3_유사/q24-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageSize": "full"
   }
 ];

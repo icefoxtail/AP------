@@ -30,21 +30,29 @@
         ]
       }
     ],
-    "xTitle": "독서시간(분)",
+    "xTitle": "시간(분)",
     "yTitle": "상대도수",
     "grid": true,
-    "classSums": [
+    "highlightPoints": [
       {
         "series": 0,
-        "from": 2,
-        "to": 3,
-        "label": "0.60"
+        "class": 2,
+        "tone": 1
+      },
+      {
+        "series": 0,
+        "class": 3,
+        "tone": 1
       },
       {
         "series": 1,
-        "from": 0,
-        "to": 1,
-        "label": "0.50"
+        "class": 0,
+        "tone": 2
+      },
+      {
+        "series": 1,
+        "class": 1,
+        "tone": 2
       }
     ]
   },
@@ -53,13 +61,13 @@
     {
       "id": "c1",
       "sourceQuote": "A에서 20분 이상인 비율은 0.4+0.2=0.6",
-      "mappedTo": "chart.classSums[0]",
+      "mappedTo": "chart.highlightPoints",
       "condition": "A의 뒤 두 계급 합"
     },
     {
       "id": "c2",
       "sourceQuote": "B에서 20분 미만은 0.2+0.3=0.5",
-      "mappedTo": "chart.classSums[1]",
+      "mappedTo": "chart.highlightPoints",
       "condition": "B의 앞 두 계급 합"
     }
   ],

@@ -12,11 +12,6 @@
       "id": "s2",
       "kind": "SPHERE",
       "radius": 3
-    },
-    {
-      "id": "s3",
-      "kind": "SPHERE",
-      "radius": 3
     }
   ],
   "dims": [
@@ -27,7 +22,7 @@
     {
       "solid": "s1",
       "level": true,
-      "side": "RIGHT"
+      "side": "LEFT"
     },
     {
       "solid": "s2",
@@ -41,7 +36,7 @@
     "fill": "BOTTOM"
   },
   "caption": "공을 넣기 전의 물과 두 공",
-  "accessibilityDescription": "반지름 6인 원기둥에 물 높이 5를 표시하고 반지름 3인 공 두 개를 옆에 그린다. 그릇 전체 높이 10은 표현용이며 치수를 붙이지 않는다.",
+  "accessibilityDescription": "반지름 6인 원기둥에 물 높이 5를 표시하고 넣기 전 반지름 3인 공을 옆에 그린다. 공 2개를 넣는 조건이며 그릇 전체 높이 10은 표현용이다.",
   "sourceConditions": [
     {
       "id": "vessel",
@@ -56,8 +51,7 @@
       "id": "balls",
       "condition": "같은 공 두 개",
       "mappedTo": [
-        "solids[1].radius",
-        "solids[2].radius"
+        "solids[1].radius"
       ],
       "sourceQuote": "반지름 3cm인 공 2개를 그릇 바닥에"
     }

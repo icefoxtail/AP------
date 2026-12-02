@@ -104,10 +104,10 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "lA",
-        "op": "TANGENT_AT_POINT",
+        "id": "lOA",
+        "op": "LINE_THROUGH",
         "inputs": [
-          "cO",
+          "O",
           "A"
         ],
         "args": {},
@@ -115,11 +115,33 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "lB",
-        "op": "TANGENT_AT_POINT",
+        "id": "lA",
+        "op": "PERPENDICULAR_THROUGH",
         "inputs": [
-          "cO",
+          "A",
+          "lOA"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
           "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lB",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "B",
+          "lOB"
         ],
         "args": {},
         "outputType": "LINE",
@@ -222,30 +244,31 @@
         "label": "132",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rA",
+        "refs": [
+          "O",
+          "A",
+          "P"
+        ],
+        "value": 90,
+        "noLabel": true
+      },
+      {
+        "id": "rB",
+        "refs": [
+          "O",
+          "B",
+          "P"
+        ],
+        "value": 90,
+        "noLabel": true
       }
     ]
   },
-  "rightAngles": [
-    {
-      "id": "rA",
-      "refs": [
-        "O",
-        "A",
-        "P"
-      ]
-    },
-    {
-      "id": "rB",
-      "refs": [
-        "O",
-        "B",
-        "P"
-      ]
-    }
-  ],
   "caption": "접선과 반지름의 수직 관계",
   "accessibilityDescription": "접선과 반지름의 수직 관계",
-  "sourceQuote": "반지름과 접선은 접점에서 수직입니다.\n$\\angle OAP",
   "sourceConditions": [
     {
       "id": "c1",

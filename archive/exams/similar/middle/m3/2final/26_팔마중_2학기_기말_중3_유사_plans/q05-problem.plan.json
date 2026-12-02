@@ -104,10 +104,10 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "lA",
-        "op": "TANGENT_AT_POINT",
+        "id": "lOA",
+        "op": "LINE_THROUGH",
         "inputs": [
-          "cO",
+          "O",
           "A"
         ],
         "args": {},
@@ -115,11 +115,33 @@
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
-        "id": "lB",
-        "op": "TANGENT_AT_POINT",
+        "id": "lA",
+        "op": "PERPENDICULAR_THROUGH",
         "inputs": [
-          "cO",
+          "A",
+          "lOA"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lOB",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
           "B"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lB",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "B",
+          "lOB"
         ],
         "args": {},
         "outputType": "LINE",
@@ -201,7 +223,6 @@
   },
   "caption": "두 접선과 작은 호 위의 점",
   "accessibilityDescription": "두 접선과 작은 호 위의 점",
-  "sourceQuote": "원 $O$ 밖의 점 $P$에서 그은 두 접선의 접점이 $A",
   "sourceConditions": [
     {
       "id": "c1",

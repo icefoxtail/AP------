@@ -255,8 +255,8 @@
         "to": "C",
         "label": "5",
         "unit": "cm",
-        "style": "CURVE",
-        "side": "BELOW"
+        "style": "INLINE",
+        "side": "ABOVE"
       },
       {
         "id": "gap",
@@ -264,8 +264,9 @@
         "to": "A",
         "label": "4",
         "unit": "cm",
-        "style": "CURVE",
-        "side": "BELOW"
+        "style": "BAR",
+        "side": "BELOW",
+        "offset": 1
       },
       {
         "id": "outerR",
@@ -273,15 +274,15 @@
         "to": "A",
         "label": "9",
         "unit": "cm",
-        "style": "CURVE",
+        "style": "BAR",
         "side": "BELOW",
         "offset": 2
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 600,
-    "height": 480
+    "width": 720,
+    "height": 600
   },
   "caption": "8x=360에서 정해지는 135도와 둘레",
   "accessibilityDescription": "계산한 남긴 중심각 135도에서 두 호와 두 직선 경계를 강조한다.",

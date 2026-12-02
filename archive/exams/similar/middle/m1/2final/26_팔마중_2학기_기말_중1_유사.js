@@ -85,7 +85,10 @@ window.questionBank = [
     "solution": "평행선의 동위각 관계로 $\\angle CAO=36^\\circ$이다.\nOA=OC이므로 $\\angle ACO=36^\\circ$이다.\n따라서 $\\angle AOC=180^\\circ-72^\\circ=108^\\circ$이다.\n같은 원의 호의 길이는 중심각에 비례한다.\n짧은 호 BD의 길이는 $18\\times36/108=6$cm이다.\n따라서 정답은 ①이다.",
     "sourceQid": 2,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q02-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q02-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -128,7 +131,9 @@ window.questionBank = [
     "solution": "정다각형의 한 내각과 한 외각의 합은 180°이다.\n따라서 $\\angle AOB=180^\\circ-36^\\circ=144^\\circ$이다.\n부채꼴의 반지름은 5cm이다.\n넓이는 $\\pi\\times5^2\\times\\dfrac{144}{360}=10\\pi$cm²이다.\n따라서 정답은 ⑤이다.",
     "sourceQid": 3,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q03-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -257,7 +262,9 @@ window.questionBank = [
     "solution": "회전체는 밑면의 반지름이 4cm, 높이가 x cm인 원기둥이다.\n두 밑면의 넓이는 $2\\pi\\times4^2=32\\pi$이다.\n옆넓이는 $2\\pi\\times4\\times x=8\\pi x$이다.\n$32\\pi+8\\pi x=96\\pi$이므로 $8x=64$이다.\n따라서 x=8이다.\n따라서 정답은 ①이다.",
     "sourceQid": 6,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q06-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -300,7 +307,10 @@ window.questionBank = [
     "solution": "두 부채꼴의 중심각은 각각 90°이다.\n한 부채꼴의 넓이는 $9\\pi$이다.\n공통부분은 활꼴 두 개로 나뉜다.\n각 활꼴은 부채꼴에서 직각삼각형을 뺀 것이므로 넓이는 $9\\pi-18$이다.\n공통부분의 넓이는 $18\\pi-36$이다.\n정확히 한 부채꼴에 속하는 부분은 두 부채꼴 넓이의 합에서 공통부분을 두 번 뺀 것이다.\n$18\\pi-2(18\\pi-36)=72-18\\pi$이다.\n따라서 정답은 ⑤이다.",
     "sourceQid": 7,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q07-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q07-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -343,7 +353,10 @@ window.questionBank = [
     "solution": "삼각형 밑면은 직육면체 윗면의 절반이므로 넓이는 6x÷2=3x cm²이다.\n꼭대기와 윗면 사이의 수직거리는 4cm이다.\n삼각뿔의 부피는 3x×4÷3=4x이다.\n4x=48이므로 x=12이다.\n따라서 정답은 ③이다.",
     "sourceQid": 8,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q08-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q08-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -386,7 +399,9 @@ window.questionBank = [
     "solution": "밑면의 넓이는 8×8=64cm²이다.\n네 옆면의 넓이 합은 224-64=160cm²이다.\n옆면 한 개의 넓이는 160÷4=40cm²이다.\n옆면의 높이를 h cm라 하면 8×h÷2=40이다.\n따라서 h=10이다.\n따라서 정답은 ②이다.",
     "sourceQid": 9,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q09-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 10,
@@ -429,7 +444,9 @@ window.questionBank = [
     "solution": "원래 구의 겉넓이는 $4\\pi\\times4^2=64\\pi$이다.\n곡면의 1/8을 제거하므로 남은 곡면은 $64\\pi\\times7/8=56\\pi$이다.\n제거한 자리에는 반지름 4cm인 사분원 모양의 평평한 면 3개가 생긴다.\n한 평면의 넓이는 $16\\pi/4=4\\pi$이다.\n따라서 겉넓이는 $56\\pi+3\\times4\\pi=68\\pi$cm²이다.\n따라서 정답은 ⑤이다.",
     "sourceQid": 10,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q10-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -472,7 +489,9 @@ window.questionBank = [
     "solution": "구 하나의 높이는 지름인 6cm이다.\n원기둥에서 높이 6cm인 부분의 부피는 $\\pi\\times3^2\\times6=54\\pi$이다.\n구 한 개의 부피는 $\\dfrac43\\pi\\times3^3=36\\pi$이다.\n구 하나에 대응하는 빈 공간은 $54\\pi-36\\pi=18\\pi$이다.\n따라서 구의 개수는 $90\\pi/(18\\pi)=5$이다.\n따라서 정답은 ④이다.",
     "sourceQid": 11,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q11-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -515,7 +534,10 @@ window.questionBank = [
     "solution": "직선 부분의 이동 거리는 AB의 절반 5cm, BC 6cm, CD의 절반 5cm의 합인 16cm이다.\nB와 C에서 각각 직각만큼 원의 중심 이동 방향이 바뀐다.\n두 원호의 중심각 합은 180°이다.\n반지름을 r이라 하면 원호 길이의 합은 $\\pi r$이다.\n$16+\\pi r=16+6\\pi$이므로 r=6이다.\n따라서 정답은 ⑤이다.",
     "sourceQid": 12,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q12-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q12-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -558,7 +580,9 @@ window.questionBank = [
     "solution": "x를 제외한 다섯 수는 서로 다르다.\n23이 최빈값이려면 x=23이어야 한다.\n작은 수부터 나열하면 13, 15, 17, 19, 23, 23이다.\n자료가 6개이므로 가운데 두 값의 평균을 구한다.\n(17+19)÷2=18이다.\n따라서 정답은 ④이다.",
     "sourceQid": 13,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 3
+    "points": 3,
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q13-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -730,7 +754,10 @@ window.questionBank = [
     "solution": "도수의 합은 3+7+5+8+2=25명이다.\n계급은 5개이며 크기는 10분이다.\n가장 큰 도수는 8명이다.\n20분 이상 40분 미만은 5+8=13명이다.\n13÷25×100=52%이므로 60%라는 설명은 틀렸다.\n40분 이상인 학생은 2명이다.\n따라서 정답은 ④이다.",
     "sourceQid": 17,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q17-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q17-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -816,7 +843,10 @@ window.questionBank = [
     "solution": "A에서 20분 이상인 비율은 0.4+0.2=0.6이다.\nㄱ은 옳다.\n상대도수 0.3이 같아도 학급 전체 인원이 다를 수 있으므로 ㄴ은 틀리다.\nB에서 20분 미만은 0.2+0.3=0.5이므로 ㄷ은 옳다.\n전체 인원은 알 수 없으므로 ㄹ은 틀리다.\n옳은 것은 ㄱ, ㄷ이다.\n따라서 정답은 ③이다.",
     "sourceQid": 19,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q19-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q19-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -859,7 +889,10 @@ window.questionBank = [
     "solution": "앞의 세 계급의 상대도수 합은 0.10+0.15+0.20=0.45이다.\n마지막 계급의 상대도수는 0.25이다.\n따라서 40 이상 50 미만의 상대도수는 1-0.45-0.25=0.30이다.\n12명이 전체의 0.30이므로 전체는 12÷0.30=40명이다.\n따라서 정답은 ②이다.",
     "sourceQid": 20,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q20-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q20-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -896,7 +929,10 @@ window.questionBank = [
     "sourceQid": 21,
     "variationType": "EXAM_FOLLOWUP",
     "points": 5,
-    "answer": "$12$cm"
+    "answer": "$12$cm",
+    "image": "assets/images/26_팔마중_2학기_기말_중1_유사/q21-problem.svg",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q21-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 22,
@@ -933,7 +969,9 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "EXAM_FOLLOWUP",
     "points": 5,
-    "answer": "$3$cm"
+    "answer": "$3$cm",
+    "solutionImage": "assets/images/26_팔마중_2학기_기말_중1_유사/q22-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,

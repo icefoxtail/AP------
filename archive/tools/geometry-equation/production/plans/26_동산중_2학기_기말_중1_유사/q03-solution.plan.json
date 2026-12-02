@@ -288,9 +288,8 @@
           "C"
         ],
         "value": 90,
-        "label": "90",
-        "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "noLabel": true
       },
       {
         "id": "a45",
@@ -302,7 +301,8 @@
         "value": 45,
         "label": "45",
         "style": "ARC",
-        "factRole": "DERIVED_INTERMEDIATE"
+        "factRole": "DERIVED_INTERMEDIATE",
+        "arcScale": "PROPORTIONAL"
       }
     ],
     "dimensions": [
@@ -321,14 +321,14 @@
         "to": "C",
         "label": "4",
         "unit": "cm",
-        "side": "LEFT",
-        "style": "CURVE"
+        "side": "RIGHT",
+        "style": "INLINE"
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 600,
-    "height": 480
+    "width": 720,
+    "height": 600
   },
   "caption": "공통부분과 나머지 두 영역",
   "accessibilityDescription": "두 도형의 공통부분은 진하게, 각각 한 도형에만 속한 두 영역은 같은 연한 색으로 표시한다. 삼각형 AOC와 반원의 직각, 계산된 45도와 반지름 4를 확인한다.",

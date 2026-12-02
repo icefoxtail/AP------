@@ -197,8 +197,8 @@
         "to": "C",
         "label": "3",
         "unit": "cm",
-        "side": "ABOVE",
-        "style": "CURVE"
+        "side": "BELOW",
+        "style": "INLINE"
       },
       {
         "id": "adLen",
@@ -246,9 +246,8 @@
           "D"
         ],
         "value": 90,
-        "label": "90",
-        "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "noLabel": true
       },
       {
         "id": "dRight",
@@ -258,15 +257,14 @@
           "C"
         ],
         "value": 90,
-        "label": "90",
-        "style": "ARC",
-        "factRole": "GIVEN"
+        "factRole": "GIVEN",
+        "noLabel": true
       }
     ]
   },
   "coordinateCanvas": {
-    "width": 640,
-    "height": 560
+    "width": 720,
+    "height": 600
   },
   "caption": "회전축 AD와 직각사다리꼴",
   "accessibilityDescription": "주어진 사다리꼴과 점 P까지의 연장선을 표시한다. AD와 BC의 전체 길이 또는 회전 후의 부피는 표시하지 않는다.",

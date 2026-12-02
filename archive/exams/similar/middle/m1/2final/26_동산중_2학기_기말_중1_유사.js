@@ -85,7 +85,10 @@ window.questionBank = [
     "solution": "OA와 OC는 중심에서 원 위의 점까지의 선분이므로 반지름이다.\n지름 AB는 가장 긴 현이다.\n호와 현으로 둘러싸인 부분은 활꼴이다.\n호와 두 반지름으로 둘러싸인 부분은 부채꼴이다.\n각 AOC는 중심각이므로 옳지 않은 설명은 ⑤이다.",
     "sourceQid": 2,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사/q02-problem.svg",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q02-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 3,
@@ -128,7 +131,11 @@ window.questionBank = [
     "solution": "반원의 반지름은 $8/2=4$cm이다.\n반원 넓이는 $\\frac12\\pi\\times4^2=8\\pi$이다.\nOA=OC이고 각 AOC가 직각이므로 각 OAC는 45도이다.\n중심 A인 부채꼴 넓이는 $\\pi\\times8^2\\times45/360=8\\pi$이다.\n두 도형의 넓이가 같으므로 각 도형에서 공통부분을 빼고 남은 두 부분의 넓이도 같다.\n반원에만 속하는 부분은 90도 부채꼴 AOC에서 삼각형 AOC를 뺀 활꼴이다.\n그 넓이는 $4\\pi-4\\times4/2=4\\pi-8$이다.\n부채꼴에만 속하는 부분도 $4\\pi-8$이므로 두 부분의 넓이 합은 $8\\pi-16$이다.\n공통부분의 넓이는 $8\\pi-(4\\pi-8)=4\\pi+8$이다.\n따라서 구하는 값은 $(4\\pi+8)-(8\\pi-16)=24-4\\pi$이다.",
     "sourceQid": 3,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사/q03-problem.svg",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q03-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 4,
@@ -171,7 +178,10 @@ window.questionBank = [
     "solution": "맞닿은 통의 중심 사이의 거리는 지름인 6cm이다.\n끈의 곧은 부분 네 곳은 각각 6cm이다.\n곧은 부분의 합은 24cm이다.\n네 모서리에서 굽은 부분의 중심각 합은 360도이다.\n굽은 부분의 길이 합은 $2\\pi\\times3=6\\pi$cm이다.\n따라서 a=6, b=24이므로 b-a=18이다.",
     "sourceQid": 4,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사/q04-problem.svg",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q04-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 5,
@@ -214,7 +224,9 @@ window.questionBank = [
     "solution": "정팔면체는 한 꼭짓점에 정삼각형 4개가 모인다.\n조건을 만족하는 정다면체에는 3개가 모여야 한다.\n정삼각형 3개가 한 꼭짓점에 모이는 정다면체는 정사면체이다.",
     "sourceQid": 5,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 3
+    "points": 3,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q05-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 6,
@@ -257,7 +269,9 @@ window.questionBank = [
     "solution": "각뿔대의 두 밑면에 각각 n개의 꼭짓점이 있다.\n2n=14이므로 n=7이다.\n옆면은 7개의 사다리꼴이다.\n면의 개수는 두 밑면을 더한 7+2=9개이다.\n모서리는 3×7=21개이다.",
     "sourceQid": 6,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 3
+    "points": 3,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q06-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 7,
@@ -300,7 +314,9 @@ window.questionBank = [
     "solution": "밑넓이는 8×8=64이다.\n네 옆면 넓이의 합은 256-64=192이다.\n한 옆면의 넓이는 192÷4=48이다.\n옆면의 높이를 h라 하면 8×h÷2=48이다.\n따라서 h=12cm이다.",
     "sourceQid": 7,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 3
+    "points": 3,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q07-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 8,
@@ -343,7 +359,9 @@ window.questionBank = [
     "solution": "원기둥의 반지름은 10cm이다.\n수직 단면인 원의 넓이는 $100\\pi$이다.\n회전축을 포함하는 단면은 가로 20cm, 높이 h인 직사각형이다.\n조건에 따라 $20h=2\\times100\\pi$이다.\n따라서 $h=10\\pi$cm이다.",
     "sourceQid": 8,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q08-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 9,
@@ -429,7 +447,9 @@ window.questionBank = [
     "solution": "공통 밑넓이를 S라 하자.\n원뿔 그릇의 부피는 S×9÷3=3S이다.\n원기둥 그릇의 부피는 15S이다.\n필요한 횟수는 15S÷3S=5이다.",
     "sourceQid": 10,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q10-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 11,
@@ -472,7 +492,10 @@ window.questionBank = [
     "solution": "두 반구의 둥근 면을 합치면 구 한 개의 겉넓이와 같다.\n$4\\pi\\times4^2=64\\pi$이다.\n원기둥의 옆넓이는 $2\\pi\\times4\\times6=48\\pi$이다.\n붙인 두 밑면은 바깥에서 보이지 않으므로 더하지 않는다.\n겉넓이는 $64\\pi+48\\pi=112\\pi$이다.",
     "sourceQid": 11,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사/q11-problem.svg",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q11-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 12,
@@ -515,7 +538,9 @@ window.questionBank = [
     "solution": "꼭짓점 주위를 한 바퀴 도는 동안 밑면의 둘레가 네 번 지나갔다.\n따라서 펼친 옆면 부채꼴의 중심각은 360÷4=90도이다.\n부채꼴 호의 길이는 밑면의 둘레 $8\\pi$와 같다.\n모선의 길이를 l이라 하면 $2\\pi l\\times90/360=8\\pi$이다.\n따라서 l=16이다.\n옆넓이는 $\\pi\\times4\\times16=64\\pi$이다.\n밑넓이는 $16\\pi$이므로 겉넓이는 $80\\pi$이다.",
     "sourceQid": 12,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q12-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 13,
@@ -558,7 +583,9 @@ window.questionBank = [
     "solution": "공 한 개의 부피는 $\\frac43\\pi\\times3^3=36\\pi$이다.\n두 공의 부피는 $72\\pi$이다.\n물의 높이가 올라간 만큼의 원기둥 부피가 두 공의 부피와 같다.\n그릇의 밑넓이는 $36\\pi$이다.\n올라간 높이는 $72\\pi\\div36\\pi=2$cm이다.\n따라서 물의 높이는 5+2=7cm이다.",
     "sourceQid": 13,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 4
+    "points": 4,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q13-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 14,
@@ -601,7 +628,9 @@ window.questionBank = [
     "solution": "구 전체의 겉넓이는 $4\\pi\\times6^2=144\\pi$이다.\n남은 굽은 면은 그중 3/4이므로 $108\\pi$이다.\n새로 드러난 평면은 반지름 6cm인 반원 두 개이다.\n두 반원의 넓이의 합은 원 한 개의 넓이인 $36\\pi$이다.\n따라서 겉넓이는 $108\\pi+36\\pi=144\\pi$이다.",
     "sourceQid": 14,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 5
+    "points": 5,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q14-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -687,7 +716,9 @@ window.questionBank = [
     "solution": "줄기 2의 자료는 23,25,27,28이다.\n줄기 3의 자료를 이어 읽으면 30,32,32,34,39이다.\n일곱 번째 자료는 32쪽이다.",
     "sourceQid": 16,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 3
+    "points": 3,
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q16-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 17,
@@ -817,7 +848,9 @@ window.questionBank = [
     "sourceQid": 19,
     "variationType": "EXAM_FOLLOWUP",
     "points": 4,
-    "image": "assets/images/26_동산중_2학기_기말_중1_기출/q19.png"
+    "image": "assets/images/26_동산중_2학기_기말_중1_기출/q19.png",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q19-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,
@@ -861,7 +894,9 @@ window.questionBank = [
     "sourceQid": 20,
     "variationType": "EXAM_FOLLOWUP",
     "points": 4,
-    "image": "assets/images/26_동산중_2학기_기말_중1_기출/q20.png"
+    "image": "assets/images/26_동산중_2학기_기말_중1_기출/q20.png",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q20-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
@@ -941,7 +976,11 @@ window.questionBank = [
     "solution": "[1점] 바깥 반지름은 5+4=9cm이다.\n[1점] $3x+5x=360$이므로 $x=45$이고 남은 부분의 중심각은 135도이다.\n[1점] 바깥 호의 길이는 $2\\pi\\times9\\times135/360=27\\pi/4$이다.\n[1점] 안쪽 호의 길이는 $2\\pi\\times5\\times135/360=15\\pi/4$이다.\n[1점] 두 직선 부분은 각각 4cm이므로 합이 8cm이다.\n[1점] 둘레는 $27\\pi/4+15\\pi/4+8=21\\pi/2+8$cm이다.",
     "sourceQid": 22,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 6
+    "points": 6,
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사/q22-problem.svg",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q22-solution.svg",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90
   },
   {
     "id": 23,
@@ -978,7 +1017,10 @@ window.questionBank = [
     "solution": "[1점] 회전체는 원뿔대이다. 큰 원뿔은 반지름 9cm, 높이 8+4=12cm, 모선 10+5=15cm이다.\n[1점] 잘라 내는 작은 원뿔은 반지름 3cm, 높이 4cm, 모선 5cm이다.\n[1점] 원뿔대의 옆넓이는 $\\pi\\times9\\times15-\\pi\\times3\\times5=120\\pi$이다.\n[1점] 두 밑넓이의 합은 $\\pi\\times9^2+\\pi\\times3^2=90\\pi$이다.\n[1점] 겉넓이는 $120\\pi+90\\pi=210\\pi$ 제곱cm이다.\n[1점] 큰 원뿔의 부피는 $\\frac13\\pi\\times9^2\\times12=324\\pi$이다.\n[1점] 작은 원뿔의 부피는 $\\frac13\\pi\\times3^2\\times4=12\\pi$이므로 원뿔대의 부피는 $324\\pi-12\\pi=312\\pi$ 세제곱cm이다.",
     "sourceQid": 23,
     "variationType": "EXAM_FOLLOWUP",
-    "points": 7
+    "points": 7,
+    "image": "assets/images/26_동산중_2학기_기말_중1_유사/q23-problem.svg",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q23-solution.svg",
+    "solutionImageSize": "full"
   },
   {
     "id": 24,
@@ -1016,6 +1058,8 @@ window.questionBank = [
     "sourceQid": 24,
     "variationType": "EXAM_FOLLOWUP",
     "points": 7,
-    "image": "assets/images/26_동산중_2학기_기말_중1_기출/q24.png"
+    "image": "assets/images/26_동산중_2학기_기말_중1_기출/q24.png",
+    "solutionImage": "assets/images/26_동산중_2학기_기말_중1_유사/q24-solution.svg",
+    "solutionImageSize": "full"
   }
 ];
