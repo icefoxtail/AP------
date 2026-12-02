@@ -1,0 +1,58 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "POINTS",
+        "points": [
+          {
+            "id": "A",
+            "value": "7.35"
+          },
+          {
+            "id": "M",
+            "value": "8.64"
+          },
+          {
+            "id": "B",
+            "value": "9.93"
+          }
+        ],
+        "spans": [
+          {
+            "from": "A",
+            "to": "M",
+            "label": "1.29",
+            "style": "ARROW",
+            "side": "ABOVE"
+          },
+          {
+            "from": "M",
+            "to": "B",
+            "label": "1.29",
+            "style": "ARROW",
+            "side": "ABOVE"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "신뢰구간이 $7.35\\le m\\le",
+  "caption": "99% 신뢰구간의 왼쪽 끝 7.35, 중심 8.64, 오른쪽 끝 9.93은 양쪽 오차한계 1.29만큼 떨어져 있다.",
+  "accessibilityDescription": "99% 신뢰구간의 왼쪽 끝 7.35, 중심 8.64, 오른쪽 끝 9.93은 양쪽 오차한계 1.29만큼 떨어져 있다.",
+  "newVisualInformation": [
+    "99% 신뢰구간의 왼쪽 끝 7.35, 중심 8.64, 오른쪽 끝 9.93은 양쪽 오차한계 1.29만큼 떨어져 있다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q6c1",
+      "condition": "표준오차 6/12=0.5, 99% 반길이 2.58×0.5=1.29; 중심 8.64와 오른쪽 끝 9.93",
+      "mappedTo": [
+        "numberLine.rows.0.points",
+        "numberLine.rows.0.spans.0",
+        "numberLine.rows.0.spans.1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "표본 25개",
+        "pieces": [
+          {
+            "lo": {
+              "value": "40",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "52",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "표본 100개",
+        "pieces": [
+          {
+            "lo": {
+              "value": "46",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "52",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "POINTS",
+        "label": "표본평균",
+        "band": false,
+        "points": [
+          {
+            "id": "M",
+            "value": "46"
+          },
+          {
+            "id": "N",
+            "value": "49"
+          }
+        ]
+      }
+    ]
+  },
+  "sourceQuote": "신뢰구간이 $a\\le m\\le52$이었다. 같은",
+  "caption": "두 95% 신뢰구간의 공통 상한 52와 서로 다른 중심 46,49를 비교한다. 첫 구간 [40,52], 둘째 [46,52].",
+  "accessibilityDescription": "두 95% 신뢰구간의 공통 상한 52와 서로 다른 중심 46,49를 비교한다. 첫 구간 [40,52], 둘째 [46,52].",
+  "newVisualInformation": [
+    "두 95% 신뢰구간의 공통 상한 52와 서로 다른 중심 46,49를 비교한다. 첫 구간 [40,52], 둘째 [46,52]."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q23c1",
+      "condition": "표본 25개, 중심 46, 반길이 6, 구간 [40,52]",
+      "mappedTo": [
+        "numberLine.rows.0.pieces",
+        "numberLine.rows.2.points.0"
+      ]
+    },
+    {
+      "id": "q23c2",
+      "condition": "표본 100개, 중심 49, 반길이 3, 구간 [46,52]",
+      "mappedTo": [
+        "numberLine.rows.1.pieces",
+        "numberLine.rows.2.points.1"
+      ]
+    }
+  ]
+}
