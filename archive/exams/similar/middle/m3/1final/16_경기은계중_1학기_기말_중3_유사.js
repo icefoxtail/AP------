@@ -489,7 +489,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "y=3(x+2)²-5의 꼭짓점 V(-2,-5) 왼쪽의 점 L(-3,-2)에서 오른쪽으로 이동하면 함수값이 감소한다.",
+    "solutionImageCaption": "꼭짓점 왼쪽에서 감소하는 이차함수.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -536,7 +541,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "(-4,0), (2,0), (0,-4)를 지나는 곡선 y=x²/2+x-4와 꼭짓점 (-1,-9/2).",
+    "solutionImageCaption": "두 x절편과 y절편으로 결정되는 포물선.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -720,7 +730,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "A(-2,0), B(3,0)의 거리는 5이고 대칭축 x=1/2, 최솟값 -25/4를 갖는다.",
+    "solutionImageCaption": "두 x절편의 간격 5와 꼭짓점 최솟값.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -769,7 +784,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q17-problem.plan.json",
+    "image": "assets/images/16_경기은계중_1학기_기말_중3_유사/q17-problem.svg",
+    "imageAlt": "A,B는 첫 포물선의 같은 높이에 있고 y축 대칭이다. B,C는 세로선 위에 있으며 AB:BC=2:1. 좌표값은 미표시.",
+    "imageCaption": "y=x²의 y축 대칭점 A,B와 y=-x²/2 위의 C.",
+    "imageSize": "full"
   },
   {
     "id": 18,
@@ -847,7 +866,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "원 그래프 y=x²/3와 이동 그래프 y=x²/3-3의 꼭짓점 차이는 3이고 이동 후 (3,0)을 지난다.",
+    "solutionImageCaption": "y축으로 -3만큼 이동한 두 포물선.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -887,7 +911,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "y=-x²+6x+5는 꼭짓점 (3,14)에서 최댓값 14를 갖고 y절편은 5이다.",
+    "solutionImageCaption": "제1사분면 꼭짓점 (3,14)의 아래로 열린 그래프.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -929,6 +958,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_경기은계중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/16_경기은계중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "꼭짓점 (3,0), y절편 (0,9)인 포물선이 (-1,16),(7,16)을 지나 두 k값의 차는 8이다.",
+    "solutionImageCaption": "수평선 y=16과 포물선의 두 교점.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_경기은계중_1학기_기말_중3_유사/q21-solution.plan.json"
   }
 ];

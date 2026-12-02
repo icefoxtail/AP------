@@ -1157,7 +1157,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 27,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q27-solution.svg",
+    "solutionImageAlt": "지면에서 출발해 3초에 최고점에 도달하고 6초에 지면으로 내려오는 공의 높이 그래프다.",
+    "solutionImageCaption": "공의 높이 y=-4x²+24x는 3초에 최대 36m이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q27-solution.plan.json"
   },
   {
     "id": 28,

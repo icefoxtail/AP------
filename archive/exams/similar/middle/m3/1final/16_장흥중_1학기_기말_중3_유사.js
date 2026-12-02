@@ -1116,6 +1116,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_장흥중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점 V는 (2,−5), 대칭축은 세로 점선 x=2, y절편은 C(0,3)이다.",
+    "solutionImageCaption": "y=2(x−2)²−5의 대칭축 x=2, 꼭짓점 (2,−5), y절편 3을 같은 그래프에 표시한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_장흥중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];
