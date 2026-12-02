@@ -97,6 +97,37 @@ test('new source fixture: one staged transaction joins source, UID, consumer, cu
   assert.equal(checked.inputDigest,result.inputDigest);assert.equal(checked.outputDigest,result.outputDigest);
 });
 
+test('required preparation runs shared once without a build checkpoint and the full pass keeps checkpoint reuse',async t=>{
+  const f=fixture(t),contexts=[];
+  const assembled='archive/data/question_metadata.json';
+  write(f.root,'.gitignore',`/${assembled}\n`);
+  write(f.root,'archive/data/question-metadata/v1/_head.json',{recordsPosition:0,fixture:true});
+  commit(f.root,'add metadata shards');
+  const options={...f.options,env:{ARCHIVE_REGISTRATION_BUILD_PREPARE_ID:'stale',ARCHIVE_REGISTRATION_BUILD_CACHE_DIR:'stale'},
+    execute:async context=>{
+      contexts.push(context.env);
+      assert.deepEqual(readJson(f.root,assembled),{records:[],fixture:true});
+      return f.execute(context);
+    }};
+  const required=await prepareRegistration({...options,requiredOnly:true});
+  assert.equal(required.publishable,true);
+  assert.deepEqual(f.calls,['generated','shared']);
+  assert.ok(contexts.every(env=>!env.ARCHIVE_REGISTRATION_BUILD_PREPARE_ID&&!env.ARCHIVE_REGISTRATION_BUILD_CACHE_DIR));
+  commit(f.root,'verified required output');
+  fs.unlinkSync(path.join(f.root,assembled));
+  contexts.length=0;
+  assert.equal((await prepareRegistration({...options,requiredOnly:true})).status,'NO_OP');
+  assert.deepEqual(contexts,[]);
+  assert.equal(fs.existsSync(path.join(f.root,assembled)),false);
+  const full=await prepareRegistration(options);
+  assert.equal(full.publishable,true);
+  assert.ok(contexts.length>0);
+  const prepareId=contexts[0].ARCHIVE_REGISTRATION_BUILD_PREPARE_ID;
+  assert.match(prepareId,/^[a-f0-9-]{36}$/);
+  assert.ok(contexts.every(env=>env.ARCHIVE_REGISTRATION_BUILD_PREPARE_ID===prepareId
+    &&env.ARCHIVE_REGISTRATION_BUILD_CACHE_DIR===path.join(f.work,'build-cache',prepareId)));
+});
+
 test('multi-megabyte native summaries stay complete in artifacts without reaching the GitHub step summary',async t=>{
   const f=fixture(t),step=path.join(f.dir,'github-step-summary.md'),payload='원시 검증 결과\n'.repeat(100000);
   fs.writeFileSync(step,'existing workflow summary\n');

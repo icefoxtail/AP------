@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {compilePatterns} from './archive-registration-path-patterns.mjs';
 
 export const VERSION = 'archive-registration-build-db-checkpoint-v1';
 const SELF = fileURLToPath(import.meta.url);
@@ -36,10 +37,6 @@ const git = (root, env, args) => execFileSync('git', args, {cwd:root, env, maxBu
 const text = (root, env, ...args) => git(root, env, args).toString().trim();
 const assert = (condition, code) => { if (!condition) throw new Error(code); };
 
-export function matches(file, patterns) {
-  return patterns.some(p => p.endsWith('/') ? file.startsWith(p) : new RegExp('^' + p.split('*')
-    .map(s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(file));
-}
 function rowsDigest(rows) {
   return sha([...rows].sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
     .map(r => `${r.path}\0${r.mode}\0${r.blob}\0${r.sha256||''}\0${r.bytes??''}\n`).join(''));
@@ -99,15 +96,17 @@ export async function buildSnapshot({root, env=process.env, policyProvider=produ
     assert(m && m[3]==='0' && ['100644','100755'].includes(m[1]), 'CACHE_UNMERGED_OR_UNSUPPORTED_INDEX');
     return {path:m[4],mode:m[1],blob:m[2]};
   });
-  const writerOutputs=[...new Set(lanes.flatMap(l=>l.outputs)),STATE];
-  const dependencies=[...new Set([...shared.inputs,...shared.outputs])];
+  const isWriterOutput=compilePatterns([...new Set(lanes.flatMap(l=>l.outputs)),STATE]);
+  const isSharedInput=compilePatterns(shared.inputs);
+  const isSharedOutput=compilePatterns(shared.outputs);
+  const isDependency=p=>isSharedInput(p)||isSharedOutput(p);
   const ignored=splitZ(git(root,baseEnv,['ls-files','--others','--ignored','--exclude-standard','-z']));
   // An ignored file the build reads cannot be bound by Git. The one exception is the assembled question metadata: the CI step
-  // "Assemble question metadata" rebuilds it from tracked shards, and it is bound here by its raw bytes like any untracked
+  // The writer rebuilds it from tracked shards, and it is bound here by its raw bytes like any untracked
   // input (it is hashed into every snapshot below, so any change to it invalidates a checkpoint). Every other ignored dependency still refuses.
-  const unboundIgnored=ignored.filter(p=>matches(p,dependencies)&&!BYTE_BOUND_IGNORED_INPUTS.includes(p));
+  const unboundIgnored=ignored.filter(p=>isDependency(p)&&!BYTE_BOUND_IGNORED_INPUTS.includes(p));
   assert(unboundIgnored.length===0, 'CACHE_IGNORED_DEPENDENCY');
-  const boundIgnored=ignored.filter(p=>BYTE_BOUND_IGNORED_INPUTS.includes(p)&&matches(p,dependencies));
+  const boundIgnored=ignored.filter(p=>BYTE_BOUND_IGNORED_INPUTS.includes(p)&&isDependency(p));
   const names=[...new Set([...indexRows.map(r=>r.path),...splitZ(git(root,baseEnv,['ls-files','--others','--exclude-standard','-z'])),...boundIgnored])];
   const rows=names.map(p=>worktreeRow(root,p)).filter(Boolean);
   assert(sha(git(root,baseEnv,['ls-files','--stage','-z']))===sha(indexBytes),'CACHE_INDEX_CHANGED_DURING_SNAPSHOT');
@@ -121,11 +120,11 @@ export async function buildSnapshot({root, env=process.env, policyProvider=produ
     schemaVersion:VERSION, head, command:COMMAND,
     policySha256:digest(policy),
     sharedInputsSha256:digest({patterns:shared.inputs,parameters:shared.parameters||{},
-      files:rowsDigest(rows.filter(r=>r.path!==STATE && matches(r.path,shared.inputs)))}),
-    sharedOutputsSha256:rowsDigest(rows.filter(r=>r.path!==STATE && matches(r.path,shared.outputs))),
-    immutableOutsideWriterSha256:rowsDigest(rows.filter(r=>!matches(r.path,writerOutputs))),
-    immutableIndexSha256:rowsDigest(indexRows.filter(r=>!matches(r.path,writerOutputs))),
-    trackedDependencyPathsSha256:digest(indexRows.filter(r=>matches(r.path,dependencies)).map(r=>[r.path,r.mode])),
+      files:rowsDigest(rows.filter(r=>r.path!==STATE && isSharedInput(r.path)))}),
+    sharedOutputsSha256:rowsDigest(rows.filter(r=>r.path!==STATE && isSharedOutput(r.path))),
+    immutableOutsideWriterSha256:rowsDigest(rows.filter(r=>!isWriterOutput(r.path))),
+    immutableIndexSha256:rowsDigest(indexRows.filter(r=>!isWriterOutput(r.path))),
+    trackedDependencyPathsSha256:digest(indexRows.filter(r=>isDependency(r.path)).map(r=>[r.path,r.mode])),
     gitReferencesSha256:sha(git(root,baseEnv,['for-each-ref','--format=%(refname)%00%(objectname)'])),
     gitConfigurationSha256:sha(git(root,baseEnv,['config','--null','--list','--show-origin'])),
     environmentSha256:digest(Object.fromEntries(Object.entries(env).filter(([k])=>!SHELL_VOLATILE_ENV.has(k)))),

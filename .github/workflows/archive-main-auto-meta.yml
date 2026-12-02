@@ -15,6 +15,7 @@ on:
       - 'archive/assessment/assessment-packs-2sem-final-mock.generated.js'
       - 'tools/ci/archive-registration-assistant.mjs'
       - 'tools/ci/archive-registration-build-db.mjs'
+      - 'tools/ci/archive-registration-path-patterns.mjs'
       - 'tools/ci/archive-registration-whitespace.mjs'
       - 'tools/ci/git-push-derived-with-retry.mjs'
       - 'tools/ci/archive-main-auto-meta-pass.sh'
@@ -165,8 +166,6 @@ jobs:
           echo "ARCHIVE_UID_IMAGE_CACHE=$RUNNER_TEMP/uid-image-roster.json" >> "$GITHUB_ENV"
           echo "ARCHIVE_UID_IMAGE_MODE=$PILOT_MODE" >> "$GITHUB_ENV"
           rm -f "$RUNNER_TEMP/uid-image-roster.json.updated"
-      - name: Assemble question metadata (git holds its shards)
-        run: if [ -d archive/data/question-metadata/v1 ]; then node archive/tools/meta-foundation/question-metadata-format.mjs assemble; fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
