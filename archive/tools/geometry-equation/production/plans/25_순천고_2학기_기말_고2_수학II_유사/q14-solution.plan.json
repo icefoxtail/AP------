@@ -1,6 +1,6 @@
 {
   "capability": "piecewise-polynomial-spike-v1",
-  "sourceQuote": "$y=f(x)=-2(x-1)^2+5$",
+  "sourceQuote": "곡선 $y=2x^2$을 $x$축에 대하여 대칭이동한 후",
   "caption": "y=f(x)=−2x²+4x+3과 y=g(x)=2x²은 x=−1/2, 3/2에서 만나고 그 사이에서 f가 위쪽이다. 사이의 넓이를 칠했다.",
   "graphPlan": {
     "family": "piecewise-polynomial",
@@ -95,8 +95,13 @@
   "sourceConditions": [
     {
       "id": "c1",
-      "condition": "곡선 $y=2x^2$을 $x$축에 대하여 대칭이동한 후 $x$축의 방향으로 $1$만큼, $y$축의 방향으로 $5$만큼 평행이동한 곡선을 $y=f(x)$라 하자. 두 곡선 $y=2x^2$, $y=f(x)$로 둘러싸인 도형의 넓이는? [4.3점]",
-      "mappedTo": "graphPlan"
+      "condition": "f=−2x²+4x+3, g=2x²의 교점 −1/2,3/2와 두 곡선 사이 영역. O=(0,0)은 g의 꼭짓점이다.",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.referenceCurves.0",
+        "graphPlan.regions.0",
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [

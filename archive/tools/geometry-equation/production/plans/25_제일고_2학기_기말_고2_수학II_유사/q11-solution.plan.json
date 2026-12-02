@@ -1,0 +1,88 @@
+{
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "수직선 위를 움직이는 두 점 $P$, $Q$의 시각 $t$에서의 위치",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "1",
+      "12",
+      "-6"
+    ],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "5/2"
+      ],
+      "states": [
+        "OPEN",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      0,
+      2.5
+    ],
+    "viewport": [
+      -0.3,
+      2.7,
+      -7,
+      9
+    ],
+    "axisTitles": {
+      "x": "t",
+      "y": "k"
+    },
+    "requiredPoints": [
+      {
+        "id": "M",
+        "x": 1,
+        "y": 7
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "2"
+      ],
+      "y": [
+        "1",
+        "4",
+        "7"
+      ]
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "L",
+          "slope": "0",
+          "intercept": "4"
+        }
+      ]
+    }
+  },
+  "caption": "t>0에서 k=−6(t−1)²+7의 꼭짓점 높이는 7이고 제외된 t=0의 높이는 1이다. 예시 k=4에서는 두 양의 교점이 생긴다.",
+  "accessibilityDescription": "양의 시간 부분의 아래로 열린 포물선과 대표 수평선 높이 4를 표시한다. t=0은 열린 끝점이며 t=5/2는 표시창 끝이다.",
+  "sourceConditions": [
+    {
+      "id": "acceleration",
+      "condition": "두 가속도가 같을 때 k=−6t²+12t+1, t>0.",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "range",
+      "condition": "높이 1과 7 사이의 대표 높이 4에서 두 양의 교점.",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.overlays.lines.0",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "t=0의 제외된 경계 높이와 꼭짓점 높이 사이에서 두 양의 해가 나오는 관계를 보인다."
+  ]
+}

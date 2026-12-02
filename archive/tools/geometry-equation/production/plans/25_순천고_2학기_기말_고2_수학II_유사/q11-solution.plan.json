@@ -1,21 +1,23 @@
 {
-  "capability": "polynomial-spike-v1",
-  "sourceQuote": "$f'(x)=3x^2-6x-9$",
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "닫힌구간 $[-2,4]$에서 함수 $f(x)=x^3-3x^2-9x+a",
   "caption": "닫힌구간 [−2,4]에서 f(x)−a의 값 −2, 5, −27, −20 중 최대는 5, 최소는 −27이다.",
   "graphPlan": {
-    "family": "polynomial",
-    "coefficients": [
-      "0",
-      "-9",
-      "-3",
-      "1"
-    ],
+    "family": "piecewise-polynomial",
     "sourceDomain": {
-      "kind": "ALL_REALS"
+      "kind": "INTERVAL",
+      "range": [
+        "-2",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
     },
     "domain": [
-      -2.5,
-      4.5
+      -2,
+      4
     ],
     "viewport": [
       -3.6,
@@ -25,6 +27,11 @@
     ],
     "requiredPoints": [
       {
+        "id": "A",
+        "x": -2,
+        "y": -2
+      },
+      {
         "id": "B",
         "x": -1,
         "y": 5
@@ -33,22 +40,46 @@
         "id": "C",
         "x": 3,
         "y": -27
+      },
+      {
+        "id": "D",
+        "x": 4,
+        "y": -20
       }
     ],
     "axisTickValues": {
       "x": [],
       "y": []
-    }
+    },
+    "axisTitles": {
+      "x": "x",
+      "y": "f(x)-a"
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-9",
+          "-3",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": []
   },
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "닫힌구간 $[-2,4]$에서 함수 $f(x)=x^3-3x^2-9x+a$의 최댓값을 $M$, 최솟값을 $m$이라고 하자. $M+m=-2$일 때, 상수 $a$의 값은? [4.2점]",
-      "mappedTo": "graphPlan"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.requiredPoints",
+        "graphPlan.sourceDomain"
+      ]
     }
   ],
   "newVisualInformation": [
-    "닫힌구간 [−2,4]에서 f(x)−a의 값 −2, 5, −27, −20 중 최대는 5, 최소는 −27이다."
+    "두 끝점 및 두 극점을 같은 그래프에서 비교하여 최대 5와 최소 −27을 확인한다."
   ],
   "accessibilityDescription": "닫힌구간 [−2,4]에서 f(x)−a의 값 −2, 5, −27, −20 중 최대는 5, 최소는 −27이다."
 }

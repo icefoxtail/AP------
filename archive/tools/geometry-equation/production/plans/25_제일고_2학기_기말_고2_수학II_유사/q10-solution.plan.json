@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "sourceQuote": "한 변의 길이가 $12$인 정사각형 모양의 두꺼운 종이의 네 귀퉁이에",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "144",
+          "-48",
+          "4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "0",
+        "6"
+      ],
+      "states": [
+        "OPEN",
+        "OPEN"
+      ]
+    },
+    "domain": [
+      0,
+      6
+    ],
+    "viewport": [
+      -0.5,
+      6.5,
+      -5,
+      145
+    ],
+    "axisTitles": {
+      "x": "x",
+      "y": "부피"
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/20"
+    },
+    "requiredPoints": [
+      {
+        "id": "M",
+        "x": 2,
+        "y": 128
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2",
+        "6"
+      ],
+      "y": [
+        "128"
+      ]
+    }
+  },
+  "caption": "잘라내는 정사각형 한 변 x에 대한 부피 V=x(12−2x)²는 0<x<6에서 x=2일 때 최대 128이다.",
+  "accessibilityDescription": "열린 정의역 (0,6)에서 부피 함수가 증가하다 감소하며 최대점 (2,128)을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "volume",
+      "condition": "밑면 한 변 12−2x, 높이 x이므로 V=x(12−2x)².",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "maximum",
+      "condition": "V′=12(6−x)(2−x), 최대점 x=2.",
+      "mappedTo": "graphPlan.requiredPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "부피가 최대가 되는 점과 양쪽의 증가·감소를 실제 함수 그래프로 나타낸다."
+  ]
+}

@@ -1,7 +1,77 @@
 {
- "capability":"polynomial-spike-v1", "sourceQuote":"h(x)=3x⁴−8x³−18x², h(−1)=−7, h(0)=0, h(3)=−135",
- "caption":"사차함수의 W형 개형에서 두 극솟값 −7, −135와 극댓값 0을 비교한다.",
- "graphPlan":{"family":"polynomial","coefficients":["0","0","-18","-8","3"],"sourceDomain":{"kind":"ALL_REALS"},"domain":[-2.5,4.5],"viewport":[-3,5,-150,65],"requiredPoints":[{"id":"A","x":-1,"y":-7},{"id":"B","x":0,"y":0},{"id":"C","x":3,"y":-135}],"axisTickValues":{"x":[],"y":[]}},
- "sourceConditions":[{"id":"critical","condition":"도함수 12x(x+1)(x-3)의 영점 -1,0,3에서 극값 -7,0,-135","mappedTo":["graphPlan.coefficients","graphPlan.requiredPoints"]}],
- "newVisualInformation":["서로 다른 두 극솟값과 가운데 극댓값을 갖는 W형 곡선"],"accessibilityDescription":"사차곡선은 x=-1에서 -7, x=0에서 0, x=3에서 -135의 극값을 갖는다."
+  "capability": "polynomial-spike-v1",
+  "sourceQuote": "방정식 $3x^4-8x^3-18x^2=a$의 서로 다른 실근의 개수가",
+  "caption": "두 극솟값 −7, −135와 극댓값 0을 비교한다. 예시 높이 −3의 수평선은 네 점에서 교차한다.",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "0",
+      "0",
+      "-18",
+      "-8",
+      "3"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2.5,
+      4.5
+    ],
+    "viewport": [
+      -3,
+      5,
+      -150,
+      65
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": -1,
+        "y": -7
+      },
+      {
+        "id": "B",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": "C",
+        "x": 3,
+        "y": -135
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "L",
+          "slope": "0",
+          "intercept": "-3"
+        }
+      ]
+    }
+  },
+  "sourceConditions": [
+    {
+      "id": "critical",
+      "condition": "도함수 12x(x+1)(x-3)의 영점 -1,0,3에서 극값 -7,0,-135",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "sample-level",
+      "condition": "−7<a<0을 대표하는 수평선 y=−3.",
+      "mappedTo": "graphPlan.overlays.lines.0"
+    }
+  ],
+  "newVisualInformation": [
+    "두 극솟값 중 큰 값 −7과 극댓값 0 사이의 예시 수평선이 네 실근을 만든다."
+  ],
+  "accessibilityDescription": "사차곡선은 x=-1에서 -7, x=0에서 0, x=3에서 -135의 극값을 갖는다."
 }
