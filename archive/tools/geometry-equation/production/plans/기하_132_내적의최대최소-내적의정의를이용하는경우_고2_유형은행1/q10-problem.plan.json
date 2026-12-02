@@ -251,7 +251,7 @@
   ],
   "coordinateCanvas": {
     "width": 720,
-    "height": 550
+    "height": 600
   },
   "caption": "중심 간 거리 2인 반지름 2 두 원, 교점 A·B와 O₂/O₁를 각각 지나는 선택 호 위의 P·Q",
   "accessibilityDescription": "서로 겹치는 두 같은 원의 중심 O1,O2는 거리 2이며, 두 교점 A,B가 있다. 첫째 원의 오른쪽 작은 호에 P, 둘째 원의 왼쪽 작은 호에 Q가 있다. 각 중심에서 대표점으로 방사선이 그려진다.",
@@ -262,7 +262,7 @@
       "mappedTo": [
         "O1",
         "O2",
-        "d2",
+        "planeMarks.callouts[0].dimensions[0]",
         "c1",
         "c2"
       ]
@@ -301,17 +301,7 @@
     "c2"
   ],
   "planeMarks": {
-    "dimensions": [
-      {
-        "id": "d2",
-        "from": "O1",
-        "to": "O2",
-        "label": "2",
-        "side": "BELOW",
-        "style": "BAR",
-        "factRole": "GIVEN"
-      }
-    ],
+    "dimensions": [],
     "arcs": [
       {
         "id": "arcP",
@@ -330,6 +320,29 @@
         "to": "B",
         "side": "CCW",
         "factRole": "GIVEN"
+      }
+    ],
+    "callouts": [
+      {
+        "id": "cO12",
+        "kind": "SEGMENT",
+        "path": [
+          "O1",
+          "O2"
+        ],
+        "at": "BELOW",
+        "link": "ENDS",
+        "dimensions": [
+          {
+            "id": "dO12",
+            "from": "O1",
+            "to": "O2",
+            "label": "2",
+            "side": "BELOW",
+            "style": "BAR",
+            "offset": "AUTO"
+          }
+        ]
       }
     ]
   },

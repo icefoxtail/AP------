@@ -138,7 +138,12 @@ window.questionBank = [
       "CC_X_INTERCEPT"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_077_쌍곡선의접선의방정식의활용1-접점의좌표_고2_유형은행1/q3-problem.svg",
+    "imageAlt": "가로로 열린 쌍곡선의 초점 F′(-5,0), F(5,0) 사이에 점 T가 있고 F′T:TF=3:1이다. 제1사분면 쌍곡선 위의 P에서의 접선 l이 이 T를 통과한다. P의 미지 y좌표 값은 적지 않는다.",
+    "imageCaption": "초점 F′F를 3:1로 내분하는 접선의 x절편 T와 쌍곡선 위의 P",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_077_쌍곡선의접선의방정식의활용1-접점의좌표_고2_유형은행1/q03-problem.plan.json"
   },
   {
     "id": 4,

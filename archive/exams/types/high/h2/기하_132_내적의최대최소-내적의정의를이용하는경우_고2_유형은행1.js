@@ -232,7 +232,12 @@ window.questionBank = [
       "CC_CIRCLE_CHORD_DISTANCE"
     ],
     "conditionKeys": [],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_132_내적의최대최소-내적의정의를이용하는경우_고2_유형은행1/q5-problem.svg",
+    "imageAlt": "중심 O가 표시된 반지름 3의 원에서 가로 현 AB의 길이가 4이다. 원주 위에 대표 P가 놓이며 최대점을 따로 표시하지 않는다.",
+    "imageCaption": "중심 O·반지름 3인 원의 길이 4 현 AB 및 움직이는 원주점 P",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_132_내적의최대최소-내적의정의를이용하는경우_고2_유형은행1/q05-problem.plan.json"
   },
   {
     "id": 6,
@@ -467,6 +472,11 @@ window.questionBank = [
       "CC_CIRCLE_INTERSECTION_CHORD"
     ],
     "conditionKeys": [],
-    "integrationPattern": "INTERDEPENDENT"
+    "integrationPattern": "INTERDEPENDENT",
+    "image": "assets/images/기하_132_내적의최대최소-내적의정의를이용하는경우_고2_유형은행1/q10-problem.svg",
+    "imageAlt": "서로 겹치는 두 같은 원의 중심 O1,O2는 거리 2이며, 두 교점 A,B가 있다. 첫째 원의 오른쪽 작은 호에 P, 둘째 원의 왼쪽 작은 호에 Q가 있다. 각 중심에서 대표점으로 방사선이 그려진다.",
+    "imageCaption": "중심 간 거리 2인 반지름 2 두 원, 교점 A·B와 O₂/O₁를 각각 지나는 선택 호 위의 P·Q",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_132_내적의최대최소-내적의정의를이용하는경우_고2_유형은행1/q10-problem.plan.json"
   }
 ];
