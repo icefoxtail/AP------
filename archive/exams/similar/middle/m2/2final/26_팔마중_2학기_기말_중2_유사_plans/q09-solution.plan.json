@@ -1,0 +1,249 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "7"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "18"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "G",
+        "op": "CENTROID",
+        "inputs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "CENTROID",
+        "inputs": [
+          "G",
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "G",
+    "H"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAG",
+      "refs": [
+        "A",
+        "G"
+      ]
+    },
+    {
+      "id": "sBG",
+      "refs": [
+        "B",
+        "G"
+      ]
+    },
+    {
+      "id": "sCG",
+      "refs": [
+        "C",
+        "G"
+      ]
+    },
+    {
+      "id": "sGH",
+      "refs": [
+        "G",
+        "H"
+      ]
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sCH",
+      "refs": [
+        "C",
+        "H"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "regions": [
+      {
+        "id": "rg1",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "G",
+              "B"
+            ]
+          }
+        ],
+        "label": "27",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "rg2",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "G",
+              "B",
+              "H"
+            ]
+          }
+        ],
+        "label": "9",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rg3",
+        "fill": "LIGHT",
+        "shapes": [
+          {
+            "polygon": [
+              "G",
+              "C",
+              "H"
+            ]
+          }
+        ],
+        "label": "9",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rg4",
+        "fill": "MEDIUM",
+        "shapes": [
+          {
+            "polygon": [
+              "H",
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "label": "9",
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "caption": "무게중심에 의한 동일 넓이 분할.",
+  "sourceQuote": "삼각형의 무게중심과 세 꼭짓점을 연결하면 넓이가 같은 ",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "같은 넓이의 세 삼각형",
+      "mappedTo": "planeMarks.regions",
+      "sourceQuote": "H도 △GBC의 무게중심이므로"
+    },
+    {
+      "id": "c2",
+      "condition": "HBC",
+      "mappedTo": "planeMarks.regions[3]",
+      "sourceQuote": "27÷3=9cm²이다."
+    }
+  ],
+  "newVisualInformation": [
+    "무게중심에 의한 동일 넓이 분할."
+  ]
+}
