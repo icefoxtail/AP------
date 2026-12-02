@@ -936,7 +936,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/18_연향중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/18_연향중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 포물선 위에 A(1/4,1/16), C(3/4,9/16), D(1/4,9/16)를 두고 B(3/4,1/16)와 함께 정사각형을 이룬다.",
+    "solutionImageCaption": "정사각형의 가로와 세로가 같으므로 v-u=v²-u², v+u=1이고 D∈y=9x²에서 v=3u이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

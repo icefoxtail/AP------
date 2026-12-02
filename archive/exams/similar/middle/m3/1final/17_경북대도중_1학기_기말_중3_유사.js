@@ -272,7 +272,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 6,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선 y=4(x-3)²의 꼭짓점은 V(3,0)이고, 꼭짓점 오른쪽 가지는 증가한다.",
+    "solutionImageCaption": "꼭짓점 V(3,0)의 오른쪽 가지는 x>3에서 증가한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -606,7 +611,12 @@ window.questionBank = [
     "image": "assets/images/17_경북대도중_1학기_기말_중3_유사/q13-problem.svg",
     "imageAlt": "삼각형 ABO의 경계와 포물선. 넓이 답 비노출.",
     "imageCaption": "문제: 삼각형 ABO의 경계와 포물선. 넓이 답 비노출.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "OB=3, y축까지 높이 3인 삼각형 넓이 9/2.",
+    "solutionImageCaption": "해설: OB=3, y축까지 높이 3인 삼각형 넓이 9/2.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -700,7 +710,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "경계값 a=-1일 때 포물선이 원점을 지난다. 가능한 전체 범위는 a≤-1이다.",
+    "solutionImageCaption": "경계 사례 a=-1의 포물선은 원점을 지나며, 이 그림은 전체 조건 a≤-1의 경계를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -1127,7 +1142,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북대도중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q24-problem.plan.json",
+    "image": "assets/images/17_경북대도중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "아래로 열린 포물선과 x축 사이에 직사각형 ABCD가 그려져 있다. 직사각형의 밑변은 x축 위에 있고 위쪽 꼭짓점 A와 D는 포물선 위에 있다.",
+    "imageCaption": "포물선과 x축 사이의 직사각형 ABCD에서 위쪽 꼭짓점 A와 D가 포물선 위에 있다.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/17_경북대도중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "최대 둘레 20을 만드는 직사각형과 D(4,8).",
+    "solutionImageCaption": "해설: 최대 둘레 20을 만드는 직사각형과 D(4,8).",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북대도중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

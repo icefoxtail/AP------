@@ -502,7 +502,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "같은 방향으로 열리고 같은 폭을 가지는 두 포물선이 서로 다른 꼭짓점에 그려져 있다.",
+    "solutionImageCaption": "두 포물선의 폭과 열리는 방향은 같지만 꼭짓점 (0,-2), (2,0)은 다르다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -601,7 +606,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "예시 x=1에서 위쪽 곡선의 A는 (1,6), 아래쪽 곡선의 B는 (1,1)이며, 두 점의 수직 거리는 5이다.",
+    "solutionImageCaption": "한 예로 x=1에서 A(1,6), B(1,1)을 잡으면 두 포물선의 수직 간격은 5이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -740,7 +750,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선이 x축과 A(-1,0), B(7,0)에서 만나며 꼭짓점은 V(3,-16)이다.",
+    "solutionImageCaption": "축 x=3에서 두 x절편 -1, 7의 거리가 8이므로 k=-7이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -1091,7 +1106,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_경북영신중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/17_경북영신중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "처음 지면에 닿은 곳을 u=0으로 잡은 반등 포물선은 u=10에서 높이 60cm, u=20에서 최고 높이 80cm, u=40에서 다시 지면에 닿는다.",
+    "solutionImageCaption": "첫 번째 튀어 오른 지점에서의 수평거리 u=x-40을 쓰면 y=-u(u-40)/5, 최고점 (20,80)이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_경북영신중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

@@ -1079,10 +1079,14 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-007",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/18_연향중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_중간_중3_유사/q23-problem.plan.json",
     "solutionImage": "assets/images/18_연향중_2학기_중간_중3_유사/q23-solution.svg",
     "solutionImageAlt": "해설 그림: 18년 연향중 23번 해설 그림. 직각삼각형 BFH의 두 넓이 식으로 수선 FM 계산",
     "solutionImageCaption": "직각삼각형 BFH의 두 넓이 식으로 수선 FM 계산",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/18_연향중_2학기_중간_중3_유사/q23-problem.svg",
+    "imageAlt": "18년 연향중 23번 문제 그림. 한 변 6인 정육면체의 공간대각선 BH와 F에서 내린 수선 FM",
+    "imageCaption": "한 변 6인 정육면체의 공간대각선 BH와 F에서 내린 수선 FM",
+    "imageSize": "full"
   }
 ];

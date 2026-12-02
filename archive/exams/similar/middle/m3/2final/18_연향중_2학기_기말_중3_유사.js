@@ -332,7 +332,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 7,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/18_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/18_연향중_2학기_기말_중3_유사_plans/q07-problem.plan.json",
+    "solutionImage": "assets/images/18_연향중_2학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "고정점 O에서 연직 아래로 A, 오른쪽 아래로 B가 있고 OA와 OB는 각각 16센티미터이다. B에서 OA로 내린 수선의 발 H는 O와 A 사이에 있으며 각 AOB는 30도이다.",
+    "solutionImageCaption": "추의 30도 이동에서 수선 BH를 내리면 수직 높이 차는 AH=16−8√3 센티미터이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/18_연향중_2학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
