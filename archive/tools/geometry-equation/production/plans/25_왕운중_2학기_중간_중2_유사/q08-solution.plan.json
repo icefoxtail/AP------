@@ -1,0 +1,349 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-7"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "H",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "A",
+          "H"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "bPerp",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "B",
+          "l"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "cPerp",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "C",
+          "l"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "l",
+          "bPerp"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "l",
+          "cPerp"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [
+    "l"
+  ],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "sAD",
+      "refs": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rD",
+      "refs": [
+        "A",
+        "D",
+        "B"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rE",
+      "refs": [
+        "C",
+        "E",
+        "A"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "eLegs",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sAC"
+        ]
+      },
+      {
+        "id": "e7",
+        "count": 2,
+        "segments": [
+          "sAD",
+          "sCE"
+        ]
+      },
+      {
+        "id": "e9",
+        "count": 3,
+        "segments": [
+          "sAE",
+          "sBD"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBD",
+        "from": "B",
+        "to": "D",
+        "label": "9",
+        "style": "CURVE"
+      },
+      {
+        "id": "dCE",
+        "from": "C",
+        "to": "E",
+        "label": "7",
+        "style": "CURVE"
+      },
+      {
+        "id": "dDE",
+        "from": "D",
+        "to": "E",
+        "label": "16",
+        "style": "CURVE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 500
+  },
+  "caption": "RHA 합동으로 AD=CE=7, AE=BD=9이므로 DE=16이다.",
+  "accessibilityDescription": "직각이등변삼각형 ABC에서 A가 직각이고 AB=AC이다. A를 지나는 직선 l에 B와 C에서 내린 수선의 발이 D와 E다. BD=9, CE=7이며 RHA 합동으로 AD=7, AE=9가 되어 DE는 16이다.",
+  "sourceConditions": [
+    {
+      "id": "rightFeet",
+      "condition": "D와 E는 l 위의 수선의 발이다.",
+      "sourceQuote": "$\\angle ADB = \\angle CEA = 90^\\circ$",
+      "mappedTo": [
+        "rightAngles[1]",
+        "rightAngles[2]",
+        "mathPlan.nodes[7]",
+        "mathPlan.nodes[8]"
+      ]
+    },
+    {
+      "id": "isosceles",
+      "condition": "AB=AC이고 A는 직각이다.",
+      "sourceQuote": "$\\overline{AB} = \\overline{AC}$",
+      "mappedTo": [
+        "rightAngles[0]",
+        "planeMarks.equalLengths[0]"
+      ]
+    },
+    {
+      "id": "derived7",
+      "condition": "합동으로 AD=CE=7이다.",
+      "sourceQuote": "$\\overline{AD} = \\overline{CE} = 7$",
+      "mappedTo": [
+        "planeMarks.equalLengths[1]",
+        "planeMarks.dimensions[1]"
+      ]
+    },
+    {
+      "id": "derived9",
+      "condition": "합동으로 AE=BD=9이다.",
+      "sourceQuote": "$\\overline{AE} = \\overline{BD} = 9$",
+      "mappedTo": [
+        "planeMarks.equalLengths[2]",
+        "planeMarks.dimensions[0]"
+      ]
+    },
+    {
+      "id": "total16",
+      "condition": "DE=DA+AE=7+9=16이다.",
+      "sourceQuote": "7 + 9 = 16$ $\\therefore$ ⑤",
+      "mappedTo": "planeMarks.dimensions[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "합동인 두 직각삼각형 ABD와 CAE의 직각·등변 대응을 같은 눈금으로 보여 준다.",
+    "수선발의 순서 D-A-E와 AD=7, AE=9의 합으로 DE=16이 되는 길이 관계를 표시한다."
+  ]
+}

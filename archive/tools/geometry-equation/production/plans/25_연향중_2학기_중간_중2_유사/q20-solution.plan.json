@@ -1,0 +1,292 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "3741657387",
+              "denominator": "500000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "13"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-3741657387",
+              "denominator": "500000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "26"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "9533333333",
+              "denominator": "1000000000"
+            },
+            {
+              "kind": "rational",
+              "numerator": "5487764167",
+              "denominator": "1000000000"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "F",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sEB",
+      "refs": [
+        "E",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBF",
+      "refs": [
+        "B",
+        "F"
+      ]
+    },
+    {
+      "id": "sFD",
+      "refs": [
+        "F",
+        "D"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFC",
+      "refs": [
+        "F",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "beBf",
+        "count": 1,
+        "segments": [
+          "sEB",
+          "sBF"
+        ]
+      },
+      {
+        "id": "dfDc",
+        "count": 2,
+        "segments": [
+          "sFD",
+          "sCD"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "parallel",
+        "count": 1,
+        "segments": [
+          "sEB",
+          "sCD"
+        ]
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBE",
+        "from": "E",
+        "to": "B",
+        "label": "11",
+        "style": "CURVE"
+      },
+      {
+        "id": "dBF",
+        "from": "B",
+        "to": "F",
+        "label": "11",
+        "style": "CURVE"
+      },
+      {
+        "id": "dDF",
+        "from": "F",
+        "to": "D",
+        "label": "15",
+        "style": "CURVE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 480
+  },
+  "caption": "BE=BF와 평행선 각에서 DF=DC=15, 따라서 BD=26이다.",
+  "accessibilityDescription": "마름모의 BE=BF=11과 A-D 평행 B-C, E-F-C 일직선으로 삼각형 DFC가 이등변이 되어 DF=DC=15이고 BD=26이다.",
+  "sourceConditions": [
+    {
+      "id": "equal11",
+      "condition": "BE=BF이므로 두 밑각이 같다.",
+      "sourceQuote": "\\overline{BE} = \\overline{BF}$이므로",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "equal15",
+      "condition": "DFC는 이등변이며 DF=DC=15이다.",
+      "sourceQuote": "\\triangle DFC$는 이등변삼각형이고 $",
+      "mappedTo": "planeMarks.equalLengths[1]"
+    },
+    {
+      "id": "length",
+      "condition": "BF11과 FD15의 합으로 BD는 26이다.",
+      "sourceQuote": "\\overline{BD} = \\overline{BF} + \\",
+      "mappedTo": [
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "BE=BF와 DF=DC를 눈금 개수로 구별한다.",
+    "대각선 B-F-D가 11과 15로 분할되는 구조를 표시한다."
+  ]
+}

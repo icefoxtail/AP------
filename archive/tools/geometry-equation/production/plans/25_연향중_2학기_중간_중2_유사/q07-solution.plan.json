@@ -1,0 +1,309 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Y",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "8"
+            },
+            {
+              "kind": "integer",
+              "value": "-6"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "rayOX",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "X"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "rayOY",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "O",
+          "Y"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "perpA",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "P",
+          "rayOX"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "perpB",
+        "op": "PERPENDICULAR_THROUGH",
+        "inputs": [
+          "P",
+          "rayOY"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "rayOX",
+          "perpA"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "B",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "rayOY",
+          "perpB"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "X",
+    "Y",
+    "P",
+    "A",
+    "B"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sOX",
+      "refs": [
+        "O",
+        "X"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sOY",
+      "refs": [
+        "O",
+        "Y"
+      ],
+      "arrow": "END"
+    },
+    {
+      "id": "sOP",
+      "refs": [
+        "O",
+        "P"
+      ]
+    },
+    {
+      "id": "sPA",
+      "refs": [
+        "P",
+        "A"
+      ]
+    },
+    {
+      "id": "sPB",
+      "refs": [
+        "P",
+        "B"
+      ]
+    }
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "O",
+        "A",
+        "P"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rB",
+      "refs": [
+        "O",
+        "B",
+        "P"
+      ],
+      "factRole": "GIVEN"
+    }
+  ],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "aPOA",
+        "refs": [
+          "P",
+          "O",
+          "A"
+        ],
+        "value": 36.87,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aPOB",
+        "refs": [
+          "P",
+          "O",
+          "B"
+        ],
+        "value": 36.87,
+        "arcs": 1,
+        "equalGroup": 1,
+        "style": "ARC",
+        "noLabel": true,
+        "factRole": "GIVEN"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "ePA",
+        "count": 1,
+        "segments": [
+          "sPA",
+          "sPB"
+        ]
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 420
+  },
+  "caption": "각의 이등분선 위 P에서 양쪽 변에 내린 수선의 직각삼각형은 RHA 합동이다.",
+  "accessibilityDescription": "각 XOY를 OP가 이등분하고 P에서 OX, OY에 내린 수선의 발이 A, B이다. 두 직각 A와 B, 같은 예각 POA와 POB, 공통 빗변 OP에 의해 RHA 합동이며 PA와 PB의 길이가 같다.",
+  "sourceConditions": [
+    {
+      "id": "angle-bisector",
+      "condition": "OP는 각 XOY의 이등분선이다.",
+      "sourceQuote": "$\\angle POA = \\angle POB$",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "hypotenuse",
+      "condition": "두 직각삼각형의 빗변 OP는 공통이다.",
+      "sourceQuote": "빗변 $\\overline{OP}$는 공통",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "right",
+      "condition": "A와 B에서 두 직각을 표시한다.",
+      "sourceQuote": "$\\angle OAP = \\angle OBP = 90^\\circ$",
+      "mappedTo": [
+        "rightAngles[0]",
+        "rightAngles[1]"
+      ]
+    },
+    {
+      "id": "equalDist",
+      "condition": "RHA 합동으로 PA=PB이다.",
+      "sourceQuote": "$\\text{RHA}$ 합동이다.",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 각의 이등분선과 두 수선의 발을 직각 표시 두 개, 일치하는 예각 표시 두 개로 구분한다.",
+    "공통 빗변 OP와 RHA 합동에서 얻는 PA=PB를 같은 길이 눈금으로 보인다."
+  ]
+}
