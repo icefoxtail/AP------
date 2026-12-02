@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -8,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-3",
+          "4"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "3"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-3",
+          "4"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "아래로 2만큼 평행이동",
+  "accessibilityDescription": "두 직선의 기울기는 3이고 옮긴 직선은 (2,4),(-1,-5)를 지난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "평행이동",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "y = 3x + b$  \n점 $(2, 4)$를 대입하면 $4 "
+    },
+    {
+      "id": "c2",
+      "condition": "두 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "점 $(2, 4)$를 대입하면 $4 = 3(2) + b \\im"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선의 기울기는 3이고 옮긴 직선은 (2,4),(-1,-5)를 지난다."
+  ]
+}
