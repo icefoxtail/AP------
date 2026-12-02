@@ -188,7 +188,12 @@ window.questionBank = [
       "standardUnit": "이차곡선",
       "majorUnit": "이차곡선"
     },
-    "majorUnit": "이차곡선"
+    "majorUnit": "이차곡선",
+    "solutionImage": "assets/images/비상_기하_이차곡선_익힘책_고2/q5-solution.svg",
+    "solutionImageAlt": "포물선 y²=12x의 초점 F(3,0)를 지나고 A(12,12), B(3/4,-3)를 잇는 현 AB를 표시한다. 두 거리 AF=15, BF=15/4는 캡션에 정확히 제시한다.",
+    "solutionImageCaption": "초점을 지나는 현에서 AF=15, BF=15/4이므로 AF:BF=4:1인 배치",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_기하_이차곡선_익힘책_고2/q05-solution.plan.json"
   },
   {
     "id": 6,
@@ -527,7 +532,12 @@ window.questionBank = [
       "standardUnit": "이차곡선",
       "majorUnit": "이차곡선"
     },
-    "majorUnit": "이차곡선"
+    "majorUnit": "이차곡선",
+    "solutionImage": "assets/images/비상_기하_이차곡선_익힘책_고2/q14-solution.svg",
+    "solutionImageAlt": "쌍곡선 (x−1)²/9−(y+2)²/7=1은 중심 C(1,-2)에 있고 주축이 수평이다. 두 초점과 두 점근선이 표시되어 있다.",
+    "solutionImageCaption": "중심 (1,-2), 가로 주축의 쌍곡선과 두 점근선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_기하_이차곡선_익힘책_고2/q14-solution.plan.json"
   },
   {
     "id": 15,

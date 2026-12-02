@@ -307,7 +307,12 @@ window.questionBank = [
     "content": "함수 $y=\\log_{\\frac{1}{3}}(x+3)+k$의 그래프가 제$3$사분면을 지나지 않도록 하는 실수 $k$의 최솟값을 구하시오.",
     "choices": [],
     "answer": "$1$",
-    "solution": "$y=\\log_{\\frac{1}{3}}(x+3)+k$의 점근선은 직선 $x=-3$이고, 밑이 $\\frac{1}{3}$이므로 $x$가 증가하면 $y$는 감소한다.\n$y$절편은 $x=0$일 때 $\\log_{\\frac{1}{3}}3+k=k-1$이다. $-3<x<0$에서 $y>k-1$이므로 $k-1\\ge 0$이면 $x<0$인 부분에서 $y>0$이어서 제$3$사분면을 지나지 않고, $k-1<0$이면 $x=0$ 근처에서 $x<0,\\ y<0$인 점이 생겨 제$3$사분면을 지난다.\n따라서 $k\\ge 1$이고 $k$의 최솟값은 $1$이다."
+    "solution": "$y=\\log_{\\frac{1}{3}}(x+3)+k$의 점근선은 직선 $x=-3$이고, 밑이 $\\frac{1}{3}$이므로 $x$가 증가하면 $y$는 감소한다.\n$y$절편은 $x=0$일 때 $\\log_{\\frac{1}{3}}3+k=k-1$이다. $-3<x<0$에서 $y>k-1$이므로 $k-1\\ge 0$이면 $x<0$인 부분에서 $y>0$이어서 제$3$사분면을 지나지 않고, $k-1<0$이면 $x=0$ 근처에서 $x<0,\\ y<0$인 점이 생겨 제$3$사분면을 지난다.\n따라서 $k\\ge 1$이고 $k$의 최솟값은 $1$이다.",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_중단원학습점검_고2/q11-solution.svg",
+    "solutionImageAlt": "수직 점근선 x=-3 오른쪽에서 시작해 오른쪽 아래로 감소하는 로그함수가 원점을 지나며 제3사분면은 글자로 표시하지만 채우지 않는다. x가 음수인 곡선 부분은 x축 위에 있다.",
+    "solutionImageCaption": "경계값 k=1의 대표 그래프. 감소 로그곡선이 원점 (0,0)을 지나며 -3<x<0에서는 x축 위쪽에 있다. k≥1이면 곡선이 제3사분면에 닿지 않는다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_지수함수와로그함수_중단원학습점검_고2/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -335,7 +340,12 @@ window.questionBank = [
     "content": "다음 그림과 같이 두 함수 $y=\\log_2 x$, $y=\\log_8 x$의 그래프와 직선 $x=k$가 만나는 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라고 할 때, $\\overline{\\mathrm{AB}}=\\frac{4}{3}$이다. 이때 실수 $k$의 값을 구하시오. (단, $k>1$)\n<img src=\"q12.png\" />",
     "choices": [],
     "answer": "$4$",
-    "solution": "점 $\\mathrm{A}$는 $y=\\log_2 x$ 위의 점이므로 $\\mathrm{A}(k,\\ \\log_2 k)$이고, 점 $\\mathrm{B}$는 $y=\\log_8 x$ 위의 점이므로 $\\mathrm{B}(k,\\ \\log_8 k)$이다. $\\log_8 k=\\frac{1}{3}\\log_2 k$이므로\n$$\\overline{\\mathrm{AB}}=\\log_2 k-\\frac{1}{3}\\log_2 k=\\frac{2}{3}\\log_2 k=\\frac{4}{3}$$\n에서 $\\log_2 k=2$이므로 $k=4$ ($k>1$을 만족시킨다.)"
+    "solution": "점 $\\mathrm{A}$는 $y=\\log_2 x$ 위의 점이므로 $\\mathrm{A}(k,\\ \\log_2 k)$이고, 점 $\\mathrm{B}$는 $y=\\log_8 x$ 위의 점이므로 $\\mathrm{B}(k,\\ \\log_8 k)$이다. $\\log_8 k=\\frac{1}{3}\\log_2 k$이므로\n$$\\overline{\\mathrm{AB}}=\\log_2 k-\\frac{1}{3}\\log_2 k=\\frac{2}{3}\\log_2 k=\\frac{4}{3}$$\n에서 $\\log_2 k=2$이므로 $k=4$ ($k>1$을 만족시킨다.)",
+    "solutionImage": "assets/images/비상_대수_지수함수와로그함수_중단원학습점검_고2/q12-solution.svg",
+    "solutionImageAlt": "같은 두 로그함수와 수직선 x=4, 교점 A(4,2), B(4,2/3)를 표시한다. 둘을 잇는 세로 선분 위에는 정확한 길이 4/3이 붙어 있다. 면 채움 없음.",
+    "solutionImageCaption": "AB=log₂k−log₈k=(2/3)log₂k=4/3이므로 log₂k=2, k=4. 교점 A(4,2), B(4,2/3)의 실제 간격 4/3을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/비상_대수_지수함수와로그함수_중단원학습점검_고2/q12-solution.plan.json"
   },
   {
     "id": 13,
