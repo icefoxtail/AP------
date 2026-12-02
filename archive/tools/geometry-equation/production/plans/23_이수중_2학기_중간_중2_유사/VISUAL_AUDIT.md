@@ -29,7 +29,7 @@
 | 19 | KEEP | EXEMPT — AD:AB=8:12=2:3, DE:BC=10:15; ④ |
 | 20 | KEEP | EXEMPT — 중선 여섯 등넓이 삼각형, 꼭짓점 등거리는 외심; ⑤ |
 | 21 | KEEP | PLAN_REVIEW — ∠BOC=2∠A=148°, ∠BIC=90°+A/2=127°; 외심·내심 S 비교 후보 |
-| 22 | KEEP | PLAN_REVIEW — △ADE≡△CDE(SAS), ∠DCE=24°, 외각 ∠BEC=69°; 합동·외각 S 후보 |
+| 22 | KEEP | PLAN_WRITTEN — `q22-solution.plan.json` (공식 lint/출력 NOT_RUN), △ADE≡△CDE(SAS), ∠DCE=24°, 외각 ∠BEC=69° |
 | 23 | KEEP | PLAN_REVIEW — 12h=84 ⇒ h=7, ED=BF=4, EBFD 평행사변형 넓이28; 면적 S 후보 |
 | 24 | KEEP | EXEMPT — AB²=BD·BC, 144=9BC ⇒ BC=16, CD=7 |
 
@@ -48,3 +48,10 @@
 - 신규 `plan.json` 0개: 로컬 저장소가 없고 앞서 정책상 거부된 부분 체크아웃을 재시도/우회하지 않으므로 공식 shallow/full lint·비렌더 Node 테스트를 실증할 수 없다. 불확실한 plan을 검증된 것처럼 생산 파일로 올리지 않는다.
 - `sourceQuote` 12~40자, `sourceConditions.mappedTo`의 실제 JSON 경로, `newVisualInformation`은 **후속 제작 시 검사 필요 / 현재 N/A**. 공식 shallow/full lint·수학 자동검사·XML 파서/신규 정적 패리티·git diff 및 cached diff 모두 **NOT_RUN**.
 - 기존 JS·SVG·PNG·메타·4-slot·레거시 `_plans`, Draft #4014·#3964, #956 EVIDENCE_DEBT 및 타 작업 보존. 엔진 변경, 렌더·복구, PNG/SVG 생성, JS 이미지 연결, 학생 화면·모바일·A4·인쇄·배포 검증 전부 **NOT_RUN**.
+
+### 2026-12-02 후속 — q22-S PLAN_WRITTEN (Draft)
+
+- 실제 production JSON 1개 추가: `q22-solution.plan.json`, commit `9cc50539557f1acb7a85a91cc29773f86e35d4d5`, Git blob `d3a27f01d23ea27ea0eab747dfa3216a16f6c16b`, 원격 내용 exact. 현행 JS main/초안 blob `5a936401f736cfc735e9d45fb5cc812cf2a08e09` 일치. 현행 AUTHOR_GUIDE `20ffcaf22119e78134ba6cd307d3a0351afd8637` §3-8 기반.
+- 대표 정사각형 A(0,10), B(0,0), C(10,0), D(10,10); POLAR_POINT/LINE_THROUGH/LINE_INTERSECTION으로 E를 계산하도록 선언. 독립 계산 E=(6.919320175...,6.919320175...), AD=CD=10, B-E-D 순서, ∠DAE=∠DCE=24°, ∠ADE=∠CDE=45°, ∠BEC=69°. 각 5/5 수치 일치, sourceQuote 6/6 연속 인용 12~40자, mappedTo 17/17 실재. 공식 엔진의 해당 연산 실행이나 출력 패리티 PASS를 주장하지 않는다.
+- 이수중 기존 PLAN_REVIEW 4축 중 1개 작성, 미작성 q04-S/q21-S/q23-S 3축. 왕운중 4축은 그대로, q15 P/S CONTENT_CONFLICT_SOURCE OPEN 유지. #4017 기존 mergeable=false, main 253커밋 전진 비교 응답 300파일 한도 때문에 충돌 전수 판정 미완료. 정상 PR 전환/병합 금지.
+- 허용된 완전 Git 체크아웃 없음, 과거 거절·취소 복원 재시도·우회 없음. 공식 shallow/full lint, 비렌더 테스트, 정규 Git diff, DRAWN_FEATURE_PARITY, 렌더·SVG/PNG 생성·JS 연결·화면·인쇄·배포 NOT_RUN. 기존 자산과 JS 및 타 Draft 보존.
