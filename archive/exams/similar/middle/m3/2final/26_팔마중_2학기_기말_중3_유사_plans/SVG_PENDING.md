@@ -33,3 +33,5 @@
 - 24-solution: q24-solution.plan.json — LINT_NOT_RUN / RENDER_NOT_RUN / ASSET_NOT_CONNECTED
 
 q03 교차원 SELECT_POINT 분기, q08 할선 교점, q15 점도표, q18~24 산점도 계약 및 시각 검수 우선. 문제용 SVG에 해답/파생 각도 노출 금지. 실제 SVG 생성과 main 병합은 이 브랜치 제작 작업에서 금지.
+
+후속 수정: q03-S/q04-S/q06-P/q08-S/q11-S/q22-S 수정. Chromium 실행 파일은 로컬에 존재하나 저장소 체크아웃 및 공식 엔진/글꼴 의존성 미확보(DNS 미해결). LINT_NOT_RUN / RENDER_NOT_RUN / ASSET_NOT_CONNECTED 유지. 다음 작업자는 plan-lint.cjs 공식 CLI와 render-plan.mjs로 실검증.

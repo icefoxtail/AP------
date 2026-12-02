@@ -201,30 +201,9 @@
       ]
     },
     {
-      "id": "sOA",
+      "id": "sAC",
       "refs": [
-        "O",
-        "A"
-      ]
-    },
-    {
-      "id": "sOB",
-      "refs": [
-        "O",
-        "B"
-      ]
-    },
-    {
-      "id": "sOD",
-      "refs": [
-        "O",
-        "D"
-      ]
-    },
-    {
-      "id": "sOC",
-      "refs": [
-        "O",
+        "A",
         "C"
       ]
     }
@@ -236,26 +215,14 @@
   "planeMarks": {
     "angles": [
       {
-        "id": "m1",
-        "refs": [
-          "A",
-          "O",
-          "C"
-        ],
-        "value": 120,
-        "label": "120",
-        "arcs": 1,
-        "factRole": "DERIVED_INTERMEDIATE"
-      },
-      {
         "id": "m2",
         "refs": [
-          "B",
-          "O",
-          "D"
+          "A",
+          "C",
+          "P"
         ],
-        "value": 72,
-        "label": "72",
+        "value": 66,
+        "label": "66",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
       }
@@ -311,8 +278,8 @@
       }
     ]
   },
-  "caption": "두 할선에 대응하는 중심각",
-  "accessibilityDescription": "두 할선에 대응하는 중심각",
+  "caption": "현 AC를 그어 만든 삼각형 PAC의 내각",
+  "accessibilityDescription": "현 AC와 두 할선으로 만든 삼각형에서 A는 직각이고 C의 각은 66도이다.",
   "sourceQuote": "원의 둘레는 $2\\pi\\times15=30\\pi\\,\\mat",
   "sourceConditions": [
     {
@@ -326,6 +293,20 @@
     }
   ],
   "newVisualInformation": [
-    "먼 호와 가까운 호의 중심각 차를 비교"
-  ]
+    "복원한 호 BD와 현 AC를 통해 삼각형 PAC의 내각 합을 사용한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "P",
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "hiddenPointNames": [
+    "O"
+  ],
+  "hiddenPointStyle": "NONE"
 }

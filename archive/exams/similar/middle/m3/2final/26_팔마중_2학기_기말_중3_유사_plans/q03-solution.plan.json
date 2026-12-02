@@ -408,11 +408,11 @@
         "id": "m3",
         "refs": [
           "P",
-          "Q",
+          "D",
           "C"
         ],
-        "value": 100,
-        "label": "100",
+        "value": 80,
+        "label": "80",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -420,11 +420,11 @@
         "id": "m4",
         "refs": [
           "D",
-          "P",
+          "C",
           "Q"
         ],
-        "value": 75,
-        "label": "75",
+        "value": 105,
+        "label": "105",
         "arcs": 1,
         "factRole": "DERIVED_INTERMEDIATE"
       }
@@ -435,8 +435,8 @@
     "R"
   ],
   "hiddenPointStyle": "NONE",
-  "caption": "내접사각형의 대각과 직선 위의 각",
-  "accessibilityDescription": "내접사각형의 대각과 직선 위의 각",
+  "caption": "두 내접사각형에서 대각과 일직선으로 얻는 각",
+  "accessibilityDescription": "공통현 PQ 양 끝과 두 번째 원의 D, C에서 대응하는 각을 확인한다.",
   "sourceQuote": "첫째 원의 내접사각형에서 마주 보는 두 각의 합은 $180",
   "sourceConditions": [
     {
@@ -449,6 +449,6 @@
     }
   ],
   "newVisualInformation": [
-    "공통현 양 끝에서 보각이 바뀌는 관계"
+    "공통현의 양 끝에서 구한 각과 둘째 원의 두 목표 각을 대응시킨다."
   ]
 }

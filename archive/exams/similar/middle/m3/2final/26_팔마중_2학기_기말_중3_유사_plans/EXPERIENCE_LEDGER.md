@@ -31,3 +31,6 @@
 
 원본 난도와 메타는 후보, 별도 의미 QA/ACTIVE parent binding NOT_RUN. Q7 대칭·Q16 항등식·Q24 조건부 비율 CC/COND/Integration 등록부 대조 필요. 임시 4칸은 실제 사전 ID·발문/해설 인용에 연결했으나 전문 검수·UID 발급·정식 검증 NOT_RUN. 4SLOT_DRAFT.json은 공용 compact가 아니다.
 정답 목표 seed 26_팔마중_2학기_기말_중3_유사 / lock 없음. 공식 소스 V8 target/judge 이전 판본 exit 0; native CLI NOT_RUN. 최종 판본 재판정 필요.
+
+## 2026-12-02 후속 교정
+- q02 TPL COMPOSITE(호·중심각 관계 결합), q08 원주각 및 삼각형 내각합 유도, q09 중앙값 평행이동으로 원본 L3 대푯값 유지, q11 전체 도수 복원 후 중앙값 3.5점(원본 L3 유지, RPM M3-RPM-081 / TPL_DIRECT), q22 총점 표기, q23 소문항 전체 답안 명시. 객관식 번호 열 유지. JS blob a12c30b1b4e22d1d6b998a1f4e29af0a3328c90d.

@@ -1,4 +1,4 @@
-// DRAFT_SINGLE_MODEL / PLAN_ONLY — official native validation, active registry and UID binding NOT_RUN.
+// DRAFT_SINGLE_MODEL / PLAN_ONLY — native engine rendering and independent approval pending.
 window.examTitle = "26_팔마중_2학기_기말_중3_유사";
 window.examDisplayTitle = "26년 팔마중 중3 2학기 기말 유사문제";
 window.questionBank = [
@@ -75,7 +75,7 @@ window.questionBank = [
     "subUnitClassificationDepth": "complete_candidate",
     "rpmPrimaryRecordId": "M3-RPM-080",
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
-    "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+    "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
     "difficultyBucket": 3,
     "primaryMethod": "호 길이 비례로 인접 중심각 합",
     "decisiveStep": "60×(1+6/4)=150",
@@ -336,7 +336,7 @@ window.questionBank = [
       "$48^\\circ$"
     ],
     "answer": "①",
-    "solution": "원의 둘레는 $2\\pi\\times15=30\\pi\\,\\mathrm{cm}$입니다.\n네 호의 길이의 합이 원의 둘레이므로\n호 $BD$의 길이는 $30\\pi-5\\pi-9\\pi-10\\pi=6\\pi\\,\\mathrm{cm}$입니다.\n두 할선 사이의 각은 먼 쪽 호와 가까운 쪽 호에 대응하는 중심각 차의 절반입니다.\n두 호의 길이 차는 $10\\pi-6\\pi=4\\pi\\,\\mathrm{cm}$입니다.\n이에 대응하는 중심각의 차는 $360^\\circ\\times\\dfrac{4\\pi}{30\\pi}=48^\\circ$입니다.\n따라서 $\\angle BPD=48^\\circ\\div2=24^\\circ$입니다.\n따라서 정답은 ①입니다.",
+    "solution": "원의 둘레는 $2\\pi\\times15=30\\pi\\,\\mathrm{cm}$입니다.\n네 호의 길이의 합이 원의 둘레이므로\n호 $BD$의 길이는 $30\\pi-5\\pi-9\\pi-10\\pi=6\\pi\\,\\mathrm{cm}$입니다.\n현 $AC$를 그어 삼각형 $PAC$를 생각합니다.\n$\\angle PAC=\\angle BAC$가 바라보는 호 $BDC$의 길이는 $6\\pi+9\\pi=15\\pi\\,\\mathrm{cm}$입니다.\n원 둘레의 절반이므로 $\\angle PAC=90^\\circ$입니다.\n$\\angle ACP=\\angle ACD$가 바라보는 호 $ABD$의 길이는 $5\\pi+6\\pi=11\\pi\\,\\mathrm{cm}$입니다.\n$\\angle ACP=180^\\circ\\times\\dfrac{11\\pi}{30\\pi}=66^\\circ$입니다.\n삼각형 $PAC$의 내각의 합을 이용하면\n$\\angle BPD=180^\\circ-90^\\circ-66^\\circ=24^\\circ$입니다.\n따라서 정답은 ①입니다.",
     "questionType": "객관식",
     "standardCourse": "중3 수학",
     "standardUnitKey": "M3-06",
@@ -353,8 +353,8 @@ window.questionBank = [
     "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
     "templateKey": "TPL_CIRCLE_ANGLE_COMPOSITE",
     "difficultyBucket": 5,
-    "primaryMethod": "두 할선의 외부 교각과 호의 차",
-    "decisiveStep": "(10−6)×360/30/2=24",
+    "primaryMethod": "호 길이의 합, 반원 원주각과 삼각형 내각 합",
+    "decisiveStep": "BD=6π; PAC=90°, ACP=66°; 180−90−66=24",
     "score": 5,
     "points": 5,
     "layoutTag": "grid",
@@ -379,10 +379,10 @@ window.questionBank = [
       "최빈값은 반드시 하나만 존재한다.",
       "평균은 언제나 자료에 들어 있는 변량이다.",
       "분산은 음수가 될 수 있다.",
-      "모든 변량에 같은 수를 더해도 각 변량의 편차는 변하지 않는다."
+      "모든 변량에 같은 수를 더하면 중앙값도 그만큼 커진다."
     ],
     "answer": "⑤",
-    "solution": "자료의 개수가 짝수이면 중앙값은 가운데 두 값의 평균이므로 자료에 없는 값일 수도 있습니다.\n가장 많이 나타나는 값이 여럿이면 최빈값도 여럿일 수 있습니다.\n평균도 자료에 있는 변량일 필요는 없습니다.\n분산은 편차의 제곱의 평균이므로 음수가 될 수 없습니다.\n모든 변량에 같은 수를 더하면 평균도 그만큼 커집니다.\n따라서 변량에서 평균을 뺀 편차는 그대로입니다.\n따라서 정답은 ⑤입니다.",
+    "solution": "자료의 개수가 짝수이면 중앙값은 가운데 두 값의 평균이므로 자료에 없는 값일 수도 있습니다.\n가장 많이 나타나는 값이 여럿이면 최빈값도 여럿일 수 있습니다.\n평균도 자료에 있는 변량일 필요는 없습니다.\n분산은 편차의 제곱의 평균이므로 음수가 될 수 없습니다.\n모든 변량에 같은 수를 더하면 크기순으로 놓인 순서는 그대로입니다.\n가운데 값(또는 가운데 두 값의 평균)도 그만큼 커지므로 중앙값도 같은 수만큼 커집니다.\n따라서 정답은 ⑤입니다.",
     "questionType": "객관식",
     "standardCourse": "중3 수학",
     "standardUnitKey": "M3-07",
@@ -400,7 +400,7 @@ window.questionBank = [
     "templateKey": "TPL_M3_STATISTICS_CONCEPTS_TRUE_FALSE_DEFINITION",
     "difficultyBucket": 2,
     "primaryMethod": "통계량 정의의 참거짓",
-    "decisiveStep": "편차=(x+c)−(m+c)=x−m",
+    "decisiveStep": "전체 자료 평행이동 시 중앙값도 같은 양만큼 이동",
     "score": 3,
     "points": 3,
     "layoutTag": "grid",
@@ -462,16 +462,16 @@ window.questionBank = [
   {
     "id": 11,
     "sourceQid": 11,
-    "content": "학생 $12$명이 선택한 만족도 점수의 도수표가 다음과 같다. 중앙값이 $3.5$점일 때, $a$의 값은? [4점]\n\n| 점수(점) | $1$ | $2$ | $3$ | $4$ | $5$ |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| 도수(명) | $1$ | $1$ | $a$ | $2$ | $8-a$ |",
+    "content": "학생 $12$명이 선택한 만족도 점수의 도수표가 다음과 같다. 이 자료의 중앙값은? [4점]\n\n| 점수(점) | $1$ | $2$ | $3$ | $4$ | $5$ |\n| :---: | :---: | :---: | :---: | :---: | :---: |\n| 도수(명) | $1$ | $1$ | $a$ | $2$ | $4$ |",
     "choices": [
-      "$0$",
-      "$1$",
+      "$1.5$",
       "$2$",
+      "$2.5$",
       "$3$",
-      "$4$"
+      "$3.5$"
     ],
     "answer": "⑤",
-    "solution": "자료가 $12$개이므로 중앙값은 작은 쪽에서 여섯 번째와 일곱 번째 점수의 평균입니다.\n$1,2$점인 학생은 두 명뿐입니다.\n중앙값이 $3.5$가 되려면 가운데 두 점수가 각각 $3$점과 $4$점이어야 합니다.\n따라서 $3$점 이하의 학생이 정확히 여섯 명입니다.\n$1+1+a=6$이므로 $a=4$입니다.\n따라서 정답은 ⑤입니다.",
+    "solution": "도수의 합은 전체 학생 수와 같습니다.\n$1+1+a+2+4=12$\n따라서 $a=4$입니다.\n자료가 $12$개이므로 중앙값은 작은 쪽에서 여섯 번째와 일곱 번째 값의 평균입니다.\n$3$점 이하인 학생은 $1+1+4=6$명입니다.\n$4$점인 학생은 두 명이므로 일곱 번째 값은 $4$점입니다.\n따라서 여섯 번째 값은 $3$점, 일곱 번째 값은 $4$점입니다.\n중앙값은 $\\dfrac{3+4}{2}=3.5$점입니다.\n따라서 정답은 ⑤입니다.",
     "questionType": "객관식",
     "standardCourse": "중3 수학",
     "standardUnitKey": "M3-07",
@@ -484,12 +484,12 @@ window.questionBank = [
     "conceptClusterKey": "STATISTICS_REPRESENTATIVE",
     "subUnitConfidence": "candidate_evidence",
     "subUnitClassificationDepth": "complete_candidate",
-    "rpmPrimaryRecordId": "M3-RPM-081-S2P-76AF",
+    "rpmPrimaryRecordId": "M3-RPM-081",
     "problemTypeKey": "PT_M3_CENTRAL_TENDENCY_MEDIAN_MODE",
-    "templateKey": "TPL_M3_CALCULATE_MEDIAN_AND_MODE_OF_DISCRETE_DATA",
+    "templateKey": "TPL_M3_CENTRAL_TENDENCY_MEDIAN_MODE_DIRECT",
     "difficultyBucket": 2,
-    "primaryMethod": "도수표 누적 순위의 중앙값",
-    "decisiveStep": "1+1+a=6",
+    "primaryMethod": "도수 합 복원 후 누적 순위로 중앙값 계산",
+    "decisiveStep": "a=4; 6번째 3, 7번째 4; 중앙값 3.5",
     "score": 4,
     "points": 4,
     "layoutTag": "grid",
@@ -951,7 +951,7 @@ window.questionBank = [
   {
     "id": 22,
     "sourceQid": 22,
-    "content": "[서술형2] 여섯 학생의 기록은 $8,12,7,9,14,10$이다.\n(1) 자료의 평균을 구하는 과정을 서술하시오. [2점]\n(2) 이 자료에서 가장 작은 변량의 편차를 구하는 과정을 서술하시오. [2점]",
+    "content": "[서술형2] 여섯 학생의 기록은 $8,12,7,9,14,10$이다. [4점, 부분점수 있음]\n(1) 자료의 평균을 구하는 과정을 서술하시오. [2점]\n(2) 이 자료에서 가장 작은 변량의 편차를 구하는 과정을 서술하시오. [2점]",
     "choices": [],
     "answer": "(1) $10$ (2) $-3$",
     "solution": "(1) 변량의 합은 $8+12+7+9+14+10=60$입니다.\n변량이 $6$개이므로 평균은 $60\\div6=10$입니다.\n(2) 가장 작은 변량은 $7$입니다.\n편차는 변량에서 평균을 뺀 값입니다.\n따라서 구하는 편차는 $7-10=-3$입니다.",
@@ -992,7 +992,7 @@ window.questionBank = [
     "sourceQid": 23,
     "content": "[서술형3] 자료 $6,a,b,c$의 평균이 $6$, 분산이 $6$이다. 변량 $6$ 하나를 빼고 대신 $4$와 $8$을 추가하여 다섯 변량 $4,8,a,b,c$를 만들었다. 다음을 포함하여 새 자료의 분산을 구하는 과정을 서술하시오. [8점, 부분점수 있음]\n(1) $a+b+c$와 $(a-6)^2+(b-6)^2+(c-6)^2$의 값\n(2) 새 자료의 평균\n(3) 새 자료의 분산",
     "choices": [],
-    "answer": "$\\dfrac{32}{5}$",
+    "answer": "(1) $18$, $24$ (2) $6$ (3) $\\dfrac{32}{5}$",
     "solution": "기존 자료는 변량이 네 개이고 평균이 $6$이므로 $6+a+b+c=24$입니다.\n따라서 $a+b+c=18$입니다.\n분산이 $6$이므로 기존 편차 제곱의 합은 $4\\times6=24$입니다.\n변량 $6$의 편차는 $0$이므로 $(a-6)^2+(b-6)^2+(c-6)^2=24$입니다.\n새 자료의 합은 $4+8+18=30$입니다.\n변량이 다섯 개이므로 새 평균은 $30\\div5=6$입니다.\n새 편차 제곱의 합은 $(4-6)^2+(8-6)^2+24=32$입니다.\n따라서 새 자료의 분산은 $\\dfrac{32}{5}$입니다.",
     "questionType": "서술형",
     "standardCourse": "중3 수학",

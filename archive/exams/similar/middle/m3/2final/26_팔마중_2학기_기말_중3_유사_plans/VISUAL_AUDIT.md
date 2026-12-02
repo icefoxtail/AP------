@@ -30,3 +30,6 @@ PLAN_ONLY / 공식 lint NOT_RUN / RENDER_NOT_RUN. 모든 발문은 독립 텍스
 |24|BENEFICIAL: 30개 자료와 각 열의 분포를 나타냄|BENEFICIAL: 분모 y≥6과 분자 x≥6 및 y≥6의 교집합|
 
 집계: {"BENEFICIAL":31,"EXEMPT":17}
+
+## 후속 교정
+q03-S 목표 각 2개 직접 표식, q04-S 공통 호 BC 강조, q06-P 파생 현 길이 눈금 제거, q08-S 현 AC와 삼각형 PAC의 직각/66도 표식으로 해설과 동기화, q11-S 누적 도수/중앙값 해석 갱신. 분모 48축/31 plan 유지. 공식 렌더 미실행.
