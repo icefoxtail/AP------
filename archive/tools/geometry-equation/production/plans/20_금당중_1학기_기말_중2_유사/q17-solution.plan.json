@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -7,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-3",
+          "3/2"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "3x-2y=6"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "3"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "3x-y=6"
+      },
+      {
+        "id": "f3",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "GREEN",
+        "label": "x+y=4"
+      },
+      {
+        "id": "f4",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "ROSE",
+        "label": "x-y=2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P2",
+          "x": "3",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "①의 해 (2,0)과 ②의 해 (3,1)는 다르다. ③~⑤도 ②와 같은 해이다.",
+  "accessibilityDescription": "①과 ②의 직선 쌍을 대표로 비교하여 서로 다른 두 교점을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "①의 두 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "(3x-2y)-(3x-y) = 6-6 \\implies -y = 0"
+    },
+    {
+      "id": "c2",
+      "condition": "②의 두 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "(x+y)+(x-y) = 4+2 \\implies 2x = 6 \\i"
+    },
+    {
+      "id": "c3",
+      "condition": "① 교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "(2, 0)  \n\\\\ \\text{② } &(x+y)+(x-y) ="
+    },
+    {
+      "id": "c4",
+      "condition": "② 교점",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "(3, 1)  \n\\\\ \\text{③ } &3y + 2y = 5 \\"
+    }
+  ],
+  "newVisualInformation": [
+    "①과 ②의 직선 쌍을 대표로 비교하여 서로 다른 두 교점을 보여 준다."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "1",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "59/4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "y의 범위",
+        "hideSetLabel": true
+      }
+    ],
+    "axisVariable": false
+  },
+  "caption": "y는 자연수이므로 1부터 14까지 가능하고 각각에 대응하는 x가 하나씩 정해진다.",
+  "accessibilityDescription": "1부터 59/4까지의 범위 안에 놓인 정수점 14개.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "y의 상한",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "y &\\le 14.75  \n\\end{aligned}\n$$\n\n  \n"
+    },
+    {
+      "id": "c2",
+      "condition": "자연수 후보",
+      "mappedTo": "numberLine.rows[0].integerPoints",
+      "sourceQuote": "$y = 1, 2, 3, \\dots, 14$의 $14$개이고, 각"
+    }
+  ],
+  "newVisualInformation": [
+    "1부터 59/4까지의 범위 안에 놓인 정수점 14개."
+  ]
+}

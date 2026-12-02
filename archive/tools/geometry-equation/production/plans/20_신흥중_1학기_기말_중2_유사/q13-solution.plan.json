@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -3,
+      16
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "14",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=14-3x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "11",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P2",
+          "x": "2",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P3",
+          "x": "3",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "P4",
+          "x": "4",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "보조 직선 위에서 x,y가 모두 자연수인 점은 네 개뿐이다.",
+  "accessibilityDescription": "직선 위의 자연수 해 (1,11), (2,8), (3,5), (4,2).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "방정식의 관계",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = 14 - 3x$이므로 자연수 $x = 1, 2, 3, \\"
+    },
+    {
+      "id": "c2",
+      "condition": "첫째 자연수 해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "(1, 11)  \n\\\\ x=2 &\\implies y = 14 - "
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 자연수 해",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "(2, 8)  \n\\\\ x=3 &\\implies y = 14 - 9"
+    },
+    {
+      "id": "c4",
+      "condition": "셋째 자연수 해",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "(3, 5)  \n\\\\ x=4 &\\implies y = 14 - 1"
+    },
+    {
+      "id": "c5",
+      "condition": "넷째 자연수 해",
+      "mappedTo": "graphPlan.overlays.points[3]",
+      "sourceQuote": "(4, 2)  \n\\\\ x=5 &\\implies y = 14 - 1"
+    }
+  ],
+  "newVisualInformation": [
+    "직선 위의 자연수 해 (1,11), (2,8), (3,5), (4,2)."
+  ]
+}
