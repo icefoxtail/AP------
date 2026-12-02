@@ -190,11 +190,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_풍덕중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_중간_중3_유사/q04-problem.plan.json",
     "solutionImage": "assets/images/22_풍덕중_2학기_중간_중3_유사/q04-solution.svg",
     "solutionImageAlt": "해설 그림: 직각삼각형 ABC에서 ∠A=45°이고 BC=7이다.",
     "solutionImageCaption": "풍덕중 4번 해설: 직각삼각형 ABC에서 ∠A=45°이고 BC=7이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_풍덕중_2학기_중간_중3_유사/q4-problem.svg",
+    "imageAlt": "직각삼각형 ABC에서 B=90°, A=45°, AB=x, AC=y, BC=7이다.",
+    "imageCaption": "직각삼각형 ABC에서 B=90°, A=45°, AB=x, AC=y, BC=7이다.",
+    "imageSize": "full"
   },
   {
     "id": 5,
@@ -553,11 +557,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_풍덕중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_중간_중3_유사/q11-problem.plan.json",
     "solutionImage": "assets/images/22_풍덕중_2학기_중간_중3_유사/q11-solution.svg",
     "solutionImageAlt": "해설 그림: 직각삼각형 ABC에서 ∠A=30°이고 CD는 ∠C의 이등분선이다.",
     "solutionImageCaption": "풍덕중 11번 해설: 직각삼각형 ABC에서 ∠A=30°이고 CD는 ∠C의 이등분선이다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_풍덕중_2학기_중간_중3_유사/q11-problem.svg",
+    "imageAlt": "직각삼각형 ABC에서 ∠A=30°이고 CD는 ∠C의 이등분선이다.",
+    "imageCaption": "풍덕중 11번 문제: 직각삼각형 ABC에서 ∠A=30°이고 CD는 ∠C의 이등분선이다.",
+    "imageSize": "full"
   },
   {
     "id": 12,
@@ -860,11 +868,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/22_풍덕중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/22_풍덕중_2학기_중간_중3_유사/q17-problem.plan.json",
     "solutionImage": "assets/images/22_풍덕중_2학기_중간_중3_유사/q17-solution.svg",
     "solutionImageAlt": "해설 그림: 직각삼각형 ABC의 AC 위 D에서 AB에 수선을 내린 발 E를 표시한다.",
     "solutionImageCaption": "풍덕중 17번 해설: 직각삼각형 ABC의 AC 위 D에서 AB에 수선을 내린 발 E를 표시한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/22_풍덕중_2학기_중간_중3_유사/q17-problem.svg",
+    "imageAlt": "직각삼각형 ABC의 AC 위 D에서 AB에 수선을 내린 발 E를 표시한다.",
+    "imageCaption": "풍덕중 17번 문제: 직각삼각형 ABC의 AC 위 D에서 AB에 수선을 내린 발 E를 표시한다.",
+    "imageSize": "full"
   },
   {
     "id": 18,
