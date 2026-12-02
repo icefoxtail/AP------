@@ -1,0 +1,103 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 범위",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "3",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "첫째 후보",
+        "within": 1,
+        "band": false,
+        "points": [
+          {
+            "id": "A",
+            "value": "-10",
+            "hideName": true
+          },
+          {
+            "id": "B",
+            "value": "5",
+            "hideName": true
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 범위",
+        "color": "WARM",
+        "pieces": [
+          {
+            "lo": {
+              "value": "3",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "POINTS",
+        "label": "둘째 후보",
+        "within": 3,
+        "band": false,
+        "points": [
+          {
+            "id": "C",
+            "value": "-9",
+            "hideName": true
+          },
+          {
+            "id": "D",
+            "value": "4",
+            "hideName": true
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "경계별 방정식의 후보근"
+  },
+  "caption": "a≤3인 첫째 식의 후보 −10,5 중 −10만 범위에 들어간다. a>3인 둘째 식의 후보 −9,4 중 4만 범위에 들어간다.",
+  "accessibilityDescription": "두 분기 범위와 각 후보근을 네 수직선에 나타낸다. 범위 안의 −10과 4는 고리점, 범위 밖의 5와 −9는 십자 표시이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$a^2+5a-50=0$",
+      "mappedTo": "numberLine.rows[1]"
+    },
+    {
+      "id": "first",
+      "condition": "a≤3의 후보 −10,5",
+      "mappedTo": [
+        "numberLine.rows[0]",
+        "numberLine.rows[1].points"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "a>3의 후보 −9,4",
+      "mappedTo": [
+        "numberLine.rows[2]",
+        "numberLine.rows[3].points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 매개변수 예시 0과 8 대신 실제 후보근 네 개와 분기 범위의 포함 여부를 직접 비교한다."
+  ]
+}
