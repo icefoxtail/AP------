@@ -1,0 +1,74 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -10,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-7",
+          "3"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "3",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ]
+    }
+  },
+  "caption": "두 직선의 교점 (3,2)가 연립방정식의 해이다.",
+  "accessibilityDescription": "두 직선의 교점 (3,2)가 연립방정식의 해이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직선의 방정식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$3x - 7 = -x + 5 \\implies 4x = 12 \\imp"
+    },
+    {
+      "id": "c2",
+      "condition": "교점의 좌표",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$y = 3(3) - 7 = 2$  \n따라서 $a = 3, b = 2"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선의 교점 (3,2)가 연립방정식의 해이다."
+  ]
+}

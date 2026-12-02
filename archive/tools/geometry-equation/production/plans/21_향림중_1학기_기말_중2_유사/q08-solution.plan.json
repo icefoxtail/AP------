@@ -1,0 +1,51 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-2",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
+  "accessibilityDescription": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 부등식",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$3x + 2 \\ge -4 \\implies 3x \\ge -6 \\imp"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 부등식의 경계 일치",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "두 해가 같으므로 $\\dfrac{a - 10}{3} = -2 \\imp"
+    }
+  ],
+  "newVisualInformation": [
+    "a=4에서 두 해집합의 경계 −2와 방향이 일치한다."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "2를 제외한 왼쪽 범위에 주어진 수 0, 1만 속한다.",
+  "accessibilityDescription": "2를 제외한 왼쪽 범위에 주어진 수 0, 1만 속한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해의 범위 x<2",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "③ $2x < 4 \\implies x < 2$이므로 해는 $0, 1$"
+    }
+  ],
+  "newVisualInformation": [
+    "2를 제외한 왼쪽 범위에 주어진 수 0, 1만 속한다."
+  ]
+}

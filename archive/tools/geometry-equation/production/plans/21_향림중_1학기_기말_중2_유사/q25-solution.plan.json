@@ -1,0 +1,87 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      7,
+      0,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "19/2",
+          "-3/2"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "1",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "P2",
+          "x": "3",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "P3",
+          "x": "5",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ]
+    }
+  },
+  "caption": "연속 직선 위에서 두 좌표가 자연수인 세 점 (1,8), (3,5), (5,2)만 해이다.",
+  "accessibilityDescription": "연속 직선 위에서 두 좌표가 자연수인 세 점 (1,8), (3,5), (5,2)만 해이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "방정식의 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$x$에 자연수 $1, 2, 3, \\dots$을 차례로 대입하여 $y"
+    },
+    {
+      "id": "c2",
+      "condition": "첫째 자연수 해",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$x = 1 \\implies y = \\dfrac{16}{2} = 8 "
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 자연수 해",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "$x = 3 \\implies y = \\dfrac{10}{2} = 5 "
+    },
+    {
+      "id": "c4",
+      "condition": "셋째 자연수 해",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "$x = 5 \\implies y = \\dfrac{4}{2} = 2 \\"
+    }
+  ],
+  "newVisualInformation": [
+    "연속 직선 위에서 두 좌표가 자연수인 세 점 (1,8), (3,5), (5,2)만 해이다."
+  ]
+}
