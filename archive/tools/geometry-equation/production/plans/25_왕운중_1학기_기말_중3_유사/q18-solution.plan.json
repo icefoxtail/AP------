@@ -1,0 +1,74 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "25/48",
+          "-5",
+          "2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "5/4",
+        "y": "-125/48",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [{"id":"V","x":"5/4","y":"-125/48","coordinates":false,"unnamed":true}]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": [
+          "25/12",
+          "-15/2",
+          "3"
+        ],
+        "intersectionX": [
+          "5/4"
+        ]
+      }
+    ]
+  },
+  "caption": "두 포물선은 꼭짓점 (5/4,−125/48)을 공유한다.",
+  "accessibilityDescription": "두 포물선의 꼭짓점이 (5/4,−125/48)에서 일치한다. 공통 꼭짓점은 이름과 좌표 없이 한 점으로 표시한다.",
+  "newVisualInformation": ["서로 다른 두 포물선이 같은 꼭짓점을 공유한다."],
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 이차함수의 실제 계수",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "함수에서 독립 계산한 꼭짓점",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    },
+    {
+      "id": "point1",
+      "condition": "두 포물선의 공통 꼭짓점 (5/4,−125/48)",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "gcurve",
+      "condition": "비교할 두 번째 이차함수",
+      "mappedTo": "graphPlan.referenceCurves[0].coefficients"
+    }
+  ],
+  "sourceQuote": "이차함수 $y = 2x^2 - 12ax + 3a^2$과 $y = 3x^2 - 6bx + 5"
+}

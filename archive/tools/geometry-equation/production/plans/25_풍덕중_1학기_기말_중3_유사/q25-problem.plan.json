@@ -1,0 +1,20 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{ "coefficients": ["5", "-4", "1"] }],
+    "breakpoints": [],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "requiredPoints": [{ "id": "vertex", "x": "2", "y": "1","marker":"NONE" }],
+    "overlays": {
+      "points": [{"id":"O","x":"0","y":"0","coordinates":false,"unnamed":false},{"id":"B","x":"0","y":"5","coordinates":false,"unnamed":false}],
+      "segments": [{"id":"OB","from":"O","to":"B"}]
+    },
+    "axisTickValues": { "x": [], "y": [] }
+  },
+  "caption": "포물선과 원점 O, y절편 B 및 선분 OB",
+  "accessibilityDescription": "포물선 y=x²−4x+5와 원점 O, y절편 B 및 선분 OB를 나타낸다. A는 제1사분면 위에서 넓이 조건으로 정해지는 점이므로 위치를 고정하지 않는다.",
+  "newVisualInformation": ["주어진 포물선과 O, B 및 선분 OB를 표시한다.", "A의 위치를 고정하지 않아 넓이 조건의 결과를 드러내지 않는다."],
+  "sourceConditions": [{"id":"curve","condition":"주어진 이차함수 y=x²-4x+5","mappedTo":"graphPlan.pieces[0].coefficients"},{"id":"B","condition":"y축과 그래프의 교점 B","mappedTo":"graphPlan.overlays.points[1]"},{"id":"OB","condition":"삼각형의 밑변 OB","mappedTo":"graphPlan.overlays.segments[0]"}],
+  "sourceQuote": "그림과 같이 제$1$사분면 위의 점 $\\text{A}(a, b)$는 이차함수"
+}

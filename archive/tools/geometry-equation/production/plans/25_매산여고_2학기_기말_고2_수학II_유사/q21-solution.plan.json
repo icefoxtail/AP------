@@ -15,8 +15,8 @@
     "viewport": [
       -1,
       5.3,
-      -7,
-      6
+      -5,
+      2
     ],
     "sourceDomain": {
       "kind": "ALL_REALS"
@@ -44,20 +44,25 @@
     }
   },
   "caption": "a=−4이면 F′(x)=f(x)=(x−1)²(x−4)이며 x=1에서는 부호가 유지되고 x=4에서만 바뀐다.",
-  "accessibilityDescription": "삼차함수 f가 (1,0)에서 x축에 접하고 (3,−4)에서 극소, (4,0)에서 x축을 관통한다.",
+  "accessibilityDescription": "f는 x=1에서 x축에 접하고 (3,−4)에서 극소, x=4에서 x축을 지난다. 표시 범위는 극소점과 두 영점의 위치를 분명하게 보인다.",
   "sourceConditions": [
     {
       "id": "boundary",
       "condition": "a의 가능한 최댓값 −4",
-      "mappedTo": "graphPlan.coefficients"
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
     },
     {
       "id": "one_extremum",
       "condition": "F′=f=(x−1)²(x−4), 부호는 x=4에서만 바뀜",
-      "mappedTo": "graphPlan.requiredPoints[H,L,Z]"
+      "mappedTo": [
+        "graphPlan.requiredPoints"
+      ]
     }
   ],
   "newVisualInformation": [
     "F의 극값 개수는 f가 x축을 실제 횡단하는 교점 개수로 판별한다."
-  ]
+  ],
+  "sourceQuote": "[주관식1 (서술형)] [6점](부분점수 있음)<br>삼차함수 $f("
 }
