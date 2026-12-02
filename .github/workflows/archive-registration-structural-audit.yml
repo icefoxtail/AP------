@@ -66,7 +66,8 @@ jobs:
           echo '**compatibility inputs** OPEN' >> "$GITHUB_STEP_SUMMARY"
       - name: Report when the selected snapshot needs registration
         if: steps.registered.outputs.publishable != 'true'
-        run: echo 'DEFERRED: the selected snapshot needs registration.' >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo 'DEFERRED: the selected snapshot needs registration.' >> "$GITHUB_STEP_SUMMARY"
       - name: Remove the disposable audit checkout
         if: always() && env.ARCHIVE_PAGES_PROJECTION_ROOT != ''
         run: node tools/ci/archive-pages-registration-projection.mjs remove-worktree
