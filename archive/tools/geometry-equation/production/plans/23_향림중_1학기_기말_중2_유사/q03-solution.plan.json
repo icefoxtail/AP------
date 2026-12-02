@@ -1,0 +1,33 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "CLOSED"
+            },
+            "hi": null
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "4를 포함하는 오른쪽 반직선",
+  "accessibilityDescription": "음수 -4로 나누어 x≥4가 된다. 4는 닫힌 끝점이고 오른쪽으로 계속된다.",
+  "sourceConditions": [
+    {
+      "id": "result",
+      "condition": "경계 4 포함 및 오른쪽 해집합",
+      "mappedTo": "numberLine.rows[0].pieces[0]",
+      "sourceQuote": "$-4x \\le -16 \\implies x \\ge 4$  \n따"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제용 빈 수직선과 달리 해설에서 해집합의 방향과 닫힌 끝점을 확정한다."
+  ]
+}
