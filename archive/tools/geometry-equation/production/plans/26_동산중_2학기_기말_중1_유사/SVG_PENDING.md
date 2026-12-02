@@ -34,3 +34,5 @@
 q13: AUTHOR_GUIDE의 수평 배열 stack.layers 계약을 적용. 원기둥 높이 10은 표현용이며 표시하지 않음. 실제 수면 및 구 배치 렌더 검증 NOT_RUN.
 
 28/28 초안 작성; 미작성 0. 공식 shallow/full lint 및 렌더 NOT_RUN. 실제 SVG 생성 금지.
+
+2026-12-02 후속: q03 P/S·q22 P/S·q23 P/S 발문/해설 변경 반영, q11-P 적층 높이 치수 계약 수정. 28/28 plan 유지. 최종 JS 7db276e9cab6eb0afaf4f20fa74d4aba7e43aab7. 최종 정적 sourceQuote 73/73, mappedTo 103/103. 공식 lint 및 렌더 NOT_RUN.
