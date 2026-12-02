@@ -1,12 +1,14 @@
 # SVG 배치 15 플랜 수리 기록
 
 - 작업일: 2026-12-02
-- 기준 main SHA: b20775f9797e32be4e0d4b9fe2cc7cf93228ebe5
+- 수리 시작 기준 main SHA: b20775f9797e32be4e0d4b9fe2cc7cf93228ebe5
 - 시작 handoff SHA: df564db7615989b32bb74cc2153223b57e2c98c0
 - 렌더 기준 SHA: 652a0279256cff2a2283e2f76a7a12413f704e06
-- 공식 검사: archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs (기준 main b20775f)
-- current main 진단(수정 전 batch plan 22개): shallow 22/22 OK, full 22/22 OK, FAIL 0, SKIP 0
-- 수정 플랜 최종: shallow 7/7 OK, full 7/7 OK, FAIL 0, SKIP 0
+- lint 기준 최신 main SHA: c9d47186a2d46bf7f81b5fd3dd143e547216767d
+- 공식 검사: archive/tools/geometry-equation/ops/claude-batch/plan-lint.cjs (최신 main c9d47186a2d46bf7f81b5fd3dd143e547216767d)
+- 최신 main 기존 플랜 22개: shallow 22/22 OK, full 22/22 OK, FAIL 0, SKIP 0
+- 수정 플랜 최종(최신 main 검사기): shallow 7/7 OK, full 7/7 OK, FAIL 0, SKIP 0
+- main b20775f→c9d4718 변경 확인: 배치 15의 JS·plan·엔진·AUTHOR_GUIDE 및 공식 linter 변경 없음.
 - 렌더·PNG·학생 화면·JS 연결: NOT_RUN (렌더 담당 범위)
 
 ## 플랜 수정 7건
