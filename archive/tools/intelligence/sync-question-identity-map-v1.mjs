@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import examSourceReader from '../../exam-source-reader.js';
 import examItems from '../../../tools/4slot/exam-items.cjs';
-import { gitCanonicalTextLookup, loadUidBackfillCatalog, proveUidBackfill } from './question-uid-backfill-evidence.mjs';
+import { configuredUidEnrollmentSources, gitCanonicalTextLookup, loadUidBackfillCatalog, proveUidBackfill, UID_ENROLLMENT_CONFIG } from './question-uid-backfill-evidence.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const archiveDir = path.resolve(scriptDir, '../..');
@@ -265,6 +265,12 @@ export function syncQuestionIdentityMap({ root = repoRoot, sourceFile: selectedS
       throw new Error('selected source must be a canonical source in archive/db.js: ' + source);
     }
   }
+  const enrollmentConfig = path.join(root, UID_ENROLLMENT_CONFIG);
+  const configuredEnrollments = !targeted && fs.existsSync(enrollmentConfig)
+    ? configuredUidEnrollmentSources(JSON.parse(fs.readFileSync(enrollmentConfig, 'utf8'))) : new Set();
+  for (const source of configuredEnrollments) {
+    if (!explicitFiles.has(source) && !dbSet.has(source)) throw Error('UID enrollment source is missing from archive/db.js: ' + source);
+  }
   const rename = targeted
     ? { renameMap: new Map(), renamedFiles: [], currentBanks: new Map() }
     : detectSourcePathRenames(root, records, dbFiles, current.sourceCommit, explicitFiles);
@@ -301,7 +307,7 @@ export function syncQuestionIdentityMap({ root = repoRoot, sourceFile: selectedS
   for (const sourceFile of sourceFiles) {
     const questions = rename.currentBanks.get(sourceFile) || readWorkingBank(root, sourceFile);
     const prior = bySource.get(sourceFile) || [];
-    if (explicitFiles.has(sourceFile) || targeted) {
+    if (explicitFiles.has(sourceFile) || targeted || configuredEnrollments.has(sourceFile)) {
       const questionHistory = questions.map(question => previousByUid.get(question?.questionUid)).filter(Boolean);
       const rows = projectExplicitQuestionIdentities(sourceFile, questions, questionHistory);
       if (!explicitFiles.has(sourceFile)) {

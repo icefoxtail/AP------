@@ -5,6 +5,16 @@ import path from 'node:path';
 import catalogCore from '../../archive2-core.js';
 
 export const canonicalQuestionUid = /^qid_v1_[a-f0-9]{64}$/;
+export const UID_ENROLLMENT_CONFIG = '.archive-meta-register/auto/config.json';
+
+export function configuredUidEnrollmentSources(config) {
+  const sources = config?.explicitQuestionUidEnrollments ?? [];
+  if (!Array.isArray(sources) || sources.some(file =>
+    typeof file !== 'string' || file !== file.normalize('NFC').trim() || !/^(?:original|similar)\/.+\.js$/.test(file) ||
+    /[\\:\x00-\x1f]/.test(file) || file.split('/').some(part => !part || part === '.' || part === '..')) ||
+    new Set(sources).size !== sources.length) throw Error('invalid explicitQuestionUidEnrollments');
+  return new Set(sources);
+}
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const normalizedSource = text => text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 export function gitBlobSha(value) {

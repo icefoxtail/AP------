@@ -4,6 +4,7 @@ import { sourceQualityHoldDependencyPaths } from '../../archive/tools/source-qua
 import { inferRegistrationMode, REGISTRATION_MODE_ENV } from '../../archive/tools/meta-foundation/registration-mode.mjs';
 import { canonicalParentRetryRequests, canonicalParentRetryDependencies } from '../../archive/tools/meta-foundation/canonical-parent-retry.mjs';
 import { hasShards, assembleMetadataFile } from '../../archive/tools/meta-foundation/question-metadata-format.mjs';
+import { configuredUidEnrollmentSources } from '../../archive/tools/intelligence/question-uid-backfill-evidence.mjs';
 // One preparation transaction for the existing registration producers. This script never commits or pushes.
 // Each successful lane stages its allowlisted output. Native `git diff`/reset guards then see that index as
 // their baseline; a single final push helper commits the consistent result, requests and cursors together.
@@ -141,6 +142,7 @@ export function registrationPictureInputs(root) {
 }
 export function nativeLanes(root) {
   const config=read(root,'.archive-meta-register/auto/config.json',{});
+  const explicitQuestionUidEnrollments=[...configuredUidEnrollmentSources(config)].sort();
   const parentRetry=canonicalParentRetryRequests(root)[0]||null;
   const shared=specs(root,'tools/ci/archive-pages-registration.paths');
   const reviewed=specs(root,'tools/ci/archive-meta-register-commit.paths');
@@ -216,6 +218,7 @@ export function nativeLanes(root) {
     {id:'shared',inputs:[...code,...registration,...registrationPictureInputs(root),'archive/data/legacy-similar-reviewed/',
       'archive/data/legacy-similar-visual-rebind/','archive/data/generated-lite-consumer/v1/',
       'archive/db.js','archive/question-index.js','archive/question-identity.js'],outputs:shared,required:true,
+      ...(explicitQuestionUidEnrollments.length ? {parameters:{explicitQuestionUidEnrollments}} : {}),
       commands:sharedCommands,finalCommands:sharedCommands},
     {id:'generated',inputs:[...code,'alive/06_EXECUTION/H1_SCHOOL_EXPANSION/',
       'archive/exams/','archive/generated/lite/v1/','archive/assets/generated-lite/',

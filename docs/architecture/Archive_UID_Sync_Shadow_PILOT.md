@@ -18,3 +18,11 @@ node tools/ci/archive-uid-sync-shadow.mjs --state-in shadow-first.json --to $to 
 - `state.cursor`는 읽은 목표 SHA다. 실패한 파일은 `state.retry`로 별도 추적한다. 현재 입력을 읽거나 투영하지 못하면 해당 파일의 마지막 정상 투영이 유지된다. 다음 SHA에 해당 파일의 변경이 없어도 재시도한다. 이어서 실행할 때는 저장한 범위와 증거 SHA가 해당 cursor의 이력과 일치하는지 확인한다.
 - `retirements`는 이전에 명시 확인된 UID가 정상 파싱한 JS에서 빠지거나 Git에서 파일이 삭제된 경우를 보여준다. 이동이 의심되면 해당 후보를 보류한다. 기본 실행은 후보를 표시한다. `--max-retire <개수>`를 지정하면 확인된 후보 전체가 지정한 상한 이내인 경우에만 섀도 활성 상태에서 제외하고 전체 기존 행을 `state.retired`에 남긴다. 이 상한은 로컬 시뮬레이션 입력이다.
 - 이 실행의 범위는 지정 시험지와 대응 입력이다. 레지스트리 참조 상태는 메타 투영의 `registry`에 표시한다. 전체 DB·카탈로그·4slot 인덱스 재생성과 학생 화면 검증은 해당 운영 단계에서 따로 다룬다.
+
+## 운영 2호기에서 대표 시험지 비교
+
+`Archive UID Shadow`가 `main`에서 2024 강남여고 고1 2학기 기말 유사 시험지의 JS·메타 샤드·4칸 입력 변경을 감지하면, `archive-registration-pilot` 라벨의 2호기에서 해당 push 전후의 커밋을 읽는다. 기존 등록기의 공용 출력 저장과 Pages 게시는 기존 워크플로가 담당한다. 두 실행기는 워크플로에 지정된 Git 판본을 사용한다.
+
+Actions의 실행 요약에서 비교한 두 SHA, 대상 UID 수, 현재 위치, 카탈로그와 4칸 차이를 확인한다. 자료가 먼저 병합되고 공용 산출물이 나중에 저장될 수 있으므로, 산출물이 참조하는 입력 판본도 함께 읽는다. 저장 후 재비교하려면 `main`에서 `Archive UID Shadow`를 수동 실행하고 `before_sha`에 자료 병합 직전 SHA, `after_sha`에 등록기가 산출물을 저장한 SHA를 지정한다.
+
+대표 자료의 최초 UID 전환은 기존 등록기가 `.archive-meta-register/auto/config.json`의 `explicitQuestionUidEnrollments`에 지정된 시험지를 읽어 수행한다. 이후에는 UID 맵의 `explicitSourceFiles`가 전환된 파일을 기록한다. 운영 상태를 확인할 때는 설정값과 실제 UID 맵을 함께 확인한다.

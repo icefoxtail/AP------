@@ -1181,3 +1181,23 @@ test('a required lane is never deferred, and a digestOnly lane that never ran ge
   assert.equal(first.lanes.find(l=>l.id==='fourSlot').status,'DEFERRED_TO_DIGEST','a lane that never ran is deferred too');
   assert.equal(readJson(f.root,STATE).lanes.fourSlot,undefined,'no proof is invented for a lane that never ran');
 });
+
+test('shared DB input tracks only the normalized enrollment selection in auto config', t => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const config = path.join(root, '.archive-meta-register/auto/config.json');
+  const original = fs.readFileSync.bind(fs);
+  const settings = JSON.parse(original(config, 'utf8'));
+  delete settings.explicitQuestionUidEnrollments;
+  t.mock.method(fs, 'readFileSync', (file, ...args) =>
+    file === config ? JSON.stringify(settings) : original(file, ...args));
+  const shared = () => nativeLanes(root).find(lane => lane.id === 'shared');
+  const initial = shared();
+  assert.equal(matches('.archive-meta-register/auto/config.json', initial.inputs), false);
+  settings.maxQuestionsPerRun = 7;
+  assert.deepEqual(shared().parameters, initial.parameters);
+  const a = 'original/high/a.js', b = 'similar/high/b.js';
+  settings.explicitQuestionUidEnrollments = [b, a];
+  assert.deepEqual(shared().parameters.explicitQuestionUidEnrollments, [a, b]);
+  settings.explicitQuestionUidEnrollments = [a, b];
+  assert.deepEqual(shared().parameters.explicitQuestionUidEnrollments, [a, b]);
+});
