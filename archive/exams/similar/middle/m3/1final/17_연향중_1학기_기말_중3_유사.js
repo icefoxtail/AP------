@@ -596,7 +596,13 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 13,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/17_연향중_1학기_기말_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "포물선 y=3x² 위의 A(2,12)와 x축의 B(-4,0), O(0,0)를 꼭짓점으로 하는 삼각형이 칠해져 있다.",
+    "solutionImageCaption": "BO=4, A의 y좌표가 12여서 삼각형 ABO의 넓이는 4×12/2=24이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -951,7 +957,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/17_연향중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 최고점은 V(5,4), y절편은 C(0,3/2)이다. 그래프는 네 사분면에 걸친다.",
+    "solutionImageCaption": "예: k=-1/10은 -4/25<k<0에 속한다. 꼭짓점 (5,4)와 양의 y절편을 가지며 양쪽 가지가 x축 아래로 뻗는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1029,7 +1040,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/17_연향중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "같은 폭의 두 포물선 A와 B가 위아래로 4만큼 평행이동한 관계로 그려져 있고 두 식이 곡선 옆에 표시된다.",
+    "solutionImageCaption": "B는 (-1,4),(0,0),(3,0)을 지나 y=x²-3x이며, 같은 폭으로 4 아래 이동한 A는 y=x²-3x-4이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1070,7 +1086,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/17_연향중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/17_연향중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "두 포물선 사이에서 x=-1부터 x=3까지 연하게 칠한 띠의 위아래 높이 차이는 항상 4이다.",
+    "solutionImageCaption": "두 곡선의 세로 차 B(x)-A(x)=4가 일정하므로 -1≤x≤3에서 색칠한 띠의 넓이는 4×4=16이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_연향중_1학기_기말_중3_유사/q24-solution.plan.json"
   },
   {
     "id": 25,

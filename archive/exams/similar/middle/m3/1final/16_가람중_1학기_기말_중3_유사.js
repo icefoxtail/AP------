@@ -315,7 +315,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q7-solution.svg",
+    "solutionImageAlt": "아래로 볼록한 포물선의 꼭짓점은 (2,-4)이며 축의 오른쪽 가지가 강조된다.",
+    "solutionImageCaption": "y=(x-2)²-4는 x=2 오른쪽에서 증가하므로 x>2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -359,7 +364,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 8,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선이 점 (-2,11)에서 가장 높고 양쪽으로 내려간다.",
+    "solutionImageCaption": "y=-5(x+2)²+11의 최고점은 (-2,11)이고 최솟값은 없다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q08-solution.plan.json"
   },
   {
     "id": 9,
@@ -541,7 +552,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "위로 볼록한 포물선의 최고점은 (-2,5)이고 y절편은 3이다.",
+    "solutionImageCaption": "꼭짓점 (-2,5)에서 읽어 b=-2, c=3이므로 b+c=1이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -859,7 +875,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_가람중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "점 (2,0)에서 최고점을 갖는 포물선이 점 (4,-8)을 통과한다.",
+    "solutionImageCaption": "꼭짓점 (2,0)과 점 (4,-8)을 대입하면 a=-2인 포물선이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_가람중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
