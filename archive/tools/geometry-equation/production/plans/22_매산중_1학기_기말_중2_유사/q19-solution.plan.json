@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      3,
+      -7,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-3/4",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=-2x-3/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-1",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "y=-2x-1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-3/4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기가 같고 절편이 다른 직선",
+  "accessibilityDescription": "a=-8인 경우 두 직선의 기울기는 -2로 같고 y절편은 -3/4와 -1로 달라 교점이 없다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫째 식과 기울기",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$ax-4y-3=0$에서 $y=\\dfrac{a}{4}x-\\df"
+    },
+    {
+      "id": "second",
+      "condition": "둘째 식과 다른 절편",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points"
+      ],
+      "sourceQuote": "$2x+y+1=0$에서 $y=-2x-1$  \n교점이 없으려면 "
+    },
+    {
+      "id": "parallel",
+      "condition": "평행의 조건",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "교점이 없으려면 기울기가 같고 $y$절편이 달라야 하므로  \n"
+    }
+  ],
+  "newVisualInformation": [
+    "평행·불일치 조건을 두 실제 직선으로 보여 준다."
+  ]
+}
