@@ -641,12 +641,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/23_향림중_2학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q12-problem.plan.json",
     "solutionImage": "assets/images/23_향림중_2학기_기말_중3_유사/q12-solution.svg",
     "solutionImageAlt": "점 P가 원의 오른쪽에 있으며 접선 PA, PB는 각각 위아래의 접점 A, B에서 반지름 OA, OB와 수직이다. 실은 두 접선과 A에서 B까지 왼쪽을 지나는 큰 호를 따라 놓인다. 풀이 단계의 결론은 ∠AOB의 작은 중심각 120°와 큰 호 240°, 실의 길이 12√3+8π cm이다.",
     "solutionImageCaption": "반지름 6 cm인 원에 원 밖의 점 P에서 그은 두 접선 PA, PB와 원을 감싸는 큰 호 AB를 표시한 단면 그림이다. 원 가장자리 Q에서 P까지의 최단 거리는 6 cm이다. 풀이 확인: ∠AOB의 작은 중심각 120°와 큰 호 240°, 실의 길이 12√3+8π cm.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_향림중_2학기_기말_중3_유사/q12-solution.plan.json",
+    "image": "assets/images/23_향림중_2학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "점 P는 원의 오른쪽에 있다. 접선 PA, PB는 각각 접점 A, B에서 반지름 OA, OB와 수직이다. 원 가장자리 Q에서 P까지의 거리는 6 cm이며, 실은 두 접선과 A에서 B까지 왼쪽을 지나는 큰 호를 따라 놓인다.",
+    "imageCaption": "반지름 6 cm인 원에 원 밖의 점 P에서 그은 두 접선 PA, PB와 원을 감싸는 큰 호 AB를 표시한 단면 그림이다. 원 가장자리 Q에서 P까지의 최단 거리는 6 cm이다.",
+    "imageSize": "full"
   },
   {
     "id": 13,
