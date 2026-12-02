@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      17,
+      -12,
+      16
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "16"
+        ],
+        "color": "BLUE",
+        "label": "y=x-4"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "6/5",
+          "3/5"
+        ],
+        "domain": [
+          "0",
+          "16"
+        ],
+        "color": "WARM"
+      },
+      {
+        "id": "f3",
+        "kind": "LINE",
+        "coefficients": [
+          "-21/2",
+          "3/2"
+        ],
+        "domain": [
+          "0",
+          "16"
+        ],
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "13",
+          "y": "9",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "x−y=4와 둘째 식으로 교점 (13,9)를 얻고 a=2.1인 첫째 식도 이 점을 지난다.",
+  "accessibilityDescription": "차이 조건과 두 방정식을 나타낸 세 직선의 공통점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "차이 조건",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$x - y = 4$이다.   이를 두 번째 식 $\\dfrac{x"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 식",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "\\dfrac{x-y}{2}+1=\\dfrac{y}{3}$에 대입하면"
+    },
+    {
+      "id": "c3",
+      "condition": "첫째 식의 상수",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "a &= 0.3(13) - 0.2(9) = 3.9 - 1.8 = "
+    },
+    {
+      "id": "c4",
+      "condition": "공통점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$x = 13, y = 9$를 첫 번째 식에 대입하면  \n\n\n$$"
+    }
+  ],
+  "newVisualInformation": [
+    "차이 조건과 두 방정식을 나타낸 세 직선의 공통점."
+  ]
+}

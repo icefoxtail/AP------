@@ -1,0 +1,39 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "6",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": {
+          "range": [
+            "1",
+            "6"
+          ]
+        }
+      }
+    ]
+  },
+  "caption": "6을 포함하며 자연수 해는 1부터 6까지이다.",
+  "accessibilityDescription": "6의 닫힌 경계와 자연수점 여섯 개.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "해집합 및 자연수점",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$x \\le 6$을 만족시키는 자연수 $x$는 $1, 2, 3, "
+    }
+  ],
+  "newVisualInformation": [
+    "6의 닫힌 경계와 자연수점 여섯 개."
+  ]
+}

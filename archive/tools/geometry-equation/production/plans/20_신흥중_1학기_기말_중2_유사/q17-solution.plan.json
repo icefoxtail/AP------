@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -11,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "-4"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "5"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "3",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 직선의 공통점은 (3,−2)이다.",
+  "accessibilityDescription": "첫째 방정식과 둘째 방정식의 교점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫째 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "4x+y=10$에 대입하면  \n\n\n$$\n\\begin{aligned"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 직선",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "$y = x - 5$를 첫 번째 식 $4x+y=10$에 대입하면 "
+    },
+    {
+      "id": "c3",
+      "condition": "공통점의 x좌표",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x = 3  \n\\end{aligned}\n$$\n\n  \n$x = 3$"
+    },
+    {
+      "id": "c4",
+      "condition": "공통점의 y좌표",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "y &= 3 - 5 = -2  \n\\end{aligned}\n$$\n\n"
+    }
+  ],
+  "newVisualInformation": [
+    "첫째 방정식과 둘째 방정식의 교점."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      22,
+      -2,
+      22
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "20",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "20"
+        ],
+        "color": "BLUE",
+        "label": "y=20-x"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "184/11",
+          "-8/11"
+        ],
+        "domain": [
+          "0",
+          "20"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P1",
+          "x": "12",
+          "y": "8",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "총 개수와 총 금액을 만족하는 공통점은 빵 12개, 음료수 8개이다.",
+  "accessibilityDescription": "개수 조건과 금액 조건의 직선 교점 (12,8).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "총 개수",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "x + y = 20 & \\cdots \\text{㉠} \\\\ 800x"
+    },
+    {
+      "id": "c2",
+      "condition": "금액 조건",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "800x + 1100y = 18400 & \\cdots \\text{"
+    },
+    {
+      "id": "c3",
+      "condition": "교점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "$y = 8$을 ㉠에 대입하면 $x = 20 - 8 = 12$이다"
+    }
+  ],
+  "newVisualInformation": [
+    "개수 조건과 금액 조건의 직선 교점 (12,8)."
+  ]
+}
