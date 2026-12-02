@@ -1,10 +1,10 @@
-# Peer E 재렌더 확정 실패·보류 인계 (운영 반영 대기)
+# Peer E 재렌더 확정 실패·보류 인계 (운영 반영 완료)
 
-총 46건 중 렌더 실패 27, 학생 검수 HOLD/기존 그림 유지 9, EXEMPT 2, 독립 검수 PASS 후 운영 반영 대기 8. 대기 8건은 수리 대상이 아니며 병합 완료로 표기하지 않는다.
+총 46건 중 렌더 실패 27, 학생 검수 HOLD/기존 그림 유지 9, EXEMPT 2, 독립 검수 PASS 후 main 반영 8.
 
 - source pin f9eea9817291d94ca1b94c0b359cea820380e0ad
 - repair pin d02f250777994b0264984ee398032ad914662de1
-- PR #4223·#4224는 운영 반영 대기, CI·학생 배포 NOT_RUN.
+- PR #4223·#4224는 각각 merge ba2c5267·e6b0b87e로 main 반영 및 readback 확인, CI·학생 배포 NOT_RUN.
 
 ## 렌더 실패 27건
 - 23_풍덕중_2학기_중간_중3_유사-q14-problem — compose / LAYOUT_INVENTORY_INCOMPLETE: {"status":"LAYOUT_INVENTORY_INCOMPLETE","detail":{"unresolved":["l400"],"suppressed":[]}}
