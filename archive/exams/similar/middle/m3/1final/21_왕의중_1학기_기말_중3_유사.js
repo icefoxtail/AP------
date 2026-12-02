@@ -1040,7 +1040,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/21_왕의중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q23-problem.plan.json",
+    "image": "assets/images/21_왕의중_1학기_기말_중3_유사/q23-problem.svg",
+    "imageAlt": "포물선은 x축과 (−2,0),(4,0)에서, y축과 (0,−8)에서 만난다. 구할 일반형 계수는 그림에 표시하지 않는다.",
+    "imageCaption": "문제 그림: x절편 (−2,0),(4,0), y절편 (0,−8)을 표시한 포물선.",
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_왕의중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "x절편 두 점, y절편 (0,−8), 꼭짓점 (1,−9)을 표기한 y=x²−2x−8의 포물선.",
+    "solutionImageCaption": "해설: 세 교점에서 y=x²−2x−8을 얻고 꼭짓점 (1,−9)으로 검산한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕의중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,

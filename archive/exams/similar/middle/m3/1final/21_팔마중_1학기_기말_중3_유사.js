@@ -916,7 +916,12 @@ window.questionBank = [
     "image": "assets/images/21_팔마중_1학기_기말_중3_유사/q20-problem.svg",
     "imageAlt": "아래로 열린 y=−x²−2x+8의 곡선에서 x축 위 A,B와 y축 위 C를 연결한 삼각형. 교점의 수치 좌표나 넓이는 표시하지 않는다.",
     "imageCaption": "문제 그림: 포물선과 두 x절편 A,B, y절편 C를 잇는 삼각형 ABC.",
-    "imageSize": "full"
+    "imageSize": "full",
+    "solutionImage": "assets/images/21_팔마중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 꼭짓점 세 좌표와 원래 이차함수 곡선을 함께 표시해 넓이 24를 설명한다.",
+    "solutionImageCaption": "해설: A(−4,0), B(2,0), C(0,8)이므로 밑변 6·높이 8, 넓이 24이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_팔마중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
