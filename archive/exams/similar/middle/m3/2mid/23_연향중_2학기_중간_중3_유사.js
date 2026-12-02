@@ -430,7 +430,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_연향중_2학기_중간_중3_유사_plans/q09-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AB=8, BC=10, ∠B=60°이다. A에서 BC에 내린 수선은 D에서 만나며, 그림에는 AD=4√3과 AC=2√21을 표시한다.",
+    "solutionImageCaption": "삼각형 ABC에서 AB=8, BC=10, ∠B=60°이고, AD는 BC에 수직이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중3_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
@@ -1025,7 +1030,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/23_연향중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/23_연향중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "민수의 손 H에서 연 K까지의 줄 HK는 40 m이고 수평선과 37°를 이룬다. 손 높이 GH는 1.5 m이며, 줄의 수직 성분 24 m에 손 높이를 더해 지면에서 연까지의 높이를 구한다.",
+    "solutionImageCaption": "연줄의 실제 기울기는 37°; 원문 반올림 sin37°≈0.60으로 높이 40×0.60+1.5=25.5m를 계산한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_연향중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
