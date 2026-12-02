@@ -39,20 +39,20 @@
   "rightAngles": [{"id":"rK","refs":["I","K","C"]}],
   "planeMarks": {
     "parallels": [{"id":"pDE","count":1,"segments":["sDE","sBC"]}],
+    "callouts": [{"id":"AI","kind":"SEGMENT","path":["A","I"],"at":"RIGHT","scale":1.5,"orientation":"HORIZONTAL","link":"ENDS","dimensions":[{"id":"ai5","from":"A","to":"I","label":"5","side":"BELOW","style":"BAR","offset":"AUTO"}]}],
     "expressionLabels": [
-      {"id":"ai","ownerSegment":"sAI","text":"5"},
       {"id":"radius","ownerSegment":"sIK","text":"1"}
     ],
     "regions": [{"id":"abc","fill":"LIGHT","shapes":[{"polygon":["A","B","C"]}]}]
   },
   "coordinateCanvas": {"width":720,"height":540},
-  "caption": "AI=5, 내접원의 반지름 1, △ABC의 넓이 6√6이며 I를 지나는 DE는 BC에 평행하다. 길이와 내접 조건을 만족하는 정확한 대표 배치이다.",
-  "accessibilityDescription": "삼각형 ABC 안쪽에 내접원과 내심 I가 있고, I를 지나는 DE가 밑변 BC에 평행하다. AI 길이 5와 내접 반지름 1을 선분에 표시한다.",
+  "caption": "내심 I가 있는 △ABC와 내접원, BC에 평행한 DE를 나타낸다. AI=5는 그림 오른쪽의 선분 확대도에 표시했다.",
+  "accessibilityDescription": "삼각형 ABC 안쪽에 내심 I와 내접원이 있고 DE는 BC와 평행하다. AI=5는 오른쪽의 확대도에, 내접원의 반지름은 1로 표시했다.",
   "sourceConditions": [
     {"id":"triangle","condition":"△ABC의 넓이 6√6이고 내접원 반지름 1인 정확한 대표 좌표 A,B,C,I를 선택한다","mappedTo":["mathPlan.nodes[A,B,C,I]","planeMarks.regions[0]"]},
-    {"id":"radius","condition":"I에서 BC까지 수선 길이는 내접반지름 1","mappedTo":["mathPlan.nodes[K,ci]","displayCircles[0]","displaySegments[sIK]","rightAngles[0]","planeMarks.expressionLabels[1]"]},
-    {"id":"ai","condition":"AI=5","mappedTo":["displaySegments[sAI]","planeMarks.expressionLabels[0]"]},
+    {"id":"radius","condition":"I에서 BC까지 수선 길이는 내접반지름 1","mappedTo":["mathPlan.nodes[K,ci]","displayCircles[0]","displaySegments[sIK]","rightAngles[0]","planeMarks.expressionLabels[0]"]},
+    {"id":"ai","condition":"AI=5는 AC와 혼동되지 않도록 확대해 별도로 표시한다.","mappedTo":["displaySegments[sAI]","planeMarks.callouts[0].dimensions[0]"]},
     {"id":"parallel","condition":"D∈AB, E∈AC, DE∥BC","mappedTo":["mathPlan.nodes[D,E]","displaySegments[sDE]","planeMarks.parallels[0]"]}
   ],
-  "newVisualInformation": ["문제에 주어진 내접원·내심·평행선·길이·넓이의 관계를 한 그림으로 보이되 미지 넓이 ADE는 표시하지 않는다."]
+  "newVisualInformation": ["주어진 내접원·내심·평행선과 AI=5, 반지름 1을 표시하되 AI 길이는 AC와 혼동되지 않도록 확대도에 분리한다."]
 }

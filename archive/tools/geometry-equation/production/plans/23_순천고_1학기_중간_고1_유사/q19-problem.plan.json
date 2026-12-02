@@ -157,7 +157,6 @@
     }
   ],
   "rightAngles": [
-    {"id": "rC", "refs": ["A", "C", "B"]},
     {"id": "rD", "refs": ["C", "D", "B"]}
   ],
   "planeMarks": {
@@ -182,7 +181,7 @@
       }
     ]
   },
-  "caption": "원에 내접한 직각삼각형 ACB에서 지름 AB=2a와 수선 CD=b를 표시한 예시 도식이다.",
+  "caption": "원 위에 A, B, C가 있고 AB가 지름이다. C에서 AB에 내린 수선의 발 D와 주어진 길이 AB=2a, CD=b를 표시한다.",
   "sourceConditions": [
     {
       "id": "diameter",
@@ -195,10 +194,10 @@
     },
     {
       "id": "on-circle",
-      "condition": "C는 지름 AB의 원 위에 있어 각 ACB는 직각",
+      "condition": "C는 지름 AB를 갖는 원 위에 놓인다. 이 조건에서 유도되는 ∠ACB의 직각은 문제 그림에 표식하지 않는다.",
       "mappedTo": [
         "mathPlan.nodes",
-        "rightAngles[0]"
+        "planeMarks.arcs[0]"
       ]
     },
     {
@@ -206,13 +205,13 @@
       "condition": "CD는 AB에 수직이고 길이는 b",
       "mappedTo": [
         "displaySegments",
-        "rightAngles[1]",
+        "rightAngles[0]",
         "planeMarks.expressionLabels[0]"
       ]
     }
   ],
   "newVisualInformation": [
-    "AB의 지름과 수선 CD를 도형으로 보이고 답인 이차방정식은 표시하지 않는다."
+    "발문에 주어진 지름과 수선만 표시하며 원주각 정리로 얻는 ∠ACB의 직각 표식은 추가하지 않는다."
   ],
-  "accessibilityDescription": "원 위의 점 C와 지름의 끝점 A, B, 수선의 발 D가 있으며 AB=2a, CD=b와 두 직각이 보인다."
+  "accessibilityDescription": "원 위의 점 C와 지름의 끝점 A, B가 있다. C에서 AB에 내린 수선의 발은 D이며 AB=2a, CD=b가 표시되어 있다."
 }
