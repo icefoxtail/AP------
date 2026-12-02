@@ -1140,7 +1140,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h2/2final/25_강남여고_2학기_기말_고2_수학II.js#q20",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_강남여고_2학기_기말_고2_수학II_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_강남여고_2학기_기말_고2_수학II_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_강남여고_2학기_기말_고2_수학II_유사/q20-solution.svg",
+    "solutionImageAlt": "밑면 중심 B와 꼭짓점 T 사이 높이 h는 오른쪽 보조도에 따로 표시하고, 밑변 10과 두 직사각형의 폭 2r·높이 z를 함께 나타낸다.",
+    "solutionImageCaption": "원뿔 단면의 밑면 중심 B와 꼭짓점 T 사이 높이 h, 밑변 10, 두 직사각형의 폭 2r와 높이 z를 나타낸다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,

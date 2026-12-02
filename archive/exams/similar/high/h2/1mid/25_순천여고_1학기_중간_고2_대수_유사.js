@@ -856,7 +856,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-094",
     "sourceQid": 19,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천여고_1학기_중간_고2_대수_유사/q19-solution.svg",
+    "solutionImageAlt": "x가 6보다 작을 때 감소하는 지수함수와 6 이상일 때 증가하는 로그함수가 이어지고, x축과 만나는 두 점 A와 B의 가로 좌표가 5와 12다.",
+    "solutionImageCaption": "a=2, b=1/2에서 왼쪽 지수곡선은 A(5,0), 오른쪽 로그곡선은 B(12,0)에서 x축과 만난다. 두 점의 거리는 7이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_대수_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -901,7 +906,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-086",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천여고_1학기_중간_고2_대수_유사/q20-solution.svg",
+    "solutionImageAlt": "위쪽 수평변 AB와 아래쪽 수평변 DC는 각각 길이 1이며 두 수평선 사이 세로 높이는 1.5인 평행사변형이다.",
+    "solutionImageCaption": "k=1/2, a=√2이면 A(0,2), B(1,2), C(−2,1/2), D(−3,1/2)이다. 평행사변형의 밑변 1과 높이 3/2가 읽힌다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_대수_유사/q20-solution.plan.json"
   },
   {
     "id": 21,

@@ -189,7 +189,12 @@ window.questionBank = [
       "$5$"
     ],
     "answer": "⑤",
-    "solution": "두 그래프의 교점은 $-2x^2+8x=-2mx$에서 구한다. 이를 정리하면 $2x(m+4-x)=0$이므로 교점의 $x$좌표는 $0$과 $m+4$이다. 두 그래프의 차는 $2x(m+4-x)$이므로 넓이는 $\\displaystyle\\int_0^{m+4}2x(m+4-x)dx=\\dfrac{(m+4)^3}{3}$이다. 주어진 넓이를 대입하면 $\\dfrac{(m+4)^3}{3}=\\dfrac{729}{3}$이므로 $m+4=9$이다. $m>0$이므로 $m=5$이고, 결론적으로 정답은 $5$이다.\n\n따라서 정답은 ⑤이다."
+    "solution": "두 그래프의 교점은 $-2x^2+8x=-2mx$에서 구한다. 이를 정리하면 $2x(m+4-x)=0$이므로 교점의 $x$좌표는 $0$과 $m+4$이다. 두 그래프의 차는 $2x(m+4-x)$이므로 넓이는 $\\displaystyle\\int_0^{m+4}2x(m+4-x)dx=\\dfrac{(m+4)^3}{3}$이다. 주어진 넓이를 대입하면 $\\dfrac{(m+4)^3}{3}=\\dfrac{729}{3}$이므로 $m+4=9$이다. $m>0$이므로 $m=5$이고, 결론적으로 정답은 $5$이다.\n\n따라서 정답은 ⑤이다.",
+    "solutionImage": "assets/images/25_매산고_2학기_기말_고2_수학II_유사/q6-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선과 기울기 마이너스 10의 직선이 원점과 (9,−90)에서 교차한다. 두 곡선 사이 영역만 회색으로 채워져 있다.",
+    "solutionImageCaption": "풀이로 결정된 m=5에서 포물선 y=−2x²+8x과 직선 y=−10x가 x=0,9에서 만나며, 그 사이의 넓이 S=243을 연한 회색으로 표시했다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_2학기_기말_고2_수학II_유사/q06-solution.plan.json"
   },
   {
     "id": 7,

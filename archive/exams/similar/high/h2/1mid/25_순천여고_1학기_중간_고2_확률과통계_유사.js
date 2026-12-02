@@ -94,7 +94,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H2-PS-RPM-032",
     "sourceQid": null,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h2/1mid/25_순천여고_1학기_중간_고2_확률과통계_유사_plans/q02-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_1학기_중간_고2_확률과통계_유사/q02-problem.plan.json",
+    "image": "assets/images/25_순천여고_1학기_중간_고2_확률과통계_유사/q2-problem.svg",
+    "imageAlt": "탁자 외곽은 정사각형 선으로, 좌석은 각 변에 두 개씩 놓인 여덟 점으로 나타내며 꼭짓점에는 좌석 점을 표시하지 않는다.",
+    "imageCaption": "정사각형 탁자 외곽과 각 변 안쪽의 두 좌석을 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 3,
