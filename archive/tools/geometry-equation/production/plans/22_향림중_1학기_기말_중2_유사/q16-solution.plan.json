@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -7,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-2"
+        ],
+        "domain": [
+          "-2",
+          "6"
+        ],
+        "label": "y=-2x+6",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "두 축과 만나는 점",
+  "accessibilityDescription": "x절편은 3, y절편은 6이며 서로 다른 축 위의 점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "y = -2x + 6$의 그래프의 $x$절편을 $a$, $y$"
+    },
+    {
+      "id": "c2",
+      "condition": "x절편",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "x$절편 $a = 3$  \n$x = 0$을 대입하면 $y = "
+    },
+    {
+      "id": "c3",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "y$절편 $b = 6$  \n따라서 $a + b = 3 + 6 "
+    }
+  ],
+  "newVisualInformation": [
+    "두 절편을 좌표축에서 구분한다."
+  ]
+}
