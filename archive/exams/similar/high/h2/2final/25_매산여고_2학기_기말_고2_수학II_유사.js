@@ -1144,7 +1144,11 @@ window.questionBank = [
     "sourceQid": 22,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q22-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h2/2final/25_매산여고_2학기_기말_고2_수학II_유사_plans/q22-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산여고_2학기_기말_고2_수학II_유사/q22-solution.plan.json",
+    "solutionImage": "assets/images/25_매산여고_2학기_기말_고2_수학II_유사/q22-solution.svg",
+    "solutionImageAlt": "왼쪽에는 음의 x 구간의 하강 직선, 오른쪽에는 영에서 출발해 높이 8을 거쳐 x가 3에서 영으로 돌아오는 삼차곡선이 있다. 높이 4의 수평선은 합해 네 번 만난다.",
+    "solutionImageCaption": "원래 방정식을 x<0에서는 y=−4x, x≥0에서는 y=2x(x−3)²와 y=k의 교점으로 본다. 예시 k=4에서 음수 해 한 개와 음이 아닌 해 세 개가 생긴다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 23,
