@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -1,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f2",
+        "kind": "EXPRESSION",
+        "expression": "abs(2*x-3)+2*x-1",
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "color": "BLUE",
+        "label": "f2(x)"
+      },
+      {
+        "id": "f3",
+        "kind": "EXPRESSION",
+        "expression": "abs(2*x-3)+3*x-1",
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "color": "WARM",
+        "label": "f3(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3/2"
+      ],
+      "y": [
+        "2",
+        "7/2"
+      ]
+    }
+  },
+  "caption": "f2는 k=2인 경우로 왼쪽 조각이 수평이고, f3는 k=3인 경우로 두 조각이 모두 증가한다. 절댓값의 경계는 x=3/2이다.",
+  "sourceQuote": "자연수 $k$의 최솟값은 $3$이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "실수 전체의 절댓값 함수의 역함수가 존재하는 최소 자연수 k를 구한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    },
+    {
+      "id": "boundary",
+      "condition": "절댓값 경계 x=3/2에서 두 조각이 이어진다.",
+      "mappedTo": "graphPlan.axisTickValues.x"
+    },
+    {
+      "id": "failure",
+      "condition": "k=2이면 좌우 기울기는 0,4로 일대일이 아니다.",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "success",
+      "condition": "k=3이면 좌우 기울기는 1,5로 실수 전체에서 증가한다.",
+      "mappedTo": "graphPlan.curves[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 k=4 예시 대신 실패 경계 k=2와 성공 최소값 k=3을 같은 좌표계에서 비교한다."
+  ]
+}
