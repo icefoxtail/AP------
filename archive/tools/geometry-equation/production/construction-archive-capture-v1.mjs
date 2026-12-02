@@ -189,7 +189,7 @@ export async function measureArchiveTypographyPolicy({identity,sourcePath,ordina
     // A candidate that errors is skipped; if every candidate fails the default policy is kept.
     if((policy?.displayTextBelow11px)||(!policy&&refusal?.message==='UNSUPPORTED_DISPLAY_ENVELOPE:REQUESTED_PROFILE_FONT_SCALE')){
       const observation=measured.observation;
-      const chosen=await selectSolutionImageScale({defaultPolicy:policy,scales:solutionImageScaleCandidatesWithMaximum({intrinsicSvg,observation}),derivePolicy:async scale=>derive(await measureAt(scale),scale),isDomainCode});
+      const chosen=await selectSolutionImageScale({defaultPolicy:policy,scales:solutionImageScaleCandidatesWithMaximum({intrinsicSvg,observation}),derivePolicy:async scale=>derive(await measureAt(scale),scale),isDomainCode,restoreEvidence:measureAt});
       if(chosen.refusal)refusal=chosen.refusal;
       policy=chosen.policy;if(chosen.scale!==undefined)state.solutionImageScale=chosen.scale;
     }
@@ -232,7 +232,7 @@ export function solutionImageScaleCandidatesWithMaximum({intrinsicSvg,observatio
  * A candidate whose derivation fails with a domain code is skipped. A candidate that still shows labels under the floor is taken only if it displays larger than the default.
  * Returns {policy,scale,refusal}: scale is undefined when the default is kept; policy is null only when there is no default and every candidate failed.
  */
-export async function selectSolutionImageScale({defaultPolicy,scales,derivePolicy,isDomainCode:domain=()=>true}){
+export async function selectSolutionImageScale({defaultPolicy,scales,derivePolicy,isDomainCode:domain=()=>true,restoreEvidence}){
   let largest=null,refusal=null;
   for(const scale of scales){
     let candidate;
@@ -241,8 +241,11 @@ export async function selectSolutionImageScale({defaultPolicy,scales,derivePolic
     largest={policy:candidate,scale};
     if(!candidate.displayTextBelow11px)break;
   }
-  if(largest&&(!largest.policy.displayTextBelow11px||!defaultPolicy||largest.policy.displayScale>defaultPolicy.displayScale+1e-9))return {policy:largest.policy,scale:largest.scale,refusal};
-  return {policy:defaultPolicy??null,scale:undefined,refusal};
+  const chosen=largest&&(!largest.policy.displayTextBelow11px||!defaultPolicy||largest.policy.displayScale>defaultPolicy.displayScale+1e-9)
+    ?{policy:largest.policy,scale:largest.scale,refusal}:{policy:defaultPolicy??null,scale:undefined,refusal};
+  // A later rejected measurement may have replaced the evidence: restore the selected cached row.
+  if(chosen.policy&&restoreEvidence)await restoreEvidence(chosen.scale);
+  return chosen;
 }
 /** The valid per-figure A4 scale (30-100, % of the column) a bank question already carries, else undefined. */
 export const carriedSolutionImageScale=question=>Number.isFinite(question?.[SCALE_FIELD])&&question[SCALE_FIELD]>=30&&question[SCALE_FIELD]<=100?question[SCALE_FIELD]:undefined;
