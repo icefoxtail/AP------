@@ -4,49 +4,49 @@
     "kind": "FREQUENCY_POLYGON",
     "boundaries": [
       "10",
-      "14",
-      "18",
-      "22",
-      "26",
-      "30"
+      "20",
+      "30",
+      "40",
+      "50",
+      "60",
+      "70"
     ],
     "series": [
       {
-        "name": "기록",
+        "name": "거리",
         "frequencies": [
-          3,
-          8,
-          11,
           6,
-          2
+          9,
+          12,
+          7,
+          5,
+          1
         ]
       }
     ],
-    "xTitle": "기록(초)",
+    "xTitle": "거리(m)",
     "yTitle": "도수(명)",
     "grid": true,
-    "showEndValues": true
+    "showEndValues": false,
+    "showValues": false
   },
-  "caption": "달리기 기록의 도수분포다각형",
-  "accessibilityDescription": "계급값에 주어진 도수를 찍고 양 끝의 도수 0인 점까지 연결한 그래프이다.",
+  "caption": "글라이더가 날아간 거리",
+  "accessibilityDescription": "원본 문제 PNG의 여섯 계급과 양 끝 0인 점을 재현하며 정답을 표시하지 않는다.",
   "sourceConditions": [
     {
-      "id": "midpoints",
-      "condition": "계급값 간격 4초",
+      "id": "classes",
+      "condition": "계급의 경계",
       "mappedTo": "chart.boundaries",
-      "sourceQuote": "계급값 12, 16, 20, 24, 28초"
+      "sourceQuote": "계급의 경계는 10, 20, 30, 40, 50, 60, 70m이다."
     },
     {
       "id": "counts",
-      "condition": "도수 및 양 끝 점",
-      "mappedTo": [
-        "chart.series[0].frequencies",
-        "chart.showEndValues"
-      ],
-      "sourceQuote": "도수가 각각 3, 8, 11, 6, 2명이다."
+      "condition": "원본 PNG에서 읽은 도수",
+      "mappedTo": "chart.series[0].frequencies",
+      "sourceQuote": "왼쪽부터 도수는 6, 9, 12, 7, 5, 1명이다."
     }
   ],
   "newVisualInformation": [
-    "계급값과 도수의 대응 및 양 끝점의 위치를 나타낸다."
+    "계급값과 도수의 대응 및 양 끝점 위치를 원본과 동일하게 재현한다."
   ]
 }
