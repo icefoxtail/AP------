@@ -1,0 +1,489 @@
+{
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "① 내심 I와 각의 이등분"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "-161"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "161"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "240"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "I",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "1288",
+                    "denominator": "15"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C",
+          "I"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sAI",
+            "refs": [
+              "A",
+              "I"
+            ]
+          },
+          {
+            "id": "sBI",
+            "refs": [
+              "B",
+              "I"
+            ]
+          },
+          {
+            "id": "sCI",
+            "refs": [
+              "C",
+              "I"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aIAB",
+              "refs": [
+                "I",
+                "A",
+                "B"
+              ],
+              "value": 28,
+              "label": "x",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aIBC",
+              "refs": [
+                "I",
+                "B",
+                "C"
+              ],
+              "value": 28,
+              "label": "28",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aICA",
+              "refs": [
+                "I",
+                "C",
+                "A"
+              ],
+              "value": 34,
+              "label": "34",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "② 원에서 호 AC와 현 AC 사이"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "O",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "6"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "90"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "B",
+              "op": "POLAR_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {
+                "length": {
+                  "kind": "integer",
+                  "value": "6"
+                },
+                "angleDeg": {
+                  "kind": "integer",
+                  "value": "232"
+                },
+                "turn": "CCW"
+              },
+              "outputType": "POINT",
+              "factRole": "DERIVED_INTERMEDIATE"
+            },
+            {
+              "id": "k",
+              "op": "CIRCLE_THROUGH_POINT",
+              "inputs": [
+                "O",
+                "A"
+              ],
+              "args": {},
+              "outputType": "CIRCLE",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "O",
+          "A",
+          "C",
+          "B"
+        ],
+        "displayLines": [],
+        "displayCircles": [
+          "k"
+        ],
+        "displaySegments": [
+          {
+            "id": "sAB",
+            "refs": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sCA",
+            "refs": [
+              "C",
+              "A"
+            ]
+          },
+          {
+            "id": "sOA",
+            "refs": [
+              "O",
+              "A"
+            ]
+          },
+          {
+            "id": "sOB",
+            "refs": [
+              "O",
+              "B"
+            ]
+          },
+          {
+            "id": "sOC",
+            "refs": [
+              "O",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "angles": [
+            {
+              "id": "aBAO",
+              "refs": [
+                "B",
+                "A",
+                "O"
+              ],
+              "value": 26,
+              "label": "26",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "aBCO",
+              "refs": [
+                "B",
+                "C",
+                "O"
+              ],
+              "value": 19,
+              "label": "19",
+              "style": "ARC",
+              "factRole": "GIVEN"
+            }
+          ],
+          "dimensions": [
+            {
+              "id": "dOC",
+              "from": "O",
+              "to": "C",
+              "label": "6",
+              "unit": "cm",
+              "side": "RIGHT",
+              "style": "BAR",
+              "value": "6",
+              "factRole": "GIVEN"
+            }
+          ],
+          "regions": [
+            {
+              "id": "segAC",
+              "fill": "LIGHT",
+              "shapes": [
+                {
+                  "segment": {
+                    "center": "O",
+                    "from": "A",
+                    "to": "C",
+                    "side": "MINOR"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
+    }
+  ],
+  "caption": "서술형 ① 내심의 반각 문제와 ② 원의 활꼴 영역 문제를 두 패널로 제시한다.",
+  "accessibilityDescription": "① 삼각형 ABC 안의 I에서 그은 세 선분과 각 x,28°,34°를 표시한다. ② 중심 O가 삼각형 ABC의 내부인 원, 각 26°,19°, 반지름 6cm와 호 AC와 현 AC 사이를 나타내고 정답은 숨긴다.",
+  "sourceConditions": [
+    {
+      "id": "p1_I",
+      "condition": "I는 내심",
+      "sourceQuote": "점 $I$가 $\\triangle ABC$의 내심",
+      "mappedTo": "panels[0].plan.mathPlan.nodes[3]"
+    },
+    {
+      "id": "p1_x",
+      "condition": "IAB=x",
+      "sourceQuote": "$\\angle IAB=x^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "p1_B",
+      "condition": "IBC=28",
+      "sourceQuote": "$\\angle IBC=28^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[1]"
+    },
+    {
+      "id": "p1_C",
+      "condition": "ICA=34",
+      "sourceQuote": "$\\angle ICA=34^\\circ$",
+      "mappedTo": "panels[0].plan.planeMarks.angles[2]"
+    },
+    {
+      "id": "p2_in",
+      "condition": "O는 삼각형 내부",
+      "sourceQuote": "점 $O$는 $\\triangle ABC$의 내부",
+      "mappedTo": "panels[1].plan.mathPlan.nodes[0]"
+    },
+    {
+      "id": "p2_circle",
+      "condition": "A,B,C는 중심 O인 원 위",
+      "sourceQuote": "세 점 $A$, $B$, $C$가 점 $O$를 중심으로 하는 원 위",
+      "mappedTo": "panels[1].plan.mathPlan.nodes[4]"
+    },
+    {
+      "id": "p2_A",
+      "condition": "BAO=26",
+      "sourceQuote": "$\\angle BAO=26^\\circ$",
+      "mappedTo": "panels[1].plan.planeMarks.angles[0]"
+    },
+    {
+      "id": "p2_C",
+      "condition": "BCO=19",
+      "sourceQuote": "$\\angle BCO=19^\\circ$",
+      "mappedTo": "panels[1].plan.planeMarks.angles[1]"
+    },
+    {
+      "id": "p2_r",
+      "condition": "OC=6cm",
+      "sourceQuote": "$\\overline{OC}=6\\text{ cm}$",
+      "mappedTo": "panels[1].plan.planeMarks.dimensions[0]"
+    },
+    {
+      "id": "p2_seg",
+      "condition": "AC 활꼴 영역",
+      "sourceQuote": "호 $AC$와 현 $AC$로 둘러싸인 부분",
+      "mappedTo": "panels[1].plan.planeMarks.regions[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "내심 I가 삼각형 안에 있고 세 각 이등분선이 실제 점과 선분으로 연결된다는 정보를 준다.",
+    "원호 AC와 현 AC로 둘러싸인 대상 활꼴만 구분해 칠하되 넓이와 중심각의 답은 쓰지 않는다."
+  ]
+}
