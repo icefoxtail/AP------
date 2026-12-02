@@ -14,7 +14,7 @@
 | 04 | EXEMPT | EXEMPT — 정오각형은 항상 닮음; ⑤ |
 | 05 | KEEP | EXEMPT — 평행사변형의 두 대각선이 길이 같고 수직 ⇒ 정사각형; ③ |
 | 06 | EXEMPT | EXEMPT — 외심은 세 꼭짓점 등거리, 내심은 세 변 등거리; ② |
-| 07 | KEEP | PLAN_REVIEW — ∠BOD=θ, ∠COE=3θ ⇒ 호 CE=24π; 원호 관계 S 도판 후보 |
+| 07 | KEEP | PLAN_WRITTEN — 공식 검사 NOT_RUN; — ∠BOD=θ, ∠COE=3θ ⇒ 호 CE=24π; 원호 관계 S 도판 후보 |
 | 08 | KEEP | EXEMPT — ∠BCD=66°, x=38°; ④ |
 | 09 | KEEP | EXEMPT — 내심 수선의 발 및 RHS 합동; △AID·△BID는 일반적으로 합동 아님; ③ |
 | 10 | KEEP | EXEMPT — 직각삼각형 RHA, OP는 빗변이라 OP>OB; ⑤ |
@@ -30,7 +30,7 @@
 | 20 | KEEP | EXEMPT — 외심의 반지름·수선, ∠BOC=94°, ∠BOD=47°; ② |
 | 21 | KEEP | EXEMPT — 2x−1=x+6 ⇒ x=7; 3y−2=14−y ⇒ y=4 |
 | 22 | KEEP | BLOCKED_CONTENT — AB=AC=9이면 최대 넓이 40.5cm²; 63cm² 불가능. 기존 JS·P 유지, S plan 미작성. |
-| 23 | KEEP | PLAN_REVIEW — ∠DAC=60°, 이등분 30°, AD∥BE ⇒ ∠E=30°; 각 대응 S 후보 |
+| 23 | KEEP | PLAN_WRITTEN — 공식 검사 NOT_RUN; — ∠DAC=60°, 이등분 30°, AD∥BE ⇒ ∠E=30°; 각 대응 S 후보 |
 | 24 | KEEP | EXEMPT — 외접 R=10, 내접 r=4, 차의 넓이 84πcm² |
 
 ## 집계·후속 plan 설계
@@ -59,3 +59,9 @@
 - q14-S: 실제 JSON blob 224c3a53aa7e620c5cceaa77adf20e50cdf5031d; 원격 exact true; sourceQuote 4/4, mappedTo 8/8, 독립 수학 수치 3/3.
 - q22-S CONTENT_CONFLICT_SOURCE: ∠B=∠C, AB=AC=9이므로 S=(81/2)sin A≤40.5cm²<63cm². 기존 계산 14cm를 실제 도형으로 작도할 수 없다. JS·기존 P 및 q15 P/S 충돌 보존.
 - 실제 현행 AUTHOR_GUIDE blob 20ffcaf22119e78134ba6cd307d3a0351afd8637 §3-8. 공식 shallow/full lint·비렌더 테스트·정규 Git diff·출력 패리티 NOT_RUN. 기존 JS/자산·타 PR 보존.
+
+
+### 2026-12-02 후속 — 원·평행사변형 해설 plan
+- q07-S: blob bf3188f4c51651f7219f97ef5987e025a173c919, exact true; sourceQuote 5/5, mappedTo 11/11, 수학 수치 12/12.
+- q23-S: blob 69c1ab790e770b3285a7aae6e170a1383554a689, exact true; sourceQuote 4/4, mappedTo 13/13, 수학 수치 8/8.
+- 원문 JS/기존 자산 보존. 공식 lint·비렌더 테스트·정규 diff·출력 패리티 NOT_RUN. q15 및 q22 내용 충돌 보존.
