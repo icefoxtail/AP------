@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      5,
+      14,
+      27
+    ],
+    "curves": [
+      {
+        "id": "T",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "21",
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "T",
+        "color": "BLUE"
+      },
+      {
+        "id": "min",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=16",
+        "style": "DASHED",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "2",
+        "4"
+      ],
+      "y": [
+        "25"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "16"
+        },
+        {
+          "id": "V",
+          "x": "2",
+          "y": "25"
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "21"
+        }
+      ]
+    }
+  },
+  "caption": "−1≤x≤4에서 진수 T(x)=25−(x−2)²은 x=−1에서 16, x=2에서 25이다.",
+  "accessibilityDescription": "아래로 열린 포물선 T의 꼭짓점은 2, 25이고 왼쪽 끝점은 마이너스 1, 16이다. 이 정의역에서 진수는 16 이상 25 이하이다.",
+  "sourceQuote": "따라서 $16\\le T\\le25$이며 로그의 진수 조건을 모두 만족한다.",
+  "sourceConditions": [
+    {
+      "id": "quadratic",
+      "condition": "T=-x²+4x+21=25-(x-2)²",
+      "mappedTo": "graphPlan.curves[T]"
+    },
+    {
+      "id": "minimum",
+      "condition": "x=-1에서 최솟값 T=16",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "maximum",
+      "condition": "x=2에서 최댓값 T=25",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    },
+    {
+      "id": "domain_end",
+      "condition": "정의역 오른쪽 끝 x=4에서는 T=21",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "진수의 최솟값이 오른쪽 끝이 아니라 왼쪽 끝에서 결정됨을 꼭짓점·양끝점으로 보여 준다."
+  ]
+}

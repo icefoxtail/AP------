@@ -1,0 +1,116 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -10,
+      0,
+      -2,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "log(-9/x)/log(3)",
+        "domain": [
+          "-19/2",
+          "-1/2"
+        ],
+        "label": "f",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "3",
+        "coefficients": [
+          "1",
+          "1",
+          "10",
+          "0"
+        ],
+        "domain": [
+          "-19/2",
+          "-1/2"
+        ],
+        "label": "g",
+        "color": "WARM"
+      },
+      {
+        "id": "mid",
+        "kind": "LINE",
+        "coefficients": [
+          "7/2",
+          "1/2"
+        ],
+        "domain": [
+          "-10",
+          "0"
+        ],
+        "label": "x-2y+7=0",
+        "style": "DASHED",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-5",
+        "-1"
+      ],
+      "y": [
+        "1",
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-9",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "-1",
+          "y": "2"
+        },
+        {
+          "id": "M",
+          "x": "-5",
+          "y": "1",
+          "coordinates": true,
+          "labelDirection": "NW"
+        }
+      ]
+    }
+  },
+  "caption": "a=5/2일 때 교점 A(−9,0), B(−1,2)의 중점 M(−5,1)이 x−2y+7=0에 놓인다.",
+  "accessibilityDescription": "푸른 로그 합성곡선과 주황색 로그곡선이 x좌표 마이너스 9와 마이너스 1에서 만나고 두 교점 중점은 녹색 점선 위에 있다.",
+  "sourceQuote": "따라서 중점은 $(-2a,1)$이다.",
+  "sourceConditions": [
+    {
+      "id": "first_curve",
+      "condition": "첫 곡선 y=log₃(−9/x)",
+      "mappedTo": "graphPlan.curves[f]"
+    },
+    {
+      "id": "second_curve",
+      "condition": "a=5/2일 때 두 번째 곡선은 y=log₃(x+10)",
+      "mappedTo": "graphPlan.curves[g]"
+    },
+    {
+      "id": "midpoint_line",
+      "condition": "중점이 x−2y+7=0 위에 있다",
+      "mappedTo": "graphPlan.curves[mid]"
+    },
+    {
+      "id": "intersection_points",
+      "condition": "x₁=−9, x₂=−1, 두 y좌표는 0과 2",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "두 곡선의 서로 다른 두 교점과 기울기 1/2인 중점 조건 직선을 겹쳐 보인다."
+  ]
+}
