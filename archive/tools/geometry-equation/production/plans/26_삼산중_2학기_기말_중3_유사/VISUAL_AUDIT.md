@@ -53,3 +53,7 @@ REQUIRED 0 / BENEFICIAL 30 / EXEMPT 18. 모든 발문은 그림 없이 성립한
 | 23 | S | EXEMPT | 제곱합 계산 | — |
 | 24 | P | BENEFICIAL | 기존 점만 | q24-problem.plan.json |
 | 24 | S | BENEFICIAL | 복원과 대각선 | q24-solution.plan.json |
+
+## 작성자 수치·구조 검증
+
+30/30 JSON 파싱 및 sourceQuote exact substring (12~40자 보완 10개), mappedTo 68/68 존재, 작도 각도·직각 37/37 수치 대조, 표시된 길이·등분·평행 검산, 통계 점 범위·평균/중앙값 마크 검산. 실제 source 데이터 118점/관측값(패널 포함) 수치 검사. 공식 lint 또는 엔진 관측기와 동일한 검증 아님. RENDER_NOT_RUN.
