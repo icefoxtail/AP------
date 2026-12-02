@@ -142,23 +142,43 @@
       },
       {
         "id": "D",
-        "op": "LINE_INTERSECTION",
+        "op": "DIVISION_POINT",
         "inputs": [
-          "gi",
-          "ab"
+          "A",
+          "B"
         ],
-        "args": {},
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
       {
         "id": "E",
-        "op": "LINE_INTERSECTION",
+        "op": "DIVISION_POINT",
         "inputs": [
-          "gi",
-          "ac"
+          "A",
+          "C"
         ],
-        "args": {},
+        "args": {
+          "m": {
+            "kind": "integer",
+            "value": "2"
+          },
+          "n": {
+            "kind": "integer",
+            "value": "1"
+          },
+          "mode": "INTERNAL"
+        },
         "outputType": "POINT",
         "factRole": "DERIVED_INTERMEDIATE"
       },
@@ -385,7 +405,7 @@
     "width": 680,
     "height": 520
   },
-  "caption": "무게중심과 내심의 같은 높이에서 DE=8cm를 구하는 닮음 관계를 나타낸다.",
+  "caption": "무게중심과 내심의 같은 높이에서 평행선과 닮음비를 나타낸다.",
   "accessibilityDescription": "무게중심과 내심의 같은 높이에서 DE=8cm를 구하는 닮음 관계를 나타낸다. AB=15, AC=9이고 G,I는 각각 무게중심과 내심이다. DE가 BC와 평행하고 내심의 높이는 3이다. BC=12, DE=8로 닮음비 2:3을 읽는다.",
   "sourceQuote": "삼각형 $ABC$에서 두 점 $G, I$는 각각 삼각형 $ABC$",
   "sourceConditions": [
@@ -418,13 +438,16 @@
       "sourceQuote": " 삼각형의 닮음비는 $2 : 3$이다.  \n$$  \n\\begin{",
       "mappedTo": [
         "planeMarks.dimensions[2]",
-        "planeMarks.dimensions[3]"
+        "planeMarks.dimensions[3]",
+        "mathPlan.nodes[9]",
+        "mathPlan.nodes[10]"
       ]
     }
   ],
   "newVisualInformation": [
     "DE가 BC와 평행하고 내심의 높이는 3이다.",
-    "BC=12, DE=8로 닮음비 2:3을 읽는다."
+    "BC=12, DE=8로 닮음비 2:3을 읽는다.",
+    "DE의 양 끝점을 AD:DB=AE:EC=2:1인 내분점으로 직접 작도한다."
   ],
   "rightAngles": [
     {
