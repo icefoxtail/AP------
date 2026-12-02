@@ -1,0 +1,130 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      6,
+      -3,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "6"
+        ],
+        "label": "y=-x+4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "1",
+          "1/2"
+        ],
+        "domain": [
+          "-4",
+          "6"
+        ],
+        "label": "y=x/2+1",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "T",
+          "x": "2",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B",
+          "length": true
+        },
+        {
+          "id": "height",
+          "from": "T",
+          "to": "H",
+          "dashed": true,
+          "length": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "T"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "삼각형의 밑변 6과 높이 2",
+  "accessibilityDescription": "두 x절편과 교점 (2,2)을 연결한 삼각형 및 교점에서 x축으로 내린 높이를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "lines",
+      "condition": "두 일차함수",
+      "sourceQuote": "두 일차함수 $y = -x + 4$ 와 $y = \\dfrac{1}",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "밑변 6, 높이 2",
+      "sourceQuote": "삼각형의 넓이를 계산한다.  \n$$  \n\\text{넓이} = \\f",
+      "mappedTo": [
+        "graphPlan.overlays.polygons[0]",
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "실제 삼각형과 수선으로 넓이를 구하는 관계를 보인다."
+  ]
+}

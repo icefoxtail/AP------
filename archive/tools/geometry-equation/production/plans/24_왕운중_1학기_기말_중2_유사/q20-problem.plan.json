@@ -1,0 +1,134 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -2,
+      10
+    ],
+    "curves": [
+      {
+        "id": "bottom",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=3",
+        "color": "BLUE"
+      },
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=7",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1",
+        "5"
+      ],
+      "y": [
+        "3",
+        "7"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "3",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "3",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "5",
+          "y": "7",
+          "coordinates": false,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "7",
+          "coordinates": false,
+          "unnamed": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "NONE"
+        }
+      ],
+      "lines": [
+        {
+          "id": "left",
+          "x": "1",
+          "label": "x=1"
+        },
+        {
+          "id": "right",
+          "x": "5",
+          "label": "x=5"
+        }
+      ]
+    }
+  },
+  "caption": "네 주어진 직선이 둘러싸는 직사각형",
+  "accessibilityDescription": "좌표평면에 x=1, x=5, y=3, y=7과 그 직사각형 경계만 표시한다. 기울기 경계, 중심 및 넓이 답은 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "vertical",
+      "condition": "주어진 두 세로 직선",
+      "sourceQuote": "네 직선 $x=1$, $x=5$, $y=3$, $y=7$에 의해 ",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.lines[1]"
+      ]
+    },
+    {
+      "id": "horizontal",
+      "condition": "주어진 두 가로 직선",
+      "sourceQuote": "네 직선 $x=1$, $x=5$, $y=3$, $y=7$에 의해 ",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 두 수직선 대신 좌표평면에 실제 직사각형을 그린다."
+  ]
+}
