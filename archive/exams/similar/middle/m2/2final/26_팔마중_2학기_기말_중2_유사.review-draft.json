@@ -10,7 +10,9 @@
     "2026-12-02: 현재 ACTIVE 레지스트리 및 2022 중2 RPM 직접 판정 후보 24개를 finalContentReview에 추가. 14개 정확한 바인딩 후보, 10개 EVIDENCE_DEBT. 이 상태는 정식 등록 승인 아님.",
     "2026-12-02 후속: 24문항 기존 ACTIVE PT/TPL 및 parent 대조 완료. 정확한 legacy binding 14, canonical parent 기준 기존 binding 후보 4, add-only 2022 binding 요청 후보 6. 신규 PT/TPL 키를 불필요하게 만들지 않음.",
     "4-slot stage-local 원문 인용/사전 ID/유사 UID/QBODY/QFULL 24문항 작성. 공식 validator V8 in-memory FAIL 0, WARN 1; compact import 및 독립 승인 미실행.",
-    "원본 준비 문서의 순번·배점 24/24 대조. 원본 사진 및 JS 실물 미확인, q20 동일 계산 구조 변형 확인 필요. 원본 sourceUid 확정 금지."
+    "원본 준비 문서의 순번·배점 24/24 대조. 원본 사진 및 JS 실물 미확인, q20 동일 계산 구조 변형 확인 필요. 원본 sourceUid 확정 금지.",
+    "2026-12-02 후속: 원본 브랜치 JS 실물 24/24 번호·점수·형식·과정 대응 및 q20 목표 사건 반전 확인. 원본/유사 UID·원본 QBODY 후보 결속 24/24. 실제 identity 등록 및 원본 사진 검수와 구분.",
+    "공식 grade-binding planner 및 register-type-judgment의 registryChanges 검증 함수 V8 실행: 신규 바인딩 3, pack scope 1, 기존 중복 0. 공식 compactItem 24/24 투영; 운영 compact import 및 등록기 dry-run 미실행. 기존 JS/plan 보존."
   ],
   "items": [
     {
@@ -735,7 +737,7 @@
     }
   ],
   "finalContentReview": {
-    "status": "PARTIAL_PENDING_REGISTRATION",
+    "status": "CONTENT_STAGE_HANDOFF_PENDING_INDEPENDENT_REVIEW_AND_REGISTRATION",
     "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
     "mathRecalculation": {
       "matched": 24,
@@ -775,7 +777,7 @@
       "rpmCrosswalkGitBlobSha": "7a8fb4b9395377897937e3dbc2f0702ce76e88ee",
       "parentAuthorityGitBlobSha": "b1d8e54c9f1e12a49617e042e14ea0636b6061b4"
     },
-    "provenance": "PREPARATION_DOCUMENT_CORROBORATED_ORIGINAL_JS_NOT_PRESENT",
+    "provenance": "SOURCE_JS_BRANCH_VERIFIED_IDENTITY_PENDING",
     "registration": "NOT_RUN",
     "directMetaCandidates": [
       {
@@ -2149,75 +2151,6 @@
     ],
     "registryExtensionProposals": [
       {
-        "status": "PROPOSED_NOT_REGISTERED",
-        "ordinals": [
-          13,
-          16,
-          17
-        ],
-        "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json",
-        "collection": "bindings",
-        "match": {
-          "curriculum": "2022",
-          "standardCourse": "중2 수학",
-          "standardUnitKey": "M2-08",
-          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
-          "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT"
-        },
-        "before": null,
-        "after": {
-          "curriculum": "2022",
-          "standardCourse": "중2 수학",
-          "standardUnitKey": "M2-08",
-          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
-          "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
-          "subUnitLabelKo": "경우의 수와 확률",
-          "supportingItemCount": 3,
-          "supportingQuestionUids": [
-            "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
-            "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
-            "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157"
-          ],
-          "status": "ACTIVE",
-          "ownerPack": "PROBABILITY_STATISTICS"
-        }
-      },
-      {
-        "status": "PROPOSED_NOT_REGISTERED",
-        "ordinals": [
-          14
-        ],
-        "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/bindings.json",
-        "collection": "bindings",
-        "match": {
-          "curriculum": "2022",
-          "standardCourse": "중2 수학",
-          "standardUnitKey": "M2-08",
-          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
-          "problemTypeKey": "PT_SET_CARDINALITY"
-        },
-        "before": null,
-        "after": {
-          "curriculum": "2022",
-          "standardCourse": "중2 수학",
-          "standardUnitKey": "M2-08",
-          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
-          "problemTypeKey": "PT_SET_CARDINALITY",
-          "subUnitLabelKo": "경우의 수와 확률",
-          "supportingItemCount": 1,
-          "supportingQuestionUids": [
-            "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04"
-          ],
-          "status": "ACTIVE",
-          "ownerPack": "SETS_PROPOSITIONS"
-        }
-      },
-      {
-        "status": "PROPOSED_NOT_REGISTERED",
-        "ordinals": [
-          15,
-          23
-        ],
         "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json",
         "collection": "bindings",
         "match": {
@@ -2229,11 +2162,11 @@
         },
         "before": null,
         "after": {
+          "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
           "curriculum": "2022",
           "standardCourse": "중2 수학",
           "standardUnitKey": "M2-08",
           "subUnitKey": "M2-08-PROBABILITY_COUNTING",
-          "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
           "subUnitLabelKo": "경우의 수와 확률",
           "supportingItemCount": 2,
           "supportingQuestionUids": [
@@ -2242,16 +2175,160 @@
           ],
           "status": "ACTIVE",
           "ownerPack": "PROBABILITY_STATISTICS"
-        }
+        },
+        "status": "PROPOSED_NOT_REGISTERED",
+        "ordinals": [
+          15,
+          23
+        ]
+      },
+      {
+        "path": "archive/data/meta-foundation/canonical/packs/probability-statistics/bindings.json",
+        "collection": "bindings",
+        "match": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT"
+        },
+        "before": null,
+        "after": {
+          "problemTypeKey": "PT_M2_BASIC_COUNTING_CASE_SPLIT",
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "subUnitLabelKo": "경우의 수와 확률",
+          "supportingItemCount": 3,
+          "supportingQuestionUids": [
+            "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
+            "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
+            "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157"
+          ],
+          "status": "ACTIVE",
+          "ownerPack": "PROBABILITY_STATISTICS"
+        },
+        "status": "PROPOSED_NOT_REGISTERED",
+        "ordinals": [
+          13,
+          16,
+          17
+        ]
+      },
+      {
+        "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/bindings.json",
+        "collection": "bindings",
+        "match": {
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "problemTypeKey": "PT_SET_CARDINALITY"
+        },
+        "before": null,
+        "after": {
+          "problemTypeKey": "PT_SET_CARDINALITY",
+          "curriculum": "2022",
+          "standardCourse": "중2 수학",
+          "standardUnitKey": "M2-08",
+          "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+          "subUnitLabelKo": "경우의 수와 확률",
+          "supportingItemCount": 1,
+          "supportingQuestionUids": [
+            "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04"
+          ],
+          "status": "ACTIVE",
+          "ownerPack": "SETS_PROPOSITIONS"
+        },
+        "status": "PROPOSED_NOT_REGISTERED",
+        "ordinals": [
+          14
+        ]
       }
     ],
     "packScopeExtensionProposal": {
-      "status": "PROPOSED_NOT_REGISTERED",
-      "packId": "SETS_PROPOSITIONS",
-      "standardCourses": [
-        "중2 수학"
-      ],
-      "reason": "q14 기존 두 집합의 포함배제 템플릿의 중2 경우의 수 재사용. 공식 grade-binding planner 및 영향 검토 후 적용."
+      "path": "archive/data/meta-foundation/canonical/packs/sets-propositions/pack.json",
+      "before": {
+        "schemaVersion": "meta-foundation-pack-v1",
+        "packId": "SETS_PROPOSITIONS",
+        "packVersion": "1.0.3",
+        "canonicalStatus": "ACTIVE",
+        "schemaAuthority": "docs/rules/01_CANONICAL/JS아카이브_문항메타_파운데이션_운영규칙_v1.md",
+        "ownerPack": "SETS_PROPOSITIONS",
+        "curricula": [
+          "2015",
+          "2022"
+        ],
+        "standardCourses": [
+          "수학(하)",
+          "공통수학2"
+        ],
+        "ownedStandardUnitDomains": [
+          "H15-SB-01",
+          "H15-SB-02",
+          "H22-C2-05",
+          "H22-C2-06"
+        ],
+        "activeItemEvidenceCount": 363,
+        "problemTypeCount": 26,
+        "templateCount": 107,
+        "crossConceptReferenceCount": 20,
+        "conditionRegistryCount": 6,
+        "bindingCount": 60,
+        "aliasCount": 9,
+        "outOfGroupRoutingCount": 7,
+        "productionJsMutation": false,
+        "promotionReviewDisposition": "INDEPENDENT_REVIEWED_PINPOINT_CORRECTED_STAGE4_APPLIED",
+        "notes": [
+          "Promoted after independent pinpoint correction of the integrated SETS_PROPOSITIONS candidate.",
+          "The 370-item evidence ledger remains promotion history; production JS stays the item metadata source of truth.",
+          "Shared CrossConcept definitions are owned by Concept Shards and are not duplicated in this Pack.",
+          "CONDITION_CORE is referenced only and is not duplicated in this Pack.",
+          "No production exam JS was modified by this canonical promotion tree."
+        ]
+      },
+      "after": {
+        "schemaVersion": "meta-foundation-pack-v1",
+        "packId": "SETS_PROPOSITIONS",
+        "packVersion": "1.0.3",
+        "canonicalStatus": "ACTIVE",
+        "schemaAuthority": "docs/rules/01_CANONICAL/JS아카이브_문항메타_파운데이션_운영규칙_v1.md",
+        "ownerPack": "SETS_PROPOSITIONS",
+        "curricula": [
+          "2015",
+          "2022"
+        ],
+        "standardCourses": [
+          "수학(하)",
+          "공통수학2",
+          "중2 수학"
+        ],
+        "ownedStandardUnitDomains": [
+          "H15-SB-01",
+          "H15-SB-02",
+          "H22-C2-05",
+          "H22-C2-06"
+        ],
+        "activeItemEvidenceCount": 363,
+        "problemTypeCount": 26,
+        "templateCount": 107,
+        "crossConceptReferenceCount": 20,
+        "conditionRegistryCount": 6,
+        "bindingCount": 60,
+        "aliasCount": 9,
+        "outOfGroupRoutingCount": 7,
+        "productionJsMutation": false,
+        "promotionReviewDisposition": "INDEPENDENT_REVIEWED_PINPOINT_CORRECTED_STAGE4_APPLIED",
+        "notes": [
+          "Promoted after independent pinpoint correction of the integrated SETS_PROPOSITIONS candidate.",
+          "The 370-item evidence ledger remains promotion history; production JS stays the item metadata source of truth.",
+          "Shared CrossConcept definitions are owned by Concept Shards and are not duplicated in this Pack.",
+          "CONDITION_CORE is referenced only and is not duplicated in this Pack.",
+          "No production exam JS was modified by this canonical promotion tree."
+        ]
+      },
+      "status": "PROPOSED_NOT_REGISTERED"
     },
     "sourcePreparationEvidence": {
       "path": "docs/operations/2026-palma-m2-2final-original-preparation-20261202.md",
@@ -2261,8 +2338,1086 @@
       "sourcePoints": 100,
       "sourcePhotosReadThisReview": false,
       "sourceJsRegistered": false,
-      "q20Note": "원본 준비 계산의 1−(3/5)² 및 결과 16/25가 유사 q20과 같음. 실제 원문과 변형 축 확인 필요; 기존 JS 보존."
+      "q20Note": "目标事件从至少一次成功反转为至少一次失败；投篮种类及成功率改变，结果相同属于有意义的事件反转。",
+      "sourceJsAvailableOnBranch": true,
+      "sourceJsBlobSha": "da20f895978f6c9999a2d313ffd94e7523022087",
+      "sourceJsPath": "archive/exams/original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+      "q20Disposition": "KEEP_EVENT_COMPLEMENT_REVERSAL"
     },
-    "independentBlindReview": "NOT_RUN"
+    "independentBlindReview": "NOT_RUN_REQUIRES_SEPARATE_REVIEWER",
+    "sourceProvenanceDraft": {
+      "status": "BRANCH_SOURCE_VERIFIED_NOT_REGISTERED",
+      "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+      "sourceGitBlobSha": "da20f895978f6c9999a2d313ffd94e7523022087",
+      "sourceBranch": "work/2026-palma-m2-2final-original",
+      "targetGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+      "records": [
+        {
+          "sourceOrdinal": 1,
+          "targetOrdinal": 1,
+          "targetUid": "qid_v1_e9774eda5127872077f0a9ec376f8e6b5e47ad244daaa8ea2a3a1bf9dbab8374",
+          "sourceUidCandidate": "qid_v1_9be74588de6b4588ba2da3126213fe659918020eae8b8fa3f8c7212d72310f3e",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "4c4c9aae5b23ec4bd7c71a251cbb5422249cb3b6e37473a41de9f06156a99fc8"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 2,
+          "targetOrdinal": 2,
+          "targetUid": "qid_v1_f176b3fd8a12b0a66c2fa7e309a76ff74297ec9d746dfeb6ec05790e2ad25657",
+          "sourceUidCandidate": "qid_v1_dd94f16475d2696a1643c46f4a6be60eb2ccb8bfc0ccd366b21b6655d97ca71b",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "00f65be82c29b54fb453a0c75681240eadcfc0be2b1403091041b94dee61ecde"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 3,
+          "targetOrdinal": 3,
+          "targetUid": "qid_v1_97fa05524d8d6637fa910dff5482a44ce0855ec85629806aa4a87162931a495c",
+          "sourceUidCandidate": "qid_v1_6d32996ee36733ec9552c6159f2e137e3d307736205ddd457558c45c507d1154",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "b899b249c3188f2426e3fa1c3944cd1f484731eef1b452b2b168abe416197bf7"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 4,
+          "targetOrdinal": 4,
+          "targetUid": "qid_v1_e57dda1cfb703e61a96419be9433319a765a4c369e9adb0c762f03b42d216fd5",
+          "sourceUidCandidate": "qid_v1_25ddc52cecf8f4c549c17c70ede793dc5832dc6c634b0c58ace687d060a7671a",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c0ee1a92dbf633920c85829994420e300f6583e7e619345551b5c8e828d2e435"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 5,
+          "targetOrdinal": 5,
+          "targetUid": "qid_v1_857e839fa9dccc754f6d942f165ab95947c6559033fb1ba3bf454c21e84959f0",
+          "sourceUidCandidate": "qid_v1_6be30d22cfe3fe239c020c648b5940bcebe687189b176c0426757102d5966673",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "a4a22ec12c99732d10bb0ec7d9f5f343485621e374c91ef9687d4259c41e655c"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 6,
+          "targetOrdinal": 6,
+          "targetUid": "qid_v1_b9defaa38db386889d939cf0c73cff1c4ffeb183576374727bedb391141a4f08",
+          "sourceUidCandidate": "qid_v1_2552f05a161fdc9f0770ae233dcff11195ca460db5aef44d29e0ffb5826af018",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "3492afe6c791ec07c04b90a5e39dc87d3138124d089f8e4984bdfc53f24c273b"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 7,
+          "targetOrdinal": 7,
+          "targetUid": "qid_v1_b393b893afcd5a11c301bc3321aade428ed38f8aeb4fb77414c9650c20ffaa65",
+          "sourceUidCandidate": "qid_v1_7dd62463e6c20af6bf2dd233ac8d311008887d8038c1979b91ca79beb3878f6b",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "08ad97ffb7cc3c9d6c08f7993f9987e3a8670cbf9795cac827b53a8695b41a06"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 8,
+          "targetOrdinal": 8,
+          "targetUid": "qid_v1_975cb48f31805628faabd617139eb4f417392f74800a91eccf0e71230a58d02a",
+          "sourceUidCandidate": "qid_v1_dd300827d35bcebfd047eef3bea28da8e09b9fc19cab271d18bc2511f276de13",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "26bc0cf39d08f790b3a1a2a886f9a19b1c1dd8f626d844fb17f8c259c17191a4"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 9,
+          "targetOrdinal": 9,
+          "targetUid": "qid_v1_c706b793eeceb70e73aeb164f73454dfbd040b389411f5095572ef2a356d7b71",
+          "sourceUidCandidate": "qid_v1_e95182315eb6133706bcac17f01c7646a175a7b36d020ba613b49688809430f9",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "e735aa06b9b8486b97b8ad575285fa41cc19e5db938183f9c5fabfb408f27b32"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 10,
+          "targetOrdinal": 10,
+          "targetUid": "qid_v1_a7258290a753febc013fd095774956b584096e1db65cbe3466454d9747b66aa2",
+          "sourceUidCandidate": "qid_v1_f5103368dc7f78a5bda8b7b3ad59873eee36d9d50632298ae78af4b4240788e4",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "db3d00c7d2093cf7022943036728cb0125cdcf2d988e06b1caf484f3ebf6581d"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 11,
+          "targetOrdinal": 11,
+          "targetUid": "qid_v1_7fe4f8fb42c653bc41ead49bb06956485f34f126bcb4fe200c627965281f1f2d",
+          "sourceUidCandidate": "qid_v1_91eea5c5d17feb77fe43145722a71816b7bb6932fe89eabda6af8a0fec3a9ac9",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "71e47d04586f4d1b55cbb0012a33687ffa49b7cc9bf9d550bdc6dd963eaece16"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 12,
+          "targetOrdinal": 12,
+          "targetUid": "qid_v1_9b725fd6d7bde0c8bb6529ab9fb17daa7bf4660cce2dcb36551938a48ed6c0cc",
+          "sourceUidCandidate": "qid_v1_6a5d5aecd8c6178e9e5bbf7286701e7a114686618ad9e6ad24fc7c4142b67949",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "a8ac1df8e49fa80b1559fa47374263c557057f5b1487657e24a7f7eb72635765"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 13,
+          "targetOrdinal": 13,
+          "targetUid": "qid_v1_36c6029c2a8d2e41f3924d64e027cea2c0806a0c557d3de27423d2ad27d5c4fa",
+          "sourceUidCandidate": "qid_v1_52948c9408ee8be7e1cb4e426bc974b8649062d0d607ad3b96485c2f71b751dd",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "7fe8cae2d84f50a46a40f9583eba3525226f2de333a1127c472d28166314a0aa"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 3,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 14,
+          "targetOrdinal": 14,
+          "targetUid": "qid_v1_5682ddf6b2d2c578cb786475357cbe39fefd259f7efb2ccc664c0bb70772ac04",
+          "sourceUidCandidate": "qid_v1_8a375442831134e01cfca4018c6e5650023632d534fb48eb243a9c76d8455c51",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "04dc6fdc2c5c2d71b0e336d40fef1c567fdcc738e339dbddcc2dd3a163dcac03"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 3,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 15,
+          "targetOrdinal": 15,
+          "targetUid": "qid_v1_11a697500cf4ce333bbdacfa96b0e3557d1bd332d81ba6265dea6acdea967d31",
+          "sourceUidCandidate": "qid_v1_961771fcfeca91f38faf942d21ae5cf6454a3c8aa4aa9ec5ceb2395bd013be3e",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "98a5de3b54942e2c103990795a7a0cecf0575c2dbcd84c72ead1629e1eab4a8a"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 16,
+          "targetOrdinal": 16,
+          "targetUid": "qid_v1_207369152b79644a27fcda8edb86083455b256c7b9ebaae23f9713a9841e728c",
+          "sourceUidCandidate": "qid_v1_c35f9c131e72c89bc9fe9bdd56e4e92bea6df7a120eafdb068128551755b9e32",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "5af06c2d2e89d35368efebcfb47e73178058ac456e12958eb7c1e2cf5c3163b0"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 17,
+          "targetOrdinal": 17,
+          "targetUid": "qid_v1_fc026d5c94293672a92eb3e20b4ba0fb81f2033669437238c08053c065b35157",
+          "sourceUidCandidate": "qid_v1_8fe707d2dfe09311553138343720f3a7f22b0c70bd849b1712e29fcf09383b75",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "052b2df746f8c9147eb871e949d8852524dda462a7c34cb86e7f27703fc879c4"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 18,
+          "targetOrdinal": 18,
+          "targetUid": "qid_v1_d234f8d65a5b3b4ff0a61622241ad27c1e1773a6c4f03ef2eae1e5f0e1ae3f1f",
+          "sourceUidCandidate": "qid_v1_bfa8ef79166dd8fe737afc3b32416bbff7d69efe38889c4640687a514149e805",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "c47277b7df742cb014dd9816d0822fba44b31f0342d29dc949001032765223c7"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 19,
+          "targetOrdinal": 19,
+          "targetUid": "qid_v1_b5b96437d160e4d1e92f51ea59ef4271185a8b8c6b00ce9a0284c86e8b7d1ed2",
+          "sourceUidCandidate": "qid_v1_74e44481ab9a52e5f4a1ad749f60ca5ae94d70864d20a2b1ed888373022a1837",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "32eb3a5a33c756ccf681fb5eebea923d2a3d7800a9cdc857ff22fe70e8de3bdd"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 4,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 20,
+          "targetOrdinal": 20,
+          "targetUid": "qid_v1_d384d3c7afc4d7df06925e4b7e5753e7de22113b23a004c8c5b5449bbeaa3928",
+          "sourceUidCandidate": "qid_v1_49bffa817fc2088f428b4d9efeb7ca8969089969050c0413d652819038369f88",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "e15b88d25028dcac17296345be8825c4276bde5a3fd45519c8a791cbce04b338"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "객관식",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 21,
+          "targetOrdinal": 21,
+          "targetUid": "qid_v1_bb7f751d14327316ab50589aa65fb3100b415ef23628bc99903ed566b78c4438",
+          "sourceUidCandidate": "qid_v1_3d24bdc6f6494d6d35d6fc85bbbcc832d16a5cf9d60b3e1a455eec493c10b33b",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "7ffaf285ba91da9b580f3b63117f84184a232a454538f8bf5fa55477fbd6f125"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 22,
+          "targetOrdinal": 22,
+          "targetUid": "qid_v1_e35cf22e69a2614448f29bc9cecede4c32ec97be4574f138a67f8dd9e03e995c",
+          "sourceUidCandidate": "qid_v1_0e1e619f5db2c2c82f773bf63ff2d191ebc06a7422cce0c0dc23ea72bae904fe",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "cd3a6b967aa52df8ae9fc99b0b7fe3884aa0b8e3533184e4a43eca271459fa2e"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 23,
+          "targetOrdinal": 23,
+          "targetUid": "qid_v1_1025b1fcd484e7b18955d80df662c771539cc76b40739722bdd8a60c25de6d46",
+          "sourceUidCandidate": "qid_v1_8ec60d22a3e19971e1725fd32efdfdaca7f9703dda98ad0d04108283053b418f",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "2f41b0be21e3c701baf303c94e0ec9b0e8ae81be2b97429b657ab339cbd24f0d"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        },
+        {
+          "sourceOrdinal": 24,
+          "targetOrdinal": 24,
+          "targetUid": "qid_v1_ce7c9bb8bd10c43bc13c17d7081ac140827d1ea369c6a39596da3f48edc17220",
+          "sourceUidCandidate": "qid_v1_5b09d5c014ef8dda6b63854e07afab5dd57095146835e635e0010dfe6c8fd8e3",
+          "sourceQbody": {
+            "scope": "QBODY",
+            "algo": "sha256-canonical-json-v1",
+            "value": "308ea255ae4bb0eff8c7d6abb11c450b241b8aee5b223ad44623a6f20fa2baaa"
+          },
+          "sourceFileBlobSha1": "da20f895978f6c9999a2d313ffd94e7523022087",
+          "sourceArchiveFile": "original/middle/m2/2final/26_팔마중_2학기_기말_중2_기출.js",
+          "sourceIdentityStatus": "CANDIDATE_NOT_REGISTERED",
+          "relationStatus": "DERIVED_FROM_CANDIDATE",
+          "score": 5,
+          "format": "서술형",
+          "identicalStem": false
+        }
+      ],
+      "metadataShardProbes": [
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "work/2026-palma-m2-2final-original",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "work/2026-palma-m2-2final-similar1",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        }
+      ]
+    },
+    "compactProjection": {
+      "status": "OFFICIAL_COMPACT_ITEM_PROJECTION_NOT_IMPORTED",
+      "sourceArchiveFile": "similar/middle/m2/2final/26_팔마중_2학기_기말_중2_유사.js",
+      "sourceGitBlobSha": "cd5f87a941b50060d09f58b2df2ce4ce17dc1d60",
+      "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+      "sourceDraftGitBlobSha": "f1b970f765148e6e911e71a4151ebc49886708cc",
+      "officialImporterGitBlobSha": "a17e23e658b9bb275866340296dc1e128ea11b93",
+      "items": [
+        {
+          "ordinal": 1,
+          "format": "단일 정답",
+          "given": [
+            158,
+            215,
+            328
+          ],
+          "goal": [
+            613,
+            132
+          ],
+          "method": [
+            192,
+            578,
+            439
+          ],
+          "condition": [
+            439,
+            29
+          ],
+          "candidates": [
+            "SSS닮음"
+          ]
+        },
+        {
+          "ordinal": 2,
+          "format": "단일 정답",
+          "given": [
+            158,
+            180,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            192,
+            440,
+            578
+          ],
+          "condition": [
+            29,
+            180
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 3,
+          "format": "단일 정답",
+          "given": [
+            161,
+            718,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            192,
+            578,
+            439
+          ],
+          "condition": [
+            344,
+            179,
+            161
+          ],
+          "candidates": [
+            "AA닮음",
+            "직각삼각형의빗변"
+          ]
+        },
+        {
+          "ordinal": 4,
+          "format": "단일 정답",
+          "given": [
+            180,
+            143,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            440,
+            578
+          ],
+          "condition": [
+            29,
+            180
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 5,
+          "format": "단일 정답",
+          "given": [
+            158,
+            188,
+            181,
+            180,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            186,
+            192,
+            441
+          ],
+          "condition": [
+            188,
+            180
+          ],
+          "candidates": [
+            "무게중심의중선분할"
+          ]
+        },
+        {
+          "ordinal": 6,
+          "format": "단일 정답",
+          "given": [
+            158,
+            188,
+            214,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            441,
+            721,
+            214
+          ],
+          "condition": [
+            188
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 7,
+          "format": "단일 정답",
+          "given": [
+            163,
+            188,
+            310,
+            181,
+            213
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            192,
+            440,
+            752,
+            213
+          ],
+          "condition": [
+            188,
+            310
+          ],
+          "candidates": [
+            "넓이비"
+          ]
+        },
+        {
+          "ordinal": 8,
+          "format": "단일 정답",
+          "given": [
+            152,
+            708,
+            186,
+            215
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            191,
+            153,
+            159,
+            195,
+            186
+          ],
+          "condition": [
+            708,
+            188,
+            186
+          ],
+          "candidates": [
+            "무게중심의중선분할"
+          ]
+        },
+        {
+          "ordinal": 9,
+          "format": "단일 정답",
+          "given": [
+            158,
+            186,
+            213
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            186,
+            213
+          ],
+          "condition": [
+            186
+          ],
+          "candidates": [
+            "무게중심의넓이분할",
+            "넓이비"
+          ]
+        },
+        {
+          "ordinal": 10,
+          "format": "단일 정답",
+          "given": [
+            161,
+            166,
+            214,
+            213
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            214,
+            195,
+            213
+          ],
+          "condition": [
+            344,
+            166
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 11,
+          "format": "단일 정답",
+          "given": [
+            166,
+            215,
+            627
+          ],
+          "goal": [
+            215
+          ],
+          "method": [
+            286,
+            195
+          ],
+          "condition": [
+            29,
+            627,
+            315
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 12,
+          "format": "단일 정답",
+          "given": [
+            161,
+            215,
+            344
+          ],
+          "goal": [
+            132
+          ],
+          "method": [
+            195,
+            239
+          ],
+          "condition": [
+            344,
+            161
+          ],
+          "candidates": [
+            "직각변"
+          ]
+        },
+        {
+          "ordinal": 13,
+          "format": "단일 정답",
+          "given": [
+            129,
+            320
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            372,
+            323
+          ],
+          "condition": [
+            323
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 14,
+          "format": "단일 정답",
+          "given": [
+            1,
+            12
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            16,
+            472,
+            647
+          ],
+          "condition": [
+            323,
+            297
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 15,
+          "format": "단일 정답",
+          "given": [
+            559,
+            680,
+            1
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            293,
+            371
+          ],
+          "condition": [
+            375,
+            377,
+            680
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 16,
+          "format": "단일 정답",
+          "given": [
+            390,
+            129
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            293,
+            372,
+            371,
+            64
+          ],
+          "condition": [
+            391,
+            390
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 17,
+          "format": "단일 정답",
+          "given": [
+            129,
+            320
+          ],
+          "goal": [
+            129
+          ],
+          "method": [
+            372,
+            371
+          ],
+          "condition": [
+            394
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 18,
+          "format": "단일 정답",
+          "given": [
+            250,
+            286
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            402,
+            294,
+            516
+          ],
+          "condition": [
+            250,
+            286
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 19,
+          "format": "단일 정답",
+          "given": [
+            130,
+            633
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            293,
+            253,
+            523,
+            522
+          ],
+          "condition": [
+            633,
+            521
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 20,
+          "format": "단일 정답",
+          "given": [
+            130,
+            250
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            253,
+            523
+          ],
+          "condition": [
+            250,
+            361
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 21,
+          "format": "서술",
+          "given": [
+            158,
+            215,
+            609
+          ],
+          "goal": [
+            613,
+            439
+          ],
+          "method": [
+            192,
+            578,
+            439
+          ],
+          "condition": [
+            609,
+            29
+          ],
+          "candidates": [
+            "SAS닮음"
+          ]
+        },
+        {
+          "ordinal": 22,
+          "format": "서술",
+          "given": [
+            159,
+            215,
+            180,
+            167
+          ],
+          "goal": [
+            213
+          ],
+          "method": [
+            195,
+            752,
+            192,
+            721,
+            213
+          ],
+          "condition": [
+            180,
+            159
+          ],
+          "candidates": [
+            "넓이비"
+          ]
+        },
+        {
+          "ordinal": 23,
+          "format": "서술",
+          "given": [
+            1,
+            679,
+            12,
+            559
+          ],
+          "goal": [
+            129,
+            286
+          ],
+          "method": [
+            293,
+            371,
+            372
+          ],
+          "condition": [
+            375,
+            377,
+            679,
+            12
+          ],
+          "candidates": []
+        },
+        {
+          "ordinal": 24,
+          "format": "서술",
+          "given": [
+            250,
+            1,
+            28
+          ],
+          "goal": [
+            130
+          ],
+          "method": [
+            402,
+            293,
+            372,
+            516
+          ],
+          "condition": [
+            633,
+            28
+          ],
+          "candidates": []
+        }
+      ],
+      "independentApproval": "NOT_RUN",
+      "note": "공식 compactItem 함수의 실제 출력. 등록 승인·reviewedBy를 꾸미지 않으며 운영 경로 미작성."
+    },
+    "registrationPreflight": {
+      "status": "STATIC_OFFICIAL_FUNCTIONS_PASS_REGISTRATION_NOT_RUN",
+      "gradeBindingPlannerGitBlobSha": "9bd8088b49a7d1b052cbd3e1f288339106ea07c5",
+      "registrarGitBlobSha": "a186838766a11a2169ebaa974154ff7628be2307",
+      "tagMasterGitBlobSha": "c9adf854560c9e7c3a1730a8e7339f5a13f24af9",
+      "bindingsPlanned": 3,
+      "packScopeChanges": 1,
+      "existingBindingConflicts": 0,
+      "metadataShardProbes": [
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "work/2026-palma-m2-2final-original",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/33b8f7edac31550ed8215e9da4691445be3a289e1ae97c47683893f3d1f8e35f.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "work/2026-palma-m2-2final-similar1",
+          "present": false,
+          "error": "404"
+        },
+        {
+          "file": "archive/data/question-metadata/v1/c1f1fdf4837e2a9a563030e7d2844dd398212d0f80cd3efabc6238cf00b05c03.json",
+          "ref": "main",
+          "present": false,
+          "error": "404"
+        }
+      ],
+      "blockedBy": [
+        "신규 시험지 실제 메타/identity row 및 before 값 미확정",
+        "독립 승인 및 등록기 dry-run 미실행",
+        "원본 JS는 별도 브랜치, main 미등록"
+      ]
+    }
   }
 }
