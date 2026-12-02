@@ -501,7 +501,12 @@ window.questionBank = [
     "subUnitKey": "H22-A-03-LOGARITHMIC_FUNCTION",
     "subUnit": "logarithmic function",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q18-solution.svg",
+    "solutionImageAlt": "파란 원래 로그곡선, 녹색 아래 이동곡선, 주황색 x축 대칭 최종 곡선을 한 좌표평면에서 비교한다.",
+    "solutionImageCaption": "원곡선 log₂x를 3만큼 아래로 옮긴 뒤 x축에 대칭시키면 log₁/₂x+3이 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -578,6 +583,11 @@ window.questionBank = [
     "subUnitKey": "H22-A-02-EXPONENTIAL_FUNCTION",
     "subUnit": "exponential function",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/24_금당고_1학기_중간_고2_유사/q21-solution.svg",
+    "solutionImageAlt": "파란 지수곡선, 주황 로그곡선, 녹색 직선 위의 A와 B, 점 C와 중점 M을 표시해 면적과 대칭 관계를 확인할 수 있다.",
+    "solutionImageCaption": "밑이 3인 지수·로그곡선의 대칭 관계, 기울기 -1인 공통 직선과 삼각형 ABC 및 중점 M을 그렸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_금당고_1학기_중간_고2_유사/q21-solution.plan.json"
   }
 ];

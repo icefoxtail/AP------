@@ -753,7 +753,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-001",
     "sourceQid": 17,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_강남여고_1학기_중간_고2_수학I_유사/q17-solution.svg",
+    "solutionImageAlt": "좌우 대칭인 두 감소 지수형 곡선이 x=16에서 높이 15로 만나며, x축의 A=12와 B=20을 지난다.",
+    "solutionImageCaption": "해설에서 구한 a=16인 함수 f(x)=−2^|x−16|+16의 두 가지와 x절편 A(12,0), B(20,0), 꼭짓점(16,15)을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_강남여고_1학기_중간_고2_수학I_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
