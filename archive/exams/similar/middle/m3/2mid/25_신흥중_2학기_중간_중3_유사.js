@@ -838,12 +838,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q17-problem.plan.json",
     "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q17-solution.svg",
     "solutionImageAlt": "17번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
     "solutionImageCaption": "원 O에 대한 두 접선 PA, PB와 그 끼인각 44° — 풀이에서 계산한 길이·각과 보조선",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q17-solution.plan.json",
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q17-problem.svg",
+    "imageAlt": "P에서 원 O에 그은 두 접선은 PA와 PB이고 A와 B가 접점이다. 두 접선 사이의 주어진 각 ∠APB는 44°이다.",
+    "imageCaption": "원 밖의 점 P에서 원 O에 그은 두 접선 PA, PB와 접점 A, B, ∠APB=44°를 나타낸다.",
+    "imageSize": "full"
   },
   {
     "id": 18,
