@@ -1,7 +1,7 @@
 {
   "capability": "piecewise-polynomial-spike-v1",
-  "sourceQuote": "$v(t)=36-4t=0$",
-  "caption": "속도 v(t)=36−4t의 그래프에서 t=0부터 t=9까지 x축 위의 넓이가 위로 올라간 거리 162m이다. 가로축은 시각, 세로축은 속도이다.",
+  "sourceQuote": "지면으로부터 $18\\mathrm{m}$ 떨어진 건물 옥상에서 지면과 ",
+  "caption": "0≤t≤18의 속도 그래프에서 0≤t≤9의 양의 넓이 162에 초기 높이 18을 더하면 180이다.",
   "graphPlan": {
     "family": "piecewise-polynomial",
     "pieces": [
@@ -56,13 +56,22 @@
     "axisTickValues": {
       "x": [],
       "y": []
+    },
+    "axisTitles": {
+      "x": "t",
+      "y": "v(t)"
     }
   },
   "sourceConditions": [
     {
       "id": "c1",
       "condition": "지면으로부터 $18\\mathrm{m}$ 떨어진 건물 옥상에서 지면과 수직으로 위로 쏘아 올린 로켓의 $t$초 후의 속도 $v(t)$가 $v(t)=36-4t$일 때 이 로켓이 출발 이후 처음으로 이동 방향을 바꿀 때 지면으로부터의 높이는? (단, $0\\le t\\le 18$이고 이 로켓의 이동 경로는 출발 지점에서 지면과 수직으로 그은 반직선이고 속도의 단위는 $\\mathrm{m/s}$이다.) ",
-      "mappedTo": "graphPlan"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.requiredPoints",
+        "graphPlan.regions.0",
+        "graphPlan.axisTitles"
+      ]
     }
   ],
   "newVisualInformation": [
