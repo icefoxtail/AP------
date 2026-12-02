@@ -13,7 +13,9 @@
               "state": "CLOSED"
             }
           }
-        ]
+        ],
+        "label": "첫째",
+        "color": "BLUE"
       },
       {
         "kind": "SET",
@@ -21,13 +23,22 @@
           {
             "lo": null,
             "hi": {
-              "value": "-1",
+              "param": {
+                "mul": "1/3",
+                "add": "2/3"
+              },
               "state": "CLOSED"
             }
           }
-        ]
+        ],
+        "label": "둘째",
+        "color": "WARM"
       }
-    ]
+    ],
+    "parameter": {
+      "name": "a",
+      "value": "-5"
+    }
   },
   "caption": "a=−5일 때 두 해집합이 모두 x≤−1이다.",
   "accessibilityDescription": "a=−5일 때 두 해집합이 모두 x≤−1이다.",

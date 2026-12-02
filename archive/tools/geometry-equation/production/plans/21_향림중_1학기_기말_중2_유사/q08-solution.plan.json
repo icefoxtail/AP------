@@ -13,21 +13,32 @@
             },
             "hi": null
           }
-        ]
+        ],
+        "label": "첫째",
+        "color": "BLUE"
       },
       {
         "kind": "SET",
         "pieces": [
           {
             "lo": {
-              "value": "-2",
+              "param": {
+                "mul": "1/3",
+                "add": "-10/3"
+              },
               "state": "CLOSED"
             },
             "hi": null
           }
-        ]
+        ],
+        "label": "둘째",
+        "color": "WARM"
       }
-    ]
+    ],
+    "parameter": {
+      "name": "a",
+      "value": "4"
+    }
   },
   "caption": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
   "accessibilityDescription": "a=4에서 두 해집합의 경계 −2와 방향이 일치한다.",
