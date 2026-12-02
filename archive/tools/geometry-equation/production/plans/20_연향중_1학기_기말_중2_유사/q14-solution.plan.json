@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -2,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "4/5"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "y=4x/5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "A",
+          "x": "5",
+          "y": "0",
+          "unnamed": true
+        },
+        {
+          "id": "P",
+          "x": "5",
+          "y": "4",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "run",
+          "from": "O",
+          "to": "A",
+          "length": true
+        },
+        {
+          "id": "rise",
+          "from": "A",
+          "to": "P",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "가로 변화량 5, 세로 변화량 4로 기울기 4/5를 읽는다.",
+  "accessibilityDescription": "기존 문제 직선에 없는 변화량 5와 4의 직각 보조선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선과 기울기",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "a &= \\dfrac{4}{5}  \n\\end{aligned}\n$$"
+    },
+    {
+      "id": "c2",
+      "condition": "가로·세로 변화",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "점 $(5, 4)$를 지나므로 $x=5, y=4$를 대입하면  \n"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문제 직선에 없는 변화량 5와 4의 직각 보조선."
+  ]
+}

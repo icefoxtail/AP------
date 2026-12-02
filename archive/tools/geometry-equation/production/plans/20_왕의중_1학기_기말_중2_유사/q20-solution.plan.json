@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -10,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=2x-5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "-7",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-5",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "5/2",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "양의 기울기이므로 증가하며 제1·3·4사분면을 지난다.",
+  "accessibilityDescription": "세 사분면을 지나가는 상승 직선과 두 절편, 확인 점.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y=2x-5$는 기울기가 $2 > 0$이고 $y$절편이 $-5 "
+    },
+    {
+      "id": "c2",
+      "condition": "확인 점",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "y=2(-1)-5=-7\\text{이다.} \\quad (\\text{"
+    },
+    {
+      "id": "c3",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "$y$절편이 $-5 < 0$이다.  \n\n\n$$\n\\begin{ali"
+    },
+    {
+      "id": "c4",
+      "condition": "x축 교점",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "$y=2x-5$의 그래프에 대한 설명으로 옳지 않은 것은?"
+    }
+  ],
+  "newVisualInformation": [
+    "세 사분면을 지나가는 상승 직선과 두 절편, 확인 점."
+  ]
+}

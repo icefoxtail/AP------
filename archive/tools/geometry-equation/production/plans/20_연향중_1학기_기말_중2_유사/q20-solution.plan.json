@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      9,
+      -3,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-2/3"
+        ],
+        "domain": [
+          "-1",
+          "8"
+        ],
+        "color": "BLUE",
+        "label": "y=-2x/3+4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "4",
+          "unnamed": true,
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "unnamed": true,
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "y절편 4와 x절편 6을 확정한 직선이다.",
+  "accessibilityDescription": "기존 미지 절편 그림에 계산한 두 절편을 표시.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y = -\\dfrac{2}{3}x + 4$이고, 점 $(p, 0"
+    },
+    {
+      "id": "c2",
+      "condition": "y절편",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "점 $(0, 4)$를 지나므로 $y$절편 $b = 4$이다.   "
+    },
+    {
+      "id": "c3",
+      "condition": "x절편",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "p &= 4 \\times \\dfrac{3}{2} = 6  \n\\en"
+    }
+  ],
+  "newVisualInformation": [
+    "기존 미지 절편 그림에 계산한 두 절편을 표시."
+  ]
+}

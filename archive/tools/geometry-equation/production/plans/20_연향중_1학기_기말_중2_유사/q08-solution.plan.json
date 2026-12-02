@@ -1,0 +1,69 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      {
+        "id": "X",
+        "name": "x",
+        "elements": [
+          "1"
+        ]
+      },
+      {
+        "id": "Y",
+        "name": "y",
+        "elements": [
+          "2",
+          "4",
+          "6"
+        ]
+      }
+    ],
+    "arrows": [
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 0
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 1
+        }
+      },
+      {
+        "from": {
+          "column": 0,
+          "element": 0
+        },
+        "to": {
+          "column": 1,
+          "element": 2
+        }
+      }
+    ]
+  },
+  "caption": "x가 하나여도 y가 여러 개 대응하는 반례이다.",
+  "accessibilityDescription": "예시 입력 1에서 서로 다른 출력 2,4,6으로 가는 세 화살표.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "하나의 입력에 여러 출력",
+      "mappedTo": "diagram.arrows",
+      "sourceQuote": "y\\text{는 } 2, 4, 6, \\dots \\text{로 무수"
+    }
+  ],
+  "newVisualInformation": [
+    "예시 입력 1에서 서로 다른 출력 2,4,6으로 가는 세 화살표."
+  ]
+}

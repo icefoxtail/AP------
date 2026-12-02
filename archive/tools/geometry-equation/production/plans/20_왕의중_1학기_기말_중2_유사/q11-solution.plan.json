@@ -1,0 +1,75 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "color": "BLUE",
+        "label": "실수 해"
+      },
+      {
+        "kind": "POINTS",
+        "label": "자연수 해",
+        "points": [
+          {
+            "id": "P0",
+            "value": "1",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P2",
+            "value": "3",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P3",
+            "value": "4",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "실수 해 x≤4 중 자연수는 1,2,3,4이다.",
+  "accessibilityDescription": "연속적인 해집합과 네 자연수 점을 분리한 수직선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "닫힌 상한",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "x \\le 4  \n\\end{aligned}\n$$\n\n  \n만족시키는"
+    },
+    {
+      "id": "c2",
+      "condition": "자연수 해",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "$1, 2, 3, 4$이므로 합은  \n\n\n$$\n\\begin{ali"
+    }
+  ],
+  "newVisualInformation": [
+    "연속적인 해집합과 네 자연수 점을 분리한 수직선."
+  ]
+}

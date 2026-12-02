@@ -1,0 +1,67 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "경계일 때",
+        "color": "BLUE"
+      },
+      {
+        "kind": "POINTS",
+        "label": "자연수 후보",
+        "points": [
+          {
+            "id": "P0",
+            "value": "1",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          },
+          {
+            "id": "P1",
+            "value": "2",
+            "hideName": true,
+            "showValue": true,
+            "style": "FILLED"
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "a=5이면 x<1이므로 가장 작은 자연수 1도 해가 아니며 a가 더 크면 해 범위는 더 줄어든다.",
+  "accessibilityDescription": "a=5일 때 열린 상한 1과 자연수 후보를 분리한 수직선.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "열린 경계",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "x &< \\dfrac{8 - a}{3}  \n\\end{aligned"
+    },
+    {
+      "id": "c2",
+      "condition": "최소 자연수",
+      "mappedTo": "numberLine.rows[1].points[0]",
+      "sourceQuote": "가장 작은 자연수 $1$이 해에 포함되지 않아야 하므로  \n\n\n$"
+    },
+    {
+      "id": "c3",
+      "condition": "a 경계에서 성립",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "a \\ge 5  \n\\end{aligned}\n$$\n\n  \n$\\the"
+    }
+  ],
+  "newVisualInformation": [
+    "a=5일 때 열린 상한 1과 자연수 후보를 분리한 수직선."
+  ]
+}

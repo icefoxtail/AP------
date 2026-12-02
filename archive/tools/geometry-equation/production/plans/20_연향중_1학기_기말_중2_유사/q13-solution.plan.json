@@ -1,0 +1,125 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -11,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=-3x"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "5"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=5x"
+      },
+      {
+        "id": "f3",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "y=x/3"
+      },
+      {
+        "id": "f4",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "ROSE",
+        "label": "y=3x"
+      },
+      {
+        "id": "f5",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-9/4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "VIOLET",
+        "label": "y=-9x/4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "같은 좌표축에서 다섯 직선의 기울기 절댓값을 비교한다.",
+  "accessibilityDescription": "공통 원점에서 다섯 직선의 y축과의 방향 차이를 한 눈금에서 비교.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "|-3| &= 3  \n\\\\ \\text{② } |5| &= 5  \n"
+    },
+    {
+      "id": "c2",
+      "condition": "둘째 직선",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "|5| &= 5  \n\\\\ \\text{③ } \\left|\\dfrac"
+    },
+    {
+      "id": "c3",
+      "condition": "셋째 직선",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "\\dfrac{1}{3}\\right| &= \\dfrac{1}{3} "
+    },
+    {
+      "id": "c4",
+      "condition": "넷째 직선",
+      "mappedTo": "graphPlan.curves[3]",
+      "sourceQuote": "|3| &= 3  \n\\\\ \\text{⑤ } \\left|-\\dfra"
+    },
+    {
+      "id": "c5",
+      "condition": "다섯째 직선",
+      "mappedTo": "graphPlan.curves[4]",
+      "sourceQuote": "\\dfrac{9}{4}\\right| &= 2.25  \n\\end{a"
+    }
+  ],
+  "newVisualInformation": [
+    "공통 원점에서 다섯 직선의 y축과의 방향 차이를 한 눈금에서 비교."
+  ]
+}
