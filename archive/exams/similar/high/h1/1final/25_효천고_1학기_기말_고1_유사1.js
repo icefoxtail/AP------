@@ -420,7 +420,13 @@ window.questionBank = [
     "subUnitKey": "H22-C-05-FUNCTION_BASIC",
     "subUnit": "함수의 뜻과 그래프",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_1학기_기말_고1_유사1/q14-solution.svg",
+    "solutionImageAlt": "b=5/4일 때 y=x²+5/4와 y=x+1은 (1/2,3/2)에서 접하고, f(3)=41/4이다.",
+    "solutionImageCaption": "b=5/4일 때 y=x²+5/4와 y=x+1은 (1/2,3/2)에서 접하고, f(3)=41/4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_1학기_기말_고1_유사1/q14-solution.plan.json"
   },
   {
     "id": 15,

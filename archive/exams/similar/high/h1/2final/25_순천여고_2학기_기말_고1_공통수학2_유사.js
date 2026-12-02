@@ -959,7 +959,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q17",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q17-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q17-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q17-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q17-solution.svg",
+    "solutionImageAlt": "무리함수 y=√(2x+4)와 서로 평행한 두 직선 y=x+2, y=x+5/2를 겹쳐 그려 두 교점과 접점의 차이를 보여 준다.",
+    "solutionImageCaption": "k=2에서는 무리함수와 직선 y=x+2가 (−2,0), (0,2)에서 두 번 만나고, k=5/2에서는 y=x+5/2가 (−3/2,1)에서 접하여 한 점에서 만난다. 그래서 2≤k<5/2이다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 18,
@@ -1133,7 +1137,11 @@ window.questionBank = [
     "variationType": "STRICT_VARIANT",
     "provenance": "SIMILAR_OF:archive/exams/original/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2.js#q20",
     "problemPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/2final/25_순천여고_2학기_기말_고1_공통수학2_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_기말_고1_공통수학2_유사/q20-solution.plan.json",
+    "solutionImage": "assets/images/25_순천여고_2학기_기말_고1_공통수학2_유사/q20-solution.svg",
+    "solutionImageAlt": "예시 함수 y=√(x+4)−3이 제3사분면에서 시작해 제4사분면을 통과하고 제1사분면으로 올라가는 모양이다. 제2사분면을 지나지 않는다.",
+    "solutionImageCaption": "허용되는 순서쌍 중 (a,b,c)=(1,4,−3)의 예시를 그렸다. x=−4에서 (−4,−3)으로 시작해 (0,−1), (5,0)을 지나므로 제3·4·1사분면을 지나고 제2사분면을 피한다. 이 그림은 전체 17개 경우의 열거를 대체하지 않는다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 21,
