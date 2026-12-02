@@ -1,0 +1,75 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "4"
+        ],
+        "domain": [
+          "-2",
+          "4"
+        ],
+        "label": "y=4x-5",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "-5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "5/4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기 4와 두 절편",
+  "accessibilityDescription": "직선은 y축의 -5와 x축의 5/4를 지나며 오른쪽 위로 올라간다.",
+  "sourceConditions": [
+    {
+      "id": "slope",
+      "condition": "직선의 식과 기울기",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$y=4x-5$에서 기울기는 $a=4$  \n$y=0$을 대입하"
+    },
+    {
+      "id": "xint",
+      "condition": "x절편 5/4",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "\n$y=0$을 대입하면 $0=4x-5 \\implies x=\\d"
+    },
+    {
+      "id": "yint",
+      "condition": "y절편 -5",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "\n$x=0$을 대입하면 $y=-5$이므로 $y$절편은 $c=-"
+    }
+  ],
+  "newVisualInformation": [
+    "두 절편의 축 위 위치와 양의 기울기를 함께 보인다."
+  ]
+}
