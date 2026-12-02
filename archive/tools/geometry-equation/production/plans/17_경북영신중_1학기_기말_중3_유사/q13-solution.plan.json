@@ -1,0 +1,105 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      3,
+      -1,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "5",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=x^2+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "1"
+      ],
+      "y": [
+        "1",
+        "6"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "6"
+        },
+        {
+          "id": "B",
+          "x": "1",
+          "y": "1"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "caption": "한 예로 x=1에서 A(1,6), B(1,1)을 잡으면 두 포물선의 수직 간격은 5이다.",
+  "accessibilityDescription": "예시 x=1에서 위쪽 곡선의 A는 (1,6), 아래쪽 곡선의 B는 (1,1)이며, 두 점의 수직 거리는 5이다.",
+  "sourceQuote": "선분 $\\mathrm{AB}$의 길이는?",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "y=x²",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "g",
+      "condition": "y=x²+5",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "vertical",
+      "condition": "AB가 y축에 평행",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "같은 x에서의 두 함수의 y좌표 차가 일정함을 선분으로 표현한다."
+  ]
+}

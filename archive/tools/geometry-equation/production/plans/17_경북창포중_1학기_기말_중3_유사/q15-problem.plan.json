@@ -1,0 +1,120 @@
+{
+  "capability": "construction-spike-v1",
+  "figureRole": "problem",
+  "caption": "좌표축 위에 꼭짓점 V(2,-3)와 그래프 위의 점 P(0,5)를 표시한다.",
+  "accessibilityDescription": "좌표평면에 꼭짓점 V(2,-3)와 그래프 위의 점 P(0,5)가 표시되어 있다.",
+  "sourceQuote": "$(2, -3)$",
+  "sourceConditions": [
+    {
+      "id": "vertex",
+      "condition": "꼭짓점 V=(2,-3)",
+      "mappedTo": [
+        "mathPlan.nodes[V]",
+        "coordinateLabels[V]"
+      ]
+    },
+    {
+      "id": "point",
+      "condition": "그래프 위의 점 P=(0,5)",
+      "mappedTo": [
+        "mathPlan.nodes[P]",
+        "coordinateLabels[P]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "문제에서 주어진 두 좌표만 나타내며 미지의 이차항 계수나 함수식은 그림에 표시하지 않는다."
+  ],
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "V",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "-3"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "P",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "V",
+    "P"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [],
+  "coordinateLabels": [
+    "V",
+    "P"
+  ],
+  "pointNames": {
+    "V": "V",
+    "P": "P"
+  },
+  "axisTickValues": {
+    "x": [],
+    "y": []
+  },
+  "coordinateCanvas": {
+    "width": 600,
+    "height": 420
+  }
+}

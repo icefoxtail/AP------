@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      0,
+      110
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "60",
+          "30",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "h(t)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "105",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": "1/10"
+    },
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "h(m)"
+    }
+  },
+  "caption": "로켓의 높이 h(m)는 발사 후 t초에 h=-5t²+30t+60이다. t=3초에서 최고점 V(3,105)에 도달한다.",
+  "accessibilityDescription": "가로축은 발사 후 시간 t(초), 세로축은 높이 h(m)이다. 꼭짓점 V(3,105)에서 최고 높이에 도달한다.",
+  "sourceQuote": "$60,\\text{m}$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "h(t)의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "로켓의 높이 그래프 꼭짓점 V(3,105)"
+  ]
+}

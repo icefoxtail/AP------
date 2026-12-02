@@ -1,0 +1,73 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -1,
+      14
+    ],
+    "curves": [
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=bx^2-ac"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "예를 들어 b=2, -ac=3이면 y=2x²+3의 그래프는 제1·2사분면을 지난다. 일반적으로 b>0, -ac>0이므로 같은 결론이 성립한다.",
+  "accessibilityDescription": "한 예로 y=2x²+3을 그렸다. b>0, -ac>0일 때 이 그래프는 제1·2사분면을 지난다.",
+  "sourceQuote": "$y = ax^2 + bx + c$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=bx^2-ac의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "representative-example",
+      "condition": "b=2, -ac=3인 대표 예를 골라 y=2x²+3으로 그림",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=1,b=2,c=-3인 결과 곡선 y=2x²+3"
+  ]
+}

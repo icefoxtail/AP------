@@ -1,0 +1,75 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "-3",
+          "-1/4"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "formula": "-3*x-1/4*x^2",
+    "functionName": "m",
+    "nameVariable": "a",
+    "domain": [
+      -12,
+      0
+    ],
+    "viewport": [
+      -12,
+      1,
+      -2,
+      11
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -6,
+        "y": 9
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -6
+      ],
+      "y": [
+        9
+      ]
+    },
+    "axisTitles": {
+      "x": "a",
+      "y": "m"
+    }
+  },
+  "caption": "m(a)=-(a+6)²/4+9의 최댓값은 a=-6에서 9이다.",
+  "accessibilityDescription": "가로축은 a, 세로축은 m이다. m(a)=-(a+6)²/4+9의 꼭짓점 V(-6,9)가 최댓값 9를 나타낸다.",
+  "sourceQuote": "최솟값이 $m$일 때, $m$의 최댓값",
+  "sourceConditions": [
+    {
+      "id": "minimum",
+      "condition": "m(a)=-3a-a²/4",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.formula"
+      ]
+    },
+    {
+      "id": "maximum",
+      "condition": "a=-6에서 최댓값 9",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x에 대한 최소값을 다시 a의 이차함수로 보고 그 최대를 꼭짓점에서 읽는다."
+  ]
+}

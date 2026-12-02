@@ -1,0 +1,85 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "첫째 근",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-1",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "1",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "label": "둘째 근",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "2",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "color": "WARM"
+      },
+      {
+        "kind": "RESULT",
+        "label": "공통 범위"
+      }
+    ],
+    "variable": "a"
+  },
+  "numberLineCaption": {
+    "text": "두 근의 범위를 만족하는 a의 공통 범위"
+  },
+  "caption": "각 근을 x로 나타낸 두 범위를 겹치면 공통으로 -1<a<1이다. 세 수직선은 근의 범위가 되는 a의 값들을 나타낸다.",
+  "accessibilityDescription": "첫째 근이 -1과 1 사이이고 둘째 근이 -4와 2 사이가 되도록 하는 a의 범위를 겹쳐 -1<a<1을 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "sourceQuote",
+      "condition": "두 근이 ㉠의 두 근 사이에 있을 때",
+      "mappedTo": [
+        "numberLine.rows[0]",
+        "numberLine.rows[1]"
+      ]
+    },
+    {
+      "id": "first",
+      "condition": "-3<-3a<3은 -1<a<1",
+      "mappedTo": [
+        "numberLine.rows[0].pieces[0]"
+      ]
+    },
+    {
+      "id": "second",
+      "condition": "-3<a+1<3은 -4<a<2",
+      "mappedTo": [
+        "numberLine.rows[1].pieces[0]"
+      ]
+    },
+    {
+      "id": "intersect",
+      "condition": "두 열린 구간의 공통 부분",
+      "mappedTo": [
+        "numberLine.rows[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "각 근이 만족할 a의 범위를 겹쳐 최종 해집합을 보인다."
+  ]
+}

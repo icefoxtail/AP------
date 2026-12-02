@@ -1,0 +1,71 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      7,
+      -4,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-3",
+          "7"
+        ],
+        "label": "y=-(x-3)^2+9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "9",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "경계 사례 a=-1의 포물선은 원점을 지나며, 이 그림은 전체 조건 a≤-1의 경계를 보여 준다.",
+  "accessibilityDescription": "경계값 a=-1일 때 포물선이 원점을 지난다. 가능한 전체 범위는 a≤-1이다.",
+  "sourceQuote": "$y = ax^2 + bx + c$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-(x-3)^2+9의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=-1의 제2사분면 제외 경계 포물선"
+  ]
+}

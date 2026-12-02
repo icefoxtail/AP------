@@ -1,0 +1,154 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -2,
+      18
+    ],
+    "curves": [
+      {
+        "id": "base",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "a",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "4"
+        ],
+        "domain": [
+          "-1",
+          "3"
+        ],
+        "label": "y=4x^2"
+      },
+      {
+        "id": "b",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "16"
+        ],
+        "domain": [
+          "-1",
+          "2"
+        ],
+        "label": "y=16x^2"
+      },
+      {
+        "id": "line",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=16"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "2",
+          "y": "16",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "1",
+          "y": "16",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: a=4,b=16 및 2등분·4등분 점 좌표.",
+  "accessibilityDescription": "a=4,b=16 및 2등분·4등분 점 좌표.",
+  "sourceQuote": "$y = 16$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=x^2의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "curve1",
+      "condition": "y=4x^2의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "curve2",
+      "condition": "y=16x^2의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    },
+    {
+      "id": "curve3",
+      "condition": "y=16의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[3]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "a=4,b=16 및 2등분·4등분 점 좌표"
+  ],
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 480
+  },
+  "labelHints": {
+    "D-coordinates": {
+      "prefer": "above-left"
+    }
+  }
+}
