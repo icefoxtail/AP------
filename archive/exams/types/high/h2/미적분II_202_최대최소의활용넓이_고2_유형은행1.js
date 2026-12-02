@@ -465,7 +465,12 @@ window.questionBank = [
     "templateKey": "TPL_MODELED_QUANTITY_OPTIMIZATION",
     "crossConceptKeys": [],
     "conditionKeys": [],
-    "integrationPattern": "NONE"
+    "integrationPattern": "NONE",
+    "image": "assets/images/미적분II_202_최대최소의활용넓이_고2_유형은행1/q11-problem.svg",
+    "imageAlt": "종이 안의 직사각형 인쇄 영역 넓이는 32cm²이며 왼쪽과 오른쪽 여백은 각각 2cm, 위와 아래 여백은 각각 1cm이다.",
+    "imageCaption": "넓이가 32cm²인 인쇄 영역과 좌우 2cm, 위아래 1cm의 여백을 가진 종이",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/미적분II_202_최대최소의활용넓이_고2_유형은행1/q11-problem.plan.json"
   },
   {
     "id": 12,
