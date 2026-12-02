@@ -1,0 +1,1391 @@
+{
+  "status": "review_required",
+  "sourceArchiveFile": "similar/middle/m1/2final/26_팔마중_2학기_기말_중1_유사.js",
+  "sourceGitBlobSha": "60d07fe8eb25b01c136542a0356ea8dd0ade6b9b",
+  "originalGitBlobSha": "549bde8e4df6ce3af59ab2dc2a9eadab2da80b63",
+  "dictionaryVersion": "term-dict-v1.6-2026-11-15",
+  "author": "GPT-6.2",
+  "createdAt": "2026-12-02",
+  "mode": "ALIVE EXAM_FOLLOWUP",
+  "profile": "SOURCE_BALANCED",
+  "target": [
+    2,
+    1,
+    5,
+    1,
+    4,
+    1,
+    5,
+    3,
+    2,
+    5,
+    4,
+    5,
+    4,
+    2,
+    1,
+    5,
+    4,
+    5,
+    3,
+    2
+  ],
+  "verification": {
+    "target": "official CLI source V8 execution with Node-generated SHA256 and IO shim; native CLI NOT_RUN",
+    "judge": "official CLI source V8 execution; 0 defects; native CLI NOT_RUN",
+    "blindIndependent": "NOT_RUN",
+    "metadataRegistry": "NOT_RUN",
+    "compact4slot": "NOT_RUN",
+    "planLint": "NOT_RUN",
+    "render": "NOT_RUN"
+  },
+  "items": [
+    {
+      "sourceOrdinal": 1,
+      "sourceQuestionNo": "1",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 410,
+            "term": "각기둥"
+          },
+          {
+            "termId": 170,
+            "term": "다면체"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 410,
+            "term": "각기둥"
+          },
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "각기둥 면 수 n+2를 역산",
+      "selfRecalculation": "7",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-207",
+        "problemTypeKey": "PT_M1_POLYHEDRON_COMPONENT_COUNT",
+        "templateKey": "TPL_M1_POLYHEDRON_COMPONENT_COUNT_CORE",
+        "difficultyBucket": 1,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 2,
+      "sourceQuestionNo": "2",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 620,
+            "term": "반원"
+          },
+          {
+            "termId": 180,
+            "term": "평행"
+          },
+          {
+            "termId": 724,
+            "term": "중심각"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 216,
+            "term": "거리"
+          }
+        ],
+        "method": [
+          {
+            "termId": 180,
+            "term": "평행"
+          },
+          {
+            "termId": 159,
+            "term": "이등변삼각형"
+          },
+          {
+            "termId": 741,
+            "term": "비례"
+          },
+          {
+            "termId": 724,
+            "term": "중심각"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "평행선 각과 이등변삼각형 후 중심각 비례",
+      "selfRecalculation": "6",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-202",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 3,
+      "sourceQuestionNo": "3",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 169,
+            "term": "정다각형"
+          },
+          {
+            "termId": 156,
+            "term": "부채꼴"
+          },
+          {
+            "termId": 213,
+            "term": "넓이"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 724,
+            "term": "중심각"
+          },
+          {
+            "termId": 714,
+            "term": "내각"
+          },
+          {
+            "termId": 715,
+            "term": "외각"
+          },
+          {
+            "termId": 741,
+            "term": "비례"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "부채꼴 중심각에서 정다각형 변 수 역산",
+      "selfRecalculation": "10",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-203",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 4,
+      "sourceQuestionNo": "4",
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "termId": 413,
+            "term": "정다면체"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 413,
+            "term": "정다면체"
+          },
+          {
+            "termId": 714,
+            "term": "내각"
+          },
+          {
+            "termId": 286,
+            "term": "합"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "정다면체의 면과 꼭짓점 조건을 개별 판정",
+      "selfRecalculation": "ㄱ, ㄷ",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-209",
+        "problemTypeKey": "PT_M1_POLYHEDRON_EDGE_FACE_RELATIONS",
+        "templateKey": "TPL_M1_POLYHEDRON_EDGE_FACE_RELATIONS_FACE_PROPERTY_AUDIT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 5,
+      "sourceQuestionNo": "5",
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "termId": 172,
+            "term": "회전체"
+          },
+          {
+            "termId": 334,
+            "term": "단면"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 172,
+            "term": "회전체"
+          },
+          {
+            "termId": 334,
+            "term": "단면"
+          },
+          {
+            "termId": 712,
+            "term": "원뿔"
+          },
+          {
+            "termId": 412,
+            "term": "원뿔대"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "회전 후 축단면 형태를 개별 판정",
+      "selfRecalculation": "④",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-212",
+        "problemTypeKey": "PT_M1_ROTATION_SOLID_PROPERTIES",
+        "templateKey": "TPL_M1_ROTATION_SOLID_AXIS_SECTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 6,
+      "sourceQuestionNo": "6",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 165,
+            "term": "직사각형"
+          },
+          {
+            "termId": 172,
+            "term": "회전체"
+          },
+          {
+            "termId": 220,
+            "term": "겉넓이"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 711,
+            "term": "원기둥"
+          },
+          {
+            "termId": 652,
+            "term": "옆넓이"
+          },
+          {
+            "termId": 653,
+            "term": "밑넓이"
+          },
+          {
+            "termId": 64,
+            "term": "일차방정식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "원기둥 겉넓이 식으로 높이 역산",
+      "selfRecalculation": "8",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-214",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 7,
+      "sourceQuestionNo": "7",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 166,
+            "term": "정사각형"
+          },
+          {
+            "termId": 156,
+            "term": "부채꼴"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 213,
+            "term": "넓이"
+          }
+        ],
+        "method": [
+          {
+            "termId": 156,
+            "term": "부채꼴"
+          },
+          {
+            "termId": 213,
+            "term": "넓이"
+          },
+          {
+            "termId": 752,
+            "term": "삼각형넓이공식"
+          },
+          {
+            "termId": 472,
+            "term": "포함배제의원리"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "활꼴 두 개의 공통부분을 두 번 제외",
+      "selfRecalculation": "72-18π",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-206",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_CIRCLE_ANGLE_SECTOR_MEASURE",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 8,
+      "sourceQuestionNo": "8",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 603,
+            "term": "직육면체"
+          },
+          {
+            "termId": 219,
+            "term": "부피"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 752,
+            "term": "삼각형넓이공식"
+          },
+          {
+            "termId": 219,
+            "term": "부피"
+          },
+          {
+            "termId": 64,
+            "term": "일차방정식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "직육면체 윗면 절반과 수직 높이로 삼각뿔 부피 역산",
+      "selfRecalculation": "12",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-215",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 9,
+      "sourceQuestionNo": "9",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 166,
+            "term": "정사각형"
+          },
+          {
+            "termId": 220,
+            "term": "겉넓이"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 216,
+            "term": "거리"
+          }
+        ],
+        "method": [
+          {
+            "termId": 653,
+            "term": "밑넓이"
+          },
+          {
+            "termId": 652,
+            "term": "옆넓이"
+          },
+          {
+            "termId": 752,
+            "term": "삼각형넓이공식"
+          },
+          {
+            "termId": 64,
+            "term": "일차방정식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "밑면 제외 후 옆면 네 개 분배",
+      "selfRecalculation": "10",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-215",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_STANDARD_MEASURE",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 10,
+      "sourceQuestionNo": "10",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 415,
+            "term": "구"
+          },
+          {
+            "termId": 335,
+            "term": "분할"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 220,
+            "term": "겉넓이"
+          }
+        ],
+        "method": [
+          {
+            "termId": 220,
+            "term": "겉넓이"
+          },
+          {
+            "termId": 335,
+            "term": "분할"
+          },
+          {
+            "termId": 213,
+            "term": "넓이"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "남은 구면에 세 사분원 절단면 합산",
+      "selfRecalculation": "68π",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-219",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_COMPOSITE_SURFACE",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 11,
+      "sourceQuestionNo": "11",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 415,
+            "term": "구"
+          },
+          {
+            "termId": 711,
+            "term": "원기둥"
+          },
+          {
+            "termId": 219,
+            "term": "부피"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 219,
+            "term": "부피"
+          },
+          {
+            "termId": 653,
+            "term": "밑넓이"
+          },
+          {
+            "termId": 64,
+            "term": "일차방정식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "구 하나에 대응하는 원기둥 부피 차로 개수 역산",
+      "selfRecalculation": "5",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-219",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_DIFFERENCE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 12,
+      "sourceQuestionNo": "12",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 165,
+            "term": "직사각형"
+          },
+          {
+            "termId": 188,
+            "term": "중점"
+          },
+          {
+            "termId": 216,
+            "term": "거리"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 153,
+            "term": "반지름"
+          }
+        ],
+        "method": [
+          {
+            "termId": 724,
+            "term": "중심각"
+          },
+          {
+            "termId": 216,
+            "term": "거리"
+          },
+          {
+            "termId": 64,
+            "term": "일차방정식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "직선 경로와 두 사분원 호 길이 합",
+      "selfRecalculation": "6",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-205",
+        "problemTypeKey": "PT_CIRCLE_ANGLE_RELATIONS",
+        "templateKey": "TPL_M1_CIRCLE_COMPOSITE_ARC_PERIMETER",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 13,
+      "sourceQuestionNo": "13",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 264,
+            "term": "최빈값"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 263,
+            "term": "중앙값"
+          }
+        ],
+        "method": [
+          {
+            "termId": 264,
+            "term": "최빈값"
+          },
+          {
+            "termId": 263,
+            "term": "중앙값"
+          },
+          {
+            "termId": 262,
+            "term": "평균"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "최빈값으로 미지 자료 결정 후 중앙값",
+      "selfRecalculation": "18",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-224",
+        "problemTypeKey": "PT_M1_CENTRAL_TENDENCY",
+        "templateKey": "TPL_M1_CENTRAL_TENDENCY_CONSTRAINT_RECONSTRUCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 14,
+      "sourceQuestionNo": "14",
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "termId": 262,
+            "term": "평균"
+          },
+          {
+            "termId": 263,
+            "term": "중앙값"
+          },
+          {
+            "termId": 264,
+            "term": "최빈값"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 262,
+            "term": "평균"
+          },
+          {
+            "termId": 263,
+            "term": "중앙값"
+          },
+          {
+            "termId": 264,
+            "term": "최빈값"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "두 자료의 평균 중앙값 최빈값 비교",
+      "selfRecalculation": "ㄱ, ㄴ",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-226",
+        "problemTypeKey": "PT_M1_CENTRAL_TENDENCY",
+        "templateKey": "TPL_M1_CENTRAL_TENDENCY_DATASET_CLAIM_COMPARISON",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 15,
+      "sourceQuestionNo": "15",
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "termId": 268,
+            "term": "줄기와잎"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 732,
+            "term": "도수"
+          },
+          {
+            "termId": 733,
+            "term": "누적도수"
+          },
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "줄기별 개수와 누적 개수 판정",
+      "selfRecalculation": "①",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-227-STEM-LEAF-CLASS-AUDIT-20261113-S2P-2FF5",
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_STEM_LEAF_AUDIT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 16,
+      "sourceQuestionNo": "16",
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "termId": 266,
+            "term": "도수분포표"
+          },
+          {
+            "termId": 418,
+            "term": "계급"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 732,
+            "term": "도수"
+          },
+          {
+            "termId": 286,
+            "term": "합"
+          },
+          {
+            "termId": 733,
+            "term": "누적도수"
+          },
+          {
+            "termId": 418,
+            "term": "계급"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "전체 합에서 빈칸 복원하고 계급의 정보 한계 판정",
+      "selfRecalculation": "⑤",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-228",
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_MISSING_FREQUENCY",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 17,
+      "sourceQuestionNo": "17",
+      "format": "옳지 않은 것 고르기",
+      "slots": {
+        "given": [
+          {
+            "termId": 416,
+            "term": "히스토그램"
+          },
+          {
+            "termId": 418,
+            "term": "계급"
+          },
+          {
+            "termId": 732,
+            "term": "도수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 733,
+            "term": "누적도수"
+          },
+          {
+            "termId": 267,
+            "term": "상대도수"
+          },
+          {
+            "termId": 418,
+            "term": "계급"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "계급 도수 합과 상대도수 판정",
+      "selfRecalculation": "④",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-231",
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_FREQUENCY_AUDIT",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 18,
+      "sourceQuestionNo": "18",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 266,
+            "term": "도수분포표"
+          },
+          {
+            "termId": 267,
+            "term": "상대도수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 286,
+            "term": "합"
+          }
+        ],
+        "method": [
+          {
+            "termId": 267,
+            "term": "상대도수"
+          },
+          {
+            "termId": 741,
+            "term": "비례"
+          },
+          {
+            "termId": 578,
+            "term": "비례식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "알려진 도수와 상대도수로 전체 인원 역산",
+      "selfRecalculation": "36.5",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_FREQUENCY_DISTRIBUTION_READING",
+        "templateKey": "TPL_M1_FREQUENCY_DISTRIBUTION_READING_MULTI_CELL_RECONSTRUCTION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 19,
+      "sourceQuestionNo": "19",
+      "format": "보기(ㄱㄴㄷ) 판정",
+      "slots": {
+        "given": [
+          {
+            "termId": 267,
+            "term": "상대도수"
+          },
+          {
+            "termId": 266,
+            "term": "도수분포표"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "method": [
+          {
+            "termId": 267,
+            "term": "상대도수"
+          },
+          {
+            "termId": 733,
+            "term": "누적도수"
+          },
+          {
+            "termId": 741,
+            "term": "비례"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "상대도수 누적 합 및 전체 인원 불확정 판정",
+      "selfRecalculation": "ㄱ, ㄷ",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-232",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_DISTRIBUTION_GRAPH_COMPARISON",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 20,
+      "sourceQuestionNo": "20",
+      "format": "단일 정답",
+      "slots": {
+        "given": [
+          {
+            "termId": 267,
+            "term": "상대도수"
+          },
+          {
+            "termId": 417,
+            "term": "도수분포다각형"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 129,
+            "term": "개수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 267,
+            "term": "상대도수"
+          },
+          {
+            "termId": 286,
+            "term": "합"
+          },
+          {
+            "termId": 741,
+            "term": "비례"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "상대도수 합 1과 해당 계급 도수로 인원 역산",
+      "selfRecalculation": "40",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY_FROM_RELATIVE",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 21,
+      "sourceQuestionNo": "21",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "termId": 712,
+            "term": "원뿔"
+          },
+          {
+            "termId": 153,
+            "term": "반지름"
+          },
+          {
+            "termId": 724,
+            "term": "중심각"
+          },
+          {
+            "termId": 173,
+            "term": "전개도"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 414,
+            "term": "모선"
+          }
+        ],
+        "method": [
+          {
+            "termId": 156,
+            "term": "부채꼴"
+          },
+          {
+            "termId": 724,
+            "term": "중심각"
+          },
+          {
+            "termId": 741,
+            "term": "비례"
+          },
+          {
+            "termId": 578,
+            "term": "비례식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "밑면 원 둘레와 전개도 부채꼴 호 길이 같음",
+      "selfRecalculation": "12cm",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-216",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_NET_MEASURE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 22,
+      "sourceQuestionNo": "22",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "termId": 711,
+            "term": "원기둥"
+          },
+          {
+            "termId": 712,
+            "term": "원뿔"
+          },
+          {
+            "termId": 153,
+            "term": "반지름"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 216,
+            "term": "거리"
+          }
+        ],
+        "method": [
+          {
+            "termId": 219,
+            "term": "부피"
+          },
+          {
+            "termId": 653,
+            "term": "밑넓이"
+          },
+          {
+            "termId": 64,
+            "term": "일차방정식"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "두 용기 물 부피의 보존으로 높이 역산",
+      "selfRecalculation": "3cm",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-216",
+        "problemTypeKey": "PT_M1_SOLID_FIGURE_MEASURE",
+        "templateKey": "TPL_M1_SOLID_FIGURE_VOLUME_CONSERVATION",
+        "difficultyBucket": 2,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 23,
+      "sourceQuestionNo": "23",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "termId": 262,
+            "term": "평균"
+          },
+          {
+            "termId": 263,
+            "term": "중앙값"
+          },
+          {
+            "termId": 1,
+            "term": "자연수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 1,
+            "term": "자연수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 262,
+            "term": "평균"
+          },
+          {
+            "termId": 263,
+            "term": "중앙값"
+          },
+          {
+            "termId": 64,
+            "term": "일차방정식"
+          },
+          {
+            "termId": 132,
+            "term": "판정"
+          }
+        ],
+        "condition": [
+          {
+            "termId": 1,
+            "term": "자연수"
+          }
+        ]
+      },
+      "decisiveReason": "평균과 가능한 중앙값 등식으로 후보를 구해 정렬 검증",
+      "selfRecalculation": "2,7,12",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-222",
+        "problemTypeKey": "PT_M1_CENTRAL_TENDENCY",
+        "templateKey": "TPL_M1_CENTRAL_TENDENCY_CONSTRAINT_RECONSTRUCTION",
+        "difficultyBucket": 4,
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_NATURAL_NUMBER"
+        ],
+        "integrationPattern": "CASE_BRANCH"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    },
+    {
+      "sourceOrdinal": 24,
+      "sourceQuestionNo": "24",
+      "format": "서술",
+      "slots": {
+        "given": [
+          {
+            "termId": 266,
+            "term": "도수분포표"
+          },
+          {
+            "termId": 267,
+            "term": "상대도수"
+          }
+        ],
+        "goal": [
+          {
+            "termId": 267,
+            "term": "상대도수"
+          }
+        ],
+        "method": [
+          {
+            "termId": 733,
+            "term": "누적도수"
+          },
+          {
+            "termId": 267,
+            "term": "상대도수"
+          },
+          {
+            "termId": 741,
+            "term": "비례"
+          },
+          {
+            "termId": 286,
+            "term": "합"
+          }
+        ],
+        "condition": []
+      },
+      "decisiveReason": "누적도수 비율로 전체 인원과 빈칸 도수 역산",
+      "selfRecalculation": "0.36",
+      "candidateMeta": {
+        "rpmPrimaryRecordId": "M1-RPM-229",
+        "problemTypeKey": "PT_M1_DATA_CATEGORY_PERCENTAGE",
+        "templateKey": "TPL_M1_DATA_CATEGORY_PERCENTAGE_FREQUENCY_FROM_RELATIVE",
+        "difficultyBucket": 3,
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL"
+      },
+      "review": {
+        "status": "UNREVIEWED",
+        "reason": "동일 작성자 의미 판정 초안; UID와 지문, 용어별 정확 인용 및 공식 정식 compact 검증은 미완료"
+      }
+    }
+  ]
+}
