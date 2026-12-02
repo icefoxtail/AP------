@@ -1,0 +1,172 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "RECT",
+        "width": 8,
+        "depth": 8
+      },
+      "height": 5.333333333333333,
+      "names": ".....",
+      "points": [
+        {
+          "id": "P",
+          "at": {
+            "edge": [
+              "#b0",
+              "#apex"
+            ],
+            "t": "3/4"
+          }
+        },
+        {
+          "id": "Q",
+          "at": {
+            "edge": [
+              "#b1",
+              "#apex"
+            ],
+            "t": "3/4"
+          }
+        },
+        {
+          "id": "R",
+          "at": {
+            "edge": [
+              "#b2",
+              "#apex"
+            ],
+            "t": "3/4"
+          }
+        },
+        {
+          "id": "S",
+          "at": {
+            "edge": [
+              "#b3",
+              "#apex"
+            ],
+            "t": "3/4"
+          }
+        },
+        {
+          "id": "M",
+          "at": {
+            "midpoint": [
+              "#b0",
+              "#b1"
+            ]
+          }
+        },
+        {
+          "id": "N",
+          "at": {
+            "midpoint": [
+              "P",
+              "Q"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": "P",
+      "to": "Q",
+      "style": "AUTO"
+    },
+    {
+      "from": "Q",
+      "to": "R",
+      "style": "AUTO"
+    },
+    {
+      "from": "R",
+      "to": "S",
+      "style": "AUTO"
+    },
+    {
+      "from": "S",
+      "to": "P",
+      "style": "AUTO"
+    },
+    {
+      "from": "#b0",
+      "to": "P",
+      "style": "AUTO"
+    },
+    {
+      "from": "#b1",
+      "to": "Q",
+      "style": "AUTO"
+    },
+    {
+      "from": "#b2",
+      "to": "R",
+      "style": "AUTO"
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "style": "SOLID",
+      "role": "REF"
+    }
+  ],
+  "highlights": [
+    {
+      "polygon": [
+        "#b0",
+        "#b1",
+        "Q",
+        "P"
+      ],
+      "fill": "LIGHT"
+    },
+    {
+      "polygon": [
+        "#b1",
+        "#b2",
+        "R",
+        "Q"
+      ],
+      "fill": "LIGHT"
+    }
+  ],
+  "dims": [
+    {
+      "edge": [
+        "#b0",
+        "#b1"
+      ],
+      "side": "BOTTOM",
+      "label": "8"
+    },
+    {
+      "from": "P",
+      "to": "Q",
+      "label": "2",
+      "side": "TOP"
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "label": "5"
+    }
+  ],
+  "caption": "밑면 한 변 8cm, 물 높이의 윗변 2cm, 물에 닿는 사다리꼴 옆면의 높이 5cm인 사각뿔 그릇",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "square pyramid cup filled to frustum bottom 8cm, water square 2cm, slant height 5cm"
+    }
+  ],
+  "newVisualInformation": [
+    "물에 닿아 색이 변하는 아랫부분 사각뿔대 영역"
+  ],
+  "keepProblemColor": true
+}

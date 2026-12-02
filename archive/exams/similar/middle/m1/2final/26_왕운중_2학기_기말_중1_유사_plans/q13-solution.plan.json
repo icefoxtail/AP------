@@ -1,0 +1,53 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "CONE",
+      "orientation": "APEX_DOWN",
+      "radius": 6,
+      "height": 4
+    },
+    {
+      "id": "s2",
+      "kind": "CYLINDER",
+      "on": "s1",
+      "radius": 6,
+      "height": 5
+    },
+    {
+      "id": "s3",
+      "kind": "HEMISPHERE",
+      "on": "s2",
+      "radius": 6
+    }
+  ],
+  "dims": [
+    {
+      "solid": "s2",
+      "radius": "top",
+      "label": "6"
+    },
+    {
+      "solid": "s2",
+      "height": true,
+      "label": "5"
+    },
+    {
+      "solid": "s1",
+      "height": true,
+      "label": "4"
+    }
+  ],
+  "caption": "회전시켜 만든 반지름 6cm의 반구, 높이 5cm의 원기둥, 높이 4cm의 원뿔 합성 회전체",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "cone h=4, cylinder h=5, hemisphere r=6 stacked vertically"
+    }
+  ],
+  "newVisualInformation": [
+    "세 입체도형 반구·원기둥·원뿔로의 분해"
+  ]
+}
