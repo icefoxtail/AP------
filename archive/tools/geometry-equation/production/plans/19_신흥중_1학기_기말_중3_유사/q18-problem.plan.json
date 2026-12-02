@@ -4,12 +4,25 @@
   "graphPlan": {
     "family": "multi-curve",
     "curves": [
-      {"id":"example","kind":"Y_OF_X","coefficients":["1","-2","-4"],"domain":["-2","2"],"hideLabel":true}
+      {
+        "id": "example",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "1",
+          "-2",
+          "-4"
+        ],
+        "domain": [
+          "-3/2",
+          "3/2"
+        ],
+        "hideLabel": true
+      }
     ],
     "viewport": [
-      -2,
-      2,
-      -19,
+      -1.5,
+      1.5,
+      -11,
       3
     ],
     "axisTickValues": {
@@ -22,8 +35,8 @@
       "y": []
     }
   },
-  "caption": "문제: 위로 볼록하고 두 근이 (-1,-1/2), (0,1/2)에 하나씩 있는 대표 포물선.",
-  "accessibilityDescription": "실제 원본 외형은 미확인이며 해설의 부호 조건만 만족하는 문제 개형",
+  "caption": "문제: 아래로 열린 포물선의 개형.",
+  "accessibilityDescription": "아래로 열린 포물선이 x축과 두 점에서 만나며 꼭짓점은 x축 위에 있다.",
   "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 다음 그림과 같을 때",
   "sourceConditions": [
     {

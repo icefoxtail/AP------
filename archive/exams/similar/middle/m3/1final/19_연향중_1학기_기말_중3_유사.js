@@ -564,12 +564,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_연향중_1학기_기말_중3_유사_plans/q12-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q12-problem.plan.json",
     "solutionImage": "assets/images/19_연향중_1학기_기말_중3_유사/q12-solution.svg",
     "solutionImageAlt": "꼭짓점 V(-2,0)과 y절편 I(0,12)를 가진 y=3(x+2)² 포물선이다.",
     "solutionImageCaption": "해설: 꼭짓점 (-2,0)에서 p=-2, y절편 12에서 a=3이므로 a+p=1이다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q12-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_1학기_기말_중3_유사/q12-solution.plan.json",
+    "image": "assets/images/19_연향중_1학기_기말_중3_유사/q12-problem.svg",
+    "imageAlt": "꼭짓점 V의 x좌표는 -2이고 y절편 I는 12인 위로 열린 포물선이다.",
+    "imageCaption": "문제: 꼭짓점과 y절편을 눈금으로 읽을 수 있는 포물선이며 a와 p의 값은 적지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 13,

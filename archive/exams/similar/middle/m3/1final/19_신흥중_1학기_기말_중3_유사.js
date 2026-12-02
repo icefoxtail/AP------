@@ -849,13 +849,17 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 18,
     "variationType": "CONTEXT",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q18-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q18-problem.plan.json",
     "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q18-solution.svg",
     "solutionImageAlt": "원본 함수식을 확정한 것이 아닌 부호 판정용 대표 개형",
     "solutionImageCaption": "해설: 대표 -4x²-2x+1에서 f(-1)<0, f(-1/2)>0, f(1/2)<0이다.",
     "solutionImageSize": "full",
     "solutionImageScale": 85,
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q18-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q18-solution.plan.json",
+    "image": "assets/images/19_신흥중_1학기_기말_중3_유사/q18-problem.svg",
+    "imageAlt": "아래로 열린 포물선이 x축과 두 점에서 만나며 꼭짓점은 x축 위에 있다.",
+    "imageCaption": "문제: 아래로 열린 포물선의 개형.",
+    "imageSize": "full"
   },
   {
     "id": 19,
@@ -954,7 +958,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 20,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "두 바닥점 (20,0), (60,0) 사이 대칭축 x=40에서 공의 높이가 80cm로 가장 높다.",
+    "solutionImageCaption": "바닥점 (20,0), (60,0)의 중점은 x=40이다. 대칭축에서 h(40)=-1/5(20)(-20)=80이므로 최고 높이는 80cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q20-solution.plan.json"
   },
   {
     "id": 21,
@@ -1118,11 +1127,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/19_신흥중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q24-problem.plan.json",
     "solutionImage": "assets/images/19_신흥중_1학기_기말_중3_유사/q24-solution.svg",
     "solutionImageAlt": "좌표 세 개와 삼각형 면을 연결해 넓이 42의 근거를 보여 줌",
     "solutionImageCaption": "해설: A(3,16), B(0,7), C(7,0)의 삼각형 면적을 계산하면 42이다.",
     "solutionImageSize": "full",
-    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q24-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_신흥중_1학기_기말_중3_유사/q24-solution.plan.json",
+    "image": "assets/images/19_신흥중_1학기_기말_중3_유사/q24-problem.svg",
+    "imageAlt": "A는 꼭짓점, B는 y절편, C는 양의 x절편이며 세 점을 이은 삼각형을 나타낸다.",
+    "imageCaption": "문제: A는 꼭짓점, B는 y절편, C는 오른쪽 x절편인 삼각형. 좌표와 넓이는 표기하지 않는다.",
+    "imageSize": "full"
   }
 ];
