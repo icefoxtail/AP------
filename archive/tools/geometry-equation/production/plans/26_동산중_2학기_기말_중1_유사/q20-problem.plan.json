@@ -1,0 +1,52 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "boundaries": [
+      "10",
+      "14",
+      "18",
+      "22",
+      "26",
+      "30"
+    ],
+    "series": [
+      {
+        "name": "기록",
+        "frequencies": [
+          3,
+          8,
+          11,
+          6,
+          2
+        ]
+      }
+    ],
+    "xTitle": "기록(초)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "showEndValues": true
+  },
+  "caption": "달리기 기록의 도수분포다각형",
+  "accessibilityDescription": "계급값에 주어진 도수를 찍고 양 끝의 도수 0인 점까지 연결한 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "midpoints",
+      "condition": "계급값 간격 4초",
+      "mappedTo": "chart.boundaries",
+      "sourceQuote": "계급값 12, 16, 20, 24, 28초"
+    },
+    {
+      "id": "counts",
+      "condition": "도수 및 양 끝 점",
+      "mappedTo": [
+        "chart.series[0].frequencies",
+        "chart.showEndValues"
+      ],
+      "sourceQuote": "도수가 각각 3, 8, 11, 6, 2명이다."
+    }
+  ],
+  "newVisualInformation": [
+    "계급값과 도수의 대응 및 양 끝점의 위치를 나타낸다."
+  ]
+}
