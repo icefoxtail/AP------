@@ -1,6 +1,6 @@
 // Problem figures are black and grey; lines are told apart by dash and width, regions by grey and hatching (production/problem-mono.mjs, 2026-11-29).
 import test from 'node:test';import assert from 'node:assert/strict';import crypto from 'node:crypto';
-import {monoSvg,monoComposed,isProblemFigure,splitRoleFields,wantsMono,isChromatic,DASH_CYCLE,DASHED_MIN_WIDTH,INK} from '../production/problem-mono.mjs';
+import {monoSvg,monoComposed,validateMonoCompositeDerivation,isProblemFigure,splitRoleFields,wantsMono,isChromatic,DASH_CYCLE,DASHED_MIN_WIDTH,INK} from '../production/problem-mono.mjs';
 
 const curves=(...specs)=>`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><rect width="200" height="100" fill="#fff"/>`
   +`<line id="x-axis" data-role="axis" stroke="#111" stroke-width="1.2" x1="0" y1="50" x2="200" y2="50"/>`
@@ -69,6 +69,34 @@ test('composite panels are made mono one by one and the lineage hashes are those
   assert.equal(out.lineage.svgSha256,sha(Buffer.from(out.svg,'utf8')));
   const failed={status:'LAYOUT_INVENTORY_INCOMPLETE',svg:'x'};
   assert.equal(monoComposed(failed),failed);
+});
+
+test('mono composite derives the captured panels from the originally audited bytes',()=>{
+  const sha=value=>'sha256:'+crypto.createHash('sha256').update(value).digest('hex');
+  const embed=(index,panel)=>`<image id="p${index}-panel" data-panel-svg-sha="${sha(panel)}" href="data:image/svg+xml;base64,${Buffer.from(panel).toString('base64')}"/>`;
+  const panels=[curves(['f','#1f5fa8',2.1]),curves(['g','#266f73',1.7])];
+  const originalSvg=`<svg width="200" height="200">${panels.map((panel,i)=>embed(i+1,panel)).join('')}</svg>`;
+  const original={
+    schemaVersion:'composite-candidate-svg-v1',status:'COMPOSED',svg:originalSvg,
+    lineage:{svgSha256:sha(originalSvg),panelSvgSha256s:panels.map(sha)},
+    panels:panels.map(panel=>({lineage:{svgSha256:sha(panel)},layoutRepairs:[{audit:{status:'PASS',candidateSvgSha256:sha(panel)}}]})),
+  };
+  const candidate=monoComposed(original);
+  const verifyOriginal=source=>assert.deepEqual(source,original);
+  assert.equal(validateMonoCompositeDerivation(candidate,verifyOriginal),true);
+  assert.deepEqual(candidate.panels,original.panels,'mono paint does not modify the original repairs');
+  assert.notDeepEqual(candidate.lineage.panelSvgSha256s,original.lineage.panelSvgSha256s);
+  assert.throws(()=>validateMonoCompositeDerivation(JSON.parse(JSON.stringify(candidate)),verifyOriginal),/SOURCE_MISSING/);
+
+  candidate.problemMonoSource.panels[0].layoutRepairs[0].audit.status='FAIL';
+  assert.throws(()=>validateMonoCompositeDerivation(candidate,verifyOriginal),/deep-equal/);
+
+  const wrong=monoComposed(original);
+  const substituted=panels.map(panel=>monoSvg(panel).replace('10,10','11,11'));
+  wrong.svg=`<svg width="200" height="200">${substituted.map((panel,i)=>embed(i+1,panel)).join('')}</svg>`;
+  wrong.lineage.svgSha256=sha(wrong.svg);
+  wrong.lineage.panelSvgSha256s=substituted.map(sha);
+  assert.throws(()=>validateMonoCompositeDerivation(wrong,verifyOriginal),/DERIVATION_MISMATCH/);
 });
 
 test('which figure is a problem figure, and the one exception',()=>{
