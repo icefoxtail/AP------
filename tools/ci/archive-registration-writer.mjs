@@ -15,11 +15,12 @@ import vm from 'node:vm';
 import {execFileSync, spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {checkStagedRegistrationWhitespace} from './archive-registration-whitespace.mjs';
+import {compilePatterns} from './archive-registration-path-patterns.mjs';
 import assessmentPacks from './refresh-archive-assessment-packs.cjs';
 
 export const VERSION = 'archive-registration-writer-v1';
 export const STATE = '.archive-meta-register/auto/writer-state.json';
-export { inferRegistrationMode };
+export { compilePatterns, inferRegistrationMode };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const json = v => JSON.stringify(v, null, 2) + '\n';
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -29,19 +30,7 @@ const git = (root, ...args) => execFileSync('git', args, {cwd:root, encoding:'ut
 const read = (root, rel, fallback) => fs.existsSync(path.join(root, rel)) ? JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')) : fallback;
 const specs = (root, rel) => fs.readFileSync(path.join(root, rel), 'utf8').split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));
 
-// Existing path lists use literal paths, directory prefixes and Git's non-glob-mode `*` (including '/').
-// The pattern list is compiled once (a Set for literals, prefixes, one RegExp per wildcard) instead of building a RegExp per
-// pattern per file: assessing the six lanes over the ~60k tracked paths took 40 s of pure CPU, several times per run.
-// matchesReference below keeps the original one-line definition; a test proves both agree on the real index.
-export function compilePatterns(patterns) {
-  const prefixes=[],literals=new Set(),wild=[];
-  for(const pattern of patterns) {
-    if(pattern.endsWith('/'))prefixes.push(pattern);
-    else if(!pattern.includes('*'))literals.add(pattern);
-    else wild.push(new RegExp('^' + pattern.split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*') + '$'));
-  }
-  return file => literals.has(file) || prefixes.some(p=>file.startsWith(p)) || wild.some(re=>re.test(file));
-}
+// Reference implementation for tests on the actual archive index.
 export function matchesReference(file, patterns) {
   return patterns.some(pattern => pattern.endsWith('/') ? file.startsWith(pattern)
     : new RegExp('^' + pattern.split('*').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('.*') + '$').test(file));
@@ -67,6 +56,7 @@ export function indexRows(root) {
 // The SVG authoring engine is most of archive/tools (3,184 of 4,363 files) and no registration producer imports it, yet every edit
 // to it re-ran the whole registration (12-14 minutes). A test computes the producers' import chains and fails if one reaches it.
 export const CODE_TREE='archive/tools/';
+const PATH_PATTERN_TOOL='tools/ci/archive-registration-path-patterns.mjs';
 // Trees under archive/tools that no registration lane runs or imports (the SVG authoring engine, audit and import harnesses, pilots).
 // An edit there changes no registration result. The test computes every lane's script closure and fails if one reaches an excluded tree.
 export const EXCLUDED_CODE_DIRS=['archive/tools/pipeline-core/tests/','archive/tools/geometry-equation/','archive/tools/logic-visual-audit/','archive/tools/past-exam-pipeline/',
@@ -162,7 +152,7 @@ export function nativeLanes(root) {
     accessibilityBase=context.APSvgAccessibilityIndex?.buildScope?.baseRef;
   }
   if(!/^[a-f0-9]{40}$/.test(accessibilityBase||''))throw Error('ACCESSIBILITY_FIXED_COVERAGE_BASE_REQUIRED');
-  const code=['archive/tools/','archive/build_db.py','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-build-db.mjs','tools/ci/archive-registration-whitespace.mjs',
+  const code=['archive/tools/','archive/build_db.py','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-build-db.mjs','tools/ci/archive-registration-whitespace.mjs',PATH_PATTERN_TOOL,
     'tools/ci/archive-pages-registration.paths','tools/ci/archive-meta-register-commit.paths',
     'tools/ci/archive-pages-registration-derive.sh','archive/archive2-core.js','archive/archive2-canonical.js',
     'archive/problem-bank-meta.js','archive/question-binding.js','archive/meta-foundation-runtime.js','archive/mixer-selector.js',
@@ -174,11 +164,9 @@ export function nativeLanes(root) {
     'archive/data/archive2-canonical-projection-policy.json',
     'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/00_POLICY/CANONICAL_MASTER.json'];
   const cmd=(program,...args)=>({program,args});
-  // A full catalog build has its own limit. Allow the shared materializer enough
-  // time to build the catalog, settle readiness and run its final verification.
-  const sharedCommands=[{...cmd('bash','tools/ci/archive-pages-registration-derive.sh','materialize'),timeoutMs:35*60_000},
-    cmd('node','archive/tools/verify-archive-registration.mjs'),
-    cmd('node','archive/tools/build-archive2-catalog.mjs','--check')];
+  // The build-db wrapper already runs parity, catalog and readiness checks on
+  // the final shared output, including when it reuses generation.
+  const sharedCommands=[{...cmd('bash','tools/ci/archive-pages-registration-derive.sh','materialize'),timeoutMs:35*60_000}];
   const lanes=[
     {id:'reviewed',inputs:[...code,...registration,'.archive-meta-register/inbox/',
       'tools/ci/reviewed-meta-register-pass.sh','tools/ci/register-reviewed-meta-requests.mjs',
@@ -239,7 +227,7 @@ export function nativeLanes(root) {
       parameters:{accessibilityBase},
       commands:[cmd('node','archive/tools/build-svg-accessibility-index.cjs','--base',accessibilityBase),
         cmd('node','archive/tools/build-archive2-extension-keys.mjs')]},
-    {id:'assessmentPacks',inputs:['tools/ci/archive-registration-whitespace.mjs','tools/ci/archive-registration-writer.mjs',
+    {id:'assessmentPacks',inputs:['tools/ci/archive-registration-whitespace.mjs','tools/ci/archive-registration-writer.mjs',PATH_PATTERN_TOOL,
       ...assessmentPacks.assessmentPackInputs(root)],outputs:assessmentPacks.ASSESSMENT_PACK_OUTPUTS,required:true,
       commands:[cmd('node','tools/ci/refresh-archive-assessment-packs.cjs'),
         cmd('node','tools/ci/refresh-archive-assessment-packs.cjs','--check')]},
@@ -250,7 +238,7 @@ export function nativeLanes(root) {
       'archive/data/meta-foundation/canonical/','archive/data/meta-foundation/compiled/','archive/tools/meta-foundation/',
       'archive/data/meta-foundation/runtime/',
       'archive/assets/','docs/architecture/4slot/','archive/item-4slot.js','tools/4slot/',
-      'tools/ci/archive-four-slot-pass.sh','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-whitespace.mjs','.archive-meta-register/auto/config.json'],
+      'tools/ci/archive-four-slot-pass.sh','tools/ci/archive-registration-writer.mjs','tools/ci/archive-registration-whitespace.mjs',PATH_PATTERN_TOOL,'.archive-meta-register/auto/config.json'],
       // Preserve the existing independent 4slot failure policy; failed output is rolled back and
       // retryable, while validated ordinary exam publication can continue with the prior index.
       // digestOnly: no screen or Worker reads archive/data/item-4slot-index.json and publication does not need it, so a merge run skips
@@ -503,10 +491,11 @@ export function checkRegistration({root=ROOT,work,lanes=nativeLanes(root),env=pr
   return report;
 }
 
-export async function prepareRegistration({root=ROOT,work,execute=executeCommands,lanes=nativeLanes(root),env=process.env}={}) {
-  root=path.resolve(root);assertClean(root);reassembleMetadata(root);
+export async function prepareRegistration({root=ROOT,work,execute=executeCommands,lanes=nativeLanes(root),env=process.env,requiredOnly=false}={}) {
+  root=path.resolve(root);assertClean(root);
   if(env.GITHUB_ACTIONS==='true'&&(env.GITHUB_EVENT_NAME==='pull_request'||env.GITHUB_REF!=='refs/heads/main'))throw Error('MAIN_ONLY_WRITER');
   if(new Set(lanes.map(l=>l.id)).size!==lanes.length||lanes.some((l,i)=>l.id==='fourSlot'&&i!==lanes.length-1))throw Error('INVALID_LANE_ORDER');
+  if(requiredOnly)lanes=lanes.filter(lane=>lane.required);
   work=evidenceDir(root,work,env);
   const registration=inferRegistrationMode(env);
   const inputSha=git(root,'rev-parse','HEAD').trim(),before=indexRows(root),old=stateAt(root);
@@ -520,15 +509,18 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
   const laneState=new Map();
   // A retry gets fresh native reports; an earlier attempt's PASS may never certify the new snapshot.
   const nativeWork=path.join(work,'native');fs.rmSync(nativeWork,{recursive:true,force:true});fs.mkdirSync(nativeWork,{recursive:true});
-  const buildPrepareId=crypto.randomUUID();
+  // Only the shared lane calls build_db in the required pass. A final shared
+  // rebuild already means its inputs or outputs changed, invalidating reuse.
+  // The long pass starts a separate prepare, so it cannot consume this cache.
+  const buildPrepareId=requiredOnly?'':crypto.randomUUID();
   const writerEnv={...env,RUNNER_TEMP:nativeWork,RELEASE_EVIDENCE_DIR:path.join(work,'shared'),
     ARCHIVE_REGISTRATION_BUILD_PREPARE_ID:buildPrepareId,
-    ARCHIVE_REGISTRATION_BUILD_CACHE_DIR:path.join(work,'build-cache',buildPrepareId),
+    ARCHIVE_REGISTRATION_BUILD_CACHE_DIR:buildPrepareId?path.join(work,'build-cache',buildPrepareId):'',
     GITHUB_STEP_SUMMARY:path.join(work,'native-step-summary.md'),
     [REGISTRATION_MODE_ENV]:registration,
     NODE_OPTIONS:env.NODE_OPTIONS||'--max-old-space-size=6144'};
   fs.mkdirSync(writerEnv.RELEASE_EVIDENCE_DIR,{recursive:true});
-  let sharedPassed=true,finalChecked=false;
+  let sharedPassed=true,finalChecked=false,metadataAssembled=false;
   const environmentFor=(lane,record,rows=indexRows(root))=>{
     if(!lane.scopedInputs)return writerEnv;
     const scopedInputDigest=fingerprint(rows,lane.scopedInputs);
@@ -611,6 +603,10 @@ export async function prepareRegistration({root=ROOT,work,execute=executeCommand
     // Stale but left to the scheduled or manual run: nothing runs and nothing is claimed (see assess).
     if(assessment.deferredToDigest){record.status='DEFERRED_TO_DIGEST';continue;}
     if(!needed)continue;
+    if(!metadataAssembled) {
+      reassembleMetadata(root);
+      metadataAssembled=true;
+    }
     const started=Date.now();
     try {
       const executionEnv=environmentFor(lane,record,current);
@@ -691,8 +687,7 @@ async function main() {
     else throw Error('UNKNOWN_OR_VALUELESS_ARGUMENT:'+args[i]);
   }
   // --required-only: prepare just the lanes publication needs (first save of a two-save run); the others stay needed for the full pass.
-  if(requiredOnly&&!check)options.lanes=nativeLanes(options.root?path.resolve(options.root):ROOT).filter(lane=>lane.required);
-  const result=check?checkRegistration(options):await prepareRegistration(options);
+  const result=check?checkRegistration(options):await prepareRegistration({...options,requiredOnly});
   console.log(json(result));
   if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,
     `writer_status=${result.status}\nsafe_to_persist=${result.safeToPersist}\nregistration_ready=${result.registrationReady}\npublishable=${result.publishable}\nneeded=${result.needed}\ninput_sha=${result.inputSha}\ninput_digest=${result.inputDigest}\noutput_digest=${result.outputDigest}\n`);
