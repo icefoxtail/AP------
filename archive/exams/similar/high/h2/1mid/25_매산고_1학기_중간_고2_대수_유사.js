@@ -490,7 +490,13 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-105",
     "sourceQid": 11,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_매산고_1학기_중간_고2_대수_유사/q11-solution.svg",
+    "solutionImageAlt": "y=2 중심선을 기준으로 진폭 3인 사인곡선이 π/2 간격으로 반복되고 두 최고점은 π/4 및 3π/4이다.",
+    "solutionImageCaption": "a=3, b=4, c=3π/2, d=2인 함수 y=3sin(4x+3π/2)+2의 중심선 높이 2, 진폭 3, 주기 π/2를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_매산고_1학기_중간_고2_대수_유사/q11-solution.plan.json"
   },
   {
     "id": 12,

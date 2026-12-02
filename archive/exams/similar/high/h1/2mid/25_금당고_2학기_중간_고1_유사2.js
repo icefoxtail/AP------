@@ -575,7 +575,12 @@ window.questionBank = [
     "answer": "⑤",
     "solution": "[풀이 과정]\n원의 식을 완전제곱하면 $(x-3)^2+(y+1)^2=36$이므로 중심은 $C=(3,-1)$, 반지름은 $6$이다.\n$PC=10$이다. 접점현 $AB$는 $PC$에 수직이고 그 중점을 $M$이라 하자. 접선과 반지름은 접점에서 수직이므로 $CA\\perp PA$이고, 또 $AM\\perp PC$이다.\n따라서 직각삼각형 $PCA$에서 $\\triangle CMA\\sim\\triangle CAP$이므로\n$CA^2=CM\\cdot CP$이다. 따라서\n$CM=\\dfrac{CA^2}{CP}=\\dfrac{6^2}{10}=\\dfrac{18}{5}$이다.\n$AM=\\sqrt{6^2-(\\frac{18}{5})^2}=\\dfrac{24}{5}$이므로 $AB=\\dfrac{48}{5}$이다.\n사각형 $PACB$의 두 대각선은 $PC$, $AB$이고 서로 수직이므로 넓이는\n$\\dfrac12\\cdot10\\cdot\\dfrac{48}{5}=48$이다.\n\n따라서 정답은 ⑤이다.",
     "solutionImage": "assets/images/25_금당고_2학기_중간_고1_유사2/q16-solution.svg",
-    "solutionImageSize": "medium"
+    "solutionImageSize": "medium",
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사2/q16-problem.svg",
+    "imageAlt": "원의 중심 C와 외부 점 P, 접점 A,B에서 그은 접선과 반지름의 직각 관계를 표시한다.",
+    "imageCaption": "원의 중심 C와 외부점 P에서 그은 두 접선 PA,PB",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사2/q16-problem.plan.json"
   },
   {
     "id": 17,

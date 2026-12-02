@@ -220,7 +220,13 @@ window.questionBank = [
     "subUnitKey": "H22-C2-04-CORE",
     "subUnit": "도형의 이동 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_순천여고_2학기_중간_고1_공통수학2_강화유사문제/q7-solution.svg",
+    "solutionImageAlt": "직선 y=x에 대하여 A가 A′로 반사되고 B는 대칭축 위에 그대로 남으며, 이 두 점을 지나는 직선과 원의 접점 H, 반지름 CH와 직각을 표시한다.",
+    "solutionImageCaption": "직선 l을 y=x에 대칭이동한 직선은 x−2y+5=0이다. 중심 C(6,−2)에서 내린 수선의 발 H(3,4)가 접점이므로 반지름 k=CH=3√5이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천여고_2학기_중간_고1_공통수학2_강화유사문제/q07-solution.plan.json"
   },
   {
     "id": 8,

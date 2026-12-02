@@ -666,7 +666,12 @@ window.questionBank = [
     "solutionImageAlt": "접점현 AB와 사각형",
     "solutionImageCaption": "C, P, 접점 A, B 및 접점현 AB의 길이 관계를 확인한다.",
     "solutionImageSize": "large",
-    "imageStatus": "none"
+    "imageStatus": "none",
+    "image": "assets/images/25_금당고_2학기_중간_고1_유사/q16-problem.svg",
+    "imageAlt": "사각형 PACB에서 접점 A,B와 반지름·접선의 직각 관계를 나타낸다. 중심 C의 좌표는 표시하지 않는다.",
+    "imageCaption": "원의 중심 C와 외부점 P에서 그은 두 접선 PA,PB",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_2학기_중간_고1_유사/q16-problem.plan.json"
   },
     {
     "id": 17,

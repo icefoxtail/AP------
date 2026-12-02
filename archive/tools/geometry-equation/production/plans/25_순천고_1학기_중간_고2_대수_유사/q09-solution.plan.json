@@ -2,22 +2,106 @@
   "capability": "multi-curve-figure-v1",
   "graphPlan": {
     "family": "multi-curve",
-    "viewport": [-2, 7, -3, 8],
-    "curves": [
-      {"id": "f", "kind": "LOGARITHMIC", "base": "2", "coefficients": ["1", "1", "-2", "0"], "domain": ["17/8", "7"], "color": "BLUE"},
-      {"id": "g", "kind": "EXPONENTIAL", "base": "2", "shiftX": "0", "coefficients": ["1", "1", "2"], "domain": ["-2", "2"], "color": "WARM", "label": "y=2^x+2"},
-      {"id": "mirror", "kind": "LINE", "coefficients": ["0", "1"], "domain": ["-2", "7"], "style": "DASHED", "label": "y=x"}
+    "viewport": [
+      -2,
+      7,
+      -3,
+      8
     ],
-    "axisTickValues": {"x": ["2", "3"], "y": ["2"]},
-    "overlays": {"points": [{"id": "A", "x": "3", "y": "0"}, {"id": "B", "x": "0", "y": "3"}]}
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "-2",
+          "0"
+        ],
+        "domain": [
+          "17/8",
+          "7"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPONENTIAL",
+        "base": "2",
+        "shiftX": "0",
+        "coefficients": [
+          "1",
+          "1",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=2^x+2"
+      },
+      {
+        "id": "mirror",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "style": "DASHED",
+        "label": "y=x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "3",
+          "y": "0"
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3"
+        }
+      ]
+    }
   },
   "caption": "y=log₂(x−2)와 역함수 y=2^x+2는 직선 y=x에 대하여 대칭이고 x=2가 로그의 수직점근선이다.",
   "accessibilityDescription": "밑 2인 로그 곡선과 지수 곡선이 점선 y=x를 기준으로 서로 대칭이며 좌표 (3,0)과 (0,3)이 표시된다.",
   "sourceQuote": "함수 $y = \\log_2(x - 2)$의 그래프의 특징에 대한 설명으로 옳은 것은?",
   "sourceConditions": [
-    {"id": "log", "condition": "y=log₂(x−2), x>2", "mappedTo": "graphPlan.curves[0]"},
-    {"id": "inverse", "condition": "역함수 y=2^x+2", "mappedTo": "graphPlan.curves[1]"},
-    {"id": "symmetry", "condition": "y=x 대칭", "mappedTo": "graphPlan.curves[2]"}
+    {
+      "id": "log",
+      "condition": "y=log₂(x−2), x>2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "inverse",
+      "condition": "역함수 y=2^x+2",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "symmetry",
+      "condition": "y=x 대칭",
+      "mappedTo": "graphPlan.curves[2]"
+    }
   ],
-  "newVisualInformation": ["로그곡선과 지수곡선의 y=x 대칭", "수직점근선 x=2와 기준점의 상대적 위치"]
+  "newVisualInformation": [
+    "로그곡선과 지수곡선의 y=x 대칭",
+    "수직점근선 x=2와 기준점의 상대적 위치"
+  ]
 }

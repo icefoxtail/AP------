@@ -136,7 +136,12 @@ window.questionBank = [
     "subUnitKey": "H22-C2-03-TANGENT",
     "subUnit": "원과 접선",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_효천고_2학기_중간_고1_유사문제/q4-solution.svg",
+    "solutionImageAlt": "원 중심 K와 두 접점 T₁, T₂ 사이에 직각 수선을 내리고, 평행한 두 접선이 y축과 만나는 A와 B를 굵은 선분으로 연결한다.",
+    "solutionImageCaption": "원 중심 K(1,-2)에서 반지름 3인 원에 접하는 파란 직선과 주황 직선은 기울기 -1로 평행하며 y축 절편의 차가 6√2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_2학기_중간_고1_유사문제/q04-solution.plan.json"
   },
   {
     "id": 5,
@@ -715,7 +720,13 @@ window.questionBank = [
     "subUnitKey": "H22-C2-05-CORE",
     "subUnit": "집합 핵심 개념",
     "subUnitConfidence": "rule_inferred",
-    "subUnitClassificationDepth": "complete_rule"
+    "subUnitClassificationDepth": "complete_rule",
+    "solutionImage": "assets/images/25_효천고_2학기_중간_고1_유사문제/q20-solution.svg",
+    "solutionImageAlt": "두 집합의 벤다이어그램을 나란히 비교하며, 각 영역에 적힌 숫자는 학생 수를 나타낸다. 첫 패널은 두 집합 밖 13명, 둘째 패널은 교집합 30명을 강조한다.",
+    "solutionImageCaption": "전체 120명에서 두 집합 밖 13명을 빼면 합집합은 107명이고, 포함배제로 교집합은 30명이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_효천고_2학기_중간_고1_유사문제/q20-solution.plan.json"
   },
   {
     "id": 21,

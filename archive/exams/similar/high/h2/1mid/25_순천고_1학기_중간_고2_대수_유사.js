@@ -416,7 +416,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M1-RPM-088",
     "sourceQid": 9,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_순천고_1학기_중간_고2_대수_유사/q9-solution.svg",
+    "solutionImageAlt": "밑 2인 로그 곡선과 지수 곡선이 점선 y=x를 기준으로 서로 대칭이며 좌표 (3,0)과 (0,3)이 표시된다.",
+    "solutionImageCaption": "y=log₂(x−2)와 역함수 y=2^x+2는 직선 y=x에 대하여 대칭이고 x=2가 로그의 수직점근선이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_순천고_1학기_중간_고2_대수_유사/q09-solution.plan.json"
   },
   {
     "id": 10,
