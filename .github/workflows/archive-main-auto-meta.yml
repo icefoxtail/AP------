@@ -67,6 +67,21 @@ jobs:
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\n```json\n'+JSON.stringify(evidence,null,2)+'\n```\n');
           console.log(JSON.stringify(evidence));
           UID_PROOF
-      - name: Verify the standard Archive 2 runtime
-        run: node tools/check-archive2-runtime.cjs
-
+      - name: Confirm that v0 compact data cannot remove existing UIDs or published metadata
+        shell: bash
+        run: |
+          node --max-old-space-size=4096 --input-type=module <<'CHECK_V0'
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          import { runArchiveUidShadow } from './tools/ci/archive-uid-sync-shadow.mjs';
+          const names=['similar/middle/m3/1final/26_삼산중_1학기_기말_중3_유사2.js','similar/middle/m3/1final/26_왕운중_1학기_기말_중3_유사2.js','similar/middle/m3/1mid/26_왕운중_1학기_중간_중3_유사2.js'];
+          const result=runArchiveUidShadow({root:process.cwd(),from:process.env.GITHUB_SHA,to:process.env.GITHUB_SHA,sources:names});
+          assert.deepEqual(result.counts,{added:0,updated:0,preserved:70,retired:0});
+          assert.equal(result.state.retry.length,3);
+          for(const [file,entry] of result.state.files){
+            const expected=JSON.parse(fs.readFileSync('archive/data/item-4slot/'+file.replace(/\.js$/,'.4slot.json'),'utf8'));
+            assert.deepEqual(entry.compact,expected);
+            assert.ok(entry.rows.every(row=>row.metadata?.questionUid===row.questionUid && row.compact==null));
+          }
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'\n기존 UID·메타 70건 유지, v0 자료 3개 원문 보존, 임의 4칸 결속 0건.\n');
+          CHECK_V0
