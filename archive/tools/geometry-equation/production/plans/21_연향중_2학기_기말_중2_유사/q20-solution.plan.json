@@ -1,0 +1,236 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "15"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "20"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "bc",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "H",
+        "op": "PERPENDICULAR_FOOT",
+        "inputs": [
+          "A",
+          "bc"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "H"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBH",
+      "refs": [
+        "B",
+        "H"
+      ]
+    },
+    {
+      "id": "sHC",
+      "refs": [
+        "H",
+        "C"
+      ]
+    },
+    {
+      "id": "sCA",
+      "refs": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "id": "sAH",
+      "refs": [
+        "A",
+        "H"
+      ],
+      "dashed": true
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dAB",
+        "from": "A",
+        "to": "B",
+        "value": 15,
+        "label": "15",
+        "side": "BELOW",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAC",
+        "from": "A",
+        "to": "C",
+        "value": 20,
+        "label": "20",
+        "side": "LEFT",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "value": 25,
+        "label": "25",
+        "side": "AUTO",
+        "style": "CURVE",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "dAH",
+        "from": "A",
+        "to": "H",
+        "value": 12,
+        "label": "12",
+        "side": "ABOVE",
+        "style": "CURVE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 520
+  },
+  "caption": "직각삼각형의 넓이를 서로 다른 밑변과 높이로 비교한다.",
+  "accessibilityDescription": "직각삼각형의 넓이를 두 밑변과 높이로 비교하여 AH=12를 나타낸다. 두 직각변 15,20과 빗변 25를 표시한다. 빗변에 내린 수선 AH=12를 표시한다.",
+  "sourceQuote": "서술형 2. 직각삼각형 $ABC$($\\angle A = 90^\\c",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 직각변 15,20과 빗변 25를 표시한다.",
+      "sourceQuote": "c$)에서 선분 $\\overline{AB} = 15$, 선분 $\\",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]",
+        "rightAngles[0]"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "빗변에 내린 수선 AH=12를 표시한다.",
+      "sourceQuote": "$에 내린 수선의 발을 $H$라 할 때, 선분 $\\overline",
+      "mappedTo": [
+        "mathPlan.nodes[4]",
+        "rightAngles[1]",
+        "planeMarks.dimensions[3]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 직각변 15,20과 빗변 25를 표시한다.",
+    "빗변에 내린 수선 AH=12를 표시한다."
+  ],
+  "rightAngles": [
+    {
+      "id": "rA",
+      "refs": [
+        "B",
+        "A",
+        "C"
+      ],
+      "factRole": "GIVEN"
+    },
+    {
+      "id": "rH",
+      "refs": [
+        "A",
+        "H",
+        "C"
+      ],
+      "factRole": "DERIVED_INTERMEDIATE"
+    }
+  ]
+}
