@@ -1,0 +1,27 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "COS",
+    "coefficients": ["1", "1", "0"],
+    "phasePi": "0",
+    "sourceDomain": {"kind": "INTERVAL_PI", "rangePi": ["-3/2", "3/2"], "states": ["CLOSED", "CLOSED"]},
+    "referenceLines": [
+      {"id": "u", "y": "1/3", "intersectionCount": 2, "color": "BLUE"},
+      {"id": "v", "y": "-1/2", "intersectionCount": 4, "color": "WARM"}
+    ],
+    "keyPoints": true,
+    "axisTickPi": true,
+    "axisTickValues": {"x": [], "y": ["-1/2"]},
+    "displaySize": "full"
+  },
+  "sourceQuote": "서로 다른 $6$ 개의 근을 갖도록 하는 양수",
+  "caption": "코사인 그래프와 높이 1/3 및 -1/2인 두 기준선이 만나며, 양쪽 끝의 근을 포함해 여섯 해가 나타난다.",
+  "accessibilityDescription": "음의 4π/3부터 4π/3까지 코사인 곡선과 두 수평선을 보이고, 각각의 교점 두 개와 네 개를 점으로 표시한다.",
+  "sourceConditions": [
+    {"id": "eq1", "condition": "식의 정리 결과 코사인 값이 1/3이다.", "mappedTo": "graphPlan.referenceLines[0].y"},
+    {"id": "eq2", "condition": "다른 코사인 값이 -1/2이다.", "mappedTo": "graphPlan.referenceLines[1].y"},
+    {"id": "range", "condition": "그래프는 ±3π/2까지 그렸고 해를 처음 여섯 개 포함하는 경계는 ±4π/3이다.", "mappedTo": ["graphPlan.sourceDomain", "caption", "accessibilityDescription"]}
+  ],
+  "newVisualInformation": ["코사인 곡선 및 실제 풀이에 나온 두 수평선", "서로 다른 여섯 교점과 양 끝의 포함 관계"]
+}
