@@ -290,7 +290,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": 6,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/19_이수중_2학기_기말_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "A는 바닥에 닿은 나무 꼭대기, B는 나무 밑동, C는 나무가 부러진 지점이다. AB=15 m이고 ∠BAC=30°이다. BC=5√3 m, AC=10√3 m이다.",
+    "solutionImageCaption": "바닥에 닿은 꼭대기 A와 밑동 B, 부러진 지점 C",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q06-solution.plan.json"
   },
   {
     "id": 7,
@@ -486,7 +491,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/19_이수중_2학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_이수중_2학기_기말_중3_유사/q10-problem.plan.json",
+    "image": "assets/images/19_이수중_2학기_기말_중3_유사/q10-problem.svg",
+    "imageAlt": "반지름이 13 cm인 원 O에서 현 AB에 내린 수선의 발은 M이고 OM=5 cm이다.",
+    "imageCaption": "중심 O인 원에서 현 AB에 내린 수선의 발은 M이다.",
+    "imageSize": "full"
   },
   {
     "id": 11,
