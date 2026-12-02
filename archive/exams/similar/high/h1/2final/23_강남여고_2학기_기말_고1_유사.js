@@ -992,11 +992,15 @@ window.questionBank = [
     "rpmPrimaryRecordId": "H1-RPM-115",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/high/h1/2final/23_강남여고_2학기_기말_고1_유사_plans/q22-problem.plan.json",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_2학기_기말_고1_유사/q22-problem.plan.json",
     "solutionImage": "assets/images/23_강남여고_2학기_기말_고1_유사/q22-solution.svg",
     "solutionImageAlt": "해설 그림: 오른쪽으로 갈수록 증가하는 제곱근 곡선에 정의된 구간의 왼쪽 끝점 L(2,−1)과 오른쪽 끝점 U(8,1)이 표시되어 있다.",
     "solutionImageCaption": "점근선과 원점 통과 조건으로 구한 a=2, b=0, c=−3을 대입한 y=√(2x)−3의 증가 그래프이다. 구간 [2,8] 양 끝의 최솟값 −1과 최댓값 1을 실제 곡선 위 점 L,U로 표시한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/23_강남여고_2학기_기말_고1_유사/q22-problem.svg",
+    "imageAlt": "원점을 지나는 유리함수의 두 가지가 x=3과 y=2에 가까워진다. 알려진 두 점근선의 수치만 축 눈금에 표시한다.",
+    "imageCaption": "문제에 제시된 원점 통과와 수직점근선 x=3, 수평점근선 y=2를 갖는 곡선의 위치 관계이다. 아직 구하지 않은 계수 a,b,c나 무리함수의 극값은 쓰지 않는다.",
+    "imageSize": "full"
   },
   {
     "id": 23,

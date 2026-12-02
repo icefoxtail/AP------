@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      3,
+      -6,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "7",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-5",
+          "3"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "1"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-5",
+          "3"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-2",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ],
+      "lines": [
+        {
+          "id": "v",
+          "x": "-2",
+          "label": "x=-2",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "caption": "교점을 지나는 세로 직선",
+  "accessibilityDescription": "두 직선은 (-2,1)에서 만나며 그 점을 지나는 세로 직선은 x=-2이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 일차방정식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "두 일차방정식 $3x - y = -7$과 $-x + y = 3"
+    },
+    {
+      "id": "c2",
+      "condition": "교점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "교점 $(-2, 1)$을 지나고 $y$축에 평행한 직선의 방정"
+    },
+    {
+      "id": "c3",
+      "condition": "세로선",
+      "mappedTo": "graphPlan.overlays.lines",
+      "sourceQuote": "직선의 방정식은 $x = -2$이다.  \n따라서 정답은 ②이다"
+    }
+  ],
+  "newVisualInformation": [
+    "두 직선은 (-2,1)에서 만나며 그 점을 지나는 세로 직선은 x=-2이다."
+  ]
+}

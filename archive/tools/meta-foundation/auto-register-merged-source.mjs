@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadCanonicalParentRetry, canonicalParentRetryTargets, resolveCanonicalParentRetry } from './canonical-parent-retry.mjs';
 import { isUnambiguousLegacySourceUidAlias } from '../intelligence/question-identity-contract.mjs';
+import { canonicalQuestionUid, configuredUidEnrollmentSources } from '../intelligence/question-uid-backfill-evidence.mjs';
 import { REASSESSED_STUDENT_FIELDS } from './reviewed-source-reassessment.mjs';
 import { nativeReviewedFigureRebind } from './native-reviewed-figure-reuse.mjs';
 import { nativeReviewedRendererRebind } from './native-reviewed-renderer-reuse.mjs';
@@ -549,6 +550,8 @@ export function selectTargets(root, state, config, head, stats, mode='digest') {
   git(root,'merge-base','--is-ancestor',base,head);
   const files=git(root,'diff','--name-only','-z',base,head,'--','archive/exams/').split('\0').filter(p=>p.endsWith('.js'));
   const selected=new Map(mode==='merge'?[]:Object.entries(structuredClone(state.pending||{})));
+  const enrollmentSources=configuredUidEnrollmentSources(config);
+  let enrollmentIdentity;
   // Optional, read-only origin bookkeeping for the run report; the returned targets are unaffected.
   if(stats){stats.diffKeys=new Set();stats.pilotKeys=new Set();stats.pendingBefore=Object.keys(state.pending||{}).length;stats.diffFiles=files.length;stats.diffAlsoPending=0;}
   for(const rel of files) {
@@ -556,6 +559,16 @@ export function selectTargets(root, state, config, head, stats, mode='digest') {
     if(!fs.existsSync(path.join(root,rel)))continue; // Native identity sync owns deletions; never invent a UID relocation.
     const now=loadBank(fs.readFileSync(path.join(root,rel),'utf8'),rel),before=archived(root,base,source);
     for(let i=0;i<now.length;i++)if(!equal(now[i],before[i])) {
+      if(enrollmentSources.has(source)&&now[i]&&before[i]&&!Object.hasOwn(before[i],'questionUid')) {
+        const {questionUid,...plain}=now[i];
+        if(typeof questionUid==='string'&&canonicalQuestionUid.test(questionUid)&&equal(plain,before[i])) {
+          enrollmentIdentity??=read(root,IDENTITY,{records:[]});
+          const matches=enrollmentIdentity.records.filter(row=>row.questionUid===questionUid||
+            (row.sourceArchiveFile===source&&row.sourceOrdinal===i+1));
+          if(matches.length===1&&matches[0].questionUid===questionUid&&matches[0].sourceArchiveFile===source&&matches[0].sourceOrdinal===i+1&&
+            String(matches[0].sourceQuestionNo??'')===String(plain.id??plain.number??''))continue;
+        }
+      }
       const key=`${source}#${i+1}`;
       if(stats){stats.diffKeys.add(key);if(selected.has(key))stats.diffAlsoPending++;}
       selected.set(key,{sourceArchiveFile:source,sourceOrdinal:i+1,baseCommit:base});

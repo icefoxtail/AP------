@@ -1,0 +1,85 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      4,
+      -8,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-6",
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-3",
+          "4"
+        ],
+        "label": "y=x^2-x-6"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "1/2",
+          "y": "-25/4",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "두 x절편의 간격 5와 꼭짓점 최솟값.",
+  "accessibilityDescription": "A(-2,0), B(3,0)의 거리는 5이고 대칭축 x=1/2, 최솟값 -25/4를 갖는다.",
+  "sourceQuote": "이차함수 $y = x^2 - x + a$의 그래프에서 $x$축과의 교",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "y=x²-x+a, 근 -2와 3으로 a=-6",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "A(-2,0), B(3,0)의 거리는 5이고 대칭축 x=1/2, 최솟값 -25/4를 갖는다.",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "AB=5의 x축 위 선분",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "두 근의 중점과 최솟값을 도형의 대칭성으로 보여 줌"
+  ]
+}

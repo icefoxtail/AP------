@@ -1,0 +1,34 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          { "lo": { "value": "1", "state": "CLOSED" }, "hi": { "value": "9", "state": "CLOSED" } },
+          { "lo": { "value": "81", "state": "CLOSED" }, "hi": { "value": "99", "state": "CLOSED" } }
+        ],
+        "label": "가능한 자연수 k"
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "실근 조건의 자연수 범위" },
+  "caption": "x+y=(9-k)/6을 s라 할 때 실수해가 존재하는 조건은 s(s+12)≥0이다. 1≤k<100에서 k≤9 또는 k≥81이므로 1~9의 9개와 81~99의 19개, 모두 28개이다.",
+  "accessibilityDescription": "k의 수직선에서 닫힌 구간 1 이상 9 이하와 81 이상 99 이하를 분리해 강조한다. 가운데 10부터 80까지는 포함되지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "real-roots-first-range",
+      "condition": "s=(9-k)/6≥0이면 자연수 k는 1≤k≤9이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "real-roots-second-range",
+      "condition": "s=(9-k)/6≤-12이면 100 미만 자연수 k는 81≤k≤99이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[1].lo", "numberLine.rows[0].pieces[1].hi"]
+    }
+  ],
+  "newVisualInformation": [
+    "판별식의 두 분기에서 생긴 서로 떨어진 자연수 구간 1~9와 81~99를 한 축 위에 분리해 나타낸다. 점 28개를 억지로 다 찍거나 답을 문제에 선공개하지 않는다."
+  ]
+}

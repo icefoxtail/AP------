@@ -1,0 +1,42 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "0",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "1500",
+              "state": "CLOSED"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "왕복 시간은 50분 이하이므로 거리 x는 0 이상 1500m 이하이다.",
+  "accessibilityDescription": "0부터 1500까지 닫힌 거리 범위.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "음이 아닌 거리",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "출발점에서 떨어진 거리를 $x\\text{m}$라고 하면 갈 때 걸"
+    },
+    {
+      "id": "c2",
+      "condition": "최대 거리 경계",
+      "mappedTo": "numberLine.rows[0].pieces",
+      "sourceQuote": "x &\\le 1500  \n\\end{aligned}\n$$\n\n  \n최"
+    }
+  ],
+  "newVisualInformation": [
+    "0부터 1500까지 닫힌 거리 범위."
+  ]
+}

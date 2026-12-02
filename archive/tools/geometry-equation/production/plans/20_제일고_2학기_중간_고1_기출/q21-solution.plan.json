@@ -1,0 +1,50 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "P",
+        "color": "BLUE",
+        "pieces": [{ "lo": { "value": "1", "state": "OPEN" }, "hi": { "value": "9", "state": "CLOSED" } }]
+      },
+      {
+        "kind": "SET",
+        "label": "Q(a=9)",
+        "color": "GREEN",
+        "pieces": [{ "lo": null, "hi": { "value": "10", "state": "OPEN" } }]
+      },
+      {
+        "kind": "SET",
+        "label": "R(b=13)",
+        "color": "WARM",
+        "pieces": [{ "lo": null, "hi": { "value": "8", "state": "CLOSED" } }]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "a=9, b=13의 경계 사례" },
+  "caption": "P=(1,9]은 a=9일 때 Q=(-∞,10)에 포함되지만 b=13일 때 R=(-∞,8]에는 포함되지 않는다. 끝점 9의 포함 여부가 명제의 참·거짓을 가른다.",
+  "accessibilityDescription": "같은 눈금에 P의 열린 1과 닫힌 9, Q의 열린 10, R의 닫힌 8을 나란히 나타내어 P가 Q에만 포함됨을 보여 준다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "p의 진리집합 P는 1<x≤9이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0]"]
+    },
+    {
+      "id": "s2",
+      "condition": "a=9에서는 Q가 x<10으로 P를 포함하며 10은 열린 끝점이다.",
+      "mappedTo": ["numberLine.rows[1].pieces[0]"]
+    },
+    {
+      "id": "s3",
+      "condition": "b=13에서는 R이 x≤8이고 P의 9가 빠져 p→r이 거짓이다.",
+      "mappedTo": ["numberLine.rows[2].pieces[0]", "numberLine.rows[0].pieces[0].hi"]
+    }
+  ],
+  "newVisualInformation": [
+    "세 진리집합을 같은 축척에 놓아 P가 Q에는 포함되고 R에는 포함되지 않는 차이를 보여 준다.",
+    "1과 10의 열린 끝점, 8과 9의 닫힌 끝점을 구별해 경계에서 명제의 진리값을 검산한다."
+  ]
+}

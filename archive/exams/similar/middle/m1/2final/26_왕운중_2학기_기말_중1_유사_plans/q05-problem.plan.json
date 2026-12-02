@@ -1,0 +1,76 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "[ㄱ]"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "FRUSTUM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 5,
+              "side": 4
+            },
+            "height": 5,
+            "topScale": 0.6,
+            "names": ".........."
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "[ㄴ]"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PRISM",
+            "base": {
+              "kind": "REGULAR",
+              "n": 6,
+              "side": 3
+            },
+            "height": 6,
+            "names": "............"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "[ㄷ]"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "PYRAMID",
+            "base": {
+              "kind": "REGULAR",
+              "n": 7,
+              "side": 3
+            },
+            "height": 7,
+            "names": "........"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "세 입체도형 [ㄱ] 오각뿔대, [ㄴ] 육각기둥, [ㄷ] 칠각뿔",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "three polyhedra [ㄱ] pentagonal frustum, [ㄴ] hexagonal prism, [ㄷ] heptagonal pyramid"
+    }
+  ],
+  "newVisualInformation": [
+    "각 입체도형의 밑면의 변의 수와 옆면의 모양"
+  ]
+}

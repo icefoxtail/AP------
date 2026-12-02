@@ -1,0 +1,20 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "rows": [
+      { "kind": "SET", "label": "로그", "pieces": [{ "lo": { "value": "1", "state": "OPEN" }, "hi": { "value": "5", "state": "OPEN" } }] },
+      { "kind": "SET", "label": "지수", "pieces": [{ "lo": { "value": "3", "state": "CLOSED" }, "hi": null }] },
+      { "kind": "RESULT", "label": "공통" }
+    ]
+  },
+  "numberLineCaption": { "text": "두 부등식의 공통 범위" },
+  "caption": "로그 해집합과 지수 해집합의 교집합은 3 이상 5 미만이다.",
+  "accessibilityDescription": "첫째 수직선은 1 초과 5 미만, 둘째 수직선은 3 이상, 결과 수직선은 3 이상 5 미만을 나타낸다. 3은 포함하고 5는 포함하지 않는다.",
+  "sourceConditions": [
+    { "id": "log", "condition": "log₂(x−1)<2에서 진수조건까지 합쳐 1<x<5", "mappedTo": "numberLine.rows[0].pieces" },
+    { "id": "exp", "condition": "(1/16)^x≤(1/8)^(x+1)에서 x≥3", "mappedTo": "numberLine.rows[1].pieces" },
+    { "id": "intersection", "condition": "(1), (2)의 공통 범위는 $3 \\le x < 5$", "mappedTo": "numberLine.rows[2]" },
+    { "id": "trig", "condition": "원문 방정식 2sin²x+sin x−1=0과 0≤x<2π는 별도 계산으로 확인하며 수직선은 부등식 부분만 나타낸다", "mappedTo": "PRESERVED_ARCHIVE_BANK" }
+  ],
+  "newVisualInformation": ["각 부등식의 열린·닫힌 끝점과 교집합 3≤x<5를 별도 세 줄로 대조한다."]
+}

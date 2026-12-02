@@ -1,0 +1,122 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "SOURCE_COORDINATE_AXES_v1",
+      "unit": "source-coordinate",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "NORMALIZATION_ORIGIN",
+        "inputs": [],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "X",
+        "op": "NORMALIZATION_AXIS",
+        "inputs": [],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "1"
+          }
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "2"
+            },
+            {
+              "kind": "integer",
+              "value": "9"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "axisTickValues": {
+    "x": [
+      "2",
+      "4"
+    ],
+    "y": [
+      "5",
+      "9"
+    ]
+  },
+  "caption": "좌표평면의 선분 AB",
+  "accessibilityDescription": "A(2,9)와 B(4,5)를 좌표평면에서 연결한 선분이다. 구하는 직선과 기울기 범위는 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "a",
+      "condition": "점 A의 주어진 좌표",
+      "sourceQuote": "두 점 $A(2, 9), B(4, 5)$를 양 끝점으로 하는 선분",
+      "mappedTo": "mathPlan.nodes[2]"
+    },
+    {
+      "id": "b",
+      "condition": "점 B의 주어진 좌표",
+      "sourceQuote": "두 점 $A(2, 9), B(4, 5)$를 양 끝점으로 하는 선분",
+      "mappedTo": "mathPlan.nodes[3]"
+    },
+    {
+      "id": "segment",
+      "condition": "두 점을 양 끝점으로 하는 선분",
+      "sourceQuote": "양 끝점으로 하는 선분 $AB$와 일차함수 $y = ax + 1$",
+      "mappedTo": "displaySegments[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "수직선으로 잘못 나타난 기존 그림 대신 실제 좌표평면의 선분을 설계한다. 답에 해당하는 직선은 없음."
+  ]
+}

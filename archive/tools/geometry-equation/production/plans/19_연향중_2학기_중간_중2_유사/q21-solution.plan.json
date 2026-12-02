@@ -1,0 +1,20 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-7"},{"kind":"integer","value":"4"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-7"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"4"},{"kind":"integer","value":"7"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"}
+  ]},
+  "displayPoints":["A","B","C","D","E"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBE","refs":["B","E"]},{"id":"sEC","refs":["E","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDA","refs":["D","A"]},{"id":"sAE","refs":["A","E"]},{"id":"sDE","refs":["D","E"]}],
+  "rightAngles":[{"id":"rB","refs":["A","B","E"]},{"id":"rC","refs":["E","C","D"]},{"id":"rE","refs":["A","E","D"]}],
+  "planeMarks":{"equalLengths":[{"id":"eqHyp","count":1,"segments":["sAE","sDE"]}],"expressionLabels":[{"id":"labAB","ownerSegment":"sAB","text":"4","factRole":"GIVEN"},{"id":"labCD","ownerSegment":"sCD","text":"7","factRole":"GIVEN"},{"id":"labBE","ownerSegment":"sBE","text":"7","factRole":"DERIVED_INTERMEDIATE"},{"id":"labEC","ownerSegment":"sEC","text":"4","factRole":"DERIVED_INTERMEDIATE"}]},
+  "coordinateCanvas":{"width":700,"height":530},
+  "caption":"두 직각삼각형 ABE와 ECD는 빗변 AE=DE와 한 예각으로 합동이므로 BE=CD=7, EC=AB=4이다. BC=7+4=11이다.",
+  "accessibilityDescription":"사각형 ABCD에서 E가 BC를 BE=7과 EC=4로 나누며 AB=4, CD=7이다. B,C,E의 직각과 같은 빗변 AE,DE를 표시한다.",
+  "sourceQuote":"$\\overline{BE} = \\overline{CD}",
+  "sourceConditions":[{"id":"c1","condition":"∠ABE=90°","mappedTo":"rightAngles[0]"},{"id":"c2","condition":"∠ECD=90°","mappedTo":"rightAngles[1]"},{"id":"c3","condition":"∠AED=90°","mappedTo":"rightAngles[2]"},{"id":"c4","condition":"AE=DE","mappedTo":"planeMarks.equalLengths[0]"},{"id":"c5","condition":"AB=4","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"c6","condition":"CD=7","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"c7","condition":"BE=7","mappedTo":"planeMarks.expressionLabels[2]"},{"id":"c8","condition":"EC=4","mappedTo":"planeMarks.expressionLabels[3]"}],
+  "newVisualInformation":["겹친 두 직각삼각형의 같은 빗변과 직각을 표시해 RHA 합동 대응을 이해시킨다.","합동에서 새로 얻은 BE=7과 EC=4를 BC의 두 조각에 배치한다."]
+}

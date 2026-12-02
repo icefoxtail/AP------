@@ -714,7 +714,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "첫째 주사위 a, 둘째 주사위 b의 36가지 순서쌍 중 b가 2a의 배수인 다섯 칸이 강조된 표이다.",
+    "solutionImageCaption": "x=-b/(2a)가 정수가 되는 다섯 순서쌍을 주사위 36칸 표에서 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -929,7 +934,13 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-007",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "동전 앞·뒤, 주사위 눈 묶음 1부터 3과 4부터 6, 각 묶음의 세 눈으로 차례로 나뉘는 수형도이며 앞면과 소수 눈인 세 끝 경로가 강조되어 있다.",
+    "solutionImageCaption": "동전 앞·뒤에서 주사위 눈을 1~3, 4~6 두 묶음으로 나눠 12개 경로를 만들고 앞면과 소수 2, 3, 5인 세 경로를 강조한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 94,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -1045,6 +1056,11 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "M2-RPM-010",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "solutionImage": "assets/images/21_왕운중_2학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "두 번 던진 주사위의 첫 눈 a, 둘째 눈 b에 대한 36칸 표에서 a가 3b인 두 칸 (3,1), (6,2)를 강조한다.",
+    "solutionImageCaption": "두 직선이 일치하는 조건 a=3b의 순서쌍 (3,1), (6,2)를 강조한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_왕운중_2학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

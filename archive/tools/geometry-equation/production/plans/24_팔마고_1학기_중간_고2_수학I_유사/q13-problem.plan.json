@@ -1,0 +1,34 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"X","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"6"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"P","op":"POLAR_POINT","inputs":["O","X"],"args":{"length":{"kind":"integer","value":"6"},"angleDeg":{"kind":"integer","value":"60"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"Q","op":"TRANSLATE_POINT","inputs":["A"],"args":{"dx":{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"6"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"3"}]}]},"dy":{"kind":"integer","value":"0"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cO","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"6"}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"cA","op":"CIRCLE_CENTER_RADIUS","inputs":["A"],"args":{"radius":{"kind":"expression","op":"mul","args":[{"kind":"integer","value":"6"},{"kind":"expression","op":"sqrt","args":[{"kind":"integer","value":"3"}]}]}},"outputType":"CIRCLE","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "displayPoints":["O","X","A","B","P","Q"],"hiddenPointNames":["O","X"],"hiddenPointStyle":"NONE","displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAQ","refs":["A","Q"]},{"id":"sQB","refs":["Q","B"]},{"id":"sAP","refs":["A","P"]}],
+  "planeMarks":{
+    "equalLengths":[{"id":"eAPQ","count":1,"segments":["sAQ","sAP"]}],
+    "dimensions":[{"id":"dAB","from":"A","to":"B","label":"12","side":"BELOW","style":"ARROW","factRole":"GIVEN"}],
+    "arcs":[
+      {"id":"aBP","circle":"cO","center":"O","from":"B","to":"P","side":"MINOR","highlight":false},
+      {"id":"aPA","circle":"cO","center":"O","from":"P","to":"A","side":"MINOR","highlight":false},
+      {"id":"aPQ","circle":"cA","center":"A","from":"P","to":"Q","side":"MINOR","highlight":false}
+    ]
+  },
+  "coordinateCanvas":{"width":680,"height":460},
+  "caption":"지름 AB=12인 반원 위의 P에서 호 BP의 길이는 2π이며, 선분 AB 위의 Q는 AP=AQ인 부채꼴 APQ를 만든다.",
+  "accessibilityDescription":"A와 B를 끝으로 하는 반원에 P가 놓이고 A에서 P까지와 A에서 Q까지의 길이 표시가 같으며 AB=12가 적혀 있다.",
+  "sourceQuote":"호 $\\mathrm{BP}$의 길이가 $2\\pi$",
+  "sourceConditions":[
+    {"id":"diameter","condition":"현행 AB=12, O를 중점으로 한 반지름6","mappedTo":["mathPlan.nodes[2].args.coordinates","mathPlan.nodes[3].args.coordinates","planeMarks.dimensions[0]"]},
+    {"id":"semicircle","condition":"P는 지름 AB의 반원호 위이며 주어진 BP 호 길이를 만족","mappedTo":["mathPlan.nodes[4]","planeMarks.arcs[0]","planeMarks.arcs[1]"]},
+    {"id":"equal","condition":"Q는 AB 위에 있고 AP=AQ이며 A 중심 호 PQ","mappedTo":["mathPlan.nodes[5]","planeMarks.equalLengths[0]","planeMarks.arcs[2]"]}
+  ],
+  "newVisualInformation":["현행 길이 12의 반원과 호 BP 및 A 중심 부채꼴의 중첩","AP와 AQ의 실제 동일한 길이를 나타내는 기하 위치와 등길이 표식"]
+}

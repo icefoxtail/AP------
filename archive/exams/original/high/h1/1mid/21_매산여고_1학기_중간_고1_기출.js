@@ -291,7 +291,12 @@ window.questionBank = [
     "difficultyBucket": 4,
     "difficultyConfidence": "high",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/21_매산여고_1학기_중간_고1_기출/q7-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 AB는 b, AC는 a, BC는 c로 표시되고, A에 직각 표식이 있다. 실제 변 길이의 비는 주어지지 않았다.",
+    "solutionImageCaption": "판별식이 0인 조건에서 a²+b²=c²이므로 a와 b가 직각을 이루고 c가 빗변이다. 좌표는 직각 관계만 보여 주는 대표 예시이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산여고_1학기_중간_고1_기출/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -595,7 +600,12 @@ window.questionBank = [
     "difficultyBucket": 3,
     "difficultyConfidence": "medium",
     "difficultyBoundaryFlag": "NONE",
-    "legacyLevelCompatibility": "NORMAL"
+    "legacyLevelCompatibility": "NORMAL",
+    "solutionImage": "assets/images/21_매산여고_1학기_중간_고1_기출/q14-solution.svg",
+    "solutionImageAlt": "둘레를 길이 10 cm인 선분 10개로 나눈 직사각형이다. 가로는 세 막대 길이인 30 cm, 세로는 두 막대 길이인 20 cm이며 양쪽 평행한 변도 같은 개수로 나뉜다.",
+    "solutionImageCaption": "길이 10 cm인 막대 열 개를 가로에 세 개씩, 세로에 두 개씩 이어 붙이면 30×20 cm의 직사각형이 된다. 넓이는 600 cm²이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_매산여고_1학기_중간_고1_기출/q14-solution.plan.json"
   },
   {
     "id": 15,

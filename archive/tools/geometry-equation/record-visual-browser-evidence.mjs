@@ -164,7 +164,21 @@ export async function recordArchiveEvidence({run,attempt='attempt-01',signal,onP
             const meta=box?.querySelector('.sol-meta'),qBoxRect=rect(box?.getBoundingClientRect()),solutionMetaRect=rect(meta?.getBoundingClientRect()),solutionMetaContentWidth=contentWidth(meta);
             const errors=[];if(!box)errors.push('ENVELOPE_TARGET_QBOX_MISSING');if(!meta)errors.push('ENVELOPE_TARGET_SOLUTION_META_MISSING');if(!Number.isFinite(solutionMetaContentWidth)||solutionMetaContentWidth<=0)errors.push('ENVELOPE_TARGET_SOLUTION_META_CONTENT_WIDTH_MISSING');
             const profiles=[];
-            if(meta&&solutionMetaRect&&Number.isFinite(solutionMetaContentWidth)&&solutionMetaContentWidth>0){
+            if(target.inPageProbe){
+              // A measurement-only placeholder was present during the Archive's own pagination.
+              // Read its actual painted rectangle, including any ancestor zoom and transforms.
+              const expected='/archive/'+target.inPageProbe.archivePath;
+              const matching=[...(meta?.querySelectorAll('.sol-image-wrap img')||[])].filter(img=>{
+                try{return decodeURIComponent(new URL(img.src).pathname)===expected;}catch{return false;}
+              });
+              const image=matching.length===1?matching[0]:null,wrapper=image?.closest('.sol-image-wrap');
+              const imageRect=rect(image?.getBoundingClientRect());
+              if(!image||!image.complete||image.naturalWidth!==target.intrinsicSvg.width||image.naturalHeight!==target.intrinsicSvg.height||!imageRect||imageRect.width<=0||imageRect.height<=0||!wrapper?.classList.contains('image-'+target.sizeClasses[0])){
+                errors.push('ENVELOPE_IN_PAGE_PLACEHOLDER_INVALID');
+              }else{
+                profiles.push({status:'PASS',sizeClass:target.sizeClasses[0],imageRect,wrapperRect:rect(wrapper.getBoundingClientRect()),naturalWidth:image.naturalWidth,naturalHeight:image.naturalHeight,computedStyle:styleRecord(image),dataScale:image.getAttribute('data-scale'),transformChain:[image,wrapper,meta,box].map(node=>getComputedStyle(node).transform),boxZoom:getComputedStyle(box).zoom});
+              }
+            }else if(meta&&solutionMetaRect&&Number.isFinite(solutionMetaContentWidth)&&solutionMetaContentWidth>0){
               const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+target.intrinsicSvg.width+'" height="'+target.intrinsicSvg.height+'" viewBox="0 0 '+target.intrinsicSvg.width+' '+target.intrinsicSvg.height+'"><rect width="100%" height="100%" fill="white"/></svg>';
               const dataUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
               for(const sizeClass of target.sizeClasses||[]){
@@ -185,7 +199,7 @@ export async function recordArchiveEvidence({run,attempt='attempt-01',signal,onP
                 host.remove();
               }
             }
-            displayEnvelopes.push({status:errors.length||profiles.some(p=>p.status!=='PASS')?'FAIL':'PASS',id:target.id,...(Number.isFinite(target.solutionImageScale)?{solutionImageScale:target.solutionImageScale}:{}),questionId:target.questionId,displayOrdinal:number,sourceRef:box?.dataset.sourceRef||null,sourceAuthorityStatus:target.sourceAuthorityStatus||'MEASUREMENT_ONLY',qBoxRect,solutionMetaRect,solutionMetaContentWidth,existingSolutionImage:meta?.querySelector('.sol-image-wrap img')?(()=>{const img=meta.querySelector('.sol-image-wrap img');return{src:img.src,rect:rect(img.getBoundingClientRect()),computedStyle:styleRecord(img)};})():null,intrinsicSvg:target.intrinsicSvg,profiles,errors});
+            displayEnvelopes.push({status:errors.length||profiles.some(p=>p.status!=='PASS')?'FAIL':'PASS',id:target.id,...(target.inPageProbe?{measurementMode:'IN_PAGE_PLACEHOLDER',placeholder:target.inPageProbe,solutionFit:box?.dataset.solFit||null,solutionShrink:box?.dataset.solShrink||null}:{}),...(Number.isFinite(target.solutionImageScale)?{solutionImageScale:target.solutionImageScale}:{}),questionId:target.questionId,displayOrdinal:number,sourceRef:box?.dataset.sourceRef||null,sourceAuthorityStatus:target.sourceAuthorityStatus||'MEASUREMENT_ONLY',qBoxRect,solutionMetaRect,solutionMetaContentWidth,existingSolutionImage:meta?.querySelector('.sol-image-wrap img')?(()=>{const img=meta.querySelector('.sol-image-wrap img');return{src:img.src,rect:rect(img.getBoundingClientRect()),computedStyle:styleRecord(img)};})():null,intrinsicSvg:target.intrinsicSvg,profiles,errors});
           }
           const overflow=Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)>innerWidth+2;
           return{questionBlocks:count,rawQuestionBlocks:numberNodes.length,lastQuestionNo:Math.max(...numbers.map(Number)),pageCount:root.querySelectorAll('.page').length,readiness:document.documentElement.dataset.apPrintReadiness||null,nativeRenderMetrics:document.documentElement.dataset.apRenderMetrics?JSON.parse(document.documentElement.dataset.apRenderMetrics):null,targets,displayEnvelopes,horizontalOverflow:overflow,errorText:document.documentElement.dataset.apRenderError||'',mathJaxReady:!!window.MathJax?.startup?.document,mathJaxSource:window.__AP_MATHJAX_SOURCE__||null,mathJaxCdnFallback:window.__AP_MATHJAX_SOURCE__==='cdn-fallback',qrRendererAvailable:typeof window.QRious==='function',allImagesLoaded:images.every(i=>i.complete&&i.naturalWidth>0),imageCount:images.length,failedImages,targetBoxOverflows,viewportWidth:innerWidth};
@@ -253,7 +267,8 @@ export function isArchiveExamSourcePath(relative,root=repoRoot){
   }catch{return false;}
 }
 
-export async function measureArchiveDisplayEnvelope({run,sourceRef,sourceOrdinal,targetId,questionUid=null,intrinsicSvg,sizeClasses=['full'],sourceAuthorityStatus='MEASUREMENT_ONLY',signal,onProgress,blockExternalRequests=false,solutionImageScale}){
+export async function measureArchiveDisplayEnvelope({run,sourceRef,sourceOrdinal,targetId,questionUid=null,intrinsicSvg,sizeClasses=['full'],sourceAuthorityStatus='MEASUREMENT_ONLY',signal,onProgress,blockExternalRequests=false,solutionImageScale,inPageProbe=false}){
+  if(typeof inPageProbe!=='boolean')throw Error('DISPLAY_ENVELOPE_IN_PAGE_OPTION_INVALID');
   if(solutionImageScale!==undefined&&!(Number.isFinite(solutionImageScale)&&solutionImageScale>=30&&solutionImageScale<=100))throw Error('DISPLAY_ENVELOPE_SOLUTION_IMAGE_SCALE_INVALID');
   run=assertOutput(run);
   if(typeof blockExternalRequests!=='boolean')throw Error('ARCHIVE_NETWORK_POLICY_INVALID');
@@ -261,23 +276,42 @@ export async function measureArchiveDisplayEnvelope({run,sourceRef,sourceOrdinal
   if(signal?.aborted)throw writeArchiveAbortEvidence(run,'envelope-preflight',{serverWasListening:false,browserWasLaunched:false,browserClosed:true,serverClosed:true});
   if(onProgress!==undefined&&typeof onProgress!=='function')throw Error('ARCHIVE_PROGRESS_HOOK_INVALID');
   if(!isArchiveExamSourcePath(sourceRef?.path)||!(Number.isSafeInteger(sourceOrdinal)&&sourceOrdinal>=1||typeof sourceOrdinal==='string'&&SOURCE_QUESTION_ID_PATTERN.test(sourceOrdinal))||!/^[-A-Za-z0-9_]{1,96}$/.test(targetId)||!Number.isInteger(intrinsicSvg?.width)||!Number.isInteger(intrinsicSvg?.height)||!Array.isArray(sizeClasses)||!sizeClasses.length)throw Error('DISPLAY_ENVELOPE_PREFLIGHT_INPUT_INVALID');
-  if(sizeClasses.some(v=>!['small','medium','large','full'].includes(v))||new Set(sizeClasses).size!==sizeClasses.length)throw Error('DISPLAY_ENVELOPE_PROFILE_SET_INVALID');
+  if(sizeClasses.some(v=>!['small','medium','large','full'].includes(v))||new Set(sizeClasses).size!==sizeClasses.length||inPageProbe&&sizeClasses.length!==1)throw Error('DISPLAY_ENVELOPE_PROFILE_SET_INVALID');
+  if(inPageProbe&&(intrinsicSvg.width<1||intrinsicSvg.height<1))throw Error('DISPLAY_ENVELOPE_PREFLIGHT_INPUT_INVALID');
   const sourceBytes=readBoundFile(repoRoot,sourceRef),bank=loadBank(sourceBytes.toString('utf8'));
   const index=bank.findIndex(q=>q.id===sourceOrdinal);if(index<0)throw Error('DISPLAY_ENVELOPE_SOURCE_ORDINAL_MISSING');
   const candidateName=path.basename(sourceRef.path),candidatePath=assertOutput(path.join(run,candidateName));
   if(fs.existsSync(candidatePath))throw Error('IMMUTABLE_PREFLIGHT_CANDIDATE_EXISTS');
   // The engine reads window.questionBank only: a source with just window.examData gets the alias appended, any other source is copied byte for byte.
   const aliasSuffix=bankAliasSuffix(sourceBytes.toString('utf8'));
-  fs.writeFileSync(candidatePath,aliasSuffix?Buffer.concat([sourceBytes,Buffer.from(aliasSuffix,'utf8')]):sourceBytes,{flag:'wx'});
+  let placeholder=null,assets=[],suffix=aliasSuffix;
+  if(inPageProbe){
+    // This file is solely a sizing stand-in, never an accepted production SVG.
+    const archivePath='assets/images/__visual-envelope__/'+targetId+'.svg';
+    const placeholderPath=assertOutput(path.join(run,targetId+'-measurement-placeholder.svg'));
+    const bytes=Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${intrinsicSvg.width}" height="${intrinsicSvg.height}" viewBox="0 0 ${intrinsicSvg.width} ${intrinsicSvg.height}"><rect width="100%" height="100%" fill="white"/></svg>`,'utf8');
+    fs.writeFileSync(placeholderPath,bytes,{flag:'wx'});
+    const placeholderSha256=sha256(bytes);
+    placeholder={archivePath,sha256:placeholderSha256,scaleSource:solutionImageScale===undefined?'INHERITED':'REQUESTED',candidateSolutionImageScale:solutionImageScale===undefined?(bank[index].solutionImageScale??null):solutionImageScale};
+    assets=[{id:targetId+'-placeholder',path:path.relative(repoRoot,placeholderPath).replaceAll('\\','/'),archivePath,sha256:placeholderSha256}];
+    const patch={solutionImage:archivePath,solutionImageSize:sizeClasses[0],...(solutionImageScale!==undefined?{solutionImageScale}:{})};
+    suffix+='\n;Object.assign(window.questionBank.find(q=>q.id==='+JSON.stringify(sourceOrdinal)+'),'+JSON.stringify(patch)+');\n';
+  }
+  fs.writeFileSync(candidatePath,suffix?Buffer.concat([sourceBytes,Buffer.from(suffix,'utf8')]):sourceBytes,{flag:'wx'});
   const rawSha=ref=>ref.sha256.slice(7),candidateRef=fileRef(repoRoot,path.relative(repoRoot,candidatePath).replaceAll('\\','/'));
-  const sourceInfo={id:targetId,sourcePath:sourceRef.path,sourceSha256:rawSha(sourceRef),candidatePath:path.relative(repoRoot,candidatePath).replaceAll('\\','/'),candidateSha256:rawSha(candidateRef),questionCount:bank.length,assets:[]};
-  const row={...sourceInfo,mode:'sol',viewport:'desktop-envelope',width:1440,height:1000,urlPath:'/archive/engine.html?mode=sol&qpp=4&data='+encodeURIComponent(sourceRef.path.replace(/^archive\//,'')),requireLocalResources:blockExternalRequests,requireQrRenderer:blockExternalRequests,envelopeTargets:[{id:targetId,questionId:sourceOrdinal,displayOrdinal:index+1,intrinsicSvg,sizeClasses,sourceAuthorityStatus,...(solutionImageScale!==undefined?{solutionImageScale}:{})}]};
+  const sourceInfo={id:targetId,sourcePath:sourceRef.path,sourceSha256:rawSha(sourceRef),candidatePath:path.relative(repoRoot,candidatePath).replaceAll('\\','/'),candidateSha256:rawSha(candidateRef),questionCount:bank.length,assets};
+  // The source asset override is not a production figure target; no SVG acceptance checks are bypassed.
+  const row={...sourceInfo,assets:[],mode:'sol',viewport:'desktop-envelope',width:1440,height:1000,urlPath:'/archive/engine.html?mode=sol&qpp=4&data='+encodeURIComponent(sourceRef.path.replace(/^archive\//,'')),requireLocalResources:blockExternalRequests,requireQrRenderer:blockExternalRequests,envelopeTargets:[{id:targetId,questionId:sourceOrdinal,displayOrdinal:index+1,intrinsicSvg,sizeClasses,sourceAuthorityStatus,...(solutionImageScale!==undefined?{solutionImageScale}:{}),...(placeholder?{inPageProbe:placeholder}:{})}]};
   const matrix={schemaVersion:'GEOMETRY_ARCHIVE_DISPLAY_ENVELOPE_MATRIX_v1',synthetic:false,measurementOnly:true,engineSha256:sha256(fs.readFileSync(path.join(repoRoot,'archive/engine.html'))),sources:[sourceInfo],rows:[row]};
   fs.writeFileSync(path.join(run,'archive-render-matrix.json'),JSON.stringify(matrix,null,2)+'\n');
   const archive=await recordArchiveEvidence({run,attempt:'envelope-preflight',signal,onProgress,blockExternalRequests});
   const captureFolder=path.join(run,'archive-render','envelope-preflight');
   const rowPath=path.join(captureFolder,targetId+'-sol-desktop-envelope.json');
   const rowEvidence=JSON.parse(fs.readFileSync(rowPath,'utf8'));
+  if(placeholder){
+    const served=(rowEvidence.responses||[]).filter(response=>normalizeArchiveImageUrlPath(response.url)==='/archive/'+placeholder.archivePath);
+    if(!served.length||served.some(response=>response.status!==200||response.sha256!==placeholder.sha256))throw Error('DISPLAY_ENVELOPE_PLACEHOLDER_RESPONSE_MISMATCH');
+  }
   const rawObservation=rowEvidence.state?.displayEnvelopes?.find(v=>v.id===targetId);
   const observation=rawObservation?{...rawObservation,...(questionUid?{questionUid}:{}),synthetic:false,runtime:rowEvidence.runtime,browserVersion:rowEvidence.browserVersion,sourceRef,sourceAuthorityStatus}:null;
   if(archive.status!=='PASS'||rowEvidence.status!=='PASS'||observation?.status!=='PASS'){

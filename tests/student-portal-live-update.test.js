@@ -26,4 +26,46 @@ assert(
   'student portal navigation should bypass the browser HTTP cache before using its offline fallback'
 );
 
+
+// Execute the real inline controllerchange handler without opening a network or Worker.
+const vm = require('node:vm');
+function controllerFixture(initial) {
+  const handlers = new Map(), events = { reloads: 0, notices: 0 }, serviceWorker = {
+    controller: initial ? { scriptURL: initial } : null,
+    addEventListener: (name, fn) => handlers.set(name, fn),
+  };
+  let dirty = false;
+  const context = vm.createContext({ URL, navigator: { serviceWorker }, document: { addEventListener() {}, visibilityState: 'visible' },
+    window: { location: { href: 'https://app.test/AP------/apmath/student/?v=1', reload() { events.reloads++; } }, addEventListener() {}, setInterval() {} },
+    hasUnfinishedStudentWork: () => dirty, showStudentUpdateNotice: () => { events.notices++; }, STUDENT_APP_VERSION: 'fixture',
+    checkStudentPortalVersion() {}, refreshStudentHomeAssignments() {}, console });
+  const start = html.lastIndexOf("    if ('serviceWorker' in navigator) {");
+  const end = html.indexOf('\n  </script>', start);
+  assert.ok(start >= 0 && end > start);
+  vm.runInContext(html.slice(start, end), context);
+  return { events, setDirty: value => { dirty = value; }, change: url => { serviceWorker.controller = url ? {scriptURL:url} : null; handlers.get('controllerchange')(); } };
+}
+const student = 'https://app.test/AP------/apmath/student/sw.js';
+const parent = 'https://app.test/AP------/apmath/service-worker.js';
+{
+  const h = controllerFixture(parent); h.change(student+'?v=1');
+  assert.equal(h.events.reloads, 0, 'parent → first student controller must not reload');
+  h.change(student+'?v=2'); assert.equal(h.events.reloads, 1, 'later student → student update reloads');
+  h.change(student+'?v=3'); assert.equal(h.events.reloads, 1, 'reload remains one-shot');
+}
+{
+  const h = controllerFixture(null); h.change(student+'?v=1'); assert.equal(h.events.reloads,0, 'first controller never reloads');
+  h.change(student+'?v=2'); assert.equal(h.events.reloads,1, 'later update reloads');
+}
+{
+  const h = controllerFixture(student+'?v=old');h.setDirty(true);h.change(student+'?v=new');
+  assert.equal(h.events.reloads,0);assert.equal(h.events.notices,1,'unfinished work is preserved with update notice');
+  h.setDirty(false);h.change(student+'?v=newer');assert.equal(h.events.reloads,1);
+}
+{
+  const h=controllerFixture(student);h.change('https://elsewhere.test/AP------/apmath/student/sw.js');
+  h.change('https://app.test/AP------/apmath/other/sw.js');h.change(student);
+  assert.equal(h.events.reloads,0,'other origin/path and subsequent first student takeover do not reload');
+}
+
 console.log('student portal live update checks passed');

@@ -1,0 +1,48 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [{ "coefficients": ["0", "-20", "1"] }],
+    "breakpoints": [],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "functionName": "f",
+    "referenceCurves": [
+      {
+        "id": "g",
+        "name": "g",
+        "coefficients": ["-100", "10", "-1"],
+        "intersectionX": ["5", "10"]
+      }
+    ],
+    "requiredPoints": [
+      { "id": "A", "x": "5", "y": "-75" },
+      { "id": "B", "x": "10", "y": "-100" }
+    ],
+    "axisTickValues": { "x": [], "y": [] },
+    "sampleNote": "a=5 b=100"
+  },
+  "caption": "a=5, b=100인 경계에서 두 교점은 x=5, 10이고 각각 g와 f의 꼭짓점이다.",
+  "accessibilityDescription": "두 함수 f(x)=x²−20x와 g(x)=−x²+10x−100이 A(5,−75), B(10,−100)에서 만난다. A는 g의 꼭짓점, B는 f의 꼭짓점으로 높이 차는 25이다.",
+  "sourceQuote": "두 근의 차가 5이다.",
+  "sourceConditions": [
+    {
+      "id": "given_functions_equality_case",
+      "condition": "ㄷ에서 등호 성립의 조건인 a=5, b=100을 원문의 f=x²−4ax, g=−x²+2ax−b에 대입한다.",
+      "mappedTo": ["graphPlan.pieces[0].coefficients", "graphPlan.referenceCurves[0].coefficients", "graphPlan.sampleNote"]
+    },
+    {
+      "id": "given_intersection_gap",
+      "condition": "f=g의 두 근은 α=5, β=10이고 β−α=5이다.",
+      "mappedTo": ["graphPlan.referenceCurves[0].intersectionX", "graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]"]
+    },
+    {
+      "id": "solution_vertex_relationship",
+      "condition": "A(5,−75)는 g의 꼭짓점, B(10,−100)는 f의 꼭짓점이고 g(α)−f(β)=25이다.",
+      "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 연결 q15-S는 a=3, b=28의 일반 사례이다. 본 plan은 ㄷ이 참이 되는 a=5, b=100 경계를 따로 보여 준다.",
+    "두 교점이 각각 g·f의 꼭짓점과 겹치고 g(α)−f(β)=25임을 그려진 좌표로 검증할 수 있다."
+  ]
+}

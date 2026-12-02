@@ -20,18 +20,37 @@
         "to": null
       }
     ],
-    "zAxis": true
+    "zAxis": true,
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.5+0.4332"
+      }
+    ]
   },
   "caption": "일차변환 Y=2X−30의 평균70·표준편차10 및 P(Y≥55), z≥−1.5",
   "sourceConditions": [
     {
-      "id": "N22",
-      "condition": "일차변환 Y=2X−30의 평균70·표준편차10 및 P(Y≥55), z≥−1.5",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q22c1",
+      "condition": "X의 평균 50, 표준편차 5; Y의 평균 70, 표준편차 10",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q22c2",
+      "condition": "Y≥55는 z≥−1.5, 오른쪽 누적 0.9332",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades.0",
+        "chart.zAxis",
+        "chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
     "일차변환 Y=2X−30의 평균70·표준편차10 및 P(Y≥55), z≥−1.5"
   ],
-  "accessibilityDescription": "일차변환 Y=2X−30의 평균70·표준편차10 및 P(Y≥55), z≥−1.5"
+  "accessibilityDescription": "일차변환 Y=2X−30의 평균70·표준편차10 및 P(Y≥55), z≥−1.5",
+  "sourceQuote": "$Y=2X-30$에 대하여"
 }

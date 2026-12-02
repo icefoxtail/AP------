@@ -1,0 +1,56 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "REGULAR_POLYHEDRON",
+      "faces": 8,
+      "side": 2,
+      "names": "......"
+    }
+  ],
+  "dims": [],
+  "solidCaption": {
+    "text": "정팔면체에서 꼭짓점에 모인 삼각형 네 면"
+  },
+  "caption": "정팔면체에서 꼭짓점에 모인 삼각형 네 면",
+  "accessibilityDescription": "정팔면체의 위 꼭짓점에 이어지는 삼각형 네 면을 강조한다. 한 꼭짓점에 정삼각형 네 개가 모인다.",
+  "sourceQuote": "모든 면은 합동인 정삼각형이다.",
+  "sourceConditions": [
+    {
+      "id": "oct",
+      "condition": "정삼각형 8면으로 이루어진 정팔면체",
+      "mappedTo": [
+        "solids[0].kind",
+        "solids[0].faces"
+      ]
+    },
+    {
+      "id": "join",
+      "condition": "한 꼭짓점에 삼각형 4면",
+      "mappedTo": "highlights"
+    }
+  ],
+  "newVisualInformation": [
+    "정팔면체에서 꼭짓점에 모인 삼각형 네 면"
+  ],
+  "highlights": [
+    {
+      "face": "f0",
+      "fill": "WARM"
+    },
+    {
+      "face": "f1",
+      "fill": "WARM"
+    },
+    {
+      "face": "f2",
+      "fill": "WARM"
+    },
+    {
+      "face": "f3",
+      "fill": "WARM"
+    }
+  ]
+}

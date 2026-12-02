@@ -1024,7 +1024,10 @@ export async function composeNumberLineFigurePanel({plan,model,identity,typograp
     for(const row of spec.rows){
       const {axis,n}=row,bandStroke=row.color?PALETTE[row.color].line:'#111';
       body+=`<g data-layer="30"><line id="r${n}-axis" data-role="axis" data-axis="x" data-row="${n}" stroke="#111" stroke-width="1.2" fill="none" x1="${axis.x1}" y1="${axis.y}" x2="${axis.x2-6}" y2="${axis.y}"/>`;
-      body+=`<polygon id="r${n}-axis-arrow" data-role="arrow" data-row="${n}" fill="#111" stroke="none" points="${axis.x2},${axis.y} ${axis.x2-9},${r6(axis.y-4)} ${axis.x2-9},${r6(axis.y+4)}"/></g>`;
+      // Reuse the positive-axis arrow for the +infinity band: do not draw a duplicate head.
+      const rightInfinite=row.kind==='SET'||row.kind==='RESULT' ? row.bands.find(band=>band.to==='+oo') : null;
+      const rayAttrs=rightInfinite?` data-ray-direction="right" data-piece="${rightInfinite.piece}" data-of="${rightInfinite.id}"`:'';
+      body+=`<polygon id="r${n}-axis-arrow" data-role="arrow" data-row="${n}"${rayAttrs} fill="${rightInfinite?bandStroke:'#111'}" stroke="none" points="${axis.x2},${axis.y} ${axis.x2-9},${r6(axis.y-4)} ${axis.x2-9},${r6(axis.y+4)}"/></g>`;
       for(const leader of leaders.get(n)??[])body+=`<g data-layer="35"><line id="${leader.id}" data-role="label-leader" data-row="${n}" data-of="${leader.of}" data-label="${leader.label}" stroke="#111" stroke-width="${LEADER_STROKE}" fill="none" x1="${leader.x1}" y1="${leader.y1}" x2="${leader.x2}" y2="${leader.y2}"/></g>`;
       for(const tick of row.ticks){const minor=tick.role==='minor';body+=`<g data-layer="30"><line id="${tick.id}" data-role="${minor?'subtick':'tick'}" data-axis="x" data-row="${n}" data-value="${tick.value}"${tick.role?` data-scale="${tick.role}"`:''}${minor?` data-parts="${tick.parts}"`:''} stroke="#111" stroke-width="${minor?1:1.2}" fill="none" x1="${tick.x}" y1="${tick.y1}" x2="${tick.x}" y2="${tick.y2}"/></g>`;}
       for(const span of row.spans??[]){
@@ -1037,6 +1040,10 @@ export async function composeNumberLineFigurePanel({plan,model,identity,typograp
         }
       }
       for(const band of row.bands)body+=`<g data-layer="40"><line id="${band.id}" data-role="solution-band" data-row="${n}" data-piece="${band.piece}" data-from="${esc(band.from)}" data-to="${esc(band.to)}" stroke="${bandStroke}" stroke-width="${band.result?4.8:3.2}" stroke-linecap="butt" fill="none" x1="${band.x1}" y1="${band.y}" x2="${band.x2}" y2="${band.y}"/></g>`;
+      // Keep the left-pointing head inside the axis start and clear of the row-label gap.
+      if(row.kind==='SET'||row.kind==='RESULT')for(const band of row.bands.filter(item=>item.from==='-oo')){
+        body+=`<g data-layer="41"><polygon id="${band.id}-left-head" data-role="solution-ray-head" data-row="${n}" data-piece="${band.piece}" data-of="${band.id}" data-ray-direction="left" fill="${bandStroke}" stroke="none" points="${band.x1},${band.y} ${band.x1+9},${r6(band.y-4)} ${band.x1+9},${r6(band.y+4)}"/></g>`;
+      }
       for(const src of row.sources??[]){
         const head=`data-row="${n}" data-construction="${src.construction}"`;
         if(src.kind==='PERPENDICULAR'){

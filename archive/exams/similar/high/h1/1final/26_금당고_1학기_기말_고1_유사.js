@@ -165,7 +165,11 @@ window.questionBank = [
     "sourceQid": 3,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q03-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q03-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q03-solution.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q3-solution.svg",
+    "solutionImageAlt": "부등식의 끝점 포함 여부와 공통 범위·정수점을 실제 수직선에 나타낸다.",
+    "solutionImageCaption": "|2x−5|≥7의 해는 x≤−1 또는 x≥6이고, 두 경계값을 포함한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 4,
@@ -218,7 +222,12 @@ window.questionBank = [
     "sourceQid": 4,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q04-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q04-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q04-solution.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q4-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 x축 아래 부분과 두 열린 끝점 사이의 수직선을 함께 표시한다.",
+    "solutionImageCaption": "x²−x−12=(x+3)(x−4)<0은 두 근 사이 −3<x<4에서 성립한다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "id": 5,
@@ -488,7 +497,12 @@ window.questionBank = [
     "sourceQid": 9,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q09-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q09-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q09-solution.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q9-solution.svg",
+    "solutionImageAlt": "x=2,5의 실제 꺾임과 y=6의 수평선·교점을 수학적으로 정확하게 그린다.",
+    "solutionImageCaption": "F(x)=2|x−2|+|x−5|를 세 일차 조각으로 나타내면 y=6 이하인 구간이 1≤x≤5다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "id": 10,
@@ -781,7 +795,11 @@ window.questionBank = [
     "sourceQid": 14,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q14-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q14-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q14-solution.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q14-solution.svg",
+    "solutionImageAlt": "부등식의 끝점 포함 여부와 공통 범위·정수점을 실제 수직선에 나타낸다.",
+    "solutionImageCaption": "a²+a≤12에서 (a+4)(a−3)≤0을 얻으므로 정수 a는 −4부터 3까지 여덟 개다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 15,
@@ -897,7 +915,12 @@ window.questionBank = [
     "sourceQid": 16,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q16-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q16-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q16-solution.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "부차 다항식 8s²−16s+39의 꼭짓점을 그려 허용되는 최소점 s=1을 확인한다.",
+    "solutionImageCaption": "네 근을 묶어 계산한 a+b+c+d=8(s−1)²+31의 최솟값은 s=1에서 31이다. 근의 서로 다름 조건으로 s=−2,3은 제외되나 최소점 1은 허용된다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 85
   },
   {
     "id": 17,
@@ -1100,6 +1123,10 @@ window.questionBank = [
     "sourceQid": 20,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q20-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_금당고_1학기_기말_고1_유사_plans/q20-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_금당고_1학기_기말_고1_유사/q20-solution-reviewed.plan.json",
+    "solutionImage": "assets/images/26_금당고_1학기_기말_고1_유사/q20-solution.svg",
+    "solutionImageAlt": "y=f(x), y=g(x), y=5 세 실제 곡선을 그려 네 교점의 좌우 위치와 두 포물선이 수평선보다 위·아래인 구간을 대조한다.",
+    "solutionImageCaption": "해설에서 k=5를 얻은 뒤 두 포물선 f(x)=(x−1)²+2, g(x)=−(x−3)²+6과 수평선 y=5를 그린다. f와 y=5의 두 교점 x=1±√3, g와 y=5의 두 교점 x=2,4가 연립부등식 해 구간을 결정한다.",
+    "solutionImageSize": "full"
   }
 ];

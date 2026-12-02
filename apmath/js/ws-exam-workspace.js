@@ -52,6 +52,13 @@ function wsxSelectedExam() {
     return wsxView().find(e => e.key === wsx.selKey) || null;
 }
 
+function wsxAssignmentId(exam) {
+    return String(exam?.assignment?.id || exam?.unresolvedAssignmentId || '').trim();
+}
+
+// 현재 목록 응답에는 출제 당시 수신자 명단의 완전성 근거가 없다.
+function wsxRosterUnconfirmed(exam) { return !!exam && !exam.isDraft && !!wsxAssignmentId(exam); }
+
 function wsxDetail() {
     const exam = wsxSelectedExam();
     return exam && wsx.source ? wsExamBuildDetail(wsx.source, exam) : null;
@@ -131,11 +138,11 @@ function wsxListHtml() {
     const exams = wsxView();
     const items = exams.map((exam, idx) => {
         const active = exam.key === wsx.selKey;
-        const meta = exam.isDraft
-            ? `${wsxEsc(exam.date)} · ${exam.qCount}문항 · 새 시험`
-            : exam.similar
-                ? `${wsxEsc(exam.date)} · ${exam.qCount}문항 · 유사 · 자습용 · 응시 ${exam.count}명`
-                : `${wsxEsc(exam.date)} · ${exam.qCount}문항 · 제출 ${exam.count}/${exam.targetCount}명 (${exam.pct}%)`;
+        const participation = exam.similar ? `유사 · 자습용 · 응시 ${exam.count}명` : `제출 ${exam.count}/${exam.targetCount}명 (${exam.pct}%)`;
+        const summary = wsxRosterUnconfirmed(exam)
+            ? `${exam.similar ? '유사 · 자습용 · 확인된 응시' : '확인된 제출'} ${exam.count}명 · 출제 당시 대상 미확인`
+            : participation;
+        const meta = `${wsxEsc(exam.date)} · ${exam.qCount}문항 · ${exam.isDraft ? '새 시험' : summary}`;
         return `<button type="button" class="apms-workspace__item wsx-exam-item${active ? ' is-active' : ''}" aria-current="${active ? 'true' : 'false'}" onclick="wsxSelectExam(${idx})">
             <span class="wsx-exam-item__main">
                 <span class="wsx-exam-item__title">${wsxEsc(exam.displayTitle)}</span>
@@ -181,8 +188,10 @@ function wsxOpenClinic(sid) {
         return;
     }
     if (!wsxConfirmLeave()) return;
+    const assignmentId = wsxAssignmentId(detail.exam) || String(session.assignment_id || '').trim();
     openClinicForStudentExam(wsx.classId, row.sid, {
         sessionId: session.id,
+        ...(assignmentId ? { assignmentId } : {}),
         examDate: session.exam_date || detail.exam.date,
         examTitle: session.exam_title || detail.exam.title,
         archiveFile: session.archive_file || detail.exam.archiveFile || '',
@@ -227,8 +236,10 @@ function wsxOpenClassClinic() {
     if (!wsxConfirmLeave()) return;
     const session = rows[0].session;
     const targetCount = Number(wsx.classClinicTarget) >= 1 ? Number(wsx.classClinicTarget) : 0;
+    const assignmentId = wsxAssignmentId(detail.exam) || String(session.assignment_id || '').trim();
     openClinicForClassExams(wsx.classId, [{
         sessionId: session.id,
+        ...(assignmentId ? { assignmentId } : {}),
         examDate: session.exam_date || detail.exam.date,
         examTitle: session.exam_title || detail.exam.title,
         archiveFile: session.archive_file || detail.exam.archiveFile || '',
@@ -305,7 +316,8 @@ function wsxStudentsHtml(detail) {
     const filter = wsx.filter;
     const rows = detail.rows.filter(r => filter === 'pending' ? r.pending : filter === 'done' ? !r.pending : true);
     const selfStudy = wsxSelfStudySummary(detail);
-    if (!rows.length) return `<div class="wsx-empty">${filter === 'pending' ? '미제출 학생이 없습니다.' : filter === 'done' ? '제출한 학생이 없습니다.' : '재원생이 없습니다.'}</div>`;
+    const unknownRoster = wsxRosterUnconfirmed(detail.exam);
+    if (!rows.length) return `<div class="wsx-empty">${filter === 'pending' ? (unknownRoster ? '현재 반에 입력 후보가 없습니다.' : '미제출 학생이 없습니다.') : filter === 'done' ? '제출한 학생이 없습니다.' : '재원생이 없습니다.'}</div>`;
     return rows.map(r => {
         const open = wsx.panel && wsx.panel.sid === r.sid;
         const sess = r.session;
@@ -315,7 +327,7 @@ function wsxStudentsHtml(detail) {
         return `<div class="wsx-student${open ? ' is-open' : ''}" data-sid="${wsxEsc(r.sid)}" data-pending="${r.pending ? 1 : 0}">
             <div class="wsx-student__row">
                 <span class="wsx-student__name">${wsxEsc(r.name)}${wsxSelfStudyBadge(selfStudy, r.sid)}</span>
-                <span class="wsx-student__score${r.pending ? ' is-pending' : ''}">${r.pending ? '미제출' : `${wsxEsc(r.score)}점`}</span>
+                <span class="wsx-student__score${r.pending ? ' is-pending' : ''}">${r.pending ? (unknownRoster ? '제출 기록 없음' : '미제출') : `${wsxEsc(r.score)}점`}</span>
                 <button type="button" class="btn wsx-btn wsx-row-input${r.pending ? ' wsx-btn--primary' : ''}" aria-expanded="${open ? 'true' : 'false'}" onclick="wsxOpenPanel(${apJsArg(r.sid)})">${r.pending ? '입력' : '수정'}</button>
                 ${chips ? `<span class="wsx-student__wrongs">${chips}</span>` : ''}
             </div>
@@ -433,7 +445,12 @@ function wsxDetailHtml() {
     const detail = wsxDetail();
     if (!detail) return '<div class="wsx-empty">왼쪽에서 시험을 고르면 학생별 점수와 입력 칸이 여기에 나옵니다.</div>';
     const exam = detail.exam;
-    const meta = [exam.date, `${detail.qCount}문항`, exam.similar ? `유사 · 자습용 · 응시 ${detail.submittedCount}명` : `제출 ${detail.submittedCount}/${detail.total}명`, detail.avg === null ? '' : `평균 ${detail.avg}점`].filter(Boolean).join(' · ');
+    const unknownRoster = wsxRosterUnconfirmed(exam);
+    const participation = exam.similar ? `유사 · 자습용 · 응시 ${detail.submittedCount}명` : `제출 ${detail.submittedCount}/${detail.total}명`;
+    const summary = unknownRoster
+        ? `${exam.similar ? '유사 · 자습용 · 확인된 응시' : '확인된 제출'} ${detail.submittedCount}명 · 출제 당시 대상 미확인`
+        : participation;
+    const meta = [exam.date, `${detail.qCount}문항`, summary, detail.avg === null ? '' : `평균 ${detail.avg}점`].filter(Boolean).join(' · ');
     const f = wsx.filter;
     const tab = (id, label, n) => `<button type="button" class="wsx-filter__btn${f === id ? ' is-active' : ''}" aria-pressed="${f === id}" onclick="wsxSetFilter('${id}')">${label} ${n}</button>`;
     return `<div class="wsx-detail__head">
@@ -446,7 +463,8 @@ function wsxDetailHtml() {
             ${wsxClassClinicHtml(detail)}
             <div id="wsx-selfstudy">${wsxSelfStudyHtml(detail)}</div>
         </div>
-        <div class="wsx-filter" role="group" aria-label="학생 보기">${tab('all', '전체', detail.total)}${tab('pending', '미제출', detail.pendingCount)}${tab('done', '제출', detail.submittedCount)}</div>
+        <div class="wsx-filter" role="group" aria-label="학생 보기">${tab('all', unknownRoster ? '현재 반' : '전체', detail.total)}${tab('pending', unknownRoster ? '입력 후보' : '미제출', detail.pendingCount)}${tab('done', '제출', detail.submittedCount)}</div>
+        ${unknownRoster ? '<p class="wsx-empty">현재 반의 제출 기록 없는 학생은 입력 후보이며, 출제 당시 대상인지 확인되지 않았습니다.</p>' : ''}
         <div class="wsx-students" id="wsx-students">${wsxStudentsHtml(detail)}</div>
         <div class="wsx-weak"><div class="wsx-weak__title">반 취약 단원 TOP</div>${wsxWeakUnitsHtml(detail)}</div>`;
 }
@@ -466,7 +484,7 @@ function wsxActionsHtml() {
     }
     const detail = wsxDetail();
     if (detail && detail.pendingCount > 0 && !wsx.panel) {
-        return { hidden: false, html: `<button type="button" id="wsx-next-pending" class="btn btn-primary apms-unified-primary" onclick="wsxStartPending()">다음 미제출 입력 (${detail.pendingCount}명)</button>` };
+        return { hidden: false, html: `<button type="button" id="wsx-next-pending" class="btn btn-primary apms-unified-primary" onclick="wsxStartPending()">${wsxRosterUnconfirmed(detail.exam) ? '다음 입력 후보 (현재 반 ' : '다음 미제출 입력 ('}${detail.pendingCount}명)</button>` };
     }
     return { html: '', hidden: true };
 }
@@ -579,16 +597,34 @@ async function wsxLoadClass(cid, opts = {}) {
 function wsxFindExam(select) {
     if (!select) return null;
     const view = wsxView();
+    const assignmentId = String(select.assignmentId || '').trim();
+    const sessionId = String(select.sessionId || '').trim();
+    if (sessionId) {
+        const studentId = String(select.studentId || '').trim();
+        const matches = view.filter(exam => exam.sessions.some(session =>
+            String(session.id || '') === sessionId && (!studentId || String(session.student_id || '') === studentId)));
+        if (matches.length !== 1 || (assignmentId && wsxAssignmentId(matches[0]) !== assignmentId)) return null;
+        return matches[0];
+    }
+    if (assignmentId) return view.find(exam => wsxAssignmentId(exam) === assignmentId) || null;
+    const sameDate = view.filter(exam => String(exam.date) === String(select.date || ''));
     const archive = normalizeClassroomArchiveFile(select.archive || '');
-    return view.find(e => String(e.date) === String(select.date || '') && archive && normalizeClassroomArchiveFile(e.archiveFile || '') === archive)
-        || view.find(e => String(e.date) === String(select.date || '') && String(e.title) === String(select.title || ''))
-        || null;
+    if (archive) {
+        const matchingArchive = sameDate.filter(exam => normalizeClassroomArchiveFile(exam.archiveFile || '') === archive);
+        if (matchingArchive.length) return matchingArchive.length === 1 ? matchingArchive[0] : null;
+    }
+    const matchingTitle = sameDate.filter(exam => String(exam.title) === String(select.title || ''));
+    return matchingTitle.length === 1 ? matchingTitle[0] : null;
 }
 
 function wsxApplyOpenOptions(opts) {
     const found = wsxFindExam(opts.select);
     if (found) {
         wsx.selKey = found.key;
+    } else if (opts.select?.assignmentId || opts.select?.sessionId) {
+        wsx.selKey = '';
+        toast('요청한 시험 결과 또는 출제 건을 찾지 못했거나 일치하지 않습니다.', 'warn');
+        return;
     } else if (opts.newExam) {
         // 같은 이름·날짜의 시험이 이미 있으면 새로 만들지 않고 그 시험에서 입력한다.
         const existing = wsxFindExam({ title: opts.newExam.title, date: opts.newExam.date || wsxToday() });
@@ -637,10 +673,12 @@ function wsxRebuild(preferSessionId = '') {
     wsx.exams = wsExamBuildExams(wsx.source);
     let found = null;
     if (preferSessionId) found = wsx.exams.find(e => e.sessions.some(s => String(s.id) === String(preferSessionId))) || null;
+    const previousAssignmentId = wsxAssignmentId(prev);
     if (!found && prev && !prev.isDraft) {
-        found = wsx.exams.find(e => e.key === prev.key)
-            || wsx.exams.find(e => String(e.date) === String(prev.date) && String(e.title) === String(prev.title)) || null;
-        if (!found) {
+        found = wsx.exams.find(e => e.key === prev.key) || (previousAssignmentId
+            ? wsxFindExam({ assignmentId: previousAssignmentId })
+            : wsxFindExam({ title: prev.title, date: prev.date, archive: prev.archiveFile }));
+        if (!found && !previousAssignmentId) {
             const draft = wsExamMakeDraft({ title: prev.title, date: prev.date, questionCount: prev.qCount, seq: ++wsx.draftSeq });
             wsx.drafts.unshift(draft);
             found = draft;
@@ -648,7 +686,7 @@ function wsxRebuild(preferSessionId = '') {
     }
     if (found && preferSessionId) wsx.drafts = wsx.drafts.filter(d => !(String(d.date) === String(found.date) && String(d.title) === String(found.title)));
     if (!found && wsx.selKey) found = wsxView().find(e => e.key === wsx.selKey) || null;
-    wsx.selKey = found ? found.key : (wsxView()[0]?.key || '');
+    wsx.selKey = found?.key || (previousAssignmentId ? '' : (wsxView()[0]?.key || ''));
 }
 
 // ───────────── 목록·표 조작 ─────────────
@@ -756,15 +794,17 @@ async function wsxOpenPanel(sid, options = {}) {
     let ctx;
     try {
         ctx = await resolveOmrContext(row.sid, exam.title, detail.qCount, wsx.classId, row.sessionId || '',
-            row.session?.archive_file || detail.archiveFile || '', 'examDetail', exam.date, '',
+            row.session?.archive_file || detail.archiveFile || '', 'examDetail', exam.date, wsxAssignmentId(exam),
             row.session ? { session: row.session, wrongIds: row.wrongs } : {});
     } catch (e) {
+        if (wsxStale(req) || wsx.panelReq !== mine || wsx.selKey !== exam.key || wsx.newForm) return;
         console.warn('[wsx] OMR context failed', e);
         toast('입력 칸을 열지 못했습니다.', 'warn');
-        if (!wsxStale(req) && wsx.panelReq === mine) { wsx.panel = null; wsxPaint(['detail', 'actions']); }
+        wsx.panel = null;
+        wsxPaint(['detail', 'actions']);
         return;
     }
-    if (wsxStale(req) || wsx.panelReq !== mine) return;
+    if (wsxStale(req) || wsx.panelReq !== mine || wsx.selKey !== exam.key || wsx.newForm) return;
     wsx.panel = {
         sid: row.sid, loading: false, name: row.name, title: ctx.defaultTitle, examDate: ctx.defaultExamDate,
         archiveFile: ctx.defaultArchiveFile, classId: ctx.classId || wsx.classId, sessionId: ctx.presetSessionId || '',
@@ -880,7 +920,7 @@ async function wsxSavePanel(goNext) {
     wsx.dirty = false;
     wsxPaint();
     if (next) await wsxOpenPanel(next.sid, { skipConfirm: true });
-    else if (detail && detail.pendingCount === 0 && p.isPendingInput) toast('모든 학생의 성적이 입력되었습니다.', 'info');
+    else if (detail && detail.pendingCount === 0 && p.isPendingInput) toast(wsxRosterUnconfirmed(detail.exam) ? '현재 반 입력 후보를 모두 확인했습니다.' : '모든 학생의 성적이 입력되었습니다.', 'info');
 }
 
 // ───────────── 삭제·제외·PDF ─────────────
@@ -1019,8 +1059,15 @@ async function openExamWorkspaceForOmr(sid, title, questionCount, classId, sessi
     const examTitle = session?.exam_title || title || '';
     const examDate = session?.exam_date || date || '';
     const examArchive = session?.archive_file || archive || '';
-    if (session || (sessionId && examTitle && examDate)) {
-        await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive }, studentId: sid });
+    const requestedAssignmentId = String(assignmentId || '').trim();
+    const sessionAssignmentId = String(session?.assignment_id || '').trim();
+    if (requestedAssignmentId && sessionAssignmentId && requestedAssignmentId !== sessionAssignmentId) {
+        toast('요청한 출제 건과 저장된 결과가 일치하지 않습니다.', 'warn');
+        return true;
+    }
+    const exactAssignmentId = requestedAssignmentId || sessionAssignmentId;
+    if (exactAssignmentId || session || (sessionId && examTitle && examDate)) {
+        await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive, assignmentId: exactAssignmentId, sessionId, studentId: sid }, studentId: sid });
     } else if (sid && examTitle && examDate && examArchive) {
         await openExamWorkspace(cid, { select: { title: examTitle, date: examDate, archive: examArchive }, studentId: sid, newExam: { title: examTitle, date: examDate, count: questionCount } });
     } else {

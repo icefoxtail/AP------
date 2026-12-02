@@ -308,7 +308,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-003",
     "sourceQid": 7,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_강남여고_2학기_중간_고2_수학II_유사/q7-solution.svg",
+    "solutionImageAlt": "위아래에서 f를 끼우는 두 이차함수의 포물선이 좌표 (2,-3)에서 만나는 관계를 그린 그래프다.",
+    "solutionImageCaption": "두 포물선은 (2,-3)에서 만나므로 그 사이의 f(x)도 x→2에서 -3으로 다가간다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_2학기_중간_고2_수학II_유사/q07-solution.plan.json"
   },
   {
     "id": 8,
@@ -528,7 +533,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-012",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_강남여고_2학기_중간_고2_수학II_유사/q12-solution.svg",
+    "solutionImageAlt": "수직선에서 3과 12가 열린 경계로 표시되고 그 사이 정수 4부터 11까지가 강조된다.",
+    "solutionImageCaption": "3<a<12이며 경계 3과 12는 빠진다. 조건을 만족하는 정수는 4부터 11까지 8개다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_2학기_중간_고2_수학II_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -704,7 +714,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H2-M2-RPM-007",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_강남여고_2학기_중간_고2_수학II_유사/q16-solution.svg",
+    "solutionImageAlt": "매개변수 a의 수직선 위에 0과 1을 경계로 서로 다른 실근의 개수가 2, 0, 1로 나뉜 세 줄을 나타낸다.",
+    "solutionImageCaption": "a<0, a>1에서는 2개, 0<a<1에서는 0개, 양 끝 a=0,1에서만 중근 1개가 된다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_2학기_중간_고2_수학II_유사/q16-solution.plan.json"
   },
   {
     "id": 17,

@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      2,
+      -3,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-3",
+          "2"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false,
+          "unnamed": false
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "O",
+            "A",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "제2사분면의 삼각형",
+  "accessibilityDescription": "y=3x+3과 좌표축으로 둘러싸인 삼각형의 밑변은 1, 높이는 3이다. 절편은 열린 제2사분면 구간의 경계점이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "3x + 3$  \n점 $(x, y)$가 제$2$사분면 위의 점"
+    },
+    {
+      "id": "c2",
+      "condition": "절편과 넓이",
+      "mappedTo": "graphPlan.overlays.polygons",
+      "sourceQuote": "x$절편은 $-1$, $y$절편은 $3$이므로 $x$축, $y"
+    }
+  ],
+  "newVisualInformation": [
+    "y=3x+3과 좌표축으로 둘러싸인 삼각형의 밑변은 1, 높이는 3이다. 절편은 열린 제2사분면 구간의 경계점이다."
+  ]
+}

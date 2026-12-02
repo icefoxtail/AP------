@@ -440,7 +440,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q10-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선에 두 x절편 A(1,0), B(5,0)와 꼭짓점 V(3,4)가 있고, 기울기 4인 직선과 포물선 사이에는 교점이 없다.",
+    "solutionImageCaption": "허용 정수의 예 k=−5에서 포물선은 x축과 1,5에서 만나지만 직선 y=4x−2와는 교점이 없다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q10-solution-reviewed.plan.json"
   },
   {
     "id": 11,
@@ -484,7 +489,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q11-solution.svg",
+    "solutionImageAlt": "닫힌 구간의 포물선에서 왼쪽 끝 (−1,7), 꼭짓점 (1,3), 오른쪽 끝 (4,12)을 표시한다.",
+    "solutionImageCaption": "−1≤x≤4에서 y=(x−1)²+3의 최소는 꼭짓점 3, 최대는 오른쪽 끝점 12이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q11-solution.plan.json"
   },
   {
     "id": 12,
@@ -660,7 +670,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q15-solution.svg",
+    "solutionImageAlt": "t축의 닫힌 구간 −3부터 1까지만 그린 아래로 열린 포물선에서 왼쪽 끝값 −20, 오른쪽 끝값 4를 표시한다. 꼭짓점 t=2는 구간 밖이다.",
+    "solutionImageCaption": "t=f(x)의 실제 치역 −3≤t≤1에서 −t²+4t+1은 증가하므로 양 끝 함숫값은 −20과 4이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -704,7 +720,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "H1-RPM-040",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q16-solution.svg",
+    "solutionImageAlt": "x축과 두 번 만나는 위로 열린 사차곡선으로 교점 (−1,0),(1,0), 골짜기 (0,−4)를 표시한다.",
+    "solutionImageCaption": "a=−1에서 (x²−1)(x²+4)=0은 x=−1,1에서만 두 실근을 갖는다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q16-solution-reviewed.plan.json"
   },
   {
     "id": 17,
@@ -792,7 +813,13 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-037",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q18-solution.svg",
+    "solutionImageAlt": "구간 −1부터 1까지의 오른쪽으로 감소하는 포물선 호로 왼쪽 끝 (−1,5), 오른쪽 끝 (1,−7)을 표시한다.",
+    "solutionImageCaption": "a=−1이면 −1≤x≤1에서 y=−x²−6x는 감소하며 왼쪽 끝 x=−1에서 최댓값 5이다.",
+    "solutionImageSize": "full",
+    "solutionImageScale": 90,
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q18-solution-reviewed.plan.json"
   },
   {
     "id": 19,
@@ -830,7 +857,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-043",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "삼차곡선은 x=−1에서 x축에 접하고 x=1에서 가로지른다.",
+    "solutionImageCaption": "a=−1에서는 (x+1)²(x−1)=0이고 x=−1이 중근, x=1이 단근이다.",
+    "solutionImageSize": "medium",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q19-solution-reviewed.plan.json"
   },
   {
     "id": 20,
@@ -944,7 +976,12 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-038",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q22-solution.svg",
+    "solutionImageAlt": "위로 열린 포물선의 꼭짓점 P(2,−9)와 x축과 만나는 두 점을 표시한다.",
+    "solutionImageCaption": "고정점 P(2,−9)를 꼭짓점으로 하는 위로 열린 포물선과 x축과의 두 교점을 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q22-solution-reviewed.plan.json"
   },
   {
     "id": 23,
@@ -982,6 +1019,11 @@ window.questionBank = [
     "integrationPattern": "SEQUENTIAL",
     "rpmPrimaryRecordId": "H1-RPM-035",
     "sourceQid": null,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_매산여고_1학기_중간_고1_유사/q23-solution.svg",
+    "solutionImageAlt": "m 수직선에서 왼쪽 조각의 두 교점과 오른쪽 조각의 한 교점이 가능한 범위를 열린 끝으로 표시한다.",
+    "solutionImageCaption": "m 수직선에 왼쪽 조각의 두 교점과 오른쪽 조각의 한 교점이 가능한 첫 범위를 열린 끝으로 표시한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_매산여고_1학기_중간_고1_유사/q23-solution-reviewed.plan.json"
   }
 ];

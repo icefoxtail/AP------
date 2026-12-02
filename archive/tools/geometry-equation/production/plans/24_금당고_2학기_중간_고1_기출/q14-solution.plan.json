@@ -1,0 +1,66 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "universe": {
+      "name": "U",
+      "count": "228",
+      "countUnit": "명"
+    },
+    "sets": [
+      {
+        "id": "A",
+        "name": "토",
+        "count": "110",
+        "countUnit": "명"
+      },
+      {
+        "id": "B",
+        "name": "일",
+        "count": "90",
+        "countUnit": "명"
+      }
+    ],
+    "disjoint": [
+      [
+        "A",
+        "B"
+      ]
+    ],
+    "elements": [
+      {
+        "text": "28명",
+        "in": []
+      }
+    ]
+  },
+  "caption": "일요일 시청자가 90명일 때 공통 시청자는 0명이 되고 토요일만 시청한 학생은 110명으로 최대가 된다.",
+  "accessibilityDescription": "전체 228명 안에 토요일 110명과 일요일 90명의 겹치지 않는 두 집합이 있고, 두 집합 밖에 28명이 있다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "교집합이 음수가 될 수 없다는 조건을 이용한다.",
+      "mappedTo": "diagram.disjoint"
+    },
+    {
+      "id": "c2",
+      "condition": "전체 228명, 미시청 28명",
+      "mappedTo": [
+        "diagram.universe.count",
+        "diagram.elements.0"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "일요일 90명, 토요일 110명, 교집합 0명인 등호 경계",
+      "mappedTo": [
+        "diagram.sets.0.count",
+        "diagram.sets.1.count",
+        "diagram.disjoint.0"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 문자식이 적힌 벤다이어그램에 더해 최댓값을 실현하는 서로소 경계와 전체 인원 분할을 보여 준다."
+  ]
+}

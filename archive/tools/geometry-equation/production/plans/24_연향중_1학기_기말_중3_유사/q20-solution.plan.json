@@ -1,0 +1,76 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "-8",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": "4",
+        "y": "-4",
+        "marker": "NONE"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "6",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "5",
+          "y": "-3",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "두 x절편 2,6으로 정한 y=(x-2)(x-6)은 점 (5,-3)을 지난다.",
+  "accessibilityDescription": "위로 열린 포물선의 두 x절편 (2,0), (6,0)과 점 (5,-3)을 표시한 해설 그림.",
+  "sourceQuote": "세 점 $(2, 0)$, $(6, 0)$",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "이차항 계수 1, x절편 2와 6",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "roots",
+      "condition": "두 x절편 (2,0), (6,0)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "k",
+      "condition": "(5,k)의 k=-3",
+      "mappedTo": "graphPlan.overlays.points[2]"
+    }
+  ],
+  "newVisualInformation": [
+    "두 절편과 대입 점의 좌표를 한 곡선에서 대응한다."
+  ]
+}

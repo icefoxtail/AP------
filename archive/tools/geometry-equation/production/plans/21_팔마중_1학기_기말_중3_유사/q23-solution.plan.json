@@ -1,0 +1,27 @@
+{
+ "capability":"construction-spike-v1",
+ "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+ {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"E","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"F","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"16"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"I","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"J","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"14"},{"kind":"integer","value":"11"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"K","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"11"}]},"outputType":"POINT","factRole":"GIVEN"},
+ {"id":"L","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"2"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"GIVEN"}
+ ]},
+ "displayPoints":["A","B","C","D","E","F","G","H","I","J","K","L"],
+ "hiddenPointNames":["A","B","C","D","E","F","G","H","I","J","K","L"],"hiddenPointStyle":"NONE",
+ "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sBC","refs":["B","C"]},{"id":"sCD","refs":["C","D"]},{"id":"sDE","refs":["D","E"]},{"id":"sEF","refs":["E","F"]},{"id":"sFG","refs":["F","G"]},{"id":"sGH","refs":["G","H"]},{"id":"sHI","refs":["H","I"]},{"id":"sIJ","refs":["I","J"]},{"id":"sJK","refs":["J","K"]},{"id":"sKL","refs":["K","L"]},{"id":"sLA","refs":["L","A"]},{"id":"fCL","refs":["C","L"],"dashed":true},{"id":"fFI","refs":["F","I"],"dashed":true},{"id":"fCF","refs":["C","F"],"dashed":true},{"id":"fLI","refs":["L","I"],"dashed":true}],
+ "displayLines":[],"displayCircles":[],"coordinateCanvas":{"width":680,"height":480},
+ "planeMarks":{"dimensions":[{"id":"dCut","from":"B","to":"C","label":"2","unit":"cm","side":"ABOVE","factRole":"GIVEN"},{"id":"dX","from":"K","to":"D","label":"11","unit":"cm","side":"LEFT","factRole":"DERIVED_INTERMEDIATE"},{"id":"dW","from":"A","to":"H","label":"16","unit":"cm","side":"BELOW","factRole":"DERIVED_INTERMEDIATE"}],"expressionLabels":[{"id":"baseW","ownerSegment":"fLI","text":"12","unit":"cm","factRole":"DERIVED_INTERMEDIATE"},{"id":"baseH","ownerSegment":"fCL","text":"7","unit":"cm","factRole":"DERIVED_INTERMEDIATE"}]},
+ "caption":"해설: x=11에서 밑면은 12×7cm, 높이는 2cm이므로 상자의 부피는 168cm³이다.",
+ "accessibilityDescription":"원래 16×11cm 종이의 네 모서리에서 2cm씩 잘라내면 점선으로 접는 밑면은 12×7cm가 된다. 네 접는 점선과 외곽이 보인다.",
+ "sourceQuote":"상자의 부피가 $168",
+ "sourceConditions":[{"id":"cut","condition":"제거된 모서리의 한 변 2cm","mappedTo":"planeMarks.dimensions[0]"},{"id":"solvedHeight","condition":"양의 해 x=11","mappedTo":"planeMarks.dimensions[1]"},{"id":"solvedWidth","condition":"원래 가로 x+5=16","mappedTo":"planeMarks.dimensions[2]"},{"id":"innerW","condition":"밑면 가로 x+1=12","mappedTo":"planeMarks.expressionLabels[0]"},{"id":"innerH","condition":"밑면 세로 x−4=7","mappedTo":"planeMarks.expressionLabels[1]"},{"id":"fold","condition":"원본 접는 점선 네 개","mappedTo":"displaySegments[15]"}],
+ "newVisualInformation":["S축에서만 x=11, 16×11, 밑면 12×7 및 높이 2를 수치로 제시한다. 원본 SVG의 비례는 x=11일 때의 실제 외곽 비 16:11과 일치한다."]
+}

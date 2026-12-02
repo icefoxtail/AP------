@@ -1,0 +1,78 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -15,
+      11
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "2"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=2x-4"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-4",
+          "-3"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "label": "y=-3x-4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "C",
+          "x": "0",
+          "y": "-4",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "y절편 −4를 공유한 양·음 기울기의 일차함수가 제2사분면을 통과하는지 비교한다.",
+  "accessibilityDescription": "양의 기울기 선은 x<0에서 y<0이고 음의 기울기 선은 왼쪽 위로 올라간다.",
+  "sourceQuote": "일차함수 $y = ax - 4$의 그래프가 점 $(a - 1, -a^2 - 3a + 8)$을 지나고 제 $2$사분면을 지나지 않을",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=2x-4",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=-3x-4",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "y절편 −4를 공유한 양·음 기울기의 일차함수가 제2사분면을 통과하는지 비교한다."
+  ]
+}

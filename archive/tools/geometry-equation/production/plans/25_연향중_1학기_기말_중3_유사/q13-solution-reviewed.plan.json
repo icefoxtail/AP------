@@ -1,0 +1,49 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "pieces": [
+      {
+        "coefficients": [
+          "-8/3",
+          "4/3",
+          "1/3"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "vertex",
+        "x": "-2",
+        "y": "-4"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "위로 열린 포물선과 꼭짓점 좌표 (−2,−4)를 나타낸다.",
+  "accessibilityDescription": "위로 열린 포물선의 꼭짓점 좌표 (−2,−4)와 그 점에서 최솟값을 이루는 개형을 확인한다.",
+  "newVisualInformation": [
+    "위로 열린 포물선의 개형",
+    "꼭짓점 V(−2,−4)와 좌표 표기"
+  ],
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "원문 이차함수와 같은 모양이며 꼭짓점이 이동한 포물선",
+      "mappedTo": "graphPlan.pieces[0].coefficients"
+    },
+    {
+      "id": "vertex",
+      "condition": "원문에서 주어진 꼭짓점 좌표 (−2,−4)",
+      "mappedTo": "graphPlan.requiredPoints[0]"
+    }
+  ],
+  "sourceQuote": "이차함수 $y = \\dfrac{1}{3}x^2$의 그래프와 모양이 같고, 꼭짓점의 좌표가 "
+}

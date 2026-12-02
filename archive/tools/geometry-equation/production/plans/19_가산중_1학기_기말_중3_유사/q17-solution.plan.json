@@ -1,0 +1,64 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "9",
+      "8",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -4,
+      1
+    ],
+    "viewport": [
+      -5,
+      2,
+      0,
+      22
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": -2,
+        "y": 1
+      },
+      {
+        "id": "Y",
+        "x": 0,
+        "y": 9
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "해설: 꼭짓점 (-2,1), y절편 (0,9)로부터 b=8을 확인한다.",
+  "accessibilityDescription": "꼭짓점 V(-2,1)과 y축의 점 Y(0,9)가 표시된 위로 열린 포물선이다.",
+  "sourceQuote": "최솟값 $1$",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=2(x+2)²+1",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "꼭짓점 (-2,1), y절편 9",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.requiredPoints[1]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점과 y절편을 동시에 표시해 대칭축과 계수 관계를 보임"
+  ]
+}

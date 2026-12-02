@@ -1,0 +1,38 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "정수해 범위",
+        "pieces": [
+          {
+            "lo": { "value": "-2", "state": "OPEN" },
+            "hi": { "value": "4", "state": "OPEN" }
+          }
+        ],
+        "integerPoints": { "range": ["-2", "4"] }
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "절댓값 부등식의 정수해" },
+  "caption": "|x+1|+|x-3|<6의 해는 -2<x<4이고, 해당 정수는 -1, 0, 1, 2, 3이다.",
+  "accessibilityDescription": "열린 끝점 -2와 4 사이의 구간이 강조되며, 그 안의 다섯 정수 -1, 0, 1, 2, 3이 표시된 수직선이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "세 경우를 합한 해는 -2<x<4이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0]"]
+    },
+    {
+      "id": "s2",
+      "condition": "가능한 정수는 -1, 0, 1, 2, 3이다.",
+      "mappedTo": ["numberLine.rows[0].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "부등식의 두 경계 -2, 4는 모두 열린 점임을 보여 준다.",
+    "경계 안에 포함되는 정수 다섯 개를 수직선에 직접 표시한다."
+  ]
+}

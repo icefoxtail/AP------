@@ -1,0 +1,96 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      5,
+      -1,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "3"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-1",
+          "5"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "2/3"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-1",
+          "5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": false
+        },
+        {
+          "id": "C",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAB",
+          "from": "A",
+          "to": "B",
+          "color": "GREEN"
+        }
+      ]
+    }
+  },
+  "caption": "선분과 만나는 경계 직선",
+  "accessibilityDescription": "(0,2)에서 선분 AB의 양 끝으로 그은 직선의 기울기는 3과 2/3이다. 경계 포함 그 사이가 가능하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 경계 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "점 $A(1, 5)$를 지날 때: $5 = a + 2 \\imp"
+    },
+    {
+      "id": "c2",
+      "condition": "선분 AB",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "선분 $AB$와 만나려면 두 경계값 사이여야 하므로  \n$\\d"
+    }
+  ],
+  "newVisualInformation": [
+    "(0,2)에서 선분 AB의 양 끝으로 그은 직선의 기울기는 3과 2/3이다. 경계 포함 그 사이가 가능하다."
+  ]
+}

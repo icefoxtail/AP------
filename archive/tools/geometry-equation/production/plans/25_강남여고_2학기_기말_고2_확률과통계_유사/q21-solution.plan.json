@@ -20,18 +20,31 @@
         "to": null
       }
     ],
-    "zAxis": true
+    "zAxis": true,
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.5-0.4332"
+      }
+    ]
   },
-  "caption": "앞면 64회 중 X≥38이 되는 정규근사 N(32,4²) 오른쪽 꼬리 z≥1.5",
+  "caption": "동전을 64회 던질 때 앞면 횟수 X의 정규근사 N(32,4²), X≥38의 오른쪽 꼬리.",
   "sourceConditions": [
     {
-      "id": "N21",
-      "condition": "앞면 64회 중 X≥38이 되는 정규근사 N(32,4²) 오른쪽 꼬리 z≥1.5",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q21c1",
+      "condition": "총점 7X−128≥138 ⇔ X≥38; B(64,1/2) 근사 N(32,4²)",
+      "mappedTo": [
+        "chart.curves.0",
+        "chart.ticks",
+        "chart.shades.0",
+        "chart.zAxis",
+        "chart.areaLabels"
+      ]
     }
   ],
   "newVisualInformation": [
-    "앞면 64회 중 X≥38이 되는 정규근사 N(32,4²) 오른쪽 꼬리 z≥1.5"
+    "총점 조건이 앞면 횟수 38 이상에 해당하는 정규근사의 오른쪽 확률 영역이다."
   ],
-  "accessibilityDescription": "앞면 64회 중 X≥38이 되는 정규근사 N(32,4²) 오른쪽 꼬리 z≥1.5"
+  "accessibilityDescription": "동전을 64회 던질 때 앞면 횟수 X의 정규근사 N(32,4²), X≥38의 오른쪽 꼬리.",
+  "sourceQuote": "최종점수가 $138$점 이상일 확률"
 }

@@ -25,9 +25,10 @@ const cli = (args) => spawnSync(process.execPath, [checker, ...args], { cwd: rep
 
 test("CLI drains a large JSON result to a slow pipe before returning its failure exit code", async t => {
   const dir = tmp(t);
-  const missing = Array.from({ length: 2048 }, (_, i) => path.join(dir, `missing-request-${i}.json`));
+  // Keep the command line within Windows' limit while producing the same large failure report.
+  const missing = Array.from({ length: 2048 }, (_, i) => i.toString(36));
   const child = spawn(process.execPath, [checker, ...missing.flatMap(file => ["--request", file])],
-    { cwd: repo, stdio: ["ignore", "pipe", "pipe"] });
+    { cwd: dir, stdio: ["ignore", "pipe", "pipe"] });
   const stdout = [], stderr = [];
   child.stdout.on("data", chunk => stdout.push(chunk)); child.stdout.pause();
   child.stderr.on("data", chunk => stderr.push(chunk));
@@ -343,12 +344,26 @@ function historicalMetaPipelineConsumer(t) {
   for (const file of manifest.files) {
     assert.ok(/^(archive|docs)\//.test(file.path) && !/[\\\r\n\0:]/.test(file.path) && file.path.split("/").every(p => p && p !== "." && p !== ".."));
     assert.ok(!seen.has(file.path)); seen.add(file.path);
-    const bytes = execFileSync("git", ["show", `${manifest.sourceCommit}:${file.path}`], { cwd: repo, maxBuffer: 128 * 1024 * 1024 });
+    assert.ok(Number.isSafeInteger(file.sizeBytes) && file.sizeBytes >= 0, "historical input must declare its size");
+  }
+  const requests = manifest.files.map(file => `${manifest.sourceCommit}:${file.path}`).join("\n") + "\n";
+  const maxBuffer = manifest.files.reduce((total, file) => total + file.sizeBytes + 128, 0);
+  const output = execFileSync("git", ["cat-file", "--batch"], { cwd: repo, input: requests, maxBuffer });
+  let offset = 0;
+  for (const file of manifest.files) {
+    const headerEnd = output.indexOf(10, offset);
+    assert.ok(headerEnd >= offset, `historical input response missing: ${file.path}`);
+    assert.equal(output.toString("ascii", offset, headerEnd), `${file.gitBlobSha1} blob ${file.sizeBytes}`, file.path);
+    const end = headerEnd + 1 + file.sizeBytes;
+    const bytes = output.subarray(headerEnd + 1, end);
+    assert.equal(output[end], 10, `historical input boundary: ${file.path}`);
+    offset = end + 1;
     assert.equal(bytes.length, file.sizeBytes, "historical input size");
     assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), file.sha256, "historical input raw SHA");
     assert.equal(crypto.createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex"), file.gitBlobSha1, "historical input Git blob");
     const target = path.join(root, file.path); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, bytes);
   }
+  assert.equal(offset, output.length, "historical input response was fully consumed");
   return { root, manifest };
 }
 
@@ -399,10 +414,13 @@ test("historical META_PIPELINE L3/L4 and level retain exact runtime/version gate
   assert.equal(drift.failures[0].reason, "META_PIPELINE_RUNTIME_MISSING");
 });
 
+let resolvedConsumerCatalog;
+const currentConsumerRecords = () => (resolvedConsumerCatalog ??= loadResolvedConsumerCatalog(repo)).records;
+
 // A row without an approved canonical assignment (a pre-existing catalog gap) only gates requests that change
 // assignment-governed fields; other changed fields must still be effective (checked on whatever such row exists).
 test("assignment marker gates only assignment-governed changes; other rows are reported as assignmentPending", t => {
-  const row = loadResolvedConsumerCatalog(repo).records.find(r => Array.isArray(r.canonicalAssignmentReasons) && r.canonicalAssignmentReasons.length &&
+  const row = currentConsumerRecords().find(r => Array.isArray(r.canonicalAssignmentReasons) && r.canonicalAssignmentReasons.length &&
     Number.isInteger(r.difficultyBucket) && r.questionUid && fs.existsSync(path.join(repo, "archive/exams", r.sourceFile)));
   if (!row) return t.skip("every catalog row currently has an approved canonical assignment");
   const dir = tmp(t);
@@ -443,7 +461,7 @@ test("META_PIPELINE IntegrationPattern omission is checked against active runtim
 });
 
 test("a REVIEW2 type-hold item is checked only for its source binding; the same change without the type-hold flag still needs the approved assignment", t => {
-  const row = loadResolvedConsumerCatalog(repo).records.find(r => Array.isArray(r.canonicalAssignmentReasons) && r.canonicalAssignmentReasons.length &&
+  const row = currentConsumerRecords().find(r => Array.isArray(r.canonicalAssignmentReasons) && r.canonicalAssignmentReasons.length &&
     r.questionUid && fs.existsSync(path.join(repo, "archive/exams", r.sourceFile)));
   if (!row) return t.skip("every catalog row currently has an approved canonical assignment");
   const dir = tmp(t);
@@ -463,11 +481,18 @@ test("a REVIEW2 type-hold item is checked only for its source binding; the same 
 // Freeze the two real refused D5 inputs. The source, request and typed proof are
 // read from their immutable public Git commit; the fixture stores only the exact
 // pre-registration metadata/identity rows. No semantic review is synthesized.
+const difficultyHistoryBlobs = new Map();
 function difficultyRefusalFixture(t, caseIndex) {
   const spec = JSON.parse(fs.readFileSync(path.join(repo, "tests/fixtures/archive-difficulty5-consumer-refusals.json"), "utf8"));
   const entry = spec.cases[caseIndex], f = historicalConsumerFixture(t);
   const hash = b => crypto.createHash("sha256").update(b).digest("hex");
-  const git = relative => execFileSync("git", ["show", `${spec.origin.commit}:${relative}`], { cwd: repo, maxBuffer: 8 * 1024 * 1024 });
+  const git = relative => {
+    const revision = `${spec.origin.commit}:${relative}`;
+    if (!difficultyHistoryBlobs.has(revision)) {
+      difficultyHistoryBlobs.set(revision, execFileSync("git", ["show", revision], { cwd: repo, maxBuffer: 8 * 1024 * 1024 }));
+    }
+    return difficultyHistoryBlobs.get(revision);
+  };
   const put = (relative, bytes) => { const p = path.join(f.root, relative); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, bytes); return p; };
   const source = git(entry.sourcePath); assert.equal(hash(source), entry.sourceRawSha256);
   assert.equal(crypto.createHash("sha1").update(`blob ${source.length}\0`).update(source).digest("hex"), entry.sourceGitBlobSha1);

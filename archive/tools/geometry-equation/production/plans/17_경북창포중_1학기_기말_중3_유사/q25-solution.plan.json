@@ -1,0 +1,126 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -2,
+      30
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "10",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "11"
+        ],
+        "label": "y=-x^2+10x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "24",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "6",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "D",
+          "x": "6",
+          "y": "24",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "s0",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "s1",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "s2",
+          "from": "C",
+          "to": "D"
+        },
+        {
+          "id": "s3",
+          "from": "D",
+          "to": "A"
+        }
+      ],
+      "lines": [
+        {
+          "id": "axis",
+          "x": "5",
+          "style": "DASHED"
+        }
+      ]
+    }
+  },
+  "caption": "해설: 최대 둘레 52를 만드는 가로 2 세로 24인 직사각형.",
+  "accessibilityDescription": "최대 둘레 52를 만드는 가로 2 세로 24인 직사각형.",
+  "sourceQuote": "$\\mathrm{A},\\ \\mathrm{D}$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "y=-x^2+10x의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "edges",
+      "condition": "그림의 주어진 선분·삼각형·사각형 연결",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    },
+    {
+      "id": "axis",
+      "condition": "대칭축 x=5",
+      "mappedTo": [
+        "graphPlan.overlays.lines"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "최대 둘레 52를 만드는 가로 2 세로 24인 직사각형"
+  ]
+}

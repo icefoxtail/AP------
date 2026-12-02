@@ -1,0 +1,45 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "10",
+              "state": "CLOSED"
+            }
+          }
+        ],
+        "integerPoints": true,
+        "label": "자연수 m"
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "해집합과 주요 경계"
+  },
+  "caption": "삼차방정식이 서로 다른 세 실근을 갖는 자연수 m의 조건을 수직선에 나타낸다.",
+  "accessibilityDescription": "삼차방정식이 서로 다른 세 실근을 갖는 조건에 해당하는 자연수 m의 구간과 정수 위치를 수직선에서 확인한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "2x²-mx+2의 판별식은 m²-16>0",
+      "mappedTo": "numberLine.rows"
+    },
+    {
+      "id": "c2",
+      "condition": "자연수 m은 5≤m≤10",
+      "mappedTo": "numberLine.rows"
+    }
+  ],
+  "newVisualInformation": [
+    "부등식의 실제 끝점·개폐와 필요한 정수 해를 numberLine.rows의 구간·점 필드에 표시한다."
+  ]
+}

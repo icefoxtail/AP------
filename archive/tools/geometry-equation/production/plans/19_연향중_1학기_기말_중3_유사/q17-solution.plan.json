@@ -1,0 +1,19 @@
+{
+  "capability":"multi-curve-figure-v1","figureRole":"solution",
+  "graphPlan":{"family":"multi-curve","viewport":[-5,3,-12,10],
+    "curves":[{"id":"parabola","kind":"Y_OF_X","coefficients":["-8","2","1"],"domain":["-5","3"],"label":"y=x^2+2x-8"}],
+    "axisTickValues":{"x":[],"y":[]},
+    "overlays":{"points":[
+      {"id":"A","x":"-4","y":"0","coordinates":true},{"id":"B","x":"2","y":"0","coordinates":true},
+      {"id":"C","x":"0","y":"-8","coordinates":true},{"id":"M","x":"-1","y":"0","coordinates":true}],
+      "segments":[{"id":"AB","from":"A","to":"B"},{"id":"AC","from":"A","to":"C"},
+      {"id":"BC","from":"B","to":"C"},{"id":"CM","from":"C","to":"M","dashed":true}]}},
+  "caption":"해설: AB의 중점 M(-1,0)과 C(0,-8)를 잇는 중선의 기울기는 -8이다.",
+  "accessibilityDescription":"포물선의 x절편 A, B와 y절편 C를 이은 삼각형, AB의 중점 M과 C를 잇는 점선이 보인다.",
+  "sourceQuote":"이등분된다고 한다",
+  "sourceConditions":[
+    {"id":"triangle","condition":"A(-4,0), B(2,0), C(0,-8)","mappedTo":["graphPlan.curves[0]","graphPlan.overlays.points[0]","graphPlan.overlays.points[1]","graphPlan.overlays.points[2]","graphPlan.overlays.segments"]},
+    {"id":"median","condition":"AB의 중점 M(-1,0)과 C를 잇는 중선이 넓이를 이등분","mappedTo":["graphPlan.overlays.points[3]","graphPlan.overlays.segments[3]"]}
+  ],
+  "newVisualInformation":["삼각형 중선 CM이 넓이를 이등분하는 이유와 기울기 계산의 두 점"]
+}

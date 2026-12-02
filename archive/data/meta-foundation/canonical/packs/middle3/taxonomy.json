@@ -9365,6 +9365,58 @@
           }
         }
       ]
+    },
+    {
+      "templateKey": "TPL_M3_CENTRAL_TENDENCY_MEDIAN_VS_MEAN_OUTLIER",
+      "parentProblemTypeKey": "PT_M3_CENTRAL_TENDENCY_MEDIAN_MODE",
+      "canonicalLabelKo": "이상치가 있는 자료에서 평균과 중앙값의 대표성 비교",
+      "definition": "극단적으로 큰 변량이 평균을 왜곡하는 자료에서는 중앙값이 중심 경향을 더 잘 나타냄을 판정한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_993ab516c88b6d46fb2d47217dfdc78222869aee89f3127fdb67c0298f1b25b6"
+      ],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_993ab516c88b6d46fb2d47217dfdc78222869aee89f3127fdb67c0298f1b25b6",
+          "sourceOrdinal": 3,
+          "sourceArchiveFile": "original/middle/m3/2final/26_삼산중_2학기_기말_중3_기출.js",
+          "classificationRationale": "이상치 85가 평균을 왜곡하므로 중앙값이 대표성을 가짐",
+          "decisiveEvidence": "이상치 85가 평균을 왜곡하므로 중앙값이 대표성을 가짐"
+        }
+      ]
+    },
+    {
+      "templateKey": "TPL_M3_DISPERSION_DEVIATION_FROM_MEAN",
+      "parentProblemTypeKey": "PT_M3_DISPERSION_DEVIATION_PROPERTIES",
+      "canonicalLabelKo": "자료의 평균으로 특정 변량의 편차 계산",
+      "definition": "모든 변량의 평균을 먼저 산출한 뒤 지정한 변량에서 평균을 빼 편차의 부호까지 구한다.",
+      "aliases": [],
+      "status": "ACTIVE",
+      "ownerPack": "MIDDLE3",
+      "supportingItemCount": 1,
+      "supportingQuestionUids": [
+        "qid_v1_8eb8bce283a049c8fa39ee3e7c0e81d6186b6a42d4656ddb3d43f53782fac0b2"
+      ],
+      "sourceUnits": [
+        "M3-07"
+      ],
+      "evidenceProvenance": [
+        {
+          "source": "SOURCE_METADATA_CORRECTION_20261201",
+          "questionUid": "qid_v1_8eb8bce283a049c8fa39ee3e7c0e81d6186b6a42d4656ddb3d43f53782fac0b2",
+          "sourceOrdinal": 22,
+          "sourceArchiveFile": "original/middle/m3/2final/26_팔마중_2학기_기말_중3_기출.js",
+          "classificationRationale": "자료 평균 계산 후 편차 정의 적용",
+          "decisiveEvidence": "7개 합 56으로 평균 8, 편차 6-8=-2를 구한다"
+        }
+      ]
     }
   ],
   "problemTypeCount": 56,

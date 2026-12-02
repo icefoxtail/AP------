@@ -1,0 +1,21 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-26", "16", "-2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [2, 6], "viewport": [-1, 8, -4, 8],
+    "axisTickValues": {"x": [4], "y": [6]},
+    "overlays": {
+      "points": [{"id": "O", "x": "0", "y": "0", "coordinates": true}, {"id": "H", "x": "4", "y": "0", "coordinates": true}, {"id": "A", "x": "4", "y": "6", "coordinates": true}],
+      "segments": [{"id": "OH", "from": "O", "to": "H", "length": true}, {"id": "HA", "from": "H", "to": "A", "length": true}, {"id": "AO", "from": "A", "to": "O"}],
+      "rightAngles": [{"id": "rh", "at": "H", "from": ["O", "A"]}]
+    }
+  },
+  "caption": "해설: OH=4, AH=6이므로 넓이 12이고 꼭짓점은 A(4,6)이다.",
+  "accessibilityDescription": "꼭짓점 A(4,6)와 수선의 발 H(4,0), 원점 O가 밑변 4 높이 6의 직각삼각형을 만든다.",
+  "sourceQuote": "이차함수 $y = -2(x - p)^2 + p + 2$의 그래프이다.",
+  "sourceConditions": [
+    {"id": "vertex", "condition": "p=4이면 A=(4,6)", "mappedTo": ["graphPlan.coefficients", "graphPlan.overlays.points[2]"]},
+    {"id": "triangle", "condition": "OH=4, AH=6, 넓이12", "mappedTo": ["graphPlan.overlays.points", "graphPlan.overlays.segments", "graphPlan.overlays.rightAngles[0]"]}
+  ],
+  "newVisualInformation": ["밑변·높이·꼭짓점 좌표를 한 그림에서 확인하는 해설"]
+}

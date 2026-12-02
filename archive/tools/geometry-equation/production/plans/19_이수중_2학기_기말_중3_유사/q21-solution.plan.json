@@ -1,0 +1,280 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "Q",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "18"
+                },
+                {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "24"
+                },
+                {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "18"
+                },
+                {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              ]
+            },
+            {
+              "kind": "expression",
+              "op": "div",
+              "args": [
+                {
+                  "kind": "integer",
+                  "value": "-24"
+                },
+                {
+                  "kind": "integer",
+                  "value": "5"
+                }
+              ]
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": [
+          "O"
+        ],
+        "args": {
+          "radius": {
+            "kind": "integer",
+            "value": "6"
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "O",
+    "Q",
+    "C",
+    "D"
+  ],
+  "displayLines": [],
+  "displayCircles": [
+    "circ"
+  ],
+  "displaySegments": [
+    {
+      "id": "sOC",
+      "refs": [
+        "O",
+        "C"
+      ]
+    },
+    {
+      "id": "sOD",
+      "refs": [
+        "O",
+        "D"
+      ]
+    },
+    {
+      "id": "sCQ",
+      "refs": [
+        "C",
+        "Q"
+      ]
+    },
+    {
+      "id": "sDQ",
+      "refs": [
+        "D",
+        "Q"
+      ]
+    },
+    {
+      "id": "sOQ",
+      "refs": [
+        "O",
+        "Q"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "angles": [],
+    "expressionLabels": [],
+    "equalLengths": [
+      {
+        "id": "equalTangents",
+        "count": 1,
+        "segments": [
+          "sCQ",
+          "sDQ"
+        ]
+      }
+    ]
+  },
+  "rightAngles": [
+    {
+      "id": "rightC",
+      "refs": [
+        "O",
+        "C",
+        "Q"
+      ]
+    },
+    {
+      "id": "rightD",
+      "refs": [
+        "O",
+        "D",
+        "Q"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 520,
+    "height": 440
+  },
+  "caption": "19_이수중_2학기_기말_중3_유사 21번 풀이 관계의 원과 선분 도식",
+  "accessibilityDescription": "21번 해설: 주어진 원의 각도·선분에서 계산한 관계를 추가한 도형",
+  "sourceQuote": "[서답형 3] 다음 그림은 점 $O$를 중심으로",
+  "newVisualInformation": [
+    "원의 직각·삼각형 또는 호의 관계를 풀이의 실제 각도·길이 라벨로 구분"
+  ],
+  "sourceConditions": [
+    {
+      "id": "q21_solution_1",
+      "condition": "displayCircles circ",
+      "mappedTo": "displayCircles[0]"
+    },
+    {
+      "id": "q21_solution_2",
+      "condition": "displaySegments sOC",
+      "mappedTo": "displaySegments[0]"
+    },
+    {
+      "id": "q21_solution_3",
+      "condition": "displaySegments sOD",
+      "mappedTo": "displaySegments[1]"
+    },
+    {
+      "id": "q21_solution_4",
+      "condition": "displaySegments sCQ",
+      "mappedTo": "displaySegments[2]"
+    },
+    {
+      "id": "q21_solution_5",
+      "condition": "displaySegments sDQ",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "q21_solution_6",
+      "condition": "displaySegments sOQ",
+      "mappedTo": "displaySegments[4]"
+    },
+    {
+      "id": "q21_solution_7",
+      "condition": "rightAngles rightC",
+      "mappedTo": "rightAngles[0]"
+    },
+    {
+      "id": "q21_solution_8",
+      "condition": "rightAngles rightD",
+      "mappedTo": "rightAngles[1]"
+    },
+    {
+      "id": "q21_solution_9",
+      "condition": "equalLengths equalTangents",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    }
+  ]
+}

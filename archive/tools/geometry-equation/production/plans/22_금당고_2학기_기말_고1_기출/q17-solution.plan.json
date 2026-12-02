@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      5,
+      -5,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "0",
+          "2"
+        ],
+        "denominator": [
+          "-1",
+          "1"
+        ],
+        "domain": [
+          "-4",
+          "5"
+        ],
+        "color": "BLUE",
+        "label": "y=2*x/(x-1)"
+      },
+      {
+        "id": "g",
+        "kind": "SQRT",
+        "radicand": [
+          "3",
+          "1"
+        ],
+        "amplitude": "1",
+        "offset": "3/2",
+        "domain": [
+          "-3",
+          "5"
+        ],
+        "color": "WARM",
+        "label": "y=sqrt(x+3)+3/2",
+        "hideLabels": [
+          "start"
+        ]
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "3/2",
+          "coordinates": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "PX",
+          "from": "P",
+          "axis": "x"
+        }
+      ]
+    }
+  },
+  "caption": "최솟값 t=-3/2에서 무리함수 시작점 P가 유리함수의 왼쪽 가지 위에 놓인다. 오른쪽 가지에도 교점 하나가 있다.",
+  "accessibilityDescription": "유리함수의 양쪽 가지와 t가 마이너스 3/2인 무리함수를 나타낸다. 무리함수의 시작점 P가 왼쪽 가지에 놓이며, 오른쪽 가지와도 한 번 만난다.",
+  "sourceQuote": "양 끝점도 포함된다. 그때는",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "첫 함수는 2x/(x-1)이며 x=1에서 나뉜다.",
+      "mappedTo": [
+        "graphPlan.curves[0].numerator",
+        "graphPlan.curves[0].denominator"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "t=-3/2이면 무리함수는 √(x+3)+3/2이고 정의역 x≥-3이다.",
+      "mappedTo": [
+        "graphPlan.curves[1].radicand",
+        "graphPlan.curves[1].offset",
+        "graphPlan.curves[1].domain"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "시작점 (-3,3/2)은 두 함수의 공통점이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.guides[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 t=0 그림에서 보지 못한 다른 포함 경계 t=-3/2의 시작점 교점을 표시한다. 오른쪽 교점은 실제 두 곡선의 만남으로만 나타내고 근삿값을 정확 좌표처럼 쓰지 않는다."
+  ]
+}

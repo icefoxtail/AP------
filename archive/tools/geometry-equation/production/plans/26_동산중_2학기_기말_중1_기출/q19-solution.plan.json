@@ -1,0 +1,77 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "HISTOGRAM",
+    "boundaries": [
+      "15",
+      "25",
+      "35",
+      "45",
+      "55",
+      "65"
+    ],
+    "series": [
+      {
+        "name": "수강생",
+        "frequencies": [
+          4,
+          6,
+          12,
+          6,
+          2
+        ]
+      }
+    ],
+    "total": 30,
+    "xTitle": "나이(세)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "highlightClasses": [
+      {
+        "classes": [
+          0,
+          1
+        ],
+        "tone": 2
+      }
+    ],
+    "classSums": [
+      {
+        "series": 0,
+        "from": 0,
+        "to": 1,
+        "label": "10",
+        "unit": "명"
+      }
+    ]
+  },
+  "caption": "첫 두 계급의 도수 4명과 6명을 합하면 10명이므로, 열 번째 사람은 두 번째 계급에 있다.",
+  "sourceConditions": [
+    {
+      "id": "classes",
+      "condition": "계급 15~25,25~35,35~45,45~55,55~65; 도수 4,6,12,6,2",
+      "mappedTo": [
+        "chart.boundaries",
+        "chart.series[0].frequencies"
+      ]
+    },
+    {
+      "id": "total",
+      "condition": "전체 30명",
+      "mappedTo": [
+        "chart.total"
+      ]
+    },
+    {
+      "id": "ten",
+      "condition": "처음 두 계급의 도수 합 4+6=10",
+      "mappedTo": [
+        "chart.highlightClasses",
+        "chart.classSums"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "첫 두 계급의 도수 4명과 6명을 합하면 10명이므로, 열 번째 사람은 두 번째 계급에 있다."
+  ]
+}

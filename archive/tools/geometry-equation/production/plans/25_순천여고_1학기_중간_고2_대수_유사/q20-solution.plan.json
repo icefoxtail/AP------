@@ -1,0 +1,32 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{
+    "schemaVersion":"construction-spike-v1",
+    "realization":{"recipeId":"SOURCE_COORDINATE_AXES_v1","unit":"source-coordinate","reflectionEquivalent":false},
+    "nodes":[
+      {"id":"O","op":"NORMALIZATION_ORIGIN","inputs":[],"args":{},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"U","op":"NORMALIZATION_AXIS","inputs":[],"args":{"length":{"kind":"integer","value":"1"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"1"},{"kind":"integer","value":"2"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-2"},{"kind":"rational","numerator":"1","denominator":"2"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-3"},{"kind":"rational","numerator":"1","denominator":"2"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+    ]
+  },
+  "axisTickValues":{"x":["-3","-2","1"],"y":["1/2","2"]},
+  "displayPoints":["O","U","A","B","C","D"],
+  "hiddenPointNames":["U"],
+  "hiddenPointStyle":"NONE",
+  "displayLines":[],
+  "displayCircles":[],
+  "displaySegments":[{"id":"AB","refs":["A","B"],"emphasis":"BOLD"},{"id":"BC","refs":["B","C"]},{"id":"CD","refs":["C","D"],"emphasis":"BOLD"},{"id":"DA","refs":["D","A"]}],
+  "coordinateLabels":[],
+  "caption":"k=1/2, a=√2이면 A(0,2), B(1,2), C(−2,1/2), D(−3,1/2)이다. 평행사변형의 밑변 1과 높이 3/2가 읽힌다.",
+  "accessibilityDescription":"위쪽 수평변 AB와 아래쪽 수평변 DC는 각각 길이 1이며 두 수평선 사이 세로 높이는 1.5인 평행사변형이다.",
+  "sourceQuote":"사각형 $ADCB$가 넓이가 $\\dfrac{3}{2}$인 평행사변형일 때",
+  "sourceConditions":[
+    {"id":"parallel","condition":"AB와 DC가 평행하고 길이가 모두 1","mappedTo":"displaySegments"},
+    {"id":"coords","condition":"해설에서 계산한 A(0,2), B(1,2), C(-2,1/2), D(-3,1/2)","mappedTo":"mathPlan.nodes"},
+    {"id":"height","condition":"y=2와 y=1/2 차가 3/2","mappedTo":"axisTickValues.y"}
+  ],
+  "newVisualInformation":["해설에서 결정된 네 점의 실제 좌표 배치","평행사변형의 수평 밑변과 두 수평선의 높이"]
+}

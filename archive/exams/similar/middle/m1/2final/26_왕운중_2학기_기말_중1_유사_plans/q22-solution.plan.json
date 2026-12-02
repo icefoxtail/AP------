@@ -1,0 +1,67 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "바깥 원기둥 (반지름 12)"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 12,
+            "height": 25
+          }
+        ],
+        "dims": [
+          {
+            "radius": "top",
+            "label": "12"
+          },
+          {
+            "height": true,
+            "label": "25",
+            "side": "RIGHT"
+          }
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "빈 원기둥 (반지름 4)"
+      },
+      "plan": {
+        "capability": "solid-figure-v1",
+        "solids": [
+          {
+            "kind": "CYLINDER",
+            "radius": 4,
+            "height": 25
+          }
+        ],
+        "dims": [
+          {
+            "radius": "top",
+            "label": "4"
+          },
+          {
+            "height": true,
+            "label": "25",
+            "side": "RIGHT"
+          }
+        ]
+      }
+    }
+  ],
+  "caption": "바깥 원기둥(반지름 12cm, 높이 25cm)과 빼야 하는 가운데 빈 원기둥(반지름 4cm, 높이 25cm)",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "outer cylinder volume minus inner bore cylinder volume"
+    }
+  ],
+  "newVisualInformation": [
+    "두 원기둥 부피 차 3600pi - 400pi = 3200pi cm^3"
+  ]
+}

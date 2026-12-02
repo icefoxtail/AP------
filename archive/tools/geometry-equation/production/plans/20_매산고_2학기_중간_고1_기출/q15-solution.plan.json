@@ -1,0 +1,43 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "정수해 최댓값 8",
+        "pieces": [
+          {
+            "lo": { "value": "155/2", "state": "OPEN" },
+            "hi": { "value": "193/2", "state": "CLOSED" }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "8은 포함, 9는 제외되는 k" },
+  "caption": "F_k(8)<0은 k>155/2, F_k(9)≥0은 k≤193/2이다. 자연수 k=78부터 96까지 19개이므로 f(8)=19이다.",
+  "accessibilityDescription": "k의 수직선에서 155/2=77.5는 열린 점, 193/2=96.5는 닫힌 점이다. 사이의 자연수 78부터 96까지가 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "정수 x=8이 해이려면 F_k(8)=155/2-k<0이므로 k>155/2이다. 왼쪽 끝은 열린 점이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo"]
+    },
+    {
+      "id": "s2",
+      "condition": "x=9가 해가 아니려면 F_k(9)=193/2-k≥0이므로 k≤193/2이다. 오른쪽 끝은 닫힌 점이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].hi"]
+    },
+    {
+      "id": "s3",
+      "condition": "k는 자연수이므로 열린 77.5와 닫힌 96.5 사이의 정수 78부터 96까지를 세어 19개이다.",
+      "mappedTo": ["numberLine.variable", "numberLine.rows[0].integerPoints"]
+    }
+  ],
+  "newVisualInformation": [
+    "x=8을 포함하고 x=9를 제외하는 두 임계 조건을 k축의 서로 다른 열린·닫힌 끝점으로 표시한다.",
+    "조건을 만족하는 자연수 k=78,…,96을 정수점으로 보여 19개의 출처를 분명하게 한다."
+  ]
+}

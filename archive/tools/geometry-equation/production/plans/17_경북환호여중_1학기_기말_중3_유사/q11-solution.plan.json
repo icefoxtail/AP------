@@ -1,0 +1,72 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      2,
+      -3,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "3",
+          "-2",
+          "-1/2"
+        ],
+        "domain": [
+          "-6",
+          "2"
+        ],
+        "label": "y=-(x+2)^2/2+5"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "-2",
+          "y": "5",
+          "coordinates": true
+        },
+        {
+          "id": "I",
+          "x": "0",
+          "y": "3",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "꼭짓점 왼쪽에서는 증가하고 오른쪽에서는 감소하므로 x<2 전체가 증가 구간은 아니다.",
+  "accessibilityDescription": "꼭짓점 (-2,5)을 기준으로 포물선이 왼쪽에서 올라가고 오른쪽에서 내려간다.",
+  "sourceQuote": "이차함수 $y = -\\dfrac{1}{2}(x + 2)^2",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=−(x+2)²/2+5",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertex",
+      "condition": "증가와 감소가 갈리는 꼭짓점 x=−2",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    },
+    {
+      "id": "intercept",
+      "condition": "y절편은 (0,3)",
+      "mappedTo": "graphPlan.overlays.points[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "x=−2를 경계로 달라지는 포물선의 증가·감소 방향"
+  ]
+}

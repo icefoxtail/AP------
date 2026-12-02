@@ -14,10 +14,10 @@ const RECEIPT = READINESS_OUTPUT_FILES.at(-1);
 const CATALOG = 'archive/tools/build-archive2-catalog.mjs';
 const READINESS = 'archive/tools/meta-foundation/refresh-runtime-source-readiness.mjs';
 
-function prepareArchiveTestProjection({ root, run = spawnSync, log = text => process.stdout.write(text) }) {
+function prepareArchiveTestProjection({ root, catalogTimeoutMs = 120_000, run = spawnSync, log = text => process.stdout.write(text) }) {
   const checked = (args, capture = false) => {
     const result = run(process.execPath, args, {
-      cwd: root, encoding: 'utf8', timeout: 120000, maxBuffer: 32 * 1024 * 1024,
+      cwd: root, encoding: 'utf8', timeout: args[0] === CATALOG ? catalogTimeoutMs : 120_000, maxBuffer: 32 * 1024 * 1024,
       stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
     });
     if (capture && result.stdout) log(result.stdout);

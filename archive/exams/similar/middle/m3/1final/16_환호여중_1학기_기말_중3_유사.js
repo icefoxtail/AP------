@@ -559,7 +559,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 12,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "좌측 원점 꼭짓점의 포물선을 오른쪽으로 4 옮기면 (2,−2)를 지나며 꼭짓점은 (4,0)이다.",
+    "solutionImageCaption": "오른쪽 4 평행이동한 그래프의 통과점 (2,−2)를 보여 준다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q12-solution.plan.json"
   },
   {
     "id": 13,
@@ -794,7 +799,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "y=16에서 두 포물선의 네 교점은 −4, −4/3, 4/3, 4이고 각 간격은 동일하다.",
+    "solutionImageCaption": "수평선 y=16에서 A,B,C,D가 8/3씩 떨어지는 사실을 좌표와 선분으로 확인한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -1070,7 +1080,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/16_환호여중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "B C E가 일직선에 놓이고 BC=4, CE=5이다. 각 선분을 밑변으로 하는 두 정사각형의 높이도 각각 4, 5이다.",
+    "solutionImageCaption": "BE=9인 선분 위에서 두 정사각형의 한 변은 각각 4와 5이고 넓이 합은 16+25=41이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1148,7 +1163,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 25,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/16_환호여중_1학기_기말_중3_유사/q25-solution.svg",
+    "solutionImageAlt": "아래로 열린 포물선의 꼭짓점은 (2,7), 위로 열린 포물선의 꼭짓점은 (1,−2)이다.",
+    "solutionImageCaption": "한 그래프의 최댓값 7과 다른 그래프의 최솟값 −2를 같은 좌표평면에서 읽는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/16_환호여중_1학기_기말_중3_유사/q25-solution.plan.json"
   },
   {
     "id": 26,

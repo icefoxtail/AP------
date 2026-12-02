@@ -39,7 +39,8 @@
         "intersectionX": [
           "0",
           "3"
-        ]
+        ],
+        "style": "DASHED"
       }
     ],
     "regions": [
@@ -68,26 +69,28 @@
         "id": "V",
         "x": 1.5,
         "y": -2.25
-      },
-      {
-        "id": "W",
-        "x": 1.5,
-        "y": 6.75
       }
     ],
     "exactCoordinates": {
       "V": [
         "3/2",
         "-9/4"
-      ],
-      "W": [
-        "3/2",
-        "27/4"
       ]
     },
     "axisTickValues": {
       "x": [],
       "y": []
+    },
+    "layout": "SHARED",
+    "overlays": {
+      "points": [
+        {
+          "id": "W",
+          "curveX": "3/2",
+          "on": "g",
+          "coordinates": true
+        }
+      ]
     }
   },
   "coordinatePlacement": "PANEL",
@@ -104,11 +107,15 @@
     {
       "id": "S2",
       "condition": "0≤x≤3에서 위쪽은 y=-3x²+9x, 아래쪽은 y=x²-3x이다.",
-      "mappedTo": "graphPlan.regions"
+      "mappedTo": [
+        "graphPlan.regions",
+        "graphPlan.overlays.points"
+      ]
     }
   ],
   "newVisualInformation": [
     "두 곡선 사이에서 어느 곡선이 위쪽인지와 적분 구간 [0,3]을 보여 준다."
   ],
-  "accessibilityDescription": "두 포물선 y=x²-3x와 y=-3x²+9x는 x=0, 3에서 만나고 그 사이 영역의 넓이가 18이다."
+  "accessibilityDescription": "두 포물선 y=x²-3x와 y=-3x²+9x는 x=0, 3에서 만나고 그 사이 영역의 넓이가 18이다.",
+  "sourceQuote": "두 곡선 $y=x^2-3x$와 $y=-3x^2+9x$로 둘러싸인 도형"
 }

@@ -1,0 +1,32 @@
+{
+  "capability": "solid-figure-v1",
+  "unit": "cm",
+  "solids": [
+    {
+      "kind": "CYLINDER",
+      "radius": 4,
+      "height": 8
+    }
+  ],
+  "dims": [
+    {
+      "radius": "bottom"
+    },
+    {
+      "height": true,
+      "label": "x"
+    }
+  ],
+  "caption": "원기둥의 밑면 반지름과 높이를 구별한다.",
+  "sourceConditions": [
+    {
+      "id": "c6",
+      "sourceQuote": "밑면의 반지름이 4cm, 높이가 x cm",
+      "mappedTo": "solids[0]",
+      "condition": "원기둥의 밑면 반지름과 높이를 구별한다."
+    }
+  ],
+  "newVisualInformation": [
+    "원기둥의 밑면 반지름과 높이를 구별한다."
+  ]
+}

@@ -124,6 +124,12 @@ test('SET row palette uses the real SVG strokes and keeps hollow endpoints, labe
   const read=(id,name)=>composed.svg.match(attribute(id,name))?.[2];
   assert.equal(read('r1-band-1','stroke'),'#1f5fa8');
   assert.equal(read('r1-band-2','stroke'),'#1f5fa8');
+  assert.equal(read('r1-band-1-left-head','fill'),'#1f5fa8');
+  assert.equal(read('r1-band-1-left-head','data-ray-direction'),'left');
+  assert.equal(read('r1-axis-arrow','fill'),'#1f5fa8');
+  assert.equal(read('r1-axis-arrow','data-of'),'r1-band-2');
+  assert.equal(read('r2-axis-arrow','fill'),'#111');
+  assert.ok(!composed.svg.includes('id="r2-band-1-left-head"'));
   assert.equal(read('r1-end-1-hi','stroke'),'#1f5fa8');
   assert.equal(read('r1-end-1-hi','fill'),'#fff');
   assert.equal(read('r1-end-1-hi','data-state'),'OPEN');
@@ -140,6 +146,13 @@ test('SET row palette uses the real SVG strokes and keeps hollow endpoints, labe
     assert.ok(response.result.errors.includes(expected),JSON.stringify(response.result));
   };
   await inspect('r1-band-1','stroke',()=> '#b85c00','NL_BAND_COLOR:r1-band-1');
+  await inspect('r1-band-1-left-head','points',value=>value.replace(/^\d+/,x=>String(Number(x)+15)),'NL_RAY_HEAD_GEOMETRY:r1-band-1');
+  await inspect('r1-axis-arrow','data-of',()=> 'r1-band-1','NL_RAY_HEAD_UNEXPECTED:1');
+  const noLeft=composed.svg.replace(/<polygon id="r1-band-1-left-head"[^>]*\/>/,'');
+  assert.notEqual(noLeft,composed.svg);
+  const missing=await pythonWorker({numberLine,svg:noLeft},{script:observer});
+  assert.equal(missing.status,'OK');
+  assert.ok(missing.result.errors.includes('NL_RAY_HEAD_SET:1'),JSON.stringify(missing.result));
   await inspect('r2-end-1-hi','stroke',()=> '#111','NL_ENDPOINT_COLOR:r2-end-1-hi');
   await inspect('r1-end-1-hi','fill',()=> '#1f5fa8','NL_ENDPOINT_STATE:r1-end-1-hi');
   await inspect('r2-axis','stroke',()=> '#b85c00','NL_AXIS_COLOR:2');

@@ -1,0 +1,27 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [{"kind":"POINTS","label":"최종 위치","band":false,"points":[
+      {"id":"H0","value":"-5","hideName":true,"style":"HOLLOW"},
+      {"id":"H1","value":"-2","hideName":true,"style":"HOLLOW"},
+      {"id":"H2","value":"1","hideName":true,"style":"HOLLOW"},
+      {"id":"P","value":"4","style":"FILLED"},
+      {"id":"H4","value":"7","hideName":true,"style":"HOLLOW"},
+      {"id":"H5","value":"10","hideName":true,"style":"HOLLOW"}
+    ]}]
+  },
+  "numberLineCaption": {"text":"동전 다섯 번 뒤의 가능한 위치"},
+  "caption": "앞면 x회이면 위치는 3x-5이다. 가능한 여섯 위치 중 4는 앞면 세 번일 때이다.",
+  "accessibilityDescription": "앞면이 영 회부터 다섯 회까지 나올 때 최종 위치가 음의 오, 음의 이, 일, 사, 칠, 십인 수직선이며 위치 사를 별도 표시한다.",
+  "sourceConditions": [
+    {"id":"move_right","condition":"앞면 한 번에 오른쪽 2 이동","mappedTo":"numberLine.rows[0].points"},
+    {"id":"move_left","condition":"뒷면 한 번에 왼쪽 1 이동","mappedTo":"numberLine.rows[0].points"},
+    {"id":"trials","condition":"동전 5회, 앞면 x회일 때 3x-5","mappedTo":"numberLine.rows[0].points"},
+    {"id":"target","condition":"최종 위치가 4이면 앞면 3회","mappedTo":"numberLine.rows[0].points[3].value"}
+  ],
+  "newVisualInformation": [
+    "앞면 횟수 0·1·2·3·4·5에 따라 가능한 최종 좌표가 3씩 증가하는 여섯 점임을 보인다.",
+    "이 가운데 4에 도착하는 경우가 앞면 3번이라는 연립방정식 결과와 대응함을 표시한다."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      0,
+      115
+    ],
+    "curves": [
+      {
+        "id": "h",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "60",
+          "30",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "h(t)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "105",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: 로켓의 높이 그래프 꼭짓점 V(3,105).",
+  "accessibilityDescription": "로켓의 높이 그래프 꼭짓점 V(3,105).",
+  "sourceQuote": "$60,\\text{m}$",
+  "sourceConditions": [
+    {
+      "id": "curve0",
+      "condition": "h(t)의 그래프 관계",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "해설에서 계산한 점과 좌표의 관계",
+      "mappedTo": [
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "로켓의 높이 그래프 꼭짓점 V(3,105)"
+  ]
+}

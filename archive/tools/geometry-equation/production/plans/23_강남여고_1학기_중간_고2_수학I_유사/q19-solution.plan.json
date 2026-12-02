@@ -1,0 +1,123 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      13,
+      -6,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "EXPRESSION",
+        "expression": "sin(pi*x/12)",
+        "domain": [
+          "0",
+          "12"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "EXPRESSION",
+        "expression": "3*sqrt(3)*cos(pi*(x-2)/6)",
+        "domain": [
+          "0",
+          "12"
+        ],
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "lines": [
+        {
+          "id": "h",
+          "slope": "0",
+          "intercept": "-3*sqrt(3)/2",
+          "style": "DASHED",
+          "label": "y=-b/2",
+          "labelValues": {
+            "b": "3*sqrt(3)"
+          }
+        }
+      ],
+      "points": [
+        {
+          "id": "A",
+          "x": "6",
+          "y": "-3*sqrt(3)/2"
+        },
+        {
+          "id": "B",
+          "x": "10",
+          "y": "-3*sqrt(3)/2"
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "sqrt(3)/2"
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": true
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "풀이로 얻은 a=6, b=3√3의 두 삼각함수와 한 변 4인 정삼각형 ABC를 같은 좌표축에 나타낸다.",
+  "accessibilityDescription": "풀이로 얻은 a=6, b=3√3의 두 삼각함수와 한 변 4인 정삼각형 ABC를 같은 좌표축에 나타낸다.",
+  "sourceQuote": "$a > 3$인 실수 $a$와 양수 $b$에 대하여",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "풀이에서 구한 a와 b를 대입한 두 곡선",
+      "mappedTo": [
+        "graphPlan.curves"
+      ]
+    },
+    {
+      "id": "intersections",
+      "condition": "g=-b/2의 A,B 및 f 위 C",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "AB=AC=BC=4",
+      "mappedTo": [
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 곡선의 정확한 식과 세 꼭짓점",
+    "길이 4인 정삼각형의 실제 세 변"
+  ]
+}

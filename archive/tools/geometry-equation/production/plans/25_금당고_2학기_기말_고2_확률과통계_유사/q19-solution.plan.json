@@ -64,14 +64,30 @@
   ],
   "sourceConditions": [
     {
-      "id": "probq19pair",
-      "condition": "조건 P(X≥13)+P(X̄≥9.7)=1, 모집단 N(10,6²)·표본평균 N(10,(3/5)²)을 각각 표현. n=100, 임계 대칭",
-      "mappedTo": "panels[0].plan.chart,panels[1].plan.chart"
+      "id": "q19c1",
+      "condition": "평균 10, 모표준편차 6, X≥13은 z≥0.5",
+      "mappedTo": [
+        "panels.0.plan.chart.curves",
+        "panels.0.plan.chart.ticks",
+        "panels.0.plan.chart.shades",
+        "panels.0.plan.chart.zAxis"
+      ]
+    },
+    {
+      "id": "q19c2",
+      "condition": "n=100의 표본평균 N(10,(3/5)²), 9.7 이상은 z≥−0.5; 두 확률의 합은 1",
+      "mappedTo": [
+        "panels.1.plan.chart.curves",
+        "panels.1.plan.chart.ticks",
+        "panels.1.plan.chart.shades",
+        "panels.1.plan.chart.zAxis"
+      ]
     }
   ],
   "newVisualInformation": [
     "조건 P(X≥13)+P(X̄≥9.7)=1, 모집단 N(10,6²)·표본평균 N(10,(3/5)²)을 각각 표현. n=100, 임계 대칭"
   ],
   "caption": "조건 P(X≥13)+P(X̄≥9.7)=1, 모집단 N(10,6²)·표본평균 N(10,(3/5)²)을 각각 표현. n=100, 임계 대칭",
-  "accessibilityDescription": "조건 P(X≥13)+P(X̄≥9.7)=1, 모집단 N(10,6²)·표본평균 N(10,(3/5)²)을 각각 표현. n=100, 임계 대칭"
+  "accessibilityDescription": "조건 P(X≥13)+P(X̄≥9.7)=1, 모집단 N(10,6²)·표본평균 N(10,(3/5)²)을 각각 표현. n=100, 임계 대칭",
+  "sourceQuote": "$P(X\\ge13)+P(\\overline X\\ge9.7)=1$"
 }

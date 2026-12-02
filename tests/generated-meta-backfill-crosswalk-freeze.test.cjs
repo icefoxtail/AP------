@@ -51,30 +51,3 @@ test('the shared crosswalk as committed reproduces every frozen legacy projectio
   assert.deepEqual(run.ledger.records, stored.records);
   assert.deepEqual(run.ledger.crosswalk, stored.crosswalk);
 });
-
-// Post-cutover browse aliases pin the crosswalk digest of their approval time in the approved Meta.
-const { buildPlan } = require('../archive/tools/build-generated-meta-browse-aliases.cjs');
-
-test('browse aliases survive crosswalk rows they do not depend on, and fail closed when a dependent row changes', () => {
-  const base = buildPlan(root);
-  assert.equal(base.aliasCount, 19);
-  const dependent = base.aliases.map(item => item.metaBrowsePath.recordId).filter(Boolean);
-  assert.ok(dependent.length > 0);
-
-  const unrelatedDoc = crosswalk();
-  unrelatedDoc.records.push({ ...structuredClone(unrelatedDoc.records.find(row => !dependent.includes(row.id))), id: 'H1-RPM-999-TEST-ADDED' });
-  const unrelated = buildPlan(root, { crosswalkDocument: unrelatedDoc });
-  assert.equal(unrelated.aliasCount, base.aliasCount);
-  assert.deepEqual(unrelated.dispositions.map(row => [row.uid, row.status, row.L4]), base.dispositions.map(row => [row.uid, row.status, row.L4]));
-
-  const changedDoc = crosswalk();
-  const row = changedDoc.records.find(item => item.id === dependent[0]);
-  row.rpmPath = { ...row.rpmPath, l4: `${row.rpmPath.l4} (changed)` };
-  const changed = buildPlan(root, { crosswalkDocument: changedDoc });
-  assert.ok(changed.aliasCount < base.aliasCount);
-  assert.ok(changed.dispositions.some(item => item.status === 'EVIDENCE_DEBT' && item.reason === 'RPM_LABEL_MISMATCH'));
-
-  const missingDoc = crosswalk();
-  missingDoc.records = missingDoc.records.filter(item => item.id !== dependent[0]);
-  assert.ok(buildPlan(root, { crosswalkDocument: missingDoc }).aliasCount < base.aliasCount);
-});

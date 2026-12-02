@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -10,
+      5,
+      -6,
+      8
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "3/4"
+        ],
+        "color": "BLUE",
+        "domain": [
+          "-10",
+          "5"
+        ]
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "3",
+          "3/4"
+        ],
+        "color": "WARM",
+        "domain": [
+          "-10",
+          "5"
+        ]
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "-8",
+          "y": "-3",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "y=3x/4를 위로 3 이동한 직선은 제4사분면을 지나지 않으며 y절편은 3이다.",
+  "accessibilityDescription": "기울기 3/4인 두 직선, y절편 3과 점 (−8,−3).",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직선과 이동",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y$축 방향으로 $3$만큼 평행이동한 것이다. (참)  \n④"
+    },
+    {
+      "id": "c2",
+      "condition": "절편과 점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$y$절편은 $3$이다. ($12$가 아니므로 거짓)  \n⑤ "
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 3/4인 두 직선, y절편 3과 점 (−8,−3)."
+  ]
+}

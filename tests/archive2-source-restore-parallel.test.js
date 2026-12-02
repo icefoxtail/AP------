@@ -190,3 +190,16 @@ test('restore: a missing expected SHA is reported for the first such file when r
   assert.equal(serial.error.detail.file, fixture.files[5]);
   assert.deepEqual(parallel.error, serial.error);
 });
+
+test('a moved UID cannot resolve to its old ordinal when the current identity points elsewhere', async () => {
+  const file = 'similar/test-reordered.js';
+  const uid = 'qid_v1_' + await Source.digest(file + '#7');
+  const oldPosition = { sourceFile: file, sourceOrdinal: 7, questionUid: uid };
+  const newPosition = { ...oldPosition, sourceOrdinal: 8 };
+  const current = { canonicalAuthority: { identityByUid: {
+    [uid]: { status: 'VERIFIED', questionUid: uid, sourceArchiveFile: file, sourceOrdinal: 8 }
+  } } };
+  assert.equal(await Source.uidMatchesSource(oldPosition, current), false);
+  assert.equal(await Source.uidMatchesSource(newPosition, current), true);
+  assert.equal(await Source.uidMatchesSource(oldPosition, {}), true);
+});

@@ -1,0 +1,75 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "P"
+      },
+      {
+        "id": "Q"
+      },
+      {
+        "id": "R"
+      }
+    ],
+    "subset": [
+      "P",
+      "Q",
+      "R"
+    ],
+    "elements": [
+      {
+        "text": "1",
+        "in": [
+          "P",
+          "Q",
+          "R"
+        ]
+      },
+      {
+        "text": "2",
+        "in": [
+          "P",
+          "Q",
+          "R"
+        ]
+      },
+      {
+        "text": "0",
+        "in": [
+          "Q",
+          "R"
+        ]
+      },
+      {
+        "text": "3",
+        "in": [
+          "R"
+        ]
+      }
+    ]
+  },
+  "caption": "충분조건과 필요조건에서 P가 Q에, Q가 R에 포함되고 실제 원소는 P={1,2}, Q={0,1,2}, R={0,1,2,3}이다.",
+  "accessibilityDescription": "세 집합 P, Q, R이 안쪽부터 중첩된다. P에는 1과 2, Q에서 P를 제외한 곳에는 0, R에서 Q를 제외한 곳에는 3이 놓인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "충분조건과 필요조건을 진리집합의 포함관계로 바꾸고",
+      "mappedTo": "diagram.subset"
+    },
+    {
+      "id": "c2",
+      "condition": "p는 q의 충분조건이고 r은 q의 필요조건",
+      "mappedTo": "diagram.subset"
+    },
+    {
+      "id": "c3",
+      "condition": "서로 다른 a,b,c는 2,0,1이고 P={1,2}, Q={0,1,2}, R={0,1,2,3}",
+      "mappedTo": "diagram.elements"
+    }
+  ],
+  "newVisualInformation": [
+    "세 진리집합의 포함 순서와 실제 원소의 소속 영역을 함께 보여 준다."
+  ]
+}

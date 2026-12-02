@@ -1,0 +1,64 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "SCATTER",
+    "points": [
+      {
+        "x": 40,
+        "y": 50
+      },
+      {
+        "x": 50,
+        "y": 60
+      },
+      {
+        "x": 60,
+        "y": 60
+      },
+      {
+        "x": 60,
+        "y": 70
+      },
+      {
+        "x": 70,
+        "y": 60
+      },
+      {
+        "x": 70,
+        "y": 70
+      },
+      {
+        "x": 80,
+        "y": 80
+      }
+    ],
+    "xRange": [
+      40,
+      100
+    ],
+    "yRange": [
+      40,
+      100
+    ],
+    "xStep": 10,
+    "yStep": 10,
+    "xTitle": "x",
+    "yTitle": "y",
+    "grid": true
+  },
+  "caption": "확인된 일곱 점",
+  "accessibilityDescription": "두 과목 점수의 확인된 일곱 점 위치를 좌표평면 위에 나타낸 산점도 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "확인된 일곱 점",
+      "mappedTo": [
+        "chart"
+      ],
+      "sourceQuote": "확인된 일곱 점은 아래와 같으며"
+    }
+  ],
+  "newVisualInformation": [
+    "확인된 점만 표시하고 미지점은 생략한다."
+  ]
+}

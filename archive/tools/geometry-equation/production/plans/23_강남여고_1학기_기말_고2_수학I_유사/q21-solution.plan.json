@@ -250,6 +250,30 @@
         "labelKind": "MATH",
         "arcs": 1,
         "factRole": "GIVEN"
+      },
+      {
+        "id": "angleB",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "label": "B",
+        "labelKind": "MATH",
+        "arcs": 1,
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "angleC",
+        "refs": [
+          "A",
+          "C",
+          "B"
+        ],
+        "label": "C",
+        "labelKind": "MATH",
+        "arcs": 1,
+        "factRole": "GIVEN"
       }
     ],
     "expressionLabels": [
@@ -270,6 +294,34 @@
         "ownerSegment": "sBC",
         "text": "8*sqrt(2)",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "abRatio",
+        "ownerSegment": "sAB",
+        "text": "3t",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "acRatio",
+        "ownerSegment": "sAC",
+        "text": "2t",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ],
+    "textLabels": [
+      {
+        "id": "cosGiven",
+        "at": "A",
+        "text": "cos A=1/3",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "sinRatioGiven",
+        "at": "B",
+        "text": "sin B:sin C=2:3",
+        "labelKind": "TEXT",
+        "factRole": "GIVEN"
       }
     ]
   },
@@ -283,11 +335,21 @@
     {
       "id": "source",
       "condition": "현행 유사 q21: cos∠BAC=1/3, 외접원 중심과 BC의 직선거리 2, sin B/sin C=2/3, 삼각형의 넓이.",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "mappedTo": [
+        "mathPlan.nodes",
+        "displayCircles",
+        "displaySegments",
+        "planeMarks.expressionLabels",
+        "rightAngles",
+        "planeMarks.angles",
+        "planeMarks.textLabels"
+      ]
     }
   ],
   "newVisualInformation": [
-    "해설의 반지름 OB=6과 현 BC=8루트2를 정식 기하 선분의 라벨로 표시하여 사인법칙과 넓이 계산을 돕는다."
+    "해설의 반지름 OB=6과 현 BC=8루트2를 정식 기하 선분의 라벨로 표시하여 사인법칙과 넓이 계산을 돕는다.",
+    "각 B와 C를 각도 호로 식별하고 해설에서 유도한 CA:AB=2:3을 두 실제 변의 2t·3t 표식으로 연결한다.",
+    "원문 cos A=1/3 및 sin B:sin C=2:3을 각 꼭짓점에 연결된 TEXT 라벨로 실제 표시한다."
   ],
   "rightAngles": [
     {
@@ -298,5 +360,6 @@
         "B"
       ]
     }
-  ]
+  ],
+  "sourceQuote": "외접원의 중심과 직선 $BC$ 사이의 거리가 $2$"
 }

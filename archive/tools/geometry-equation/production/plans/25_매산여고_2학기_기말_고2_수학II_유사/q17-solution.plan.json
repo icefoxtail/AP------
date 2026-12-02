@@ -66,16 +66,22 @@
     {
       "id": "q17-c1",
       "condition": "f(x)=(x-1)(x-5)",
-      "mappedTo": "graphPlan.pieces"
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.requiredPoints"
+      ]
     },
     {
       "id": "q17-c2",
       "condition": "1<x<5에서 f(x)<0",
-      "mappedTo": "graphPlan.regions"
+      "mappedTo": [
+        "graphPlan.regions.0"
+      ]
     }
   ],
   "newVisualInformation": [
     "x축과 곡선으로 둘러싸인 부분의 범위 1<x<5."
   ],
-  "accessibilityDescription": "위로 열린 이차함수 x²−6x+5가 x=1,5에서 x축과 교차하며 그 사이 x축 아래 영역만 칠한다."
+  "accessibilityDescription": "위로 열린 이차함수 x²−6x+5가 x=1,5에서 x축과 교차하며 그 사이 x축 아래 영역만 칠한다.",
+  "sourceQuote": "최고차항의 계수가 $1$인 이차함수 $f(x)$가 $f(5)=0$이고"
 }

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { importApmsWorker } from './helpers/import-apms-worker-for-node.mjs';
 import fs from 'node:fs';
 
-const workerModule = await import('../apmath/worker-backup/worker/index.js');
+const workerModule = await importApmsWorker();
 const worker = workerModule.default;
 
 function makeEnv() {

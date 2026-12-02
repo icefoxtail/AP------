@@ -612,7 +612,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "주어진 두 점을 지나는 직선과 원점을 지나는 비교 직선이 평행함을 보인다.",
+    "solutionImageCaption": "기울기 -2인 평행한 두 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -660,7 +665,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 14,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "x절편 3, y절편 -4, 가로 변화 3과 세로 변화 4를 표시한다.",
+    "solutionImageCaption": "두 절편과 기울기 삼각형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -710,7 +720,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 15,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q15-solution.svg",
+    "solutionImageAlt": "예시 a=-1,b=2일 때 y=-x-2이다. 제2,3,4사분면을 지나는 개형이며 수치는 예시이다.",
+    "solutionImageCaption": "음의 기울기와 음의 y절편인 대표 직선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -803,7 +818,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-054",
     "sourceQid": 17,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/23_매산중_1학기_기말_중2_유사/q17-solution.svg",
+    "solutionImageAlt": "두 주어진 직선이 (-4,1)에서 교차하며 두 식을 동시에 만족한다.",
+    "solutionImageCaption": "두 직선의 교점 (-4,1)",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/23_매산중_1학기_기말_중2_유사/q17-solution.plan.json"
   },
   {
     "id": 18,

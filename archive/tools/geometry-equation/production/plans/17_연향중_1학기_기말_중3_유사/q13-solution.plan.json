@@ -1,0 +1,25 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["0", "0", "3"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-4, 3],
+    "viewport": [-5, 3, -2, 29],
+    "requiredPoints": [],
+    "axisTickValues": {"x": [-4, 2], "y": [12]},
+    "overlays": {
+      "points": [{"id": "A", "x": "2", "y": "12", "coordinates": true}, {"id": "B", "x": "-4", "y": "0", "coordinates": true}, {"id": "O", "x": "0", "y": "0"}],
+      "polygons": [{"id": "tri", "points": ["A", "B", "O"], "fill": "LIGHT"}]
+    }
+  },
+  "caption": "BO=4, A의 y좌표가 12여서 삼각형 ABO의 넓이는 4×12/2=24이다.",
+  "accessibilityDescription": "포물선 y=3x² 위의 A(2,12)와 x축의 B(-4,0), O(0,0)를 꼭짓점으로 하는 삼각형이 칠해져 있다.",
+  "sourceQuote": "\\triangle\\mathrm{ABO}$의 넓이가 $24$일 때",
+  "sourceConditions": [
+    {"id": "curve", "condition": "A는 y=3x² 위", "mappedTo": ["graphPlan.coefficients", "graphPlan.overlays.points[0]"]},
+    {"id": "base", "condition": "B=(-4,0), O=(0,0)로 BO=4", "mappedTo": ["graphPlan.overlays.points[1]", "graphPlan.overlays.points[2]"]},
+    {"id": "area", "condition": "A의 높이 12, 삼각형 넓이 24", "mappedTo": ["graphPlan.overlays.polygons[0]", "graphPlan.overlays.points[0]"]}
+  ],
+  "newVisualInformation": ["포물선 위 점에서 x축 밑변까지의 높이와 삼각형 넓이 관계를 표시한다."]
+}

@@ -767,7 +767,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-238",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에서 빗변 AB 위의 D로 내린 높이 CD가 8이고, AD는 4, 닮음으로 구한 DB는 16이다. C와 D의 직각을 표시한다.",
+    "solutionImageCaption": "빗변의 수선발 D에서 닮음으로 CD²=AD×DB, 즉 64=4×DB이므로 DB=16, AB=4+16=20이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -955,7 +960,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-091",
     "sourceQid": 20,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "image": "assets/images/19_연향중_2학기_중간_중2_유사/q20-problem.svg",
+    "imageAlt": "삼각형 AGH의 두 변 위 중점 B와 C, 삼각형 BFG의 두 변 위 중점 D와 E, DE 3을 표시한다. BC와 GH가 평행하고 F가 GH 위에 있다.",
+    "imageCaption": "큰 삼각형 AGH에서 B, C는 중점, 작은 삼각형 BFG에서 D, E는 중점이다. △BFG:△CGH의 넓이비는 주어진 1:3이며 BC는 미지 길이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_유사/q20-problem.plan.json"
   },
   {
     "id": 21,
@@ -996,7 +1006,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 21,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/19_연향중_2학기_중간_중2_유사/q21-solution.svg",
+    "solutionImageAlt": "사각형 ABCD에서 E가 BC를 BE=7과 EC=4로 나누며 AB=4, CD=7이다. B,C,E의 직각과 같은 빗변 AE,DE를 표시한다.",
+    "solutionImageCaption": "두 직각삼각형 ABE와 ECD는 빗변 AE=DE와 한 예각으로 합동이므로 BE=CD=7, EC=AB=4이다. BC=7+4=11이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_연향중_2학기_중간_중2_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

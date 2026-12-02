@@ -1,0 +1,19 @@
+{
+  "capability":"multi-curve-figure-v1",
+  "graphPlan":{
+    "family":"multi-curve",
+    "viewport":[-3,8,-4,5],
+    "curves":[{"id":"f","kind":"LOGARITHMIC","base":"10","coefficients":["2","1","2","1"],"domain":["-19/10","8"],"color":"BLUE","label":"f(x)"}],
+    "overlays":{"points":[{"id":"P","x":"-1","y":"1","coordinates":true}]},
+    "axisTickValues":{"x":["-2"],"y":["1"]}
+  },
+  "caption":"로그곡선 y=2log(x+2)+1은 (-1,1)을 지나고 수직점근선 x=−2를 갖는다. x≥0에서는 제4사분면을 지나지 않는다.",
+  "accessibilityDescription":"x가 마이너스 2보다 큰 구간에서 증가하는 로그곡선이 점 마이너스 1, 1을 지나고 x가 마이너스 2인 수직선에 가까워진다.",
+  "sourceQuote":"그래프는 제$4$사분면을 지나지 않는다.",
+  "sourceConditions":[
+    {"id":"function","condition":"y=2log10(x+2)+1의 밑과 계수","mappedTo":"graphPlan.curves[0]"},
+    {"id":"point","condition":"ㄱ: (-1,1)을 통과","mappedTo":"graphPlan.overlays.points[0]"},
+    {"id":"asymptote","condition":"ㄴ의 반례: 수직점근선 x=−2","mappedTo":["graphPlan.curves[0].coefficients","graphPlan.axisTickValues.x"]}
+  ],
+  "newVisualInformation":["점 (-1,1), 증가 방향, 수직점근선 x=−2","제4사분면의 위치에 그래프 가지가 없다는 시각 증거"]
+}

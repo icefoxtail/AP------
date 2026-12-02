@@ -48,6 +48,13 @@ function applyRow(cur,r,p,rel){
   n.approvalEvidence=[...new Set([...(cur.approvalEvidence||[]),rel])];n.metaV2Materialization={schemaVersion:"archive-meta-v2-materialization-v1",certificationGeneration:GENERATION,certificationTrack:p.certificationTrack,canonicalOrdinal:+p.canonicalOrdinal,payloadPath:rel,payloadReviewedAtKst:p.reviewedAtKst||null};return n;
 }
 function payloads(root){const start=path.join(root,"archive/data/r2e-intake"),out=[];if(!fs.existsSync(start))return out;const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=path.join(d,e.name);if(e.isDirectory())walk(f);else if(e.isFile()&&e.name.endsWith(SUFFIX))out.push(f);}};walk(start);return out.sort();}
+export function hasMetaV2PayloadForSources(root, sourceFiles) {
+  const selected = new Set(sourceFiles.map(norm));
+  return payloads(root).some(file => {
+    const payload = JSON.parse(fs.readFileSync(file, "utf8"));
+    return payload.certificationGeneration === GENERATION && selected.has(norm(payload.sourceArchiveFile));
+  });
+}
 function qCount(bytes,file){const c={window:{},console:{log(){},warn(){},error(){}}};c.globalThis=c;vm.createContext(c);vm.runInContext(bytes.toString("utf8"),c,{filename:file,timeout:5000});const b=c.window.questions||c.window.questionBank||c.questions||c.questionBank;if(!Array.isArray(b))throw new Error(`bank missing ${file}`);return b.length;}
 function envelope(m,applied,at){m.generatedAt=at;m.reviewedPassCount=m.records.filter(r=>r.reviewStatus==="reviewed_pass").length;const sk=m.records.map(r=>`${norm(r.sourceArchiveFile)}#${+r.sourceOrdinal}`);m.counts={...(m.counts||{}),records:m.records.length,uidUnique:new Set(m.records.map(r=>r.questionUid)).size===m.records.length,sourceJoinUnique:new Set(sk).size===sk.length,semanticallyReviewed:m.records.filter(r=>r.reviewStatus==="reviewed_pass"||["approved_semantic_review","approved_exam_meta_source"].includes(r.metadataStatus)).length,explicitProblemTypeHolds:m.records.filter(r=>r.fieldStatus?.problemType==="manual_review_pending").length,explicitTemplateHolds:m.records.filter(r=>r.fieldStatus?.template==="manual_review_pending").length,explicitDifficultyHolds:m.records.filter(r=>r.fieldStatus?.difficulty==="manual_review_pending").length};m.metaV2Materialization={schemaVersion:"archive-meta-v2-materialization-summary-v1",certificationGeneration:GENERATION,appliedPayloadCount:applied.length,appliedPayloads:[...applied].sort()};delete m.digest;m.digest=sha256(JSON.stringify(m));}
 function materialize(root,write=false){

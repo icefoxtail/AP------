@@ -1,0 +1,20 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["0", "-4", "-2"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-3, 2],
+    "viewport": [-3, 2, -9, 4],
+    "requiredPoints": [{"id": "V", "x": -1, "y": 2}, {"id": "P", "x": 1, "y": -6}],
+    "axisTickValues": {"x": [-1, 1], "y": [2, -6]}
+  },
+  "caption": "꼭짓점 (−1,2)에서 최대가 되고 점 (1,−6)을 지나는 포물선의 계수는 a=−2이다.",
+  "accessibilityDescription": "위로 볼록한 포물선의 꼭짓점 V는 (−1,2)이고, 오른쪽 가지 위에 P(1,−6)가 있다.",
+  "sourceQuote": "점 $(1, -6)$을 지나므로",
+  "sourceConditions": [
+    {"id": "maximum", "condition": "꼭짓점 (−1,2) 및 a<0", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]},
+    {"id": "point", "condition": "P(1,−6)를 지남", "mappedTo": ["graphPlan.requiredPoints[1]"]}
+  ],
+  "newVisualInformation": ["꼭짓점과 통과점의 상대적 위치를 동시에 표시한다."]
+}

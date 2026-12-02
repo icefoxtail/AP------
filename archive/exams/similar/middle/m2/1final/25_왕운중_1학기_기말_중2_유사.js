@@ -602,7 +602,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 13,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중2_유사/q13-solution.svg",
+    "solutionImageAlt": "원래 직선과 이동한 직선의 y절편이 각각 0과 -5이고 기울기가 같다는 사실을 표시한다.",
+    "solutionImageCaption": "같은 기울기 2와 y축 방향 -5 이동",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중2_유사/q13-solution.plan.json"
   },
   {
     "id": 14,
@@ -742,7 +747,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 16,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중2_유사/q16-solution.svg",
+    "solutionImageAlt": "두 주어진 점과 수평·수직 보조선으로 만든 기울기 삼각형을 표시한다. 가로 증가량 2와 세로 감소량 6에서 기울기는 -3이다.",
+    "solutionImageCaption": "오른쪽으로 2 이동하면 아래로 6 감소",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중2_유사/q16-solution.plan.json"
   },
   {
     "id": 17,
@@ -837,7 +847,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 18,
-    "variationType": "CONDITION"
+    "variationType": "CONDITION",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중2_유사/q18-solution.svg",
+    "solutionImageAlt": "예시 a=-1, b=2에 대해 f는 제1, 2, 4사분면을 지나고 g는 제1, 3, 4사분면을 지난다. 두 직선은 x축 대칭이다.",
+    "solutionImageCaption": "y=ax+b와 y=-ax-b의 x축 대칭 개형",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중2_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -1053,7 +1068,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 23,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중2_유사/q23-solution.svg",
+    "solutionImageAlt": "기울기 -3이 같은 두 직선 중 x절편이 3인 직선의 y절편은 9이다.",
+    "solutionImageCaption": "평행한 두 직선과 구하는 직선의 x절편 3",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중2_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1094,6 +1114,11 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-046",
     "sourceQid": 24,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중2_유사/q24-solution.svg",
+    "solutionImageAlt": "두 관측점 (4,20), (8,17)을 지나는 직선은 처음 길이 23cm이며 24분 후 (24,5)에 이른다.",
+    "solutionImageCaption": "양초 길이의 일정한 감소와 24분 후 길이",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중2_유사/q24-solution.plan.json"
   }
 ];

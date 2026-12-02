@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -1,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "-1",
+          "7"
+        ],
+        "label": "y=6-x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "3",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "4",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "5",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "수준별 2-1 자연수 해",
+  "accessibilityDescription": "직선 위의 다섯 자연수 순서쌍만 표시한다. 2-2는 대입 계산으로 충분하다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "자연수 조건 및 식",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "(2-1) $x, y$가 자연수이므로 $x + y = 6$의 해는"
+    },
+    {
+      "id": "c2",
+      "condition": "다섯 순서쌍",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "$(1, 5), (2, 4), (3, 3), (4, 2), (5, 1)$"
+    }
+  ],
+  "newVisualInformation": [
+    "직선 위의 다섯 자연수 순서쌍만 표시한다. 2-2는 대입 계산으로 충분하다."
+  ]
+}

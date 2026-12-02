@@ -1,0 +1,95 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "A"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "DOT_PLOT",
+          "values": [
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "xTitle": "기록",
+          "marks": {
+            "meanLine": {
+              "value": "6"
+            },
+            "deviations": true
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "B"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "DOT_PLOT",
+          "values": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "xTitle": "기록",
+          "marks": {
+            "meanLine": {
+              "value": "6"
+            },
+            "deviations": true
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "C"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "DOT_PLOT",
+          "values": [
+            3,
+            3,
+            6,
+            9,
+            9
+          ],
+          "xTitle": "기록",
+          "marks": {
+            "meanLine": {
+              "value": "6"
+            },
+            "deviations": true
+          }
+        }
+      }
+    }
+  ],
+  "caption": "세 영역의 평균과 편차",
+  "accessibilityDescription": "세 영역의 평균과 편차",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "세 영역의 평균과 편차",
+      "mappedTo": [
+        "panels"
+      ],
+      "sourceQuote": "세 영역의 평균은 모두"
+    }
+  ],
+  "newVisualInformation": [
+    "같은 평균을 기준으로 편차를 수치로 비교한다."
+  ]
+}

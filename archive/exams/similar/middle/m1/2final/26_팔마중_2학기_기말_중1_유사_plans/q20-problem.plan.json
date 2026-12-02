@@ -1,0 +1,48 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "RELATIVE",
+    "boundaries": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50",
+      "60"
+    ],
+    "series": [
+      {
+        "name": "참가자",
+        "relativeFrequencies": [
+          "0.10",
+          "0.15",
+          "0.20",
+          null,
+          null
+        ]
+      }
+    ],
+    "xTitle": "기록",
+    "yTitle": "상대도수",
+    "grid": true
+  },
+  "caption": "앞의 세 계급만 표시하고 보이지 않는 두 계급의 점을 그리지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "sourceQuote": "앞의 세 계급의 상대도수는 각각 0.10, 0.15, 0.20",
+      "mappedTo": "chart.series[0].relativeFrequencies",
+      "condition": "보이는 세 계급"
+    },
+    {
+      "id": "c2",
+      "sourceQuote": "나머지 두 계급은 보이지 않는다.",
+      "mappedTo": "chart.series[0].relativeFrequencies",
+      "condition": "두 미상 계급은 null"
+    }
+  ],
+  "newVisualInformation": [
+    "앞의 세 계급만 표시하고 보이지 않는 두 계급의 점을 그리지 않는다."
+  ]
+}

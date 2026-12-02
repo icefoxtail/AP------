@@ -1,0 +1,21 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["3/2", "1", "-1/10"],
+    "sourceDomain": {"kind": "ALL_REALS"},
+    "domain": [-6, 16],
+    "viewport": [-7, 17, -7, 6],
+    "requiredPoints": [{"id": "V", "x": 5, "y": 4}, {"id": "C", "x": 0, "y": 1.5}],
+    "axisTickValues": {"x": [5], "y": [4]}
+  },
+  "caption": "예: k=-1/10은 -4/25<k<0에 속한다. 꼭짓점 (5,4)와 양의 y절편을 가지며 양쪽 가지가 x축 아래로 뻗는다.",
+  "accessibilityDescription": "아래로 열린 포물선의 최고점은 V(5,4), y절편은 C(0,3/2)이다. 그래프는 네 사분면에 걸친다.",
+  "sourceQuote": "모든 사분면을 지날 때",
+  "sourceConditions": [
+    {"id": "family", "condition": "y=k(x-5)²+4", "mappedTo": ["graphPlan.coefficients", "caption"]},
+    {"id": "sample", "condition": "-4/25<k<0의 예 k=-1/10", "mappedTo": ["graphPlan.coefficients"]},
+    {"id": "vertex", "condition": "V(5,4), y절편 25k+4=3/2", "mappedTo": ["graphPlan.requiredPoints[0]", "graphPlan.requiredPoints[1]"]}
+  ],
+  "newVisualInformation": ["k 부호와 y절편의 양수 조건이 네 사분면 통과에 어떻게 연결되는지 대표 사례로 확인한다."]
+}

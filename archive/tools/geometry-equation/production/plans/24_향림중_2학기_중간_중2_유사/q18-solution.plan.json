@@ -1,0 +1,280 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "7"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "11"
+            },
+            {
+              "kind": "integer",
+              "value": "-4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sBE",
+      "refs": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "id": "sCE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 560,
+    "height": 460
+  },
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "pADCE",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sCE"
+        ]
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eCECD",
+        "count": 1,
+        "segments": [
+          "sCE",
+          "sCD"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aADE",
+        "refs": [
+          "A",
+          "D",
+          "E"
+        ],
+        "value": 45,
+        "label": "45",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aEDC",
+        "refs": [
+          "E",
+          "D",
+          "C"
+        ],
+        "value": 45,
+        "noLabel": true,
+        "style": "ARC",
+        "factRole": "GIVEN"
+      }
+    ],
+    "dimensions": [
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "7",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "dCE",
+        "from": "C",
+        "to": "E",
+        "label": "11",
+        "style": "CURVE",
+        "unit": "cm"
+      },
+      {
+        "id": "dBE",
+        "from": "B",
+        "to": "E",
+        "label": "4",
+        "style": "CURVE",
+        "unit": "cm"
+      }
+    ]
+  },
+  "caption": "AD∥CE와 D각의 이등분 조건으로 CE=CD=11cm, BE=CE−BC=4cm이다.",
+  "accessibilityDescription": "평행사변형 ABCD에서 E는 BC를 B 방향으로 연장한 점이다. DE가 D각을 이등분하고 CE와 CD는 11cm로 같으며 BC=7cm이므로 BE=4cm이다.",
+  "sourceConditions": [
+    {
+      "id": "parallelogram",
+      "condition": "AD는 CE와 평행한 평행사변형의 대변이다.",
+      "sourceQuote": "평행사변형 $ABCD$에서 $\\angle D$의 이등분선과 변 ",
+      "mappedTo": [
+        "planeMarks.parallels[0]"
+      ]
+    },
+    {
+      "id": "bisector",
+      "condition": "DE는 D의 내각을 이등분한다.",
+      "sourceQuote": "$\\angle D$의 이등분선과 변 $BC$의 연장선의 교점을 ",
+      "mappedTo": [
+        "planeMarks.angles[0]",
+        "planeMarks.angles[1]"
+      ]
+    },
+    {
+      "id": "length",
+      "condition": "AD=BC=7, CD=CE=11, E-B-C 순서로 BE=4이다.",
+      "sourceQuote": "$\\overline{AD}=7\\text{ cm}$, $\\over",
+      "mappedTo": [
+        "planeMarks.dimensions[0]",
+        "planeMarks.dimensions[1]",
+        "planeMarks.dimensions[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "E-B-C 일직선의 순서 및 평행선 각에 따른 CE=CD와 차이 BE=4"
+  ]
+}

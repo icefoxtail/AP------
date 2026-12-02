@@ -974,7 +974,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-021",
     "sourceQid": 21,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_왕운중_1학기_기말_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/24_왕운중_1학기_기말_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/24_왕운중_1학기_기말_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "직사각형의 가로 3x+5y와 풀이로 얻은 세로 2x+3y를 각각의 변에 표시한다.",
+    "solutionImageCaption": "넓이 인수분해 (3x+5y)(2x+3y): 둘레 10x+16y",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_1학기_기말_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,

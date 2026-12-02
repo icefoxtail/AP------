@@ -1,0 +1,60 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "TAN",
+    "coefficients": [
+      "1",
+      "1/2",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "-2",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "-1",
+        "2/3",
+        "1"
+      ],
+      "y": [
+        "-1",
+        "1"
+      ]
+    },
+    "axisTitles": {
+      "y": "u"
+    },
+    "displaySize": "full"
+  },
+  "caption": "u=(y−3)/√3로 정규화하면 u=tan(x/2)의 주기는 2π이고 점근선은 x=(2n+1)π이다.",
+  "accessibilityDescription": "원래 함수의 세로 이동과 양의 배율을 제거한 탄젠트 그래프이다. 구간 −2π부터 2π까지의 가지와 x=−π, π의 점근선을 나타낸다. 원래 함수의 세로축 수치는 이 그림에 표시하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "q07",
+      "condition": "u=(y−3)/√3=tan(x/2), 원래 함수와 주기와 수직점근선이 같다.",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisTitles"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정확한 정규화에서 변하지 않는 주기와 점근선 위치",
+    "원래 세로축과 정규화한 u축의 구분"
+  ],
+  "sourceQuote": "다음 중 함수 $y = \\sqrt{3}\\tan\\frac{1}{2}x "
+}

@@ -1,0 +1,30 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": ["64", "-16", "1"],
+    "sourceDomain": { "kind": "ALL_REALS" },
+    "domain": [4, 12],
+    "viewport": [4, 12, -2, 18],
+    "requiredPoints": [{ "id": "T", "x": 8, "y": 0 }]
+  },
+  "caption": "k=64인 경계에서 y=x²−16x+64=(x−8)²의 꼭짓점 T(8,0)가 x축에 닿는다. k가 더 작으면 꼭짓점이 x축 아래로 내려가 모든 x에서 0 이상일 수 없다.",
+  "accessibilityDescription": "위로 열린 이차함수가 꼭짓점 T(8,0)에서 x축에 접하여 음수인 함수값이 없는 경계 사례이다.",
+  "sourceQuote": "$x^2-16x+k=(x-8)^2+k-64$이다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "부정 명제는 모든 실수 x에 대해 x²−16x+k≥0이다.",
+      "mappedTo": ["graphPlan.sourceDomain", "graphPlan.coefficients"]
+    },
+    {
+      "id": "s2",
+      "condition": "최소 k=64에서 y=(x−8)²이 되어 꼭짓점 (8,0)이 x축에 접한다.",
+      "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]
+    }
+  ],
+  "newVisualInformation": [
+    "경계값 k=64에서 이차곡선과 x축이 T(8,0) 한 점에서 만나 음수가 되지 않음을 보인다.",
+    "꼭짓점이 0이라는 등호 조건을 좌표 점 표식으로 연결한다."
+  ]
+}

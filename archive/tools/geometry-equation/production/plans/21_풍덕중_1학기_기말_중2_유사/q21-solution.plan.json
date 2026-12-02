@@ -1,0 +1,271 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-2"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "5"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "lDC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "D",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lBC",
+        "op": "LINE_THROUGH",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lAE",
+        "op": "PARALLEL_THROUGH",
+        "inputs": [
+          "A",
+          "lDC"
+        ],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "LINE_INTERSECTION",
+        "inputs": [
+          "lAE",
+          "lBC"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "D",
+    "B",
+    "C",
+    "E"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAE",
+      "refs": [
+        "A",
+        "E"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    }
+  ],
+  "coordinateLabels": [],
+  "planeMarks": {
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sAE",
+          "sCD"
+        ]
+      }
+    ],
+    "regions": [
+      {
+        "id": "r1",
+        "fill": "BLUE",
+        "label": "14",
+        "shapes": [
+          {
+            "polygon": [
+              "A",
+              "B",
+              "C"
+            ]
+          }
+        ],
+        "factRole": "CONCLUSION",
+        "labelName": "△ABC",
+        "unit": "cm^2"
+      },
+      {
+        "id": "r2",
+        "fill": "WARM",
+        "label": "12",
+        "shapes": [
+          {
+            "polygon": [
+              "D",
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "factRole": "CONCLUSION",
+        "labelName": "△DAC",
+        "unit": "cm^2"
+      }
+    ]
+  },
+  "caption": "대표 평행선 배치: AE∥DC이고 △DAC와 △DEC는 밑변과 높이가 같다. 대각선 AC가 사각형을 14cm²와 12cm²로 나눈다.",
+  "accessibilityDescription": "대표 평행선 배치: AE∥DC이고 △DAC와 △DEC는 밑변과 높이가 같다. 대각선 AC가 사각형을 14cm²와 12cm²로 나눈다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "대표 평행선 배치 및 E의 교점",
+      "mappedTo": "mathPlan.nodes",
+      "sourceQuote": "(1) $\\overline{AE} \\parallel \\overline"
+    },
+    {
+      "id": "c2",
+      "condition": "AE와 DC의 평행",
+      "mappedTo": "planeMarks.parallels",
+      "sourceQuote": "밑변 $\\overline{DC}$를 공통으로 하는 $\\triangle"
+    },
+    {
+      "id": "c3",
+      "condition": "△DAC의 넓이 12",
+      "mappedTo": "planeMarks.regions[1]",
+      "sourceQuote": "(2) 따라서 $\\triangle DAC = \\triangle DEC"
+    },
+    {
+      "id": "c4",
+      "condition": "△ABC의 넓이 14",
+      "mappedTo": "planeMarks.regions[0]",
+      "sourceQuote": "(4) $\\triangle ABC = 26 - 12 = 14\\text"
+    }
+  ],
+  "newVisualInformation": [
+    "대표 평행선 배치: AE∥DC이고 △DAC와 △DEC는 밑변과 높이가 같다. 대각선 AC가 사각형을 14cm²와 12cm²로 나눈다."
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "72"
+            },
+            {
+              "kind": "integer",
+              "value": "32"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "97"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "O",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "97",
+              "denominator": "2"
+            },
+            {
+              "kind": "rational",
+              "numerator": "-97",
+              "denominator": "8"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "O"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sAO",
+      "refs": [
+        "A",
+        "O"
+      ]
+    },
+    {
+      "id": "sBO",
+      "refs": [
+        "B",
+        "O"
+      ]
+    },
+    {
+      "id": "sCO",
+      "refs": [
+        "C",
+        "O"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "equalLengths": [
+      {
+        "id": "radii",
+        "count": 1,
+        "segments": [
+          "sAO",
+          "sBO",
+          "sCO"
+        ]
+      }
+    ],
+    "angles": [
+      {
+        "id": "aABC",
+        "refs": [
+          "A",
+          "B",
+          "C"
+        ],
+        "value": 24,
+        "label": "24",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aCBO",
+        "refs": [
+          "C",
+          "B",
+          "O"
+        ],
+        "value": 14,
+        "label": "14",
+        "style": "ARC",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "aABO",
+        "refs": [
+          "A",
+          "B",
+          "O"
+        ],
+        "value": 38,
+        "label": "38",
+        "style": "ARC",
+        "ring": 2,
+        "over": [
+          "aABC",
+          "aCBO"
+        ],
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBAO",
+        "refs": [
+          "B",
+          "A",
+          "O"
+        ],
+        "value": 38,
+        "label": "38",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aACO",
+        "refs": [
+          "A",
+          "C",
+          "O"
+        ],
+        "value": 66,
+        "label": "66",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aOAC",
+        "refs": [
+          "O",
+          "A",
+          "C"
+        ],
+        "value": 66,
+        "label": "66",
+        "style": "ARC",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "aBAC",
+        "refs": [
+          "B",
+          "A",
+          "C"
+        ],
+        "value": 104,
+        "label": "104",
+        "style": "ARC",
+        "ring": 3,
+        "over": [
+          "aBAO",
+          "aOAC"
+        ],
+        "factRole": "CONCLUSION"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 720,
+    "height": 520
+  },
+  "caption": "외심 O가 BC의 반대쪽에 있을 때 두 이등변삼각형 ABO, ACO의 각을 이어 ∠BAC=104°를 구한다.",
+  "accessibilityDescription": "삼각형 ABC는 A가 BC 위쪽에, 외심 O가 BC 아래쪽에 있다. B에서 BC 위쪽 BA까지는 24도이고 BC 아래쪽 BO까지는 14도여서 ∠ABO는 38도다. OA, OB, OC는 같으며 꼭짓각 A는 104도다.",
+  "sourceConditions": [
+    {
+      "id": "opposite",
+      "condition": "O는 BC를 사이에 두고 A 반대쪽에 있다.",
+      "sourceQuote": "외심 $O$가 변 $BC$에 대하여 꼭짓점 $A$의 반대쪽에 있다.",
+      "mappedTo": [
+        "mathPlan.nodes[3]",
+        "displaySegments[4]",
+        "displaySegments[5]"
+      ]
+    },
+    {
+      "id": "givenB",
+      "condition": "∠ABC=24°이다.",
+      "sourceQuote": "$\\angle ABC=24^\\circ$",
+      "mappedTo": "planeMarks.angles[0]"
+    },
+    {
+      "id": "givenO",
+      "condition": "∠OBC=14°이다.",
+      "sourceQuote": "$\\angle OBC=14^\\circ$",
+      "mappedTo": "planeMarks.angles[1]"
+    },
+    {
+      "id": "sumABO",
+      "condition": "∠ABO=24°+14°=38°이다.",
+      "sourceQuote": "$\\angle ABO=\\angle ABC+\\angle OBC",
+      "mappedTo": "planeMarks.angles[2]"
+    },
+    {
+      "id": "circumradius",
+      "condition": "OA=OB=OC인 외심이다.",
+      "sourceQuote": "$\\overline{OA}=\\overline{OB}$",
+      "mappedTo": "planeMarks.equalLengths[0]"
+    },
+    {
+      "id": "angleBAO",
+      "condition": "∠BAO=38°이다.",
+      "sourceQuote": "$\\angle BAO=\\angle ABO=38^\\circ$",
+      "mappedTo": "planeMarks.angles[3]"
+    },
+    {
+      "id": "angleOAC",
+      "condition": "∠OAC는 ∠ACB+14°이고 구해진 값은 66°다.",
+      "sourceQuote": "$\\angle OAC=c+14^\\circ$",
+      "mappedTo": [
+        "planeMarks.angles[4]",
+        "planeMarks.angles[5]"
+      ]
+    },
+    {
+      "id": "angleBAC",
+      "condition": "∠BAC=104°이다.",
+      "sourceQuote": "\\angle BAC=52^\\circ+52^\\circ",
+      "mappedTo": "planeMarks.angles[6]"
+    }
+  ],
+  "newVisualInformation": [
+    "BC를 기준으로 외심 O와 A가 서로 반대쪽에 있도록 실제 점·선분을 배치하고, ∠ABC 24°와 ∠OBC 14°가 ∠ABO 38°로 이어지는 각 호를 표시한다.",
+    "세 반지름 OA=OB=OC를 같은 눈금으로 강조하고, A의 두 부분각 38°와 66°에서 최종 ∠BAC=104°를 나타낸다."
+  ]
+}

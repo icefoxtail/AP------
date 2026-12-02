@@ -1,0 +1,123 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "한 점에서 만나는 예"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            4,
+            -9,
+            18
+          ],
+          "curves": [
+            {
+              "id": "variable",
+              "kind": "LINE",
+              "coefficients": [
+                "1",
+                "4"
+              ],
+              "label": "y=4x+1",
+              "color": "WARM"
+            },
+            {
+              "id": "reference",
+              "kind": "LINE",
+              "coefficients": [
+                "2",
+                "3"
+              ],
+              "label": "y=3x+2",
+              "color": "BLUE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          },
+          "overlays": {
+            "points": [
+              {
+                "id": "P",
+                "x": "1",
+                "y": "5"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "서로 평행한 예"
+      },
+      "plan": {
+        "capability": "multi-curve-figure-v1",
+        "graphPlan": {
+          "family": "multi-curve",
+          "viewport": [
+            -2,
+            4,
+            -9,
+            18
+          ],
+          "curves": [
+            {
+              "id": "variable",
+              "kind": "LINE",
+              "coefficients": [
+                "4",
+                "3"
+              ],
+              "label": "y=3x+4",
+              "color": "WARM"
+            },
+            {
+              "id": "reference",
+              "kind": "LINE",
+              "coefficients": [
+                "2",
+                "3"
+              ],
+              "label": "y=3x+2",
+              "color": "BLUE"
+            }
+          ],
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        }
+      }
+    }
+  ],
+  "caption": "기울기가 다른 두 직선의 한 교점과 기울기가 같은 평행선 비교",
+  "accessibilityDescription": "첫 번째 좌표평면은 y=4x+1과 y=3x+2가 한 점에서 교차하고 두 번째는 y=3x+4와 y=3x+2가 만나지 않는다.",
+  "sourceQuote": "기울기가 다른 경우인 $a\\ne3$에서는 두 직선이 한 점에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "기준 직선은 y=3x+2",
+      "mappedTo": "panels"
+    },
+    {
+      "id": "s2",
+      "condition": "a≠3이면 유일한 교점, a=3,b≠2이면 평행",
+      "mappedTo": "panels"
+    },
+    {
+      "id": "s3",
+      "condition": "a=3,b=2는 별도 일치 상태이며 해석 확정 대기",
+      "mappedTo": "q19-solution-coincident.plan.json"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 다른 사례와 평행 사례를 구분; 일치 상태는 별도 보충 plan"
+  ]
+}

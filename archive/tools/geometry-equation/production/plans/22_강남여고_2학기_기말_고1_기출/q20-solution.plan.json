@@ -1,0 +1,114 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      1,
+      -4,
+      12
+    ],
+    "curves": [
+      {
+        "id": "a6",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "3",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "1"
+        ],
+        "color": "ROSE",
+        "style": "DASHED",
+        "label": "y=x^2+3*x+4"
+      },
+      {
+        "id": "a7",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "4",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "1"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2+4*x+4"
+      },
+      {
+        "id": "a8",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "4",
+          "5",
+          "1"
+        ],
+        "domain": [
+          "-6",
+          "1"
+        ],
+        "color": "WARM",
+        "label": "y=x^2+5*x+4"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "T",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "합성방정식에서 얻은 x²+(a−3)x+4의 그래프를 a=6,7,8에서 비교한다. a=7의 그래프만 x축에 접한다.",
+  "accessibilityDescription": "세 보조 이차함수를 비교한다. a가 6이면 x축과 만나지 않고, 7이면 한 점에서 접하며, 8이면 서로 다른 두 점에서 만난다.",
+  "sourceQuote": "서로 다른 실근이 하나일 조건은 판별식이",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "a=6인 대표 경우의 이차식 x²+3x+4",
+      "mappedTo": [
+        "graphPlan.curves[0].coefficients"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a=7에서 (x+2)²=0인 중근",
+      "mappedTo": [
+        "graphPlan.curves[1].coefficients",
+        "graphPlan.overlays.points[0]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "a=8인 대표 경우 x²+5x+4의 두 실근",
+      "mappedTo": [
+        "graphPlan.curves[2].coefficients",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 고정점 그림을 보존하고, 해설의 보조 이차방정식이 근 0개·1개·2개를 갖는 대표 세 경우의 x축 교점 차이를 보여 준다. 합성함수 정의역 검사는 해설 본문을 따른다."
+  ]
+}

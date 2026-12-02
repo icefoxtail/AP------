@@ -1,0 +1,1213 @@
+{
+  "schemaVersion": "archive-reviewed-exam-meta-register-request-v2",
+  "requestId": "26_왕운중_2학기_기말_중2_유사-candidate-v1",
+  "examUid": "26_왕운중_2학기_기말_중2_유사",
+  "sourceArchiveFile": "archive/exams/similar/middle/m2/2final/26_왕운중_2학기_기말_중2_유사.js",
+  "expectedSourceBlobSha1": "e39997b1a62cb9c04373f04546973825e576bd5b",
+  "expectedQuestionCount": 24,
+  "approval": {
+    "type": "CANDIDATE_CREATION_GATE",
+    "metadataReviewed": true,
+    "approvedBy": "similar-import-reviewer",
+    "reviewStatus": "independent_review_passed",
+    "reviewPassCount": 1,
+    "evidenceRefs": []
+  },
+  "registryChanges": [],
+  "items": [
+    {
+      "questionUid": 1,
+      "sourceOrdinal": 1,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음",
+        "conceptClusterKey": "SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_CRITERIA",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 1,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 1,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-SIMILAR_FIGURE: 두 삼각형의 닮음에서 대응하는 꼭짓점",
+          "curriculum": "M2-RPM-205: 각 B=45, 각 F=75, BC:EF=12:8=3:2인 두 삼각형 ABC, DEF의 AA/SAS 닮음 추가 조건을 ㄱ~ㅂ에서 판별하는 M2-RPM-205 문항이다.",
+          "problemType": "세 변과 각의 대응 조건 ㄱ~ㅂ 중 AA 닮음(ㄹ)과 SAS 닮음(ㅁ, ㅂ)이 성립하는 것을 가리는 닮음 조건 판별 유형이다.",
+          "difficulty": "BC:EF=3:2와 45, 75 각 조건을 조합해 ㄱ(끼인각 누락)과 ㅂ(180-60-75=45 역추적)을 구분해야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 닮음조건 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 〈보기〉에서 어느 조건을 추가해야」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「주어진 각은 $\\angle B=45^\\circ$, $\\angle F=75^\\circ$」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-205"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 2,
+      "sourceOrdinal": 2,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음",
+        "conceptClusterKey": "SIMILAR_FIGURE",
+        "problemTypeKey": "PT_SIMILAR_FIGURES",
+        "templateKey": "TPL_SIMILAR_FIGURES_AREA_VOLUME",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 2,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 2,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-SIMILAR_FIGURE: 세 쌍의 대응변의 길이의 비가 모두 같으므로",
+          "curriculum": "M2-RPM-208: 변 길이 12:8, 6:4, 9:6으로 닮음비 3:2(SSS 닮음)와 넓이비 9:4를 구하는 M2-RPM-208 유형이다.",
+          "problemType": "겹친 두 삼각형 ABC와 EDA의 세 변 비가 모두 3:2임을 찾아 닮음 기호 순서와 넓이의 비 9:4를 구하는 유형이다.",
+          "difficulty": "AC=6+3=9를 먼저 더한 뒤 세 변 쌍을 크기순 12:8, 9:6, 6:4로 대응시켜 넓이비 3^2:2^2=9:4를 구하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림에서 닮음인 두 삼각형을 찾아」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 삼각형 $ABC$, $EDA$의 세 변의 길이의 비」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-208"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 3,
+      "sourceOrdinal": 3,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음",
+        "conceptClusterKey": "SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 3,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 3,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-SIMILAR_FIGURE: $\\angle B$는 공통이고 $\\angle BAC=\\angle BED$",
+          "curriculum": "M2-RPM-207: 각 BAC=BED와 공통각 B로 AA 닮음을 세워 AB=14, BD=4, BE=6으로부터 BC=28/3, CE=10/3을 구하는 M2-RPM-207 문항이다.",
+          "problemType": "뒤집힌 AA 닮음 △ABC~△EBD에서 대응변 비 14:6=BC:4로 전체 길이 BC를 구한 뒤 BE=6을 빼 CE를 구하는 응용형이다.",
+          "difficulty": "대응 꼭짓점 순서(A↔E, C↔D)를 헷갈리지 않고 14:6=BC:4 비례식을 세워 28/3-6=10/3을 구하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림과 같은 $\\triangle ABC$에서」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$\\triangle ABC\\sim\\triangle EBD$」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-207"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 4,
+      "sourceOrdinal": 4,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음",
+        "conceptClusterKey": "SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 4,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 4,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-SIMILAR_FIGURE: 끼인각 $\\angle B$가 공통이므로",
+          "curriculum": "M2-RPM-207: 공통각 B와 6:12=7:14=1:2 비로 SAS 닮음을 판별해 DE=5로부터 x=CA=10을 구하는 M2-RPM-207 문항이다.",
+          "problemType": "두 변의 길이 합(6+8=14, 7+5=12)과 공통각 B로 1:2 SAS 닮음을 파악해 대변 x를 구하는 닮음 응용 유형이다.",
+          "difficulty": "겹친 두 삼각형의 전체 변 길이 14, 12를 더해 6:12=7:14=1:2 SAS 대응을 확인해야 하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림에서 $x$의 값은?」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 쌍의 대응변의 비가 $1:2$로 같고」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-207"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 5,
+      "sourceOrdinal": 5,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-07",
+        "standardUnit": "피타고라스 정리",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "subUnit": "피타고라스 정리",
+        "conceptClusterKey": "PYTHAGOREAN_THEOREM",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_AREA_LENGTH",
+        "crossConceptKeys": [
+          "CC_SIMILARITY_AA"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "INTERDEPENDENT",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 5,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 5,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-07 / M2-07-PYTHAGOREAN_THEOREM: 피타고라스 정리에 의해 $b^2=5^2+12^2=25+144=169$이므로 $b=13$이다",
+          "curriculum": "M2-RPM-223: 직각삼각형(5,12,13)과 빗변 수선 BD=h에서 피타고라스 정리와 직각삼각형 닮음 공식의 5선지 참거짓을 가리는 M2-RPM-223 유형이다.",
+          "problemType": "b=13, h^2=xy, bh=60, y^2-x^2=119 성질을 검증하고 x:y=25:144(제곱비) 오답 ⑤를 판별하는 유형이다.",
+          "difficulty": "피타고라스 5,12,13과 닮음 비례식 5^2=13x, 12^2=13y를 종합해 x:y=25:144임을 가려야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 직각 이 있다).",
+          "crossConcept": "CC_SIMILARITY_AA: 원천 마크다운 값, 재판정 안 함",
+          "integration": "INTERDEPENDENT: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「직각삼각형 $ABC$에서 $\\overline{AC}\\perp\\overline{BD}$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「직각삼각형의 닮음($\\triangle ADB\\sim\\triangle BDC$)」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-223"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 6,
+      "sourceOrdinal": 6,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "subUnit": "평행선 사이의 선분의 길이의 비",
+        "conceptClusterKey": "PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 6,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 6,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-PARALLEL_LENGTH_RATIO: $\\overline{DE}\\parallel\\overline{BC}$이므로 $\\triangle ADE\\sim\\triangle ABC$",
+          "curriculum": "M2-RPM-213: DE//BC인 삼각형에서 AD=9, DB=3(AB=12), AE=6, BC=16으로부터 x=12, y=8을 구해 x-y=4를 계산하는 M2-RPM-213 유형이다.",
+          "problemType": "평행선 사이의 선분 비 AD:AB=9:12=3:4를 DE:BC와 AE:AC에 동시 적용하는 삼각형 평행선 유형이다.",
+          "difficulty": "부분 비 9:3이 아니라 전체 비 9:12=3:4를 이용해 x=12, y=8을 각각 구하므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 평행 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림에서 $\\overline{BC}\\parallel\\overline{DE}$일 때」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$\\overline{DE}\\parallel\\overline{BC}$이므로 $\\triangle ADE\\sim\\triangle ABC$」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-213"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 7,
+      "sourceOrdinal": 7,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "subUnit": "평행선 사이의 선분의 길이의 비",
+        "conceptClusterKey": "PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+        "crossConceptKeys": [
+          "CC_TRAPEZOID"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 7,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 7,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-PARALLEL_LENGTH_RATIO: 평행선 사이의 닮음에 의해",
+          "curriculum": "M2-RPM-212: 사다리꼴 AD=10, BC=22, AE=6, EG=7, GB=2에서 평행 보조선을 그어 GH-EF=12*7/15=28/5를 구하는 M2-RPM-212 유형이다.",
+          "problemType": "옆변 평행 보조선으로 만든 삼각형에서 밑변 차 22-10=12와 옆변 비 7:15를 연결해 GH-EF를 구하는 유형이다.",
+          "difficulty": "직접 EF, GH를 따로 구하지 않고 차 (GH-EF):(22-10)=7:15를 한 번에 세우는 보조선 아이디어로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 평행 이 있다).",
+          "crossConcept": "CC_TRAPEZOID: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림의 $\\square ABCD$는」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「꼭짓점 $D$를 지나고 $\\overline{AB}$에 평행한 보조선」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-212"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 8,
+      "sourceOrdinal": 8,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "subUnit": "삼각형의 무게중심의 성질",
+        "conceptClusterKey": "M2-06-TRIANGLE_CENTROID",
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": "",
+        "crossConceptKeys": [
+          "CC_MIDPOINT_THEOREM"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "INTERDEPENDENT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 8,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 8,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-TRIANGLE_CENTROID: 교점 $G$는 $\\triangle ABD$의 무게중심",
+          "curriculum": "M2-RPM-218: 중점 D, E, F, M, N이 만드는 두 무게중심 G, H에 대하여 GH:BC=1:3과 무게중심 성질 5선지를 판정하는 M2-RPM-218 유형이다.",
+          "problemType": "삼각형 ABD와 ACD 각각의 무게중심 G, H를 파악하고 중선 2:3 비와 중점연결선 MN=1/2 BC를 결합하는 무게중심 유형이다.",
+          "difficulty": "두 무게중심 G, H의 위치와 △AMN의 닮음비 GH:MN=2:3, 그리고 MN=1/2 BC를 연쇄 결합해 복수 정답 ①, ⑤를 찾으므로 난이도 4이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_MIDPOINT_THEOREM: 원천 마크다운 값, 재판정 안 함",
+          "integration": "INTERDEPENDENT: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「점 $D$는 $\\overline{BC}$의 중점이고」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$\\overline{DE}$와 $\\overline{AM}$은 $\\triangle ABD$의 두 중선」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-218"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 9,
+      "sourceOrdinal": 9,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음",
+        "conceptClusterKey": "SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_ANGLE_BISECTOR",
+        "templateKey": "TPL_TRIANGLE_ANGLE_BISECTOR_SIDE_RATIO",
+        "crossConceptKeys": [
+          "CC_PYTHAGOREAN",
+          "CC_TRIANGLE_INCENTER"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "INTERDEPENDENT",
+        "difficultyBucket": 5,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 9,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 9,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-SIMILAR_FIGURE: $E$는 빗변 $\\overline{BC}$의 중점(외심)이고",
+          "curriculum": "M2-RPM-218: 직각삼각형(5,12,13) 무게중심 중선 AE=13/2와 두 삼각형 ABE, ACE 내심 각이등분선 정리로 DE/EF=37/23을 구하는 M2-RPM-218 최고난도형이다.",
+          "problemType": "빗변 중점=외심 성질(AE=BE=EC=13/2)과 내심의 각의 이등분선 변의 비 정리를 연달아 쓰는 통합 닮음 유형이다.",
+          "difficulty": "피타고라스(13), 무게중심 중선(E=중점), 직각삼각형 외심(AE=13/2), 두 내심의 각이등분선 비례식(10:13, 13:24) 4개념을 연결해 난이도 5이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 직각 이 있다).",
+          "crossConcept": "CC_PYTHAGOREAN, CC_TRIANGLE_INCENTER: 원천 마크다운 값, 재판정 안 함",
+          "integration": "INTERDEPENDENT: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「직각삼각형 $ABC$의 무게중심」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$E$는 빗변 $\\overline{BC}$의 중점(외심)」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-218"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 10,
+      "sourceOrdinal": 10,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-TRIANGLE_CENTROID",
+        "subUnit": "삼각형의 무게중심의 성질",
+        "conceptClusterKey": "M2-06-TRIANGLE_CENTROID",
+        "problemTypeKey": "PT_M2_CENTROID",
+        "templateKey": "",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 10,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 10,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-TRIANGLE_CENTROID: 점 $G$는 무게중심이면서 $D$는",
+          "curriculum": "M2-RPM-217: 직각삼각형(BC=15, CA=8, 넓이 60)의 무게중심 G와 빗변 삼등분점 M으로 △AMG 넓이 20/3을 구하는 M2-RPM-217 문항이다.",
+          "problemType": "중선 넓이 이등분(△ADC=30), 무게중심 2:1 비(△ADG=10), 삼등분점 비 AM:AD=2:3을 차례로 곱해 넓이를 구하는 무게중심 유형이다.",
+          "difficulty": "무게중심 G(1:2)와 빗변 삼등분점 M(1/3 vs 1/2)을 삼각형 ABC 의 꼭짓점 A에서 밑변 비 2:3과 넓이 10 으로 연결해야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 직각 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「직각삼각형 $ABC$에서 점 $G$는」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$\\triangle ADG$의 넓이는 $\\dfrac{1}{3}\\triangle ADC=10\\,\\mathrm{cm}^2$이다」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-217"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 11,
+      "sourceOrdinal": 11,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-07",
+        "standardUnit": "피타고라스 정리",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "subUnit": "피타고라스 정리",
+        "conceptClusterKey": "PYTHAGOREAN_THEOREM",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_AREA_TRANSFER",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 11,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 11,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-07 / M2-07-PYTHAGOREAN_THEOREM: 피타고라스 정리에 의해 $\\overline{BC}^2+\\overline{CA}^2=\\overline{AB}^2$",
+          "curriculum": "M2-RPM-219: 직각삼각형 각 변 위 정사각형 넓이 67, x, 115에서 피타고라스 정리 67+x=115로 x=48을 구하는 M2-RPM-219 기본형이다.",
+          "problemType": "빗변 위 정사각형 넓이 115가 직각을 낀 두 변 위 정사각형 넓이 67과 x의 합과 같음을 바로 적용하는 유형이다.",
+          "difficulty": "∠C=90도에서 빗변이 AB임을 보고 67+x=115 한 번의 뺄셈으로 x=48을 구하므로 난이도 1이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 직각 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「세 정사각형을 그려 그 넓이를 나타낸 것」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「각 변을 한 변으로 하는 정사각형의 넓이 사이에는 $67+x=115$」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-219"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 12,
+      "sourceOrdinal": 12,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-07",
+        "standardUnit": "피타고라스 정리",
+        "subUnitKey": "M2-07-PYTHAGOREAN_THEOREM",
+        "subUnit": "피타고라스 정리",
+        "conceptClusterKey": "PYTHAGOREAN_THEOREM",
+        "problemTypeKey": "PT_M2_PYTHAGOREAN_RELATION",
+        "templateKey": "TPL_M2_PYTHAGOREAN_RELATION_ELIMINATION",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 12,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 12,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 7,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-07 / M2-07-PYTHAGOREAN_THEOREM: 피타고라스 정리에 의해",
+          "curriculum": "M2-RPM-223: 직각삼각형 변 위 두 점 D, E의 대각선 제곱 합 BE^2+CD^2=BC^2+DE^2=180, BC=12에서 x^2=36을 구하는 M2-RPM-223 유형이다.",
+          "problemType": "네 직각삼각형의 피타고라스 식을 항별 재배열하여 BE^2+CD^2=BC^2+DE^2 항등식으로 x^2을 구하는 유형이다.",
+          "difficulty": "개별 길이를 모른 채 항별 제곱 합 소거/재배열로 12^2+x^2=180을 세워 x^2=36을 얻으므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 직각 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「직각삼각형 $ABC$에서 $\\overline{BE}^2+\\overline{CD}^2=180$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「\\overline{BE}^2+\\overline{CD}^2=」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-223"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 13,
+      "sourceOrdinal": 13,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음",
+        "conceptClusterKey": "SIMILAR_FIGURE",
+        "problemTypeKey": "PT_TRIANGLE_SIMILARITY",
+        "templateKey": "TPL_TRIANGLE_SIMILARITY_APPLICATION",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 13,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 13,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-SIMILAR_FIGURE: $\\triangle BCP\\sim\\triangle BEF$(AA 닮음)이다",
+          "curriculum": "M2-RPM-208: 한 변 7, 4인 두 정사각형에서 △BCP~△BEF(7:11)로 CP=28/11, GP=16/11을 구해 △GPF 넓이 32/11을 계산하는 M2-RPM-208 유형이다.",
+          "problemType": "넓이 49, 16으로 한 변 7, 4를 구하고 평행선 닮음비 7:11로 밑변 GP를 찾아 둔각삼각형 GPF 넓이를 구하는 유형이다.",
+          "difficulty": "CP=28/11을 구한 뒤 4에서 빼서 GP=16/11을 만들고, 외부 높이 GF=4를 곱해 32/11을 구하므로 난이도 4이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 일직선 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림과 같이 넓이가 각각 $49\\,\\mathrm{cm}^2$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$\\triangle BCP\\sim\\triangle BEF$(AA 닮음)」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-208"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 14,
+      "sourceOrdinal": 14,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_COUNTING",
+        "subUnit": "경우의 수와 확률",
+        "conceptClusterKey": "PROBABILITY_COUNTING",
+        "problemTypeKey": "PT_M2_COUNTING",
+        "templateKey": "",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "NONE",
+        "difficultyBucket": 1,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 14,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 14,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_COUNTING: 경우를 모두 나열해 센다",
+          "curriculum": "M2-RPM-226: 1~15 자연수 카드 중 배수, 부등식, 약수 5사건의 경우의 수를 세어 16의 약수(4가지)만 다름을 찾는 M2-RPM-226 기본형이다.",
+          "problemType": "1부터 15까지 범위 조건 안에서 각 사건 원소를 열거해 개수가 5가 아닌 ①(4가지)를 고르는 경우의 수 유형이다.",
+          "difficulty": "15 이하에서 16의 약수(1,2,4,8) 4개와 나머지 4개 사건의 5가지를 직접 나열해 비교하므로 난이도 1이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 범위 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "NONE: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "EXEMPT",
+          "solutionReason": "해설이 글만으로 완결되어 그림 없이 따라갈 수 있다."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-226"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 15,
+      "sourceOrdinal": 15,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "crossConceptKeys": [
+          "CC_M1_CUBE_SUBDIVISION"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 15,
+        "variationType": "STRICT_VARIANT",
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "note": "4x4x4 subdivided 64-cube stack unsupported by solid-figure-v1 (problem-axis ENGINE_CAPABILITY_PENDING; stem SELF_CONTAINED)",
+          "problemReason": "그림을 가리키는 말(「지민이는 $64$개의 쌓기나무를」)이 있으나 글만으로 풀려 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「정육면체 내부($2\\times2\\times2=8$개)」)."
+        },
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 15,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: 작은 정육면체로 이루어진 큰 정육면체",
+          "curriculum": "M2-RPM-232: 4x4x4=64개 쌓기나무 겉면 색칠 후 4면 확률 0, 1면 이상 확률 7/8, 0면 확률 8/64=1/8, 1·2면 개수 24를 판정하는 M2-RPM-232 문항이다.",
+          "problemType": "3차원 4x4x4 큐브의 꼭짓점(8), 모서리(24), 면 내부(24), 내부(8) 분할 개수로 확률의 성질 4진술을 검증하는 유형이다.",
+          "difficulty": "4x4x4 정육면체에서 3면(8), 2면(24), 1면(24), 0면(8) 개수를 모두 정확히 세어 민준, 서연 둘만 골라야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_M1_CUBE_SUBDIVISION: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "rpmPrimaryRecordId": "M2-RPM-232"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 16,
+      "sourceOrdinal": 16,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_PROPERTIES_APPLICATION_DEFINITION",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 16,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 16,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: 두 주사위를 동시에 던질 때 모든 경우의 수는 $6\\times6=36$",
+          "curriculum": "M2-RPM-232: 주사위 2개(36가지)에서 합>=5(여사건 6가지→30/36=5/6), 곱>=1(확률 1), 두 눈 다름(5/6)을 판정하는 M2-RPM-232 유형이다.",
+          "problemType": "여사건 확률 1-p와 전사건 확률 1 성질을 전체 36 가지 두 주사위 던지기 〈보기〉 ㄱ~ㄹ에 적용해 참거짓을 고르는 유형이다.",
+          "difficulty": "전체 36 중 합이 4 이하인 6가지 여사건 (1,1)~(3,1)을 정확히 세어 ㄴ(8/9)의 거짓을 가려내므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 주사위를 동시에 던질 때 모든 경우의 수」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-232"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 17,
+      "sourceOrdinal": 17,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_COUNTING_ARRANGEMENT",
+        "templateKey": "TPL_PERMUTATION_STANDARD_CONSTRAINT",
+        "crossConceptKeys": [],
+        "conditionKeys": [
+          "COND_ADJACENT"
+        ],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 17,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 17,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: $5$명이 일렬로 앉는 모든 경우의 수는",
+          "curriculum": "M2-RPM-227: 5명 일렬(120가지) 중 특정 2명 이웃(4!*2!=48가지) 확률 48/120=2/5를 구하는 M2-RPM-227 문항이다.",
+          "problemType": "이웃 조건이 있는 순열에서 묶음 4!과 묶음 내부 순서 2!을 곱해 48 가지를 구하고 전체 120 으로 나누는 순열 확률 유형이다.",
+          "difficulty": "5!과 4!*2!을 계산해 48/120=2/5로 약분하는 대표 유형이므로 난이도 2이다.",
+          "condition": "COND_ADJACENT: 17번 문항의 제약 이웃 조건을 반영했다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「한 묶음으로 생각하여」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-227"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 18,
+      "sourceOrdinal": 18,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 18,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 18,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: $A$동아리에는 합격하고 $B$동아리에는 불합격할 확률",
+          "curriculum": "M2-RPM-236: 독립인 두 사건 A 합격(0.4), B 합격(0.6)에서 A만 합격할 확률 0.4*(1-0.6)=0.16을 구하는 M2-RPM-236 유형이다.",
+          "problemType": "서로 영향을 주지 않는 두 사건에서 여사건 확률(1-0.6=0.4)과 확률의 곱셈정리 0.4*0.4=0.16을 적용하는 유형이다.",
+          "difficulty": "여사건 확률 1-0.6=0.4와 곱셈 0.4*0.4=0.16의 2단계 계산이므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「$B$동아리에 불합격할 확률은 $1-0.6=0.4$」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-236"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 19,
+      "sourceOrdinal": 19,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "crossConceptKeys": [
+          "CC_LINEAR_FUNC"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "INTERDEPENDENT",
+        "difficultyBucket": 4,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 19,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 19,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: 두 직선 $y=ax+b$와 $y=5x+4$의 교점이",
+          "curriculum": "M2-RPM-235: 주사위 두 눈 (a,b)로 정한 y=ax+b가 y=5x+4와 교점이 없을(평행·불일치: a=5, b≠4) 확률 5/36을 구하는 M2-RPM-235 유형이다.",
+          "problemType": "일차함수 두 직선의 교점 없음 조건(기울기 같음 a=5, y절편 다름 b≠4)을 주사위 36가지 중 5가지로 세는 통합형이다.",
+          "difficulty": "일차함수 y=ax+b 평행(a=5)과 불일치(b≠4) 조건을 모두 만족해야 전체 36 중 5가지를 구해 교점이 없음을 파악해야 해 난이도 4이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 평행 이 있다).",
+          "crossConcept": "CC_LINEAR_FUNC: 원천 마크다운 값, 재판정 안 함",
+          "integration": "INTERDEPENDENT: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 좌표평면에 그려진 일차함수 $y=5x+4$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 직선이 서로 평행하고 일치하지 않아야」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-235"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 20,
+      "sourceOrdinal": 20,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "crossConceptKeys": [
+          "CC_POLYGON_PERIMETER"
+        ],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 20,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 20,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: 정오각형의 둘레는 $5$이므로",
+          "curriculum": "M2-RPM-235: 한 변 1인 정오각형에서 주사위 두 눈 곱 ab만큼 이동해 꼭짓점 A로 되돌아올(5의 배수) 확률 11/36을 구하는 M2-RPM-235 유형이다.",
+          "problemType": "정오각형 둘레 5에서 제자리 복귀 조건(5의 배수 ab)을 주사위 36가지 중 적어도 한 눈이 5인 11가지로 세는 유형이다.",
+          "difficulty": "a=5(6가지)와 b=5(6가지)에서 중복 (5,5)를 빼서 11/36을 구해야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다.",
+          "crossConcept": "CC_POLYGON_PERIMETER: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「한 변의 길이가 $1$인 정오각형 $ABCDE$」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「점 $P$가 꼭짓점 $A$를 출발해 다시 $A$에 도착」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-235"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 21,
+      "sourceOrdinal": 21,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-PARALLEL_LENGTH_RATIO",
+        "subUnit": "평행선 사이의 선분의 길이의 비",
+        "conceptClusterKey": "PARALLEL_LENGTH_RATIO",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_GENERAL",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 21,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 21,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-PARALLEL_LENGTH_RATIO: 세 평행선 $l\\parallel m\\parallel n$ 사이의 선분의 길이의 비는",
+          "curriculum": "M2-RPM-211: 세 평행선 l//m//n에서 부분 비 6:9=8:x(x=12)와 전체 비 6:15=10:y(y=25)를 구해 3x-y=11을 계산하는 M2-RPM-211 서술형이다.",
+          "problemType": "세 평행선 사이의 구간 비(6:9=8:x)와 전체 길이 비(6:15=10:y)를 동시에 구해 식 3x-y를 계산하는 유형이다.",
+          "difficulty": "가운데 x는 부분 비(6:9)로, 오른쪽 y는 전체 비(6:15)로 정확히 구분해 x=12, y=25를 구하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 평행 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림에서 $l\\parallel m\\parallel n$일 때」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「세 평행선 $l\\parallel m\\parallel n$ 사이의」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-211"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 22,
+      "sourceOrdinal": 22,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-06",
+        "standardUnit": "도형의 닮음",
+        "subUnitKey": "M2-06-SIMILAR_FIGURE",
+        "subUnit": "도형의 닮음",
+        "conceptClusterKey": "SIMILAR_FIGURE",
+        "problemTypeKey": "PT_PARALLEL_SEGMENT_RATIO",
+        "templateKey": "TPL_PARALLEL_SEGMENT_RATIO_TRIANGLE",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "SEQUENTIAL",
+        "difficultyBucket": 2,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 22,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 22,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 6,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-06 / M2-06-SIMILAR_FIGURE: $\\overline{BC}\\parallel\\overline{DE}$이므로 엇각의 크기가 같아",
+          "curriculum": "M2-RPM-213: BC//DE 모래시계형 도형에서 엇각 AA 닮음을 밝히고 닮음비 12:8=3:2로 x=10, y=9를 구하는 M2-RPM-213 서술형이다.",
+          "problemType": "평행선 엇각으로 △ABC~△ADE(AA 닮음)를 서술하고 닮음비 3:2 비례식으로 두 미지수 x, y를 구하는 유형이다.",
+          "difficulty": "AA 닮음 근거(엇각 2쌍)를 서술하고 닮음비 12:8=3:2로부터 x=10, y=9를 구하는 기본 서술형이므로 난이도 2이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 평행 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "SEQUENTIAL: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "REQUIRED",
+          "problemReason": "그림의 값·모양을 읽어야 풀린다(「다음 그림에서 $\\overline{BC}\\parallel\\overline{DE}$일 때」).",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「엇각의 크기가 같아 $\\angle ABC=\\angle ADE$」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-213"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 23,
+      "sourceOrdinal": 23,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_PROBABILITY_BASIC_COUNT_RATIO",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 23,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 23,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: 두 주사위를 동시에 던지는 모든 경우의 수",
+          "curriculum": "M2-RPM-235: 주사위 두 눈 1<=x,y<=6으로 만든 두 자리 수 10x+y가 8의 배수(16,24,32,56,64)일 확률 5/36을 구하는 M2-RPM-235 서술형이다.",
+          "problemType": "각 자릿수 1~6 제약 아래 8의 배수인 두 자리 수 5가지(16,24,32,56,64)를 빠짐없이 나열해 확률 5/36을 구하는 유형이다.",
+          "difficulty": "40(y=0)과 48(y=8)이 주사위 눈 1~6 범위를 벗어남을 걸러내 5가지만 세어야 하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 범위 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 자리 정수 $10x+y$는 각 자릿수가」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-235"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    },
+    {
+      "questionUid": 24,
+      "sourceOrdinal": 24,
+      "before": null,
+      "after": {
+        "standardCourse": "중2 수학",
+        "curriculum": "2022",
+        "courseKey": "M2-2",
+        "standardUnitKey": "M2-08",
+        "standardUnit": "확률",
+        "subUnitKey": "M2-08-PROBABILITY_BASIC",
+        "subUnit": "확률의 뜻과 성질",
+        "conceptClusterKey": "PROBABILITY_BASIC",
+        "problemTypeKey": "PT_PROBABILITY_PROPERTIES_APPLICATION",
+        "templateKey": "TPL_EVENT_RELATION_COMPLEMENT_ADDITION",
+        "crossConceptKeys": [],
+        "conditionKeys": [],
+        "integrationPattern": "CASE_BRANCH",
+        "difficultyBucket": 3,
+        "difficultyConfidence": "high",
+        "difficultyBoundaryFlag": "NONE",
+        "sourceQid": 24,
+        "variationType": "STRICT_VARIANT",
+        "provenance": {
+          "sourceArchiveFile": "archive/exams/original/middle/m2/2final/26_왕운중_2학기_기말_중2_기출.js",
+          "sourceQid": 24,
+          "variationType": "STRICT_VARIANT"
+        },
+        "standardUnitOrder": 8,
+        "metaRationale": {
+          "draftTier": "SINGLE_MODEL_DRAFT",
+          "unit": "M2-08 / M2-08-PROBABILITY_BASIC: 두 경우는 동시에 일어나지 않으므로",
+          "curriculum": "M2-RPM-235: 두 상자에서 a 홀수(2/5), b 짝수(3/4)일 때 a+b가 짝수일 확률 (2/5)(1/4)+(3/5)(3/4)=11/20을 구하는 M2-RPM-235 서술형이다.",
+          "problemType": "합이 짝수인 두 배반 경우 (홀수, 홀수)와 (짝수, 짝수) 각각의 확률 곱을 덧셈정리로 합해 11 과 20 으로 확률을 구하는 서술형이다.",
+          "difficulty": "주어진 홀수·짝수 확률 2/5, 3/4로부터 반대 홀짝 확률 3/5, 1/4을 구하고 두 곱 2/20, 9/20을 더하므로 난이도 3이다.",
+          "condition": "NONE: 풀이에 쓰이는 별도 Condition 키가 없다 (4칸 condition 에는 홀짝 이 있다).",
+          "crossConcept": "NONE: 원천 마크다운 값, 재판정 안 함",
+          "integration": "CASE_BRANCH: 원천 마크다운 값, 재판정 안 함"
+        },
+        "visualNecessity": {
+          "problem": "EXEMPT",
+          "problemReason": "발문에 그림을 가리키는 말이 없고 글만으로 완결되어 그림이 필요 없다.",
+          "solution": "REQUIRED",
+          "solutionReason": "해설을 따라가려면 그림이 필요하다(「두 수가 모두 홀수이거나 모두 짝수여야」)."
+        },
+        "rpmPrimaryRecordId": "M2-RPM-235"
+      },
+      "reason": "DRAFT_SINGLE_MODEL (similar-import-draft)"
+    }
+  ]
+}

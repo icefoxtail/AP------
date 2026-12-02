@@ -1,0 +1,75 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "FREQUENCY_POLYGON",
+    "yKind": "FREQUENCY",
+    "boundaries": [
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21"
+    ],
+    "series": [
+      {
+        "name": "재울이네 반",
+        "frequencies": [
+          1,
+          5,
+          8,
+          6,
+          4,
+          1
+        ]
+      }
+    ],
+    "total": 25,
+    "xTitle": "기록(초)",
+    "yTitle": "도수(명)",
+    "grid": true,
+    "showValues": true,
+    "classSums": [
+      {
+        "series": 0,
+        "from": 0,
+        "to": 1,
+        "label": "6명"
+      },
+      {
+        "series": 0,
+        "from": 4,
+        "to": 5,
+        "label": "5명"
+      }
+    ]
+  },
+  "caption": "15~21초 여섯 계급의 도수와 빠른 쪽 두 계급 6명, 느린 쪽 두 계급 5명을 표시한다.",
+  "accessibilityDescription": "15초에서 21초까지 달리기 기록의 도수분포 그래프다. 왼쪽부터 각 구간의 도수는 1명, 5명, 8명, 6명, 4명, 1명으로 모두 25명이다. 빠른 쪽 두 구간의 합은 6명이고, 느린 쪽 두 구간의 합은 5명이다.",
+  "sourceConditions": [
+    {
+      "id": "classes",
+      "condition": "원본 그림의 15~21초 구간, 계급 너비는 1초",
+      "mappedTo": "chart.boundaries"
+    },
+    {
+      "id": "frequencies",
+      "condition": "해설에서 읽은 1,5,8,6,4,1명",
+      "mappedTo": "chart.series[0].frequencies"
+    },
+    {
+      "id": "total",
+      "condition": "전체 25명으로 여섯 도수의 합과 같다",
+      "mappedTo": "chart.total"
+    },
+    {
+      "id": "rank",
+      "condition": "빠른 순서의 3번째는 16~17초, 느린 순서의 5번째는 19~20초 계급이다",
+      "mappedTo": "chart.classSums"
+    }
+  ],
+  "newVisualInformation": [
+    "원본 그래프에서 순위 판정에 필요한 양끝 두 계급을 별도 구간 괄호로 묶어 해설의 빠른·느린 순서를 읽게 한다."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 a",
+        "pieces": [
+          {
+            "lo": { "value": "1/2", "state": "CLOSED" },
+            "hi": { "value": "2", "state": "OPEN" }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "두 명제의 참거짓 조건" },
+  "caption": "r의 해 1과 2에서 p가 모두 참이려면 a≥1/2이고, q의 해 5에서 p가 거짓이려면 a<2이다. 따라서 1/2≤a<2이며, 1/2은 닫고 2는 연다.",
+  "accessibilityDescription": "a의 수직선에 1/2을 포함하는 닫힌 점, 2를 포함하지 않는 열린 점, 그 사이의 구간이 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "r:x²-3x+2=0의 해 1,2가 p:x≤2a+1을 만족하므로 a≥1/2이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.variable"]
+    },
+    {
+      "id": "s2",
+      "condition": "q:3x+1=16의 해 5에서 p가 거짓이므로 5>2a+1, 즉 a<2이다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].hi"]
+    }
+  ],
+  "newVisualInformation": [
+    "r→p는 참이므로 a=1/2을 포함한다는 닫힌 경계를 보인다.",
+    "q→p는 거짓이므로 a=2를 제외한다는 열린 경계를 보인다."
+  ]
+}

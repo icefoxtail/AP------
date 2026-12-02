@@ -1,0 +1,124 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -18,
+      13
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "RATIONAL",
+        "numerator": [
+          "20",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "BLUE",
+        "label": "y=20/x"
+      },
+      {
+        "id": "g",
+        "kind": "RATIONAL",
+        "numerator": [
+          "-45",
+          "0"
+        ],
+        "denominator": [
+          "0",
+          "1"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "domainStates": [
+          "OPEN",
+          "NONE"
+        ],
+        "color": "WARM",
+        "label": "y=-45/x"
+      }
+    ],
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0"
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "10",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-15",
+          "coordinates": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "T",
+          "points": [
+            "O",
+            "A",
+            "B"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "등호 a/b=2/3을 만족하는 A=(2,10), B=(3,-15)의 삼각형 OAB. 넓이 30이 실제로 달성된다.",
+  "accessibilityDescription": "양의 x에서 두 유리함수 위의 실제 등호 성립점 A와 B를 원점과 연결한 삼각형이다.",
+  "sourceQuote": "등호가 실제로 가능한지 검산",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "A는 y=20/x, B는 y=-45/x의 양의 x 부분 위에 있다.",
+      "mappedTo": [
+        "graphPlan.curves[0].numerator",
+        "graphPlan.curves[0].domain",
+        "graphPlan.curves[1].numerator",
+        "graphPlan.curves[1].domain"
+      ]
+    },
+    {
+      "id": "c2",
+      "condition": "a/b=2/3을 실제로 만족하는 A=(2,10), B=(3,-15)를 선택한다.",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "삼각형 OAB의 넓이는 30이다.",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 임의 위치 예시가 아닌 해설에 제시된 실제 등호 성립 삼각형을 나타낸다. 모든 최소 삼각형을 그린 것이 아니라 하나의 달성 예이다."
+  ]
+}

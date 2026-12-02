@@ -1,0 +1,55 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": null,
+            "hi": {
+              "value": "4",
+              "state": "OPEN"
+            }
+          }
+        ],
+        "label": "①~④",
+        "color": "BLUE"
+      },
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "4",
+              "state": "OPEN"
+            },
+            "hi": null
+          }
+        ],
+        "label": "⑤",
+        "color": "WARM"
+      }
+    ]
+  },
+  "caption": "①~④는 4보다 작은 쪽, ⑤는 4보다 큰 쪽이다.",
+  "accessibilityDescription": "4에 열린 점을 공유하지만 반대 방향으로 뻗는 두 해집합.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "①~④의 공통 왼쪽 범위",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "x+5 < 9 &\\implies x < 4  \n\\\\ \\text{②"
+    },
+    {
+      "id": "c2",
+      "condition": "⑤의 오른쪽 범위",
+      "mappedTo": "numberLine.rows[1]",
+      "sourceQuote": "-2+x > 2 &\\implies x > 4  \n\\end{alig"
+    }
+  ],
+  "newVisualInformation": [
+    "4에 열린 점을 공유하지만 반대 방향으로 뻗는 두 해집합."
+  ]
+}

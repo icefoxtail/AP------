@@ -1,0 +1,42 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "m",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "-3",
+              "state": "OPEN"
+            },
+            "hi": {
+              "value": "-1",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "m=−3은 평행하여 교점이 없고 m=−1은 교점이 x축 위에 있다. 제2사분면 조건은 −3<m<−1이다.",
+  "accessibilityDescription": "두 끝점 −3과 −1을 제외하는 열린 구간.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x<0 조건",
+      "mappedTo": "numberLine.rows[0].pieces[0].lo",
+      "sourceQuote": "m > -3$  \n$y = \\dfrac{-6(m + 1)}{m"
+    },
+    {
+      "id": "c2",
+      "condition": "y>0 조건",
+      "mappedTo": "numberLine.rows[0].pieces[0].hi",
+      "sourceQuote": "m < -1$  \n따라서 $-3 < m < -1$이므로 정답은"
+    }
+  ],
+  "newVisualInformation": [
+    "두 끝점 −3과 −1을 제외하는 열린 구간."
+  ]
+}

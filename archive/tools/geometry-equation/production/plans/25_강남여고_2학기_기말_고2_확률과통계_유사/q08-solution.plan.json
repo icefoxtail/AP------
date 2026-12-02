@@ -47,18 +47,43 @@
       }
     ],
     "axisTickValues": {
-      "x": [],
-      "y": []
+      "x": [
+        "1",
+        "3"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 2
     }
   },
   "caption": "확률밀도함수의 그래프와 x축으로 둘러싸인 삼각형 S의 넓이가 1이다.",
   "sourceConditions": [
     {
-      "id": "q08-c1",
-      "condition": "1≤x≤3에서 f(x)=a(x−1), 밀도함수 전체 면적 1이므로 a=1/2, 두 끝점은 (1,0),(3,1)이다.",
-      "mappedTo": ["graphPlan.pieces", "graphPlan.sourceDomain", "graphPlan.requiredPoints", "graphPlan.regions"]
+      "id": "q8c1",
+      "condition": "밀도 전체 넓이 1, a=1/2, f=(x−1)/2",
+      "mappedTo": [
+        "graphPlan.pieces.0.coefficients",
+        "graphPlan.sourceDomain",
+        "graphPlan.regions.0"
+      ]
+    },
+    {
+      "id": "q8c2",
+      "condition": "밑변 2, 높이 1, 두 끝점 (1,0),(3,1)",
+      "mappedTo": [
+        "graphPlan.requiredPoints",
+        "graphPlan.axisTickValues",
+        "graphPlan.axisScale"
+      ]
     }
   ],
-  "newVisualInformation": ["밑변 2, 높이 2a=1인 직각삼각형의 확률 넓이 S=1"],
-  "accessibilityDescription": "확률밀도함수의 그래프와 x축으로 둘러싸인 삼각형 S의 넓이가 1이다."
+  "newVisualInformation": [
+    "밑변 2, 높이 2a=1인 직각삼각형의 확률 넓이 S=1"
+  ],
+  "accessibilityDescription": "확률밀도함수의 그래프와 x축으로 둘러싸인 삼각형 S의 넓이가 1이다.",
+  "sourceQuote": "f(x)=a(x-1)$ $(1\\le x\\le3)"
 }

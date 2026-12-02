@@ -1,0 +1,97 @@
+name: Past exam production diagnostics
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/past-exam-production-diagnostics.yml'
+      - 'archive/tools/past-exam-pipeline/**'
+      - 'archive/tools/pipeline-core/**'
+      - 'archive/tools/meta-foundation/**'
+      - 'tools/archive/generated-artifact-lifecycle.mjs'
+      - 'archive/data/master_tables/js_archive_tag_master.json'
+      - 'archive/data/meta-foundation/canonical/**'
+      - 'archive/data/meta-foundation/compiled/**'
+      - 'archive/data/meta-foundation/crosswalks/rpm-primary-v1.0/high1.json'
+      - 'archive/data/meta-foundation/evidence/high1/v1/item_metadata_assignments_1170.json'
+      - 'archive/data/meta-foundation/runtime/h1-foundation-v1.json'
+      - 'docs/rules/01_CANONICAL/taxonomy/rpm-primary-v1.0/**'
+      - 'docs/rules/04_VISUAL/기하_시각자료_해설_독립검수_통합운영규정_v1.1_QUALIFICATION_READY.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: past-exam-diagnostics-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  diagnostics:
+    # The portable ZIP test compares two independent Windows extractors.
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Preserve tracked bytes and enable long paths on Windows
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git config --global core.longpaths true
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            archive/tools/past-exam-pipeline
+            archive/tools/pipeline-core
+            archive/tools/meta-foundation
+            archive/tools/intelligence
+            archive/data/master_tables
+            archive/data/meta-foundation
+            alive/runtime/provider-bridge
+            docs/rules
+            tools/archive
+            tools/4slot
+            tools/ci
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install the scanned fixture image dependency
+        run: 'python -m pip install --only-binary=:all: Pillow==12.3.0'
+
+      - name: Check production calibration
+        id: calibration
+        continue-on-error: true
+        run: node --test archive/tools/past-exam-pipeline/tests/calibration.test.mjs
+
+      - name: Check production contracts and portable packages
+        id: hardening
+        continue-on-error: true
+        run: node --test archive/tools/past-exam-pipeline/tests/hardening.test.mjs
+
+      - name: Record test outcomes
+        if: always()
+        shell: pwsh
+        env:
+          CALIBRATION_OUTCOME: ${{ steps.calibration.outcome }}
+          HARDENING_OUTCOME: ${{ steps.hardening.outcome }}
+        run: |
+          $outcomes = [ordered]@{
+            calibration = $env:CALIBRATION_OUTCOME
+            hardening = $env:HARDENING_OUTCOME
+          }
+          foreach ($test in $outcomes.GetEnumerator()) {
+            $status = switch ($test.Value) {
+              'success' { 'PASS' }
+              'failure' { 'OPEN (see the test step log)' }
+              default   { 'NOT_RUN (no completed result)' }
+            }
+            "$($test.Key): $status" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+          }

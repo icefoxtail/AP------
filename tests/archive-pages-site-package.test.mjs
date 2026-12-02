@@ -5,11 +5,44 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { spawnSync } from 'node:child_process';
-import { addMixedSourceVerificationFiles, buildPagesSite, versionStampExclusions, formatPackageSummary, HEADROOM_WARNING_BYTES, planPagesSite, summarizePackageSize } from '../tools/build-archive-pages-site.mjs';
+import { addCatalogShards, addMixedSourceVerificationFiles, buildPagesSite, versionStampExclusions, formatPackageSummary, HEADROOM_WARNING_BYTES, planPagesSite, summarizePackageSize } from '../tools/build-archive-pages-site.mjs';
 import { buildMixedSourceShard, buildMixedUidBucket, mixedIndexSchemaVersion } from '../archive/tools/mixed-verification-codec.mjs';
 import { loadSourceQualityHolds } from '../archive/tools/source-quality-holds.mjs';
 import { seedSourceQualityHoldFixture } from './helpers/source-quality-hold-fixture.mjs';
 import { STAMP_LENGTH } from '../tools/lib/stamp-html-versions.mjs';
+import { STUDENT_TYPE_SHARDS_PREFIX, CATALOG_SHARDS_INDEX_PATH } from '../tools/lib/build-archive2-catalog-shards.mjs';
+import { projectStudentType } from '../tools/lib/build-archive2-student-type-part.mjs';
+
+test('Pages packages the complete student-type lookup within the size cap even when optional catalog files cannot ship', async () => {
+  const indexVersion = 'archive2-canonical-v1:' + 'a'.repeat(64);
+  const row = { file: 'original/middle/m2/synthetic.js', ordinal: 1, no: '1', tpl: 'TPL_FIXTURE', pt: 'PT_FIXTURE', flags: 7, bucket: 2, uid: 'b'.repeat(64) };
+  const lookup = projectStudentType({ byCk: new Map([['중2|math', [row]]]) }, indexVersion);
+  const student = [...lookup.files].map(([name, content]) => ({ path: STUDENT_TYPE_SHARDS_PREFIX + name.split('/').at(-1), bytes: content.length, content }));
+  const index = { indexVersion, shards: [], recordCount: 0 };
+  const optional = { path: CATALOG_SHARDS_INDEX_PATH, bytes: 1000 };
+  const plan = { entries: [{ path: 'apmath/student/self-study-type.js', bytes: 100 }], totalBytes: 100, maxBytes: 1000 };
+  const options = { manifest: { catalogShards: true }, log: () => {}, buildAll: async () => ({ index, entries: [optional, ...student] }) };
+
+  const full = await addCatalogShards({ ...plan, maxBytes: 10000 }, options);
+  assert.equal(full.catalogShards.status, 'BUILT');
+  assert.deepEqual(full.entries, [...plan.entries, optional, ...student]);
+  const constrained = await addCatalogShards(plan, options);
+  assert.equal(constrained.catalogShards.status, 'STUDENT_ONLY');
+  assert.deepEqual(constrained.entries, [...plan.entries, ...student]);
+  assert.equal(constrained.totalBytes, plan.totalBytes + student.reduce((sum, entry) => sum + entry.bytes, 0));
+
+  const fallback = await addCatalogShards(plan, { ...options,
+    buildAll: async () => { throw new Error('optional projection failed'); },
+    buildStudent: async () => ({ entries: student, indexVersion }),
+  });
+  assert.deepEqual(fallback.entries, constrained.entries);
+  await assert.rejects(addCatalogShards({ ...plan, maxBytes: constrained.totalBytes }, options), /required student-type shards.*limit/);
+  await assert.rejects(addCatalogShards(plan, { ...options, manifest: {} }), /student-type shards must be enabled/);
+  await assert.rejects(addCatalogShards(plan, { ...options,
+    buildAll: async () => ({ index, entries: [student.find(entry => entry.path.endsWith('/index.json'))] }),
+  }), /required student-type shard is missing/);
+  await assert.rejects(addCatalogShards({ ...plan, entries: [...plan.entries, student[0]] }, options), /required student-type shard conflicts/);
+});
 
 function digest(value) {
   return crypto.createHash('sha256').update(value.replace(/\r\n/g, '\n')).digest('hex');

@@ -1,0 +1,80 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      11,
+      -48,
+      20
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "16",
+          "-6"
+        ],
+        "domain": [
+          "0",
+          "10"
+        ],
+        "label": "y=16-6x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "16",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "17/10",
+          "y": "29/5",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "g1",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 5,
+      "y": 1
+    }
+  },
+  "caption": "높이와 기온의 관계",
+  "accessibilityDescription": "가로축은 높이(km), 세로축은 기온(℃). 높이 1.7km에서 기온은 5.8℃이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "기온 함수",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$y = 16 - 6x$"
+    },
+    {
+      "id": "c2",
+      "condition": "대입 결과",
+      "mappedTo": "graphPlan.overlays.points[1]",
+      "sourceQuote": "$y = 16 - 6(1.7) = 16 - 10.2 = 5.8^\\circ"
+    }
+  ],
+  "newVisualInformation": [
+    "가로축은 높이(km), 세로축은 기온(℃). 높이 1.7km에서 기온은 5.8℃이다."
+  ]
+}

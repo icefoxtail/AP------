@@ -1,0 +1,107 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      4,
+      -14,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-9",
+          "-6",
+          "3"
+        ],
+        "domain": [
+          "-3/2",
+          "7/2"
+        ],
+        "label": "y=3x^2-6x-9"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-1",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "-12",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "해설: A(-1,0), B(3,0), C(1,-12)가 만드는 삼각형의 넓이는 24이다.",
+  "accessibilityDescription": "x절편 A와 B 및 꼭짓점 C가 표시된 포물선이다.",
+  "sourceQuote": "넓이를 구하면?",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "y=3x²-6x-9",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "points",
+      "condition": "A(-1,0), B(3,0), C(1,-12)",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "밑변 AB=4와 높이 12를 결정하는 세 점의 위치"
+  ]
+}

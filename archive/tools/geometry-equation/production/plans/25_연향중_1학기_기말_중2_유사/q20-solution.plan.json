@@ -1,0 +1,101 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      30,
+      -5,
+      108
+    ],
+    "curves": [
+      {
+        "id": "temp",
+        "kind": "LINE",
+        "coefficients": [
+          "100",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "25"
+        ],
+        "label": "y=100-3x",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "100",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "15",
+          "y": "55",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "25",
+          "y": "25",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "target",
+          "slope": "0",
+          "intercept": "25",
+          "style": "DASHED",
+          "label": "y=25"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 4,
+      "y": 1
+    }
+  },
+  "caption": "일정한 온도 감소와 25도에 도달하는 시각",
+  "accessibilityDescription": "시간 x(분)와 물의 온도 y(섭씨)의 관계를 시작점 (0,100), 관측점 (15,55), 목표점 (25,25)으로 표시한다. 서로 다른 단위이므로 축 배율을 조정하였다.",
+  "sourceConditions": [
+    {
+      "id": "observed",
+      "condition": "시작과 15분 후의 관측점",
+      "sourceQuote": "냄비에 담긴 $100^{\\circ}\\text{C}$의 물을 실온에",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "line",
+      "condition": "분당 3도 감소",
+      "sourceQuote": "1$분마다 $\\frac{45}{15} = 3(^{\\circ}\\te",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "target",
+      "condition": "25도에 해당하는 시각",
+      "sourceQuote": "물의 온도가 $25^{\\circ}\\text{C}$가 되는 것은 물",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "관측값과 목표 온도의 교점을 그린다. 실온 이하 외삽은 하지 않는다."
+  ]
+}

@@ -323,11 +323,18 @@
             .sort((a, b) => String(b.examDate || '').localeCompare(String(a.examDate || '')) || String(b.examTitle || '').localeCompare(String(a.examTitle || ''), 'ko'));
     }
 
-    function getSessionsForExamGroup(ctx, classId, examGroupKey) {
+    // Optional per-group assignment binding is for explicit result-to-clinic entry.
+    // A present but empty binding fails closed; an absent key retains legacy grouping.
+    function getSessionsForExamGroup(ctx, classId, examGroupKey, options = {}) {
+        const bindings = options?.assignmentIdsByExamKey;
+        const scoped = bindings && Object.prototype.hasOwnProperty.call(bindings, examGroupKey);
+        const assignmentId = scoped ? String(bindings[examGroupKey] || '').trim() : '';
         const studentIds = new Set(getClassStudents(ctx, classId).map(student => String(student.id)));
         const group = parseExamKey(examGroupKey);
 
         const sessions = (dbOf(ctx).exam_sessions || []).filter(session => {
+            if (scoped && (!assignmentId || String(session.assignment_id || '') !== assignmentId ||
+                String(session.class_id || '') !== String(classId))) return false;
             if (!studentIds.has(String(session.student_id))) return false;
             if (!group.examDate && !isInGradeWindow(ctx, session, classId)) return false;
             const key = makeExamKey(session.exam_date, session.exam_title, getSessionArchiveFile(session), Number(session.question_count || 0));
@@ -626,7 +633,7 @@
         const rowsByStudent = {};
 
         selectedExams.forEach(examKey => {
-            getSessionsForExamGroup(ctx, classId, examKey).forEach(session => {
+            getSessionsForExamGroup(ctx, classId, examKey, options).forEach(session => {
                 const studentId = String(session.student_id || '');
                 const student = studentMap.get(studentId);
                 if (!student || (selectedStudents.size && !selectedStudents.has(studentId))) return;
@@ -660,13 +667,13 @@
             .sort((a, b) => String(a.studentName || '').localeCompare(String(b.studentName || ''), 'ko'));
     }
 
-    function buildExamCohortCounts(ctx, classId, selectedExamKeys, selectedStudentIds) {
+    function buildExamCohortCounts(ctx, classId, selectedExamKeys, selectedStudentIds, options = {}) {
         const selectedStudents = new Set((selectedStudentIds || []).map(id => String(id)));
         const counts = {};
 
         (selectedExamKeys || []).forEach(examKey => {
             const studentIds = new Set();
-            getSessionsForExamGroup(ctx, classId, examKey).forEach(session => {
+            getSessionsForExamGroup(ctx, classId, examKey, options).forEach(session => {
                 const studentId = String(session.student_id || '');
                 if (!studentId || (selectedStudents.size && !selectedStudents.has(studentId))) return;
                 studentIds.add(studentId);
@@ -697,11 +704,11 @@
         }
     }
 
-    function buildClassSourceCohorts(ctx, classId, selectedExamKeys, selectedStudentIds) {
+    function buildClassSourceCohorts(ctx, classId, selectedExamKeys, selectedStudentIds, options = {}) {
         const selectedStudents = new Set((selectedStudentIds || []).map(id => String(id)));
         const sourceCohorts = new Map();
         (selectedExamKeys || []).forEach(examKey => {
-            getSessionsForExamGroup(ctx, classId, examKey).forEach(session => {
+            getSessionsForExamGroup(ctx, classId, examKey, options).forEach(session => {
                 const studentId = String(session.student_id || '');
                 if (!studentId || (selectedStudents.size && !selectedStudents.has(studentId))) return;
                 addSessionExposure(ctx, session, studentId, sourceCohorts);
@@ -856,14 +863,15 @@
         const selectedExamKeys = config.selectedExamKeys || [];
         const selectedStudentIds = config.selectedStudentIds || [];
         const mode = config.mode || 'student';
-        const studentWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, selectedStudentIds, { excludeEmpty: true });
+        const assignmentScope = { assignmentIdsByExamKey: config.assignmentIdsByExamKey };
+        const studentWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, selectedStudentIds, { ...assignmentScope, excludeEmpty: true });
 
         // 반 공통 오답 통계는 배포 대상 선택과 무관하게 반 전체 모집단 기준으로 계산한다.
         // (선택한 학생은 "누구에게 배포할지"만 결정하며, "공통 오답이 무엇인지" 통계는 좁히지 않는다)
         const allClassStudentIds = getClassStudents(ctx, classId).map(student => String(student.id));
-        const classCohortWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, allClassStudentIds, { excludeEmpty: true });
-        const classCohortCounts = buildExamCohortCounts(ctx, classId, selectedExamKeys, allClassStudentIds);
-        const classSourceCohorts = buildClassSourceCohorts(ctx, classId, selectedExamKeys, allClassStudentIds);
+        const classCohortWrongItems = buildStudentWrongItems(ctx, classId, selectedExamKeys, allClassStudentIds, { ...assignmentScope, excludeEmpty: true });
+        const classCohortCounts = buildExamCohortCounts(ctx, classId, selectedExamKeys, allClassStudentIds, assignmentScope);
+        const classSourceCohorts = buildClassSourceCohorts(ctx, classId, selectedExamKeys, allClassStudentIds, assignmentScope);
         const classWrongItems = buildClassWrongItems(classCohortWrongItems, classCohortCounts, classSourceCohorts, ctx);
         const gradeSource = mode === 'grade'
             ? buildGradeWrongSource(ctx, classId, selectedExamKeys)
@@ -1012,6 +1020,7 @@
     function buildRecommendationPrintItem(ctx, candidate, baseItems = [], verification = null) {
         const record = verification?.record;
         if (verification?.status !== 'VERIFIED' || !record) return null;
+        const projectionVersion = verification.projectionVersion || '';
         const sourceFile = normalizeArchiveFile(record.sourceFile || candidate.sourceArchiveFile || '');
         const sourceQuestionNo = record.sourceQuestionNo ?? candidate.sourceQuestionNo ?? null;
         const sourceOrdinal = Number(record.sourceOrdinal || candidate.sourceQuestionOrdinal || 0);
@@ -1042,7 +1051,7 @@
             sourceFingerprint: record.sourceFingerprint,
             sourceContentVerificationStatus: 'VERIFIED',
             currentSourceJsSha256: record.currentSourceJsSha256 || '',
-            canonicalProjectionVersion: record.canonicalProjectionVersion || '',
+            canonicalProjectionVersion: projectionVersion,
             sourceVerification: candidate.sourceVerification || {
                 status: 'VERIFIED',
                 sourceArchiveFile: sourceFile,
@@ -1051,7 +1060,7 @@
                 sourceQuestionNo,
                 sourceFingerprint: record.sourceFingerprint,
                 currentSourceJsSha256: record.currentSourceJsSha256 || '',
-                canonicalProjectionVersion: record.canonicalProjectionVersion || ''
+                canonicalProjectionVersion: projectionVersion
             },
             metadataJson: candidate.metadataJson || null,
             metadataRevision: candidate.metadataRevision || record.metadataRevision || null,
@@ -1072,7 +1081,7 @@
     }
 
     // 학생 모드 payload의 학생마다 고른 추천 문항을 틀린 문항 뒤에 붙인다(그 학생의 틀린 문항과 같은 UID는 뺀다).
-    // getSelectedItems(studentId) → 후보 배열, getVerification(studentId, candidate) → { status, record }.
+    // getSelectedItems(studentId) → 후보 배열, getVerification(studentId, candidate) → { status, record, projectionVersion }.
     // payload를 고쳐 쓰고 { addedCount, addedByStudent }를 돌려준다. recommendationInfo는 부르는 쪽이 붙인다.
     function appendRecommendationItems(ctx, payload, getSelectedItems, getVerification) {
         let addedCount = 0;

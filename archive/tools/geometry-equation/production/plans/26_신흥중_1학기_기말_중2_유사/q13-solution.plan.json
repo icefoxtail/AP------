@@ -1,0 +1,88 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -8,
+      10
+    ],
+    "curves": [
+      {
+        "id": "original",
+        "kind": "LINE",
+        "coefficients": [
+          "-2",
+          "2/3"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=2x/3-2",
+        "color": "BLUE"
+      },
+      {
+        "id": "moved",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "2/3"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=2x/3+4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-3"
+      ],
+      "y": [
+        "2",
+        "4",
+        "-2"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "-3",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "주어진 직선의 y절편이 6만큼 증가해 y=2x/3+4가 되고 (-3,2)를 지난다",
+  "accessibilityDescription": "기울기 2/3인 두 평행선 y=2x/3-2와 y=2x/3+4, 이동 뒤 직선 위 점 (-3,2)가 그려져 있다.",
+  "sourceConditions": [
+    {
+      "id": "before",
+      "condition": "이동 전 직선은 y=2x/3-2이다.",
+      "sourceQuote": "함수 $y = \\frac{2}{3}x - 2$의 그래프를 $y$",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "after",
+      "condition": "y축 방향 6만큼 이동하여 y=2x/3+4이다.",
+      "sourceQuote": "함수 $y = \\frac{2}{3}x - 2$의 그래프를 $y$",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "point",
+      "condition": "이동 후의 그래프는 (k,2)를 지난다.",
+      "sourceQuote": "함수 $y = \\frac{2}{3}x - 2$의 그래프를 $y$",
+      "mappedTo": "graphPlan.overlays.points[0]"
+    }
+  ],
+  "newVisualInformation": [
+    "수직으로 6만큼 옮긴 두 직선과 이동 뒤 점 (-3,2)를 표시한다."
+  ]
+}

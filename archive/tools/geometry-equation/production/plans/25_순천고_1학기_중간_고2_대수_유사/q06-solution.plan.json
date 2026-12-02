@@ -1,0 +1,20 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "x",
+    "rows": [
+      {"kind": "SET", "label": "밑 조건", "pieces": [{"lo": {"value": "-2", "state": "OPEN"}, "hi": {"value": "-1", "state": "OPEN"}}, {"lo": {"value": "-1", "state": "OPEN"}, "hi": null}]},
+      {"kind": "SET", "label": "진수 조건", "pieces": [{"lo": {"value": "-5", "state": "OPEN"}, "hi": {"value": "7", "state": "OPEN"}}]},
+      {"kind": "RESULT", "label": "공통 범위", "integerPoints": true}
+    ]
+  },
+  "numberLineCaption": {"text": "로그의 밑·진수 조건의 교집합"},
+  "caption": "밑 조건 x>−2 및 x≠−1과 진수 조건 −5<x<7의 공통 범위에서 정수는 0부터 6까지다.",
+  "accessibilityDescription": "수직선 세 줄에 로그의 밑 조건, 진수 양수 조건, 공통 정수해 0에서 6까지가 표시되어 있다.",
+  "sourceConditions": [
+    {"id": "base", "condition": "x+2>0, x+2≠1", "mappedTo": "numberLine.rows[0].pieces"},
+    {"id": "argument", "condition": "(x−7)(x+5)<0", "mappedTo": "numberLine.rows[1].pieces"},
+    {"id": "integer", "condition": "공통 정수 x=0,1,2,3,4,5,6", "mappedTo": "numberLine.rows[2].integerPoints"}
+  ],
+  "newVisualInformation": ["두 조건이 겹치는 구간", "정수점 일곱 개의 실제 위치"]
+}

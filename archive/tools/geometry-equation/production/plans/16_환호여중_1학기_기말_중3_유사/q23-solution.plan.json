@@ -1,0 +1,269 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "E",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "L",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "4"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "N",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "R",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "9"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "B",
+    "C",
+    "E",
+    "L",
+    "M",
+    "N",
+    "R"
+  ],
+  "hiddenPointNames": ["L", "M", "N", "R"],
+  "displaySegments": [
+    {
+      "id": "BC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "CE",
+      "refs": [
+        "C",
+        "E"
+      ]
+    },
+    {
+      "id": "BL",
+      "refs": [
+        "B",
+        "L"
+      ]
+    },
+    {
+      "id": "LM",
+      "refs": [
+        "L",
+        "M"
+      ]
+    },
+    {
+      "id": "MC",
+      "refs": [
+        "M",
+        "C"
+      ]
+    },
+    {
+      "id": "CN",
+      "refs": [
+        "C",
+        "N"
+      ]
+    },
+    {
+      "id": "NR",
+      "refs": [
+        "N",
+        "R"
+      ]
+    },
+    {
+      "id": "RE",
+      "refs": [
+        "R",
+        "E"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "dimensions": [
+      {
+        "id": "dBC",
+        "from": "B",
+        "to": "C",
+        "label": "4",
+        "value": "4",
+        "style": "CURVE",
+        "side": "BELOW"
+      },
+      {
+        "id": "dCE",
+        "from": "C",
+        "to": "E",
+        "label": "5",
+        "value": "5",
+        "style": "CURVE",
+        "side": "BELOW"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 620,
+    "height": 410
+  },
+  "figureRole": "solution",
+  "caption": "BE=9인 선분 위에서 두 정사각형의 한 변은 각각 4와 5이고 넓이 합은 16+25=41이다.",
+  "accessibilityDescription": "B C E가 일직선에 놓이고 BC=4, CE=5이다. 각 선분을 밑변으로 하는 두 정사각형의 높이도 각각 4, 5이다.",
+  "sourceQuote": "두 정사각형의 넓이의 합이 $41\\text{ cm}^2$일 때",
+  "sourceConditions": [
+    {
+      "id": "points",
+      "condition": "BE=9이고 C는 그 위에 있으며 풀이의 두 길이는 BC=4, CE=5",
+      "mappedTo": "mathPlan.nodes"
+    },
+    {
+      "id": "edges",
+      "condition": "두 정사각형이 서로 겹치지 않는 인접한 사각형",
+      "mappedTo": "displaySegments"
+    },
+    {
+      "id": "small",
+      "condition": "작은 정사각형의 변 길이는 4",
+      "mappedTo": "planeMarks.dimensions[0]"
+    },
+    {
+      "id": "large",
+      "condition": "큰 정사각형의 변 길이는 5",
+      "mappedTo": "planeMarks.dimensions[1]"
+    }
+  ],
+  "newVisualInformation": [
+    "4²+5²=41의 두 넓이를 한 평면도에서 길이와 함께 대조"
+  ]
+}

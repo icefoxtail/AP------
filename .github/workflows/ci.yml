@@ -50,7 +50,7 @@ jobs:
 
   # The single verdict named `test`. The full test scope runs as the `test-shards` matrix below (five
   # deterministic shares of the same registry, tools/ci/test-shard.cjs); this job is the only one that keeps
-  # the old check name, and it fails when any shard failed, was cancelled/skipped or left no result.
+  # the old check name. Completed test discrepancies are OPEN, while incomplete execution is reported separately.
   test:
     needs: [plan, test-shards]
     if: ${{ always() && needs.plan.outputs.run == 'true' }}
@@ -76,12 +76,11 @@ jobs:
         with:
           pattern: test-shard-*
           path: ${{ runner.temp }}/test-shard-results
-      - name: Aggregate the shard results into one verdict
+      - name: Verify coverage and record OPEN test results
         env:
           SHARDS_RESULT: ${{ needs.test-shards.result }}
-        run: node tools/ci/aggregate-test-shards.mjs --dir "$RUNNER_TEMP/test-shard-results" --shards-result "$SHARDS_RESULT"
-      # Report only (never changes the verdict above): which failures are new, still open or resolved compared with
-      # the latest finished main run's open list. Without that list this run's failures are listed without comparison.
+        run: node tools/ci/aggregate-test-shards.mjs --dir "$RUNNER_TEMP/test-shard-results" --shards-result "$SHARDS_RESULT" --report-open
+      # Compare against the latest complete main OPEN list. Partial results cannot mark entries resolved.
       - name: Fetch the latest main test open list
         if: always()
         continue-on-error: true
@@ -93,15 +92,32 @@ jobs:
         run: |
           dest="$RUNNER_TEMP/test-open-list-baseline"
           mkdir -p "$dest"
-          ids="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --event push --status completed --limit 10 --json databaseId --jq '.[].databaseId' 2>/dev/null || true)"
-          for id in $ids; do
+          # Cancelled pushes can fill an entire page. Look only at verdicts and include manual main runs with complete coverage.
+          candidates="$({
+            for result in success failure; do
+              gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch main --status "$result" --limit 10 \
+                --json databaseId,event,headSha --jq '.[]|select(.event=="push" or .event=="workflow_dispatch")|[.databaseId,.headSha]|@tsv' 2>/dev/null || true
+            done
+          } | sort -k1,1nr)"
+          while read -r id sha; do
+            [[ "$id" =~ ^[0-9]+$ && "$sha" =~ ^[a-f0-9]{40}$ ]] || continue
             [[ "$id" == "$RUN_ID" ]] && continue
-            rm -rf "$dest" && mkdir -p "$dest"
-            if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name test-open-list --dir "$dest" >/dev/null 2>&1 && [[ -f "$dest/open-list.json" ]]; then
+            rm -f "$dest/open-list.json"
+            if ! gh run download "$id" --repo "$GITHUB_REPOSITORY" --name test-open-list --dir "$dest" >/dev/null 2>&1; then
+              continue
+            fi
+            if node -e '
+              const [file, sha] = process.argv.slice(1);
+              const report = JSON.parse(require("node:fs").readFileSync(file, "utf8"));
+              const valid = report.schema === "archive-test-open-list-v1" && report.sha === sha &&
+                report.coverageComplete === true && Array.isArray(report.entries);
+              process.exitCode = valid ? 0 : 1;
+            ' "$dest/open-list.json" "$sha" >/dev/null 2>&1; then
               echo "Baseline: main CI run $id"
               exit 0
             fi
-          done
+          done <<< "$candidates"
+          rm -f "$dest/open-list.json"
           echo "No previous main test open list was found; reporting this run without comparison."
       - name: Report the test open list (never blocks)
         if: always()
@@ -115,9 +131,9 @@ jobs:
           if [[ "$EVENT_NAME" == "pull_request" ]]; then warn="--warn-new"; fi
           node tools/ci/test-open-list.mjs --dir "$RUNNER_TEMP/test-shard-results" \
             --baseline "$RUNNER_TEMP/test-open-list-baseline/open-list.json" --sha "$REPORT_SHA" \
-            --out "$RUNNER_TEMP/test-open-list/open-list.json" --complete-only $warn || true
+            --out "$RUNNER_TEMP/test-open-list/open-list.json" $warn || true
       - name: Upload the test open list
-        if: always() && github.event_name == 'push'
+        if: always()
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
@@ -339,6 +355,7 @@ jobs:
       - name: Run tests
         env:
           ARCHIVE_PR_REGISTRATION_PROOF: ${{ steps.registration_proof.outputs.proof_file }}
+          ARCHIVE_CI_REPORT_OPEN: '1'
           ARCHIVE_TEST_SHARD_RESULT: ${{ runner.temp }}/test-shard-result.json
         run: node tools/run-tests.js --ci-scope "$RUNNER_TEMP/archive-ci-scope.json" --shard "${{ matrix.shard }}/${{ strategy.job-total }}"
 

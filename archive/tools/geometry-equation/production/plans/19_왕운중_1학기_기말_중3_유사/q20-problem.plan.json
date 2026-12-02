@@ -1,0 +1,17 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "curves": [{"id": "f", "kind": "Y_OF_X", "coefficients": ["0", "0", "-2"], "domain": ["-11/5", "11/5"], "hideLabel": true}],
+    "viewport": [-3.1, 3.1, -10, 2],
+    "overlays": {"points": [{"id": "P", "x": "2", "y": "-8", "coordinates": true}]}
+  },
+  "caption": "원점이 꼭짓점이며 점 (2,−8)을 지나는 위로 볼록한 포물선. 문제 그림의 함수 식은 표시하지 않는다.",
+  "accessibilityDescription": "꼭짓점이 원점인 아래로 열린 포물선으로, 오른쪽 가지 위에 x좌표 2, y좌표 −8의 점이 표시되어 있다.",
+  "sourceQuote": "다음 이차함수 그래프의 식은? [4점]",
+  "sourceConditions": [
+    {"id": "inferred-source", "condition": "현행 JS의 문제 그림이 누락되었으며 기존 레거시 계획과 현행 해설에 (2,−8)이 일치함. 원본 그래프 복원안이고 아직 운영 미연결", "mappedTo": ["graphPlan.curves[0].coefficients", "graphPlan.overlays.points[0]"]},
+    {"id": "unknown-equation", "condition": "문제에 함수의 계수나 선택지 답을 도해 라벨로 쓰지 않음", "mappedTo": ["graphPlan.curves[0].hideLabel", "caption"]}
+  ],
+  "newVisualInformation": ["레거시 계획·현행 해설에 일치하는 그래프의 방향과 점 (2,−8)을 실제 눈금 위에 복원한다."]
+}

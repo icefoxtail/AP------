@@ -1,0 +1,41 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "MAPPING",
+    "columns": [
+      { "id": "X", "name": "X", "elements": ["1", "2", "3", "4"] },
+      { "id": "Y", "name": "X", "elements": ["1", "2", "3", "4"] }
+    ],
+    "arrows": [
+      { "from": { "column": 0, "element": 0 }, "to": { "column": 1, "element": 0 } },
+      { "from": { "column": 0, "element": 1 }, "to": { "column": 1, "element": 2 } },
+      { "from": { "column": 0, "element": 2 }, "to": { "column": 1, "element": 3 } },
+      { "from": { "column": 0, "element": 3 }, "to": { "column": 1, "element": 1 } }
+    ],
+    "arrowGroups": [{ "name": "g", "from": "X", "to": "Y", "color": "BLUE" }],
+    "highlight": { "arrows": [1, 2, 3] }
+  },
+  "caption": "a=−1에서 역함수 g는 1을 고정하고 2↦3↦4↦2로 세 수를 순환한다. 따라서 g³은 항등함수이고 2020=3×673+1이어서 g²⁰²⁰=g이다.",
+  "accessibilityDescription": "X에서 X로 가는 대응도에서 1은 1로, 2는 3으로, 3은 4로, 4는 2로 향한다. 뒤 세 화살표가 3주기 순환을 이룬다.",
+  "sourceConditions": [
+    {
+      "id": "s1",
+      "condition": "f(1)=1, f(2)=4, a=−1에서 역함수 g의 정의역과 공역은 모두 X={1,2,3,4}이다.",
+      "mappedTo": ["diagram.columns[0].elements", "diagram.columns[1].elements"]
+    },
+    {
+      "id": "s2",
+      "condition": "g(1)=1, g(2)=3, g(3)=4, g(4)=2이다.",
+      "mappedTo": ["diagram.arrows[0]", "diagram.arrows[1]", "diagram.arrows[2]", "diagram.arrows[3]"]
+    },
+    {
+      "id": "s3",
+      "condition": "2→3→4→2의 순환은 길이 3이고 2020≡1(mod 3)이다.",
+      "mappedTo": ["diagram.highlight.arrows", "diagram.arrows[1]", "diagram.arrows[2]", "diagram.arrows[3]"]
+    }
+  ],
+  "newVisualInformation": [
+    "1의 고정 화살표와 서로 다른 2·3·4의 순환 화살표를 시각적으로 구별한다.",
+    "세 순환 화살표를 함께 강조해 세 번 합성하면 시작 원소로 돌아온다는 근거를 보여 준다."
+  ]
+}

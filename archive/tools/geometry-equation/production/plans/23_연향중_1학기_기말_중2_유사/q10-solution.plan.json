@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      4,
+      -5,
+      6
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "5/2",
+          "-3/2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=-3x/2+5/2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "7/4",
+          "-3/2"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=-3x/2+7/4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "5/2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "7/4",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "기울기는 같고 절편은 다른 평행선",
+  "accessibilityDescription": "a=-6일 때 두 직선의 기울기는 -3/2로 같고 y절편은 5/2와 7/4로 달라 만나지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "first",
+      "condition": "첫째 직선",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "$3x+2y-5=0$에서 $y = -\\dfrac{3}{2}x "
+    },
+    {
+      "id": "parallel",
+      "condition": "같은 기울기와 다른 y절편",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points"
+      ],
+      "sourceQuote": "두 직선의 교점이 존재하지 않으려면 기울기가 같고 $y$절편이"
+    }
+  ],
+  "newVisualInformation": [
+    "교점이 없는 경우의 두 절편과 평행 관계를 확인한다."
+  ]
+}

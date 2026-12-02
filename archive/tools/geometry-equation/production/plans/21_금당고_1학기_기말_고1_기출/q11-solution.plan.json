@@ -1,0 +1,40 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "가능한 상자 수",
+        "color": "BLUE",
+        "pieces": [
+          {
+            "lo": { "value": "9", "state": "CLOSED" },
+            "hi": { "value": "14", "state": "OPEN" }
+          }
+        ],
+        "integerPoints": true
+      }
+    ]
+  },
+  "numberLineCaption": {
+    "text": "상자 수는 9부터 13까지"
+  },
+  "caption": "9a+6개의 복숭아를 11개씩 상자에 담고 빈 상자 하나를 남기는 조건은 9≤a<14이다. 가능한 정수 상자 수는 9부터 13까지 다섯 개이다.",
+  "accessibilityDescription": "상자 수 a의 가능한 구간 9 이상 14 미만을 수직선에 표시한다. 9는 닫힌 점이고 14는 열린 점이며 안쪽 정수 9, 10, 11, 12, 13이 표시된다.",
+  "sourceConditions": [
+    {
+      "id": "unused-box",
+      "condition": "복숭아 총수는 9a+6, 11개씩 채울 때 빈 상자 한 개: 11(a-2)<9a+6≤11(a-1)",
+      "mappedTo": "numberLine.rows[0].pieces"
+    },
+    {
+      "id": "integer-boxes",
+      "condition": "가능한 상자 개수는 자연수 a=9,10,11,12,13이다.",
+      "mappedTo": "numberLine.rows[0].integerPoints"
+    }
+  ],
+  "newVisualInformation": [
+    "9는 포함하고 14는 제외하는 경계와 가능한 정수 다섯 개를 같은 수직선에 직접 그린다."
+  ]
+}

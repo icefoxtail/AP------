@@ -667,7 +667,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-072",
     "sourceQid": 14,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q14-solution.svg",
+    "solutionImageAlt": "평행사변형에서 BC의 중점 M, AM과 DC 연장선의 교점 E를 표시한다. 주어진 삼각형 DME 넓이는 24이고, 같은 길이와 평행 관계로 사각형 ABMD 넓이 36을 설명한다.",
+    "solutionImageCaption": "중점과 합동을 이용한 사각형 ABMD의 넓이 36제곱센티미터",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -1039,7 +1044,12 @@ window.questionBank = [
     "integrationPattern": "NONE",
     "rpmPrimaryRecordId": "M2-RPM-060",
     "sourceQid": 22,
-    "variationType": "NUMERIC"
+    "variationType": "NUMERIC",
+    "solutionImage": "assets/images/24_왕운중_2학기_중간_중2_유사/q22-solution.svg",
+    "solutionImageAlt": "내심 I를 지나는 DE는 BC와 평행하다. DB=DI, EC=EI이므로 위 작은 삼각형의 둘레 22는 AB와 AC의 합이며, 큰 삼각형 둘레 31과의 차인 BC는 9센티미터이다.",
+    "solutionImageCaption": "내심을 지나는 평행선과 같은 길이로 구한 BC 9센티미터",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/24_왕운중_2학기_중간_중2_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

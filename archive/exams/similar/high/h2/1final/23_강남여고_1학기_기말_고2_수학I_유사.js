@@ -880,7 +880,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/23_강남여고_1학기_기말_고2_수학I_유사/q20-problem.svg",
+    "imageAlt": "정사각형 단위격자에서 A0부터 A3까지 오른쪽으로 1씩 이동하고 C는 A0의 위쪽으로 2 떨어져 있다. C와 A3를 잇고 삼각형 A0 A3 C의 윤곽을 강조하였다.",
+    "imageCaption": "n=3인 대표 정사각형 격자에서 A₀,A₁,A₂,A₃가 간격 1로 일직선이고 C는 A₀에서 수직거리 2에 있다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_기말_고2_수학I_유사/q20-problem.plan.json"
   },
   {
     "id": 21,
@@ -928,7 +933,12 @@ window.questionBank = [
     "solutionImage": "assets/images/23_강남여고_1학기_기말_고2_수학I_유사/q21-solution.svg",
     "solutionImageAlt": "해설 그림: 삼각형 ABC의 외접원에서 OM이 BC에 수직이고 길이가 2이다. 해설에서 계산한 반지름 OB=6, 현 BC=8루트2를 실제 선분에 표시했다.",
     "solutionImageCaption": "해설축: 현 BC와 중심 O 사이 거리 OM=2, cos A=1/3으로 얻은 외접원 반지름 6과 현 BC=8√2를 표시한다.",
-    "solutionImageSize": "full"
+    "solutionImageSize": "full",
+    "image": "assets/images/23_강남여고_1학기_기말_고2_수학I_유사/q21-problem.svg",
+    "imageAlt": "원에 내접한 삼각형 ABC와 외접원의 중심 O, 선분 BC의 수선 발 M을 표시한다. 선분 OM은 길이 2이고 각 BAC의 코사인은 1/3이며 sin B 대 sin C는 2 대 3으로 주어져 있다.",
+    "imageCaption": "삼각형 ABC의 외접원 중심 O에서 BC에 내린 수선의 발 M까지 거리는 2이며 cos∠BAC=1/3이다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_기말_고2_수학I_유사/q21-problem.plan.json"
   },
   {
     "id": 22,

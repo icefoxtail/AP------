@@ -1,0 +1,41 @@
+{
+  "capability": "solid-figure-v1",
+  "solids": [
+    {
+      "id": "s1",
+      "kind": "PYRAMID",
+      "base": {
+        "kind": "REGULAR",
+        "n": 5,
+        "side": 4
+      },
+      "height": 6,
+      "names": "......"
+    }
+  ],
+  "solidCaption": {
+    "text": "정오각뿔"
+  },
+  "caption": "오각형 밑면 하나와 다섯 삼각형 옆면을 갖는 정오각뿔의 회전 구조를 보여 주는 문제 그림이다.",
+  "accessibilityDescription": "밑면은 정오각형, 옆면은 서로 변을 공유하는 다섯 삼각형인 정오각뿔이다. 실제 색칠 방식과 답은 표시하지 않는다.",
+  "sourceQuote": "그림과 같이 정오각뿔의 각 면에 서로 다른 5가지 색을 전부 또는 일부를 사용하여 색칠하려고 한다.",
+  "sourceConditions": [
+    {
+      "id": "five-faces",
+      "condition": "정오각뿔의 이웃한 다섯 옆면은 같은 꼭짓점을 공유하고 차례로 접함",
+      "mappedTo": "solids[0].base.n"
+    },
+    {
+      "id": "pyramid",
+      "condition": "정오각뿔의 밑면은 정오각형이고 위에 꼭대기가 있음",
+      "mappedTo": [
+        "solids[0].kind",
+        "solids[0].base.kind"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정오각형 밑면·다섯 삼각형 옆면의 맞닿은 구조",
+    "선택 색깔이나 해설의 가짓수를 문제 그림에 미리 표시하지 않음"
+  ]
+}

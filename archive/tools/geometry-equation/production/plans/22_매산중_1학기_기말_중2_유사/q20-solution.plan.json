@@ -1,0 +1,140 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      19,
+      -5,
+      65
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "36",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "18"
+        ],
+        "label": "y=36-2x",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "60",
+          "-5"
+        ],
+        "domain": [
+          "0",
+          "12"
+        ],
+        "label": "y=60-5x",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "4",
+        "16"
+      ],
+      "y": [
+        "10",
+        "30",
+        "40",
+        "50"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "36",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "60",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "8",
+          "y": "20",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "18",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "E",
+          "x": "12",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "C",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 3,
+      "y": 1
+    }
+  },
+  "caption": "두 물통의 물 감소와 공통 잔량",
+  "accessibilityDescription": "x는 물을 빼기 시작한 뒤 분, y는 물의 양(L)이다. 물을 빼는 동안 두 직선은 (8,20)에서 만나고 각각 18분,12분에 잔량 0이 된다.",
+  "sourceConditions": [
+    {
+      "id": "A",
+      "condition": "물통 A의 감소율과 소진",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[3]"
+      ],
+      "sourceQuote": "물통 $\\text{A}$는 $1$분마다 $\\dfrac{36}{"
+    },
+    {
+      "id": "B",
+      "condition": "물통 B의 감소율과 소진",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[4]"
+      ],
+      "sourceQuote": "물통 $\\text{B}$는 $1$분마다 $\\dfrac{60}{"
+    },
+    {
+      "id": "same",
+      "condition": "공통 잔량의 교점",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.guides[0]"
+      ],
+      "sourceQuote": "남은 물의 양이 같아질 때는 $36-2x = 60-5x$  \n"
+    }
+  ],
+  "newVisualInformation": [
+    "물 빼기 진행 중의 교점과 각 물통의 종료 시각을 표시한다."
+  ]
+}

@@ -1030,7 +1030,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": 22,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2final/17_팔마중_2학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2final/17_팔마중_2학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/17_팔마중_2학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "원의 중심 O에서 변 BC의 접점 E와 변 AB의 접점 F에 수선을 내려 정사각형 BEOF를 이룬다. BE와 OE는 각각 6센티미터이다.",
+    "solutionImageCaption": "접선 길이로 BE를 구하고 직각 꼭짓점 B에서 생긴 정사각형 BEOF의 한 변을 반지름으로 읽는다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/17_팔마중_2학기_기말_중3_유사/q22-solution.plan.json"
   },
   {
     "id": 23,

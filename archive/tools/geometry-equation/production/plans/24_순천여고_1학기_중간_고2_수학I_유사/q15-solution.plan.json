@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      6,
+      -2,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LOGARITHMIC",
+        "base": "2",
+        "coefficients": [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        "domain": [
+          "1/16",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "LOGARITHMIC",
+        "base": "4",
+        "coefficients": [
+          "1",
+          "1",
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-1",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "2"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "P",
+          "x": "2",
+          "y": "1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "pointNames": {
+    "P": "P"
+  },
+  "caption": "y=log₂x와 y=log₄(x+2)의 교점은 (2,1)이며, x가 2보다 작은 쪽과 큰 쪽에서 두 곡선의 높이 관계가 바뀌어 보기 ㄱ·ㄴ·ㄷ을 확인한다.",
+  "accessibilityDescription": "푸른 로그함수와 주황 로그함수가 (2,1)에서 교차하며 좌우에서 높이 순서가 달라진다.",
+  "sourceQuote": "두 함수 $y = \\log_2 x$, $y = \\log_4(x + 2)$",
+  "sourceConditions": [
+    {
+      "id": "f",
+      "condition": "첫 곡선 y=log₂x, x>0",
+      "mappedTo": [
+        "graphPlan.curves[0]"
+      ]
+    },
+    {
+      "id": "g",
+      "condition": "둘째 곡선 y=log₄(x+2), x>−2",
+      "mappedTo": [
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "intersection",
+      "condition": "두 로그를 같은 밑으로 바꾸면 x²=x+2, 양수 해 x=2,y=1",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 로그곡선의 정확한 교점 (2,1)",
+    "교점 좌우의 함수값 대소 변화"
+  ]
+}

@@ -462,7 +462,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 10,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번의 구하려는 길이와 선분을 작도한다.",
+    "solutionImageCaption": "두 정사각형의 한 변 19 cm와 7 cm",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -644,7 +649,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 14,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "14번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "14번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -689,7 +699,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 15,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "15번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "15번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q15-solution.plan.json"
   },
   {
     "id": 16,
@@ -784,7 +799,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 17,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "17번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "17번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -878,7 +898,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 19,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "19번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "19번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -1005,7 +1030,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-037",
     "sourceQid": 22,
     "variationType": "SHAPE_NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "점 A, M, B가 한 직선 위에 순서대로 놓이고 전체 선분 AB가 AM과 MB로 나뉜다. 왼쪽 부분 AM에는 2 cm, 오른쪽 부분 MB에는 x cm가 표시된다.",
+    "solutionImageCaption": "한 직선 위의 A−M−B 선분을 M에서 나누고, AM=2 cm와 MB=x cm를 표시한 비례 구조를 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q22-solution-reviewed.plan.json"
   },
   {
     "id": 23,
@@ -1044,7 +1074,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 23,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "23번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "23번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q23-solution.plan.json"
   },
   {
     "id": 24,
@@ -1086,6 +1121,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-043",
     "sourceQid": 24,
     "variationType": "NUMERIC",
-    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/1final/25_왕운중_1학기_기말_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/25_왕운중_1학기_기말_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "24번의 포물선 위 꼭짓점 및 지정된 점을 확인한다.",
+    "solutionImageCaption": "24번의 포물선과 주어진 점의 관계",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_왕운중_1학기_기말_중3_유사/q24-solution.plan.json"
   }
 ];

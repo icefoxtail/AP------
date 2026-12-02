@@ -1,0 +1,37 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "k",
+    "rows": [
+      {
+        "kind": "SET",
+        "label": "D≤0",
+        "pieces": [
+          {
+            "lo": { "value": "-3", "state": "CLOSED" },
+            "hi": { "value": "1", "state": "CLOSED" }
+          }
+        ]
+      }
+    ]
+  },
+  "numberLineCaption": { "text": "판별식이 0 이하인 매개변수 구간" },
+  "caption": "모든 실수 x에서 x²−2kx−2k+3≥0일 조건은 D=4(k+3)(k−1)≤0이므로 −3≤k≤1이다.",
+  "accessibilityDescription": "매개변수 k의 수직선에서 마이너스 삼부터 일까지의 닫힌 구간을 표시하여 판별식이 영 이하인 범위를 나타낸다.",
+  "sourceConditions": [
+    {
+      "id": "negated-statement",
+      "condition": "‘어떤 x에서 이차식이 음수’의 부정은 ‘모든 x에서 이차식이 0 이상’이다.",
+      "mappedTo": ["numberLine.rows[0].kind"]
+    },
+    {
+      "id": "discriminant",
+      "condition": "최고차항 계수가 양수인 이차식의 판별식 D=4(k+3)(k−1)≤0에서 경계가 k=-3, 1이고 둘 다 포함된다.",
+      "mappedTo": ["numberLine.rows[0].pieces[0].lo", "numberLine.rows[0].pieces[0].hi"]
+    }
+  ],
+  "newVisualInformation": [
+    "판별식이 영인 두 경계 k=-3과 k=1을 닫힌 점으로 나타낸다.",
+    "두 경계 사이만 모든 실수 x에서 이차식이 음수가 되지 않는다는 것을 수직선 구간으로 보여 준다."
+  ]
+}

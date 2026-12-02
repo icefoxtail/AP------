@@ -1,0 +1,67 @@
+{
+  "capability": "trigonometric-spike-v1",
+  "graphPlan": {
+    "family": "trigonometric",
+    "function": "SIN",
+    "coefficients": [
+      "1",
+      "1",
+      "0"
+    ],
+    "phasePi": "0",
+    "sourceDomain": {
+      "kind": "INTERVAL_PI",
+      "rangePi": [
+        "0",
+        "2"
+      ],
+      "states": [
+        "CLOSED",
+        "OPEN"
+      ]
+    },
+    "referenceLines": [
+      {
+        "id": "h",
+        "y": "sqrt(3)/2",
+        "intersectionCount": 2,
+        "intersectionMarker": "OPEN"
+      }
+    ],
+    "axisTickPi": true,
+    "axisTickValues": {
+      "x": [
+        "1/3",
+        "2/3"
+      ],
+      "y": [
+        "1"
+      ]
+    },
+    "displaySize": "full"
+  },
+  "sourceQuote": "$0 \\le x < 2\\pi$일 때, 부등식",
+  "caption": "0≤x<2π에서 sin x가 √3/2보다 큰 구간은 π/3과 2π/3 사이이며, 두 교점은 포함되지 않는다.",
+  "accessibilityDescription": "0부터 2π 직전까지의 사인 곡선과 높이 √3/2인 수평선이 π/3과 2π/3에서 만난다. 두 교점은 열린 원으로 표시되고 그 사이에서만 곡선이 위에 있다.",
+  "sourceConditions": [
+    {
+      "id": "range",
+      "condition": "0≤x<2π",
+      "mappedTo": [
+        "graphPlan.sourceDomain"
+      ]
+    },
+    {
+      "id": "inequality",
+      "condition": "sin x>√3/2",
+      "mappedTo": [
+        "graphPlan.function",
+        "graphPlan.referenceLines",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "해설에서 엄격부등식의 경계인 두 교점을 열린 원으로 나타내고 사인 곡선이 기준선 위에 있는 구간을 눈금 π/3, 2π/3으로 연결한다."
+  ]
+}

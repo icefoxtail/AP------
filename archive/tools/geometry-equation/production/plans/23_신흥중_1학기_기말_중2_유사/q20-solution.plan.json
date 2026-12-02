@@ -1,0 +1,100 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      17,
+      -5,
+      110
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "10",
+          "6"
+        ],
+        "domain": [
+          "0",
+          "15"
+        ],
+        "label": "y=6x+10",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "10",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "22",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "T",
+          "x": "15",
+          "y": "100",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "lines": [
+        {
+          "id": "boil",
+          "slope": "0",
+          "intercept": "100",
+          "style": "DASHED",
+          "label": "y=100"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 6,
+      "y": 1
+    },
+    "axisTitles": {
+      "x": "시간(분)",
+      "y": "온도(°C)"
+    }
+  },
+  "caption": "100도에 도달하는 시간 15분",
+  "accessibilityDescription": "초기 10도에서 분당 6도씩 증가하고 15분에 100도에 도달한다. 끓기 시작한 뒤는 그리지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "rate",
+      "condition": "초기 온도와 증가율",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ],
+      "sourceQuote": "2$분마다 $12^\\circ\\mathrm{C}$씩 일정하게 올라갔"
+    },
+    {
+      "id": "target",
+      "condition": "100도에 도달하는 시간",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.lines[0]"
+      ],
+      "sourceQuote": "물은 $100^\\circ\\mathrm{C}$에서 끓는데, 이 물이"
+    }
+  ],
+  "newVisualInformation": [
+    "초기 온도, 관측값, 목표온도의 교점을 표시한다."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "variable": "a",
+    "rows": [
+      {
+        "kind": "SET",
+        "pieces": [
+          {
+            "lo": {
+              "value": "7",
+              "state": "CLOSED"
+            },
+            "hi": {
+              "value": "15/2",
+              "state": "OPEN"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "caption": "a는 7을 포함하고 15/2는 포함하지 않는다.",
+  "accessibilityDescription": "a는 7을 포함하고 15/2는 포함하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "매개변수 범위",
+      "mappedTo": "numberLine.rows[0]",
+      "sourceQuote": "$14 \\le 2a < 15 \\implies 7 \\le a < \\df"
+    }
+  ],
+  "newVisualInformation": [
+    "a는 7을 포함하고 15/2는 포함하지 않는다."
+  ]
+}

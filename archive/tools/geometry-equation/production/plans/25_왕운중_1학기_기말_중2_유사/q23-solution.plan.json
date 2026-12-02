@@ -1,0 +1,94 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      6,
+      -6,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x+2",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "9",
+          "-3"
+        ],
+        "domain": [
+          "-1",
+          "5"
+        ],
+        "label": "y=-3x+9",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "9",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "평행한 두 직선과 구하는 직선의 x절편 3",
+  "accessibilityDescription": "기울기 -3이 같은 두 직선 중 x절편이 3인 직선의 y절편은 9이다.",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "주어진 직선",
+      "sourceQuote": "일차함수 $y = -3x + 2$의 그래프와 평행하고, $x$절편",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "target",
+      "condition": "평행하고 x절편 3인 직선",
+      "sourceQuote": "x$절편이 $3$인 직선을 그래프로 하는 일차함수의 식을 구하는 ",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.points[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "평행한 두 직선의 서로 다른 절편을 표시한다."
+  ]
+}

@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { importApmsWorker } from './helpers/import-apms-worker-for-node.mjs';
 
 // C-2: buildReportExamCohortStats의 cohort identity/grade semantics와
 // report_exam_cohort_stats batching contract를 mock D1으로 검증한다.
 
-const { buildReportExamCohortStats } = await import('../apmath/worker-backup/worker/index.js');
+const { buildReportExamCohortStats } = await importApmsWorker();
 
 function makeMockD1(cohortResults, wrongResults = []) {
   const prepared = [];

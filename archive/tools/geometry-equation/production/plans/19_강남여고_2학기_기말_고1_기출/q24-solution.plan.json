@@ -1,0 +1,58 @@
+{
+  "capability": "set-diagram-figure-v1",
+  "diagram": {
+    "kind": "VENN",
+    "sets": [
+      {
+        "id": "A"
+      },
+      {
+        "id": "B"
+      }
+    ],
+    "universe": {
+      "name": "U",
+      "count": "50",
+      "countUnit": "개"
+    },
+    "elements": [
+      {
+        "text": "12개",
+        "in": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "text": "5개",
+        "in": []
+      }
+    ],
+    "shade": "(A-B)∪(B-A)"
+  },
+  "caption": "전체 50개 중 교집합 12개와 두 집합 밖 5개를 제외한 색칠 영역은 50-12-5=33개이다.",
+  "accessibilityDescription": "전체집합 안의 두 원 A와 B에서 교집합과 두 원 바깥은 색칠하지 않고, 각각 한 원에만 속한 두 영역을 색칠한다.",
+  "sourceConditions": [
+    {
+      "id": "source",
+      "condition": "$n(U)=50$, $n(A\\cap B)=12$",
+      "mappedTo": [
+        "diagram.universe",
+        "diagram.elements[0]"
+      ]
+    },
+    {
+      "id": "outside",
+      "condition": "두 집합에 모두 속하지 않는 원소는 5개",
+      "mappedTo": "diagram.elements[1]"
+    },
+    {
+      "id": "xor",
+      "condition": "A 또는 B 중 한 집합에만 속한 영역",
+      "mappedTo": "diagram.shade"
+    }
+  ],
+  "newVisualInformation": [
+    "교집합과 전체집합 바깥 부분을 제외하고 대칭차 두 영역만 색칠하여 중복과 누락을 막는다."
+  ]
+}

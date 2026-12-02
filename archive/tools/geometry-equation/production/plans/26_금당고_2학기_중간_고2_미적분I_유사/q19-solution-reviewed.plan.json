@@ -1,0 +1,88 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "axisTickValues": {
+      "x": [
+        "1",
+        "4",
+        "7"
+      ],
+      "y": [
+        "9"
+      ]
+    },
+    "functionName": "g",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "1",
+          "-2",
+          "1"
+        ]
+      },
+      {
+        "coefficients": [
+          "49",
+          "-14",
+          "1"
+        ]
+      }
+    ],
+    "breakpoints": [
+      {
+        "x": "4",
+        "y": "9"
+      }
+    ],
+    "requiredPoints": [
+      {
+        "id": "A",
+        "x": 1,
+        "y": 0
+      },
+      {
+        "id": "B",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "id": "T",
+        "x": 4,
+        "y": 9
+      }
+    ],
+    "outerArms": "FRAME_EDGE"
+  },
+  "caption": "조건을 만족하는 대표적인 경우 k=1, a=6에서 g(x)는 x=4에서 이어지는 두 포물선이고 x축과 x=1, x=7에서 만난다.",
+  "accessibilityDescription": "왼쪽 포물선은 (1,0)에서 x축에 닿은 뒤 (4,9)까지 올라가고, 그 점에서 이어지는 오른쪽 포물선은 (7,0)에서 x축에 닿은 뒤 다시 올라간다.",
+  "newVisualInformation": [
+    "두 구간의 함수가 x=4에서 연속이라는 연결",
+    "서로 다른 x절편 k와 k+a의 구분",
+    "불필요한 포물선 내부 채움 없음",
+    "k=1, a=6의 실현 가능한 조건 예시"
+  ],
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x<=4인 구간은 f(x)=(x-k)^2, x>4에서는 k f(x-a)이다.",
+      "mappedTo": "graphPlan.pieces"
+    },
+    {
+      "id": "c2",
+      "condition": "x=4의 양쪽 극한이 일치하고 x축과 서로 다른 두 점에서 만난다.",
+      "mappedTo": [
+        "graphPlan.pieces",
+        "graphPlan.requiredPoints"
+      ]
+    },
+    {
+      "id": "c3",
+      "condition": "대표값 k=1, a=6은 0<k<4, a+k>4를 만족한다.",
+      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+    }
+  ]
+}

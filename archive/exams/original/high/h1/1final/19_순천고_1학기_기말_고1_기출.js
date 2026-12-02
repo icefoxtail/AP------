@@ -540,7 +540,12 @@ window.questionBank = [
     "rpmL4": "교점",
     "rpmEvidenceDebt": null,
     "layoutTag": "grid",
-    "wide": false
+    "wide": false,
+    "solutionImage": "assets/images/19_순천고_1학기_기말_고1_기출/q9-solution.svg",
+    "solutionImageAlt": "파란 수직선은 교점의 x좌표가 음수가 되는 매개변수 구간, 주황 수직선은 y좌표가 음수가 되는 두 열린 구간을 나타낸다. 마지막 줄은 마이너스 사분의 오에서 마이너스 이분의 일 사이의 열린 공통 구간이다.",
+    "solutionImageCaption": "두 직선의 교점이 제3사분면에 있으려면 x<0과 y<0이 동시에 성립한다. m의 범위는 -5/4<m<-1/2이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/19_순천고_1학기_기말_고1_기출/q09-solution.plan.json"
   },
   {
     "id": 10,

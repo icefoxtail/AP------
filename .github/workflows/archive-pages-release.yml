@@ -107,16 +107,25 @@ jobs:
           }
           NODE
 
-      - name: Materialize only untracked package shards from the registered catalog
+      - name: Prepare package input from the registered catalog or source leaves
         id: package_shards
         if: steps.registered.outputs.publishable == 'true'
-        timeout-minutes: 5
-        run: node archive/tools/build-archive2-catalog.mjs --package-only
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          if [[ ! -f archive/data/archive2-registration-leaves/index.json ]]; then
+            node archive/tools/build-archive2-catalog.mjs --package-only
+            printf 'root=%s\n' "$GITHUB_WORKSPACE" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node tools/ci/archive-pages-registration-projection.mjs prepare-worktree \
+            "$REGISTERED_MAIN_SHA" "$RELEASE_EVIDENCE_DIR/registration-projection.json"
 
       - name: Compare effective package and external dependency content with the live receipt
         id: identity
         if: steps.registered.outputs.publishable == 'true'
-        timeout-minutes: 5
+        # Full package hashing exceeded five minutes on the release runner.
+        timeout-minutes: 10
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -132,6 +141,7 @@ jobs:
         run: printf '%s\n' "$NO_OP_REASON" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Verify the explicit Pages package manifest and safeguards
+        working-directory: ${{ steps.package_shards.outputs.root }}
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
         timeout-minutes: 5
         run: node --test tests/archive-pages-site-package.test.mjs
@@ -139,6 +149,7 @@ jobs:
       - name: Verify student source visuals and exam selection contracts
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: selection_tests
+        working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 10
         continue-on-error: true
         env:
@@ -154,6 +165,7 @@ jobs:
       - name: Verify actual generated-bank lookup, preview, and print
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: chrome_generated_bank
+        working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 8
         continue-on-error: true
         env:
@@ -164,6 +176,7 @@ jobs:
       - name: Verify main-resident Geumdang source output
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: chrome_geumdang
+        working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 8
         continue-on-error: true
         env:
@@ -174,6 +187,7 @@ jobs:
       - name: Verify imported QID9 student lookup selection exam answer and solution in actual Chrome
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: chrome_qid9_student
+        working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 10
         continue-on-error: true
         env:
@@ -187,6 +201,7 @@ jobs:
       - name: Verify complete generated mock selection, preview, print, answer, and solution flow
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: mock_qa
+        working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 5
         continue-on-error: true
         env:
@@ -197,6 +212,7 @@ jobs:
       - name: Verify Archive 2.0 runtime contract
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false' && steps.identity.outputs.archive_needed != 'false'
         id: archive2_runtime
+        working-directory: ${{ steps.package_shards.outputs.root }}
         timeout-minutes: 12
         continue-on-error: true
         env:
@@ -214,11 +230,12 @@ jobs:
         timeout-minutes: 10
         env:
           RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
+          PACKAGE_ROOT: ${{ steps.package_shards.outputs.root }}
         run: |
           set -euo pipefail
           node tools/build-archive-pages-site.mjs \
-            --root "$GITHUB_WORKSPACE" \
-            --output "$GITHUB_WORKSPACE/_site" \
+            --root "$PACKAGE_ROOT" \
+            --output "$PACKAGE_ROOT/_site" \
             --report "$RELEASE_EVIDENCE_DIR/pages-site-package.json" \
             2>&1 | tee "$RELEASE_EVIDENCE_DIR/pages-site-package-build.log"
 
@@ -229,7 +246,7 @@ jobs:
         continue-on-error: true
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
-          ARCHIVE_PAGES_SITE_ROOT: ${{ github.workspace }}/_site
+          ARCHIVE_PAGES_SITE_ROOT: ${{ steps.package_shards.outputs.root }}/_site
           ARCHIVE_PAGES_BASE_PATH: /AP------/
           RELEASE_EVIDENCE_DIR: ${{ runner.temp }}/archive-pages-release-evidence
         run: |
@@ -287,14 +304,15 @@ jobs:
         run: |
           skip_ok=''
           if [[ "$ARCHIVE_NEEDED" == 'false' ]]; then
-            skip_ok='selection_tests,mock_qa,archive2_runtime'
             printf 'archive_validation=reused_matching_input_dependency_validator_digest\n' >> "$RELEASE_EVIDENCE_DIR/context.txt"
           fi
-          # Advisory = one campaign's witness checks: a failure is a warning + OPEN line, the deploy continues.
+          # Owner decision 2026-11-29: only "the site is built and opens" blocks a student release
+          # (registered tree, package, identity, build, real-Chrome open, Worker order, R2 images, snapshot guard).
+          # Everything else is advisory: a failure is a warning + OPEN line, the deploy continues.
           node tools/ci/archive-pages-release-gate.mjs \
-            --required registered,package_shards,identity,selection_tests,mock_qa,archive2_runtime,pages_build,staged_site_chrome,worker_order,image_order,snapshot_guard \
+            --required registered,package_shards,identity,pages_build,staged_site_chrome,worker_order,image_order,snapshot_guard \
             --skip-ok "$skip_ok" \
-            --advisory chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
+            --advisory selection_tests,mock_qa,archive2_runtime,chrome_generated_bank,chrome_geumdang,chrome_qid9_student \
             --evidence-file "$RELEASE_EVIDENCE_DIR/context.txt" \
             --summary-file "$GITHUB_STEP_SUMMARY"
 
@@ -322,7 +340,11 @@ jobs:
         if: steps.registered.outputs.publishable == 'true' && steps.identity.outputs.needed != 'false'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: ${{ steps.package_shards.outputs.root }}/_site
+
+      - name: Remove the isolated Pages worktree
+        if: always() && env.ARCHIVE_PAGES_PROJECTION_ROOT != ''
+        run: node tools/ci/archive-pages-registration-projection.mjs remove-worktree
 
   deploy:
     name: Deploy the verified student release

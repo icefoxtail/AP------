@@ -1,0 +1,81 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            { "kind": "integer", "value": "-3" },
+            { "kind": "integer", "value": "-13" }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "l",
+        "op": "SOURCE_LINE",
+        "inputs": [],
+        "args": {
+          "a": { "kind": "integer", "value": "3" },
+          "b": { "kind": "integer", "value": "-1" },
+          "c": { "kind": "integer", "value": "-4" }
+        },
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "circ",
+        "op": "CIRCLE_CENTER_RADIUS",
+        "inputs": ["C"],
+        "args": {
+          "radius": {
+            "kind": "expression",
+            "op": "sqrt",
+            "args": [{ "kind": "integer", "value": "5" }]
+          }
+        },
+        "outputType": "CIRCLE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": ["C"],
+  "displayLines": ["l"],
+  "displayCircles": ["circ"],
+  "displaySegments": [],
+  "coordinateCanvas": { "width": 520, "height": 380 },
+  "caption": "반사된 원의 중심 C(-3,-13)을 반사된 직선 l이 지나 원의 넓이를 둘로 나눈다.",
+  "accessibilityDescription": "반지름이 루트 5인 원의 중심 C를 직선 l이 통과한다. 직선은 원의 중심을 지나 양쪽에 같은 넓이를 남긴다.",
+  "sourceQuote": "직선이 원의 넓이를 이등분하려면 원의 중심을 지나야 한다.",
+  "sourceConditions": [
+    {
+      "id": "reflected_line",
+      "condition": "3x+y=4를 x축 대칭하면 l:3x-y=4, 곧 3x-y-4=0이다.",
+      "mappedTo": ["mathPlan.nodes[1].op", "mathPlan.nodes[1].args.a", "mathPlan.nodes[1].args.b", "mathPlan.nodes[1].args.c", "displayLines[0]"]
+    },
+    {
+      "id": "reflected_circle",
+      "condition": "원점 대칭 후 중심은 (-3,k), 반지름은 루트 5이다. 계산된 k=-13을 대입한 중심 C(-3,-13)을 원의 중심으로 둔다.",
+      "mappedTo": ["mathPlan.nodes[0].args.coordinates", "mathPlan.nodes[2].inputs", "mathPlan.nodes[2].args.radius", "displayCircles[0]"]
+    },
+    {
+      "id": "equal_area",
+      "condition": "3(-3)-(-13)-4=0이므로 원의 중심 C는 l 위에 있다. 중심을 지나는 직선은 원을 같은 넓이의 둘로 가른다.",
+      "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "displayPoints[0]", "displayLines[0]", "displayCircles[0]"]
+    }
+  ],
+  "newVisualInformation": [
+    "기존에 해설 그림이 없던 반사·넓이 이등분 문제에서 원과 직선을 실제 CIRCLE_CENTER_RADIUS 및 SOURCE_LINE으로 함께 보인다.",
+    "직선 l이 원의 중심 C를 통과하여 넓이를 이등분하는 결정적 기하 관계를 실제 교차 구조로 보인다."
+  ]
+}

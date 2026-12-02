@@ -1,4 +1,5 @@
 {
+  "sourceQuote": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathr",
   "capability": "construction-spike-v1",
   "mathPlan": {
     "schemaVersion": "construction-spike-v1",
@@ -15,8 +16,8 @@
   "caption": "AB=6, AC=5, sin∠BAC=1/3인 삼각형 ABC의 한 가능한 배치다. 구하려는 넓이는 표시하지 않았다.",
   "accessibilityDescription": "밑변 AB는 6, 기울어진 변 AC는 5이며 A에서 두 변이 이루는 각에 θ가 표시되어 있다. 세 꼭짓점이 있는 삼각형은 원문의 사인 조건을 만족한다.",
   "sourceConditions": [
-    {"id": "c1", "condition": "AB=6과 AC=5이다.", "mappedTo": ["AB", "CA", "planeMarks.dimensions"]},
-    {"id": "c2", "condition": "sin∠BAC=1/3이며 θ는 A의 끼인각이다. 예시 배치는 예각 θ를 택했다.", "mappedTo": ["aA", "A", "B", "C"]}
+    {"id": "c1", "condition": "AB=6과 AC=5이다.", "mappedTo": ["displaySegments[0]","displaySegments[2]","planeMarks.dimensions[0]","planeMarks.dimensions[1]"]},
+    {"id": "c2", "condition": "sin∠BAC=1/3이며 θ는 A의 끼인각이다. 예시 배치는 예각 θ를 택했다.", "mappedTo": ["mathPlan.nodes[0]","mathPlan.nodes[1]","mathPlan.nodes[2]","planeMarks.angles[0]"]}
   ],
   "newVisualInformation": ["두 알려진 변의 위치", "끼인각 θ와 넓이 계산의 관계"]
 }

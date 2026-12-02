@@ -1,0 +1,227 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "8"
+            },
+            {
+              "kind": "rational",
+              "numerator": "7",
+              "denominator": "2"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "rational",
+              "numerator": "21",
+              "denominator": "4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "E",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sDE",
+      "refs": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "sEF",
+      "refs": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "id": "sFD",
+      "refs": [
+        "F",
+        "D"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "segmentColors": [
+      {
+        "segments": [
+          "sAC",
+          "sDE"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "segments": [
+          "sAB",
+          "sEF"
+        ],
+        "color": "WARM"
+      },
+      {
+        "segments": [
+          "sBC",
+          "sFD"
+        ],
+        "color": "GREEN"
+      }
+    ],
+    "expressionLabels": [
+      {
+        "id": "tDE",
+        "ownerSegment": "sDE",
+        "text": "AC/2",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "tEF",
+        "ownerSegment": "sEF",
+        "text": "AB/2",
+        "labelKind": "MATH"
+      },
+      {
+        "id": "tFD",
+        "ownerSegment": "sFD",
+        "text": "BC/2",
+        "labelKind": "MATH"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "caption": "중점 연결 삼각형의 세 대응변",
+  "accessibilityDescription": "세 중점 연결선과 각각의 바깥쪽 대응변을 색으로 묶어 절반 관계를 나타낸다.",
+  "sourceQuote": "삼각형의 두 변의 중점을 연결한 선분의 길이는 나머지 변의 절반이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "세 대응변",
+      "mappedTo": "planeMarks.segmentColors",
+      "sourceQuote": "삼각형의 두 변의 중점을 연결한 선분의 길이는 나머지 변의 절반이다."
+    },
+    {
+      "id": "c2",
+      "condition": "세 변의 절반 관계",
+      "mappedTo": "planeMarks.expressionLabels",
+      "sourceQuote": "DE=\\frac12 AC$"
+    }
+  ],
+  "newVisualInformation": [
+    "세 중점 연결선과 각각의 바깥쪽 대응변을 색으로 묶어 절반 관계를 나타낸다."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "caption": "차이 다항식의 두 실근 1, 2와 중근의 위치에 따른 세 경우를 함께 비교한다.",
+  "accessibilityDescription": "h(1)=h(2)=0, h(3)=-4를 만족하는 이차식 한 개와 삼차식 두 개를 같은 좌표평면에 그렸다. x=4에서 각각 -12, -18, -24인 점을 표시한다.",
+  "sourceQuote": "방정식 $f(x)=g(x)$의 실근은 1, 2뿐이다.",
+  "sourceConditions": [
+    {
+      "id": "two-distinct-real-zeros",
+      "condition": "h=f-g는 2차 또는 3차이며 서로 다른 실근이 정확히 1과 2이다. 이차식은 두 근이 단근, 삼차식은 둘 중 하나가 중근인 두 경우뿐이다.",
+      "mappedTo": ["graphPlan.curves[0].expression", "graphPlan.curves[1].expression", "graphPlan.curves[2].expression"]
+    },
+    {
+      "id": "remainder-at-three",
+      "condition": "h(3)=f(3)-g(3)=-2-2=-4가 세 경우의 계수를 정한다. 세 식은 각각 -2(x-1)(x-2), -(x-1)^2(x-2), -2(x-1)(x-2)^2이다.",
+      "mappedTo": ["graphPlan.curves[0].expression", "graphPlan.curves[1].expression", "graphPlan.curves[2].expression", "graphPlan.overlays.points[0]"]
+    },
+    {
+      "id": "compare-at-four",
+      "condition": "x=4에서 세 경우의 h(4)는 각각 -12, -18, -24이므로 절댓값은 12, 18, 24이고 최소는 12이다.",
+      "mappedTo": ["graphPlan.overlays.points[1]", "graphPlan.overlays.points[2]", "graphPlan.overlays.points[3]", "graphPlan.axisTickValues"]
+    }
+  ],
+  "newVisualInformation": [
+    "실근 1, 2에서 곡선이 통과하는 경우와 중근으로 접하는 두 경우를 같은 좌표계에서 구별한다.",
+    "세 후보가 (3,-4)를 공유하지만 x=4에서 서로 다른 높이 -12, -18, -24를 갖는 점을 실제로 표시한다."
+  ],
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [0, 5, -26, 10],
+    "curves": [
+      {"id": "h1", "kind": "EXPRESSION", "expression": "-2*(x-1)*(x-2)", "domain": ["0", "4"], "color": "BLUE", "label": "h1"},
+      {"id": "h2", "kind": "EXPRESSION", "expression": "-(x-1)^2*(x-2)", "domain": ["0", "4"], "color": "WARM", "label": "h2"},
+      {"id": "h3", "kind": "EXPRESSION", "expression": "-2*(x-1)*(x-2)^2", "domain": ["0", "4"], "color": "GREEN", "label": "h3"}
+    ],
+    "axisTickValues": {"x": ["1", "2", "3", "4"], "y": ["-4", "-12", "-18", "-24"]},
+    "overlays": {
+      "points": [
+        {"id": "T", "x": "3", "y": "-4", "unnamed": true},
+        {"id": "P1", "x": "4", "y": "-12", "unnamed": true},
+        {"id": "P2", "x": "4", "y": "-18", "unnamed": true},
+        {"id": "P3", "x": "4", "y": "-24", "unnamed": true}
+      ]
+    }
+  }
+}

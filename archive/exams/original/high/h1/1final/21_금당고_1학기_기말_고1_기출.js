@@ -489,7 +489,12 @@ window.questionBank = [
     "legacyLevelCompatibility": "NORMAL",
     "difficultyReason": "두 포장 조건을 정수 a의 범위로 바꾼 뒤 가능한 값을 합한다.",
     "sourceOrdinal": 11,
-    "sourceMode": "SOURCE_ONLY"
+    "sourceMode": "SOURCE_ONLY",
+    "solutionImage": "assets/images/21_금당고_1학기_기말_고1_기출/q11-solution.svg",
+    "solutionImageAlt": "상자 수 a의 가능한 구간 9 이상 14 미만을 수직선에 표시한다. 9는 닫힌 점이고 14는 열린 점이며 안쪽 정수 9, 10, 11, 12, 13이 표시된다.",
+    "solutionImageCaption": "9a+6개의 복숭아를 11개씩 상자에 담고 빈 상자 하나를 남기는 조건은 9≤a<14이다. 가능한 정수 상자 수는 9부터 13까지 다섯 개이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/21_금당고_1학기_기말_고1_기출/q11-solution.plan.json"
   },
   {
     "id": 12,

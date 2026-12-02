@@ -1,0 +1,270 @@
+{
+  "capability": "composite-panels-v1",
+  "caption": "네 산점도 ㄱ, ㄴ, ㄷ, ㄹ의 분포 모양을 비교하는 보기 그림이다.",
+  "accessibilityDescription": "ㄱ, ㄴ, ㄷ, ㄹ 네 개의 산점도 패널이 2x2 격자로 배치되어 각각 양의 상관, 음의 상관, 상관 없음, 음의 상관 분포를 보인다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "보기 ㄱ~ㄹ 네 산점도 분포",
+      "mappedTo": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "네 산점도의 점 분포 방향성 제시"
+  ],
+  "panels": [
+    {
+      "caption": {
+        "text": "ㄱ"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "xRange": [
+            "0",
+            "10"
+          ],
+          "yRange": [
+            "0",
+            "10"
+          ],
+          "xStep": 2,
+          "yStep": 2,
+          "labelEvery": 2,
+          "xTitle": "x",
+          "yTitle": "y",
+          "points": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 5
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 7
+            },
+            {
+              "x": 7,
+              "y": 8
+            },
+            {
+              "x": 8,
+              "y": 7
+            },
+            {
+              "x": 9,
+              "y": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄴ"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "xRange": [
+            "0",
+            "10"
+          ],
+          "yRange": [
+            "0",
+            "10"
+          ],
+          "xStep": 2,
+          "yStep": 2,
+          "labelEvery": 2,
+          "xTitle": "x",
+          "yTitle": "y",
+          "points": [
+            {
+              "x": 1,
+              "y": 8
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 6
+            },
+            {
+              "x": 4,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 6,
+              "y": 3
+            },
+            {
+              "x": 7,
+              "y": 4
+            },
+            {
+              "x": 8,
+              "y": 2
+            },
+            {
+              "x": 9,
+              "y": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄷ"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "xRange": [
+            "0",
+            "10"
+          ],
+          "yRange": [
+            "0",
+            "10"
+          ],
+          "xStep": 2,
+          "yStep": 2,
+          "labelEvery": 2,
+          "xTitle": "x",
+          "yTitle": "y",
+          "points": [
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 9
+            },
+            {
+              "x": 3,
+              "y": 2
+            },
+            {
+              "x": 4,
+              "y": 7
+            },
+            {
+              "x": 5,
+              "y": 5
+            },
+            {
+              "x": 6,
+              "y": 1
+            },
+            {
+              "x": 7,
+              "y": 8
+            },
+            {
+              "x": 8,
+              "y": 4
+            },
+            {
+              "x": 9,
+              "y": 7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "ㄹ"
+      },
+      "plan": {
+        "capability": "stat-chart-figure-v1",
+        "chart": {
+          "kind": "SCATTER",
+          "xRange": [
+            "0",
+            "10"
+          ],
+          "yRange": [
+            "0",
+            "10"
+          ],
+          "xStep": 2,
+          "yStep": 2,
+          "labelEvery": 2,
+          "xTitle": "x",
+          "yTitle": "y",
+          "points": [
+            {
+              "x": 1,
+              "y": 9
+            },
+            {
+              "x": 2,
+              "y": 8
+            },
+            {
+              "x": 3,
+              "y": 8
+            },
+            {
+              "x": 4,
+              "y": 6
+            },
+            {
+              "x": 5,
+              "y": 4
+            },
+            {
+              "x": 6,
+              "y": 5
+            },
+            {
+              "x": 7,
+              "y": 2
+            },
+            {
+              "x": 8,
+              "y": 3
+            },
+            {
+              "x": 9,
+              "y": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -797,7 +797,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-014",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q18-problem.svg",
+    "imageAlt": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
+    "imageCaption": "첫째 곡선 f, 둘째 곡선 g, 내림 직선 l과 발문에 있는 A,B,C,D,E,O의 관계를 보여 준다. 미정 상수와 교점 좌표, 구하는 넓이의 수치는 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q18-problem.plan.json"
   },
   {
     "id": 19,
@@ -929,7 +934,12 @@ window.questionBank = [
     "integrationPattern": "",
     "rpmPrimaryRecordId": "H2-M1-RPM-016",
     "sourceQid": null,
-    "variationType": ""
+    "variationType": "",
+    "image": "assets/images/23_강남여고_1학기_중간_고2_수학I_유사/q21-problem.svg",
+    "imageAlt": "반지름의 수치가 정해지지 않은 반원의 닮음 도식이다. AB는 지름이고 PAB는 30도이며 Q와 R은 각각 AP와 AB에 내린 수선의 발이다. 구하는 길이나 값은 표시하지 않는다.",
+    "imageCaption": "반지름의 수치가 정해지지 않은 반원의 닮음 도식이다. AB는 지름이고 PAB는 30도이며 Q와 R은 각각 AP와 AB에 내린 수선의 발이다. 구하는 길이나 값은 표시하지 않는다.",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/23_강남여고_1학기_중간_고2_수학I_유사/q21-problem.plan.json"
   },
   {
     "id": 22,

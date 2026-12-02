@@ -1,0 +1,63 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-4" }, { "kind": "integer", "value": "-3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "4" }, { "kind": "integer", "value": "-3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "4" }, { "kind": "integer", "value": "3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "D", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "-4" }, { "kind": "integer", "value": "3" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "outer", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": { "kind": "integer", "value": "5" } }, "outputType": "CIRCLE", "factRole": "GIVEN" }
+    ]
+  },
+  "displayPoints": ["O", "A", "B", "C", "D"],
+  "hiddenPointNames": ["O", "A", "B", "C", "D"],
+  "hiddenPointStyle": "NONE",
+  "displayLines": [],
+  "displayCircles": ["outer"],
+  "displaySegments": [
+    { "id": "bottom", "refs": ["A", "B"] },
+    { "id": "right", "refs": ["B", "C"] },
+    { "id": "top", "refs": ["C", "D"] },
+    { "id": "left", "refs": ["D", "A"] },
+    { "id": "diameter", "refs": ["A", "C"] }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      { "id": "widthRatio", "ownerSegment": "bottom", "text": "4t" },
+      { "id": "heightRatio", "ownerSegment": "right", "text": "3t" },
+      { "id": "givenDiameter", "ownerSegment": "diameter", "text": "80" }
+    ]
+  },
+  "coordinateCanvas": { "width": 560, "height": 460 },
+  "caption": "원에 내접한 직사각형의 가로와 세로의 비가 4대 3이고 원의 지름은 80이다.",
+  "accessibilityDescription": "원 안에 네 꼭짓점이 원 위에 놓인 직사각형이 있으며 한 대각선이 원의 중심을 지나 지름을 이룬다. 가로는 4t, 세로는 3t의 비율로 표기하고 지름 80만 주어진 값으로 표시한다.",
+  "sourceQuote": "지름의 길이가 $80$인 원에 내접하는 직사각형",
+  "sourceConditions": [
+    {
+      "id": "inscribed_rectangle",
+      "condition": "원에 내접한 직사각형의 네 꼭짓점은 원 위에 놓이고 네 변이 두 쌍씩 평행하다. 실제 길이 80을 좌표계 10으로 축척한 작도 모식도다.",
+      "mappedTo": ["mathPlan.nodes[0]", "mathPlan.nodes[1]", "mathPlan.nodes[2]", "mathPlan.nodes[3]", "mathPlan.nodes[4]", "mathPlan.nodes[5]", "displayCircles[0]", "displaySegments[0]", "displaySegments[1]", "displaySegments[2]", "displaySegments[3]"]
+    },
+    {
+      "id": "ratio_four_three",
+      "condition": "가로와 세로의 비 4:3을 8:6 단위 길이의 정확한 수평·수직 변과 임의의 양수 t 표기로 나타낸다. t의 실제 값은 문제에 제시되지 않았다.",
+      "mappedTo": ["mathPlan.nodes[1].args.coordinates", "mathPlan.nodes[2].args.coordinates", "mathPlan.nodes[3].args.coordinates", "planeMarks.expressionLabels[0]", "planeMarks.expressionLabels[1]"]
+    },
+    {
+      "id": "given_diameter_no_answer",
+      "condition": "직사각형 대각선은 원의 지름과 같아 80만 표시하고 실제 가로·세로와 넓이의 계산값은 문제 그림에서 공개하지 않는다.",
+      "mappedTo": ["displaySegments[4]", "planeMarks.expressionLabels[2]", "hiddenPointNames", "caption", "accessibilityDescription"]
+    }
+  ],
+  "newVisualInformation": [
+    "문자 조건만 있던 문제에 원과 그 원에 내접한 사각형의 네 변·원 위 네 꼭짓점을 작도 필드로 보여 준다.",
+    "주어진 4:3 비율을 두 변에, 주어진 지름 80을 한 대각선에 소유 라벨로 붙이되 실제 변 길이와 넓이 정답은 보이지 않는다."
+  ]
+}

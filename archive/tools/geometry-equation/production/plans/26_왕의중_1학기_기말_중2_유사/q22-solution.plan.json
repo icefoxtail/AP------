@@ -1,0 +1,146 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      5,
+      -9,
+      11
+    ],
+    "curves": [
+      {
+        "id": "hyunwoo",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "3"
+        ],
+        "domain": [
+          "-2",
+          "5"
+        ],
+        "label": "y=3x-5",
+        "color": "BLUE"
+      },
+      {
+        "id": "yena",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-4"
+        ],
+        "domain": [
+          "-1",
+          "4"
+        ],
+        "label": "y=-4x+6",
+        "color": "WARM"
+      },
+      {
+        "id": "correct",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "3"
+        ],
+        "domain": [
+          "-3",
+          "2"
+        ],
+        "label": "y=3x+6",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "y": [
+        "-6",
+        "1",
+        "2",
+        "7"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "H1",
+          "x": "2",
+          "y": "1",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "H2",
+          "x": "4",
+          "y": "7",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "E1",
+          "x": "1",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "E2",
+          "x": "3",
+          "y": "-6",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "X",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "잘못 읽은 두 직선에서 기울기 3과 y절편 6을 회복하면 실제 직선의 x절편은 -2이다",
+  "accessibilityDescription": "현우 직선 y=3x-5, 예나 직선 y=-4x+6, 실제 직선 y=3x+6과 각 관측점 및 x절편 (-2,0)이 보인다.",
+  "sourceConditions": [
+    {
+      "id": "hyunwoo",
+      "condition": "현우가 지나는 두 점의 기울기는 3이다.",
+      "sourceQuote": "일차함수 $y = ax + b$의 그래프를 그리는데 현우는 $y",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "yena",
+      "condition": "예나가 지나는 두 점의 y절편은 6이다.",
+      "sourceQuote": "일차함수 $y = ax + b$의 그래프를 그리는데 현우는 $y",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.points[3]"
+      ]
+    },
+    {
+      "id": "correct",
+      "condition": "기울기 3, y절편 6인 실제 직선의 x절편은 -2이다.",
+      "sourceQuote": "일차함수 $y = ax + b$의 그래프를 그리는데 현우는 $y",
+      "mappedTo": [
+        "graphPlan.curves[2]",
+        "graphPlan.overlays.points[4]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "오독한 두 직선과 원래 직선을 세 가지 색으로 구별하고 네 입력점, 실제 x절편 (-2,0)을 점 필드로 표시한다."
+  ]
+}

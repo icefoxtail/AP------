@@ -591,7 +591,12 @@ window.questionBank = [
     "subUnitKey": "H22-C-06-EQUATION",
     "subUnit": "여러 가지 방정식",
     "subUnitConfidence": "category_or_cue_inferred",
-    "subUnitClassificationDepth": "complete_category"
+    "subUnitClassificationDepth": "complete_category",
+    "solutionImage": "assets/images/25_금당고_1학기_기말_고1_확인/q20-solution.svg",
+    "solutionImageAlt": "x가 1에서 3까지인 위로 열린 이차함수 y=x²−43x/15+2. x축 위에 서로 다른 두 근 P(6/5,0), Q(5/3,0)가 있고 양 끝 L(1,2/15), R(3,12/5)는 x축 위에 있다.",
+    "solutionImageCaption": "m=43/15인 예에서 x²−mx+2의 두 근 6/5, 5/3이 열린 구간 (1,3) 안에 있다. 이는 가능한 m의 한 예시이지 전체 범위의 증명은 아니다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_금당고_1학기_기말_고1_확인/q20-solution.plan.json"
   },
   {
     "id": 21,

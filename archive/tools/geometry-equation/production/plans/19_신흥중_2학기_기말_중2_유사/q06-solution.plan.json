@@ -1,0 +1,23 @@
+{
+  "capability": "number-line-figure-v1",
+  "numberLine": {
+    "axisVariable": false,
+    "rows": [{
+      "kind": "POINTS",
+      "label": "중선 AD의 비율",
+      "points": [
+        {"id": "A", "value": "0", "showValue": false},
+        {"id": "D", "value": "6", "showValue": false},
+        {"id": "M", "divides": {"from": "A", "to": "D", "ratio": ["1", "1"]}, "showValue": false},
+        {"id": "G", "divides": {"from": "A", "to": "D", "ratio": ["2", "1"]}, "showValue": false}
+      ]
+    }]
+  },
+  "caption": "중선 AD를 6등분한 상대 위치에서 AM=3, AG=4, GD=2이므로 MG:GD=1:2이다. 실제 AD의 길이를 6cm라고 정한 것이 아니다.",
+  "accessibilityDescription": "중선 AD를 여섯 같은 부분으로 정규화하여 A, 중점 M, 무게중심 G, 중점 D의 순서와 MG 대 GD의 길이 비 1대2를 비교하는 수직선이다.",
+  "sourceConditions": [
+    {"id": "midpoint", "condition": "M은 중선 AD의 중점", "mappedTo": "numberLine.rows[0].points[2].divides"},
+    {"id": "centroid", "condition": "G는 무게중심이므로 AG:GD=2:1", "mappedTo": "numberLine.rows[0].points[3].divides"}
+  ],
+  "newVisualInformation": ["같은 중선 위에서 M, G, D가 각각 3, 4, 6의 비율 위치에 놓여 MG가 GD의 절반임을 한눈에 비교한다."]
+}

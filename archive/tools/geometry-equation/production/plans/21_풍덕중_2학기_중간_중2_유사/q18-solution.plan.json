@@ -1,0 +1,278 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-4"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "14"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "D",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "10"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "M",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "N",
+        "op": "MIDPOINT",
+        "inputs": [
+          "C",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "P",
+        "op": "MIDPOINT",
+        "inputs": [
+          "B",
+          "D"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "Q",
+        "op": "MIDPOINT",
+        "inputs": [
+          "A",
+          "C"
+        ],
+        "args": {},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "M",
+    "N",
+    "P",
+    "Q"
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "id": "sMP",
+      "refs": [
+        "M",
+        "P"
+      ]
+    },
+    {
+      "id": "sPQ",
+      "refs": [
+        "P",
+        "Q"
+      ],
+      "emphasis": "BOLD"
+    },
+    {
+      "id": "sQN",
+      "refs": [
+        "Q",
+        "N"
+      ]
+    }
+  ],
+  "coordinateCanvas": {
+    "width": 680,
+    "height": 480
+  },
+  "caption": "사다리꼴의 두 대각선이 중점연결선과 만나는 위치를 절반 길이로 비교한다.",
+  "sourceQuote": "두 변 $AB$, $CD$의 중점을 각각",
+  "sourceConditions": [
+    {
+      "id": "parallel",
+      "condition": "AD는 BC에 평행",
+      "mappedTo": "displaySegments[3]"
+    },
+    {
+      "id": "ad",
+      "condition": "AD=10",
+      "mappedTo": "planeMarks.expressionLabels[0]"
+    },
+    {
+      "id": "bc",
+      "condition": "BC=18",
+      "mappedTo": "planeMarks.expressionLabels[1]"
+    },
+    {
+      "id": "m",
+      "condition": "M은 AB의 중점",
+      "mappedTo": "mathPlan.nodes[4]"
+    },
+    {
+      "id": "n",
+      "condition": "N은 CD의 중점",
+      "mappedTo": "mathPlan.nodes[5]"
+    },
+    {
+      "id": "pq",
+      "condition": "P,Q는 중점선과 두 대각선의 교점",
+      "mappedTo": "displaySegments[7]"
+    }
+  ],
+  "newVisualInformation": [
+    "MP=AD/2=5, MQ=BC/2=9인 두 중점연결정리를 한 선 MN 위에서 대조한다.",
+    "PQ=MQ-MP=4인 가운데 구간을 굵게 표시한다."
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "lAD",
+        "ownerSegment": "sDA",
+        "text": "10"
+      },
+      {
+        "id": "lBC",
+        "ownerSegment": "sBC",
+        "text": "18"
+      },
+      {
+        "id": "lMP",
+        "ownerSegment": "sMP",
+        "text": "5"
+      },
+      {
+        "id": "lPQ",
+        "ownerSegment": "sPQ",
+        "text": "4"
+      }
+    ]
+  },
+  "accessibilityDescription": "AD와 BC가 평행한 사다리꼴에서 M,N은 옆변 중점이고, 대각선 BD, AC가 중점선 MN을 각각 P,Q에서 만난다."
+}

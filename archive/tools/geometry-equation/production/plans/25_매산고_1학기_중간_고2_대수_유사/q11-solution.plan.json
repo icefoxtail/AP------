@@ -1,0 +1,13 @@
+{
+  "capability":"trigonometric-spike-v1",
+  "graphPlan":{"family":"trigonometric","function":"SIN","coefficients":["3","4","2"],"phasePi":"3/2","sourceDomain":{"kind":"ALL_REALS"},"displayWindowPi":["-1/8","9/8"],"axisTickPi":true,"axisTickValues":{"x":["1/4","1/2","3/4"],"y":["-1","2","5"]},"displayGuides":{"x":["1/4","3/4"],"y":["-1","5"]},"showOriginLabel":true,"displaySize":"full"},
+  "caption":"a=3, b=4, c=3π/2, d=2인 함수 y=3sin(4x+3π/2)+2의 중심선 높이 2, 진폭 3, 주기 π/2를 나타낸다.",
+  "accessibilityDescription":"y=2 중심선을 기준으로 진폭 3인 사인곡선이 π/2 간격으로 반복되고 두 최고점은 π/4 및 3π/4이다.",
+  "sourceQuote":"$c = \\dfrac{3\\pi}{2}$",
+  "sourceConditions":[
+    {"id":"coefficients","condition":"풀이의 a=3,b=4,c=3π/2,d=2","mappedTo":["graphPlan.coefficients","graphPlan.phasePi"]},
+    {"id":"peaks","condition":"두 인접 최고점의 가로좌표 π/4,3π/4, 높이 5","mappedTo":["graphPlan.displayGuides.x","graphPlan.axisTickValues.y"]},
+    {"id":"trough","condition":"최솟값 −1 및 중심선 높이 2","mappedTo":"graphPlan.axisTickValues.y"}
+  ],
+  "newVisualInformation":["해설의 주기 π/2와 진폭 3을 실제 극값·축 눈금으로 비교", "유사 원문 사인곡선의 정확한 위상과 중심선 높이"]
+}

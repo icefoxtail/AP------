@@ -1,0 +1,121 @@
+{
+  "capability": "composite-panels-v1",
+  "caption": "x=2에서 함수값이 정의되지 않으므로 좌우 조각을 두 패널에 분리한다. 왼쪽 조각은 −12에, 오른쪽 조각은 12에 접근하며 두 끝은 열린 점이다.",
+  "sourceConditions": [
+    {
+      "id": "left",
+      "condition": "x<2에서는 −(x²+2x+4), x→2−에서 −12, 끝은 OPEN.",
+      "mappedTo": [
+        "panels.0.plan.graphPlan.pieces",
+        "panels.0.plan.graphPlan.limitArrows",
+        "panels.0.plan.graphPlan.axisTickValues"
+      ]
+    },
+    {
+      "id": "right",
+      "condition": "x>2에서는 x²+2x+4, x→2+에서 12, 끝은 OPEN.",
+      "mappedTo": [
+        "panels.1.plan.graphPlan.pieces",
+        "panels.1.plan.graphPlan.limitArrows",
+        "panels.1.plan.graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "정의되지 않은 x=2에 가짜 함수값을 두지 않고 두 열린 끝과 일방 접근 방향을 각각 나타낸다."
+  ],
+  "sourceQuote": "에서 $\\lim_{x\\to 2+}f(x)=a$, $\\",
+  "accessibilityDescription": "x=2에서 함수값이 정의되지 않으므로 좌우 조각을 두 패널에 분리한다. 왼쪽 조각은 −12에, 오른쪽 조각은 12에 접근하며 두 끝은 열린 점이다.",
+  "panels": [
+    {
+      "caption": {
+        "text": "왼쪽 극한"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "xWindow": [
+            0,
+            4
+          ],
+          "pieces": [
+            {
+              "coefficients": [
+                "-4",
+                "-2",
+                "-1"
+              ],
+              "domain": [
+                null,
+                2
+              ],
+              "end": "OPEN"
+            }
+          ],
+          "requiredPoints": [],
+          "axisTickValues": {
+            "x": [
+              "2"
+            ],
+            "y": [
+              "-12"
+            ]
+          },
+          "limitArrows": [
+            {
+              "at": "2",
+              "side": "LEFT",
+              "toY": "-12"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": {
+        "text": "오른쪽 극한"
+      },
+      "plan": {
+        "capability": "piecewise-discontinuous-spike-v1",
+        "graphPlan": {
+          "family": "piecewise-discontinuous",
+          "xWindow": [
+            0,
+            4
+          ],
+          "pieces": [
+            {
+              "coefficients": [
+                "4",
+                "2",
+                "1"
+              ],
+              "domain": [
+                2,
+                null
+              ],
+              "start": "OPEN"
+            }
+          ],
+          "requiredPoints": [],
+          "axisTickValues": {
+            "x": [
+              "2"
+            ],
+            "y": [
+              "12"
+            ]
+          },
+          "limitArrows": [
+            {
+              "at": "2",
+              "side": "RIGHT",
+              "toY": "12"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

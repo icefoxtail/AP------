@@ -1,0 +1,57 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "NORMAL_CURVE",
+    "curves": [
+      {
+        "id": "X",
+        "mean": "45",
+        "sd": "2",
+        "label": "표본평균"
+      }
+    ],
+    "ticks": [
+      "45",
+      "48"
+    ],
+    "zAxis": true,
+    "shades": [
+      {
+        "from": "45",
+        "to": "48",
+        "color": "BLUE"
+      }
+    ],
+    "areaLabels": [
+      {
+        "shade": 0,
+        "text": "0.4332"
+      }
+    ]
+  },
+  "sourceQuote": "P(45\\le\\overline X\\le48)=0.4332$",
+  "caption": "표본평균 N(45,2²)의 평균 45에서 48까지, 표준화하면 0~1.5인 확률 영역이다.",
+  "accessibilityDescription": "표본평균 N(45,2²)의 평균 45에서 48까지, 표준화하면 0~1.5인 확률 영역이다.",
+  "newVisualInformation": [
+    "표본평균 N(45,2²)의 평균 45에서 48까지, 표준화하면 0~1.5인 확률 영역이다."
+  ],
+  "sourceConditions": [
+    {
+      "id": "q7c1",
+      "condition": "n=64, 표본평균 표준오차 σ/8=2, 모표준편차 16",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q7c2",
+      "condition": "45~48은 z=0~1.5, 면적 .4332",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades.0",
+        "chart.areaLabels.0",
+        "chart.zAxis"
+      ]
+    }
+  ]
+}

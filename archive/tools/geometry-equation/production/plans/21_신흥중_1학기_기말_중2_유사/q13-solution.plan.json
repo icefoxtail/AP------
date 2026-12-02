@@ -1,0 +1,92 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -4,
+      7
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "-1/3"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=-x/3",
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "4",
+          "-1/3"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "label": "y=-x/3+4",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "4",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "sAB",
+          "from": "A",
+          "to": "B",
+          "length": true,
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "caption": "위로 4만큼 평행이동",
+  "accessibilityDescription": "기울기 -1/3은 그대로이고 y절편만 0에서 4로 변한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "이동량",
+      "mappedTo": "graphPlan.overlays.segments",
+      "sourceQuote": "$y = ax$를 $y$축의 방향으로 $4$만큼 평행이동하면 $y = a"
+    },
+    {
+      "id": "c2",
+      "condition": "a,b의 값",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "$a = -\\dfrac{1}{3}$, $b = 4$"
+    }
+  ],
+  "newVisualInformation": [
+    "기울기 -1/3은 그대로이고 y절편만 0에서 4로 변한다."
+  ]
+}

@@ -111,6 +111,31 @@
         },
         "outputType": "CIRCLE",
         "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "lineOP",
+        "op": "LINE_THROUGH",
+        "inputs": ["O", "P"],
+        "args": {},
+        "outputType": "LINE",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "intersectionsOF",
+        "op": "INTERSECTION",
+        "inputs": ["lineOP", "k"],
+        "args": {},
+        "outputType": "POINT_SET",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "F",
+        "op": "SELECT_POINT",
+        "inputs": ["intersectionsOF"],
+        "args": {},
+        "branch": {"kind": "SIDE_OF_ORIENTED_LINE", "refs": ["P", "T"], "sign": -1},
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
       }
     ]
   },
@@ -123,8 +148,10 @@
   "displayPoints": [
     "O",
     "P",
-    "T"
+    "T",
+    "F"
   ],
+  "hiddenPointNames": ["F"],
   "displaySegments": [
     {
       "id": "sPT",
@@ -139,6 +166,10 @@
         "O",
         "P"
       ]
+    },
+    {
+      "id": "sPF",
+      "refs": ["P", "F"]
     }
   ],
   "rightAngles": [
@@ -167,6 +198,9 @@
         "tangent": "tangent"
       }
     ],
+    "dimensions": [
+      {"id": "maxDistance", "from": "O", "to": "F", "label": "d", "style": "CURVE", "factRole": "DERIVED_INTERMEDIATE"}
+    ],
     "expressionLabels": [
       {
         "id": "radius",
@@ -183,11 +217,12 @@
     "width": 600,
     "height": 440
   },
-  "caption": "대표 배치 a=5에서 접선 y=2x, 중심거리 OP, 반지름 PT=r를 구분하고 최대거리 d=OP+r를 확인한다.",
-  "accessibilityDescription": "원점 O와 중심 P를 잇는 선분 OP, 직선 y=2x에 수직인 반지름 PT 및 원이 표시되며 원점으로부터 가장 먼 점까지의 거리는 OP+r이다.",
+  "caption": "대표 배치 a=5에서 접선 y=2x, 중심거리 OP와 반지름 PT=r를 보이고, 원점에서 가장 먼 원 위의 점과 최대거리 d=OP+r를 표시한다.",
+  "accessibilityDescription": "원점 O와 중심 P, 접점 T, 원점에서 가장 먼 원 위의 점을 함께 표시한다. OP와 바깥쪽 반지름을 이은 선분의 전체 길이 d는 OP+r이다.",
+  "sourceQuote": "원점 $O$에서 원 $C_a$ 위의 점까지의 거리",
   "sourceConditions": [
-    {"id":"c1", "condition":"현행 유사 JS q20 해설: 반지름은 중심 P에서 y=2x까지의 거리이고 d=OP+r이다.", "mappedTo":["mathPlan.nodes","displayCircles","displaySegments","planeMarks"]},
+    {"id":"c1", "condition":"현행 유사 JS q20 해설: 반지름은 중심 P에서 y=2x까지의 거리이고 d=OP+r이다.", "mappedTo":["mathPlan.nodes","displayCircles","displaySegments","planeMarks.dimensions"]},
     {"id":"c2", "condition":"대표 그림 a=5에서 P=(5,6), r=4sqrt(5)/5이다. 원의 접선과 원점-중심 선분을 구분한다.", "mappedTo":["mathPlan.nodes","displayLines","displayPoints","displaySegments"]}
   ],
-  "newVisualInformation": ["원점에서 중심까지의 선분 OP와 접점 방향의 반지름 PT를 분리해 최대거리 d=OP+r 관계를 나타낸다."]
+  "newVisualInformation": ["원점과 원의 최원점을 잇는 실제 선분을 OP와 원의 바깥 반지름으로 구성하고 전체 길이 d를 치수 곡선으로 표시한다."]
 }

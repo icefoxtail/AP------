@@ -415,7 +415,7 @@ test('the slim record drops the listed columns, cuts the evidence columns, and k
   assert.ok(DROPPED_RECORD_FIELDS.includes('rawQuestionHash') && DROPPED_RECORD_FIELDS.includes('legacyLevel'));
 });
 
-// ---- the release: a shard failure never stops the student site ----------------------------------------------------------
+// ---- the release can omit optional catalog shards when no student lookup depends on them -------------------------------
 test('addCatalogShards: off without the manifest flag, skipped (with a warning) when the build fails, built on the real inputs', async () => {
   const { addCatalogShards } = await site();
   const base = (dir) => ({ root: dir, entries: [{ path: 'index.html', bytes: 10 }], totalBytes: 10, maxBytes: 1_000_000_000, sizeSummary: {} });
@@ -430,7 +430,7 @@ test('addCatalogShards: off without the manifest flag, skipped (with a warning) 
     assert.deepEqual(skipped.entries, base(empty).entries, 'the plan is unchanged: the site ships without shards');
     assert.equal(skipped.totalBytes, 10);
     assert.equal(logs.length, 1);
-    assert.match(logs[0], /^::warning title=Catalog shards skipped::/);
+    assert.match(logs[0], /^::warning title=Optional catalog shards skipped::/);
   } finally { fs.rmSync(empty, { recursive: true, force: true }); }
   const ok = await addCatalogShards(base(root), { manifest: { catalogShards: true }, log: (line) => assert.fail(`unexpected warning: ${line}`) });
   assert.equal(ok.catalogShards.status, 'BUILT');

@@ -1,0 +1,143 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      5,
+      -4,
+      4
+    ],
+    "curves": [
+      {
+        "id": "top",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-5",
+          "5"
+        ],
+        "label": "y=2",
+        "color": "BLUE"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-5/2",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "3",
+          "y": "-2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "3",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "-5/2",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "base",
+          "from": "A",
+          "to": "B",
+          "length": true
+        },
+        {
+          "id": "height",
+          "from": "B",
+          "to": "C",
+          "length": true
+        }
+      ],
+      "polygons": [
+        {
+          "id": "rect",
+          "points": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "fill": "LIGHT"
+        }
+      ],
+      "lines": [
+        {
+          "id": "left",
+          "x": "-5/2",
+          "label": "x=-5/2"
+        },
+        {
+          "id": "right",
+          "x": "3",
+          "label": "x=3"
+        },
+        {
+          "id": "bottom",
+          "slope": "0",
+          "intercept": "-2",
+          "label": "y=-2"
+        }
+      ]
+    }
+  },
+  "caption": "네 직선으로 둘러싸인 직사각형: 가로 11/2, 세로 4",
+  "accessibilityDescription": "두 세로선과 두 가로선이 이루는 직사각형의 가로와 세로 길이를 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "vertical",
+      "condition": "두 세로선",
+      "sourceQuote": "네 개의 일차방정식 $x - 3 = 0$, $2x + 5 = 0$",
+      "mappedTo": [
+        "graphPlan.overlays.lines[0]",
+        "graphPlan.overlays.lines[1]"
+      ]
+    },
+    {
+      "id": "horizontal",
+      "condition": "두 가로선",
+      "sourceQuote": "네 개의 일차방정식 $x - 3 = 0$, $2x + 5 = 0$",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.overlays.lines[2]"
+      ]
+    },
+    {
+      "id": "size",
+      "condition": "가로 11/2와 세로 4",
+      "sourceQuote": "가로의 길이는 $3 - \\left(-\\frac{5}{2}\\righ",
+      "mappedTo": [
+        "graphPlan.overlays.segments[0]",
+        "graphPlan.overlays.segments[1]",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기존 발문 도형에 없는 정리된 방정식과 두 변 길이를 명시한다."
+  ]
+}

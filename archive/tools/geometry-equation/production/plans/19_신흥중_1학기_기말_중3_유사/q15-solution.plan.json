@@ -1,0 +1,74 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-2",
+      "0",
+      "2"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -2,
+      2
+    ],
+    "viewport": [
+      -2,
+      2,
+      -3,
+      7
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": -2
+      },
+      {
+        "id": "L",
+        "x": -1,
+        "y": 0
+      },
+      {
+        "id": "R",
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        -1,
+        1
+      ],
+      "y": [
+        -2
+      ]
+    }
+  },
+  "caption": "해설: 꼭짓점 (0,-2)이고 x절편이 -1,1이므로 제4사분면도 지난다.",
+  "accessibilityDescription": "x절편과 4사분면 통과를 구분",
+  "sourceQuote": "이차함수 $y = 2x^2 - 2$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "주어진 이차함수",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "roots",
+      "condition": "-1,1인 두 x절편",
+      "mappedTo": [
+        "graphPlan.requiredPoints[1]",
+        "graphPlan.requiredPoints[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "x절편과 4사분면 통과를 구분"
+  ]
+}

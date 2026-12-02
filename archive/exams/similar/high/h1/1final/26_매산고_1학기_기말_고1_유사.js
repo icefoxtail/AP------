@@ -1067,7 +1067,11 @@ window.questionBank = [
     "sourceQid": 19,
     "variationType": "STRICT_VARIANT",
     "problemPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q19-problem.plan.json",
-    "solutionPlanRef": "archive/exams/similar/high/h1/1final/26_매산고_1학기_기말_고1_유사_plans/q19-solution.plan.json"
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_매산고_1학기_기말_고1_유사/q19-solution.plan.json",
+    "solutionImage": "assets/images/26_매산고_1학기_기말_고1_유사/q19-solution.svg",
+    "solutionImageAlt": "부등식의 끝점 포함 여부와 공통 범위·정수점을 실제 수직선에 나타낸다.",
+    "solutionImageCaption": "아래로 열린 포물선 f(t)의 영점이 −2,4이므로 양수인 구간은 −2<t<4다. t=(x−a)/2를 대입해 양 끝을 비교한다.",
+    "solutionImageSize": "full"
   },
   {
     "id": 20,

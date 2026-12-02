@@ -1,0 +1,136 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      7,
+      -10,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f1",
+        "kind": "LINE",
+        "coefficients": [
+          "2",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=2",
+        "color": "BLUE"
+      },
+      {
+        "id": "f2",
+        "kind": "LINE",
+        "coefficients": [
+          "-6",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "y=2x-6",
+        "color": "BLUE"
+      },
+      {
+        "id": "f3",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "0"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "a=0",
+        "color": "WARM"
+      },
+      {
+        "id": "f4",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "3"
+        ],
+        "label": "a=-2",
+        "color": "WARM"
+      },
+      {
+        "id": "f5",
+        "kind": "LINE",
+        "coefficients": [
+          "5",
+          "-3/4"
+        ],
+        "domain": [
+          "-2",
+          "7"
+        ],
+        "label": "a=3/4",
+        "color": "GREEN"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "2",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ]
+    }
+  },
+  "caption": "삼각형이 생기지 않는 세 가지 대안",
+  "accessibilityDescription": "파란 두 직선은 고정. 주황 두 직선은 각각 별개의 평행 사례, 초록 직선은 공통점 (4,2)을 지나는 별개 사례이다. 세 후보를 동시에 적용하지 않는다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "고정된 두 직선",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "세 직선 $y = 2$, $y = 2x - 6$, $y = -ax + 5"
+    },
+    {
+      "id": "c2",
+      "condition": "첫 평행 사례",
+      "mappedTo": "graphPlan.curves[2]",
+      "sourceQuote": "(1) $y = -ax + 5$가 $y = 2$와 평행할 때: $-a ="
+    },
+    {
+      "id": "c3",
+      "condition": "둘째 평행 사례",
+      "mappedTo": "graphPlan.curves[3]",
+      "sourceQuote": "(2) $y = -ax + 5$가 $y = 2x - 6$과 평행할 때:"
+    },
+    {
+      "id": "c4",
+      "condition": "공통 교점",
+      "mappedTo": "graphPlan.overlays.points",
+      "sourceQuote": "(3) 세 직선이 한 점에서 만날 때: $y = 2$와 $2x - y -"
+    },
+    {
+      "id": "c5",
+      "condition": "세 번째 사례",
+      "mappedTo": "graphPlan.curves[4]",
+      "sourceQuote": "$4a + 2 - 5 = 0 \\implies 4a = 3 \\implies"
+    }
+  ],
+  "newVisualInformation": [
+    "파란 두 직선은 고정. 주황 두 직선은 각각 별개의 평행 사례, 초록 직선은 공통점 (4,2)을 지나는 별개 사례이다. 세 후보를 동시에 적용하지 않는다."
+  ]
+}

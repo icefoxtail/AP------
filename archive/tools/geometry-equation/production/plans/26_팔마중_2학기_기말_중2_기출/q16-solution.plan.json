@@ -1,0 +1,165 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "A",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "-6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "5"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "C",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "6"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sAC",
+      "refs": [
+        "A",
+        "C"
+      ]
+    }
+  ],
+  "planeMarks": {
+    "expressionLabels": [
+      {
+        "id": "tAB",
+        "ownerSegment": "sAB",
+        "text": "도로 4개",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tBC",
+        "ownerSegment": "sBC",
+        "text": "도로 3개",
+        "labelKind": "TEXT"
+      },
+      {
+        "id": "tAC",
+        "ownerSegment": "sAC",
+        "text": "도로 2개",
+        "labelKind": "TEXT"
+      }
+    ],
+    "segmentColors": [
+      {
+        "segments": [
+          "sAB",
+          "sBC"
+        ],
+        "color": "BLUE"
+      },
+      {
+        "segments": [
+          "sAC"
+        ],
+        "color": "WARM"
+      }
+    ]
+  },
+  "coordinateCanvas": {
+    "width": 640,
+    "height": 520
+  },
+  "caption": "직행과 경유 도로 묶음 비교",
+  "accessibilityDescription": "개별 도로를 한 묶음으로 표시한 개략도에서 직행과 경유의 선택 수를 구분한다.",
+  "sourceQuote": "B$를 거치지 않고 $A$에서 $C$로 바로 가는 도로는 2개이다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "직행 도로 수",
+      "mappedTo": "planeMarks.expressionLabels[2]",
+      "sourceQuote": "B$를 거치지 않고 $A$에서 $C$로 바로 가는 도로는 2개이다."
+    },
+    {
+      "id": "c2",
+      "condition": "경유 도로 수",
+      "mappedTo": "planeMarks.expressionLabels",
+      "sourceQuote": "B$를 거쳐 가는 경우, $A$에서 $B$까지 4가지이고 $B$에서 $C"
+    },
+    {
+      "id": "c3",
+      "condition": "경로 묶음 구분",
+      "mappedTo": "planeMarks.segmentColors",
+      "sourceQuote": "두 경우는 겹치지 않으므로 합의 법칙을 적용한다."
+    }
+  ],
+  "newVisualInformation": [
+    "개별 도로를 한 묶음으로 표시한 개략도에서 직행과 경유의 선택 수를 구분한다."
+  ]
+}

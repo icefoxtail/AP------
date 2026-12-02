@@ -1,0 +1,35 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},
+    "nodes": [
+      {"id":"O","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"10"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+      {"id":"C","op":"POLAR_POINT","inputs":["O","B"],"args":{"length":{"kind":"integer","value":"10"},"angleDeg":{"kind":"integer","value":"40"},"turn":"CCW"},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"Q","op":"TRANSLATE_POINT","inputs":["B"],"args":{"dx":{"kind":"integer","value":"0"},"dy":{"kind":"integer","value":"10"}},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"lAC","op":"LINE_THROUGH","inputs":["A","C"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"lBD","op":"LINE_THROUGH","inputs":["B","Q"],"args":{},"outputType":"LINE","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"D","op":"LINE_INTERSECTION","inputs":["lAC","lBD"],"args":{},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+      {"id":"circ","op":"CIRCLE_CENTER_RADIUS","inputs":["O"],"args":{"radius":{"kind":"integer","value":"10"}},"outputType":"CIRCLE","factRole":"GIVEN"}
+    ]
+  },
+  "displayPoints": ["O","A","B","C","D"],
+  "displayLines": [],
+  "displayCircles": ["circ"],
+  "displaySegments": [
+    {"id":"sAB","refs":["A","B"]}, {"id":"sAC","refs":["A","C"]},
+    {"id":"sCD","refs":["C","D"]}, {"id":"sBC","refs":["B","C"]},
+    {"id":"sBD","refs":["B","D"]}
+  ],
+  "rightAngles": [{"id":"rB","refs":["O","B","D"]}],
+  "caption": "문제 그림: AB를 지름으로 하는 원과 호 BC가 반원 호 AB의 2/9인 점 C, 접선 BD 및 직선 ACD를 그린다.",
+  "accessibilityDescription": "원 O의 지름 AB, 원 위 점 C, C와 A를 잇는 직선의 연장선과 B에서의 접선이 만나는 점 D가 그려져 있다. 호의 크기는 조건의 비로 주어진다.",
+  "sourceConditions": [
+    {"id":"diameter","condition":"선분 $AB$는 원 $O$의 지름이고","mappedTo":["mathPlan.nodes","displaySegments"]},
+    {"id":"tangent","condition":"선분 $AC$의 연장선과 점 $B$를 접점으로 하는 원 $O$의 접선의 교점을 $D$라 할 때","mappedTo":["mathPlan.nodes","rightAngles"]}
+  ],
+  "newVisualInformation": ["지름 AB와 작은 호 BC의 관계 및 연장선 ACD와 접선 BD가 만드는 구해야 할 각 CBD의 위치를 보인다."],
+  "sourceQuote": "선분 $AB$는 원 $O$의 지름이고"
+}

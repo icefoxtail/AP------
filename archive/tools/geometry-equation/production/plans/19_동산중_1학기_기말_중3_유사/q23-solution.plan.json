@@ -1,0 +1,74 @@
+{
+  "capability": "polynomial-spike-v1",
+  "figureRole": "solution",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "25",
+      "20",
+      "-5"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      5
+    ],
+    "viewport": [
+      -1,
+      6,
+      -2,
+      50
+    ],
+    "requiredPoints": [
+      {
+        "id": "H",
+        "x": 0,
+        "y": 25
+      },
+      {
+        "id": "V",
+        "x": 2,
+        "y": 45
+      },
+      {
+        "id": "T",
+        "x": 5,
+        "y": 0
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2,
+        5
+      ],
+      "y": [
+        25,
+        45
+      ]
+    }
+  },
+  "caption": "해설: (0,25) 출발, (2,45) 최대, (5,0) 지면 도착.",
+  "accessibilityDescription": "시간의 양수 근이 바닥과의 교점이라는 의미",
+  "sourceQuote": "지면으로부터 $25\\text{ m}$ 높이의 건물 꼭대기에서",
+  "sourceConditions": [
+    {
+      "id": "height",
+      "condition": "h(t)=-5t²+20t+25",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "end",
+      "condition": "t=5에서 높이 0",
+      "mappedTo": [
+        "graphPlan.requiredPoints[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "시간의 양수 근이 바닥과의 교점이라는 의미"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "PAIR",
+    "colVar": "a",
+    "rowVar": "b",
+    "highlightGroups": [
+      { "cells": [[1,2],[2,1],[2,6],[3,5],[4,4],[5,3],[6,2]], "tone": 1 }
+    ]
+  },
+  "caption": "정오각형 A에서 D까지 세 칸 이동하도록 합이 3 또는 8인 주사위 순서쌍 7개",
+  "accessibilityDescription": "두 주사위 합이 3 또는 8이 되는 순서쌍 일곱 개를 36칸의 주사위 표에서 강조한다. 정오각형에서는 이 합만큼 움직이면 A에서 D에 도착한다.",
+  "sourceConditions": [
+    { "id": "step_rule", "condition": "정오각형 A에서 D에 도착하려면 이동 칸 수가 5로 나누어 3 남음", "mappedTo": "chart.highlightGroups[0].cells" },
+    { "id": "sum", "condition": "두 주사위 합이 3 또는 8", "mappedTo": "chart.highlightGroups[0].cells" },
+    { "id": "dice", "condition": "서로 다른 두 주사위의 눈은 각각 1부터 6", "mappedTo": "chart.faces" }
+  ],
+  "newVisualInformation": [
+    "정오각형을 도는 주기 5를 적용해 합이 3 또는 8인 칸만 강조한다.",
+    "합 3의 두 순서쌍과 합 8의 다섯 순서쌍을 눈으로 나누어 확인한다."
+  ]
+}

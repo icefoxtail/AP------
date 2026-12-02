@@ -1,0 +1,16 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["-1", "-4", "-1"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-5, 1], "viewport": [-6, 2, -7, 5],
+    "requiredPoints": [{"id": "V", "x": -2, "y": 3}],
+    "axisTickValues": {"x": [-2], "y": [3]}
+  },
+  "caption": "해설용 대표 예시 a=-1, p=-2, q=3: 아래쪽으로 열리고 꼭짓점은 제2사분면이다.",
+  "accessibilityDescription": "제2사분면에 꼭짓점이 있고 아래쪽으로 뻗는 포물선의 예시. 원래 선택지 그림 5개는 별도 확보가 필요하다.",
+  "sourceQuote": "$a < 0$, $p < 0$, $q > 0$일 때",
+  "sourceConditions": [
+    {"id": "signs", "condition": "a<0, p<0, q>0을 만족하는 예시 a=-1,p=-2,q=3", "mappedTo": ["graphPlan.coefficients", "graphPlan.requiredPoints[0]"]}
+  ],
+  "newVisualInformation": ["부호 조건에 따른 포물선의 오목 방향과 꼭짓점 사분면"]
+}

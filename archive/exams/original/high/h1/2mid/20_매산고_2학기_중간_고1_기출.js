@@ -541,7 +541,12 @@ window.questionBank = [
     "subUnitKey": "H15-SB-02-PROOF",
     "subUnit": "증명과 절대부등식",
     "subUnitConfidence": "candidate_evidence",
-    "subUnitClassificationDepth": "complete_candidate"
+    "subUnitClassificationDepth": "complete_candidate",
+    "solutionImage": "assets/images/20_매산고_2학기_중간_고1_기출/q15-solution.svg",
+    "solutionImageAlt": "k의 수직선에서 155/2=77.5는 열린 점, 193/2=96.5는 닫힌 점이다. 사이의 자연수 78부터 96까지가 표시된다.",
+    "solutionImageCaption": "F_k(8)<0은 k>155/2, F_k(9)≥0은 k≤193/2이다. 자연수 k=78부터 96까지 19개이므로 f(8)=19이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/20_매산고_2학기_중간_고1_기출/q15-solution.plan.json"
   },
   {
     "id": 16,

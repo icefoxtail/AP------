@@ -1,0 +1,53 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": { "recipeId": "PLANE_FIGURE_v1", "unit": "source-length", "reflectionEquivalent": false },
+    "nodes": [
+      { "id": "B", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "A", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "8" }] }, "outputType": "POINT", "factRole": "GIVEN" },
+      { "id": "C", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "11" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "E", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "0" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "F", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "0" }, { "kind": "integer", "value": "6" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "O", "op": "SOURCE_POINT", "inputs": [], "args": { "coordinates": [{ "kind": "integer", "value": "6" }, { "kind": "integer", "value": "6" }] }, "outputType": "POINT", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "inner", "op": "CIRCLE_CENTER_RADIUS", "inputs": ["O"], "args": { "radius": { "kind": "integer", "value": "6" } }, "outputType": "CIRCLE", "factRole": "DERIVED_INTERMEDIATE" }
+    ]
+  },
+  "displaySegments": [
+    { "id": "sBF", "refs": ["B", "F"] }, { "id": "sFA", "refs": ["F", "A"] },
+    { "id": "sBE", "refs": ["B", "E"] }, { "id": "sEC", "refs": ["E", "C"] },
+    { "id": "sEO", "refs": ["E", "O"] }, { "id": "sOF", "refs": ["O", "F"] }
+  ],
+  "displayPoints": ["A", "B", "C", "E", "F", "O"],
+  "displayLines": [],
+  "displayCircles": ["inner"],
+  "planeMarks": {
+    "expressionLabels": [
+      { "id": "lBE", "ownerSegment": "sBE", "text": "6", "unit": "cm", "factRole": "DERIVED_INTERMEDIATE" },
+      { "id": "lEC", "ownerSegment": "sEC", "text": "5", "unit": "cm", "factRole": "GIVEN" },
+      { "id": "lEO", "ownerSegment": "sEO", "text": "6", "unit": "cm", "factRole": "CONCLUSION" }
+    ],
+    "dimensions": [
+      { "id": "dAB", "from": "A", "to": "B", "label": "8", "unit": "cm", "side": "LEFT", "style": "BAR", "offset": "AUTO", "factRole": "GIVEN" },
+      { "id": "dBC", "from": "B", "to": "C", "label": "11", "unit": "cm", "side": "BELOW", "style": "BAR", "offset": "AUTO", "factRole": "DERIVED_INTERMEDIATE" }
+    ],
+    "segmentColors": [{ "segments": ["sBE", "sEO", "sOF", "sBF"], "color": "BLUE" }]
+  },
+  "rightAngles": [
+    { "id": "rB", "refs": ["A", "B", "C"] },
+    { "id": "rE", "refs": ["B", "E", "O"] },
+    { "id": "rF", "refs": ["B", "F", "O"] }
+  ],
+  "coordinateCanvas": { "width": 600, "height": 440 },
+  "sourceQuote": "$\\square BEOF$는 정사각형이다.",
+  "sourceConditions": [
+    { "id": "ab", "condition": "\\overline{AB} = 8\\text{ cm}", "mappedTo": ["planeMarks.dimensions[0].label", "mathPlan.nodes[1].args.coordinates"] },
+    { "id": "angle", "condition": "\\angle B = 90^\\circ", "mappedTo": ["rightAngles[0].refs"] },
+    { "id": "bc", "condition": "\\overline{BC} = 11\\text{ (cm)}", "mappedTo": ["planeMarks.dimensions[1].label", "mathPlan.nodes[2].args.coordinates"] },
+    { "id": "be", "condition": "\\overline{BE} = \\overline{BC} - \\overline{CE}", "mappedTo": ["planeMarks.expressionLabels[0].text", "displaySegments[2]"] },
+    { "id": "square", "condition": "$\\square BEOF$는 정사각형이다.", "mappedTo": ["rightAngles[1].refs", "rightAngles[2].refs", "mathPlan.nodes[6].args.radius"] }
+  ],
+  "newVisualInformation": ["문제 그림에 없는 접점 F와 수선 OE, OF를 더해 BEOF의 네 변이 각각 6인 정사각형임을 표시한다."],
+  "caption": "접선 길이로 BE를 구하고 직각 꼭짓점 B에서 생긴 정사각형 BEOF의 한 변을 반지름으로 읽는다.",
+  "accessibilityDescription": "원의 중심 O에서 변 BC의 접점 E와 변 AB의 접점 F에 수선을 내려 정사각형 BEOF를 이룬다. BE와 OE는 각각 6센티미터이다."
+}

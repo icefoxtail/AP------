@@ -12,7 +12,7 @@ FINAL SVG.
         | {kind: "HYPERBOLA", center: [h, k], aSquared, bSquared, transverse: "X"|"Y"},   # (x-h)^2/a2-(y-k)^2/b2=1 | (y-k)^2/a2-(x-h)^2/b2=1
         | {kind: "CIRCLE", center: [h, k], rSquared},                                      # (x-h)^2+(y-k)^2=r2
         | {kind: "ELLIPSE", center: [h, k], aSquared, bSquared, major: "X"|"Y"},           # (x-h)^2/a2+(y-k)^2/b2=1 (a2 along `major`, a2 > b2)
-   conics: [{id, ...one of the shapes above}, ...]     # instead of `conic`: one or two curves, each with an id
+   conics: [{id, ...one of the shapes above}, ...]     # instead of `conic`: one to four curves, each with an id
    points: [{id, kind: FOCUS|VERTEX|CENTER|ORIGIN|POINT|ON_CONIC|LINE_CONIC|LINE_LINE|FOOT|CONIC_CONIC|TANGENT_FROM, label?: bool,
              curve?: id,                                # which curve a curve-bound point or line belongs to (required with two curves)
              curves?: [id, id],                         # CONIC_CONIC: the which-th (1..4, x then y ascending) meeting of the two curves
@@ -39,12 +39,12 @@ from ellipse_figure import exact_scalar,_value,_text,MODEL_VERSION,CAPABILITY,PO
 
 LINE_ID=re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,7}$")
 TOP_KEYS={'capability','conic','conics','points','segments','polygons','lines','caption',
-          'sourceConditions','newVisualInformation','sourceQuote','arch','accessibilityDescription'}
+          'sourceConditions','newVisualInformation','sourceQuote','arch','accessibilityDescription','pointNameLeader'}
 CONIC_KEYS={'kind','vertex','p','axis'}
 HYPERBOLA_KEYS={'kind','center','aSquared','bSquared','transverse'}
 CIRCLE_KEYS={'kind','center','rSquared'}
 ELLIPSE_KEYS={'kind','center','aSquared','bSquared','major'}
-MAX_CURVES=2
+MAX_CURVES=4
 SEGMENT_KEYS={'id','from','to','label','dashed'}
 POLYGON_KEYS={'id','points','fill'}
 LINE_KEYS={'id','role','label','dashed','hidden','x','y','slope','intercept','through','sign','tangent','at','curve'}
@@ -443,7 +443,7 @@ def _round_point(par,raw):
 
 
 def _curves(plan):
-    """{id: curve} of the plan: the single `conic` (id None) or the one or two entries of `conics`."""
+    """{id: curve} of the plan: the single `conic` (id None) or the one to four entries of `conics`."""
     if 'conic' in plan and 'conics' in plan: _fail('CONIC_PLAN_CONFLICT')
     if 'conics' not in plan: return {None:_conic(plan.get('conic'))}
     rows=plan['conics']
@@ -552,6 +552,11 @@ def produce(plan):
             if raw.get('which') not in (1,2) or isinstance(raw.get('which'),bool): _fail('CONIC_INTERSECTION_INDEX_INVALID')
             if raw.get('from')==pid or raw.get('from') not in [r.get('id') for r in raw_points if isinstance(r,dict)]:
                 _fail('ELLIPSE_POINT_UNKNOWN')
+    name_leaders=plan.get('pointNameLeader',[])
+    if (not isinstance(name_leaders,list) or any(not isinstance(pid,str) for pid in name_leaders)
+        or len(set(name_leaders))!=len(name_leaders)
+        or any(not any(raw['id']==pid and raw.get('label',True) is not False and raw.get('coordinates') is not True for raw in raw_points) for pid in name_leaders)):
+        _fail('CONIC_POINT_NAME_LEADER_INVALID')
     line_roles={};line_ids=[]
     for raw in raw_lines:
         role=_check_line_shape(raw,curves)
@@ -768,6 +773,7 @@ def produce(plan):
     bbox={'minX':float(min(xs).evalf(17)),'maxX':float(max(xs).evalf(17)),
           'minY':float(min(ys).evalf(17)),'maxY':float(max(ys).evalf(17))}
     model={'modelVersion':MODEL_VERSION,'capability':CAPABILITY,'mode':'CONIC'}
+    if name_leaders: model['pointNameLeader']=name_leaders
     if multi: model['conics']=[dict(_conic_public(one),id=cid) for cid,one in curves.items()]
     else: model['conic']=_conic_public(par)
     model.update({'points':points,'segments':segments,'polygons':polygons,'lines':lines_public,'bbox':bbox})

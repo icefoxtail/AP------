@@ -1,0 +1,17 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial", "coefficients": ["2", "-4", "2"],
+    "sourceDomain": {"kind": "ALL_REALS"}, "domain": [-2, 4], "viewport": [-2, 4, -1, 11],
+    "requiredPoints": [{"id": "V", "x": 1, "y": 0}],
+    "axisTickValues": {"x": [1], "y": []}
+  },
+  "caption": "예: 기울기 a=−1, y절편 b=2이면 y=b(x+a)²는 아래로 볼록하고 꼭짓점은 x축의 양의 부분 (1,0)에 있다.",
+  "accessibilityDescription": "주어진 직선의 기울기는 음수, 절편은 양수이므로 대표값 a=−1,b=2로 그린 아래로 볼록한 포물선의 꼭짓점은 (1,0)이다.",
+  "sourceQuote": "이차함수 $y=b(x+a)^2$의 그래프에 대한 설명으로 옳은 것은?",
+  "sourceConditions": [
+    {"id": "signs", "condition": "일차함수의 기울기 a<0, y절편 b>0", "mappedTo": ["graphPlan.coefficients", "caption"]},
+    {"id": "vertex", "condition": "대표값 a=−1,b=2일 때 꼭짓점 (−a,0)=(1,0)", "mappedTo": "graphPlan.requiredPoints[0]"}
+  ],
+  "newVisualInformation": ["조건의 부호가 정하는 포물선의 방향과 꼭짓점 위치를 예시 모양으로 분리하여 보여 준다."]
+}

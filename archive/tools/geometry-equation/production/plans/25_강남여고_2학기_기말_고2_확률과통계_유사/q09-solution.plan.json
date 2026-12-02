@@ -36,13 +36,26 @@
   "caption": "세 학교 A(70,10), B(80,10), C(80,15)의 평균 이동과 표준편차에 따른 봉우리 높이·폭 비교",
   "sourceConditions": [
     {
-      "id": "N9",
-      "condition": "세 학교 A(70,10), B(80,10), C(80,15)의 평균 이동과 표준편차에 따른 봉우리 높이·폭 비교",
-      "mappedTo": "chart.curves,chart.ticks,chart.shades"
+      "id": "q9c1",
+      "condition": "A N(70,10²), B N(80,10²), C N(80,15²)",
+      "mappedTo": [
+        "chart.curves.0",
+        "chart.curves.1",
+        "chart.curves.2"
+      ]
+    },
+    {
+      "id": "q9c2",
+      "condition": "A/B의 평균 차 10, B/C의 동일 평균과 폭 차이; 60,70,80,90 기준",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.curves"
+      ]
     }
   ],
   "newVisualInformation": [
     "세 학교 A(70,10), B(80,10), C(80,15)의 평균 이동과 표준편차에 따른 봉우리 높이·폭 비교"
   ],
-  "accessibilityDescription": "세 학교 A(70,10), B(80,10), C(80,15)의 평균 이동과 표준편차에 따른 봉우리 높이·폭 비교"
+  "accessibilityDescription": "세 학교 A(70,10), B(80,10), C(80,15)의 평균 이동과 표준편차에 따른 봉우리 높이·폭 비교",
+  "sourceQuote": "평균 $m$과 표준편차 $\\sigma$"
 }

@@ -1,0 +1,98 @@
+{
+  "capability": "composite-panels-v1",
+  "panels": [
+    {
+      "caption": {
+        "text": "이차함수의 부호"
+      },
+      "plan": {
+        "capability": "polynomial-spike-v1",
+        "graphPlan": {
+          "family": "polynomial",
+          "coefficients": [
+            "14",
+            "-9",
+            "1"
+          ],
+          "domain": [
+            -0.5,
+            9.5
+          ],
+          "viewport": [
+            -1.5,
+            10.5,
+            -10,
+            10
+          ],
+          "sourceDomain": {
+            "kind": "ALL_REALS"
+          },
+          "requiredPoints": [
+            {
+              "id": "A",
+              "x": 2,
+              "y": 0
+            },
+            {
+              "id": "B",
+              "x": 7,
+              "y": 0
+            },
+            {
+              "id": "V",
+              "x": 4.5,
+              "y": -6.25
+            }
+          ],
+          "exactCoordinates": {
+            "V": [
+              "9/2",
+              "-25/4"
+            ]
+          },
+          "axisTickValues": {
+            "x": [],
+            "y": []
+          }
+        },
+        "coordinatePanel": [
+          "V"
+        ]
+      }
+    },
+    {
+      "caption": {
+        "text": "해집합과 정수 후보"
+      },
+      "plan": {
+        "capability": "number-line-v1",
+        "numberLine": {
+          "coefficients": [
+            "14",
+            "-9",
+            "1"
+          ],
+          "comparator": "<=",
+          "variable": "x",
+          "integerPoints": true
+        }
+      }
+    }
+  ],
+  "caption": "(x−2)(x−7)≤0의 해 구간과 정수 점",
+  "accessibilityDescription": "(x−2)(x−7)≤0의 해 구간을 수직선에 나타내고, 그 안의 정수 점을 표시한다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "x²-9x+14≤0",
+      "mappedTo": [
+        "inequality.coefficients",
+        "inequality.comparator",
+        "inequality.integerPoints"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "계수에서 계산된 영점과 포물선의 부호, 포함되는 양 끝점 및 정수 후보를 그래프와 수직선에 연결한다."
+  ]
+}

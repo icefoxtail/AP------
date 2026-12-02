@@ -1,150 +1,372 @@
 {
-  "capability": "construction-spike-v1",
-  "mathPlan": {
-    "schemaVersion": "construction-spike-v1",
-    "realization": {
-      "recipeId": "PLANE_FIGURE_v1",
-      "unit": "source-length",
-      "reflectionEquivalent": false
-    },
-    "nodes": [
-      {
-        "id": "B",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
-            {
-              "kind": "integer",
-              "value": "0"
-            },
-            {
-              "kind": "integer",
-              "value": "0"
-            }
-          ]
-        },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+  "capability": "composite-panels-v1",
+  "columns": 1,
+  "panels": [
+    {
+      "caption": {
+        "text": "B가 예각인 경우"
       },
-      {
-        "id": "A",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
             {
-              "kind": "integer",
-              "value": "15"
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
             },
             {
-              "kind": "integer",
-              "value": "0"
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "15"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "mul",
+                    "args": [
+                      {
+                        "kind": "rational",
+                        "numerator": "16",
+                        "denominator": "5"
+                      },
+                      {
+                        "kind": "expression",
+                        "op": "sqrt",
+                        "args": [
+                          {
+                            "kind": "integer",
+                            "value": "6"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "8",
+                    "denominator": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
             }
           ]
         },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "C",
-        "op": "SOURCE_POINT",
-        "inputs": [],
-        "args": {
-          "coordinates": [
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sBA",
+            "refs": [
+              "B",
+              "A"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
             {
-              "kind": "expression",
-              "op": "mul",
-              "args": [
-                {
-                  "kind": "rational",
-                  "numerator": "16",
-                  "denominator": "5"
-                },
-                {
-                  "kind": "expression",
-                  "op": "sqrt",
-                  "args": [
-                    {
-                      "kind": "integer",
-                      "value": "6"
-                    }
-                  ]
-                }
-              ]
+              "id": "c",
+              "ownerSegment": "sBA",
+              "text": "c=15",
+              "factRole": "GIVEN"
             },
             {
-              "kind": "rational",
-              "numerator": "8",
-              "denominator": "5"
+              "id": "a",
+              "ownerSegment": "sBC",
+              "text": "a=8",
+              "factRole": "GIVEN"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angleA",
+              "refs": [
+                "B",
+                "A",
+                "C"
+              ],
+              "label": "A",
+              "labelKind": "MATH",
+              "arcs": 1,
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "angleC",
+              "refs": [
+                "A",
+                "C",
+                "B"
+              ],
+              "label": "C",
+              "labelKind": "MATH",
+              "arcs": 1,
+              "factRole": "GIVEN"
+            }
+          ],
+          "textLabels": [
+            {
+              "id": "sinGiven",
+              "at": "A",
+              "text": "sin(A+C)=1/5",
+              "labelKind": "TEXT",
+              "factRole": "GIVEN"
             }
           ]
         },
-        "outputType": "POINT",
-        "factRole": "GIVEN"
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
       }
-    ]
-  },
-  "displayPoints": [
-    "A",
-    "B",
-    "C"
-  ],
-  "displayLines": [],
-  "displayCircles": [],
-  "displaySegments": [
-    {
-      "id": "sBA",
-      "refs": [
-        "B",
-        "A"
-      ]
     },
     {
-      "id": "sBC",
-      "refs": [
-        "B",
-        "C"
-      ]
-    },
-    {
-      "id": "sAC",
-      "refs": [
-        "A",
-        "C"
-      ]
+      "caption": {
+        "text": "B가 둔각인 경우"
+      },
+      "plan": {
+        "capability": "construction-spike-v1",
+        "mathPlan": {
+          "schemaVersion": "construction-spike-v1",
+          "realization": {
+            "recipeId": "PLANE_FIGURE_v1",
+            "unit": "source-length",
+            "reflectionEquivalent": false
+          },
+          "nodes": [
+            {
+              "id": "B",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "A",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "integer",
+                    "value": "15"
+                  },
+                  {
+                    "kind": "integer",
+                    "value": "0"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "C",
+              "op": "SOURCE_POINT",
+              "inputs": [],
+              "args": {
+                "coordinates": [
+                  {
+                    "kind": "expression",
+                    "op": "neg",
+                    "args": [
+                      {
+                        "kind": "expression",
+                        "op": "mul",
+                        "args": [
+                          {
+                            "kind": "rational",
+                            "numerator": "16",
+                            "denominator": "5"
+                          },
+                          {
+                            "kind": "expression",
+                            "op": "sqrt",
+                            "args": [
+                              {
+                                "kind": "integer",
+                                "value": "6"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "rational",
+                    "numerator": "8",
+                    "denominator": "5"
+                  }
+                ]
+              },
+              "outputType": "POINT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "displayPoints": [
+          "A",
+          "B",
+          "C"
+        ],
+        "displayLines": [],
+        "displayCircles": [],
+        "displaySegments": [
+          {
+            "id": "sBA",
+            "refs": [
+              "B",
+              "A"
+            ]
+          },
+          {
+            "id": "sBC",
+            "refs": [
+              "B",
+              "C"
+            ]
+          },
+          {
+            "id": "sAC",
+            "refs": [
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "planeMarks": {
+          "expressionLabels": [
+            {
+              "id": "c",
+              "ownerSegment": "sBA",
+              "text": "c=15",
+              "factRole": "GIVEN"
+            },
+            {
+              "id": "a",
+              "ownerSegment": "sBC",
+              "text": "a=8",
+              "factRole": "GIVEN"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angleC",
+              "refs": [
+                "A",
+                "C",
+                "B"
+              ],
+              "label": "C",
+              "labelKind": "MATH",
+              "arcs": 1,
+              "factRole": "GIVEN"
+            }
+          ],
+          "textLabels": [
+            {
+              "id": "sinGiven",
+              "at": "A",
+              "text": "sin(A+C)=1/5",
+              "labelKind": "TEXT",
+              "factRole": "GIVEN"
+            }
+          ]
+        },
+        "coordinateCanvas": {
+          "width": 480,
+          "height": 320
+        }
+      }
     }
   ],
-  "planeMarks": {
-    "expressionLabels": [
-      {
-        "id": "c",
-        "ownerSegment": "sBA",
-        "text": "c=15",
-        "factRole": "GIVEN"
-      },
-      {
-        "id": "a",
-        "ownerSegment": "sBC",
-        "text": "a=8",
-        "factRole": "GIVEN"
-      }
-    ]
-  },
-  "coordinateCanvas": {
-    "width": 540,
-    "height": 420
-  },
-  "caption": "sin(A+C)=1/5인 삼각형 ABC에서 a=8, c=15인 경우의 예각 B 대표 배치이다.",
-  "accessibilityDescription": "B를 꼭짓점으로 두 변 BA=15와 BC=8이 만나고, 다른 두 각의 사인 합 조건 sin(A+C)=1/5가 주어져 있다. 그림은 가능한 예각 B 구성 한 가지이다.",
+  "caption": "주어진 길이와 sin(A+C)=1/5를 만족하는 두 삼각형 배치를 비교한다.",
+  "accessibilityDescription": "BA=15, BC=8이고 sin(A+C)=1/5인 조건에서 B가 예각인 삼각형과 둔각인 삼각형 두 경우를 같은 선분 길이로 나타낸다.",
   "sourceConditions": [
     {
       "id": "source",
-      "condition": "현행 유사 q06: a=8, c=15, sin(A+C)=1/5일 때 삼각형 ABC의 넓이를 묻는다.",
-      "mappedTo": "PRESERVED_ARCHIVE_BANK"
+      "condition": "현행 유사 q06: a=8, c=15, sin(A+C)=1/5인 삼각형의 두 가능한 배치.",
+      "mappedTo": [
+        "panels"
+      ]
     }
   ],
   "newVisualInformation": [
-    "BA와 BC를 원문 길이에 맞추고 B가 예각인 가능한 하나의 삼각형을 보인다. 원문이 허용하는 다른 B의 배치를 배제하지 않는다."
-  ]
+    "예각 B와 둔각 B를 서로 다른 공식 평면도형 패널로 보여 주고 둘 다 원문 조건을 만족하도록 점 C의 위치를 구성한다.",
+    "각 A·C의 꼭짓점을 식별하고 예각 패널의 A/C 및 둔각 패널의 C에 표시 가능한 각호를 둔다. 둔각 패널의 A는 실제 약 4°로 엔진의 5° 각호 하한 미만이므로 각호 대신 꼭짓점 A와 연결된 조건 글자로 식별한다. 두 패널 모두 원문 sin(A+C)=1/5 및 BA=15·BC=8을 표시하고 넓이·답의 수치는 공개하지 않는다."
+  ],
+  "sourceQuote": "삼각형 $ABC$에서 $a = 8$, $c = 15$"
 }

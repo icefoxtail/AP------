@@ -1,0 +1,23 @@
+{
+  "capability": "stat-chart-figure-v1",
+  "chart": {
+    "kind": "DICE_TABLE",
+    "faces": 6,
+    "cell": "SUM",
+    "colVar": "a",
+    "rowVar": "b",
+    "highlightGroups": [
+      {"cells": [[1,1],[1,5],[2,4],[3,3],[4,2],[5,1],[4,6],[5,5],[6,4]], "tone": 2}
+    ]
+  },
+  "caption": "정사각형 꼭짓점 A에서 C로 가는 두 주사위의 눈의 합은 4로 나눈 나머지가 2이다. 36칸 중 합이 2, 6, 10인 아홉 칸을 강조한다.",
+  "accessibilityDescription": "두 주사위 a와 b의 눈을 가로세로로 배치한 36칸 덧셈표에서 합이 2, 6 또는 10인 아홉 칸을 강조하여 정사각형 A에서 C에 도착하는 경우를 나타낸다.",
+  "sourceConditions": [
+    {"id":"dice", "condition":"주사위를 두 번 던져 나온 눈 a,b는 각각 1부터 6까지", "mappedTo":["chart.faces","chart.colVar","chart.rowVar"]},
+    {"id":"movement", "condition":"A에서 C에 도착하려면 a+b를 4로 나눈 나머지가 2", "mappedTo":"chart.highlightGroups[0].cells"}
+  ],
+  "newVisualInformation": [
+    "정사각형 이동의 나머지 조건을 두 주사위 합의 36칸 표와 연결한다.",
+    "합 2의 1칸, 합 6의 5칸, 합 10의 3칸이 서로 다른 위치에 놓임을 보인다."
+  ]
+}

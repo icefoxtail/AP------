@@ -1,0 +1,61 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      -1,
+      29
+    ],
+    "curves": [
+      {
+        "id": "S",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "18",
+          "-3"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "S(x)=-3x^2+18x"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "3",
+          "y": "27",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "직사각형 넓이 함수 S(x)의 최고점.",
+  "accessibilityDescription": "넓이 S(x)=-3x²+18x는 x=3에서 27로 최대가 되며 이때 가로=9, 세로=3이다.",
+  "sourceQuote": "아래 그림과 같은 $\\triangle\\mathrm{ABC}$에서 $\\",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "닮음으로 얻은 S=x(18-3x)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "vertices",
+      "condition": "넓이 S(x)=-3x²+18x는 x=3에서 27로 최대가 되며 이때 가로=9, 세로=3이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "직사각형 넓이 최대점 x=3,S=27을 포물선 꼭짓점으로 해석"
+  ]
+}

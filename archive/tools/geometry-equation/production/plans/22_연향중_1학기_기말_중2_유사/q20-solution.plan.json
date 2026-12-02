@@ -1,0 +1,131 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      65,
+      -1,
+      17
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "0",
+          "1/4"
+        ],
+        "domain": [
+          "0",
+          "60"
+        ],
+        "label": "y=x/4",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "-5",
+          "1/2"
+        ],
+        "domain": [
+          "10",
+          "40"
+        ],
+        "label": "y=x/2-5",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "30",
+        "50"
+      ],
+      "y": [
+        "10"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "10",
+          "y": "0",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "B",
+          "x": "20",
+          "y": "5",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "C",
+          "x": "40",
+          "y": "15",
+          "coordinates": true,
+          "unnamed": true
+        },
+        {
+          "id": "D",
+          "x": "60",
+          "y": "15",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "guides": [
+        {
+          "id": "p",
+          "from": "B",
+          "axis": "BOTH"
+        }
+      ]
+    },
+    "axisScale": {
+      "x": 1,
+      "y": 3
+    }
+  },
+  "caption": "동생과 형의 이동 거리",
+  "accessibilityDescription": "x는 동생 출발 후 분, y는 100m 단위 거리이다. 형은 10분 뒤 출발하고 두 사람은 이동 중 20분에 500m 지점에서 만난다.",
+  "sourceConditions": [
+    {
+      "id": "c1",
+      "condition": "두 이동 속력",
+      "mappedTo": "graphPlan.curves",
+      "sourceQuote": "동생의 속력은 $\\dfrac{1500}{60} = 25\\tex"
+    },
+    {
+      "id": "c2",
+      "condition": "형의 출발 시각",
+      "mappedTo": "graphPlan.overlays.points[0]",
+      "sourceQuote": "형은 동생이 출발한 지 $10$분 후에 자전거를 타고 일정한 "
+    },
+    {
+      "id": "c3",
+      "condition": "만남 시각",
+      "mappedTo": [
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.guides[0]"
+      ],
+      "sourceQuote": "x = 20$  \n동생이 출발한 지 $20$분 후에 만나므로,"
+    },
+    {
+      "id": "c4",
+      "condition": "각 도착 시점",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.points[3]"
+      ],
+      "sourceQuote": "60$분 만에 도착하고, 형은 동생이 출발한 지 $10$분 후"
+    }
+  ],
+  "newVisualInformation": [
+    "출발 시각과 이동 중 만남을 표시한다."
+  ]
+}

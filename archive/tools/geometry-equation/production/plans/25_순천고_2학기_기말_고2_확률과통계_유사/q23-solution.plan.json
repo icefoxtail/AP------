@@ -4,10 +4,10 @@
     "kind": "NORMAL_CURVE",
     "curves": [
       {
-        "id": "X",
+        "id": "T",
         "mean": "252",
         "sd": "21/2",
-        "label": "X"
+        "label": "T"
       }
     ],
     "ticks": [
@@ -17,10 +17,9 @@
     "zAxis": true,
     "shades": [
       {
-        "curve": "X",
         "from": "273",
         "to": null,
-        "tone": 2
+        "color": "BLUE"
       }
     ],
     "areaLabels": [
@@ -31,16 +30,29 @@
       }
     ]
   },
-  "caption": "교집합 공집합 횟수 T≈N(252,10.5²)에서 273 이상 오른쪽 꼬리",
-  "accessibilityDescription": "교집합 공집합 횟수 T≈N(252,10.5²)에서 273 이상 오른쪽 꼬리",
+  "sourceQuote": "교집합이 공집합인 횟수가 $273$ 이",
+  "caption": "공집합 횟수 T의 정규근사 N(252,10.5²)에서 273 이상 오른쪽 꼬리를 그린다.",
+  "accessibilityDescription": "공집합 횟수 T의 정규근사 N(252,10.5²)에서 273 이상 오른쪽 꼬리를 그린다.",
+  "newVisualInformation": [
+    "공집합 횟수 T의 정규근사 N(252,10.5²)에서 273 이상 오른쪽 꼬리를 그린다."
+  ],
   "sourceConditions": [
     {
-      "id": "c1",
-      "condition": "T~B(448,9/16), E(T)=252, σ(T)=10.5, z=(273−252)/10.5=2.",
-      "mappedTo": "chart"
+      "id": "q23c1",
+      "condition": "교집합 공집합 확률 9/16, T~B(448,9/16), 평균252, 표준편차21/2",
+      "mappedTo": [
+        "chart.curves.0"
+      ]
+    },
+    {
+      "id": "q23c2",
+      "condition": "273 이상 z≥2, 주어진 표 기준 .02",
+      "mappedTo": [
+        "chart.ticks",
+        "chart.shades",
+        "chart.areaLabels",
+        "chart.zAxis"
+      ]
     }
-  ],
-  "newVisualInformation": [
-    "정규근사의 평균과 z=2 이상의 꼬리 확률"
   ]
 }

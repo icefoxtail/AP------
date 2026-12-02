@@ -574,7 +574,12 @@ window.questionBank = [
     ],
     "answer": "④",
     "solution": "$z=u+vi$ ($u,v$는 실수)라 하자. 실계수 이차방정식의 허근은 켤레근과 짝을 이루므로, 상수항이 $16$이면 허근 $w$는 $|w|^2=16$을 만족한다.\n먼저 $v=0$이면 (나)의 허근은 $u-4i$이므로 $u^2+16=16$, 즉 $z=0$이 되어 제외된다.\n$v=4$이면 (가)의 허근은 $(u-4)+4i$이므로 $(u-4)^2+16=16$에서 $u=4$이다.\n$v\\ne0,4$이면 (가)와 (나) 모두 허근이므로 $(u-4)^2+v^2=16$, $u^2+(v-4)^2=16$이다. 두 식을 빼면 $u=v$이며, 대입하면 $2u(u-4)=0$이다. $z\\ne0$이므로 $u=v=4$이다.\n따라서 유일하게 $z=4+4i$이다. (가)의 근 $z-4=4i$와 $-4i$의 합은 $0$이어서 $a=0$이다.\n(나)의 근 $z-4i=4$는 중근이므로 $b=8$이다. 따라서 $a-b=-8$이다. 정답은 ④이다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q14-solution.svg",
+    "solutionImageAlt": "실수축과 허수축 위 중심이 각각 (4,0)과 (0,4)이고 반지름이 4인 두 원을 표시하고, 원점은 제외라 표기하며 나머지 교점 Z(4,4)를 보인다.",
+    "solutionImageCaption": "복소수 z=u+vi에 대응하는 평면에서 두 원 |z−4|=4, |z−4i|=4는 (0,0)과 (4,4)에서 만나며, 조건 z≠0에 의해 원점은 제외한다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q14-solution.plan.json"
   },
   {
     "id": 15,
@@ -888,7 +893,12 @@ window.questionBank = [
     "choices": [],
     "answer": "$(6,2),\\ (-6,-2),\\ (-2\\sqrt5,2\\sqrt5),\\ (2\\sqrt5,-2\\sqrt5)$",
     "solution": "첫째 식을 인수분해하면 $(a-3b)(a+b)=0$이므로 $a=3b$ 또는 $a=-b$이다.\n$a=3b$이면 $10b^2=40$에서 $b=\\pm2$, $a=\\pm6$이므로 $(6,2),(-6,-2)$이다.\n$a=-b$이면 $2b^2=40$에서 $b=\\pm2\\sqrt5$, $a=\\mp2\\sqrt5$이므로 $(-2\\sqrt5,2\\sqrt5),(2\\sqrt5,-2\\sqrt5)$이다.\n모두 원래 두 식을 만족하며 네 순서쌍이 전부다.",
-    "variationType": "EXAM_FOLLOWUP"
+    "variationType": "EXAM_FOLLOWUP",
+    "solutionImage": "assets/images/26_효천고_1학기_중간_고1_유사2/q22-solution.svg",
+    "solutionImageAlt": "원점을 중심으로 반지름 제곱이 40인 원과 기울기 삼분의 일 및 마이너스 일인 두 직선이 만나 만드는 네 점을 표시한다.",
+    "solutionImageCaption": "원 a²+b²=40과 두 직선 a=3b, a=−b가 만나는 점은 네 개이며, 각 교점이 연립방정식의 한 실수해를 나타낸다. 가로축은 a, 세로축은 b이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/26_효천고_1학기_중간_고1_유사2/q22-solution.plan.json"
   },
   {
     "id": 23,

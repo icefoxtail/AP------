@@ -1,0 +1,113 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -1,
+      7,
+      -5,
+      9
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-1"
+        ],
+        "domain": [
+          "0",
+          "7"
+        ],
+        "label": "y=-x+6",
+        "color": "BLUE"
+      },
+      {
+        "id": "g",
+        "kind": "LINE",
+        "coefficients": [
+          "6",
+          "-4"
+        ],
+        "domain": [
+          "0",
+          "3"
+        ],
+        "label": "y=-4x+6",
+        "color": "WARM"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "2",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "2",
+          "y": "-2",
+          "coordinates": true
+        },
+        {
+          "id": "P",
+          "x": "0",
+          "y": "6",
+          "coordinates": true,
+          "unnamed": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B",
+          "length": false,
+          "dashed": false
+        }
+      ]
+    }
+  },
+  "caption": "선분 AB와 만나는 두 경계 직선",
+  "accessibilityDescription": "수준별 3-2의 그림이다. (0,6)을 지나는 직선이 A와 B를 각각 지나는 두 경계 기울기는 -1과 -4이다. 3-1은 기존 계산 해설로 유지한다.",
+  "sourceConditions": [
+    {
+      "id": "segment",
+      "condition": "주어진 선분 AB",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]",
+        "graphPlan.overlays.segments[0]"
+      ],
+      "sourceQuote": "두 점 $\\text{A}(4, 2)$, $\\text{B}(2, -2)"
+    },
+    {
+      "id": "pivot",
+      "condition": "공통 y절편 6",
+      "mappedTo": "graphPlan.overlays.points[2]",
+      "sourceQuote": "직선 $y=ax+6$은 항상 점 $(0, 6)$을 지난다.  "
+    },
+    {
+      "id": "A",
+      "condition": "A를 지나는 경계",
+      "mappedTo": "graphPlan.curves[0]",
+      "sourceQuote": "점 $\\text{A}(4, 2)$를 지날 때: $2 = 4a+"
+    },
+    {
+      "id": "B",
+      "condition": "B를 지나는 경계",
+      "mappedTo": "graphPlan.curves[1]",
+      "sourceQuote": "점 $\\text{B}(2, -2)$를 지날 때: $-2 = 2"
+    }
+  ],
+  "newVisualInformation": [
+    "원래 문제의 선분과 기준점에 두 경계 직선을 추가한다."
+  ]
+}

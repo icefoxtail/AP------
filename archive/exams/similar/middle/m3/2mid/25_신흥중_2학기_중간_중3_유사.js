@@ -179,7 +179,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q04-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q4-solution.svg",
+    "solutionImageAlt": "반지름이 1인 사분원과 두 직각삼각형 ABC, ADE가 보인다. A의 각 표식은 x=54°, C의 각 표식은 y=36°이며, AD=1과 DE=1.3764의 길이 표식, B와 D의 직각 표식이 표시되어 있다.",
+    "solutionImageCaption": "반지름 1인 사분원과 닮은 두 직각삼각형 ABC, ADE — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q04-solution-reviewed.plan.json"
   },
   {
     "id": 5,
@@ -225,7 +230,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q05-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q05-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q5-solution.svg",
+    "solutionImageAlt": "정사면체 ABCD의 꼭짓점 A와 밑면 BCD, 밑면에 내린 수선의 발 H를 보인다. AH와 DH가 그려져 있고 AD=6 cm, DH=2√3 cm, ∠ADH=x°가 표시되어 수선과 밑면의 무게중심 관계를 설명한다.",
+    "solutionImageCaption": "한 모서리의 길이가 6 cm인 정사면체 ABCD에서 A에서 밑면 BCD에 내린 수선의 발 H와 선분 DH, 각 ADH=x°를 보인다. 그림에는 AD=6 cm와 DH=2√3 cm가 표시되어 있다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q05-solution-reviewed.plan.json"
   },
   {
     "id": 6,
@@ -270,7 +280,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q06-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q6-solution.svg",
+    "solutionImageAlt": "직각삼각형 ABC에 전체 선분 AB=12 cm와 전체 선분 BC=6√3 cm가 표시되고, C·D·E에서 이어지는 선분들이 차례로 직각을 이룬다. ∠ABC=30°, BD=9의 보조 관계와 세 직각 표식이 보인다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 AB와 BC의 전체 길이, 그리고 C, D, E에서 이어지는 세 수선과 직각 표식을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q06-solution-reviewed.plan.json"
   },
   {
     "id": 7,
@@ -360,7 +375,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q08-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q8-solution.svg",
+    "solutionImageAlt": "삼각형 ABC에서 AB=6 cm, AC=8 cm, ∠B=60°를 나타낸 그림이다. A에서 전체 변 BC에 내린 수선의 발 H와 풀이에서 계산한 선분 BH, AH 및 전체 BC의 관계가 표시되어 있다.",
+    "solutionImageCaption": "삼각형 ABC에서 변 AB의 길이 6 cm, 변 AC의 길이 8 cm, 각 B의 크기 60도가 표시되어 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q08-solution-reviewed.plan.json"
   },
   {
     "id": 9,
@@ -405,7 +425,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q09-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q09-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q9-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 두 변 AB=4√3, BC=9와 끼인각 ∠B=60°를 표시하고, A에서 BC에 내린 수선과 직각 표식을 보인다. 수선의 길이 6도 함께 표시되어 넓이 계산에 쓰는 높이를 설명한다.",
+    "solutionImageCaption": "삼각형 ABC에서 AB=4√3, BC=9, ∠B=60°를 주고 A에서 BC에 내린 수선을 그렸다. 그림에는 수선의 길이 6이 표시되어 주어진 두 변과 끼인각으로 정하는 높이를 보인다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q09-solution-reviewed.plan.json",
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q9-problem.svg",
+    "imageAlt": "9번 도형에서 주어진 점·선분과 각도 또는 길이 관계를 나타낸 그림이다.",
+    "imageCaption": "변 AB=4√3, BC=9와 끼인각 B=60°인 삼각형",
+    "imageSize": "full"
   },
   {
     "id": 10,
@@ -451,7 +480,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q10-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q10-solution.svg",
+    "solutionImageAlt": "10번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "정사각형 ABCD에서 변 AD의 중점 E와 변 CD의 중점 F를 잇고, 점 B에서 E와 F로 그은 두 선분이 이루는 각 EBF를 x로 표시한 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q10-solution.plan.json"
   },
   {
     "id": 11,
@@ -497,7 +531,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q11-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q11-solution.svg",
+    "solutionImageAlt": "이등변삼각형 ABC에서 AB=AC, 밑각 B=75°, 전체 밑변 BC=6√2가 표시되어 있다. 수선의 발 D와 선분 AD 위의 E, 그리고 전체 선분 BD=3√2와 선분 BE=6이 풀이 관계에 맞게 표시되어 있다.",
+    "solutionImageCaption": "각 B=75°, 전체 밑변 BC=6√2인 이등변삼각형 ABC에서 전체 선분 BD=3√2, 선분 BE=6과 AB=6+6√3을 나타낸 해설 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q11-solution-reviewed.plan.json"
   },
   {
     "id": 12,
@@ -542,7 +581,16 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q12-problem.plan.json"
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q12-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q12-solution.svg",
+    "solutionImageAlt": "12번 해설의 직각삼각형 ABC에서 전체 빗변 BC를 B부터 C까지 한 선분으로 치수 표시하고, 수선 AD와 주어진 AC=5m를 함께 표시한 그림이다.",
+    "solutionImageCaption": "직각 A, 각 B=30°, 수선 AD와 AC=5m인 삼각형에서 전체 빗변 BC=10m를 나타낸 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q12-solution-reviewed.plan.json",
+    "image": "assets/images/25_신흥중_2학기_중간_중3_유사/q12-problem.svg",
+    "imageAlt": "12번 도형에서 주어진 점·선분과 각도 또는 길이 관계를 나타낸 그림이다.",
+    "imageCaption": "직각 A, 각 B=30°, 수선 AD와 AC=5m인 삼각형",
+    "imageSize": "full"
   },
   {
     "id": 13,
@@ -588,7 +636,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q13-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q13-solution.svg",
+    "solutionImageAlt": "원 O에서 현의 양끝을 L과 R, 현의 중점을 M으로 표시했다. 중심 O에서 현에 내린 수선 OM=8 cm, 전체 현 LR=12 cm, 반지름 OR이 보인다.",
+    "solutionImageCaption": "원 O의 전체 현 LR=12 cm와 현의 중점 M, 중심에서 현에 내린 수선 OM=8 cm, 반지름 OR을 나타낸 해설 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q13-solution-reviewed.plan.json"
   },
   {
     "id": 14,
@@ -634,7 +687,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q14-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q14-solution.svg",
+    "solutionImageAlt": "원 O에 세 현 AB, BC, CA가 있고, 중심 O에서 각 현에 내린 수선 OD, OE, OF와 세 직각 표식이 보인다. OD=OE=OF의 동거리 표식, BC=6√3 cm, 보조 반지름 OB=6이 표시된다.",
+    "solutionImageCaption": "원 O의 세 현 AB, BC, CA와 중심에서 각 현에 내린 수선 OD, OE, OF, 그리고 동거리 표식을 나타낸다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q14-solution-reviewed.plan.json"
   },
   {
     "id": 15,
@@ -679,7 +737,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q15-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q15-solution.svg",
+    "solutionImageAlt": "원 O의 현 AB와 반지름 OC가 M에서 수직으로 만난다. 전체 선분 AM은 8 cm, 선분 CM은 4 cm로 표시되어 있으며 OA는 원의 반지름이다.",
+    "solutionImageCaption": "원 O의 현 AB와 반지름 OC가 M에서 수직으로 만나며, 전체 선분 AM=8 cm와 CM=4 cm가 표시된 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q15-solution-reviewed.plan.json"
   },
   {
     "id": 16,
@@ -725,7 +788,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q16-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q16-solution.svg",
+    "solutionImageAlt": "삼각형 ABC의 내심 I이자 원의 중심 I를 나타낸 그림이다. 원이 세 변과 만나는 현 DE, FG, HJ가 모두 8 cm임을 보여 준다.",
+    "solutionImageCaption": "삼각형 ABC의 내심 I를 중심으로 하는 원이 세 변과 만나는 점 D, E, F, G, H, J를 나타낸 그림이다. 변 위의 현 DE의 길이는 8 cm로 주어져 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q16-solution-reviewed.plan.json"
   },
   {
     "id": 17,
@@ -770,7 +838,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q17-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q17-solution.svg",
+    "solutionImageAlt": "17번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "원 O에 대한 두 접선 PA, PB와 그 끼인각 44° — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q17-solution.plan.json"
   },
   {
     "id": 18,
@@ -816,7 +889,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q18-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q18-solution.svg",
+    "solutionImageAlt": "18번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "직사각형 ABCD의 세 변 AB, AD, BC에 접하는 원 O와, 점 D에서 원에 그은 접선 DE를 나타낸 그림이다. AB=6, AD=9이고 점 E는 변 BC 위에 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q18-solution.plan.json"
   },
   {
     "id": 19,
@@ -862,7 +940,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q19-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q19-solution.svg",
+    "solutionImageAlt": "19번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC의 내접원 O와 세 변의 접점 D, E, F를 나타낸 그림이다. AC=6 cm, BC=8 cm로 주어져 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q19-solution.plan.json"
   },
   {
     "id": 20,
@@ -908,7 +991,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q20-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q20-solution.svg",
+    "solutionImageAlt": "지름 AB인 반원의 접선 DA, EB와 접선 DE, 수선 CF를 나타낸다. DA의 연장선과 C를 지나는 AB 평행 보조선이 만나 두 닮은 직각삼각형을 이루며, DA=4 cm와 EB=12 cm가 표시되어 있다.",
+    "solutionImageCaption": "지름이 AB인 반원 O의 접선 DA, EB와 접선 DE를 나타낸 그림이다. C에서 AB에 내린 수선의 발은 F이고, DA의 연장선과 C를 지나는 AB 평행 보조선이 만나 닮은 직각삼각형을 이룬다. DA=4 cm, EB=12 cm이다.",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q20-solution-reviewed.plan.json"
   },
   {
     "id": 21,
@@ -948,7 +1036,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-055",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q21-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q21-solution.svg",
+    "solutionImageAlt": "21번 해설에서 주어진 도형에 보조선 또는 계산된 길이와 각도 관계를 더한 그림이다.",
+    "solutionImageCaption": "직각삼각형 ABC에서 각 C=90도, AC=4 cm, tan A=2인 그림이다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q21-solution.plan.json"
   },
   {
     "id": 22,
@@ -988,7 +1081,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-061",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q22-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q22-solution.svg",
+    "solutionImageAlt": "두 지점 A와 B에서 열기구 C를 올려본 각이 각각 45°와 60°이고, 지면 위 두 지점 사이 AB=60 m를 나타낸 그림이다. C에서 지면 AB에 내린 수선의 발 H와 높이 CH를 함께 표시한다.",
+    "solutionImageCaption": "두 지점 A와 B에서 하늘의 열기구 C를 올려본 각이 각각 45도와 60도로 표시되어 있고, A와 B 사이의 거리는 60미터로 주어져 있다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q22-solution-reviewed.plan.json"
   },
   {
     "id": 23,
@@ -1027,7 +1125,12 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q23-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q23-solution.svg",
+    "solutionImageAlt": "원호 위 세 점 A, B, C를 잇는 현 AB와 BC, 각 현의 중점 M과 N, 그리고 현의 수직이등분선 OM과 ON이 만나는 원의 중심 O를 나타낸 그림이다.",
+    "solutionImageCaption": "깨진 원호 위 세 점에서 현의 수직이등분선으로 중심을 찾는 작도",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q23-solution-reviewed.plan.json"
   },
   {
     "id": 24,
@@ -1067,6 +1170,11 @@ window.questionBank = [
     "rpmPrimaryRecordId": "M3-RPM-067",
     "sourceQid": null,
     "variationType": "",
-    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q24-problem.plan.json"
+    "problemPlanRef": "archive/exams/similar/middle/m3/2mid/25_신흥중_2학기_중간_중3_유사_plans/q24-problem.plan.json",
+    "solutionImage": "assets/images/25_신흥중_2학기_중간_중3_유사/q24-solution.svg",
+    "solutionImageAlt": "원 O의 외부 점 P에서 접선 PA와 PB가 원에 닿고, 반지름 OA와 OB가 접점에 수직이다. ∠APB=60°, PA=3√3 cm이며 사각형 PAOB에서 부채꼴 AOB를 제외한 음영 영역이 표시되어 있다.",
+    "solutionImageCaption": "원 O의 외부 점 P에서 그은 두 접선 PA, PB와 반지름 OA, OB를 나타낸 그림이다. ∠APB=60°, PA=3√3 cm이고, 사각형 PAOB에서 부채꼴 AOB를 뺀 음영 영역을 표시한다. — 풀이에서 계산한 길이·각과 보조선",
+    "solutionImageSize": "full",
+    "solutionPlanRef": "archive/tools/geometry-equation/production/plans/25_신흥중_2학기_중간_중3_유사/q24-solution-reviewed.plan.json"
   }
 ];

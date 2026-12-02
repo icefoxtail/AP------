@@ -1,0 +1,22 @@
+{
+  "capability":"construction-spike-v1",
+  "mathPlan":{"schemaVersion":"construction-spike-v1","realization":{"recipeId":"PLANE_FIGURE_v1","unit":"source-length","reflectionEquivalent":false},"nodes":[
+    {"id":"A","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"27"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"B","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"-18"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"C","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"18"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"GIVEN"},
+    {"id":"D","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"0"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"G","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"9"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"},
+    {"id":"H","op":"SOURCE_POINT","inputs":[],"args":{"coordinates":[{"kind":"integer","value":"0"},{"kind":"integer","value":"3"}]},"outputType":"POINT","factRole":"DERIVED_INTERMEDIATE"}
+  ]},
+  "pointNames":{"H":"G′"},
+  "displayPoints":["A","B","C","D","G","H"],"displayLines":[],"displayCircles":[],
+  "displaySegments":[{"id":"sAB","refs":["A","B"]},{"id":"sAC","refs":["A","C"]},{"id":"sBD","refs":["B","D"]},{"id":"sDC","refs":["D","C"]},
+    {"id":"sAG","refs":["A","G"]},{"id":"sGH","refs":["G","H"]},{"id":"sHD","refs":["H","D"]},{"id":"sBG","refs":["B","G"]},{"id":"sCG","refs":["C","G"]}],
+  "planeMarks":{"equalLengths":[{"id":"mBC","count":1,"segments":["sBD","sDC"]}],"expressionLabels":[{"id":"vAG","ownerSegment":"sAG","text":"18"},{"id":"vHD","ownerSegment":"sHD","text":"3"}]},
+  "coordinateCanvas":{"width":660,"height":500},
+  "caption":"큰 삼각형의 무게중심 G가 AD를 2:1로 나누고, 작은 삼각형 BCG의 무게중심 G′가 GD를 2:1로 나눈다.",
+  "accessibilityDescription":"ABC의 중선 AD 위에서 A, G, G′, D가 이 순서로 놓이고, D는 BC의 중점이다. AG는 18, GD는 9, G′D는 3이다.",
+  "sourceQuote":"점 $G$가 $\\triangle ABC$의 무게중심이므로",
+  "sourceConditions":[{"id":"midBC","condition":"D는 BC의 중점","mappedTo":"planeMarks.equalLengths[0]"},{"id":"centroidG","condition":"AG:GD=2:1","mappedTo":"mathPlan.nodes[4]"},{"id":"centroidGp","condition":"GG′:G′D=2:1","mappedTo":"mathPlan.nodes[5]"},{"id":"agLength","condition":"AG=18","mappedTo":"planeMarks.expressionLabels[0]"}],
+  "newVisualInformation":["무게중심 G와 두 번째 무게중심 G′가 서로 다른 위치에서 같은 중선 위에 있음을 나타낸다.","AG=18에서 GD=9, G′D=3으로 두 번 나누는 과정을 길이와 점의 순서로 분리한다."]
+}
