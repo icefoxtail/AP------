@@ -1,0 +1,282 @@
+{
+  "capability": "construction-spike-v1",
+  "mathPlan": {
+    "schemaVersion": "construction-spike-v1",
+    "realization": {
+      "recipeId": "PLANE_FIGURE_v1",
+      "unit": "source-length",
+      "reflectionEquivalent": false
+    },
+    "nodes": [
+      {
+        "id": "B",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "0"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "GIVEN"
+      },
+      {
+        "id": "X",
+        "op": "SOURCE_POINT",
+        "inputs": [],
+        "args": {
+          "coordinates": [
+            {
+              "kind": "integer",
+              "value": "1"
+            },
+            {
+              "kind": "integer",
+              "value": "0"
+            }
+          ]
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "A",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "B",
+          "X"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "56"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "D",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "A",
+          "B"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "124"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      },
+      {
+        "id": "C",
+        "op": "POLAR_POINT",
+        "inputs": [
+          "D",
+          "A"
+        ],
+        "args": {
+          "length": {
+            "kind": "integer",
+            "value": "4"
+          },
+          "angleDeg": {
+            "kind": "integer",
+            "value": "124"
+          },
+          "turn": "CCW"
+        },
+        "outputType": "POINT",
+        "factRole": "DERIVED_INTERMEDIATE"
+      }
+    ]
+  },
+  "displayPoints": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "displaySegments": [
+    {
+      "id": "sAB",
+      "refs": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "sBC",
+      "refs": [
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "sCD",
+      "refs": [
+        "C",
+        "D"
+      ]
+    },
+    {
+      "id": "sDA",
+      "refs": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "id": "sBD",
+      "refs": [
+        "B",
+        "D"
+      ]
+    }
+  ],
+  "displayLines": [],
+  "displayCircles": [],
+  "planeMarks": {
+    "angles": [
+      {
+        "id": "a1",
+        "refs": [
+          "D",
+          "B",
+          "C"
+        ],
+        "value": 28,
+        "label": "28",
+        "arcs": 1,
+        "style": "ARC",
+        "equalGroup": 1
+      },
+      {
+        "id": "a2",
+        "refs": [
+          "A",
+          "D",
+          "B"
+        ],
+        "value": 28,
+        "label": "28",
+        "arcs": 1,
+        "style": "ARC",
+        "equalGroup": 1
+      },
+      {
+        "id": "a3",
+        "refs": [
+          "A",
+          "B",
+          "D"
+        ],
+        "value": 28,
+        "label": "28",
+        "arcs": 1,
+        "style": "ARC",
+        "equalGroup": 1
+      },
+      {
+        "id": "a4",
+        "refs": [
+          "B",
+          "C",
+          "D"
+        ],
+        "value": 56,
+        "label": "56",
+        "arcs": 2,
+        "style": "ARC"
+      },
+      {
+        "id": "a5",
+        "refs": [
+          "B",
+          "D",
+          "C"
+        ],
+        "value": 96,
+        "label": "96",
+        "arcs": 3,
+        "style": "ARC"
+      }
+    ],
+    "equalLengths": [
+      {
+        "id": "eq1",
+        "count": 1,
+        "segments": [
+          "sAB",
+          "sDA",
+          "sCD"
+        ]
+      }
+    ],
+    "parallels": [
+      {
+        "id": "p1",
+        "count": 1,
+        "segments": [
+          "sDA",
+          "sBC"
+        ]
+      }
+    ]
+  },
+  "caption": "엇각 28도와 등변사다리꼴의 밑각",
+  "accessibilityDescription": "AD와 BC는 평행하고 AB=AD=CD이다. DBC, ADB, ABD가 28도이고 BCD가 56도이므로 BDC는 96도이다.",
+  "sourceConditions": [
+    {
+      "id": "given",
+      "condition": "등변사다리꼴과 DBC=28",
+      "mappedTo": [
+        "planeMarks.parallels[0]",
+        "planeMarks.equalLengths[0]",
+        "planeMarks.angles[0]"
+      ],
+      "sourceQuote": "등변사다리꼴 $ABCD$에서 $\\overline{AB} = \\ov"
+    },
+    {
+      "id": "equal",
+      "condition": "엇각과 두 밑각",
+      "mappedTo": [
+        "planeMarks.angles[1]",
+        "planeMarks.angles[2]"
+      ],
+      "sourceQuote": "이등변삼각형이고 $\\angle ABD = \\angle ADB = "
+    },
+    {
+      "id": "result",
+      "condition": "밑각 56, BDC 96",
+      "mappedTo": [
+        "planeMarks.angles[3]",
+        "planeMarks.angles[4]"
+      ],
+      "sourceQuote": "180^{\\circ} - (28^{\\circ} + 56^{\\cir"
+    }
+  ],
+  "newVisualInformation": [
+    "정확한 각도 작도 및 각호"
+  ]
+}
