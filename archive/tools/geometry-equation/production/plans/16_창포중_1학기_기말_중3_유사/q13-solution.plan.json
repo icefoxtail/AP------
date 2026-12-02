@@ -1,0 +1,88 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-8",
+      "-2",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      5
+    ],
+    "viewport": [
+      -4,
+      6,
+      -11,
+      8
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "B",
+          "x": "0",
+          "y": "-8",
+          "coordinates": true
+        },
+        {
+          "id": "C",
+          "x": "1",
+          "y": "-9",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        },
+        {
+          "id": "CA",
+          "from": "C",
+          "to": "A"
+        }
+      ]
+    }
+  },
+  "caption": "해설: A(4,0), B(0,-8), C(1,-9) 좌표로 삼각형 넓이 6을 계산한다.",
+  "accessibilityDescription": "포물선의 양의 x절편 (4,0), y절편 (0,-8), 꼭짓점 (1,-9)을 이어 만든 삼각형이다.",
+  "sourceQuote": "다음 그림은 이차함수 $y = x^2 - 2x - 8$의 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "function",
+      "condition": "y=x²-2x-8",
+      "mappedTo": "graphPlan.coefficients"
+    },
+    {
+      "id": "triangle",
+      "condition": "A(4,0), B(0,-8), C(1,-9)와 넓이 6",
+      "mappedTo": [
+        "graphPlan.overlays.points",
+        "graphPlan.overlays.segments"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형을 둘러싼 외접 직사각형으로 면적을 계산할 수 있는 배치"
+  ]
+}

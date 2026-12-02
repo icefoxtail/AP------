@@ -1,0 +1,73 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -1,
+      5
+    ],
+    "viewport": [
+      -2,
+      6,
+      -3,
+      10
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 2,
+        "y": 8
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        2
+      ],
+      "y": [
+        8
+      ]
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "0",
+          "8",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "functionName": "m",
+    "nameVariable": "k",
+    "axisTitles": {
+      "x": "k",
+      "y": "m"
+    }
+  },
+  "caption": "m(k)=−2k²+8k=−2(k−2)²+8이므로 m의 최댓값은 8이다.",
+  "accessibilityDescription": "가로축은 매개변수 k, 세로축은 최솟값 m이다. m(k)는 k=2에서 최댓값 8을 갖는다.",
+  "sourceQuote": "최솟값을 $m$이라 할 때",
+  "sourceConditions": [
+    {
+      "id": "min",
+      "condition": "m(k)=−2k²+8k",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients"
+      ]
+    },
+    {
+      "id": "max",
+      "condition": "m의 최댓값은 k=2에서 8",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "원래 함수의 최솟값을 다시 이차함수로 보는 두 단계 최적화"
+  ]
+}

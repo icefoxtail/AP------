@@ -1,0 +1,53 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "-2",
+      "0",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      -3,
+      3
+    ],
+    "viewport": [
+      -3.5,
+      3.5,
+      -3,
+      8
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 0,
+        "y": -2
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        -2
+      ]
+    }
+  },
+  "caption": "대표 예시 a=−2, b=−1에서는 y=x²−2이다. 이 그래프는 아래로 볼록하고 꼭짓점은 (0,−2)이다.",
+  "accessibilityDescription": "a<0, b<0인 한 예로 a=−2, b=−1을 사용해 y=x²−2를 그렸다. 이는 부호 조건을 설명하는 대표 그래프이다.",
+  "sourceQuote": "이차함수 $y = -bx^2 + a$의 그래프",
+  "sourceConditions": [
+    {
+      "id": "signs",
+      "condition": "a<0,b<0이면 계수 -b>0, 꼭짓점 (0,a)는 y축 아래",
+      "mappedTo": [
+        "graphPlan.coefficients",
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "계수 부호 조건에 부합하는 대표 포물선; 실제 다섯 선택지와의 대응을 주장하지 않음"
+  ]
+}

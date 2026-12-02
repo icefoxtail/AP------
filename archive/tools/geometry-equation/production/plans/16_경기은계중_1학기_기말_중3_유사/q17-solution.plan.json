@@ -1,0 +1,109 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -2,
+      4
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=x^2"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "label": "y=-1/2x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "-2/3",
+          "y": "4/9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "2/3",
+          "y": "4/9",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "2/3",
+          "y": "-2/9",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "BC",
+          "from": "B",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "A, B, C를 잇는 두 수직 선분의 비 AB:BC=2:1에서 A(−2/3,4/9)를 얻는다.",
+  "accessibilityDescription": "두 포물선 위의 점 A, B, C를 표시하고 선분 AB와 BC의 길이 비가 2:1임을 나타낸다.",
+  "sourceQuote": "아래 그림과 같이 두 점 $\\mathrm{A, B}$는 이차함수 $y",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "y=x² 위 A,B",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "y=-x²/2 위 C",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "t=2/3이면 A(-t,t²),B(t,t²),C(t,-t²/2)",
+      "mappedTo": "graphPlan.overlays.points"
+    },
+    {
+      "id": "segments",
+      "condition": "AB=2t=4/3, BC=3t²/2=2/3",
+      "mappedTo": "graphPlan.overlays.segments"
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선 위 좌표와 가로·세로 길이의 비를 재현"
+  ]
+}

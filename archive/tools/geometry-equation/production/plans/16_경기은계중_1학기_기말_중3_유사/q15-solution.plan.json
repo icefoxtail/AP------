@@ -1,0 +1,89 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      0,
+      6,
+      44,
+      65
+    ],
+    "curves": [
+      {
+        "id": "S",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "48",
+          "10",
+          "-2"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "S(t)"
+      },
+      {
+        "id": "B",
+        "kind": "LINE",
+        "coefficients": [
+          "48",
+          "0"
+        ],
+        "domain": [
+          "0",
+          "6"
+        ],
+        "label": "S=48"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "0",
+          "y": "48",
+          "coordinates": true
+        },
+        {
+          "id": "T",
+          "x": "5",
+          "y": "48",
+          "coordinates": true
+        }
+      ]
+    },
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "S"
+    }
+  },
+  "figureRole": "solution",
+  "caption": "넓이 S(t)=(6+2t)(8−t)는 처음 48 cm²와 t=5초 후 다시 같다.",
+  "accessibilityDescription": "가로축은 시간 t(초), 세로축은 직사각형 넓이 S이다. S=48과 포물선은 t=0, 5에서 만나며 t>0인 해는 5이다.",
+  "sourceQuote": "가로와 세로의 길이가 각각 $6,\\text{cm},\\ 8,\\text{",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "가로 6+2t와 세로 8-t의 곱",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "처음 넓이의 수평 기준선 48",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "직사각형 넓이 S(t)=(6+2t)(8-t)는 t=0,5에서 모두 48이며 t>0인 해는 5이다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "t=0은 처음 순간이고 t>0 조건의 t=5를 그래프 교점으로 설명"
+  ]
+}

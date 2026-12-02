@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -2,
+      2,
+      -3,
+      9
+    ],
+    "curves": [
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "y=2x^2"
+      },
+      {
+        "id": "down",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "y=-x^2/2"
+      },
+      {
+        "id": "candidate",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "3/4"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "GREEN",
+        "label": "f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    }
+  },
+  "caption": "후보 f(x)=3/4x²는 0<3/4<2를 만족해 y=2x²보다 완만하고 x축 위에 놓인다.",
+  "accessibilityDescription": "두 기준 포물선 사이에 후보 f(x)=3/4x²를 그려, 정답 그래프가 위로 열리고 y=2x²보다 넓게 벌어짐을 보인다.",
+  "sourceQuote": "빗금 친 부분에 있는 이차함수의 그래프는?",
+  "sourceConditions": [
+    {
+      "id": "reference",
+      "condition": "두 기준 이차함수",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "answer",
+      "condition": "⑤의 양의 계수 3/4가 2보다 작아 기준 곡선의 아래쪽",
+      "mappedTo": [
+        "graphPlan.curves[2]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "기준 포물선·선택지 정답 포물선의 동일 좌표축 폭 비교"
+  ]
+}

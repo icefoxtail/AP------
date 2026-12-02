@@ -1,0 +1,96 @@
+{
+  "capability": "polynomial-spike-v1",
+  "graphPlan": {
+    "family": "polynomial",
+    "coefficients": [
+      "5",
+      "-6",
+      "1"
+    ],
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      6
+    ],
+    "viewport": [
+      0,
+      6,
+      -5,
+      6
+    ],
+    "requiredPoints": [],
+    "axisTickValues": {
+      "x": [
+        3
+      ],
+      "y": [
+        -4
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "5",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "curveX": "3",
+          "coordinates": false
+        }
+      ],
+      "polygons": [
+        {
+          "id": "tri",
+          "points": [
+            "A",
+            "B",
+            "C"
+          ],
+          "fill": "LIGHT"
+        }
+      ]
+    }
+  },
+  "caption": "A(1,0), B(5,0), C(3,−4)의 삼각형은 밑변과 높이가 각각 4이므로 넓이는 8이다.",
+  "accessibilityDescription": "포물선의 x절편 A, B와 꼭짓점 C를 이름으로 표시하고 세 점을 이은 삼각형을 연하게 칠한다.",
+  "sourceQuote": "꼭짓점을 $\\text{C}$라고 할 때",
+  "sourceConditions": [
+    {
+      "id": "curve",
+      "condition": "함수 y=x²−6x+5",
+      "mappedTo": [
+        "graphPlan.coefficients"
+      ]
+    },
+    {
+      "id": "base",
+      "condition": "두 근 1,5로 AB=4",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.overlays.points[1]"
+      ]
+    },
+    {
+      "id": "height",
+      "condition": "C=(3,−4)에서 x축까지 거리 4",
+      "mappedTo": [
+        "graphPlan.overlays.points[2]",
+        "graphPlan.overlays.polygons[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "삼각형 ABC의 밑변·높이로 넓이 8을 구성한다."
+  ]
+}

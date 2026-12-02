@@ -1,0 +1,81 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -4,
+      4,
+      -15,
+      3
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-3"
+        ],
+        "domain": [
+          "-3",
+          "3"
+        ],
+        "label": "y=-3x^2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "V",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "L",
+          "x": "-1",
+          "y": "-3",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "1",
+          "y": "-3",
+          "coordinates": true
+        }
+      ],
+      "segments": [
+        {
+          "id": "LR",
+          "from": "L",
+          "to": "R",
+          "dashed": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "x<0에서 x가 증가하면 y도 증가한다. L과 R은 y축에 대하여 대칭이고 같은 높이에 있다.",
+  "accessibilityDescription": "포물선의 좌우 대칭점 L(−1,−3), R(1,−3)을 점선으로 잇고, 왼쪽 가지가 원점 방향으로 증가함을 보인다.",
+  "sourceQuote": "다음 보기 중에서 이차함수 $y = -3x^2$의 그래프에 대한 설명으로 옳은 것을 모두 고른 것은? [4점] [보 기] ㉠ 꼭짓",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-3x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 구간 x<0의 증가 및 x축 대칭을 보여 준다."
+  ]
+}

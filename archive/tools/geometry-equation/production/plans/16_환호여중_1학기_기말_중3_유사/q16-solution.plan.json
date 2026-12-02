@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -8,
+      3,
+      -23,
+      5
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-2"
+        ],
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-19",
+          "-12",
+          "-2"
+        ],
+        "domain": [
+          "-8",
+          "2"
+        ],
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-3",
+          "y": "-1",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "y=−2x²의 꼭짓점 O(0,0)이 왼쪽으로 3, 아래로 1 이동해 y=−2(x+3)²−1의 꼭짓점 V(−3,−1)이 된다.",
+  "accessibilityDescription": "원래 포물선 f와 평행이동한 포물선 g의 꼭짓점 O와 V를 비교한다.",
+  "sourceQuote": "이차함수 $y = -2(x + 3)^2 - 1$의 그래프는 이차함수 $y = ax^2$의 그래프를 $x$축의 방향으로 $p$만큼,",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: y=-2x^2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve-g",
+      "condition": "식과 개형: y=-2(x+3)^2-1",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "각 좌표는 해설의 대입·꼭짓점·교점 계산과 독립 대조",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "왼쪽 3 아래 1 이동에 따른 꼭짓점 위치와 계수를 설명한다."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -0.8,
+      0.8,
+      -0.4,
+      0.8
+    ],
+    "curves": [
+      {
+        "id": "up",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "1"
+        ],
+        "domain": [
+          "-4/5",
+          "4/5"
+        ],
+        "color": "BLUE",
+        "label": "y=x^2"
+      },
+      {
+        "id": "down",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-4/5",
+          "4/5"
+        ],
+        "color": "WARM",
+        "label": "y=-x^2/2"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "1/3",
+          "y": "1/9",
+          "coordinates": false
+        },
+        {
+          "id": "B",
+          "x": "-1/3",
+          "y": "1/9",
+          "coordinates": false
+        },
+        {
+          "id": "C",
+          "x": "1/3",
+          "y": "-1/18",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "AB",
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "id": "AC",
+          "from": "A",
+          "to": "C"
+        }
+      ]
+    }
+  },
+  "caption": "A(1/3,1/9), B(−1/3,1/9), C(1/3,−1/18)에서 AB=2/3, AC=1/6이므로 AB:AC=4:1이다.",
+  "accessibilityDescription": "두 포물선 위의 A, B, C와 선분 AB, AC를 표시한다. AB의 길이는 2/3, AC의 길이는 1/6이다.",
+  "sourceQuote": "이차함수 $y = x^2$의 그래프 위의 점",
+  "sourceConditions": [
+    {
+      "id": "curves",
+      "condition": "A·B의 y=x², C의 y=-x²/2",
+      "mappedTo": [
+        "graphPlan.curves[0]",
+        "graphPlan.curves[1]"
+      ]
+    },
+    {
+      "id": "ratio",
+      "condition": "AB=2/3, AC=1/6이므로 비 AB:AC=4:1이다.",
+      "mappedTo": "caption"
+    }
+  ],
+  "newVisualInformation": [
+    "길이비 4대1이 점의 실제 좌표에서 나오는 계산"
+  ]
+}

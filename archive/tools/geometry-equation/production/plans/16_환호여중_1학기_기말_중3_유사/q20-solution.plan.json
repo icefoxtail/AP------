@@ -1,0 +1,67 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -5,
+      7,
+      -10,
+      12
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "8",
+          "2",
+          "-1"
+        ],
+        "domain": [
+          "-5",
+          "7"
+        ],
+        "label": "f(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "L",
+          "x": "-2",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "R",
+          "x": "4",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "a<0인 대표 포물선에서 두 근 사이의 함숫값은 양수이고, x=5>4일 때는 음수이다.",
+  "accessibilityDescription": "대표 개형은 x절편 −2와 4 사이에서 x축 위에 있고, 오른쪽 근 4보다 큰 x=5에서는 x축 아래에 있다. 임의의 계수값은 쓰지 않는다.",
+  "sourceQuote": "이차함수 $y = ax^2 + bx + c$의 그래프가 아래 그림과 같이 두 점 $(-2, 0)$, $(4, 0)$을 지날 때, ",
+  "sourceConditions": [
+    {
+      "id": "curve-f",
+      "condition": "식과 개형: f(x)",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "critical-points",
+      "condition": "주어진 두 근 (−2,0), (4,0)만 표시하고 대표 곡선의 계수 의존 좌표는 숨김",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "두 근의 안쪽에서 양수, 바깥쪽에서 음수인 대표 개형으로 x=5의 부호를 설명한다."
+  ]
+}

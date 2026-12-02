@@ -1,0 +1,90 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -3,
+      3,
+      -3,
+      1
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "-2",
+          "0",
+          "1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "-1/2"
+        ],
+        "domain": [
+          "-2",
+          "2"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "-2",
+        "2"
+      ],
+      "y": []
+    },
+    "regions": [
+      {
+        "id": "targetL",
+        "under": "g",
+        "from": "-2",
+        "to": "0",
+        "fill": "LIGHT"
+      },
+      {
+        "id": "targetR",
+        "under": "g",
+        "from": "0",
+        "to": "2",
+        "fill": "LIGHT"
+      }
+    ]
+  },
+  "caption": "해설: 두 포물선이 같은 높이 2의 직사각형 안에서 차지하는 보완 넓이를 비교한다.",
+  "accessibilityDescription": "x=-2부터 x=2 사이에서 두 포물선과 x축 사이의 넓이가 직사각형의 넓이 8을 보완하여 나뉜다.",
+  "sourceQuote": "두 직선 $x = -2$, $x = 2$",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "이미 넓이 16/3이 주어진 포물선 1/2 x²-2",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "target",
+      "condition": "목표 포물선 -1/2 x², x=-2~2 사이의 x축과의 영역을 0에서 두 구간으로 구분",
+      "mappedTo": [
+        "graphPlan.curves[1]",
+        "graphPlan.regions[0]",
+        "graphPlan.regions[1]",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 포물선 아래쪽 영역의 보완 넓이 관계와 목표 영역"
+  ]
+}

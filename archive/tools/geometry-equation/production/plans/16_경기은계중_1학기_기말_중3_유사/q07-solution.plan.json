@@ -1,0 +1,86 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      3,
+      -9,
+      10
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "0",
+          "0",
+          "2"
+        ],
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "11",
+          "12",
+          "2"
+        ],
+        "domain": [
+          "-6",
+          "3"
+        ],
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-3",
+          "y": "-7",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "figureRole": "solution",
+  "caption": "원래 y=2x²를 왼쪽으로 3, 아래로 7만큼 평행이동하면 y=2(x+3)²−7이 된다.",
+  "accessibilityDescription": "꼭짓점 O(0,0)이 V(−3,−7)로 이동한 두 포물선 y=2x², y=2(x+3)²−7을 비교한다.",
+  "sourceQuote": "이차함수 $y = 2(x + 3)^2 - 7$의 그래프는 이차함수 $",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "원 그래프 y=2x²",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "curve2",
+      "condition": "이동 결과 y=2(x+3)²-7",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "vertices",
+      "condition": "원래 꼭짓점 (0,0)과 평행이동 후 꼭짓점 (-3,-7)을 비교한다.",
+      "mappedTo": "graphPlan.overlays.points"
+    }
+  ],
+  "newVisualInformation": [
+    "이동량 n=-3,m=-7을 두 꼭짓점 위치로 확인"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "INTERVAL",
+      "range": [
+        "2",
+        "4"
+      ],
+      "states": [
+        "CLOSED",
+        "CLOSED"
+      ]
+    },
+    "domain": [
+      2,
+      4
+    ],
+    "viewport": [
+      -0.5,
+      4.8,
+      -1,
+      6
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "O",
+          "x": "0",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "H",
+          "x": "2",
+          "y": "0",
+          "coordinates": false
+        },
+        {
+          "id": "A",
+          "x": "2",
+          "y": "4",
+          "coordinates": false
+        }
+      ],
+      "segments": [
+        {
+          "id": "OH",
+          "from": "O",
+          "to": "H"
+        },
+        {
+          "id": "HA",
+          "from": "H",
+          "to": "A"
+        },
+        {
+          "id": "AO",
+          "from": "A",
+          "to": "O"
+        }
+      ],
+      "rightAngles": [
+        {
+          "id": "rh",
+          "at": "H",
+          "from": [
+            "O",
+            "A"
+          ]
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "-4",
+          "8",
+          "-2"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "functionName": "f"
+  },
+  "caption": "축척하지 않은 도식이다. 꼭짓점 A에서 오른쪽으로 이어지는 곡선 일부와 수선 H, 원점 O의 관계만 나타낸다. 넓이 12는 발문 조건이다.",
+  "accessibilityDescription": "비례를 나타내지 않은 아래로 열린 포물선의 오른쪽 가지 일부이다. 꼭짓점 A에서 x축에 내린 수선의 발 H와 원점 O가 직각삼각형을 이룬다. 좌표와 p값은 표시하지 않는다.",
+  "sourceQuote": "이차함수 $y = -2(x - p)^2 + p + 2$의 그래프이다.",
+  "sourceConditions": [
+    {
+      "id": "vertex",
+      "condition": "개형만 나타내는 도식; p와 꼭짓점 좌표는 제시하지 않음",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients",
+        "graphPlan.overlays.points[2]"
+      ]
+    },
+    {
+      "id": "triangle",
+      "condition": "O, H, A의 위치 관계와 수선; 넓이 12는 발문 조건",
+      "mappedTo": [
+        "graphPlan.overlays.segments",
+        "graphPlan.overlays.rightAngles[0]",
+        "caption"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "꼭짓점·수선의 발·원점의 위치와 직각삼각형 구조"
+  ]
+}

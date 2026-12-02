@@ -301,12 +301,17 @@
         "id": "lBH",
         "ownerSegment": "sBH",
         "text": "2"
-      },
+      }
+    ],
+    "dimensions": [
       {
-        "id": "derived_sOB",
-        "ownerSegment": "sOB",
-        "text": "3√2",
-        "ownership": "NEAREST",
+        "id": "dOB",
+        "from": "O",
+        "to": "B",
+        "label": "3√2",
+        "side": "ABOVE",
+        "style": "ARROW",
+        "offset": 2,
         "factRole": "CONCLUSION"
       }
     ]
@@ -325,8 +330,8 @@
     "width": 420,
     "height": 420
   },
-  "caption": "16_신흥중_2학기_기말_중3_유사 20번: 풀이에서 구한 핵심 관계",
-  "accessibilityDescription": "16_신흥중_2학기_기말_중3_유사 20번 해설: 점과 선분·원·각의 관계를 보여 주는 기하 도형",
+  "caption": "AH=HC=4√2이므로 ∠AOB=90°이고, 원의 반지름은 3√2이다. 원의 넓이는 18π이다.",
+  "accessibilityDescription": "직각삼각형 ABH와 ACH에서 AH=HC=4√2를 얻고, 중심각 AOB=90°인 원의 반지름 OB=3√2를 나타낸다.",
   "newVisualInformation": [
     "해설이 구한 길이·각도 또는 보조선을 실제 그리기 필드에 추가"
   ],
@@ -378,8 +383,8 @@
     },
     {
       "id": "q20_solution_length3",
-      "condition": "선분 sOB 옆의 풀이로 도출한 표기 '3√2'",
-      "mappedTo": "planeMarks.expressionLabels[3]"
+      "condition": "선분 OB의 길이 3√2",
+      "mappedTo": "planeMarks.dimensions[0]"
     },
     {
       "id": "q20_solution_circle0",

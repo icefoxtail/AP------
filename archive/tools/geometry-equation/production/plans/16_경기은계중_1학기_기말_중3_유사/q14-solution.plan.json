@@ -1,0 +1,83 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "viewport": [
+      0,
+      2.7,
+      0,
+      18
+    ],
+    "axisTickValues": {
+      "x": [],
+      "y": [
+        "12",
+        "17"
+      ]
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "I",
+          "x": "0",
+          "y": "12",
+          "coordinates": true
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "10",
+          "-5"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "functionName": "h",
+    "nameVariable": "t",
+    "domain": [
+      0,
+      2.5
+    ],
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "h(m)"
+    },
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 17
+      }
+    ]
+  },
+  "figureRole": "solution",
+  "caption": "높이 h(t)=−5t²+10t+12는 t=1초일 때 최댓값 17m를 갖는다.",
+  "accessibilityDescription": "가로축 t는 시간(초), 세로축 h는 높이(m)이다. 시작 높이는 12m이고 t=1에서 17m에 도달한다.",
+  "sourceQuote": "높이가 $12,\\text{m}$인 다이빙대 위에서 도약하여 다이빙한 ",
+  "sourceConditions": [
+    {
+      "id": "curve1",
+      "condition": "높이 함수 h(t)=−5t²+10t+12",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients"
+      ]
+    },
+    {
+      "id": "vertices",
+      "condition": "시간 t=0에서 12m, 1초 후 17m에 도달하는 아래로 열린 높이 그래프.",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]",
+        "graphPlan.overlays.points"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "출발 높이 12m와 최고 높이 17m 및 시각 1초"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "capability": "piecewise-polynomial-spike-v1",
+  "graphPlan": {
+    "family": "piecewise-polynomial",
+    "sourceDomain": {
+      "kind": "ALL_REALS"
+    },
+    "domain": [
+      0,
+      2.5
+    ],
+    "viewport": [
+      0,
+      3,
+      0,
+      20
+    ],
+    "requiredPoints": [
+      {
+        "id": "V",
+        "x": 1,
+        "y": 17
+      },
+      {
+        "id": "H",
+        "x": 0,
+        "y": 12
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        1
+      ],
+      "y": [
+        12,
+        17
+      ]
+    },
+    "pieces": [
+      {
+        "coefficients": [
+          "12",
+          "10",
+          "-5"
+        ]
+      }
+    ],
+    "breakpoints": [],
+    "functionName": "h",
+    "nameVariable": "t",
+    "axisTitles": {
+      "x": "t(초)",
+      "y": "h(m)"
+    }
+  },
+  "caption": "높이 h(t)=−5t²+10t+12는 t=1초일 때 최고 높이 17m에 도달한다.",
+  "accessibilityDescription": "가로축 t는 시간(초), 세로축 h는 높이(m)이다. 출발 높이는 12m이며 t=1초일 때 17m이다.",
+  "sourceQuote": "h = -5t^2 + 10t + 12",
+  "sourceConditions": [
+    {
+      "id": "height",
+      "condition": "높이 함수 h(t)=−5t²+10t+12",
+      "mappedTo": [
+        "graphPlan.pieces[0].coefficients"
+      ]
+    },
+    {
+      "id": "maximum",
+      "condition": "완전제곱 -5(t-1)²+17",
+      "mappedTo": [
+        "graphPlan.requiredPoints[0]"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "다이빙 높이의 출발점·최고점과 하강 구간"
+  ]
+}

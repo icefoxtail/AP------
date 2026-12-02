@@ -1,0 +1,98 @@
+{
+  "capability": "multi-curve-figure-v1",
+  "graphPlan": {
+    "family": "multi-curve",
+    "viewport": [
+      -6,
+      6,
+      -2,
+      38
+    ],
+    "curves": [
+      {
+        "id": "f",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "18",
+          "12",
+          "2"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "color": "BLUE",
+        "label": "f(x)"
+      },
+      {
+        "id": "g",
+        "kind": "Y_OF_X",
+        "coefficients": [
+          "18",
+          "-12",
+          "2"
+        ],
+        "domain": [
+          "-6",
+          "6"
+        ],
+        "color": "WARM",
+        "label": "g(x)"
+      }
+    ],
+    "axisTickValues": {
+      "x": [
+        "3"
+      ],
+      "y": []
+    },
+    "overlays": {
+      "points": [
+        {
+          "id": "A",
+          "x": "0",
+          "y": "18",
+          "coordinates": true
+        },
+        {
+          "id": "V",
+          "x": "-3",
+          "y": "0",
+          "coordinates": true
+        },
+        {
+          "id": "W",
+          "x": "3",
+          "y": "0",
+          "coordinates": true
+        }
+      ]
+    }
+  },
+  "caption": "해설: 이동 전후 두 포물선의 y절편은 18로 같다. p=0은 제외되므로 p=6이다.",
+  "accessibilityDescription": "꼭짓점이 각각 (-3,0)과 (3,0)인 두 포물선이 y축의 (0,18)을 공통으로 지난다.",
+  "sourceQuote": "그래프의 $y$절편이 서로 같을 때",
+  "sourceConditions": [
+    {
+      "id": "original",
+      "condition": "원래 포물선 2(x+3)²",
+      "mappedTo": "graphPlan.curves[0]"
+    },
+    {
+      "id": "shift",
+      "condition": "해설의 p=6인 평행이동 포물선 2(x-3)²",
+      "mappedTo": "graphPlan.curves[1]"
+    },
+    {
+      "id": "common",
+      "condition": "공통 y절편 (0,18)",
+      "mappedTo": [
+        "graphPlan.overlays.points[0]",
+        "graphPlan.axisTickValues"
+      ]
+    }
+  ],
+  "newVisualInformation": [
+    "두 축이 다른 포물선이 동일한 y절편을 갖는 이유"
+  ]
+}
