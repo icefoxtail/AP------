@@ -281,7 +281,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_POSITIVE"
     ],
-    "integrationPattern": "SEQUENTIAL"
+    "integrationPattern": "SEQUENTIAL",
+    "image": "assets/images/기하_054_쌍곡선과원의활용_고2_유형은행1/q6-problem.svg",
+    "imageAlt": "쌍곡선 x²/25−y²/36=1의 두 초점 F,F′ 및 제1사분면 P가 만드는 삼각형 내부에 반지름 4인 원이 세 변과 접한다. 원의 중심 Q에서 원점 O를 잇는 선분 OQ와 Q에서 x축 접점에 내린 반지름이 보인다.",
+    "imageCaption": "초점 삼각형 PF′F의 반지름 4인 내접원, 중심 Q와 원점 O 사이의 선분 OQ",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_054_쌍곡선과원의활용_고2_유형은행1/q06-problem.plan.json"
   },
   {
     "id": 7,
@@ -328,7 +333,12 @@ window.questionBank = [
     "conditionKeys": [
       "COND_INEQUALITY_CONSTRAINT"
     ],
-    "integrationPattern": "DEEP_COMPOSITE"
+    "integrationPattern": "DEEP_COMPOSITE",
+    "image": "assets/images/기하_054_쌍곡선과원의활용_고2_유형은행1/q7-problem.svg",
+    "imageAlt": "쌍곡선 x²/9−y²/16=1 왼쪽 위 가지의 P와 두 초점 F′, F가 있다. y축 위 중심의 원 C는 두 직선 PF와 PF′에 접하며 F′P의 연장선에서 만나는 접점 Q까지 F′Q=8이다.",
+    "imageCaption": "y축 위 중심의 원 C가 두 초점 연결선 PF,PF′에 접하고 F′Q=8인 그림",
+    "imageSize": "full",
+    "problemPlanRef": "archive/tools/geometry-equation/production/plans/기하_054_쌍곡선과원의활용_고2_유형은행1/q07-problem.plan.json"
   },
   {
     "id": 8,
